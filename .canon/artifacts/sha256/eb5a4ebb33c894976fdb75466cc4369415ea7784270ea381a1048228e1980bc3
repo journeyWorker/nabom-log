@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="5" failures="0" errors="0" time="6.2218815">
+    <testsuite name="apps/web/test/day-doors-dom.test.tsx" timestamp="2026-11-28T11:33:24.625Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="6.2218815">
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.01: the face spot of today opens the look back, over the day &gt; app.doors.01: the face spot of today opens the look back, over the day" time="2.802253875">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.02: the evening question is there from six on today, opens the look back, and is not there at five &gt; app.doors.02: the evening question is there from six on today, opens the look back, and is not there at five" time="0.760314375">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back &gt; app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back" time="0.75090025">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.04: the evening question closed with the cross is gone and is not asked of that day again on this device &gt; app.doors.04: the evening question closed with the cross is gone and is not asked of that day again on this device" time="0.903889625">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back &gt; app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back" time="0.999531791">
+        </testcase>
+    </testsuite>
+</testsuites>

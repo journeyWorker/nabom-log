@@ -90,6 +90,7 @@ export function MonthCards({
           title={m.growth_card_routines()}
           pending={insightStatus === "pending" || routines.status === "pending" || routinesNaming}
           placeholder="h-57"
+          onOpen={() => void navigate({ to: "/routines" })}
         >
           <ul className="flex flex-col gap-3">
             {routineRows.map((row) => {

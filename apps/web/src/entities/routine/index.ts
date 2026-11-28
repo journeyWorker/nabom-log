@@ -10,8 +10,10 @@ export {
   restGroups,
   restStickerConflict,
   stickersByDay,
+  stripLines,
   type DayLine,
   type DaySticker,
+  type StripLine,
   type RestGroup,
 } from "./model/derive.ts";
 export {
@@ -27,5 +29,5 @@ export { useBonusMoment } from "./model/use-bonus-moment.ts";
 export { useMonthRoutineStickers } from "./model/use-month-routine-stickers.ts";
 export { useRoutineActions, type RoutineActions } from "./model/use-routine-actions.ts";
 export { RoutineDot, RoutineSticker } from "./ui/routine-sticker.tsx";
-export { RoutineSection } from "./ui/routine-section.tsx";
+export { RoutineStrip } from "./ui/routine-strip.tsx";
 export { BonusMoment, MOMENT_MS } from "./ui/bonus-moment.tsx";

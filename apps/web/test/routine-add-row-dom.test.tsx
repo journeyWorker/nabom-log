@@ -11,14 +11,14 @@ useApp();
 const today = todayOf();
 const dayPage = `/day/${today}`;
 
-describe("onboarding.empty F4: 루틴 추가 on the day's page", () => {
-  test("onboarding.empty.F4: an account with no routine has 루틴 추가 under the routine section", async () => {
+describe("onboarding.empty F4: 루틴 만들기 on the day's page", () => {
+  test("onboarding.empty.F4: an account with no routine has 루틴 만들기 in the routines' place", async () => {
     serverIs({ empty: true });
     await openApp(dayPage);
-    await screen.findByRole("button", { name: m.routine_add() });
+    await screen.findByRole("button", { name: m.routine_make() });
   });
 
-  test("onboarding.empty.F4: once a routine exists the line is gone, and 루틴 관리 is the way to the next one", async () => {
+  test("onboarding.empty.F4: once a routine exists the line is gone, and 루틴 is the way to the routines", async () => {
     serverIs({
       empty: true,
       seed: (state) => {
@@ -35,7 +35,7 @@ describe("onboarding.empty F4: 루틴 추가 on the day's page", () => {
     await openApp(dayPage);
     await screen.findByRole("button", { name: m.routine_row_open({ name: "운동" }) });
     await settle(300);
-    expect(screen.queryByRole("button", { name: m.routine_add() })).toBeNull();
-    expect(screen.getByRole("button", { name: m.routine_manage() })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: m.routine_make() })).toBeNull();
+    expect(screen.getByRole("button", { name: m.routine_section() })).toBeTruthy();
   });
 });

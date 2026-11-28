@@ -68,7 +68,7 @@ scenario(
     ).toBe("date");
     // the places are there: with no 동네 chosen the weather place offers choosing one, the face waits for a look back
     expect(day.querySelector("[data-slot=weather]")?.textContent).toBe("동네 고르기");
-    expect(within(day).getByRole("button", { name: m.day_face_slot() })).toBeTruthy();
+    expect(within(day).getByRole("button", { name: m.day_face_add() })).toBeTruthy();
     expect(day.querySelector("[data-slot=holiday-name]")).not.toBeNull();
     // 24 hours, 0 to 23, each a place to press
     expect(slots(day)).toHaveLength(24);

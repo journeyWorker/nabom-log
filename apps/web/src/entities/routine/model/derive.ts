@@ -30,6 +30,23 @@ export const dayLines = (data: RoutineData, date: LocalDate): ReadonlyArray<DayL
       : [];
   });
 
+/** A routine of the day's line: the dotted place, its sticker, or (on a day it rests) the mark of its rest. */
+export interface StripLine extends DayLine {
+  readonly resting: boolean;
+}
+
+/**
+ * What the line over the axis draws: `dayLines`, and with them the routines that would have an occurrence if they were
+ * not resting, in the person's order, so a routine that was rested turns into its rest and does not vanish.
+ */
+export const stripLines = (data: RoutineData, date: LocalDate): ReadonlyArray<StripLine> =>
+  data.routines.flatMap((routine): ReadonlyArray<StripLine> => {
+    const sticker = stickerOn(data.stickers, routine.id, date);
+    if (sticker !== undefined || isPlannedDay(routine, data.rests, date))
+      return [{ routine, sticker, resting: false }];
+    return isPlannedDay(routine, [], date) ? [{ routine, sticker: undefined, resting: true }] : [];
+  });
+
 /**
  * The routines the "더 해냄 붙이기" button lists on a day: no occurrence, no sticker, active. Whether the day has come
  * is not asked here (a day ahead lists them too and the press says it has not come); `moreCandidates` is asked as if

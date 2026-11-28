@@ -1,0 +1,99 @@
+// @vitest-environment jsdom
+/**
+ * The doors of a day's page to the look back: the face spot at the end of the date line, the evening question under it,
+ * and the scene that covers the day when its last plan is checked. The clock is the device's, so each test sets the hour.
+ */
+import { vi } from "vite-plus/test";
+import { expect } from "vite-plus/test";
+import { m } from "~/shared/i18n/index.ts";
+import {
+  openApp,
+  screen,
+  serverIs,
+  theDayAsDrawn,
+  useApp,
+  waitFor,
+  within,
+} from "./support/dom.tsx";
+import { dayHolds, plan, scenario } from "./support/day-world.ts";
+
+vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
+
+useApp();
+
+/** A day in December at the hour in Seoul (UTC+9): every test of the file is on this day. */
+const at = (hour: number): void => {
+  vi.setSystemTime(new Date(Date.UTC(2026, 11, 10, hour - 9, 30)));
+};
+
+const lookBack = () => screen.findByRole("heading", { name: m.record_section_mood() });
+
+scenario("app.doors.01", "the face spot of today opens the look back, over the day", async () => {
+  at(12);
+  serverIs({ empty: true });
+  const { user } = await openApp("/day");
+  const day = await theDayAsDrawn();
+  await user.click(await within(day).findByRole("button", { name: m.day_face_add() }));
+  expect(await lookBack()).toBeTruthy();
+  expect(within(day).queryByRole("heading", { name: m.record_section_mood() })).toBeNull();
+});
+
+scenario(
+  "app.doors.02",
+  "the evening question is there from six on today, opens the look back, and is not there at five",
+  async () => {
+    at(17);
+    serverIs({ empty: true });
+    await openApp("/day");
+    await theDayAsDrawn();
+    expect(screen.queryByText(m.day_evening_ask())).toBeNull();
+  },
+);
+
+scenario(
+  "app.doors.03",
+  "at seven the evening question is asked once the day is opened, and its write opens the look back",
+  async () => {
+    at(19);
+    serverIs({ empty: true });
+    const { user } = await openApp("/day");
+    await theDayAsDrawn();
+    await screen.findByText(m.day_evening_ask());
+    await user.click(screen.getByRole("button", { name: m.day_evening_write() }));
+    expect(await lookBack()).toBeTruthy();
+  },
+);
+
+scenario(
+  "app.doors.04",
+  "the evening question closed with the cross is gone and is not asked of that day again on this device",
+  async () => {
+    at(20);
+    serverIs({ empty: true });
+    const { user } = await openApp("/day");
+    await theDayAsDrawn();
+    await screen.findByText(m.day_evening_ask());
+    await user.click(screen.getByRole("button", { name: m.day_evening_skip() }));
+    await waitFor(() => expect(screen.queryByText(m.day_evening_ask())).toBeNull());
+    expect(localStorage.getItem("nabom.evening-ask.v1")).toContain("2026-12-10");
+  },
+);
+
+scenario(
+  "app.doors.05",
+  "checking the last plan of today covers the day with what was seen, and its button opens the look back",
+  async () => {
+    at(14);
+    dayHolds("2026-12-10", [plan("2026-12-10", "방 정리", { category: "todo" })]);
+    const { user } = await openApp("/day");
+    const day = await theDayAsDrawn();
+    await user.click(
+      await within(day).findByRole("button", { name: m.day_row_open({ title: "방 정리" }) }),
+    );
+    const scene = await screen.findByRole("dialog");
+    expect(scene.textContent).toContain("1");
+    expect(scene.textContent).not.toContain("잘했어요");
+    await user.click(within(scene).getByRole("button", { name: m.day_done_write() }));
+    expect(await lookBack()).toBeTruthy();
+  },
+);

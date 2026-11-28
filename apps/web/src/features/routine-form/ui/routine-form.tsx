@@ -8,6 +8,7 @@ import {
 import { useId, useState, type ReactNode } from "react";
 import { RoutineDot } from "~/entities/routine/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
+import { MonthPreview } from "./month-preview.tsx";
 import { weekdayShortLabel } from "~/shared/lib/dates.ts";
 import type { PageDraft } from "~/shared/outbox/index.ts";
 import {
@@ -190,17 +191,25 @@ export function RoutineForm({
         autoFocus={initial === undefined}
       />
       <ColorPicker value={color} onChange={(next) => draft.patch({ color: next })} />
-      <WeekdayPicker
-        value={days}
-        onChange={(next) => {
-          draft.patch({ days: next });
-          setDaysError(undefined);
-        }}
-        error={daysError}
-      />
+      {/* the weekdays and the month they fall on: side by side from 600px */}
+      <div className="flex flex-col gap-4 two:flex-row two:items-start">
+        <div className="min-w-0 flex-1">
+          <WeekdayPicker
+            value={days}
+            onChange={(next) => {
+              draft.patch({ days: next });
+              setDaysError(undefined);
+            }}
+            error={daysError}
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <MonthPreview days={days} color={color} />
+        </div>
+      </div>
       {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
       <SaveSlot show={changed}>
-        <Button type="submit" size="primary" pending={saving}>
+        <Button type="submit" size="primary" pending={saving} disabled={days.length === 0}>
           {submitLabel}
         </Button>
       </SaveSlot>

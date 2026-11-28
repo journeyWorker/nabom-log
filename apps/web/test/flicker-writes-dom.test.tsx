@@ -172,10 +172,10 @@ describe("a routine stuck on the day's page", () => {
   });
 });
 
-describe("a day's emotion chosen", () => {
+describe("a day's emotion chosen in the look back", () => {
   test("the chosen face changes once at the press", async () => {
-    const { user } = await openApp(dayAddress);
-    const day = await theDay();
+    const { user } = await openApp(`${dayAddress}/review`);
+    const day = document.body;
     await user.click(await within(day).findByRole("button", { name: m.record_change() }));
     const faces = await within(day).findByRole("radiogroup", { name: m.record_mood_group() });
     const target = within(faces).getAllByRole("radio")[0] as HTMLElement;
@@ -192,10 +192,10 @@ describe("a day's emotion chosen", () => {
   });
 });
 
-describe("the diary typed on the day's page", () => {
+describe("the diary typed in the look back", () => {
   test("the field holds what was typed from the first key to the end, through the save and the reads after it", async () => {
-    const { user } = await openApp(dayAddress);
-    const day = await theDay();
+    const { user } = await openApp(`${dayAddress}/review`);
+    const day = document.body;
     const field = await within(day).findByRole("textbox", { name: m.record_diary_label() });
     serverTakesTime(120);
     const typed = watchPlace(
@@ -298,17 +298,15 @@ describe("a plan's title changed on its own page", () => {
 });
 
 describe("a screen opened", () => {
-  test("the day's page, back from a page of its own, draws no skeleton for the diary and the line, which the device answers in a moment", async () => {
+  test("the day's page, back from a page of its own, draws no skeleton for the routines and the face, which the device answers in a moment", async () => {
     const { user } = await openApp(dayAddress);
     const day = await theDay();
-    await within(day).findByRole("textbox", { name: m.record_diary_label() });
+    await within(day).findByRole("textbox", { name: m.day_add() });
     await goTo(pageOfPlan());
     await screen.findByRole("textbox", { name: m.day_title_label() });
     const skeletons = watchPlace(skeletonsDrawn);
     await user.click(screen.getByRole("button", { name: m.common_back() }));
-    await within(await theDay()).findByRole("textbox", {
-      name: m.record_diary_label(),
-    });
+    await within(await theDay()).findByRole("textbox", { name: m.day_add() });
     await settle(400);
     expect(skeletons.looks()).toEqual(["0"]);
   });

@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { MonthView } from "~/pages/calendar/ui/month-view.tsx";
 import { MonthCards } from "~/pages/growth/ui/month-cards.tsx";
 import { TodoList } from "~/pages/someday/ui/todo-list.tsx";
-import { RoutineSection } from "~/entities/routine/index.ts";
+import { RoutineStrip } from "~/entities/routine/index.ts";
 import { WAITING_INPUT } from "~/entities/plan-item/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -108,12 +108,12 @@ describe("the someday tab", () => {
 describe("the routine section of an account with no routine", () => {
   const section = (routines: ReadonlyArray<unknown>) =>
     screenOf(
-      createElement(RoutineSection, {
+      createElement(RoutineStrip, {
         date: today,
         online: true,
         onManage: noop,
-        onOpen: noop,
-        onAdd: noop,
+        onRest: noop,
+        onMake: noop,
       }),
       [
         { key: ["whoami"], data: VIEWER },
@@ -123,11 +123,11 @@ describe("the routine section of an account with no routine", () => {
       ],
     );
 
-  test("data.onboarding.07: no routine line, no 더 해냄 붙이기, and 루틴 추가 once", () => {
+  test("data.onboarding.07: no routine line, no 더 해냄 붙이기, and 루틴 만들기 once", () => {
     const words = wordsOf(section([]));
-    expect(words).toContain(m.routine_add());
+    expect(words).toContain(m.routine_make());
     expect(words).not.toContain(m.routine_more());
-    expect(words.split(m.routine_add())).toHaveLength(2);
+    expect(words.split(m.routine_make())).toHaveLength(2);
   });
 
   test("data.onboarding.08: a routine of today makes its line appear", () => {

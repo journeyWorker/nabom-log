@@ -18,7 +18,7 @@
   "record_photo_reducing": "사진 줄이는 중",
   "record_photo_uploading": "올리는 중",
   "record_photo_load_failed": "사진을 열지 못했어요",
-  "record_photo_reduce_failed": "사진 {count}장을 줄이지 못했어요. 다른 사진으로 다시 골라 주세요.",
+  "record_photo_reduce_failed": "사진 {count}장을 못 줄였어요. 다른 사진으로 다시 골라 볼래요?",
   "record_manage_title": "감정 관리",
   "record_emotion_add": "감정 추가",
   "record_emotion_edit": "{name} 고치기",
@@ -34,10 +34,10 @@
   "record_name_blank": "이름을 적어 주세요",
   "record_name_too_long": "이름은 8자까지 쓸 수 있어요",
   "record_emoji_one": "이모지를 하나만 적어 주세요",
-  "record_rejected_emotion_missing": "목록에 없는 감정이라 원래대로 돌렸어요. 감정을 다시 골라 주세요.",
-  "record_rejected_emotion_conflict": "숨겼거나 이미 있는 감정이라 원래대로 돌렸어요. 감정 관리에서 확인해 주세요.",
-  "record_rejected_photo_missing": "올라간 사진을 찾지 못해 날에 붙이지 못했어요. 사진을 다시 골라 주세요.",
+  "record_rejected_emotion_missing": "목록에 없는 감정이라 원래대로 돌렸어요. 감정을 다시 골라 볼래요?",
+  "record_rejected_emotion_conflict": "숨겼거나 이미 있는 감정이라 원래대로 돌렸어요. 감정 관리에서 볼래요?",
+  "record_rejected_photo_missing": "올라간 사진을 못 찾아서 날에 붙이지 못했어요. 사진을 다시 골라 볼래요?",
   "record_rejected_photo_conflict": "이미 다른 날에 붙은 사진이라 원래대로 돌렸어요. 그 날에서 뗀 뒤 다시 붙여 주세요.",
-  "record_rejected_photo_invalid": "사진을 올리지 못했어요. 다른 사진으로 다시 골라 주세요.",
-  "record_rejected_photo_too_large": "사진이 너무 커서 올리지 못했어요. 다른 사진으로 다시 골라 주세요."
+  "record_rejected_photo_invalid": "사진을 못 올렸어요. 다른 사진으로 다시 골라 볼래요?",
+  "record_rejected_photo_too_large": "사진이 너무 커서 못 올렸어요. 다른 사진으로 다시 골라 볼래요?"
 }

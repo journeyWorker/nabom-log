@@ -11,6 +11,7 @@ import {
   type RoutineData,
 } from "~/entities/routine/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
+import { eun } from "~/shared/lib/josa.ts";
 import { formatShort, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import {
   Button,
@@ -154,7 +155,10 @@ function RestForm() {
       /* a write the device could not keep says so and leaves the choices where they are */
       if (id === undefined) return;
       showToast({
-        message: m.routine_rest_made_toast({ names }),
+        message:
+          span === "today"
+            ? m.routine_rest_today_toast({ names, eun: eun(names) })
+            : m.routine_rest_made_toast({ names }),
         action: { label: m.common_undo(), onClick: () => void actions.endRest(id) },
       });
       leave();

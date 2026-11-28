@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:33:49.029729Z",
+  "attachments": [
+    {
+      "case": "app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back > app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/doors-junit.xml",
+      "sha256": "eb5a4ebb33c894976fdb75466cc4369415ea7784270ea381a1048228e1980bc3"
+    }
+  ],
+  "code_tree": "b6422d4780c751a3724d387f8e3dac7d16190422",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test -- apps/web/test/day-doors-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "passed in jsdom"
+  },
+  "evidence_sha": "94aa070af3175400b3f4f42abf8d11abcdcaa0ab",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.doors.05",
+  "schema": 1,
+  "staging_id": "ff9638d5",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

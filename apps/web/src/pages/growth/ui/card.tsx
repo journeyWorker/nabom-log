@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Skeleton } from "~/shared/ui/index.ts";
+import { IconChevronRight } from "~/shared/ui/art/index.ts";
+import { Pressable, Skeleton } from "~/shared/ui/index.ts";
 
 /**
  * A card of the month: its label, and its body. The frame stays while the body is read, as tall as the body will be
@@ -10,17 +11,31 @@ export function Card({
   title,
   pending,
   placeholder,
+  onOpen,
   children,
 }: {
   readonly title: string;
   readonly pending: boolean;
   /** The height of the body while it is read: a class of the spacing scale. */
   readonly placeholder: string;
+  /** The card opens a screen of its own (the routines): its head is the button that does. */
+  readonly onOpen?: () => void;
   readonly children?: ReactNode;
 }) {
+  const head = <h2 className="text-label font-medium text-muted-foreground">{title}</h2>;
   return (
     <section className="flex flex-col gap-3 rounded-group bg-tile px-4 py-3">
-      <h2 className="text-label font-medium text-muted-foreground">{title}</h2>
+      {onOpen === undefined ? (
+        head
+      ) : (
+        <Pressable
+          onClick={onOpen}
+          className="-my-2 flex items-center justify-between rounded-chip"
+        >
+          {head}
+          <IconChevronRight size={20} aria-hidden className="text-muted-foreground" />
+        </Pressable>
+      )}
       {pending ? <Skeleton aria-hidden className={`${placeholder} w-full`} /> : children}
     </section>
   );

@@ -37,6 +37,7 @@ import { Route as AppSettingsImportRouteImport } from './routes/_app.settings.im
 import { Route as AppSomedayIndexRouteImport } from './routes/_app.someday.index'
 import { Route as AppSomedayIdRouteImport } from './routes/_app.someday.$id'
 import { Route as AppDayDateIndexRouteImport } from './routes/_app.day.$date.index'
+import { Route as AppDayDateReviewRouteImport } from './routes/_app.day.$date.review'
 import { Route as AppSettingsTokensIndexRouteImport } from './routes/_app.settings.tokens.index'
 import { Route as AppSettingsTokensNewRouteImport } from './routes/_app.settings.tokens.new'
 import { Route as AppSettingsWeatherIndexRouteImport } from './routes/_app.settings.weather.index'
@@ -186,6 +187,11 @@ const AppDayDateIndexRoute = AppDayDateIndexRouteImport.update({
   path: '/$date/',
   getParentRoute: () => AppDayRoute,
 } as any)
+const AppDayDateReviewRoute = AppDayDateReviewRouteImport.update({
+  id: '/$date/review',
+  path: '/$date/review',
+  getParentRoute: () => AppDayRoute,
+} as any)
 const AppSettingsTokensIndexRoute = AppSettingsTokensIndexRouteImport.update({
   id: '/settings/tokens/',
   path: '/settings/tokens/',
@@ -260,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/routines/': typeof AppRoutinesIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/someday/': typeof AppSomedayIndexRoute
+  '/day/$date/review': typeof AppDayDateReviewRoute
   '/settings/tokens/new': typeof AppSettingsTokensNewRoute
   '/settings/weather/region': typeof AppSettingsWeatherRegionRoute
   '/someday/routines/$id': typeof AppSomedayRoutinesIdRoute
@@ -295,6 +302,7 @@ export interface FileRoutesByTo {
   '/routines': typeof AppRoutinesIndexRoute
   '/settings': typeof AppSettingsIndexRoute
   '/someday': typeof AppSomedayIndexRoute
+  '/day/$date/review': typeof AppDayDateReviewRoute
   '/settings/tokens/new': typeof AppSettingsTokensNewRoute
   '/settings/weather/region': typeof AppSettingsWeatherRegionRoute
   '/someday/routines/$id': typeof AppSomedayRoutinesIdRoute
@@ -335,6 +343,7 @@ export interface FileRoutesById {
   '/_app/routines/': typeof AppRoutinesIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/someday/': typeof AppSomedayIndexRoute
+  '/_app/day/$date/review': typeof AppDayDateReviewRoute
   '/_app/settings/tokens/new': typeof AppSettingsTokensNewRoute
   '/_app/settings/weather/region': typeof AppSettingsWeatherRegionRoute
   '/_app/someday/routines/$id': typeof AppSomedayRoutinesIdRoute
@@ -375,6 +384,7 @@ export interface FileRouteTypes {
     | '/routines/'
     | '/settings/'
     | '/someday/'
+    | '/day/$date/review'
     | '/settings/tokens/new'
     | '/settings/weather/region'
     | '/someday/routines/$id'
@@ -410,6 +420,7 @@ export interface FileRouteTypes {
     | '/routines'
     | '/settings'
     | '/someday'
+    | '/day/$date/review'
     | '/settings/tokens/new'
     | '/settings/weather/region'
     | '/someday/routines/$id'
@@ -449,6 +460,7 @@ export interface FileRouteTypes {
     | '/_app/routines/'
     | '/_app/settings/'
     | '/_app/someday/'
+    | '/_app/day/$date/review'
     | '/_app/settings/tokens/new'
     | '/_app/settings/weather/region'
     | '/_app/someday/routines/$id'
@@ -665,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDayDateIndexRouteImport
       parentRoute: typeof AppDayRoute
     }
+    '/_app/day/$date/review': {
+      id: '/_app/day/$date/review'
+      path: '/$date/review'
+      fullPath: '/day/$date/review'
+      preLoaderRoute: typeof AppDayDateReviewRouteImport
+      parentRoute: typeof AppDayRoute
+    }
     '/_app/settings/tokens/': {
       id: '/_app/settings/tokens/'
       path: '/settings/tokens'
@@ -733,12 +752,14 @@ declare module '@tanstack/react-router' {
 
 interface AppDayRouteChildren {
   AppDayIndexRoute: typeof AppDayIndexRoute
+  AppDayDateReviewRoute: typeof AppDayDateReviewRoute
   AppDayDateIndexRoute: typeof AppDayDateIndexRoute
   AppDayDateItemsIdRoute: typeof AppDayDateItemsIdRoute
 }
 
 const AppDayRouteChildren: AppDayRouteChildren = {
   AppDayIndexRoute: AppDayIndexRoute,
+  AppDayDateReviewRoute: AppDayDateReviewRoute,
   AppDayDateIndexRoute: AppDayDateIndexRoute,
   AppDayDateItemsIdRoute: AppDayDateItemsIdRoute,
 }

@@ -1,5 +1,6 @@
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import { useDayRecord } from "~/entities/day-record/index.ts";
 import {
   bonusOn,
   countedOn,
@@ -12,37 +13,33 @@ import { InstallGuide } from "~/features/install-guide/index.ts";
 import { DayWeather, WeatherLines } from "~/features/weather/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { formatFullDate, monthOf, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import {
-  Button,
-  Columns,
-  ErrorState,
-  AppBar,
-  IconButton,
-  useStaleMark,
-} from "~/shared/ui/index.ts";
-import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
+import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
-import { blockOf, firstSight, toPx } from "../model/day-axis.ts";
+import { blockOf, firstSight, LABEL_LEAD, PASSED_LINE_PX, toPx } from "../model/day-axis.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
+import { useEveningAsk } from "../model/use-evening-ask.ts";
 import { useHolidays } from "../model/use-holidays.ts";
 import { useMinutesNow } from "../model/use-now.ts";
-import { formatWeekTitle, stepWeek } from "../model/week.ts";
+import { stepWeek } from "../model/week.ts";
 import { DeferSheet } from "./defer-sheet.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { DayAddLine } from "./day-add-line.tsx";
 import { DateLine } from "./day/date-line.tsx";
+import { DoneScene } from "./day/done-scene.tsx";
+import { EveningAsk } from "./day/evening-ask.tsx";
+import { FaceSpot } from "./day/face-spot.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
 import { PassedLine } from "./day/passed-line.tsx";
 import { UntimedBand } from "./day/untimed-band.tsx";
+import { WeekHead } from "./day/week-head.tsx";
 import { WeekStrip } from "./day/week-strip.tsx";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
-import { dayLines, RoutineSection, useRoutineData } from "~/entities/routine/index.ts";
-import { DayMood, PhotoDiary, useDayRecordFailure } from "~/entities/day-record/index.ts";
+import { dayLines, RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
 import { useSlideLength } from "../model/use-slide-length.ts";
 import { useDayPlacing } from "../model/use-day-placing.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
@@ -50,15 +47,23 @@ import { HeldLine } from "./held-line.tsx";
 import { SidePlace } from "./side-place.tsx";
 import { TimeAdjustSheet } from "./time-adjust-sheet.tsx";
 
+/** What names the door to the look back, for the focus to come back to when the day is. */
+const FACE_OPENER = "face-spot";
+
+/** The days whose last plan was checked and the scene was drawn, while the app is open: the scene covers a day once. */
+const scened = new Set<LocalDate>();
+
 /**
- * The day tab: the day as its hours. The head names the week and steps it, the week's seven days are pressed to open one,
- * the date line holds the date and the places of the weather and the face, the band of what has no time (the routines,
- * the plans with no time, the line to write one) is over the axis, and the axis is the 24 hours with the day's plans as
- * blocks. A press on a free place of the axis puts a new block there and writes its title in it (D48). The tab opens at
- * today; a day chosen on the calendar opens here too, so a day is the same screen from wherever it is reached.
+ * The day tab: the day as its hours. The head names the week and steps it, the week's seven days are pressed to open one
+ * (a face under a day that has its emotion), the date line holds the date, the place of the weather and the door to the
+ * look back (the face spot; in the evening Ttottungi asks under it, once), the band of what has no time (the routines in
+ * one line, the plans with no time, the line to write one) is over the axis, and the axis is the 24 hours with the day's
+ * plans as blocks. A press on a free place of the axis puts a new block there and writes its title in it (D48). The emotion,
+ * the line, the diary and the photos are not on this page: they are written in the look back (`/day/$date/review`), which
+ * the face spot, the evening question and the scene of the day's last check open. The tab opens at today; a day chosen
+ * on the calendar opens here too, so a day is the same screen from wherever it is reached.
  *
- * `embedded` is the day in the column beside the calendar (from 600px): the same day with its date line, band and axis, and no
- * head, install guide or week strip (the calendar is the week). It is the same elements at every width (`Columns`): from 600px the column at its right is the place of what is put on
+ * It is the same elements at every width (`Columns`): from 600px the column at its right is the place of what is put on
  * the day next (it holds nothing yet), and the axis keeps where it was scrolled through a fold and an unfold.
  */
 export function DayPage({
@@ -76,23 +81,23 @@ export function DayPage({
   const owner = useViewer().data?.id;
   const reasons = useRefusalsAt(owner, "schedule", date);
   const unsent = useUnsentAt(owner, "schedule", date, online);
-  const record = useDayRecordFailure(date, online);
   const routines = useRoutineData(monthOf(date));
   const holiday = useHolidays(monthOf(date)).byDay.get(date);
   const { result, lastSeen, unreachable, refetch } = useDayPlan(date, online);
   useStaleMark((lastSeen || !online) && result.status === "success");
-  /* every read of the page that cannot be answered is said once, under the band: the sections leave their places empty */
+  /* the routines say their own failure in their line; when nothing of the day can be read the date and the week are all there is, and the one error */
   const routinesUnread = routines.status === "error" || (routines.status === "pending" && !online);
-  const failed = unreachable || record.failed || routinesUnread;
-  /* when nothing of the day can be read the date and the week are all there is, and the one error */
-  const nothingRead = unreachable && record.failed && routinesUnread;
+  const nothingRead = unreachable && routinesUnread;
   const actions = useScheduleActions();
   const navigate = useNavigate();
   const remember = useRememberOpener();
   useRestoreOpener();
   const [deferKey, setDeferKey] = useState<string | undefined>(undefined);
-  const mood = useRef<HTMLDivElement>(null);
+  const [scene, setScene] = useState<string | undefined>(undefined);
   const [added, setAdded] = useState(0);
+  const dayRecord = useDayRecord(date);
+  const written = dayRecord.record.mood !== undefined;
+  const ask = useEveningAsk(date, { status: dayRecord.status, online, written });
 
   /* the to-dos that hang on an event are named by it where they stand on a day (`생일 · 선물 고르기`) */
   const { entries: all, unplaced } = useNamedEntries(result.snapshot);
@@ -133,7 +138,28 @@ export function DayPage({
   const first = toPx(Math.floor(firstSight(isToday, now, blocks) / 60) * 60);
   const scroll = useDayScroll(date, result.status === "success" || unreachable, first);
 
-  const toggle = (entry: Entry): void => void actions.toggle(entry);
+  /* what Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed */
+  const sceneText = (): string => {
+    if (summary.postponed > 0)
+      return m.day_done_mixed({ done: summary.done + 1, postponed: summary.postponed });
+    const say = [m.day_done_all_a, m.day_done_all_b, m.day_done_all_c][partsOf(date).day % 3];
+    return (say ?? m.day_done_all_a)({ total: summary.total });
+  };
+  const toggle = (entry: Entry): void => {
+    void actions.toggle(entry);
+    /* the last open plan of today was checked, by a press: the day is covered once */
+    const open = countedOn(rows, date).filter((each) => each.state === "open");
+    if (
+      isToday &&
+      entry.state === "open" &&
+      open.length === 1 &&
+      open[0] === entry &&
+      !scened.has(date)
+    ) {
+      scened.add(date);
+      setScene(sceneText());
+    }
+  };
 
   /* the to-dos in hand, the blocks whose time is set, and what is put on the day */
   const placing = useDayPlacing(date, lines);
@@ -149,6 +175,10 @@ export function DayPage({
       { to: "/day/$date/items/$id", params: { date: entry.on, id: entryIdOf(entry) } },
       entry.key,
     );
+  const openReview = (): void => {
+    remember(FACE_OPENER);
+    void navigate({ to: "/day/$date/review", params: { date } });
+  };
   const goTo = (target: LocalDate): void =>
     void navigate(
       target === today
@@ -179,40 +209,7 @@ export function DayPage({
       : []),
   ];
 
-  const week = (
-    <AppBar
-      title={formatWeekTitle(date)}
-      compact
-      actions={
-        <div className="flex shrink-0 items-center">
-          {!isToday && (
-            <Button
-              variant="ghost"
-              size="touch"
-              className="min-w-target px-2"
-              onClick={() => goTo(today)}
-            >
-              {m.common_today()}
-            </Button>
-          )}
-          <IconButton
-            variant="ghost"
-            label={m.day_week_prev()}
-            onClick={() => goTo(stepWeek(date, -1))}
-          >
-            <IconChevronLeft size={24} />
-          </IconButton>
-          <IconButton
-            variant="ghost"
-            label={m.day_week_next()}
-            onClick={() => goTo(stepWeek(date, 1))}
-          >
-            <IconChevronRight size={24} />
-          </IconButton>
-        </div>
-      }
-    />
-  );
+  const week = <WeekHead date={date} today={today} onGo={goTo} />;
 
   const Frame = embedded ? "section" : "main";
   const body = (
@@ -220,123 +217,140 @@ export function DayPage({
       aria-label={formatFullDate(date)}
       className={
         embedded
-          ? "flex h-full min-h-0 flex-1 flex-col"
-          : "flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1"
+          ? "relative flex h-full min-h-0 flex-1 flex-col"
+          : "relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1"
       }
     >
-      {!embedded && week}
-      {/* the first screen of the app offers the home screen, where it is closed with one press */}
-      {!embedded && <InstallGuide className="shrink-0 px-page pt-2" />}
-      {!embedded && (
-        <WeekStrip date={date} onPick={goTo} onStep={(by) => goTo(stepWeek(date, by))} />
-      )}
-      <DateLine
-        date={date}
-        holiday={holiday}
-        summary={result.status === "success" && lines.length > 0 ? summary : undefined}
-        onFace={() => mood.current?.scrollIntoView({ block: "start", behavior: "smooth" })}
-        weather={<DayWeather date={date} />}
-      />
-      <WeatherLines date={date} entries={rows} />
-      <HeldLine item={held[0]} onCancel={() => setHeld([])} />
-      <div
-        ref={scroll.ref}
-        data-slot="day-scroll"
-        onScroll={scroll.onScroll}
-        onPointerDown={scroll.gesture}
-        onTouchMove={scroll.gesture}
-        onWheel={scroll.gesture}
-        onKeyDown={scroll.gesture}
-        className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]"
-      >
-        {scroll.passed && (
-          <PassedLine
-            text={foldedParts.length > 0 ? foldedParts.join(" · ") : m.day_fold_open()}
-            onPress={scroll.toBand}
-          />
+      <div inert={scene !== undefined} className="flex min-h-0 flex-1 flex-col">
+        {!embedded && week}
+        {/* the first screen of the app offers the home screen, where it is closed with one press */}
+        {!embedded && <InstallGuide className="shrink-0 px-page pt-2" />}
+        {!embedded && (
+          <WeekStrip date={date} onPick={goTo} onStep={(by) => goTo(stepWeek(date, by))} />
         )}
-        {!nothingRead && (
-          <UntimedBand
-            ref={scroll.band}
-            date={date}
-            spans={spans}
-            rows={untimed}
-            bonus={(entry) => bonus.includes(entry) && entry.lastOn !== date}
-            slides={slides}
-            added={added}
-            onToggle={toggle}
-            onOpen={openEntry}
-            onDefer={(entry) => setDeferKey(entry.key)}
-            routines={
-              <RoutineSection
-                date={date}
-                online={online}
-                onManage={() => void navigate({ to: "/routines" })}
-                onOpen={(id) => void navigate({ to: "/routines/$id", params: { id } })}
-                onAdd={() => void navigate({ to: "/routines/new" })}
-              />
-            }
-            foot={
-              <Follow slides={slides}>
-                {result.status === "success" && (
-                  <>
-                    <DayAddLine
-                      date={date}
-                      rows={lines.length}
-                      onAdded={() => setAdded((count) => count + 1)}
-                    />
-                    {/* the place of what is said of the writes waiting is held under the line: saying it moves nothing */}
-                    <div className="flex h-5">
-                      <UnsentMark show={unsent} />
-                    </div>
-                    <RefusalLines messages={reasons} />
-                  </>
-                )}
-              </Follow>
-            }
-          />
-        )}
-
-        {!unreachable && (
-          <TimeAxis
-            blocks={blocks}
-            now={isToday ? now : undefined}
-            {...placing.axis}
-            onToggle={toggle}
-            onOpen={openEntry}
-            onCreate={({ title, start, end }) =>
-              actions.add({
-                title,
-                category: "appointment",
-                on: date,
-                when: { kind: "timed", start, end },
-              })
-            }
-          />
-        )}
-        {!nothingRead && (
-          <div ref={mood} className="flex flex-col px-page pb-6">
-            <DayMood date={date} online={online} onManage={() => void navigate({ to: "/moods" })} />
-            <PhotoDiary date={date} online={online} />
-          </div>
-        )}
-        {failed && (
-          <div className="px-page">
-            <ErrorState
-              title={m.errors_load_title()}
-              detail={m.errors_load_detail()}
-              exit={{
-                label: m.day_reload(),
-                onClick: () => {
-                  if (unreachable) refetch();
-                  record.retry();
-                  if (routinesUnread) routines.refetch();
-                },
-              }}
+        <DateLine
+          date={date}
+          holiday={holiday}
+          summary={result.status === "success" && lines.length > 0 ? summary : undefined}
+          face={<FaceSpot date={date} onPress={openReview} />}
+          weather={<DayWeather date={date} />}
+        />
+        <WeatherLines date={date} entries={rows} />
+        <HeldLine item={held[0]} onCancel={() => setHeld([])} />
+        <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} />
+        <div
+          ref={scroll.ref}
+          data-slot="day-scroll"
+          onScroll={scroll.onScroll}
+          onPointerDown={scroll.gesture}
+          onTouchMove={scroll.gesture}
+          onWheel={scroll.gesture}
+          onKeyDown={scroll.gesture}
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]"
+        >
+          {scroll.passed && (
+            <PassedLine
+              text={foldedParts.length > 0 ? foldedParts.join(" · ") : m.day_fold_open()}
+              onPress={scroll.toBand}
             />
-          </div>
-        )}
+          )}
+          {!nothingRead && (
+            <UntimedBand
+              ref={scroll.band}
+              date={date}
+              spans={spans}
+              rows={untimed}
+              bonus={(entry) => bonus.includes(entry) && entry.lastOn !== date}
+              slides={slides}
+              added={added}
+              onToggle={toggle}
+              onOpen={openEntry}
+              onDefer={(entry) => setDeferKey(entry.key)}
+              routines={
+                <RoutineStrip
+                  date={date}
+                  online={online}
+                  onManage={() => void navigate({ to: "/routines" })}
+                  onRest={() =>
+                    void navigate({ to: "/routines/rest", search: { routine: undefined } })
+                  }
+                  onMake={() => void navigate({ to: "/routines/new" })}
+                />
+              }
+              foot={
+                <Follow slides={slides}>
+                  {result.status === "success" && (
+                    <>
+                      <DayAddLine
+                        date={date}
+                        rows={lines.length}
+                        onAdded={() => setAdded((count) => count + 1)}
+                      />
+                      {/* the place of what is said of the writes waiting is held under the line: saying it moves nothing */}
+                      <div className="flex h-5">
+                        <UnsentMark show={unsent} />
+                      </div>
+                      <RefusalLines messages={reasons} />
+                    </>
+                  )}
+                </Follow>
+              }
+            />
+          )}
+
+          {!unreachable && (
+            <TimeAxis
+              blocks={blocks}
+              now={isToday ? now : undefined}
+              {...placing.axis}
+              onToggle={toggle}
+              onOpen={openEntry}
+              onCreate={({ title, start, end }) =>
+                actions.add({
+                  title,
+                  category: "appointment",
+                  on: date,
+                  when: { kind: "timed", start, end },
+                })
+              }
+            />
+          )}
+          {/* room under the last hour, so that every hour (the late ones too) can be scrolled to the top of the day, under the line over the axis */}
+          {!unreachable && (
+            <div
+              aria-hidden
+              data-slot="axis-runway"
+              style={{ height: `calc(100% - ${PASSED_LINE_PX + LABEL_LEAD + toPx(60)}px)` }}
+            />
+          )}
+          {unreachable && (
+            <div className="px-page">
+              <ErrorState
+                title={m.errors_load_title()}
+                detail={m.errors_load_detail()}
+                exit={{
+                  label: m.day_reload(),
+                  onClick: () => {
+                    refetch();
+                    if (routinesUnread) routines.refetch();
+                  },
+                }}
+              />
+            </div>
+          )}
+        </div>
       </div>
+      {scene !== undefined && (
+        <DoneScene
+          text={scene}
+          written={written}
+          onWrite={() => {
+            setScene(undefined);
+            openReview();
+          }}
+          onClose={() => setScene(undefined)}
+        />
+      )}
       <DeferSheet
         target={deferred === undefined ? undefined : { title: deferred.title, on: deferred.on }}
         onClose={() => setDeferKey(undefined)}

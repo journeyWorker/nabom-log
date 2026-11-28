@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
+import { EmotionFace, useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import {
@@ -36,6 +37,9 @@ export function WeekStrip({
   const last = days[6] ?? date;
   const holidays = useHolidays(monthOf(first)).byDay;
   const later = useHolidays(monthOf(last)).byDay;
+  const emotions = useEmotions();
+  const moods = useMonthDays(monthOf(first)).days;
+  const laterMoods = useMonthDays(monthOf(last)).days;
   const today = todayOf();
   return (
     <motion.div
@@ -56,13 +60,19 @@ export function WeekStrip({
         const weekday = weekdayOf(day);
         const red = weekday === 0 || holidays.has(day) || later.has(day);
         const chosen = day === date;
+        const moodId = (moods.get(day) ?? laterMoods.get(day))?.mood;
+        const emotion = moodId === undefined ? undefined : emotions.byId.get(moodId);
         return (
           <Pressable
             key={day}
-            aria-label={formatFullDate(day)}
+            aria-label={
+              emotion === undefined
+                ? formatFullDate(day)
+                : m.day_week_mood({ date: formatFullDate(day), name: emotion.name })
+            }
             aria-current={chosen ? "date" : undefined}
             onClick={() => onPick(day)}
-            className="group flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-chip"
+            className="group flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 rounded-chip"
           >
             <span className="text-caption text-muted-foreground">{weekdayShortLabel(weekday)}</span>
             <span
@@ -73,6 +83,10 @@ export function WeekStrip({
               )}
             >
               {partsOf(day).day}
+            </span>
+            {/* the place of the face is held on every day: a face that is read moves nothing */}
+            <span aria-hidden className="flex size-face-cell items-center justify-center">
+              {emotion !== undefined && <EmotionFace emotion={emotion} size={20} decorative />}
             </span>
           </Pressable>
         );

@@ -441,7 +441,11 @@ describe("schedule.time-web.15: the day of a plan is changed in place", () => {
     const moved = items.find((each) => each.id === plan.id);
     expect(moved).toMatchObject({ placement: { kind: "date", on: to } });
     expect(moved?.movedTo).toBeUndefined();
-    // the old day has no trace of it, the new one has the plan
+    // the old day has no trace of it, the new one has the plan. The app that saved reads the old day again and keeps the
+    // read for the next launch (the store has the day as it is now): that is waited for, as a person who closes the app
+    // a moment later and opens it again would have it
+    await waitFor(() => expect(screen.queryByText("옮길 일정")).toBeNull());
+    await settle(600);
     await openApp(`/day/${from}`);
     const old = await theDay(from);
     await within(old).findByRole("textbox", { name: m.day_add() });

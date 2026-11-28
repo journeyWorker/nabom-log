@@ -10,7 +10,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, partsOf, todayOf } from "~/shared/lib/dates.ts";
 import { AppBar, Button } from "~/shared/ui/index.ts";
-import { screen, useApp } from "./support/dom.tsx";
+import { screen, settle, useApp, waitFor } from "./support/dom.tsx";
 import {
   SCREENS,
   filledGreen,
@@ -125,6 +125,9 @@ describe("app.design.06: one filled green button at most on a screen", () => {
     const withMainAct: Array<string> = [];
     for (const each of SCREENS) {
       await openScreen(each.path());
+      // a screen reads what it shows after its head is drawn (a plan's page, a list): its main act is there when it has
+      await waitFor(() => expect(document.body.textContent?.length ?? 0).toBeGreaterThan(0));
+      await settle(250);
       if (filledGreen(document.body).length === 1) withMainAct.push(each.name);
     }
     expect(withMainAct).toEqual(

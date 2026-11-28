@@ -389,14 +389,16 @@ scenario(
   async () => {
     const { user } = await openApp("/day");
     await theDay(today);
-    await user.click(await screen.findByRole("button", { name: m.routine_manage() }));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await user.click(await screen.findByRole("button", { name: m.routine_section() }));
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     expect(lit()).toEqual([m.common_tab_day()]);
     await user.click(tab(m.common_tab_album()));
     await screen.findByRole("heading", { level: 1 });
     expect(lit()).toEqual([m.common_tab_album()]);
     await user.click(tab(m.common_tab_day()));
-    expect(await screen.findByRole("heading", { level: 1, name: m.routine_manage() })).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: m.routine_section() }),
+    ).toBeTruthy();
     expect(window.location.pathname).toBe("/routines");
   },
 );
@@ -423,7 +425,7 @@ scenario(
     expect(lit()).toEqual([m.common_tab_growth()]);
     // the routines opened from here keep the growth tab lit
     await user.click(screen.getByRole("link", { name: m.routine_manage() }));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     expect(lit()).toEqual([m.common_tab_growth()]);
   },
 );

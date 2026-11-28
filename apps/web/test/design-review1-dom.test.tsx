@@ -152,11 +152,11 @@ describe("app.design.17: C-402: a section's name is 17px and the screen's name s
 });
 
 describe("app.design.18: C-403, C-412: the acorn fill is for the bonus alone; outline is the card's face and a line", () => {
-  test("app.design.18: 더 해냄 붙이기 is the acorn-filled button of 44px", async () => {
+  test("app.design.18: 더 해냄 붙이기 is the acorn itself on the day's line of routines, with a place of 44px to press", async () => {
     await openApp(`/day/${today}`);
     const more = await screen.findByRole("button", { name: m.routine_more() });
-    expect(classesOf(more)).toContain("bg-secondary");
-    expect(classesOf(more).some((name) => name === "h-11")).toBe(true);
+    expect(more.querySelector("svg")).not.toBeNull();
+    expect(more.querySelector(".size-target")).not.toBeNull();
   });
 
   test("app.design.18: 감정 추가, 이 달의 한 장 and the retry of an error are outline, and no screen button but the bonus one is acorn", async () => {
@@ -191,14 +191,17 @@ describe("app.design.18: C-403, C-412: the acorn fill is for the bonus alone; ou
 });
 
 describe("app.design.19: C-404: the way to another screen from a group's title is quiet text; green is for the line that adds", () => {
-  test("app.design.19: 감정 관리, 바꾸기 and 루틴 관리 are in the muted colour, and 일정 추가 is the green", async () => {
-    await openApp(`/day/${today}`);
-    const day = await theDay();
-    for (const name of [m.record_manage(), m.routine_manage()]) {
-      const button = await within(day).findByRole("button", { name });
+  test("app.design.19: 감정 관리 and 바꾸기 on the day's review are in the muted colour, the day's 루틴 is not green, and 일정 추가 is the green", async () => {
+    await openApp(`/day/${today}/review`);
+    for (const name of [m.record_manage()]) {
+      const button = await screen.findByRole("button", { name });
       expect(classesOf(button), name).toContain("text-muted-foreground");
       expect(classesOf(button), name).not.toContain("text-primary");
     }
+    await openApp(`/day/${today}`);
+    const day = await theDay();
+    const routines = await within(day).findByRole("button", { name: m.routine_section() });
+    expect(classesOf(routines)).not.toContain("text-primary");
     const add = await within(day).findByRole("textbox", { name: m.day_add() });
     const mark = add.closest("form")?.querySelector("span.bg-primary") as HTMLElement;
     expect(classesOf(mark)).toContain("text-primary-foreground");
@@ -403,6 +406,7 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
       "a someday plan",
       () => `/someday/${mockState().items.find((i) => i.placement.kind === "someday")?.id}`,
     ],
+    ["the routines", () => "/routines"],
     ["a new routine", () => "/routines/new"],
     ["a routine", () => `/routines/${mockState().routine.routines[0]?.id}`],
     ["a rest", () => "/routines/rest"],
@@ -413,7 +417,6 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
   ];
   const VIEWS: ReadonlyArray<readonly [string, string]> = [
     ["the settings", "/settings"],
-    ["the routines", "/routines"],
     ["the emotions", "/moods"],
     ["the access keys", "/settings/tokens"],
     ["the sent reports", "/feedback-sent"],

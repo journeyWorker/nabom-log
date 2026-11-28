@@ -1,6 +1,7 @@
 import type { EmotionState } from "@nabom/domain";
 import { useMemo } from "react";
 import { failedIndexes, monthReadFailed } from "../model/read-failed.ts";
+import { useCellWeather } from "~/features/weather/index.ts";
 import { useHolidays } from "../model/use-holidays.ts";
 import { useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
 import { useMonthRoutineStickers, type DaySticker } from "~/entities/routine/index.ts";
@@ -56,6 +57,7 @@ export function MonthView({
   const record = useMonthDays(month);
   const holidays = useHolidays(month);
   const emotions = useEmotions();
+  const weatherByDay = useCellWeather();
   /* the cells draw these only once the month is read: while it is read a cell holds its number */
   const moodByDay = useMemo(() => {
     const result = new Map<LocalDate, EmotionState>();
@@ -94,6 +96,7 @@ export function MonthView({
       moodByDay={drawn ? moodByDay : NO_MOODS}
       photoDays={drawn ? record.photoDays : NO_DAYS}
       holidayByDay={holidays.byDay}
+      weatherByDay={weatherByDay}
       bands={drawn ? bands : NO_BANDS}
       lanes={drawn ? lanesOf(bands) : 0}
       loading={!drawn}

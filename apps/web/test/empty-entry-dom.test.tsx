@@ -31,6 +31,8 @@ useApp();
 const month = shiftMonth(monthOf(todayOf()), -1);
 const day = (n: number) => `${month}-${String(n).padStart(2, "0")}`;
 const dayPage = (date: string) => `/day/${date}`;
+/** The look back of a day: its feeling, its diary and its photos are written there. */
+const reviewPage = (date: string) => `/day/${date}/review`;
 const feeling = DEFAULT_EMOTIONS[0];
 if (feeling === undefined) throw new Error("the emotions everyone starts with are not there");
 
@@ -97,6 +99,9 @@ const withPhoto = (state: MockState, on: string) => {
 
 /** The calendar tab, on the month of the days these tests write on: a day opened by its address has no month behind it, so it opens this month. */
 const closeDay = async (user: Opened["user"]) => {
+  // the look back is a page over the tabs: its way back is the day
+  const back = screen.queryByRole("button", { name: m.common_back() });
+  if (back !== null) await user.click(back);
   await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
   await waitFor(() => expect(screen.queryByRole("main", { name: /월 \d+일 .요일$/ })).toBeNull());
   const head = await screen.findByRole("heading", { level: 1 });
@@ -132,6 +137,7 @@ describe("record.empty.06: the feeling is taken off a day that has more", () => 
     await user.click(
       await screen.findByRole("button", { name: new RegExp(`^${Number(month.slice(5))}월 10일`) }),
     );
+    await user.click(await screen.findByRole("button", { name: /회고 (열기|적기)$/ }));
     await takeFeelingOff(user);
     await noWriteWaits();
     await closeDay(user);
@@ -148,8 +154,7 @@ describe("record.empty.07: the server does not take the feeling off", () => {
     lastMonthHolds((state) => {
       state.record.days.push({ day: date, mood: feeling.id });
     });
-    const { user } = await openApp(dayPage(date));
-    await theDay();
+    const { user } = await openApp(reviewPage(date));
     serverDoes("reject");
     await takeFeelingOff(user);
     await waitFor(async () => expect(await refusedWrites()).toHaveLength(1), { timeout: 5000 });
@@ -170,7 +175,7 @@ describe("record.empty.08: the diary is emptied on a day that has a photo", () =
       state.record.days.push({ day: date, diary: "하루 종일 사진을 찍었다." });
       withPhoto(state, date);
     });
-    const { user } = await openApp(dayPage(date));
+    const { user } = await openApp(reviewPage(date));
     const diary = await screen.findByRole("textbox", { name: m.record_diary_label() });
     expect((diary as HTMLTextAreaElement).value).not.toBe("");
     await user.clear(diary);

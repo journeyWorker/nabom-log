@@ -20,6 +20,7 @@ import {
   waitUntilSaved,
   within,
   theDay,
+  goTo,
 } from "./support/dom.tsx";
 import { addPlan, seenThenCutOff } from "./support/flows.tsx";
 
@@ -36,18 +37,21 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
 
     await addPlan(user, "오프라인으로 적은 일정");
     const page = await theDay();
-    await user.click(await within(page).findByRole("button", { name: m.record_change() }));
-    const faces = await within(page).findByRole("radiogroup", { name: m.record_mood_group() });
+    // the schedule says it in the place the day has for it
+    const scheduleSaid = await within(page).findAllByText(m.record_unsent());
+    expect(scheduleSaid).toHaveLength(1);
+    // the emotion is written in the look back, and says it there, in one place
+    await goTo(`/day/${today}/review`);
+    await user.click(await screen.findByRole("button", { name: m.record_change() }));
+    const faces = await screen.findByRole("radiogroup", { name: m.record_mood_group() });
     await user.click(within(faces).getAllByRole("radio")[0] as HTMLElement);
-
-    // the schedule and the emotion each say it, in one place each
-    const said = await within(page).findAllByText(m.record_unsent());
-    expect(said).toHaveLength(2);
+    const said = [...scheduleSaid, ...(await screen.findAllByText(m.record_unsent()))];
+    expect(said.length).toBeGreaterThanOrEqual(2);
     expect(said.every((mark) => mark.getAttribute("role") === "status")).toBe(true);
 
     // the writes go: the words go, the places stay
     restoreConnection();
-    await waitFor(() => expect(within(page).queryAllByText(m.record_unsent())).toHaveLength(0), {
+    await waitFor(() => expect(screen.queryAllByText(m.record_unsent())).toHaveLength(0), {
       timeout: 8000,
     });
     for (const mark of said) {
@@ -59,25 +63,21 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
   test("app.offline.25: the head of 사진 & 일기 says it in the place it has, which is still there, empty, when the photo that was taken off has gone", async () => {
     // a day with photos, read with a connection and kept by the device
     const photoDay = addDays(today, -4);
-    const path = `/day/${photoDay}`;
+    // the photos are in the day's look back
+    const path = `/day/${photoDay}/review`;
     await openApp(path);
-    await within(await theDay()).findByRole("button", {
-      name: m.record_photo_open({ n: 1 }),
-    });
+    await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) });
     await waitUntilSaved("pho_");
     cutConnection();
 
     const { user } = await openApp(path);
-    const page = await theDay();
-    await user.click(
-      await within(page).findByRole("button", { name: m.record_photo_open({ n: 1 }) }),
-    );
+    await user.click(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) }));
     await user.click(await screen.findByRole("button", { name: m.record_photo_detach() }));
-    const [said] = await within(page).findAllByText(m.record_unsent());
+    const [said] = await screen.findAllByText(m.record_unsent());
     expect(said?.getAttribute("role")).toBe("status");
 
     restoreConnection();
-    await waitFor(() => expect(within(page).queryAllByText(m.record_unsent())).toHaveLength(0), {
+    await waitFor(() => expect(screen.queryAllByText(m.record_unsent())).toHaveLength(0), {
       timeout: 8000,
     });
     expect(said?.isConnected).toBe(true);

@@ -39,13 +39,13 @@ scenario(
   async () => {
     const { user } = await openApp("/day");
     await theDay(today);
-    await user.click(await screen.findByRole("button", { name: m.routine_manage() }));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await user.click(await screen.findByRole("button", { name: m.routine_section() }));
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     await user.click(tab(m.common_tab_album()));
     await screen.findByRole("heading", { level: 1 });
     expect(lit()).toEqual([m.common_tab_album()]);
     await user.click(tab(m.common_tab_day()));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     // the screen that was left open is the day's: the day stands, not the album
     expect(window.location.pathname).toBe("/routines");
     expect(lit()).toEqual([m.common_tab_day()]);
@@ -54,12 +54,12 @@ scenario(
     await theDay(today);
     expect(window.location.pathname).toBe("/day");
     // and the way back from the screen that was restored is the day, not the album
-    await user.click(await screen.findByRole("button", { name: m.routine_manage() }));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await user.click(await screen.findByRole("button", { name: m.routine_section() }));
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     await user.click(tab(m.common_tab_album()));
     await screen.findByRole("heading", { level: 1 });
     await user.click(tab(m.common_tab_day()));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     await back(user);
     await theDay(today);
     expect(window.location.pathname).toBe("/day");
@@ -75,11 +75,11 @@ scenario(
     await user.click(await screen.findByRole("link", { name: m.settings_title() }));
     await screen.findByRole("heading", { level: 1, name: m.settings_title() });
     await user.click(screen.getByRole("link", { name: m.routine_manage() }));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     await user.click(tab(m.common_tab_calendar()));
     await screen.findByRole("heading", { level: 1 });
     await user.click(tab(m.common_tab_growth()));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     expect(lit()).toEqual([m.common_tab_growth()]);
     await user.click(tab(m.common_tab_growth()));
     await waitFor(() => expect(window.location.pathname).toBe("/growth"));
@@ -89,7 +89,7 @@ scenario(
     await user.click(tab(m.common_tab_calendar()));
     await screen.findByRole("heading", { level: 1 });
     await user.click(tab(m.common_tab_growth()));
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     await back(user);
     await waitFor(() => expect(window.location.pathname).toBe("/growth"));
   },
@@ -100,7 +100,7 @@ scenario(
   "the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from",
   async () => {
     const first = await openApp("/routines");
-    await screen.findByRole("heading", { level: 1, name: m.routine_manage() });
+    await screen.findByRole("heading", { level: 1, name: m.routine_section() });
     expect(lit()).toEqual([m.common_tab_day()]);
     await back(first.user);
     await theDay(today);

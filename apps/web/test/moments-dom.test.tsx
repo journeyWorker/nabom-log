@@ -25,7 +25,8 @@ useApp();
 const month = shiftMonth(monthOf(todayOf()), -1);
 const day = (n: number) => `${month}-${String(n).padStart(2, "0")}`;
 const cardOf = (date: string) => m.growth_moments_open({ date: formatShortWeekday(date) });
-const dayPage = (date: string) => `/day/${date}`;
+/** The look back of a day, where its photos and its diary are written. */
+const dayPage = (date: string) => `/day/${date}/review`;
 /** The write the person made has gone to the server: none waits on the device. */
 const sent = () =>
   waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });

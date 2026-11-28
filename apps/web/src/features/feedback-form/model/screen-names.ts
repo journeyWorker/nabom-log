@@ -11,6 +11,7 @@ export const SCREEN_NAMES: Readonly<Record<string, Say>> = {
   "/day": m.common_tab_day,
   "/day/$date": m.common_tab_day,
   "/day/$date/items/$id": m.day_form_title_edit,
+  "/day/$date/review": m.common_tab_day,
   "/someday": m.common_tab_todo,
   "/someday/$id": m.common_tab_todo,
   "/someday/routines/new": m.routine_add,
@@ -31,6 +32,8 @@ export const SCREEN_NAMES: Readonly<Record<string, Say>> = {
   "/settings": m.settings_title,
   "/settings/export": m.backup_export_title,
   "/settings/import": m.backup_import_title,
+  "/settings/weather": m.weather_settings,
+  "/settings/weather/region": m.weather_region,
   "/settings/tokens": m.tokens_title,
   "/settings/tokens/new": m.tokens_form_title,
 };

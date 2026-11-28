@@ -113,7 +113,7 @@ describe("the login screen opened by someone who is signed in", () => {
     await openApp("/");
     await theDay();
     await openApp("/login?redirect=%2Froutines");
-    await screen.findByRole("heading", { name: m.routine_manage() });
+    await screen.findByRole("heading", { name: m.routine_section() });
     expect(window.location.pathname).toBe("/routines");
   });
 

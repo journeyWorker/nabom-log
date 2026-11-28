@@ -1,5 +1,5 @@
 import { Pressable } from "~/shared/ui/index.ts";
-import type { EmotionState } from "@nabom/domain";
+import type { EmotionState, RainKind } from "@nabom/domain";
 import { EmotionFace } from "~/entities/day-record/index.ts";
 import { bonusOn, summarize, type Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
@@ -73,6 +73,7 @@ export function DayCell({
   date,
   isToday,
   selected = false,
+  weather,
   dayEntries,
   allEntries,
   held,
@@ -89,6 +90,8 @@ export function DayCell({
   readonly isToday: boolean;
   /** The day the column beside the calendar shows: an outline. */
   readonly selected?: boolean;
+  /** What the forecast says for the day: the mark of rain or snow; none when it says neither or the forecast is not read. */
+  readonly weather?: RainKind | undefined;
   readonly dayEntries: ReadonlyArray<Entry>;
   readonly allEntries: ReadonlyArray<Entry>;
   readonly held: ReadonlySet<string>;
@@ -157,7 +160,7 @@ export function DayCell({
         dots={dots}
         delays={delays}
       />
-      <CellWeather date={date} />
+      <CellWeather kind={weather} />
       {trace !== undefined && <PostponedMark trace={trace} />}
       {hasPhoto && (
         <IconPhoto size={16} className="absolute right-1 bottom-1 text-muted-foreground" />

@@ -1,4 +1,4 @@
-import type { EmotionState } from "@nabom/domain";
+import type { EmotionState, RainKind } from "@nabom/domain";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -29,6 +29,7 @@ export function MonthGrid({
   moodByDay,
   photoDays,
   holidayByDay,
+  weatherByDay,
   bands,
   lanes,
   loading,
@@ -46,6 +47,8 @@ export function MonthGrid({
   readonly photoDays: ReadonlySet<LocalDate>;
   /** The public holidays of the month by day, with their names: their numbers are red. */
   readonly holidayByDay: ReadonlyMap<LocalDate, string>;
+  /** The days the forecast gives rain or snow. */
+  readonly weatherByDay: ReadonlyMap<LocalDate, RainKind>;
   /** The bands of the plans over several days, and the lanes of them a cell holds. */
   readonly bands: ReadonlyArray<Band>;
   readonly lanes: number;
@@ -74,6 +77,7 @@ export function MonthGrid({
           mood={moodByDay.get(date)}
           hasPhoto={photoDays.has(date)}
           holiday={holidayByDay.get(date)}
+          weather={weatherByDay.get(date)}
           bands={bands}
           lanes={lanes}
           onSelect={onSelectDay}

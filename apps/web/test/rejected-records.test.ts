@@ -58,7 +58,7 @@ describe("a refused record is told in the person's words", () => {
       const reason = fullReasonOf(refused("plan-items.complete", { id: "itm_1" }, code));
       expect(reason).not.toMatch(/[A-Z]{3,}_[A-Z]/);
       expect(reason).not.toContain("english");
-      expect(reason).toMatch(/요\.?$/);
+      expect(reason).toMatch(/요[.?]?$/);
     }
     expect(fullReasonOf(refused("plan-items.complete", {}, "OPERATION_EXPIRED"))).toBe(
       m.rejected_expired(),

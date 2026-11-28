@@ -61,7 +61,11 @@ function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }
         {text.title}
         {text.body === undefined ? "" : ` ${text.body}`}
       </p>
-      {failed && <p className="text-caption text-destructive">{m.weather_notice_error()}</p>}
+      {failed && (
+        <p role="alert" className="text-caption text-destructive">
+          {m.weather_notice_error()}
+        </p>
+      )}
       <div className="flex items-center justify-between gap-2">
         <Button size="touch" onClick={() => void navigate(planAddress(nearest))}>
           {notices.length > 1 ? m.weather_notice_view() : m.weather_notice_move()}

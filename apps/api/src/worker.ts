@@ -1,4 +1,5 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
+import { isDailyRun } from "@nabom/domain";
 import type { webHandler } from "./app-layer.ts";
 
 /** What the Worker's two entries share: the app they put together, and what a Workflow and the Cron ask of it. */
@@ -12,6 +13,9 @@ export type Web = Pick<
   | "resumeFeedback"
   | "runDaily"
   | "refreshHolidays"
+  | "refreshWeather"
+  | "refreshZones"
+  | "sendRainNotices"
   | "sweepUploads"
 >;
 
@@ -75,19 +79,26 @@ export const jobsOf = (web: Web) =>
   };
 
 /**
- * The Cron Trigger (wrangler.jsonc): uploads nobody put on a day within 24 hours are deleted (ADR 0010 decision 12); what is
- * past its days of exports, restores and weekly copies is deleted, unfinished jobs are handed on, and on Sunday every
- * person's copy is started (ADR 0014); reports with no runner are handed one again (ADR 0013); the red days of the public holiday calendar are taken again, and kept as they were when that fails
+ * The Cron Trigger (wrangler.jsonc), at :15 of the hours after the forecast issues. Every run takes the forecasts that are
+ * stale and sends the rain notices that are due (docs/design/service-v3/04-weather.md). The run at 02:15 UTC also does
+ * the daily work: uploads nobody put on a day within 24 hours are deleted (ADR 0010 decision 12); what is past its days of
+ * exports, restores and weekly copies is deleted, unfinished jobs are handed on, and on Sunday every person's copy is started
+ * (ADR 0014); reports with no runner are handed one again (ADR 0013); the red days of the public holiday calendar and the
+ * forecast zone list are taken again, and kept as they were when that fails.
  */
 export const scheduledOf =
   (web: Web) =>
-  (_controller: ScheduledController, _env: Env, ctx: ExecutionContext): void => {
-    ctx.waitUntil(
-      Promise.all([
-        web.sweepUploads(),
-        web.runDaily(),
-        web.resumeFeedback(),
-        web.refreshHolidays(),
-      ]),
-    );
+  (controller: ScheduledController, _env: Env, ctx: ExecutionContext): void => {
+    const daily = isDailyRun(controller.scheduledTime)
+      ? [
+          web.sweepUploads(),
+          web.runDaily(),
+          web.resumeFeedback(),
+          web.refreshHolidays(),
+          web.refreshZones(),
+        ]
+      : [];
+    // the notices are sent from what this run has taken
+    const weather = web.refreshWeather().then(() => web.sendRainNotices());
+    ctx.waitUntil(Promise.all([weather, ...daily]));
   };

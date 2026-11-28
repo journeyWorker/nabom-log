@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:21:35.493293Z",
+  "attachments": [
+    {
+      "case": "record.empty.10: the server does not turn the plan back > record.empty.10: the plan is done again on the day and its cell is a recorded day, and the refused write is kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 45,
+  "scenario_id": "record.empty.10",
+  "schema": 1,
+  "staging_id": "7ea74b5e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

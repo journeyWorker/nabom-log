@@ -42,8 +42,9 @@ const sourcesOf = (
 const DATE_FILES: ReadonlyArray<string> = [
   "apps/web/src/pages/calendar/ui/day-cell.tsx",
   "apps/web/src/pages/calendar/ui/month-grid.tsx",
-  /* the day page names the holiday it is on, in the date line's own colour */
-  "apps/web/src/pages/calendar/ui/day-page.tsx",
+  /* the day names the holiday it is on in the date line's own colour, and the week's strip paints a Sunday's and a holiday's number */
+  "apps/web/src/pages/calendar/ui/day/date-line.tsx",
+  "apps/web/src/pages/calendar/ui/day/week-strip.tsx",
   "apps/web/src/widgets/app-shell/ui/month-frame.tsx",
   "apps/web/src/shared/ui/calendar.tsx",
   "apps/web/src/shared/ui/date-picker.tsx",

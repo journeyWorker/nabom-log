@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:36:22.062989Z",
+  "attachments": [
+    {
+      "case": "app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played > app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d1be785b4dfc403aacc01a08132c72374ff3f46a1b3b51e154457c8ec1cef339"
+    }
+  ],
+  "code_tree": "65af09172598b1c43c082a8042a7b9666756a8a7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c2d8b7c5bd4d1169f11a1859e4598db818d2ab83",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "app.layout.07",
+  "schema": 1,
+  "staging_id": "b59ea2dc",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

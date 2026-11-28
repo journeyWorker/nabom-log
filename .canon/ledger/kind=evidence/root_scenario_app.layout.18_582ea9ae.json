@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:36:41.538502Z",
+  "attachments": [
+    {
+      "case": "app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar > app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d1be785b4dfc403aacc01a08132c72374ff3f46a1b3b51e154457c8ec1cef339"
+    }
+  ],
+  "code_tree": "65af09172598b1c43c082a8042a7b9666756a8a7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c2d8b7c5bd4d1169f11a1859e4598db818d2ab83",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "app.layout.18",
+  "schema": 1,
+  "staging_id": "d322e496",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

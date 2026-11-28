@@ -3,7 +3,14 @@ import { SectionTitle } from "~/shared/ui/index.ts";
 import { Specimen } from "./specimen.tsx";
 
 /** The tabs as they stand when the day is lit: nothing is pressed here. */
-const DAY_LIT: TabState = { lit: "day", shown: true, gear: false, press: () => undefined };
+const DAY_LIT: TabState = {
+  lit: "day",
+  shown: true,
+  gear: false,
+  dialog: false,
+  fills: false,
+  press: () => undefined,
+};
 
 const KINDS = [
   {

@@ -1,0 +1,111 @@
+/**
+ * The to-dos not put on a day yet, and the events whose names go before the to-dos put on days: what the column beside the
+ * day lists, and what a block of the day names its to-do by (`생일 · 선물 고르기`). Three reads, all the rows of the person's
+ * schedule that are asked for by a condition (no stretch of days holds them): to-dos waiting that hang on nothing, to-dos
+ * waiting that hang on a plan, and the events. The writes still on the device are applied on top of all three at once, so a
+ * to-do that was hung or put just now is where the screen says.
+ */
+import { parentKey } from "@nabom/domain";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import {
+  callAll,
+  planItemsList,
+  queryKeyOf,
+  type ListInput,
+  type PlanItem,
+} from "~/shared/api/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
+import { todayOf } from "~/shared/lib/dates.ts";
+import { useShownWrites } from "~/shared/outbox/index.ts";
+import { applyPending } from "./overlay.ts";
+import { ITEMS_PAGE, WAITING_INPUT } from "./queries.ts";
+import type { Snapshot } from "./snapshot.ts";
+
+/** The to-dos waiting that hang on a plan or an event. */
+const HANGING_INPUT: ListInput = {
+  where: { placement: "someday", moved: false, parent: { $exists: true } },
+  limit: ITEMS_PAGE,
+};
+
+/** The events that were not moved on. */
+const EVENTS_INPUT: ListInput = {
+  where: { category: "anniversary", moved: false },
+  limit: ITEMS_PAGE,
+};
+
+export interface UnplacedGroup {
+  /** The key the to-dos hang by: the event's chain. */
+  readonly key: string;
+  readonly title: string;
+  readonly items: ReadonlyArray<PlanItem>;
+}
+
+export const useUnplaced = () => {
+  const owner = useViewer().data?.id;
+  const loose = useQuery({
+    queryKey: queryKeyOf(planItemsList, WAITING_INPUT),
+    queryFn: ({ signal }) => callAll(planItemsList, WAITING_INPUT, signal),
+  });
+  const hanging = useQuery({
+    queryKey: queryKeyOf(planItemsList, HANGING_INPUT),
+    queryFn: ({ signal }) => callAll(planItemsList, HANGING_INPUT, signal),
+  });
+  const events = useQuery({
+    queryKey: queryKeyOf(planItemsList, EVENTS_INPUT),
+    queryFn: ({ signal }) => callAll(planItemsList, EVENTS_INPUT, signal),
+  });
+  const seen = Math.max(loose.dataUpdatedAt, hanging.dataUpdatedAt, events.dataUpdatedAt);
+  const pending = useShownWrites(owner, seen);
+
+  const read = loose.data !== undefined && hanging.data !== undefined && events.data !== undefined;
+  const shown = useMemo(() => {
+    if (loose.data === undefined || hanging.data === undefined || events.data === undefined)
+      return undefined;
+    const today = todayOf();
+    const base: Snapshot = {
+      items: [...loose.data.items, ...hanging.data.items, ...events.data.items],
+      occurrences: [],
+      series: [],
+    };
+    const items = applyPending(base, pending, { today, from: today, to: today }).items;
+    const titles = new Map<string, string>();
+    for (const item of items)
+      if (item.category === "anniversary" && item.movedTo === undefined)
+        titles.set(item.chainRoot ?? item.id, item.title);
+    const waiting = items.filter(
+      (item) =>
+        item.placement.kind === "someday" && item.outcome === "open" && item.movedTo === undefined,
+    );
+    const groups = new Map<string, PlanItem[]>();
+    const unparented: PlanItem[] = [];
+    for (const item of waiting) {
+      const key = item.parent === undefined ? undefined : parentKey(item.parent);
+      if (key === undefined || !titles.has(key)) unparented.push(item);
+      else groups.set(key, [...(groups.get(key) ?? []), item]);
+    }
+    return {
+      titles,
+      loose: unparented,
+      groups: [...groups].map(([key, rows]): UnplacedGroup => ({
+        key,
+        title: titles.get(key) ?? "",
+        items: rows,
+      })),
+    };
+  }, [loose.data, hanging.data, events.data, pending]);
+
+  return {
+    read,
+    /** The names of the events by the key their to-dos hang by. */
+    titles: shown?.titles,
+    loose: shown?.loose,
+    groups: shown?.groups,
+    isError: loose.isError || hanging.isError || events.isError,
+    retry: () => {
+      void loose.refetch();
+      void hanging.refetch();
+      void events.refetch();
+    },
+  };
+};

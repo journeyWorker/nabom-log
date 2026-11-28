@@ -98,7 +98,7 @@ const withPhoto = (state: MockState, on: string) => {
 /** The calendar tab, on the month of the days these tests write on: a day opened by its address has no month behind it, so it opens this month. */
 const closeDay = async (user: Opened["user"]) => {
   await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
-  await waitFor(() => expect(screen.queryByRole("region", { name: /월 \d+일 .요일$/ })).toBeNull());
+  await waitFor(() => expect(screen.queryByRole("main", { name: /월 \d+일 .요일$/ })).toBeNull());
   const head = await screen.findByRole("heading", { level: 1 });
   if (head.getAttribute("aria-label") !== formatMonthTitle(month))
     await user.click(await screen.findByRole("button", { name: m.common_prev_month() }));

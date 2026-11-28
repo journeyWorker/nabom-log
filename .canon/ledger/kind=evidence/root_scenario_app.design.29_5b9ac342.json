@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:21:17.641532Z",
+  "attachments": [
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the shell, the growth tab, the day's page and a page shell with no connection and records waiting have a slot in each head and no band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone-junit.xml",
+      "sha256": "ca9dafe2fe01f72237dcafca3fa9c5acfd275b21ca4bb28c9ed75d645a6f3ab7"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the day's page, in the day tab, has its own slot that says what the shell's says",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone-junit.xml",
+      "sha256": "ca9dafe2fe01f72237dcafca3fa9c5acfd275b21ca4bb28c9ed75d645a6f3ab7"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: a page shell has a slot in its own head, once, over the shell's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone-junit.xml",
+      "sha256": "ca9dafe2fe01f72237dcafca3fa9c5acfd275b21ca4bb28c9ed75d645a6f3ab7"
+    }
+  ],
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 213,
+  "scenario_id": "app.design.29",
+  "schema": 1,
+  "staging_id": "e641366a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

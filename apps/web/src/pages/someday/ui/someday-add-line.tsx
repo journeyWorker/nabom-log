@@ -1,88 +1,71 @@
 import { useEffect, useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { usePageDraft } from "~/shared/outbox/index.ts";
-import { Button, DraftLine, LocalWait, TextField } from "~/shared/ui/index.ts";
-import { SomedayAddFields } from "../model/drafts.ts";
+import { IconPlus } from "~/shared/ui/art/index.ts";
+import { TextField } from "~/shared/ui/index.ts";
+import { MotionRow } from "~/shared/ui/motion/index.ts";
+import { TILE } from "./tile-group.tsx";
+
+/** A title is 1 to 100 characters. */
+const TITLE_MAX = 100;
 
 /**
- * `언젠가 추가` as a line of the list: the place of the button turns into a field and `추가`. Enter or `추가` writes the
- * plan (a title, no date, `할 일`) and closes the line; Esc, or a press outside the line, closes it with nothing
- * written. A title that is empty says so under the field and the line stays. What is typed is kept on the device as a
- * draft (`page:someday-add`): a press outside, going to another page or a reload keep it for the next time the line is
- * opened; adding the plan and Esc (the line's own way of saying never mind) clear it.
+ * The last line of 언젠가, the one a to-do is written on: a title and Enter keep it (no day is asked), the line is
+ * empty again with the focus where it was and the kept one stands above it, for the next (three titles, three Enters,
+ * three lines). An empty title and Enter do nothing and say nothing. It keeps a place above the tab bar and is brought
+ * into view after each line, so the soft keyboard never covers it. `rows` is how many lines are above it: when it
+ * changes the focused field is scrolled to again, because the new line pushed it down.
  */
-export function SomedayAddLine({ onDone }: { readonly onDone: () => void }) {
+export function SomedayAddLine({ rows }: { readonly rows: number }) {
   const { addToSomeday } = useScheduleActions();
-  const draft = usePageDraft({
-    page: "someday-add",
-    schema: SomedayAddFields,
-    initial: { title: "" },
-  });
-  const { title } = draft.value;
-  const [error, setError] = useState<string | undefined>(undefined);
-  const line = useRef<HTMLFormElement>(null);
+  const [title, setTitle] = useState("");
+  const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const outside = (event: PointerEvent): void => {
-      if (event.target instanceof Node && line.current?.contains(event.target) === false) onDone();
-    };
-    document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [onDone]);
+    if (form.current?.contains(document.activeElement) === true)
+      form.current.scrollIntoView({ block: "nearest" });
+  }, [rows]);
 
-  /* the sentence under the field takes room the keyboard may be over: the line is kept in view, above the tab bar */
-  useEffect(() => {
-    if (error !== undefined) line.current?.scrollIntoView({ block: "nearest" });
-  }, [error]);
-
-  const add = async (): Promise<void> => {
+  const add = (): void => {
     const trimmed = title.trim();
-    if (trimmed === "" || trimmed.length > 100) return setError(m.errors_title_required());
-    if (await addToSomeday({ title: trimmed, category: "todo" })) {
-      draft.discard();
-      onDone();
-    }
+    if (trimmed === "") return;
+    /* the field is empty at once, so the next title can be typed while the line is put on the device */
+    setTitle("");
+    void addToSomeday({ title: trimmed, category: "todo" }).then((kept) => {
+      // a write the device could not keep says so; what was typed is put back unless something else was typed since
+      if (!kept) setTitle((now) => (now === "" ? trimmed : now));
+    });
   };
 
   return (
-    <>
-      <DraftLine restored={draft.restored} onRevert={draft.revert} />
+    <MotionRow
+      className={`${TILE} bg-tile focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline`}
+    >
       <form
-        ref={line}
+        ref={form}
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          void add();
+          add();
         }}
-        onKeyDown={(event) => {
-          if (event.key !== "Escape") return;
-          draft.discard();
-          onDone();
-        }}
-        className="flex scroll-mb-tabbar items-start gap-2 py-2"
+        className="flex min-h-row scroll-mb-tabbar items-center gap-1 pr-2"
       >
-        {draft.ready ? (
-          <TextField
-            label={m.someday_title_label()}
-            hideLabel
-            value={title}
-            onValueChange={(next) => {
-              draft.patch({ title: next });
-              setError(undefined);
-            }}
-            error={error}
-            maxLength={100}
-            className="min-w-0 flex-1"
-            autoFocus
-          />
-        ) : (
-          <LocalWait className="h-target min-w-0 flex-1" />
-        )}
-        <Button type="submit" size="touch">
-          {m.common_add()}
-        </Button>
+        <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
+          <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <IconPlus size={20} />
+          </span>
+        </span>
+        <TextField
+          label={m.someday_add()}
+          hideLabel
+          placeholder={m.someday_add()}
+          enterKeyHint="done"
+          value={title}
+          onValueChange={setTitle}
+          maxLength={TITLE_MAX}
+          className="min-w-0 flex-1"
+        />
       </form>
-    </>
+    </MotionRow>
   );
 }

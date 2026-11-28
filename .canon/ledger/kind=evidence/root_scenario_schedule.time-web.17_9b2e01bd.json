@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:10:36.890774Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.17: with no connection a plan is added and saved with its time and note > schedule.time-web.17: the day draws them at once, the writes wait on the device, and they go up when the connection is back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 90,
+  "scenario_id": "schedule.time-web.17",
+  "schema": 1,
+  "staging_id": "d3c78b62",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

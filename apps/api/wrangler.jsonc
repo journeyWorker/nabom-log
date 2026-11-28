@@ -27,6 +27,8 @@
     "APP_BUILD": "dev",
     "PUBLIC_BASE_URL": "https://nabom-log-dev.itmnext13.workers.dev",
     "GITHUB_REPOSITORY": "journeyWorker/nabom-log-private",
+    "VAPID_PUBLIC_KEY": "BF8pp-zuu611KNhLaoXCAtcnrlCTsPGGAYRHUZvaSVS03VeFKJx132VwvWccDIaRUPs6EoN25XaCOnx88G9ztaU",
+    "VAPID_SUBJECT": "mailto:6878608+journeyWorker@users.noreply.github.com",
   },
   "d1_databases": [
     {
@@ -40,8 +42,9 @@
   ],
   // Photos: private, no public address (ADR 0010 decision 9). Created with `cf --profile personal r2 bucket create`.
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media-dev" }],
-  // once a day, 03:00 UTC: uploads that were never put on a day and are over 24 hours old are deleted
-  "triggers": { "crons": ["0 3 * * *"] },
+  // At :15 of the hours after the forecast issues (short-term 02 05 08 11 14 17 20 23 KST, mid-term 18 KST; UTC here) the stale
+  // forecasts are taken and the rain notices sent. The run at 02:15 UTC also does the daily work: clean-up, copies, holidays, zones.
+  "triggers": { "crons": ["15 2,5,8,9,11,14,17,20,23 * * *"] },
   // The durable runner of exports, restores, the weekly copy (ADR 0014) and the filing of reports as issues (ADR 0013)
   "workflows": [{ "name": "nabom-log-jobs-dev", "binding": "JOBS", "class_name": "DataJobs" }],
   "env": {
@@ -56,6 +59,8 @@
         "APP_BUILD": "production",
         "PUBLIC_BASE_URL": "https://nabom.chorok.day",
         "GITHUB_REPOSITORY": "journeyWorker/nabom-log-private",
+        "VAPID_PUBLIC_KEY": "BF8pp-zuu611KNhLaoXCAtcnrlCTsPGGAYRHUZvaSVS03VeFKJx132VwvWccDIaRUPs6EoN25XaCOnx88G9ztaU",
+        "VAPID_SUBJECT": "mailto:6878608+journeyWorker@users.noreply.github.com",
       },
       // the web app's build: bun run --cwd apps/web build. The Worker answers /v1, /api and /mcp first; the rest is the app.
       "assets": {
@@ -64,7 +69,7 @@
         "run_worker_first": ["/v1/*", "/api/*", "/mcp"],
       },
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media" }],
-      "triggers": { "crons": ["0 3 * * *"] },
+      "triggers": { "crons": ["15 2,5,8,9,11,14,17,20,23 * * *"] },
       "workflows": [{ "name": "nabom-log-jobs", "binding": "JOBS", "class_name": "DataJobs" }],
       "d1_databases": [
         {

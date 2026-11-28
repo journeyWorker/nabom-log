@@ -23,6 +23,7 @@ export { ToggleGroup, ToggleGroupItem } from "./toggle-group.tsx";
 /* the product's own: what shadcn has no name for, or what composes it for the places that repeat */
 export { Banner } from "./banner.tsx";
 export { BottomSheet } from "./bottom-sheet.tsx";
+export { Columns } from "./columns.tsx";
 export { ConfirmDialog, type ConfirmAction } from "./confirm-dialog.tsx";
 export { DatePicker } from "./date-picker.tsx";
 export { ErrorState } from "./error-state.tsx";
@@ -44,8 +45,11 @@ export {
 } from "./status-slot.tsx";
 export { PageFoot, PageShell, usePageBack } from "./page-shell.tsx";
 export { Pressable } from "./pressable.tsx";
+export { InlineField } from "./inline-field.tsx";
+export { Input } from "./input.tsx";
 export { RoundAction } from "./round-action.tsx";
 export { RoundCheck } from "./round-check.tsx";
+export { Switch } from "./switch.tsx";
 export { SectionTitle } from "./section-title.tsx";
 export { Segmented } from "./segmented.tsx";
 export { TimePickerSheet } from "./time-picker-sheet.tsx";

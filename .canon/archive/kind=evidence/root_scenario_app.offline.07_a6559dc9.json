@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T04:42:57.631071Z",
+  "attachments": [
+    {
+      "case": "app.offline.07: the server says the login is over > app.offline.07: a login that ran out opens the login screen with no connection, the first person's calendar is not shown, and the waiting write stays in their own store",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.offline.07: the server says the login is over > app.offline.07: a cancelled invite takes everything off the device, writes too: the login screen says so and nothing is left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    }
+  ],
+  "code_tree": "52d937ebb5ac03fa948fc82ddaed42985d856ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c4b5071313c97357456fa6dad37b6726838680e5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 129,
+  "scenario_id": "app.offline.07",
+  "schema": 1,
+  "staging_id": "f199aaf5",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

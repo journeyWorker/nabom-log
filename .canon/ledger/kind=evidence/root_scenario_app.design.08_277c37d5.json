@@ -1,0 +1,61 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:06:47.009128Z",
+  "attachments": [
+    {
+      "case": "app.design.08: the shapes of the screens follow their roles > app.design.08: the month's grid, its cells, the tab bar and the head are square; the pill and the circle are for what is pressed and what a person puts on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.08: shape and colour follow their roles on the real tree > app.design.08: no screen has a corner outside the roles, a tilt or a palette step",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.08: shape and colour follow their roles on the real tree > app.design.08: Sunday's and Saturday's colours are written only in the calendar's date files",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.08: shape and colour follow their roles on the real tree > app.design.08: no row of a plan or a routine is drawn in red",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.08: shape and colour follow their roles on the real tree > app.design.08: a screen writes the error colour only on an alert or a status line, and the filled red is the question's alone",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 191,
+  "scenario_id": "app.design.08",
+  "schema": 1,
+  "staging_id": "40652a05",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

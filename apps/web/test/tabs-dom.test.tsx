@@ -19,6 +19,7 @@ import {
   useApp,
   waitFor,
   within,
+  pageOfPlan,
 } from "./support/dom.tsx";
 
 useApp();
@@ -119,16 +120,10 @@ scenario(
     await openApp("/day");
     await theDay(today);
     expect(barRoom()).toBe("92px");
-    const plan = mockState().items.find((item) => item.title === "방 정리");
-    const forms = [
-      `/day/${today}/new`,
-      `/day/${today}/items/${plan?.id}`,
-      "/routines/new",
-      "/feedback",
-    ];
+    const forms = [pageOfPlan(), "/routines/new", "/feedback"];
     for (const path of forms) {
       await openApp(path);
-      await screen.findByRole("heading", { level: 1 });
+      await screen.findAllByRole("heading", { level: 1 });
       // the bar goes down and out (it is not drawn as a bar a person can reach), and takes no room
       const away = screen.getByRole("navigation", { name: m.common_tab_bar(), hidden: true });
       expect(away.hasAttribute("inert"), path).toBe(true);
@@ -299,7 +294,7 @@ scenario(
     const { user } = await openApp(`/day/${today}/items/${plan?.id}`);
     await user.click(await screen.findByRole("button", { name: m.common_back() }));
     expect(await theDay(today)).toBeTruthy();
-    expect(window.location.pathname).toBe(`/day/${today}`);
+    await waitFor(() => expect(window.location.pathname).toBe(`/day/${today}`));
   },
 );
 
@@ -328,7 +323,9 @@ scenario(
     await openApp("/day");
     const day = await theDay(today);
     expect(barRoom()).toBe("92px");
-    expect(day.parentElement?.className).toContain("pb-above-bar");
+    // the screen's own height leaves the bar's room out, and the shell under it keeps the room at its foot
+    expect(day.className).toContain("100dvh-var(--bar-room");
+    expect(day.closest("[class*=pb-above-bar]")).not.toBeNull();
   },
 );
 
@@ -453,8 +450,8 @@ scenario(
   "from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes",
   async () => {
     device.wide(true);
-    await openApp(`/day/${today}/new`);
-    const title = await screen.findByRole("heading", { level: 1 });
+    await openApp(pageOfPlan());
+    const title = await screen.findByRole("heading", { level: 1, name: m.day_form_title_edit() });
     const side = screen.getByRole("navigation", { name: m.common_tab_bar(), hidden: true });
     expect(side.className).toContain("w-rail");
     expect(side.hasAttribute("data-hidden")).toBe(false);

@@ -69,12 +69,41 @@ export const isLeaf = (pathname: string): boolean =>
 const WITHOUT_BAR: ReadonlyArray<RegExp> = [
   /^\/day\/[^/]+\/(new|items\/[^/]+)$/,
   /^\/someday\/[^/]+$/,
+  /^\/someday\/(write\/(schedule|event)|routines\/(new|[^/]+))$/,
   /^\/routines\/(new|rest|[^/]+)$/,
   /^\/feedback$/,
   /^\/settings\/(tokens\/new|export|import)$/,
 ];
 
+/** A row of a day (`/day/$date/items/$id`): its page is beside the day from 600px and over it under that. */
+export const isDayRow = (pathname: string): boolean =>
+  /^\/day\/[^/]+\/items\/[^/]+\/?$/.test(pathname);
+
+/** A page of the 할 일 tab (`/someday/$id`, a routine's settings or the form that adds one): its page is beside the list from 600px and over it under that. */
+export const isTodoPane = (pathname: string): boolean =>
+  /^\/someday\/(routines\/(new|[^/]+)|[^/]+)\/?$/.test(pathname);
+
 export const hidesBar = (pathname: string): boolean => {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   return WITHOUT_BAR.some((pattern) => pattern.test(path));
+};
+
+/**
+ * The screens a person enters from a tab and that are not that tab's own (the menu, the settings, the routines, the
+ * emotions, the reports): from 600px they open as a dialog in the middle of the window, 560px at most and 80% of its
+ * height, with what is behind them dimmed (docs/design/service-v3/07-responsive.md 2.3). Under 600px they are the screen.
+ */
+const AS_DIALOG: ReadonlyArray<RegExp> = [
+  /^\/(moods|feedback-sent|rejected|invites|routines)$/,
+  /^\/settings(\/(tokens|export|import))?$/,
+];
+
+/** The screens that lay out their own columns across the whole window (the day: its side column is the place of what is put on it next, or the plan of a block; the 할 일 tab: its side column is the page of what was pressed in the list): the shell does not cap their width. */
+export const fillsWindow = (pathname: string): boolean =>
+  /^\/(calendar|day(\/\d{4}-\d{2}-\d{2}(\/items\/[^/]+)?)?)\/?$/.test(pathname) ||
+  /^\/someday(\/.*)?$/.test(pathname);
+
+export const opensAsDialog = (pathname: string): boolean => {
+  const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  return AS_DIALOG.some((pattern) => pattern.test(path));
 };

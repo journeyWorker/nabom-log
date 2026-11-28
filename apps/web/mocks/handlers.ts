@@ -17,6 +17,7 @@ import {
   RecordSpec,
   RoutineSpec,
   ScheduleSpec,
+  WeatherSpec,
 } from "@nabom/contract";
 import { Result, Schema } from "effect";
 import { http, HttpResponse, delay, type HttpHandler } from "msw";
@@ -50,6 +51,7 @@ const contractRoutes: ReadonlyArray<Route> = contractOperations([
   DataSpec,
   HolidaySpec,
   AppSpec,
+  WeatherSpec,
 ])
   .filter((operation) => operation.spec.surfaces.includes("http"))
   .flatMap((operation) =>

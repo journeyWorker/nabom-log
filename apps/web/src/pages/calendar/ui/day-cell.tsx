@@ -7,9 +7,10 @@ import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { partsOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { IconPhoto, PenArrow } from "~/shared/ui/art/index.ts";
+import { CellWeather } from "~/features/weather/index.ts";
 import { CELL_FRAME } from "~/widgets/app-shell/index.ts";
 import { bandsOn, type Band } from "../model/bands.ts";
-import { dotsOf, layoutOf, slotsOf, traceOf, type Trace } from "../model/slots.ts";
+import { dotsOf, layoutOf, slotsOf, titlesOf, traceOf, type Trace } from "../model/slots.ts";
 import { CellBands } from "./cell-bands.tsx";
 import { CellPlaces } from "./cell-places.tsx";
 
@@ -24,6 +25,7 @@ const labelOf = (
     photo: boolean;
     holiday: string | undefined;
     spans: number;
+    selected: boolean;
   },
 ): string => {
   const { month, day } = partsOf(date);
@@ -40,7 +42,8 @@ const labelOf = (
     ...(extras.mood === undefined ? [] : [m.calendar_cell_mood({ name: extras.mood.name })]),
     ...(extras.photo ? [m.calendar_cell_photo()] : []),
   ];
-  return isToday ? `${m.calendar_cell_today()}, ${parts.join(", ")}` : parts.join(", ");
+  const named = extras.selected ? [...parts, m.calendar_cell_selected()] : parts;
+  return isToday ? `${m.calendar_cell_today()}, ${named.join(", ")}` : named.join(", ");
 };
 
 /** The pen arrow of a postponed plan and where it went (the day, or 언젠가 in the handwriting of the day page's tag), on the line after the last place (4px under it). */
@@ -69,6 +72,7 @@ function PostponedMark({ trace }: { readonly trace: Trace }) {
 export function DayCell({
   date,
   isToday,
+  selected = false,
   dayEntries,
   allEntries,
   held,
@@ -83,6 +87,8 @@ export function DayCell({
 }: {
   readonly date: LocalDate;
   readonly isToday: boolean;
+  /** The day the column beside the calendar shows: an outline. */
+  readonly selected?: boolean;
   readonly dayEntries: ReadonlyArray<Entry>;
   readonly allEntries: ReadonlyArray<Entry>;
   readonly held: ReadonlySet<string>;
@@ -101,6 +107,7 @@ export function DayCell({
 }) {
   const bonus = bonusOn(allEntries, date);
   const { shown, more } = layoutOf(slotsOf(dayEntries, bonus, held, stickers));
+  const { shown: titles, more: titlesMore } = titlesOf(dayEntries);
   const dots = dotsOf(stickers);
   const trace = traceOf(dayEntries);
   const weekday = weekdayOf(date);
@@ -115,11 +122,14 @@ export function DayCell({
         photo: hasPhoto,
         holiday,
         spans: crossing.length,
+        selected,
       })}
+      aria-current={selected ? "date" : undefined}
       onClick={() => onSelect(date)}
       className={cx(
-        "group/cell relative flex flex-col items-start gap-0.5 px-0.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none",
+        "group/cell @container/cell relative flex flex-col items-start gap-0.5 px-0.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none",
         "hover:bg-accent active:bg-selected focus-visible:ring-inset",
+        selected && "ring-2 ring-primary-mark ring-inset",
         CELL_FRAME,
         hasPhoto && "pb-5",
       )}
@@ -139,7 +149,15 @@ export function DayCell({
         {mood !== undefined && <EmotionFace emotion={mood} size={20} decorative />}
       </span>
       {lanes > 0 && <CellBands day={date} bands={crossing} lanes={lanes} />}
-      <CellPlaces shown={shown} more={more} dots={dots} delays={delays} />
+      <CellPlaces
+        shown={shown}
+        more={more}
+        titles={titles}
+        titlesMore={titlesMore}
+        dots={dots}
+        delays={delays}
+      />
+      <CellWeather date={date} />
       {trace !== undefined && <PostponedMark trace={trace} />}
       {hasPhoto && (
         <IconPhoto size={16} className="absolute right-1 bottom-1 text-muted-foreground" />

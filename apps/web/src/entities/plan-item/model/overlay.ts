@@ -367,6 +367,65 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
             : patchOccurrence(occurrences, seriesId, date, ({ movedTo: _m, ...rest }) => rest),
       };
     }
+    case "plan-items.repeat": {
+      // a plan on one day, with no mark of a postponement, becomes the first occurrence of a repeat, as the rule decides it
+      const id = str(input, "id");
+      const origin = items.find((item) => item.id === id);
+      if (
+        origin === undefined ||
+        origin.placement.kind !== "date" ||
+        origin.movedTo !== undefined ||
+        origin.movedFrom !== undefined ||
+        origin.when?.kind === "span" ||
+        series.some((each) => each.id === str(input, "seriesId"))
+      )
+        return snapshot;
+      const on = origin.placement.on;
+      const when = origin.when?.kind === "timed" ? origin.when : undefined;
+      const made: PlanSeries = {
+        id: str(input, "seriesId"),
+        title: origin.title,
+        category: origin.category,
+        rrule: input["rrule"] as PlanSeries["rrule"],
+        start: on,
+        ...(when === undefined ? {} : { when }),
+        ...(origin.memo === undefined ? {} : { memo: origin.memo }),
+        ...placeAndOutdoor(origin, {}),
+      };
+      const days = expandRrule(made.rrule, made.start, context.from, context.to).filter(
+        (date) =>
+          !occurrences.some((each) => each.seriesId === made.id && each.originalDate === date),
+      );
+      const doneOn = origin.doneOn ?? on;
+      const first = (date: LocalDate): Occurrence => ({
+        seriesId: made.id,
+        originalDate: date,
+        title: made.title,
+        category: made.category,
+        rrule: made.rrule,
+        ...(made.when === undefined ? {} : { when: made.when }),
+        ...(made.memo === undefined ? {} : { memo: made.memo }),
+        ...placeAndOutdoor(made, {}),
+        // what was done stays done, on the first occurrence, the day the plan is
+        ...(origin.outcome === "done" && date === on
+          ? {
+              outcome: "done" as const,
+              doneOn,
+              ...(on > doneOn ? { early: true as const } : {}),
+            }
+          : { outcome: "open" as const }),
+      });
+      return {
+        ...snapshot,
+        // the to-dos that hung on the plan are let go: a repeat has to-dos on its days, not as a whole
+        items: detachedFrom(
+          items.filter((item) => item !== origin),
+          origin.chainRoot ?? origin.id,
+        ),
+        series: [...series, made],
+        occurrences: [...occurrences, ...days.map(first)],
+      };
+    }
     case "plan-series.create": {
       const when = keptOf(input["when"] as When | undefined);
       const memo =

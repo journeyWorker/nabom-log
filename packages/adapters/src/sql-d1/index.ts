@@ -12,3 +12,7 @@ export { RoutineStoreD1 } from "./routine-store.ts";
 export { ScheduleStoreD1 } from "./schedule-store.ts";
 export { TrialStoreD1 } from "./trial-store.ts";
 export { TokenStoreD1 } from "./token-store.ts";
+export { NoticeStoreD1 } from "./notice-store.ts";
+export { OutdoorReaderD1 } from "./outdoor-reader.ts";
+export { PushStoreD1 } from "./push-store.ts";
+export { WeatherStoreD1 } from "./weather-store.ts";

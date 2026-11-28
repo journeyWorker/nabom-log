@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:20:34.663950Z",
+  "attachments": [
+    {
+      "case": "app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더 > app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 48,
+  "scenario_id": "app.day.06",
+  "schema": 1,
+  "staging_id": "ef080ea1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

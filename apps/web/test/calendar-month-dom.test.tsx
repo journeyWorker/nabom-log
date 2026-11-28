@@ -1,0 +1,136 @@
+// @vitest-environment jsdom
+import { describe, expect, test } from "vite-plus/test";
+import { upcomingOf } from "~/pages/calendar/model/upcoming.ts";
+import { addDays, monthOf, partsOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
+import { m } from "~/shared/i18n/index.ts";
+import {
+  device,
+  openApp,
+  screen,
+  serverFailsReadsOf,
+  settle,
+  useApp,
+  waitFor,
+  within,
+} from "./support/dom.tsx";
+
+useApp();
+
+const today = todayOf();
+const month = monthOf(today);
+const cellOf = async (day: number): Promise<HTMLElement> =>
+  screen.findByRole("button", {
+    name: new RegExp(`^(오늘, )?${partsOf(today).month}월 ${day}일`),
+  });
+
+describe("app.calendar.02: a press on a day", () => {
+  test("app.calendar.02: under 600px it opens the day tab on that day", async () => {
+    device.viewport(390, 844);
+    const { user } = await openApp("/calendar");
+    await user.click(await cellOf(26));
+    await waitFor(() => expect(window.location.pathname).toBe(`/day/${month}-26`));
+  });
+
+  test("app.calendar.02: from 600px it chooses the day for the column beside the calendar, and the calendar tab stays", async () => {
+    device.viewport(802, 740);
+    const { user } = await openApp("/calendar");
+    // today is chosen at first: its day is in the column
+    expect(
+      await screen.findByRole("region", { name: new RegExp(`${partsOf(today).day}일`) }),
+    ).toBeTruthy();
+    await user.click(await cellOf(26));
+    await waitFor(() => expect(window.location.pathname).toBe("/calendar"));
+    expect(window.location.search).toContain(`d=${month}-26`);
+    const chosen = await cellOf(26);
+    expect(chosen.getAttribute("aria-current")).toBe("date");
+    expect(chosen.getAttribute("aria-label")).toContain(m.calendar_cell_selected());
+    expect(await screen.findByRole("region", { name: new RegExp("26일") })).toBeTruthy();
+  });
+});
+
+describe("app.calendar.03: the calendar is the month and nothing around it", () => {
+  test("app.calendar.03: no switch of month and week, no achievement line, no 이 달의 한 장; the head holds the month's name and its step", async () => {
+    device.viewport(390, 844);
+    await openApp("/calendar");
+    await cellOf(1);
+    expect(screen.queryByText(m.growth_month_page_open())).toBeNull();
+    expect(screen.queryByText(/계획한 일/)).toBeNull();
+    expect(screen.queryByRole("button", { name: /^주$/ })).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
+  });
+
+  test("app.calendar.03: the name of the month opens the sheet of months, and a month in it turns the calendar", async () => {
+    device.viewport(390, 844);
+    const { user } = await openApp("/calendar");
+    await cellOf(1);
+    await user.click(
+      screen.getByRole("heading", { level: 1 }).querySelector("button") as HTMLElement,
+    );
+    const sheet = await screen.findByRole("dialog");
+    expect(within(sheet).getByText(m.calendar_pick_title())).toBeTruthy();
+    await user.click(
+      within(sheet).getByRole("button", { name: m.calendar_pick_month_option({ month: 3 }) }),
+    );
+    await waitFor(() => expect(window.location.search).toContain(`${partsOf(today).year}-03`));
+    await settle(100);
+  });
+});
+
+describe("app.calendar.05: a month that cannot be read", () => {
+  test("app.calendar.05: it is not drawn as an empty month: the reason and 다시 불러오기 take the grid's place, and the head can still turn the month", async () => {
+    device.viewport(390, 844);
+    serverFailsReadsOf('"endOn"');
+    await openApp("/calendar");
+    expect(await screen.findByText(m.calendar_load_title())).toBeTruthy();
+    expect(screen.getByRole("button", { name: m.common_retry() })).toBeTruthy();
+    expect(screen.getByRole("button", { name: m.common_next_month() })).toBeTruthy();
+  });
+});
+
+describe("app.calendar.06: the way back from a day", () => {
+  test("app.calendar.06: back from a day opened on the calendar is the same month of the calendar", async () => {
+    device.viewport(390, 844);
+    const last = shiftMonth(month, -1);
+    const { user } = await openApp(`/calendar?m=${last}`);
+    await user.click(
+      await screen.findByRole("button", {
+        name: new RegExp(`^${partsOf(`${last}-01`).month}월 20일`),
+      }),
+    );
+    await waitFor(() => expect(window.location.pathname).toBe(`/day/${last}-20`));
+    window.history.back();
+    await waitFor(() => expect(window.location.pathname).toBe("/calendar"));
+    expect(window.location.search).toContain(`m=${last}`);
+  });
+});
+
+describe("app.calendar.04: 다가오는 날", () => {
+  const entry = (key: string, title: string, on: string, category: string, state = "open") =>
+    ({ key, title, on, category, state }) as never;
+
+  test("app.calendar.04: the events, important plans and red days of the next 30 days, by date, three at most, with D-n", () => {
+    const rows = upcomingOf(
+      today,
+      [
+        entry("a", "생일", addDays(today, 17), "anniversary"),
+        entry("b", "할 일", addDays(today, 2), "todo"),
+        entry("c", "회의", addDays(today, 1), "important"),
+        entry("d", "너무 먼 일", addDays(today, 31), "anniversary"),
+        entry("e", "끝낸 기념일", addDays(today, 3), "anniversary", "done"),
+        entry("f", "지난 일", addDays(today, -1), "anniversary"),
+      ],
+      new Map([[addDays(today, 5), "공휴일"]]),
+    );
+    expect(rows.map((row) => [row.title, row.away])).toEqual([
+      ["회의", 1],
+      ["공휴일", 5],
+      ["생일", 17],
+    ]);
+  });
+});
+
+describe("app.calendar.08: with nothing coming there is no list", () => {
+  test("app.calendar.08: with none there is none: no list, not even its name", () => {
+    expect(upcomingOf(today, [], new Map())).toEqual([]);
+  });
+});

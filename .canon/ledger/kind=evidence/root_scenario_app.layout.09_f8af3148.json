@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:36:25.883978Z",
+  "attachments": [
+    {
+      "case": "app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle > app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d1be785b4dfc403aacc01a08132c72374ff3f46a1b3b51e154457c8ec1cef339"
+    }
+  ],
+  "code_tree": "65af09172598b1c43c082a8042a7b9666756a8a7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c2d8b7c5bd4d1169f11a1859e4598db818d2ab83",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.layout.09",
+  "schema": 1,
+  "staging_id": "1206a552",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

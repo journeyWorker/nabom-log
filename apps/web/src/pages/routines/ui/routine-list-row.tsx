@@ -1,10 +1,9 @@
 import type { RoutineState } from "@nabom/domain";
-import { plannedDays, RoutineDot } from "~/entities/routine/index.ts";
+import { daysLabel, plannedDays, RoutineDot } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { ListRow, MoveButtons } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
-import { daysLabel } from "../model/days-label.ts";
 
 /**
  * One routine of the list: its sticker color, its name and weekdays (a press opens it to change), and the two moves of

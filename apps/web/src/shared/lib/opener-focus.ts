@@ -46,29 +46,51 @@ export function useRememberFocusedOpener(): void {
   );
 }
 
+/** Looks for the opener of the entry the router is on; gives it the focus when it is drawn (a screen is given about a second to draw it). Returns the way to stop looking. */
+const restore = (router: ReturnType<typeof useRouter>): (() => void) | undefined => {
+  if (remembered === undefined) return undefined;
+  const { entry, id } = remembered;
+  if (entry !== router.state.location.state.__TSR_key) return undefined;
+  let frame = 0;
+  let tries = 0;
+  const find = (): void => {
+    const opener = [...document.querySelectorAll<HTMLElement>(`[${ATTRIBUTE}]`)].find(
+      (element) => element.getAttribute(ATTRIBUTE) === id,
+    );
+    if (opener !== undefined) {
+      opener.focus({ preventScroll: true });
+      remembered = undefined;
+    } else if ((tries += 1) < FRAMES) frame = requestAnimationFrame(find);
+    else remembered = undefined;
+  };
+  find();
+  return () => cancelAnimationFrame(frame);
+};
+
 /**
  * For a screen that pages open from: when it is drawn again as the history entry a page was opened from, its opener
  * gets the focus, without scrolling (the scroll is the router's).
  */
 export function useRestoreOpener(): void {
   const router = useRouter();
+  useEffect(() => restore(router), [router]);
+}
+
+/**
+ * For the frame that stays while its screens change (the app shell, which holds the side navigation): whenever the
+ * router has settled on the entry a page was opened from, the opener has the focus, wherever it is drawn.
+ */
+export function useRestoreOpenerOnReturn(): void {
+  const router = useRouter();
   useEffect(() => {
-    if (remembered === undefined) return;
-    const { entry, id } = remembered;
-    if (entry !== router.state.location.state.__TSR_key) return;
-    let frame = 0;
-    let tries = 0;
-    const find = (): void => {
-      const opener = [...document.querySelectorAll<HTMLElement>(`[${ATTRIBUTE}]`)].find(
-        (element) => element.getAttribute(ATTRIBUTE) === id,
-      );
-      if (opener !== undefined) {
-        opener.focus({ preventScroll: true });
-        remembered = undefined;
-      } else if ((tries += 1) < FRAMES) frame = requestAnimationFrame(find);
-      else remembered = undefined;
+    let stop: (() => void) | undefined;
+    const off = router.subscribe("onResolved", () => {
+      stop?.();
+      stop = restore(router);
+    });
+    return () => {
+      off();
+      stop?.();
     };
-    find();
-    return () => cancelAnimationFrame(frame);
   }, [router]);
 }

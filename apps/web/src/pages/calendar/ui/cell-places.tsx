@@ -4,7 +4,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { AcornSticker, StickerDisc, StickerSlot } from "~/shared/ui/art/index.ts";
 import { StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";
-import type { Dot, Slot } from "../model/slots.ts";
+import type { Dot, Slot, TitleLine } from "../model/slots.ts";
 
 /** Same as `size-sticker-cell`: the art takes pixels, the box takes the token. */
 const CELL = 20;
@@ -48,9 +48,14 @@ function LandingSticker({
 export function CellPlaces({
   shown,
   more,
+  titles,
+  titlesMore,
   dots,
   delays,
 }: {
+  /** What a wide cell (96px and over) writes instead of the places: the titles, a line each. */
+  readonly titles: ReadonlyArray<TitleLine>;
+  readonly titlesMore: number;
   readonly shown: ReadonlyArray<Slot>;
   readonly more: number;
   readonly dots: ReadonlyArray<Dot>;
@@ -58,7 +63,35 @@ export function CellPlaces({
 }) {
   return (
     <>
-      <span aria-hidden className="ml-0.5 grid w-fit grid-cols-2 gap-0.5 empty:hidden">
+      {titles.length > 0 && (
+        <span
+          aria-hidden
+          className="ml-0.5 hidden w-full min-w-0 flex-col gap-0.5 @[96px]/cell:flex"
+        >
+          {titles.map((line) => (
+            <span key={line.key} className="flex min-w-0 items-center gap-1 text-label">
+              {line.done ? (
+                <StickerDisc category={line.category} size={14} className="shrink-0" />
+              ) : (
+                <StickerSlot size={14} className="shrink-0" />
+              )}
+              <span className="truncate">{line.title}</span>
+            </span>
+          ))}
+          {titlesMore > 0 && (
+            <span className="tabular text-caption font-bold whitespace-nowrap text-muted-foreground">
+              {m.calendar_more({ count: titlesMore })}
+            </span>
+          )}
+        </span>
+      )}
+      <span
+        aria-hidden
+        className={cx(
+          "ml-0.5 grid w-fit grid-cols-2 gap-0.5 empty:hidden",
+          titles.length > 0 && "@[96px]/cell:hidden",
+        )}
+      >
         {shown.map((slot) => (
           <span key={slot.key} className={PLACE}>
             {slot.kind === "open" && <StickerSlot size={CELL} />}

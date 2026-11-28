@@ -55,7 +55,6 @@ describe("the month's reads", () => {
           month,
           openDay: undefined,
           onSelectDay: () => {},
-          onAddToday: () => {},
         }),
         reads,
       ),

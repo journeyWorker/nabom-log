@@ -1,35 +1,39 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
+import { MemoField } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import { IconTrash } from "~/shared/ui/art/index.ts";
 import {
-  BottomSheet,
   Button,
   ConfirmDialog,
-  DatePicker,
-  DrawerTitle,
-  ErrorState,
-  PageShell,
-  LocalWait,
   DraftNote,
+  ErrorState,
+  LocalWait,
+  PageShell,
   SaveSlot,
   Skeleton,
+  TextField,
   usePageBack,
 } from "~/shared/ui/index.ts";
 import { SomedayEditFields } from "../model/drafts.ts";
-import { subtitleOf } from "../model/subtitle.ts";
 import { useSomedayItems, type SomedayItem } from "../model/use-someday-items.ts";
-import { SomedayFields } from "./someday-fields.tsx";
+import { PlaceSheet } from "./place-sheet.tsx";
 
 /**
- * `/someday/$id`: a plan waiting in 언젠가: change its title and category, send it to a day (the day is chosen in a
- * sheet), or throw it away after one question. Each of the three leaves the page, back to where it was opened from.
+ * A to-do with no day, at the address of its id (`/someday/$id`): its title and its note, and under them `날짜에 놓기`
+ * (the day is chosen in a sheet) and `버리기` (after one question). It stands in the column at the right of the 할 일 tab
+ * from 600px and is the whole screen under it. Each of the three leaves the page, back to where it was opened from.
  */
 export function SomedayEditPage({ id }: { readonly id: string }) {
   return (
-    <PageShell title={m.someday_title()} fallback={{ to: "/someday" }}>
+    <PageShell
+      title={m.common_tab_todo()}
+      fallback={{ to: "/someday" }}
+      placement="side"
+      sideLabel={m.common_tab_todo()}
+    >
       <ItemLoader id={id} />
     </PageShell>
   );
@@ -39,8 +43,8 @@ function ItemLoader({ id }: { readonly id: string }) {
   const { items, isError, retry } = useSomedayItems();
   const navigate = useNavigate();
   const item = items?.find((each) => each.id === id);
-  /* the plan stays on the page while it leaves: a promoted or discarded one is no longer in the list, and the page is
-     not "gone" for that. The read hands out new objects at every render, so a plan is the same one when its fields are. */
+  /* the to-do stays on the page while it leaves: a placed or discarded one is no longer in the list, and the page is
+     not "gone" for that. The read hands out new objects at every render, so a to-do is the same one when its fields are. */
   const [shown, setShown] = useState(item);
   if (item !== undefined && JSON.stringify(item) !== JSON.stringify(shown)) setShown(item);
 
@@ -65,27 +69,26 @@ function ItemLoader({ id }: { readonly id: string }) {
 }
 
 function Detail({ item }: { readonly item: SomedayItem }) {
-  const { update, promote, remove } = useScheduleActions();
+  const { update, remove } = useScheduleActions();
   const leave = usePageBack();
   /* what is changed is kept on the device until it is saved: back, a reload or a closed app does not take it */
   const draft = usePageDraft({
     page: `someday:${item.id}`,
     schema: SomedayEditFields,
-    initial: { title: item.title, category: item.category, memo: item.memo ?? "" },
+    initial: { title: item.title, memo: item.memo ?? "" },
   });
-  const { title, category, memo } = draft.value;
+  const { title, memo } = draft.value;
   const [error, setError] = useState<string | undefined>(undefined);
-  const [promoting, setPromoting] = useState(false);
+  const [placing, setPlacing] = useState(false);
   const [discarding, setDiscarding] = useState(false);
 
-  /* 저장 is there only once the title, the category or the note was changed */
-  const changed =
-    title.trim() !== item.title || category !== item.category || memo !== (item.memo ?? "");
+  /* 저장 is there only once the title or the note was changed */
+  const changed = title.trim() !== item.title || memo !== (item.memo ?? "");
 
   const save = async (): Promise<void> => {
     const trimmed = title.trim();
     if (trimmed === "") return setError(m.errors_title_required());
-    if (!changed || (await update(item.id, { title: trimmed, category, memo }))) {
+    if (!changed || (await update(item.id, { title: trimmed, memo }))) {
       draft.discard();
       leave();
     }
@@ -103,20 +106,19 @@ function Detail({ item }: { readonly item: SomedayItem }) {
           void save();
         }}
       >
-        <p className="tabular text-label text-muted-foreground">{subtitleOf(item)}</p>
-        <SomedayFields
-          note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-          title={title}
-          category={category}
-          memo={memo}
-          error={error}
-          onTitle={(next) => {
-            draft.patch({ title: next });
-            setError(undefined);
-          }}
-          onCategory={(next) => draft.patch({ category: next })}
-          onMemo={(next) => draft.patch({ memo: next })}
-        />
+        <div className="flex flex-col gap-4">
+          <TextField
+            label={m.someday_title_label()}
+            note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+            value={title}
+            onValueChange={(next) => {
+              draft.patch({ title: next });
+              setError(undefined);
+            }}
+            error={error}
+          />
+          <MemoField value={memo} onChange={(next) => draft.patch({ memo: next })} />
+        </div>
         {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
         <SaveSlot show={changed} gap={5}>
           <Button type="submit" size="primary" className="w-full">
@@ -125,12 +127,7 @@ function Detail({ item }: { readonly item: SomedayItem }) {
         </SaveSlot>
       </form>
       <div className="flex flex-col gap-2 border-t border-border pt-4">
-        <Button
-          variant="outline"
-          size="touch"
-          className="w-full"
-          onClick={() => setPromoting(true)}
-        >
+        <Button variant="outline" size="touch" className="w-full" onClick={() => setPlacing(true)}>
           {m.someday_promote()}
         </Button>
         <Button variant="ghost" size="touch" className="w-full" onClick={() => setDiscarding(true)}>
@@ -139,26 +136,14 @@ function Detail({ item }: { readonly item: SomedayItem }) {
         </Button>
       </div>
 
-      <BottomSheet open={promoting} onOpenChange={setPromoting}>
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <DrawerTitle className="text-title font-bold">{m.someday_promote()}</DrawerTitle>
-            <p className="line-clamp-2 break-words text-label text-muted-foreground">
-              {item.title}
-            </p>
-          </div>
-          <DatePicker
-            onSelect={(date) =>
-              void promote(item.id, date).then((sent) => {
-                if (!sent) return;
-                setPromoting(false);
-                draft.discard();
-                leave();
-              })
-            }
-          />
-        </div>
-      </BottomSheet>
+      <PlaceSheet
+        placing={placing ? { id: item.id, title: item.title } : undefined}
+        onClose={() => setPlacing(false)}
+        onPlaced={() => {
+          draft.discard();
+          leave();
+        }}
+      />
       <ConfirmDialog
         open={discarding}
         onOpenChange={setDiscarding}

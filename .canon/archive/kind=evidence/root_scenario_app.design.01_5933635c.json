@@ -1,0 +1,194 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T04:41:45.419341Z",
+  "attachments": [
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: month: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: day: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: add a plan: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: a plan's detail: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: someday: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: a someday plan: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: growth: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: album: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: routines: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: a new routine: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: a routine: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: rests: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: moods: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: settings: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: access keys: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: a new access key: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: export: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: import: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: invites: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: rejected: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: feedback: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: feedback sent: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device's face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: a screen that opens from a tab has the large title and no way back, and the tab bar stays at the foot; an entered screen has the way back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it > app.design.01: the door of a signed-out device is the one screen with no head of the app, and nothing on it is tilted",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    }
+  ],
+  "code_tree": "52d937ebb5ac03fa948fc82ddaed42985d856ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c4b5071313c97357456fa6dad37b6726838680e5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 160,
+  "scenario_id": "app.design.01",
+  "schema": 1,
+  "staging_id": "ea5f93ca",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

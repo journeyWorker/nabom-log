@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:30:36.855541Z",
+  "attachments": [
+    {
+      "case": "이벤트 적기 > app.todo.05: a day pressed 17 days ahead makes the event, and its card says D-17",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/todo-tab-ui/junit.xml",
+      "sha256": "0154383cdcd97ed1a2bb8f219c7babae41afd78d5dd017535c37b15a7244dc8a"
+    }
+  ],
+  "code_tree": "9dd63c2557c40c9374f67734c9538877da30096f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/todo-tab-dom.test.tsx apps/web/test/todo-tab-read.test.ts"
+  },
+  "evidence_note": {
+    "summary": "todo tab scenarios app.todo.01-12 passed"
+  },
+  "evidence_sha": "bbef8e3c68f668005b971bebe8ca3139256ce515",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.todo.05",
+  "schema": 1,
+  "staging_id": "4c088441",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -13,6 +13,8 @@ import {
   waitingWrites,
   within,
   theDay,
+  goTo,
+  pageOfPlan,
 } from "./support/dom.tsx";
 
 useApp();
@@ -33,8 +35,12 @@ const openToday = async () => {
 describe("schedule.time-web.01: three titles and three Enters make three lines", () => {
   test("schedule.time-web.01: each line is an all-day plan at the end of the plans with no time, the field is empty again and keeps the focus", async () => {
     const { user, day, field } = await openToday();
-    const list = within(day).getAllByRole("list")[0] as HTMLElement;
-    const before = within(list).getAllByRole("listitem").length;
+    const lists = (): ReadonlyArray<HTMLElement> => [
+      ...day.querySelectorAll<HTMLElement>("[data-slot=band-rows]"),
+    ];
+    const items = (): ReadonlyArray<HTMLElement> =>
+      lists().flatMap((list) => [...within(list).queryAllByRole("listitem")]);
+    const before = items().length;
     await user.click(field);
     for (const title of TITLES) {
       await user.type(field, `${title}{Enter}`);
@@ -43,7 +49,7 @@ describe("schedule.time-web.01: three titles and three Enters make three lines",
       expect(field.value).toBe("");
       expect(document.activeElement).toBe(field);
     }
-    const lines = within(list).getAllByRole("listitem");
+    const lines = items();
     expect(lines.length).toBe(before + TITLES.length);
     // in the order they were written, after the plans that were there (the bonus line of a plan done early is the last)
     const at = TITLES.map((title) => lines.findIndex((line) => line.textContent?.includes(title)));
@@ -65,14 +71,18 @@ describe("schedule.time-web.01: three titles and three Enters make three lines",
 describe("schedule.time-web.02: an empty title and Enter do nothing", () => {
   test("schedule.time-web.02: no write, no line, no sentence about the title; blanks are the same as nothing", async () => {
     const { user, day, field } = await openToday();
-    const list = within(day).getAllByRole("list")[0] as HTMLElement;
-    const before = within(list).getAllByRole("listitem").length;
+    const lists = (): ReadonlyArray<HTMLElement> => [
+      ...day.querySelectorAll<HTMLElement>("[data-slot=band-rows]"),
+    ];
+    const items = (): ReadonlyArray<HTMLElement> =>
+      lists().flatMap((list) => [...within(list).queryAllByRole("listitem")]);
+    const before = items().length;
     const head = mockState().head;
     await user.click(field);
     await user.keyboard("{Enter}");
     await user.type(field, "   {Enter}");
     await settle();
-    expect(within(list).getAllByRole("listitem").length).toBe(before);
+    expect(items().length).toBe(before);
     expect(await waitingWrites()).toEqual([]);
     expect(mockState().head).toBe(head);
     expect(screen.queryByText(m.errors_title_required())).toBeNull();
@@ -81,25 +91,30 @@ describe("schedule.time-web.02: an empty title and Enter do nothing", () => {
   });
 });
 
-describe("schedule.time-web.11: 자세히 opens the page of a plan with the title that was being typed", () => {
-  test("schedule.time-web.11: the page has the title, says it is what was typed, and the line is empty when the day is back", async () => {
-    const { user, day, field } = await openToday();
-    await user.type(field, "독서 모임");
-    await user.click(within(day).getByRole("button", { name: m.day_details() }));
+describe("schedule.time-web.11: there is no 자세히, and the page of a plan keeps what was typed on it", () => {
+  test("schedule.time-web.11: the line of the day has the one field, and a title changed and not saved is on the page when it is opened again", async () => {
+    const { user, day } = await openToday();
+    expect(within(day).queryByRole("button", { name: "자세히" })).toBeNull();
+    const page = pageOfPlan();
+    await goTo(page);
     const title = (await screen.findByRole("textbox", {
       name: m.day_title_label(),
     })) as HTMLInputElement;
-    expect(title.value).toBe("독서 모임");
-    expect(window.location.pathname).toBe(`/day/${today}/new`);
-    expect(await screen.findByText(m.common_draft_restored())).toBeTruthy();
-    // nothing was written by pressing it
+    await user.type(title, " 다시");
+    // nothing was written by typing it
     expect(await waitingWrites()).toEqual([]);
-    // leaving without saving: the line of the day is empty, and the title is still on the page when it is opened again
+    // leaving without saving: the day is back and its line is empty; the title is on the page when it is opened again
     await user.click(screen.getByRole("button", { name: m.common_back() }));
     await waitFor(() => expect(window.location.pathname).toBe(`/day/${today}`));
     const again = (await within(await theDay()).findByRole("textbox", {
       name: m.day_add(),
     })) as HTMLInputElement;
     expect(again.value).toBe("");
+    await goTo(page);
+    expect(
+      ((await screen.findByRole("textbox", { name: m.day_title_label() })) as HTMLInputElement)
+        .value,
+    ).toBe("방 정리 다시");
+    expect(await screen.findByText(m.common_draft_restored())).toBeTruthy();
   });
 });

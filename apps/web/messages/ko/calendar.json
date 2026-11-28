@@ -8,11 +8,19 @@
   "calendar_more": "+{count}개",
   "calendar_load_title": "캘린더를 불러오지 못했어요",
   "calendar_load_detail": "연결을 확인하고 다시 시도해 주세요.",
-  "calendar_add_today": "오늘 일정 추가",
   "calendar_cell_routine": "루틴 스티커 {count}개",
   "calendar_cell_mood": "감정 {name}",
   "calendar_cell_photo": "사진 있음",
   "calendar_cell_holiday": "공휴일 {name}",
-  "calendar_import_records": "기록 가져오기",
-  "calendar_cell_span": "여러 날 일정 {count}개"
+  "calendar_cell_span": "여러 날 일정 {count}개",
+  "calendar_upcoming_title": "다가오는 날",
+  "calendar_upcoming_today": "오늘",
+  "calendar_upcoming_tomorrow": "내일",
+  "calendar_upcoming_away": "D-{count}",
+  "calendar_pick_title": "보고 싶은 달",
+  "calendar_pick_year_prev": "이전 해",
+  "calendar_pick_year_next": "다음 해",
+  "calendar_pick_month_option": "{month}월",
+  "calendar_cell_selected": "고른 날",
+  "calendar_add_today": "오늘 일정 추가"
 }

@@ -20,6 +20,11 @@ declare namespace Cloudflare {
     GITHUB_APP_INSTALLATION_ID?: string;
     GITHUB_APP_PRIVATE_KEY?: string;
     GITHUB_REPOSITORY?: string;
+    // the weather (docs/design/service-v3/04-weather.md): the key of the forecasts and the Web Push key pair; the private ones are secrets
+    KMA_SERVICE_KEY?: string;
+    VAPID_PUBLIC_KEY?: string;
+    VAPID_PRIVATE_KEY?: string;
+    VAPID_SUBJECT?: string;
   }
 }
 interface Env extends Cloudflare.Env {}

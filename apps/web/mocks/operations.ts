@@ -14,6 +14,7 @@ import {
   type NewPlanSeries,
   type PlanItemChange,
   type PlanItemRef,
+  type RepeatPlanItem,
   type QueryRequest,
   type RecordOccurrenceTime,
   type RecordTime,
@@ -43,6 +44,7 @@ import { tokenImplementations } from "./account/index.ts";
 import { dataImplementations } from "./data/index.ts";
 import { feedbackImplementations } from "./feedback/index.ts";
 import { holidayImplementations } from "./holiday/index.ts";
+import { weatherImplementations } from "./weather/index.ts";
 import { insightImplementations } from "./insight/index.ts";
 import { listOf } from "./query.ts";
 import { recordImplementations } from "./record/index.ts";
@@ -105,6 +107,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
   ...dataImplementations,
   ...routineImplementations,
   ...holidayImplementations,
+  ...weatherImplementations,
   ...recordImplementations,
   ...insightImplementations,
   ...feedbackImplementations,
@@ -240,6 +243,17 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ).scopes,
   })),
+
+  "plan-items.repeat": impl((state, input: RepeatPlanItem) =>
+    seriesAnswer(
+      run(
+        state,
+        { kind: "repeat-item", id: input.id, seriesId: input.seriesId, rrule: input.rrule },
+        input.id,
+      ),
+      input.seriesId,
+    ),
+  ),
 
   "plan-series.list": impl((state, input: QueryRequest) => {
     const page = listOf(

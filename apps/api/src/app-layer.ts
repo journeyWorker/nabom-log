@@ -5,13 +5,21 @@ import {
   FeedbackStoreD1,
   HolidaySourceGoogle,
   HolidayStoreD1,
+  ForecastSourceKma,
   IssueTrackerGithub,
   IssueTrackerUnset,
   type FetchCalendar,
+  type FetchForecast,
   type JobWorkflow,
   JobStarterWorkflows,
   InsightReaderD1,
   JournalReaderD1,
+  NoticeStoreD1,
+  OutdoorReaderD1,
+  PushSenderUnset,
+  PushSenderWebPush,
+  PushStoreD1,
+  WeatherStoreD1,
   makeAuth,
   RecordStoreD1,
   RoutineStoreD1,
@@ -30,14 +38,19 @@ import {
   failFeedback,
   fileIssue,
   keepIssue,
+  PushPublicKey,
+  refreshForecasts,
   refreshHolidays,
+  refreshZones,
   resumeFeedback,
+  sendRainNotices,
   BuildInfo,
   BundleFilesService,
   OperatorEmails,
   PhotoFiles,
   PhotoFilesService,
   type Refreshed,
+  type Weathered,
   runDaily,
 } from "@nabom/application";
 import { isOperator, mayJoin, normalizeEmail, operatorEmailsOf } from "@nabom/domain";
@@ -71,6 +84,14 @@ export interface Bindings {
   readonly GITHUB_APP_PRIVATE_KEY?: string | undefined;
   /** `owner/name` of the private repository the App is installed on. */
   readonly GITHUB_REPOSITORY?: string | undefined;
+  /** The key of the Korea Meteorological Administration's open data (data.go.kr), decoded; without it no forecast is taken. */
+  readonly KMA_SERVICE_KEY?: string | undefined;
+  /** The Web Push key pair and contact (RFC 8292): all three, or none (notifications are then not sent and devices get no key). */
+  readonly VAPID_PUBLIC_KEY?: string | undefined;
+  /** The raw 32-byte private key, base64url. A secret. */
+  readonly VAPID_PRIVATE_KEY?: string | undefined;
+  /** `mailto:` or `https:` contact the push services may reach. */
+  readonly VAPID_SUBJECT?: string | undefined;
 }
 
 /** What the app is put together with besides its bindings: a test fixes the clock and puts a fake GitHub in the place of the real one. */
@@ -79,6 +100,10 @@ export interface Options {
   readonly githubFetch?: (input: string, init?: RequestInit) => Promise<Response>;
   /** What takes the public holiday calendar: a test puts a calendar of its own in the place of Google's. */
   readonly holidayFetch?: FetchCalendar;
+  /** What answers for the weather service (data.go.kr): a test puts a service of its own in its place. */
+  readonly weatherFetch?: FetchForecast;
+  /** What answers for a device's push service: a test puts one of its own in its place. */
+  readonly pushFetch?: (input: string, init: RequestInit) => Promise<Response>;
 }
 
 /**
@@ -156,7 +181,33 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
           fetch: options.githubFetch ?? ((input, init) => fetch(input, init)),
         })
       : IssueTrackerUnset;
+  const forecasts = ForecastSourceKma(
+    bindings.KMA_SERVICE_KEY,
+    options.weatherFetch ?? ((url, init) => fetch(url, init)),
+  );
+  const pushing =
+    bindings.VAPID_PUBLIC_KEY !== undefined &&
+    bindings.VAPID_PRIVATE_KEY !== undefined &&
+    bindings.VAPID_SUBJECT !== undefined
+      ? PushSenderWebPush({
+          publicKey: bindings.VAPID_PUBLIC_KEY,
+          privateKey: bindings.VAPID_PRIVATE_KEY,
+          subject: bindings.VAPID_SUBJECT,
+          fetch: options.pushFetch ?? ((input, init) => fetch(input, init)),
+        })
+      : PushSenderUnset;
+  const weather = Layer.mergeAll(
+    WeatherStoreD1(bindings.DB),
+    PushStoreD1(bindings.DB),
+    NoticeStoreD1(bindings.DB),
+    OutdoorReaderD1(bindings.DB),
+    forecasts,
+    Layer.succeed(PushPublicKey, {
+      key: bindings.VAPID_PRIVATE_KEY === undefined ? undefined : bindings.VAPID_PUBLIC_KEY,
+    }),
+  );
   const adapters = Layer.mergeAll(
+    weather,
     TrialStoreD1(bindings.DB),
     HolidayStoreD1(bindings.DB),
     ScheduleStoreD1(bindings.DB),
@@ -188,6 +239,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
       : Layer.mergeAll(plugins, Layer.succeed(Clock.Clock, options.clock));
   // the scheduled run of the Worker: what it needs is the files' service and, in a test, the same fixed clock
   const sweeping = Layer.mergeAll(
+    weather,
+    pushing,
     PhotoFilesService.pipe(Layer.provide(adapters)),
     DataStoreD1(bindings.DB),
     FeedbackStoreD1(bindings.DB),
@@ -243,6 +296,15 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     /** The Cron's daily work of the holiday plugin: the table of red days is taken again from the public calendar, or kept as it is when that fails. */
     refreshHolidays: (): Promise<Refreshed> =>
       Effect.runPromise(refreshHolidays().pipe(Effect.provide(sweepLayer))),
+    /** The Cron's work for the weather: the forecasts that are stale are taken (what is kept stays when one cannot be). */
+    refreshWeather: (): Promise<Weathered> =>
+      Effect.runPromise(refreshForecasts().pipe(Effect.provide(sweepLayer))),
+    /** The Cron's daily work for the weather: the forecast zone list is taken and the region table linked to it again. */
+    refreshZones: (): Promise<boolean> =>
+      Effect.runPromise(refreshZones().pipe(Effect.provide(sweepLayer))),
+    /** The Cron's work for notifications: the rain notices not yet sent are sent between 08:00 and 21:00; how many people were told. */
+    sendRainNotices: (): Promise<number> =>
+      Effect.runPromise(sendRainNotices().pipe(Effect.provide(sweepLayer))),
     /** The Cron's work for reports: the ones with no runner are started; how many. */
     resumeFeedback: (limit?: number): Promise<number> =>
       Effect.runPromise(resumeFeedback(limit).pipe(Effect.provide(sweepLayer))),

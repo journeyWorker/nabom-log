@@ -117,10 +117,10 @@ Feature: schedule time web
   @case:happy
   @flow:plan-time.F2
   @schedule.time-web.11
-  Scenario: 자세히는 일 보기의 칸에 적던 제목을 가진 채 일정 화면을 연다
-    Given 일 보기의 칸에 제목을 적고 있다
-    When 자세히를 누른다
-    Then 일정 화면의 제목 칸에 그 제목이 있고 이전에 쓰던 내용이라고 알리며 아직 아무것도 쓰이지 않고 돌아오면 일 보기의 칸은 비어 있다
+  Scenario: 자세히는 없고 일정 화면은 쓰던 제목을 기억한다
+    Given 일 보기의 줄에는 칸 하나뿐이고 일정 화면에 제목을 적었다
+    When 저장하지 않고 돌아왔다가 그 화면을 다시 연다
+    Then 일 보기의 칸은 비어 있고 일정 화면의 제목 칸에 쓰던 제목이 있으며 이전에 쓰던 내용이라고 알린다
 
   # canon: {"schema":1,"at":"2026-11-27T05:30:13Z","actor":{"agent_id":"WebUI.PlanTimeWeb","role":"implementer"}}
   @subject:schedule
@@ -260,7 +260,7 @@ Feature: schedule time web
   @case:edge
   @flow:plan-time.F6
   @schedule.time-web.24
-  Scenario: 일정 추가 화면에서 저장을 기다리는 동안 날짜와 시간과 끝 날짜와 반복과 카테고리와 메모를 포함한 양식 전체가 잠긴다
-    Given 일정 추가 화면에 제목과 끝 날짜와 메모를 적었고 기기가 쓰기에 답하지 않는다
+  Scenario: 일정 화면에서 저장을 기다리는 동안 날짜와 시간과 끝 날짜와 반복과 카테고리와 메모를 포함한 양식 전체가 잠긴다
+    Given 일정 화면에 끝 날짜와 메모를 적었고 기기가 쓰기에 답하지 않는다
     When 저장을 누른다
     Then 저장은 기다리는 모양으로 제자리와 포커스를 지키고 양식의 모든 칸과 줄과 버튼이 잠겨 아무것도 받지 않으며 적은 것은 그대로이고 누른 것은 아무것도 받지 않는다

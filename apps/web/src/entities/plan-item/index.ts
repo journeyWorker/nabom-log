@@ -25,6 +25,7 @@ export { applyPending, type OverlayContext } from "./model/overlay.ts";
 export { WAITING_INPUT } from "./model/queries.ts";
 export { EMPTY_SNAPSHOT, type Snapshot } from "./model/snapshot.ts";
 export { usePlanSnapshot, type SnapshotResult } from "./model/use-snapshot.ts";
+export { useUnplaced, type UnplacedGroup } from "./model/use-unplaced.ts";
 export { chainEndOf, endDay, type ChainEnd } from "./model/chain.ts";
 export { MemoField } from "./ui/memo-field.tsx";
 export { CategoryPicker } from "./ui/category-picker.tsx";

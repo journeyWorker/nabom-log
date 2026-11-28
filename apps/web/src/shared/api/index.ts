@@ -34,3 +34,4 @@ export {
   type FeedbackUnread,
   type Placement,
 } from "@nabom/domain";
+export * from "./operations-weather.ts";

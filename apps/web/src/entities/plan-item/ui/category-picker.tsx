@@ -24,13 +24,13 @@ export function CategoryPicker({
           const next = CATEGORIES.find((category) => values.includes(category));
           if (next !== undefined) onChange(next);
         }}
-        className="w-full justify-between"
+        className="grid w-full grid-cols-5 gap-0"
       >
         {CATEGORIES.map((category) => (
           <ToggleGroupItem
             key={category}
             value={category}
-            className="h-auto w-16 flex-col gap-1 px-0 hover:bg-transparent aria-pressed:bg-transparent"
+            className="h-auto w-full min-w-0 flex-col gap-1 px-0 hover:bg-transparent aria-pressed:bg-transparent"
           >
             <span className="flex size-target items-center justify-center rounded-full border-2 border-transparent group-hover/toggle:bg-accent group-data-pressed/toggle:border-primary">
               <StickerDisc category={category} className="size-sticker" />

@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
-import { device, openApp, screen, theDay, useApp, waitFor } from "./support/dom.tsx";
+import { device, openApp, pageOfPlan, screen, theDay, useApp, waitFor } from "./support/dom.tsx";
 
 useApp();
 
@@ -127,8 +127,8 @@ scenario(
   "from 840px the side navigation beside a form can be pressed, and a screen that holds what was written is asked first",
   async () => {
     device.wide(true);
-    const { user } = await openApp(`/day/${today}/new`);
-    await screen.findByRole("heading", { level: 1 });
+    const { user } = await openApp(pageOfPlan());
+    await screen.findByRole("heading", { level: 1, name: m.day_form_title_edit() });
     const side = screen.getByRole("navigation", { name: m.common_tab_bar() });
     expect(side.closest("[inert]")).toBeNull();
     await user.click(tab(m.common_tab_growth()));
@@ -154,8 +154,8 @@ scenario(
   "app.tabs.32",
   "the bar's slide moves the translate property it is drawn with, the progress line of the growth is on the card's face, and a disclosure says 보기 and 접기",
   async () => {
-    await openApp(`/day/${today}/new`);
-    await screen.findByRole("heading", { level: 1 });
+    await openApp(pageOfPlan());
+    await screen.findByRole("heading", { level: 1, name: m.day_form_title_edit() });
     const hidden = screen.getByRole("navigation", { name: m.common_tab_bar(), hidden: true });
     // Tailwind moves with `translate`, not `transform`: the transition names the property that moves, or the bar jumps and only fades
     expect(hidden.className).toContain("transition-[translate,opacity]");

@@ -13,6 +13,7 @@ import {
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { AppBar, Button, IconButton } from "~/shared/ui/index.ts";
 import { MomentsSection } from "./moments-section.tsx";
+import { MonthPageDoor } from "./month-page-door.tsx";
 
 /**
  * 사진첩: the days a person left a photo or a diary on, by month, the latest first. The month is in the address, as on
@@ -61,6 +62,7 @@ export function AlbumPage() {
           </div>
         }
       />
+      <MonthPageDoor month={month} />
       <MomentsSection key={month} month={month} moments={moments} />
     </main>
   );

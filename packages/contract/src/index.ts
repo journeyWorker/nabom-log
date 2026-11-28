@@ -19,3 +19,4 @@ export * from "./query.ts";
 export * from "./setup.ts";
 export * from "./specs.ts";
 export * from "./trial.ts";
+export * from "./weather.ts";

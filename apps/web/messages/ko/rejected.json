@@ -62,5 +62,6 @@
   "rejected_kind_other": "기록",
   "rejected_kind_record_time": "걸린 시간 적기",
   "rejected_kind_attach": "딸린 할 일 붙이기",
-  "rejected_kind_detach": "딸린 할 일 떼기"
+  "rejected_kind_detach": "딸린 할 일 떼기",
+  "rejected_kind_repeat": "반복으로 바꾸기"
 }

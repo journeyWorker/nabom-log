@@ -1,0 +1,43 @@
+import { useCanGoBack, useRouter } from "@tanstack/react-router";
+import { useState } from "react";
+import { RegionList, useHomeRegion } from "~/features/weather/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { AppBar } from "~/shared/ui/index.ts";
+
+/** Choosing the city, county or district the weather is read for. A choice saves and goes back to where the screen was opened from. */
+export function RegionPage() {
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
+  const { region, choose } = useHomeRegion();
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const leave = (): void =>
+    canGoBack
+      ? router.history.back()
+      : void router.navigate({ to: "/settings/weather", replace: true });
+  return (
+    <main className="w-full pb-6">
+      <AppBar title={m.weather_region()} backLabel={m.common_back()} onBack={leave} />
+      <div className="flex flex-col gap-4 px-page pt-4">
+        {failed && (
+          <p role="alert" className="text-label text-destructive">
+            {m.weather_region_error()}
+          </p>
+        )}
+        <RegionList
+          selected={region?.code}
+          disabled={pending}
+          onChoose={(code) => {
+            setPending(true);
+            setFailed(false);
+            void choose(code).then((saved) => {
+              setPending(false);
+              if (saved) leave();
+              else setFailed(true);
+            });
+          }}
+        />
+      </div>
+    </main>
+  );
+}

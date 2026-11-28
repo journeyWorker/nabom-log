@@ -1,14 +1,13 @@
 /**
- * What the page of a plan holds while it is typed (`page:schedule-new:<date>` for a new one, `page:schedule:<date>:<id>`
- * for one that is changed): kept on the device, so going back, a reload or a closed app does not take it. The fields are
+ * What the page of a plan holds while it is typed (`page:schedule:<date>:<id>`): kept on the device, so going back, a reload or a closed app does not take it. The fields are
  * the screen's own (a time is `timed` with its `start` and `end`, `""` for none), and the rules that make them a write or
  * refuse them are here, so the screen only draws what these say.
  */
-import { Category, TITLE_MAX, type When } from "@nabom/domain";
+import { Category, PLACE_MAX, TITLE_MAX, type PlaceChange, type When } from "@nabom/domain";
 import { Schema } from "effect";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { anHourAfter, makeTime } from "~/shared/lib/clock.ts";
-import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
+import type { LocalDate } from "~/shared/lib/dates.ts";
 
 export const ScheduleFields = Schema.Struct({
   title: Schema.String,
@@ -22,18 +21,21 @@ export const ScheduleFields = Schema.Struct({
   /** The last day of a plan over several days; `""` for a plan on one day. */
   endOn: Schema.String,
   memo: Schema.String,
-  /** A new plan that repeats every month, on `day` (what the select holds: `1` to `31`, `-1` for the last day). */
-  repeat: Schema.Boolean,
-  day: Schema.String,
+  /** Where it is: text, 100 characters at most; `""` for no place. */
+  place: Schema.String,
+  /** The city, county or district the place is in when that is not where the person lives: a code of the region table; `""` for the person's own. */
+  region: Schema.String,
+  /** The plan is done outdoors: the weather is watched for it. */
+  outdoor: Schema.Boolean,
 });
 export type ScheduleFields = typeof ScheduleFields.Type;
 
 /** The time a plan gets when `시간 지정` is chosen. */
 export const FIRST_START = makeTime(9, 0);
 
-export { TITLE_MAX };
+export { PLACE_MAX, TITLE_MAX };
 
-/** A new plan on `on`: all day, the first category, no note. */
+/** The fields of a plan on `on` that has nothing: all day, the first category, no note. */
 export const newFields = (on: LocalDate): ScheduleFields => ({
   title: "",
   category: "todo",
@@ -43,8 +45,9 @@ export const newFields = (on: LocalDate): ScheduleFields => ({
   end: "",
   endOn: "",
   memo: "",
-  repeat: false,
-  day: String(partsOf(on).day),
+  place: "",
+  region: "",
+  outdoor: false,
 });
 
 /** The fields of a plan as it is now. */
@@ -57,6 +60,9 @@ export const fieldsOf = (entry: Entry): ScheduleFields => ({
   end: entry.when?.kind === "timed" ? (entry.when.end ?? "") : "",
   endOn: entry.when?.kind === "span" ? entry.when.to : "",
   memo: entry.memo ?? "",
+  place: entry.place?.text ?? "",
+  region: entry.place?.region ?? "",
+  outdoor: entry.outdoor === true,
 });
 
 /** The time the fields say. */
@@ -103,8 +109,9 @@ const same = (a: ScheduleFields, b: ScheduleFields): boolean =>
   a.end === b.end &&
   a.endOn === b.endOn &&
   a.memo === b.memo &&
-  a.repeat === b.repeat &&
-  a.day === b.day;
+  a.place.trim() === b.place.trim() &&
+  a.region === b.region &&
+  a.outdoor === b.outdoor;
 
 /** Whether the fields are not what they were when the page opened. */
 export const isChanged = (now: ScheduleFields, first: ScheduleFields): boolean => !same(now, first);
@@ -119,6 +126,8 @@ export const changeOf = (
   on?: LocalDate;
   when?: When;
   memo?: string;
+  place?: PlaceChange;
+  outdoor?: boolean;
 } => ({
   ...(now.title.trim() === first.title.trim() ? {} : { title: now.title.trim() }),
   ...(now.category === first.category ? {} : { category: now.category }),
@@ -130,4 +139,13 @@ export const changeOf = (
     ? {}
     : { when: whenOf(now) }),
   ...(now.memo === first.memo ? {} : { memo: now.memo }),
+  ...(now.place.trim() === first.place.trim() && now.region === first.region
+    ? {}
+    : {
+        place: {
+          text: now.place.trim(),
+          ...(now.place.trim() === "" || now.region === "" ? {} : { region: now.region }),
+        },
+      }),
+  ...(now.outdoor === first.outdoor ? {} : { outdoor: now.outdoor }),
 });

@@ -32,6 +32,7 @@ export function MonthGrid({
   bands,
   lanes,
   loading,
+  selected,
   onSelectDay,
 }: {
   readonly month: YearMonth;
@@ -49,6 +50,8 @@ export function MonthGrid({
   readonly bands: ReadonlyArray<Band>;
   readonly lanes: number;
   readonly loading: boolean;
+  /** The day the column beside the calendar shows: its cell has an outline. */
+  readonly selected?: LocalDate | undefined;
   readonly onSelectDay: (date: LocalDate) => void;
 }) {
   const today = todayOf();
@@ -62,6 +65,7 @@ export function MonthGrid({
         <DayCell
           date={date}
           isToday={date === today}
+          selected={date === selected}
           dayEntries={byDay.get(date) ?? NONE}
           allEntries={entries}
           held={held}

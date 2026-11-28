@@ -4,8 +4,12 @@
 @import "./tokens.css";
 @import "./product.css";
 @custom-variant dark (&:is(.dark *));
-/* from 840px the tabs are a column beside the screen (`useWide` reads the same number): a screen that covers the window starts at its edge */
-@custom-variant rail (@media (min-width: 840px));
+/* from 840px, and in a window under 480px tall, the tabs are a column beside the screen (`useWindowClass` reads the same numbers): a screen that covers the window starts at its edge */
+@custom-variant rail (@media (min-width: 840px), (max-height: 479px));
+/* the columns of a window (docs/design/service-v3/07-responsive.md 2.2): two from 600px, three from 1200px, and only when the window is 480px tall or more (a phone on its side is one column). `useWindowClass` reads the same numbers. */
+@custom-variant two (@media (min-width: 600px) and (min-height: 480px));
+@custom-variant expanded (@media (min-width: 840px) and (min-height: 480px));
+@custom-variant three (@media (min-width: 1200px) and (min-height: 480px));
 
 @font-face {
   font-family: "Nabom Hand";

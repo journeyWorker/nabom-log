@@ -77,7 +77,7 @@ export function TimeRows({
           </Collapse>
         </div>
       </Collapse>
-      <Collapse show={!timed && !fields.repeat} opens={SPAN} closes={SPAN}>
+      <Collapse show={!timed} opens={SPAN} closes={SPAN}>
         <div className="flex flex-col">
           <PickRow
             label={m.day_end_date()}

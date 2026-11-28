@@ -52,7 +52,7 @@ describe("a protected address opened by someone who is not signed in", () => {
   test.each([
     ["/routines", "/routines"],
     ["/feedback", "/feedback"],
-    ["/day/2026-11-26/new", "/day/2026-11-26/new"],
+    ["/day/2026-11-26/items/itm_a", "/day/2026-11-26/items/itm_a"],
     ["/routines?x=1", "/routines?x=1"],
   ])(
     "%s goes to the login screen, and the sign-in sends Google back to it",

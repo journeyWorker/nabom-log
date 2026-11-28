@@ -17,6 +17,7 @@ export {
   IconCalendar,
   IconChevronLeft,
   IconChevronRight,
+  IconChevronUp,
   IconClose,
   IconCloud,
   IconDay,

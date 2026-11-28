@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:08:04.940251Z",
+  "attachments": [
+    {
+      "case": "app.logout.12: a store another window deleted > app.logout.12: the add says nothing of a full device, and the window asks who is signed in, so the login that ended is heard now",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.logout.12: another window of the device is told > app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 52,
+  "scenario_id": "app.logout.12",
+  "schema": 1,
+  "staging_id": "d263e4ec",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

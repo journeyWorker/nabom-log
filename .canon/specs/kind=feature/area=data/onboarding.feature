@@ -29,10 +29,10 @@ Feature: data onboarding
   @case:happy
   @flow:onboarding-empty.F2
   @data.onboarding.03
-  Scenario: 이번 달이 비어 있으면 격자 아래에 오늘 일정 추가가 있고 일정이 생기면 줄이 사라진다
+  Scenario: 이번 달이 비어 있어도 달력에는 격자만 있고 격자 아래의 줄도 문장도 없다
     Given 일정이 하나도 없는 이번 달 달력이 있다
-    When 달력을 열고 일정이 하나 생긴다
-    Then 격자 아래에 오늘 일정 추가가 있다가 일정이 생기면 그 줄이 없다
+    When 달력을 연다
+    Then 격자뿐이고 오늘 일정 추가는 없다
 
   # canon: {"schema":1,"at":"2026-11-25T22:02:43Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:data
@@ -117,10 +117,10 @@ Feature: data onboarding
   @case:happy
   @flow:onboarding-empty.F6
   @data.onboarding.11
-  Scenario: 처음 연 달력의 기록 가져오기는 가져오기 화면으로 이어진다
+  Scenario: 처음 연 달력에는 기록 가져오기가 없고 가져오기는 설정에 있다
     Given 계정에 일정도 루틴도 일기도 사진도 하나도 없다
-    When 처음 연 달력에서 기록 가져오기를 본다
-    Then 기록 가져오기가 가져오기 화면의 주소로 이어진다
+    When 처음 연 달력을 본다
+    Then 가져오기 화면으로 가는 길이 달력에 없다
 
   # canon: {"schema":1,"at":"2026-11-25T22:02:51Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:data

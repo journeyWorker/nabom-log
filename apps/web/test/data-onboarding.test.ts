@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { MonthView } from "~/pages/calendar/ui/month-view.tsx";
 import { MonthCards } from "~/pages/growth/ui/month-cards.tsx";
-import { SomedayList } from "~/pages/someday/ui/someday-list.tsx";
+import { TodoList } from "~/pages/someday/ui/todo-list.tsx";
 import { RoutineSection } from "~/entities/routine/index.ts";
 import { WAITING_INPUT } from "~/entities/plan-item/index.ts";
 import { characters } from "~/shared/brand/index.ts";
@@ -16,7 +16,7 @@ import {
   restPeriodsList,
 } from "~/shared/api/index.ts";
 import { RESTS_INPUT, ROUTINES_INPUT, stickersInput } from "~/entities/routine/model/queries.ts";
-import { monthOf, shiftMonth, todayOf, weekdayOf } from "~/shared/lib/dates.ts";
+import { formatShort, monthOf, shiftMonth, todayOf, weekdayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf, type Held } from "./support/screen.ts";
 import { monthWorld, VIEWER } from "./support/world.ts";
 
@@ -43,7 +43,7 @@ const plan = (id: string, on: string) => ({
 const noop = () => {};
 const month = (m: string, world = {}) =>
   screenOf(
-    createElement(MonthView, { month: m, openDay: undefined, onSelectDay: noop, onAddToday: noop }),
+    createElement(MonthView, { month: m, openDay: undefined, onSelectDay: noop }),
     monthWorld(m, world),
   );
 
@@ -56,11 +56,10 @@ const gridOnly = (html: string): boolean =>
     .every((word) => word.length <= 1);
 
 describe("data.onboarding.03: the start of an empty month", () => {
-  test("data.onboarding.03: an empty month has 오늘 일정 추가 under the grid, and one plan takes it away", () => {
+  test("data.onboarding.03: an empty month is the grid and nothing else: no line under it, no sentence", () => {
     const empty = month(thisMonth, { firstMonth: "empty" });
-    expect(wordsOf(empty)).toContain(m.calendar_add_today());
-    const written = month(thisMonth, { items: [plan("a", today)], firstMonth: "has" });
-    expect(wordsOf(written)).not.toContain(m.calendar_add_today());
+    expect(gridOnly(empty)).toBe(true);
+    expect(wordsOf(empty)).not.toContain(m.calendar_add_today());
   });
 });
 
@@ -68,23 +67,30 @@ describe("data.onboarding.04: the past has no start", () => {
   test("data.onboarding.04: last month, empty as it is, has no 오늘 일정 추가", () => {
     const html = month(lastMonth, { firstMonth: "empty" });
     expect(wordsOf(html)).not.toContain(m.calendar_add_today());
-    expect(wordsOf(html)).not.toContain(m.calendar_import_records());
   });
 });
 
 describe("the someday tab", () => {
+  const list = () =>
+    createElement(TodoList, {
+      selection: {},
+      onOpenTodo: noop,
+      onOpenEvent: noop,
+      onOpenRoutine: noop,
+      onAddRoutine: noop,
+      onWrite: noop,
+    });
   const held = (items: ReadonlyArray<unknown>): ReadonlyArray<Held> => [
     { key: ["whoami"], data: VIEWER },
     { key: queryKeyOf(planItemsList, WAITING_INPUT), data: { items } },
   ];
-  test("data.onboarding.05: with nothing written, ttongguri and 언젠가 추가 are all there is", () => {
-    const html = screenOf(createElement(SomedayList), held([]));
-    expect(html).toContain(characters.ttongguri.sit);
+  test("data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가", () => {
+    const html = screenOf(list(), held([]));
+    expect(html).not.toContain(characters.ttongguri.sit);
     expect(wordsOf(html)).toContain(m.someday_add());
-    expect(html.match(/<button/g)).toHaveLength(1);
   });
 
-  test("data.onboarding.06: a plan put off from a day is in the list, so no empty screen comes", () => {
+  test("data.onboarding.06: a plan put off from a day is in the list, with the day it was put off from", () => {
     const put = {
       id: "itm_a",
       title: "옷장 정리",
@@ -93,9 +99,9 @@ describe("the someday tab", () => {
       outcome: "open",
       movedFrom: { id: "itm_b", on: today },
     };
-    const html = screenOf(createElement(SomedayList), held([put]));
-    expect(html).not.toContain(characters.ttongguri.sit);
+    const html = screenOf(list(), held([put]));
     expect(wordsOf(html)).toContain("옷장 정리");
+    expect(wordsOf(html)).toContain(m.someday_from({ date: formatShort(today) }));
   });
 });
 
@@ -191,10 +197,9 @@ describe("data.onboarding.10: the quiet of an empty month", () => {
 });
 
 describe("data.onboarding.11: the way into the restore", () => {
-  test("data.onboarding.11: the first month's 기록 가져오기 goes to the restore screen's address", () => {
+  test("data.onboarding.11: the calendar of a first month has no way into the restore: it is in the settings", () => {
     const html = month(thisMonth, { firstMonth: "empty" });
-    expect(html).toContain(`href="/settings/import"`);
-    expect(wordsOf(html)).toContain(m.calendar_import_records());
+    expect(html).not.toContain(`href="/settings/import"`);
   });
 });
 
@@ -204,6 +209,5 @@ describe("data.onboarding.12: a month that could not be read", () => {
     expect(words).toContain(m.calendar_load_title());
     expect(words).toContain(m.common_retry());
     expect(words).not.toContain(m.calendar_add_today());
-    expect(words).not.toContain(m.calendar_import_records());
   });
 });

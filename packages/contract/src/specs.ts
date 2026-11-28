@@ -8,6 +8,7 @@ import { RecordSpec } from "./record.ts";
 import { RoutineSpec } from "./routine.ts";
 import { ScheduleSpec } from "./schedule.ts";
 import { TrialSpec } from "./trial.ts";
+import { WeatherSpec } from "./weather.ts";
 
 /** Every plugin that has a published port, and the spec of that port. A plugin that is not here is not a plugin. */
 export const SPECS = {
@@ -20,6 +21,7 @@ export const SPECS = {
   routine: RoutineSpec,
   schedule: ScheduleSpec,
   trial: TrialSpec,
+  weather: WeatherSpec,
 } as const;
 
 export type PluginId = keyof typeof SPECS;

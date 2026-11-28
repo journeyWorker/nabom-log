@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/cx.ts";
 import { registerLeaveGuard } from "../lib/leave-guards.ts";
+import { useWindowClass } from "../lib/window/index.ts";
 import { useBackTo } from "../lib/use-back-to.ts";
 import { AppBar } from "./app-bar.tsx";
 
@@ -82,7 +83,8 @@ export function usePageBack(): () => void {
 
 /**
  * A screen of its own, for what is written or changed over several fields: the head (a way back and the name), the
- * body at the width of the phone column, and room under it. Put the button that saves at the foot of the form, in
+ * body at the width of the phone column, and room under it. From 600px it is a dialog in the middle of the window (560px
+ * wide, 80% of the height at most, over the scrim) and not the whole screen: the same element, drawn by style alone. Put the button that saves at the foot of the form, in
  * the body.
  *
  * It is the whole screen, over the tab bar (the keyboard takes half of a phone, and a tab bar left over the form
@@ -95,6 +97,11 @@ export function usePageBack(): () => void {
  * and leaves to the right in 150ms ease-in (the day over the calendar moves alike: `DayLayer`); at once when motion
  * is reduced. The head is the same in the same place before, during and after the move. The head's way back plays the exit; so does
  * `usePageBack()` for the buttons in the body. The browser's back and the edge swipe leave without it.
+ *
+ * `placement="side"` is for a page that a screen lays out in a column of its own (the plan beside the day): from 600px it is
+ * that column's content, in the flow and not over the window, with `×` (not the way back) at its head, and what is
+ * behind it is not held; under 600px it is the whole screen as every page is. It is the same elements at both, so what was
+ * typed and how far it was scrolled are still there when the window is folded or unfolded.
  *
  * `foot` is a bar that stays at the bottom edge of the screen, above the keyboard, whatever is scrolled (a form's `저장`);
  * what is in it is put there by a `PageFoot`, and the bar is not drawn while it holds nothing.
@@ -109,6 +116,8 @@ export function PageShell({
   beforeLeave,
   actions,
   foot,
+  placement = "screen",
+  sideLabel,
   className,
   children,
 }: {
@@ -118,12 +127,20 @@ export function PageShell({
   readonly actions?: ReactNode;
   /** The page has a bar fixed at the foot of the screen (what a `PageFoot` in it holds: the button that saves), over what scrolls: it keeps its place, and the keyboard lifts it. */
   readonly foot?: boolean;
+  /** `side`: from 600px the page stands in the column the screen laid out for it, not over the window. */
+  readonly placement?: "screen" | "side";
+  /** The name of the column the page stands in (an `aside`) when it is laid out beside the screen's own page, from 600px. */
+  readonly sideLabel?: string;
   /** For the body (what is under the head). */
   readonly className?: string;
   readonly children: ReactNode;
 }) {
   const reduce = useReducedMotion() === true;
   const back = useBackTo(fallback);
+  const { columns } = useWindowClass();
+  const inline = placement === "side" && columns >= 2;
+  /* a page beside the screen's own is not the window's main one: it is what that is about. The element stays the same when the window folds or unfolds, so what was typed in it is kept: only its role changes */
+  const Page = placement === "side" ? "div" : "main";
   const [leaving, setLeaving] = useState(false);
   const page = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
@@ -142,16 +159,19 @@ export function PageShell({
       (element.querySelector<HTMLElement>("h1") ?? element).focus({ preventScroll: true });
   }, []);
 
-  useEffect(() => (layer.current === null ? undefined : holdBehind(layer.current)), []);
+  useEffect(
+    () => (layer.current === null || inline ? undefined : holdBehind(layer.current)),
+    [inline],
+  );
 
   /* a tab pressed in the side navigation beside this page asks it first: what would be lost is asked, not dropped */
   useEffect(() => registerLeaveGuard(() => beforeLeave?.() === true), [beforeLeave]);
 
   /* the body and the foot come in from the right and leave to it together */
   const slide = {
-    initial: reduce ? (false as const) : { x: LAYER_SIDE },
+    initial: reduce ? (false as const) : { x: inline ? "100%" : LAYER_SIDE },
     animate: leaving
-      ? { x: LAYER_SIDE, transition: { duration: 0.15, ease: "easeIn" as const } }
+      ? { x: inline ? "100%" : LAYER_SIDE, transition: { duration: 0.15, ease: "easeIn" as const } }
       : { x: 0, transition: { duration: reduce ? 0 : 0.2, ease: "easeOut" as const } },
   };
 
@@ -162,24 +182,44 @@ export function PageShell({
           ref={layer}
           data-scroll-restoration-id="page"
           className={cx(
-            "fixed inset-0 rail:left-rail z-40 overflow-x-clip overflow-y-auto overscroll-contain bg-background ",
+            "fixed inset-0 rail:left-rail z-40 overflow-x-clip overflow-y-auto overscroll-contain bg-background",
+            placement === "side"
+              ? "two:static two:z-auto two:flex two:flex-1 two:flex-col two:overflow-x-clip two:overflow-y-visible two:bg-transparent"
+              : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-scrim",
             foot === true
               ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--spacing-page)+env(safe-area-inset-bottom))]"
               : "[scroll-padding-bottom:calc(var(--spacing-page)+env(safe-area-inset-bottom))]",
             leaving && "pointer-events-none",
           )}
         >
-          <main
-            ref={page}
+          <Page
+            ref={(element: HTMLElement | null) => {
+              page.current = element;
+            }}
             tabIndex={-1}
+            {...(placement === "side"
+              ? {
+                  role: inline ? "complementary" : "main",
+                  "aria-label": inline ? sideLabel : undefined,
+                }
+              : {})}
             className={cx(
-              "mx-auto w-full max-w-md outline-none",
+              "mx-auto w-full max-w-md outline-none two:max-w-[560px]",
+              placement === "side"
+                ? "two:flex-1"
+                : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal",
               foot === true
-                ? "flex min-h-dvh flex-col"
+                ? "flex min-h-dvh flex-col two:min-h-0"
                 : "pb-[calc(var(--spacing-page)*2+env(safe-area-inset-bottom))]",
             )}
           >
-            <AppBar title={title} backLabel={m.common_back()} onBack={leave} actions={actions} />
+            <AppBar
+              title={title}
+              backLabel={inline ? m.common_close() : m.common_back()}
+              backIcon={inline ? "close" : "arrow"}
+              onBack={leave}
+              actions={actions}
+            />
             <motion.div
               data-form-scope=""
               {...slide}
@@ -201,7 +241,7 @@ export function PageShell({
                 className="sticky bottom-0 z-10 border-t border-border bg-background px-page pt-2 pb-[calc(var(--spacing-page)+env(safe-area-inset-bottom))] empty:hidden"
               />
             )}
-          </main>
+          </Page>
         </div>
       </FootContext>
     </LeaveContext>

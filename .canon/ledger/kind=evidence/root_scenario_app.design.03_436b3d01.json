@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:06:40.363335Z",
+  "attachments": [
+    {
+      "case": "app.design.03: a head that is tilted, taped or drawn over is reported > app.design.03: the question names every way a head is wrong: not fixed, not at the top, round, tilted, taped, underlined, in the hand font",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.03: a head that is tilted, taped or drawn over is reported > app.design.03: the app's own head given a tilt and a round corner by its screen is reported, and one given none is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.03: a head that is tilted, taped or drawn over is reported > app.design.03: no screen is left with a head that is wrong (the screens of app.design.01 are all of them)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 188,
+  "scenario_id": "app.design.03",
+  "schema": 1,
+  "staging_id": "9432a8a6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

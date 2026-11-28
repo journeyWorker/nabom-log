@@ -26,6 +26,8 @@ import {
   waitUntilSaved,
   within,
   theDay,
+  goTo,
+  pageOfPlan,
 } from "./support/dom.tsx";
 import { addPlan, completePlan, openToday, todayCell } from "./support/flows.tsx";
 import {
@@ -329,11 +331,8 @@ describe("app.offline.11: a device that cannot keep a write", () => {
     const { user } = await openApp("/calendar");
     await openToday(user);
     deviceIsFull();
-    await user.click(
-      await within(await theDay()).findByRole("button", {
-        name: m.day_details(),
-      }),
-    );
+    await theDay();
+    await goTo(pageOfPlan());
     await user.type(
       await screen.findByRole("textbox", { name: m.day_title_label() }),
       "저장하지 못할 일정",
@@ -345,7 +344,7 @@ describe("app.offline.11: a device that cannot keep a write", () => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     expect(
       (screen.getByRole("textbox", { name: m.day_title_label() }) as HTMLInputElement).value,
-    ).toBe("저장하지 못할 일정");
+    ).toBe(`${TITLE}저장하지 못할 일정`);
   });
 
   test("app.offline.11: a routine that cannot be kept stays on its page with what was typed", async () => {

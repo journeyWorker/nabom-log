@@ -1,0 +1,82 @@
+import { motion, useReducedMotion } from "motion/react";
+import { useMemo } from "react";
+import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/cx.ts";
+import {
+  formatFullDate,
+  monthOf,
+  partsOf,
+  todayOf,
+  weekdayOf,
+  weekdayShortLabel,
+  type LocalDate,
+} from "~/shared/lib/dates.ts";
+import { Pressable } from "~/shared/ui/index.ts";
+import { useHolidays } from "../../model/use-holidays.ts";
+import { turnOfDrag, weekOf } from "../../model/week.ts";
+
+/**
+ * The seven days of the week the open day is in, from Sunday. A day is pressed to open it; the strip is dragged sideways
+ * to the week before or after (let go short of 48px, or more up and down than sideways, and it springs back to the week it was), and the head's `‹ ›` do the
+ * same without dragging. The open day has a 2px outline (`selected-outline`), today a green disc, and a red day (a
+ * Sunday or a public holiday) a red number.
+ */
+export function WeekStrip({
+  date,
+  onPick,
+  onStep,
+}: {
+  readonly date: LocalDate;
+  readonly onPick: (date: LocalDate) => void;
+  readonly onStep: (by: -1 | 1) => void;
+}) {
+  const reduce = useReducedMotion() === true;
+  const days = useMemo(() => weekOf(date), [date]);
+  const first = days[0] ?? date;
+  const last = days[6] ?? date;
+  const holidays = useHolidays(monthOf(first)).byDay;
+  const later = useHolidays(monthOf(last)).byDay;
+  const today = todayOf();
+  return (
+    <motion.div
+      role="group"
+      aria-label={m.day_week_strip()}
+      drag={reduce ? false : "x"}
+      dragDirectionLock
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.2}
+      dragSnapToOrigin
+      onDragEnd={(_event, info) => {
+        const by = turnOfDrag(info.offset);
+        if (by !== 0) onStep(by);
+      }}
+      className="grid shrink-0 touch-pan-y grid-cols-7 px-2"
+    >
+      {days.map((day) => {
+        const weekday = weekdayOf(day);
+        const red = weekday === 0 || holidays.has(day) || later.has(day);
+        const chosen = day === date;
+        return (
+          <Pressable
+            key={day}
+            aria-label={formatFullDate(day)}
+            aria-current={chosen ? "date" : undefined}
+            onClick={() => onPick(day)}
+            className="group flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-chip"
+          >
+            <span className="text-caption text-muted-foreground">{weekdayShortLabel(weekday)}</span>
+            <span
+              className={cx(
+                "tabular flex size-9 items-center justify-center rounded-full text-body font-medium transition-colors duration-100 ease-out motion-reduce:transition-none",
+                day === today ? "bg-primary text-primary-foreground" : red ? "text-holiday" : "",
+                chosen && "ring-2 ring-selected-outline ring-inset",
+              )}
+            >
+              {partsOf(day).day}
+            </span>
+          </Pressable>
+        );
+      })}
+    </motion.div>
+  );
+}

@@ -9,13 +9,8 @@
 import { act, fireEvent, render } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import {
-  formatFullDate,
-  monthOf,
-  shiftMonth,
-  todayOf,
-  weekdayShortLabel,
-} from "~/shared/lib/dates.ts";
+import { monthOf, shiftMonth, todayOf, weekdayShortLabel } from "~/shared/lib/dates.ts";
+import { formatWeekTitle } from "~/pages/calendar/model/week.ts";
 import { Banner, Button, Progress, SectionTitle } from "~/shared/ui/index.ts";
 import { Burst, StickerStick } from "~/shared/ui/motion/index.ts";
 import {
@@ -180,8 +175,11 @@ describe("app.design.18: C-403, C-412: the acorn fill is for the bonus alone; ou
       await openApp(path);
       await waitFor(() => expect(document.querySelector("[data-slot=app-bar]")).not.toBeNull());
       await settle(200);
-      const acorn = [...document.querySelectorAll("button")].filter((button) =>
-        classesOf(button).includes("bg-secondary"),
+      // (the day beside the calendar, from 600px, has the day's own `더 해냄 붙이기`)
+      const acorn = [...document.querySelectorAll("button")].filter(
+        (button) =>
+          classesOf(button).includes("bg-secondary") &&
+          button.textContent?.trim() !== m.routine_more(),
       );
       expect(acorn, path).toEqual([]);
     }
@@ -266,10 +264,12 @@ describe("app.design.22: C-407: a form that waits is locked as a whole", () => {
     ...root.querySelectorAll("[data-locked]"),
   ];
 
-  test("app.design.22: 일정 추가: while 저장 is waited for the title, the categories and the repeat are locked at half strength and take nothing", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
+  test("app.design.22: 일정: while 저장 is waited for the title, the categories and the repeat are locked at half strength and take nothing", async () => {
+    const plan = mockState().items.find((item) => item.title === "방 정리");
+    if (plan === undefined) throw new Error("the seed has no plan 방 정리");
+    const { user } = await openApp(`/day/${today}/items/${plan.id}`);
     const title = await screen.findByRole("textbox", { name: m.day_title_label() });
-    await user.type(title, "잠금 일정");
+    await user.type(title, " 잠금");
     const store = await deviceStopsAnswering();
     const save = screen.getByRole("button", { name: m.common_save() });
     await user.click(save);
@@ -278,19 +278,18 @@ describe("app.design.22: C-407: a form that waits is locked as a whole", () => {
     expect((title as HTMLInputElement).readOnly).toBe(true);
     expect(title.hasAttribute("inert")).toBe(true);
     expect(lockedOf(form).length).toBeGreaterThan(2);
-    expect(within(form).getByRole("checkbox").hasAttribute("data-locked")).toBe(true);
     for (const category of within(form)
       .getAllByRole("button")
       .filter((b) => b !== save))
       expect(category.hasAttribute("data-locked"), category.textContent ?? "").toBe(true);
     await user.type(title, "더");
-    expect((title as HTMLInputElement).value).toBe("잠금 일정");
+    expect((title as HTMLInputElement).value).toBe("방 정리 잠금");
     // the store does not answer within its limit: the add is not kept, so the form is let go with what was typed in it
     expect(await screen.findByText(m.errors_store_silent(), {}, { timeout: 8000 })).toBeTruthy();
     await waitFor(() => expect(form.hasAttribute("aria-busy")).toBe(false));
     expect(form.querySelectorAll("[data-locked]")).toHaveLength(0);
     expect((title as HTMLInputElement).readOnly).toBe(false);
-    expect((title as HTMLInputElement).value).toBe("잠금 일정");
+    expect((title as HTMLInputElement).value).toBe("방 정리 잠금");
     store.answer();
   });
 
@@ -396,7 +395,6 @@ describe("app.design.23: C-409: a row's own action is in the body's colour; red 
 
 describe("app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar", () => {
   const FORMS: ReadonlyArray<readonly [string, () => string]> = [
-    ["a new plan", () => `/day/${today}/new`],
     [
       "a plan's detail",
       () => `/day/${today}/items/${mockState().items.find((i) => i.title === "방 정리")?.id}`,
@@ -559,7 +557,7 @@ describe("app.design.27: C-416: a screen starts with its title in focus and no r
   test("app.design.27: the day's page opened by its address has the date's heading, which can be focused and draws no ring", async () => {
     await openApp(`/day/${today}`);
     await theDay();
-    const title = await screen.findByRole("heading", { level: 1, name: formatFullDate(today) });
+    const title = await screen.findByRole("heading", { level: 1, name: formatWeekTitle(today) });
     expect(title.getAttribute("tabindex")).toBe("-1");
     expect(classesOf(title)).toContain("outline-none");
     // a tab's screen does not take the focus when it opens: the person has not asked for it

@@ -8,7 +8,7 @@ import { stretchInput } from "~/entities/plan-item/model/queries.ts";
 import { EMOTIONS_INPUT, monthInput } from "~/entities/day-record/model/queries.ts";
 import { monthInput as insightInput } from "~/entities/insight/model/queries.ts";
 import { RESTS_INPUT, ROUTINES_INPUT, stickersInput } from "~/entities/routine/model/queries.ts";
-import { numbersRangeOf } from "~/pages/calendar/model/month-summary.ts";
+import { numbersRangeOf } from "~/pages/album/model/month-summary.ts";
 import {
   daysList,
   emotionsList,

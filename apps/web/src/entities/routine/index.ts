@@ -22,6 +22,7 @@ export {
   type RoutineData,
   type RoutineDataResult,
 } from "./model/use-routine-data.ts";
+export { daysLabel } from "./model/days-label.ts";
 export { useBonusMoment } from "./model/use-bonus-moment.ts";
 export { useMonthRoutineStickers } from "./model/use-month-routine-stickers.ts";
 export { useRoutineActions, type RoutineActions } from "./model/use-routine-actions.ts";

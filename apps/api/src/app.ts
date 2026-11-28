@@ -8,6 +8,7 @@ import {
   routine,
   schedule,
   trial,
+  weather,
 } from "@nabom/application";
 import { setup } from "@nabom/contract";
 import { defineApp } from "@nabom/kernel";
@@ -28,6 +29,7 @@ export const nabom = defineApp({
     routine(),
     schedule(),
     trial(),
+    weather(),
   ],
   profile: "T1",
 });

@@ -1,12 +1,12 @@
 import type * as Router from "@tanstack/react-router";
 import { createElement } from "react";
 import { describe, expect, test, vi } from "vite-plus/test";
-import { SomedayList } from "~/pages/someday/ui/someday-list.tsx";
+import { TodoList } from "~/pages/someday/ui/todo-list.tsx";
 import { applyPending } from "~/entities/plan-item/model/overlay.ts";
 import { datedEntries, somedayEntries } from "~/entities/plan-item/model/entry.ts";
 import { WAITING_INPUT } from "~/entities/plan-item/model/queries.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
-import { monthNumbersOf } from "~/pages/calendar/model/month-summary.ts";
+import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
 import { planItemsList, queryKeyOf } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
@@ -17,10 +17,26 @@ vi.mock("@tanstack/react-router", async (original) => ({
   ...(await original<typeof Router>()),
 }));
 
+vi.mock("~/shared/sync/index.ts", async (original) => ({
+  ...(await original<Record<string, unknown>>()),
+  useSync: () => ({ write: async () => true, sendNow: () => {}, unsupported: false }),
+}));
+
+const noop = () => {};
+const list = () =>
+  createElement(TodoList, {
+    selection: {},
+    onOpenTodo: noop,
+    onOpenEvent: noop,
+    onOpenRoutine: noop,
+    onAddRoutine: noop,
+    onWrite: noop,
+  });
+
 describe("schedule.someday.09: a someday list that could not be read", () => {
-  test("schedule.someday.09: the reason and 다시 시도 are there, and neither the empty screen nor a row is", () => {
+  test("schedule.someday.09: the reason and 다시 불러오기 are there, and no row is", () => {
     const words = wordsOf(
-      screenOf(createElement(SomedayList), [
+      screenOf(list(), [
         { key: ["whoami"], data: VIEWER },
         {
           key: queryKeyOf(planItemsList, WAITING_INPUT),
@@ -29,8 +45,8 @@ describe("schedule.someday.09: a someday list that could not be read", () => {
       ]),
     );
     expect(words).toContain(m.someday_load_title());
-    expect(words).toContain(m.common_retry());
-    expect(words).not.toContain(m.someday_empty());
+    expect(words).toContain(m.day_reload());
+    expect(words).not.toContain(m.someday_add());
   });
 });
 

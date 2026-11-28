@@ -6,6 +6,8 @@ export interface ToastMessage {
   readonly message: string;
   /** An undo or a way on: the toast stays at least 6s and while the finger or focus is on it. */
   readonly action?: { readonly label: string; readonly onClick: () => void };
+  /** How long it stays, in ms, when it is not the usual (the line that says a to-do was left as done today: 4s). */
+  readonly timeout?: number;
 }
 
 const DEFAULT_TIMEOUT = 5000;
@@ -17,7 +19,7 @@ export const showToast = (content: ToastMessage): void => {
   const { action } = content;
   const id: string = manager.add({
     title: content.message,
-    timeout: action === undefined ? DEFAULT_TIMEOUT : ACTION_TIMEOUT,
+    timeout: content.timeout ?? (action === undefined ? DEFAULT_TIMEOUT : ACTION_TIMEOUT),
     ...(action === undefined
       ? {}
       : {

@@ -25,6 +25,7 @@ import type {
   PlanItemRef,
   RecordOccurrenceTime,
   RecordTime,
+  RepeatPlanItem,
   RevertMove,
   RevertOccurrenceMove,
   Whoami,
@@ -124,6 +125,14 @@ const planItemsRevertMove = write<RevertMove>(
   ({ correction }) => ({ correction }),
 );
 
+/** A plan on one day becomes the first occurrence of a repeat, in one write the server decides whole (`repeat-item`). */
+const planItemsRepeat = write<RepeatPlanItem>(
+  "plan-items.repeat",
+  "POST",
+  (i) => `${item(i)}/repeat`,
+  ({ seriesId, rrule }) => ({ seriesId, rrule }),
+);
+
 const planSeriesCreate = write<NewPlanSeries>(
   "plan-series.create",
   "POST",
@@ -196,6 +205,7 @@ export const WRITE_OPERATIONS = {
   "plan-items.reopen": planItemsReopen,
   "plan-items.move": planItemsMove,
   "plan-items.revert-move": planItemsRevertMove,
+  "plan-items.repeat": planItemsRepeat,
   "plan-items.record-time": planItemsRecordTime,
   "plan-items.attach": planItemsAttach,
   "plan-items.detach": planItemsDetach,

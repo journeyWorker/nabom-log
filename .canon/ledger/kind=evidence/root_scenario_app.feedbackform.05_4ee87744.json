@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:07:46.842848Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.05: what is typed stays on the device > app.feedbackform.05: going back, a reload and a closed app keep the kind and the words, and a sent report leaves none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.feedbackform.05: what is typed stays on the device > app.feedbackform.05: leaving the page gives the focus back to the row that opened it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 129,
+  "scenario_id": "app.feedbackform.05",
+  "schema": 1,
+  "staging_id": "b336b46a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -26,6 +26,7 @@ import type { FailureCode } from "@nabom/contract";
 import { failure, ok } from "../../mocks/envelope.ts";
 import type { OutboxRow, RejectedRow } from "~/shared/outbox/db.ts";
 import { deviceOf, deviceTables, emptyDevice, rowsInTable } from "./device-store.ts";
+import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, todayOf } from "~/shared/lib/dates.ts";
 import { handlers } from "../../mocks/handlers.ts";
 import type { Scenario } from "../../mocks/scenario.ts";
@@ -391,6 +392,23 @@ export const openApp = async (
   return { user };
 };
 
+/** The page of a plan of the seeded account (the one that is on a day), by its title: what a test opens to be on a plan's page. */
+export const pageOfPlan = (title = "방 정리"): string => {
+  const item = mockState().items.find((each) => each.title === title);
+  if (item === undefined || item.placement.kind !== "date")
+    throw new Error(`the seed has no plan ${title} on a day`);
+  return `/day/${item.placement.on}/items/${item.id}`;
+};
+
+/** Goes to an address inside the open app, as a link of it does (the app is not opened again): what a screen keeps in memory stays. */
+export const goTo = async (to: string): Promise<void> => {
+  // dynamic on purpose, as `openApp`'s are: this launch's router
+  const { router } = await import("~/app/router.tsx");
+  await act(async () => {
+    await router.navigate({ to } as never);
+  });
+};
+
 /** Time for what a screen is still reading or moving to land, before a test says that something is not there. */
 export const settle = (ms = 400): Promise<void> =>
   act(() => new Promise<void>((done) => setTimeout(done, ms)));
@@ -421,8 +439,30 @@ export const untilSettled = async (): Promise<void> => {
 export const refusedWrites = async (): Promise<ReadonlyArray<RejectedRow>> =>
   (await rowsInTable("rejected")) as ReadonlyArray<RejectedRow>;
 
-/** The day tab's screen of a day (any day when none is named): the region that carries the date's name. */
-export const theDay = (date?: string): Promise<HTMLElement> =>
-  screen.findByRole("region", {
+/** The day tab's screen of a day (any day when none is named): the main that carries the date's name, as it is drawn: the band holds what has no time past the third behind `N개 더`. */
+export const theDayAsDrawn = (date?: string): Promise<HTMLElement> =>
+  screen.findByRole("main", {
     name: date === undefined ? /\d+월 \d+일 .요일$/ : formatFullDate(date),
   });
+
+/**
+ * The day's page, with every row of it on the screen: once the day is read (its line to write one is there) what the band
+ * folded under `N개 더` is opened out. The tests that read the rows by their titles do not care how many the band shows
+ * at first; the ones that do (`app.day.*`) take the page as it is drawn (`theDayAsDrawn`). A day that cannot be read
+ * has nothing folded, and is returned after a moment.
+ */
+export const theDay = async (date?: string): Promise<HTMLElement> => {
+  const day = await theDayAsDrawn(date);
+  await waitFor(
+    () => {
+      const more = within(day).queryByRole("button", { name: /^\d+개 더$/ });
+      if (more !== null) {
+        act(() => more.click());
+        return;
+      }
+      expect(within(day).queryByRole("textbox", { name: m.day_add() })).not.toBeNull();
+    },
+    { timeout: 1500 },
+  ).catch(() => undefined);
+  return day;
+};

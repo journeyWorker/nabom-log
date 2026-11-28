@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, type ReactElement } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactElement } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import {
@@ -70,7 +70,21 @@ function TabLink({
  * device is larger, so a name is never cut. Content goes on behind it; every screen's last line keeps `--bar-room`
  * clear, which this bar measures and tells the page (`pb-bar-room`).
  */
-function Bar({ tabs, still = false }: { readonly tabs: TabState; readonly still?: boolean }) {
+/** One drawn for the other: the one that comes is clear to see in 200ms (no time at all when motion is reduced). */
+const SWAP = "animate-in fade-in-0 duration-200 motion-reduce:animate-none";
+
+function Bar({
+  tabs,
+  still = false,
+  enter = false,
+  covered = false,
+}: {
+  readonly tabs: TabState;
+  readonly still?: boolean;
+  readonly enter?: boolean;
+  /** A dialog stands over the screen: the bar cannot be pressed. */
+  readonly covered?: boolean;
+}) {
   const bar = useRef<HTMLDivElement>(null);
   const hidden = !tabs.shown;
   useLayoutEffect(() => {
@@ -96,10 +110,11 @@ function Bar({ tabs, still = false }: { readonly tabs: TabState; readonly still?
   return (
     <nav
       aria-label={m.common_tab_bar()}
-      inert={hidden}
+      inert={hidden || covered}
       data-hidden={hidden ? "" : undefined}
       className={cx(
         "pointer-events-none flex justify-center transition-[translate,opacity] duration-base motion-reduce:transition-none",
+        enter && SWAP,
         still
           ? "relative"
           : "fixed inset-x-0 bottom-0 px-tabbar-inset pb-[calc(var(--spacing-tabbar-inset)+env(safe-area-inset-bottom))]",
@@ -134,12 +149,24 @@ function Bar({ tabs, still = false }: { readonly tabs: TabState; readonly still?
  * The tabs beside a wide screen (840px and more): the same five, in the same order, in a column 80px wide that is a
  * white face with the same shadow. Nothing is drawn under it: the screen starts at its edge (`pl-rail`).
  */
-function Rail({ tabs, still = false }: { readonly tabs: TabState; readonly still?: boolean }) {
+function Rail({
+  tabs,
+  still = false,
+  enter = false,
+  covered = false,
+}: {
+  readonly tabs: TabState;
+  readonly still?: boolean;
+  readonly enter?: boolean;
+  readonly covered?: boolean;
+}) {
   return (
     <nav
       aria-label={m.common_tab_bar()}
       data-side-nav=""
+      inert={covered}
       className={cx(
+        enter && SWAP,
         still ? "relative h-96" : "fixed inset-y-0 left-0 z-30",
         "flex w-rail flex-col items-center gap-2 bg-card pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] shadow-float",
       )}
@@ -160,23 +187,39 @@ function Rail({ tabs, still = false }: { readonly tabs: TabState; readonly still
   );
 }
 
+/** What the tabs were drawn as last, so a change from one to the other (and only that) is played. */
+let drawnLast: "bar" | "rail" | undefined;
+
 /**
- * The way between the five tabs: under the screen on a phone, beside it from 840px. The bar goes away from the screens a
- * person writes on (`hidesBar`); the side navigation stays where it is (the column and the screen do not move when a
- * form opens). `where` is which of the two places this is drawn for: the side navigation comes before the screen
- * in the page (so Tab reaches it first), the bar after it.
+ * The way between the five tabs: under the screen on a phone, beside it from 840px and in a window under 480px tall.
+ * The bar goes away from the screens a person writes on (`hidesBar`); the side navigation stays where it is (the column
+ * and the screen do not move when a form opens). `where` is which of the two places this is drawn for: the side
+ * navigation comes before the screen in the page (so Tab reaches it first), the bar after it. A fold or a turn that
+ * changes which of them stands plays 200ms of the new one coming clear. `covered` while a dialog stands over the screen.
  */
 export function Navigation({
   tabs,
   wide,
   where,
+  covered = false,
 }: {
   readonly tabs: TabState;
   readonly wide: boolean;
   readonly where: "side" | "under";
+  readonly covered?: boolean;
 }) {
-  if (wide !== (where === "side")) return null;
-  return wide ? <Rail tabs={tabs} /> : <Bar tabs={tabs} />;
+  const now = wide ? "rail" : "bar";
+  const mine = wide === (where === "side");
+  const enter = mine && drawnLast !== undefined && drawnLast !== now;
+  useEffect(() => {
+    if (mine) drawnLast = now;
+  }, [mine, now]);
+  if (!mine) return null;
+  return wide ? (
+    <Rail tabs={tabs} enter={enter} covered={covered} />
+  ) : (
+    <Bar tabs={tabs} enter={enter} covered={covered} />
+  );
 }
 
 /** The two forms of the tabs where they stand in the flow (the gallery looks at them: the real ones are fixed to the window). */

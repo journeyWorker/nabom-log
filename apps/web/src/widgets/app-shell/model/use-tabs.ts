@@ -1,8 +1,20 @@
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { askBeforeLeaving } from "~/shared/lib/leave-guards.ts";
-import { useWide } from "~/shared/lib/use-wide.ts";
-import { hidesBar, isGearPath, isLeaf, tabOf, TABS, type Tab, type TabId } from "./tabs.ts";
+import { useWindowClass } from "~/shared/lib/window/index.ts";
+import {
+  hidesBar,
+  isDayRow,
+  isTodoPane,
+  isGearPath,
+  isLeaf,
+  fillsWindow,
+  opensAsDialog,
+  tabOf,
+  TABS,
+  type Tab,
+  type TabId,
+} from "./tabs.ts";
 
 /**
  * What each tab was last showing: its address (the month, the day, the open sheet's page) and how far it was scrolled.
@@ -39,6 +51,10 @@ export interface TabState {
   readonly gear: boolean;
   /** Whether this address shows the tabs (the screens of a form do not). */
   readonly shown: boolean;
+  /** This screen lays out its own columns across the window: the shell does not cap its width. */
+  readonly fills: boolean;
+  /** This screen opens as a dialog in a window of 600px and more. */
+  readonly dialog: boolean;
   /** What pressing the tab does: go to what it last showed, or, when it is the one that stands, back to its first screen. */
   readonly press: (tab: Tab) => void;
 }
@@ -48,7 +64,7 @@ export interface TabState {
  * nothing is behind it (the day's today for a screen entered from the day, the growth for the settings under the growth tab).
  */
 export function useLitRoot(): Tab["root"] {
-  const beside = useWide();
+  const beside = useWindowClass().nav === "rail";
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const lit = tabOf(pathname, beside) ?? enteredFrom;
   return TABS.find((tab) => tab.id === lit)?.root ?? "/day";
@@ -64,10 +80,12 @@ export function useTabs(): TabState {
   const { pathname, href } = useRouterState({
     select: (state) => ({ pathname: state.location.pathname, href: state.location.href }),
   });
-  const beside = useWide();
+  const beside = useWindowClass().nav === "rail";
   const own = tabOf(pathname, beside);
   const lit = own ?? enteredFrom;
-  const shown = !hidesBar(pathname);
+  /* a row of the day, a to-do or a routine opens in the column beside its list from 600px: the list stays, and so does its bar */
+  const beside600 = useWindowClass().columns >= 2 && (isDayRow(pathname) || isTodoPane(pathname));
+  const shown = !hidesBar(pathname) || beside600;
   const gear = beside && isGearPath(pathname);
   useEffect(() => {
     if (own !== undefined) enteredFrom = own;
@@ -102,7 +120,7 @@ export function useTabs(): TabState {
     };
     void restore();
   };
-  return { lit, shown, gear, press };
+  return { lit, shown, gear, dialog: opensAsDialog(pathname), fills: fillsWindow(pathname), press };
 }
 
 /** The tabs in their order, for the bar and for the side navigation. */

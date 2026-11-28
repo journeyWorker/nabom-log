@@ -1,11 +1,14 @@
 {
   "repeat_label": "매월 반복",
-  "repeat_day_label": "매월 며칠",
   "repeat_day_option": "{day}일",
-  "repeat_last_day": "말일",
   "repeat_delete_title": "'{title}' 삭제",
   "repeat_this_only": "이 날만 삭제",
   "repeat_this_only_detail": "이 날의 일정만 사라지고 다른 달은 그대로예요.",
   "repeat_all": "전체 삭제",
-  "repeat_all_detail": "오늘부터 모든 회차가 사라져요. 이미 한 일과 지난 기록은 남아요."
+  "repeat_all_detail": "오늘부터 모든 회차가 사라져요. 이미 한 일과 지난 기록은 남아요.",
+  "repeat_off": "안 함",
+  "repeat_sheet_title": "매월 반복",
+  "repeat_after_save": "바꾼 것을 저장한 뒤에 정해요",
+  "repeat_sheet_detail": "매월 {day}에 이 일정이 반복돼요.",
+  "repeat_make": "반복으로 바꾸기"
 }

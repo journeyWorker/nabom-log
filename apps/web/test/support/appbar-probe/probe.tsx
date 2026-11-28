@@ -154,7 +154,11 @@ const root = createRootRoute({ component: Outlet });
 const nothing = (path: string) =>
   createRoute({ getParentRoute: () => root, path, component: () => null });
 const routes = [
-  createRoute({ getParentRoute: () => root, path: "/", component: () => <AppFrame /> }),
+  createRoute({
+    getParentRoute: () => root,
+    path: "/",
+    component: () => <AppFrame below={<div aria-hidden style={{ height: 1200 }} />} />,
+  }),
   nothing("/someday"),
   nothing("/growth"),
   nothing("/menu"),

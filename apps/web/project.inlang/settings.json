@@ -16,6 +16,7 @@
       "./messages/{locale}/growth.json",
       "./messages/{locale}/install.json",
       "./messages/{locale}/josa.json",
+      "./messages/{locale}/plan.json",
       "./messages/{locale}/qa.json",
       "./messages/{locale}/record.json",
       "./messages/{locale}/rejected.json",
@@ -26,7 +27,8 @@
       "./messages/{locale}/suggest.json",
       "./messages/{locale}/sync.json",
       "./messages/{locale}/time.json",
-      "./messages/{locale}/tokens.json"
+      "./messages/{locale}/tokens.json",
+      "./messages/{locale}/weather.json"
     ]
   }
 }

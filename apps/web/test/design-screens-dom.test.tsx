@@ -45,7 +45,10 @@ describe("app.design.01: the head of every screen is a fixed, square bar with a 
       const way = head?.querySelector(`[aria-label="${m.common_back()}"]`);
       if (each.head === "tab") {
         expect(way, `${each.name} has a way back`).toBeNull();
-        expect(head?.querySelector("h1")?.className, each.name).toContain("text-display");
+        // the day's head names the week and has room for the week's steps: it is the tight head (the title size of an entered screen)
+        expect(head?.querySelector("h1")?.className, each.name).toContain(
+          each.name === "day" ? "text-title" : "text-display",
+        );
         const tabs = screen.getByRole("navigation", { name: m.common_tab_bar() });
         expect(tabs.className).toContain("fixed");
         expect(tabs.className).toContain("bottom-0");
@@ -125,7 +128,7 @@ describe("app.design.06: one filled green button at most on a screen", () => {
       if (filledGreen(document.body).length === 1) withMainAct.push(each.name);
     }
     expect(withMainAct).toEqual(
-      expect.arrayContaining(["add a plan", "feedback", "a new routine", "export"]),
+      expect.arrayContaining(["a plan's detail", "feedback", "a new routine", "export"]),
     );
   }, 60_000);
 });

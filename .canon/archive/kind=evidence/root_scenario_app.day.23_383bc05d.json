@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:21:06.014703Z",
+  "attachments": [
+    {
+      "case": "app.day.23: from 600px a block opens the plan in the column at the right with the day still there, another block takes its place, × closes it, and folding makes it the whole screen as the same element > app.day.23: from 600px a block opens the plan in the column at the right with the day still there, another block takes its place, × closes it, and folding makes it the whole screen as the same element",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 59,
+  "scenario_id": "app.day.23",
+  "schema": 1,
+  "staging_id": "19fcb24e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

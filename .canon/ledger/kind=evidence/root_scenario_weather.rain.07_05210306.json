@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-28T09:39:12.875741Z",
+  "attachments": [
+    {
+      "case": "rain or snow expected for an outdoor plan > weather.rain.07: the words of a notice are the voice's: one plan asks to move it, snow says it is snowing at that time, several name the nearest and count the rest",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/weather-rain/junit.xml",
+      "sha256": "b2a3fd7ce22dc7c7ea1d2a730f6e81e524dc55c9a747cccfb64e8db0faa236a5"
+    }
+  ],
+  "code_tree": "d539dce4a52a849bdd3ae55121e0c3e85e554516",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/weather-rain/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run, 58 tests passed (weather)"
+  },
+  "evidence_sha": "aee06a75b45e1239377cbb1d5eafd2faae71df36",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "weather.rain.07",
+  "schema": 1,
+  "staging_id": "5db032b8",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

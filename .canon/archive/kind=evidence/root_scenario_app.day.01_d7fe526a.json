@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T04:40:50.926744Z",
+  "attachments": [
+    {
+      "case": "app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day > app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    }
+  ],
+  "code_tree": "52d937ebb5ac03fa948fc82ddaed42985d856ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c4b5071313c97357456fa6dad37b6726838680e5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "app.day.01",
+  "schema": 1,
+  "staging_id": "49372094",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

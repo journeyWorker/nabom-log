@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T10:03:31.770275Z",
+  "attachments": [
+    {
+      "case": "app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan's page > app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/related-junit.xml",
+      "sha256": "3bfd59d97176ecc4a9dcc26bcd5da35c79ac585490f7db2e087c49c810855d21"
+    }
+  ],
+  "code_tree": "828bd57157ce1803b630a0fc11767d61e63937bd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the related suites"
+  },
+  "evidence_sha": "827e6e13c2c248d2ee9fc149b9ce69506018944e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 88,
+  "scenario_id": "app.day.05",
+  "schema": 1,
+  "staging_id": "04b0d3a3",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

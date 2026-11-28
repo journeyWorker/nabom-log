@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:52:51.908146Z",
+  "attachments": [
+    {
+      "case": "app.day.09: the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays > app.day.09: the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "8d39c56569e9dc8ddd5ffde4125b076a30691f9bb3d40848d757af7ddb5db9de"
+    }
+  ],
+  "code_tree": "86d039b275fee94d230ad9931547c809399af391",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "63a38edee0e895f1d62cbd21e47fa7595bc5396c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 71,
+  "scenario_id": "app.day.09",
+  "schema": 1,
+  "staging_id": "96b78874",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

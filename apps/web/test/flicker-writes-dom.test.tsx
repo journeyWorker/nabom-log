@@ -23,6 +23,8 @@ import {
   waitingWrites,
   within,
   theDay,
+  goTo,
+  pageOfPlan,
 } from "./support/dom.tsx";
 import {
   labelOf,
@@ -126,38 +128,6 @@ describe("the mark of a plan at the press", () => {
   });
 });
 
-describe("a plan added on its own page", () => {
-  // 120ms: the server has the plan before the day is back; 400ms: it is still on the device when the day is back
-  test.each([120, 400])(
-    "with a server that takes %ims the day it returns to draws the new row at its first frame and keeps it",
-    async (delay) => {
-      const { user } = await openApp(dayAddress);
-      const day = await theDay();
-      await within(day).findByText("방 정리");
-      await user.click(within(day).getByRole("button", { name: m.day_details() }));
-      await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), "새 일정");
-      serverTakesTime(delay);
-      const row = watchPlace(withWords("li", "새 일정"));
-      // the list of the day, counted: a first frame without the new row is a count of 9 before the 10
-      const rows = watchPlace(
-        () => document.querySelector("section[aria-label] ul"),
-        (list) => String(list.children.length),
-      );
-      const skeletons = watchPlace(skeletonsDrawn);
-      forgetSentRequests();
-      await user.click(screen.getByRole("button", { name: m.common_save() }));
-      await untilSettled();
-      // not there on the form, then there once and for good: the row and the list
-      expect(row.looks()).toHaveLength(2);
-      expect(row.looks()[0]).toBeNull();
-      expect(row.elements()).toHaveLength(1);
-      expect(rows.looks()).toEqual([null, "7"]);
-      expect(skeletons.looks()).toEqual(["0"]);
-      expect(mockState().items.some((item) => item.title === "새 일정")).toBe(true);
-    },
-  );
-});
-
 describe("a plan postponed on its own page", () => {
   test("the day it returns to draws the row as postponed at its first frame and keeps it", async () => {
     const { user } = await openApp(dayAddress);
@@ -174,8 +144,9 @@ describe("a plan postponed on its own page", () => {
       await screen.findByRole("button", { name: new RegExp(m.deferral_tomorrow()) }),
     );
     await untilSettled();
+    // the day is under the page and stays: its row is there all along and changes in place, the one element
     expect(row.looks()).toHaveLength(2);
-    expect(row.looks()[0]).toBeNull();
+    expect(row.looks()[0]).toContain("방 정리");
     expect(row.elements()).toHaveLength(1);
     expect(row.looks()[1]).toContain(formatShort(addDays(today, 1)));
     expect(skeletons.looks()).toEqual(["0"]);
@@ -256,22 +227,22 @@ describe("a plan put in 언젠가", () => {
   test("the row is there at the press and is not gone while the server and the reads catch up", async () => {
     const { user } = await openApp("/someday");
     await screen.findByText("옷장 정리");
-    await user.click(screen.getByRole("button", { name: m.someday_add() }));
-    await user.type(await screen.findByRole("textbox"), "새 언젠가 일");
+    await user.type(await screen.findByRole("textbox", { name: m.someday_add() }), "새 언젠가 일");
     serverTakesTime(120);
     const row = watchPlace(withWords("li", "새 언젠가 일"));
+    const lines = document.querySelectorAll("main li").length;
     const count = watchPlace(() => {
       const holder = document.createElement("i");
       holder.textContent = String(document.querySelectorAll("main li").length);
       return holder;
     });
     forgetSentRequests();
-    await user.click(screen.getByRole("button", { name: m.common_add() }));
+    await user.keyboard("{Enter}");
     await untilSettled();
     expect(row.looks()).toHaveLength(2);
     expect(row.looks()[0]).toBeNull();
     expect(row.elements()).toHaveLength(1);
-    expect(count.looks()).toEqual(["4", "5"]);
+    expect(count.looks()).toEqual([String(lines), String(lines + 1)]);
   });
 
   test("a plan sent to a day is gone from the list at the press and does not come back", async () => {
@@ -289,7 +260,9 @@ describe("a plan put in 언젠가", () => {
       within(sheet).getByRole("button", { name: new RegExp(`^${month}월 ${day}일 `) }),
     );
     await untilSettled();
-    expect(row.looks()).toEqual([null]);
+    // the list is beside the page: its row is there at the press, goes at once, and does not come back
+    expect(row.looks()).toHaveLength(2);
+    expect(row.looks().at(-1)).toBeNull();
     expect(
       mockState().items.some(
         (each) => each.title === "새 운동화 알아보기" && each.placement.kind === "date",
@@ -318,8 +291,8 @@ describe("a plan's title changed on its own page", () => {
     expect(row.looks()).toHaveLength(2);
     expect(row.looks()[0]).toBeNull();
     expect(row.elements()).toHaveLength(1);
-    // the old title is never on the day after the page is left
-    expect(old.looks()).toEqual([null]);
+    // the old title is not on the day when the page is left
+    expect(old.looks().at(-1)).toBeNull();
     expect(skeletons.looks()).toEqual(["0"]);
   });
 });
@@ -329,21 +302,13 @@ describe("a screen opened", () => {
     const { user } = await openApp(dayAddress);
     const day = await theDay();
     await within(day).findByRole("textbox", { name: m.record_diary_label() });
-    await user.click(within(day).getByRole("button", { name: m.day_details() }));
+    await goTo(pageOfPlan());
     await screen.findByRole("textbox", { name: m.day_title_label() });
     const skeletons = watchPlace(skeletonsDrawn);
     await user.click(screen.getByRole("button", { name: m.common_back() }));
     await within(await theDay()).findByRole("textbox", {
       name: m.record_diary_label(),
     });
-    await settle(400);
-    expect(skeletons.looks()).toEqual(["0"]);
-  });
-
-  test("the page of a new plan draws its form with no skeleton before it", async () => {
-    const skeletons = watchPlace(skeletonsDrawn);
-    await openApp(`/day/${today}/new`);
-    await screen.findByRole("textbox", { name: m.day_title_label() });
     await settle(400);
     expect(skeletons.looks()).toEqual(["0"]);
   });

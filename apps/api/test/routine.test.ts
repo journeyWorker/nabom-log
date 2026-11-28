@@ -182,7 +182,10 @@ describe("the days of a routine", () => {
     const operations = (
       await import("../../../docs/api/operations.json", { with: { type: "json" } })
     ).default;
-    expect(JSON.stringify(operations).toLowerCase()).not.toMatch(/streak|reminder|notification/);
+    // the routines' own operations: the weather plugin does send notifications, but about rain
+    const ofRoutine = operations.filter((operation) => operation.plugin === "routine");
+    expect(ofRoutine.length).toBeGreaterThan(0);
+    expect(JSON.stringify(ofRoutine).toLowerCase()).not.toMatch(/streak|reminder|notification/);
   });
 });
 

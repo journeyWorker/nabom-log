@@ -10,6 +10,7 @@ import {
   type ChainEnd,
   type Entry,
 } from "~/entities/plan-item/index.ts";
+import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClockRange } from "~/shared/lib/clock.ts";
 import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
@@ -29,21 +30,49 @@ import { useDayPlan } from "../model/use-day-plan.ts";
 import { DeferSheet } from "./defer-sheet.tsx";
 import { DeleteDialogs } from "./delete-dialogs.tsx";
 import { ScheduleEditor } from "./schedule-editor.tsx";
+import { TodosSection } from "./todos-section.tsx";
 
 /**
  * `/day/$date/items/$id`: one row of a day (a plan, or an occurrence of a rule). A plan is the page of a plan
  * (`ScheduleEditor`: the fields to change, `미루기`, `삭제`, `저장`); a rule's occurrence, and a plan that was postponed,
  * are read and can be postponed or deleted (an occurrence is deleted and made again, a postponement is taken back).
  */
-export function EntryDetailPage({ date, id }: { readonly date: LocalDate; readonly id: string }) {
+export function EntryDetailPage({
+  date,
+  id,
+  heldId,
+  onHold,
+}: {
+  readonly date: LocalDate;
+  readonly id: string;
+  /** The to-do held to be put on the day's axis (from 600px). */
+  readonly heldId: string | undefined;
+  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+}) {
   return (
-    <PageShell title={m.day_form_title_edit()} fallback={dayAddress(date)} foot>
-      <EntryLoader date={date} id={id} />
+    <PageShell
+      title={m.day_form_title_edit()}
+      fallback={dayAddress(date)}
+      foot
+      placement="side"
+      sideLabel={m.day_side_label()}
+    >
+      <EntryLoader date={date} id={id} heldId={heldId} onHold={onHold} />
     </PageShell>
   );
 }
 
-function EntryLoader({ date, id }: { readonly date: LocalDate; readonly id: string }) {
+function EntryLoader({
+  date,
+  id,
+  heldId,
+  onHold,
+}: {
+  readonly date: LocalDate;
+  readonly id: string;
+  readonly heldId: string | undefined;
+  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+}) {
   const online = useOnline();
   const navigate = useNavigate();
   const plan = useDayPlan(date, online);
@@ -81,7 +110,7 @@ function EntryLoader({ date, id }: { readonly date: LocalDate; readonly id: stri
             }}
           />
         ) : (
-          <EntryDetail key={shown.key} entry={shown} end={end} />
+          <EntryDetail key={shown.key} entry={shown} end={end} heldId={heldId} onHold={onHold} />
         ))}
     </>
   );
@@ -90,15 +119,19 @@ function EntryLoader({ date, id }: { readonly date: LocalDate; readonly id: stri
 function EntryDetail({
   entry,
   end,
+  heldId,
+  onHold,
 }: {
   readonly entry: Entry;
   readonly end: ChainEnd | undefined;
+  readonly heldId: string | undefined;
+  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
 }) {
   /* a rule's occurrence is not edited: it is deleted and made again; a postponed plan is the trace of one */
   return entry.state !== "postponed" && !entry.recurring ? (
-    <ScheduleEditor date={entry.on} entry={entry} />
+    <ScheduleEditor entry={entry} heldId={heldId} onHold={onHold} />
   ) : (
-    <FixedEntry entry={entry} end={end} />
+    <FixedEntry entry={entry} end={end} heldId={heldId} onHold={onHold} />
   );
 }
 
@@ -112,6 +145,7 @@ function EntryFacts({ entry }: { readonly entry: Entry }) {
           {formatClockRange(entry.when.start, entry.when.end)}
         </p>
       )}
+      {entry.place !== undefined && <p className="break-words text-body">{entry.place.text}</p>}
       {entry.memo !== undefined && (
         <p className="whitespace-pre-line break-words text-body">{entry.memo}</p>
       )}
@@ -130,7 +164,17 @@ function EntryFacts({ entry }: { readonly entry: Entry }) {
   );
 }
 
-function FixedEntry({ entry, end }: { readonly entry: Entry; readonly end: ChainEnd | undefined }) {
+function FixedEntry({
+  entry,
+  end,
+  heldId,
+  onHold,
+}: {
+  readonly entry: Entry;
+  readonly end: ChainEnd | undefined;
+  readonly heldId: string | undefined;
+  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+}) {
   const actions = useScheduleActions();
   const navigate = useNavigate();
   const leave = usePageBack();
@@ -148,6 +192,9 @@ function FixedEntry({ entry, end }: { readonly entry: Entry; readonly end: Chain
         </p>
       </div>
       <EntryFacts entry={entry} />
+      {entry.state !== "postponed" && (
+        <TodosSection entry={entry} heldId={heldId} onHold={onHold} />
+      )}
       {entry.state === "open" && (
         <Button variant="outline" size="touch" onClick={() => setDeferring(true)}>
           {m.day_postpone()}

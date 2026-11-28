@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:24:06.006554Z",
+  "attachments": [
+    {
+      "case": "schedule.repeat-web.01: a plan becomes the first of a repeat before the server has it > schedule.repeat-web.01: an open plan at a time, with its note and place, is gone and its words are the days of the repeat, the same as the server makes them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "eb179f57f3be6d9252357e3e68448219f2cbe4cb1376fe76f36439ac6fd3d9cd"
+    },
+    {
+      "case": "schedule.repeat-web.01: a plan becomes the first of a repeat before the server has it > schedule.repeat-web.01: an all-day plan has all-day days, and a plan that was done stays done on its own day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "eb179f57f3be6d9252357e3e68448219f2cbe4cb1376fe76f36439ac6fd3d9cd"
+    },
+    {
+      "case": "schedule.repeat-web.01: a plan becomes the first of a repeat before the server has it > schedule.repeat-web.01: a plan done early stays done early on its day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "eb179f57f3be6d9252357e3e68448219f2cbe4cb1376fe76f36439ac6fd3d9cd"
+    }
+  ],
+  "code_tree": "23b7e2d7d1f1edc8585882ca97b32b79ae94e80b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "eab65eaffc5db5b16272ede104bf819dd4792d87",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "schedule.repeat-web.01",
+  "schema": 1,
+  "staging_id": "48e402a4",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { device, openApp, screen, settle, useApp, waitFor } from "./support/dom.tsx";
-import { todayCell } from "./support/flows.tsx";
+import { device, openApp, screen, settle, theDay, useApp, waitFor } from "./support/dom.tsx";
 
 useApp();
 
@@ -24,24 +23,24 @@ const onIphone = async (body: () => Promise<void>): Promise<void> => {
 };
 
 describe("app.pwa.04: the app from the home screen and in a browser tab", () => {
-  test("app.pwa.04: the iPhone's calendar offers the steps in a Safari tab, offers none once opened from the home screen, and offers them again in a tab", async () => {
+  test("app.pwa.04: the iPhone's first screen offers the steps in a Safari tab, offers none once opened from the home screen, and offers them again in a tab", async () => {
     await onIphone(async () => {
-      await openApp("/calendar");
-      await todayCell();
+      await openApp("/");
+      await theDay();
       expect(await screen.findByRole("button", { name: m.install_ios_open() })).toBeTruthy();
 
       // opened from the home screen icon: a window of its own
       device.standalone(true);
-      await openApp("/calendar");
-      await todayCell();
+      await openApp("/");
+      await theDay();
       await settle(600);
       expect(screen.queryByRole("button", { name: m.install_ios_open() })).toBeNull();
       expect(screen.queryByText(m.install_title())).toBeNull();
 
       // the same device in a browser tab again
       device.standalone(false);
-      await openApp("/calendar");
-      await todayCell();
+      await openApp("/");
+      await theDay();
       await waitFor(() =>
         expect(screen.getByRole("button", { name: m.install_ios_open() })).toBeTruthy(),
       );

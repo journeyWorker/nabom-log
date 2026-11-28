@@ -292,7 +292,7 @@ describe("app.feedbackform.04: what goes along is made only of what the contract
       expect(screenNameOf(pattern), pattern).not.toContain("/");
     }
     // the sent pattern is not changed by the name
-    expect(screenNameOf("/day/$date/new")).toBe(m.day_form_title_add());
+    expect(screenNameOf("/day/$date/items/$id")).toBe(m.day_form_title_edit());
   });
 });
 

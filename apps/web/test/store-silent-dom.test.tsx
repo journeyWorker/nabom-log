@@ -6,7 +6,6 @@
  */
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
 import { rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
 import {
   deviceStopsAnswering,
@@ -16,18 +15,18 @@ import {
   screen,
   useApp,
   waitFor,
+  pageOfPlan,
 } from "./support/dom.tsx";
 import { seenThenCutOff } from "./support/flows.tsx";
 
 useApp();
 
-const today = todayOf();
 const TITLE = "방 정리";
 const TYPED = "저장소가 답하지 않을 때 적은 일정";
 
-/** The page that adds a plan is open and a title is typed. */
+/** The page of a plan is open and more is typed after its title. */
 const typedOnTheForm = async () => {
-  const { user } = await openApp(`/day/${today}/new`);
+  const { user } = await openApp(pageOfPlan());
   await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), TYPED);
   return user;
 };
@@ -42,7 +41,7 @@ describe("app.offline.19: a store that does not answer", () => {
     // what was typed is kept on the device as a draft before the store stops answering
     await waitFor(async () =>
       expect(await rowsIn(storeNameOf(SEED_OWNER), "drafts")).toMatchObject([
-        { key: expect.stringContaining("schedule-new") },
+        { key: expect.stringContaining("schedule:") },
       ]),
     );
     const store = await deviceStopsAnswering();
@@ -50,14 +49,14 @@ describe("app.offline.19: a store that does not answer", () => {
     await user.click(screen.getByRole("button", { name: m.common_save() }));
     // the limit is the write's own (`STORE_ANSWER_MS`); the wait is for the toast
     expect(await screen.findByText(m.errors_store_silent(), {}, { timeout: 8000 })).toBeTruthy();
-    expect(titleBox().value).toBe(TYPED);
+    expect(titleBox().value).toBe(TITLE + TYPED);
     expect(await rowsIn(storeNameOf(SEED_OWNER), "outbox")).toEqual([]);
     expect(await rowsIn(storeNameOf(SEED_OWNER), "drafts")).toHaveLength(1);
 
     // the store answers late: the write that was told as not kept is not made then
     store.answer();
     await waitFor(async () => expect(await rowsIn(storeNameOf(SEED_OWNER), "outbox")).toEqual([]));
-    expect(titleBox().value).toBe(TYPED);
+    expect(titleBox().value).toBe(TITLE + TYPED);
   }, 20_000);
 });
 
@@ -71,12 +70,12 @@ describe("app.offline.20: a store that is not open", () => {
 
     await user.click(screen.getByRole("button", { name: m.common_save() }));
     expect(await screen.findByText(m.errors_store_silent())).toBeTruthy();
-    expect(titleBox().value).toBe(TYPED);
+    expect(titleBox().value).toBe(TITLE + TYPED);
 
     // the person who was here is gone (a sign-out, the server's 403 take the mark first): nobody is left to tell
     localStorage.removeItem("nabom.lastViewer");
     await user.click(screen.getByRole("button", { name: m.common_save() }));
-    expect(titleBox().value).toBe(TYPED);
+    expect(titleBox().value).toBe(TITLE + TYPED);
     expect(screen.queryAllByText(m.errors_store_silent())).toHaveLength(1);
   }, 20_000);
 });
@@ -97,6 +96,6 @@ describe("app.logout.12: a store another window deleted", () => {
     await waitFor(() => expect(requestsSent()).toContain("GET /v1/whoami"));
     expect(screen.queryAllByText(m.errors_device_full())).toHaveLength(0);
     expect(screen.queryAllByText(m.errors_store_silent())).toHaveLength(0);
-    expect(titleBox().value).toBe(TYPED);
+    expect(titleBox().value).toBe(TITLE + TYPED);
   }, 20_000);
 });

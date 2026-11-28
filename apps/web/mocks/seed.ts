@@ -8,6 +8,7 @@ import { addDays, type LocalDate } from "../src/shared/lib/dates.ts";
 import { uuidv7 } from "../src/shared/lib/ids.ts";
 import { emptyData } from "./data/state.ts";
 import { seedFeedback } from "./feedback/index.ts";
+import { emptyWeather } from "./weather/index.ts";
 import { seedAccount } from "./account/index.ts";
 import { seedRecord } from "./record/seed.ts";
 import { seedRoutine } from "./routine/index.ts";
@@ -130,6 +131,7 @@ export const seedState = (today: LocalDate): MockState => {
     data: emptyData(),
     account: seedAccount(today),
     feedback: [...seedFeedback(today)],
+    weather: emptyWeather(),
     head: 0,
     applied: {},
   };

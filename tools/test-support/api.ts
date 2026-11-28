@@ -4,8 +4,8 @@
  * Nothing here is shipped.
  */
 import { createServer } from "node:http";
-import type { DailyLimits, Refreshed } from "@nabom/application";
-import type { FetchCalendar } from "@nabom/adapters";
+import type { DailyLimits, Refreshed, Weathered } from "@nabom/application";
+import type { FetchCalendar, FetchForecast } from "@nabom/adapters";
 import { type Clock, Effect } from "effect";
 import { webHandler } from "../../apps/api/src/app-layer.ts";
 import { qaWebHandler } from "../../apps/api/src/app-layer-qa.ts";
@@ -97,6 +97,12 @@ export interface StartedApi {
   resumeFeedback(limit?: number): Promise<number>;
   /** What the Cron does each day for the red days: takes the public calendar again, or keeps the table when that fails. */
   refreshHolidays(): Promise<Refreshed>;
+  /** What the Cron does for the weather: takes the forecasts that are stale. */
+  refreshWeather(): Promise<Weathered>;
+  /** What the Cron does each day for the weather: takes the zone list and links the region table to it. */
+  refreshZones(): Promise<boolean>;
+  /** What the Cron does for notifications: sends the rain notices that are due; how many people were told. */
+  sendRainNotices(): Promise<number>;
   /** What the Cron does each day for exports, restores and the weekly copy. */
   runDaily(limits?: DailyLimits): Promise<{ expired: number; resumed: number; backups: number }>;
   /** The sign-in library of the app in process: tests ask it what a sign-up does. */
@@ -154,12 +160,32 @@ export const startApi = async (
     readonly qa?: boolean;
     /** What answers for the public holiday calendar (Google's, in the deployed Worker). */
     readonly holidayFetch?: FetchCalendar;
+    /** What answers for the weather service (data.go.kr, in the deployed Worker). */
+    readonly weatherFetch?: FetchForecast;
+    /** What answers for a device's push service, and the key pair that signs for it (`vapid`: none, and nothing is sent). */
+    readonly pushFetch?: (input: string, init: RequestInit) => Promise<Response>;
+    readonly vapid?: {
+      readonly publicKey: string;
+      readonly privateKey: string;
+      readonly subject: string;
+    };
+    readonly kmaKey?: string;
   } = {},
 ): Promise<StartedApi> => {
   const d1 = await startD1("api-test");
   const { db } = d1;
   const started: Array<StartedRun> = [];
-  const bindings = testBindings(db, d1.media, started, options.github);
+  const bindings = {
+    ...testBindings(db, d1.media, started, options.github),
+    ...(options.vapid === undefined
+      ? {}
+      : {
+          VAPID_PUBLIC_KEY: options.vapid.publicKey,
+          VAPID_PRIVATE_KEY: options.vapid.privateKey,
+          VAPID_SUBJECT: options.vapid.subject,
+        }),
+    ...(options.kmaKey === undefined ? {} : { KMA_SERVICE_KEY: options.kmaKey }),
+  };
   // the dev Worker's app (`apps/api/src/app-layer-qa.ts`) has no fixed clock: it reads the real one, or the request's
   const web =
     options.qa === true
@@ -168,6 +194,8 @@ export const startApi = async (
           clock: fixedClock,
           ...(options.github === undefined ? {} : { githubFetch: options.github.fetch }),
           ...(options.holidayFetch === undefined ? {} : { holidayFetch: options.holidayFetch }),
+          ...(options.weatherFetch === undefined ? {} : { weatherFetch: options.weatherFetch }),
+          ...(options.pushFetch === undefined ? {} : { pushFetch: options.pushFetch }),
         });
   const server = createServer((incoming, outgoing) => {
     const chunks: Array<Buffer> = [];
@@ -217,6 +245,9 @@ export const startApi = async (
     advanceJob: web.advanceJob,
     runDaily: web.runDaily,
     refreshHolidays: web.refreshHolidays,
+    refreshWeather: web.refreshWeather,
+    refreshZones: web.refreshZones,
+    sendRainNotices: web.sendRainNotices,
     auth: web.auth,
     close: async () => {
       const closed = Promise.withResolvers<void>();

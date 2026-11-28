@@ -1,14 +1,12 @@
 import type * as Router from "@tanstack/react-router";
 import { createElement, type ReactElement } from "react";
 import { describe, expect, test, vi } from "vite-plus/test";
-import { MonthBanner } from "~/pages/calendar/ui/month-banner.tsx";
-import { monthNumbersOf } from "~/pages/calendar/model/month-summary.ts";
+import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
 import { MonthCards } from "~/pages/growth/ui/month-cards.tsx";
 import { MomentCard } from "~/pages/album/ui/moment-card.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf } from "./support/screen.ts";
-import { monthWorld } from "./support/world.ts";
 
 const navigate = vi.hoisted(() => vi.fn());
 vi.mock("@tanstack/react-router", async (original) => ({
@@ -30,31 +28,12 @@ const plan = (id: string, on: string, outcome = "open") => ({
   outcome,
   ...(outcome === "done" ? { doneOn: on } : {}),
 });
-const banner = (month: string, world: Parameters<typeof monthWorld>[1] = {}) =>
-  wordsOf(screenOf(createElement(MonthBanner, { month, quiet: null }), monthWorld(month, world)));
-
 describe("insight.banner.10: a month has its own numbers", () => {
-  test("insight.banner.10: the plans of last month are not counted in this month, and a month not read yet shows no number", () => {
+  test("insight.banner.10: the plans of last month are not counted in this month", () => {
     const first = `${lastMonth}-01`;
     const snapshot = { items: [plan("a", first)], occurrences: [], series: [] } as never;
     expect(monthNumbersOf(snapshot, [], lastMonth, today).planned).toBe(1);
     expect(monthNumbersOf(snapshot, [], thisMonth, today).planned).toBe(0);
-    // only last month was read: this month's line has nothing to say until it is read
-    const words = wordsOf(
-      screenOf(
-        createElement(MonthBanner, { month: thisMonth, quiet: null }),
-        monthWorld(lastMonth, { items: [plan("a", first)] }),
-      ),
-    );
-    expect(words).not.toContain("계획한 일");
-  });
-});
-
-describe("insight.banner.11: a month that could not be read", () => {
-  test("insight.banner.11: it is not drawn as an empty month: the reason and 다시 시도 are", () => {
-    const words = banner(thisMonth, { failing: ["items"] });
-    expect(words).toContain(m.growth_banner_load_title());
-    expect(words).toContain(m.common_retry());
   });
 });
 

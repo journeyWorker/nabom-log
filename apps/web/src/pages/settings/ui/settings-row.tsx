@@ -17,7 +17,9 @@ export function SettingsRow({
     | "/rejected"
     | "/settings/export"
     | "/settings/import"
-    | "/settings/tokens";
+    | "/settings/tokens"
+    | "/settings/weather"
+    | "/settings/weather/region";
   readonly label: string;
   readonly detail?: string;
 }) {

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T04:43:56.262610Z",
+  "attachments": [
+    {
+      "case": "app.tabs.17: the room under the last line and the bar itself both stand on the phone's safe area > app.tabs.17: the room under the last line and the bar itself both stand on the phone's safe area",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    }
+  ],
+  "code_tree": "52d937ebb5ac03fa948fc82ddaed42985d856ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c4b5071313c97357456fa6dad37b6726838680e5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 68,
+  "scenario_id": "app.tabs.17",
+  "schema": 1,
+  "staging_id": "a2f280e9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

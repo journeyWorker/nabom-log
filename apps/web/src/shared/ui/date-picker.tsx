@@ -34,8 +34,11 @@ export function DatePicker({
   min = todayOf(),
   initialMonth,
   hint,
+  selected,
 }: {
   readonly onSelect: (date: LocalDate) => void;
+  /** The day that is chosen now, drawn as chosen (a picker whose choice is not the end of it). */
+  readonly selected?: LocalDate;
   readonly min?: LocalDate;
   readonly initialMonth?: YearMonth;
   /** One line under the month, for a rule the picker enforces. */
@@ -45,6 +48,7 @@ export function DatePicker({
     <div className="flex flex-col gap-2">
       <Calendar
         mode="single"
+        {...(selected === undefined ? {} : { selected: dayOf(selected) })}
         onSelect={(day) => {
           if (day !== undefined) onSelect(dateOf(day));
         }}

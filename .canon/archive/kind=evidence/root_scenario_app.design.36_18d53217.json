@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T04:42:39.564707Z",
+  "attachments": [
+    {
+      "case": "app.design.36: C-422: the day's page has the holiday's name in its own line, there before the read ends > app.design.36: 한글날 has its name in the holiday colour in a line that stands from the first frame; a day that is none has the line empty",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    },
+    {
+      "case": "app.design.36: C-422: the day's page has the holiday's name in its own line, there before the read ends > app.design.36: an ordinary day has the line and no words",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "22f146eff2086a9f17d589b11a172686f6f0f3cdd529bffd51db0092369ac709"
+    }
+  ],
+  "code_tree": "52d937ebb5ac03fa948fc82ddaed42985d856ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c4b5071313c97357456fa6dad37b6726838680e5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 185,
+  "scenario_id": "app.design.36",
+  "schema": 1,
+  "staging_id": "40279e30",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

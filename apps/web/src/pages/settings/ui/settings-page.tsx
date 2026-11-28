@@ -9,6 +9,7 @@ import { AppBar } from "~/shared/ui/index.ts";
 import { InstallRow } from "./install-row.tsx";
 import { LogoutRow } from "./logout-row.tsx";
 import { SettingsRow } from "./settings-row.tsx";
+import { WeatherRow } from "./weather-row.tsx";
 
 const LIST = "divide-y divide-border overflow-hidden rounded-surface border border-border bg-card";
 
@@ -40,6 +41,9 @@ export function SettingsPage() {
         <ul className={LIST}>
           <SettingsRow to="/routines" label={m.routine_manage()} />
           <SettingsRow to="/moods" label={m.record_manage()} />
+        </ul>
+        <ul className={LIST}>
+          <WeatherRow />
         </ul>
         <ul className={LIST}>
           <SettingsRow to="/feedback" label={m.feedback_entry()} />

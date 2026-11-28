@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlanPageUI",
+    "role": "implementer",
+    "session_id": "PlanPageUI"
+  },
+  "at": "2026-11-28T11:33:26.484269Z",
+  "attachments": [
+    {
+      "case": "app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다 > app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results-plan.xml",
+      "sha256": "9ce0fe8c6f58c347ce4a7cc86436b760a710238191c7fa2c15e79a95caac1558"
+    }
+  ],
+  "code_tree": "1672e2ad38d80b04f590e128b591f6302daabe65",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results-plan.xml"
+  },
+  "evidence_sha": "d99feb951aa7aec47b341d5ec842ea34b02f49f4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.plan.02",
+  "schema": 1,
+  "staging_id": "f72c9c20",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

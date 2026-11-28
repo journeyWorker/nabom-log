@@ -1,0 +1,180 @@
+/**
+ * The time axis of a day (docs/design/service-v3/02-flows-and-wireframes.md 2.2 and 3): where a plan with a time stands on
+ * the 24 hours, how plans that overlap share the width, and where a press on a free place puts a new block. Minutes
+ * are minutes since midnight; the screen turns them into pixels with `HOUR_PX`.
+ */
+import type { Entry } from "~/entities/plan-item/index.ts";
+import { hoursAndMinutes, makeTime, type ClockTime } from "~/shared/lib/clock.ts";
+
+/** An hour is 56px (`--spacing-hour`), so a quarter of an hour is 14px. */
+export const HOUR_PX = 56;
+export const DAY_MINUTES = 24 * 60;
+/** A press on a free place begins its block at the half hour before it. */
+export const SNAP_MINUTES = 30;
+/** A block of a new plan is an hour long. */
+export const NEW_MINUTES = 60;
+/** No block is shorter than a quarter of an hour. */
+export const MIN_MINUTES = 15;
+/** A block is at least 44px tall to be pressed: how many minutes that is. Blocks that would touch it are drawn side by side. */
+export const TARGET_MINUTES = Math.ceil((44 / HOUR_PX) * 60);
+/** More than this many plans at one time and the rest is `+N`. */
+export const SIDE_BY_SIDE = 2;
+/** The last time a plan can end at: five minutes before midnight, the last step of the wheel. */
+const LAST_END = DAY_MINUTES - 5;
+
+/** The room above the first hour's line, where its label is half over the line. */
+export const AXIS_TOP_ROOM = 12;
+/** How far under the top of the scroll the hour the day opens on is put: its label is drawn above its line (10px), and is whole. */
+export const LABEL_LEAD = 18;
+/** The height of the line that stands over the axis once the band has gone by (`passed-line.tsx`). */
+export const PASSED_LINE_PX = 48;
+
+export const toPx = (minutes: number): number => (minutes / 60) * HOUR_PX;
+export const toMinutes = (time: ClockTime): number => {
+  const { h, m } = hoursAndMinutes(time);
+  return h * 60 + m;
+};
+export const toTime = (minutes: number): ClockTime =>
+  makeTime(Math.floor(minutes / 60), minutes % 60);
+
+export interface TimeBlock {
+  readonly entry: Entry;
+  readonly start: number;
+  /** The end the plan has; one hour after the start when it has none. */
+  readonly end: number;
+  /** Where it was planned, when it is done and really took another time: the block stands where it really was and the plan is the dotted place. */
+  readonly planned?: { readonly start: number; readonly end: number };
+}
+
+/** The span a time and its end make: an hour long when the end is missing or not after the start. */
+const spanOf = (from: ClockTime, to: ClockTime | undefined): { start: number; end: number } => {
+  const start = Math.min(toMinutes(from), DAY_MINUTES - MIN_MINUTES);
+  const given = to === undefined ? undefined : toMinutes(to);
+  const end =
+    given !== undefined && given > start
+      ? Math.min(given, DAY_MINUTES)
+      : Math.min(start + NEW_MINUTES, DAY_MINUTES);
+  return { start, end };
+};
+
+/**
+ * The block of a plan at a time; `undefined` for a plan that is all day, over several days or has no time. A plan that is
+ * done stands where it really was (`actual`); where it was planned stays as the trace when that is another place.
+ */
+export const blockOf = (entry: Entry): TimeBlock | undefined => {
+  if (entry.when?.kind !== "timed") return undefined;
+  const planned = spanOf(entry.when.start, entry.when.end);
+  const actual =
+    entry.state === "done" && entry.actual !== undefined
+      ? spanOf(entry.actual.start, entry.actual.end)
+      : undefined;
+  return actual === undefined || (actual.start === planned.start && actual.end === planned.end)
+    ? { entry, ...planned }
+    : { entry, ...actual, planned };
+};
+
+/** How far down a block is drawn to: as far as the plan goes, and as far as its 44px press area needs. */
+const drawnEnd = (block: TimeBlock): number => Math.max(block.end, block.start + TARGET_MINUTES);
+
+export interface Placed {
+  readonly block: TimeBlock;
+  /** Its column among the `cols` that stand side by side. */
+  readonly col: number;
+  readonly cols: number;
+}
+
+export interface Cluster {
+  /** The key of its first block: it names the cluster while it is opened out. */
+  readonly key: string;
+  readonly top: number;
+  readonly placed: ReadonlyArray<Placed>;
+  /** The plans past `SIDE_BY_SIDE` that are not drawn: `+N`. */
+  readonly hidden: ReadonlyArray<TimeBlock>;
+}
+
+/**
+ * Splits the blocks into the groups that overlap and gives each block its column. Two plans at the same time stand
+ * side by side; three or more are two and `+N` until the group is opened out (`opened` holds the keys of the groups
+ * that are), when they all stand side by side.
+ */
+export const layoutDay = (
+  blocks: ReadonlyArray<TimeBlock>,
+  opened: ReadonlySet<string> = new Set(),
+): ReadonlyArray<Cluster> => {
+  const sorted = blocks.toSorted(
+    (a, b) => a.start - b.start || b.end - a.end || a.entry.key.localeCompare(b.entry.key),
+  );
+  const groups: Array<Array<TimeBlock>> = [];
+  let reach = -1;
+  for (const block of sorted) {
+    const last = groups.at(-1);
+    if (last !== undefined && block.start < reach) {
+      last.push(block);
+      reach = Math.max(reach, drawnEnd(block));
+    } else {
+      groups.push([block]);
+      reach = drawnEnd(block);
+    }
+  }
+  return groups.map((group): Cluster => {
+    const ends: number[] = [];
+    const columnOf = group.map((block) => {
+      const free = ends.findIndex((end) => end <= block.start);
+      const col = free === -1 ? ends.length : free;
+      ends[col] = drawnEnd(block);
+      return col;
+    });
+    const key = group[0]?.entry.key ?? "";
+    const wide = ends.length;
+    const limit = opened.has(key) ? wide : Math.min(wide, SIDE_BY_SIDE);
+    const placed: Placed[] = [];
+    const hidden: TimeBlock[] = [];
+    group.forEach((block, index) => {
+      const col = columnOf[index] ?? 0;
+      if (col < limit) placed.push({ block, col, cols: limit });
+      else hidden.push(block);
+    });
+    return { key, top: group[0]?.start ?? 0, placed, hidden };
+  });
+};
+
+/**
+ * Where a press at `minutes` puts a new block: at the half hour before it, an hour long. A plan that is there already
+ * moves it to that plan's end, and a plan that comes sooner than the hour ends it there (a block is a quarter of an
+ * hour at least).
+ */
+export const newSlot = (
+  minutes: number,
+  blocks: ReadonlyArray<TimeBlock>,
+): { readonly start: number; readonly end: number } => {
+  let start = Math.min(
+    Math.floor(minutes / SNAP_MINUTES) * SNAP_MINUTES,
+    DAY_MINUTES - SNAP_MINUTES,
+  );
+  for (;;) {
+    const over = blocks.find((block) => block.start <= start && start < block.end);
+    if (over === undefined) break;
+    start = over.end;
+  }
+  start = Math.min(start, DAY_MINUTES - MIN_MINUTES);
+  const next = Math.min(
+    DAY_MINUTES,
+    ...blocks.filter((block) => block.start > start).map((block) => block.start),
+  );
+  const end = Math.min(start + NEW_MINUTES, next, LAST_END);
+  return { start, end: Math.max(end, Math.min(start + MIN_MINUTES, LAST_END)) };
+};
+
+/** Where the axis starts to be shown: an hour before now (today), or before the first plan, or at 8 in the morning. */
+export const firstSight = (
+  today: boolean,
+  now: number,
+  blocks: ReadonlyArray<TimeBlock>,
+): number => {
+  const first = blocks.reduce<number | undefined>(
+    (soonest, block) => (soonest === undefined ? block.start : Math.min(soonest, block.start)),
+    undefined,
+  );
+  const at = today ? now : (first ?? 8 * 60 + 60);
+  return Math.max(0, at - 60);
+};

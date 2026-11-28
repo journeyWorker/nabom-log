@@ -4,6 +4,7 @@ import { emptyAccount } from "./account/index.ts";
 import { emptyRecord } from "./record/seed.ts";
 import { emptyRoutine } from "./routine/index.ts";
 import { seedState } from "./seed.ts";
+import { emptyWeather } from "./weather/index.ts";
 import type { MockState } from "./types.ts";
 
 export type { MockState } from "./types.ts";
@@ -20,6 +21,7 @@ export const getState = (today: string): MockState => {
   // a state kept before the `data` plugin was mocked has none
   state.data ??= emptyData();
   state.account ??= emptyAccount();
+  state.weather ??= emptyWeather();
   return state;
 };
 
@@ -40,6 +42,7 @@ export const resetState = (today: string, empty = false): MockState => {
         data: emptyData(),
         account: emptyAccount(),
         feedback: [],
+        weather: emptyWeather(),
         applied: {},
       }
     : fresh;

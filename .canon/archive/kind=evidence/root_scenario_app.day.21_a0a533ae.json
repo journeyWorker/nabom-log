@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:53:08.109595Z",
+  "attachments": [
+    {
+      "case": "app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once > app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "8d39c56569e9dc8ddd5ffde4125b076a30691f9bb3d40848d757af7ddb5db9de"
+    }
+  ],
+  "code_tree": "86d039b275fee94d230ad9931547c809399af391",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "63a38edee0e895f1d62cbd21e47fa7595bc5396c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 77,
+  "scenario_id": "app.day.21",
+  "schema": 1,
+  "staging_id": "188b5c96",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

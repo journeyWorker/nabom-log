@@ -116,7 +116,8 @@ describe("the month is in the address", () => {
   const last = shiftMonth(monthOf(today), -1);
 
   test("schedule.month.03: an address with a month keeps it, and the head says its year and month", () => {
-    expect(validate({ m: last, d: `${last}-05` })).toEqual({ m: last });
+    expect(validate({ m: last, d: `${last}-05` })).toEqual({ m: last, d: `${last}-05` });
+    expect(validate({ m: last, d: "2026-13-40" })).toEqual({ m: last });
     expect(formatMonthTitle(last)).toBe(`${last.slice(0, 4)}년 ${Number(last.slice(5))}월`);
   });
 

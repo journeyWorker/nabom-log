@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:07:07.349019Z",
+  "attachments": [
+    {
+      "case": "app.design.23: C-409: a row's own action is in the body's colour; red text is for the one danger of a screen > app.design.23: 폐기 on the access keys, 취소 on the invites and 지우기 on a refused record are not red",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.design.23: C-409: a row's own action is in the body's colour; red text is for the one danger of a screen > app.design.23: 삭제 of a plan's detail, the one danger of its screen, is the red text",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 200,
+  "scenario_id": "app.design.23",
+  "schema": 1,
+  "staging_id": "49a9e60b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

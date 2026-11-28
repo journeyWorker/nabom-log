@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:07:51.369019Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.07: the device cannot keep the write > app.feedbackform.07: the page stays with the kind and the words and says why, and a second press, once there is room, keeps it under the key it was first sent with",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "app.feedbackform.07: the device cannot keep the write > app.feedbackform.07: with a connection the server's answer is all that is needed: a full device does not stop a report the server takes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 131,
+  "scenario_id": "app.feedbackform.07",
+  "schema": 1,
+  "staging_id": "870ce88c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

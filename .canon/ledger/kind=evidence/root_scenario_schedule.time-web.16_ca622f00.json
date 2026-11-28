@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:22:00.864831Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.16: a plan that is done has nothing to postpone > schedule.time-web.16: 미루기 is not drawn and its place is held, so 삭제 stands where it does on a plan that is open; the date is not changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 105,
+  "scenario_id": "schedule.time-web.16",
+  "schema": 1,
+  "staging_id": "3508577d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

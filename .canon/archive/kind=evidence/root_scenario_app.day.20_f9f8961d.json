@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:20:57.334628Z",
+  "attachments": [
+    {
+      "case": "app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing > app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 56,
+  "scenario_id": "app.day.20",
+  "schema": 1,
+  "staging_id": "321a6f35",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

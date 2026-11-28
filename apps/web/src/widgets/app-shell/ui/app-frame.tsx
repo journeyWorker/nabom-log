@@ -13,15 +13,15 @@ import {
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { useWide } from "~/shared/lib/use-wide.ts";
+import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { useTabs } from "../model/use-tabs.ts";
-import { CELL_FRAME, MonthFrame, StartPlace } from "./month-frame.tsx";
+import { CELL_FRAME, MonthFrame } from "./month-frame.tsx";
 import { Navigation } from "./tab-bar.tsx";
 
 /** The paper's frame while the app opens: the width of the screens, the room for the tabs, and the tabs. Each screen puts its own frame inside. */
 export function PendingFrame({ children }: { readonly children: ReactNode }) {
   const tabs = useTabs();
-  const wide = useWide();
+  const wide = useWindowClass().nav === "rail";
   return (
     <>
       <Navigation tabs={tabs} wide={wide} where="side" />
@@ -54,14 +54,21 @@ export function DayFrame({ date = todayOf() }: { readonly date?: string }) {
 
 /**
  * The paper while the app opens and the person is being read: this month's head, its empty frame and the tabs, in the
- * places the calendar will put them, so nothing jumps when the real screen comes. This month keeps the room of the
- * first month's two lines under the grid (`StartPlace`), as the calendar does while it reads.
+ * places the calendar will put them, so nothing jumps when the real screen comes: the head and six rows are the height of the
+ * window between the head and the tabs, as the calendar's are.
  */
-export function AppFrame({ month = monthOf(todayOf()) }: { readonly month?: YearMonth }) {
+export function AppFrame({
+  month = monthOf(todayOf()),
+  below,
+}: {
+  readonly month?: YearMonth;
+  /** What is under the six rows, seen by scrolling (a test puts a long body there: the head must stay over it). */
+  readonly below?: ReactNode;
+}) {
   const { year, month: monthNumber } = partsOf(`${month}-01`);
   return (
     <PendingFrame>
-      <main aria-busy className="flex flex-1 flex-col gap-3 pb-4">
+      <main aria-busy className="flex flex-col">
         <AppBar
           title={formatMonthHead(month)}
           titleLabel={formatMonthTitle(month)}
@@ -77,7 +84,7 @@ export function AppFrame({ month = monthOf(todayOf()) }: { readonly month?: Year
             </div>
           }
         />
-        <div className="flex flex-1 flex-col gap-2">
+        <div className="flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-appbar)-env(safe-area-inset-top))] flex-col">
           <MonthFrame
             month={month}
             label={m.calendar_grid_label({ year, month: monthNumber })}
@@ -93,11 +100,8 @@ export function AppFrame({ month = monthOf(todayOf()) }: { readonly month?: Year
               </div>
             )}
           />
-          <p aria-hidden className="tabular px-page text-label">
-            <span className="text-title">&nbsp;</span>
-          </p>
-          {month === monthOf(todayOf()) && <StartPlace />}
         </div>
+        {below}
       </main>
     </PendingFrame>
   );

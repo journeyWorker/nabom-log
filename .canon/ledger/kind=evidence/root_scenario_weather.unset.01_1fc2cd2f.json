@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-28T09:40:40.386564Z",
+  "attachments": [
+    {
+      "case": "weather: a deployment with no keys > weather.unset.01: the weather is empty, not an error; the service is not asked without a key; plans are written as ever",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/weather-rain/junit.xml",
+      "sha256": "b2a3fd7ce22dc7c7ea1d2a730f6e81e524dc55c9a747cccfb64e8db0faa236a5"
+    }
+  ],
+  "code_tree": "d539dce4a52a849bdd3ae55121e0c3e85e554516",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/weather-rain/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run, 58 tests passed (weather)"
+  },
+  "evidence_sha": "aee06a75b45e1239377cbb1d5eafd2faae71df36",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "weather.unset.01",
+  "schema": 1,
+  "staging_id": "a15f0014",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

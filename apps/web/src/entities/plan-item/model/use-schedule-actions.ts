@@ -4,7 +4,6 @@
  */
 import {
   monthlyRrule,
-  type DayTime,
   type ItemParent,
   type PlaceChange,
   type Timed,
@@ -14,7 +13,7 @@ import { useMemo } from "react";
 import { useSync } from "~/shared/sync/index.ts";
 import type { Entry } from "./entry.ts";
 import type { Category, Placement, PlanItem } from "~/shared/api/index.ts";
-import { formatShort, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { formatShort, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { euro } from "~/shared/lib/josa.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -42,6 +41,9 @@ const seenOf = (item: SomedayCheck): PlanItem => ({
   outcome: "open",
 });
 
+/** The line under a to-do that was left as done today stays this long (D-brief todo-tab F3). */
+const CHECKED_TOAST_MS = 4000;
+
 export interface ScheduleActions {
   /** `parent`: the plan or event a to-do hangs on (only a to-do hangs). */
   readonly add: (
@@ -55,15 +57,11 @@ export interface ScheduleActions {
     outdoor?: boolean;
     parent?: ItemParent;
   }) => Promise<boolean>;
-  /** A plan that repeats every month on a day; a repeat has a time but does not span days. */
-  readonly addRepeating: (input: {
-    title: string;
-    category: Category;
-    byMonthDay: number;
-    start: LocalDate;
-    when?: DayTime;
-    memo?: string;
-  }) => Promise<boolean>;
+  /**
+   * A plan on one day becomes the first occurrence of a repeat every month, on the day it is on: one write the server
+   * decides whole (it takes the plan away, makes the rule and lets go of the to-dos that hung on it).
+   */
+  readonly repeatMonthly: (entry: Entry) => Promise<boolean>;
   readonly toggle: (entry: Entry) => Promise<boolean>;
   /**
    * A to-do with no day is checked: it is put on today and done there, in one write, and stays in no day's plan (a bonus).
@@ -184,16 +182,14 @@ export const useScheduleActions = (): ScheduleActions => {
           ...(outdoor === true ? { outdoor } : {}),
           ...(parent === undefined ? {} : { parent }),
         }),
-      addRepeating: ({ title, category, byMonthDay, start, when, memo }) =>
-        write("plan-series.create", {
-          id: newId("ser"),
-          title,
-          category,
-          rrule: monthlyRrule(byMonthDay),
-          start,
-          ...(when === undefined || when.kind === "allDay" ? {} : { when }),
-          ...(memo === undefined || memo === "" ? {} : { memo }),
-        }),
+      repeatMonthly: (entry) =>
+        entry.ref.kind === "item"
+          ? write("plan-items.repeat", {
+              id: entry.ref.id,
+              seriesId: newId("ser"),
+              rrule: monthlyRrule(partsOf(entry.on).day),
+            })
+          : Promise.resolve(false),
       toggle: (entry) => {
         const today = todayOf();
         if (entry.ref.kind === "item")
@@ -215,6 +211,7 @@ export const useScheduleActions = (): ScheduleActions => {
         if (sent)
           showToast({
             message: m.someday_checked_toast(),
+            timeout: CHECKED_TOAST_MS,
             action: {
               label: m.common_undo(),
               onClick: () =>

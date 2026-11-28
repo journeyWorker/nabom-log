@@ -2708,5 +2708,342 @@
       "trial-item",
       "list"
     ]
+  },
+  {
+    "name": "weather-days.list",
+    "method": "GET",
+    "path": "/v1/weather-days",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The weather of the days from today to ten days after it, for a place or your own: hours of the short-term forecast, halves of the mid-term one",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "weather-day",
+      "list"
+    ]
+  },
+  {
+    "name": "weather-days.list",
+    "method": "QUERY",
+    "path": "/v1/weather-days",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The weather of the days from today to ten days after it, for a place or your own: hours of the short-term forecast, halves of the mid-term one",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "weather-day",
+      "list"
+    ]
+  },
+  {
+    "name": "profiles.get",
+    "method": "GET",
+    "path": "/v1/profiles/{id}",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "Your profile: the city, county or district you live in",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "profile",
+      "get"
+    ]
+  },
+  {
+    "name": "profiles.update",
+    "method": "PATCH",
+    "path": "/v1/profiles/{id}",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "write",
+    "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "profile",
+      "update"
+    ]
+  },
+  {
+    "name": "push-subscriptions.list",
+    "method": "GET",
+    "path": "/v1/push-subscriptions",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The devices of yours that take notifications",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "push-subscription",
+      "list"
+    ]
+  },
+  {
+    "name": "push-subscriptions.list",
+    "method": "QUERY",
+    "path": "/v1/push-subscriptions",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The devices of yours that take notifications",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "push-subscription",
+      "list"
+    ]
+  },
+  {
+    "name": "push-subscriptions.create",
+    "method": "POST",
+    "path": "/v1/push-subscriptions",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "write",
+    "summary": "Let a device take notifications: the browser's address and keys; the same address is one line and gives its keys again",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "push-subscription",
+      "create"
+    ]
+  },
+  {
+    "name": "push-subscriptions.delete",
+    "method": "DELETE",
+    "path": "/v1/push-subscriptions/{id}",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "destructive",
+    "summary": "Stop notifications to a device",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "push-subscription",
+      "delete"
+    ]
+  },
+  {
+    "name": "rain-notices.list",
+    "method": "GET",
+    "path": "/v1/rain-notices",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The rain and snow expected for your outdoor plans in the next ten days, with the ones you said to leave where they are",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rain-notice",
+      "list"
+    ]
+  },
+  {
+    "name": "rain-notices.list",
+    "method": "QUERY",
+    "path": "/v1/rain-notices",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The rain and snow expected for your outdoor plans in the next ten days, with the ones you said to leave where they are",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rain-notice",
+      "list"
+    ]
+  },
+  {
+    "name": "rain-notices.dismiss",
+    "method": "POST",
+    "path": "/v1/rain-notices/{id}/dismiss",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "write",
+    "summary": "Leave the plan where it is: its line does not come back and no notification is sent for it as it is now; a new day or time asks again",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "PLAN_ITEM_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rain-notice",
+      "dismiss"
+    ]
+  },
+  {
+    "name": "push-key",
+    "method": "GET",
+    "path": "/v1/push-key",
+    "plugin": "weather",
+    "port": "weather/Weather",
+    "effect": "read",
+    "summary": "The public key a device subscribes to notifications with",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "push-key"
+    ]
   }
 ]

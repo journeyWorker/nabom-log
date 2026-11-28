@@ -26,6 +26,8 @@ import {
   waitFor,
   within,
   theDay,
+  theDayAsDrawn,
+  pageOfPlan,
 } from "./support/dom.tsx";
 import { said, slotButton } from "./support/status.ts";
 import { deviceOf } from "./support/device-store.ts";
@@ -181,13 +183,14 @@ describe("app.design.34: C-420: the burst of a landing sticker flies out of the 
 });
 
 describe("app.design.35: C-421: what the form says of the first field's words is in the label's line", () => {
-  const FORMS: ReadonlyArray<readonly [string, string, string, RegExp]> = [
-    ["a new routine", "/routines/new", m.routine_name_label(), /./],
-    ["a new access key", "/settings/tokens/new", m.tokens_form_name(), /./],
-    ["a new plan", `/day/${today}/new`, m.day_title_label(), /./],
+  const FORMS: ReadonlyArray<readonly [string, () => string, string, RegExp]> = [
+    ["a new routine", () => "/routines/new", m.routine_name_label(), /./],
+    ["a new access key", () => "/settings/tokens/new", m.tokens_form_name(), /./],
+    ["a plan", () => pageOfPlan(), m.day_title_label(), /./],
   ];
-  for (const [name, path, label] of FORMS)
+  for (const [name, pathOf, label] of FORMS)
     test(`app.design.35: ${name}: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label`, async () => {
+      const path = pathOf();
       const first = await openApp(path);
       const field = await screen.findByRole("textbox", { name: label });
       await first.user.type(field, "쓰다 만");
@@ -224,7 +227,7 @@ describe("app.design.36: C-422: the day's page has the holiday's name in its own
     serverTakesTime(200);
     const year = thisYear;
     await openApp(`/day/${year}-10-09`);
-    const layer = await theDay();
+    const layer = await theDayAsDrawn();
     const line = layer.querySelector("[data-slot=holiday-name]") as HTMLElement;
     expect(line).not.toBeNull();
     expect(line.textContent).toBe("");
@@ -233,7 +236,7 @@ describe("app.design.36: C-422: the day's page has the holiday's name in its own
     expect(layer.querySelector("[data-slot=holiday-name]")).toBe(line);
     expect(line.className).toContain("text-holiday");
     // the cell of the calendar says it for a reader, as before
-    expect(screen.getByRole("heading", { level: 1, name: new RegExp(`10월 9일`) })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: new RegExp(`10월 9일`) })).toBeTruthy();
   });
 
   test("app.design.36: an ordinary day has the line and no words", async () => {

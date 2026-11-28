@@ -390,7 +390,6 @@ describe("app.pwa.08: a month that cannot be read with no connection", () => {
           month,
           openDay: undefined,
           onSelectDay: () => {},
-          onAddToday: () => {},
         }),
         monthWorld(month, { failing: ["items"] }),
       ),

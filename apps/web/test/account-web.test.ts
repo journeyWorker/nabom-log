@@ -94,7 +94,6 @@ describe("account.sync.07: the plans of the other device cannot be read", () => 
           month,
           openDay: undefined,
           onSelectDay: () => {},
-          onAddToday: () => {},
         }),
         monthWorld(month, { failing: ["items", "occurrences"] }),
       ),

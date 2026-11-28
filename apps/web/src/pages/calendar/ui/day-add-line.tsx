@@ -1,36 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
-import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { handOverDraft } from "~/shared/outbox/index.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { Button, TextField } from "~/shared/ui/index.ts";
-import { newFields, ScheduleFields, TITLE_MAX } from "../model/schedule-fields.ts";
+import { TextField } from "~/shared/ui/index.ts";
+import { TITLE_MAX } from "../model/schedule-fields.ts";
 
 /**
- * `일정 추가` at the foot of the day's list: a title and Enter make an all-day plan on that day, and the field is empty
- * again with the focus where it was, for the next one (three titles, three Enters, three lines). An empty title and Enter
- * do nothing, and say nothing. `자세히` opens the page of a plan with the title that was being typed.
+ * `일정 추가` at the end of the band of what has no time: a title and Enter make an all-day plan on that day, and the field
+ * is empty again with the focus where it was, for the next one (three titles, three Enters, three lines). An empty title
+ * and Enter do nothing, and say nothing. There is no `자세히`: what a plan has besides its title (a repeat, a note) is put in
+ * on its own page, once it is made (D47).
  *
- * The field is 10rem wide at least: where the row has not that room (a window of 200px, the text of the device twice as large)
- * the field goes under the mark and the button, whole, and is not a sliver beside them.
+ * The field is 10rem wide at least: where the row has not that room (a window of 200px, the text of the device twice as
+ * large) it goes under the mark, whole, and is not a sliver beside it.
  *
- * The page of the day scrolls, not a sheet: the field keeps a place above the tab bar (`scroll-mb`) and is brought into view
- * after each line, so the soft keyboard never covers it. `rows` is how many lines the day has: when it changes, the
- * focused field is scrolled to again, because the new line pushed it down.
+ * The field keeps a place above the tab bar (`scroll-mb`) and is brought into view after each line, so the soft keyboard
+ * never covers it. `rows` is how many lines the day has: when it changes, the focused field is scrolled to again, because
+ * the new line pushed it down.
  */
 export function DayAddLine({
   date,
   rows,
-  onMore,
+  onAdded,
 }: {
   readonly date: LocalDate;
   readonly rows: number;
-  readonly onMore: () => void;
+  /** A line was written: the band opens out what it had folded, so the new line is seen where it was put (at the end). */
+  readonly onAdded: () => void;
 }) {
   const actions = useScheduleActions();
-  const owner = useViewer().data?.id;
   const [title, setTitle] = useState("");
   const form = useRef<HTMLFormElement>(null);
 
@@ -44,23 +43,11 @@ export function DayAddLine({
     if (trimmed === "") return;
     /* the field is empty at once, so the next title can be typed while the line is put on the device */
     setTitle("");
+    onAdded();
     void actions.add({ title: trimmed, category: "todo", on: date }).then((kept) => {
       // a write the device could not keep says so; what was typed is put back unless something else was typed since
       if (!kept) setTitle((now) => (now === "" ? trimmed : now));
     });
-  };
-
-  const more = async (): Promise<void> => {
-    const trimmed = title.trim();
-    if (owner !== undefined && trimmed !== "")
-      await handOverDraft({
-        owner,
-        page: `schedule-new:${date}`,
-        schema: ScheduleFields,
-        value: { ...newFields(date), title: trimmed },
-      });
-    setTitle("");
-    onMore();
   };
 
   return (
@@ -88,9 +75,6 @@ export function DayAddLine({
         maxLength={TITLE_MAX}
         className="min-w-40 flex-1 basis-40"
       />
-      <Button type="button" variant="ghost" size="touch" onClick={() => void more()}>
-        {m.day_details()}
-      </Button>
     </form>
   );
 }

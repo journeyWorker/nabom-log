@@ -14,4 +14,5 @@ export const setup = defineProductSetup({
   routine: {},
   schedule: {},
   trial: {},
+  weather: {},
 });

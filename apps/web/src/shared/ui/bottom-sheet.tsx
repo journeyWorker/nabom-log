@@ -1,8 +1,53 @@
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { motion } from "motion/react";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { lastPressedBox, placeBeside, watchPresses } from "../lib/window/index.ts";
 import { Drawer, DrawerOverlay, DrawerPortal } from "./drawer.tsx";
 import { SHEET_MAX_SHARE, useSheetFit } from "./motion/index.ts";
+
+/** The width of the small window a sheet is from 600px. */
+const WINDOW_WIDTH = 360;
+
+watchPresses();
+
+/**
+ * Where the small window stands, as the custom properties the style reads (`--sheet-left`, `--sheet-top`,
+ * `--sheet-bottom`, `--sheet-max`): beside what was pressed when the sheet opened, and again when the window is folded,
+ * unfolded or turned while it is open. Under 600px the properties are not read.
+ */
+function useWindowPlace(open: boolean): CSSProperties {
+  const [style, setStyle] = useState<CSSProperties>({});
+  const pressedAt = useRef<DOMRect | undefined>(undefined);
+  if (open && pressedAt.current === undefined) pressedAt.current = lastPressedBox();
+  if (!open) pressedAt.current = undefined;
+  useEffect(() => {
+    if (!open) return undefined;
+    const place = (): void => {
+      const where = placeBeside(
+        pressedAt.current,
+        { width: window.innerWidth, height: window.innerHeight },
+        WINDOW_WIDTH,
+      );
+      setStyle({
+        "--sheet-left": `${where.left}px`,
+        "--sheet-top": where.top === undefined ? "auto" : `${where.top}px`,
+        "--sheet-bottom": where.bottom === undefined ? "auto" : `${where.bottom}px`,
+        "--sheet-max": `${where.maxHeight}px`,
+      } as CSSProperties);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
+  return style;
+}
 
 /**
  * The sheet of this app on the bottom edge: the width of the phone column, round at the top, with the handle, the
@@ -23,7 +68,8 @@ import { SHEET_MAX_SHARE, useSheetFit } from "./motion/index.ts";
  *
  * The movement is CSS transitions on `transform` and `opacity` (Base UI moves the sheet by its own swipe variables,
  * so this is the one place the movement is not `motion`; docs/design/system/motion.md): 200ms ease-out in, 150ms
- * ease-in out, and the finger's release speed shortens the way out. What is not Base UI's: the body's height slides
+ * ease-in out, and the finger's release speed shortens the way out. From 600px it is not a sheet but a small window,
+ * 360px wide, beside what was pressed (`placeBeside`): the same element, its style changed, so what is in it stays. What is not Base UI's: the body's height slides
  * when its content changes (`useSheetFit`, which also tells the toast where the sheet's upper edge is).
  */
 export function BottomSheet({
@@ -36,6 +82,7 @@ export function BottomSheet({
   readonly children: ReactNode;
 }) {
   const popup = useRef<HTMLDivElement | null>(null);
+  const window_ = useWindowPlace(open);
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const take = useCallback((element: HTMLDivElement | null) => {
     popup.current = element;
@@ -47,7 +94,10 @@ export function BottomSheet({
         {/* a page (`PageShell`) makes all that is outside it inert; this is a top layer it leaves alone */}
         <DrawerPortal data-top-layer="">
           <DrawerOverlay className="bg-scrim duration-150 ease-out supports-backdrop-filter:backdrop-blur-none motion-reduce:transition-none data-ending-style:duration-[max(75ms,calc(var(--drawer-swipe-strength)*100ms))] data-ending-style:ease-in" />
-          <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex touch-none items-end justify-center">
+          <DrawerPrimitive.Viewport
+            style={window_}
+            className="fixed inset-0 z-50 flex touch-none items-end justify-center two:block"
+          >
             <DrawerPrimitive.Popup
               ref={take}
               /* a field that has autofocus keeps it; otherwise the sheet itself takes the focus, not its first field */
@@ -59,11 +109,11 @@ export function BottomSheet({
               style={{
                 maxHeight: `calc((100% - var(--drawer-keyboard-inset, 0px)) * ${SHEET_MAX_SHARE})`,
               }}
-              className="pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--drawer-keyboard-inset,0px)))] relative flex w-full max-w-md touch-none flex-col rounded-t-2xl border-t bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition-[transform,opacity] duration-200 ease-out outline-none translate-y-[calc(var(--drawer-keyboard-inset,0px)*-1)] transform-[translate3d(0,var(--drawer-swipe-movement-y),0)] will-change-transform data-ending-style:transform-[translate3d(0,100%,0)] data-ending-style:opacity-0 data-ending-style:duration-[max(75ms,calc(var(--drawer-swipe-strength)*150ms))] data-ending-style:ease-in data-starting-style:transform-[translate3d(0,100%,0)] data-starting-style:opacity-0 data-swiping:duration-0 motion-reduce:transition-none"
+              className="two:absolute two:top-(--sheet-top) two:bottom-(--sheet-bottom) two:left-(--sheet-left) two:w-90 two:max-w-90 two:max-h-(--sheet-max)! two:rounded-sheet two:border two:data-starting-style:transform-none two:data-ending-style:transform-none pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--drawer-keyboard-inset,0px)))] relative flex w-full max-w-md touch-none flex-col rounded-t-2xl border-t bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition-[transform,opacity] duration-200 ease-out outline-none translate-y-[calc(var(--drawer-keyboard-inset,0px)*-1)] transform-[translate3d(0,var(--drawer-swipe-movement-y),0)] will-change-transform data-ending-style:transform-[translate3d(0,100%,0)] data-ending-style:opacity-0 data-ending-style:duration-[max(75ms,calc(var(--drawer-swipe-strength)*150ms))] data-ending-style:ease-in data-starting-style:transform-[translate3d(0,100%,0)] data-starting-style:opacity-0 data-swiping:duration-0 motion-reduce:transition-none"
             >
               <div
                 aria-hidden
-                className="flex h-target shrink-0 cursor-grab select-none items-center justify-center"
+                className="flex h-target shrink-0 cursor-grab select-none items-center justify-center two:hidden"
               >
                 <span className="h-1 w-9 rounded-full bg-input" />
               </div>

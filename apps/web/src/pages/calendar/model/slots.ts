@@ -90,3 +90,36 @@ export const traceOf = (dayEntries: ReadonlyArray<Entry>): Trace | undefined => 
     variant: (Math.abs(tiltOf(first.key)) % 3) as 0 | 1 | 2,
   };
 };
+
+/** The most titles a wide cell (96px and over) writes: one line each. */
+export const MAX_TITLES = 2;
+
+export interface TitleLine {
+  readonly key: string;
+  readonly title: string;
+  readonly category: Category;
+  readonly done: boolean;
+}
+
+/**
+ * What a wide cell writes in the places of the stickers: the titles of the day's plans, two at most, the ones still open
+ * first (they are what is left), and `+N개` for the rest. A postponed plan has none (its trace is the arrow).
+ */
+export const titlesOf = (
+  dayEntries: ReadonlyArray<Entry>,
+): { readonly shown: ReadonlyArray<TitleLine>; readonly more: number } => {
+  const planned = dayEntries.filter((entry) => entry.state !== "postponed");
+  const ordered = [
+    ...planned.filter((entry) => entry.state !== "done"),
+    ...planned.filter((entry) => entry.state === "done"),
+  ];
+  return {
+    shown: ordered.slice(0, MAX_TITLES).map((entry) => ({
+      key: entry.key,
+      title: entry.title,
+      category: entry.category,
+      done: entry.state === "done",
+    })),
+    more: Math.max(0, ordered.length - MAX_TITLES),
+  };
+};

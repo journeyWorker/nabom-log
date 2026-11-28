@@ -2,8 +2,6 @@
   "growth_line_planned": "계획한 일 {total}개 중 {done}개 해냄",
   "growth_line_recovered": "다시 챙긴 일 {count}",
   "growth_line_bonus": "보너스 스티커 {count}",
-  "growth_banner_load_title": "이 달의 숫자를 불러오지 못했어요",
-  "growth_banner_load_detail": "연결을 확인하고 다시 시도해 주세요.",
   "growth_month_page_open": "이 달의 한 장",
   "growth_month_page_title": "{month}월의 한 장",
   "growth_month_page_green": "이번 달도 초록해.",

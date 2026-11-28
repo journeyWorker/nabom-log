@@ -3,7 +3,16 @@ import { describe, expect, test } from "vite-plus/test";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
-import { device, openApp, screen, settle, useApp, waitFor, within } from "./support/dom.tsx";
+import {
+  device,
+  openApp,
+  screen,
+  settle,
+  theDay,
+  useApp,
+  waitFor,
+  within,
+} from "./support/dom.tsx";
 
 useApp();
 
@@ -16,6 +25,7 @@ const MOMENT = 1600;
 
 /** The routine rows have their answer and the plans of the day are there. */
 const ready = async () => {
+  await theDay();
   await screen.findByRole("button", { name: m.routine_row_open({ name: "책 읽기" }) });
   await screen.findByRole("button", { name: m.day_row_open({ title: "방 정리" }) });
 };

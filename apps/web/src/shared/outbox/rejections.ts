@@ -100,6 +100,11 @@ const isConflictReason = (reason: string): reason is PlanItemConflictReason =>
 
 /** A plan item conflict says why, and the sentence follows the reason; any other code has one sentence. */
 const reasonKey = (code: string, row: Pick<RejectedRow, "operation" | "reason" | "field">): Say => {
+  // a plan that was postponed, or came from a postponement, does not become a repeat; one over several days neither
+  if (row.operation === "plan-items.repeat") {
+    if (code === "PLAN_ITEM_CONFLICT" && row.reason === "moved") return m.errors_repeat_moved;
+    if (code === "INPUT_INVALID" && row.field === "/id") return m.errors_repeat_span;
+  }
   if (code === "PLAN_ITEM_CONFLICT" && row.reason !== undefined && isConflictReason(row.reason))
     return CONFLICT_REASONS[row.reason];
   // a time that ends before it starts and a last day that is not after the first say which (the field the server named)

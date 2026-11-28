@@ -4,7 +4,7 @@ import { datedEntries, summarize } from "~/entities/plan-item/model/entry.ts";
 import { linksOf } from "~/entities/plan-item/model/memo.ts";
 import { applyPending } from "~/entities/plan-item/model/overlay.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
-import { monthNumbersOf } from "~/pages/calendar/model/month-summary.ts";
+import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
 import { bandsOf, lanesOf } from "~/pages/calendar/model/bands.ts";
 import {
   changeOf,

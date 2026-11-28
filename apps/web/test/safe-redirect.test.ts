@@ -6,7 +6,7 @@ describe("where a login may send a person: an address of this app, and only that
     "/",
     "/routines",
     "/feedback",
-    "/day/2026-11-26/new",
+    "/day/2026-11-26/items/itm_a",
     "/day/2026-10-03",
     "/day/2026-11-26/items/abc?x=1#top",
   ])("%s is kept", (path) => {

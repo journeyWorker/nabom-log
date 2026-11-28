@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:10:15.315860Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.08: a plan over several days is a band over its cells and a sticker on its last > schedule.time-web.08: the band is on the three cells, round where it begins and ends; the plan is counted and has its place on the last day only",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    },
+    {
+      "case": "schedule.time-web.08: a plan over several days is a band over its cells and a sticker on its last > schedule.time-web.08: the plan is a line on each day with its days written, one check makes one sticker, on the last day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 81,
+  "scenario_id": "schedule.time-web.08",
+  "schema": 1,
+  "staging_id": "acc16a7e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

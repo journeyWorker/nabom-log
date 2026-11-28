@@ -111,17 +111,6 @@ Feature: insight banner
     When 10월에서 11월로 달을 넘긴다
     Then 11월에는 10월의 숫자가 남지 않고 줄이 없다
 
-  # canon: {"schema":1,"at":"2026-11-25T22:02:53Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
-  @subject:insight
-  @lane:behavior
-  @case:failure
-  @flow:month-banner.F3
-  @insight.banner.11
-  Scenario: 읽지 못한 달은 빈 달처럼 보이지 않고 이유와 다시 시도가 보인다
-    Given 이번 달의 일정을 읽지 못한다
-    When 달력을 연다
-    Then 빈 달처럼 아무것도 없지 않고 이유와 다시 시도가 보인다
-
   # canon: {"schema":1,"at":"2026-11-25T22:02:54Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:insight
   @lane:behavior

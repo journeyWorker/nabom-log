@@ -11,12 +11,33 @@ const asked = new Set<string>();
 /** Whoever listens to a media query is told when the answer changes (`motion` reads the setting once and then only listens). */
 const listening = new Set<{ readonly media: string; readonly listener: EventListener }>();
 
+/** The window the device is: a phone upright until a test says otherwise (`device.viewport`). */
+const window_ = { width: 390, height: 844 };
+
+/** One media feature as the device answers it: the widths and heights read against the window, the rest against what a test turned on. */
+const featureHolds = (feature: string): boolean => {
+  const size = /^\(\s*(min|max)-(width|height)\s*:\s*(\d+)px\s*\)$/.exec(feature);
+  if (size !== null) {
+    const [, bound, axis, limit] = size;
+    const value = axis === "width" ? window_.width : window_.height;
+    return bound === "min" ? value >= Number(limit) : value <= Number(limit);
+  }
+  return (
+    (asked.has("reduce") &&
+      feature.includes("prefers-reduced-motion") &&
+      !feature.includes("no-preference")) ||
+    (asked.has("standalone") && feature.includes("display-mode: standalone"))
+  );
+};
+
+/** A media query: its comma-separated alternatives, each an `and` of features. */
 const matchesNow = (query: string): boolean =>
-  (asked.has("reduce") &&
-    query.includes("prefers-reduced-motion") &&
-    !query.includes("no-preference")) ||
-  (asked.has("standalone") && query.includes("display-mode: standalone")) ||
-  (asked.has("wide") && query.includes("min-width: 840px"));
+  query.split(",").some((alternative) =>
+    alternative
+      .split(/\s+and\s+/)
+      .map((part) => part.trim())
+      .every(featureHolds),
+  );
 
 const turn = (name: string, on: boolean): void => {
   if (asked.has(name) === on) return;
@@ -28,8 +49,17 @@ const turn = (name: string, on: boolean): void => {
 export const device = {
   /** The device is set to reduce motion (`prefers-reduced-motion: reduce`). */
   reduceMotion: (on: boolean): void => turn("reduce", on),
-  /** The window is 840px wide or more (an unfolded tablet, a landscape one): `(min-width: 840px)`. */
-  wide: (on: boolean): void => turn("wide", on),
+  /** The window is this many px wide and tall (a fold, an unfold, a turn): every media query on width and height answers for it. */
+  viewport: (width: number, height: number): void => {
+    if (window_.width === width && window_.height === height) return;
+    window_.width = width;
+    window_.height = height;
+    Object.defineProperty(window, "innerWidth", { value: width, configurable: true });
+    Object.defineProperty(window, "innerHeight", { value: height, configurable: true });
+    for (const { listener } of listening) listener(new Event("change"));
+  },
+  /** An unfolded tablet or a landscape one (1024 x 768) when on, a phone upright when off. */
+  wide: (on: boolean): void => device.viewport(on ? 1024 : 390, on ? 768 : 844),
   /** The app runs from the home screen (`display-mode: standalone`). */
   standalone: (on: boolean): void => turn("standalone", on),
 };
@@ -75,4 +105,7 @@ globalThis.ResizeObserver ??= Observer as unknown as typeof ResizeObserver;
 globalThis.IntersectionObserver ??= Observer as unknown as typeof IntersectionObserver;
 
 Element.prototype.scrollIntoView = () => {};
+Element.prototype.scrollTo = function scrollTo(this: Element, options?: ScrollToOptions | number) {
+  if (typeof options === "object") this.scrollTop = options.top ?? this.scrollTop;
+};
 window.scrollTo = () => {};

@@ -17,6 +17,7 @@ import {
   waitingWrites,
   within,
   theDay,
+  goTo,
 } from "./support/dom.tsx";
 import { seenThenCutOff } from "./support/flows.tsx";
 
@@ -140,32 +141,33 @@ describe("schedule.time-web.17: with no connection a plan is added and saved wit
     // the one line, offline
     await user.type(line, "우유 사기{Enter}");
     expect(await within(day).findByText("우유 사기")).toBeTruthy();
-    // the page of a plan, offline: a time and a note
-    await user.type(line, "독서 모임");
-    await user.click(within(day).getByRole("button", { name: m.day_details() }));
+    // the page of the plan that was just written, offline: a time and a note
+    const created = (await waitingWrites())[0];
+    if (created === undefined) throw new Error("the line was not written");
+    const made = (created.input as { id: string }).id;
+    await goTo(`/day/${today}/items/${made}`);
     await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await screen.findByRole("textbox", { name: m.day_memo_label() }));
     await user.paste("합정 책방");
     await user.click(await screen.findByRole("button", { name: m.common_save() }));
     const back = await theDay();
-    // the head of the time, and the line under it, though nothing has gone up
+    // the time is on the block, and the plan is still the one line, though nothing has gone up
     expect(await within(back).findByText("오전 9:00")).toBeTruthy();
-    expect(within(back).getByText("독서 모임")).toBeTruthy();
+    expect(within(back).getAllByText("우유 사기").length).toBeGreaterThan(0);
     const waiting = await waitingWrites();
-    expect(waiting.map((row) => row.operation)).toEqual(["plan-items.create", "plan-items.create"]);
+    expect(waiting.map((row) => row.operation)).toEqual(["plan-items.create", "plan-items.update"]);
     expect(waiting[1]?.input).toMatchObject({
-      title: "독서 모임",
+      id: made,
       when: { kind: "timed", start: "09:00" },
       memo: "합정 책방",
     });
     expect(waiting[0]?.input).not.toHaveProperty("when");
-    expect(mockState().items.some((each) => each.title === "독서 모임")).toBe(false);
+    expect(mockState().items.find((each) => each.title === "우유 사기")).toBeUndefined();
 
     restoreConnection();
     await untilSettled();
-    const kept = mockState().items.find((each) => each.title === "독서 모임");
+    const kept = mockState().items.find((each) => each.title === "우유 사기");
     expect(kept).toMatchObject({ when: { kind: "timed", start: "09:00" }, memo: "합정 책방" });
-    expect(mockState().items.find((each) => each.title === "우유 사기")?.when).toBeUndefined();
     expect(within(await theDay()).getByText("오전 9:00")).toBeTruthy();
   });
 });

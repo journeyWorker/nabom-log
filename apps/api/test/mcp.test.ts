@@ -108,6 +108,7 @@ describe("connecting", () => {
       "record",
       "routine",
       "schedule",
+      "weather",
     ]);
     const schedule = tools.find((each) => each.name === "schedule");
     expect(schedule?.inputSchema.properties.op.enum).toContain("plan-items.create");

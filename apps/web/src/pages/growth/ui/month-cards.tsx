@@ -73,12 +73,7 @@ export function MonthCards({
       <div className="flex flex-col items-start gap-1 px-page">
         <img src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />
         <p className="text-body text-muted-foreground">{m.growth_empty()}</p>
-        <StartRow
-          onClick={() => {
-            const today = todayOf();
-            void navigate({ to: "/day/$date/new", params: { date: today } });
-          }}
-        />
+        <StartRow onClick={() => void navigate({ to: "/day" })} />
       </div>
     );
   }

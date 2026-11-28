@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:36:27.814820Z",
+  "attachments": [
+    {
+      "case": "app.layout.10: where a small window stands > app.layout.10: beside what was pressed, to its right when there is room, else to its left, else in the middle, and never nearer the edge than 24px",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d1be785b4dfc403aacc01a08132c72374ff3f46a1b3b51e154457c8ec1cef339"
+    },
+    {
+      "case": "app.layout.10: where a small window stands > app.layout.10: from the pressed thing's top down in the upper half, from its bottom up in the lower, and in the middle on the foot when nothing was pressed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d1be785b4dfc403aacc01a08132c72374ff3f46a1b3b51e154457c8ec1cef339"
+    }
+  ],
+  "code_tree": "65af09172598b1c43c082a8042a7b9666756a8a7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c2d8b7c5bd4d1169f11a1859e4598db818d2ab83",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "app.layout.10",
+  "schema": 1,
+  "staging_id": "e0d5cc8b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

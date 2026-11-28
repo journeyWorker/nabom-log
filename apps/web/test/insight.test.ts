@@ -8,7 +8,7 @@ import { getState, resetState } from "../mocks/store.ts";
 import { monthInput, momentsInput } from "~/entities/insight/model/queries.ts";
 import { stretchInput } from "~/entities/plan-item/model/queries.ts";
 import type { Snapshot } from "~/entities/plan-item/index.ts";
-import { monthNumbersOf, numbersRangeOf } from "~/pages/calendar/model/month-summary.ts";
+import { monthNumbersOf, numbersRangeOf } from "~/pages/album/model/month-summary.ts";
 import { insightsList } from "~/shared/api/operations-insight.ts";
 import {
   addDays,

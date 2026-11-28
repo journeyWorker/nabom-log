@@ -14,12 +14,14 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
 import { Route as AppAlbumRouteImport } from './routes/_app.album'
 import { Route as AppCalendarRouteImport } from './routes/_app.calendar'
+import { Route as AppDayRouteImport } from './routes/_app.day'
 import { Route as AppFeedbackRouteImport } from './routes/_app.feedback'
 import { Route as AppFeedbackSentRouteImport } from './routes/_app.feedback-sent'
 import { Route as AppGrowthRouteImport } from './routes/_app.growth'
 import { Route as AppInvitesRouteImport } from './routes/_app.invites'
 import { Route as AppMoodsRouteImport } from './routes/_app.moods'
 import { Route as AppRejectedRouteImport } from './routes/_app.rejected'
+import { Route as AppSomedayRouteImport } from './routes/_app.someday'
 import { Route as DevGalleryRouteImport } from './routes/dev.gallery'
 import { Route as LoginIndexRouteImport } from './routes/login.index'
 import { Route as LoginDeniedRouteImport } from './routes/login.denied'
@@ -35,9 +37,14 @@ import { Route as AppSettingsImportRouteImport } from './routes/_app.settings.im
 import { Route as AppSomedayIndexRouteImport } from './routes/_app.someday.index'
 import { Route as AppSomedayIdRouteImport } from './routes/_app.someday.$id'
 import { Route as AppDayDateIndexRouteImport } from './routes/_app.day.$date.index'
-import { Route as AppDayDateNewRouteImport } from './routes/_app.day.$date.new'
 import { Route as AppSettingsTokensIndexRouteImport } from './routes/_app.settings.tokens.index'
 import { Route as AppSettingsTokensNewRouteImport } from './routes/_app.settings.tokens.new'
+import { Route as AppSettingsWeatherIndexRouteImport } from './routes/_app.settings.weather.index'
+import { Route as AppSettingsWeatherRegionRouteImport } from './routes/_app.settings.weather.region'
+import { Route as AppSomedayRoutinesIdRouteImport } from './routes/_app.someday.routines.$id'
+import { Route as AppSomedayRoutinesNewRouteImport } from './routes/_app.someday.routines.new'
+import { Route as AppSomedayWriteEventRouteImport } from './routes/_app.someday.write.event'
+import { Route as AppSomedayWriteScheduleRouteImport } from './routes/_app.someday.write.schedule'
 import { Route as AppDayDateItemsIdRouteImport } from './routes/_app.day.$date.items.$id'
 
 const AppRoute = AppRouteImport.update({
@@ -62,6 +69,11 @@ const AppAlbumRoute = AppAlbumRouteImport.update({
 const AppCalendarRoute = AppCalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDayRoute = AppDayRouteImport.update({
+  id: '/day',
+  path: '/day',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFeedbackRoute = AppFeedbackRouteImport.update({
@@ -94,6 +106,11 @@ const AppRejectedRoute = AppRejectedRouteImport.update({
   path: '/rejected',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSomedayRoute = AppSomedayRouteImport.update({
+  id: '/someday',
+  path: '/someday',
+  getParentRoute: () => AppRoute,
+} as any)
 const DevGalleryRoute = DevGalleryRouteImport.update({
   id: '/dev/gallery',
   path: '/dev/gallery',
@@ -115,9 +132,9 @@ const LoginRevokedRoute = LoginRevokedRouteImport.update({
   getParentRoute: () => LoginRoute,
 } as any)
 const AppDayIndexRoute = AppDayIndexRouteImport.update({
-  id: '/day/',
-  path: '/day/',
-  getParentRoute: () => AppRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppDayRoute,
 } as any)
 const AppRoutinesIndexRoute = AppRoutinesIndexRouteImport.update({
   id: '/routines/',
@@ -155,24 +172,19 @@ const AppSettingsImportRoute = AppSettingsImportRouteImport.update({
   getParentRoute: () => AppRoute,
 } as any)
 const AppSomedayIndexRoute = AppSomedayIndexRouteImport.update({
-  id: '/someday/',
-  path: '/someday/',
-  getParentRoute: () => AppRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppSomedayRoute,
 } as any)
 const AppSomedayIdRoute = AppSomedayIdRouteImport.update({
-  id: '/someday/$id',
-  path: '/someday/$id',
-  getParentRoute: () => AppRoute,
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppSomedayRoute,
 } as any)
 const AppDayDateIndexRoute = AppDayDateIndexRouteImport.update({
-  id: '/day/$date/',
-  path: '/day/$date/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDayDateNewRoute = AppDayDateNewRouteImport.update({
-  id: '/day/$date/new',
-  path: '/day/$date/new',
-  getParentRoute: () => AppRoute,
+  id: '/$date/',
+  path: '/$date/',
+  getParentRoute: () => AppDayRoute,
 } as any)
 const AppSettingsTokensIndexRoute = AppSettingsTokensIndexRouteImport.update({
   id: '/settings/tokens/',
@@ -184,10 +196,41 @@ const AppSettingsTokensNewRoute = AppSettingsTokensNewRouteImport.update({
   path: '/settings/tokens/new',
   getParentRoute: () => AppRoute,
 } as any)
-const AppDayDateItemsIdRoute = AppDayDateItemsIdRouteImport.update({
-  id: '/day/$date/items/$id',
-  path: '/day/$date/items/$id',
+const AppSettingsWeatherIndexRoute = AppSettingsWeatherIndexRouteImport.update({
+  id: '/settings/weather/',
+  path: '/settings/weather/',
   getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsWeatherRegionRoute =
+  AppSettingsWeatherRegionRouteImport.update({
+    id: '/settings/weather/region',
+    path: '/settings/weather/region',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSomedayRoutinesIdRoute = AppSomedayRoutinesIdRouteImport.update({
+  id: '/routines/$id',
+  path: '/routines/$id',
+  getParentRoute: () => AppSomedayRoute,
+} as any)
+const AppSomedayRoutinesNewRoute = AppSomedayRoutinesNewRouteImport.update({
+  id: '/routines/new',
+  path: '/routines/new',
+  getParentRoute: () => AppSomedayRoute,
+} as any)
+const AppSomedayWriteEventRoute = AppSomedayWriteEventRouteImport.update({
+  id: '/write/event',
+  path: '/write/event',
+  getParentRoute: () => AppSomedayRoute,
+} as any)
+const AppSomedayWriteScheduleRoute = AppSomedayWriteScheduleRouteImport.update({
+  id: '/write/schedule',
+  path: '/write/schedule',
+  getParentRoute: () => AppSomedayRoute,
+} as any)
+const AppDayDateItemsIdRoute = AppDayDateItemsIdRouteImport.update({
+  id: '/$date/items/$id',
+  path: '/$date/items/$id',
+  getParentRoute: () => AppDayRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -195,12 +238,14 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRouteWithChildren
   '/album': typeof AppAlbumRoute
   '/calendar': typeof AppCalendarRoute
+  '/day': typeof AppDayRouteWithChildren
   '/feedback': typeof AppFeedbackRoute
   '/feedback-sent': typeof AppFeedbackSentRoute
   '/growth': typeof AppGrowthRoute
   '/invites': typeof AppInvitesRoute
   '/moods': typeof AppMoodsRoute
   '/rejected': typeof AppRejectedRoute
+  '/someday': typeof AppSomedayRouteWithChildren
   '/dev/gallery': typeof DevGalleryRoute
   '/login/denied': typeof LoginDeniedRoute
   '/login/revoked': typeof LoginRevokedRoute
@@ -215,10 +260,15 @@ export interface FileRoutesByFullPath {
   '/routines/': typeof AppRoutinesIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/someday/': typeof AppSomedayIndexRoute
-  '/day/$date/new': typeof AppDayDateNewRoute
   '/settings/tokens/new': typeof AppSettingsTokensNewRoute
+  '/settings/weather/region': typeof AppSettingsWeatherRegionRoute
+  '/someday/routines/$id': typeof AppSomedayRoutinesIdRoute
+  '/someday/routines/new': typeof AppSomedayRoutinesNewRoute
+  '/someday/write/event': typeof AppSomedayWriteEventRoute
+  '/someday/write/schedule': typeof AppSomedayWriteScheduleRoute
   '/day/$date/': typeof AppDayDateIndexRoute
   '/settings/tokens/': typeof AppSettingsTokensIndexRoute
+  '/settings/weather/': typeof AppSettingsWeatherIndexRoute
   '/day/$date/items/$id': typeof AppDayDateItemsIdRoute
 }
 export interface FileRoutesByTo {
@@ -245,10 +295,15 @@ export interface FileRoutesByTo {
   '/routines': typeof AppRoutinesIndexRoute
   '/settings': typeof AppSettingsIndexRoute
   '/someday': typeof AppSomedayIndexRoute
-  '/day/$date/new': typeof AppDayDateNewRoute
   '/settings/tokens/new': typeof AppSettingsTokensNewRoute
+  '/settings/weather/region': typeof AppSettingsWeatherRegionRoute
+  '/someday/routines/$id': typeof AppSomedayRoutinesIdRoute
+  '/someday/routines/new': typeof AppSomedayRoutinesNewRoute
+  '/someday/write/event': typeof AppSomedayWriteEventRoute
+  '/someday/write/schedule': typeof AppSomedayWriteScheduleRoute
   '/day/$date': typeof AppDayDateIndexRoute
   '/settings/tokens': typeof AppSettingsTokensIndexRoute
+  '/settings/weather': typeof AppSettingsWeatherIndexRoute
   '/day/$date/items/$id': typeof AppDayDateItemsIdRoute
 }
 export interface FileRoutesById {
@@ -257,12 +312,14 @@ export interface FileRoutesById {
   '/login': typeof LoginRouteWithChildren
   '/_app/album': typeof AppAlbumRoute
   '/_app/calendar': typeof AppCalendarRoute
+  '/_app/day': typeof AppDayRouteWithChildren
   '/_app/feedback': typeof AppFeedbackRoute
   '/_app/feedback-sent': typeof AppFeedbackSentRoute
   '/_app/growth': typeof AppGrowthRoute
   '/_app/invites': typeof AppInvitesRoute
   '/_app/moods': typeof AppMoodsRoute
   '/_app/rejected': typeof AppRejectedRoute
+  '/_app/someday': typeof AppSomedayRouteWithChildren
   '/dev/gallery': typeof DevGalleryRoute
   '/login/denied': typeof LoginDeniedRoute
   '/login/revoked': typeof LoginRevokedRoute
@@ -278,10 +335,15 @@ export interface FileRoutesById {
   '/_app/routines/': typeof AppRoutinesIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/someday/': typeof AppSomedayIndexRoute
-  '/_app/day/$date/new': typeof AppDayDateNewRoute
   '/_app/settings/tokens/new': typeof AppSettingsTokensNewRoute
+  '/_app/settings/weather/region': typeof AppSettingsWeatherRegionRoute
+  '/_app/someday/routines/$id': typeof AppSomedayRoutinesIdRoute
+  '/_app/someday/routines/new': typeof AppSomedayRoutinesNewRoute
+  '/_app/someday/write/event': typeof AppSomedayWriteEventRoute
+  '/_app/someday/write/schedule': typeof AppSomedayWriteScheduleRoute
   '/_app/day/$date/': typeof AppDayDateIndexRoute
   '/_app/settings/tokens/': typeof AppSettingsTokensIndexRoute
+  '/_app/settings/weather/': typeof AppSettingsWeatherIndexRoute
   '/_app/day/$date/items/$id': typeof AppDayDateItemsIdRoute
 }
 export interface FileRouteTypes {
@@ -291,12 +353,14 @@ export interface FileRouteTypes {
     | '/login'
     | '/album'
     | '/calendar'
+    | '/day'
     | '/feedback'
     | '/feedback-sent'
     | '/growth'
     | '/invites'
     | '/moods'
     | '/rejected'
+    | '/someday'
     | '/dev/gallery'
     | '/login/denied'
     | '/login/revoked'
@@ -311,10 +375,15 @@ export interface FileRouteTypes {
     | '/routines/'
     | '/settings/'
     | '/someday/'
-    | '/day/$date/new'
     | '/settings/tokens/new'
+    | '/settings/weather/region'
+    | '/someday/routines/$id'
+    | '/someday/routines/new'
+    | '/someday/write/event'
+    | '/someday/write/schedule'
     | '/day/$date/'
     | '/settings/tokens/'
+    | '/settings/weather/'
     | '/day/$date/items/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -341,10 +410,15 @@ export interface FileRouteTypes {
     | '/routines'
     | '/settings'
     | '/someday'
-    | '/day/$date/new'
     | '/settings/tokens/new'
+    | '/settings/weather/region'
+    | '/someday/routines/$id'
+    | '/someday/routines/new'
+    | '/someday/write/event'
+    | '/someday/write/schedule'
     | '/day/$date'
     | '/settings/tokens'
+    | '/settings/weather'
     | '/day/$date/items/$id'
   id:
     | '__root__'
@@ -352,12 +426,14 @@ export interface FileRouteTypes {
     | '/login'
     | '/_app/album'
     | '/_app/calendar'
+    | '/_app/day'
     | '/_app/feedback'
     | '/_app/feedback-sent'
     | '/_app/growth'
     | '/_app/invites'
     | '/_app/moods'
     | '/_app/rejected'
+    | '/_app/someday'
     | '/dev/gallery'
     | '/login/denied'
     | '/login/revoked'
@@ -373,10 +449,15 @@ export interface FileRouteTypes {
     | '/_app/routines/'
     | '/_app/settings/'
     | '/_app/someday/'
-    | '/_app/day/$date/new'
     | '/_app/settings/tokens/new'
+    | '/_app/settings/weather/region'
+    | '/_app/someday/routines/$id'
+    | '/_app/someday/routines/new'
+    | '/_app/someday/write/event'
+    | '/_app/someday/write/schedule'
     | '/_app/day/$date/'
     | '/_app/settings/tokens/'
+    | '/_app/settings/weather/'
     | '/_app/day/$date/items/$id'
   fileRoutesById: FileRoutesById
 }
@@ -423,6 +504,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCalendarRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/day': {
+      id: '/_app/day'
+      path: '/day'
+      fullPath: '/day'
+      preLoaderRoute: typeof AppDayRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/feedback': {
       id: '/_app/feedback'
       path: '/feedback'
@@ -465,6 +553,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRejectedRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/someday': {
+      id: '/_app/someday'
+      path: '/someday'
+      fullPath: '/someday'
+      preLoaderRoute: typeof AppSomedayRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/dev/gallery': {
       id: '/dev/gallery'
       path: '/dev/gallery'
@@ -495,10 +590,10 @@ declare module '@tanstack/react-router' {
     }
     '/_app/day/': {
       id: '/_app/day/'
-      path: '/day'
+      path: '/'
       fullPath: '/day/'
       preLoaderRoute: typeof AppDayIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppDayRoute
     }
     '/_app/routines/': {
       id: '/_app/routines/'
@@ -551,31 +646,24 @@ declare module '@tanstack/react-router' {
     }
     '/_app/someday/': {
       id: '/_app/someday/'
-      path: '/someday'
+      path: '/'
       fullPath: '/someday/'
       preLoaderRoute: typeof AppSomedayIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppSomedayRoute
     }
     '/_app/someday/$id': {
       id: '/_app/someday/$id'
-      path: '/someday/$id'
+      path: '/$id'
       fullPath: '/someday/$id'
       preLoaderRoute: typeof AppSomedayIdRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppSomedayRoute
     }
     '/_app/day/$date/': {
       id: '/_app/day/$date/'
-      path: '/day/$date'
+      path: '/$date'
       fullPath: '/day/$date/'
       preLoaderRoute: typeof AppDayDateIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/day/$date/new': {
-      id: '/_app/day/$date/new'
-      path: '/day/$date/new'
-      fullPath: '/day/$date/new'
-      preLoaderRoute: typeof AppDayDateNewRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppDayRoute
     }
     '/_app/settings/tokens/': {
       id: '/_app/settings/tokens/'
@@ -591,68 +679,143 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsTokensNewRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/weather/': {
+      id: '/_app/settings/weather/'
+      path: '/settings/weather'
+      fullPath: '/settings/weather/'
+      preLoaderRoute: typeof AppSettingsWeatherIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/weather/region': {
+      id: '/_app/settings/weather/region'
+      path: '/settings/weather/region'
+      fullPath: '/settings/weather/region'
+      preLoaderRoute: typeof AppSettingsWeatherRegionRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/someday/routines/$id': {
+      id: '/_app/someday/routines/$id'
+      path: '/routines/$id'
+      fullPath: '/someday/routines/$id'
+      preLoaderRoute: typeof AppSomedayRoutinesIdRouteImport
+      parentRoute: typeof AppSomedayRoute
+    }
+    '/_app/someday/routines/new': {
+      id: '/_app/someday/routines/new'
+      path: '/routines/new'
+      fullPath: '/someday/routines/new'
+      preLoaderRoute: typeof AppSomedayRoutinesNewRouteImport
+      parentRoute: typeof AppSomedayRoute
+    }
+    '/_app/someday/write/event': {
+      id: '/_app/someday/write/event'
+      path: '/write/event'
+      fullPath: '/someday/write/event'
+      preLoaderRoute: typeof AppSomedayWriteEventRouteImport
+      parentRoute: typeof AppSomedayRoute
+    }
+    '/_app/someday/write/schedule': {
+      id: '/_app/someday/write/schedule'
+      path: '/write/schedule'
+      fullPath: '/someday/write/schedule'
+      preLoaderRoute: typeof AppSomedayWriteScheduleRouteImport
+      parentRoute: typeof AppSomedayRoute
+    }
     '/_app/day/$date/items/$id': {
       id: '/_app/day/$date/items/$id'
-      path: '/day/$date/items/$id'
+      path: '/$date/items/$id'
       fullPath: '/day/$date/items/$id'
       preLoaderRoute: typeof AppDayDateItemsIdRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppDayRoute
     }
   }
 }
 
+interface AppDayRouteChildren {
+  AppDayIndexRoute: typeof AppDayIndexRoute
+  AppDayDateIndexRoute: typeof AppDayDateIndexRoute
+  AppDayDateItemsIdRoute: typeof AppDayDateItemsIdRoute
+}
+
+const AppDayRouteChildren: AppDayRouteChildren = {
+  AppDayIndexRoute: AppDayIndexRoute,
+  AppDayDateIndexRoute: AppDayDateIndexRoute,
+  AppDayDateItemsIdRoute: AppDayDateItemsIdRoute,
+}
+
+const AppDayRouteWithChildren =
+  AppDayRoute._addFileChildren(AppDayRouteChildren)
+
+interface AppSomedayRouteChildren {
+  AppSomedayIdRoute: typeof AppSomedayIdRoute
+  AppSomedayIndexRoute: typeof AppSomedayIndexRoute
+  AppSomedayRoutinesIdRoute: typeof AppSomedayRoutinesIdRoute
+  AppSomedayRoutinesNewRoute: typeof AppSomedayRoutinesNewRoute
+  AppSomedayWriteEventRoute: typeof AppSomedayWriteEventRoute
+  AppSomedayWriteScheduleRoute: typeof AppSomedayWriteScheduleRoute
+}
+
+const AppSomedayRouteChildren: AppSomedayRouteChildren = {
+  AppSomedayIdRoute: AppSomedayIdRoute,
+  AppSomedayIndexRoute: AppSomedayIndexRoute,
+  AppSomedayRoutinesIdRoute: AppSomedayRoutinesIdRoute,
+  AppSomedayRoutinesNewRoute: AppSomedayRoutinesNewRoute,
+  AppSomedayWriteEventRoute: AppSomedayWriteEventRoute,
+  AppSomedayWriteScheduleRoute: AppSomedayWriteScheduleRoute,
+}
+
+const AppSomedayRouteWithChildren = AppSomedayRoute._addFileChildren(
+  AppSomedayRouteChildren,
+)
+
 interface AppRouteChildren {
   AppAlbumRoute: typeof AppAlbumRoute
   AppCalendarRoute: typeof AppCalendarRoute
+  AppDayRoute: typeof AppDayRouteWithChildren
   AppFeedbackRoute: typeof AppFeedbackRoute
   AppFeedbackSentRoute: typeof AppFeedbackSentRoute
   AppGrowthRoute: typeof AppGrowthRoute
   AppInvitesRoute: typeof AppInvitesRoute
   AppMoodsRoute: typeof AppMoodsRoute
   AppRejectedRoute: typeof AppRejectedRoute
+  AppSomedayRoute: typeof AppSomedayRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppRoutinesIdRoute: typeof AppRoutinesIdRoute
   AppRoutinesNewRoute: typeof AppRoutinesNewRoute
   AppRoutinesRestRoute: typeof AppRoutinesRestRoute
   AppSettingsExportRoute: typeof AppSettingsExportRoute
   AppSettingsImportRoute: typeof AppSettingsImportRoute
-  AppSomedayIdRoute: typeof AppSomedayIdRoute
-  AppDayIndexRoute: typeof AppDayIndexRoute
   AppRoutinesIndexRoute: typeof AppRoutinesIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
-  AppSomedayIndexRoute: typeof AppSomedayIndexRoute
-  AppDayDateNewRoute: typeof AppDayDateNewRoute
   AppSettingsTokensNewRoute: typeof AppSettingsTokensNewRoute
-  AppDayDateIndexRoute: typeof AppDayDateIndexRoute
+  AppSettingsWeatherRegionRoute: typeof AppSettingsWeatherRegionRoute
   AppSettingsTokensIndexRoute: typeof AppSettingsTokensIndexRoute
-  AppDayDateItemsIdRoute: typeof AppDayDateItemsIdRoute
+  AppSettingsWeatherIndexRoute: typeof AppSettingsWeatherIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAlbumRoute: AppAlbumRoute,
   AppCalendarRoute: AppCalendarRoute,
+  AppDayRoute: AppDayRouteWithChildren,
   AppFeedbackRoute: AppFeedbackRoute,
   AppFeedbackSentRoute: AppFeedbackSentRoute,
   AppGrowthRoute: AppGrowthRoute,
   AppInvitesRoute: AppInvitesRoute,
   AppMoodsRoute: AppMoodsRoute,
   AppRejectedRoute: AppRejectedRoute,
+  AppSomedayRoute: AppSomedayRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppRoutinesIdRoute: AppRoutinesIdRoute,
   AppRoutinesNewRoute: AppRoutinesNewRoute,
   AppRoutinesRestRoute: AppRoutinesRestRoute,
   AppSettingsExportRoute: AppSettingsExportRoute,
   AppSettingsImportRoute: AppSettingsImportRoute,
-  AppSomedayIdRoute: AppSomedayIdRoute,
-  AppDayIndexRoute: AppDayIndexRoute,
   AppRoutinesIndexRoute: AppRoutinesIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
-  AppSomedayIndexRoute: AppSomedayIndexRoute,
-  AppDayDateNewRoute: AppDayDateNewRoute,
   AppSettingsTokensNewRoute: AppSettingsTokensNewRoute,
-  AppDayDateIndexRoute: AppDayDateIndexRoute,
+  AppSettingsWeatherRegionRoute: AppSettingsWeatherRegionRoute,
   AppSettingsTokensIndexRoute: AppSettingsTokensIndexRoute,
-  AppDayDateItemsIdRoute: AppDayDateItemsIdRoute,
+  AppSettingsWeatherIndexRoute: AppSettingsWeatherIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

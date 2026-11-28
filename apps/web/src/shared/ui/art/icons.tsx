@@ -27,6 +27,14 @@ export function IconChevronLeft(props: ArtProps) {
   );
 }
 
+export function IconChevronUp(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 15L12 8L19 15" />
+    </Icon>
+  );
+}
+
 export function IconChevronRight(props: ArtProps) {
   return (
     <Icon {...props}>

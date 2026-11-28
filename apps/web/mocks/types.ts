@@ -6,6 +6,7 @@ import type { FeedbackMockRow } from "./feedback/state.ts";
 import type { AccountMock } from "./account/state.ts";
 import type { RecordMock } from "./record/state.ts";
 import type { RoutineMock } from "./routine/state.ts";
+import type { WeatherMock } from "./weather/state.ts";
 
 /** What a write answered, kept by its `Idempotency-Key`: the same key and the same input get the same answer. */
 export interface Applied {
@@ -26,6 +27,7 @@ export interface MockState {
   data: DataMock;
   account: AccountMock;
   feedback: FeedbackMockRow[];
+  weather: WeatherMock;
   /** The end of the journal: one for each event a write made. */
   head: number;
   applied: Record<string, Applied>;

@@ -17,6 +17,7 @@ const KINDS: Readonly<Record<WriteName, Say>> = {
   "plan-items.reopen": m.rejected_kind_reopen,
   "plan-items.move": m.rejected_kind_move,
   "plan-items.revert-move": m.rejected_kind_revert_move,
+  "plan-items.repeat": m.rejected_kind_repeat,
   "plan-items.record-time": m.rejected_kind_record_time,
   "plan-items.attach": m.rejected_kind_attach,
   "plan-items.detach": m.rejected_kind_detach,
@@ -159,6 +160,7 @@ export const subjectIdOf = (row: Pick<RejectedRow, "operation" | "input">): stri
     case "plan-items.reopen":
     case "plan-items.move":
     case "plan-items.revert-move":
+    case "plan-items.repeat":
     case "plan-items.record-time":
     case "plan-items.attach":
     case "plan-items.detach":

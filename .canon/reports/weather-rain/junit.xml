@@ -1,0 +1,931 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="58" failures="0" errors="0" time="48.323126583">
+    <testsuite name="apps/api/test/weather-forecast.test.ts" timestamp="2026-11-28T09:38:00.737Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="19.186660333">
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: taking the forecasts &gt; weather.forecast.01: after the Cron the short-term forecast of Mapo&apos;s grid 59,127 is kept, and the key is sent once encoded" time="1.383156083">
+            <system-out>
+[18:37:43.207] INFO (#33) http.span=722ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[05:15:00.000] INFO (#50): weather: took 1 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 0 not taken
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: taking the forecasts &gt; weather.forecast.02: a run that finds nothing stale asks nothing, and the next issue is taken once for everyone who lives there" time="2.182534083">
+            <system-out>
+[18:37:44.180] INFO (#117) http.span=433ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:44.939] INFO (#127) http.span=710ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:45.207] INFO (#136) http.span=265ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[05:15:00.000] INFO (#140): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 0 not taken
+
+[08:15:00.000] INFO (#206): weather: took 1 short-term, 1 ultraviolet, 0 mid-term forecasts and 0 zone lists, 0 not taken
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: taking the forecasts &gt; weather.forecast.03: when the weather service does not answer the forecast that was kept stays, and the run does not fail" time="2.662856625">
+            <system-out>
+[18:37:46.741] INFO (#274) http.span=826ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:46.942] INFO (#283) http.span=198ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[08:15:00.000] WARN (#292): the short-term forecast of 59,127 was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[08:15:00.000] WARN (#292): the ultraviolet index of 1144000000 was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[08:15:00.000] INFO (#292): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 2 not taken
+
+[08:15:00.000] WARN (#358): the short-term forecast of 59,127 was not taken (unavailable): the weather service could not be reached: the connection was reset
+
+[08:15:00.000] WARN (#358): the ultraviolet index of 1144000000 was not taken (unavailable): the weather service could not be reached: the connection was reset
+
+[08:15:00.000] INFO (#358): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 2 not taken
+
+[08:15:00.000] WARN (#424): the short-term forecast of 59,127 was not taken (limit): NO_DATA
+
+[08:15:00.000] INFO (#424): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 1 not taken
+
+[08:15:00.000] WARN (#491): the short-term forecast of 59,127 was not taken (unavailable): 99 NO_DATA
+
+[08:15:00.000] WARN (#491): the ultraviolet index of 1144000000 was not taken (unavailable): 99 NO_DATA
+
+[08:15:00.000] INFO (#491): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 2 not taken
+
+[18:37:48.556] INFO (#559) http.span=175ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: taking the forecasts &gt; weather.forecast.04: a service that says its day&apos;s calls are used is asked no more in that run" time="0.829633208">
+            <system-out>
+[18:37:49.064] INFO (#563) http.span=470ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[08:15:00.000] WARN (#572): the short-term forecast of 59,127 was not taken (limit): NO_DATA
+
+[08:15:00.000] INFO (#572): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 1 not taken
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: taking the forecasts &gt; weather.forecast.05: a forecast of two pages is read whole" time="0.558059166">
+            <system-out>
+[18:37:49.799] INFO (#639) http.span=361ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:49.944] INFO (#649) http.span=143ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: taking the forecasts &gt; weather.forecast.06: the 18:00 mid-term forecast is kept for Seoul-Incheon-Gyeonggi&apos;s rain and Seoul&apos;s temperatures, and &apos;no data&apos; is asked again by the next run" time="0.834364792">
+            <system-out>
+[18:05:00.000] WARN (#653) http.span=-261169968ms: the mid-term temperatures of 11B10101 was not taken (no-data): NO_DATA
+
+[18:05:00.000] WARN (#653) http.span=-261169968ms: the mid-term forecast of 11B00000 was not taken (no-data): NO_DATA
+
+[18:37:50.339] INFO (#653) http.span=371ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:15:00.000] WARN (#670): the ultraviolet index of 1144000000 was not taken (no-data): NO_DATA
+
+[18:15:00.000] WARN (#670): the mid-term temperatures of 11B10101 was not taken (no-data): NO_DATA
+
+[18:15:00.000] WARN (#670): the mid-term forecast of 11B00000 was not taken (no-data): NO_DATA
+[18:15:00.000] INFO (#670): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 3 not taken
+
+[18:15:00.000] INFO (#739): weather: took 0 short-term, 1 ultraviolet, 2 mid-term forecasts and 0 zone lists, 0 not taken
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: the zones &gt; weather.zones.04: after the zone list is taken Mapo is linked to Seoul&apos;s temperatures and Seoul-Incheon-Gyeonggi&apos;s rain, and Ulleung has no land zone" time="0.122377834">
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: the zones &gt; weather.zones.05: a zone list that cannot be had keeps the links of the day before" time="0.091652792">
+            <system-out>
+[11:15:00.000] WARN (#932): the zone list was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: reading the days &gt; weather.day.03: choosing Mapo gives today&apos;s hours and the days after, with the feels-like temperature and the ultraviolet index" time="0.698763958">
+            <system-out>
+[18:37:51.535] INFO (#990) http.span=511ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:51.692] INFO (#999) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: reading the days &gt; weather.day.04: after the 18:00 issue the mid-term days have halves and the lowest and highest, and a day no forecast reaches is not there" time="0.620037291">
+            <system-out>
+[18:37:52.158] INFO (#1003) http.span=427ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:52.312] INFO (#1020) http.span=153ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: reading the days &gt; weather.day.05: conditions on the day and a place of one&apos;s own are read, and a place is not needed when the person has chosen theirs" time="0.767050792">
+            <system-out>
+[18:37:52.672] INFO (#1025) http.span=318ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:52.792] INFO (#1034) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:53.060] INFO (#1038) http.span=267ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: reading the days &gt; weather.day.06: with no place chosen the list is empty and no error, and a place that is not in the table is refused" time="0.418036292">
+            <system-out>
+[18:37:53.247] INFO (#1045) http.span=143ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:53.383] INFO (#1049) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:53.496] INFO (#1053) http.span=111ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: reading the days &gt; weather.day.07: while the weather service does not answer the list is empty and the person&apos;s own plans are written and read as ever" time="1.130941209">
+            <system-out>
+[18:37:53.747] INFO (#1057) http.span=206ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[05:15:00.000] WARN (#1061) http.span=-307373800ms: the zone list was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[05:15:00.000] WARN (#1061) http.span=-307373800ms: the short-term forecast of 59,127 was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[05:15:00.000] WARN (#1061) http.span=-307373800ms: the ultraviolet index of 1144000000 was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[18:37:54.137] INFO (#1061) http.span=337ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[05:15:00.000] WARN (#1065) http.span=-307374138ms: the zone list was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[05:15:00.000] WARN (#1065) http.span=-307374138ms: the short-term forecast of 59,127 was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[05:15:00.000] WARN (#1065) http.span=-307374138ms: the ultraviolet index of 1144000000 was not taken (unavailable): the weather service could not be reached: the weather service answered 502
+
+[18:37:54.434] INFO (#1065) http.span=296ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:54.628] INFO (#1069) http.span=191ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: the profile &gt; weather.profile.01: the place chosen is kept for the person and read on another device, and is nobody else&apos;s" time="1.389936583">
+            <system-out>
+[18:37:54.847] INFO (#1079) http.span=195ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:54.995] INFO (#1083) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:55.109] INFO (#1087) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:55.792] INFO (#1088) http.span=675ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:55.934] INFO (#1097) http.span=106ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:56.017] INFO (#1098) http.span=73ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: the profile &gt; weather.profile.02: a place that is not a city, county or district of the table is refused, and the one before stays" time="0.981367583">
+            <system-out>
+[18:37:56.200] INFO (#1099) http.span=157ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:56.768] INFO (#1103) http.span=550ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:56.797] INFO (#1112) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[18:37:56.845] INFO (#1116) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[18:37:56.903] INFO (#1120) http.span=55ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[18:37:56.959] INFO (#1124) http.span=55ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[18:37:56.999] INFO (#1128) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-forecast.test.ts" name="weather: the profile &gt; weather.profile.03: nobody signed in is refused" time="0.029959917">
+            <system-out>
+[18:37:57.026] INFO (#1129) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 401
+}
+
+[18:37:57.029] INFO (#1130) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 401
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/weather-notice.test.ts" timestamp="2026-11-28T09:38:00.773Z" hostname="journeyMac16.local" tests="11" failures="0" errors="0" skipped="0" time="22.793180125">
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: the devices &gt; weather.push.01: a device is given the public key to subscribe with, never the private one" time="0.33224375">
+            <system-out>
+[18:37:42.596] INFO (#33) http.span=190ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-key&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: the devices &gt; weather.push.02: a device is kept once for its address, gives its keys again when it subscribes again, and goes when it is taken away" time="1.362752208">
+            <system-out>
+[18:37:42.767] INFO (#35) http.span=115ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.040] INFO (#44) http.span=251ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.111] INFO (#49) http.span=68ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.287] INFO (#53) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.629] INFO (#55) http.span=334ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.748] INFO (#59) http.span=103ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.917] INFO (#60) http.span=165ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions/psb_01a210a5-5382-7654-8b24-f63ce94058b4&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: the devices &gt; weather.push.03: an address that is not https, or keys that are not keys, are refused" time="0.487983625">
+            <system-out>
+[18:37:44.316] INFO (#63) http.span=235ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:44.404] INFO (#67) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[18:37:44.440] INFO (#71) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.08: rain forecast for an outdoor plan in the day after tomorrow is told once, on the device and in the app, and a plan that is not outdoors is not told" time="3.023977625">
+            <system-out>
+[18:37:44.696] INFO (#75) http.span=186ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:44.923] INFO (#79) http.span=128ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:45.539] INFO (#83) http.span=606ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:45.926] INFO (#99) http.span=386ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:46.063] INFO (#109) http.span=136ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#113): weather: 1 notifications sent
+
+[18:37:46.849] INFO (#183) http.span=266ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#192): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 0 not taken
+
+[09:15:00.000] INFO (#258): weather: 0 notifications sent
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.09: a plan with no rain at its time gets none, and a plan is not told another person&apos;s rain" time="2.289364083">
+            <system-out>
+[18:37:47.660] INFO (#325) http.span=106ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:47.902] INFO (#329) http.span=218ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:48.165] INFO (#333) http.span=244ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:48.698] INFO (#337) http.span=532ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:48.942] INFO (#346) http.span=242ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:49.032] INFO (#350) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:49.148] INFO (#354) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:49.401] INFO (#358) http.span=252ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:49.557] INFO (#362) http.span=153ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#366): weather: 0 notifications sent
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.10: what is found at night is told at 08:15 the next morning, not at night" time="1.97113275">
+            <system-out>
+[18:37:49.885] INFO (#433) http.span=95ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:49.999] INFO (#437) http.span=78ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:50.468] INFO (#441) http.span=468ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:50.620] INFO (#458) http.span=150ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[23:15:00.000] INFO (#468): weather: took 1 short-term, 1 ultraviolet, 0 mid-term forecasts and 0 zone lists, 0 not taken
+
+[18:37:51.165] INFO (#594) http.span=308ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[08:15:00.000] INFO (#607): weather: took 1 short-term, 1 ultraviolet, 0 mid-term forecasts and 0 zone lists, 0 not taken
+
+[08:15:00.000] INFO (#675): weather: 1 notifications sent
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.11: a plan moved to another time and caught again is told again" time="1.330573583">
+            <system-out>
+[18:37:51.949] INFO (#745) http.span=179ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:52.031] INFO (#749) http.span=61ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:52.425] INFO (#753) http.span=392ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:52.554] INFO (#762) http.span=127ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#766): weather: 1 notifications sent
+
+[18:37:52.823] INFO (#836) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a2100e-43d0-7280-8e63-38f12c470389&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#840): weather: 1 notifications sent
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.12: leaving a plan where it is takes the line away on every device and no notification is sent for it; a plan that has no notice is not found" time="2.596321542">
+            <system-out>
+[18:37:53.213] INFO (#910) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:53.402] INFO (#914) http.span=157ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:53.617] INFO (#918) http.span=184ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:54.267] INFO (#922) http.span=634ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:54.476] INFO (#931) http.span=205ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:54.709] INFO (#935) http.span=232ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices/itm_01a2100e-43da-7c74-86bf-262a314db9a7/dismiss&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:54.973] INFO (#941) http.span=237ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#945): weather: 0 notifications sent
+
+[18:37:55.413] INFO (#1012) http.span=239ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices/itm_01a2100e-43da-7c74-86bf-262a314db9a7/dismiss&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[18:37:55.663] INFO (#1016) http.span=250ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices/itm_01a2100e-43de-7b9a-8d65-b3ef40446e9a/dismiss&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.13: a push service that says the device is gone drops it, one that is down is tried again by the next run" time="2.632694208">
+            <system-out>
+[18:37:55.855] INFO (#1020) http.span=127ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:56.031] INFO (#1024) http.span=150ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:56.507] INFO (#1028) http.span=476ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:56.646] INFO (#1037) http.span=138ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] WARN (#1041): a notification was not sent: push.example.com answered 503
+[09:15:00.000] INFO (#1041): weather: 0 notifications sent
+
+[09:15:00.000] INFO (#1109): weather: 1 notifications sent
+
+[18:37:57.305] INFO (#1179) http.span=135ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:57.447] INFO (#1183) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:57.619] INFO (#1187) http.span=171ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:57.757] INFO (#1191) http.span=135ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[09:15:00.000] INFO (#1195): weather: 0 notifications sent
+
+[18:37:58.296] INFO (#1263) http.span=69ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.14: for a plan beyond the short-term forecast the afternoon of the day is read, a wet morning does not catch an afternoon plan" time="1.437746375">
+            <system-out>
+[18:37:58.565] INFO (#1264) http.span=199ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:59.183] INFO (#1268) http.span=590ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:59.352] INFO (#1277) http.span=162ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:59.483] INFO (#1281) http.span=129ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:59.734] INFO (#1285) http.span=248ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-notice.test.ts" name="weather: rain notices &gt; weather.rain.15: where no land forecast answers for the place only the short-term days are read" time="0.944664209">
+            <system-out>
+[18:37:59.901] INFO (#1289) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:38:00.043] INFO (#1293) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:38:00.167] INFO (#1297) http.span=123ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:15:00.000] INFO (#1301): weather: took 1 short-term, 1 ultraviolet, 1 mid-term forecasts and 1 zone lists, 0 not taken
+
+[18:38:00.679] INFO (#1374) http.span=135ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/weather-unset.test.ts" timestamp="2026-11-28T09:38:00.786Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="6.181188584">
+        <testcase classname="apps/api/test/weather-unset.test.ts" name="weather: a deployment with no keys &gt; weather.unset.01: the weather is empty, not an error; the service is not asked without a key; plans are written as ever" time="1.443764833">
+            <system-out>
+[12:00:00.000] WARN (#33) http.span=-283062471ms: the zone list was not taken (key): no key for the weather service is set
+
+[12:00:00.000] WARN (#33) http.span=-283062471ms: the short-term forecast of 59,127 was not taken (key): no key for the weather service is set
+
+[18:37:42.798] INFO (#33) http.span=327ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] WARN (#41) http.span=-283062804ms: the zone list was not taken (key): no key for the weather service is set
+
+[12:00:00.000] WARN (#41) http.span=-283062804ms: the short-term forecast of 59,127 was not taken (key): no key for the weather service is set
+
+[18:37:43.206] INFO (#41) http.span=402ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[18:37:43.659] INFO (#46) http.span=451ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] WARN (#56): the zone list was not taken (key): no key for the weather service is set
+
+[12:00:00.000] WARN (#56): the short-term forecast of 59,127 was not taken (key): no key for the weather service is set
+
+[12:00:00.000] INFO (#56): weather: took 0 short-term, 0 ultraviolet, 0 mid-term forecasts and 0 zone lists, 1 not taken
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/weather-unset.test.ts" name="weather: a deployment with no keys &gt; weather.unset.02: with no key pair a device is given no public key, and nothing is sent" time="0.102701833">
+            <system-out>
+[18:37:44.002] INFO (#179) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-key&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/adapters/test/weather-kma/source.test.ts" timestamp="2026-11-28T09:38:00.790Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.0497935">
+        <testcase classname="packages/adapters/test/weather-kma/source.test.ts" name="the weather service source &gt; weather.source.01: the key is sent encoded once, and a service that answers with a code says why it gave nothing" time="0.0473985">
+        </testcase>
+        <testcase classname="packages/adapters/test/weather-kma/source.test.ts" name="the weather service source &gt; weather.source.02: no key is a refusal before anything is asked, and an error that names the key does not carry it out" time="0.000591458">
+        </testcase>
+        <testcase classname="packages/adapters/test/weather-kma/source.test.ts" name="the weather service source &gt; weather.source.03: a gateway error and an answer that is not the service&apos;s are unavailable, not data" time="0.000891791">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/weather-kma.test.ts" timestamp="2026-11-28T09:38:00.792Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="0.071617166">
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="what the weather service answers &gt; weather.parse.01: a short-term answer becomes hours, the highest and the lowest, and the issue it is of" time="0.004242667">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="what the weather service answers &gt; weather.parse.02: the ultraviolet index is the value at each third hour from the hour it was issued, and the empty tail is not a value" time="0.006206833">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="what the weather service answers &gt; weather.parse.03: a mid-term answer is halves of the days five to seven and whole days from the eighth, with the wording" time="0.001139209">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="what the weather service answers &gt; weather.parse.04: a code other than normal is why nothing was taken: no data, the day&apos;s calls used, the key, or the service&apos;s own error" time="0.000974959">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="the feels-like temperature &gt; weather.feel.01: a winter day at 2° with a wind of 5 m/s feels like -2.4°, and it is worth saying" time="0.000309167">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="the feels-like temperature &gt; weather.feel.02: a winter day at 12°, or with no wind to speak of, has none" time="0.000195791">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="the feels-like temperature &gt; weather.feel.03: a summer afternoon at 34° and 70% humidity feels hotter than it is" time="0.001584958">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="linking the region table to the forecast zones &gt; weather.zones.01: every city, county and district is linked, and a district of Seoul is read by Seoul&apos;s zones" time="0.000288792">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="linking the region table to the forecast zones &gt; weather.zones.02: a county by the sea that the mid-term land forecast does not answer for has no land zone, and keeps its city zone" time="0.000516958">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="linking the region table to the forecast zones &gt; weather.zones.03: a name two zones have goes to the nearer one, and what has no zone of its name goes to the nearest" time="0.001546292">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="when a forecast is taken, and when a notice may go &gt; weather.schedule.01: the issue to ask for is the last one ten minutes old: the 05:00 short-term at 05:15 KST, the day before&apos;s 23:00 at 01:00" time="0.006207958">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-kma.test.ts" name="when a forecast is taken, and when a notice may go &gt; weather.schedule.02: a notice goes from 08:00 to 21:00 KST, and the daily work is the run of 02:15 UTC alone" time="0.047230708">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/weather-rain.test.ts" timestamp="2026-11-28T09:38:00.794Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="0.040686875">
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.01: a chance of 70% in the hours of a plan at 14:00 to 16:00 is a notice, and the same chance at 18:00 is not" time="0.033860625">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.02: snow forecast in the hours is snow, and rain and snow together are both" time="0.000339167">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.03: a plan with no time is read from 06:00 to 22:00, and an hour at night does not count" time="0.000175416">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.04: where only the mid-term reaches, an afternoon plan is caught by an afternoon of rain and not by a morning of it" time="0.000298667">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.05: from the eighth day a whole day is read, by the chance or by the words, and the short-term forecast is trusted once it reaches the day" time="0.000186458">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.06: what has passed today is left out, and a plan over several days is caught by any of its days" time="0.000264166">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="rain or snow expected for an outdoor plan &gt; weather.rain.07: the words of a notice are the voice&apos;s: one plan asks to move it, snow says it is snowing at that time, several name the nearest and count the rest" time="0.000262166">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the line a plan outdoors gets &gt; weather.outdoor.01: a feels-like temperature of 34° at the plan&apos;s time is heat; 33° at another time is not" time="0.000188041">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the line a plan outdoors gets &gt; weather.outdoor.02: heat and cold come before ultraviolet, an index of 6 is high and 5 is not" time="0.0001655">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the plans that are outdoors &gt; weather.outdoor.03: a plan is judged for the place it names, else the one the person lives in, and with neither it has no weather to read" time="0.000262625">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the plans that are outdoors &gt; weather.outdoor.04: only a plan marked outdoors that is still to be done counts: not one done, moved on, or not outdoors" time="0.000100667">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the plans that are outdoors &gt; weather.outdoor.05: each day of an outdoor repeat is a plan with a key of its own, and a day taken off the outdoor mark is not" time="0.002792125">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the weather of the days &gt; weather.day.01: the hours of the earlier forecast that the new one no longer has stay for today, and the days before today do not" time="0.000183583">
+        </testcase>
+        <testcase classname="packages/domain/test/weather-rain.test.ts" name="the weather of the days &gt; weather.day.02: a day the short-term forecast reaches has hours with the feels-like temperature, and one it does not reach has the mid-term&apos;s parts; a day with no forecast is not there" time="0.000524958">
+        </testcase>
+    </testsuite>
+</testsuites>

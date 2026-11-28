@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlanPageUI",
+    "role": "implementer",
+    "session_id": "PlanPageUI"
+  },
+  "at": "2026-11-28T11:33:26.484269Z",
+  "attachments": [
+    {
+      "case": "app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다 > app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results-plan.xml",
+      "sha256": "9ce0fe8c6f58c347ce4a7cc86436b760a710238191c7fa2c15e79a95caac1558"
+    }
+  ],
+  "code_tree": "1672e2ad38d80b04f590e128b591f6302daabe65",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results-plan.xml"
+  },
+  "evidence_sha": "d99feb951aa7aec47b341d5ec842ea34b02f49f4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "app.plan.04",
+  "schema": 1,
+  "staging_id": "d18c0a52",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -562,6 +562,46 @@
         "effect": "read"
       },
       {
+        "command": "weather-day",
+        "kind": "group",
+        "summary": "weather-day: list"
+      },
+      {
+        "command": "weather-day list",
+        "summary": "The weather of the days from today to ten days after it, for a place or your own: hours of the short-term forecast, halves of the mid-term one",
+        "effect": "read"
+      },
+      {
+        "command": "profile",
+        "kind": "group",
+        "summary": "profile: get, update"
+      },
+      {
+        "command": "profile get",
+        "summary": "Your profile: the city, county or district you live in",
+        "effect": "read"
+      },
+      {
+        "command": "profile update",
+        "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+        "effect": "write"
+      },
+      {
+        "command": "rain-notice",
+        "kind": "group",
+        "summary": "rain-notice: list, dismiss"
+      },
+      {
+        "command": "rain-notice list",
+        "summary": "The rain and snow expected for your outdoor plans in the next ten days, with the ones you said to leave where they are",
+        "effect": "read"
+      },
+      {
+        "command": "rain-notice dismiss",
+        "summary": "Leave the plan where it is: its line does not come back and no notification is sent for it as it is now; a new day or time asks again",
+        "effect": "write"
+      },
+      {
         "command": "skills",
         "kind": "group",
         "summary": "Guides of nabom: show"
@@ -976,6 +1016,52 @@
           "command": "trial-item list",
           "summary": "List the trial items, with conditions",
           "effect": "read"
+        }
+      ]
+    },
+    {
+      "kind": "group",
+      "command": "weather-day",
+      "summary": "weather-day: list",
+      "commands": [
+        {
+          "command": "weather-day list",
+          "summary": "The weather of the days from today to ten days after it, for a place or your own: hours of the short-term forecast, halves of the mid-term one",
+          "effect": "read"
+        }
+      ]
+    },
+    {
+      "kind": "group",
+      "command": "profile",
+      "summary": "profile: get, update",
+      "commands": [
+        {
+          "command": "profile get",
+          "summary": "Your profile: the city, county or district you live in",
+          "effect": "read"
+        },
+        {
+          "command": "profile update",
+          "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+          "effect": "write"
+        }
+      ]
+    },
+    {
+      "kind": "group",
+      "command": "rain-notice",
+      "summary": "rain-notice: list, dismiss",
+      "commands": [
+        {
+          "command": "rain-notice list",
+          "summary": "The rain and snow expected for your outdoor plans in the next ten days, with the ones you said to leave where they are",
+          "effect": "read"
+        },
+        {
+          "command": "rain-notice dismiss",
+          "summary": "Leave the plan where it is: its line does not come back and no notification is sent for it as it is now; a new day or time asks again",
+          "effect": "write"
         }
       ]
     },
@@ -12717,6 +12803,739 @@
                 "items": {
                   "type": "string"
                 }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "weather-day list",
+        "summary": "The weather of the days from today to ten days after it, for a place or your own: hours of the short-term forecast, halves of the mid-term one",
+        "effect": "read",
+        "options": [
+          {
+            "name": "limit",
+            "valueName": "N",
+            "valueType": "integer",
+            "domain": {
+              "minimum": 1,
+              "maximum": 11
+            },
+            "flagOnly": true,
+            "help": "The most items one page holds"
+          },
+          "cursor",
+          "filter",
+          "sort",
+          "include"
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "QUERY_INVALID",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/WeatherDayList"
+          }
+        ],
+        "input": {
+          "maxBytes": 65536,
+          "example": {
+            "filter": {
+              "region": "11440"
+            }
+          }
+        },
+        "examples": [
+          "nabom weather-day list --filter '{\"region\":\"11440\"}' --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "weather-day list",
+        "schemas": {
+          "WeatherDayList": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "on": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "short",
+                        "mid"
+                      ]
+                    },
+                    "issued": {
+                      "type": "string"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "hours": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "on": {
+                            "type": "string"
+                          },
+                          "hour": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 23
+                          },
+                          "span": {
+                            "type": "number",
+                            "enum": [
+                              1,
+                              3
+                            ]
+                          },
+                          "temp": {
+                            "type": "number"
+                          },
+                          "pop": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "pty": {
+                            "type": "number",
+                            "enum": [
+                              0,
+                              1,
+                              2,
+                              3,
+                              4
+                            ]
+                          },
+                          "rain": {
+                            "type": "string"
+                          },
+                          "snow": {
+                            "type": "string"
+                          },
+                          "sky": {
+                            "type": "number",
+                            "enum": [
+                              1,
+                              3,
+                              4
+                            ]
+                          },
+                          "wind": {
+                            "type": "number"
+                          },
+                          "humidity": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "feel": {
+                            "type": "number"
+                          },
+                          "uv": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "on",
+                          "hour",
+                          "span",
+                          "pty"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "part": {
+                            "type": "string",
+                            "enum": [
+                              "am",
+                              "pm",
+                              "day"
+                            ]
+                          },
+                          "pop": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "part"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "on",
+                    "source",
+                    "issued"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nextCursor": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "Input": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "sort": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "profile get",
+        "summary": "Your profile: the city, county or district you live in",
+        "effect": "read",
+        "operands": [
+          {
+            "name": "id",
+            "valueName": "DAY",
+            "required": true,
+            "domain": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "help": "The id: a day, YYYY-MM-DD"
+          }
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/ProfileGet"
+          }
+        ],
+        "examples": [
+          "nabom profile get --id me --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "profile get",
+        "schemas": {
+          "ProfileGet": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "me"
+                ]
+              },
+              "homeRegion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "profile update",
+        "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+        "effect": "write",
+        "idempotency": "replay-safe",
+        "operands": [
+          {
+            "name": "id",
+            "valueName": "DAY",
+            "required": true,
+            "domain": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "help": "The id: a day, YYYY-MM-DD"
+          }
+        ],
+        "options": [
+          {
+            "name": "home-region",
+            "required": true,
+            "help": "The home region"
+          }
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/ProfileUpdate"
+          }
+        ],
+        "input": {
+          "maxBytes": 65536,
+          "example": {
+            "operands": [
+              "2026-11-30"
+            ],
+            "homeRegion": "example"
+          }
+        },
+        "examples": [
+          "nabom profile update 2026-11-30 --home-region example --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "profile update",
+        "schemas": {
+          "ProfileUpdate": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "me"
+                ]
+              },
+              "homeRegion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "Input": {
+            "type": "object",
+            "properties": {
+              "operands": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "items": false
+              },
+              "homeRegion": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "rain-notice list",
+        "summary": "The rain and snow expected for your outdoor plans in the next ten days, with the ones you said to leave where they are",
+        "effect": "read",
+        "options": [
+          {
+            "name": "limit",
+            "valueName": "N",
+            "valueType": "integer",
+            "domain": {
+              "minimum": 1,
+              "maximum": 50
+            },
+            "flagOnly": true,
+            "help": "The most items one page holds"
+          },
+          "cursor",
+          "filter",
+          "sort",
+          "include"
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "QUERY_INVALID",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/RainNoticeList"
+          }
+        ],
+        "input": {
+          "maxBytes": 65536,
+          "example": {}
+        },
+        "examples": [
+          "nabom rain-notice list --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "rain-notice list",
+        "schemas": {
+          "RainNoticeList": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "plan": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "item"
+                              ]
+                            },
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "occurrence"
+                              ]
+                            },
+                            "seriesId": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "seriesId",
+                            "date"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "on": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    },
+                    "end": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "rain",
+                        "snow",
+                        "both"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "short",
+                        "mid"
+                      ]
+                    },
+                    "dismissed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "plan",
+                    "title",
+                    "on",
+                    "kind",
+                    "source",
+                    "dismissed"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nextCursor": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "Input": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "sort": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "rain-notice dismiss",
+        "summary": "Leave the plan where it is: its line does not come back and no notification is sent for it as it is now; a new day or time asks again",
+        "effect": "write",
+        "idempotency": "replay-safe",
+        "operands": [
+          {
+            "name": "id",
+            "valueName": "DAY",
+            "required": true,
+            "domain": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "help": "The id: a day, YYYY-MM-DD"
+          }
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "PLAN_ITEM_NOT_FOUND",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/RainNoticeDismiss"
+          }
+        ],
+        "input": {
+          "maxBytes": 65536,
+          "example": {
+            "operands": [
+              "2026-11-30"
+            ]
+          }
+        },
+        "examples": [
+          "nabom rain-notice dismiss 2026-11-30 --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "rain-notice dismiss",
+        "schemas": {
+          "RainNoticeDismiss": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "plan": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "item"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "occurrence"
+                        ]
+                      },
+                      "seriesId": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "seriesId",
+                      "date"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "on": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "rain",
+                  "snow",
+                  "both"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "mid"
+                ]
+              },
+              "dismissed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "plan",
+              "title",
+              "on",
+              "kind",
+              "source",
+              "dismissed"
+            ],
+            "additionalProperties": false
+          },
+          "Input": {
+            "type": "object",
+            "properties": {
+              "operands": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "items": false
               }
             },
             "additionalProperties": false

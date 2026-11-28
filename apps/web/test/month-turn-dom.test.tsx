@@ -80,7 +80,11 @@ const looksOfCalendar = (): ReadonlyArray<Look> => {
   return looks;
 };
 
-const countPlanned = (): number => document.querySelectorAll("[aria-label*='일정 ']").length;
+/** The days of the month's grid that hold a plan (the day beside the calendar, from 600px, has labels of its own). */
+const countPlanned = (): number =>
+  document
+    .querySelector("[role=group][aria-label$='캘린더']")
+    ?.querySelectorAll("[aria-label*='일정 ']").length ?? 0;
 
 const seed = (state: { items: Array<PlanItemState> }): void => {
   state.items.push(planOn(`${thisMonth}-05`, "이번 달 치과"), planOn(`${next}-15`, "다음 달 치과"));

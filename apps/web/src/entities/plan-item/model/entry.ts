@@ -34,6 +34,8 @@ export interface Entry {
   readonly childKey: string;
   /** The key of the plan this to-do hangs on, when it hangs on one. */
   readonly parentKey?: string;
+  /** It was put here by a postponement (a plan that was moved on, or came from a day or from 언젠가): it does not become a repeat. */
+  readonly cameFrom: boolean;
   readonly state: EntryState;
   readonly doneOn?: LocalDate;
   /** When it really was, once it is done and was at a time: beside `when`, which stays what was planned. */
@@ -91,6 +93,7 @@ export const datedEntries = (snapshot: Snapshot): ReadonlyArray<Entry> => [
             early: item.early === true,
             ...(item.movedTo === undefined ? {} : { movedTo: item.movedTo }),
             ...(item.chainRootOn === undefined ? {} : { chainRootOn: item.chainRootOn }),
+            cameFrom: item.movedFrom !== undefined,
             recovered: cameFromDay(snapshot.items, item),
             recurring: false,
           },
@@ -114,6 +117,7 @@ export const datedEntries = (snapshot: Snapshot): ReadonlyArray<Entry> => [
     ...(occurrence.actual === undefined ? {} : { actual: occurrence.actual }),
     early: occurrence.early === true,
     ...(occurrence.movedTo === undefined ? {} : { movedTo: occurrence.movedTo }),
+    cameFrom: false,
     recovered: false,
     recurring: true,
   })),

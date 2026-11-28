@@ -32,7 +32,6 @@ const firstOf = <Row,>(rows: ReadonlyArray<Row>, what: string): Row => {
 export const SCREENS: ReadonlyArray<DesignScreen> = [
   { name: "month", path: () => "/calendar", head: "tab" },
   { name: "day", path: () => `/day/${todayOf()}`, head: "tab" },
-  { name: "add a plan", path: () => `/day/${todayOf()}/new`, head: "entered" },
   {
     name: "a plan's detail",
     path: () => `/day/${todayOf()}/items/${planTitled("방 정리").id}`,

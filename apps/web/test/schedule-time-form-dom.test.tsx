@@ -48,6 +48,13 @@ const holding = (...items: ReadonlyArray<PlanItemState>) =>
 const pageOf = (item: PlanItemState): string =>
   `/day/${item.placement.kind === "date" ? item.placement.on : ""}/items/${item.id}`;
 
+/** The page of a plan that was made on the day with its title alone (all day, no note), as the axis and the line make one (D47). */
+const openPlan = (title: string, on: string = today) => {
+  const plan = planOf(title, on);
+  holding(plan);
+  return openApp(pageOf(plan));
+};
+
 const SAVE = () =>
   screen.findByRole("button", { name: m.common_save() }) as Promise<HTMLButtonElement>;
 const button = (name: string) => screen.getByRole("button", { name }) as HTMLButtonElement;
@@ -78,14 +85,13 @@ const chooseTime = async (
 
 describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day", () => {
   test("schedule.time-web.06: the page has 종일 first; 시간 지정 opens 시작 and 끝, the end is empty until it is chosen, and the day shows the head", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
-    await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), "독서 모임");
+    const { user } = await openPlan("독서 모임");
     expect(
-      (screen.getByRole("radio", { name: m.day_all_day() }) as HTMLInputElement).getAttribute(
-        "aria-checked",
-      ),
+      (
+        (await screen.findByRole("radio", { name: m.day_all_day() })) as HTMLInputElement
+      ).getAttribute("aria-checked"),
     ).toBe("true");
-    await user.click(screen.getByRole("radio", { name: m.day_timed() }));
+    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
     await chooseTime(user, "pm", "7", "30");
     await rowOf(m.day_time_start(), "오후 7:30");
@@ -105,9 +111,8 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
   });
 
   test("schedule.time-web.06: a 7 typed in the hour field is the 7 the wheel shows: 오후 is chosen next to it, and 오후 7 is saved as 19:00, not 7:00", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
-    await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), "저녁 약속");
-    await user.click(screen.getByRole("radio", { name: m.day_timed() }));
+    const { user } = await openPlan("저녁 약속");
+    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
     const hours = (await screen.findByRole("textbox", {
       name: m.time_hour(),
@@ -138,9 +143,8 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
   });
 
   test("schedule.time-web.06: a start with no end is saved with no end", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
-    await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), "아침 산책");
-    await user.click(screen.getByRole("radio", { name: m.day_timed() }));
+    const { user } = await openPlan("아침 산책");
+    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await SAVE());
     expect(await screen.findByText("오전 9:00")).toBeTruthy();
     await untilSettled();
@@ -153,9 +157,8 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
 
 describe("schedule.time-web.05: an end that is not after the start is not saved", () => {
   test("schedule.time-web.05: the sentence is under the end, 저장 is off, and nothing is written", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
-    await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), "회의");
-    await user.click(screen.getByRole("radio", { name: m.day_timed() }));
+    const { user } = await openPlan("회의");
+    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
     await chooseTime(user, "pm", "7", "30");
     await user.click(await rowOf(m.day_time_end(), m.time_none()));
@@ -169,7 +172,7 @@ describe("schedule.time-web.05: an end that is not after the start is not saved"
     await user.click(save);
     await settle();
     expect(await waitingWrites()).toEqual([]);
-    expect(mockState().items.some((each) => each.title === "회의")).toBe(false);
+    expect(mockState().items.find((each) => each.title === "회의")?.when).toBeUndefined();
     // an end after the start takes the sentence away and turns 저장 on
     await user.click(end);
     await chooseTime(user, "pm", "8", "00");
@@ -180,7 +183,7 @@ describe("schedule.time-web.05: an end that is not after the start is not saved"
 
 describe("schedule.time-web.18: the sheet is readable without the wheels", () => {
   test("schedule.time-web.18: the wheels say nothing to a reader (hidden, not read as bare boxes) and the same time is in two named fields", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
+    const { user } = await openPlan("일정");
     await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
     const hours = (await screen.findByRole("textbox", {
@@ -206,8 +209,7 @@ describe("schedule.time-web.18: the sheet is readable without the wheels", () =>
 describe("schedule.time-web.19: the last day of several is after the first", () => {
   test("schedule.time-web.19: the days up to the first are not offered, the day after is, and a last day is one plan over several days", async () => {
     const first = later(5);
-    const { user } = await openApp(`/day/${first}/new`);
-    await user.type(await screen.findByRole("textbox", { name: m.day_title_label() }), "제주 여행");
+    const { user } = await openPlan("제주 여행", first);
     await user.click(await rowOf(m.day_end_date(), m.time_none()));
     const sameDay = await screen.findByRole("button", { name: formatFullDate(first) });
     expect((sameDay as HTMLButtonElement).disabled).toBe(true);
@@ -235,7 +237,7 @@ describe("schedule.time-web.19: the last day of several is after the first", () 
 
 describe("schedule.time-web.09: an address in a memo is pressed to open", () => {
   test("schedule.time-web.09: an http(s) address is a link to a new tab that cannot reach the app, and a text that is not one is not a link", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
+    const { user } = await openPlan("책방");
     await user.click(await screen.findByRole("textbox", { name: m.day_memo_label() }));
     await user.paste(
       "합정 책방 https://example.com/shop. 약도는 www.example.com 과 javascript:alert(1)",
@@ -254,7 +256,6 @@ describe("schedule.time-web.09: an address in a memo is pressed to open", () => 
         .filter((each) => (each.getAttribute("href") ?? "").includes("javascript")),
     ).toEqual([]);
     // the memo is saved as it was written, lines and all
-    await user.type(screen.getByRole("textbox", { name: m.day_title_label() }), "책방");
     await user.click(await SAVE());
     await untilSettled();
     expect(mockState().items.find((each) => each.title === "책방")?.memo).toBe(
@@ -263,7 +264,7 @@ describe("schedule.time-web.09: an address in a memo is pressed to open", () => 
   });
 
   test("schedule.time-web.09: a memo with no address has no list of them", async () => {
-    await openApp(`/day/${today}/new`);
+    await openPlan("일정");
     await screen.findByRole("textbox", { name: m.day_memo_label() });
     expect(screen.queryByRole("list", { name: m.day_memo_links() })).toBeNull();
   });
@@ -271,7 +272,7 @@ describe("schedule.time-web.09: an address in a memo is pressed to open", () => 
 
 describe("schedule.time-web.10: a memo takes 2,000 characters and no more", () => {
   test("schedule.time-web.10: typed or pasted past the limit it is cut at 2,000, and 2,000 are saved", async () => {
-    const { user } = await openApp(`/day/${today}/new`);
+    const { user } = await openPlan("긴 메모");
     const memo = (await screen.findByRole("textbox", {
       name: m.day_memo_label(),
     })) as HTMLTextAreaElement;
@@ -281,7 +282,6 @@ describe("schedule.time-web.10: a memo takes 2,000 characters and no more", () =
     await user.type(memo, "나");
     expect(memo.value).toHaveLength(2000);
     expect(memo.value.endsWith("나")).toBe(false);
-    await user.type(screen.getByRole("textbox", { name: m.day_title_label() }), "긴 메모");
     await user.click(await SAVE());
     await untilSettled();
     expect(mockState().items.find((each) => each.title === "긴 메모")?.memo).toHaveLength(2000);
@@ -393,7 +393,7 @@ describe("schedule.time-web.14: a plan whose day is past keeps its day and can b
       button(m.common_delete()).disabled,
     ]).toEqual([true, false, false]);
     // the time and the note are still the person's to change
-    await user.click(screen.getByRole("radio", { name: m.day_timed() }));
+    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     expect(button(m.common_save()).disabled).toBe(false);
     await user.click(button(m.day_postpone()));
     expect(await screen.findByText(m.deferral_tomorrow())).toBeTruthy();
@@ -443,11 +443,11 @@ describe("schedule.time-web.15: the day of a plan is changed in place", () => {
     expect(moved?.movedTo).toBeUndefined();
     // the old day has no trace of it, the new one has the plan
     await openApp(`/day/${from}`);
-    const old = await theDay();
+    const old = await theDay(from);
     await within(old).findByRole("textbox", { name: m.day_add() });
     expect(within(old).queryByText("옮길 일정")).toBeNull();
     await openApp(`/day/${to}`);
-    expect(await within(await theDay()).findByText("옮길 일정")).toBeTruthy();
+    expect(await within(await theDay(to)).findByText("옮길 일정")).toBeTruthy();
   });
 });
 
@@ -505,11 +505,10 @@ describe("schedule.time-web.20: a plan waiting in 언젠가 has a note", () => {
 describe("schedule.time-web.24: while 저장 is waited for the whole form is locked", () => {
   test("schedule.time-web.24: the date, the time, the last day, the repeat, the category and the memo take nothing and keep what was typed; 저장 keeps its place", async () => {
     const first = later(5);
-    const { user } = await openApp(`/day/${first}/new`);
+    const { user } = await openPlan("제주 여행", first);
     const title = (await screen.findByRole("textbox", {
       name: m.day_title_label(),
     })) as HTMLInputElement;
-    await user.type(title, "제주 여행");
     const memo = screen.getByRole("textbox", { name: m.day_memo_label() }) as HTMLTextAreaElement;
     await user.click(memo);
     await user.paste("숙소는 바닷가");
@@ -523,7 +522,7 @@ describe("schedule.time-web.24: while 저장 is waited for the whole form is loc
     await user.click(save);
     // the device does not answer: 저장 waits, and the form with it
     await waitFor(() => expect(save.getAttribute("data-pending")).not.toBeNull());
-    const form = document.querySelector("form") as HTMLFormElement;
+    const form = title.closest("form") as HTMLFormElement;
     expect(form.getAttribute("aria-busy")).toBe("true");
     const locked = (element: Element | null): void => {
       expect(element, "a control of the form").not.toBeNull();
@@ -544,7 +543,7 @@ describe("schedule.time-web.24: while 저장 is waited for the whole form is loc
     locked(screen.getByRole("radio", { name: m.day_all_day(), hidden: true }));
     locked(screen.getByRole("radio", { name: m.day_timed(), hidden: true }));
     locked(screen.getByRole("button", { name: new RegExp(`^${m.day_end_date()} `), hidden: true }));
-    locked(screen.getByRole("checkbox", { name: m.repeat_label(), hidden: true }));
+    locked(screen.getByRole("button", { name: new RegExp(`^${m.repeat_label()} `), hidden: true }));
     const categories = form.querySelectorAll("[aria-pressed]");
     expect(categories).toHaveLength(5);
     for (const each of categories) locked(each);

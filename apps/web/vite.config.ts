@@ -55,6 +55,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,woff2,webp,png,svg}"],
+        importScripts: ["/push-sw.js"],
         navigateFallbackDenylist: [/^\/v1\//, /^\/api\//, /^\/mcp/],
       },
     }),

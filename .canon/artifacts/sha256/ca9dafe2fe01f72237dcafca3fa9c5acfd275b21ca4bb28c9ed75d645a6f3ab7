@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="1" errors="0" time="71.767143">
+    <testsuite name="apps/web/test/status-slot-dom.test.tsx" timestamp="2026-11-28T09:20:17.725Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="10.09258">
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection" time="1.473155542">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more" time="0.573901958">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot" time="0.117684542">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: with a connection a write that goes up as it is pressed never makes a status" time="0.891483666">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away" time="0.604394459">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list" time="0.744612666">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: a screen that draws what was last seen says it in the sheet, once" time="0.806610375">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it" time="0.638036583">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: an app out of date is a line with 새로 열기" time="0.59881475">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: the slot is a press target of 44px at least, a button that opens a dialog" time="0.554391584">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: a reader is told once when the status changes, and not again while it stays &gt; app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert" time="0.8831745">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: the shell, the growth tab, the day&apos;s page and a page shell with no connection and records waiting have a slot in each head and no band" time="0.890492167">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: the day&apos;s page, in the day tab, has its own slot that says what the shell&apos;s says" time="0.731521292">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: a page shell has a slot in its own head, once, over the shell&apos;s" time="0.580117875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-browser.test.ts" timestamp="2026-11-28T09:20:17.728Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="16.429916084">
+        <testcase classname="apps/web/test/windows-browser.test.ts" name="app.offline.26: windows of one device in a real browser &gt; app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost" time="15.536775667">
+            <failure message="StoreSilent: the device&apos;s store did not answer for usr_g1
+    at enqueue (http://127.0.0.1:58034/probe.js:45759:23)
+    at async Object.write (http://127.0.0.1:58034/probe.js:47443:21)" type="Error">
+Error: StoreSilent: the device&apos;s store did not answer for usr_g1
+    at enqueue (http://127.0.0.1:58034/probe.js:45759:23)
+    at async Object.write (http://127.0.0.1:58034/probe.js:47443:21)
+ ❯ enqueue ../../../../../probe.js:45759:23
+ ❯ Object.write ../../../../../probe.js:47443:21
+ ❯ Object.evaluate apps/web/test/support/browser.ts:161:17
+ ❯ apps/web/test/windows-browser.test.ts:148:24
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-three-browser.test.ts" timestamp="2026-11-28T09:20:17.730Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="45.244646916">
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.27: a window of the device that does not answer &gt; app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept" time="12.813672417">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.28: a window behind another tab &gt; app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again" time="7.10214725">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.29: the window that sends and cannot read the store &gt; app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers" time="7.763392916">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.30: a window of another build &gt; app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer" time="1.516538125">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it" time="5.754576292">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again" time="2.219670417">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.12: another window of the device is told &gt; app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device" time="1.725203375">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.31: three windows write at the same time &gt; app.offline.31: with an old tab holding the old database, the two tabs and the window write at once, one of them sends, and the server has every write once" time="6.347872292">
+        </testcase>
+    </testsuite>
+</testsuites>

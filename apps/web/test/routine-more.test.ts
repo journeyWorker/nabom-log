@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 import { applyPending } from "~/entities/routine/model/overlay.ts";
-import { monthNumbersOf } from "~/pages/calendar/model/month-summary.ts";
+import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 

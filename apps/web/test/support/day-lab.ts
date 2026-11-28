@@ -1,0 +1,102 @@
+/**
+ * The app's day screen in a real browser, as a person has it: the app's own dev server with its mock server of the
+ * account (`VITE_MOCK=1`, the seeded day), and a Chrome of its own (`browser.ts`) at the size of a phone. jsdom has no
+ * layout, so what a box cuts or where a scroll rests is asked here.
+ */
+import { spawn, type ChildProcess } from "node:child_process";
+import { createServer } from "node:net";
+import { fileURLToPath } from "node:url";
+import { launchBrowser, type Tab } from "./browser.ts";
+
+const web = new URL("../../", import.meta.url);
+
+const freePort = (): Promise<number> =>
+  new Promise((resolve, reject) => {
+    const probe = createServer();
+    probe.once("error", reject);
+    probe.listen(0, "127.0.0.1", () => {
+      const address = probe.address();
+      const port = typeof address === "object" && address !== null ? address.port : 0;
+      probe.close(() => resolve(port));
+    });
+  });
+
+export interface DayLab {
+  /** The day screen of today at `width` by `height`, once its band and axis are drawn and the scroll has come to rest. */
+  readonly open: (width?: number, height?: number) => Promise<Tab>;
+  /** The calendar tab (this month) at `width` by `height`, once its six rows are drawn. */
+  readonly openCalendar: (width: number, height: number) => Promise<Tab>;
+  readonly quit: () => Promise<void>;
+}
+
+/** Resolves when `condition` (a JavaScript expression of the page) is true: it is asked again at each frame. */
+export const untilTrue = (tab: Tab, condition: string, within = 20_000): Promise<boolean> =>
+  tab.evaluate<boolean>(
+    `new Promise((resolve, reject) => { const end = Date.now() + ${within}; const ask = () => { try { if (${condition}) return resolve(true); } catch (error) {} if (Date.now() > end) return reject(new Error(${JSON.stringify(`never true: ${condition}`)})); requestAnimationFrame(ask); }; ask(); })`,
+  );
+
+export const openDayLab = async (): Promise<DayLab> => {
+  const port = await freePort();
+  const vp = fileURLToPath(new URL("../../node_modules/.bin/vp", web));
+  const server: ChildProcess = spawn(vp, ["dev", "--port", String(port), "--host", "127.0.0.1"], {
+    cwd: fileURLToPath(web),
+    env: { ...process.env, VITE_MOCK: "1" },
+    stdio: "ignore",
+  });
+  const origin = `http://127.0.0.1:${port}`;
+  const until = Date.now() + 60_000;
+  for (;;) {
+    const up = await fetch(origin).then(
+      (answer) => answer.ok,
+      () => false,
+    );
+    if (up) break;
+    if (Date.now() > until) {
+      server.kill();
+      throw new Error("the dev server did not come up in 60 s");
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  const browser = await launchBrowser();
+  const tabs: Array<Tab> = [];
+  return {
+    open: async (width = 390, height = 844) => {
+      const tab = await browser.newTab();
+      tabs.push(tab);
+      await tab.viewport(width, height);
+      await tab.goto(`${origin}/day`);
+      // the day is drawn (its rows and its axis are there), and the scroll that places the day has come to rest
+      await untilTrue(
+        tab,
+        "document.querySelectorAll('[data-slot=band-rows] > *').length >= 3 && document.querySelector('[data-slot=time-axis]') !== null",
+        90_000,
+      );
+      await tab.evaluate(
+        `new Promise((done) => { const scroller = document.querySelector('[data-slot=day-scroll]'); let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
+      );
+      return tab;
+    },
+    openCalendar: async (width, height) => {
+      const tab = await browser.newTab();
+      tabs.push(tab);
+      await tab.viewport(width, height);
+      await tab.goto(`${origin}/calendar`);
+      await untilTrue(
+        tab,
+        "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
+        90_000,
+      );
+      // the mock's reads have come: the cells are drawn once, with what they hold
+      await untilTrue(
+        tab,
+        "document.querySelector(\"[role=group][aria-label$='캘린더']\").getAttribute('aria-busy') === 'false'",
+      );
+      return tab;
+    },
+    quit: async () => {
+      for (const tab of tabs) await tab.close().catch(() => undefined);
+      await browser.quit();
+      server.kill();
+    },
+  };
+};

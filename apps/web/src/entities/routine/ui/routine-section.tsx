@@ -105,7 +105,7 @@ function Section({
   };
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col pt-8">
+    <section aria-labelledby={headingId} className="flex flex-col pt-1">
       <div className="flex items-center justify-between gap-3 pb-2">
         <SectionTitle id={headingId}>{m.routine_section()}</SectionTitle>
         <UnsentMark show={unsent} />

@@ -1,0 +1,19 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-28T09:30:24.459900Z",
+  "change_ids": [
+    "weather-rain"
+  ],
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 1,
+  "status": "proposed",
+  "subject_id": "weather",
+  "summary": "예보를 받아 보관하고 야외 일정의 비·눈을 알린다",
+  "title": "날씨"
+}

@@ -264,7 +264,7 @@ describe("app.design.29: no band is left: nothing says a status in the flow of a
     const { user } = await openApp(`/day/${today}`);
     const day = await theDay();
     const button = await slotButton(said(offline, pending(2)), day);
-    expect(button.closest("section")).toBe(day);
+    expect(button.closest("main")).toBe(day);
     noBands();
     const sheet = await openStatus(user, said(offline, pending(2)), day);
     expect(within(sheet).getAllByText(m.sync_last_seen())).toHaveLength(1);

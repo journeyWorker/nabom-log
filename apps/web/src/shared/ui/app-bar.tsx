@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { IconArrowLeft } from "./art/index.ts";
+import { IconArrowLeft, IconClose } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
+import { Pressable } from "./pressable.tsx";
 import { StatusBubble, StatusSlot } from "./status-slot.tsx";
 
 /** The element that scrolls what `element` stands in: the nearest ancestor that scrolls up and down, else the window. */
@@ -70,8 +71,10 @@ export function AppBar({
   titleLabel,
   compact = false,
   backLabel,
+  backIcon = "arrow",
   onBack,
   actions,
+  onTitle,
   className,
 }: {
   readonly title: string;
@@ -80,8 +83,12 @@ export function AppBar({
   /** The name of a tab's screen is long (`2025년 10월`): it is set at the size of an entered screen's name and breaks at its space onto two lines (the year over the month), so it is whole in the tightest head (360px) in any face. */
   readonly compact?: boolean;
   readonly backLabel?: string;
+  /** The mark of the way out: the arrow of a screen that is entered, or `×` of a page that stands in a column beside another (it closes). */
+  readonly backIcon?: "arrow" | "close";
   readonly onBack?: () => void;
   readonly actions?: ReactNode;
+  /** The name is a button that opens a choice (the month of the calendar): it is the one press on the name. */
+  readonly onTitle?: () => void;
   readonly className?: string;
 }) {
   const bar = useRef<HTMLElement>(null);
@@ -101,7 +108,7 @@ export function AppBar({
       <div className={cx("flex min-h-appbar items-center gap-1 pr-1", back ? "pl-2" : "pl-page")}>
         {back && (
           <IconButton variant="ghost" label={backLabel} onClick={onBack}>
-            <IconArrowLeft size={24} />
+            {backIcon === "close" ? <IconClose size={24} /> : <IconArrowLeft size={24} />}
           </IconButton>
         )}
         <h1
@@ -114,7 +121,17 @@ export function AppBar({
             compact ? "leading-5 break-keep" : "py-1 leading-tight break-keep",
           )}
         >
-          {title}
+          {onTitle === undefined ? (
+            title
+          ) : (
+            <Pressable
+              onClick={onTitle}
+              aria-haspopup="dialog"
+              className="rounded-chip px-1 text-left"
+            >
+              {title}
+            </Pressable>
+          )}
         </h1>
         <StatusBubble />
         <StatusSlot />

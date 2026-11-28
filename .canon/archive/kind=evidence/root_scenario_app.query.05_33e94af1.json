@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T16:52:40.153333Z",
+  "attachments": [
+    {
+      "case": "QUERY > app.query.05: limit and cursor are in the URL and the pages follow each other",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/apps.xml",
+      "sha256": "a77263813da1f7916169cfa279cc3dd32edf6ecc007ef5640ccf3572b2748e83"
+    }
+  ],
+  "code_tree": "786741ada9bcf2acac307b689ceced41f811f489",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/apps.xml"
+  },
+  "evidence_note": {
+    "summary": "passed: app.query.05"
+  },
+  "evidence_sha": "28d96d2b495418dd732ed1e356fec72b09abc285",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "app.query.05",
+  "schema": 1,
+  "staging_id": "6fb83e8c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

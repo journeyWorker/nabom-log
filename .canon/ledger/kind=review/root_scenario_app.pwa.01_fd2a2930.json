@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:22.214444Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.01: what the browser reads to install the app > app.pwa.01: the name, a window of its own, a green theme and three PNG icons that are there"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1e6fece988926a5ea90e7d1127c789babdd97e1b09db653d0b440d66f32ec5fc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8AMNVV69SSYXDMBSKDBQQP6",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "app.pwa.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

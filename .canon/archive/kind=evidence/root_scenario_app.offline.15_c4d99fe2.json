@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T16:34:56.976300Z",
+  "attachments": [
+    {
+      "case": "app.offline.15: a login the device did not hear ended > app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "35ea9fa2e68789690affb0b8faae60c155ed9ae2f894b92d6c35651f4641aac4"
+    }
+  ],
+  "code_tree": "eab2c32be6cb2bb3ba8d1ad3bdcf469fbc9d26cb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "0a701e1a9d068af2bd0f68f42fcb3565b1a7392a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "app.offline.15",
+  "schema": 1,
+  "staging_id": "ad333af3",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

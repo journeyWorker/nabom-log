@@ -1,0 +1,149 @@
+import { Pressable } from "~/shared/ui/index.ts";
+import type { EmotionState } from "@nabom/domain";
+import { EmotionFace } from "~/entities/day-record/index.ts";
+import { bonusOn, summarize, type Entry } from "~/entities/plan-item/index.ts";
+import type { DaySticker } from "~/entities/routine/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/cx.ts";
+import { partsOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { IconPhoto, PenArrow } from "~/shared/ui/art/index.ts";
+import { CELL_FRAME } from "~/widgets/app-shell/index.ts";
+import { bandsOn, type Band } from "../model/bands.ts";
+import { dotsOf, layoutOf, slotsOf, traceOf, type Trace } from "../model/slots.ts";
+import { CellBands } from "./cell-bands.tsx";
+import { CellPlaces } from "./cell-places.tsx";
+
+const labelOf = (
+  date: LocalDate,
+  isToday: boolean,
+  dayEntries: ReadonlyArray<Entry>,
+  bonus: ReadonlyArray<Entry>,
+  extras: {
+    mood: EmotionState | undefined;
+    stickers: number;
+    photo: boolean;
+    holiday: string | undefined;
+    spans: number;
+  },
+): string => {
+  const { month, day } = partsOf(date);
+  const summary = summarize(dayEntries, bonus);
+  const parts = [
+    summary.total === 0
+      ? m.calendar_cell_label_empty({ month, day })
+      : m.calendar_cell_label({ month, day, count: summary.total, done: summary.done }),
+    ...(extras.holiday === undefined ? [] : [m.calendar_cell_holiday({ name: extras.holiday })]),
+    ...(summary.postponed > 0 ? [m.calendar_cell_postponed({ count: summary.postponed })] : []),
+    ...(extras.spans > 0 ? [m.calendar_cell_span({ count: extras.spans })] : []),
+    ...(summary.bonus > 0 ? [m.calendar_cell_bonus({ count: summary.bonus })] : []),
+    ...(extras.stickers > 0 ? [m.calendar_cell_routine({ count: extras.stickers })] : []),
+    ...(extras.mood === undefined ? [] : [m.calendar_cell_mood({ name: extras.mood.name })]),
+    ...(extras.photo ? [m.calendar_cell_photo()] : []),
+  ];
+  return isToday ? `${m.calendar_cell_today()}, ${parts.join(", ")}` : parts.join(", ");
+};
+
+/** The pen arrow of a postponed plan and where it went (the day, or 언젠가 in the handwriting of the day page's tag), on the line after the last place (4px under it). */
+function PostponedMark({ trace }: { readonly trace: Trace }) {
+  return (
+    <span aria-hidden className="tabular mt-0.5 flex h-5 items-center text-label text-foreground">
+      {trace.toDay === undefined ? (
+        <>
+          <PenArrow variant={trace.variant} size={12} className="mr-0.5" />
+          <span className="hand text-caption whitespace-nowrap text-pen">{m.common_someday()}</span>
+        </>
+      ) : (
+        <>
+          <PenArrow variant={trace.variant} size={12} className="mx-1" />
+          {trace.toDay}
+        </>
+      )}
+    </span>
+  );
+}
+
+/**
+ * One day: its number, the places of its plans, the arrow of a postponed plan. The whole cell is one button; nothing
+ * inside it is pressed on its own. While the month is read the cell holds only its number.
+ */
+export function DayCell({
+  date,
+  isToday,
+  dayEntries,
+  allEntries,
+  held,
+  delays,
+  stickers,
+  mood,
+  hasPhoto,
+  holiday,
+  bands,
+  lanes,
+  onSelect,
+}: {
+  readonly date: LocalDate;
+  readonly isToday: boolean;
+  readonly dayEntries: ReadonlyArray<Entry>;
+  readonly allEntries: ReadonlyArray<Entry>;
+  readonly held: ReadonlySet<string>;
+  readonly delays: ReadonlyMap<string, number>;
+  /** The routine stickers stuck on the day; the month's read is made once, by the grid. */
+  readonly stickers: ReadonlyArray<DaySticker>;
+  /** The emotion the day was given; none when it was given none. */
+  readonly mood: EmotionState | undefined;
+  readonly hasPhoto: boolean;
+  /** The name of the public holiday the day is, when it is one: its number is red and a reader is told. */
+  readonly holiday: string | undefined;
+  /** The bands of the month and how many lanes its cells hold: this cell draws the ones that cross its day. */
+  readonly bands: ReadonlyArray<Band>;
+  readonly lanes: number;
+  readonly onSelect: (date: LocalDate) => void;
+}) {
+  const bonus = bonusOn(allEntries, date);
+  const { shown, more } = layoutOf(slotsOf(dayEntries, bonus, held, stickers));
+  const dots = dotsOf(stickers);
+  const trace = traceOf(dayEntries);
+  const weekday = weekdayOf(date);
+  /* Sundays and the public holidays are the one red; the colour never says it alone: the cell's name says `공휴일` */
+  const red = holiday !== undefined || weekday === 0;
+  const crossing = bandsOn(bands, date);
+  return (
+    <Pressable
+      aria-label={labelOf(date, isToday, dayEntries, bonus, {
+        mood,
+        stickers: stickers.length,
+        photo: hasPhoto,
+        holiday,
+        spans: crossing.length,
+      })}
+      onClick={() => onSelect(date)}
+      className={cx(
+        "group/cell relative flex flex-col items-start gap-0.5 px-0.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none",
+        "hover:bg-accent active:bg-selected focus-visible:ring-inset",
+        CELL_FRAME,
+        hasPhoto && "pb-5",
+      )}
+    >
+      <span aria-hidden className="flex w-full items-center justify-between">
+        <span
+          aria-hidden
+          className={cx(
+            "tabular flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-label",
+            isToday ? "border-primary-mark font-bold text-primary-text" : "border-transparent",
+            !isToday && red && "text-holiday group-active/cell:text-foreground",
+            !isToday && !red && weekday === 6 && "text-saturday group-active/cell:text-foreground",
+          )}
+        >
+          {partsOf(date).day}
+        </span>
+        {mood !== undefined && <EmotionFace emotion={mood} size={20} decorative />}
+      </span>
+      {lanes > 0 && <CellBands day={date} bands={crossing} lanes={lanes} />}
+      <CellPlaces shown={shown} more={more} dots={dots} delays={delays} />
+      {trace !== undefined && <PostponedMark trace={trace} />}
+      {hasPhoto && (
+        <IconPhoto size={16} className="absolute right-1 bottom-1 text-muted-foreground" />
+      )}
+    </Pressable>
+  );
+}

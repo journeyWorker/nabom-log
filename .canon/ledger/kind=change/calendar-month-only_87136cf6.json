@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:36.282786Z",
+  "change_id": "calendar-month-only",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "캘린더는 한 달",
+  "title": "calendar-month-only"
+}

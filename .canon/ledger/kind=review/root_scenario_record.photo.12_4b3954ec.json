@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:11.780877Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the mark of a photo on the calendar > record.photo.12: once the only photo is taken off its day is not a day with a photo"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3dd5e464d71710583ae6a4272e2e70eb824e4d8da8d4eae45305b2dec83f4f4a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M8AMNHN41VB7SFFGECTTFPZ9",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "record.photo.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:43:42.869589Z",
+  "attachments": [
+    {
+      "case": "app.design.14: 루틴 관리 lists each routine and each rest once > app.design.14: the routines and the rests are each on the page once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.14: 루틴 관리 lists each routine and each rest once > app.design.14: the rows the device kept, replaced by the server's with other ids, are never on the page beside them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 27,
+  "scenario_id": "app.design.14",
+  "schema": 1,
+  "staging_id": "f111025e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

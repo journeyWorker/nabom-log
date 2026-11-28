@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewRecurrence",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:31:58.155048Z",
+  "code_tree": "5a46ba32cb3433cd187e7b3fcc59f4db9c1382c9",
+  "kind": "review",
+  "pin": "bf8a7f54a519fc2a01d96bb4cf5c9de25d64077c",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the examples of RFC 5545 3.8.5.3 that the rules of the app can write > schedule.rule.17: the days a rule makes are the days the standard lists"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "83454a8ac0640b84404f863bce9f74ad366dff66218d7f857e288fb26976af3d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/recurrence-rules/brief.md"
+  },
+  "review_id": "01M8DDGREBZ9QJJDQMAGXTZ3WD",
+  "reviewer": "ReviewRecurrence",
+  "scenario_id": "schedule.rule.17",
+  "schema": 2,
+  "worktree_dirty": false
+}

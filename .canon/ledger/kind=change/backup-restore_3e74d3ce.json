@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.400373Z",
+  "change_id": "backup-restore",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "data"
+  ],
+  "summary": "백업 미리보기 후 복원",
+  "title": "backup-restore"
+}

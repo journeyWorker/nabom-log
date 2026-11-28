@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T00:51:15.896588Z",
+  "attachments": [
+    {
+      "case": "data.onboarding.10: the quiet of an empty month > data.onboarding.10: a past month with no plan says nothing in the calendar or on the growth tab",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "79af3515ffa3999adbd748fadee72f8a079f9278a536124d03c2255d1e47a403"
+    }
+  ],
+  "code_tree": "060d8950efc218251c9ca1ae10e22d9ee664b204",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --reporter=junit --outputFile=test-results/all-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "10f17913097781f8365f159253d53ac6b116d79d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 24,
+  "scenario_id": "data.onboarding.10",
+  "schema": 1,
+  "staging_id": "2c516542",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T17:54:42.826491Z",
+  "code_tree": "1e15db47a96ef21c04237840e81a582f8398f008",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/cli/test/records.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: cli.records.14"
+  },
+  "evidence_sha": "b6dc4d5d0d88779c5e6372b41532b02a492513a9",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "cli.records.14",
+  "schema": 1,
+  "staging_id": "8509d483",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

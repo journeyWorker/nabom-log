@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T18:04:50.530197Z",
+  "attachments": [
+    {
+      "case": "to-dos that hang on a plan or an event > schedule.child.05: a to-do is put on a day at a time on its own, still hanging on its plan, and is in that day's plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/plan-todos/junit.xml",
+      "sha256": "d099c1e3fb5b2bc9ec44203ac56729a3c79ee94bdae9e2daf52094085527d1f2"
+    }
+  ],
+  "code_tree": "975308b8168d271be97451804d4229ab0a687169",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/plan-todos/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.child.05 test passes"
+  },
+  "evidence_sha": "d57d8ba223e670cf215f16a395916290dc749f6d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "schedule.child.05",
+  "schema": 1,
+  "staging_id": "a0061f83",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

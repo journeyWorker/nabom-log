@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewMulti",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T00:26:24.088728Z",
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "kind": "review",
+  "pin": "dc7429ba9c4c62c3cb5e89004fbd461efedc33c1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.12: another window of the device is told > app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b12296f3dbb1106a1068f209936e4d5f1599daa21cd81fc975658b11c2cbd4ce",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8D6ATYR2FTZYJSJFMKFK22P",
+  "reviewer": "ReviewMulti",
+  "scenario_id": "app.logout.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

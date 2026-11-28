@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.14: the send is under the words and what goes along is under the send > app.feedbackform.14: the words, the send, then what goes along, unfolded, in a person's words, with what is never sent said last"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b86e2a245c679af1b37a7d86e454bf43391a74893e8d0277b68d04c3b3c9e870",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.14",
+  "schema": 2,
+  "worktree_dirty": false
+}

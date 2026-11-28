@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewRecurrence",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:32:04.513264Z",
+  "code_tree": "5a46ba32cb3433cd187e7b3fcc59f4db9c1382c9",
+  "kind": "review",
+  "pin": "bf8a7f54a519fc2a01d96bb4cf5c9de25d64077c",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:one occurrence > schedule.repeat.05: a chain that began on an occurrence is given back from its postponed plan too, unless its end is done",
+          "junit:one occurrence > schedule.repeat.05: postponing an occurrence leaves its trace and one plan, the rule stays, and giving it back reopens it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "e96dead300ef74063291e9abfb7bf1c10053d68df38fcd2c89190e7dc3c733db",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/recurrence-rules/brief.md"
+  },
+  "review_id": "01M8DDGYN1HEEFN7BPD9FMKD1R",
+  "reviewer": "ReviewRecurrence",
+  "scenario_id": "schedule.repeat.05",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:46:07.749406Z",
+  "change_id": "voice-ttottungi",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "문구를 또뚱이의 목소리로",
+  "title": "voice-ttottungi"
+}

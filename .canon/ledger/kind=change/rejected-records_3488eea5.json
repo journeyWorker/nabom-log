@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:27.079247Z",
+  "change_id": "rejected-records",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "반영하지 못한 기록 화면 (이유 보기, 다시 보내기, 지우기)",
+  "title": "rejected-records"
+}

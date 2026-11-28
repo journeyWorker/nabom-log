@@ -1,0 +1,122 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "types": ["@cloudflare/workers-types", "node"],
+    // Effect language service (tsgo, `effect-tsgo patch`): its diagnostics fail `tsc` (docs/agents/architecture-backend.md).
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "includeSuggestionsInTsc": true,
+        "ignoreEffectErrorsInTscExitCode": false,
+        "ignoreEffectWarningsInTscExitCode": false,
+        // Service ids are the deterministicKeys default formula (package + path, + class when it differs from the file name).
+        "keyPatterns": [{ "target": "service", "pattern": "default", "skipLeadingPath": ["src/"] }],
+        "diagnosticSeverity": {
+          "deterministicKeys": "error",
+          "outdatedApi": "error",
+          "duplicatePackage": "error",
+          "floatingEffect": "error",
+          "missingEffectContext": "error",
+          "missingEffectError": "error",
+          "missingLayerContext": "error",
+          "missingReturnYieldStar": "error",
+          "missingStarInYieldEffectGen": "error",
+          "runEffectInsideEffect": "error",
+          "tryCatchInEffectGen": "error",
+          "globalErrorInEffectFailure": "error",
+          "globalErrorInEffectCatch": "error",
+          "unknownInEffectCatch": "error",
+          "classSelfMismatch": "error",
+          "unsafeEffectTypeAssertion": "error",
+          "effectFnIife": "error",
+          "lazyPromiseInEffectSync": "error",
+          "effectFnOpportunity": "warning",
+          "leakingRequirements": "warning",
+          "multipleEffectProvide": "warning",
+          "strictEffectProvide": "warning",
+          "catchAllToMapError": "warning",
+          "catchAllTagDispatchToCatchTag": "warning",
+          "catchIfTagToCatchTag": "warning",
+          "promiseInEffectSuccess": "warning",
+          "unstableApiUsage": "off",
+          "experimentalApiUsage": "warning",
+          // Schema.Number admits NaN and ±Infinity, which no stored or wire number may be: Schema.Finite (or Int)
+          "schemaNumber": "error",
+          // a value already typed as the schema's Encoded side is decoded with the typed decoder (decodeEffect…);
+          // tests decode fixtures as untyped input on purpose and are exempt (override below)
+          "preferTypedSchemaDecoder": "error",
+          // every flagged class is a Schema.TaggedError: nominal by its unique literal _tag (check:arch tagged-error-tags)
+          "schemaClassMissingBrand": "off"
+        },
+        "overrides": [
+          {
+            "include": ["packages/domain/src/**/*.ts", "packages/application/src/**/*.ts"],
+            "options": {
+              "diagnosticSeverity": {
+                "asyncFunction": "error",
+                "newPromise": "error",
+                "globalDate": "error",
+                "globalDateInEffect": "error",
+                "globalRandom": "error",
+                "globalRandomInEffect": "error",
+                "globalTimers": "error",
+                "globalTimersInEffect": "error",
+                "globalConsole": "error",
+                "globalConsoleInEffect": "error",
+                "globalFetch": "error",
+                "globalFetchInEffect": "error",
+                "processEnv": "error",
+                "processEnvInEffect": "error",
+                "cryptoRandomUUID": "error",
+                "cryptoRandomUUIDInEffect": "error",
+                "nodeBuiltinImport": "error",
+                "globalJson": "error",
+                "globalJsonInEffect": "error"
+              }
+            }
+          },
+          {
+            "include": [
+              "apps/*/src/main.ts",
+              "apps/*/src/app-layer.ts",
+              "**/test/**/*.ts",
+              "tools/**/*.ts"
+            ],
+            "options": {
+              "diagnosticSeverity": {
+                "strictEffectProvide": "off",
+                "multipleEffectProvide": "off",
+                "preferTypedSchemaDecoder": "off"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "include": ["packages/**/*.ts", "apps/**/*.ts", "tools/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-qa",
+    "**/node_modules/**",
+    "tools/arch-check/test/fixtures/**",
+    "apps/*/test/fixtures/**",
+    "tools/remote-suite/cloudflare.config.ts",
+    "apps/web"
+  ]
+}

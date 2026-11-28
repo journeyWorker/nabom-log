@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:25:58.235118Z",
+  "attachments": [
+    {
+      "case": "app.offline.17: another person signs in while a write waits to go > app.offline.17: after the first person's login ran out their write is not sent for the second, stays in their own store and is not counted or shown to anyone else, and goes up when the first person signs in again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    }
+  ],
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "app.offline.17",
+  "schema": 1,
+  "staging_id": "f7e87455",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

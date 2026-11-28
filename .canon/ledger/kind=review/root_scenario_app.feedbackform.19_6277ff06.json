@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.19: what is behind a page is not reachable > app.feedbackform.19: while the page is open the screen and the tab bar behind it are inert and Tab stays on the page, and they are let go when it is left"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "192e050924b3bd36dc1fd8c050cf6d9e78a77d6eb016c8d1d8231ecf95a9c51c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.19",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:09.215441Z",
+  "change_id": "evening-review",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "저녁 회고: 감정 고르기, 한 줄, 일기, 그날의 한 장",
+  "title": "evening-review"
+}

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:17:51.582224Z",
+  "attachments": [
+    {
+      "case": "status > app.status.02: a path that does not exist is a 404 error envelope",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/api-junit.xml",
+      "sha256": "d3d181bf2ecc6fcf245b945a952d1a0b05e35952038f3ba3409db2763071ea20"
+    }
+  ],
+  "code_tree": "9fd03cef1700104139a62ba2c25cf0e23ed3ad0d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/api-junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "app.status.02",
+  "schema": 1,
+  "staging_id": "44b1ed53",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

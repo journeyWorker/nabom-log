@@ -1,0 +1,173 @@
+/**
+ * The one place that talks to the server: `call(operation, input)` takes the HTTP method and path from the
+ * operation, sends `QUERY` with a `{ where, sort, include }` body for a conditional read, and returns the envelope's
+ * `data`. A write carries its `Idempotency-Key`. Every request ends: with the server's answer, or as a `NetworkError`
+ * when none comes in `REQUEST_TIMEOUT_MS` (`UPLOAD_TIMEOUT_MS` for a photo's files); a write that timed out after the
+ * server took it is sent again with the same key, and the server applies it once.
+ */
+import { CONTRACT_HEADER, CONTRACT_VERSION, type ErrorBody, type HttpMeta } from "@nabom/contract";
+import { ApiError, NetworkError, rememberError } from "./errors.ts";
+import { beforeRequest, reportFailure } from "./session-end.ts";
+import type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
+
+type Envelope =
+  | { readonly ok: true; readonly data: unknown; readonly meta: HttpMeta }
+  | { readonly ok: false; readonly error: ErrorBody; readonly meta: HttpMeta };
+
+const isEnvelope = (value: unknown): value is Envelope =>
+  typeof value === "object" && value !== null && "ok" in value && "meta" in value;
+
+/** The longest a request waits for the server to answer, headers and body; past it the request is a `NetworkError`. */
+export const REQUEST_TIMEOUT_MS = 15_000;
+/** The same for a photo's files: two JPEGs go up over the slowest line the app is used on. */
+export const UPLOAD_TIMEOUT_MS = 60_000;
+
+/**
+ * Runs `run` with a signal that ends at `ms` or when `signal` (the caller's: a read that was cancelled) does, whichever
+ * is first. A request that no answer comes to (the connection changed under a socket the browser keeps open: airplane
+ * mode ended, a network handover) is otherwise waited for as long as the browser lets it, minutes, and whatever waits
+ * for it (the outbox's flush, the reads that decide what a screen says) waits as long. The two signals are joined by
+ * hand: `AbortSignal.any` and `AbortSignal.timeout` are not on every iOS the app is installed on.
+ */
+export const withTimeout = async <Result>(
+  ms: number,
+  signal: AbortSignal | undefined,
+  run: (own: AbortSignal) => Promise<Result>,
+): Promise<Result> => {
+  const own = new AbortController();
+  const follow = (): void => own.abort(signal?.reason);
+  if (signal?.aborted === true) follow();
+  else signal?.addEventListener("abort", follow, { once: true });
+  const timer = setTimeout(
+    () => own.abort(new DOMException("the server did not answer in time", "TimeoutError")),
+    ms,
+  );
+  try {
+    return await run(own.signal);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", follow);
+  }
+};
+
+const request = async (
+  method: string,
+  url: string,
+  init: RequestInit,
+  timeout: number = REQUEST_TIMEOUT_MS,
+): Promise<unknown> => {
+  // a sign-out waiting for the server goes first; while it cannot, this request does not leave (it is a NetworkError)
+  await beforeRequest();
+  let status: number;
+  let body: unknown;
+  try {
+    ({ status, body } = await withTimeout(timeout, init.signal ?? undefined, async (signal) => {
+      const headers = new Headers(init.headers);
+      headers.set(CONTRACT_HEADER, String(CONTRACT_VERSION));
+      const response = await fetch(url, {
+        ...init,
+        headers,
+        method,
+        credentials: "same-origin",
+        signal,
+      });
+      const json: unknown = await response.json();
+      return { status: response.status, body: json };
+    }));
+  } catch (cause) {
+    // no answer in time, a connection that failed, or an answer that is not JSON: none of them is an answer a screen can read
+    throw new NetworkError({ cause });
+  }
+  if (!isEnvelope(body)) throw new NetworkError();
+  if (body.ok) return body.data;
+  const error = new ApiError(body.error, status, body.meta.requestId);
+  rememberError(error);
+  reportFailure(error);
+  throw error;
+};
+
+/** `limit` and `cursor` are URL parameters; a cursor is the text the server gave, so anything else (no page before, a `null` a kept read brings back) is no cursor. */
+const withPaging = (path: string, input: object): string => {
+  const { limit, cursor } = input as ListInput;
+  const params = new URLSearchParams();
+  if (limit !== undefined) params.set("limit", String(limit));
+  if (typeof cursor === "string") params.set("cursor", cursor);
+  const text = params.toString();
+  return text === "" ? path : `${path}?${text}`;
+};
+
+/** A read. A `QUERY` operation sends the condition as its body. */
+export const call = async <In, Out>(
+  operation: ReadOperation<In, Out>,
+  input: In,
+  signal?: AbortSignal,
+): Promise<Out> => {
+  const paged = typeof input === "object" && input !== null;
+  const url = paged ? withPaging(operation.path(input), input) : operation.path(input);
+  const init: RequestInit = {
+    headers: { Accept: "application/json" },
+    ...(signal === undefined ? {} : { signal }),
+  };
+  if (operation.method === "GET") return (await request("GET", url, init)) as Out;
+  const { where, sort, include } = (paged ? input : {}) as ListInput;
+  return (await request("QUERY", url, {
+    ...init,
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(
+      operation.body === undefined ? { where, sort, include } : operation.body(input),
+    ),
+  })) as Out;
+};
+
+/**
+ * Every page of a list: follows `nextCursor` until there is none. `input.limit` is the page size (the collection's
+ * own largest), so a long list is read in as few requests as the contract allows.
+ */
+export const callAll = async <Item>(
+  operation: ReadOperation<ListInput, Page<Item>>,
+  input: ListInput,
+  signal?: AbortSignal,
+): Promise<Page<Item>> => {
+  const items: Array<Item> = [];
+  let cursor: string | undefined;
+  do {
+    const page: Page<Item> = await call(operation, { ...input, cursor }, signal);
+    items.push(...page.items);
+    cursor = page.nextCursor;
+  } while (cursor !== undefined);
+  return { items };
+};
+
+/** A write. The same key on every retry makes the server apply it once. */
+export const send = async <In>(
+  operation: WriteOperation<In>,
+  input: In,
+  key: string,
+): Promise<unknown> => {
+  const body = operation.body?.(input);
+  return request(operation.method, operation.path(input), {
+    headers: {
+      Accept: "application/json",
+      "Idempotency-Key": key,
+      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+};
+
+/**
+ * A file, sent as multipart (`POST /v1/photos`): the browser writes the boundary into `Content-Type`, so none is set
+ * here. The answer is the envelope every route gives.
+ */
+export const upload = (path: string, form: FormData): Promise<unknown> =>
+  request("POST", path, { headers: { Accept: "application/json" }, body: form }, UPLOAD_TIMEOUT_MS);
+
+/** The query key of a read: `[operation, { where, sort, include }, { limit, cursor }]`. */
+export const queryKeyOf = (
+  operation: { readonly name: string },
+  input: ListInput = {},
+): ReadonlyArray<unknown> => [
+  operation.name,
+  { where: input.where, sort: input.sort, include: input.include },
+  { limit: input.limit, cursor: input.cursor },
+];

@@ -1,0 +1,45 @@
+import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import {
+  applyPending,
+  somedayEntries,
+  WAITING_INPUT,
+  type Snapshot,
+} from "~/entities/plan-item/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
+import { callAll, queryKeyOf } from "~/shared/api/index.ts";
+import { planItemsList, type Category } from "~/shared/api/index.ts";
+import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { useShownWrites } from "~/shared/outbox/index.ts";
+
+/** A plan waiting in 언젠가 as the list draws it; `from` is the day it was put off from, when it came from a day. */
+export interface SomedayItem {
+  readonly id: string;
+  readonly title: string;
+  readonly category: Category;
+  readonly memo?: string;
+  readonly from?: LocalDate;
+}
+
+/**
+ * The plans waiting in 언젠가, in the order they were put there (the one waiting longest first), with the writes
+ * still on the device, and those the server applied since it was read, applied on top.
+ */
+export const useSomedayItems = () => {
+  const owner = useViewer().data?.id;
+  const query = useQuery({
+    queryKey: queryKeyOf(planItemsList, WAITING_INPUT),
+    queryFn: ({ signal }) => callAll(planItemsList, WAITING_INPUT, signal),
+  });
+  /* the writes the read lacks: those waiting to go, and those the server applied after it was read */
+  const pending = useShownWrites(owner, query.dataUpdatedAt);
+
+  const items = useMemo((): ReadonlyArray<SomedayItem> | undefined => {
+    if (query.data === undefined) return undefined;
+    const today = todayOf();
+    const base: Snapshot = { items: query.data.items, occurrences: [], series: [] };
+    return somedayEntries(applyPending(base, pending, { today, from: today, to: today }));
+  }, [query.data, pending]);
+
+  return { items, isError: query.isError, retry: () => void query.refetch() };
+};

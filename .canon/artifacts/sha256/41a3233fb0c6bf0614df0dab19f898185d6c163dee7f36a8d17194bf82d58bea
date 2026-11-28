@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="47" failures="0" errors="0" time="41.009087459">
+    <testsuite name="apps/web/test/design-review1-dom.test.tsx" timestamp="2026-11-27T15:51:44.116Z" hostname="journeyMac16.local" tests="47" failures="0" errors="0" skipped="0" time="41.009087459">
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.15: J-2: each emotion of the growth tab&apos;s distribution is named under its face with its days &gt; app.design.15: every emotion&apos;s name is on the screen beside its days, on one line that is cut when it is long" time="0.904872667">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.16: C-401: a status wears the colour role of what it says &gt; app.design.16: the four tones of Banner are the roles warning, error, success and info, and no other" time="0.013417167">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.16: C-401: a status wears the colour role of what it says &gt; app.design.16: the status slot wears the role of the most important status: refused is error, no connection (and a last-seen screen) is warning, waiting records and a sign-out the server has not heard are info" time="0.575322542">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.16: C-401: a status wears the colour role of what it says &gt; app.design.16: a sign-out the server has not heard, with a connection, is info alone" time="0.563873625">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.16: C-401: a status wears the colour role of what it says &gt; app.design.16: the calendar&apos;s last-seen status is warning, and no screen draws a band of its own for it" time="0.642404458">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.17: C-402: a section&apos;s name is 17px and the screen&apos;s name stays 20px &gt; app.design.17: SectionTitle is the subtitle role (17px) and the head&apos;s name of an entered screen is the title role (20px)" time="0.552181834">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.18: C-403, C-412: the acorn fill is for the bonus alone; outline is the card&apos;s face and a line &gt; app.design.18: 더 해냄 붙이기 is the acorn-filled button of 44px" time="0.7203395">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.18: C-403, C-412: the acorn fill is for the bonus alone; outline is the card&apos;s face and a line &gt; app.design.18: 감정 추가, 이 달의 한 장 and the retry of an error are outline, and no screen button but the bonus one is acorn" time="5.174823542">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.19: C-404: the way to another screen from a group&apos;s title is quiet text; green is for the line that adds &gt; app.design.19: 감정 관리, 바꾸기 and 루틴 관리 are in the muted colour, and 일정 추가 is the green" time="0.697961166">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.20: C-405: the chosen tab is the selected face, not the filled green &gt; app.design.20: the lit tab&apos;s pill is bg-selected with the selected text, and no tab is filled with primary" time="0.548373458">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday &gt; app.design.21: the weekday names over the grid: 일 is holiday, 토 is saturday, the others are quiet" time="0.6273105">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday &gt; app.design.21: in 2026-10 the numbers of 일요일 and of 한글날 are red, 토요일 is blue, and the holiday&apos;s cell is named 공휴일 한글날" time="0.616456833">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday &gt; app.design.21: today keeps the green whatever its weekday, and a pressed cell does not keep the red on the selected face" time="0.600285458">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.22: C-407: a form that waits is locked as a whole &gt; app.design.22: 일정 추가: while 저장 is waited for the title, the categories and the repeat are locked at half strength and take nothing" time="5.651927083">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.22: C-407: a form that waits is locked as a whole &gt; app.design.22: 루틴 추가: the name and the weekdays are locked while it waits" time="5.612442083">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.22: C-407: a form that waits is locked as a whole &gt; app.design.22: 접근 키 만들기: the name is locked while it waits, and the page keeps what was written" time="1.011845291">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.22: C-407: a form that waits is locked as a whole &gt; app.design.22: a screen that is one form without being a &lt;form&gt; (가져오기) is a scope of its own: the pending button locks the others in it" time="0.016264875">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.22: C-407: a form that waits is locked as a whole &gt; app.design.22: when the wait is over everything is let go, and a field that had the focus has it again" time="0.015192417">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.23: C-409: a row&apos;s own action is in the body&apos;s colour; red text is for the one danger of a screen &gt; app.design.23: 폐기 on the access keys, 취소 on the invites and 지우기 on a refused record are not red" time="0.557625">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.23: C-409: a row&apos;s own action is in the body&apos;s colour; red text is for the one danger of a screen &gt; app.design.23: 삭제 of a plan&apos;s detail, the one danger of its screen, is the red text" time="0.569354708">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a new plan is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.563985167">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a plan&apos;s detail is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.568206791">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a someday plan is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.561725166">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a new routine is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.558588709">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a routine is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.565720625">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a rest is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.58960075">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a new access key is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.5524325">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: export is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.557898">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: import is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.548867334">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: a report is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head" time="0.566131875">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the menu is a view: it is in the frame with the tab bar under it and is no page over it" time="0.552994042">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the settings is a view: it is in the frame with the tab bar under it and is no page over it" time="0.545905958">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the routines is a view: it is in the frame with the tab bar under it and is no page over it" time="0.572445">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the emotions is a view: it is in the frame with the tab bar under it and is no page over it" time="0.560073333">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the access keys is a view: it is in the frame with the tab bar under it and is no page over it" time="0.551956625">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the sent reports is a view: it is in the frame with the tab bar under it and is no page over it" time="0.5512215">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the invites is a view: it is in the frame with the tab bar under it and is no page over it" time="0.552362541">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the rejected records is a view: it is in the frame with the tab bar under it and is no page over it" time="0.547441834">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar &gt; app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list" time="0.600740959">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face &gt; app.design.25: Burst is twelve pieces by default, three for a sticker, aria-hidden, takes no press, and is gone within 1.2s" time="0.32485075">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face &gt; app.design.25: StickerStick that lands has a burst of three; one that does not, and a calendar cell&apos;s, has none" time="0.014542709">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face &gt; app.design.25: the circle that is pressed to stick has no grey face round it, on the day&apos;s plans and on the routines" time="0.6595205">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.26: C-413: the routine bars of the growth tab are the brand green &gt; app.design.26: Progress and the growth tab&apos;s bars fill with brand, not primary" time="0.586825542">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it &gt; app.design.27: the day&apos;s page opened by its address starts with the date&apos;s heading in focus, and the heading draws no ring" time="0.659796667">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it &gt; app.design.27: a page of the forms (쉬기) starts with its title in focus" time="0.566806875">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it &gt; app.design.27: Esc still closes the day&apos;s page" time="0.705438125">
+        </testcase>
+        <testcase classname="apps/web/test/design-review1-dom.test.tsx" name="app.design.28: C-414: the places under 44px found by the sweep &gt; app.design.28: the weekday chips and 오늘 are written 44px (the sweep of the real app found no other)" time="1.144901917">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,169 @@
+/**
+ * Calendar dates as `YYYY-MM-DD` (a `LocalDate`: no time zone) and months as `YYYY-MM`. Those strings are the values
+ * the screen, the store and the contract pass around; the arithmetic on them is date-fns. A `LocalDate` is a whole
+ * day number, so it is calculated in UTC (no daylight saving, no host zone); only "today" needs a real zone.
+ * This is the one file that imports date-fns.
+ */
+import { TZDate, tz } from "@date-fns/tz";
+import {
+  addDays as addCalendarDays,
+  addMonths,
+  eachDayOfInterval,
+  endOfMonth,
+  endOfWeek,
+  format,
+  getDay,
+  getDaysInMonth,
+  isSameMonth,
+  isValid,
+  parseISO,
+  startOfWeek,
+} from "date-fns";
+import { m } from "../i18n/index.ts";
+
+export type LocalDate = string;
+export type YearMonth = string;
+
+export const PROFILE_ZONE = "Asia/Seoul";
+
+const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const MONTH = /^(\d{4})-(\d{2})$/;
+const DATE_PATTERN = "yyyy-MM-dd";
+const MONTH_PATTERN = "yyyy-MM";
+const UTC = "UTC";
+/** The week the calendar draws starts on Sunday. */
+const WEEK = { weekStartsOn: 0 } as const;
+
+const pad = (value: number): string => String(value).padStart(2, "0");
+
+/** Midnight of the day, on the UTC day line. */
+const dayOf = (date: LocalDate): TZDate => {
+  const match = DATE.exec(date);
+  return new TZDate(Number(match?.[1]), Number(match?.[2]) - 1, Number(match?.[3]), UTC);
+};
+
+const monthStartOf = (month: YearMonth): TZDate => dayOf(`${month}-01`);
+
+const dateString = (day: Date): LocalDate => format(day, DATE_PATTERN);
+
+export const isLocalDate = (value: string): boolean =>
+  DATE.test(value) && isValid(parseISO(value, { in: tz(UTC) }));
+
+export const isYearMonth = (value: string): boolean =>
+  MONTH.test(value) && isValid(parseISO(`${value}-01`, { in: tz(UTC) }));
+
+export const partsOf = (
+  date: LocalDate,
+): { readonly year: number; readonly month: number; readonly day: number } => {
+  const match = DATE.exec(date);
+  return { year: Number(match?.[1]), month: Number(match?.[2]), day: Number(match?.[3]) };
+};
+
+export const monthOf = (date: LocalDate): YearMonth => date.slice(0, 7);
+
+export const makeDate = (year: number, month: number, day: number): LocalDate =>
+  `${year}-${pad(month)}-${pad(day)}`;
+
+/** 0 is Sunday. */
+export const weekdayOf = (date: LocalDate): number => getDay(dayOf(date));
+
+export const addDays = (date: LocalDate, days: number): LocalDate =>
+  dateString(addCalendarDays(dayOf(date), days));
+
+export const daysInMonth = (month: YearMonth): number => getDaysInMonth(monthStartOf(month));
+
+export const shiftMonth = (month: YearMonth, by: number): YearMonth =>
+  format(addMonths(monthStartOf(month), by), MONTH_PATTERN);
+
+export const firstDayOf = (month: YearMonth): LocalDate => `${month}-01`;
+export const lastDayOf = (month: YearMonth): LocalDate =>
+  dateString(endOfMonth(monthStartOf(month)));
+
+/** Today's date in the profile's zone. */
+export const todayOf = (now: Date = new Date(), zone: string = PROFILE_ZONE): LocalDate =>
+  format(now, DATE_PATTERN, { in: tz(zone) });
+
+/** Milliseconds from `now` to the next midnight of `zone`: when the day there changes. */
+export const msUntilNextDay = (now: Date = new Date(), zone: string = PROFILE_ZONE): number => {
+  const { year, month, day } = partsOf(todayOf(now, zone));
+  return new TZDate(year, month - 1, day + 1, zone).getTime() - now.getTime();
+};
+
+/** The zone this device keeps its clock in (a name like `Asia/Seoul`), for a report; the calendar uses the profile's. */
+export const deviceZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/** Weeks of a month, Sunday first; a day outside the month is `undefined`. */
+export const monthGrid = (
+  month: YearMonth,
+): ReadonlyArray<ReadonlyArray<LocalDate | undefined>> => {
+  const first = monthStartOf(month);
+  const cells = eachDayOfInterval({
+    start: startOfWeek(first, WEEK),
+    end: endOfWeek(endOfMonth(first), WEEK),
+  }).map((day) => (isSameMonth(day, first) ? dateString(day) : undefined));
+  return Array.from({ length: cells.length / 7 }, (_, week) => cells.slice(week * 7, week * 7 + 7));
+};
+
+/** The first day of the week (Sunday) that holds the date. */
+export const weekStartOf = (date: LocalDate): LocalDate =>
+  dateString(startOfWeek(dayOf(date), WEEK));
+
+const SHORT = [
+  m.common_weekday_short_0,
+  m.common_weekday_short_1,
+  m.common_weekday_short_2,
+  m.common_weekday_short_3,
+  m.common_weekday_short_4,
+  m.common_weekday_short_5,
+  m.common_weekday_short_6,
+] as const;
+const LONG = [
+  m.common_weekday_long_0,
+  m.common_weekday_long_1,
+  m.common_weekday_long_2,
+  m.common_weekday_long_3,
+  m.common_weekday_long_4,
+  m.common_weekday_long_5,
+  m.common_weekday_long_6,
+] as const;
+
+/** `일`..`토` for a weekday number (0 is Sunday). */
+export const weekdayShortLabel = (weekday: number): string => (SHORT[weekday] ?? SHORT[0])();
+
+export const formatMonthTitle = (month: YearMonth): string => {
+  const match = MONTH.exec(month);
+  return m.common_month_title({ year: Number(match?.[1]), month: Number(match?.[2]) });
+};
+
+/**
+ * What the head of a month screen says: this year's month by its number (`10월`), another year's with the year
+ * (`2025년 10월`), so the title fits the tightest head (360px: title, status slot, `오늘`, the month's step and the menu).
+ * The whole `2026년 10월` is the name a reader is given (`formatMonthTitle`).
+ */
+export const formatMonthHead = (month: YearMonth, today: LocalDate = todayOf()): string => {
+  const match = MONTH.exec(month);
+  if (!isOtherYear(month, today)) return m.common_month_short({ month: Number(match?.[2]) });
+  return formatMonthTitle(month);
+};
+
+/** The month is not of today's year: its head carries the year (and is set a step smaller, to fit the tightest head). */
+export const isOtherYear = (month: YearMonth, today: LocalDate = todayOf()): boolean =>
+  Number(MONTH.exec(month)?.[1]) !== partsOf(today).year;
+
+/** `11/26`, the user's notation for a date. */
+export const formatShort = (date: LocalDate): string => {
+  const { month, day } = partsOf(date);
+  return m.common_short_date({ month, day });
+};
+
+/** `11/25 수`. */
+export const formatShortWeekday = (date: LocalDate): string => {
+  const { month, day } = partsOf(date);
+  return m.common_short_date_weekday({ month, day, weekday: weekdayShortLabel(weekdayOf(date)) });
+};
+
+/** `11월 24일 화요일`. */
+export const formatFullDate = (date: LocalDate): string => {
+  const { month, day } = partsOf(date);
+  return m.common_full_date({ month, day, weekday: (LONG[weekdayOf(date)] ?? LONG[0])() });
+};

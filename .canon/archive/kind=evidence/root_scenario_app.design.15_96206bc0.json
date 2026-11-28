@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:43:45.733496Z",
+  "attachments": [
+    {
+      "case": "app.design.15: J-2: each emotion of the growth tab's distribution is named under its face with its days > app.design.15: every emotion's name is on the screen beside its days, on one line that is cut when it is long",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 28,
+  "scenario_id": "app.design.15",
+  "schema": 1,
+  "staging_id": "84cd0e20",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

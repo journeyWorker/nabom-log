@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="3.225370707">
+    <testsuite name="apps/cli/test/atip.test.ts" timestamp="2026-11-25T13:18:08.350Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="2.593513291">
+        <testcase classname="apps/cli/test/atip.test.ts" name="app.cli.03: atip check L1 passes for the compiled nabom" time="2.592739292">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/cli/test/cli.test.ts" timestamp="2026-11-25T13:18:08.351Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.631857416">
+        <testcase classname="apps/cli/test/cli.test.ts" name="nabom status &gt; app.cli.01: nabom status --json answers the data of GET /v1/status in an atip envelope, exit 0" time="0.184787166">
+            <system-out>
+[22:18:06.554] INFO (#6) http.span=2ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[22:18:06.566] INFO (#7) http.span=1ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/cli/test/cli.test.ts" name="nabom status &gt; app.cli.02: an option that does not exist is a USAGE error, exit 2, and nothing goes to the server" time="0.148116542">
+        </testcase>
+    </testsuite>
+</testsuites>

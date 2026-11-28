@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T19:25:00.677943Z",
+  "attachments": [
+    {
+      "case": "schedule.actual-web.01: the time a plan really took > schedule.actual-web.01: done, a plan at a time with an end has the time it was planned at beside it, and writing it gives the time it took",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    },
+    {
+      "case": "schedule.actual-web.01: the time a plan really took > schedule.actual-web.01: a plan with no end gets one written, and the day of a repeat has its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    }
+  ],
+  "code_tree": "f841f23baa478e308922f4b304f31eac3a780b60",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ab1478d4a53f26decb0fb73d0308930245950d5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "schedule.actual-web.01",
+  "schema": 1,
+  "staging_id": "9b97cd4a",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

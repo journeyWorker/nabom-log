@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:10:02.519357Z",
+  "code_tree": "5910ce8af8c5edc451506781883aafb2c494c2e7",
+  "kind": "review",
+  "pin": "73fc8014a6e09ed192540ecc290a84aa7df84a94",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.11: a device that cannot keep a write > app.offline.11: the reason is said and nothing waits to go"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "8da6ee394bc1c65e63a17459692b0e42c68ec8dc8a11cdad5455400c5ece9f9a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8ASVWMQZEKDNHBQJ7DZYRPB",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

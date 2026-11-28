@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:10:01.993008Z",
+  "change_id": "cloud-sync",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/pages/calendar/ui/schedule-form.tsx:66-70",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5910ce8af8c5edc451506781883aafb2c494c2e7",
+  "resolution_sha": "73fc8014a6e09ed192540ecc290a84aa7df84a94",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "reviewer": "ReviewGaps",
+  "round": 2,
+  "scenario_ids": [
+    "account.sync.06"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "[Standards] ScheduleForm.submit calls void actions.add/addRepeating without awaiting its boolean result and immediately calls draft.discard() + leave(). When IndexedDB fails/quota is full (returns false), the typed draft is silently discarded and the form navigates away, violating cloud-sync F1 and offline-cache F2.",
+  "worktree_dirty": false
+}

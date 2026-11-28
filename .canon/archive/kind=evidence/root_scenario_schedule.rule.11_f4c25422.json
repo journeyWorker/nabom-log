@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T02:21:49.810774Z",
+  "attachments": [
+    {
+      "case": "the range of a change > schedule.rule.11: what was recorded stays whichever range deletes; a day that is no occurrence is 404 and one with no day is 400",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/recurrence-rules/junit.xml",
+      "sha256": "bca06e33943761c737de2e0a88bf1da4d89b9f85ecb371297550b3063bae5441"
+    }
+  ],
+  "code_tree": "5a46ba32cb3433cd187e7b3fcc59f4db9c1382c9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/recurrence-rules/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "recurrence-rules: the tests of the scenario pass (rrule-temporal + temporal-polyfill, workerd checked); whole suite 823 passed"
+  },
+  "evidence_sha": "16e51db518eb633c02c848d1a13bc3d472a35100",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "schedule.rule.11",
+  "schema": 1,
+  "staging_id": "0b3c1c96",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:49:45.996051Z",
+  "attachments": [
+    {
+      "case": "app.offline.32: windows of one device saving the reads > app.offline.32: a window that holds an older read saves after the one that read the write, and a closed app opened with no connection shows the write",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.offline.32: windows of one device saving the reads > the copy a save keeps > app.offline.32: of each read the one made last is kept whichever window saved it, a read only one window has is kept, and what is not looked at is kept as written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.offline.32: windows of one device saving the reads > the copy a save keeps > app.offline.32: a read older than the time reads are kept for is let go, and a copy that cannot be read or is of another version is not merged",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 103,
+  "scenario_id": "app.offline.32",
+  "schema": 1,
+  "staging_id": "9d0a8d1d",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

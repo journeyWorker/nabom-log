@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:32.440915Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.25: where the sections say their writes have not gone > app.offline.25: the head of 사진 & 일기 says it in the place it has, which is still there, empty, when the photo that was taken off has gone",
+          "junit:app.offline.25: where the sections say their writes have not gone > app.offline.25: the schedule and the emotion say it in places the page had, which are still there, empty, when the writes have gone"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "e0daaac28fdd08c47a662a2426eec0e37338e1e7599cc11ebb0dd658cfb294cf",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CSF3GRVHPZ4RHYFTKG6DFV",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.offline.25",
+  "schema": 2,
+  "worktree_dirty": false
+}

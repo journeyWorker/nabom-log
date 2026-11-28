@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:58:54.962852Z",
+  "attachments": [
+    {
+      "case": "schedule.suggest.03: the card of what waits in 언젠가 > schedule.suggest.03: the first open of a new week shows the card with the plans that wait, and each can be chosen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "573daea22c44f9181406a243742e11a713be0a46bc014c2887ca47d5ab21ae59"
+    }
+  ],
+  "code_tree": "9c6c03057c72cbb7ece0071c37427e7402503589",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "353c9f0d85488dbc00a1e32aaf7a6f3ff89ae6c3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 30,
+  "scenario_id": "schedule.suggest.03",
+  "schema": 1,
+  "staging_id": "58678344",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

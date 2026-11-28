@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:19.136492Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.empty.06: the feeling is taken off a day that has more > record.empty.06: the day keeps its photo, so its cell still shows a recorded day, with the feeling gone from it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5913d92e3fc1feba5ee40370bd49f0524db5e5834a09ed7a54720552dce28f9c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/empty-entry-rule/brief.md"
+  },
+  "review_id": "01M8ASHDA0FZ8C8V3YC6ER4SPP",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "record.empty.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

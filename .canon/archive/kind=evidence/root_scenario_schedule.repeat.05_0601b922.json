@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T02:22:13.430929Z",
+  "attachments": [
+    {
+      "case": "one occurrence > schedule.repeat.05: postponing an occurrence leaves its trace and one plan, the rule stays, and giving it back reopens it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/recurrence-rules/junit.xml",
+      "sha256": "bca06e33943761c737de2e0a88bf1da4d89b9f85ecb371297550b3063bae5441"
+    },
+    {
+      "case": "one occurrence > schedule.repeat.05: a chain that began on an occurrence is given back from its postponed plan too, unless its end is done",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/recurrence-rules/junit.xml",
+      "sha256": "bca06e33943761c737de2e0a88bf1da4d89b9f85ecb371297550b3063bae5441"
+    }
+  ],
+  "code_tree": "5a46ba32cb3433cd187e7b3fcc59f4db9c1382c9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/recurrence-rules/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "recurrence-rules: the tests of the scenario pass (rrule-temporal + temporal-polyfill, workerd checked); whole suite 823 passed"
+  },
+  "evidence_sha": "16e51db518eb633c02c848d1a13bc3d472a35100",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 42,
+  "scenario_id": "schedule.repeat.05",
+  "schema": 1,
+  "staging_id": "a4698b90",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

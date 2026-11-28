@@ -1,0 +1,185 @@
+import { Link } from "@tanstack/react-router";
+import { useLayoutEffect, useRef, type ReactElement } from "react";
+import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/cx.ts";
+import {
+  IconCalendar,
+  IconDay,
+  IconPhoto,
+  IconSprout,
+  IconTodo,
+  type ArtProps,
+} from "~/shared/ui/art/index.ts";
+import { TABS, type Tab, type TabId } from "../model/tabs.ts";
+import { type TabState } from "../model/use-tabs.ts";
+import { SettingsLink } from "./settings-link.tsx";
+
+const ICONS: Readonly<Record<TabId, (props: ArtProps) => ReactElement>> = {
+  calendar: IconCalendar,
+  day: IconDay,
+  todo: IconTodo,
+  growth: IconSprout,
+  album: IconPhoto,
+};
+
+/** The distance of the bar from the screen's foot and the 16px a screen's last line keeps above it (`--spacing-bar-room`). */
+const BAR_CLEARANCE = 12 + 16;
+
+/**
+ * One destination, in the bar and in the side navigation. The name is always there next to its icon; the tab that
+ * stands is told by its face (the pill that is green) and by its name in the heaviest weight, and a reader is told
+ * `aria-current`. Its target is the whole pill: 44px at least in both directions.
+ */
+function TabLink({
+  tab,
+  lit,
+  onPress,
+  className,
+}: {
+  readonly tab: Tab;
+  readonly lit: boolean;
+  readonly onPress: (tab: Tab) => void;
+  readonly className: string;
+}) {
+  const Icon = ICONS[tab.id];
+  return (
+    <Link
+      to={tab.root}
+      aria-current={lit ? "page" : undefined}
+      onClick={(event) => {
+        event.preventDefault();
+        onPress(tab);
+      }}
+      className={cx(
+        "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none",
+        lit
+          ? "bg-selected font-extrabold text-foreground"
+          : "font-bold text-muted-foreground hover:bg-tile",
+        className,
+      )}
+    >
+      <Icon size={22} />
+      <span>{tab.name()}</span>
+    </Link>
+  );
+}
+
+/**
+ * The tabs under a phone's screen: a white pill that floats 12px from the sides and the foot (and above the safe
+ * area), parted from the content by its shadow and not by a line. It is as tall as 64px and grows when the text of the
+ * device is larger, so a name is never cut. Content goes on behind it; every screen's last line keeps `--bar-room`
+ * clear, which this bar measures and tells the page (`pb-bar-room`).
+ */
+function Bar({ tabs, still = false }: { readonly tabs: TabState; readonly still?: boolean }) {
+  const bar = useRef<HTMLDivElement>(null);
+  const hidden = !tabs.shown;
+  useLayoutEffect(() => {
+    const element = bar.current;
+    const root = document.documentElement;
+    if (element === null || hidden || still) {
+      root.style.removeProperty("--bar-room");
+      return undefined;
+    }
+    const tell = (): void =>
+      root.style.setProperty(
+        "--bar-room",
+        `${Math.max(element.offsetHeight, 64) + BAR_CLEARANCE}px`,
+      );
+    tell();
+    const watch = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(tell);
+    watch?.observe(element);
+    return () => {
+      watch?.disconnect();
+      root.style.removeProperty("--bar-room");
+    };
+  }, [hidden, still]);
+  return (
+    <nav
+      aria-label={m.common_tab_bar()}
+      inert={hidden}
+      data-hidden={hidden ? "" : undefined}
+      className={cx(
+        "pointer-events-none flex justify-center transition-[translate,opacity] duration-base motion-reduce:transition-none",
+        still
+          ? "relative"
+          : "fixed inset-x-0 bottom-0 px-tabbar-inset pb-[calc(var(--spacing-tabbar-inset)+env(safe-area-inset-bottom))]",
+        // away from a screen that is written on: 90px down and out in 200ms (ease-exit), over the form's paper while it goes; back 100ms after the form is gone (visual-v4 02-motion 5.1)
+        hidden && !still
+          ? "z-45 translate-y-[90px] opacity-0 ease-exit"
+          : cx(
+              !still && "z-30",
+              "translate-y-0 opacity-100 delay-100 ease-enter motion-reduce:delay-0",
+            ),
+      )}
+    >
+      <div
+        ref={bar}
+        className="pointer-events-auto flex min-h-tabbar w-full max-w-tabbar-max items-stretch rounded-full bg-card p-1.5 shadow-float"
+      >
+        {TABS.map((tab) => (
+          <TabLink
+            key={tab.id}
+            tab={tab}
+            lit={tabs.lit === tab.id}
+            onPress={tabs.press}
+            className="min-h-11 flex-1 px-1 py-1"
+          />
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+/**
+ * The tabs beside a wide screen (840px and more): the same five, in the same order, in a column 80px wide that is a
+ * white face with the same shadow. Nothing is drawn under it: the screen starts at its edge (`pl-rail`).
+ */
+function Rail({ tabs, still = false }: { readonly tabs: TabState; readonly still?: boolean }) {
+  return (
+    <nav
+      aria-label={m.common_tab_bar()}
+      data-side-nav=""
+      className={cx(
+        still ? "relative h-96" : "fixed inset-y-0 left-0 z-30",
+        "flex w-rail flex-col items-center gap-2 bg-card pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] shadow-float",
+      )}
+    >
+      {TABS.map((tab) => (
+        <TabLink
+          key={tab.id}
+          tab={tab}
+          lit={!tabs.gear && tabs.lit === tab.id}
+          onPress={tabs.press}
+          className="h-15 w-16"
+        />
+      ))}
+      <div className="mt-auto">
+        <SettingsLink inRail />
+      </div>
+    </nav>
+  );
+}
+
+/**
+ * The way between the five tabs: under the screen on a phone, beside it from 840px. The bar goes away from the screens a
+ * person writes on (`hidesBar`); the side navigation stays where it is (the column and the screen do not move when a
+ * form opens). `where` is which of the two places this is drawn for: the side navigation comes before the screen
+ * in the page (so Tab reaches it first), the bar after it.
+ */
+export function Navigation({
+  tabs,
+  wide,
+  where,
+}: {
+  readonly tabs: TabState;
+  readonly wide: boolean;
+  readonly where: "side" | "under";
+}) {
+  if (wide !== (where === "side")) return null;
+  return wide ? <Rail tabs={tabs} /> : <Bar tabs={tabs} />;
+}
+
+/** The two forms of the tabs where they stand in the flow (the gallery looks at them: the real ones are fixed to the window). */
+export function TabsSpecimen({ side, tabs }: { readonly side: boolean; readonly tabs: TabState }) {
+  return side ? <Rail tabs={tabs} still /> : <Bar tabs={tabs} still />;
+}

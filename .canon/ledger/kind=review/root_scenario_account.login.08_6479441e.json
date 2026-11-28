@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:14.790732Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.login.08: the menu of someone who is not an operator > account.login.08: the 초대 row is in the menu of an operator and in no one else's"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "743b0700ba70fe2df9f5841a81703030cf7ca7a5e48f088e6546b70dc9d92f54",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/google-login/brief.md"
+  },
+  "review_id": "01M8AMNMK6HH0TWAQQRQNXWFJ5",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "account.login.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

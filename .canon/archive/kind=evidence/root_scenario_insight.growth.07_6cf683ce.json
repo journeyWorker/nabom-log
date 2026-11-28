@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T16:50:35.909414Z",
+  "code_tree": "786741ada9bcf2acac307b689ceced41f811f489",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run packages/domain/test/insights.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "c08894c62e81449a1ded4c10d7050de52eb47d56",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 15,
+  "scenario_id": "insight.growth.07",
+  "schema": 1,
+  "staging_id": "7fcc711b",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

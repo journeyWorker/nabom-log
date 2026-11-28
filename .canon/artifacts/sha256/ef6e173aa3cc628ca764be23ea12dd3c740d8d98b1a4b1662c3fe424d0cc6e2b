@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="1" errors="0" time="21.855553708">
+    <testsuite name="tools/test/real-tree.test.ts" timestamp="2026-11-25T13:17:59.821Z" hostname="journeyMac16.local" tests="2" failures="1" errors="0" skipped="0" time="20.797531375">
+        <testcase classname="tools/test/real-tree.test.ts" name="app.checks.01: a clean checkout passes bun run check with every check run" time="2.108624875">
+            <failure message="expected &apos;\n&gt; typecheck\n\n&gt; lint\npackages/app…&apos; to contain &apos;check: all 6 checks passed&apos;" type="AssertionError">
+AssertionError: expected &apos;\n&gt; typecheck\n\n&gt; lint\npackages/app…&apos; to contain &apos;check: all 6 checks passed&apos;
+
+- Expected
++ Received
+
+- check: all 6 checks passed
++
++ &gt; typecheck
++
++ &gt; lint
++ packages/application/src/app/plugin.ts:16:41: error eslint(require-yield): This generator function does not have `yield` help: Add a `yield` expression inside the generator body, or convert it to a regular function if iteration behavior is not needed.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17297:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17405:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17409:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17414:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18172:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18178:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18193:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18210:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18216:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18257:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18295:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18452:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18549:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18571:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18617:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18660:5: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18662:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18764:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18776:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18816:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18821:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18846:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18853:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18857:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18875:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18978:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18991:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:19011:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:19361:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:19406:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:19662:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:19676:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:19849:3: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:22120:5: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:22136:5: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:22154:5: error eslint(no-unreachable): Unreachable code. help: Remove the unreachable code or fix the control flow to make it reachable.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:382:18: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:386:20: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:966:5: error eslint(no-unused-vars): Variable &apos;Class2&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:2210:5: error eslint(no-unused-vars): Variable &apos;isArray&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4343:70: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4386:65: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4496:35: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4501:65: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4509:42: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4510:42: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4519:40: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4525:42: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4526:42: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4532:40: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:4826:75: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:5279:33: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:5758:72: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:5849:5: error eslint(no-unused-vars): Variable &apos;logLevelColors&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:7036:5: error eslint(no-unused-vars): Variable &apos;Number3&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:7069:5: error eslint(no-unused-vars): Variable &apos;String3&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:7524:5: error eslint(no-unused-vars): Variable &apos;RequestPrototype&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:7570:10: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:7663:5: error eslint(no-unused-vars): Variable &apos;Metric$&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:8640:5: error eslint(no-unused-vars): Variable &apos;MAX_SCALE_ALIGNMENT&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:9330:5: error eslint(no-unused-vars): Variable &apos;maxSafeInteger&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:12739:12: error eslint(no-unused-vars): Catch parameter &apos;_&apos; is caught but never used. help: Consider handling this error.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:14460:30: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:14464:27: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:14465:61: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:14472:29: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:15750:30: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17469:5: error eslint(no-unused-vars): Variable &apos;DRAFT_07_TO_2020_COLLISIONS&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17470:5: error eslint(no-unused-vars): Variable &apos;OPEN_API_30_TO_2020_COLLISIONS&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:17930:5: error eslint(no-unused-vars): Variable &apos;RegExp2&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:18644:57: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:20113:14: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:20140:32: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:20143:14: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:20273:22: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:20277:21: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:25767:49: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:25872:67: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26017:81: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26695:15: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27372:5: error eslint(no-unused-vars): Variable &apos;Call&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27396:5: error eslint(no-unused-vars): Variable &apos;FailureRow&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27442:5: error eslint(no-unused-vars): Variable &apos;PageRequest&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27533:5: error eslint(no-unused-vars): Variable &apos;TrialItemAdded&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27543:5: error eslint(no-unused-vars): Variable &apos;AppSpec&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27682:5: error eslint(no-unused-vars): Variable &apos;InputInvalidCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27690:5: error eslint(no-unused-vars): Variable &apos;OperationReusedCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27698:5: error eslint(no-unused-vars): Variable &apos;OperationExpiredCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27704:5: error eslint(no-unused-vars): Variable &apos;QueryInvalidCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27710:5: error eslint(no-unused-vars): Variable &apos;RouteNotFoundCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27716:5: error eslint(no-unused-vars): Variable &apos;MediaUnsupportedCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27722:5: error eslint(no-unused-vars): Variable &apos;StoreUnavailableCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27728:5: error eslint(no-unused-vars): Variable &apos;StoreFailedCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27735:5: error eslint(no-unused-vars): Variable &apos;InternalCode&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27768:5: error eslint(no-unused-vars): Variable &apos;FailureEnvelope&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27782:5: error eslint(no-unused-vars): Variable &apos;encodeCursorBody&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27783:5: error eslint(no-unused-vars): Variable &apos;decodeCursorBody&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:27835:5: error eslint(no-unused-vars): Variable &apos;setup&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28031:5: error eslint(no-unused-vars): Variable &apos;DrizzleQueryError&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28053:5: error eslint(no-unused-vars): Variable &apos;TransactionRollbackError&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28236:5: error eslint(no-unused-vars): Variable &apos;FakePrimitiveParam&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28575:5: error eslint(no-unused-vars): Variable &apos;noopMapper&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:29357:5: error eslint(no-unused-vars): Variable &apos;RelationTableAliasProxyHandler&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:30276:5: error eslint(no-unused-vars): Variable &apos;RelationsBuilderTable&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:30292:5: error eslint(no-unused-vars): Variable &apos;RelationsBuilderColumn&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:30330:5: error eslint(no-unused-vars): Variable &apos;RelationsHelperStatic&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32923:177: error eslint(no-unused-vars): Parameter &apos;_&apos; is declared but never used. help: Consider removing this parameter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34196:5: error eslint(no-unused-vars): Variable &apos;EffectDrizzleError&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34270:5: error eslint(no-unused-vars): Variable &apos;tracedEffectQueryRuntime&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34401:5: error eslint(no-unused-vars): Variable &apos;migrate2&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34653:5: error eslint(no-unused-vars): Variable &apos;erasures&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34663:5: error eslint(no-unused-vars): Variable &apos;purges&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34766:5: error eslint(no-unused-vars): Variable &apos;App&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34775:5: error eslint(no-unused-vars): Variable &apos;BuildInfo&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34784:5: error eslint(no-unused-vars): Variable &apos;Trial&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34793:5: error eslint(no-unused-vars): Variable &apos;TrialStore&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34802:5: error eslint(no-unused-vars): Variable &apos;registry&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34813:5: error eslint(no-unused-vars): Variable &apos;COLUMNS&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:34821:5: error eslint(no-unused-vars): Variable &apos;decodeItem&apos; is declared but never used. Unused variables should start with a &apos;_&apos;. help: Consider removing this declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:5050:43: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:8223:18: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:9513:19: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:12614:29: error eslint(no-control-regex): Unexpected control character help: Avoid matching control characters in regular expressions. If intentional, disable this rule for the expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:12618:29: error eslint(no-control-regex): Unexpected control character help: Avoid matching control characters in regular expressions. If intentional, disable this rule for the expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:13944:50: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:14537:27: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:16064:13: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:16260:15: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:16708:5: error eslint(no-unassigned-vars): &apos;compiler&apos; is always &apos;undefined&apos; because it&apos;s never assigned. help: Variable declared without assignment. Either assign a value or remove the declaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:20215:21: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:22327:23: error eslint(no-control-regex): Unexpected control character help: Avoid matching control characters in regular expressions. If intentional, disable this rule for the expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26573:29: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26576:27: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26651:27: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26654:25: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26737:21: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:26755:21: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28148:20: error eslint(getter-return): Expected to always return a value in getter. help: Return a value from all code paths in getter.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28290:22: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28377:29: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28698:12: error eslint(no-func-assign): &apos;sql&apos; is a function. help: Do not re-assign a function declared as a FunctionDeclaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28667:21: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28748:21: error eslint(no-func-assign): &apos;sqlCommenter&apos; is a function. help: Do not re-assign a function declared as a FunctionDeclaration.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28812:18: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:28892:18: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:29424:19: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:29447:19: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:29520:27: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:29545:20: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:29670:18: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:30050:20: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32661:27: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32685:20: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32746:33: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32772:31: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32924:28: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32938:21: error unicorn(no-new-array): Do not use `new Array(singleArgument)`. help: It&apos;s not clear whether the argument is meant to be the length of the array or the only element. If the argument is the array&apos;s length, consider using `Array.from({ length: n })`. If the argument is the only element, use `[element]`.
++ tools/test-support/api.ts:17:15: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:864:7: error typescript(no-misused-spread): Using the spread operator on class instances will lose their class prototype.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:915:43: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:915:70: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:915:96: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:1311:3: error typescript(no-misused-spread): Using the spread operator on an Iterable in an object can cause unexpected behavior.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:1457:9: error typescript(no-misused-spread): Using the spread operator on class instances will lose their class prototype.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:2752:3: error typescript(no-floating-promises): Promises must be awaited, add void operator to ignore. help: The promise must end with a call to .catch, or end with a call to .then with a rejection handler, or be explicitly marked as ignored with the `void` operator.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:2760:41: error typescript(no-implied-eval): Implied eval. help: Consider passing a function.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:2763:28: error typescript(no-implied-eval): Implied eval. help: Consider passing a function.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:3587:50: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:6603:12: error typescript(no-base-to-string): &apos;this&apos; will use Object&apos;s default stringification format (&apos;[object Object]&apos;) when stringified. help: Consider picking a property (e.g. `user.name`), using a formatter (or `JSON.stringify`), or implementing a custom `toString()`/`toLocaleString()` on the type.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:6638:12: error typescript(no-base-to-string): &apos;this&apos; will use Object&apos;s default stringification format (&apos;[object Object]&apos;) when stringified. help: Consider picking a property (e.g. `user.name`), using a formatter (or `JSON.stringify`), or implementing a custom `toString()`/`toLocaleString()` on the type.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:6645:28: error typescript(restrict-template-expressions): Invalid type used in template literal expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:6651:30: error typescript(restrict-template-expressions): Invalid type used in template literal expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:6665:29: error typescript(restrict-template-expressions): Invalid type used in template literal expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:12815:22: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:13152:21: error typescript(no-base-to-string): &apos;this.type&apos; may use Object&apos;s default stringification format (&apos;[object Object]&apos;) when stringified. help: Consider picking a property (e.g. `user.name`), using a formatter (or `JSON.stringify`), or implementing a custom `toString()`/`toLocaleString()` on the type.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:13152:21: error typescript(restrict-template-expressions): Invalid type used in template literal expression.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32966:24: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32967:25: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js:32968:26: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.
++ tools/remote-suite/.cloudflare/types/index.d.ts:34:13: error typescript(TS2403): Subsequent variable declarations must have the same type. Variable &apos;onmessage&apos; must be of type &apos;((this: Window, ev: MessageEvent&lt;any&gt;) =&gt; any) | null&apos;, but here has type &apos;never&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:42:50: error typescript(TS2508): No base constructor has the specified number of type arguments.
++ tools/remote-suite/.cloudflare/types/index.d.ts:163:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;console&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:164:6: error typescript(TS2300): Duplicate identifier &apos;BufferSource&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:167:11: error typescript(TS2300): Duplicate identifier &apos;CompileError&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:170:11: error typescript(TS2300): Duplicate identifier &apos;RuntimeError&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:173:10: error typescript(TS2300): Duplicate identifier &apos;ValueType&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:175:9: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;value&apos; must be of type &apos;T&apos;, but here has type &apos;keyof ValueTypeMap&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:178:11: error typescript(TS2300): Duplicate identifier &apos;Global&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:183:10: error typescript(TS2300): Duplicate identifier &apos;ImportValue&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:184:10: error typescript(TS2300): Duplicate identifier &apos;ModuleImports&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:185:10: error typescript(TS2300): Duplicate identifier &apos;Imports&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:186:10: error typescript(TS2300): Duplicate identifier &apos;ExportValue&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:187:10: error typescript(TS2300): Duplicate identifier &apos;Exports&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:188:11: error typescript(TS2300): Duplicate identifier &apos;Instance&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:197:11: error typescript(TS2300): Duplicate identifier &apos;Memory&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:202:10: error typescript(TS2300): Duplicate identifier &apos;ImportExportKind&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:212:20: error typescript(TS2300): Duplicate identifier &apos;Module&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:217:10: error typescript(TS2300): Duplicate identifier &apos;TableKind&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:223:11: error typescript(TS2300): Duplicate identifier &apos;Table&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:320:102: error typescript(TS2315): Type &apos;EventListenerOrEventListenerObject&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:321:105: error typescript(TS2315): Type &apos;EventListenerOrEventListenerObject&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:352:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;self&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:361:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;crypto&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:367:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;caches&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:369:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;scheduler&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:376:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;performance&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:378:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;origin&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:379:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;navigator&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:413:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;transfer&apos; must be of type &apos;Transferable[] | undefined&apos;, but here has type &apos;any[] | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:415:24: error typescript(TS2300): Duplicate identifier &apos;Navigator&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:608:15: error typescript(TS2300): Duplicate identifier &apos;Event&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:732:6: error typescript(TS2300): Duplicate identifier &apos;EventListener&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:736:6: error typescript(TS2300): Duplicate identifier &apos;EventListenerOrEventListenerObject&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:736:76: error typescript(TS2315): Type &apos;EventListener&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:742:15: error typescript(TS2300): Duplicate identifier &apos;EventTarget&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:749:72: error typescript(TS2315): Type &apos;EventListenerOrEventListenerObject&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:755:75: error typescript(TS2315): Type &apos;EventListenerOrEventListenerObject&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:780:15: error typescript(TS2300): Duplicate identifier &apos;AbortController&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:800:24: error typescript(TS2300): Duplicate identifier &apos;AbortSignal&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:858:15: error typescript(TS2300): Duplicate identifier &apos;Blob&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:911:15: error typescript(TS2300): Duplicate identifier &apos;File&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:935:24: error typescript(TS2300): Duplicate identifier &apos;CacheStorage&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:949:24: error typescript(TS2300): Duplicate identifier &apos;Cache&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:968:24: error typescript(TS2300): Duplicate identifier &apos;Crypto&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:997:24: error typescript(TS2300): Duplicate identifier &apos;SubtleCrypto&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1078:24: error typescript(TS2300): Duplicate identifier &apos;CryptoKey&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1109:5: error typescript(TS2687): All declarations of &apos;kty&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1109:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;kty&apos; must be of type &apos;string | undefined&apos;, but here has type &apos;string&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1218:15: error typescript(TS2300): Duplicate identifier &apos;TextDecoder&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1235:15: error typescript(TS2300): Duplicate identifier &apos;TextEncoder&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1280:15: error typescript(TS2300): Duplicate identifier &apos;CustomEvent&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1300:15: error typescript(TS2300): Duplicate identifier &apos;ErrorEvent&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1348:15: error typescript(TS2300): Duplicate identifier &apos;MessageEvent&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1385:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;data&apos; must be of type &apos;T | undefined&apos;, but here has type &apos;any&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1388:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;source&apos; must be of type &apos;MessageEventSource | null | undefined&apos;, but here has type &apos;MessagePort | null | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1396:24: error typescript(TS2300): Duplicate identifier &apos;PromiseRejectionEvent&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1415:15: error typescript(TS2300): Duplicate identifier &apos;CloseEvent&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1449:15: error typescript(TS2300): Duplicate identifier &apos;FormData&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1549:5: error typescript(TS2687): All declarations of &apos;tagName&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1550:14: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;attributes&apos; must be of type &apos;NamedNodeMap&apos;, but here has type &apos;IterableIterator&lt;string[]&gt;&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1552:14: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;namespaceURI&apos; must be of type &apos;string | null&apos;, but here has type &apos;string&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1613:6: error typescript(TS2300): Duplicate identifier &apos;HeadersInit&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1619:15: error typescript(TS2300): Duplicate identifier &apos;Headers&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1670:6: error typescript(TS2300): Duplicate identifier &apos;BodyInit&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1694:13: error typescript(TS2403): Subsequent variable declarations must have the same type. Variable &apos;Response&apos; must be of type &apos;{ new (body?: BodyInit | null | undefined, init?: ResponseInit | undefined): Response; prototype: Response; error(): Response; json(data: any, init?: ResponseInit | undefined): Response; redirect(url: string | URL, status?: number | undefined): Response; }&apos;, but here has type &apos;{ new (body?: BodyInit | null | undefined, init?: ResponseInit | undefined): Response; prototype: Response; error(): Response; redirect(url: string, status?: number | undefined): Response; json(any: any, maybeInit?: Response | ... 1 more ... | undefined): Response; }&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1718:5: error typescript(TS2687): All declarations of &apos;status&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1724:5: error typescript(TS2687): All declarations of &apos;statusText&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1730:5: error typescript(TS2687): All declarations of &apos;headers&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1736:5: error typescript(TS2687): All declarations of &apos;ok&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1742:5: error typescript(TS2687): All declarations of &apos;redirected&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1748:5: error typescript(TS2687): All declarations of &apos;url&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1756:5: error typescript(TS2687): All declarations of &apos;type&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1756:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;type&apos; must be of type &apos;ResponseType&apos;, but here has type &apos;&quot;default&quot; | &quot;error&quot;&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1766:6: error typescript(TS2300): Duplicate identifier &apos;RequestInfo&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1772:13: error typescript(TS2403): Subsequent variable declarations must have the same type. Variable &apos;Request&apos; must be of type &apos;{ new (input: URL | RequestInfo, init?: RequestInit&lt;CfProperties&lt;unknown&gt;&gt; | undefined): Request&lt;unknown, CfProperties&lt;unknown&gt;&gt;; prototype: Request&lt;...&gt;; }&apos;, but here has type &apos;{ new &lt;CfHostMetadata = unknown, Cf = CfProperties&lt;CfHostMetadata&gt;&gt;(input: any, init?: RequestInit&lt;Cf&gt; | undefined): Request&lt;CfHostMetadata, Cf&gt;; prototype: Request&lt;...&gt;; }&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1774:78: error typescript(TS2315): Type &apos;RequestInfo&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1793:5: error typescript(TS2687): All declarations of &apos;method&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1799:5: error typescript(TS2687): All declarations of &apos;url&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1805:5: error typescript(TS2687): All declarations of &apos;headers&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1811:5: error typescript(TS2687): All declarations of &apos;redirect&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1811:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;redirect&apos; must be of type &apos;RequestRedirect&apos;, but here has type &apos;string&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1818:5: error typescript(TS2687): All declarations of &apos;signal&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1825:5: error typescript(TS2687): All declarations of &apos;integrity&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1831:5: error typescript(TS2687): All declarations of &apos;keepalive&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1837:5: error typescript(TS2687): All declarations of &apos;cache&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1837:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;cache&apos; must be of type &apos;RequestCache&apos;, but here has type &apos;&quot;no-cache&quot; | &quot;no-store&quot; | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1847:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;redirect&apos; must be of type &apos;RequestRedirect | undefined&apos;, but here has type &apos;string | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:1851:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;cache&apos; must be of type &apos;RequestCache | undefined&apos;, but here has type &apos;&quot;no-cache&quot; | &quot;no-store&quot; | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2158:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;highWaterMark&apos; must be of type &apos;number | undefined&apos;, but here has type &apos;number | bigint | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2159:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;size&apos; must be of type &apos;QueuingStrategySize&lt;T&gt; | undefined&apos;, but here has type &apos;((chunk: T) =&gt; number | bigint) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2162:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;type&apos; must be of type &apos;undefined&apos;, but here has type &apos;string | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2163:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;start&apos; must be of type &apos;UnderlyingSinkStartCallback | undefined&apos;, but here has type &apos;((controller: WritableStreamDefaultController) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2164:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;write&apos; must be of type &apos;UnderlyingSinkWriteCallback&lt;W&gt; | undefined&apos;, but here has type &apos;((chunk: W, controller: WritableStreamDefaultController) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2165:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;abort&apos; must be of type &apos;UnderlyingSinkAbortCallback | undefined&apos;, but here has type &apos;((reason: any) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2166:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;close&apos; must be of type &apos;UnderlyingSinkCloseCallback | undefined&apos;, but here has type &apos;(() =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2171:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;start&apos; must be of type &apos;((controller: ReadableByteStreamController) =&gt; any) | undefined&apos;, but here has type &apos;((controller: ReadableByteStreamController) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2172:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;pull&apos; must be of type &apos;((controller: ReadableByteStreamController) =&gt; void | PromiseLike&lt;void&gt;) | undefined&apos;, but here has type &apos;((controller: ReadableByteStreamController) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2173:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;cancel&apos; must be of type &apos;UnderlyingSourceCancelCallback | undefined&apos;, but here has type &apos;((reason: any) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2176:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;type&apos; must be of type &apos;&quot;bytes&quot; | undefined&apos;, but here has type &apos;&quot;&quot; | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2177:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;start&apos; must be of type &apos;UnderlyingSourceStartCallback&lt;R&gt; | undefined&apos;, but here has type &apos;((controller: ReadableStreamDefaultController&lt;R&gt;) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2178:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;pull&apos; must be of type &apos;UnderlyingSourcePullCallback&lt;R&gt; | undefined&apos;, but here has type &apos;((controller: ReadableStreamDefaultController&lt;R&gt;) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2179:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;cancel&apos; must be of type &apos;UnderlyingSourceCancelCallback | undefined&apos;, but here has type &apos;((reason: any) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2183:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;readableType&apos; must be of type &apos;undefined&apos;, but here has type &apos;string | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2184:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;writableType&apos; must be of type &apos;undefined&apos;, but here has type &apos;string | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2185:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;start&apos; must be of type &apos;TransformerStartCallback&lt;O&gt; | undefined&apos;, but here has type &apos;((controller: TransformStreamDefaultController&lt;O&gt;) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2186:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;transform&apos; must be of type &apos;TransformerTransformCallback&lt;I, O&gt; | undefined&apos;, but here has type &apos;((chunk: I, controller: TransformStreamDefaultController&lt;O&gt;) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2187:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;flush&apos; must be of type &apos;TransformerFlushCallback&lt;O&gt; | undefined&apos;, but here has type &apos;((controller: TransformStreamDefaultController&lt;O&gt;) =&gt; void | Promise&lt;void&gt;) | undefined&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2214:6: error typescript(TS2300): Duplicate identifier &apos;ReadableStreamReadResult&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2226:11: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;ReadableStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2280:15: error typescript(TS2451): Cannot redeclare block-scoped variable &apos;ReadableStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2290:15: error typescript(TS2300): Duplicate identifier &apos;ReadableStreamDefaultReader&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2312:15: error typescript(TS2300): Duplicate identifier &apos;ReadableStreamBYOBReader&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2339:5: error typescript(TS2687): All declarations of &apos;mode&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2339:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;mode&apos; must be of type &apos;&quot;byob&quot; | undefined&apos;, but here has type &apos;&quot;byob&quot;&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2346:24: error typescript(TS2300): Duplicate identifier &apos;ReadableStreamBYOBRequest&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2372:24: error typescript(TS2300): Duplicate identifier &apos;ReadableStreamDefaultController&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2403:24: error typescript(TS2300): Duplicate identifier &apos;ReadableByteStreamController&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2440:24: error typescript(TS2300): Duplicate identifier &apos;WritableStreamDefaultController&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2459:24: error typescript(TS2300): Duplicate identifier &apos;TransformStreamDefaultController&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2499:15: error typescript(TS2300): Duplicate identifier &apos;WritableStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2531:15: error typescript(TS2300): Duplicate identifier &apos;WritableStreamDefaultWriter&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2581:15: error typescript(TS2300): Duplicate identifier &apos;TransformStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2613:15: error typescript(TS2300): Duplicate identifier &apos;CompressionStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2621:15: error typescript(TS2300): Duplicate identifier &apos;DecompressionStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2629:15: error typescript(TS2300): Duplicate identifier &apos;TextEncoderStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2638:15: error typescript(TS2300): Duplicate identifier &apos;TextDecoderStream&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2653:15: error typescript(TS2300): Duplicate identifier &apos;ByteLengthQueuingStrategy&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2669:15: error typescript(TS2300): Duplicate identifier &apos;CountQueuingStrategy&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2811:6: error typescript(TS2300): Duplicate identifier &apos;WebSocketEventMap&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2822:13: error typescript(TS2403): Subsequent variable declarations must have the same type. Variable &apos;WebSocket&apos; must be of type &apos;{ new (url: string | URL, protocols?: string | string[] | undefined): WebSocket; prototype: WebSocket; readonly CONNECTING: 0; readonly OPEN: 1; readonly CLOSING: 2; readonly CLOSED: 3; }&apos;, but here has type &apos;{ new (url: string, protocols?: string | string[] | undefined): WebSocket; prototype: WebSocket; readonly READY_STATE_CONNECTING: number; readonly CONNECTING: number; ... 5 more ...; readonly CLOSED: number; }&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2839:29: error typescript(TS2315): Type &apos;EventTarget&apos; is not generic.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2860:5: error typescript(TS2687): All declarations of &apos;readyState&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2860:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;readyState&apos; must be of type &apos;0 | 1 | 2 | 3&apos;, but here has type &apos;number&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2866:5: error typescript(TS2687): All declarations of &apos;bufferedAmount&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2872:5: error typescript(TS2687): All declarations of &apos;url&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2872:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;url&apos; must be of type &apos;string&apos;, but here has type &apos;string | null&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2878:5: error typescript(TS2687): All declarations of &apos;protocol&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2878:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;protocol&apos; must be of type &apos;string&apos;, but here has type &apos;string | null&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2884:5: error typescript(TS2687): All declarations of &apos;extensions&apos; must have identical modifiers.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2884:5: error typescript(TS2717): Subsequent property declarations must have the same type. Property &apos;extensions&apos; must be of type &apos;string&apos;, but here has type &apos;string | null&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:2958:15: error typescript(TS2300): Duplicate identifier &apos;EventSource&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:3103:24: error typescript(TS2300): Duplicate identifier &apos;MessagePort&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:3130:15: error typescript(TS2300): Duplicate identifier &apos;MessageChannel&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:3223:24: error typescript(TS2300): Duplicate identifier &apos;Performance&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:12923:15: error typescript(TS2300): Duplicate identifier &apos;DOMException&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:15321:15: error typescript(TS2300): Duplicate identifier &apos;URL&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:15492:15: error typescript(TS2300): Duplicate identifier &apos;URLSearchParams&apos;.
++ tools/remote-suite/.cloudflare/types/index.d.ts:15563:15: error typescript(TS2300): Duplicate identifier &apos;URLPattern&apos;.
++
++ &gt; fmt:check
++ Checking formatting...
++
++ package.json (0ms)
++ packages/adapters/package.json (0ms)
++ packages/adapters/src/sql-d1/client.ts (0ms)
++ packages/adapters/src/sql-d1/commit.ts (0ms)
++ packages/adapters/src/sql-d1/trial-query.ts (1ms)
++ packages/adapters/src/sql-d1/trial-store.ts (0ms)
++ packages/adapters/test/sql-d1/cases.ts (2ms)
++ packages/adapters/test/sql-d1/commit.test.ts (2ms)
++ tools/remote-suite/.cloudflare/output/v1/config.json (0ms)
++ tools/remote-suite/.cloudflare/output/v1/workers/default/bundle/worker.js (44ms)
++ tools/remote-suite/.cloudflare/output/v1/workers/default/worker.config.json (0ms)
++ tools/remote-suite/.cloudflare/types/index.d.ts (6ms)
++
++ Format issues found in above 12 files. Run without `--check` to fix.
++ Finished in 139ms on 122 files using 10 threads.
++
++ &gt; check:arch
++ routes-follow-url-rules: docs/api/operations.json the generated operation list is missing: run `bun run gen`
++ only-edges-import-transport: apps/api/src/app-layer.ts imports node_modules/.bun/effect@4.1.5/node_modules/effect/dist/http/index.js
++ check:arch: 92 source files, 75 modules cruised, 2 violation(s)
++
++ &gt; check:workerd
++ check:workerd: one miniflare and one workerd are locked
++
++ &gt; gen:check
++
++ check:
++   ok       typecheck (0.4s)
++   FAILED   lint (exit 1, 0.6s)
++   FAILED   fmt:check (exit 1, 0.3s)
++   FAILED   check:arch (exit 1, 0.6s)
++   ok       check:workerd (0.1s)
++   FAILED   gen:check (exit 1, 0.2s)
++ check: 4 of 6 did not pass: lint, fmt:check, check:arch, gen:check
++ $ tsc --noEmit -p tsconfig.json
++ $ vp lint --deny-warnings
++ error: script &quot;lint&quot; exited with code 1
++ $ vp fmt --check
++ error: script &quot;fmt:check&quot; exited with code 1
++ $ bun tools/arch-check/main.ts
++ error: script &quot;check:arch&quot; exited with code 1
++ $ bun tools/check-workerd.ts
++ $ bun tools/gen.ts --check
++ gen:check: not the generator&apos;s output: docs/api/operations.json, docs/api/openapi.json, docs/cli/nabom.cli.json (run bun run gen)
++ error: script &quot;gen:check&quot; exited with code 1
++
+
+ ❯ tools/test/real-tree.test.ts:21:20
+            </failure>
+        </testcase>
+        <testcase classname="tools/test/real-tree.test.ts" name="app.seeded.01: every seeded violation makes its check fail and name the rule" time="18.687897375">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/scratch-trees.test.ts" timestamp="2026-11-25T13:17:59.825Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="1.058022333">
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.checks.02: a check whose script is not configured fails by name and the others still run" time="0.303490208">
+        </testcase>
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.checks.03: a source file of 601 lines fails max-file-lines with its path and line count" time="0.669076333">
+        </testcase>
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.checks.04: a bun.lock with two workerd versions fails and names both" time="0.033028334">
+        </testcase>
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.seeded.02: a check that does not fail on its seed makes check:seeded fail and name it" time="0.049140334">
+        </testcase>
+    </testsuite>
+</testsuites>

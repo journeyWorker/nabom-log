@@ -1,0 +1,74 @@
+/*
+ * The tokens of the product that shadcn has no name for: the five kinds of a plan, the done sticker's edge, the acorn.
+ * The `shared/ui` shadcn files do not read these (so `shadcn add` can overwrite them); the product components outside
+ * `ui/` do. Colour values are written here, in palette.css and (`tile` and the two scrims) in tokens.css, and nowhere
+ * else (arch rule `no-raw-color`).
+ *
+ * A kind has three steps (docs/design/visual-v4/01-tokens-delta.md 2.2): `soft` is the face of a block, a row, a tag; `mark` is
+ * what a dot, a band or a bar of progress is drawn in (1.24 to 1.72 against the paper: a meaning is never in the
+ * colour alone); `ink` is the text and the empty ring on a soft face. The kinds are those of a plan item: todo (mint),
+ * appointment (peach), anniversary (butter, the 이벤트), important (sky), fixed (lilac). The dark values are the light
+ * ones until a dark screen is drawn.
+ */
+:root {
+  --kind-todo-soft: oklch(0.94 0.05 135);
+  --kind-todo-mark: oklch(0.83 0.12 136);
+  --kind-todo-ink: oklch(0.47 0.11 142);
+  --kind-appointment-soft: oklch(0.935 0.04 45);
+  --kind-appointment-mark: oklch(0.82 0.095 42);
+  --kind-appointment-ink: oklch(0.5 0.11 40);
+  --kind-anniversary-soft: oklch(0.955 0.065 95);
+  --kind-anniversary-mark: oklch(0.88 0.13 93);
+  --kind-anniversary-ink: oklch(0.5 0.1 80);
+  --kind-important-soft: oklch(0.94 0.035 240);
+  --kind-important-mark: oklch(0.82 0.08 240);
+  --kind-important-ink: oklch(0.5 0.11 245);
+  --kind-fixed-soft: oklch(0.935 0.038 305);
+  --kind-fixed-mark: oklch(0.82 0.08 305);
+  --kind-fixed-ink: oklch(0.5 0.11 305);
+  --sticker-edge: var(--white);
+  --acorn-cap: oklch(0.5 0.07 55);
+  --acorn-body: oklch(0.76 0.1 70);
+}
+
+.dark {
+  --kind-todo-soft: oklch(0.94 0.05 135);
+  --kind-todo-mark: oklch(0.83 0.12 136);
+  --kind-todo-ink: oklch(0.47 0.11 142);
+  --kind-appointment-soft: oklch(0.935 0.04 45);
+  --kind-appointment-mark: oklch(0.82 0.095 42);
+  --kind-appointment-ink: oklch(0.5 0.11 40);
+  --kind-anniversary-soft: oklch(0.955 0.065 95);
+  --kind-anniversary-mark: oklch(0.88 0.13 93);
+  --kind-anniversary-ink: oklch(0.5 0.1 80);
+  --kind-important-soft: oklch(0.94 0.035 240);
+  --kind-important-mark: oklch(0.82 0.08 240);
+  --kind-important-ink: oklch(0.5 0.11 245);
+  --kind-fixed-soft: oklch(0.935 0.038 305);
+  --kind-fixed-mark: oklch(0.82 0.08 305);
+  --kind-fixed-ink: oklch(0.5 0.11 305);
+  --sticker-edge: oklch(0.94 0.01 78);
+  --acorn-cap: oklch(0.5 0.07 55);
+  --acorn-body: oklch(0.76 0.1 70);
+}
+
+@theme inline {
+  --color-kind-todo-soft: var(--kind-todo-soft);
+  --color-kind-todo-mark: var(--kind-todo-mark);
+  --color-kind-todo-ink: var(--kind-todo-ink);
+  --color-kind-appointment-soft: var(--kind-appointment-soft);
+  --color-kind-appointment-mark: var(--kind-appointment-mark);
+  --color-kind-appointment-ink: var(--kind-appointment-ink);
+  --color-kind-anniversary-soft: var(--kind-anniversary-soft);
+  --color-kind-anniversary-mark: var(--kind-anniversary-mark);
+  --color-kind-anniversary-ink: var(--kind-anniversary-ink);
+  --color-kind-important-soft: var(--kind-important-soft);
+  --color-kind-important-mark: var(--kind-important-mark);
+  --color-kind-important-ink: var(--kind-important-ink);
+  --color-kind-fixed-soft: var(--kind-fixed-soft);
+  --color-kind-fixed-mark: var(--kind-fixed-mark);
+  --color-kind-fixed-ink: var(--kind-fixed-ink);
+  --color-sticker-edge: var(--sticker-edge);
+  --color-acorn-cap: var(--acorn-cap);
+  --color-acorn-body: var(--acorn-body);
+}

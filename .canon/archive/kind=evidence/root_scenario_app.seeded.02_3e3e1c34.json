@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0.CheckInfra",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:18:31.352817Z",
+  "attachments": [
+    {
+      "case": "app.seeded.02: a check that does not fail on its seed makes check:seeded fail and name it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-checkinfra.xml",
+      "sha256": "ef6e173aa3cc628ca764be23ea12dd3c740d8d98b1a4b1662c3fe424d0cc6e2b"
+    }
+  ],
+  "code_tree": "e65069e6c4cc27dab5cb1fd2da98991974b46d12",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-checkinfra.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.seeded.02",
+  "schema": 1,
+  "staging_id": "01c94d85",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

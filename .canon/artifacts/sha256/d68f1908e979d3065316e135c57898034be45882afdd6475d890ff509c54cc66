@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="26" failures="0" errors="0" time="5.466428416">
+    <testsuite name="apps/api/test/http.test.ts" timestamp="2026-11-25T14:28:24.427Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.712998875">
+        <testcase classname="apps/api/test/http.test.ts" name="status &gt; app.status.01: GET /v1/status answers 200 with the atip envelope" time="0.023539333">
+            <system-out>
+[23:28:22.301] INFO (#6) http.span=3ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="status &gt; app.status.02: a path that does not exist is a 404 error envelope" time="0.005632958">
+            <system-out>
+[23:28:22.313] INFO (#7) http.span=2ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/nope&apos;, &apos;http.status&apos;: 404 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.01: only the items that match the conditions come back" time="0.031380542">
+            <system-out>
+[23:28:22.344] INFO (#8) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.02: $regex is refused as QUERY_INVALID at its pointer" time="0.003072375">
+            <system-out>
+[23:28:22.348] INFO (#13) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.03: a field the registry does not allow is refused with the allowed ones" time="0.002033292">
+            <system-out>
+[23:28:22.350] INFO (#17) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.04: a body that is not JSON is 415 and says what is read" time="0.001776084">
+            <system-out>
+[23:28:22.352] INFO (#21) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 415
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.05: limit and cursor are in the URL and the pages follow each other" time="0.065446417">
+            <system-out>
+[23:28:22.367] INFO (#24) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[23:28:22.389] INFO (#30) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[23:28:22.399] INFO (#37) http.span=8ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[23:28:22.409] INFO (#42) http.span=9ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[23:28:22.412] INFO (#47) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+[23:28:22.414] INFO (#52) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[23:28:22.416] INFO (#56) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[23:28:22.418] INFO (#61) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/plugins.test.ts" timestamp="2026-11-25T14:28:24.429Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.811705208">
+        <testcase classname="apps/api/test/plugins.test.ts" name="plugins &gt; app.plugins.01: without a plugin in the setup its route and its operation are gone" time="0.514291416">
+            <system-out>
+[23:28:22.267] INFO (#4) http.span=6ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[23:28:22.269] INFO (#5) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/plugins.test.ts" name="plugins &gt; app.plugins.02: a setup and a plugins array that disagree do not compile" time="0.280599542">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/cli/test/atip.test.ts" timestamp="2026-11-25T14:28:24.429Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="2.995787708">
+        <testcase classname="apps/cli/test/atip.test.ts" name="app.cli.03: atip check L1 passes for the compiled nabom" time="2.994926708">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/cli/test/cli.test.ts" timestamp="2026-11-25T14:28:24.429Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.824436292">
+        <testcase classname="apps/cli/test/cli.test.ts" name="nabom status &gt; app.cli.01: nabom status --json answers the data of GET /v1/status in an atip envelope, exit 0" time="0.293820792">
+            <system-out>
+[23:28:22.494] INFO (#6) http.span=3ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[23:28:22.514] INFO (#7) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/cli/test/cli.test.ts" name="nabom status &gt; app.cli.02: an option that does not exist is a USAGE error, exit 2, and nothing goes to the server" time="0.143834542">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/cli/test/plugins.test.ts" timestamp="2026-11-25T14:28:24.430Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.0069745">
+        <testcase classname="apps/cli/test/plugins.test.ts" name="app.plugins.01: without the plugin in the setup the CLI has no command for it" time="0.006221458">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/mock-server.test.ts" timestamp="2026-11-25T14:28:24.430Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.106104375">
+        <testcase classname="apps/web/test/mock-server.test.ts" name="the mock server keeps the contract &gt; a write sent twice with the same key makes one plan" time="0.06367675">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="the mock server keeps the contract &gt; a write without a key is refused with the field named" time="0.007026958">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="the mock server keeps the contract &gt; an empty title is refused" time="0.002945708">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="the mock server keeps the contract &gt; QUERY gives the plans of a stretch and the plans waiting in 언젠가 apart" time="0.013010084">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="the mock server keeps the contract &gt; a postponement cannot be cancelled once its end is done" time="0.0120295">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule.test.ts" timestamp="2026-11-25T14:28:24.430Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="0.008421458">
+        <testcase classname="apps/web/test/schedule.test.ts" name="monthly repeat &gt; a plan on the 31st is never lost in a short month" time="0.003556667">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="monthly repeat &gt; there is no occurrence before the start" time="0.000164333">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; postponing leaves a trace on the old day and a plan on the new one" time="0.001406333">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; when a refused write leaves the outbox the screen returns to the server&apos;s answer" time="0.000288417">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; cancelling a postponement removes the whole chain" time="0.000380333">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; a postponed plan that was then done cannot be cancelled: the chain&apos;s end is done" time="0.000826291">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; doing a future plan today makes it early and gives today a bonus sticker, outside the count" time="0.000312708">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; postponed plans are not in the count of the day they left" time="0.000159959">
+        </testcase>
+    </testsuite>
+</testsuites>

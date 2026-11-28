@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:21.467843Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.07: the server says the login is over > app.offline.07: a cancelled invite is the same: the login screen says so and the calendar is not shown offline",
+          "junit:app.offline.07: the server says the login is over > app.offline.07: the login screen opens with no connection, the first person's calendar is not shown, and the waiting write stays"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "71f3c74f45a44a1956a334f3f59f9eab8fd9c2942281a53f009ca1a0e988e9e5",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8ASHFJVKJNXYTMCBSPEVDWC",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

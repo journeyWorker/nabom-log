@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T19:25:33.254116Z",
+  "attachments": [
+    {
+      "case": "schedule.place-web.01: a place and the outdoor mark before the server has them > schedule.place-web.01: written with a plan, trimmed, the region kept, and an empty place is none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    },
+    {
+      "case": "schedule.place-web.01: a place and the outdoor mark before the server has them > schedule.place-web.01: changed, the place is replaced whole, taken off by a text of no characters, and the mark by false",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    }
+  ],
+  "code_tree": "f841f23baa478e308922f4b304f31eac3a780b60",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ab1478d4a53f26decb0fb73d0308930245950d5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "schedule.place-web.01",
+  "schema": 1,
+  "staging_id": "419d1a66",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

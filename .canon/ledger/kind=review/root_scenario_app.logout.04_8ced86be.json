@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:19.975368Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.04: a connection that does not get the writes up > app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection",
+          "junit:app.logout.04: a connection that does not get the writes up > app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over",
+          "junit:app.logout.04: a connection that does not get the writes up > app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "f4fb6872b5e740aa3b17974fcce5092d319947d79ee9daed1316540dfd3142b4",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CBS3E7XBA56SCQH2GYTTSJ",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.logout.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:19.097768Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.banner.11: a month that could not be read > insight.banner.11: it is not drawn as an empty month: the reason and 다시 시도 are"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9c7ff849669721540a33bdd1f877bac603a57bc039518543775053c4a3be4671",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/month-banner/brief.md"
+  },
+  "review_id": "01M8AMNRSS57REYGW5470AFRJA",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "insight.banner.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

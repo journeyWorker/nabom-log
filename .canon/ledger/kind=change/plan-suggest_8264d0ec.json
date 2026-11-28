@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T14:15:36.552007Z",
+  "change_id": "plan-suggest",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "계획 추천 (받아들일지는 사용자가 정함)",
+  "title": "plan-suggest"
+}

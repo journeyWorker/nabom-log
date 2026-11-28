@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T04:25:49.331962Z",
+  "attachments": [
+    {
+      "case": "app.design.05: a report that is not kept leaves the button as a button and the words where they are > app.design.05: with no connection and a device that has no room the press ends, the button is not busy, not faint and not off, and the kind and the words are still on the page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "e108beb3d29143ab63e6842a5c31515b591b97a9b00901009672247baf616dd6"
+    }
+  ],
+  "code_tree": "4bbb16b2346c490a012bc8840a7e0a696af67ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9a6bcd9afb22601b382a76dd99cc2d12a615bd35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.design.05",
+  "schema": 1,
+  "staging_id": "d5db95d0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:25:28.152963Z",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "kind": "review",
+  "pin": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.cli.03: atip check L1 passes for the compiled nabom"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "4ba76598d68f95d539db863e24076857126efc098d23ee72fdd8a1a6b04de842",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M89HHS2R0XHH5NT099YA06ZV",
+  "reviewer": "Review0",
+  "scenario_id": "app.cli.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

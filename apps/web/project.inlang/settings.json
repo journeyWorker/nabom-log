@@ -1,0 +1,32 @@
+{
+  "$schema": "https://inlang.com/schema/project-settings",
+  "baseLocale": "ko",
+  "locales": ["ko"],
+  "modules": ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
+  "plugin.inlang.messageFormat": {
+    "pathPattern": [
+      "./messages/{locale}/auth.json",
+      "./messages/{locale}/backup.json",
+      "./messages/{locale}/calendar.json",
+      "./messages/{locale}/common.json",
+      "./messages/{locale}/day.json",
+      "./messages/{locale}/deferral.json",
+      "./messages/{locale}/errors.json",
+      "./messages/{locale}/feedback.json",
+      "./messages/{locale}/growth.json",
+      "./messages/{locale}/install.json",
+      "./messages/{locale}/josa.json",
+      "./messages/{locale}/qa.json",
+      "./messages/{locale}/record.json",
+      "./messages/{locale}/rejected.json",
+      "./messages/{locale}/repeat.json",
+      "./messages/{locale}/routine.json",
+      "./messages/{locale}/settings.json",
+      "./messages/{locale}/someday.json",
+      "./messages/{locale}/suggest.json",
+      "./messages/{locale}/sync.json",
+      "./messages/{locale}/time.json",
+      "./messages/{locale}/tokens.json"
+    ]
+  }
+}

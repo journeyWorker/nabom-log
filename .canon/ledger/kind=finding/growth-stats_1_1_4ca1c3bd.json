@@ -1,0 +1,29 @@
+{
+  "actor": {
+    "agent_id": "Review6",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:54:24.388080Z",
+  "change_id": "growth-stats",
+  "code_tree": "bcfe7bf5b76053e3ee41d2bab9662f2434144402",
+  "disposition": "fixed",
+  "file_ref": "packages/domain/src/schedule/metrics.ts:62-79",
+  "introduced_by": "1036732a00216637ae290b8c090f989a676fa53c",
+  "kind": "finding",
+  "resolution_code_tree": "786741ada9bcf2acac307b689ceced41f811f489",
+  "resolution_sha": "60da7bba1c640f157cd08a166d77ed67d44d5526",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "ae61d200d8b5c38bee99b398a8fdfd8056207b5e",
+  "reviewer": "Review6",
+  "round": 1,
+  "scenario_ids": [
+    "insight.growth.03",
+    "insight.banner.01"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "[Standards] recovered() checks chain.some(item => item.movedFrom?.on !== undefined). Because InsightReaderD1.planFacts filters eq(planItems.moved, 0), only the end item is loaded: an item postponed date -> someday -> promoted to date -> done has movedFrom.on === undefined (only chainRootOn is set), so the server counts recovered as 0 while a full-chain client counts 1.",
+  "worktree_dirty": false
+}

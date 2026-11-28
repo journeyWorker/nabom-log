@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.095808Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.suggest.06: a card that was only looked at > schedule.suggest.06: seeing the card and closing the app, the same week's next open has no card and nothing was written"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1710ff1a27c6315e586272cd60826039eb56434d2470a29c28499da8820bd696",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-suggest/brief.md"
+  },
+  "review_id": "01M8ASHG6F103GJGB517VQ09TQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "schedule.suggest.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

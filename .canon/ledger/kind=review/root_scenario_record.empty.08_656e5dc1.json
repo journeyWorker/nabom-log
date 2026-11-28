@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:19.136492Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.empty.08: the diary is emptied on a day that has a photo > record.empty.08: the day is still a recorded day: its cell shows the photo and the day still has its card among the photos and diaries"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "dcee0e5c2391302826918f2c7fc1c01b82b52e7756bc32a43f0aa3d1988d2a07",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/empty-entry-rule/brief.md"
+  },
+  "review_id": "01M8ASHDA0FZ8C8V3YC6ER4SPP",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "record.empty.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

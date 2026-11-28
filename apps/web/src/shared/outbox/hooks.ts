@@ -1,0 +1,149 @@
+import { useLiveQuery } from "dexie-react-hooks";
+import { useMemo, useRef } from "react";
+import { deviceStore, type OutboxRow, type PhotoRow, type RejectedRow } from "./db.ts";
+import { useSettlingRows } from "./settling.ts";
+import { useHidden } from "./visibility.ts";
+import { useWatchedRows, watchedRows } from "./watched.ts";
+
+/* what the screens draw of the device's store is kept in memory (`watched.ts`): a screen opened while a write waits draws it at once */
+const waiting = watchedRows<OutboxRow>((owner) =>
+  deviceStore(owner).outbox.where("owner").equals(owner).sortBy("seq"),
+);
+const refused = watchedRows<RejectedRow>((owner) =>
+  deviceStore(owner).rejected.where("owner").equals(owner).toArray(),
+);
+const picked = watchedRows<PhotoRow>((owner) =>
+  deviceStore(owner).photos.where("owner").equals(owner).sortBy("createdAt"),
+);
+
+/** How long the first screen waits for the store's rows: a store that holds on to its answer (another connection has it) is left to the screens, which draw without the rows until it answers. */
+const WARM_MS = 3000;
+
+/** Reads what the first screen draws from the device's store, before the screen is drawn (the shell's route asks). It ends within `WARM_MS` whatever the store does. */
+export const warmDeviceRows = async (owner: string): Promise<void> => {
+  const { promise: late, resolve } = Promise.withResolvers<void>();
+  const timer = setTimeout(resolve, WARM_MS);
+  try {
+    await Promise.race([
+      Promise.all([waiting.warm(owner), refused.warm(owner), picked.warm(owner)]),
+      late,
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
+/** What the screens kept of the device's store is let go: the store is gone (a sign-out, the server's 403) or is another person's. */
+export const forgetWatchedRows = (): void => {
+  waiting.forget();
+  refused.forget();
+  picked.forget();
+};
+
+/** A write was put on the device: the screens that draw the waiting writes draw it now, not when the store has been asked again. */
+export const noteWaiting = (row: OutboxRow): void =>
+  waiting.change(row.owner, (rows) =>
+    rows.some((each) => each.key === row.key) ? rows : [...rows, row],
+  );
+
+/** A write left the device (the server has it, or refused it): the screens stop drawing it as waiting now. */
+export const noteLeft = (row: OutboxRow): void =>
+  waiting.change(row.owner, (rows) => rows.filter((each) => each.key !== row.key));
+
+/** The signed-in person's writes that have not gone yet, oldest first. */
+export const usePendingRows = (owner: string | undefined): ReadonlyArray<OutboxRow> =>
+  useWatchedRows(waiting, owner);
+
+export const useRejectedRows = (owner: string | undefined): ReadonlyArray<RejectedRow> =>
+  useWatchedRows(refused, owner);
+
+/**
+ * What the screen draws on top of the server's answer: writes waiting to go, and writes the server applied that the
+ * answer it draws on does not have yet (`readAt` is when that answer was read: `dataUpdatedAt` of the reads, the oldest
+ * of them when the screen draws on several; 0 for one not read). A write that is both (the device lets go of it a moment
+ * before the settling holds it) is drawn once.
+ */
+export const useShownWrites = (
+  owner: string | undefined,
+  readAt: number,
+): ReadonlyArray<OutboxRow> => {
+  const pending = usePendingRows(owner);
+  const settling = useSettlingRows(owner, readAt);
+  return useMemo(() => {
+    const waits = new Set(pending.map((row) => row.key));
+    return [...settling.filter((row) => !waits.has(row.key)), ...pending];
+  }, [settling, pending]);
+};
+
+/** The photos this person picked that are still on the device, waiting to go: their files, oldest first. */
+export const usePendingPhotos = (owner: string | undefined): ReadonlyArray<PhotoRow> =>
+  useWatchedRows(picked, owner);
+
+export type RecordLists =
+  | { readonly status: "loading" }
+  | { readonly status: "unreadable" }
+  | {
+      readonly status: "ready";
+      /** Waiting to go, in the order they go. */
+      readonly pending: ReadonlyArray<OutboxRow>;
+      /** Refused by the server, the latest refusal first. */
+      readonly rejected: ReadonlyArray<RejectedRow>;
+      /** The files of the photos waiting, by photo id (a small picture on the line). */
+      readonly photos: ReadonlyMap<string, PhotoRow>;
+    };
+
+/**
+ * Everything of one person's the list of records shows, in one read transaction: three reads of their own could see the
+ * outbox before a refused write moved and the refused ones after it, a list with the same record twice or in neither.
+ */
+const readLists = (owner: string) => {
+  const store = deviceStore(owner);
+  return store.transaction("r", store.outbox, store.rejected, store.photos, () =>
+    Promise.all([
+      store.outbox.where("owner").equals(owner).sortBy("seq"),
+      store.rejected.where("owner").equals(owner).toArray(),
+      store.photos.where("owner").equals(owner).toArray(),
+    ]),
+  );
+};
+
+/**
+ * How many records of this person the device would lose with its store, counted as the list of records counts them
+ * (`/rejected`): the writes still to go and the writes the server refused. A photo waiting to go is the write that
+ * attaches it, so it is one record there and one here. Drafts are not records.
+ */
+export const countLeftOnDevice = async (owner: string): Promise<number> => {
+  const [pending, rejected] = await readLists(owner);
+  return pending.length + rejected.length;
+};
+
+/**
+ * Everything of this person's the list of records shows, read in one step so the list never shows half of it. The
+ * device's store not answering is a state of its own, `unreadable` (`attempt` asks again), not an empty list. A window
+ * that is behind another reads nothing and keeps what it drew; it reads as it comes to the front (`visibility.ts`).
+ */
+export const useRecordLists = (owner: string | undefined, attempt: number): RecordLists => {
+  const hidden = useHidden();
+  const drawn = useRef<RecordLists>({ status: "loading" });
+  return useLiveQuery(
+    async (): Promise<RecordLists> => {
+      if (hidden) return drawn.current;
+      if (owner === undefined) return { status: "loading" };
+      try {
+        const [pending, rejected, photos] = await readLists(owner);
+        rejected.sort((a, b) => b.createdAt - a.createdAt || (b.id ?? 0) - (a.id ?? 0));
+        drawn.current = {
+          status: "ready",
+          pending,
+          rejected,
+          photos: new Map(photos.map((photo) => [photo.id, photo])),
+        };
+      } catch {
+        drawn.current = { status: "unreadable" };
+      }
+      return drawn.current;
+    },
+    [owner, attempt, hidden],
+    { status: "loading" },
+  );
+};

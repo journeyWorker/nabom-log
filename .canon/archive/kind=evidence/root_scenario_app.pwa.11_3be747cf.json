@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T02:04:48.310824Z",
+  "attachments": [
+    {
+      "case": "app.pwa.11: signing out leaves the app's own files and its worker > app.pwa.11: the sign-out's answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "2fc5336fe7488dd9fc5cc3fe68f0f337d02dd45eef87e7bfb4a148835dbd9588"
+    }
+  ],
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "016a4f5dba87c1421733c20c6f9e47a32009a547",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 21,
+  "scenario_id": "app.pwa.11",
+  "schema": 1,
+  "staging_id": "0c0d4ff1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

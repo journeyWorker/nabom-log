@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.312210Z",
+  "change_id": "backup-export",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "data"
+  ],
+  "summary": "백업 내보내기",
+  "title": "backup-export"
+}

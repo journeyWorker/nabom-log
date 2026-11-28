@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a report still on the device opens to all its words and shuts again, and a row the server gave opens to its first line whole and never to words the list does not have",
+          "junit:app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a row whose first line is all there is, and shows whole, has nothing to open"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9b3291be9089be7f02aa4fc48b21a69fd1a678b7801a90836d9e81742b90d588",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.16",
+  "schema": 2,
+  "worktree_dirty": false
+}

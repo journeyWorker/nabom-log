@@ -1,0 +1,29 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:14.550338Z",
+  "change_id": "backup-restore",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "disposition": "fixed",
+  "file_ref": "apps/web/test/data-restore.test.ts:16-18",
+  "introduced_by": "2c1216cbe496c3cca6a3998eac71da9782e568fb",
+  "kind": "finding",
+  "resolution_code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "resolution_sha": "3ba1ed38162f576ee64946adc3cbeb32fcfa4d22",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "reviewer": "ReviewWeb",
+  "round": 2,
+  "scenario_ids": [
+    "data.restore.10",
+    "data.restore.11"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] data.restore.10 and data.restore.11 mock reducePhoto as a pass-through stand-in in jsdom and invoke uploadPack directly rather than exercising ImportPage's zip-unpack + canvas EXIF-stripping re-encode flow.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:01.934685Z",
+  "change_id": "plan-time",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "일정의 시간·여러 날·메모와 한 줄 추가",
+  "title": "plan-time"
+}

@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T14:58:46.123571Z",
+  "change_id": "google-login",
+  "code_tree": "0e2e9d46b827a038cd046ebc8357d1e68f7e67b8",
+  "disposition": "open",
+  "file_ref": "apps/api/src/edge-http/index.ts:143-155",
+  "introduced_by": "65b3b8e5b48a1aed7ae1b0cc5a801f8ae415fb4e",
+  "kind": "finding",
+  "reviewed_sha": "4ba15d971ceaea6b0a1d89ab2a1170ed357c9b70",
+  "reviewer": "Review1",
+  "round": 1,
+  "scenario_ids": [
+    "account.login.04"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] edge-http runs readBody and decodeInput before principalOf; unauthenticated POST/PATCH/QUERY requests with malformed or empty bodies return 400 INPUT_INVALID / 415 MEDIA_UNSUPPORTED instead of 401 AUTH_REQUIRED. Blast radius: all authenticated write/QUERY routes.",
+  "worktree_dirty": false
+}

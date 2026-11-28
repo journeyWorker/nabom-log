@@ -1,0 +1,89 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T07:47:26.740503Z",
+  "attachments": [
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length > app.design.41: gap 16px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length > app.design.41: gap 16px: closing, the line under it only moves up, and the slot leaves where the line already is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length > app.design.41: gap 20px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length > app.design.41: gap 20px: closing, the line under it only moves up, and the slot leaves where the line already is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: a plan's own page: with nothing changed there is no room (so no gap) in the form; with a change the room cancels the form's gap and holds it inside",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: a plan in 언젠가: with nothing changed there is no room (so no gap) in the form; with a change the room cancels the form's gap and holds it inside",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: a routine: with nothing changed there is no room (so no gap) in the form; with a change the room cancels the form's gap and holds it inside",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: an emotion: with nothing changed there is no room (so no gap) in the form; with a change the room cancels the form's gap and holds it inside",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: the button is scrolled into view once, when the room has opened, and not again 350ms later",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d0ddaf6bc5fab8f0e477f887d403587408bbf02c45f11c29fb20f6b2c51650af"
+    }
+  ],
+  "code_tree": "ae39923acace75f7d54a487e288c7d34cb69c91a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "52ddb419df1bf88e622aa3f63f869d5d35b5ffd0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 57,
+  "scenario_id": "app.design.41",
+  "schema": 1,
+  "staging_id": "05855820",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

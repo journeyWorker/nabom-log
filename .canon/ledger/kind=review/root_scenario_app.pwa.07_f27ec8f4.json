@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:22.214444Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.07: what the service worker keeps > app.pwa.07: the files of the app's frame are kept; no rule keeps an answer of the server, and the server's paths are not answered with the frame"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "befeab5674cbc4035aa87fcad0b5c3070ad5e32a7c92c4e7efe500131f3b4309",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8AMNVV69SSYXDMBSKDBQQP6",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "app.pwa.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

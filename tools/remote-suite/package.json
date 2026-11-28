@@ -1,0 +1,11 @@
+{
+  "name": "@nabom/remote-suite",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A throwaway Worker that runs the app.commit cases on the real dev D1 (src/worker.ts). Not a workspace of the repo: `cf deploy` needs its own cf and wrangler here (npm install --no-package-lock).",
+  "type": "module",
+  "devDependencies": {
+    "cf": "1.0.0-rc.5",
+    "wrangler": "4.164.0"
+  }
+}

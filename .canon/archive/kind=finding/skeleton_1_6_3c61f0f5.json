@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:25:07.531506Z",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "disposition": "open",
+  "file_ref": "apps/api/src/edge-http/index.ts:95-99",
+  "kind": "finding",
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "scenario_ids": [
+    "app.query.05"
+  ],
+  "schema": 2,
+  "seq": 6,
+  "severity": "note",
+  "summary": "[Standards] When a QUERY body contains cursor without limit, edge-http rejects with InputInvalid pointing at field '/limit' instead of '/cursor'.",
+  "worktree_dirty": false
+}

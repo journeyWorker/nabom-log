@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_b315add516d25f44ce0d8676"
+  },
+  "at": "2026-11-25T15:23:27.427792Z",
+  "code_tree": "d8a07d10beed5b599f4185c12c5b3b4dbeafec9a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/schedule-move.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: schedule.move.01"
+  },
+  "evidence_sha": "365f74c591a28e6b20ee3c1a2114614fcca3bc7e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "schedule.move.01",
+  "schema": 1,
+  "staging_id": "b4c621e2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

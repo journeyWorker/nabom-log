@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review9",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T18:51:51.308880Z",
+  "change_id": "access-token",
+  "code_tree": "1e15db47a96ef21c04237840e81a582f8398f008",
+  "disposition": "fixed",
+  "file_ref": "docs/design/decisions.md:35",
+  "introduced_by": "a3b9cce7ecea2c67489c432f254b20bd6ee68efd",
+  "kind": "finding",
+  "resolution_code_tree": "32394825b56750bbf8e2aa2bd9f5a303916a96ed",
+  "resolution_sha": "98fd9bf12e525caf44ab88c5c90961b54be879de",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "038e76b8b57910be3577c097160e920b64c25d56",
+  "reviewer": "Review9",
+  "round": 1,
+  "scenario_ids": [
+    "account.token.01"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "note",
+  "summary": "[Standards] D29 and access-token/brief.md refer to 'better-auth bearer', whereas the implementation uses a dedicated access_tokens table + SHA-256. Because better-auth's bearer plugin is only cookie-less session auth (different purpose under D26), the custom PAT table is valid; align D29/ADR 0009 wording.",
+  "worktree_dirty": false
+}

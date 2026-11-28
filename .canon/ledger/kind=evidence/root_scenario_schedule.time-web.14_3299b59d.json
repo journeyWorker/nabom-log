@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:52:19.244612Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.14: a plan whose day is past keeps its day and can be postponed > schedule.time-web.14: the date line is locked and says so, 미루기 is on, 저장 is off while nothing is changed, and the three are in their places",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "schedule.time-web.14: a plan whose day is past keeps its day and can be postponed > schedule.time-web.14: a refused change of the day says the same sentence where the day shows what was refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "schedule.time-web.14: what the server refused of the new fields is said where it was pressed > schedule.time-web.14: date-locked is the sentence of the locked date, an end before the start and a last day before the first are theirs",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 61,
+  "scenario_id": "schedule.time-web.14",
+  "schema": 1,
+  "staging_id": "df4ffd88",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "app.offline.19: a write that waits behind another window's transaction > app.offline.19: is given up at the limit, and the row is not made when the other window lets go",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.offline.19: a write that waits behind another window's transaction > app.offline.19: a store that answers in time keeps the row, with or without a limit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.offline.19: a store that does not answer > app.offline.19: the add ends with the reason and what to do, the page and the draft stay, and a store that answers later keeps no row",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 66,
+  "scenario_id": "app.offline.19",
+  "schema": 1,
+  "staging_id": "20b8064b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,80 @@
+{
+  // The dev Worker: https://nabom-log-dev.<subdomain>.workers.dev. `--env production` is nabom-log on nabom.chorok.day.
+  // Secrets (BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, OPERATOR_EMAILS, GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID,
+  // GITHUB_APP_PRIVATE_KEY as PKCS#8) are set with `cf`, never here.
+  // Only what is implemented is declared here (ADR 0016 decision 5): no Durable Object, Queue or Container.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nabom-log-dev",
+  "main": "src/main.ts",
+  // workerd 1.20261117.1's own date: the one `miniflare` and `wrangler` of the catalog run
+  "compatibility_date": "2026-11-17",
+  "workers_dev": true,
+  // better-auth runs on Node APIs (ADR 0009)
+  "compatibility_flags": ["nodejs_compat"],
+  // Workers Logs: the invocation logs carry the CPU time each request used (docs/architecture/measurements/increment-0.md)
+  "observability": { "enabled": true },
+  // The Worker runs next to D1 (region APAC): a request asks D1 several times one after another, and each round trip from
+  // another colo cost ~0.17 s (docs/architecture/measurements/insights-latency.md). Both people are in Korea.
+  "placement": { "region": "aws:ap-southeast-1" },
+  // `bun run deploy:dev` deploys src/main-qa.ts with the web app built for the dev Worker (apps/web/dist-qa) as its assets;
+  // the production env below has its own entry (src/main.ts) and its own assets (apps/web/dist)
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/api/*", "/mcp"],
+  },
+  "vars": {
+    "APP_BUILD": "dev",
+    "PUBLIC_BASE_URL": "https://nabom-log-dev.itmnext13.workers.dev",
+    "GITHUB_REPOSITORY": "journeyWorker/nabom-log-private",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nabom-log-dev",
+      "database_id": "964b357b-b054-4d94-808a-61a90febbca5",
+      "migrations_dir": "../../packages/adapters/migrations",
+      // drizzle-kit 1.0 writes one folder per migration (`<timestamp>_<name>/migration.sql`), not flat files
+      "migrations_pattern": "../../packages/adapters/migrations/*/migration.sql",
+    },
+  ],
+  // Photos: private, no public address (ADR 0010 decision 9). Created with `cf --profile personal r2 bucket create`.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media-dev" }],
+  // once a day, 03:00 UTC: uploads that were never put on a day and are over 24 hours old are deleted
+  "triggers": { "crons": ["0 3 * * *"] },
+  // The durable runner of exports, restores, the weekly copy (ADR 0014) and the filing of reports as issues (ADR 0013)
+  "workflows": [{ "name": "nabom-log-jobs-dev", "binding": "JOBS", "class_name": "DataJobs" }],
+  "env": {
+    "production": {
+      "name": "nabom-log",
+      "workers_dev": false,
+      "routes": [{ "pattern": "nabom.chorok.day", "custom_domain": true }],
+      "compatibility_flags": ["nodejs_compat"],
+      "observability": { "enabled": true },
+      "placement": { "region": "aws:ap-southeast-1" },
+      "vars": {
+        "APP_BUILD": "production",
+        "PUBLIC_BASE_URL": "https://nabom.chorok.day",
+        "GITHUB_REPOSITORY": "journeyWorker/nabom-log-private",
+      },
+      // the web app's build: bun run --cwd apps/web build. The Worker answers /v1, /api and /mcp first; the rest is the app.
+      "assets": {
+        "directory": "../web/dist",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/v1/*", "/api/*", "/mcp"],
+      },
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media" }],
+      "triggers": { "crons": ["0 3 * * *"] },
+      "workflows": [{ "name": "nabom-log-jobs", "binding": "JOBS", "class_name": "DataJobs" }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "nabom-log",
+          "database_id": "956a8268-2aac-43c8-8665-8ff6c6b412f5",
+          "migrations_dir": "../../packages/adapters/migrations",
+          "migrations_pattern": "../../packages/adapters/migrations/*/migration.sql",
+        },
+      ],
+    },
+  },
+}

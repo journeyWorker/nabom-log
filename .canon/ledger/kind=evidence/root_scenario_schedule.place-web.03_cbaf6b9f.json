@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T19:30:01.826484Z",
+  "attachments": [
+    {
+      "case": "schedule.place-web.03: a place the server refuses > schedule.place-web.03: text that is too long, or a region that is not in the table, says what to do in a sentence of its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "2bc66e82a9f3b5729df705ab57be0a0aec179656b4113a26532fc6de212d6aa4"
+    }
+  ],
+  "code_tree": "a3ae64e7a9ff5e835c06203e627ec0298ff892db",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ab1478d4a53f26decb0fb73d0308930245950d5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "schedule.place-web.03",
+  "schema": 1,
+  "staging_id": "3c2ae73d",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

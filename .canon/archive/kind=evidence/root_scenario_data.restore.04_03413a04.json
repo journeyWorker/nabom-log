@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T17:14:04.582038Z",
+  "code_tree": "68795923a0d3a4fcfbf0752cb1747f0aea71a3be",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/data-restore.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: data.restore.04"
+  },
+  "evidence_sha": "3fbb54cb117a95a24eae810c70d5dbdbed806d73",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "data.restore.04",
+  "schema": 1,
+  "staging_id": "178f8c86",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

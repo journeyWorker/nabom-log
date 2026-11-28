@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:16.191815Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.growth.10: the first month of an account > insight.growth.10: one start, 오늘 일정 추가, and no card"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a4ad4f05ae6cf74dfdcc94cc8e2bbc2e377a59fec2ca4e53cb28aca6603040c5",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/growth-stats/brief.md"
+  },
+  "review_id": "01M8AMNNYZS8SB8YDAQPM20SRF",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "insight.growth.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

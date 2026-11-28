@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:08.934411Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the diary > record.diary.07: a refused diary says why at the diary only, and the text it carried stays the person's draft"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "636c2cebc97246787bfc705b5561015e2ac5b92a45164421d787925a5a57289c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-diary/brief.md"
+  },
+  "review_id": "01M8AMNEW65H0JP3PHQVKPXBZF",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "record.diary.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

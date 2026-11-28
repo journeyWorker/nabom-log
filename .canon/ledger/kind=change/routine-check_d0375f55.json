@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.729746Z",
+  "change_id": "routine-check",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "routine"
+  ],
+  "summary": "루틴 완료 체크",
+  "title": "routine-check"
+}

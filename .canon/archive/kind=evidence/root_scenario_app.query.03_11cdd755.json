@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:17:54.996059Z",
+  "attachments": [
+    {
+      "case": "QUERY > app.query.03: a field the registry does not allow is refused with the allowed ones",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/api-junit.xml",
+      "sha256": "d3d181bf2ecc6fcf245b945a952d1a0b05e35952038f3ba3409db2763071ea20"
+    }
+  ],
+  "code_tree": "b3fc32cb621bc4017ab7d1fa52e884f09a2ed238",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/api-junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.query.03",
+  "schema": 1,
+  "staging_id": "307570f5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:07:31.729186Z",
+  "change_id": "feedback-report",
+  "code_tree": "b479689be5241fcfb448c010f84edc6032556c55",
+  "disposition": "open",
+  "file_ref": "apps/api/src/main.ts:25-40",
+  "introduced_by": "20dad8275633cc814217e74ad2132f53f0060886",
+  "kind": "finding",
+  "reviewed_sha": "035c810504ab6bd9e944a04c74afb779bf3deadf",
+  "reviewer": "Review2",
+  "round": 1,
+  "scenario_ids": [
+    "app.feedback.05",
+    "app.feedback.07"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] DataJobs runs tracker.find, tracker.create, and store.save in one Workflow step.do; if store.save fails after GitHub creates the issue (or label list lags on retry), the issue number is lost and retry can file a duplicate. Split into step 1 (find/create returning number, cached by Workflows) and step 2 (save to D1).",
+  "worktree_dirty": false
+}

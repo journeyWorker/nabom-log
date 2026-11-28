@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="0.160861">
+    <testsuite name="tools/test/design-shape-color.test.ts" timestamp="2026-11-27T07:04:32.328Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="0.160861">
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: no screen has a corner outside the roles, a tilt or a palette step" time="0.082479208">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: Sunday&apos;s and Saturday&apos;s colours are written only in the calendar&apos;s date files" time="0.018177208">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: no row of a plan or a routine is drawn in red" time="0.014304708">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: a screen writes the error colour only on an alert or a status line, and the filled red is the question&apos;s alone" time="0.029516125">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: a corner of the scale, a bare corner and a tilt in a screen are reported with their file and line; the roles and a quarter turn are not" time="0.004364459">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: a palette step, a Tailwind colour and a variable of the palette in a screen are reported; a role is not" time="0.000993209">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: Sunday&apos;s colour in a plan&apos;s row, an error&apos;s red on a plain line and a filled red button on a screen are reported" time="0.002764166">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: the same colour in a calendar date file and on an alert line is not reported" time="0.002051333">
+        </testcase>
+    </testsuite>
+</testsuites>

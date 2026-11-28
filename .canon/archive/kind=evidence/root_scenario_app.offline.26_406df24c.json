@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T20:38:25.168254Z",
+  "attachments": [
+    {
+      "case": "app.offline.26: windows of one device in a real browser > app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    }
+  ],
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a95c4db599480a5db3bc580c86fcc86340357b0b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 32,
+  "scenario_id": "app.offline.26",
+  "schema": 1,
+  "staging_id": "224e41e2",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

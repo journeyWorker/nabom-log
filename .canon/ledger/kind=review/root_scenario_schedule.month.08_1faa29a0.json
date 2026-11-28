@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:06.016177Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the cell follows the day page > schedule.month.08: when the write is refused it leaves the outbox and the cell is the server's again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "4d497793f6947157ca9c85b5e2ffb6b58f854461ae957fdb4235f3f986fb2b8a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/calendar-month/brief.md"
+  },
+  "review_id": "01M8AMNC10B0N1XS4MG2QKVXZ4",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "schedule.month.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

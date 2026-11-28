@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T22:24:24.603006Z",
+  "code_tree": "c52c65981fa99d5b2ee18fc7ed2a90be39fa53c0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/schedule-contract.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: schedule.contract.02"
+  },
+  "evidence_sha": "f78d29876dc20584dea8205e5cd5697a2b4310bb",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "schedule.contract.02",
+  "schema": 1,
+  "staging_id": "f4dfaafb",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

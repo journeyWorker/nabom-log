@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:07.780535Z",
+  "change_id": "someday-detail",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "언젠가의 일: 메모, 체크 없는 줄, 세 출구",
+  "title": "someday-detail"
+}

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:19.975368Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.07: the name of a person's store > app.logout.07: an id of letters and digits, or of the mock's kind, is in the name as it is",
+          "junit:app.logout.07: the name of a person's store > app.logout.07: an id with nothing in it gets no name, so no store is ever made for nobody",
+          "junit:app.logout.07: the name of a person's store > app.logout.07: no two ids make one name, whatever characters they hold"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "04e780041722d358e5b4e20a6236e21f4e4b9d712045b9b0ccc93f4a0bca72fd",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CBS3E7XBA56SCQH2GYTTSJ",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.logout.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

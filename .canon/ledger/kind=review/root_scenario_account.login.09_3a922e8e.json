@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:20.121816Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.login.09: Google sends the person back and the account is not invited > account.login.09: the login screen says why and offers another account, and no calendar opens"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5ab31142a8e98b24dd7522a062ea870f3f5367371b6a0a68a498a49c8202d581",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/google-login/brief.md"
+  },
+  "review_id": "01M8ASHE8STENQCY3JN0ET9YAQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "account.login.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

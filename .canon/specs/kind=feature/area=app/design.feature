@@ -1,0 +1,453 @@
+Feature: app design
+  # canon: {"schema":1,"at":"2026-11-27T04:10:00Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:01Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.01
+  Scenario: 모든 화면의 머리줄은 맨 위에 고정된 각진 막대이고 기울기와 테이프와 종이결과 밑줄 없이 제목만 쓴다
+    Given 월, 일 보기, 일정 추가와 상세, 언젠가, 성장, 메뉴, 루틴, 설정, 접근 키, 가져오기와 내보내기, 감정, 반영하지 못한 기록, 제안 보내기와 보낸 제안 화면을 연다
+    When 화면마다 머리줄을 본다
+    Then 머리줄은 맨 위에 붙고 모서리가 각지며 기울기와 테이프와 종이결과 밑줄이 없고 제목은 기기 글꼴의 1단계 제목이며 탭의 첫 화면은 뒤로 없이 큰 제목과 아래의 탭 막대를 갖고 들어간 화면은 뒤로를 갖는다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:02Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.02
+  Scenario: 긴 내용을 끝까지 스크롤해도 머리줄은 창 맨 위에 그대로 있고 탭 막대는 창 맨 아래에 그대로 있다
+    Given 휴대폰 크기의 실제 Chrome에 앱의 머리줄과 스타일시트로 만든 탭의 첫 화면과 들어간 화면이 열려 있고 내용이 창보다 길다
+    When 화면을 끝까지 스크롤한다
+    Then 머리줄의 위치는 맨 위 0이고 모서리는 각지며 기울지 않고 탭의 첫 화면에서는 탭 막대의 아래가 창의 아래와 같다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:03Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F1
+  @app.design.03
+  Scenario: 고정이 아니거나 둥글거나 기울었거나 테이프와 밑줄이 있거나 손글씨 제목인 머리줄은 검사가 하나하나 잡는다
+    Given 맨 위에 붙지 않고 둥글고 기울어지고 테이프와 밑줄이 있고 손글씨 제목을 쓴 머리줄이다
+    When 머리줄 검사를 돌린다
+    Then 고정이 아니라는 것과 맨 위가 아니라는 것과 모서리가 각지지 않다는 것과 기울었다는 것과 테이프와 밑줄이 있다는 것과 손글씨 제목이라는 것을 각각 알려 주고 고친 머리줄은 알리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:04Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F2
+  @app.design.04
+  Scenario: 저장을 기다리는 버튼은 40%로 옅어지고 회전 표시가 붙고 같은 양식의 칸과 다른 버튼은 50%로 옅어져 입력을 받지 않으며 두 번 눌러도 요청이 하나만 나간다
+    Given 제안 보내기 화면에 종류와 글을 쓰고 서버가 느리게 답한다
+    When 보내기를 한 번에 두 번 누른다
+    Then 버튼은 글자는 그대로이고 40%로 옅고 회전 표시가 있고 바쁨으로 알려지며 같은 양식의 글 칸과 종류 칸은 50%로 옅어지고 읽기만 되며 포커스와 키 입력을 받지 않고 쓴 글은 지워지지 않으며 양식은 바쁨으로 알려지고 요청은 하나만 나가고 서버가 받으면 화면이 닫힌다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:05Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F2
+  @app.design.05
+  Scenario: 저장되지 않으면 버튼은 보통으로 돌아오고 잠겼던 칸이 풀려 쓴 글과 고른 종류가 남는다
+    Given 연결이 없고 기기에 자리도 없는 상태에서 제안 보내기 화면에 종류와 글을 썼다
+    When 보내기를 누른다
+    Then 기기가 가득 찼다고 알리고 버튼은 바쁘지도 옅지도 꺼져 있지도 않으며 회전 표시는 자리만 남고 글 칸과 종류 칸은 다시 입력을 받고 옅지 않으며 글과 종류가 그대로이며 올라간 기록도 서버에 간 제안도 없다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:06Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F3
+  @app.design.06
+  Scenario: 모든 화면에서 눌러 쓸 수 있는 채운 초록 버튼은 하나 이하이다
+    Given 모든 화면과 로그아웃한 기기의 로그인 화면을 연다
+    When 화면마다 가려지지 않은 버튼 중 채운 초록을 센다
+    Then 화면마다 하나 이하이고 로그인 화면은 구글 로그인 하나이며 주 동작이 있는 화면은 그 하나만 채워져 있다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:07Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F3
+  @app.design.07
+  Scenario: 채운 초록 버튼이 둘인 화면은 검사가 잡는다
+    Given 기본 모양의 버튼 둘과 보조와 조용한 것과 테두리 버튼과 가려진 층 안의 기본 버튼이 한 화면에 있다
+    When 채운 초록 버튼을 센다
+    Then 기본 모양의 둘만 세어지고 보조와 조용한 것과 테두리와 가려진 것은 세어지지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:08Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.08
+  Scenario: 모서리와 색은 역할대로만 쓰이고 빨강은 달력의 날짜 칸과 오류와 삭제 밖에 없다
+    Given 월 화면과 앱 소스 전체이다
+    When 모서리와 기울기와 팔레트 단계와 빨강이 쓰인 곳을 본다
+    Then 월 격자의 칸과 탭 막대와 머리줄은 각지고 모서리 역할 밖의 모서리와 기울기와 팔레트 단계가 화면에 없으며 일요일과 토요일 색은 달력의 날짜 파일에만 있고 일정과 루틴의 줄에는 빨강이 없으며 오류 빨강은 알림 줄에만 있고 채운 빨강 버튼은 확인 창뿐이다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:09Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F4
+  @app.design.09
+  Scenario: 척도의 모서리와 기울기와 팔레트 단계와 일정 줄의 빨강은 검사가 파일과 줄로 알려 준다
+    Given 화면 파일에 척도의 모서리와 기울기와 팔레트 단계가 있고 일정 줄에 일요일 색과 오류 빨강이 있고 알림이 아닌 줄에 오류 빨강과 채운 빨강 버튼이 있다
+    When 모서리 역할과 기울기와 팔레트 색과 빨강 검사를 돌린다
+    Then 어긴 파일과 줄을 하나하나 알려 주고 역할 모서리와 직각 회전과 달력 날짜 파일의 일요일 색과 알림 줄의 오류 빨강은 알리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:10Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F5
+  @app.design.10
+  Scenario: 두 테마 모두 글자 쌍은 4.5:1 이상이고 표시는 3:1 이상이며 누르는 부품과 화면의 누를 곳은 44px 이상이다
+    Given 토큰 파일의 두 테마와 누르는 부품과 모든 화면이다
+    When 대비 검사를 돌리고 누를 곳의 높이를 본다
+    Then 모든 쌍이 밝은 테마와 어두운 테마에서 통과하고 채운 초록은 두 테마 모두 400이고 그 가장자리는 600이며 초록 글자는 밝은 테마 700이고 어두운 테마 400이며 버튼과 아이콘 버튼과 눌림 칸과 줄과 화면의 누를 곳은 44px 이상이다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:11Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F5
+  @app.design.11
+  Scenario: 대비가 모자란 쌍은 모자란 테마를 이름으로 대고 짝이 빠진 역할도 잡는다
+    Given 어두운 테마의 흐린 글자와 밝은 테마의 흐린 글자와 초록 버튼의 글자와 입력칸 테두리를 일부러 옅게 하고 어두운 테마에서 역할 하나를 뺀 토큰 파일이다
+    When 토큰 검사를 돌린다
+    Then 모자란 쌍을 테마와 비율과 함께 알리고 다른 테마의 같은 쌍은 알리지 않으며 빠진 역할을 알린다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:12Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F6
+  @app.design.12
+  Scenario: 웹 파일에 React Aria가 하나도 없고 일정 줄 체크와 시트와 확인 창이 새 부품으로 그대로 된다
+    Given 앱 소스와 패키지 목록과 열린 앱이다
+    When React Aria 이름을 찾고 일정 줄을 체크하고 미루기 시트를 열었다 닫고 삭제 확인에서 취소하고 삭제한다
+    Then 웹 파일에도 패키지 목록에도 React Aria 이름이 없고 headless-base 규칙이 알리는 것이 없으며 일정은 해낸 것이 되고 시트는 Esc로 닫혀 일정이 그대로이고 내일로 미루면 옮겨지며 취소하면 일정이 남고 삭제하면 사라진다
+
+  # canon: {"schema":1,"at":"2026-11-27T04:10:13Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F6
+  @app.design.13
+  Scenario: React Aria나 국제화 날짜 패키지를 다시 쓰거나 화면에서 Base UI를 쓰면 검사가 그 파일을 알려 준다
+    Given 부품 폴더 안의 React Aria와 국제화 날짜 패키지와 화면의 Base UI와 화면의 날짜 선택 패키지를 쓰는 파일이다
+    When 구조 검사를 돌린다
+    Then 헤드리스 기반 규칙이 그 파일을 알리고 실패로 끝나며 부품 폴더 안의 Base UI는 알리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F6
+  @app.design.14
+  Scenario: 루틴 관리 화면의 루틴과 쉬기 목록은 각각 한 번만 그려지고 저장된 목록이 서버의 목록으로 통째로 바뀔 때 옛 줄이 새 줄 옆에 남지 않는다
+    Given 저장된 목록을 가진 기기에서 다른 번호의 서버 목록을 받아 루틴 관리 화면을 연다
+    When 목록이 바뀌는 동안 화면의 줄을 센다
+    Then 루틴과 쉬기의 줄은 각각 한 번씩만 있고 옛 줄은 새 줄 옆에 한 번도 나타나지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:01:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F6
+  @app.design.15
+  Scenario: 성장 탭의 감정 분포는 감정마다 이름을 일수 위에 한 줄로 보인다
+    Given 감정이 여럿 있는 달의 성장 탭을 연다
+    When 감정 분포를 본다
+    Then 감정마다 이름과 일수가 함께 있고 긴 이름은 한 줄에서 잘린다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:02:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.16
+  Scenario: 상태 슬롯은 뜻에 맞는 역할 색을 쓴다
+    Given 연결이 없고 올리지 못한 기록과 반영하지 못한 기록이 있고 연결이 있는 채 로그아웃 대기도 있다
+    When 앱 바의 상태 슬롯을 본다
+    Then 연결 없음과 마지막으로 본 모습은 경고 색, 반영하지 못한 기록은 오류 색, 기다리는 기록과 로그아웃 대기는 안내 색의 원이고 가장 중요한 상태의 색이 보이며 화면에는 상태 띠가 없다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:03:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.17
+  Scenario: 묶음 제목은 17px이고 머리줄의 화면 이름은 20px이라 크기로 갈린다
+    Given 일 보기와 루틴 관리를 연다
+    When 묶음 제목과 머리줄 제목의 글자 크기를 본다
+    Then 묶음 제목은 17px 굵게, 들어간 화면의 이름은 20px 굵게다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:04:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F3
+  @app.design.18
+  Scenario: 도토리 채움은 보너스가 걸린 동작에만 있고 그 밖의 보조 버튼은 선만 있다
+    Given 화면의 버튼들을 모은다
+    When 도토리 채움의 버튼을 찾는다
+    Then 더 해냄 붙이기만 44px 도토리 채움이고 감정 추가와 이 달의 한 장과 다시 시도는 선만 있다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:05:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F3
+  @app.design.19
+  Scenario: 하루 페이지의 관리 동작은 보조색 글자이고 초록은 더하는 줄에만 있다
+    Given 하루 페이지를 연다
+    When 감정 관리와 바꾸기와 루틴 관리와 일정 추가의 글자 색을 본다
+    Then 앞의 셋은 보조색 글자이고 일정 추가만 초록이다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:06:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F3
+  @app.design.20
+  Scenario: 고른 탭은 채운 초록이 아니라 선택 면으로 보인다
+    Given 탭 막대가 있는 화면을 연다
+    When 고른 탭을 본다
+    Then 알약은 선택 면과 그 위의 글자 색이고 어느 탭도 주 색으로 채워지지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:07:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.21
+  Scenario: 일요일과 공휴일은 빨강, 토요일은 파랑이고 오늘은 초록을 지킨다
+    Given 공휴일이 있는 달의 월 보기를 연다
+    When 요일 이름과 날짜 숫자의 색을 본다
+    Then 일요일 열과 공휴일의 숫자는 빨강, 토요일은 파랑이고 공휴일 칸의 이름에 공휴일이 들어 있으며 오늘은 요일과 관계없이 초록이다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:08:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F2
+  @app.design.22
+  Scenario: 기다리는 버튼이 있는 양식은 다른 입력 칸과 버튼도 함께 잠기고 끝나면 풀리며 글은 그대로다
+    Given 제안 보내기와 일정 추가와 루틴 추가와 접근 키 만들기와 가져오기를 서버가 느린 상태로 연다
+    When 저장하는 버튼을 눌러 기다린다
+    Then 같은 양식의 칸과 버튼이 절반으로 옅어지고 입력을 받지 않으며 쓴 글은 남고 기다림이 끝나면 모두 풀리고 포커스가 돌아온다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:09:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F3
+  @app.design.23
+  Scenario: 위험한 동작은 붉은 글자이고 목록 줄마다 반복되는 동작은 붉지 않다
+    Given 일정 상세와 접근 키 목록과 초대와 반영하지 못한 기록을 연다
+    When 삭제와 폐기와 취소와 지우기의 글자 색을 본다
+    Then 한 화면에 위험한 동작이 하나뿐인 일정 상세의 삭제만 붉은 글자이고 나머지는 본문색이다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:10:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.24
+  Scenario: 글을 쓰는 양식은 탭 막대를 덮고 목록은 탭 막대를 둔다
+    Given 쉬기와 감정 하나의 양식과 감정 관리 목록을 연다
+    When 탭 막대가 있는지 본다
+    Then 양식은 탭 막대를 덮고 목록은 탭 막대가 보이며 감정 하나의 양식은 목록 위의 페이지다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:11:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.25
+  Scenario: 스티커가 붙는 순간에만 꿀색 조각이 300ms 안에 흩어지고 조작을 막지 않는다
+    Given 일정의 동그라미를 눌러 스티커를 붙인다
+    When 붙는 순간을 본다
+    Then 조각 셋이 터져 1.2초 안에 사라지고 눌림 회색 면은 없으며 이미 붙은 스티커와 달력 칸에는 조각이 없다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:12:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.26
+  Scenario: 진행 막대는 주 동작의 색이 아니라 표시 색으로 찬다
+    Given 성장 탭의 루틴 막대를 본다
+    When 막대의 채움 색을 본다
+    Then 채움은 표시 색이고 주 색이 아니다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:13:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.27
+  Scenario: 주소로 열거나 새로 고친 하루 페이지는 제목에 포커스가 있고 링이 없다
+    Given 하루 페이지를 주소로 연다
+    When 처음 포커스를 본다
+    Then 포커스는 날짜 제목에 있고 뒤로 버튼에 링이 그려져 있지 않으며 Esc로 닫힌다
+
+  # canon: {"schema":1,"at":"2026-11-27T05:14:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F5
+  @app.design.28
+  Scenario: 요일 칩과 오늘 단추도 44px이고 실제 앱의 훑기에서 모자란 곳이 더 없다
+    Given 루틴 추가와 지난 달 캘린더를 실제 앱으로 연다
+    When 누르는 요소의 크기를 잰다
+    Then 요일 칩과 오늘은 가로세로 44px 이상이다
+
+  # canon: {"schema":1,"at":"2026-11-27T06:00:00Z","actor":{"agent_id":"WebUI.DsBase6","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.29
+  Scenario: 상태가 생기고 바뀌고 사라져도 머리줄의 제목과 첫 줄과 동작과 탭 막대는 움직이지 않는다
+    Given 390px 폭의 실제 브라우저로 월 머리줄과 가장 빡빡한 다른 달 머리줄과 들어간 화면을 연다
+    When 상태 슬롯이 비었다가 연결 없음에서 대기 기록으로 오류로 다시 비어 가는 동안 각 요소의 위치와 폭을 잰다
+    Then 제목과 화면의 첫 줄과 머리줄의 동작과 탭 막대의 top과 left와 width가 모두 그대로이고 슬롯은 어느 때나 44px 곱하기 44px이며 제목은 잘리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T06:01:00Z","actor":{"agent_id":"WebUI.DsBase6","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.30
+  Scenario: 상태 슬롯은 누르면 상태를 줄로 보여 주고 읽는 이에게 바뀔 때 한 번 알린다
+    Given 연결이 없고 올리지 못한 기록과 반영하지 못한 기록이 있다
+    When 슬롯을 누르고 상태가 바뀌는 것을 듣는다
+    Then 슬롯의 이름은 지금 있는 상태를 이은 한 문장이고 시트에는 상태마다 한 줄과 기록 목록으로 가는 링크가 있으며 알림은 상태가 바뀔 때 한 번이고 수만 늘 때는 다시 읽지 않고 오류는 경고로 읽힌다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.31
+  Scenario: 월 머리줄의 제목은 올해의 달이면 달만 다른 해면 해와 달을 적고 읽는 이에게는 완전한 이름을 준다
+    Given 올해의 달과 다른 해의 달의 캘린더와 성장 탭을 연다
+    When 머리줄의 제목과 이름을 읽는다
+    Then 올해의 달은 10월이고 다른 해는 2025년 10월이며 접근성 이름은 어느 쪽이나 해와 달이 다 있고 360px 폭에서 제목이 잘리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.32
+  Scenario: 읽는 동안에도 카드의 자리가 먼저 잡히고 달력 칸은 읽은 것을 한 번에 그린다
+    Given 느린 서버에서 성장 탭과 다른 달의 캘린더를 연다
+    When 읽기가 끝날 때까지 화면의 변화를 모두 본다
+    Then 루틴 성취 카드는 처음부터 끝까지 있고 카드의 y가 그대로이며 칸은 숫자만 있다가 일정과 루틴 점과 공휴일이 함께 그려진다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.33
+  Scenario: 상태 슬롯은 누를 수 있는 모양이고 연결이 끊긴 순간에만 떠 있는 말풍선이 3초 뜬다
+    Given 연결이 있는 앱을 열어 둔다
+    When 연결이 끊긴다
+    Then 슬롯의 원에 테두리가 있고 흐름 밖의 한 줄이 입력을 막지 않고 상태로 읽히며 3초 뒤 사라지고 이미 끊긴 채 연 앱에는 그 한 줄이 없다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.34
+  Scenario: 스티커가 붙는 순간의 조각은 스티커 밖 12px까지 퍼진다
+    Given 일정의 동그라미를 눌러 스티커를 붙인다
+    When 100ms와 200ms 시점에 조각의 위치를 잰다
+    Then 조각 셋은 스티커 위에서 갇히지 않고 스티커 가장자리 밖까지 퍼지며 입력을 막지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F1
+  @app.design.35
+  Scenario: 복원된 초안의 안내는 첫 칸 이름표의 오른쪽 끝이고 모든 양식의 첫 칸은 81px에서 시작한다
+    Given 쓰다 만 내용이 있는 양식과 없는 양식을 연다
+    When 첫 칸 이름표와 입력의 위치를 잰다
+    Then 안내는 이름표와 같은 줄에 있고 있든 없든 입력의 top이 같으며 모든 양식의 첫 칸은 81px이다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.36
+  Scenario: 하루 페이지는 공휴일의 이름을 본문 맨 위 한 줄에 holiday 색으로 말하고 그 자리는 읽기 전에도 있다
+    Given 공휴일과 보통 날의 하루 페이지를 느린 서버에서 연다
+    When 공휴일 읽기가 끝나기 전과 후의 첫 줄 위치를 본다
+    Then 한글날이 그 줄에 붉게 있고 줄은 같은 요소로 자리가 그대로이며 보통 날은 줄이 비어 있다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F4
+  @app.design.37
+  Scenario: 반영하지 못한 기록의 표시는 정보의 원이 아니라 느낌표 삼각형이다
+    Given 서버가 거절한 기록이 기기에 있다
+    When 머리줄의 상태 슬롯을 본다
+    Then 슬롯의 표시는 느낌표 삼각형이고 문구에는 느낌표가 없다
+
+  # canon: {"schema":1,"at":"2026-11-27T07:30:00Z","actor":{"agent_id":"WebUI.DsBase7","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:ds-base.F6
+  @app.design.38
+  Scenario: 저장 버튼은 사용자가 바꾼 순간에 생기며 둘레는 200ms에 자리를 내주고 바꾼 것을 되돌리면 나간다
+    Given 이미 있는 것을 여는 양식을 연다
+    When 칸을 바꾸고 되돌린다
+    Then 바꾸기 전에는 저장 자리가 없고 바꾸면 높이가 열리는 자리에 저장이 생기며 되돌리면 자리째 나간다
+
+  # canon: {"schema":1,"at":"2026-11-27T09:00:00Z","actor":{"agent_id":"WebUI.DsBase8","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:ds-base.F4
+  @app.design.39
+  Scenario: 연결이 없다는 말은 서버에 닿지 못했을 때만 하고 기기에 남은 다음 쪽 표시가 첫 쪽의 요청에 붙지 않는다
+    Given 성장 탭의 읽기가 기기에 남아 있고 다음 쪽 표시가 null인 앱을 다시 연다
+    When 성장 탭이 다시 읽고 서버가 422로 거절하는 읽기도 있다
+    Then 요청에 cursor가 없고 슬롯과 한 줄은 연결이 없다고 말하지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T09:10:00Z","actor":{"agent_id":"WebUI.DsBase8","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.40
+  Scenario: 연결이 끊긴 순간의 한 줄은 맨 위 머리줄 안의 제목 오른쪽 슬롯 왼쪽에 흐름 밖으로 뜨고 제목과 동작과 본문을 덮지 않는다
+    Given 월 머리줄과 하루 페이지와 들어간 화면을 360px와 390px 폭으로 연다
+    When 연결이 끊긴다
+    Then 한 줄의 박스는 머리줄 안에서 제목 오른쪽 슬롯 왼쪽에 있고 제목과 동작과 슬롯과 본문 첫 요소를 덮지 않으며 아무것도 밀리지 않고 자리가 56px 아래면 그리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-27T09:30:00Z","actor":{"agent_id":"WebUI.DsBase8","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F6
+  @app.design.41
+  Scenario: 저장 자리는 폼의 간격까지 한 길이로 200ms에 열리고 닫혀 아래 줄이 첫 프레임과 마지막 프레임에 뛰지 않으며 저장 버튼은 열린 뒤 한 번만 보이게 스크롤된다
+    Given 이미 있는 것을 여는 폼을 연다
+    When 칸을 바꾸고 되돌리는 동안 아래 줄의 위치를 프레임마다 잰다
+    Then 아래 줄은 슬롯이 생기는 순간에 그대로이고 간격과 단추를 합친 길이만큼만 한 방향으로 움직이며 슬롯이 나갈 때도 뛰지 않고 스크롤은 열린 뒤 한 번 일어난다

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewMulti",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T00:26:24.088728Z",
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "kind": "review",
+  "pin": "dc7429ba9c4c62c3cb5e89004fbd461efedc33c1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.27: a window of the device that does not answer > app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c7d5f71395fab54de0748a35ebf0e7e09d3d9dbd246ca129218009d50935267a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8D6ATYR2FTZYJSJFMKFK22P",
+  "reviewer": "ReviewMulti",
+  "scenario_id": "app.offline.27",
+  "schema": 2,
+  "worktree_dirty": false
+}

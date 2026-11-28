@@ -1,0 +1,1027 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="22" failures="0" errors="0" time="8.973529126">
+    <testsuite name="apps/api/test/schedule-contract.test.ts" timestamp="2026-11-27T17:52:16.770Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="2.005222459">
+        <testcase classname="apps/api/test/schedule-contract.test.ts" name="what a screen reads of a refusal and of a page &gt; schedule.contract.01: a refused change names the reason, so a screen can choose its sentence" time="0.527587042">
+            <system-out>
+[02:52:14.288] INFO (#27) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.370] INFO (#37) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.428] INFO (#47) http.span=56ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5382-75d2-8b3d-16cd80456e84/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.460] INFO (#51) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5382-75d2-8b3d-16cd80456e84/complete&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:14.501] INFO (#55) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a1c365-ef84-7615-8388-e994c647c6af/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.540] INFO (#59) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a1c365-ef84-7615-8388-e994c647c6af/move&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:14.580] INFO (#63) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5382-75d2-8b3d-16cd80456e84/revert-move&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:14.619] INFO (#68) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.653] INFO (#72) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-538b-7628-81b5-401d7c468c9e/revert-move&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:14.686] INFO (#76) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:14.720] INFO (#80) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-538f-7ffd-8cea-0b9f974066a7/complete&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-contract.test.ts" name="what a screen reads of a refusal and of a page &gt; schedule.contract.02: with no sort named, plans of days and of someday are read in one order and a page at a time reaches every one" time="0.361780375">
+            <system-out>
+[02:52:14.767] INFO (#84) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.819] INFO (#88) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.855] INFO (#92) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.889] INFO (#96) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.924] INFO (#100) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.963] INFO (#104) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.998] INFO (#108) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.020] INFO (#112) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.041] INFO (#118) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.059] INFO (#125) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.083] INFO (#130) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/schedule-someday.test.ts" timestamp="2026-11-27T17:52:16.772Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="3.307667334">
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.01: the list gives the plans in the order they were written, the longest waiting first" time="0.289366208">
+            <system-out>
+[02:52:14.289] INFO (#27) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.370] INFO (#37) http.span=65ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.415] INFO (#47) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.455] INFO (#51) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.483] INFO (#55) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.02: a blank title is refused and the list does not change" time="0.115868083">
+            <system-out>
+[02:52:14.529] INFO (#60) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.578] INFO (#64) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:14.599] INFO (#68) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.03: postponing a plan to someday lists it with the day it came from" time="0.221926709">
+            <system-out>
+[02:52:14.638] INFO (#72) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.691] INFO (#76) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.733] INFO (#80) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.782] INFO (#84) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5390-7c8a-8103-e6f73d4d8caa/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.800] INFO (#88) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.821] INFO (#92) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.04: raising a plan to a day makes an open plan there and takes it off the list" time="0.237206709">
+            <system-out>
+[02:52:14.863] INFO (#97) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.916] INFO (#101) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.960] INFO (#105) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5396-705b-8b73-b0ef21438b87/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.981] INFO (#109) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.999] INFO (#113) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.041] INFO (#117) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5396-705b-8b73-b0ef21438b87/revert-move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.058] INFO (#123) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.05: a plan that was raised already cannot be raised again" time="0.241947584">
+            <system-out>
+[02:52:15.101] INFO (#127) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.170] INFO (#131) http.span=61ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.210] INFO (#135) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539d-7cdd-88aa-6903df461aa5/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.240] INFO (#139) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539d-7cdd-88aa-6903df461aa5/move&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:15.271] INFO (#143) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.301] INFO (#147) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a3-743e-8a6d-ebf7f045c581/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.06: discarding takes the plan off the list and the journal keeps it" time="0.13764575">
+            <system-out>
+[02:52:15.338] INFO (#151) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.383] INFO (#155) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.415] INFO (#159) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a9-725f-8d0e-9d588e4890b0&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.434] INFO (#162) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.07: discarding a plan again is 404" time="0.13452725">
+            <system-out>
+[02:52:15.474] INFO (#166) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.518] INFO (#170) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.549] INFO (#174) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ae-7494-8638-f7f1614abfb1&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.573] INFO (#177) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ae-7494-8638-f7f1614abfb1&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="the someday list &gt; schedule.someday.08: plans on the someday list are not in a month" time="0.192783584">
+            <system-out>
+[02:52:15.609] INFO (#180) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.659] INFO (#184) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.690] INFO (#188) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.720] INFO (#192) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.751] INFO (#196) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.765] INFO (#200) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="what a suggestion reads &gt; schedule.suggest.01: the plans waiting longest come five at a time" time="0.305065833">
+            <system-out>
+[02:52:15.800] INFO (#204) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.840] INFO (#208) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.874] INFO (#212) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.906] INFO (#216) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.934] INFO (#220) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.962] INFO (#224) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.000] INFO (#228) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.033] INFO (#232) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.052] INFO (#236) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.071] INFO (#241) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-someday.test.ts" name="what a suggestion reads &gt; schedule.suggest.02: raising three plans one by one, the one deleted elsewhere is refused and the others are raised" time="0.31443125">
+            <system-out>
+[02:52:16.114] INFO (#247) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.164] INFO (#251) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.197] INFO (#255) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.227] INFO (#259) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.256] INFO (#263) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d0-7de6-8c0f-f207a441a0be&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.291] INFO (#266) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ce-7213-8a4c-7f17534cd6ab/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.325] INFO (#270) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d0-7de6-8c0f-f207a441a0be/move&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[02:52:16.366] INFO (#274) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d2-7b1a-8840-791d4b4e32b4/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.385] INFO (#278) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/schedule-todo.test.ts" timestamp="2026-11-27T17:52:16.775Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="3.660639333">
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.01: three to-dos written one after another are three lines in order and none asks for a day" time="0.31225325">
+            <system-out>
+[02:52:14.288] INFO (#27) http.span=83ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.370] INFO (#37) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.418] INFO (#47) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.457] INFO (#51) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.483] INFO (#55) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.507] INFO (#60) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.02: an appointment, an important or fixed plan and an event cannot be written with no day" time="0.246129708">
+            <system-out>
+[02:52:14.552] INFO (#65) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.599] INFO (#69) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:14.628] INFO (#73) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:14.657] INFO (#77) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:14.687] INFO (#81) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:14.707] INFO (#85) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.753] INFO (#89) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.03: checking a to-do with no day leaves it done today and takes it off the list" time="0.237847167">
+            <system-out>
+[02:52:14.796] INFO (#93) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.848] INFO (#97) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.881] INFO (#101) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.930] INFO (#105) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5396-7171-8cf6-bcc295479596/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.951] INFO (#109) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.971] INFO (#113) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:14.991] INFO (#117) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.04: the putting on today and the done are written together, and a retry writes nothing more" time="0.191614916">
+            <system-out>
+[02:52:15.031] INFO (#122) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.084] INFO (#126) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.148] INFO (#130) http.span=57ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539e-73f9-85be-0d95794e8699/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.175] INFO (#134) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539e-73f9-85be-0d95794e8699/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.05: a to-do checked with no day is an acorn: the month&apos;s plan numbers stay and its bonus grows" time="0.269014958">
+            <system-out>
+[02:52:15.220] INFO (#138) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.271] INFO (#142) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.303] INFO (#146) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a4-7f8d-8c91-5fd1654fe5b3/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.336] INFO (#150) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.361] INFO (#154) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.393] INFO (#162) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.433] INFO (#166) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a9-79db-8238-163f4343138b/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.452] INFO (#170) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.06: a to-do with no id for its new plan, one already checked, a reused id or a missing one is refused and nothing is written" time="0.285356917">
+            <system-out>
+[02:52:15.487] INFO (#174) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.530] INFO (#178) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.560] INFO (#182) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53af-785f-8f48-58f6b34e4999/complete&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:15.592] INFO (#186) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.623] INFO (#190) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53af-785f-8f48-58f6b34e4999/complete&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:15.670] INFO (#194) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53af-785f-8f48-58f6b34e4999/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.703] INFO (#198) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53af-785f-8f48-58f6b34e4999/complete&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[02:52:15.733] INFO (#202) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b9-7413-8b5b-ef91514f01b4/complete&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.07: undoing the check gives the to-do back with its line where it was, and the day has nothing of it" time="0.304075667">
+            <system-out>
+[02:52:15.771] INFO (#206) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.815] INFO (#210) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.842] INFO (#214) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.861] INFO (#218) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.901] INFO (#222) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c0-7d67-812c-3692f34e6aa3/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.917] INFO (#226) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.953] INFO (#230) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c0-7d67-812c-3692f34e6aa3/revert-move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.969] INFO (#236) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:15.987] INFO (#240) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.006] INFO (#244) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.042] INFO (#248) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c0-7d67-812c-3692f34e6aa3/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.08: unchecking the to-do that was checked leaves an open plan today and no acorn" time="0.177561625">
+            <system-out>
+[02:52:16.078] INFO (#252) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.128] INFO (#256) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.167] INFO (#260) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c9-78a3-89a2-da92434ca29d/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.201] INFO (#264) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cb-7726-8f5a-8849cf4e1aaf/reopen&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.219] INFO (#268) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.09: a note on a to-do is kept, and a to-do that was discarded is a 404 the next time" time="0.203565291">
+            <system-out>
+[02:52:16.252] INFO (#272) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.292] INFO (#276) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.327] INFO (#280) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d0-7687-8310-c4ab1443d3a2&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.346] INFO (#284) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.377] INFO (#288) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d0-7687-8310-c4ab1443d3a2&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.397] INFO (#292) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.422] INFO (#296) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d0-7687-8310-c4ab1443d3a2&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.10: a to-do on a day can be made a plan, and what has no day stays a to-do" time="0.317222708">
+            <system-out>
+[02:52:16.458] INFO (#300) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.501] INFO (#304) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.528] INFO (#308) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d7-7d20-8f27-4f3a2e48678e&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.560] INFO (#312) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d7-7d20-8f27-4f3a2e48678e&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.601] INFO (#316) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d7-7d20-8f27-4f3a2e48678e/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:16.633] INFO (#320) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.656] INFO (#324) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53dd-7321-88ed-e93e374fed96&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[02:52:16.671] INFO (#328) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.704] INFO (#332) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[02:52:16.740] INFO (#336) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53e0-7e28-8ea3-7c8b484963bf/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

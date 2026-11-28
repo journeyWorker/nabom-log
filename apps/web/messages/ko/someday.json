@@ -1,0 +1,19 @@
+{
+  "someday_title": "언젠가",
+  "someday_add": "언젠가 추가",
+  "someday_empty": "적어 둔 일이 아직 없어요",
+  "someday_from": "{date}에서 미룸",
+  "someday_promote": "날짜로 올리기",
+  "someday_discard": "버리기",
+  "someday_discard_title": "'{title}' 버리기",
+  "someday_discard_detail": "목록에서 사라져요.",
+  "someday_promoted_toast": "{to}{ro} 올렸어요",
+  "someday_load_title": "목록을 불러오지 못했어요",
+  "someday_detail": "{title} 상세",
+  "someday_gone": "버렸거나 올린 일이에요",
+  "someday_gone_detail": "다른 기기에서 버렸거나 날짜로 올렸을 수 있어요.",
+  "someday_gone_back": "언젠가로 돌아가기",
+  "someday_title_label": "제목",
+  "someday_sub": "{category} · {from}",
+  "someday_checked_toast": "오늘 한 일로 남겼어요."
+}

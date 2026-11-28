@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:27.643055Z",
+  "change_id": "cli-records",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "CLI로 자기 기록 읽고 쓰기",
+  "title": "cli-records"
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:46:42.935855Z",
+  "code_tree": "261489db3d91938d5ec2fb63958dcd167b3c52f9",
+  "kind": "review",
+  "pin": "a23dd126f1688f2332332c5ec00d35e3146eba87",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:sending a report > app.feedback.03: without a login, or without a key for the command, a report is refused"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "23946611285bff5b466839bad3b2f373fb82b7dd4f17b6b0521994da6cd64179",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AVZ1FQBGJB0HFVA46WQ6R0",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedback.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

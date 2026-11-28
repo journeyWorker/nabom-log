@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:00.520653Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:data.export.11: a bundle that cannot be received > data.export.11: the server refuses a number it does not know, and the screen says the time is over and offers to export again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9995f7b46cdfc870c73454ed6c7aeff4d8d3a7a811d460d14dddbf08a7d391f9",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/backup-export/brief.md"
+  },
+  "review_id": "01M8AMN6N8AK6E2R2BC6EQWE4Z",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "data.export.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T16:19:50.566773Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.11: the day's reports are over > app.feedbackform.11: the 101st report stays on the form with its kind and words and the limit above the send, is kept as a record that was not taken with its words, and nothing sends it again by itself",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-tz/junit.xml",
+      "sha256": "6a01a066050e961b2bd0194d7b3423ec4d994e47ae3cb5383475afdc431cd681"
+    },
+    {
+      "case": "app.feedbackform.11: the day's reports are over > app.feedbackform.11: with the limit's sentence up the send is off and the sentence is its reason, whatever is changed in the form, and it is on again when the device's day is over",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-tz/junit.xml",
+      "sha256": "6a01a066050e961b2bd0194d7b3423ec4d994e47ae3cb5383475afdc431cd681"
+    },
+    {
+      "case": "app.feedbackform.11: the day's reports are over > app.feedbackform.11: the page opened again the same day still has the send off, with the sentence",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-tz/junit.xml",
+      "sha256": "6a01a066050e961b2bd0194d7b3423ec4d994e47ae3cb5383475afdc431cd681"
+    }
+  ],
+  "code_tree": "0cdc1b12a458e190ada59c7fdfcf0f5186f44dc3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/web-tz/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "web suite, Asia/Seoul, after the limit day follows the profile zone (fix/tz-days): 446 passed; UTC and America/Los_Angeles too, at the real time and at KST 00:30 and 08:59"
+  },
+  "evidence_sha": "6959a65c188a5e22e7ce833dfb8db728871ecb66",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 57,
+  "scenario_id": "app.feedbackform.11",
+  "schema": 1,
+  "staging_id": "ec54b7ed",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:19:11.717110Z",
+  "change_id": "routine-manage",
+  "code_tree": "4288436980714d123567633e1de0b06a05a03fbf",
+  "disposition": "fixed",
+  "file_ref": "packages/application/src/routine/plugin.ts:149-162",
+  "introduced_by": "dd19261ce4f681752c51b27fde293882bea3784f",
+  "kind": "finding",
+  "resolution_code_tree": "70bc42c86e4b6e67696fab594c55a175a2f3171e",
+  "resolution_sha": "f8ffbf5b6fbab83afee69ba60b820d43a569c19e",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "dd19261ce4f681752c51b27fde293882bea3784f",
+  "reviewer": "Review4",
+  "round": 1,
+  "scenario_ids": [
+    "routine.manage.10"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] rest-periods.list keyset pagination orders and cursors by (from, restId), but rest_periods PK is (owner, rest_id, routine_id); when a multi-routine rest period spans a page boundary, sibling routineId rows with the same (startsOn, restId) are skipped.",
+  "worktree_dirty": false
+}

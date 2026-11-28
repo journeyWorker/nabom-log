@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T00:22:57.914415Z",
+  "attachments": [
+    {
+      "case": "app.offline.27: a window of the device that does not answer > app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/three-junit.xml",
+      "sha256": "69444abc0d7d038b1a8ea4883ecaad42512ad36f348cfea8e47ba677bb0a1aae"
+    }
+  ],
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/windows-three-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in real Chrome, three windows; the whole suite (788 tests) passed too"
+  },
+  "evidence_sha": "36aa1801edc43bc73dbe93d4662b4ba93f300537",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 37,
+  "scenario_id": "app.offline.27",
+  "schema": 1,
+  "staging_id": "4b34ba44",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

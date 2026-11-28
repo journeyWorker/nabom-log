@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewMulti",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T00:26:24.088728Z",
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "kind": "review",
+  "pin": "dc7429ba9c4c62c3cb5e89004fbd461efedc33c1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.29: the window that sends and cannot read the store > app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "57125ba91e573daab3ad2d011d6d0fb809ba3061a7c26f354b594d66b6213aae",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8D6ATYR2FTZYJSJFMKFK22P",
+  "reviewer": "ReviewMulti",
+  "scenario_id": "app.offline.29",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,1239 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="446" failures="0" errors="0" time="264.674988126">
+    <testsuite name="apps/web/test/account-web.test.ts" timestamp="2026-11-26T16:19:30.829Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.049118583">
+        <testcase classname="apps/web/test/account-web.test.ts" name="account.login.08: the menu of someone who is not an operator &gt; account.login.08: the 초대 row is in the menu of an operator and in no one else&apos;s" time="0.023319166">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/account-web.test.ts" name="account.sync.06: a device that cannot keep a write &gt; account.sync.06: the write is not taken, the reason is said, and nothing is sent" time="0.002187292">
+        </testcase>
+        <testcase classname="apps/web/test/account-web.test.ts" name="account.sync.07: the plans of the other device cannot be read &gt; account.sync.07: the month says why and offers 다시 시도 instead of a month with nothing" time="0.021976125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/app-pwa.test.ts" timestamp="2026-11-26T16:19:30.831Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="3.800305167">
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.01: what the browser reads to install the app &gt; app.pwa.01: the built manifest has the name, a window of its own, a green theme and three PNG icons that are files of the right size" time="0.003976458">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.02: no 앱 설치 where the browser has not said it can install &gt; app.pwa.02: a browser that has not offered the install has no button, and neither has an app already installed" time="0.042917459">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.03: the steps on an iPhone &gt; app.pwa.03: Safari on an iPhone is offered the steps, the icon is 180 px, and closing them is kept on the device" time="0.037907792">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.04: the installed iOS app &gt; app.pwa.04: the same iPhone and Safari offer the steps in a tab and none from the home screen" time="0.029352083">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.05: the installed app is a window of its own that can be zoomed &gt; app.pwa.05: the built page links the manifest, which says standalone, and its viewport does not stop the zoom" time="0.053227042">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.07: what the service worker keeps &gt; app.pwa.07: installing keeps the files of the app&apos;s frame and nothing the server answers, and the server&apos;s paths are not answered from it" time="0.164433541">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.08: a month that cannot be read with no connection &gt; app.pwa.08: the reason and 다시 시도 are shown, and the copy of another person&apos;s reads is never used" time="0.007394959">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/auth-gate-dom.test.tsx" timestamp="2026-11-26T16:19:30.832Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="6.529859833">
+        <testcase classname="apps/web/test/auth-gate-dom.test.tsx" name="the screen&apos;s frame before the app knows who is there &gt; a first visit draws nothing of the calendar while the server answers: no head, no grid, no tabs" time="2.242441417">
+        </testcase>
+        <testcase classname="apps/web/test/auth-gate-dom.test.tsx" name="the screen&apos;s frame before the app knows who is there &gt; a first visit that takes long shows one spinner with no name, and still no frame" time="1.591738708">
+        </testcase>
+        <testcase classname="apps/web/test/auth-gate-dom.test.tsx" name="the screen&apos;s frame before the app knows who is there &gt; a device that knows who was signed in draws that person&apos;s frame at once while the server answers" time="2.691768208">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/auth-redirect-dom.test.tsx" timestamp="2026-11-26T16:19:30.832Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="5.783483708">
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; /routines goes to the login screen, and the sign-in sends Google back to it" time="0.900247208">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; /feedback goes to the login screen, and the sign-in sends Google back to it" time="0.124496875">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; /day/2026-11-26/new goes to the login screen, and the sign-in sends Google back to it" time="0.126888416">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; /routines?x=1 goes to the login screen, and the sign-in sends Google back to it" time="0.094407667">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; the calendar&apos;s own address carries nothing, and the sign-in ends at /" time="0.078673791">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; a login address that asks for //evil.example ends at /, never there" time="0.074811458">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; a login address that asks for https://evil.example/x ends at /, never there" time="0.065241291">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; a login address that asks for /\evil.example ends at /, never there" time="0.084839083">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; a login address that asks for evil.example ends at /, never there" time="0.130273292">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a protected address opened by someone who is not signed in &gt; the account the invite refuses lands on the denied screen with the same address, so the next try still goes there" time="0.094485167">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="the login screen opened by someone who is signed in &gt; it opens the calendar" time="1.378204459">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="the login screen opened by someone who is signed in &gt; with an address asked for it opens that one" time="0.677699625">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="the login screen opened by someone who is signed in &gt; an address that is not this app&apos;s opens the calendar" time="1.240003083">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a login that ended while the app was open &gt; the withdrawn invite still opens its own screen, with the address kept" time="0.058945167">
+        </testcase>
+        <testcase classname="apps/web/test/auth-redirect-dom.test.tsx" name="a login that ended while the app was open &gt; the denied screen stays for a person who is signed in on the device" time="0.649802666">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/backup-mock.test.ts" timestamp="2026-11-26T16:19:30.834Z" hostname="journeyMac16.local" tests="17" failures="0" errors="0" skipped="0" time="0.519512417">
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="an export &gt; is pending, then can be received, and one id is one export" time="0.051644083">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="an export &gt; that could not be made says so" time="0.017304042">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="an export &gt; older than seven days is not opened" time="0.016410167">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="an export &gt; a bundle that is not ready cannot be received" time="0.0145155">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="an export &gt; has the postponement chain, the other changes, and no name or email" time="0.0258825">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="an export &gt; gives the calendar files: the plans with a day, and the someday ones apart" time="0.023165">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; of an exported file into an empty account makes the same records" time="0.056469708">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; of the same file again adds nothing: every record is already there" time="0.02179875">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; leaves out what does not fit the records there now, counted by reason, and writes over nothing" time="0.026458">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; of a file from another account needs the person&apos;s confirmation" time="0.061026417">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; is applied only with the confirmation number the preview gave" time="0.039333125">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; of a preview that was closed is refused, and a closed one changes nothing" time="0.03541325">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a restore &gt; shows its progress as a count and goes on until it is done" time="0.053661458">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a file that is not a bundle of this app &gt; another format or version is refused with its reason and nothing is kept" time="0.02012875">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a file that is not a bundle of this app &gt; a file that cannot be read is refused with its reason and nothing is kept" time="0.012323916">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a file that is not a bundle of this app &gt; a prototype&apos;s backup is not read" time="0.01064225">
+        </testcase>
+        <testcase classname="apps/web/test/backup-mock.test.ts" name="a file that is not a bundle of this app &gt; one that is too large is refused" time="0.028056125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/backup-operations.test.ts" timestamp="2026-11-26T16:19:30.836Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.01855225">
+        <testcase classname="apps/web/test/backup-operations.test.ts" name="the data operations of the web are the contract&apos;s &gt; each read is a route of the contract" time="0.001052583">
+        </testcase>
+        <testcase classname="apps/web/test/backup-operations.test.ts" name="the data operations of the web are the contract&apos;s &gt; exports.create: the method, the path and the body" time="0.00117375">
+        </testcase>
+        <testcase classname="apps/web/test/backup-operations.test.ts" name="the data operations of the web are the contract&apos;s &gt; imports.apply: the method, the path and the body" time="0.014903084">
+        </testcase>
+        <testcase classname="apps/web/test/backup-operations.test.ts" name="the data operations of the web are the contract&apos;s &gt; imports.delete: the method, the path and the body" time="0.000309417">
+        </testcase>
+        <testcase classname="apps/web/test/backup-operations.test.ts" name="the data operations of the web are the contract&apos;s &gt; the routes that carry a file" time="0.00013">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/cloud-sync-dom.test.tsx" timestamp="2026-11-26T16:19:30.836Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="6.944275084">
+        <testcase classname="apps/web/test/cloud-sync-dom.test.tsx" name="app.offline.17: another person signs in while a write waits to go &gt; app.offline.17: the first person&apos;s write is not sent for the second, stays on the device and is not counted or shown to them, and goes up when the first person signs in again" time="6.940016291">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/data-export.test.ts" timestamp="2026-11-26T16:19:30.837Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.215832959">
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.09: the photos of an export are zipped on the device &gt; data.export.09: three photos are fetched one by one and come out as one file of three, by the bundle&apos;s names" time="0.16872225">
+        </testcase>
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.10: more than a phone can hold &gt; data.export.10: photos go in several files, none lost, and the ones not uploaded yet are counted as left out" time="0.0108425">
+        </testcase>
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.11: a bundle that cannot be received &gt; data.export.11: the server refuses a number it does not know, and the screen says the time is over and offers to export again" time="0.017263833">
+        </testcase>
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.12: no connection &gt; data.export.12: the button is off and says why, and a request that does not get through ends as a connection error" time="0.015535458">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/data-onboarding.test.ts" timestamp="2026-11-26T16:19:30.837Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.153463916">
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.03: the start of an empty month &gt; data.onboarding.03: an empty month has 오늘 일정 추가 under the grid, and one plan takes it away" time="0.052520208">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.04: the past has no start &gt; data.onboarding.04: last month, empty as it is, has no 오늘 일정 추가" time="0.02313125">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.05: with nothing written, ttongguri and 언젠가 추가 are all there is" time="0.005316042">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.06: a plan put off from a day is in the list, so no empty screen comes" time="0.001386042">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.07: no routine line, no 더 해냄 붙이기, and 루틴 추가 once" time="0.008034542">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.08: a routine of today makes its line appear" time="0.009348583">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.09: a day with nothing in an account that has plans &gt; data.onboarding.09: the empty day&apos;s cell reads as its date alone and draws no place" time="0.011141291">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.10: the quiet of an empty month &gt; data.onboarding.10: a past month with no plan says nothing in the calendar or on the growth tab" time="0.018395541">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.11: the way into the restore &gt; data.onboarding.11: the first month&apos;s 기록 가져오기 goes to the restore screen&apos;s address" time="0.020548875">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.12: a month that could not be read &gt; data.onboarding.12: the reason and 다시 시도 are there, the starts are not" time="0.002069583">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/data-restore.test.ts" timestamp="2026-11-26T16:19:30.839Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="4.43152875">
+        <testcase classname="apps/web/test/data-restore.test.ts" name="data.restore.10: the photos of a pack go up one at a time &gt; data.restore.10: two photos the records name go up, and the result says two were uploaded and none are left" time="1.536385458">
+            <system-out>
+[01:19:00.557] INFO (#25) http.span=136ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:00.673] INFO (#35) http.span=71ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:00.787] INFO (#39) http.span=97ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[01:19:00.877] INFO (#43) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-7874-9b83-c74d8ecce4cd/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:00.922] INFO (#55) http.span=43ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[01:19:00.975] INFO (#58) http.span=51ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-73a7-bd14-1324a4dc76a1/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.028] INFO (#62) http.span=51ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.333] INFO (#132) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-5380-7126-9db9-f7a30d65437c/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.459] INFO (#133) http.span=121ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.541] INFO (#148) http.span=79ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-7e51-9a8c-315bc435bafd/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.775] INFO (#214) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-7e51-9a8c-315bc435bafd&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.808] INFO (#215) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.841] INFO (#220) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:01.891] INFO (#224) http.span=48ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[01:19:01.933] INFO (#227) http.span=41ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/web/test/data-restore.test.ts" name="data.restore.11: a photo that carries a place &gt; data.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand" time="0.977242834">
+            <system-out>
+[01:19:01.994] INFO (#230) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.053] INFO (#234) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.116] INFO (#238) http.span=52ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[01:19:02.173] INFO (#241) http.span=56ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-7926-b4fe-e00f7ceb7a5b/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.239] INFO (#245) http.span=64ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[01:19:02.305] INFO (#248) http.span=65ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-7f51-8241-5c0e571b0e24/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.345] INFO (#252) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.543] INFO (#320) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-5380-7d49-8ea6-13935b3a6d35/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.612] INFO (#321) http.span=67ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.645] INFO (#334) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-71c7-830a-a588c8a5344f/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.803] INFO (#399) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-71c7-830a-a588c8a5344f&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.828] INFO (#400) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:19:02.853] INFO (#404) http.span=24ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 422 }
+
+[01:19:02.895] INFO (#407) http.span=41ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[01:19:02.923] INFO (#410) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/dates.test.ts" timestamp="2026-11-26T16:19:30.840Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="0.035491625">
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; validates real days only" time="0.02232925">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; adds days across month, year and leap-day edges" time="0.000967958">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; month lengths and last days" time="0.000441583">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; shifts months over the year edge" time="0.000320625">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; weekdays and the Sunday week start" time="0.000325625">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; grid: Sunday first, blanks outside the month" time="0.007818125">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; today follows the profile&apos;s zone, not the instant&apos;s UTC day" time="0.000480541">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="LocalDate arithmetic &gt; the day ends at the profile&apos;s midnight, whatever zone the device is in" time="0.000197125">
+        </testcase>
+        <testcase classname="apps/web/test/dates.test.ts" name="the user&apos;s notation &gt; keeps the strings the screen shows" time="0.000353708">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-entry-dom.test.tsx" timestamp="2026-11-26T16:19:30.841Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="6.681372958">
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.06: the feeling is taken off a day that has more &gt; record.empty.06: the day keeps its photo, so its cell still shows a recorded day, with the feeling gone from it" time="1.990703042">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.07: the server does not take the feeling off &gt; record.empty.07: the feeling comes back on the day and its cell, and the refused write is kept" time="1.040349083">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.08: the diary is emptied on a day that has a photo &gt; record.empty.08: the day is still a recorded day: its cell shows the photo and the day still has its card among the photos and diaries" time="1.506534833">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.09: the plan is turned back on a day that has a sticker &gt; record.empty.09: the day is still a recorded day by its routine sticker, though no plan of it is done" time="1.044337333">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.10: the server does not turn the plan back &gt; record.empty.10: the plan is done again on the day and its cell is a recorded day, and the refused write is kept" time="1.093977417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/extra-sticker-dom.test.tsx" timestamp="2026-11-26T16:19:30.841Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="10.89116725">
+        <testcase classname="apps/web/test/extra-sticker-dom.test.tsx" name="routine.more.10: ttongguri beside a bonus sticker &gt; routine.more.10: the moment an acorn is stuck from 더 해냄 붙이기 ttongguri comes beside it and leaves, and the acorns that were there when the page opened bring none" time="4.630255333">
+        </testcase>
+        <testcase classname="apps/web/test/extra-sticker-dom.test.tsx" name="routine.more.10: ttongguri beside a bonus sticker &gt; routine.more.10: the moment a plan of a day to come is done early ttongguri comes beside its acorn" time="0.794379583">
+        </testcase>
+        <testcase classname="apps/web/test/extra-sticker-dom.test.tsx" name="routine.more.11: what brings no ttongguri &gt; routine.more.11: sticking a routine sticker, doing a plan on its day and postponing one show none, and the acorn the day already had on opening neither" time="3.096156042">
+        </testcase>
+        <testcase classname="apps/web/test/extra-sticker-dom.test.tsx" name="routine.more.12: ttongguri with motion reduced &gt; routine.more.12: with the device set to reduce motion the picture comes and goes without the wave" time="2.366052875">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/feedbackform-limit-dom.test.tsx" timestamp="2026-11-26T16:19:30.842Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="13.3775035">
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.10: only what this person sent is on the list &gt; app.feedbackform.10: another person&apos;s report is not listed, and a list of none says so" time="1.310109666">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.11: the day&apos;s reports are over &gt; app.feedbackform.11: the 101st report stays on the form with its kind and words and the limit above the send, is kept as a record that was not taken with its words, and nothing sends it again by itself" time="3.932888041">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.11: the day&apos;s reports are over &gt; app.feedbackform.11: with the limit&apos;s sentence up the send is off and the sentence is its reason, whatever is changed in the form, and it is on again when the device&apos;s day is over" time="1.168928042">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.11: the day&apos;s reports are over &gt; app.feedbackform.11: the page opened again the same day still has the send off, with the sentence" time="1.329668375">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.12: the server cannot take a report right now &gt; app.feedbackform.12: 503 is waited out with no sentence of a limit, the report waits on the device under its own key and shows as 올리는 중, and goes up once the server can" time="1.319086708">
+            <system-err>
+Encountered two children with the same key, `fbk_01a218a7-1eeb-7bac-8205-b5dcd6bfa01f`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.13: sending a refused report again is the person&apos;s choice &gt; app.feedbackform.13: 다시 보내기 on the day&apos;s limit is off the day it was sent, asks the server again the day after, which still says no and keeps the words, and takes it once there is room" time="2.408964167">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-limit-dom.test.tsx" name="app.feedbackform.21: the card of a report the day&apos;s limit turned away &gt; app.feedbackform.21: its kind line says what was sent and on which day, and 다시 보내기 is off, with the day to wait for, until the device&apos;s day is over" time="1.902911667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/feedbackform-list-dom.test.tsx" timestamp="2026-11-26T16:19:30.842Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="13.469870917">
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.08: the reports a person sent &gt; app.feedbackform.08: each shows its kind, its day, its first line and its state, the latest first" time="2.307146208">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.08: the state is read when the list is opened &gt; app.feedbackform.08: an issue that was closed since the list was last open shows as 반영됨 on the next open, however soon" time="0.685609667">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.09: a state that could not be read &gt; app.feedbackform.09: one quiet line says the state was not read and the last state known is shown, the same for either cause, with no cause no person can act on" time="1.127273833">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.09: a state that could not be read &gt; app.feedbackform.09: when the read itself fails on top of a state not read, one band with 다시 시도 says it, not two lines" time="1.613755416">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.09: a state that could not be read &gt; app.feedbackform.09: the line ends in 다시 읽기, off while it reads, and the line is gone when the state could be read" time="2.073578333">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.09: a state that could not be read &gt; app.feedbackform.09: with every state read there is no such line" time="0.583980916">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.16: a row of the list opens in place &gt; app.feedbackform.16: a report still on the device opens to all its words and shuts again, and a row the server gave opens to its first line whole and never to words the list does not have" time="0.83585425">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.16: a row of the list opens in place &gt; app.feedbackform.16: a row that is open when its report goes up stays open with its words, only the state changes, and shuts as the others do" time="0.779260417">
+            <system-err>
+Encountered two children with the same key, `fbk_01a218a7-20fe-7105-99d4-13a206de79d4`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.16: a row of the list opens in place &gt; app.feedbackform.16: a row whose first line is all there is, and shows whole, has nothing to open" time="0.554503167">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.17: the list when there is nothing, and what the states mean &gt; app.feedbackform.17: an empty list has the green 제안·불편 보내기 line under its words, which opens the report&apos;s page, and no list of states" time="0.595565625">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.17: the list when there is nothing, and what the states mean &gt; app.feedbackform.17: a list with reports ends in one quiet line that says what 보냄, 전달됨 and 반영됨 mean" time="0.564202">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-list-dom.test.tsx" name="app.feedbackform.20: the page&apos;s own frame while the app opens &gt; app.feedbackform.20: opening 내가 보낸 제안 or the report&apos;s page by their address shows their head and place, not the calendar&apos;s month, until the app is up" time="1.744680709">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/feedbackform-send-dom.test.tsx" timestamp="2026-11-26T16:19:30.843Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="20.034396667">
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.01: a report is sent with what the screen showed &gt; app.feedbackform.01: kind and words are sent, the page leaves with a sent mark once the server has them, and the server got the context as it was shown" time="2.057962833">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.01: a report is sent with what the screen showed &gt; app.feedbackform.01: the page waits for the server&apos;s answer: the button is waiting, no sent mark is up before it, and the mark leads to the list" time="2.429065583">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.02: a report with no kind or no words cannot go &gt; app.feedbackform.02: before a kind is chosen the send is off and a line beside it says to choose one; with no words the press says what to write and nothing is sent" time="0.777757167">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.03: the server refuses a report as invalid &gt; app.feedbackform.03: a report whose context the server&apos;s Schema does not take is kept as a record that was not taken, with its words, and is not sent again by itself" time="2.420052708">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.04: what goes along is made only of what the contract takes &gt; app.feedbackform.04: the device, the failures and the screen are shown and sent as tokens, never as free text or a date" time="1.019701792">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.04: what goes along is made only of what the contract takes &gt; app.feedbackform.04: the screen is the one the person came from, as the router&apos;s pattern, and the menu when the page was opened by its address" time="1.194173167">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.04: what goes along is made only of what the contract takes &gt; app.feedbackform.04: the page left and opened again from the menu names itself, not its address" time="0.71446">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.04: what goes along is made only of what the contract takes &gt; app.feedbackform.04: every screen a person can be on has a name, so no address is ever what is read; the value sent is still the pattern" time="0.010919166">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.05: what is typed stays on the device &gt; app.feedbackform.05: going back, a reload and a closed app keep the kind and the words, and a sent report leaves none" time="2.462206375">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.05: what is typed stays on the device &gt; app.feedbackform.05: leaving the page gives the focus back to the row that opened it" time="0.685603583">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.06: a report sent with no connection &gt; app.feedbackform.06: the form and the toast say it waits on the device, the list says 올리는 중, and it goes up once the connection is back, once" time="0.914640125">
+            <system-err>
+Encountered two children with the same key, `fbk_01a218a7-36cd-7eea-a5f6-4bb12b840bb6`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.07: the device cannot keep the write &gt; app.feedbackform.07: the page stays with the kind and the words and says why, and a second press, once there is room, keeps it under the key it was first sent with" time="1.206262042">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.07: the device cannot keep the write &gt; app.feedbackform.07: with a connection the server&apos;s answer is all that is needed: a full device does not stop a report the server takes" time="0.772486583">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.14: the send is under the words and what goes along is under the send &gt; app.feedbackform.14: the words, the send, then what goes along, unfolded, in a person&apos;s words, with what is never sent said first under the title" time="0.651369708">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.15: the words field and its count &gt; app.feedbackform.15: the count is not there before 3600 letters, is there from 3600, and the field grows to eight lines and no further" time="0.645700375">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.18: the arrow keys choose the kind &gt; app.feedbackform.18: Tab enters the kinds once, an arrow key moves the focus and chooses, and the other arrow goes back" time="0.666815042">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.19: what is behind a page is not reachable &gt; app.feedbackform.19: while the page is open the screen and the tab bar behind it are inert and Tab stays on the page, and they are let go when it is left" time="0.690268417">
+        </testcase>
+        <testcase classname="apps/web/test/feedbackform-send-dom.test.tsx" name="app.feedbackform.22: where the focus is &gt; app.feedbackform.22: the page opens with the focus on the first thing to do, the kind 제안, and a press with no words leaves it in the words field" time="0.705761583">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/flicker-writes-dom.test.tsx" timestamp="2026-11-26T16:19:30.845Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="24.938027333">
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan turned into 함 on the day&apos;s page &gt; the row is 함 at the press and is not 안함 again while the server and the reads catch up" time="3.664057208">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan turned into 함 on the day&apos;s page &gt; a second press while the reads after the first are on the way does not take the first back" time="1.813885417">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan added on its own page &gt; with a server that takes 120ms the day it returns to draws the new row at its first frame and keeps it" time="1.775412583">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan added on its own page &gt; with a server that takes 400ms the day it returns to draws the new row at its first frame and keeps it" time="1.814634375">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan postponed on its own page &gt; the day it returns to draws the row as postponed at its first frame and keeps it" time="1.512002334">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a routine stuck on the day&apos;s page &gt; the sticker is there at the press and is not taken off while the reads catch up" time="1.536987708">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a day&apos;s emotion chosen &gt; the chosen face changes once at the press and the day&apos;s number on the calendar follows it once" time="1.548279375">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the diary typed on the day&apos;s page &gt; the field holds what was typed from the first key to the end, through the save and the reads after it" time="3.2362515">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan put in 언젠가 &gt; the row is there at the press and is not gone while the server and the reads catch up" time="1.351542166">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan put in 언젠가 &gt; a plan sent to a day is gone from the list at the press and does not come back" time="1.436078042">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan&apos;s title changed on its own page &gt; the row has the new title at its first frame on the day and keeps it" time="1.569516542">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a screen opened &gt; the day&apos;s page, back from a page of its own, draws no skeleton for the diary and the line, which the device answers in a moment" time="1.382937833">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a screen opened &gt; the page of a new plan draws its form with no skeleton before it" time="0.980518583">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a write that waited on the device while the app was closed &gt; goes up as the app opens and never makes the band that says writes are not up" time="1.293465209">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the small picture of a photo that has not gone up &gt; is not drawn, in the frame before the device has made its address, as a photo that cannot be opened" time="0.017428667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/growth-last-seen-dom.test.tsx" timestamp="2026-11-26T16:19:30.846Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="4.418927">
+        <testcase classname="apps/web/test/growth-last-seen-dom.test.tsx" name="성장 &amp; 사진첩 opened with no connection &gt; a read that was never made does not turn the month&apos;s counts into an error: they show as last seen, under the band the other tabs have" time="4.414632667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/image.test.ts" timestamp="2026-11-26T16:19:30.847Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.004348584">
+        <testcase classname="apps/web/test/image.test.ts" name="a photo leaves the device without its metadata &gt; the JPEG of a WebKit canvas is refused by the server&apos;s rule, and is accepted once its segments are cut" time="0.001585083">
+        </testcase>
+        <testcase classname="apps/web/test/image.test.ts" name="a photo leaves the device without its metadata &gt; XMP, IPTC and comments go; JFIF and the colour profile stay" time="0.000421625">
+        </testcase>
+        <testcase classname="apps/web/test/image.test.ts" name="a photo leaves the device without its metadata &gt; a file that is not a JPEG, or whose segments cannot be read, is not made one" time="0.000216292">
+        </testcase>
+        <testcase classname="apps/web/test/image.test.ts" name="a photo is made smaller by the same sizes the server expects &gt; the long side is 2048 and the picture is never made larger" time="0.000409375">
+        </testcase>
+        <testcase classname="apps/web/test/image.test.ts" name="a photo is made smaller by the same sizes the server expects &gt; the first step under the limit is taken, and none under it is a photo that cannot be sent" time="0.000636209">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/insight-web.test.ts" timestamp="2026-11-26T16:19:30.847Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="0.03164125">
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.banner.10: a month has its own numbers &gt; insight.banner.10: the plans of last month are not counted in this month, and a month not read yet shows no number" time="0.011730167">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.banner.11: a month that could not be read &gt; insight.banner.11: it is not drawn as an empty month: the reason and 다시 시도 are" time="0.0062435">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.08: the numbers of a month &gt; insight.growth.08: each month shows the line of its own counts" time="0.001404917">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: the reason and 다시 시도 take the place of the cards" time="0.003453875">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: a month whose counts were read earlier shows them, not the reason, when only another read fails" time="0.00062175">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.10: the first month of an account &gt; insight.growth.10: one start, 오늘 일정 추가, and no card" time="0.00195925">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.11: an empty month of an account that has records &gt; insight.growth.11: no card, no sentence and no start" time="0.000554084">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.moments.05: a card opens its day &gt; insight.moments.05: pressing it goes to the day&apos;s month and date, marked as coming from the growth tab" time="0.000977417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/insight.test.ts" timestamp="2026-11-26T16:19:30.848Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.297525416">
+        <testcase classname="apps/web/test/insight.test.ts" name="the web asks the contract&apos;s way &gt; `insights.list` is the contract&apos;s route and its queries parse" time="0.03296475">
+        </testcase>
+        <testcase classname="apps/web/test/insight.test.ts" name="the numbers of a month &gt; without the day they are as of, the read is refused" time="0.091956125">
+        </testcase>
+        <testcase classname="apps/web/test/insight.test.ts" name="the numbers of a month &gt; the device counts what the server counts from the same records" time="0.070765875">
+        </testcase>
+        <testcase classname="apps/web/test/insight.test.ts" name="the numbers of a month &gt; a repeat&apos;s occurrence of next month done early today is a bonus of this month on the device too" time="0.0291345">
+        </testcase>
+        <testcase classname="apps/web/test/insight.test.ts" name="the numbers of a month &gt; a record made late changes the month it belongs to, and no other month shows it" time="0.038281166">
+        </testcase>
+        <testcase classname="apps/web/test/insight.test.ts" name="the moments &gt; the days with a photo or a diary, the latest first, a month at a time; blanks and moods are no card" time="0.019655042">
+        </testcase>
+        <testcase classname="apps/web/test/insight.test.ts" name="the moments &gt; a person with no photo and no diary has no month to read" time="0.010625917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/install-dom.test.tsx" timestamp="2026-11-26T16:19:30.849Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.368804">
+        <testcase classname="apps/web/test/install-dom.test.tsx" name="app.pwa.04: the app from the home screen and in a browser tab &gt; app.pwa.04: the iPhone&apos;s calendar offers the steps in a Safari tab, offers none once opened from the home screen, and offers them again in a tab" time="3.363639041">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/josa.test.ts" timestamp="2026-11-26T16:19:30.849Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.003839667">
+        <testcase classname="apps/web/test/josa.test.ts" name="particles follow the sound &gt; a date is read as a Korean number: 11/26 takes 으로, 11/25 takes 로" time="0.001124041">
+        </testcase>
+        <testcase classname="apps/web/test/josa.test.ts" name="particles follow the sound &gt; a word ending in ㄹ takes 로, another final consonant takes 으로" time="0.0001395">
+        </testcase>
+        <testcase classname="apps/web/test/josa.test.ts" name="particles follow the sound &gt; 을/를 by the final consonant" time="0.0001575">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/login-dom.test.tsx" timestamp="2026-11-26T16:19:30.849Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="3.22298125">
+        <testcase classname="apps/web/test/login-dom.test.tsx" name="account.login.09: Google sends the person back and the account is not invited &gt; account.login.09: the login screen says why and offers another account, and no calendar opens" time="0.84974725">
+        </testcase>
+        <testcase classname="apps/web/test/login-dom.test.tsx" name="account.login.10: the app closed and opened again &gt; account.login.10: a signed-in person&apos;s next open is the calendar, with no login screen and no sign-in sent" time="1.676478333">
+        </testcase>
+        <testcase classname="apps/web/test/login-dom.test.tsx" name="account.login.11: the login did not stay &gt; account.login.11: when the server no longer knows the person, the next open is the login screen and not the calendar that was seen" time="0.690648625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/mock-server.test.ts" timestamp="2026-11-26T16:19:30.849Z" hostname="journeyMac16.local" tests="20" failures="0" errors="0" skipped="0" time="0.350727459">
+        <testcase classname="apps/web/test/mock-server.test.ts" name="writes &gt; a write sent twice with the same key makes one plan" time="0.047806959">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="writes &gt; the same key for another command is refused" time="0.019726584">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="writes &gt; a write without a key is refused with the field named" time="0.015572791">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="writes &gt; a blank title is refused" time="0.012769458">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="writes &gt; a body the contract does not know is refused: an old `doneOn` is not read as `today`" time="0.020052625">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="writes &gt; a write answers with the ranges of the calendar it touched" time="0.011850917">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="reading &gt; the plans of a stretch and the plans waiting in 언젠가 are apart" time="0.018316208">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="reading &gt; the waiting list is the oldest first, a page at a time, and not what was moved on" time="0.018776166">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="reading &gt; a page larger than the collection gives is refused" time="0.010809042">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="reading &gt; expanding more than 400 days is refused" time="0.010529917">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="postponing &gt; it makes a new plan and leaves a trace; the answer is the new plan" time="0.019461292">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="postponing &gt; the move needs `today`, and a past day, the same day and someday again are refused" time="0.015784084">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="postponing &gt; a plan in 언젠가 is raised to a day, and the list no longer has it" time="0.012284">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="postponing &gt; the whole chain is given back, and the answer is the id; `correction` is read" time="0.016094708">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="postponing &gt; it cannot be given back once its end is done" time="0.014177458">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="postponing &gt; a plan that is not there is 404" time="0.015232083">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="repeats &gt; an occurrence done is dated `today` from the server&apos;s rule, early when its day has not come" time="0.014539334">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="repeats &gt; deleting a repeat ends it yesterday and keeps what was done today" time="0.027123416">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="repeats &gt; an occurrence taken out for one day leaves the others" time="0.013834917">
+        </testcase>
+        <testcase classname="apps/web/test/mock-server.test.ts" name="the account &gt; the invites are an operator&apos;s" time="0.011689083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/moments-dom.test.tsx" timestamp="2026-11-26T16:19:30.851Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="8.415155416">
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.06: a photo that cannot be read &gt; insight.moments.06: the place of that photo says why and the card stays, and the card still opens its day" time="1.484557208">
+        </testcase>
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.07: what is taken away from a day &gt; insight.moments.07: a day whose only photo was taken off and a day whose diary was emptied have no card any more" time="2.828775166">
+        </testcase>
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.08: a day that kept only a feeling &gt; insight.moments.08: it has a place in the calendar and none among the cards" time="1.196092041">
+        </testcase>
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.09: what the server did not let be taken away &gt; insight.moments.09: a diary that was emptied but whose emptying the server refused still has its card" time="2.901656917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/month-banner-dom.test.tsx" timestamp="2026-11-26T16:19:30.852Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="11.637392209">
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.12: the page of a month &gt; insight.banner.12: this month has no way into its page, a month that is over opens it, and its last line is there although most was left open" time="3.511799125">
+        </testcase>
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.13: ttongguri on the first opening of a month&apos;s page &gt; insight.banner.13: it sits, jumps once when the page of the month opens for the first time, and sits again" time="2.19213675">
+        </testcase>
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.15: a month&apos;s page opened again &gt; insight.banner.15: ttongguri does not jump when the same month&apos;s page is opened again, nor after the app is closed and opened again, and jumps for a month never opened" time="4.097675792">
+        </testcase>
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.14: the page of a month with motion reduced &gt; insight.banner.14: with the device set to reduce motion ttongguri does not jump even on the first opening, and the page is the same" time="1.831776959">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/offline-cache-dom.test.tsx" timestamp="2026-11-26T16:19:30.853Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="45.017574709">
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.01: the app opened with no connection &gt; app.offline.01: the calendar last seen is there with the no-connection band, and the day opens" time="3.572494833">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.02: writes made with no connection &gt; app.offline.02: two plans and a 함 change the rows, the count says 3, and a closed and opened app shows the same" time="3.155462916">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.03: a month the device never saw &gt; app.offline.03: the reason and 다시 시도 show instead of an empty month, and the month opens when the connection is back" time="1.846480458">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.04: the connection comes back &gt; app.offline.04: the three writes go up in the order written, the count goes, and a device with nothing kept shows them" time="3.396486084">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.05: reads of a device not opened for 31 days &gt; app.offline.05: the kept reads are emptied, and the calendar is the server&apos;s again" time="2.776976375">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.06: another account on the same device &gt; app.offline.06: after the first account signs out and another signs in, nothing of the first is shown, with no connection either" time="3.2625605">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: the login screen opens with no connection, the first person&apos;s calendar is not shown, and the waiting write stays" time="1.7295795">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a cancelled invite is the same: the login screen says so and the calendar is not shown offline" time="1.806697083">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.08: signing out with no connection &gt; app.offline.08: the calendar is gone and the login opens at once, and the server&apos;s sign-out is the first request when the connection is back" time="1.769917042">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.09: a month the device does not have &gt; app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it" time="1.824826">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.10: 다시 시도 with no connection yet &gt; app.offline.10: the same reason stays and the month is still not drawn as empty" time="2.227035125">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: the reason is said and nothing waits to go" time="2.450801834">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: a routine that cannot be kept stays on its page with what was typed" time="2.382113417">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.12: the server had already deleted the plan &gt; app.offline.12: the day returns to the server&apos;s lines and the write is kept as one the server did not take" time="2.249831416">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.13: reads kept for a device with something to send &gt; app.offline.13: 31 days without opening do not empty the calendar while a write waits" time="4.476652625">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.14: another account after an offline sign-out &gt; app.offline.14: the first account&apos;s plans are not shown to the second" time="2.24395825">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.15: a login the device did not hear ended &gt; app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it" time="1.715114917">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.16: the sign-out the server has not finished &gt; app.offline.16: only the sign-out is sent, and the server&apos;s login stays until it answers" time="2.1241645">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/offline-cache.test.ts" timestamp="2026-11-26T16:19:30.854Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.002203791">
+        <testcase classname="apps/web/test/offline-cache.test.ts" name="what the device may show when the app is opened with no connection &gt; the last person&apos;s reads are shown to that person" time="0.001045167">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache.test.ts" name="what the device may show when the app is opened with no connection &gt; reads of another version of the contract are dropped, even with a write waiting" time="0.000115792">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache.test.ts" name="what the device may show when the app is opened with no connection &gt; another person&apos;s reads, or nobody&apos;s, are never shown" time="0.00013425">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache.test.ts" name="what the device may show when the app is opened with no connection &gt; reads not opened for 30 days are dropped, unless a write is waiting to go" time="0.000117334">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/operations.test.ts" timestamp="2026-11-26T16:19:30.854Z" hostname="journeyMac16.local" tests="40" failures="0" errors="0" skipped="0" time="0.023198792">
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.create: the method, the path and the body" time="0.012101791">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.update: the method, the path and the body" time="0.000866541">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.delete: the method, the path and the body" time="0.000514041">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.complete: the method, the path and the body" time="0.000425709">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.reopen: the method, the path and the body" time="0.000212625">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.move: the method, the path and the body" time="0.000274875">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-items.revert-move: the method, the path and the body" time="0.000214167">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-series.create: the method, the path and the body" time="0.000338208">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; plan-series.delete: the method, the path and the body" time="0.000252875">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; occurrences.complete: the method, the path and the body" time="0.000816458">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; occurrences.reopen: the method, the path and the body" time="0.000395042">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; occurrences.exclude: the method, the path and the body" time="0.000386959">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; occurrences.move: the method, the path and the body" time="0.000206625">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; occurrences.revert-move: the method, the path and the body" time="0.000136167">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; invites.create: the method, the path and the body" time="0.000180833">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; invites.delete: the method, the path and the body" time="0.000162167">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; routines.create: the method, the path and the body" time="0.000543667">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; routines.update: the method, the path and the body" time="0.0002135">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; routines.archive: the method, the path and the body" time="0.0001295">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; routines.reorder: the method, the path and the body" time="0.000146625">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; stickers.create: the method, the path and the body" time="0.00013075">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; stickers.delete: the method, the path and the body" time="0.000125209">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; rest-periods.create: the method, the path and the body" time="0.000147208">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; rest-periods.end: the method, the path and the body" time="0.000135959">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; rest-periods.extend: the method, the path and the body" time="0.0001195">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; days.mood: the method, the path and the body" time="0.00014725">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; days.clear-mood: the method, the path and the body" time="0.000103667">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; days.line: the method, the path and the body" time="0.000129541">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; days.diary: the method, the path and the body" time="0.000105">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; emotions.create: the method, the path and the body" time="0.00016">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; emotions.update: the method, the path and the body" time="0.000124208">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; emotions.hide: the method, the path and the body" time="0.000115917">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; emotions.show: the method, the path and the body" time="0.000082792">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; emotions.reorder: the method, the path and the body" time="0.000119375">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; feedback-reports.create: the method, the path and the body" time="0.000417417">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; photos.attach: the method, the path and the body" time="0.000158041">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; photos.detach: the method, the path and the body" time="0.000123792">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s writes are the contract&apos;s &gt; a delete of a repeat and a completion of an occurrence send `today`, not a date they worked out" time="0.000077083">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s reads are the contract&apos;s &gt; each is a route of the contract" time="0.000214625">
+        </testcase>
+        <testcase classname="apps/web/test/operations.test.ts" name="the web&apos;s reads are the contract&apos;s &gt; the plan items are asked for in the query grammar, a page at the collection&apos;s largest" time="0.000722542">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/page-draft.test.ts" timestamp="2026-11-26T16:19:30.857Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="0.038924375">
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; typed, rested, left, opened again: the fields come back, all of them" time="0.006897917">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; it is kept under the page&apos;s key, which is apart from the day&apos;s own drafts" time="0.003894209">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; it waits for the typing to rest, and writes only the last of it" time="0.001513959">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; a page that goes before the typing rests writes what waits at once" time="0.003898667">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="whose draft it is &gt; another person on the same device does not read it" time="0.001810667">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="whose draft it is &gt; another person&apos;s page is not cleared by one who opens the same page" time="0.002554083">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; saved: the draft is cleared, and a page that goes after writes nothing" time="0.001420166">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; dropped while a write of it is still waiting: that write does not happen" time="0.000445875">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; fields that are the same as they were when the page opened leave no draft" time="0.001420125">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; a page that changes a record: a draft equal to the record&apos;s values is not one, and is cleared" time="0.001968125">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a text that is not JSON is no draft, and is cleared" time="0.001487084">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a record of another shape is no draft, and is cleared" time="0.006879583">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a record the page can read is a draft" time="0.00201875">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a store that cannot be reached is no draft, and does not stop the page" time="0.00066425">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; fields that cannot be written as the record (a number that is not finite) are not kept" time="0.000394333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/page-shell-head-dom.test.tsx" timestamp="2026-11-26T16:19:30.858Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="2.888925958">
+        <testcase classname="apps/web/test/page-shell-head-dom.test.tsx" name="a screen of its own opens and closes: the head is where it always is, the body moves &gt; coming in: the paper, the head and its back button are still while the body is on its way from the right" time="1.936110292">
+        </testcase>
+        <testcase classname="apps/web/test/page-shell-head-dom.test.tsx" name="a screen of its own opens and closes: the head is where it always is, the body moves &gt; going out: the head stays while the body goes to the right, then the screen is gone" time="0.862397875">
+        </testcase>
+        <testcase classname="apps/web/test/page-shell-head-dom.test.tsx" name="a screen of its own opens and closes: the head is where it always is, the body moves &gt; with reduced motion nothing moves at all: the body is there at once" time="0.079903875">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/pending-button-dom.test.tsx" timestamp="2026-11-26T16:19:30.858Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="5.278338">
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="the button of a press that is waited for &gt; is off to the eye, busy to a reader, and takes no press while it is waited for" time="0.086369792">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; a report sent twice in one pass is one report, and the button is busy while it goes" time="0.938967416">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; a key made twice in one pass (two Enters) is one key" time="0.939687542">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; an export asked for twice in one pass is one export" time="0.894454375">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; a sign-out asked for twice in one pass is one sign-out" time="0.585979125">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; a sign-in asked for twice in one pass is one sign-in" time="0.061769375">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; a refused record sent again twice in one pass goes back among the waiting once" time="0.89124425">
+        </testcase>
+        <testcase classname="apps/web/test/pending-button-dom.test.tsx" name="a press that is waited for goes to the server once &gt; the list of sent reports read again twice in one pass is read once, and the button is busy while it is" time="0.875604">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/record-mock.test.ts" timestamp="2026-11-26T16:19:30.859Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.385028542">
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the mood of a day &gt; a mood is the day&apos;s, another replaces it, taking it off leaves nothing that was recorded" time="0.071060584">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the mood of a day &gt; a day that has not come takes no mood, no line and no diary" time="0.084740666">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the mood of a day &gt; an emotion hidden is not chosen again, and a day that has it keeps it and its face" time="0.040262917">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the mood of a day &gt; a name changed is the new name on the list, and an emotion that is not on it is not chosen" time="0.014979">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the mood of a day &gt; a line and a diary that are blank take the line and the diary away" time="0.026822">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the mood of a day &gt; a line over a hundred characters or with a break is refused" time="0.018667875">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the photos of a day &gt; a photo is uploaded, put on a day, read back by its owner, and taken off" time="0.034026541">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the photos of a day &gt; a file that carries Exif, is over 3 MB, or is not a JPEG is refused and kept nowhere" time="0.030007459">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the photos of a day &gt; a photo is on one day only, and not on a day that has not come" time="0.03029175">
+        </testcase>
+        <testcase classname="apps/web/test/record-mock.test.ts" name="the photos of a day &gt; a file opens for a signed-in person only, as an envelope when it does not" time="0.027343042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/record-web.test.ts" timestamp="2026-11-26T16:19:30.859Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="0.218292208">
+        <testcase classname="apps/web/test/record-web.test.ts" name="the month is in the address &gt; schedule.month.03: an address with a month keeps it, and the head says its year and month" time="0.014578542">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the month is in the address &gt; schedule.month.04: what does not read as a month is dropped, so this month opens" time="0.009675208">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="schedule.month.05: a cell is one press &gt; schedule.month.05: the whole cell opens its day, and it is read as the date, the plans and the done" time="0.010467292">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the cell follows the day page &gt; schedule.month.07: doing the plan turns the dotted place into a sticker" time="0.011676083">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the cell follows the day page &gt; schedule.month.08: when the write is refused it leaves the outbox and the cell is the server&apos;s again" time="0.008630334">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mood &gt; record.mood.09: taking off a mood that is already off ends with no day and no error" time="0.010702208">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mood &gt; record.mood.10: a day with no mood has no face and no word about one in its cell" time="0.017848291">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the diary &gt; record.diary.07: a refused diary says why at the diary only, and the text it carried stays the person&apos;s draft" time="0.012441708">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the diary &gt; record.diary.08: blanks are not a text: a day without a diary stays without, and a day with one loses it" time="0.008735125">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the diary &gt; record.diary.09: two saves with no connection are both waiting, and the last text is the diary" time="0.01065175">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the photos &gt; record.photo.08: taking off a photo that is already off ends with no photo and no error" time="0.008363583">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the photos &gt; record.photo.09: a photo the server will not take is not on the day, and its refusal is said at the photos" time="0.043007083">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the photos &gt; record.photo.10: when the login has ended the file does not open and the app is told once" time="0.028180958">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mark of a photo on the calendar &gt; record.photo.11: a day with photos has one mark in its cell, whatever their number, and a day without has none" time="0.01048725">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mark of a photo on the calendar &gt; record.photo.12: once the only photo is taken off its day is not a day with a photo" time="0.008773959">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/record.test.ts" timestamp="2026-11-26T16:19:30.861Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="0.02637425">
+        <testcase classname="apps/web/test/record.test.ts" name="the record&apos;s reads are the contract&apos;s &gt; each is a route of the contract, and each question is in its grammar, a page at the collection&apos;s largest" time="0.017258209">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; a mood chosen is on the day at once, and taking it off leaves the day empty again" time="0.0009685">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; a day with only a line that is taken away, or a diary of blanks, is no day" time="0.00026675">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; the diary of a summary has the length the server says, and a diary written here its own" time="0.000185708">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; a hidden emotion is not chosen as the server will not, and the day that has it keeps it" time="0.000171917">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; a day that has not come takes nothing" time="0.000113375">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; a renamed emotion and a new order are on the list at once" time="0.000458792">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="what a writer sees before the server has it &gt; a photo attached is on its day in the order picked, and one taken off is not" time="0.000346334">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="a text that saves itself &gt; a hundred characters, without half of a pair" time="0.000139708">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="a text that saves itself &gt; blanks are the same as nothing, and the same text is not saved again" time="0.000132375">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="a refusal is said where it was pressed &gt; every write of a day belongs to one of its sections" time="0.000157917">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="a refusal is said where it was pressed &gt; a section says the reasons of its own writes, once each, and of its own day" time="0.001273667">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="a refusal is said where it was pressed &gt; a refused text says so only while the field still holds that text" time="0.000302375">
+        </testcase>
+        <testcase classname="apps/web/test/record.test.ts" name="an emotion may be saved by the server&apos;s rule &gt; a name of one to eight characters and one emoji" time="0.003403666">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rejected-dom.test.tsx" timestamp="2026-11-26T16:19:30.862Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="4.010385958">
+        <testcase classname="apps/web/test/rejected-dom.test.tsx" name="app.rejected.03: deleting a refused record &gt; app.rejected.03: a refused sticker names its day and leads to it; 지우기 asks, then the row is gone and the count is one less" time="2.370017708">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-dom.test.tsx" name="반영하지 못한 기록: a row can open its day and goes with a fold &gt; a refused 함으로 바꾸기 says the day of the item it was about, read from the calendar" time="1.076949792">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-dom.test.tsx" name="반영하지 못한 기록: a row can open its day and goes with a fold &gt; a refused text has 글 복사 as the quiet green button next to 지우기, not an outline" time="0.559478416">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rejected-flow-dom.test.tsx" timestamp="2026-11-26T16:19:30.862Z" hostname="journeyMac16.local" tests="11" failures="0" errors="0" skipped="0" time="22.66994825">
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.01: the records the server refused &gt; app.rejected.01: two refused plans are counted, and the list says the kind, the day, the words and a reason with no code" time="3.441114833">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.02: sending a refused record again &gt; app.rejected.02: a report over the day&apos;s limit goes up with 다시 보내기 and leaves the list" time="1.854623083">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.04: the records that wait to go &gt; app.rejected.04: three writes made with no connection are listed in the order they go, and a line leaves when it has gone up" time="2.5025165">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.05: a record kept too long &gt; app.rejected.05: a write made 90 days ago is refused with a reason and 다시 보내기, and pressing it sends a new write" time="2.793777875">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.06: another account &gt; app.rejected.06: the first account&apos;s records are not shown to the second, cannot be deleted by it, and are there when the first signs in again" time="2.662120667">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.07: a record the server will not take again &gt; app.rejected.07: a plan that is gone has only 지우기, and a record sent again and refused returns with its new reason" time="0.696872583">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.08: 취소 in the question about deleting &gt; app.rejected.08: the record and the count stay" time="0.730849708">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.09: a write the server refuses as it goes up &gt; app.rejected.09: the waiting section is gone and the refused ones show with their reason" time="2.491968792">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.10: the app does not send a refused record by itself &gt; app.rejected.10: opened again, and the connection gone and back, the record stays and nothing is sent" time="4.269694041">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.11: another account tries to delete &gt; app.rejected.11: the record is not deleted and stays on the device" time="0.597624834">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.12: a device that cannot read its records &gt; app.rejected.12: the reason and 다시 시도 show, and the list opens when the device answers" time="0.623904667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rejected-records.test.ts" timestamp="2026-11-26T16:19:30.863Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="0.003353542">
+        <testcase classname="apps/web/test/rejected-records.test.ts" name="a refused record can be sent again only when the server will take it again &gt; a write too old for the server and a report over the day&apos;s limit" time="0.001053333">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-records.test.ts" name="a refused record can be sent again only when the server will take it again &gt; a plan item that is gone, a conflict or an input the server cannot read only has 지우기" time="0.000161083">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-records.test.ts" name="a refused record is told in the person&apos;s words &gt; the two that can be sent again say so; no reason shows a code or the server&apos;s message" time="0.000612333">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-records.test.ts" name="a refused record is told in the person&apos;s words &gt; a diary the server refused says what to do with its text; a clock too far ahead says so" time="0.000110625">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-records.test.ts" name="what a record shows of itself &gt; the kind is the person&apos;s word for it; the day is the one it names" time="0.000242292">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-records.test.ts" name="what a record shows of itself &gt; a diary shows its first two lines, a line its first one; the whole text stays for copying" time="0.000142792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/routine-add-row-dom.test.tsx" timestamp="2026-11-26T16:19:30.863Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="2.695903625">
+        <testcase classname="apps/web/test/routine-add-row-dom.test.tsx" name="onboarding.empty F4: 루틴 추가 on the day&apos;s page &gt; onboarding.empty.F4: an account with no routine has 루틴 추가 under the routine section" time="1.636583167">
+        </testcase>
+        <testcase classname="apps/web/test/routine-add-row-dom.test.tsx" name="onboarding.empty F4: 루틴 추가 on the day&apos;s page &gt; onboarding.empty.F4: once a routine exists the line is gone, and 루틴 관리 is the way to the next one" time="1.055082083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/routine-check.test.ts" timestamp="2026-11-26T16:19:30.864Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.082729416">
+        <testcase classname="apps/web/test/routine-check.test.ts" name="the month&apos;s reads &gt; routine.check.11: one failed read of plans, stickers or days fails the month, and only the failed ones are read again" time="0.076733292">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/routine-more.test.ts" timestamp="2026-11-26T16:19:30.864Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.005330042">
+        <testcase classname="apps/web/test/routine-more.test.ts" name="routine.more.08: a take-off that was already made &gt; routine.more.08: taking off an acorn that is gone ends with no acorn and no error" time="0.003005125">
+        </testcase>
+        <testcase classname="apps/web/test/routine-more.test.ts" name="routine.more.09: an early plan counts once &gt; routine.more.09: 12 plans, one done before its day: 11 planned, 1 bonus, and the same plan is not in both" time="0.001433083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/routine.test.ts" timestamp="2026-11-26T16:19:30.864Z" hostname="journeyMac16.local" tests="11" failures="0" errors="0" skipped="0" time="0.228283042">
+        <testcase classname="apps/web/test/routine.test.ts" name="the mock server keeps the routine rules &gt; a sticker on a planned day is planned, on any other day it is a bonus" time="0.087169375">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="the mock server keeps the routine rules &gt; one sticker a day, none for a day that has not come, and a second take-off is refused" time="0.028434083">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="the mock server keeps the routine rules &gt; archiving a routine with today&apos;s sticker begins tomorrow, and a rest cannot cover a stuck day" time="0.017208625">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="the mock server keeps the routine rules &gt; a rest with no last day and no day to look again is refused" time="0.01226225">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="what a day page shows &gt; a day with no occurrence has no line, and the routine is offered as 더 해냄" time="0.00946425">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="what a day page shows &gt; a sticker waiting on the device shows at once, as a planned one or an acorn by the day" time="0.010531041">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="what a day page shows &gt; archiving with today&apos;s sticker keeps today&apos;s line and drops tomorrow&apos;s" time="0.009645417">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="what a day page shows &gt; the achievement of Monday, Wednesday and Friday with Wednesday resting and Mon and Fri stuck is 2 of 2" time="0.012331167">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="what a day page shows &gt; the growth row reads the days to do first and the days done after, and done is never more" time="0.01361625">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="the rests that are not over &gt; one that has begun can be ended, one that has not is cancelled, and a day to look again that came says so" time="0.009916333">
+        </testcase>
+        <testcase classname="apps/web/test/routine.test.ts" name="the reads are in the contract&apos;s grammar &gt; each is a query the routine collections accept" time="0.012983583">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/safe-redirect.test.ts" timestamp="2026-11-26T16:19:30.865Z" hostname="journeyMac16.local" tests="26" failures="0" errors="0" skipped="0" time="0.002995292">
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; / is kept" time="0.000954167">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; /routines is kept" time="0.0000945">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; /feedback is kept" time="0.000076666">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; /day/2026-11-26/new is kept" time="0.000077125">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; /?m=2026-10&amp;d=2026-10-03 is kept" time="0.000098292">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; /day/2026-11-26/items/abc?x=1#top is kept" time="0.00006625">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;//evil.example&quot; is refused" time="0.000074792">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;//evil.example/path&quot; is refused" time="0.000062625">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;https://evil.example&quot; is refused" time="0.000064625">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;http://evil.example/&quot; is refused" time="0.00008525">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;javascript:alert(1)&quot; is refused" time="0.000043083">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;evil.example&quot; is refused" time="0.000030792">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;routines&quot; is refused" time="0.000026917">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;&quot; is refused" time="0.000024792">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;/\\evil.example&quot; is refused" time="0.000027584">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;/\t/evil.example&quot; is refused" time="0.000028417">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;/\n/evil.example&quot; is refused" time="0.000022834">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;\\\\evil.example&quot; is refused" time="0.000022">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;/login&quot; is refused" time="0.000029166">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;/login/denied&quot; is refused" time="0.000027291">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; &quot;/login/revoked?redirect=%2Froutines&quot; is refused" time="0.000032041">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; a value that is not text (undefined) is refused" time="0.000050584">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; a value that is not text (null) is refused" time="0.00002475">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; a value that is not text (5) is refused" time="0.00002025">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; a value that is not text ({}) is refused" time="0.000019166">
+        </testcase>
+        <testcase classname="apps/web/test/safe-redirect.test.ts" name="where a login may send a person: an address of this app, and only that &gt; a value that is not text (&quot;/routines&quot;) is refused" time="0.000025375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/save-slot-dom.test.tsx" timestamp="2026-11-26T16:19:30.867Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="3.349754458">
+        <testcase classname="apps/web/test/save-slot-dom.test.tsx" name="the place of 저장 on the pages that change what is there &gt; a plan&apos;s own page holds it" time="1.3732605">
+        </testcase>
+        <testcase classname="apps/web/test/save-slot-dom.test.tsx" name="the place of 저장 on the pages that change what is there &gt; a plan in 언젠가 holds it" time="0.635662334">
+        </testcase>
+        <testcase classname="apps/web/test/save-slot-dom.test.tsx" name="the place of 저장 on the pages that change what is there &gt; a routine holds it" time="0.673922667">
+        </testcase>
+        <testcase classname="apps/web/test/save-slot-dom.test.tsx" name="the place of 저장 on the pages that change what is there &gt; an emotion holds it" time="0.662446875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule-edit-dom.test.tsx" timestamp="2026-11-26T16:19:30.867Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="3.218985167">
+        <testcase classname="apps/web/test/schedule-edit-dom.test.tsx" name="schedule.item.09: the title of a row is emptied and saved &gt; schedule.item.09: the reason is said at the title, the page stays, and the row and the server have what they had" time="2.233473125">
+        </testcase>
+        <testcase classname="apps/web/test/schedule-edit-dom.test.tsx" name="schedule.item.10: the server does not take the new title &gt; schedule.item.10: the row has its old title again, the reason is on the day, and the refused write is kept" time="0.979984042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule-month.test.ts" timestamp="2026-11-26T16:19:30.867Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.043928417">
+        <testcase classname="apps/web/test/schedule-month.test.ts" name="schedule.month.03: the page shows the month of the address &gt; schedule.month.03: the month in the address is the month drawn, and the head says its year and month" time="0.038457042">
+        </testcase>
+        <testcase classname="apps/web/test/schedule-month.test.ts" name="schedule.month.06: a day that is not in the month &gt; schedule.month.06: an address day inside the month opens its page, one outside gives the month alone" time="0.004495959">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule-someday.test.ts" timestamp="2026-11-26T16:19:30.867Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.042529416">
+        <testcase classname="apps/web/test/schedule-someday.test.ts" name="schedule.someday.09: a someday list that could not be read &gt; schedule.someday.09: the reason and 다시 시도 are there, and neither the empty screen nor a row is" time="0.012536334">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/schedule-someday.test.ts" name="schedule.someday.10: a plan put off to someday leaves its day&apos;s count &gt; schedule.someday.10: the day counts one plan less, the list has the plan, and the month counts it nowhere" time="0.028965">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule.test.ts" timestamp="2026-11-26T16:19:30.868Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="0.019484541">
+        <testcase classname="apps/web/test/schedule.test.ts" name="monthly repeat &gt; a plan on the 31st is never lost in a short month" time="0.005741875">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="monthly repeat &gt; there is no occurrence before the start" time="0.000218584">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; postponing leaves a trace on the old day and a plan on the new one" time="0.000591125">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; when a refused write leaves the outbox the screen returns to the server&apos;s answer" time="0.000190375">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; cancelling a postponement removes the whole chain" time="0.000230959">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; a postponed plan that was then done cannot be cancelled: the chain&apos;s end is done" time="0.000170792">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; doing a future plan today makes it early and gives today a bonus sticker, outside the count" time="0.003846666">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; postponed plans are not in the count of the day they left" time="0.000269792">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the screen shows while writes wait on the device &gt; a write the server already has is drawn once: one id, one row" time="0.000168041">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the contract&apos;s writes do on the screen &gt; doing a repeat&apos;s occurrence before its day dates it today and makes it early" time="0.000238209">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the contract&apos;s writes do on the screen &gt; deleting a repeat keeps what was done or postponed from today on" time="0.005629667">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the contract&apos;s writes do on the screen &gt; a new rule shows its short-month day, and a short month never loses the plan" time="0.000318458">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the contract&apos;s writes do on the screen &gt; giving back a postponement from the middle of a chain gives back the whole chain" time="0.000175792">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="what the contract&apos;s writes do on the screen &gt; a plan that was never moved is not 다시 챙긴 일 when done; the end of a postponed one is" time="0.00015875">
+        </testcase>
+        <testcase classname="apps/web/test/schedule.test.ts" name="the address of a row &gt; a plan and an occurrence of a rule are found again from the day and the id in the address" time="0.0002375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-owner-dom.test.tsx" timestamp="2026-11-26T16:19:30.869Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="1.902224167">
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; the person&apos;s own, and nobody&apos;s while it is not known whose screen it is" time="0.026462458">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; when the signed-in person changes, what was kept for the one before is let go" time="1.160616292">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="how long an applied write is kept &gt; a read of what draws no write (the access keys) does not hold it once the reads a screen draws have it" time="0.710271708">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/suggest-dom.test.tsx" timestamp="2026-11-26T16:19:30.869Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="10.325766">
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.03: the card of what waits in 언젠가 &gt; schedule.suggest.03: the first open of a new week shows the card with the plans that wait, and each can be chosen" time="2.778812958">
+        </testcase>
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.04: the same week opened again &gt; schedule.suggest.04: a card that was shown and closed does not come back on the next open of the same week, and comes back where nothing was kept" time="1.887676667">
+        </testcase>
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.05: closing the card &gt; schedule.suggest.05: 닫기 takes the card away and nothing changes: no write waits on the device, the server has none, 언젠가 is as it was" time="0.758018417">
+        </testcase>
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.06: a card that was only looked at &gt; schedule.suggest.06: seeing the card and closing the app, the same week&apos;s next open has no card and nothing was written" time="1.08180525">
+        </testcase>
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.07: nothing waits in 언젠가 &gt; schedule.suggest.07: no card and no sentence, and the period is not used up" time="0.45975075">
+        </testcase>
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.08: a plan moved out of a day &gt; schedule.suggest.08: the plan that was moved to 언젠가 is on the card like one written there" time="0.628858083">
+        </testcase>
+        <testcase classname="apps/web/test/suggest-dom.test.tsx" name="schedule.suggest.09: the plans that wait cannot be read &gt; schedule.suggest.09: the calendar opens without a card, nothing is written, and the period is not used up: the next open with the server back shows the card" time="2.724761208">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/sync-band-dom.test.tsx" timestamp="2026-11-26T16:19:30.870Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="4.48556375">
+        <testcase classname="apps/web/test/sync-band-dom.test.tsx" name="no connection and unsent records are one band &gt; on a screen with no connection band of its own, one line says both and leads to the list" time="0.933580125">
+        </testcase>
+        <testcase classname="apps/web/test/sync-band-dom.test.tsx" name="no connection and unsent records are one band &gt; with a connection a write that goes up as it is pressed never makes a band" time="0.948582875">
+        </testcase>
+        <testcase classname="apps/web/test/sync-band-dom.test.tsx" name="no connection and unsent records are one band &gt; with a connection the count is a band of its own once a write has waited more than two seconds" time="0.116230875">
+        </testcase>
+        <testcase classname="apps/web/test/sync-band-dom.test.tsx" name="no connection and unsent records are one band &gt; on the calendar the one band replaces the calendar&apos;s own &apos;last seen&apos; band" time="1.066559166">
+        </testcase>
+        <testcase classname="apps/web/test/sync-band-dom.test.tsx" name="no connection and unsent records are one band &gt; the day&apos;s page, which lies over the shell, carries the same band at its head" time="0.727890292">
+        </testcase>
+        <testcase classname="apps/web/test/sync-band-dom.test.tsx" name="no connection and unsent records are one band &gt; the day&apos;s page with no connection and nothing unsent says so in its own band" time="0.688435209">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tab-bar-room-dom.test.tsx" timestamp="2026-11-26T16:19:30.870Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="1.4455605">
+        <testcase classname="apps/web/test/tab-bar-room-dom.test.tsx" name="the last line of a tab&apos;s screen can be scrolled to above the tab bar &gt; the screen&apos;s foot leaves the bar&apos;s whole height: its tabs, its rule and the safe area" time="1.441129042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/token-mock.test.ts" timestamp="2026-11-26T16:19:30.870Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.188869459">
+        <testcase classname="apps/web/test/token-mock.test.ts" name="access tokens &gt; a made token shows its value once, and the list never does" time="0.060705041">
+        </testcase>
+        <testcase classname="apps/web/test/token-mock.test.ts" name="access tokens &gt; a sixth token is refused with the conflict, and a revoke makes room" time="0.079747791">
+        </testcase>
+        <testcase classname="apps/web/test/token-mock.test.ts" name="access tokens &gt; a token that is gone cannot be revoked again" time="0.013450667">
+        </testcase>
+        <testcase classname="apps/web/test/token-mock.test.ts" name="access tokens &gt; the seeded tokens include one expiring and one expired" time="0.030042875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/token-new-dom.test.tsx" timestamp="2026-11-26T16:19:30.871Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="6.429900916">
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="접근 키 만들기 is a page, /settings/tokens/new &gt; the list&apos;s 만들기 opens it with the cursor in the name, and Enter in the name makes the key" time="1.322513875">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="접근 키 만들기 is a page, /settings/tokens/new &gt; leaving the value uncopied asks once (닫기 / 돌아가기); copying first asks nothing" time="0.758083375">
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="접근 키 만들기 is a page, /settings/tokens/new &gt; the name is a draft until the key is made; the value of the key is not kept anywhere" time="3.175057458">
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="the list of 접근 키 &gt; five keys in their days turn 만들기 off with the limit said under it; the key past its day sits under 만료된 키, and the newest is on top" time="0.587034541">
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="the list of 접근 키 &gt; a made key shows its days as the product writes them (11/26), not as 2026.11.26" time="0.582796334">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/token-operations.test.ts" timestamp="2026-11-26T16:19:30.871Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.004184709">
+        <testcase classname="apps/web/test/token-operations.test.ts" name="the token operations of the web are the contract&apos;s &gt; the list is a route of the contract" time="0.001100792">
+        </testcase>
+        <testcase classname="apps/web/test/token-operations.test.ts" name="the token operations of the web are the contract&apos;s &gt; tokens.create: the method, the path and the body" time="0.001462417">
+        </testcase>
+        <testcase classname="apps/web/test/token-operations.test.ts" name="the token operations of the web are the contract&apos;s &gt; tokens.delete: the method, the path and the body" time="0.000308417">
+        </testcase>
+        <testcase classname="apps/web/test/token-operations.test.ts" name="the token operations of the web are the contract&apos;s &gt; neither is a write of the outbox: a value shown once is not kept to be sent later" time="0.000375042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/unsent.test.ts" timestamp="2026-11-26T16:19:30.872Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.002850291">
+        <testcase classname="apps/web/test/unsent.test.ts" name="what a section says while its writes wait with no connection &gt; a sticker, a mood and a photo of the day each make their own section say it, and no other" time="0.001622375">
+        </testcase>
+        <testcase classname="apps/web/test/unsent.test.ts" name="what a section says while its writes wait with no connection &gt; a write that names another day is not this day&apos;s" time="0.000218375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/zip.test.ts" timestamp="2026-11-26T16:19:30.872Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.012491375">
+        <testcase classname="apps/web/test/zip.test.ts" name="the photos of an export are zips that stop at what a phone can hold &gt; a zip takes photos until the next one would pass the limit, and always its first" time="0.00119975">
+        </testcase>
+        <testcase classname="apps/web/test/zip.test.ts" name="the photos of an export are zips that stop at what a phone can hold &gt; a library that does not fit in one is several, each from where the last stopped, none lost" time="0.000733792">
+        </testcase>
+        <testcase classname="apps/web/test/zip.test.ts" name="the photos of an export are zips that stop at what a phone can hold &gt; a photo the server no longer has is left out and counted; the others are still taken" time="0.000195542">
+        </testcase>
+        <testcase classname="apps/web/test/zip.test.ts" name="the photos of an export are zips that stop at what a phone can hold &gt; a photo larger than the whole limit is a zip of its own" time="0.000523917">
+        </testcase>
+        <testcase classname="apps/web/test/zip.test.ts" name="the photos of an export are zips that stop at what a phone can hold &gt; the zip is read back: the same photos by the names the bundle gives" time="0.002992875">
+        </testcase>
+        <testcase classname="apps/web/test/zip.test.ts" name="the photos of an export are zips that stop at what a phone can hold &gt; the list of photos is read from the bundle" time="0.002434208">
+        </testcase>
+        <testcase classname="apps/web/test/zip.test.ts" name="a file is looked at before it is sent &gt; a bundle is let through; the others are refused with why" time="0.003304625">
+        </testcase>
+    </testsuite>
+</testsuites>

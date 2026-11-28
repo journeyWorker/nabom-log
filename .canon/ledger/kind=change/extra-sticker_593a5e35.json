@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T14:15:36.457470Z",
+  "change_id": "extra-sticker",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "routine"
+  ],
+  "summary": "일찍 해냄·더 해냄 스티커",
+  "title": "extra-sticker"
+}

@@ -1,0 +1,109 @@
+import { useRouter, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { askBeforeLeaving } from "~/shared/lib/leave-guards.ts";
+import { useWide } from "~/shared/lib/use-wide.ts";
+import { hidesBar, isGearPath, isLeaf, tabOf, TABS, type Tab, type TabId } from "./tabs.ts";
+
+/**
+ * What each tab was last showing: its address (the month, the day, the open sheet's page) and how far it was scrolled.
+ * It lives for as long as the app is open (a new launch opens the day tab at today), and in memory only: it is what
+ * the person left, not a setting.
+ */
+const memory = new Map<TabId, { href: string; scrollY: number }>();
+
+/**
+ * The tab that stood last, for the screens that belong to no tab of their own (the routines, the emotions): they are
+ * entered from a tab, and that tab stays lit while they are open and keeps them as what it last showed. The first is the day.
+ */
+let enteredFrom: TabId = "day";
+
+/** How many frames a page that is still being read is given to grow tall enough to scroll to where it was left. */
+const FRAMES = 40;
+
+/** Scrolls to `top` once the page is tall enough for it; a page that is still being drawn is waited for, a little. */
+const scrollBack = (top: number): void => {
+  let frame = 0;
+  const step = (): void => {
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    if (room >= top || (frame += 1) >= FRAMES)
+      window.scrollTo({ top: Math.min(top, Math.max(room, 0)) });
+    else requestAnimationFrame(step);
+  };
+  step();
+};
+
+export interface TabState {
+  /** The lit tab: the one the address belongs to, or for a screen that is no tab's own the tab it was entered from. */
+  readonly lit: TabId;
+  /** The gear stands lit (the settings were opened from the side navigation's gear): it is lit and no tab is, though `lit` is the tab the person came from. */
+  readonly gear: boolean;
+  /** Whether this address shows the tabs (the screens of a form do not). */
+  readonly shown: boolean;
+  /** What pressing the tab does: go to what it last showed, or, when it is the one that stands, back to its first screen. */
+  readonly press: (tab: Tab) => void;
+}
+
+/**
+ * The first screen of the tab that stands: where the way back of a screen goes when the address was opened directly and
+ * nothing is behind it (the day's today for a screen entered from the day, the growth for the settings under the growth tab).
+ */
+export function useLitRoot(): Tab["root"] {
+  const beside = useWide();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const lit = tabOf(pathname, beside) ?? enteredFrom;
+  return TABS.find((tab) => tab.id === lit)?.root ?? "/day";
+}
+
+/**
+ * The tabs' behaviour: a tab remembers what it last showed and the scroll it was left at; pressing the tab that
+ * stands goes back to its first screen (the calendar's this month, the day's today, the others' top), and does
+ * nothing when it is there already.
+ */
+export function useTabs(): TabState {
+  const router = useRouter();
+  const { pathname, href } = useRouterState({
+    select: (state) => ({ pathname: state.location.pathname, href: state.location.href }),
+  });
+  const beside = useWide();
+  const own = tabOf(pathname, beside);
+  const lit = own ?? enteredFrom;
+  const shown = !hidesBar(pathname);
+  const gear = beside && isGearPath(pathname);
+  useEffect(() => {
+    if (own !== undefined) enteredFrom = own;
+    if (shown) memory.set(lit, { href, scrollY: window.scrollY });
+  }, [own, lit, shown, href]);
+  const press = (tab: Tab): void => {
+    /* a screen that holds what a person wrote asks first (the side navigation stands beside it): the press goes on when it is pressed again */
+    if (askBeforeLeaving()) return;
+    if (lit === tab.id) {
+      if (href !== tab.root) void router.navigate({ to: tab.root, replace: true });
+      else if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+      memory.delete(tab.id);
+      return;
+    }
+    if (shown) memory.set(lit, { href, scrollY: window.scrollY });
+    const left = memory.get(tab.id);
+    if (left === undefined) {
+      void router.navigate({ to: tab.root });
+      return;
+    }
+    /* a screen that has no tab of its own is put over the tab's first screen (one entry of the history after the other), so its way back is that and not the tab that was visited between */
+    const restore = async (): Promise<void> => {
+      if (isLeaf(left.href.split(/[?#]/)[0] ?? left.href)) await router.navigate({ to: tab.root });
+      /* the router puts a page it opens at its top when it has drawn it: the scroll the tab had is put back after that, not before it */
+      if (left.scrollY > 0) {
+        const off = router.subscribe("onRendered", () => {
+          off();
+          scrollBack(left.scrollY);
+        });
+      }
+      router.history.push(left.href);
+    };
+    void restore();
+  };
+  return { lit, shown, gear, press };
+}
+
+/** The tabs in their order, for the bar and for the side navigation. */
+export { TABS };

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T15:35:34.014580Z",
+  "change_id": "monthly-repeat",
+  "code_tree": "bc5aac65e54f3983920634197ac94e51619ed43d",
+  "disposition": "fixed",
+  "file_ref": "packages/domain/src/schedule/decide.ts:334-345",
+  "introduced_by": "2149316e72e9172800f20502b7d58226318e2f22",
+  "kind": "finding",
+  "resolution_code_tree": "72f91539d02cc8d06370bc6cc3407248d0da1aed",
+  "resolution_sha": "9b48206121c5039d0463a8ccb8756fb9d15f0f8f",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "765a9269ba8741850254c0506e0b6944d8267db6",
+  "reviewer": "Review3",
+  "round": 1,
+  "scenario_ids": [
+    "schedule.repeat.07"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] untilOf sets series `until` to the latest done/moved occurrence >= today. If a future occurrence beyond today was completed early or moved, intermediate untouched open occurrences between today and that date stay active instead of being removed.",
+  "worktree_dirty": false
+}

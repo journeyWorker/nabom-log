@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T07:04:08.369282Z",
+  "attachments": [
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a new routine: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a new access key: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a new plan: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a page opened on nothing typed has the label alone: no line is held above the field",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    }
+  ],
+  "code_tree": "dcc1e0ba89dd47ea618fbd9073dfc668c030a5c1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "4020e19445b224634dd845d32e1ff7ca795c7f7b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 49,
+  "scenario_id": "app.design.35",
+  "schema": 1,
+  "staging_id": "b4fd4706",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

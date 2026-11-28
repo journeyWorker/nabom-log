@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T04:32:30.194691Z",
+  "attachments": [
+    {
+      "case": "app.rejected.09: a write the server refuses as it goes up > app.rejected.09: the waiting section is gone and the refused ones show with their reason",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/web-junit.xml",
+      "sha256": "b54dd9e370ff6e6024ccc89eeb1faaa3a14acc7f5af1a00ad727c54112092dbc"
+    }
+  ],
+  "code_tree": "248a72d5a82646bc214925d72a87a8f94aabeaf9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/web-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed: app.rejected.09"
+  },
+  "evidence_sha": "dede9232f3d6838e45c8b3543912d5576d3fcae7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.rejected.09",
+  "schema": 1,
+  "staging_id": "1a49769f",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

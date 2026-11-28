@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:19.975368Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.01: signing out with writes still to go and a connection > app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing",
+          "junit:app.logout.01: signing out with writes still to go and a connection > app.logout.01: what the screens keep in memory of the person's writes goes in the first step, before the store is deleted"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "faf2d66d3487ab58d92445900e0f7f01d3cf6eb8aa9b84968493949780e2460e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CBS3E7XBA56SCQH2GYTTSJ",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.logout.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

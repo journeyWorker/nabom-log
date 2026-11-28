@@ -1,0 +1,244 @@
+/**
+ * The device's store: one IndexedDB database for each person, `nabom:<owner>`, opened through Dexie (ADR 0008). What a
+ * person wrote and the server has not got (the outbox, the photos waiting, the drafts), what the server refused of it,
+ * and the copy of what they read all live in their own database. Another person on the device never opens it, so
+ * cannot read it, and a sign-out that must leave nothing behind deletes the database whole (`eraseDeviceStore`).
+ * Only this folder imports dexie.
+ *
+ * The app has one store open at a time, the one of the person the device is for (`openDeviceStore`): the last viewer
+ * when the app opens, whoever the server says is signed in after. Every read and write of the store names its owner
+ * (`deviceStore(owner)`) and is refused when that is not the open one, so a late write of a person who has gone (a
+ * draft written as their page closes, a write that was in flight) fails instead of making their database again.
+ */
+import Dexie, { type EntityTable, type Table } from "dexie";
+
+/** A write waiting to go: it was put here before the screen said it was received. */
+export interface OutboxRow {
+  readonly seq?: number;
+  /** The key every retry sends; made when the command is put. */
+  readonly key: string;
+  /** Who wrote it: only this person's rows are sent. */
+  readonly owner: string;
+  readonly operation: string;
+  readonly input: unknown;
+  readonly createdAt: number;
+}
+
+/** A write the server refused. The app never deletes one; the person does. */
+export interface RejectedRow {
+  readonly id?: number;
+  readonly owner: string;
+  readonly operation: string;
+  readonly input: unknown;
+  readonly code: string;
+  readonly reason?: string;
+  /** What the code is about when it names one (`Idempotency-Key` of a key the server cannot read the age of). */
+  readonly field?: string;
+  readonly message: string;
+  readonly createdAt: number;
+}
+
+export interface CacheRow {
+  readonly key: string;
+  readonly value: string;
+}
+
+/**
+ * A photo reduced on this device that the server has not got yet: its two JPEGs wait here, under the person who
+ * picked it, until the outbox uploads them just before it attaches the photo to its day. Gone once uploaded.
+ */
+export interface PhotoRow {
+  readonly id: string;
+  readonly owner: string;
+  readonly image: Blob;
+  readonly thumbnail: Blob;
+  readonly createdAt: number;
+}
+
+/**
+ * What a person was typing and the app has not turned into a write yet; written at every pause, under their name. A
+ * text the server refused is kept here too, `refused`: it stays on the device as what the person wrote, and is not
+ * sent again until they change it.
+ */
+export interface DraftRow {
+  readonly owner: string;
+  readonly key: string;
+  readonly text: string;
+  readonly refused?: true;
+  readonly updatedAt: number;
+}
+
+export type NabomDb = Dexie & {
+  outbox: EntityTable<OutboxRow, "seq">;
+  rejected: EntityTable<RejectedRow, "id">;
+  queryCache: EntityTable<CacheRow, "key">;
+  photos: EntityTable<PhotoRow, "id">;
+  drafts: Table<DraftRow, [string, string]>;
+};
+
+const PREFIX = "nabom:";
+
+/**
+ * The name of a person's database. `owner` is the server's id of them, an opaque string (better-auth's are 32 letters
+ * and digits, the mock's `usr_seed001`), not a `usr_…` id by contract. An IndexedDB name may hold any text; the
+ * encoding keeps one id one name and no two ids the same name whatever they hold, and an empty id has none.
+ */
+export const storeNameOf = (owner: string): string => {
+  if (owner === "") throw new Error("a store is a person's: the owner is empty");
+  return `${PREFIX}${encodeURIComponent(owner)}`;
+};
+
+interface Open {
+  readonly owner: string;
+  readonly store: NabomDb;
+}
+
+let open: Open | undefined;
+
+/**
+ * A new connection to the database of `owner` (made if the device has none): whoever asks closes it. The app itself
+ * goes through `openDeviceStore`; a move of rows between databases (`legacy-store.ts`) and a test ask for their own.
+ *
+ * The app never asks the browser for another version of the database: the shape is declared once, as `version(1)`, and
+ * a database made so opens as it is. A change of shape is a new `version(…)` here, which is the one thing that asks the
+ * windows holding the database to let go (Dexie closes a connection that is asked, and opens it again at the next
+ * query); a window that cannot answer, because the browser froze it, would keep every other window waiting behind it.
+ */
+export const connectStore = (owner: string): NabomDb => {
+  const store = new Dexie(storeNameOf(owner)) as NabomDb;
+  store.version(1).stores({
+    outbox: "++seq, owner",
+    rejected: "++id, owner",
+    queryCache: "key",
+    photos: "id, owner",
+    drafts: "[owner+key]",
+  });
+  // another connection (a second tab signing out) deletes this database: this one is let go for good, and the window has
+  // no store of that person any more. Dexie's own answer closes it too, but lets the next query open it again, which would
+  // make an empty database in the place of the deleted one; its subscribers run last first, so this one runs before it and
+  // returning false stops it
+  store.on("versionchange", (event) => {
+    if (event.newVersion !== null) return undefined;
+    store.close();
+    if (open?.store === store) open = undefined;
+    return false;
+  });
+  // a connection that opened the database once and finds none the next time it opens (it was let go as the browser froze
+  // the window, `watchFreezing`, and another window deleted the database meanwhile) does not make the person's database
+  // again: it is theirs, and they have gone. The open is aborted, and the window has no store of them
+  let opened = false;
+  store.on("ready", () => {
+    opened = true;
+  });
+  store.on("populate", () => {
+    if (!opened) return;
+    if (open?.store === store) open = undefined;
+    throw new StoreClosed(owner);
+  });
+  return store;
+};
+
+/** The error of asking for the store of a person that is not the open one. */
+export class StoreClosed extends Error {
+  constructor(owner: string) {
+    super(`the device's store is not open for ${owner}`);
+    this.name = "StoreClosed";
+  }
+}
+
+/** The error of a write that gave up waiting for the store to answer (`enqueue`): it was not kept, and is not kept when the store answers late. */
+export class StoreSilent extends Error {
+  constructor(owner: string) {
+    super(`the device's store did not answer for ${owner}`);
+    this.name = "StoreSilent";
+  }
+}
+
+let letGoWhenFrozen = false;
+
+/**
+ * The browser freezes a window it keeps in the background, and a frozen window answers nothing: a connection it holds
+ * cannot let go when another window asks to change or delete the database, and every connection made after that request
+ * waits behind it until the frozen window is woken or closed. So the window lets go of its connection as the browser
+ * freezes it; it opens again by itself at the first query after it wakes (Dexie's own reopening).
+ */
+const watchFreezing = (): void => {
+  if (letGoWhenFrozen || typeof document === "undefined") return;
+  letGoWhenFrozen = true;
+  document.addEventListener("freeze", () => open?.store.close({ disableAutoOpen: false }));
+};
+
+/** The device's store is `owner`'s from now on: the one that was open is closed (it stays on the device), this one is opened when it is first asked. */
+export const openDeviceStore = (owner: string): NabomDb => {
+  watchFreezing();
+  if (open?.owner === owner) return open.store;
+  open?.store.close();
+  const store = connectStore(owner);
+  open = { owner, store };
+  return store;
+};
+
+/** The store that is open and whose it is; none before the app knows whose device it is, and after the store is closed. */
+export const openStore = (): Open | undefined => open;
+
+/** The store of `owner` when it is the open one; none for anybody else, and for a person who has gone. */
+export const openStoreOf = (owner: string): NabomDb | undefined =>
+  open?.owner === owner ? open.store : undefined;
+
+/** The open store, which must be `owner`'s: the one every read and write of a person goes through. */
+export const deviceStore = (owner: string): NabomDb => {
+  const store = openStoreOf(owner);
+  if (store === undefined) throw new StoreClosed(owner);
+  return store;
+};
+
+/** The open store is closed, nothing of it deleted. Nobody has a store until `openDeviceStore` again. */
+export const closeDeviceStore = (): void => {
+  open?.store.close();
+  open = undefined;
+};
+
+/**
+ * How long a sign-out waits for the browser to delete a database. The browser deletes it once every window has let go of
+ * it, and a window that does not answer never does: the sign-out must not wait for that, and does not need to (`erase`
+ * has emptied the database by then).
+ */
+export const ERASE_WAIT_MS = 4000;
+
+/**
+ * Takes the database of `owner` off the device: emptied, then deleted. Emptying is one transaction of the connection
+ * this window has, so it does not depend on any other window letting go, and nothing of the person can be read from the
+ * database from then on; deleting waits for every other window to close theirs.
+ */
+const erase = async (owner: string): Promise<void> => {
+  if (open?.owner !== owner) {
+    await Dexie.delete(storeNameOf(owner));
+    return;
+  }
+  const { store } = open;
+  open = undefined;
+  try {
+    await store.transaction("rw", store.tables, () =>
+      Promise.all(store.tables.map((table) => table.clear())),
+    );
+  } catch {
+    // failure-policy: a store that cannot be emptied here (another window deleted it already) is deleted below all the same
+  }
+  await store.delete();
+};
+
+/**
+ * Deletes the database of `owner` whole, and closes it first when it is the open one: it is nobody's store from the
+ * moment this is called. Resolves when the browser has deleted it, or after `ERASE_WAIT_MS` when a window that does not
+ * answer keeps it from deleting (the database is empty by then, and the browser deletes it when that window lets go or
+ * is closed). A person who signs in again after it has a new, empty database.
+ */
+export const eraseDeviceStore = async (owner: string): Promise<void> => {
+  const { promise: late, resolve } = Promise.withResolvers<void>();
+  const timer = setTimeout(resolve, ERASE_WAIT_MS);
+  try {
+    await Promise.race([erase(owner), late]);
+  } finally {
+    clearTimeout(timer);
+  }
+};

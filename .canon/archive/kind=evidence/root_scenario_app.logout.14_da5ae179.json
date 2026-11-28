@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T02:04:58.764167Z",
+  "attachments": [
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "2fc5336fe7488dd9fc5cc3fe68f0f337d02dd45eef87e7bfb4a148835dbd9588"
+    },
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "2fc5336fe7488dd9fc5cc3fe68f0f337d02dd45eef87e7bfb4a148835dbd9588"
+    },
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "2fc5336fe7488dd9fc5cc3fe68f0f337d02dd45eef87e7bfb4a148835dbd9588"
+    }
+  ],
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "016a4f5dba87c1421733c20c6f9e47a32009a547",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 17,
+  "scenario_id": "app.logout.14",
+  "schema": 1,
+  "staging_id": "571027b8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

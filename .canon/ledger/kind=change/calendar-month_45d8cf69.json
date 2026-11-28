@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.135735Z",
+  "change_id": "calendar-month",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "월 캘린더 (감정·루틴 닷·일정 칩·사진 표시)",
+  "title": "calendar-month"
+}

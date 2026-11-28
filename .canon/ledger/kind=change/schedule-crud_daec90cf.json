@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.556194Z",
+  "change_id": "schedule-crud",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "단건 일정 추가·완료·수정·삭제 (카테고리 5종)",
+  "title": "schedule-crud"
+}

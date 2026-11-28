@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:21.467843Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.09: a month the device does not have > app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3e9b19d4c5d1ccadcdd12bca56f4f068802bbec84a64dd29474c988c6f06b717",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8ASHFJVKJNXYTMCBSPEVDWC",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

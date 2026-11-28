@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="0" errors="0" time="10.543416208">
+    <testsuite name="apps/web/test/month-banner-dom.test.tsx" timestamp="2026-11-26T03:44:03.134Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="10.543416208">
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.12: the page of a month &gt; insight.banner.12: this month has no way into its page, a month that is over opens it, and its last line is there although most was left open" time="2.383968958">
+        </testcase>
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.13: ttongguri on the first opening of a month&apos;s page &gt; insight.banner.13: it sits, jumps once when the page of the month opens for the first time, and sits again" time="2.176167458">
+        </testcase>
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.15: a month&apos;s page opened again &gt; insight.banner.15: ttongguri does not jump when the same month&apos;s page is opened again, nor after the app is closed and opened again, and jumps for a month never opened" time="4.138948917">
+        </testcase>
+        <testcase classname="apps/web/test/month-banner-dom.test.tsx" name="insight.banner.14: the page of a month with motion reduced &gt; insight.banner.14: with the device set to reduce motion ttongguri does not jump even on the first opening, and the page is the same" time="1.84005375">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+    </testsuite>
+</testsuites>

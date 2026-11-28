@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T18:19:49.886195Z",
+  "attachments": [
+    {
+      "case": "the region table > schedule.place.11: each city, county and district of the table is there once with a five-digit code, a place keeps only a code of the table",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/plan-place/junit-regions.xml",
+      "sha256": "7563334cef2d18aa5989b6972b03e47fe21832266496a154028202849a86c295"
+    }
+  ],
+  "code_tree": "064b207d740b6793822038fc414370f836eeca35",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/plan-place/junit-regions.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.place.11 test passes with the official 2610 table"
+  },
+  "evidence_sha": "1188fe6dc598406744763447503d81fd1e111d4e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 13,
+  "scenario_id": "schedule.place.11",
+  "schema": 1,
+  "staging_id": "d4bb9000",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,298 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { m } from "../i18n/index.ts";
+import { cx } from "../lib/cx.ts";
+import { IconAlert, IconInfo, IconWifiOff } from "./art/index.ts";
+import { BottomSheet } from "./bottom-sheet.tsx";
+import { DrawerTitle } from "./drawer.tsx";
+import { Button } from "./waiting-button.tsx";
+
+/**
+ * The status slot: where the app says what is true about the device (no connection, records not yet sent, records the
+ * server refused, a sign-out the server has not heard, an app out of date) without moving anything. It is a place of
+ * its own in the head (`AppBar`), 44px by 44px whether it says something or not, so a status that comes, changes or goes
+ * moves no title, no action and nothing in the body: the rule is that no status is drawn in the flow of the screen.
+ * (A band under the head moved the body down by its height and was taken out for that; a floating one covered the
+ * line that was about to be pressed.)
+ *
+ * What it draws is the one most important status now: a disc in the colour role of the status with its mark, and the
+ * number of records on it when the status has one. When a lesser one stands beside it, a small dot says there is more.
+ * Pressed, it opens a sheet with every status as a line. The device's statuses are the same on every screen, so one
+ * provider (`StatusProvider`, in the app shell) serves every head, a screen over another one included.
+ */
+export type StatusTone = "error" | "warning" | "info";
+
+export interface StatusSummary {
+  readonly tone: StatusTone;
+  /** `offline` is the mark of no connection, `alert` the exclamation of a refusal (a shape of its own: not told from the others by colour alone); every other status has the plain `info` mark. */
+  readonly mark: "offline" | "alert" | "info";
+  /** The number of records of the status shown, when it has one. */
+  readonly count?: number;
+  /** There is a lesser status beside the one shown: the sheet has more lines. */
+  readonly more: boolean;
+  /** One sentence of everything that is true now: the name of the slot, and what a reader is told when it changes. */
+  readonly label: string;
+  /** Which statuses there are, not how many records: what a reader is told again when it changes, and not when a count does. */
+  readonly key: string;
+}
+
+export interface StatusView {
+  /** The status now; nothing when there is none and the slot is empty (the same size). */
+  readonly summary: StatusSummary | undefined;
+  /** The lines of the sheet; `close` shuts the sheet (a line that leads to another screen calls it). */
+  readonly detail: (close: () => void) => ReactNode;
+}
+
+const StatusContext = createContext<StatusView | undefined>(undefined);
+
+/** The disc: the colour role's surface, its text, and for a warning the mark's own colour (the pairs of `Banner`). */
+const DISC: Readonly<Record<StatusTone, string>> = {
+  error: "bg-error text-error-foreground",
+  warning: "bg-warning text-warning-mark",
+  info: "bg-info text-info-foreground",
+};
+
+/** The number on it is the disc turned round: the text colour as the surface and the surface as the text. */
+const COUNT: Readonly<Record<StatusTone, string>> = {
+  error: "bg-error-foreground text-error",
+  warning: "bg-warning-foreground text-warning",
+  info: "bg-info-foreground text-info",
+};
+
+/**
+ * Says the status to a reader once, when it changes: the words are in a live region that is not drawn, and a status
+ * that stays says nothing more (the key is the statuses there are, so a count that goes up is not said again). A
+ * refusal is an alert; the rest are polite. The region of the polite ones is there before it has words; an alert is
+ * there while it has them (it is read as it appears).
+ */
+function LiveRegions({ summary }: { readonly summary: StatusSummary | undefined }) {
+  const key = summary?.key;
+  const [said, setSaid] = useState<{ key: string | undefined; text: string; urgent: boolean }>({
+    key: undefined,
+    text: "",
+    urgent: false,
+  });
+  if (said.key !== key)
+    setSaid({
+      key,
+      text: summary?.label ?? "",
+      urgent: summary?.tone === "error",
+    });
+  return (
+    <>
+      <div role="status" data-slot="status-live" className="sr-only">
+        {said.urgent ? "" : said.text}
+      </div>
+      {said.urgent && (
+        <div role="alert" data-slot="status-live" className="sr-only">
+          {said.text}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** How long the bubble of a connection that has just gone stays. */
+const BUBBLE_MS = 3000;
+
+/**
+ * The one line said at the moment the connection goes: it is drawn inside the head, in the free place right of the
+ * name and left of the status slot (`StatusBubble`, out of the flow: the head keeps its height and nothing moves), for
+ * three seconds. It is for the moment of the change only: an app opened with no connection says nothing of the kind
+ * (the slot and its sheet do). It is a status for a reader (the words are `role="status"`; the slot's own live region
+ * says the shorter `연결이 없어요`).
+ */
+function useBubbleShown(offline: boolean): boolean {
+  const [state, setState] = useState({ offline, shown: false });
+  if (state.offline !== offline) setState({ offline, shown: offline });
+  const { shown } = state;
+  useEffect(() => {
+    if (!shown) return undefined;
+    const timer = setTimeout(() => setState((now) => ({ ...now, shown: false })), BUBBLE_MS);
+    return () => clearTimeout(timer);
+  }, [shown]);
+  return shown;
+}
+
+interface BubbleSeat {
+  readonly shown: boolean;
+  /** The head that says it: the one that came last (a layer or a page over the others), so the line is said once and where it is seen. */
+  readonly top: string | undefined;
+  readonly claim: (id: string) => () => void;
+}
+
+const BubbleContext = createContext<BubbleSeat | undefined>(undefined);
+
+/**
+ * The head's place for the line of the moment the connection goes: it fills what the name leaves of the head (put it
+ * between the name and `StatusSlot`), says nothing when it is not that moment or when another head is over this one,
+ * and draws the words at the right end of its place.
+ * A place under 6.5rem (104px) (the head is full: a long name, all the controls) draws nothing, a sliver says nothing; from 17rem the whole sentence, between the first words only; the words stay
+ * for a reader, as the slot's own words do. It takes no press and holds no room: the words are over empty room of the head,
+ * never over the name or a control.
+ */
+export function StatusBubble() {
+  const seat = useContext(BubbleContext);
+  const id = useId();
+  const claim = seat?.claim;
+  useEffect(() => claim?.(id), [claim, id]);
+  return (
+    <span
+      data-slot="status-bubble-place"
+      className="@container relative min-w-0 flex-1 self-stretch"
+    >
+      {seat?.shown === true && seat.top === id && (
+        <span
+          role="status"
+          data-slot="status-bubble"
+          className="pointer-events-none absolute top-1/2 right-0 block w-max max-w-full -translate-y-1/2 overflow-hidden rounded-full bg-foreground shadow-md @max-[6.5rem]:sr-only"
+        >
+          {/* the whole sentence where it fits; where the head has less room only its first words, whole (`연결이 없어요`), never a sentence cut in the middle: the rest is in the status sheet */}
+          <span className="hidden px-4 py-2 text-center text-label text-background @min-[17rem]:block">
+            {m.sync_offline_moment()}
+          </span>
+          <span className="block px-2.5 py-2 text-center text-label whitespace-nowrap text-background @min-[17rem]:hidden">
+            {m.sync_offline()}
+          </span>
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Serves the status to every head under it, and says it to a reader when it changes. */
+export function StatusProvider({
+  view,
+  children,
+}: {
+  readonly view: StatusView;
+  readonly children: ReactNode;
+}) {
+  const shown = useBubbleShown(view.summary?.key.split("|").includes("offline") === true);
+  const [heads, setHeads] = useState<ReadonlyArray<string>>([]);
+  const claim = useCallback((id: string) => {
+    setHeads((now) => [...now, id]);
+    return () => setHeads((now) => now.filter((each) => each !== id));
+  }, []);
+  const seat = useMemo(
+    (): BubbleSeat => ({ shown, top: heads.at(-1), claim }),
+    [shown, heads, claim],
+  );
+  return (
+    <StatusContext value={view}>
+      <BubbleContext value={seat}>
+        <LiveRegions summary={view.summary} />
+        {children}
+      </BubbleContext>
+    </StatusContext>
+  );
+}
+
+/** The head's place for the status: always there, 44px by 44px, empty when there is none (or no provider: a screen that is drawn before the app is). */
+export function StatusSlot() {
+  const view = useContext(StatusContext);
+  const [open, setOpen] = useState(false);
+  const summary = view?.summary;
+  return (
+    <div data-slot="status-slot" className="relative -mx-1 size-target shrink-0">
+      {summary !== undefined && (
+        <Button
+          variant="ghost"
+          size="icon-touch"
+          aria-label={summary.label}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className="group/slot relative"
+        >
+          <span
+            aria-hidden
+            className={cx(
+              "flex size-8 items-center justify-center rounded-full border border-current/30 transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none",
+              DISC[summary.tone],
+            )}
+          >
+            {summary.mark === "offline" ? (
+              <IconWifiOff size={20} />
+            ) : summary.mark === "alert" ? (
+              <IconAlert size={20} />
+            ) : (
+              <IconInfo size={20} />
+            )}
+          </span>
+          {summary.count !== undefined && (
+            <span
+              aria-hidden
+              data-slot="status-count"
+              className={cx(
+                "tabular pointer-events-none absolute top-0 right-0 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-caption font-bold",
+                COUNT[summary.tone],
+              )}
+            >
+              {summary.count}
+            </span>
+          )}
+          {summary.more && (
+            <span
+              aria-hidden
+              data-slot="status-more"
+              className="pointer-events-none absolute right-1 bottom-1 size-2 rounded-full bg-foreground ring-2 ring-background"
+            />
+          )}
+        </Button>
+      )}
+      {view !== undefined && (
+        <BottomSheet open={open} onOpenChange={setOpen}>
+          <DrawerTitle className="pb-2 text-title font-bold">{m.sync_status_title()}</DrawerTitle>
+          {summary === undefined ? (
+            <p className="text-label text-muted-foreground">{m.sync_status_none()}</p>
+          ) : (
+            view.detail(() => setOpen(false))
+          )}
+        </BottomSheet>
+      )}
+    </div>
+  );
+}
+
+interface StaleMarks {
+  readonly add: () => () => void;
+}
+
+const StaleContext = createContext<StaleMarks | undefined>(undefined);
+const StaleSeenContext = createContext(false);
+
+/** Keeps the count of the screens that say they are showing what was last seen; `useStaleSeen` is whether there is one. */
+export function StaleMarkProvider({ children }: { readonly children: ReactNode }) {
+  const [marks, setMarks] = useState(0);
+  const add = useCallback(() => {
+    setMarks((count) => count + 1);
+    return () => setMarks((count) => count - 1);
+  }, []);
+  const value = useMemo(() => ({ add }), [add]);
+  return (
+    <StaleContext value={value}>
+      <StaleSeenContext value={marks > 0}>{children}</StaleSeenContext>
+    </StaleContext>
+  );
+}
+
+/** Whether a screen now says that what it draws was last seen (no connection). */
+export const useStaleSeen = (): boolean => useContext(StaleSeenContext);
+
+/**
+ * A screen says, for as long as `stale`, that what it draws is what was last seen (no connection): the status slot
+ * carries it (a warning, and the line in its sheet), and the screen draws nothing of its own.
+ */
+export function useStaleMark(stale: boolean): void {
+  const marks = useContext(StaleContext);
+  const add = marks?.add;
+  useEffect(() => (stale ? add?.() : undefined), [stale, add]);
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:32.440915Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.20: a store that is not open > app.offline.20: the add says why when the person is still here, and says nothing when they have gone"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9f6c93522f2f9edd82962b4e197ba74e48265470234258ad4e01114443062df1",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CSF3GRVHPZ4RHYFTKG6DFV",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.offline.20",
+  "schema": 2,
+  "worktree_dirty": false
+}

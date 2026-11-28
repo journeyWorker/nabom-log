@@ -1,0 +1,206 @@
+/**
+ * A real browser for a test, with nothing added to the repository: the Chrome the machine has, started headless and
+ * spoken to over the DevTools protocol (a WebSocket, which Node has). A test asks for what a person would see (the page's
+ * title, whether a service worker controls it); it does not poke the app's modules.
+ */
+import { spawn, type ChildProcess } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { join } from "node:path";
+
+/** Where a Chrome (or the Chromium that Playwright keeps) lives on a developer's Mac and on the CI's Linux runner. */
+const candidates = (): ReadonlyArray<string> => {
+  const cache = join(homedir(), "Library", "Caches", "ms-playwright");
+  const playwright = existsSync(cache)
+    ? readdirSync(cache)
+        .filter((name) => name.startsWith("chromium-"))
+        .map((name) =>
+          join(
+            cache,
+            name,
+            "chrome-mac-arm64",
+            "Google Chrome for Testing.app",
+            "Contents",
+            "MacOS",
+            "Google Chrome for Testing",
+          ),
+        )
+    : [];
+  return [
+    process.env["CHROME_BIN"] ?? "",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ...playwright,
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+  ].filter((path) => path !== "" && existsSync(path));
+};
+
+/** One tab: what it is asked is answered by the page itself. */
+export interface Tab {
+  /** Opens `url` in this tab and returns when the navigation was committed (a page that failed to load is a page too: it has a title). */
+  readonly goto: (url: string) => Promise<void>;
+  /** The value of a JavaScript expression in the page; a promise is awaited. */
+  readonly evaluate: <Value>(expression: string) => Promise<Value>;
+  /** The browser freezes the page as it freezes a tab left in the background: nothing of it runs, and it answers no connection that asks it to let go, until `thaw`. */
+  readonly freeze: () => Promise<void>;
+  readonly thaw: () => Promise<void>;
+  /** `source` runs in every page this tab opens from now on, before the page's own scripts. */
+  readonly beforeLoad: (source: string) => Promise<void>;
+  /** The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. */
+  readonly viewport: (width: number, height: number) => Promise<void>;
+  /** The tab is brought to the front of its window: the tabs it was beside are hidden, as when a person switches tabs. */
+  readonly show: () => Promise<void>;
+  readonly close: () => Promise<void>;
+}
+
+export interface Browser {
+  /** A new tab, as a person opens one: it shares what the browser keeps (service workers, storage) with the others. */
+  readonly newTab: (options?: { readonly window?: boolean }) => Promise<Tab>;
+  readonly quit: () => Promise<void>;
+}
+
+interface Reply {
+  readonly id?: number;
+  readonly result?: Record<string, unknown>;
+  readonly error?: { readonly message: string };
+}
+
+const STARTUP_MS = 20_000;
+
+/** Starts the browser with a profile of its own (empty: no service worker, no storage) that is removed when it quits. */
+export const launchBrowser = async (): Promise<Browser> => {
+  const [binary] = candidates();
+  if (binary === undefined)
+    throw new Error(
+      "the browser test needs a real Chrome and found none: install Google Chrome or Chromium, or set CHROME_BIN to its executable (a skipped run would prove nothing about the service worker)",
+    );
+  const profile = mkdtempSync(join(tmpdir(), "nabom-chrome-"));
+  const child: ChildProcess = spawn(
+    binary,
+    [
+      "--headless=new",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${profile}`,
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-gpu",
+      "--no-sandbox",
+      "about:blank",
+    ],
+    { stdio: ["ignore", "ignore", "pipe"] },
+  );
+  const endpoint = await new Promise<string>((resolve, reject) => {
+    let seen = "";
+    const timer = setTimeout(
+      () => reject(new Error(`the browser did not start in ${STARTUP_MS} ms: ${seen}`)),
+      STARTUP_MS,
+    );
+    child.stderr?.on("data", (chunk: Buffer) => {
+      seen += chunk.toString();
+      const found = /DevTools listening on (ws:\/\/\S+)/.exec(seen);
+      if (found?.[1] !== undefined) {
+        clearTimeout(timer);
+        resolve(found[1]);
+      }
+    });
+    child.once("exit", (code) => reject(new Error(`the browser exited (${code}): ${seen}`)));
+  });
+
+  const socket = new WebSocket(endpoint);
+  await new Promise<void>((resolve, reject) => {
+    socket.addEventListener("open", () => resolve(), { once: true });
+    socket.addEventListener("error", () => reject(new Error("no DevTools connection")), {
+      once: true,
+    });
+  });
+  let last = 0;
+  const waiting = new Map<number, PromiseWithResolvers<Record<string, unknown>>>();
+  socket.addEventListener("message", (event) => {
+    const reply = JSON.parse(String(event.data)) as Reply;
+    if (reply.id === undefined) return;
+    const asked = waiting.get(reply.id);
+    waiting.delete(reply.id);
+    if (reply.error !== undefined) asked?.reject(new Error(reply.error.message));
+    else asked?.resolve(reply.result ?? {});
+  });
+  const send = (
+    method: string,
+    params: Record<string, unknown> = {},
+    sessionId?: string,
+  ): Promise<Record<string, unknown>> => {
+    last += 1;
+    const asked = Promise.withResolvers<Record<string, unknown>>();
+    waiting.set(last, asked);
+    socket.send(JSON.stringify({ id: last, method, params, sessionId }));
+    return asked.promise;
+  };
+
+  return {
+    newTab: async (options = {}) => {
+      const { targetId } = (await send("Target.createTarget", {
+        url: "about:blank",
+        newWindow: options.window === true,
+      })) as {
+        targetId: string;
+      };
+      const { sessionId } = (await send("Target.attachToTarget", { targetId, flatten: true })) as {
+        sessionId: string;
+      };
+      const evaluate = async <Value>(expression: string): Promise<Value> => {
+        const answer = (await send(
+          "Runtime.evaluate",
+          { expression, awaitPromise: true, returnByValue: true },
+          sessionId,
+        )) as {
+          result: { value: Value };
+          exceptionDetails?: { text: string; exception?: { description?: string } };
+        };
+        if (answer.exceptionDetails !== undefined)
+          throw new Error(
+            answer.exceptionDetails.exception?.description ?? answer.exceptionDetails.text,
+          );
+        return answer.result.value;
+      };
+      return {
+        goto: async (url) => {
+          await send("Page.navigate", { url }, sessionId);
+        },
+        evaluate,
+        viewport: async (width, height) => {
+          await send(
+            "Emulation.setDeviceMetricsOverride",
+            { width, height, deviceScaleFactor: 1, mobile: false },
+            sessionId,
+          );
+        },
+        freeze: async () => {
+          await send("Page.enable", {}, sessionId);
+          await send("Page.setWebLifecycleState", { state: "frozen" }, sessionId);
+        },
+        thaw: async () => {
+          await send("Page.setWebLifecycleState", { state: "active" }, sessionId);
+        },
+        beforeLoad: async (source) => {
+          await send("Page.enable", {}, sessionId);
+          await send("Page.addScriptToEvaluateOnNewDocument", { source }, sessionId);
+        },
+        show: async () => {
+          await send("Target.activateTarget", { targetId });
+        },
+        close: async () => {
+          await send("Target.closeTarget", { targetId });
+        },
+      };
+    },
+    quit: async () => {
+      socket.close();
+      const exited = new Promise<void>((resolve) => child.once("exit", () => resolve()));
+      child.kill("SIGKILL");
+      await exited;
+      // Chrome's helper processes outlive the main one by a moment and still write to the profile (ENOTEMPTY on Linux).
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    },
+  };
+};

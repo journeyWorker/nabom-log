@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:53:04.313262Z",
+  "attachments": [
+    {
+      "case": "app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month > app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.tabs.08",
+  "schema": 1,
+  "staging_id": "5aee72ec",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

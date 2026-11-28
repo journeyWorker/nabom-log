@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.02: a report with no kind or no words cannot go > app.feedbackform.02: before a kind is chosen the send is off and a line beside it says to choose one; with no words the press says what to write and nothing is sent"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1c19c8bf166a968e0c3dce05f0cac9f06e50cae3595010a486b3f17c38c08fb0",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

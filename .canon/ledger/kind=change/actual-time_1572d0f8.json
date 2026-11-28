@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:49.385050Z",
+  "change_id": "actual-time",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "블록을 끌어 계획을 고치고 실제 걸린 시간 맞추기",
+  "title": "actual-time"
+}

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:42:43.700172Z",
+  "attachments": [
+    {
+      "case": "app.design.02: the head stays where it is while the screen under it scrolls > app.design.02: a screen of a tab (the month and the tab bar): scrolled to its end, the head is at the top of the window, square and flat, and the tab bar is at the foot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.02: the head stays where it is while the screen under it scrolls > app.design.02: an entered screen (the way back and the name): scrolled to its end, the head is at the top of the window, square and flat, and the tab bar is at the foot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 15,
+  "scenario_id": "app.design.02",
+  "schema": 1,
+  "staging_id": "c04b62cc",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

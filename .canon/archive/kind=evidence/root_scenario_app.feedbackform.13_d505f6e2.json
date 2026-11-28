@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T16:19:55.487042Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.13: sending a refused report again is the person's choice > app.feedbackform.13: 다시 보내기 on the day's limit is off the day it was sent, asks the server again the day after, which still says no and keeps the words, and takes it once there is room",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-tz/junit.xml",
+      "sha256": "6a01a066050e961b2bd0194d7b3423ec4d994e47ae3cb5383475afdc431cd681"
+    }
+  ],
+  "code_tree": "0cdc1b12a458e190ada59c7fdfcf0f5186f44dc3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/web-tz/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "web suite, Asia/Seoul, after the limit day follows the profile zone (fix/tz-days): 446 passed; UTC and America/Los_Angeles too, at the real time and at KST 00:30 and 08:59"
+  },
+  "evidence_sha": "6959a65c188a5e22e7ce833dfb8db728871ecb66",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 58,
+  "scenario_id": "app.feedbackform.13",
+  "schema": 1,
+  "staging_id": "9a392b9c",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

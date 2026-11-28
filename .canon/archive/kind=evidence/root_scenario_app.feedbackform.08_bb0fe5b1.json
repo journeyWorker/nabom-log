@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.08: the reports a person sent > app.feedbackform.08: each shows its kind, its day, its first line and its state, the latest first",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.feedbackform.08: the state is read when the list is opened > app.feedbackform.08: an issue that was closed since the list was last open shows as 반영됨 on the next open, however soon",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 71,
+  "scenario_id": "app.feedbackform.08",
+  "schema": 1,
+  "staging_id": "1201ebcc",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

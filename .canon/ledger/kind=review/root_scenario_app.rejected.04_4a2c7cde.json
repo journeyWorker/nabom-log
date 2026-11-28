@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:23.099337Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.04: the records that wait to go > app.rejected.04: three writes made with no connection are listed in the order they go, and a line leaves when it has gone up"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2b95107b30cb0a648740ef76743d7f2a383dc8b596cc2bc154010d27c1737b85",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8ASHH5VH97QFWAYJBXQBEW0",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.rejected.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

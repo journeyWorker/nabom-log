@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:15.205345Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:data.restore.10: the photos of a pack go up one at a time > data.restore.10: two photos the records name go up, and the result says two were uploaded and none are left"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3afe2381aca5ed8f2192295080d4dc187e25d52585d4e0644225de5495fc83fc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/backup-restore/brief.md"
+  },
+  "review_id": "01M8ASH9F5Z4PVDKQ426CT9Y21",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "data.restore.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

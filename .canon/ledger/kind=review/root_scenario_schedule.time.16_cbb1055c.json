@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewPlanTime",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:04:56.872422Z",
+  "code_tree": "3d4d61ba419e80572eaad0f299605b251ca66d93",
+  "kind": "review",
+  "pin": "b135408e038471098d8a5221f6823cad94ca6ee2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:old apps > schedule.time.16: an app of the contract before the time and the days is asked to open again; the new one and a script are read"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "59250d6a1af9a1d200da380c692776006e8455290604926923ebea0abbc99cf4",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-time/brief.md"
+  },
+  "review_id": "01M8DBZ958RZG9VQQ5616600MC",
+  "reviewer": "ReviewPlanTime",
+  "scenario_id": "schedule.time.16",
+  "schema": 2,
+  "worktree_dirty": false
+}

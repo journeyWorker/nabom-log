@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.21: the card of a report the day's limit turned away > app.feedbackform.21: its kind line says what was sent and on which day, and 다시 보내기 is off, with the day to wait for, until the device's day is over"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5c00a0dff69a626592f71f469f52aecfc36e229bc0fad4cfdd8cc1c5a9c04def",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.21",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T16:34:43.357340Z",
+  "attachments": [
+    {
+      "case": "app.logout.03: 취소 in the question > app.logout.03: nothing is taken off the device and the person is still signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "35ea9fa2e68789690affb0b8faae60c155ed9ae2f894b92d6c35651f4641aac4"
+    }
+  ],
+  "code_tree": "eab2c32be6cb2bb3ba8d1ad3bdcf469fbc9d26cb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "0a701e1a9d068af2bd0f68f42fcb3565b1a7392a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.logout.03",
+  "schema": 1,
+  "staging_id": "492a66d7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

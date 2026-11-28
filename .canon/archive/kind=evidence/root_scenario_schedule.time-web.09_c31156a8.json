@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.09: an address in a memo is pressed to open > schedule.time-web.09: an http(s) address is a link to a new tab that cannot reach the app, and a text that is not one is not a link",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.09: an address in a memo is pressed to open > schedule.time-web.09: a memo with no address has no list of them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.09: the addresses of a memo > schedule.time-web.09: http and https addresses are links, their sentence's punctuation is not, and each is one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.09: the addresses of a memo > schedule.time-web.09: a text that is not an http(s) address is not a link",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "schedule.time-web.09",
+  "schema": 1,
+  "staging_id": "4b04ff5f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

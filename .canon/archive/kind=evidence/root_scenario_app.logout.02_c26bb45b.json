@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T06:12:50.313742Z",
+  "attachments": [
+    {
+      "case": "app.logout.02: signing out with writes that cannot go > app.logout.02: the question says how many are lost, and the answer takes everything off the device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "da07b4cb3356d528421a09efc1f82b40dec556ee9f92855228669e2e26dc7355"
+    }
+  ],
+  "code_tree": "22524b1a654ea89f5e4af8c65768dce881d45cb2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "0e4101374714bd44f6c46585f3e49dbaa5cb65bd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 19,
+  "scenario_id": "app.logout.02",
+  "schema": 1,
+  "staging_id": "826bb421",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

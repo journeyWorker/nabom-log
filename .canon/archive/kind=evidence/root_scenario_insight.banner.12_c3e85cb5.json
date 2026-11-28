@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T03:44:03.692796Z",
+  "attachments": [
+    {
+      "case": "insight.banner.12: the page of a month > insight.banner.12: this month has no way into its page, a month that is over opens it, and its last line is there although most was left open",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/banner-junit.xml",
+      "sha256": "16ff5b48bad3965978221904298b839d038497e5a4a8a0666f18fc277d826d04"
+    }
+  ],
+  "code_tree": "1edc4e47a8f7540e806575e7f5c3069840a1cbea",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/banner-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed: insight.banner.12 on any day of the month"
+  },
+  "evidence_sha": "d4fd2dfda07041a008bab4a9fbc975dce97ea3f2",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 42,
+  "scenario_id": "insight.banner.12",
+  "schema": 1,
+  "staging_id": "9dae0abb",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewMulti",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T00:26:24.088728Z",
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "kind": "review",
+  "pin": "dc7429ba9c4c62c3cb5e89004fbd461efedc33c1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.30: a window of another build > app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a8a3d6015d10c2b22f5b9049969e02c86fb19618d0338eb7fa9f5ab51026f1cd",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8D6ATYR2FTZYJSJFMKFK22P",
+  "reviewer": "ReviewMulti",
+  "scenario_id": "app.offline.30",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:36:07.675128Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.08: the reports a person sent > app.feedbackform.08: each shows its kind, its day, its first line and its state, the latest first",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    },
+    {
+      "case": "app.feedbackform.08: the state is read when the list is opened > app.feedbackform.08: an issue that was closed since the list was last open shows as 반영됨 on the next open, however soon",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    }
+  ],
+  "code_tree": "e27b111a7390913271d9dfbe53b9fa377f5941b7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "fae1a98a78b6ee24170ae84289cdf39d5481cbc0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.feedbackform.08",
+  "schema": 1,
+  "staging_id": "d88e4e4d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

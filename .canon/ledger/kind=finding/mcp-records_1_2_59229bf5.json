@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review9",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T18:51:48.704742Z",
+  "change_id": "mcp-records",
+  "code_tree": "1e15db47a96ef21c04237840e81a582f8398f008",
+  "disposition": "fixed",
+  "file_ref": "apps/api/src/edge-http/mcp/index.ts:102-121",
+  "introduced_by": "fcabfb559e1b1f2281bb31e5fa18d7359a4cbc49",
+  "kind": "finding",
+  "resolution_code_tree": "32394825b56750bbf8e2aa2bd9f5a303916a96ed",
+  "resolution_sha": "98fd9bf12e525caf44ab88c5c90961b54be879de",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "038e76b8b57910be3577c097160e920b64c25d56",
+  "reviewer": "Review9",
+  "round": 1,
+  "scenario_ids": [
+    "mcp.records.03"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[Standards] redactDays only runs on collection === 'days' and only redacts 'line'/'diary'. Calling insights.list with include: ['moments'] returns moments[].diaryLines and moments[].line unredacted.",
+  "worktree_dirty": false
+}

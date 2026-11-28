@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:19.657962Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:routine.more.11: what brings no ttongguri > routine.more.11: sticking a routine sticker, doing a plan on its day and postponing one show none, and the acorn the day already had on opening neither"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a42e3cc9febd9f9efd6235b9a82a37fa70c05a2adaa2e83fde2ac6f1abb58539",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/extra-sticker/brief.md"
+  },
+  "review_id": "01M8ASHDT93P1HAW42280FK9MZ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "routine.more.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

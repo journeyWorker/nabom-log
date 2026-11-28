@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:27.358534Z",
+  "change_id": "access-token",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "개인 token 발급·폐기 (CLI·MCP 인증)",
+  "title": "access-token"
+}

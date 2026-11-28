@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T06:12:47.847304Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.01: a report is sent with what the screen showed > app.feedbackform.01: kind and words are sent, the page leaves with a sent mark once the server has them, and the server got the context as it was shown",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "da07b4cb3356d528421a09efc1f82b40dec556ee9f92855228669e2e26dc7355"
+    },
+    {
+      "case": "app.feedbackform.01: a report is sent with what the screen showed > app.feedbackform.01: the page waits for the server's answer: the button is waiting, no sent mark is up before it, and the mark leads to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "da07b4cb3356d528421a09efc1f82b40dec556ee9f92855228669e2e26dc7355"
+    }
+  ],
+  "code_tree": "22524b1a654ea89f5e4af8c65768dce881d45cb2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "0e4101374714bd44f6c46585f3e49dbaa5cb65bd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 63,
+  "scenario_id": "app.feedbackform.01",
+  "schema": 1,
+  "staging_id": "cb9a1021",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

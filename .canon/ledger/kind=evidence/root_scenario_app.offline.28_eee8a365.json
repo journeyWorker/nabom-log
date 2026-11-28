@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:06:06.334714Z",
+  "attachments": [
+    {
+      "case": "app.offline.28: a window behind another tab > app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/windows-junit.xml",
+      "sha256": "85074e7788a4222883a7858f43ab25649402c1efd9eabd122d57c0bfad73d811"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (windows part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 79,
+  "scenario_id": "app.offline.28",
+  "schema": 1,
+  "staging_id": "79cef686",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

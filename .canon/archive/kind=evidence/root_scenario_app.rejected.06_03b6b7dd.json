@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:50:02.650811Z",
+  "attachments": [
+    {
+      "case": "app.rejected.06: another account > app.rejected.06: signing out asks, then the first account's records are off the device, so the second never sees them and the first does not get them back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.rejected.06: another account > app.rejected.06: when the login lapses the first account's records stay in its own store, the second never sees them, and they are back when the first signs in again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 36,
+  "scenario_id": "app.rejected.06",
+  "schema": 1,
+  "staging_id": "c05147c1",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

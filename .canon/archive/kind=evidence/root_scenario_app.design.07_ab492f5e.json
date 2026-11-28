@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T04:25:53.971876Z",
+  "attachments": [
+    {
+      "case": "app.design.07: a screen with two filled green buttons is reported > app.design.07: two buttons of the default look are two, a quiet one and a soft one are not, and a button that is hidden behind a layer is not counted",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "e108beb3d29143ab63e6842a5c31515b591b97a9b00901009672247baf616dd6"
+    }
+  ],
+  "code_tree": "4bbb16b2346c490a012bc8840a7e0a696af67ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9a6bcd9afb22601b382a76dd99cc2d12a615bd35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "app.design.07",
+  "schema": 1,
+  "staging_id": "6897fae5",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

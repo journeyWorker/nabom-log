@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T18:25:00.836569Z",
+  "attachments": [
+    {
+      "case": "the time a plan really took > schedule.actual.04: an end that is not after the start, a time that is not a time, a plan not done, a plan with no time and one that is not there are refused and nothing is written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/actual-time/junit.xml",
+      "sha256": "c0b84a397704bf85bd0a74a1484c3b02a2bbce7457a8cf976ba904933a2fc10d"
+    }
+  ],
+  "code_tree": "cfafb2c27739bc1f79bece6b3043a52c4e27c6d0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/actual-time/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.actual.04 test passes"
+  },
+  "evidence_sha": "adc4d7cae8772876541c65e128f4b4976d848859",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "schedule.actual.04",
+  "schema": 1,
+  "staging_id": "a4e0f889",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:32.440915Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.24: reads that failed for want of a connection are read again > app.offline.24: it goes on only while the device is online and until it is stopped, and a refusal of the server is not read again",
+          "junit:app.offline.24: reads that failed for want of a connection are read again > app.offline.24: now, then after 2s, 4s and so on while they still fail, and no more when one is answered",
+          "junit:app.offline.24: reads that failed for want of a connection are read again > app.offline.24: the waits double up to 30 seconds and stay there",
+          "junit:app.offline.24: the calendar when the connection comes back > app.offline.24: the line that says it is the last seen one is gone within seconds, though each read is lost the first two times"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a1ecc339ef7b795621f2fef86846810b6dcfa00a28ecefeb153f1a8649d3ed71",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CSF3GRVHPZ4RHYFTKG6DFV",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.offline.24",
+  "schema": 2,
+  "worktree_dirty": false
+}

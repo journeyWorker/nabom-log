@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.898586Z",
+  "change_id": "month-banner",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "insight"
+  ],
+  "summary": "월간 인사이트 배너",
+  "title": "month-banner"
+}

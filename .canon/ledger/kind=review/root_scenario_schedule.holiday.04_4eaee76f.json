@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewHoliday",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:35:44.226696Z",
+  "code_tree": "88c377dca8a9a2b755128a655ea124c9232d3a50",
+  "kind": "review",
+  "pin": "77511c91c06d628480c4f607fe376d0a34acb79b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:holiday: the red days of South Korea > schedule.holiday.04: a failed fetch keeps the table and a later good one replaces it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "77b42c316dcacea36dfab33c5301d463cacb34d89f195627afc1de6e1598623c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/kr-holidays/brief.md"
+  },
+  "review_id": "01M8DDQN72JNDYTB3ZXEX44XBY",
+  "reviewer": "ReviewHoliday",
+  "scenario_id": "schedule.holiday.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T02:37:10.491570Z",
+  "attachments": [
+    {
+      "case": "holiday: the red days of South Korea > schedule.holiday.11: a calendar over half a megabyte is a failure and the table is kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/kr-holidays/junit-limits.xml",
+      "sha256": "bc59755567d99a25616c59e7b8a3f8205bf9854b873eb2bdaddd53b49a98b279"
+    },
+    {
+      "case": "the public calendar is taken within limits > schedule.holiday.11: a calendar that does not come in time is a failure at the time limit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/kr-holidays/junit-limits.xml",
+      "sha256": "bc59755567d99a25616c59e7b8a3f8205bf9854b873eb2bdaddd53b49a98b279"
+    },
+    {
+      "case": "the public calendar is taken within limits > schedule.holiday.11: a body over the size limit is a failure whether it says its size or not, and one at the limit is taken",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/kr-holidays/junit-limits.xml",
+      "sha256": "bc59755567d99a25616c59e7b8a3f8205bf9854b873eb2bdaddd53b49a98b279"
+    }
+  ],
+  "code_tree": "f2b481f6f10fb78c94a62f0ffe3fba148a87937f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/kr-holidays/junit-limits.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.holiday.11 test passes"
+  },
+  "evidence_sha": "77511c91c06d628480c4f607fe376d0a34acb79b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "schedule.holiday.11",
+  "schema": 1,
+  "staging_id": "58b96220",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:06:45.281434Z",
+  "change_id": "someday-list",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "언젠가 할 일 목록 (날짜 없는 할 일)",
+  "title": "someday-list"
+}

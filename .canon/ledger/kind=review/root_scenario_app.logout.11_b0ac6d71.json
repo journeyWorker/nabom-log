@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewMulti",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T00:26:24.088728Z",
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "kind": "review",
+  "pin": "dc7429ba9c4c62c3cb5e89004fbd461efedc33c1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.11: signing out while another window of the device does not answer > app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again",
+          "junit:app.logout.11: signing out while another window of the device does not answer > app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "0ffb7ecc9cfffd9b3be30f2bdd95131279596f78108eea487fa7d676b6b3da1b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8D6ATYR2FTZYJSJFMKFK22P",
+  "reviewer": "ReviewMulti",
+  "scenario_id": "app.logout.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

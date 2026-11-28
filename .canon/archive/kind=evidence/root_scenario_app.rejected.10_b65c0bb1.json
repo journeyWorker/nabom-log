@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:00:42.166847Z",
+  "attachments": [
+    {
+      "case": "app.rejected.10: the app does not send a refused record by itself > app.rejected.10: opened again, and the connection gone and back, the record stays and nothing is sent",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "7f9586d24d0ff99236151e4684c6df31e2f418d9b7d3a4c33b9b016616751d81"
+    }
+  ],
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "3ba1ed38162f576ee64946adc3cbeb32fcfa4d22",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "app.rejected.10",
+  "schema": 1,
+  "staging_id": "3cfee851",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

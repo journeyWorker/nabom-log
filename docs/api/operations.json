@@ -1,0 +1,2712 @@
+[
+  {
+    "name": "tokens.list",
+    "method": "GET",
+    "path": "/v1/tokens",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "List your access tokens: their names, modes and days, never their values",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "token",
+      "list"
+    ]
+  },
+  {
+    "name": "tokens.list",
+    "method": "QUERY",
+    "path": "/v1/tokens",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "List your access tokens: their names, modes and days, never their values",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "token",
+      "list"
+    ]
+  },
+  {
+    "name": "tokens.create",
+    "method": "POST",
+    "path": "/v1/tokens",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "write",
+    "summary": "Make an access token for the CLI or an MCP client: its value is shown once, here, and a browser login is needed",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "ACCESS_DENIED",
+      "TOKEN_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "token",
+      "create"
+    ]
+  },
+  {
+    "name": "tokens.delete",
+    "method": "DELETE",
+    "path": "/v1/tokens/{id}",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "destructive",
+    "summary": "Revoke an access token: it is refused from the next request on",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "TOKEN_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "token",
+      "delete"
+    ]
+  },
+  {
+    "name": "invites.list",
+    "method": "GET",
+    "path": "/v1/invites",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "List the invites",
+    "audience": [
+      "operator"
+    ],
+    "surfaces": [
+      "http",
+      "cli"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "invite",
+      "list"
+    ]
+  },
+  {
+    "name": "invites.list",
+    "method": "QUERY",
+    "path": "/v1/invites",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "List the invites",
+    "audience": [
+      "operator"
+    ],
+    "surfaces": [
+      "http",
+      "cli"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "invite",
+      "list"
+    ]
+  },
+  {
+    "name": "invites.create",
+    "method": "POST",
+    "path": "/v1/invites",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "write",
+    "summary": "Invite an email: it can sign in from the next sign-in on",
+    "audience": [
+      "operator"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ACCESS_DENIED",
+      "INVITE_CONFLICT",
+      "INVITE_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "invite",
+      "create"
+    ]
+  },
+  {
+    "name": "invites.delete",
+    "method": "DELETE",
+    "path": "/v1/invites/{id}",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "destructive",
+    "summary": "Cancel an invite: that person is refused from their next request on",
+    "audience": [
+      "operator"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ACCESS_DENIED",
+      "INVITE_CONFLICT",
+      "INVITE_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "invite",
+      "delete"
+    ]
+  },
+  {
+    "name": "whoami",
+    "method": "GET",
+    "path": "/v1/whoami",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "Show who you are",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "whoami"
+    ]
+  },
+  {
+    "name": "feedback-reports.list",
+    "method": "GET",
+    "path": "/v1/feedback-reports",
+    "plugin": "app",
+    "port": "app/App",
+    "effect": "read",
+    "summary": "List the reports you sent, newest first, each with where it stands; a state that could not be read now is the last one known",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "feedback-report",
+      "list"
+    ]
+  },
+  {
+    "name": "feedback-reports.list",
+    "method": "QUERY",
+    "path": "/v1/feedback-reports",
+    "plugin": "app",
+    "port": "app/App",
+    "effect": "read",
+    "summary": "List the reports you sent, newest first, each with where it stands; a state that could not be read now is the last one known",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "feedback-report",
+      "list"
+    ]
+  },
+  {
+    "name": "feedback-reports.create",
+    "method": "POST",
+    "path": "/v1/feedback-reports",
+    "plugin": "app",
+    "port": "app/App",
+    "effect": "write",
+    "summary": "Send a suggestion or a trouble with what the device shows beside it; the answer is `sent` and the report becomes an issue afterwards, whenever GitHub can be reached (the same id is the same report)",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "FEEDBACK_COUNT_TOO_LARGE",
+      "FEEDBACK_UNAVAILABLE",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "feedback-report",
+      "create"
+    ]
+  },
+  {
+    "name": "status",
+    "method": "GET",
+    "path": "/v1/status",
+    "plugin": "app",
+    "port": "app/App",
+    "effect": "read",
+    "summary": "Show the service and its build",
+    "audience": [
+      "anyone"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [],
+    "cli": [
+      "status"
+    ]
+  },
+  {
+    "name": "exports.create",
+    "method": "POST",
+    "path": "/v1/exports",
+    "plugin": "data",
+    "port": "data/Data",
+    "effect": "write",
+    "summary": "Ask for an export of all your records; it is made in steps and the answer is `pending` until it is ready (the same id is the same export)",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "EXPORT_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "export",
+      "create"
+    ]
+  },
+  {
+    "name": "exports.get",
+    "method": "GET",
+    "path": "/v1/exports/{id}",
+    "plugin": "data",
+    "port": "data/Data",
+    "effect": "read",
+    "summary": "Read an export's state; a ready one is received at `GET /v1/exports/{id}/bundle` (the bundle), `/calendar` and `/someday` (iCalendar)",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "EXPORT_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "export",
+      "get"
+    ]
+  },
+  {
+    "name": "imports.get",
+    "method": "GET",
+    "path": "/v1/imports/{id}",
+    "plugin": "data",
+    "port": "data/Data",
+    "effect": "read",
+    "summary": "Read a file's preview and the progress of its restore. The preview is made by `POST /v1/imports?id=imp_…` with the bundle as the body",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "IMPORT_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "import",
+      "get"
+    ]
+  },
+  {
+    "name": "imports.apply",
+    "method": "POST",
+    "path": "/v1/imports/{id}/apply",
+    "plugin": "data",
+    "port": "data/Data",
+    "effect": "destructive",
+    "summary": "Restore a previewed file into your records, with the preview's confirmation number: records are added and never overwritten; the answer is `applying` while the server works",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "IMPORT_NOT_FOUND",
+      "IMPORT_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "import",
+      "apply"
+    ]
+  },
+  {
+    "name": "imports.delete",
+    "method": "DELETE",
+    "path": "/v1/imports/{id}",
+    "plugin": "data",
+    "port": "data/Data",
+    "effect": "destructive",
+    "summary": "Close a preview that was not applied; nothing of your records changes",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "IMPORT_NOT_FOUND",
+      "IMPORT_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "import",
+      "delete"
+    ]
+  },
+  {
+    "name": "events.summarize",
+    "method": "QUERY",
+    "path": "/v1/events/summarize",
+    "plugin": "data",
+    "port": "data/Data",
+    "effect": "read",
+    "summary": "Count the events after a position, by range of the calendar",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "event",
+      "summarize"
+    ]
+  },
+  {
+    "name": "holidays.list",
+    "method": "GET",
+    "path": "/v1/holidays",
+    "plugin": "holiday",
+    "port": "holiday/Holiday",
+    "effect": "read",
+    "summary": "List the public holidays of South Korea, the red days, in the order of the day",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "holiday",
+      "list"
+    ]
+  },
+  {
+    "name": "holidays.list",
+    "method": "QUERY",
+    "path": "/v1/holidays",
+    "plugin": "holiday",
+    "port": "holiday/Holiday",
+    "effect": "read",
+    "summary": "List the public holidays of South Korea, the red days, in the order of the day",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "holiday",
+      "list"
+    ]
+  },
+  {
+    "name": "insights.list",
+    "method": "GET",
+    "path": "/v1/insights",
+    "plugin": "insight",
+    "port": "insight/Insight",
+    "effect": "read",
+    "summary": "Read the numbers of months as of a day: the plans, and with `include` the routines, the moods, the photos and the moments",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "insight",
+      "list"
+    ]
+  },
+  {
+    "name": "insights.list",
+    "method": "QUERY",
+    "path": "/v1/insights",
+    "plugin": "insight",
+    "port": "insight/Insight",
+    "effect": "read",
+    "summary": "Read the numbers of months as of a day: the plans, and with `include` the routines, the moods, the photos and the moments",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "insight",
+      "list"
+    ]
+  },
+  {
+    "name": "days.list",
+    "method": "GET",
+    "path": "/v1/days",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "List the days that hold something that is left, with conditions; the diary is only its length here",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "list"
+    ]
+  },
+  {
+    "name": "days.list",
+    "method": "QUERY",
+    "path": "/v1/days",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "List the days that hold something that is left, with conditions; the diary is only its length here",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "list"
+    ]
+  },
+  {
+    "name": "days.get",
+    "method": "GET",
+    "path": "/v1/days/{id}",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "Read one day whole, with its diary; a day with nothing left is just its day",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "get"
+    ]
+  },
+  {
+    "name": "days.mood",
+    "method": "POST",
+    "path": "/v1/days/{id}/mood",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Choose the emotion of a day that has come; another choice replaces it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "INPUT_INVALID",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "mood"
+    ]
+  },
+  {
+    "name": "days.clear-mood",
+    "method": "POST",
+    "path": "/v1/days/{id}/clear-mood",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "destructive",
+    "summary": "Take the emotion off a day; the journal keeps that it was chosen and taken off",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "INPUT_INVALID",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "clear-mood"
+    ]
+  },
+  {
+    "name": "days.line",
+    "method": "POST",
+    "path": "/v1/days/{id}/line",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Write the line of a day that has come; an empty one takes it away",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "INPUT_INVALID",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "line"
+    ]
+  },
+  {
+    "name": "days.diary",
+    "method": "POST",
+    "path": "/v1/days/{id}/diary",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Save the diary of a day that has come, whole; the last save is what the day shows",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "INPUT_INVALID",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "diary"
+    ]
+  },
+  {
+    "name": "emotions.list",
+    "method": "GET",
+    "path": "/v1/emotions",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "List your emotions, hidden ones too",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "list"
+    ]
+  },
+  {
+    "name": "emotions.list",
+    "method": "QUERY",
+    "path": "/v1/emotions",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "List your emotions, hidden ones too",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "list"
+    ]
+  },
+  {
+    "name": "emotions.create",
+    "method": "POST",
+    "path": "/v1/emotions",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Add an emotion: a name of one to eight characters and one emoji",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "create"
+    ]
+  },
+  {
+    "name": "emotions.update",
+    "method": "PATCH",
+    "path": "/v1/emotions/{id}",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Change the name or the emoji of an emotion; the days it was chosen on show the new ones",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "update"
+    ]
+  },
+  {
+    "name": "emotions.hide",
+    "method": "POST",
+    "path": "/v1/emotions/{id}/hide",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Take an emotion out of the choice; the days it was chosen on keep it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "hide"
+    ]
+  },
+  {
+    "name": "emotions.show",
+    "method": "POST",
+    "path": "/v1/emotions/{id}/show",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Bring a hidden emotion back into the choice",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "show"
+    ]
+  },
+  {
+    "name": "emotions.reorder",
+    "method": "POST",
+    "path": "/v1/emotions/reorder",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Put the emotions in this order",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED",
+      "INPUT_INVALID"
+    ],
+    "cli": [
+      "emotion",
+      "reorder"
+    ]
+  },
+  {
+    "name": "photos.list",
+    "method": "GET",
+    "path": "/v1/photos",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "List the photos that are on days, with conditions; each has its day and its place on it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "photo",
+      "list"
+    ]
+  },
+  {
+    "name": "photos.list",
+    "method": "QUERY",
+    "path": "/v1/photos",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "read",
+    "summary": "List the photos that are on days, with conditions; each has its day and its place on it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "photo",
+      "list"
+    ]
+  },
+  {
+    "name": "photos.attach",
+    "method": "POST",
+    "path": "/v1/photos/{id}/attach",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Put an uploaded photo on a day that has come; a photo is on one day only",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PHOTO_NOT_FOUND",
+      "PHOTO_CONFLICT",
+      "STORE_FAILED",
+      "INPUT_INVALID"
+    ],
+    "cli": [
+      "photo",
+      "attach"
+    ]
+  },
+  {
+    "name": "photos.detach",
+    "method": "POST",
+    "path": "/v1/photos/{id}/detach",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "destructive",
+    "summary": "Take a photo off its day; the file stays and the journal keeps the fact",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PHOTO_NOT_FOUND",
+      "PHOTO_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "photo",
+      "detach"
+    ]
+  },
+  {
+    "name": "routines.list",
+    "method": "GET",
+    "path": "/v1/routines",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "read",
+    "summary": "List your routines, archived ones too (their past stickers keep their names)",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "routine",
+      "list"
+    ]
+  },
+  {
+    "name": "routines.list",
+    "method": "QUERY",
+    "path": "/v1/routines",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "read",
+    "summary": "List your routines, archived ones too (their past stickers keep their names)",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "routine",
+      "list"
+    ]
+  },
+  {
+    "name": "routines.create",
+    "method": "POST",
+    "path": "/v1/routines",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "Make a routine: a name, a color and the weekdays it is planned on",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "routine",
+      "create"
+    ]
+  },
+  {
+    "name": "routines.update",
+    "method": "PATCH",
+    "path": "/v1/routines/{id}",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "Change the name, the color or the weekdays of a routine",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "routine",
+      "update"
+    ]
+  },
+  {
+    "name": "routines.archive",
+    "method": "POST",
+    "path": "/v1/routines/{id}/archive",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "destructive",
+    "summary": "Archive a routine from today (tomorrow when today has a sticker); its past stays",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "routine",
+      "archive"
+    ]
+  },
+  {
+    "name": "routines.reorder",
+    "method": "POST",
+    "path": "/v1/routines/reorder",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "Put the active routines in this order",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "routine",
+      "reorder"
+    ]
+  },
+  {
+    "name": "stickers.list",
+    "method": "GET",
+    "path": "/v1/stickers",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "read",
+    "summary": "List your stickers, with conditions",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "sticker",
+      "list"
+    ]
+  },
+  {
+    "name": "stickers.list",
+    "method": "QUERY",
+    "path": "/v1/stickers",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "read",
+    "summary": "List your stickers, with conditions",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "sticker",
+      "list"
+    ]
+  },
+  {
+    "name": "stickers.create",
+    "method": "POST",
+    "path": "/v1/stickers",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "sticker",
+      "create"
+    ]
+  },
+  {
+    "name": "stickers.delete",
+    "method": "DELETE",
+    "path": "/v1/stickers/{id}",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "destructive",
+    "summary": "Take a sticker off; the journal keeps that it was stuck and taken off",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "sticker",
+      "delete"
+    ]
+  },
+  {
+    "name": "rest-periods.list",
+    "method": "GET",
+    "path": "/v1/rest-periods",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "read",
+    "summary": "List the days off of each routine",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rest-period",
+      "list"
+    ]
+  },
+  {
+    "name": "rest-periods.list",
+    "method": "QUERY",
+    "path": "/v1/rest-periods",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "read",
+    "summary": "List the days off of each routine",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rest-period",
+      "list"
+    ]
+  },
+  {
+    "name": "rest-periods.create",
+    "method": "POST",
+    "path": "/v1/rest-periods",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "Rest routines from today on: a day, or from and to, or from and a day to ask again",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rest-period",
+      "create"
+    ]
+  },
+  {
+    "name": "rest-periods.end",
+    "method": "POST",
+    "path": "/v1/rest-periods/{id}/end",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "End a rest: a rest that has not begun goes away; one that has begun ends today, or tomorrow when today has a sticker",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rest-period",
+      "end"
+    ]
+  },
+  {
+    "name": "rest-periods.extend",
+    "method": "POST",
+    "path": "/v1/rest-periods/{id}/extend",
+    "plugin": "routine",
+    "port": "routine/Routine",
+    "effect": "write",
+    "summary": "Rest longer: a new day to ask again",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "ROUTINE_NOT_FOUND",
+      "ROUTINE_CONFLICT",
+      "REST_PERIOD_NOT_FOUND",
+      "REST_PERIOD_CONFLICT",
+      "STICKER_NOT_FOUND",
+      "STICKER_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "rest-period",
+      "extend"
+    ]
+  },
+  {
+    "name": "plan-items.list",
+    "method": "GET",
+    "path": "/v1/plan-items",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "List your plan items, with conditions",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "list"
+    ]
+  },
+  {
+    "name": "plan-items.list",
+    "method": "QUERY",
+    "path": "/v1/plan-items",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "List your plan items, with conditions",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "list"
+    ]
+  },
+  {
+    "name": "plan-items.create",
+    "method": "POST",
+    "path": "/v1/plan-items",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Write a plan item on a day (all day, at a time, or over several days), or on the someday list; a to-do may hang on a plan or an event",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "create"
+    ]
+  },
+  {
+    "name": "plan-items.update",
+    "method": "PATCH",
+    "path": "/v1/plan-items/{id}",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Change the title, category, day, time, memo, place or outdoor mark of a plan item",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "update"
+    ]
+  },
+  {
+    "name": "plan-items.delete",
+    "method": "DELETE",
+    "path": "/v1/plan-items/{id}",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "destructive",
+    "summary": "Discard a plan item: it leaves the calendar and stays in the journal",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "delete"
+    ]
+  },
+  {
+    "name": "plan-items.complete",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/complete",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "complete"
+    ]
+  },
+  {
+    "name": "plan-items.reopen",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/reopen",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Mark a done plan item not done again",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "reopen"
+    ]
+  },
+  {
+    "name": "plan-items.move",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/move",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Postpone a plan item to a day or to someday, or promote a someday item to a day, at a time if one is given: it stays with a trace, a new item is made",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "move"
+    ]
+  },
+  {
+    "name": "plan-items.revert-move",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/revert-move",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Give a postponement chain back whole; only while its end is not done",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "revert-move"
+    ]
+  },
+  {
+    "name": "plan-items.record-time",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/record-time",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Write the time a plan that is done really took, on its day; the time it was planned at stays, and the numbers do not read it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "record-time"
+    ]
+  },
+  {
+    "name": "plan-items.attach",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/attach",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Hang a to-do on a plan or an event (one level, at most fifty on one plan); another parent moves it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "attach"
+    ]
+  },
+  {
+    "name": "plan-items.detach",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/detach",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Let a to-do go of the plan it hangs on: it stays, where it is",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "detach"
+    ]
+  },
+  {
+    "name": "plan-items.repeat",
+    "method": "POST",
+    "path": "/v1/plan-items/{id}/repeat",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Make a plan on one day repeat: it becomes the first occurrence of a new repeat, its words, time and memo carried over",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-item",
+      "repeat"
+    ]
+  },
+  {
+    "name": "plan-series.list",
+    "method": "GET",
+    "path": "/v1/plan-series",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "List your repeats",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-series",
+      "list"
+    ]
+  },
+  {
+    "name": "plan-series.list",
+    "method": "QUERY",
+    "path": "/v1/plan-series",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "List your repeats",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-series",
+      "list"
+    ]
+  },
+  {
+    "name": "plan-series.create",
+    "method": "POST",
+    "path": "/v1/plan-series",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Write a repeat: an RRULE from its first day, with a time, a memo and a place",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-series",
+      "create"
+    ]
+  },
+  {
+    "name": "plan-series.update",
+    "method": "PATCH",
+    "path": "/v1/plan-series/{id}",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Change a repeat for all of it or from one occurrence on; what was recorded on the days before stays",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-series",
+      "update"
+    ]
+  },
+  {
+    "name": "plan-series.delete",
+    "method": "DELETE",
+    "path": "/v1/plan-series/{id}",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "destructive",
+    "summary": "Delete a repeat from a day on (or all of it); the past stays, and so does what is done or moved on the days it no longer makes",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-series",
+      "delete"
+    ]
+  },
+  {
+    "name": "plan-series.expand",
+    "method": "QUERY",
+    "path": "/v1/plan-series/expand",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "The occurrences the repeats make between two days, with what was recorded on them",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "plan-series",
+      "expand"
+    ]
+  },
+  {
+    "name": "occurrences.complete",
+    "method": "POST",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}/complete",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Mark one occurrence done",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "complete"
+    ]
+  },
+  {
+    "name": "occurrences.reopen",
+    "method": "POST",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}/reopen",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Mark one done occurrence not done again",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "reopen"
+    ]
+  },
+  {
+    "name": "occurrences.update",
+    "method": "PATCH",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Change one occurrence on its own: its words, its time, its memo, its place",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "update"
+    ]
+  },
+  {
+    "name": "occurrences.exclude",
+    "method": "POST",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}/exclude",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "destructive",
+    "summary": "Delete one occurrence only; the repeat and the other days stay",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "exclude"
+    ]
+  },
+  {
+    "name": "occurrences.record-time",
+    "method": "POST",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}/record-time",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Write the time one occurrence that is done really took; the planned time stays",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "record-time"
+    ]
+  },
+  {
+    "name": "occurrences.move",
+    "method": "POST",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}/move",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Postpone one occurrence: it keeps a trace and a single plan item is made",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "move"
+    ]
+  },
+  {
+    "name": "occurrences.revert-move",
+    "method": "POST",
+    "path": "/v1/plan-series/{seriesId}/occurrences/{date}/revert-move",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Give a postponed occurrence back whole; only while the chain's end is not done",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "occurrence",
+      "revert-move"
+    ]
+  },
+  {
+    "name": "trial-items.list",
+    "method": "GET",
+    "path": "/v1/trial-items",
+    "plugin": "trial",
+    "port": "trial/Trial",
+    "effect": "read",
+    "summary": "List the trial items, with conditions",
+    "audience": [
+      "anyone"
+    ],
+    "surfaces": [
+      "http",
+      "cli"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "trial-item",
+      "list"
+    ]
+  },
+  {
+    "name": "trial-items.list",
+    "method": "QUERY",
+    "path": "/v1/trial-items",
+    "plugin": "trial",
+    "port": "trial/Trial",
+    "effect": "read",
+    "summary": "List the trial items, with conditions",
+    "audience": [
+      "anyone"
+    ],
+    "surfaces": [
+      "http",
+      "cli"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "trial-item",
+      "list"
+    ]
+  }
+]

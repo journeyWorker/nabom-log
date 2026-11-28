@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:18:28.311195Z",
+  "attachments": [
+    {
+      "case": "the someday tab > data.onboarding.05: with nothing written, ttongguri and 언젠가 추가 are all there is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "data.onboarding.05",
+  "schema": 1,
+  "staging_id": "6a1b0405",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.629578Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.04: the app from the home screen and in a browser tab > app.pwa.04: the iPhone's calendar offers the steps in a Safari tab, offers none once opened from the home screen, and offers them again in a tab",
+          "junit:app.pwa.04: the installed iOS app > app.pwa.04: the same iPhone and Safari offer the steps in a tab and none from the home screen"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "455d4d59290c10ca9858e800e8b7552adb584ea849f1fb8487c05dff3adf6b5d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8ASHGQ59B8HE437Y2SDE496",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.pwa.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

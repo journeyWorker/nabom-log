@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:58:58.796611Z",
+  "attachments": [
+    {
+      "case": "schedule.suggest.05: closing the card > schedule.suggest.05: 닫기 takes the card away and nothing changes: no write waits on the device, the server has none, 언젠가 is as it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "573daea22c44f9181406a243742e11a713be0a46bc014c2887ca47d5ab21ae59"
+    }
+  ],
+  "code_tree": "9c6c03057c72cbb7ece0071c37427e7402503589",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "353c9f0d85488dbc00a1e32aaf7a6f3ff89ae6c3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 32,
+  "scenario_id": "schedule.suggest.05",
+  "schema": 1,
+  "staging_id": "9005e422",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

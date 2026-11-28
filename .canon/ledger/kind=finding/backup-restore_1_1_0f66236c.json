@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review8",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T17:19:35.121982Z",
+  "change_id": "backup-restore",
+  "code_tree": "c6e541ec243dcbe5f0f6d3fc5dbd2b7387e562ff",
+  "disposition": "open",
+  "file_ref": "apps/api/src/edge-http/bundle-files.ts:64-67",
+  "introduced_by": "d6f211518234af7735efc34f6a1ee856d46a8f78",
+  "kind": "finding",
+  "reviewed_sha": "82d93063fdad80c663d0dfc3912caba0a341cabc",
+  "reviewer": "Review8",
+  "round": 1,
+  "scenario_ids": [
+    "data.restore.09"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] bundle-files.ts preview buffers the full request body via request.text before previewImport checks PREVIEW_MAX_BYTES (1.5 MB). Unlike photo-files.ts:83-85, an oversized upload is buffered into Worker memory before returning 413 IMPORT_TOO_LARGE.",
+  "worktree_dirty": false
+}

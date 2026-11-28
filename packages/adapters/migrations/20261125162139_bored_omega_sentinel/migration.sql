@@ -1,0 +1,1 @@
+ALTER TABLE `uploads` ADD `uploaded_at` integer DEFAULT 0 NOT NULL;

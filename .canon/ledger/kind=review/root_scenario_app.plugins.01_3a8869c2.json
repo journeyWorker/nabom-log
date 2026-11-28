@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:07:20.948463Z",
+  "code_tree": "b479689be5241fcfb448c010f84edc6032556c55",
+  "kind": "review",
+  "pin": "035c810504ab6bd9e944a04c74afb779bf3deadf",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:plugins > app.plugins.01: without a plugin in the setup its route and its operation are gone"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "027699aa5e9cca3978bcc2ead9beca8b729d1ffc08c2811fa2f06b9845d6caaf",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M8ASPYVMYCGBJFQ0KBZA5S7P",
+  "reviewer": "Review2",
+  "scenario_id": "app.plugins.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

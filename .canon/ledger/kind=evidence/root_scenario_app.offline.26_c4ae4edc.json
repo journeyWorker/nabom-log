@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:06:06.334714Z",
+  "attachments": [
+    {
+      "case": "app.offline.26: windows of one device in a real browser > app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/windows-junit.xml",
+      "sha256": "85074e7788a4222883a7858f43ab25649402c1efd9eabd122d57c0bfad73d811"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (windows part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 77,
+  "scenario_id": "app.offline.26",
+  "schema": 1,
+  "staging_id": "23d0f7f0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

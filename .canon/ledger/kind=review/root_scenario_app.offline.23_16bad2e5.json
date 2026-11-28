@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:32.440915Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.23: a server that cannot be reached > app.offline.23: is tried again after 1s, 2s, 4s and so on, and never more than 30s apart",
+          "junit:app.offline.23: the window that is not sending > app.offline.23: a sender that lets go in time is not stolen from: the next look sends",
+          "junit:app.offline.23: the window that is not sending > app.offline.23: looks again every 2 seconds, sends nothing for 30 seconds, then takes the lock from a sender that never finishes"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1867075663ffb835933f58a81ac6cf1dae18fc08ae84c6bc7dacbb13f1bfcd19",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CSF3GRVHPZ4RHYFTKG6DFV",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.offline.23",
+  "schema": 2,
+  "worktree_dirty": false
+}

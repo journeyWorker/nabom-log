@@ -1,0 +1,417 @@
+import { createServer } from "node:http";
+import { contractOperations, setup, specsOf } from "@nabom/contract";
+import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import {
+  FIXED_NOW,
+  setNow,
+  signInAs,
+  startApi,
+  type StartedApi,
+} from "../../../tools/test-support/api.ts";
+import { dataOf, envelopeOf, nabom, type Ran } from "./run.ts";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** A UUIDv7 made at `at`: what a device or the CLI makes for a command. */
+const uuid7 = (at = Date.now()): string => {
+  const time = at.toString(16).padStart(12, "0");
+  const random = crypto.randomUUID().replaceAll("-", "");
+  return `${time.slice(0, 8)}-${time.slice(8)}-7${random.slice(0, 3)}-8${random.slice(3, 6)}-${random.slice(6, 18)}`;
+};
+
+let api: StartedApi;
+let boss: string;
+
+beforeAll(async () => {
+  api = await startApi();
+  // the server's clock is the real one for this file: the keys the CLI makes are dated by the CLI's clock
+  setNow(Date.now());
+  boss = await signInAs(api.db, { id: "usr_boss", email: "boss@example.com" });
+});
+
+afterAll(async () => {
+  setNow(FIXED_NOW);
+  await api.close();
+});
+
+interface Reply {
+  readonly status: number;
+  // the tests read answers loosely; the contract's schemas are checked by the server
+  // oxlint-disable-next-line typescript/no-explicit-any
+  readonly body: any;
+}
+
+const http = async (
+  login: { readonly cookie?: string; readonly token?: string },
+  method: string,
+  path: string,
+  body?: unknown,
+): Promise<Reply> => {
+  const response = await fetch(`${api.url}${path}`, {
+    method,
+    headers: {
+      ...(login.cookie === undefined ? {} : { cookie: login.cookie }),
+      ...(login.token === undefined ? {} : { authorization: `Bearer ${login.token}` }),
+      ...(body === undefined ? {} : { "content-type": "application/json" }),
+      ...(method === "GET" || method === "QUERY" ? {} : { "idempotency-key": uuid7() }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  return { status: response.status, body: await response.json() };
+};
+
+interface Journey {
+  readonly id: string;
+  readonly cookie: string;
+  /** The environment of a `nabom` that may read and write. */
+  readonly env: Readonly<Record<string, string>>;
+  readonly token: string;
+}
+
+/** A person invited by the operator and signed in, with a token of the given mode: the token is `NABOM_TOKEN`. */
+const person = async (name: string, mode: "read" | "write" = "write"): Promise<Journey> => {
+  const email = `${name}@example.com`;
+  await http({ cookie: boss }, "POST", "/v1/invites", { id: `inv_${uuid7()}`, email });
+  const id = `usr_${name}`;
+  const cookie = await signInAs(api.db, { id, email });
+  const made = await http({ cookie }, "POST", "/v1/tokens", {
+    id: `tok_${uuid7()}`,
+    name: "터미널",
+    mode,
+  });
+  const token: string = made.body.data.secret;
+  return { id, cookie, token, env: { NABOM_URL: api.url, NABOM_TOKEN: token } };
+};
+
+const itemId = (): string => `itm_${uuid7()}`;
+
+const DECEMBER = { where: { on: { $gte: "2026-12-01", $lte: "2026-12-31" } } };
+
+const month = async (who: Journey) =>
+  (await http({ token: who.token }, "QUERY", "/v1/plan-items?limit=200", DECEMBER)).body.data.items;
+
+const write = (who: Journey, title: string, on: string) => {
+  const id = itemId();
+  return http({ token: who.token }, "POST", "/v1/plan-items", {
+    id,
+    title,
+    placement: { kind: "date", on },
+  }).then((reply) => ({ id, reply }));
+};
+
+const failureOf = (ran: Ran) => {
+  const envelope = envelopeOf(ran);
+  if (typeof envelope !== "object" || envelope === null || !("error" in envelope))
+    throw new Error(`not a failure: ${ran.stdout}`);
+  // oxlint-disable-next-line typescript/no-explicit-any
+  return (envelope as any).error;
+};
+
+const metaOf = (ran: Ran) => {
+  const envelope = envelopeOf(ran);
+  if (typeof envelope !== "object" || envelope === null || !("meta" in envelope))
+    throw new Error(`no meta: ${ran.stdout}`);
+  // oxlint-disable-next-line typescript/no-explicit-any
+  return (envelope as any).meta;
+};
+
+describe("access", () => {
+  test("cli.records.01: whoami shows the account of the token, the document the API gives", async () => {
+    const who = await person("cr01");
+    const ran = await nabom(["whoami", "--json"], who.env);
+    expect(ran.code).toBe(0);
+    const http_ = dataOf(
+      await (
+        await fetch(`${api.url}/v1/whoami`, { headers: { authorization: `Bearer ${who.token}` } })
+      ).text(),
+    );
+    expect(envelopeOf(ran)).toMatchObject({ ok: true, data: http_ });
+    expect(JSON.stringify(http_)).toContain("usr_cr01");
+  });
+
+  test("cli.records.02: without a token nothing is sent and the settings of the app are named; a rejected token is the server's answer", async () => {
+    let requests = 0;
+    const server = createServer((_request, response) => {
+      requests += 1;
+      response.end();
+    });
+    const listening = Promise.withResolvers<void>();
+    server.listen(0, "127.0.0.1", () => listening.resolve());
+    await listening.promise;
+    const address = server.address();
+    if (address === null || typeof address === "string") throw new Error("no port");
+    const missing = await nabom(["plan-item", "list", "--json"], {
+      NABOM_URL: `http://127.0.0.1:${address.port}`,
+    });
+    const closed = Promise.withResolvers<void>();
+    server.close(() => closed.resolve());
+    await closed.promise;
+    expect(missing.code).toBe(2);
+    expect(requests).toBe(0);
+    expect(failureOf(missing)).toMatchObject({ code: "AUTH_REQUIRED" });
+    expect(failureOf(missing).hint).toContain("settings of the app");
+    const rejected = await nabom(["whoami", "--json"], {
+      NABOM_URL: api.url,
+      NABOM_TOKEN: `nbm_${"x".repeat(43)}`,
+    });
+    expect(rejected.code).toBe(2);
+    expect(failureOf(rejected)).toMatchObject({ code: "AUTH_REQUIRED" });
+    expect(failureOf(rejected).message).toContain("settings of the app");
+  });
+});
+
+describe("reading", () => {
+  test("cli.records.03: a month's items are listed and the cursor opens the next page", async () => {
+    const who = await person("cr03");
+    await write(who, "하나", "2026-12-01");
+    await write(who, "둘", "2026-12-02");
+    await write(who, "셋", "2026-12-03");
+    await write(who, "다음 달", "2027-01-05");
+    const filter = JSON.stringify(DECEMBER.where);
+    const first = await nabom(
+      ["plan-item", "list", "--filter", filter, "--limit", "2", "--json"],
+      who.env,
+    );
+    expect(first.code).toBe(0);
+    const firstData = dataOf(first.stdout);
+    // oxlint-disable-next-line typescript/no-explicit-any
+    const page: any = firstData;
+    expect(page.items).toHaveLength(2);
+    const { nextCursor } = metaOf(first).page;
+    expect(typeof nextCursor).toBe("string");
+    const second = await nabom(
+      ["plan-item", "list", "--filter", filter, "--limit", "2", "--cursor", nextCursor, "--json"],
+      who.env,
+    );
+    expect(second.code).toBe(0);
+    // oxlint-disable-next-line typescript/no-explicit-any
+    const rest: any = dataOf(second.stdout);
+    expect(rest.items).toHaveLength(1);
+    const titles = [...page.items, ...rest.items].map((item: { title: string }) => item.title);
+    expect(titles).toEqual(["하나", "둘", "셋"]);
+  });
+
+  test("cli.records.04: a field the collection does not allow is refused and named", async () => {
+    const who = await person("cr04");
+    const ran = await nabom(
+      ["plan-item", "list", "--filter", '{"secret":{"$eq":1}}', "--json"],
+      who.env,
+    );
+    expect(ran.code).toBe(2);
+    expect(failureOf(ran)).toMatchObject({ code: "QUERY_INVALID" });
+    expect(failureOf(ran).field).toContain("secret");
+  });
+
+  test("cli.records.13: event summarize --after counts the events after a position by scope", async () => {
+    const who = await person("cr13");
+    await write(who, "기록", "2026-12-04");
+    const ran = await nabom(["event", "summarize", "--after", "0", "--json"], who.env);
+    expect(ran.code).toBe(0);
+    const answered = await http({ token: who.token }, "QUERY", "/v1/events/summarize", {
+      where: { seq: { $gt: 0 } },
+      groupBy: ["scope"],
+    });
+    expect(envelopeOf(ran)).toMatchObject({ ok: true, data: answered.body.data });
+    expect(JSON.stringify(answered.body.data)).toContain("schedule:month");
+  });
+});
+
+describe("writing", () => {
+  test("cli.records.05: a plan item written by the command is in the month of the app", async () => {
+    const who = await person("cr05");
+    const ran = await nabom(
+      ["plan-item", "create", "--title", "산책", "--on", "2026-12-05", "--json"],
+      who.env,
+    );
+    expect(ran.code).toBe(0);
+    expect(await month(who)).toMatchObject([{ title: "산책", placement: { on: "2026-12-05" } }]);
+  });
+
+  test("cli.records.06: input the server refuses exits 2 with the cause and writes nothing", async () => {
+    const who = await person("cr06");
+    const ran = await nabom(
+      ["plan-item", "create", "--title", "없는 날", "--on", "2026-13-45", "--json"],
+      who.env,
+    );
+    expect(ran.code).toBe(2);
+    expect(failureOf(ran)).toMatchObject({ code: "INPUT_INVALID" });
+    const missing = await nabom(["plan-item", "create", "--on", "2026-12-05", "--json"], who.env);
+    expect(missing.code).toBe(2);
+    expect(failureOf(missing)).toMatchObject({ code: "USAGE" });
+    expect(await month(who)).toHaveLength(0);
+  });
+
+  test("cli.records.09: the same --operation twice is one plan item, and a key nabom makes is printed", async () => {
+    const who = await person("cr09");
+    const key = uuid7();
+    const args = [
+      "plan-item",
+      "create",
+      "--title",
+      "한 번만",
+      "--on",
+      "2026-12-06",
+      "--operation",
+      key,
+    ];
+    const first = await nabom([...args, "--json"], who.env);
+    const second = await nabom([...args, "--json"], who.env);
+    expect([first.code, second.code]).toEqual([0, 0]);
+    expect(dataOf(second.stdout)).toEqual(dataOf(first.stdout));
+    expect(await month(who)).toHaveLength(1);
+    expect(metaOf(first)["x-operation"]).toBeUndefined();
+    const made = await nabom(
+      ["plan-item", "create", "--title", "키는 내가", "--on", "2026-12-07", "--json"],
+      who.env,
+    );
+    expect(made.code).toBe(0);
+    expect(metaOf(made)["x-operation"]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7/);
+    const text = await nabom(
+      ["plan-item", "create", "--title", "글로 봄", "--on", "2026-12-08"],
+      who.env,
+    );
+    expect(text.stdout).toMatch(/operation: [0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-/);
+  });
+
+  test("cli.records.10: a key older than 90 days is refused with the reason to use a new key", async () => {
+    const who = await person("cr10");
+    const old = uuid7(Date.now() - 100 * DAY_MS);
+    const ran = await nabom(
+      [
+        "plan-item",
+        "create",
+        "--title",
+        "옛 키",
+        "--on",
+        "2026-12-09",
+        "--operation",
+        old,
+        "--json",
+      ],
+      who.env,
+    );
+    expect(ran.code).toBe(2);
+    expect(failureOf(ran)).toMatchObject({ code: "OPERATION_EXPIRED" });
+    expect(failureOf(ran).hint).toContain("new key");
+    expect(await month(who)).toHaveLength(0);
+  });
+
+  test("cli.records.14: a token that only reads cannot write, and the server's refusal is shown", async () => {
+    const who = await person("cr14", "read");
+    const ran = await nabom(
+      ["plan-item", "create", "--title", "읽기 전용", "--on", "2026-12-10", "--json"],
+      who.env,
+    );
+    expect(ran.code).toBe(2);
+    expect(failureOf(ran)).toMatchObject({ code: "ACCESS_DENIED" });
+    expect(failureOf(ran).message).toContain("settings of the app");
+    expect(await month(who)).toHaveLength(0);
+    expect((await nabom(["plan-item", "list", "--json"], who.env)).code).toBe(0);
+  });
+});
+
+describe("what cannot be undone", () => {
+  test("cli.records.07: a delete committed with the preview's digest discards the item and the journal has it", async () => {
+    const who = await person("cr07");
+    const { id } = await write(who, "지울 것", "2026-12-11");
+    const preview = await nabom(["plan-item", "delete", id, "--json"], who.env);
+    expect(preview.code).toBe(0);
+    // oxlint-disable-next-line typescript/no-explicit-any
+    const { planDigest } = dataOf(preview.stdout) as any;
+    const ran = await nabom(
+      ["plan-item", "delete", id, "--commit", "--plan-digest", planDigest, "--json"],
+      who.env,
+    );
+    expect(ran.code).toBe(0);
+    expect(envelopeOf(ran)).toMatchObject({ ok: true, data: { committed: true, planDigest } });
+    expect(await month(who)).toHaveLength(0);
+    const journal = await api.db
+      .prepare("SELECT type FROM journal WHERE owner = ? ORDER BY seq")
+      .bind(who.id)
+      .all<{ type: string }>();
+    expect(journal.results.map((row) => row.type)).toContain("schedule/ItemDiscarded");
+  });
+
+  test("cli.records.08: a delete without --commit only previews, a wrong digest is refused, and a wrong restore number is refused", async () => {
+    const who = await person("cr08");
+    const { id } = await write(who, "그대로", "2026-12-12");
+    const ran = await nabom(["plan-item", "delete", id, "--json"], who.env);
+    expect(ran.code).toBe(0);
+    expect(envelopeOf(ran)).toMatchObject({
+      ok: true,
+      data: { committed: false, effects: [{ target: id }] },
+    });
+    expect(metaOf(ran).next[0].argv).toContain("--commit");
+    expect(await month(who)).toHaveLength(1);
+    const stale = await nabom(
+      [
+        "plan-item",
+        "delete",
+        id,
+        "--commit",
+        "--plan-digest",
+        `sha256:${"0".repeat(64)}`,
+        "--json",
+      ],
+      who.env,
+    );
+    expect(stale.code).toBe(2);
+    expect(failureOf(stale)).toMatchObject({ code: "PLAN_STALE" });
+    const bare = await nabom(["plan-item", "delete", id, "--commit", "--json"], who.env);
+    expect(bare.code).toBe(2);
+    expect(await month(who)).toHaveLength(1);
+    // a file of this account, previewed in the app: the command only applies it with the number the preview gave
+    const made = await nabom(["export", "create", "--json"], who.env);
+    expect(made.code).toBe(0);
+    await api.advanceAll();
+    // oxlint-disable-next-line typescript/no-explicit-any
+    const exportId: string = (dataOf(made.stdout) as any).id;
+    const bundle = await fetch(`${api.url}/v1/exports/${exportId}/bundle`, {
+      headers: { cookie: who.cookie },
+    });
+    const importId = `imp_${uuid7()}`;
+    const file = await fetch(`${api.url}/v1/imports?id=${importId}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", cookie: who.cookie },
+      body: await bundle.text(),
+    });
+    expect(file.status).toBe(200);
+    const apply = ["import", "apply", importId, "--confirmation", "0".repeat(64)];
+    const applyPreview = await nabom([...apply, "--json"], who.env);
+    expect(applyPreview.code).toBe(0);
+    // oxlint-disable-next-line typescript/no-explicit-any
+    const { planDigest } = dataOf(applyPreview.stdout) as any;
+    const wrong = await nabom(
+      [...apply, "--commit", "--plan-digest", planDigest, "--json"],
+      who.env,
+    );
+    expect(wrong.code).toBe(2);
+    expect(failureOf(wrong)).toMatchObject({ code: "IMPORT_CONFLICT" });
+  });
+});
+
+describe("discovery", () => {
+  test("cli.records.11: nabom schema lists every command and the input of one", async () => {
+    const ran = await nabom(["schema", "--json"], {});
+    expect(ran.code).toBe(0);
+    // oxlint-disable-next-line typescript/no-explicit-any
+    const listed: ReadonlyArray<string> = (dataOf(ran.stdout) as any).commands.map(
+      (entry: { command: string }) => entry.command,
+    );
+    const wanted = contractOperations(specsOf(setup))
+      .filter((operation) => operation.spec.surfaces.includes("cli"))
+      .map((operation) => operation.cli.join(" "));
+    expect(wanted).toContain("plan-series create");
+    for (const command of wanted) expect(listed).toContain(command);
+    const one = await nabom(["schema", "plan-item", "create", "--json"], {});
+    expect(one.code).toBe(0);
+    for (const option of ["title", "on", "operation", "input"])
+      expect(one.stdout).toContain(`"${option}"`);
+  });
+
+  test("cli.records.12: a command that does not exist exits 2", async () => {
+    const ran = await nabom(["plan-item", "frobnicate", "--json"], {});
+    expect(ran.code).toBe(2);
+    expect(failureOf(ran)).toMatchObject({ code: "UNKNOWN_COMMAND" });
+  });
+});

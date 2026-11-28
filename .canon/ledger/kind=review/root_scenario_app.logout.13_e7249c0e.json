@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewMulti",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T00:26:24.088728Z",
+  "code_tree": "d8688306df81726233a83ca191d5cae322012841",
+  "kind": "review",
+  "pin": "dc7429ba9c4c62c3cb5e89004fbd461efedc33c1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.13: another window of the device signed the person out > app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too",
+          "junit:app.logout.13: another window of the device signed the person out > app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b48a2b31189ca7a9b3a0acd42141cb8cb62cd68f0872c20bf8b7da6daa30cdf4",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8D6ATYR2FTZYJSJFMKFK22P",
+  "reviewer": "ReviewMulti",
+  "scenario_id": "app.logout.13",
+  "schema": 2,
+  "worktree_dirty": false
+}

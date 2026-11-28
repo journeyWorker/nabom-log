@@ -1,0 +1,42 @@
+/**
+ * Which version of the contract a client was built against. A client sends it in `Nabom-Contract` on every request;
+ * a server that no longer reads that version answers `CLIENT_UNSUPPORTED` (422) and the app tells the person to open
+ * it again. A request without the header (curl, a script) is read: there is no older client to protect.
+ */
+export const CONTRACT_HEADER = "Nabom-Contract";
+
+/** The contract version this build of the API and of its clients speaks. */
+export const CONTRACT_VERSION = 7;
+
+/** The oldest client version the server still reads. It moves up when a change of meaning ships (ADR 0003 decision 18). */
+export const MIN_CLIENT_CONTRACT = 7;
+
+/*
+ * 2: a plan item has a time or several days (`when`) and a note (`memo`), and the day of a plan is changed in place
+ * (`plan-items.update` takes `on`). The first version's `PlanItem` had neither, so an app of version 1 is asked to open again.
+ */
+/*
+ * 3: a repeat is an RRULE (`PlanSeries.rrule`, with a time and a memo and the stretches changed from a day on), it is changed
+ * for all or from an occurrence on, one occurrence on its own, and a plan on a day is made to repeat. The monthly `rule` of
+ * version 2 is gone, so an app of version 2 is asked to open again.
+ */
+/*
+ * 4: a to-do on the someday list is checked (`plan-items.complete` takes `newId`: it is put on today and done in one write, a
+ * bonus), and only a to-do is on the someday list. `someday-done` is no longer a reason (`PlanItemConflictReason`), so an
+ * app of version 3 is asked to open again.
+ */
+/*
+ * 5: a to-do hangs on a plan or an event (`PlanItem.parent`, `chainRoot`; `plan-items.attach`, `plan-items.detach`; `parent` on
+ * create and as a query condition). The to-dos of a plan that is discarded stay, let go. An app of version 4 does not know
+ * a to-do that hangs, so it is asked to open again.
+ */
+/*
+ * 6: a plan has a place (`place`: text, and the city, county or district it is in) and an outdoor mark (`outdoor`), on plans,
+ * repeats and their occurrences. The region table is the domain's `REGIONS`. An app of version 5 would write a place into
+ * the memo, so it is asked to open again.
+ */
+/*
+ * 7: a plan at a time that is done has the time it really took (`actual`: start and end; `plan-items.record-time`,
+ * `occurrences.record-time`), beside the time it was planned at, which stays. The numbers do not read it. An app of version 6
+ * would draw only the planned time, so it is asked to open again.
+ */

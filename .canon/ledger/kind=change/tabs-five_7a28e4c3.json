@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:27.870269Z",
+  "change_id": "tabs-five",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "탭 다섯과 떠 있는 탭 막대",
+  "title": "tabs-five"
+}

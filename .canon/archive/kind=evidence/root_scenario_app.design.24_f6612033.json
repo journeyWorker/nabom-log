@@ -1,0 +1,159 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new plan is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a plan's detail is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a someday plan is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new routine is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a routine is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a rest is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new access key is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: export is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: import is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a report is a page over the tabs: the tab bar is behind it and not reachable, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the menu is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the settings is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the routines is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the emotions is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the access keys is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the sent reports is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the invites is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the rejected records is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 81,
+  "scenario_id": "app.design.24",
+  "schema": 1,
+  "staging_id": "41a89e04",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

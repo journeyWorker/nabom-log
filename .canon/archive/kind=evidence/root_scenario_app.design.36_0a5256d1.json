@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "app.design.36: C-422: the day's page has the holiday's name in its own line, there before the read ends > app.design.36: 한글날 has its name in the holiday colour in a line that stands from the first frame; a day that is none has the line empty",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "app.design.36: C-422: the day's page has the holiday's name in its own line, there before the read ends > app.design.36: an ordinary day has the line and no words",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 93,
+  "scenario_id": "app.design.36",
+  "schema": 1,
+  "staging_id": "b1669dba",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:32.440915Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.09: the first screen does not wait on the device's store for ever > app.logout.09: a store that never answers is left behind after the wait, and one that fails is not a reason to wait"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b7e63725f8e4e0d0da5e9f5b8ffc4f40fd7e6c7ad3036159155e294e00931d9a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CSF3GRVHPZ4RHYFTKG6DFV",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.logout.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

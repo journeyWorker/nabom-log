@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:43:05.609110Z",
+  "attachments": [
+    {
+      "case": "app.design.11: a pair under its ratio fails in the theme it fails in > app.design.11: a muted text made too faint on the dark page fails the dark theme only, naming the pair and its ratio",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.11: a pair under its ratio fails in the theme it fails in > app.design.11: a muted text made too faint on the light page fails the light theme only",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.11: a pair under its ratio fails in the theme it fails in > app.design.11: the label on the filled green made too faint fails in the theme that has it, and a mark under 3:1 is a failure as well",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.11: a pair under its ratio fails in the theme it fails in > app.design.11: a role that has a light colour and no dark one fails as parity",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 24,
+  "scenario_id": "app.design.11",
+  "schema": 1,
+  "staging_id": "2a4099e8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

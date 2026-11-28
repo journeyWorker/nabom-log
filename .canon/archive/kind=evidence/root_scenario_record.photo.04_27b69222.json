@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T16:15:31.426856Z",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/record-photo.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: record.photo.04"
+  },
+  "evidence_sha": "f8ffbf5b6fbab83afee69ba60b820d43a569c19e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "record.photo.04",
+  "schema": 1,
+  "staging_id": "7234918d",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

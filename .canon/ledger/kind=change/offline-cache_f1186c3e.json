@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:26.744044Z",
+  "change_id": "offline-cache",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "오프라인 조회 캐시 (앱을 닫았다 열어도 마지막으로 본 것이 보임)",
+  "title": "offline-cache"
+}

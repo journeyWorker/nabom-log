@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:45.035579Z",
+  "change_id": "plan-todos",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "일정 안의 할 일과 이벤트의 준비할 일",
+  "title": "plan-todos"
+}

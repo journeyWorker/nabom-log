@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T20:38:23.352695Z",
+  "attachments": [
+    {
+      "case": "app.offline.25: where the sections say their writes have not gone > app.offline.25: the schedule and the emotion say it in places the page had, which are still there, empty, when the writes have gone",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    },
+    {
+      "case": "app.offline.25: where the sections say their writes have not gone > app.offline.25: the head of 사진 & 일기 says it in the place it has, which is still there, empty, when the photo that was taken off has gone",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    }
+  ],
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a95c4db599480a5db3bc580c86fcc86340357b0b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 31,
+  "scenario_id": "app.offline.25",
+  "schema": 1,
+  "staging_id": "91ca6d9a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

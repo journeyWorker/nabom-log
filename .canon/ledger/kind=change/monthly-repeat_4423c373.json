@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.639969Z",
+  "change_id": "monthly-repeat",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "매월 반복 일정 (말일 보정, 이 날만/전체 삭제)",
+  "title": "monthly-repeat"
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T13:32:21.225201Z",
+  "change_id": "adaptive-layout",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "넓은 화면: 단 나누기와 옆 내비게이션",
+  "title": "adaptive-layout"
+}

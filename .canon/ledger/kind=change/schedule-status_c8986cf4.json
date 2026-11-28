@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:06:45.187410Z",
+  "change_id": "schedule-status",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "일정 상태 3단계: 함·안함·미룸 (미룸 전용 표시)",
+  "title": "schedule-status"
+}

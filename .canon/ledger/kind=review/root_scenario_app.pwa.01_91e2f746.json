@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.629578Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.01: what the browser reads to install the app > app.pwa.01: the built manifest has the name, a window of its own, a green theme and three PNG icons that are files of the right size"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "6ecdab8dab1b86e356698775cc01fced123f899ed0e1c19ec8191d1e9c64b3ad",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8ASHGQ59B8HE437Y2SDE496",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.pwa.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

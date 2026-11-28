@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T19:25:38.925768Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.02: giving a checked to-do back > schedule.todo-web.02: undone at once, the plan made for it is gone and the to-do is on the list again, as the server has it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    }
+  ],
+  "code_tree": "f841f23baa478e308922f4b304f31eac3a780b60",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ab1478d4a53f26decb0fb73d0308930245950d5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "schedule.todo-web.02",
+  "schema": 1,
+  "staging_id": "f0c737eb",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

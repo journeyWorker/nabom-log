@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Review1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T15:05:11.189477Z",
+  "code_tree": "50c8366b03c61cbcf5e759da84c1c4dc7da29c79",
+  "kind": "review",
+  "pin": "caf53350471514e960f95da3a6717226a34cfca0",
+  "pins": {
+    "checks": [
+      {
+        "checks": [],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c5e50f48c2d656aefd584b654e5e8adc4517ccacf16c651619a6a3fbe745dfbc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/calendar-month/brief.md"
+  },
+  "review_id": "01M89KTG8N3PZBV56CF3BEJ6Q1",
+  "reviewer": "Review1",
+  "scenario_id": "schedule.month.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

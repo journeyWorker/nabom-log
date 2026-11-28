@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:12.164355Z",
+  "change_id": "nav-ia",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "탭 넷, 쓰리닷 삭제, 설정 화면",
+  "title": "nav-ia"
+}

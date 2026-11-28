@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:48:51.315961Z",
+  "attachments": [
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 38,
+  "scenario_id": "app.logout.04",
+  "schema": 1,
+  "staging_id": "5ed5bbcd",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

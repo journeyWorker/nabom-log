@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:32.440915Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.10: a move the app has stopped waiting for > app.logout.10: a move made after the app wrote in the person's store puts the old rows before the new ones and over none",
+          "junit:app.logout.10: a move the app has stopped waiting for > app.logout.10: moves nothing and deletes nothing, however far it had come",
+          "junit:app.logout.10: the store is opened whatever the old database does > app.logout.10: a move that answers is not let go, and one that fails opens the store at once",
+          "junit:app.logout.10: the store is opened whatever the old database does > app.logout.10: a move that does not answer is let go after the wait, and the last person's store is opened then"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a2e5ba2e2aa0762d9ac24baea4907acf1c100047f964f9ae75575b5df66f4b37",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CSF3GRVHPZ4RHYFTKG6DFV",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.logout.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

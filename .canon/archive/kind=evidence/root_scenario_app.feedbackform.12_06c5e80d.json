@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T03:44:32.039043Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.12: the server cannot take a report right now > app.feedbackform.12: 503 is waited out with no sentence of a limit, the report waits on the device under its own key and shows as 올리는 중, and goes up once the server can",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "641f3e2f55de2191d2d721f5fe521587d19b309bcc3bc8e1c542d4e76828167f"
+    }
+  ],
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "14a819cee715cd494c5d0eeb38c50c21b44cbfb3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 25,
+  "scenario_id": "app.feedbackform.12",
+  "schema": 1,
+  "staging_id": "e7d59a34",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

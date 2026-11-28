@@ -1,0 +1,10 @@
+{
+  "josa_euro_after_consonant": "으로",
+  "josa_euro_otherwise": "로",
+  "josa_eul_after_consonant": "을",
+  "josa_eul_otherwise": "를",
+  "josa_eun_after_consonant": "은",
+  "josa_eun_otherwise": "는",
+  "josa_iga_after_consonant": "이",
+  "josa_iga_otherwise": "가"
+}

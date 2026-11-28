@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T02:31:52.114600Z",
+  "attachments": [
+    {
+      "case": "holiday: the red days of South Korea > schedule.holiday.07: a day with no holiday and a day outside the table are an empty list, a wrong question is refused and no login is refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/kr-holidays/junit.xml",
+      "sha256": "7242023f17be52ac3965b39b003b8984fccdf6bd7ea1d2370ffa99d04bad9c5e"
+    }
+  ],
+  "code_tree": "88c377dca8a9a2b755128a655ea124c9232d3a50",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/kr-holidays/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.holiday.07 test passes"
+  },
+  "evidence_sha": "ff911eb17faf04a150dcee1349063dea19e207d8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "schedule.holiday.07",
+  "schema": 1,
+  "staging_id": "297eb8ea",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

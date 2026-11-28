@@ -1,0 +1,1099 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="15" failures="0" errors="0" time="7.12680625">
+    <testsuite name="apps/api/test/schedule-child.test.ts" timestamp="2026-11-27T18:04:39.872Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="7.107664417">
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.01: four to-dos written under an event are four lines in order, with no day, and are not on the someday list" time="0.481887959">
+            <system-out>
+[03:04:33.500] INFO (#27) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.577] INFO (#37) http.span=60ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.634] INFO (#47) http.span=55ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.686] INFO (#53) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.739] INFO (#57) http.span=52ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.787] INFO (#61) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.810] INFO (#65) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.847] INFO (#70) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.866] INFO (#74) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.886] INFO (#79) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.02: the fifty-first to-do on one plan is refused with its reason and the fifty stay" time="2.560212625">
+            <system-out>
+[03:04:33.934] INFO (#84) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:33.984] INFO (#88) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.031] INFO (#92) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.078] INFO (#96) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.119] INFO (#100) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.165] INFO (#104) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.215] INFO (#108) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.264] INFO (#112) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.316] INFO (#116) http.span=51ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.363] INFO (#120) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.410] INFO (#124) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.453] INFO (#128) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.494] INFO (#132) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.536] INFO (#136) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.582] INFO (#140) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.627] INFO (#144) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.671] INFO (#148) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.718] INFO (#152) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.763] INFO (#156) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.809] INFO (#160) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.856] INFO (#164) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.904] INFO (#168) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.946] INFO (#172) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:34.988] INFO (#176) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.033] INFO (#180) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.081] INFO (#184) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.130] INFO (#188) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.177] INFO (#192) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.225] INFO (#196) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.267] INFO (#200) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.308] INFO (#204) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.349] INFO (#208) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.398] INFO (#212) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.443] INFO (#216) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.484] INFO (#220) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.529] INFO (#224) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.572] INFO (#228) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.615] INFO (#232) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.657] INFO (#236) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.702] INFO (#240) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.747] INFO (#244) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.794] INFO (#248) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.842] INFO (#252) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.886] INFO (#256) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.933] INFO (#260) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:35.979] INFO (#264) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.029] INFO (#268) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.076] INFO (#272) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.121] INFO (#276) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.210] INFO (#280) http.span=87ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.255] INFO (#284) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.300] INFO (#288) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.349] INFO (#292) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.374] INFO (#296) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.404] INFO (#300) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.448] INFO (#304) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.03: only a to-do hangs and only a plan or an event is hung on, and a parent that is not there is refused" time="0.435662625">
+            <system-out>
+[03:04:36.481] INFO (#308) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.528] INFO (#312) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.555] INFO (#316) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.583] INFO (#320) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.619] INFO (#324) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5402-74ac-8a4d-d808ce4cc4bb&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.664] INFO (#329) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.699] INFO (#333) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.730] INFO (#337) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.762] INFO (#341) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.788] INFO (#345) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.819] INFO (#349) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:36.842] INFO (#354) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.883] INFO (#358) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.04: checking a to-do that hangs leaves the plan as it was, and checking the plan leaves the to-dos" time="0.406299">
+            <system-out>
+[03:04:36.916] INFO (#362) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.961] INFO (#366) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:36.999] INFO (#370) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.038] INFO (#374) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.078] INFO (#378) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.114] INFO (#382) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5419-76a9-8d56-e71030453785/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.131] INFO (#386) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.150] INFO (#390) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.192] INFO (#395) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5417-7f48-8233-11f46f4dd895/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.207] INFO (#399) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.237] INFO (#403) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-541b-71f1-8705-77208445af97/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.276] INFO (#407) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-541d-76fe-88bf-a04f584be781/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.289] INFO (#411) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.05: a to-do is put on a day at a time on its own, still hanging on its plan, and is in that day&apos;s plan" time="0.331281166">
+            <system-out>
+[03:04:37.321] INFO (#415) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.364] INFO (#419) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.409] INFO (#423) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.450] INFO (#427) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.478] INFO (#431) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.517] INFO (#439) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-542a-777b-8579-8af37f44e59c/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.533] INFO (#443) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.552] INFO (#447) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.568] INFO (#451) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.584] INFO (#455) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.620] INFO (#459) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-542c-74ee-8a88-2543d04fe29f/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.06: a time that ends before it starts, a time with no day, and a past day are refused and the to-do stays where it was" time="0.2128305">
+            <system-out>
+[03:04:37.661] INFO (#463) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.697] INFO (#467) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.732] INFO (#471) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.763] INFO (#475) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5436-7ddb-8170-ecbad946c79e/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:37.785] INFO (#479) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5436-7ddb-8170-ecbad946c79e/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:37.815] INFO (#483) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5436-7ddb-8170-ecbad946c79e/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:37.834] INFO (#487) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.07: discarding a plan lets its to-dos go together with it, and they stay where they were" time="0.327249459">
+            <system-out>
+[03:04:37.870] INFO (#491) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.907] INFO (#495) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.945] INFO (#499) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:37.983] INFO (#503) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.016] INFO (#507) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5444-7a30-87e1-d192a147d59b/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.065] INFO (#511) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5440-7d7f-855e-7212bc44bca0&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.085] INFO (#515) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.100] INFO (#519) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.115] INFO (#523) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.144] INFO (#527) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5440-7d7f-855e-7212bc44bca0&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.08: postponing a plan takes its to-dos with it, and a to-do can hang on the postponed plan by any of its ids" time="0.288060375">
+            <system-out>
+[03:04:38.198] INFO (#539) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.237] INFO (#543) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.282] INFO (#547) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.316] INFO (#551) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-544c-792b-846b-c92883404380/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.332] INFO (#555) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.371] INFO (#559) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.385] INFO (#563) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.423] INFO (#567) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-544c-792b-846b-c92883404380/revert-move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.437] INFO (#571) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.09: a to-do hangs on one day of a repeat, and is let go when that day is taken out or the repeat no longer makes it" time="0.459340417">
+            <system-out>
+[03:04:38.492] INFO (#580) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.536] INFO (#584) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.584] INFO (#589) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.629] INFO (#594) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.668] INFO (#598) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.683] INFO (#602) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.719] INFO (#606) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:38.732] INFO (#610) http.span=11ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:38.774] INFO (#614) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-5457-7eed-8472-d8bac54d9894/occurrences/2026-12-14/exclude&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.789] INFO (#619) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.803] INFO (#623) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.849] INFO (#627) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-5457-7eed-8472-d8bac54d9894&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.865] INFO (#632) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.881] INFO (#636) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.896] INFO (#640) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.10: a to-do is moved to another plan or let go, and letting go of one that hangs on nothing changes nothing" time="0.404220792">
+            <system-out>
+[03:04:38.950] INFO (#652) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:38.990] INFO (#656) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.020] INFO (#660) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.061] INFO (#664) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.099] INFO (#668) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-546b-7cff-8579-8bfebe43dab4/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.115] INFO (#672) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.134] INFO (#676) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.184] INFO (#680) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-546b-7cff-8579-8bfebe43dab4/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.220] INFO (#684) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-546b-7cff-8579-8bfebe43dab4/detach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.235] INFO (#688) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.264] INFO (#692) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-546b-7cff-8579-8bfebe43dab4/detach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.290] INFO (#696) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5471-7b24-824b-9a29424f70af/detach&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[03:04:39.313] INFO (#700) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-546b-7cff-8579-8bfebe43dab4/attach&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.11: a plan with to-dos hanging on it does not become a to-do, and a to-do that hangs does not become a plan" time="0.287137584">
+            <system-out>
+[03:04:39.351] INFO (#704) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.401] INFO (#708) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.441] INFO (#712) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.468] INFO (#716) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5477-723c-8acc-dd3b184f1aa8&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:39.497] INFO (#720) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5479-7f15-8d62-406d2f4585b8&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:04:39.525] INFO (#724) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.555] INFO (#728) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5477-723c-8acc-dd3b184f1aa8&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.586] INFO (#732) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-547d-77fb-87b1-790ab2436084&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.600] INFO (#736) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-child.test.ts" name="to-dos that hang on a plan or an event &gt; schedule.child.13: a to-do that was checked is not checked again and a plan that is not there cannot have its to-do checked, and what hangs stays as it was" time="0.243537125">
+            <system-out>
+[03:04:39.633] INFO (#740) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.674] INFO (#744) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.715] INFO (#748) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.750] INFO (#752) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5485-71ac-8f5e-0a42be484087/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:04:39.785] INFO (#756) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5485-71ac-8f5e-0a42be484087/complete&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[03:04:39.814] INFO (#760) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-548b-7e51-89a6-4d6dd14b4683/complete&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[03:04:39.844] INFO (#764) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/calendar-file.test.ts" timestamp="2026-11-27T18:04:39.881Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.019141833">
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a plan with a time, days and a memo &gt; schedule.time.17: a time is a floating start and an end, days end on their last day, a memo is the description, all day is the date alone" time="0.014140042">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a to-do that hangs on a plan &gt; schedule.child.12: a to-do names the plan or the day of a repeat it hangs on by RELATED-TO;RELTYPE=PARENT, and a plan that hangs on nothing names none" time="0.000511167">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a repeat &gt; schedule.rule.16: each stretch has its rule, an end is an UNTIL, and what was changed for one day is a RECURRENCE-ID" time="0.003716584">
+        </testcase>
+    </testsuite>
+</testsuites>

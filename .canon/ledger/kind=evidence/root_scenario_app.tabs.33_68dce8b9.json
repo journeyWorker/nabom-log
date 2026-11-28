@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:58:53.100583Z",
+  "attachments": [
+    {
+      "case": "app.tabs.33: in a window of 205px (the page zoomed to 200%) a name is on lines and a field has its room > app.tabs.33: the head of an entered screen is whole at 205px on more than one line, nothing goes past the window",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "573daea22c44f9181406a243742e11a713be0a46bc014c2887ca47d5ab21ae59"
+    }
+  ],
+  "code_tree": "9c6c03057c72cbb7ece0071c37427e7402503589",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "353c9f0d85488dbc00a1e32aaf7a6f3ff89ae6c3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 51,
+  "scenario_id": "app.tabs.33",
+  "schema": 1,
+  "staging_id": "87318172",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

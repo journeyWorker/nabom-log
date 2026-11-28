@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-27T02:09:42.955848Z",
+  "attachments": [
+    {
+      "case": "app.pwa.11: signing out leaves the app's own files and its worker > app.pwa.11: the sign-out's answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    }
+  ],
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/r4p2-junit.xml"
+  },
+  "evidence_sha": "f69071e16be7a448148c37a79a08b096962f757f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "app.pwa.11",
+  "schema": 1,
+  "staging_id": "61d8430b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

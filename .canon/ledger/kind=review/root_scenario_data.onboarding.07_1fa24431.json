@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:20.561715Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the routine section of an account with no routine > data.onboarding.07: no routine line, no 더 해냄 붙이기, and 루틴 추가 once"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "0d4ac1150f1eeded66e08337a0dc130d69f20fb74d38b772b79a7b9f41f3a97e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/onboarding-empty/brief.md"
+  },
+  "review_id": "01M8AMNT7HE60EMSADS6VX2DZ8",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "data.onboarding.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

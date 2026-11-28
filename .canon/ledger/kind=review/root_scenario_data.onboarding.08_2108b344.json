@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:20.561715Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the routine section of an account with no routine > data.onboarding.08: a routine of today makes its line appear"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3dffe5e2c9f900ea3a56b2047dd0551bcec757677474d7296f3fcd209bd1380a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/onboarding-empty/brief.md"
+  },
+  "review_id": "01M8AMNT7HE60EMSADS6VX2DZ8",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "data.onboarding.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

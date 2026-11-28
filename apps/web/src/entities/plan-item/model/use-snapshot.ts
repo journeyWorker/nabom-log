@@ -1,0 +1,65 @@
+import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { call, callAll, queryKeyOf } from "~/shared/api/index.ts";
+import { planItemsList, planSeriesExpand, readCouldNotBeMade } from "~/shared/api/index.ts";
+import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { useShownWrites } from "~/shared/outbox/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
+import { applyPending } from "./overlay.ts";
+import { stretchInput } from "./queries.ts";
+import { EMPTY_SNAPSHOT, type Snapshot } from "./snapshot.ts";
+
+export interface SnapshotResult {
+  readonly snapshot: Snapshot;
+  readonly status: "pending" | "error" | "success";
+  /** The answer on screen was read earlier and cannot be refreshed now. */
+  readonly stale: boolean;
+  readonly refetch: () => void;
+}
+
+/** The plans between two days: the server's answer with the writes still waiting on the device applied on top. */
+export const usePlanSnapshot = (from: LocalDate, to: LocalDate): SnapshotResult => {
+  const viewer = useViewer();
+  const items = useQuery({
+    queryKey: queryKeyOf(planItemsList, stretchInput(from, to)),
+    queryFn: ({ signal }) => callAll(planItemsList, stretchInput(from, to), signal),
+    placeholderData: (previous) => previous,
+  });
+  const occurrences = useQuery({
+    queryKey: queryKeyOf(planSeriesExpand, {}).concat([from, to]),
+    queryFn: ({ signal }) => call(planSeriesExpand, { from, to }, signal),
+    placeholderData: (previous) => previous,
+  });
+  /* the writes the reads lack: those waiting to go, and those the server applied after the older of the two was read */
+  const pending = useShownWrites(
+    viewer.data?.id,
+    Math.min(items.dataUpdatedAt, occurrences.dataUpdatedAt),
+  );
+
+  const snapshot = useMemo(() => {
+    if (items.data === undefined || occurrences.data === undefined) return EMPTY_SNAPSHOT;
+    const base: Snapshot = {
+      items: items.data.items,
+      occurrences: occurrences.data.items,
+      series: [],
+    };
+    return applyPending(base, pending, { today: todayOf(), from, to });
+  }, [items.data, occurrences.data, pending, from, to]);
+
+  const failed = items.isError || occurrences.isError;
+  const status =
+    items.data !== undefined && occurrences.data !== undefined
+      ? "success"
+      : failed
+        ? "error"
+        : "pending";
+  return {
+    snapshot,
+    status,
+    stale: status === "success" && (readCouldNotBeMade(items) || readCouldNotBeMade(occurrences)),
+    refetch: () => {
+      void items.refetch();
+      void occurrences.refetch();
+    },
+  };
+};

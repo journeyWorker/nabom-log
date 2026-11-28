@@ -1,0 +1,129 @@
+import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { Sessions } from "@nabom/application";
+import { AuthExpired, AuthRequired } from "@nabom/contract";
+import { StoreFailed } from "@nabom/kernel";
+import { type BetterAuthOptions, betterAuth } from "better-auth";
+import { defineRelations, eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/d1";
+import { Effect, Layer } from "effect";
+import { authAccount, authSession, authUser, authVerification } from "./schema.ts";
+
+export interface AuthConfig {
+  readonly db: D1Database;
+  /** The origin the people use: Google's callback and the cookies are bound to it. */
+  readonly baseURL: string;
+  readonly secret: string;
+  readonly google: { readonly clientId: string; readonly clientSecret: string };
+  /** Other origins that may start a sign-in (the local web dev server). */
+  readonly trustedOrigins: ReadonlyArray<string>;
+  /**
+   * Whether this email may become a person of the app now: verified, and invited or an operator. The composition root
+   * gives it; it runs the `account` plugin's query, so this adapter never reads the invites.
+   */
+  readonly mayJoin: (email: string, verified: boolean) => Promise<boolean>;
+}
+
+/**
+ * What better-auth's drizzle adapter needs to read a session with its user in one statement (its `joins` option): the
+ * tables under the model names it uses and the relations it joins by. Without them a session is two reads.
+ */
+const authRelations = defineRelations(
+  { user: authUser, session: authSession, account: authAccount },
+  (r) => ({
+    session: { user: r.one.user({ from: r.session.userId, to: r.user.id }) },
+    // read with a user by the test sign-in (a password account); better-auth names it by the model, plural
+    user: { accounts: r.many.account({ from: r.user.id, to: r.account.userId }) },
+  }),
+);
+
+const THIRTY_DAYS = 60 * 60 * 24 * 30;
+const ONE_HOUR = 60 * 60;
+
+/**
+ * better-auth over the `auth_*` tables of the same D1 (ADR 0009). Google is the only way in. A session lasts thirty days
+ * and is renewed when it is used after an hour. There is no cookie cache: the session is read on every request, so a
+ * cancelled invite ends the next request.
+ */
+export const authOptionsOf = (config: AuthConfig) =>
+  ({
+    baseURL: config.baseURL,
+    secret: config.secret,
+    trustedOrigins: [...config.trustedOrigins],
+    database: drizzleAdapter(drizzle(config.db, { relations: authRelations }), {
+      provider: "sqlite",
+      schema: {
+        user: authUser,
+        session: authSession,
+        account: authAccount,
+        verification: authVerification,
+      },
+    }),
+    socialProviders: {
+      google: {
+        clientId: config.google.clientId,
+        clientSecret: config.google.clientSecret,
+      },
+    },
+    session: { expiresIn: THIRTY_DAYS, updateAge: ONE_HOUR },
+    advanced: {
+      useSecureCookies: config.baseURL.startsWith("https://"),
+      ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
+      database: { joins: true },
+    },
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => {
+            const allowed = await config.mayJoin(user.email, user.emailVerified === true);
+            return allowed ? { data: user } : false;
+          },
+        },
+      },
+    },
+  }) satisfies BetterAuthOptions;
+
+export const makeAuth = (config: AuthConfig) => betterAuth(authOptionsOf(config));
+
+export type Auth = ReturnType<typeof makeAuth>;
+
+/** The cookie better-auth names `session_token` (with a prefix on https): its presence means the request had a login. */
+const hasSessionCookie = (headers: Headers): boolean =>
+  (headers.get("cookie") ?? "").includes("session_token=");
+
+/** `account/Sessions` over better-auth: who a login is, and the profile of a person by id. */
+export const SessionsBetterAuth = (auth: Auth, db: D1Database): Layer.Layer<Sessions> => {
+  const users = drizzle(db);
+  return Layer.succeed(
+    Sessions,
+    Sessions.of({
+      resolve: Effect.fn("SessionsBetterAuth.resolve")(function* (headers) {
+        const found = yield* Effect.tryPromise({
+          try: () => auth.api.getSession({ headers }),
+          // failure-policy: a failed session read is the store failing: retryable, and the cause is in the message
+          catch: (cause) => new StoreFailed({ message: `read the session: ${String(cause)}` }),
+        });
+        if (found === null)
+          return yield* hasSessionCookie(headers)
+            ? new AuthExpired({ message: "the login ended: sign in again" })
+            : new AuthRequired({ message: "sign in with Google" });
+        return {
+          id: found.user.id,
+          name: found.user.name,
+          email: found.user.email,
+          emailVerified: found.user.emailVerified,
+        };
+      }),
+      profile: Effect.fn("SessionsBetterAuth.profile")(function* (id) {
+        const rows = yield* Effect.tryPromise({
+          try: () => users.select().from(authUser).where(eq(authUser.id, id)).limit(1),
+          // failure-policy: a failed read is the store failing, with the cause in the message
+          catch: (cause) => new StoreFailed({ message: `read the profile: ${String(cause)}` }),
+        });
+        const user = rows[0];
+        return user === undefined
+          ? undefined
+          : { id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified };
+      }),
+    }),
+  );
+};

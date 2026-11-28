@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:10.712996Z",
+  "change_id": "achievement",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "insight"
+  ],
+  "summary": "달성 피드백: 체크 순간, 하루 완료, 연속 기록",
+  "title": "achievement"
+}

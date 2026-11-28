@@ -1,0 +1,25 @@
+// The Worker's bindings, as wrangler.jsonc declares them. The secrets are set with `cf`, not declared there.
+declare namespace Cloudflare {
+  interface Env {
+    DB: D1Database;
+    MEDIA: R2Bucket;
+    JOBS: Workflow<{
+      owner: string;
+      id: string;
+      kind: "export" | "backup" | "import" | "feedback";
+    }>;
+    APP_BUILD: string;
+    PUBLIC_BASE_URL: string;
+    OPERATOR_EMAILS: string;
+    TRUSTED_ORIGINS?: string;
+    BETTER_AUTH_SECRET: string;
+    GOOGLE_CLIENT_ID: string;
+    GOOGLE_CLIENT_SECRET: string;
+    // the GitHub App that files the reports as issues (ADR 0013); the three are secrets, the repository is a var
+    GITHUB_APP_ID?: string;
+    GITHUB_APP_INSTALLATION_ID?: string;
+    GITHUB_APP_PRIVATE_KEY?: string;
+    GITHUB_REPOSITORY?: string;
+  }
+}
+interface Env extends Cloudflare.Env {}

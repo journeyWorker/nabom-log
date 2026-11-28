@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T04:06:51.068022Z",
+  "code_tree": "4afbd4ffd8bb01e8a0fcf869d1c324f0358e2716",
+  "kind": "review",
+  "pin": "c752beb88655a88e1fc6bbf7c54bb9c88522c498",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.09: a state that could not be read > app.feedbackform.09: one quiet line says the state was not read and the last state known is shown, the same for either cause, with no cause no person can act on",
+          "junit:app.feedbackform.09: a state that could not be read > app.feedbackform.09: the line ends in 다시 읽기, off while it reads, and the line is gone when the state could be read",
+          "junit:app.feedbackform.09: a state that could not be read > app.feedbackform.09: when the read itself fails on top of a state not read, one band with 다시 시도 says it, not two lines",
+          "junit:app.feedbackform.09: a state that could not be read > app.feedbackform.09: with every state read there is no such line"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c13e499e739644bb0c12323365035241f1db924262f404c8bce73cfc3f4c5c42",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8B0HRXWN2JMWXE943YJFTC0",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

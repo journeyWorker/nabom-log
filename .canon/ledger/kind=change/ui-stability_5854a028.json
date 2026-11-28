@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:15.137643Z",
+  "change_id": "ui-stability",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "깜빡임 없는 전환, 즉시 반영과 기다림, 상태 알약",
+  "title": "ui-stability"
+}

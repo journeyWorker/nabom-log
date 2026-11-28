@@ -1,0 +1,86 @@
+import { m } from "../i18n/index.ts";
+import {
+  firstDayOf,
+  formatFullDate,
+  formatMonthTitle,
+  makeDate,
+  monthOf,
+  partsOf,
+  todayOf,
+  weekdayShortLabel,
+  type LocalDate,
+  type YearMonth,
+} from "../lib/dates.ts";
+import { Calendar } from "./calendar.tsx";
+
+/** A `LocalDate` as the picker's day: midnight of that day on the device's own clock, which is all the picker reads. */
+const dayOf = (date: LocalDate): Date => {
+  const { year, month, day } = partsOf(date);
+  return new Date(year, month - 1, day);
+};
+
+const dateOf = (day: Date): LocalDate =>
+  makeDate(day.getFullYear(), day.getMonth() + 1, day.getDate());
+
+/**
+ * A small month to choose one day from. Days before `min` are not chosen (the hint under the month says so). Choosing
+ * is the act: `onSelect` runs on the tap, there is no second confirm. The month is shadcn's `Calendar`
+ * (react-day-picker); the `LocalDate` strings are turned into its days here and back, nowhere else. Its words (the
+ * month, the weekdays, what a reader says of a day) are the app's own, and today is the profile's today, not the
+ * device's.
+ */
+export function DatePicker({
+  onSelect,
+  min = todayOf(),
+  initialMonth,
+  hint,
+}: {
+  readonly onSelect: (date: LocalDate) => void;
+  readonly min?: LocalDate;
+  readonly initialMonth?: YearMonth;
+  /** One line under the month, for a rule the picker enforces. */
+  readonly hint?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <Calendar
+        mode="single"
+        onSelect={(day) => {
+          if (day !== undefined) onSelect(dateOf(day));
+        }}
+        disabled={{ before: dayOf(min) }}
+        startMonth={dayOf(min)}
+        defaultMonth={dayOf(firstDayOf(initialMonth ?? monthOf(min)))}
+        today={dayOf(todayOf())}
+        weekStartsOn={0}
+        showOutsideDays={false}
+        formatters={{
+          formatCaption: (month) => formatMonthTitle(monthOf(dateOf(month))),
+          formatWeekdayName: (weekday) => weekdayShortLabel(weekday.getDay()),
+        }}
+        labels={{
+          labelPrevious: () => m.common_prev_month(),
+          labelNext: () => m.common_next_month(),
+          labelNav: () => m.common_month_nav(),
+          labelGrid: (month) => formatMonthTitle(monthOf(dateOf(month))),
+          labelDayButton: (day) => formatFullDate(dateOf(day)),
+        }}
+        // the cells are the 44px target, a row 8px under the one above
+        className="self-center bg-transparent p-0 [--cell-size:--spacing(11)]"
+        classNames={{
+          // the month is a heading in body size
+          caption_label: "text-body font-bold select-none",
+          // shadcn tints today and dims a day that is off to 50%; here today is a ring in the primary colour and a
+          // day that is off is the secondary colour alone
+          today:
+            "[&_button]:border-2 [&_button]:border-primary-mark [&_button]:font-bold [&_button]:text-primary-text",
+          disabled: "text-muted-foreground",
+          day_button: "tabular text-body disabled:opacity-100",
+        }}
+      />
+      {hint !== undefined && (
+        <p className="text-center text-caption text-muted-foreground">{hint}</p>
+      )}
+    </div>
+  );
+}

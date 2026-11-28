@@ -1,0 +1,43 @@
+import type { Whoami } from "@nabom/contract";
+import { queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
+import { NetworkError } from "../api/errors.ts";
+import { lastViewer } from "./device.ts";
+import { noteViewer } from "./forget.ts";
+import { fetchWhoami } from "./session.ts";
+
+/**
+ * Who is signed in. The server's session answers. When it cannot be reached the person the device last had signed in
+ * is who it opens for (decisions D27: a closed app with no connection is that person's screen); the server's answer
+ * decides as soon as there is one. When the server says nobody is signed in (or the invite is gone) the one that
+ * heard it, whichever request it was, has the device let go of the person (`app/session.ts`).
+ *
+ * `networkMode: "always"`: the question is asked whatever the browser says about the connection, so a device that
+ * thinks it is offline (and has no copy of the answer) opens the screen of the last person instead of waiting.
+ */
+export const viewerQuery = queryOptions({
+  queryKey: ["whoami"],
+  queryFn: async ({ signal, client }) => {
+    try {
+      const viewer = await fetchWhoami(signal);
+      await noteViewer(client, viewer);
+      return viewer;
+    } catch (error) {
+      const last = error instanceof NetworkError ? lastViewer() : undefined;
+      if (last !== undefined) return last;
+      throw error;
+    }
+  },
+  staleTime: 5 * 60_000,
+  retry: false,
+  networkMode: "always",
+});
+
+export const useViewer = () => useQuery(viewerQuery);
+
+/**
+ * Who this device already knows is signed in, without asking the server: the answer the cache holds, else the person
+ * the device last had signed in (`lastViewer`, the mark the end of a session takes off, `forget.ts`). None for a device nobody has used,
+ * or one that let the person go.
+ */
+export const knownViewer = (client: QueryClient): Whoami | undefined =>
+  client.getQueryData(viewerQuery.queryKey) ?? lastViewer();

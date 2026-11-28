@@ -1,0 +1,68 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:47:10.008443Z",
+  "attachments": [
+    {
+      "case": "app.design.12: what a person did before the new parts is done with them > app.design.12: the row of a plan is checked from the day and the server has it done",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.12: what a person did before the new parts is done with them > app.design.12: the sheet of 미루기 opens from a plan's detail and closes with Esc without moving the plan, and 내일 moves it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.12: what a person did before the new parts is done with them > app.design.12: the question before a deletion is answered with 취소 (nothing is deleted) and then with 삭제 (the plan is gone)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.12: the web is built on Base UI and nothing of React Aria is left > app.design.12: no file of apps/web names react-aria, react-stately or @internationalized, and its package lists none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.12: the web is built on Base UI and nothing of React Aria is left > app.design.12: the question finds what is left when something is left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.12: the web is built on Base UI and nothing of React Aria is left > app.design.12: the real tree has no finding of the headless-base rule",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 110,
+  "scenario_id": "app.design.12",
+  "schema": 1,
+  "staging_id": "9ca5a75b",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

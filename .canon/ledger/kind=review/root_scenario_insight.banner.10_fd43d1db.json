@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:19.097768Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.banner.10: a month has its own numbers > insight.banner.10: the plans of last month are not counted in this month, and a month not read yet shows no number"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9674649c240cf140969c194122c65900e6da10099fd699c1a176daf6629ac861",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/month-banner/brief.md"
+  },
+  "review_id": "01M8AMNRSS57REYGW5470AFRJA",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "insight.banner.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

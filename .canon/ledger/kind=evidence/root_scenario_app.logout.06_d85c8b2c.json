@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:48:55.314697Z",
+  "attachments": [
+    {
+      "case": "app.logout.06: the old single database > app.logout.06: each person's rows go to their own store, the old one is gone, and the first person's write goes up when they sign in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.logout.06: the old single database > app.logout.06: a move that was cut short and begun again puts the same rows over themselves, and each is there once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 40,
+  "scenario_id": "app.logout.06",
+  "schema": 1,
+  "staging_id": "a474561d",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

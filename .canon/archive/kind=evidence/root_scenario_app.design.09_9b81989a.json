@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:43:00.711886Z",
+  "attachments": [
+    {
+      "case": "app.design.09: a shape or a colour outside its role is reported > app.design.09: a corner of the scale, a bare corner and a tilt in a screen are reported with their file and line; the roles and a quarter turn are not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.09: a shape or a colour outside its role is reported > app.design.09: a palette step, a Tailwind colour and a variable of the palette in a screen are reported; a role is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.09: a shape or a colour outside its role is reported > app.design.09: Sunday's colour in a plan's row, an error's red on a plain line and a filled red button on a screen are reported",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.09: a shape or a colour outside its role is reported > app.design.09: the same colour in a calendar date file and on an alert line is not reported",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "app.design.09",
+  "schema": 1,
+  "staging_id": "2266b302",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

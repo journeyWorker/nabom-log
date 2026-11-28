@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T00:21:36.957462Z",
+  "attachments": [
+    {
+      "case": "app.offline.27: a window of the device that does not answer > app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.offline.27: a window of the device that does not answer > app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.offline.27: a window of the device that does not answer > app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.offline.27: a window of the device that does not answer > app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    }
+  ],
+  "code_tree": "d2f3ba30056988fbac4c24e4afc0eb7f1ad9089a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "ffc4f3f440b7da14319f14c7e4d0782351bb61a6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 33,
+  "scenario_id": "app.offline.27",
+  "schema": 1,
+  "staging_id": "6689193e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

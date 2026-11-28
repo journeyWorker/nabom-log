@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:22.214444Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.08: a month that cannot be read with no connection > app.pwa.08: the reason and 다시 시도 are shown, and the copy of another person's reads is never used"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1977c53d4525d742f4714dc5a69d6bfa03c970f785e102553d96d973245f7eab",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8AMNVV69SSYXDMBSKDBQQP6",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "app.pwa.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

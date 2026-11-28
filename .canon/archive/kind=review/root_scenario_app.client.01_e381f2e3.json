@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Review1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T14:59:08.719158Z",
+  "code_tree": "0e2e9d46b827a038cd046ebc8357d1e68f7e67b8",
+  "kind": "review",
+  "pin": "4ba15d971ceaea6b0a1d89ab2a1170ed357c9b70",
+  "pins": {
+    "checks": [
+      {
+        "checks": [],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2ff9a6b2b7d50ae94a7c76b893df4e14c3550b2d8b80f1cad72280714c0b10cc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M89KFE9FCZRDYEDZ576S9YEV",
+  "reviewer": "Review1",
+  "scenario_id": "app.client.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

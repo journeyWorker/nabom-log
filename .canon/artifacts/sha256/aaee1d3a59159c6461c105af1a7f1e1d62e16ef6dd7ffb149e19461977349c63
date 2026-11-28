@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="1.195337958">
+    <testsuite name="packages/adapters/test/sql-d1/commit.test.ts" timestamp="2026-11-25T13:19:18.347Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="1.195337958">
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.01: 같은 key로 다시 보낸 command는 저장된 결과를 받고 한 번만 적용된다" time="0.057151666">
+            <system-out>
+app.commit.01 55 ms: one event, the retry answered with the stored result without running the plan
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.02: 같은 key에 다른 입력은 OPERATION_REUSED로 거절된다" time="0.04751425">
+            <system-out>
+app.commit.02 47 ms: OperationReused, nothing more written
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.03: 같은 key의 동시 요청은 하나만 적용되고 나머지는 저장된 결과를 받는다" time="0.116611583">
+            <system-out>
+app.commit.03 117 ms: 5 parallel callers, one event, one result; the plan ran 5 times
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.04: 다른 key의 동시 요청은 재시도로 모두 적용되고 seq가 빈틈없다" time="0.28065125">
+            <system-out>
+app.commit.04 280 ms: N=3: 3 of 3 committed (6 plan runs); N=5: 3 of 5 committed, 2 StoreUnavailable (12 plan runs)
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.05: batch가 중간에 실패하면 아무 행도 남지 않는다" time="0.078239375">
+            <system-out>
+app.commit.05 78 ms: a refused batch leaves no idempotency row and no event; commit retried 3 times and answered StoreUnavailable
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.06: 기록이 지워진 뒤 89일보다 오래된 key는 OPERATION_EXPIRED로 거절된다" time="0.042444041">
+            <system-out>
+app.commit.06 42 ms: OperationExpired, not run, nothing written
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.07: 서버보다 24시간 넘게 앞선 key는 INPUT_INVALID로 거절된다" time="0.014166458">
+            <system-out>
+app.commit.07 14 ms: InputInvalid on idempotencyKey, nothing written
+
+            </system-out>
+        </testcase>
+        <testcase classname="packages/adapters/test/sql-d1/commit.test.ts" name="app.commit.08: journal의 UPDATE와 DELETE는 trigger가 거절한다" time="0.096855125">
+            <system-out>
+app.commit.08 96 ms: UPDATE and DELETE refused with &apos;journal is append-only&apos; and the rows unchanged; the erasure and purge marker paths pass
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

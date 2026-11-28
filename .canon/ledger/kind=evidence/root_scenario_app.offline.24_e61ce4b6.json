@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:49:41.829727Z",
+  "attachments": [
+    {
+      "case": "app.offline.24: the calendar when the connection comes back > app.offline.24: the status that says it is the last seen one is gone within seconds, though each read is lost the first two times",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.offline.24: reads that failed for want of a connection are read again > app.offline.24: now, then after 2s, 4s and so on while they still fail, and no more when one is answered",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.offline.24: reads that failed for want of a connection are read again > app.offline.24: the waits double up to 30 seconds and stay there",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.offline.24: reads that failed for want of a connection are read again > app.offline.24: it goes on only while the device is online and until it is stopped, and a refusal of the server is not read again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 101,
+  "scenario_id": "app.offline.24",
+  "schema": 1,
+  "staging_id": "35312ad7",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

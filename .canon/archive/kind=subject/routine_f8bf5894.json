@@ -1,0 +1,20 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:36.814089Z",
+  "change_ids": [
+    "routine-check",
+    "routine-manage"
+  ],
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 1,
+  "status": "proposed",
+  "subject_id": "routine",
+  "summary": "",
+  "title": "루틴"
+}

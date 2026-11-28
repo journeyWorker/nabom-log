@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:58:56.844406Z",
+  "attachments": [
+    {
+      "case": "schedule.suggest.04: the same week opened again > schedule.suggest.04: a card that was shown and closed does not come back on the next open of the same week, and comes back where nothing was kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "573daea22c44f9181406a243742e11a713be0a46bc014c2887ca47d5ab21ae59"
+    }
+  ],
+  "code_tree": "9c6c03057c72cbb7ece0071c37427e7402503589",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "353c9f0d85488dbc00a1e32aaf7a6f3ff89ae6c3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 31,
+  "scenario_id": "schedule.suggest.04",
+  "schema": 1,
+  "staging_id": "f9cd8f8b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

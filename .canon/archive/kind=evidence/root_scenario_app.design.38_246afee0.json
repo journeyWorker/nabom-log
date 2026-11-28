@@ -1,0 +1,61 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T07:04:16.679180Z",
+  "attachments": [
+    {
+      "case": "app.design.38: 저장 comes with the change on the pages that change what is there > app.design.38: a plan's own page shows it when something is changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.38: 저장 comes with the change on the pages that change what is there > app.design.38: a plan in 언젠가 shows it when something is changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.38: 저장 comes with the change on the pages that change what is there > app.design.38: a routine shows it when something is changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.38: 저장 comes with the change on the pages that change what is there > app.design.38: an emotion shows it when something is changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    },
+    {
+      "case": "app.design.38: 저장 is in view above the soft keyboard when it comes > typing the first letter brings the button into view (the keyboard covers the foot of the form), and nothing moves before",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "c75eee23c2a854672e2158ed571771e454064387ef8a75b69a36338c86611b73"
+    }
+  ],
+  "code_tree": "dcc1e0ba89dd47ea618fbd9073dfc668c030a5c1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "4020e19445b224634dd845d32e1ff7ca795c7f7b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 52,
+  "scenario_id": "app.design.38",
+  "schema": 1,
+  "staging_id": "cb449333",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

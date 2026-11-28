@@ -1,0 +1,15 @@
+{
+  // `wrangler dev --remote -c tools/dev-verify-sunday/wrangler.jsonc`: see worker.ts. The DEV database and bucket only.
+  "name": "nabom-log-dev-verify-sunday",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nabom-log-dev",
+      "database_id": "964b357b-b054-4d94-808a-61a90febbca5",
+    },
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media-dev" }],
+}

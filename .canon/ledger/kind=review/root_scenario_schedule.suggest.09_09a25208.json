@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.095808Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.suggest.09: the plans that wait cannot be read > schedule.suggest.09: the calendar opens without a card, nothing is written, and the period is not used up: the next open with the server back shows the card"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9087a2ede6d35c9ece30c844dc90dd34910bd92a1cb93e182a0940b289acdccf",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-suggest/brief.md"
+  },
+  "review_id": "01M8ASHG6F103GJGB517VQ09TQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "schedule.suggest.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

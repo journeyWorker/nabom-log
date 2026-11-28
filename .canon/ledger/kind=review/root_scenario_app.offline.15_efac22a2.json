@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:19.975368Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.15: a login the device did not hear ended > app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2e242fb8010efac0cd0dff17d36d6469a4457a34eff1e421353a6682848bbe2d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CBS3E7XBA56SCQH2GYTTSJ",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.offline.15",
+  "schema": 2,
+  "worktree_dirty": false
+}

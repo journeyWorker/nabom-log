@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="9" failures="0" errors="0" time="0.923845583">
+    <testsuite name="apps/api/test/http.test.ts" timestamp="2026-11-25T13:17:38.923Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.47047925">
+        <testcase classname="apps/api/test/http.test.ts" name="status &gt; app.status.01: GET /v1/status answers 200 with the atip envelope" time="0.018040333">
+            <system-out>
+[22:17:38.735] INFO (#6) http.span=3ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="status &gt; app.status.02: a path that does not exist is a 404 error envelope" time="0.003836625">
+            <system-out>
+[22:17:38.743] INFO (#7) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/nope&apos;, &apos;http.status&apos;: 404 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.01: only the items that match the conditions come back" time="0.019904875">
+            <system-out>
+[22:17:38.764] INFO (#8) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.02: $regex is refused as QUERY_INVALID at its pointer" time="0.002824209">
+            <system-out>
+[22:17:38.767] INFO (#13) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.03: a field the registry does not allow is refused with the allowed ones" time="0.002583833">
+            <system-out>
+[22:17:38.769] INFO (#17) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.04: a body that is not JSON is 415 and says what is read" time="0.003132083">
+            <system-out>
+[22:17:38.773] INFO (#21) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 415
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/http.test.ts" name="QUERY &gt; app.query.05: limit and cursor are in the URL and the pages follow each other" time="0.101946458">
+            <system-out>
+[22:17:38.816] INFO (#24) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:17:38.845] INFO (#30) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:17:38.854] INFO (#37) http.span=7ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:17:38.869] INFO (#42) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:17:38.871] INFO (#47) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 422
+}
+
+[22:17:38.875] INFO (#52) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/plugins.test.ts" timestamp="2026-11-25T13:17:38.932Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.453366333">
+        <testcase classname="apps/api/test/plugins.test.ts" name="plugins &gt; app.plugins.01: without a plugin in the setup its route and its operation are gone" time="0.263643792">
+            <system-out>
+[22:17:38.705] INFO (#4) http.span=3ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[22:17:38.707] INFO (#5) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/trial-items&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/plugins.test.ts" name="plugins &gt; app.plugins.02: a setup and a plugins array that disagree do not compile" time="0.172463667">
+        </testcase>
+    </testsuite>
+</testsuites>

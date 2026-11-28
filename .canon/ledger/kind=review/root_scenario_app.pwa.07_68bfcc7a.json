@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.629578Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.07: what the service worker keeps > app.pwa.07: installing keeps the files of the app's frame and nothing the server answers, and the server's paths are not answered from it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b642129039a67303d90a6ce66b6964039a7a23abf9128edf64b7e6ae0d257d54",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8ASHGQ59B8HE437Y2SDE496",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.pwa.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,54 @@
+/* shadcn components (base-ui base): the source of each is its own file here, written by `shadcn add` */
+export { Button } from "./waiting-button.tsx";
+export { Checkbox } from "./checkbox.tsx";
+export { Choice, ChoiceGroup } from "./choice-group.tsx";
+export { DrawerTitle } from "./drawer.tsx";
+export {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "./empty.tsx";
+export { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from "./field.tsx";
+export { LocalWait } from "./local-wait.tsx";
+export { DraftLine, DraftNote } from "./draft-note.tsx";
+export { Progress, ProgressLabel, ProgressValue } from "./progress.tsx";
+export { SaveSlot } from "./save-slot.tsx";
+export { Skeleton } from "./skeleton.tsx";
+export { Spinner } from "./spinner.tsx";
+export { ToggleGroup, ToggleGroupItem } from "./toggle-group.tsx";
+
+/* the product's own: what shadcn has no name for, or what composes it for the places that repeat */
+export { Banner } from "./banner.tsx";
+export { BottomSheet } from "./bottom-sheet.tsx";
+export { ConfirmDialog, type ConfirmAction } from "./confirm-dialog.tsx";
+export { DatePicker } from "./date-picker.tsx";
+export { ErrorState } from "./error-state.tsx";
+export { ExternalLink } from "./external-link.tsx";
+export { FilePick } from "./file-pick.tsx";
+export { FullLayer, FullLayerBody } from "./full-layer.tsx";
+export { IconButton } from "./icon-button.tsx";
+export { ListRow } from "./list-row.tsx";
+export { MoveButtons } from "./move-buttons.tsx";
+export { AppBar } from "./app-bar.tsx";
+export {
+  StaleMarkProvider,
+  StatusProvider,
+  StatusSlot,
+  useStaleMark,
+  useStaleSeen,
+  type StatusSummary,
+  type StatusView,
+} from "./status-slot.tsx";
+export { PageFoot, PageShell, usePageBack } from "./page-shell.tsx";
+export { Pressable } from "./pressable.tsx";
+export { RoundAction } from "./round-action.tsx";
+export { RoundCheck } from "./round-check.tsx";
+export { SectionTitle } from "./section-title.tsx";
+export { Segmented } from "./segmented.tsx";
+export { TimePickerSheet } from "./time-picker-sheet.tsx";
+export { NativeSelect, NativeSelectOption } from "./native-field.tsx";
+export { TextArea, TextField } from "./text-field.tsx";
+export { showToast, Toasts, type ToastMessage } from "./toast.tsx";

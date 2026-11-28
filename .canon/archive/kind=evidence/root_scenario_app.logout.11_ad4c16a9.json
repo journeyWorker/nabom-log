@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T00:21:49.772643Z",
+  "attachments": [
+    {
+      "case": "app.logout.11: signing out while another window of the device does not answer > app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.logout.11: signing out while another window of the device does not answer > app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.logout.11: signing out while another window of the device does not answer > app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    }
+  ],
+  "code_tree": "d2f3ba30056988fbac4c24e4afc0eb7f1ad9089a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "ffc4f3f440b7da14319f14c7e4d0782351bb61a6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 12,
+  "scenario_id": "app.logout.11",
+  "schema": 1,
+  "staging_id": "8c17b9e3",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

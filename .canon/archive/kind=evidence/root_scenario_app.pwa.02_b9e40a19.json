@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:33.047728Z",
+  "attachments": [
+    {
+      "case": "app.pwa.02: no 앱 설치 where the browser has not said it can install > app.pwa.02: a browser that has not offered the install has no button, and neither has an app already installed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.pwa.02",
+  "schema": 1,
+  "staging_id": "033c45f3",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

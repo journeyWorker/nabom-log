@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T07:56:36.281486Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: the page has 종일 first; 시간 지정 opens 시작 and 끝, the end is empty until it is chosen, and the day shows the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "6eb03f131540ec31a949baec40906bcfa0630136e061cdcdbeb96c3594b56b9f"
+    },
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: a start with no end is saved with no end",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "6eb03f131540ec31a949baec40906bcfa0630136e061cdcdbeb96c3594b56b9f"
+    }
+  ],
+  "code_tree": "3c601716ac6f3043ac5c306cde417a9351facccc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "63b10b452ab2f4c8259cb5cad009e5d5320e0ed6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "schedule.time-web.06",
+  "schema": 1,
+  "staging_id": "bce68dce",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

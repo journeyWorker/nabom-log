@@ -1,0 +1,61 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:47:25.877489Z",
+  "attachments": [
+    {
+      "case": "app.design.22: C-407: a form that waits is locked as a whole > app.design.22: 일정 추가: while 저장 is waited for the title, the categories and the repeat are locked at half strength and take nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.22: C-407: a form that waits is locked as a whole > app.design.22: 루틴 추가: the name and the weekdays are locked while it waits",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.22: C-407: a form that waits is locked as a whole > app.design.22: 접근 키 만들기: the name is locked while it waits, and the page keeps what was written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.22: C-407: a form that waits is locked as a whole > app.design.22: a screen that is one form without being a <form> (가져오기) is a scope of its own: the pending button locks the others in it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.22: C-407: a form that waits is locked as a whole > app.design.22: when the wait is over everything is let go, and a field that had the focus has it again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 118,
+  "scenario_id": "app.design.22",
+  "schema": 1,
+  "staging_id": "ac5170b4",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

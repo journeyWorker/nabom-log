@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:18.691425Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.17: another person signs in while a write waits to go > app.offline.17: the first person's write is not sent for the second, stays on the device and is not counted or shown to them, and goes up when the first person signs in again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "db7a432f9ae2772f29c787f2cb7f207695576f397c4ffbf762eda4e83da3cb41",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/cloud-sync/brief.md"
+  },
+  "review_id": "01M8ASHCW38PVTM1XEM05W90AK",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.17",
+  "schema": 2,
+  "worktree_dirty": false
+}

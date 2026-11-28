@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="3.31863225">
+    <testsuite name="apps/api/test/schedule-actual.test.ts" timestamp="2026-11-27T18:24:50.399Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="3.305302958">
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.01: checking a plan at a time writes the time it really took as the time it was planned at, and the plan&apos;s own time stays" time="0.291695875">
+            <system-out>
+[03:24:47.902] INFO (#27) http.span=81ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:47.980] INFO (#37) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.006] INFO (#47) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.054] INFO (#52) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5382-754d-8ed9-ec7bcc4c1886/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.081] INFO (#56) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.02: a plan with no time, over several days, with no end, or on no day has no real time when it is checked" time="0.413154042">
+            <system-out>
+[03:24:48.147] INFO (#62) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.198] INFO (#66) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.231] INFO (#70) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.271] INFO (#74) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.310] INFO (#78) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.350] INFO (#82) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5387-70f1-8849-cd05ef48e592/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.380] INFO (#86) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5389-7463-80c1-997b87463985/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.415] INFO (#90) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-538b-7f4d-8a30-e1725244e6af/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.435] INFO (#94) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.480] INFO (#98) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-538d-720f-83a5-cf3a17431f9c/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.516] INFO (#102) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-538b-7f4d-8a30-e1725244e6af/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.03: the end or the start and the end are written again, the planned time stays, and the same time writes nothing" time="0.280602917">
+            <system-out>
+[03:24:48.558] INFO (#106) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.608] INFO (#110) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.642] INFO (#114) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5397-7d66-844a-9c2a07414db1/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.677] INFO (#118) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5397-7d66-844a-9c2a07414db1/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.718] INFO (#122) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5397-7d66-844a-9c2a07414db1/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.756] INFO (#126) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5397-7d66-844a-9c2a07414db1/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.779] INFO (#130) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.04: an end that is not after the start, a time that is not a time, a plan not done, a plan with no time and one that is not there are refused and nothing is written" time="0.393898375">
+            <system-out>
+[03:24:48.839] INFO (#138) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.879] INFO (#142) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.912] INFO (#146) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.945] INFO (#150) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:48.975] INFO (#154) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.007] INFO (#158) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a4-7b52-84d5-78e08248049f/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.038] INFO (#162) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.064] INFO (#166) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.076] INFO (#170) http.span=11ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.087] INFO (#174) http.span=10ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.098] INFO (#178) http.span=10ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.109] INFO (#182) http.span=10ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539f-78e0-8f04-edc84143c7b2/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.135] INFO (#186) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a2-75ac-8906-293bd944d4ad/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.161] INFO (#190) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a4-7b52-84d5-78e08248049f/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.187] INFO (#194) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53af-7b9f-8358-129b7b4afc9a/record-time&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.05: a plan with no end that is checked and given its end now is done with the time it took" time="0.158986792">
+            <system-out>
+[03:24:49.231] INFO (#198) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.272] INFO (#202) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.301] INFO (#206) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b3-7c87-8f60-c09627483aaa/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.329] INFO (#210) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b3-7c87-8f60-c09627483aaa/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.350] INFO (#214) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.06: unchecking a plan takes its real time away and the planned time stays, and checking it again starts from the planned time" time="0.260206042">
+            <system-out>
+[03:24:49.385] INFO (#218) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.426] INFO (#222) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.459] INFO (#226) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b9-7c73-8abc-315a3a407587/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.489] INFO (#230) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b9-7c73-8abc-315a3a407587/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.520] INFO (#234) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b9-7c73-8abc-315a3a407587/reopen&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.536] INFO (#238) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.563] INFO (#242) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b9-7c73-8abc-315a3a407587/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:49.595] INFO (#246) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b9-7c73-8abc-315a3a407587/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.07: writing the real time changes none of the month&apos;s numbers" time="0.3092315">
+            <system-out>
+[03:24:49.643] INFO (#255) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.687] INFO (#259) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.715] INFO (#263) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.746] INFO (#267) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.781] INFO (#271) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c2-7414-82b1-d8ba0f460281/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.809] INFO (#275) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c4-7ecc-8c65-d2f2b940bf87/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.838] INFO (#279) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.874] INFO (#287) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c2-7414-82b1-d8ba0f460281/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.904] INFO (#291) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c4-7ecc-8c65-d2f2b940bf87/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:49.920] INFO (#295) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-actual.test.ts" name="the time a plan really took &gt; schedule.actual.08: each day of a repeat has a real time of its own, written when it is checked and taken away when it is unchecked" time="0.452599125">
+            <system-out>
+[03:24:49.953] INFO (#299) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.003] INFO (#303) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.035] INFO (#309) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-16/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:50.073] INFO (#314) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-16/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.108] INFO (#319) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-23/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.141] INFO (#323) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-23/record-time&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.160] INFO (#327) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/expand&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.189] INFO (#333) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-23/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:24:50.227] INFO (#337) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-23/reopen&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.253] INFO (#342) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/expand&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.292] INFO (#346) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-30&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.324] INFO (#350) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-30/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:24:50.354] INFO (#354) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53ce-7b72-8f71-dec846449ea0/occurrences/2026-11-30/record-time&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/calendar-file.test.ts" timestamp="2026-11-27T18:24:50.404Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.013329292">
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a plan with a time, days and a memo &gt; schedule.time.17: a time is a floating start and an end, days end on their last day, a memo is the description, all day is the date alone" time="0.006888875">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a to-do that hangs on a plan &gt; schedule.child.12: a to-do names the plan or the day of a repeat it hangs on by RELATED-TO;RELTYPE=PARENT, and a plan that hangs on nothing names none" time="0.000483083">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a place &gt; schedule.place.10: a place is LOCATION with its text escaped, its region and outdoor mark are the file&apos;s own properties, and a plan with none has none" time="0.001151417">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of the time a plan really took &gt; schedule.actual.09: COMPLETED is the end it really took in UTC and its start is X-NABOM-ACTUAL-START, and a plan with no real time keeps the day at midnight" time="0.000924875">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a repeat &gt; schedule.rule.16: each stretch has its rule, an end is an UNTIL, and what was changed for one day is a RECURRENCE-ID" time="0.003054666">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:25.124035Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.06: another account > app.rejected.06: signing out asks, then the first account's records are off the device, so the second never sees them and the first does not get them back",
+          "junit:app.rejected.06: another account > app.rejected.06: when the login lapses the first account's records stay in its own store, the second never sees them, and they are back when the first signs in again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "643d0756af945a36544c8c4a303d1998afe0e14e0050bf53b47c882e0dc498ff",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8CBS8F4Y0STBPA9J1MVF051",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.rejected.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

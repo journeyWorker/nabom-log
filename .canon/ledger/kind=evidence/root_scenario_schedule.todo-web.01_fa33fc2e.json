@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T19:25:36.988666Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is on today as a bonus before the server has it > schedule.todo-web.01: the plan that is made for it is the plan the server makes, and the to-do keeps its trace",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is on today as a bonus before the server has it > schedule.todo-web.01: on today's page, where the to-do was never read, the plan is drawn from what the screen knew when it was pressed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is on today as a bonus before the server has it > schedule.todo-web.01: what hung on the to-do goes with it to today",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "13e4237fa4ee36dfec1fa825546b2c012ce965fef18d43251a5fa66a0c505b46"
+    }
+  ],
+  "code_tree": "f841f23baa478e308922f4b304f31eac3a780b60",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ab1478d4a53f26decb0fb73d0308930245950d5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "schedule.todo-web.01",
+  "schema": 1,
+  "staging_id": "b07fb7f2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

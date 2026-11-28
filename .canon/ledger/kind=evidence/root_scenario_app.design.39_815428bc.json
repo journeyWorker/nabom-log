@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:47:57.102759Z",
+  "attachments": [
+    {
+      "case": "app.design.39: C-425: no connection is said only when the server could not be reached > app.design.39: the growth tab opened again with its months kept on the device asks the first page with no cursor and says nothing of the connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.39: C-425: no connection is said only when the server could not be reached > app.design.39: a read the server answers with a refusal (422) is not a missing connection: the slot is empty and the line does not come",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 134,
+  "scenario_id": "app.design.39",
+  "schema": 1,
+  "staging_id": "d04ca273",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

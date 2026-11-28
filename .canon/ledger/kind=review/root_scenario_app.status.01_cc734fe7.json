@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_e047ddf687d7d8368aca6053"
+  },
+  "at": "2026-11-25T14:27:03.876066Z",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "kind": "review",
+  "pin": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:status > app.status.01: GET /v1/status answers 200 with the atip envelope"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2af44b6e8ada976055269b8c68a7570879380f1cc1645b5078a8fe5a3adbc461",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M89HMPJ4VPGAMJ1WE61JYA86",
+  "reviewer": "Review0",
+  "scenario_id": "app.status.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

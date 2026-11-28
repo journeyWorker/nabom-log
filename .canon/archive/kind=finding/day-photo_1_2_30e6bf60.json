@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:19:13.654745Z",
+  "change_id": "day-photo",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "disposition": "open",
+  "file_ref": "packages/adapters/src/sql-d1/schema/record.ts",
+  "introduced_by": "bff9d5c3a9c88d6865f978ff7a2de1a59033ca83",
+  "kind": "finding",
+  "reviewed_sha": "6fc39ce444438d022aa90fcdf667ea5d75a0e57b",
+  "reviewer": "Review5",
+  "round": 1,
+  "scenario_ids": [
+    "record.photo.01"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[Standards] Unattached photo uploads in R2 have no cleanup path yet and the `uploads` table has no `created_at` column needed for ADR 0010 decision 12's 24-hour orphan cleanup cron.",
+  "worktree_dirty": false
+}

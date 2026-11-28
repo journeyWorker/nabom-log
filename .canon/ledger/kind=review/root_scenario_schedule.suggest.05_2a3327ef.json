@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.095808Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.suggest.05: closing the card > schedule.suggest.05: 닫기 takes the card away and nothing changes: no write waits on the device, the server has none, 언젠가 is as it was"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "f1efd8a5e7ba983580e4650b54cd7bab878b4f1e0cdbac8804b11f0668603daa",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-suggest/brief.md"
+  },
+  "review_id": "01M8ASHG6F103GJGB517VQ09TQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "schedule.suggest.05",
+  "schema": 2,
+  "worktree_dirty": false
+}

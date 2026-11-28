@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:11.780877Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the photos > record.photo.09: a photo the server will not take is not on the day, and its refusal is said at the photos"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "619ece0d9390aea7fa54f3f5639aa119c6d927f4cf096a893e5f5b879ef73302",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M8AMNHN41VB7SFFGECTTFPZ9",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "record.photo.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:29:05.252751Z",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "disposition": "fixed",
+  "file_ref": "packages/contract/src/query.ts:281-293",
+  "introduced_by": "e20e2817b28546b94676c9a7adbe8a3ba2256576",
+  "kind": "finding",
+  "resolution_code_tree": "0129d2e812adda724f454d8ac499391a45c04aaf",
+  "resolution_sha": "5129d0e01af8393330a06a105d575a065f6b43b6",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "scenario_ids": [
+    "app.query.05"
+  ],
+  "schema": 2,
+  "seq": 4,
+  "severity": "should_fix",
+  "summary": "[Standards] parseQuery's cursorOf verifies the digest but not body.v.length === parsedSort.length + 1; a crafted cursor with matching digest and wrong tuple length throws UnknownColumn in packages/adapters/src/sql-d1/trial-query.ts:115 and returns 500 INTERNAL instead of 422 QUERY_INVALID.",
+  "worktree_dirty": false
+}

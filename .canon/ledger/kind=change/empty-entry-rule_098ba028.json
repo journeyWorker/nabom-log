@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.475003Z",
+  "change_id": "empty-entry-rule",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "빈 기록은 기록일로 세지 않기",
+  "title": "empty-entry-rule"
+}

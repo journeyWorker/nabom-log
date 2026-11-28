@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:29:04.942307Z",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "disposition": "fixed",
+  "file_ref": "tools/seeded/seeds-checks.ts:20-62",
+  "introduced_by": "0f50f28d1799b31f3a7b0176c7bbfa9e71c74497",
+  "kind": "finding",
+  "resolution_code_tree": "f99a7e4d26b9170f115863b3a194cb588c7945bf",
+  "resolution_sha": "6a9fb3f98bb2cced39bfc3e90264a3cccc02b7c6",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "scenario_ids": [
+    "app.seeded.01"
+  ],
+  "schema": 2,
+  "seq": 3,
+  "severity": "should_fix",
+  "summary": "[Spec fidelity] gen:check is one of bun run check's 7 steps but has neither a seed in tools/seeded/ nor a generator test, contradicting docs/agents/architecture-backend.md:78 ('생성기의 test가 본다'). Blast radius: drift in docs/api/* or docs/cli/nabom.cli.json is unchecked by seeded tests.",
+  "worktree_dirty": false
+}

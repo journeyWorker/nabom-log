@@ -1,0 +1,17 @@
+{
+  "name": "@nabom/domain",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@date-fns/tz": "catalog:",
+    "@nabom/kernel": "workspace:*",
+    "date-fns": "catalog:",
+    "effect": "catalog:",
+    "rrule-temporal": "catalog:",
+    "temporal-polyfill": "catalog:"
+  }
+}

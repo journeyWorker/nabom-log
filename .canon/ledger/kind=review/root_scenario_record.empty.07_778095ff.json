@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:19.136492Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.empty.07: the server does not take the feeling off > record.empty.07: the feeling comes back on the day and its cell, and the refused write is kept"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "29a426d8935eae2b49a416fe26f48036a6d9547ffeda2b59f13616e66aa4121d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/empty-entry-rule/brief.md"
+  },
+  "review_id": "01M8ASHDA0FZ8C8V3YC6ER4SPP",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "record.empty.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:55.944038Z",
+  "change_id": "routine-row",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "routine"
+  ],
+  "summary": "하루 보기의 루틴 줄과 루틴 화면",
+  "title": "routine-row"
+}

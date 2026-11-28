@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:19.975368Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.03: 취소 in the question > app.logout.03: nothing is taken off the device and the person is still signed in"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "17e156c7193ec6cf57c2102b115be79228eab6ef1b8e45a5205dfb5e333f35fe",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CBS3E7XBA56SCQH2GYTTSJ",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.logout.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

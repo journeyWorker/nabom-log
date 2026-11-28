@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:46.755426Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.02: sending a refused record again > app.rejected.02: a report over the day's limit goes up with 다시 보내기 and leaves the list"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5419b007ae6014eb5fe60e1ad9b37c620789f35b597bfe19ed5fc784157e9edb",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8AZEVE3635DP22Q92XK2RZ1",
+  "reviewer": "Review2W",
+  "scenario_id": "app.rejected.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

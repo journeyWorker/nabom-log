@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:22.095808Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.suggest.08: a plan moved out of a day > schedule.suggest.08: the plan that was moved to 언젠가 is on the card like one written there"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "8bbd4a0e5c387ebe950c6bc9f45b467bb621cff2bd572429d917a30a17f18fd6",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-suggest/brief.md"
+  },
+  "review_id": "01M8ASHG6F103GJGB517VQ09TQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "schedule.suggest.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

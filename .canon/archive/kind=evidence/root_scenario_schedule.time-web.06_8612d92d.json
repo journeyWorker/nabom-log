@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: the page has 종일 first; 시간 지정 opens 시작 and 끝, the end is empty until it is chosen, and the day shows the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: a 7 typed in the hour field is the 7 the wheel shows: 오후 is chosen next to it, and 오후 7 is saved as 19:00, not 7:00",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: a start with no end is saved with no end",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 32,
+  "scenario_id": "schedule.time-web.06",
+  "schema": 1,
+  "staging_id": "e2f87e3f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

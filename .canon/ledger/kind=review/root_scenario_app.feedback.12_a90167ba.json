@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:07:17.571634Z",
+  "code_tree": "b479689be5241fcfb448c010f84edc6032556c55",
+  "kind": "review",
+  "pin": "035c810504ab6bd9e944a04c74afb779bf3deadf",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the guard > app.feedback.12: the 101st report of a day is refused for good, the next day of the person's time zone takes it, and other people are not touched"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "eac77704ff5b1680b8951357d9bc4f5aa978733dc2fd825567849e8475d67110",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8ASPVJ3HDX1HHGGBB801HTV",
+  "reviewer": "Review2",
+  "scenario_id": "app.feedback.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

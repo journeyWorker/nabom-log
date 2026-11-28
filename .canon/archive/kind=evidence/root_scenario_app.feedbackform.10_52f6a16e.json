@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:36:09.319698Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.10: only what this person sent is on the list > app.feedbackform.10: another person's report is not listed, and a list of none says so",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    }
+  ],
+  "code_tree": "e27b111a7390913271d9dfbe53b9fa377f5941b7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "fae1a98a78b6ee24170ae84289cdf39d5481cbc0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "app.feedbackform.10",
+  "schema": 1,
+  "staging_id": "865ea2ea",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

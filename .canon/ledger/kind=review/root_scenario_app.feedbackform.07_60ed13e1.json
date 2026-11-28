@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.07: the device cannot keep the write > app.feedbackform.07: the page stays with the kind and the words and says why, and a second press, once there is room, keeps it under the key it was first sent with",
+          "junit:app.feedbackform.07: the device cannot keep the write > app.feedbackform.07: with a connection the server's answer is all that is needed: a full device does not stop a report the server takes"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5ae48ef793ee263473854a21f1a6966c603df80190575d65ba8fd36aa6ecdb16",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

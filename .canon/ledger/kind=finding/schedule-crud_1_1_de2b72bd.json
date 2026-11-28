@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T15:05:07.613431Z",
+  "change_id": "schedule-crud",
+  "code_tree": "0e2e9d46b827a038cd046ebc8357d1e68f7e67b8",
+  "disposition": "fixed",
+  "file_ref": ".canon/specs/kind=feature/area=schedule/item.feature:1-65",
+  "introduced_by": "65b3b8e5b48a1aed7ae1b0cc5a801f8ae415fb4e",
+  "kind": "finding",
+  "resolution_code_tree": "50c8366b03c61cbcf5e759da84c1c4dc7da29c79",
+  "resolution_sha": "caf53350471514e960f95da3a6717226a34cfca0",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "4ba15d971ceaea6b0a1d89ab2a1170ed357c9b70",
+  "reviewer": "Review1",
+  "round": 1,
+  "scenario_ids": [
+    "schedule.item.01",
+    "schedule.item.02",
+    "schedule.item.03",
+    "schedule.item.04",
+    "schedule.item.05",
+    "schedule.item.06",
+    "schedule.item.07"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Spec fidelity] All 23 Increment 1 scenarios across account/{invite,login,sync}.feature, app/client.feature, and schedule/{item,month}.feature only contain the scaffold placeholder 'Given a step' with no When/Then steps, preventing direct Then-step verification.",
+  "worktree_dirty": false
+}

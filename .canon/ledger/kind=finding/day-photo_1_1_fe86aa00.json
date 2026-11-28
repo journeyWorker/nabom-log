@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:29:31.906541Z",
+  "change_id": "day-photo",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "disposition": "fixed",
+  "file_ref": "packages/domain/src/record/photo.ts:18-38",
+  "introduced_by": "3cb1c34b5ad09a274f496920208d360d56a56443",
+  "kind": "finding",
+  "resolution_code_tree": "2b21708b01ab50c8536c97f0315f681ae2c25777",
+  "resolution_sha": "cff67713c00b98ecc3e652725edd882d7dd4c4ec",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "6fc39ce444438d022aa90fcdf667ea5d75a0e57b",
+  "reviewer": "Review5",
+  "round": 1,
+  "scenario_ids": [
+    "record.photo.02"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] checkJpeg does not reject invalid segment length < 2, embedded SOI (0xd8) or 0x00 markers, empty SOI+EOI (FF D8 FF D9 with no SOS), or COM (0xFE) comment segments. Blast radius: malformed/crafted JPEGs can bypass header validation while staying under 10ms CPU.",
+  "worktree_dirty": false
+}

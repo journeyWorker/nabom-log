@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_e047ddf687d7d8368aca6053"
+  },
+  "at": "2026-11-25T14:27:03.876066Z",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "kind": "review",
+  "pin": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.commit.01: 같은 key로 다시 보낸 command는 저장된 결과를 받고 한 번만 적용된다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "03380aba604c4d4ecec29963cff002355714dff7a1822881924fc7139703625e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M89HMPJ4VPGAMJ1WE61JYA86",
+  "reviewer": "Review0",
+  "scenario_id": "app.commit.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

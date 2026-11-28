@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review8",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T17:19:36.385476Z",
+  "change_id": "backup-restore",
+  "code_tree": "c6e541ec243dcbe5f0f6d3fc5dbd2b7387e562ff",
+  "disposition": "open",
+  "file_ref": "packages/application/src/data/imports.ts:351-366",
+  "introduced_by": "d6f211518234af7735efc34f6a1ee856d46a8f78",
+  "kind": "finding",
+  "reviewed_sha": "82d93063fdad80c663d0dfc3912caba0a341cabc",
+  "reviewer": "Review8",
+  "round": 1,
+  "scenario_ids": [
+    "data.restore.08"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "note",
+  "summary": "[Standards] If advanceImport crashes after store.restore succeeds and before store.saveJob advances cursor, retry safely avoids duplicate writes (all events match basis.eventIds), but shifts those events from result.added into result.alreadyThere.",
+  "worktree_dirty": false
+}

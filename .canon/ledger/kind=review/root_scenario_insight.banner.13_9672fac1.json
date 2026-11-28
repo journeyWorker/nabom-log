@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:21.026552Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.banner.13: ttongguri on the first opening of a month's page > insight.banner.13: it sits, jumps once when the page of the month opens for the first time, and sits again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "d19b65599ca21a49ede4245254a0a6daf1e7bee441f7b15bb3f80bb28ba2b25a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/month-banner/brief.md"
+  },
+  "review_id": "01M8ASHF52GJ5A68PSDR52AV8E",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "insight.banner.13",
+  "schema": 2,
+  "worktree_dirty": false
+}

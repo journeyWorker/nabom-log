@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_b315add516d25f44ce0d8676"
+  },
+  "at": "2026-11-25T15:23:35.936105Z",
+  "code_tree": "d8a07d10beed5b599f4185c12c5b3b4dbeafec9a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/schedule-repeat.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: schedule.repeat.06"
+  },
+  "evidence_sha": "365f74c591a28e6b20ee3c1a2114614fcca3bc7e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "schedule.repeat.06",
+  "schema": 1,
+  "staging_id": "61b6b6c2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

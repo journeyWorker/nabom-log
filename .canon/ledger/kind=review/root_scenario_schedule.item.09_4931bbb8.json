@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:23.704344Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.item.09: the title of a row is emptied and saved > schedule.item.09: the reason is said at the title, the page stays, and the row and the server have what they had"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1681cc09ca491c0e66504501e1e3dd3d826eff6987247186625571c938d4ccda",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/schedule-crud/brief.md"
+  },
+  "review_id": "01M8ASHHRR89SBJWA4WV9XF75T",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "schedule.item.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

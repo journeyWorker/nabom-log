@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T02:00:48.012352Z",
+  "attachments": [
+    {
+      "case": "old apps > schedule.time.16: an app of the contract before the time and the days is asked to open again; the new one and a script are read",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/plan-time/junit.xml",
+      "sha256": "23a4ec821ac23c20b32537af06c4e908c493217625b40e813a47ff1bdbdf9a4c"
+    }
+  ],
+  "code_tree": "3d4d61ba419e80572eaad0f299605b251ca66d93",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/plan-time/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "plan-time: server tests of the scenario pass (schedule-time.test.ts, calendar-file.test.ts); full suite 802 passed"
+  },
+  "evidence_sha": "e52074ab49507e9d87ab6912977d0375cc3120a7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "schedule.time.16",
+  "schema": 1,
+  "staging_id": "2e94ff78",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

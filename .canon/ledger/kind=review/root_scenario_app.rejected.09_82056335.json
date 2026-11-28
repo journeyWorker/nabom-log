@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:23.099337Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.09: a write the server refuses as it goes up > app.rejected.09: the waiting section is gone and the refused ones show with their reason"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "21553868b74c84118db0f8c2ece380ab431a178b94de2fc2bb2d87e04abdfb99",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8ASHH5VH97QFWAYJBXQBEW0",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.rejected.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

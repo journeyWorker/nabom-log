@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:29:32.977Z",
+  "change_id": "day-photo",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "disposition": "fixed",
+  "file_ref": "packages/application/src/record/photo-files.ts:41",
+  "kind": "finding",
+  "resolution_code_tree": "2b21708b01ab50c8536c97f0315f681ae2c25777",
+  "resolution_sha": "cff67713c00b98ecc3e652725edd882d7dd4c4ec",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "6fc39ce444438d022aa90fcdf667ea5d75a0e57b",
+  "reviewer": "Review5",
+  "round": 1,
+  "schema": 2,
+  "seq": 3,
+  "severity": "note",
+  "summary": "[Standards] Layer name `PhotoFilesLive` uses the `Live` suffix discouraged by docs/agents/architecture-backend.md D-3.",
+  "worktree_dirty": false
+}

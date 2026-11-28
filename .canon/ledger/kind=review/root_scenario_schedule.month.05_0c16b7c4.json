@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:06.016177Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.month.05: a cell is one press > schedule.month.05: the whole cell opens its day, and it is read as the date, the plans and the done"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "8fa5860869de7590a249e0c89e7bc3b0339c51cb7233d5841d0353e1a18fb00f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/calendar-month/brief.md"
+  },
+  "review_id": "01M8AMNC10B0N1XS4MG2QKVXZ4",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "schedule.month.05",
+  "schema": 2,
+  "worktree_dirty": false
+}

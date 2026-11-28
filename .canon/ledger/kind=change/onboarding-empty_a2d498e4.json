@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.489697Z",
+  "change_id": "onboarding-empty",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "data"
+  ],
+  "summary": "샘플 초기화 제거, 신규 빈 상태 + 온보딩",
+  "title": "onboarding-empty"
+}

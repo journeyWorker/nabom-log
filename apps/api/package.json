@@ -1,0 +1,27 @@
+{
+  "name": "@nabom/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ln -sfn ../../.env .dev.vars && vp dev --port 5175 --strictPort",
+    "build": "vp build",
+    "deploy:dev": "bun ../../tools/deploy-dev.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "catalog:",
+    "@nabom/adapters": "workspace:*",
+    "@nabom/application": "workspace:*",
+    "@nabom/contract": "workspace:*",
+    "@nabom/domain": "workspace:*",
+    "@nabom/kernel": "workspace:*",
+    "effect": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "catalog:",
+    "@cloudflare/workers-types": "catalog:",
+    "vite": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

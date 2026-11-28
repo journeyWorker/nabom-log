@@ -1,0 +1,89 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:47:39.576534Z",
+  "attachments": [
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head over its first frame, with the tab bar: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the calendar's head in another month: the large name, 오늘, the step and the menu: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: an entered screen: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head of another year is whole at 360px in a face wider than the one it was drawn with: two lines at the space, never cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head of another year is whole at 390px in a face wider than the one it was drawn with: two lines at the space, never cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the check can fail: a band in the flow under the head moves the first line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the shell, the growth tab, the day's page and a page shell with no connection and records waiting have a slot in each head and no band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the day's page, in the day tab, has its own slot that says what the shell's says",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: a page shell has a slot in its own head, once, over the shell's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 125,
+  "scenario_id": "app.design.29",
+  "schema": 1,
+  "staging_id": "8d20fd6f",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

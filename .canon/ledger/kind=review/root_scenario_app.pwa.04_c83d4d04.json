@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:22.214444Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.04: the installed iOS app > app.pwa.04: the same iPhone and Safari offer the steps in a tab and none from the home screen"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a222835072ff338d566577892a85afae63f9f07671b0b6aa16b4ba79e3bb311c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8AMNVV69SSYXDMBSKDBQQP6",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "app.pwa.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

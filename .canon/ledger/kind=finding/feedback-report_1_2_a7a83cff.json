@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:07:32.261579Z",
+  "change_id": "feedback-report",
+  "code_tree": "b479689be5241fcfb448c010f84edc6032556c55",
+  "disposition": "open",
+  "file_ref": "apps/api/src/main.ts:27-33",
+  "introduced_by": "20dad8275633cc814217e74ad2132f53f0060886",
+  "kind": "finding",
+  "reviewed_sha": "035c810504ab6bd9e944a04c74afb779bf3deadf",
+  "reviewer": "Review2",
+  "round": 1,
+  "scenario_ids": [
+    "app.feedback.04"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[Standards] Single filing step combines RSA-2048 JWT signing, token exchange, marker search, issue creation, and D1 save, measuring 52 ms CPU on dev vs Workers Free 10 ms/step limit. Split durable steps and weigh with Workers Paid decision.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,127 @@
+import { useState } from "react";
+import type { EmotionState } from "@nabom/domain";
+import { emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { usePageDraft } from "~/shared/outbox/index.ts";
+import { Button, DraftNote, LocalWait, SaveSlot, TextField } from "~/shared/ui/index.ts";
+import { EmotionFields } from "../model/drafts.ts";
+
+/**
+ * One emotion to add or to change: a name and an emoji, and for one that exists, to hide it or bring it back. 저장 is
+ * there once the name or the emoji was changed (a new emotion has it from the start). `onBack` returns to the list.
+ * What is typed is kept on the device (a draft of this emotion, or of the new one) until it is saved, or dropped on
+ * purpose with 취소 or by hiding or showing the emotion; the head's way back and a reload keep it.
+ */
+export function EmotionForm({
+  emotion,
+  onBack,
+}: {
+  readonly emotion: EmotionState | undefined;
+  readonly onBack: () => void;
+}) {
+  const actions = useRecordActions();
+  const draft = usePageDraft({
+    page: `moods:${emotion?.id ?? "new"}`,
+    schema: EmotionFields,
+    initial: { name: emotion?.name ?? "", emoji: emotion?.emoji ?? "" },
+  });
+  const { name, emoji } = draft.value;
+  const [tried, setTried] = useState(false);
+  /* a built-in face is drawn, not typed: its emoji is not on any screen, so only its name is changed */
+  const ownEmoji = emotion?.face !== "builtin";
+  const errors = emotionErrors({ name, emoji });
+  /* a name over the limit says so as it is typed; what is missing says so once a save is tried */
+  const nameError = errors.name === m.record_name_too_long || tried ? errors.name : undefined;
+  const emojiProblem = ownEmoji ? errors.emoji : undefined;
+  const emojiError = tried ? emojiProblem : undefined;
+  const changed =
+    emotion === undefined ||
+    name.trim() !== emotion.name ||
+    (ownEmoji && emoji.trim() !== emotion.emoji);
+
+  /* a write the device could not keep says so and leaves what was typed where it is */
+  const save = async (): Promise<void> => {
+    setTried(true);
+    if (errors.name !== undefined || emojiProblem !== undefined) return;
+    const next = { name: name.trim(), emoji: emoji.trim() };
+    if (emotion === undefined) {
+      if (!(await actions.addEmotion(next))) return;
+    } else {
+      const patch = {
+        ...(next.name === emotion.name ? {} : { name: next.name }),
+        ...(!ownEmoji || next.emoji === emotion.emoji ? {} : { emoji: next.emoji }),
+      };
+      if (Object.keys(patch).length > 0 && !(await actions.reviseEmotion(emotion.id, patch)))
+        return;
+    }
+    draft.discard();
+    onBack();
+  };
+
+  const toggleHidden = async (): Promise<void> => {
+    if (emotion === undefined) return;
+    const kept = await (emotion.hidden
+      ? actions.showEmotion(emotion.id)
+      : actions.hideEmotion(emotion.id));
+    if (!kept) return;
+    draft.discard();
+    onBack();
+  };
+
+  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
+
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (changed) void save();
+      }}
+      className="flex flex-col gap-3"
+    >
+      <TextField
+        label={m.record_name_label()}
+        note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+        value={name}
+        onValueChange={(next) => draft.patch({ name: next })}
+        error={nameError === undefined ? undefined : nameError()}
+        autoFocus={emotion === undefined}
+      />
+      {ownEmoji && (
+        <TextField
+          label={m.record_emoji_label()}
+          value={emoji}
+          onValueChange={(next) => draft.patch({ emoji: next })}
+          error={emojiError === undefined ? undefined : emojiError()}
+        />
+      )}
+      {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
+      <SaveSlot show={changed} gap={3}>
+        <Button type="submit" size="primary" className="w-full">
+          {m.common_save()}
+        </Button>
+      </SaveSlot>
+      {emotion !== undefined && (
+        <Button
+          variant="outline"
+          size="touch"
+          className="w-full"
+          onClick={() => void toggleHidden()}
+        >
+          {emotion.hidden ? m.record_show() : m.record_hide()}
+        </Button>
+      )}
+      <Button
+        variant="ghost"
+        size="touch"
+        className="w-full"
+        onClick={() => {
+          draft.discard();
+          onBack();
+        }}
+      >
+        {m.common_cancel()}
+      </Button>
+    </form>
+  );
+}

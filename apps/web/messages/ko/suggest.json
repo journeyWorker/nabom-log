@@ -1,0 +1,9 @@
+{
+  "suggest_title": "언젠가에서 기다리는 일",
+  "suggest_row": "언젠가에서 기다리는 일 {count}개",
+  "suggest_more": "외 {count}개",
+  "suggest_pick_date": "날짜 고르기",
+  "suggest_pick_reason": "올릴 일을 골라 주세요",
+  "suggest_close": "닫기",
+  "suggest_moved_toast": "{count}개를 {to}{ro} 올렸어요"
+}

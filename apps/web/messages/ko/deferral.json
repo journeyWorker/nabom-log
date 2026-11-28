@@ -1,0 +1,9 @@
+{
+  "deferral_label": "미루기",
+  "deferral_tomorrow": "내일",
+  "deferral_pick_date": "날짜 고르기",
+  "deferral_someday": "언젠가",
+  "deferral_close": "닫기",
+  "deferral_picker_hint": "내일부터 고를 수 있어요",
+  "deferral_picker_back": "뒤로"
+}

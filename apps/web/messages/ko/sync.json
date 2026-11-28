@@ -1,0 +1,13 @@
+{
+  "sync_pending": "아직 올리지 못한 기록 {count}개",
+  "sync_rejected": "반영하지 못한 기록 {count}개",
+  "sync_offline": "연결이 없어요",
+  "sync_offline_moment": "연결이 없어요. 마지막으로 본 모습이에요",
+  "sync_last_seen": "연결이 없어 마지막으로 본 모습이에요",
+  "sync_logout_waiting": "로그아웃 대기",
+  "sync_logout_waiting_detail": "연결이 돌아오면 서버에서도 로그아웃해요.",
+  "sync_status_title": "지금 상태",
+  "sync_status_none": "알릴 것이 없어요",
+  "sync_open_list": "기록 보기",
+  "sync_store_held": "다른 탭이 이 기기의 저장소를 붙잡고 있어요. 열어 둔 나봄로그 탭을 닫고 다시 열어 주세요."
+}

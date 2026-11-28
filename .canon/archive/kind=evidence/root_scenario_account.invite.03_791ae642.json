@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_b31bd9e5ac99afe5e5821f4f"
+  },
+  "at": "2026-11-25T15:01:49.544578Z",
+  "code_tree": "bc44720e27bd866785db1877404b7f54a4f4c6d7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test"
+  },
+  "evidence_note": {
+    "summary": "passed after review round 1: account.invite.03"
+  },
+  "evidence_sha": "5d0d5df4bdeed87e6a4dcc59b0049e02589a3388",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "account.invite.03",
+  "schema": 1,
+  "staging_id": "147ae495",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

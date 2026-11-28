@@ -1,0 +1,140 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import {
+  ApiError,
+  call,
+  DATA_WRITES,
+  download,
+  exportFilePath,
+  exportsGet,
+  send,
+  type Export,
+  type ExportFile,
+} from "~/shared/api/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
+import { todayOf } from "~/shared/lib/dates.ts";
+import { newId, uuidv7 } from "~/shared/lib/ids.ts";
+import { saveFile } from "~/shared/lib/save-file.ts";
+import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
+import { usePendingPhotos } from "~/shared/outbox/index.ts";
+import { useStoredId } from "./stored-id.ts";
+import { usePhotoPack } from "./use-photo-pack.ts";
+
+/** How often a pending export is asked about again. */
+const POLL_MS = 2000;
+
+/** What the export screen shows: nothing asked for yet, one being made, one that can be received, or why there is none. */
+export type ExportView =
+  | { readonly kind: "none" }
+  | { readonly kind: "loading" }
+  | { readonly kind: "unreadable" }
+  | { readonly kind: "expired" }
+  | { readonly kind: "pending" }
+  | { readonly kind: "failed" }
+  | { readonly kind: "ready"; readonly export: Export };
+
+const EXTENSIONS = { bundle: "json", calendar: "ics", someday: "ics" } as const;
+
+/**
+ * The export of the person: asked for with a new id (the same id is the same export), read until it is ready, and
+ * received as its three files. The id is kept on the device, so the screen is what it was when it is opened again.
+ * Nothing here is a write of the outbox: with no connection none of it can begin, and the screen says so.
+ */
+export const useExport = () => {
+  const owner = useViewer().data?.id;
+  const client = useQueryClient();
+  const [id, keep] = useStoredId("export");
+  const [requesting, setRequesting] = useState(false);
+  const [requestError, setRequestError] = useState(false);
+  const [receiving, setReceiving] = useState<ExportFile | undefined>(undefined);
+  const [receiveError, setReceiveError] = useState(false);
+  /** The files that were saved from this export, for the line under their button. */
+  const [received, setReceived] = useState<ReadonlySet<ExportFile>>(new Set());
+  const pendingPhotos = usePendingPhotos(owner).length;
+  /* every press that is waited for is held here too: a second one can come before the first is drawn as waiting */
+  const once = useSingleFlight();
+
+  const query = useQuery({
+    queryKey: ["exports.get", id],
+    enabled: id !== undefined,
+    // the server's answer is what is shown: a copy read a moment ago may be of an export or a preview that is gone now
+    staleTime: 0,
+    refetchOnMount: "always",
+    queryFn: ({ signal }) => call(exportsGet, { id: id ?? "" }, signal),
+    refetchInterval: (each) => (each.state.data?.state === "pending" ? POLL_MS : false),
+    retry: false,
+  });
+  const gone = query.error instanceof ApiError && query.error.code === "EXPORT_NOT_FOUND";
+  const made = id === undefined || gone ? undefined : query.data;
+
+  const view: ExportView = (() => {
+    if (id === undefined) return { kind: "none" };
+    if (gone) return { kind: "expired" };
+    if (made === undefined) return query.isError ? { kind: "unreadable" } : { kind: "loading" };
+    if (made.state === "ready") return { kind: "ready", export: made };
+    return { kind: made.state };
+  })();
+
+  const request = (): Promise<unknown> =>
+    once("request", async () => {
+      const next = newId("exp");
+      setRequesting(true);
+      setRequestError(false);
+      try {
+        const created = (await send(
+          DATA_WRITES["exports.create"],
+          { id: next },
+          uuidv7(),
+        )) as Export;
+        client.setQueryData(["exports.get", next], created);
+        keep(next);
+        setReceiveError(false);
+        setReceived(new Set());
+      } catch {
+        setRequestError(true);
+      } finally {
+        setRequesting(false);
+      }
+    });
+
+  const day = todayOf(new Date(made?.createdAt ?? Date.now()));
+  const expired = () => void query.refetch();
+  const photos = usePhotoPack({
+    exportId: id ?? "",
+    createdAt: made?.createdAt ?? Date.now(),
+    nameOf: (part) => `nabom-log-photos-${day}-${part}.zip`,
+    onExpired: expired,
+  });
+
+  const receive = (file: ExportFile): Promise<unknown> =>
+    once(`receive:${file}`, async () => {
+      if (id === undefined) return;
+      setReceiving(file);
+      setReceiveError(false);
+      setReceived((was) => new Set([...was].filter((each) => each !== file)));
+      try {
+        const name = file === "someday" ? `nabom-log-someday-${day}` : `nabom-log-${day}`;
+        saveFile(await download(exportFilePath(id, file)), `${name}.${EXTENSIONS[file]}`);
+        setReceived((was) => new Set([...was, file]));
+      } catch (error) {
+        if (error instanceof ApiError && error.code === "EXPORT_NOT_FOUND") expired();
+        else setReceiveError(true);
+      } finally {
+        setReceiving(undefined);
+      }
+    });
+
+  return {
+    view,
+    requesting,
+    requestError,
+    receiving,
+    receiveError,
+    received,
+    pendingPhotos,
+    photos,
+    request,
+    receive,
+    retry: () => void query.refetch(),
+  };
+};

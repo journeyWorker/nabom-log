@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T04:04:56.109526Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.13: sending a refused report again is the person's choice > app.feedbackform.13: 다시 보내기 on the day's limit is off the day it was sent, asks the server again the day after, which still says no and keeps the words, and takes it once there is room",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "3210b1cac050527b5c140528e60a5025504b0f3c865635919384f40a659c5a3e"
+    }
+  ],
+  "code_tree": "4afbd4ffd8bb01e8a0fcf869d1c324f0358e2716",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "e3116e9f57361d35863808b87a2201293e9140c1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 47,
+  "scenario_id": "app.feedbackform.13",
+  "schema": 1,
+  "staging_id": "1f6c81b6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

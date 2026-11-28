@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:20.121816Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.login.11: the login did not stay > account.login.11: when the server no longer knows the person, the next open is the login screen and not the calendar that was seen"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "69dec001e6696cd3c8ace3789fadb0388073ebe6daddcf3ed45c67657f16c2a9",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/google-login/brief.md"
+  },
+  "review_id": "01M8ASHE8STENQCY3JN0ET9YAQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "account.login.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

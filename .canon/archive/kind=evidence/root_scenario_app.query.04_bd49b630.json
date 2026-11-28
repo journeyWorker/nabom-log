@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:17:55.566907Z",
+  "attachments": [
+    {
+      "case": "QUERY > app.query.04: a body that is not JSON is 415 and says what is read",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/api-junit.xml",
+      "sha256": "d3d181bf2ecc6fcf245b945a952d1a0b05e35952038f3ba3409db2763071ea20"
+    }
+  ],
+  "code_tree": "5c7132e72a98fa8bb6eb296da3792a8e3f1ab48b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/api-junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.query.04",
+  "schema": 1,
+  "staging_id": "f3408842",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

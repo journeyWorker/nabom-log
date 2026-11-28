@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T18:25:06.160882Z",
+  "attachments": [
+    {
+      "case": "the time a plan really took > schedule.actual.07: writing the real time changes none of the month's numbers",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/actual-time/junit.xml",
+      "sha256": "c0b84a397704bf85bd0a74a1484c3b02a2bbce7457a8cf976ba904933a2fc10d"
+    }
+  ],
+  "code_tree": "cfafb2c27739bc1f79bece6b3043a52c4e27c6d0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/actual-time/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.actual.07 test passes"
+  },
+  "evidence_sha": "adc4d7cae8772876541c65e128f4b4976d848859",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "schedule.actual.07",
+  "schema": 1,
+  "staging_id": "731822f5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

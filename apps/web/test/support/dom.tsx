@@ -1,0 +1,428 @@
+/**
+ * The app opened in a test the way a person opens it: the real providers and routes (`app/bootstrap.tsx`), the real
+ * Dexie outbox on a fake IndexedDB, and the mock server answering `fetch` (MSW in Node). A test calls `useApp()` once at
+ * its top, then `await openApp("/calendar")`; it presses and reads through `screen` and `user` by role and accessible name.
+ *
+ * Each `openApp` is one launch of the app: its modules are read anew (a closed app keeps nothing in memory), while what
+ * the device keeps (`localStorage`, IndexedDB) and the server's memory stay, so a second `openApp` in a test is the app
+ * closed and opened again. Before each test the device is empty and the server is the default seeded one.
+ */
+import "./dom-env.ts";
+import { onlineManager } from "@tanstack/react-query";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
+import { delay, http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  expect,
+  vi,
+  type MockInstance,
+} from "vite-plus/test";
+import type { FailureCode } from "@nabom/contract";
+import { failure, ok } from "../../mocks/envelope.ts";
+import type { OutboxRow, RejectedRow } from "~/shared/outbox/db.ts";
+import { deviceOf, deviceTables, emptyDevice, rowsInTable } from "./device-store.ts";
+import { formatFullDate, todayOf } from "~/shared/lib/dates.ts";
+import { handlers } from "../../mocks/handlers.ts";
+import type { Scenario } from "../../mocks/scenario.ts";
+import { getState, resetState, save, type MockState } from "../../mocks/store.ts";
+import { device } from "./dom-env.ts";
+
+export { device, screen, waitFor, within };
+
+const SCENARIO_KEY = "nabom.mock.scenario";
+const server = setupServer(...handlers);
+let closeLaunch: (() => void) | undefined;
+
+/** The mock server's memory as the test sees it. */
+export const mockState = (): MockState => getState(todayOf());
+
+export interface ServerOptions {
+  /** What the mock server does (`reject`, `error`, `offline` …); `default` answers as a server that works. */
+  readonly scenario?: Scenario;
+  /** The account starts with nothing in it. */
+  readonly empty?: boolean;
+  /** Called with the server's memory after it is made and before the app opens: put a state in it. */
+  readonly seed?: (state: MockState) => void;
+}
+
+/** Puts the server in the state a test needs. Calling it again starts the server's memory over. */
+export const serverIs = (options: ServerOptions = {}): MockState => {
+  const scenario = options.scenario ?? "default";
+  localStorage.setItem(SCENARIO_KEY, scenario);
+  const state = resetState(todayOf(), options.empty === true);
+  if (scenario === "signed-out") state.session = "none";
+  if (scenario === "operator") state.session = "operator";
+  options.seed?.(state);
+  save();
+  return state;
+};
+
+/** The mock server answers the way `scenario` says from now on (the memory is kept). */
+export const serverDoes = (scenario: Scenario): void =>
+  localStorage.setItem(SCENARIO_KEY, scenario);
+
+const setOnLine = (on: boolean): void => {
+  Object.defineProperty(navigator, "onLine", { value: on, configurable: true });
+  onlineManager.setOnline(on);
+  window.dispatchEvent(new Event(on ? "online" : "offline"));
+};
+
+/** The device has no connection as the browser says it (the mock server still answers, as a reviewer's emulation does). */
+export const goOffline = (): void => setOnLine(false);
+
+/** The connection is back. */
+export const goOnline = (): void => setOnLine(true);
+
+/** The browser says there is no connection and nothing reaches the server: airplane mode. */
+export const cutConnection = (): void => {
+  serverDoes("offline");
+  goOffline();
+};
+
+/** The connection is back and the server answers as one that works. */
+export const restoreConnection = (): void => {
+  serverDoes("default");
+  goOnline();
+};
+
+/** Every request that reached the network (the mock server saw it), as `METHOD /path`, in the order sent. */
+const sentRequests: Array<string> = [];
+server.events.on("request:start", ({ request }) => {
+  sentRequests.push(`${request.method} ${new URL(request.url).pathname}`);
+});
+
+/** What the device sent over the network since the last `forgetSentRequests`. */
+export const requestsSent = (): ReadonlyArray<string> => [...sentRequests];
+
+/** From here on `requestsSent` lists only what is sent next. */
+export const forgetSentRequests = (): void => {
+  sentRequests.length = 0;
+};
+
+/** Another person is the one the server says is signed in (until the test ends). */
+export const serverSaysViewerIs = (viewer: { id: string; name: string }): void =>
+  server.use(http.get("*/v1/whoami", () => ok({ ...viewer, operator: false })));
+
+/** Whatever a test made the server do on top of the mock (who is signed in, which keys are old) is taken back. */
+export const serverBackToMock = (): void => server.resetHandlers();
+
+/** The server cannot finish a sign-out (it answers with a failure of its own). */
+export const serverSignOutFails = (): void =>
+  server.use(http.post("*/api/auth/sign-out", () => new HttpResponse(null, { status: 503 })));
+
+/** The server answers every read and cannot take a write now (503, which is worth another try): what is sent waits on the device. */
+export const serverCannotTakeWrites = (): void =>
+  server.use(
+    http.all("*/v1/*", ({ request }) =>
+      request.method === "GET" || request.method === "QUERY"
+        ? undefined
+        : failure({ code: "STORE_UNAVAILABLE", message: "the store did not answer" }),
+    ),
+  );
+
+/** What a test did to the device's store; put back after each test. */
+const damage: Array<MockInstance> = [];
+
+/** The device's storage is full: a write cannot be put on it. */
+export const deviceIsFull = (): void => {
+  damage.push(
+    vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(() => {
+      throw new DOMException("the storage is full", "QuotaExceededError");
+    }),
+  );
+};
+
+/** The device's store does not answer when the photos waiting to go are asked for (a part of the records' list); `deviceReadsAgain` lets it. */
+export const deviceCannotReadPhotos = (): void => {
+  // the base class every database's tables derive from: the one `where` all of them share
+  const tables = Object.getPrototypeOf(Object.getPrototypeOf(deviceTables().photos)) as {
+    where: (this: { name: string }, ...args: Array<unknown>) => unknown;
+  };
+  const where = tables.where;
+  damage.push(
+    vi.spyOn(tables, "where").mockImplementation(function (
+      this: { name: string },
+      ...args: Array<unknown>
+    ) {
+      if (this.name === "photos")
+        throw new DOMException("the store did not answer", "UnknownError");
+      return where.apply(this, args);
+    }),
+  );
+};
+
+/**
+ * The app's open store keeps no row of the outbox until `answer()`: a store that does not answer (its database waits
+ * for a connection that does not let go), as a write sees it. What asks the store for a transaction or an add on the
+ * outbox waits, and begins when the store answers, as Dexie's does when its database opens. What the page keeps of
+ * itself (its draft) goes on as it was.
+ */
+export const deviceStopsAnswering = async (): Promise<{ readonly answer: () => void }> => {
+  // dynamic on purpose, as `openApp`'s are: the store is the open launch's own
+  const { openStore } = await import("~/shared/outbox/db.ts");
+  const store = openStore()?.store;
+  if (store === undefined) throw new Error("the app has no store open to stop");
+  const { promise: answered, resolve } = Promise.withResolvers<void>();
+  // the store's own methods, taken before they are replaced; the casts are Dexie's overloads, which one signature cannot say
+  const transaction = store.transaction.bind(store) as (
+    ...asked: Array<unknown>
+  ) => Promise<unknown>;
+  const add = store.outbox.add.bind(store.outbox) as (...asked: Array<unknown>) => Promise<unknown>;
+  damage.push(
+    vi
+      .spyOn(store, "transaction")
+      .mockImplementation(((...asked: Array<unknown>) =>
+        answered.then(() => transaction(...asked))) as never),
+    vi
+      .spyOn(store.outbox, "add")
+      .mockImplementation(((...asked: Array<unknown>) =>
+        answered.then(() => add(...asked))) as never),
+  );
+  return { answer: resolve };
+};
+
+export const deviceReadsAgain = (): void => {
+  for (const spy of damage.splice(0)) spy.mockRestore();
+};
+
+/**
+ * The server cannot answer the reads whose body holds `text` (`"placement":"someday"` is the list of what waits in
+ * 언젠가), with a failure of its own (`code`: the store that does not answer, by default; `QUERY_INVALID` is a 422);
+ * every other read and write goes on to the mock. `failed()` is how many reads it refused so far.
+ */
+export const serverFailsReadsOf = (
+  text: string,
+  code: FailureCode = "STORE_UNAVAILABLE",
+): { readonly failed: () => number } => {
+  let refused = 0;
+  server.use(
+    http.all("*/v1/*", async ({ request }) => {
+      if (request.method !== "QUERY" || !(await request.clone().text()).includes(text))
+        return undefined;
+      refused += 1;
+      return failure({ code, message: "the server refused the read" });
+    }),
+  );
+  return { failed: () => refused };
+};
+
+/**
+ * The first `times` times the server is asked for a read it is not reached (the connection that was there has just
+ * changed under the socket the browser kept: the request ends as one that went nowhere); asked the same read again it
+ * answers as the mock does. `failed()` is how many requests were lost so.
+ */
+export const serverLosesEachReadFirst = (times: number): { readonly failed: () => number } => {
+  const asked = new Map<string, number>();
+  let lost = 0;
+  server.use(
+    http.all("*/v1/*", async ({ request }) => {
+      if (request.method !== "GET" && request.method !== "QUERY") return undefined;
+      const read = `${request.method} ${request.url} ${await request.clone().text()}`;
+      const before = asked.get(read) ?? 0;
+      asked.set(read, before + 1);
+      if (before >= times) return undefined;
+      lost += 1;
+      return HttpResponse.error();
+    }),
+  );
+  return { failed: () => lost };
+};
+
+/**
+ * Every answer of the server takes `ms` more (reads and writes alike), the way a server on a slow line does: what a
+ * screen draws while its write is on the way, and while the reads after it are, can be watched. The mock answers after.
+ */
+export const serverTakesTime = (ms: number): void =>
+  server.use(
+    http.all("*/v1/*", async () => {
+      await delay(ms);
+      return undefined;
+    }),
+  );
+
+const KEY_KEPT_FOR = 89 * 24 * 60 * 60 * 1000;
+
+/** The server refuses a write whose key was made more than 89 days ago, as the real one does (`OPERATION_EXPIRED`); newer keys go on to the mock. */
+export const serverRefusesOldKeys = (): void =>
+  server.use(
+    http.all("*/v1/*", ({ request }) => {
+      const key = request.headers.get("Idempotency-Key");
+      if (key === null) return undefined;
+      const madeAt = Number.parseInt(key.replaceAll("-", "").slice(0, 12), 16);
+      return Date.now() - madeAt > KEY_KEPT_FOR
+        ? failure({
+            code: "OPERATION_EXPIRED",
+            message: "the key is older than its record is kept",
+          })
+        : undefined;
+    }),
+  );
+
+const CACHE_ROWS = "nabom-query-cache";
+const CACHE_META = "nabom-query-meta";
+
+/** The reads the device keeps for a closed app as text, in whichever store has them (empty when it keeps none). */
+const savedReads = async (): Promise<string> =>
+  ((await rowsInTable("queryCache")) as ReadonlyArray<{ key: string; value: string }>).find(
+    (row) => row.key === CACHE_ROWS,
+  )?.value ?? "";
+
+/** Waits until the device's copy of the reads holds `text` (the app saves a moment after it reads). */
+export const waitUntilSaved = (text: string): Promise<void> =>
+  waitFor(async () => expect(await savedReads()).toContain(text), { timeout: 4000 });
+
+/** Whether the device's copy of the reads holds `text` now. */
+export const deviceHolds = async (text: string): Promise<boolean> =>
+  (await savedReads()).includes(text);
+
+/**
+ * Every read the device kept was made long ago: the next open shows them and asks the server again (a read is fresh for
+ * 30 seconds, and a test that opens the app twice in a moment would otherwise never ask).
+ */
+export const keptReadsAreOld = async (): Promise<void> => {
+  const rows = (await rowsInTable("queryCache")) as ReadonlyArray<{ key: string; value: string }>;
+  const copy = rows.find((each) => each.key === CACHE_ROWS);
+  const meta = rows.find((each) => each.key === CACHE_META);
+  if (copy === undefined || meta === undefined) throw new Error("the device keeps no reads to age");
+  const { owner } = JSON.parse(meta.value) as { owner: string };
+  await deviceOf(owner).queryCache.put({
+    key: CACHE_ROWS,
+    value: copy.value.replace(/"dataUpdatedAt":\d+/g, '"dataUpdatedAt":1000'),
+  });
+};
+
+/** The app was last opened `days` ago, as far as the device's copy of the reads knows. */
+export const lastOpenedDaysAgo = async (days: number): Promise<void> => {
+  const row = (
+    (await rowsInTable("queryCache")) as ReadonlyArray<{ key: string; value: string }>
+  ).find((each) => each.key === CACHE_META);
+  if (row === undefined) throw new Error("the device keeps no reads to age");
+  const meta = JSON.parse(row.value) as { owner: string; version: string; openedAt: number };
+  await deviceOf(meta.owner).queryCache.put({
+    key: CACHE_META,
+    value: JSON.stringify({ ...meta, openedAt: Date.now() - days * 24 * 60 * 60 * 1000 }),
+  });
+};
+
+/**
+ * Registers what every test of a screen needs: the mock server on `fetch` (the paths the web writes are relative; a
+ * request is given the origin of the page), an empty device and the default server before each test, and the
+ * clean-up after it.
+ */
+export const useApp = (): void => {
+  beforeAll(() => {
+    server.listen();
+    const patched = globalThis.fetch;
+    globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+      patched(
+        typeof input === "string" && input.startsWith("/") ? `${location.origin}${input}` : input,
+        init,
+      )) as typeof fetch;
+  });
+  beforeEach(() => {
+    localStorage.clear();
+    serverIs();
+  });
+  afterEach(async () => {
+    // the screens are unmounted first: what they write as they close (a draft, a text still being typed) goes to a store still open
+    cleanup();
+    closeLaunch?.();
+    deviceReadsAgain();
+    server.resetHandlers();
+    device.reduceMotion(false);
+    device.standalone(false);
+    device.wide(false);
+    setOnLine(true);
+    await emptyDevice();
+  });
+  afterAll(() => server.close());
+};
+
+export interface Opened {
+  readonly user: UserEvent;
+}
+
+/**
+ * One launch of the app at `path`: what was open is closed first. It returns when the first screen is the screen: the
+ * router has done its first load, so the frame drawn while the app opens (it stays at least `pendingMinMs`, half a
+ * second, on purpose) is gone. A test's own clocks (the second a `findBy…` waits) start here, not half a second in, and
+ * a test that clicks a cell is not clicking a place the screen is about to replace. A test of that frame itself says
+ * `{ frame: true }` and gets the launch as it begins.
+ */
+export const openApp = async (
+  path = "/",
+  options: { readonly frame?: boolean } = {},
+): Promise<Opened> => {
+  cleanup();
+  closeLaunch?.();
+  window.history.replaceState(null, "", path);
+  // dynamic on purpose: the modules are read anew for each launch (a closed app keeps nothing in memory), which a static import cannot do
+  vi.resetModules();
+  const { Providers } = await import("~/app/bootstrap.tsx");
+  const { startSession } = await import("~/app/session.ts");
+  const launched = await import("~/shared/outbox/db.ts");
+  // as `main.tsx` does before the first screen: the device's store is the last person's, what it kept is read back, then every read is kept again
+  const { startDevice } = await import("~/app/start-device.ts");
+  const start = await startDevice();
+  const endSession = startSession();
+  closeLaunch = () => {
+    endSession();
+    // a closed app saves nothing more: its store is closed, so its late writes of the kept reads go nowhere
+    launched.closeDeviceStore();
+  };
+  const user = userEvent.setup();
+  render(<Providers start={start} />);
+  if (options.frame !== true) {
+    // dynamic on purpose, as above: this launch's router
+    const { router } = await import("~/app/router.tsx");
+    await waitFor(
+      () => {
+        expect(router.state.resolvedLocation).toBeDefined();
+        expect(router.state.status).toBe("idle");
+      },
+      { timeout: 10_000, interval: 10 },
+    );
+  }
+  return { user };
+};
+
+/** Time for what a screen is still reading or moving to land, before a test says that something is not there. */
+export const settle = (ms = 400): Promise<void> =>
+  act(() => new Promise<void>((done) => setTimeout(done, ms)));
+
+/** The writes the device holds that the server has not got, in the order they were written (whoever's they are). */
+export const waitingWrites = async (): Promise<ReadonlyArray<OutboxRow>> =>
+  (await rowsInTable("outbox")) as ReadonlyArray<OutboxRow>;
+
+/**
+ * The writes a test pressed have been sent and the reads that follow them have landed: nothing on the screen changes
+ * because of them any more. A test that watches the screen waits for this before it says what the screen did.
+ */
+export const untilSettled = async (): Promise<void> => {
+  // dynamic on purpose, as `openApp`'s are: the query client is the open launch's own, not the one this file read first
+  const { queryClient } = await import("~/app/query-client.ts");
+  await waitFor(
+    async () => {
+      expect(requestsSent().some((request) => !/^(GET|QUERY) /.test(request))).toBe(true);
+      expect(await waitingWrites()).toEqual([]);
+      expect(queryClient.isFetching()).toBe(0);
+    },
+    { timeout: 8000, interval: 5 },
+  );
+  await settle(600);
+};
+
+/** The writes the server refused, kept on the device. */
+export const refusedWrites = async (): Promise<ReadonlyArray<RejectedRow>> =>
+  (await rowsInTable("rejected")) as ReadonlyArray<RejectedRow>;
+
+/** The day tab's screen of a day (any day when none is named): the region that carries the date's name. */
+export const theDay = (date?: string): Promise<HTMLElement> =>
+  screen.findByRole("region", {
+    name: date === undefined ? /\d+월 \d+일 .요일$/ : formatFullDate(date),
+  });

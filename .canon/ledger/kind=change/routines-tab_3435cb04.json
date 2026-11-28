@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:06.309097Z",
+  "change_id": "routines-tab",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "루틴 탭과 캘린더의 루틴 고리, 일 보기에서 쉬기",
+  "title": "routines-tab"
+}

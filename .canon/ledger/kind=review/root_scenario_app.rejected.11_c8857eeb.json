@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:25.124035Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.11: another account tries to delete > app.rejected.11: the record is not deleted and stays on the device"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "77c21695fc42c977b88d05863ada45f787c62bbc5a1464ea9885f5954c91994f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8CBS8F4Y0STBPA9J1MVF051",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.rejected.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

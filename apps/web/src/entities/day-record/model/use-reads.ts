@@ -1,0 +1,185 @@
+/**
+ * The reads of the record, each with the writes still waiting on the device applied on top (`overlay.ts`). A read the
+ * server cannot answer now shows what was last read (`stale`); the shell reads everything again after the server has
+ * applied writes, and a write cancels a read in flight, so none of these needs a hook of its own for that.
+ */
+import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useMemo } from "react";
+import type { DayState, EmotionState, PhotoState } from "@nabom/domain";
+import type { DaySummary } from "~/shared/api/index.ts";
+import {
+  call,
+  callAll,
+  daysGet,
+  daysList,
+  emotionsList,
+  photosList,
+  queryKeyOf,
+  readCouldNotBeMade,
+} from "~/shared/api/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
+import type { LocalDate, YearMonth } from "~/shared/lib/dates.ts";
+import { usePendingPhotos, useShownWrites, type PhotoRow } from "~/shared/outbox/index.ts";
+import { applyPending, dayOfSummary, photosAfter, summariesAfter } from "./overlay.ts";
+import { dayPhotosInput, EMOTIONS_INPUT, monthInput } from "./queries.ts";
+
+export type ReadStatus = "pending" | "error" | "success";
+
+export interface ReadState {
+  readonly status: ReadStatus;
+  /** A read could not be made for want of a connection (`readCouldNotBeMade`); what was read before is what is shown, if anything. */
+  readonly stale: boolean;
+  readonly refetch: () => void;
+}
+
+/** The status of reads that must all have an answer to show anything. */
+const combine = (...reads: ReadonlyArray<UseQueryResult<unknown>>): ReadState => {
+  const answered = reads.every((read) => read.data !== undefined);
+  const failed = reads.some((read) => read.isError);
+  return {
+    status: answered ? "success" : failed ? "error" : "pending",
+    stale: reads.some(readCouldNotBeMade),
+    refetch: () => {
+      for (const read of reads) void read.refetch();
+    },
+  };
+};
+
+/** The writes the reads lack: those waiting to go, and those the server applied after the oldest of the reads was made. */
+const useWrites = (readAt: number) => useShownWrites(useViewer().data?.id, readAt);
+
+/** The person's emotions as the server read them, before any waiting write. */
+export const useEmotionList = () =>
+  useQuery({
+    queryKey: queryKeyOf(emotionsList, EMOTIONS_INPUT),
+    queryFn: ({ signal }) => callAll(emotionsList, EMOTIONS_INPUT, signal),
+    placeholderData: (previous) => previous,
+    select: (page) => page.items,
+  });
+
+export interface Emotions extends ReadState {
+  /** The whole list, hidden ones included, first to last. */
+  readonly emotions: ReadonlyArray<EmotionState>;
+  readonly byId: ReadonlyMap<string, EmotionState>;
+}
+
+/** The emotion list with the writes waiting on the device applied. */
+export const useEmotions = (): Emotions => {
+  const read = useEmotionList();
+  const writes = useWrites(read.dataUpdatedAt);
+  const emotions = useMemo(
+    () =>
+      read.data === undefined
+        ? []
+        : [...applyPending({ emotions: read.data }, writes).emotions.values()].toSorted(
+            (a, b) => a.order - b.order,
+          ),
+    [read.data, writes],
+  );
+  const byId = useMemo(() => new Map(emotions.map((emotion) => [emotion.id, emotion])), [emotions]);
+  return { emotions, byId, ...combine(read) };
+};
+
+export interface MonthDays extends ReadState {
+  /** The days of the month that hold something that is left, by day: mood, line and the length of the diary. */
+  readonly days: ReadonlyMap<LocalDate, DaySummary>;
+  /** The days of the month that have a photo on them. */
+  readonly photoDays: ReadonlySet<LocalDate>;
+}
+
+/** What a calendar reads of a month: the days that hold something and the days that have a photo. */
+export const useMonthDays = (month: YearMonth): MonthDays => {
+  const input = monthInput(month);
+  const days = useQuery({
+    queryKey: queryKeyOf(daysList, input),
+    queryFn: ({ signal }) => callAll(daysList, input, signal),
+    placeholderData: (previous) => previous,
+    select: (page) => page.items,
+  });
+  const photos = useQuery({
+    queryKey: queryKeyOf(photosList, input),
+    queryFn: ({ signal }) => callAll(photosList, input, signal),
+    placeholderData: (previous) => previous,
+    select: (page) => page.items,
+  });
+  const emotions = useEmotionList();
+  const writes = useWrites(
+    Math.min(days.dataUpdatedAt, photos.dataUpdatedAt, emotions.dataUpdatedAt),
+  );
+  const shown = useMemo(() => {
+    if (days.data === undefined || photos.data === undefined)
+      return { days: new Map<LocalDate, never>(), photoDays: new Set<LocalDate>() };
+    const held = {
+      emotions: emotions.data,
+      days: days.data.map(dayOfSummary),
+      photos: photos.data,
+    };
+    const inMonth = (day: LocalDate): boolean => day.startsWith(month);
+    return {
+      days: new Map(
+        summariesAfter(held, writes)
+          .filter((summary) => inMonth(summary.day))
+          .map((summary) => [summary.day, summary]),
+      ),
+      photoDays: new Set(
+        photosAfter(held, writes)
+          .filter((photo) => inMonth(photo.day))
+          .map((photo) => photo.day),
+      ),
+    };
+  }, [days.data, photos.data, emotions.data, writes, month]);
+  return { ...shown, ...combine(days, photos) };
+};
+
+export interface DayRecordRead extends ReadState {
+  /** What the day holds that is left: `{ day }` when nothing is. */
+  readonly record: DayState;
+}
+
+/** One day whole, with its diary, and the writes waiting on the device applied. */
+export const useDayRecord = (day: LocalDate): DayRecordRead => {
+  const read = useQuery({
+    queryKey: [daysGet.name, day],
+    queryFn: ({ signal }) => call(daysGet, { id: day }, signal),
+    placeholderData: (previous) => (previous?.day === day ? previous : undefined),
+  });
+  const emotions = useEmotionList();
+  const writes = useWrites(Math.min(read.dataUpdatedAt, emotions.dataUpdatedAt));
+  const record = useMemo(() => {
+    const held = read.data === undefined ? [] : [read.data];
+    return applyPending({ emotions: emotions.data, days: held }, writes).days.get(day) ?? { day };
+  }, [read.data, emotions.data, writes, day]);
+  return { record, ...combine(read) };
+};
+
+/** A photo on a day: its place, and its files while they are still on this device. */
+export interface DayPhoto extends PhotoState {
+  readonly local?: PhotoRow;
+}
+
+export interface DayPhotos extends ReadState {
+  readonly photos: ReadonlyArray<DayPhoto>;
+}
+
+/** The photos on one day in the order they were put there, the ones still waiting to go included. */
+export const useDayPhotos = (day: LocalDate): DayPhotos => {
+  const input = dayPhotosInput(day);
+  const read = useQuery({
+    queryKey: queryKeyOf(photosList, input),
+    queryFn: ({ signal }) => callAll(photosList, input, signal),
+    placeholderData: (previous) => previous,
+    select: (page) => page.items,
+  });
+  const writes = useWrites(read.dataUpdatedAt);
+  const waiting = usePendingPhotos(useViewer().data?.id);
+  const photos = useMemo(() => {
+    const files = new Map(waiting.map((photo) => [photo.id, photo]));
+    return photosAfter({ photos: read.data }, writes)
+      .filter((photo) => photo.day === day)
+      .map((photo): DayPhoto => {
+        const local = files.get(photo.id);
+        return local === undefined ? photo : { ...photo, local };
+      });
+  }, [read.data, writes, waiting, day]);
+  return { photos, ...combine(read) };
+};

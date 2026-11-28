@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:26:04.405414Z",
+  "attachments": [
+    {
+      "case": "app.rejected.04: the records that wait to go > app.rejected.04: three writes made with no connection are listed in the order they go, and a line leaves when it has gone up",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    }
+  ],
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 45,
+  "scenario_id": "app.rejected.04",
+  "schema": 1,
+  "staging_id": "9b2b65f5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

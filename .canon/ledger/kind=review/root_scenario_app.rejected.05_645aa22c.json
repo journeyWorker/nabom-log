@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:23.099337Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.05: a record kept too long > app.rejected.05: a write made 90 days ago is refused with a reason and 다시 보내기, and pressing it sends a new write"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c46c0d37abe7e45e764a9417821fad1ee4bd69b100022db2cf0499e0644e101e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8ASHH5VH97QFWAYJBXQBEW0",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.rejected.05",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewLogout",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:42:19.975368Z",
+  "code_tree": "32bd88139dcd14265dccd5ee44341a4cce686042",
+  "kind": "review",
+  "pin": "f25fc22096a7b73afe9696e34c3068563b80fef8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.07: the server says the login is over > app.offline.07: a cancelled invite takes everything off the device, writes too: the login screen says so and nothing is left",
+          "junit:app.offline.07: the server says the login is over > app.offline.07: a login that ran out opens the login screen with no connection, the first person's calendar is not shown, and the waiting write stays in their own store"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "862a9daadf55a3ba8012bd20dc834f473199aa3a5aeb6d920093f7702986a51f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CBS3E7XBA56SCQH2GYTTSJ",
+  "reviewer": "ReviewLogout",
+  "scenario_id": "app.offline.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

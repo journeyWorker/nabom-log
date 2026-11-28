@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:36:08.529689Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.09: a state that could not be read > app.feedbackform.09: the list says why and still shows the last state known, for each of the two causes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    },
+    {
+      "case": "app.feedbackform.09: a state that could not be read > app.feedbackform.09: with every state read there is no such line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    }
+  ],
+  "code_tree": "e27b111a7390913271d9dfbe53b9fa377f5941b7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "fae1a98a78b6ee24170ae84289cdf39d5481cbc0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "app.feedbackform.09",
+  "schema": 1,
+  "staging_id": "a1f06f72",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:38.492866Z",
+  "change_id": "day-timeline",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "하루 보기: 시간 축과 빈 자리에 넣기",
+  "title": "day-timeline"
+}

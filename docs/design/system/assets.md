@@ -1,0 +1,50 @@
+# 에셋
+
+Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. 원본은 저장소 밖 비공개 자료의 `assets/`(원본 시트 4장, 처리 스크립트 `process_assets.py`·`make_icons.py`, 결과 `cutouts/`, 글꼴 원본 `fonts/Gaegu-Bold.ttf`)에 있고, 앱이 쓰는 것은 `apps/web/` 안에 복사돼 있다.
+
+## 손으로 만든 SVG (`apps/web/src/shared/ui/art/`)
+
+모두 React 컴포넌트다. 색은 `var(--color-*)`로 읽어 token이 바뀌면 같이 바뀐다. 장식이 기본이라 `aria-hidden`이고, 뜻이 있으면 `title`을 준다. 상태, 모션, 한글 문구가 없다.
+
+| 컴포넌트 | 모양 | 크기 |
+|---|---|---|
+| `StickerDisc({category})` | 흰 테두리 다이컷 원, 카테고리 색 면, 아주 옅은 광택 호, 가운데 작은 새싹 음각 | 기본 28 |
+| `StickerSlot` | 점선 원 12칸. 바깥 지름이 `StickerDisc`와 같다 | 기본 28 |
+| `AcornSticker` | 흰 테두리 도토리. 보너스(일찍 해냄) 스티커 | 기본 32 |
+| `PenArrow`, `PEN_ARROW_VARIANTS` | 손글씨 화살표 3종. 열린 단일 획(화살대 1, 화살촉 2)이라 `pathLength`로 그릴 수 있다 | 폭 40 |
+| `CheckMark` | 손으로 그은 체크 한 획 | |
+| `Icon*` 16종 | 24 격자, stroke 2, 끝 둥글게, `currentColor`: ChevronLeft/Right, Plus, Close, ArrowRight, Calendar(탭), Cloud(탭 `언젠가`), Sprout(탭 `성장 & 사진첩`), More, Repeat, Trash, WifiOff, Share, PlusSquare, Info, Photo | 기본 24 |
+
+탭 `언젠가`의 아이콘은 시계가 아니라 구름이다. 정해진 때가 없기 때문이다(시안의 시계는 뜻과 맞지 않았다).
+
+## 캐릭터 컷아웃 (`apps/web/src/shared/brand/characters/`)
+
+기준 시트(`2026-11-24-design-concepts/assets/*.png`)에서 배경을 걷어 낸 투명 배경 WebP다. `generate_image`로 투명 배경 재생성을 한 번 시도했으나 흰 배경으로 나와 쓰지 않았다. 처리는 `process_assets.py`(PIL, numpy, scipy): 가장자리에서 flood fill로 흰 바닥과 바닥 그림자를 걷고, 알파를 3px 부풀려 흰 테두리(종이 위 다이컷)를 두르고, 높이를 256px(@2x 표시용)로 맞췄다. 파일마다 6~14KB다.
+
+| 파일 | 내용 |
+|---|---|
+| `ttottungi-{sit,wave,acorn,sticker,sleep,jump}.webp` | 또뚱이 6포즈(앉기, 손 흔들기, 도토리 안기, 스티커 붙이기, 잠자기, 기뻐 뛰기) |
+| `ttongguri-{…}.webp` | 똥구리 같은 6포즈 |
+| `emotion-1`~`8.webp` | 또뚱이 표정 8종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함 |
+| `emotion-cell-1`~`8.webp` | 달력 칸(20px)과 28px에 쓰는 표정. 머리만 파스텔 원 위에 96px로 다시 만들었다(소품이 원 밖으로 나가지 않는다) |
+| `acorn-1`~`5.webp` | 도토리 스티커 5종 |
+| `bonus-early.webp`, `bonus-more.webp`, `bonus-ttongguri.webp` | 보너스 스티커 3종(글자를 지운 판) |
+
+쓰는 곳: 로그인 화면(또뚱이), 언젠가 빈 화면(똥구리), PWA 아이콘. 화면당 온몸 캐릭터는 하나다. 감정 8종의 이름은 사용자 데이터라 이미지에도 코드에도 쓰지 않는다.
+
+## PWA 아이콘 (`apps/web/public/icons/`)
+
+`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`(캐릭터를 80% 원 안에), `apple-touch-icon-180.png`(꽉 찬 배경). 모두 크림 `#FAF8F5` 위에 또뚱이가 앉은 모습이다. 규격은 ADR 0008 결정 16을 따른다.
+
+## 글꼴
+
+`src/shared/brand/fonts/nabom-hand.woff2`: Gaegu Bold(OFL)에서 `0-9 / . , : + -`, `월 일 년`, 요일, `언젠가 더 해냄 일찍 이 달의 한 장 초록해 오늘`만 남긴 부분집합(14KB). `pyftsubset`으로 만들었다. 이 글자들 밖의 손글씨를 쓰려면 다시 부분집합을 만든다.
+
+## 후속
+
+- **SVG 재작업.** 캐릭터 컷아웃은 AI가 만든 래스터를 잘라낸 것이라 제작용이 아니다. 최종은 SVG로 다시 그린다. 같은 선, 평면 색, 둥근 끝으로 6포즈와 표정을 그리면 작은 크기와 dark에서 흰 테두리 문제가 풀린다.
+- **표정 소품.** 28px 이하는 `emotion-cell-N`(소품 없는 한 벌)을 쓰고 44px 이상은 전체 얼굴을 쓴다. 큰 얼굴에서 하트, 불꽃, 찻잔이 원 밖으로 나가고 `행복해`·`설렘`은 눈 하이라이트가 여럿이다(규칙은 하나). `여유로움`의 김이 원 가장자리에 남아 있다.
+- **도토리 얼굴 규칙.** 점 눈 두 개와 ω 입은 몸통에만 둔다. 모자의 `‿` 무늬는 눈을 감은 얼굴로 읽힌다.
+- **보너스의 글자.** 스티커 안에 글자를 넣지 않고 옆에 UI가 쓴다(`일찍 해냄`, `더 해냄`).
+- **새 감정의 표정.** 감정은 사용자가 늘릴 수 있다(D3). 새 감정에 표정을 어떻게 얻을지 정하지 않았다.
+- **스티커 대비.** 카테고리 스티커의 종이 위 대비가 3:1에 못 미친다. 상태는 모양이 말하고 있어 지금은 두지만, 흰 테두리 바깥에 같은 색상의 얇은 짙은 테두리를 두는 안을 사용해 보고 정한다.

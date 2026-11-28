@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_b31bd9e5ac99afe5e5821f4f"
+  },
+  "at": "2026-11-25T14:54:40.590811Z",
+  "code_tree": "8c3d9a0cdd684a9a3f454dd7a39a74494fffee32",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/schedule.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: account.sync.04"
+  },
+  "evidence_sha": "ae6c923e1ab79b608e380dd8a5afecb1c4266114",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "account.sync.04",
+  "schema": 1,
+  "staging_id": "9c1f5c97",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

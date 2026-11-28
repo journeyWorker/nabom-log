@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T03:47:45.167571Z",
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "kind": "review",
+  "pin": "2e65d4efa2cf5aa1b557610539ef84cd4d50d16d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.05: what is typed stays on the device > app.feedbackform.05: going back, a reload and a closed app keep the kind and the words, and a sent report leaves none",
+          "junit:app.feedbackform.05: what is typed stays on the device > app.feedbackform.05: leaving the page gives the focus back to the row that opened it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "37f476840f76b82cf12f98fcbafcdbab8431595af246d0dc312bb31ed8d56e5a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AZESWFKJV7ZVNTW4VJCQ8D",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.05",
+  "schema": 2,
+  "worktree_dirty": false
+}

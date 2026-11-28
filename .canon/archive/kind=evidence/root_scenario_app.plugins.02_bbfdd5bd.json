@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:18:20.227697Z",
+  "attachments": [
+    {
+      "case": "plugins > app.plugins.02: a setup and a plugins array that disagree do not compile",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/api-junit.xml",
+      "sha256": "d3d181bf2ecc6fcf245b945a952d1a0b05e35952038f3ba3409db2763071ea20"
+    }
+  ],
+  "code_tree": "ed57510736ef0a67a4d18269ded184f1520d1dc2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/api-junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.plugins.02",
+  "schema": 1,
+  "staging_id": "1c08a810",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

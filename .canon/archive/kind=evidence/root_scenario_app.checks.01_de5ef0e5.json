@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:10:33.976858Z",
+  "attachments": [
+    {
+      "case": "app.checks.01: a clean checkout passes bun run check with every check run",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/real-tree-junit.xml",
+      "sha256": "4906f93218acdf500034b6a47a395283f263d2ba6e5bf35fd1b24fa1e0691dd2"
+    }
+  ],
+  "code_tree": "aa784f1b32bade52b486ff4d0182612f07002408",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/real-tree-junit.xml"
+  },
+  "evidence_sha": "f7cfed4aa58b19b1a12e4e7987559271134a259f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "app.checks.01",
+  "schema": 1,
+  "staging_id": "2d5a74df",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

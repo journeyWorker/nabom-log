@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:23.099337Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.07: a record the server will not take again > app.rejected.07: a plan that is gone has only 지우기, and a record sent again and refused returns with its new reason"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "afdffa71b2379b5b77f380e3245f6fc84673516019455a66845941821afb6644",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8ASHH5VH97QFWAYJBXQBEW0",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.rejected.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

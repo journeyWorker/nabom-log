@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "Impl0",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:29:06.177630Z",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "disposition": "fixed",
+  "file_ref": "docs/architecture/measurements/increment-0.md:112",
+  "kind": "finding",
+  "resolution_code_tree": "f99a7e4d26b9170f115863b3a194cb588c7945bf",
+  "resolution_sha": "6a9fb3f98bb2cced39bfc3e90264a3cccc02b7c6",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "schema": 2,
+  "seq": 7,
+  "severity": "note",
+  "summary": "[Standards] Minor arithmetic mismatch in increment-0.md: the commit CPU distribution on line 117 sums to 1555 over 300 calls (mean 5.183 -> 5.18 ms), whereas line 112 prints 5.19 ms; all other percentiles and counts match.",
+  "worktree_dirty": false
+}

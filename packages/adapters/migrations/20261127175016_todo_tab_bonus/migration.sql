@@ -1,0 +1,1 @@
+ALTER TABLE `plan_items` ADD `bonus` integer DEFAULT 0 NOT NULL;

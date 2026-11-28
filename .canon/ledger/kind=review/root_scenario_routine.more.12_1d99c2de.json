@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:19.657962Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:routine.more.12: ttongguri with motion reduced > routine.more.12: with the device set to reduce motion the picture comes and goes without the wave"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "ac302ca458ccd4b997752c3d459b5744c0a9d46709581c4c31b94a29a8fc974c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/extra-sticker/brief.md"
+  },
+  "review_id": "01M8ASHDT93P1HAW42280FK9MZ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "routine.more.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

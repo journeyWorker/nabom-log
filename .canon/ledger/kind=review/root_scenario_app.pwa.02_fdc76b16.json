@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:22.214444Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.02: no 앱 설치 where the browser has not said it can install > app.pwa.02: a browser that has not offered the install has no button, and neither has an app already installed"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "0007e49729732c543a51aa4ac88e6f7f6cd9166feab6b0a66a7eb1bc4f8a219d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8AMNVV69SSYXDMBSKDBQQP6",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "app.pwa.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0.CliAtip",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:18:09.941154Z",
+  "attachments": [
+    {
+      "case": "app.cli.03: atip check L1 passes for the compiled nabom",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/skeleton/cli-junit.xml",
+      "sha256": "6f0d21d7158e37b204e3232fefd561933324ea2978a5272586deb4e16b8882ca"
+    }
+  ],
+  "code_tree": "35ab21b4549867c71277662fdf4d20e416d3d556",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/skeleton/cli-junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.cli.03",
+  "schema": 1,
+  "staging_id": "8cbb9fb0",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:25:06.661494Z",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "disposition": "open",
+  "file_ref": "packages/contract/src/failures.ts:65-70",
+  "introduced_by": "e20e2817b28546b94676c9a7adbe8a3ba2256576",
+  "kind": "finding",
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "scenario_ids": [
+    "app.status.02"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[Standards] RouteNotFoundCode.fix tells callers to call GET /v1/operations, but GET /v1/operations is not served and returns 404 ROUTE_NOT_FOUND with the same self-referential hint on the live dev Worker. Blast radius: every 404 HTTP response.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:25:25.206153Z",
+  "attachments": [
+    {
+      "case": "app.offline.01: the app opened with no connection > app.offline.01: the calendar last seen is there with the no-connection status, and the day opens",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    }
+  ],
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 105,
+  "scenario_id": "app.offline.01",
+  "schema": 1,
+  "staging_id": "0bc326fe",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

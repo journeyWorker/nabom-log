@@ -1,0 +1,61 @@
+/**
+ * Every structure rule of this repo, in the order their findings are printed. Layer and dependency rules are
+ * `.dependency-cruiser.cjs`'s (main.ts runs both); the rest of docs/agents/architecture-backend.md 4 is here, as our
+ * own code: no external pack is needed to run `bun run check`.
+ */
+import type { ArchRule } from "./rule.ts";
+import {
+  effectRunOnlyAtEntry,
+  envOnlyAtEntry,
+  noAmbientTime,
+  noEffectPromise,
+  noJsonParse,
+  noSyncFsOutsideTry,
+} from "./rules-boundaries.ts";
+import {
+  effectFnPortMethods,
+  noSilentSwallow,
+  noUncheckedCasts,
+  taggedErrorTags,
+} from "./rules-effect.ts";
+import { languageServiceGate, maxFileLines } from "./rules-files.ts";
+import { pluginOwnsItsNames } from "./rules-repo.ts";
+import { routesFollowUrlRules } from "./rules-routes.ts";
+import { noDecorativeRotate, noPrimitiveColor, radiusRoles } from "./rules-style.ts";
+import { noRawColor, tokenContrast, tokenParity, tokenScale } from "./rules-tokens.ts";
+import {
+  copyDenylist,
+  interactionViaSharedUi,
+  maxComponentSize,
+  noRawKorean,
+} from "./rules-web.ts";
+
+export type { ArchRule, CheckContext, Violation } from "./rule.ts";
+
+export const RULES: ReadonlyArray<ArchRule> = [
+  noAmbientTime,
+  noEffectPromise,
+  noSyncFsOutsideTry,
+  noJsonParse,
+  effectFnPortMethods,
+  noUncheckedCasts,
+  taggedErrorTags,
+  effectRunOnlyAtEntry,
+  envOnlyAtEntry,
+  maxFileLines,
+  noSilentSwallow,
+  languageServiceGate,
+  pluginOwnsItsNames,
+  routesFollowUrlRules,
+  noRawKorean,
+  copyDenylist,
+  maxComponentSize,
+  interactionViaSharedUi,
+  tokenParity,
+  tokenContrast,
+  tokenScale,
+  noRawColor,
+  noPrimitiveColor,
+  radiusRoles,
+  noDecorativeRotate,
+];

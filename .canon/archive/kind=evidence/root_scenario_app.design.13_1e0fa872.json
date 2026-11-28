@@ -1,0 +1,68 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:43:10.532676Z",
+  "attachments": [
+    {
+      "case": "app.design.13: a file that uses React Aria again, or Base UI from a screen, is reported > app.design.13: the seeds of headless-base are the four inputs of React Aria in shared/ui, @internationalized, Base UI in a screen and react-day-picker in a screen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.13: a file that uses React Aria again, or Base UI from a screen, is reported > app.design.13: headless-base (React Aria, even in shared/ui): the check fails and names the file that imports it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.13: a file that uses React Aria again, or Base UI from a screen, is reported > app.design.13: headless-base (@internationalized, even in shared/ui): the check fails and names the file that imports it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.13: a file that uses React Aria again, or Base UI from a screen, is reported > app.design.13: headless-base (Base UI in a screen): the check fails and names the file that imports it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.13: a file that uses React Aria again, or Base UI from a screen, is reported > app.design.13: headless-base (react-day-picker in a screen): the check fails and names the file that imports it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    },
+    {
+      "case": "app.design.13: a file that uses React Aria again, or Base UI from a screen, is reported > app.design.13: Base UI imported from shared/ui, where it belongs, is not reported",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 26,
+  "scenario_id": "app.design.13",
+  "schema": 1,
+  "staging_id": "1be31bf7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

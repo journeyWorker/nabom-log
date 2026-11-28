@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:36:06.898068Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.07: the device cannot keep the write > app.feedbackform.07: the page stays with the kind and the words and says why, and a second press, once there is room, sends it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    }
+  ],
+  "code_tree": "e27b111a7390913271d9dfbe53b9fa377f5941b7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "fae1a98a78b6ee24170ae84289cdf39d5481cbc0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "app.feedbackform.07",
+  "schema": 1,
+  "staging_id": "ae52c922",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

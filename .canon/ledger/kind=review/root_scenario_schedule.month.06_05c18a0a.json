@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:06.016177Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.month.06: a day that is not in the month > schedule.month.06: an address day inside the month opens its page, one outside gives the month alone"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "f83140c7fc76788aab59cc517590410e633d62939a5d4b360766786ef383a063",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/calendar-month/brief.md"
+  },
+  "review_id": "01M8AMNC10B0N1XS4MG2QKVXZ4",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "schedule.month.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

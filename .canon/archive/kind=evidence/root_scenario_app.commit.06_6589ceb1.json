@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Impl0.D1Commit",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:19:50.505848Z",
+  "attachments": [
+    {
+      "case": "app.commit.06: 기록이 지워진 뒤 89일보다 오래된 key는 OPERATION_EXPIRED로 거절된다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "packages/adapters/.evidence/junit.xml",
+      "sha256": "aaee1d3a59159c6461c105af1a7f1e1d62e16ef6dd7ffb149e19461977349c63"
+    }
+  ],
+  "code_tree": "0c3de79e250da729d18bfb1968b874e16f9c9d58",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "packages/adapters/.evidence/junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "app.commit.06",
+  "schema": 1,
+  "staging_id": "97e4215e",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:27:56.104613Z",
+  "attachments": [
+    {
+      "case": "app.offline.31: three windows write at the same time > app.offline.31: with an old tab holding the old database, the two tabs and the window write at once, one of them sends, and the server has every write once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/win3-junit.xml",
+      "sha256": "aa8b6510933a1ae8b05fac9ebd96d7a8def302cb1e5cc55d0aabbb869cd78b3b"
+    }
+  ],
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/windows-three-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed alone (real Chrome, load-sensitive)"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 122,
+  "scenario_id": "app.offline.31",
+  "schema": 1,
+  "staging_id": "e6987858",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

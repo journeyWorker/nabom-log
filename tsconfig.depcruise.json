@@ -1,0 +1,8 @@
+{
+  // dependency-cruiser reads one tsconfig for module resolution: the root one plus apps/web's `~/*` alias
+  // (apps/web/tsconfig.json), so web imports through `~/…` resolve.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "paths": { "~/*": ["./apps/web/src/*"] } },
+  "include": ["packages/**/*.ts", "apps/**/*.ts", "apps/**/*.tsx", "tools/**/*.ts"],
+  "exclude": ["node_modules", "dist", "**/node_modules/**", "apps/*/test/fixtures/**"]
+}

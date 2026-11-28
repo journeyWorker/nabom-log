@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T02:05:13.731058Z",
+  "attachments": [
+    {
+      "case": "a server without GitHub > app.feedback.13: a server with no credentials for GitHub answers 503 with Retry-After and keeps nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/feedback-junit.xml",
+      "sha256": "c7db11842f23687855f3b3c9d521bd97e2a06ff70cc3f504efb23f8c2151496b"
+    }
+  ],
+  "code_tree": "b479689be5241fcfb448c010f84edc6032556c55",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/feedback.test.ts apps/api/test/plugins.test.ts --reporter=junit"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "a2ca57b58caa5021941db0c006cb0b5dba3c338c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 13,
+  "scenario_id": "app.feedback.13",
+  "schema": 1,
+  "staging_id": "720c7aab",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

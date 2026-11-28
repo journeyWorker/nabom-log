@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a plan added with a time and a note is drawn with both, and a time that is all day keeps none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a change of the time, the note and the day is applied in place, with no trace and no new plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a plan over several days put on another day keeps its length, and takes its time off when it is all day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a postponement carries the time, the note and the length to the new plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 29,
+  "scenario_id": "schedule.time-web.03",
+  "schema": 1,
+  "staging_id": "77ce04db",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

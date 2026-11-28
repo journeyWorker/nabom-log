@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:39.947121Z",
+  "attachments": [
+    {
+      "case": "app.pwa.07: what the service worker keeps > app.pwa.07: the files of the app's frame are kept; no rule keeps an answer of the server, and the server's paths are not answered with the frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "app.pwa.07",
+  "schema": 1,
+  "staging_id": "02798069",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

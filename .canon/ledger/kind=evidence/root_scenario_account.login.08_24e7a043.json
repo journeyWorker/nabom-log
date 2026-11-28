@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:59:06.427466Z",
+  "attachments": [
+    {
+      "case": "account.login.08: the menu of someone who is not an operator > account.login.08: the 초대 row is in the menu of an operator and in no one else's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/acc-junit.xml",
+      "sha256": "387f36972b4d41e70103e98621cd42f6e8fc5edb5e55632c63bc08103da1125b"
+    }
+  ],
+  "code_tree": "9c6c03057c72cbb7ece0071c37427e7402503589",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/account-web.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed alone after the router mock gave the pathname"
+  },
+  "evidence_sha": "353c9f0d85488dbc00a1e32aaf7a6f3ff89ae6c3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 45,
+  "scenario_id": "account.login.08",
+  "schema": 1,
+  "staging_id": "cd68cdd0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

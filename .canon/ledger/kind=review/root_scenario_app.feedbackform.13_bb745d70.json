@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewTZ",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:23:05.067621Z",
+  "code_tree": "0cdc1b12a458e190ada59c7fdfcf0f5186f44dc3",
+  "kind": "review",
+  "pin": "ff8cc3c10284585e9d42da79476368c23c265074",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.13: sending a refused report again is the person's choice > app.feedbackform.13: 다시 보내기 on the day's limit is off the day it was sent, asks the server again the day after, which still says no and keeps the words, and takes it once there is room"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "baec62bcc786ad5431e0d2408bda9500294be911d6d983fd369300d68d9b9bb4",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8CANVKBMFCJ88KS8CE3SRSN",
+  "reviewer": "ReviewTZ",
+  "scenario_id": "app.feedbackform.13",
+  "schema": 2,
+  "worktree_dirty": false
+}

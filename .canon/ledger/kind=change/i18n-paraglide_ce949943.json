@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T14:27:14.945519Z",
+  "change_id": "i18n-paraglide",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "화면 문구를 Paraglide JS로 관리한다",
+  "title": "i18n-paraglide"
+}

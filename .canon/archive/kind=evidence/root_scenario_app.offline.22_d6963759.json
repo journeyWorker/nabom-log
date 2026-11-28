@@ -1,0 +1,61 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T20:38:17.869959Z",
+  "attachments": [
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with the lock, one window sends, the other waits its turn, and every write goes once in the order written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with no lock (a browser without it) every window sends, and every write still reaches the server and none is refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a window that never finishes loses the lock to the one that takes it, which sends the same key",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a write the server refuses is kept as refused once, though two windows sent it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: the window that does not send hears what the other sent: its waiting rows empty, and it is told which were applied",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "5f77829c48d11437063f337c0ed9a4060211eb6dc593dbef3662f17fffb37d2c"
+    }
+  ],
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a95c4db599480a5db3bc580c86fcc86340357b0b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 28,
+  "scenario_id": "app.offline.22",
+  "schema": 1,
+  "staging_id": "095afa7e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

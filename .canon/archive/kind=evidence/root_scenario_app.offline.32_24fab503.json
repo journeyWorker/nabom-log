@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-27T02:09:44.946446Z",
+  "attachments": [
+    {
+      "case": "app.offline.32: windows of one device saving the reads > app.offline.32: a window that holds an older read saves after the one that read the write, and a closed app opened with no connection shows the write",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    },
+    {
+      "case": "app.offline.32: windows of one device saving the reads > the copy a save keeps > app.offline.32: of each read the one made last is kept whichever window saved it, a read only one window has is kept, and what is not looked at is kept as written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    },
+    {
+      "case": "app.offline.32: windows of one device saving the reads > the copy a save keeps > app.offline.32: a read older than the time reads are kept for is let go, and a copy that cannot be read or is of another version is not merged",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    }
+  ],
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/r4p2-junit.xml"
+  },
+  "evidence_sha": "f69071e16be7a448148c37a79a08b096962f757f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 44,
+  "scenario_id": "app.offline.32",
+  "schema": 1,
+  "staging_id": "47b9b8e9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

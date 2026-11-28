@@ -1,0 +1,97 @@
+# 백엔드 구조와 Effect 규칙
+
+`packages/*`와 `apps/*`를 고치는 모든 에이전트를 위한 글이다. 이 레포의 코딩 규칙 결정 기록이다. `effect-dev-guide` skill과 어긋나면 이 글이 이긴다. 근거는 [ADR 0001](../architecture/adr/0001-layers-and-lint.md)과 `architecture.md` 3.3, 4.13이다. 모델은 oqa의 `docs/agents/architecture-backend.md`다.
+
+## 1. layer와 의존 방향
+
+```
+packages/kernel       Ref, Call, Outcome, Event, Failure, Page, port·plugin 선언의 형. effect의 stable module만 import
+packages/domain       module별 순수 규칙, event payload Schema. kernel, 자기 자신, effect(data·Schema)만
+packages/contract     published port의 spec, query parser, failure registry, setup. kernel, domain, effect, @journeykit/atip만
+packages/application  port의 service tag, module별 use case, plugin 선언. kernel, domain, contract
+packages/adapters     adapter module마다 폴더(src/sql-d1, src/blobs-r2, ...). port를 기술 하나로 구현
+apps/api              app 정의, composition root(src/app-layer*.ts), edge(src/edge-http, src/edge-mcp), Worker entry(src/main.ts)
+apps/web              React PWA. contract와 domain의 순수 함수만
+apps/cli              bun CLI. contract의 spec을 접어 HTTP로 부른다
+tools/                검사 장치(arch-check, seeded, check, check-workerd), 생성기
+```
+
+의존은 안쪽으로만 간다: kernel ← domain ← contract ← application ← adapters ← apps/api. web과 cli는 contract와 domain만 본다.
+
+| ID | 규칙 | 검사 |
+|---|---|---|
+| BE-1 | kernel은 자기 자신과 `effect`의 stable module(`effect`, `effect/Schema`처럼 dist 맨 위 파일)만 import한다. `effect/http`, `sql`, `cli`, `rpc`, `ai`, `process` 같은 엔진과 `node:`는 안 된다 | depcruise `kernel-only-stable-effect` |
+| BE-2 | domain은 kernel, 자기 자신, `effect`, 날짜 라이브러리(`date-fns`, `@date-fns/tz`), 반복 규칙 라이브러리(`rrule-temporal`, `temporal-polyfill`: `schedule/recurrence.ts` 한 곳으로만)만 import한다. `effect`의 http·sql·cli·rpc·ai·process 같은 module은 안 된다 | depcruise `domain-only-effect`, `domain-no-effect-runtime-modules` |
+| BE-3 | contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다. `@journeykit/atip/validate`는 src에서 import하지 않는다(test 전용) | depcruise `contract-reads-only-domain`, `atip-validate-in-tests-only` |
+| BE-4 | application은 adapter, apps, `@effect/platform-*`, `node:`, `bun:`, `cloudflare:*`를 import하지 않는다. depcruise는 `node:fs`를 core module `fs`로 풀기 때문에 `application-no-builtins`는 의존 종류로 건다 | depcruise `application-uses-ports-only`, `application-no-builtins`; tsgo `nodeBuiltinImport` |
+| BE-5 | adapter module은 서로 import하지 않는다(공유는 `adapters/src/shared`). adapter는 apps를 import하지 않는다 | depcruise `adapters-do-not-import-each-other`, `adapters-do-not-import-apps` |
+| BE-6 | adapter를 import하는 곳은 `apps/api/src/app-layer.ts`와 `app-layer-*.ts`뿐이다 | depcruise `only-composition-root-imports-adapters` |
+| BE-7 | `apps/web`과 `apps/cli`는 contract와 domain만 import한다. app끼리는 import하지 않는다 | depcruise `web-talks-http-only`, `cli-talks-http-only`, `apps-do-not-import-each-other` |
+| BE-8 | domain module은 다른 module의 폴더를 import하지 않는다. module은 published port로만 만난다 | depcruise `modules-meet-through-ports` |
+| BE-9 | application은 SQL client·ORM(`drizzle-orm`, `@effect/sql*`, `effect/sql`)을 import하지 않는다 | depcruise `module-code-imports-no-sql-client` |
+| BE-10 | Effect의 HTTP·AI module(`effect/http*`, `effect/ai`)은 `apps/api/src/edge-*`만 import한다 | depcruise `only-edges-import-transport` |
+| BE-11 | `drizzle-orm`은 `adapters/src/sql-d1`과 `adapters/src/account-better-auth`에만. `better-auth`와 `@better-auth/*`는 `adapters/src/account-better-auth`와 `apps/web/src/shared/auth`에만. `dexie`는 `apps/web/src/shared/outbox`와 `shared/api`에만 | depcruise `drizzle-only-in-sql`, `better-auth-only-in-auth`, `dexie-only-in-storage` |
+| BE-12 | `cloudflare:*`는 `apps/api/src/main.ts`와 app-layer 파일에서만 import한다 | depcruise `cloudflare-only-at-entry` |
+| BE-13 | 순환이 없다. 풀리지 않는 import가 없다(`cloudflare:*`만 예외). src는 test와 tools를 import하지 않는다 | depcruise `no-circular`, `no-unresolvable`, `src-imports-no-tests` |
+| BE-14 | 테스트 로그인과 요청 시계(dev Worker 전용)의 코드는 dev 진입(`apps/api/src/main-qa.ts`)과 로그인 화면의 빌드 스위치만 import한다. 운영 진입(`main.ts`)은 닿지 못한다. 묶은 결과는 `tools/test/qa-absent.test.ts`가 본다 | depcruise `qa-only-at-qa-entry` |
+
+## 2. Effect 결정
+
+oqa의 결정을 그대로 쓴다(ADR 0001 결정 4).
+
+- **D-1 오류의 바탕:** 예상되는 실패는 모두 `Schema.TaggedError`다. `_tag`는 class 이름과 같은 문자열 literal이고 workspace에서 유일하다(`tagged-error-tags`). 알 수 없는 throw는 `cause: Schema.Defect()`에 담는다.
+- **D-2 service 모양:** layer를 넘는 port는 application이 모양만 `Context.Service`로 선언한다(`packages/application/src/ports`). adapter는 `Layer.effect(Port, ...)`를 내보낸다. published port의 spec은 data와 type이고 Effect service가 아니다(`packages/contract`).
+- **D-3 layer 이름:** adapter는 `<Port><Impl>`(`BlobsR2`), test fake는 test 폴더의 `<Port>Memory`. `Live`와 `Default`를 쓰지 않는다.
+- **D-4 service id:** tsgo `deterministicKeys`의 기본 공식이다. `@nabom/application/ports/schedule`, class 이름이 파일 이름과 다르면 `/<Class>`가 붙는다. `deterministicKeys`는 error다.
+
+이어서:
+
+- **port method와 use case는 `Effect.fn("Impl.method")`다.** adapter와 `apps/api`에서 `Port.of({...})`나 `Layer.succeed(Port, {...})`의 method는 맨 화살표 함수가 아니다(`effect-fn-port-methods`).
+- **시간은 `Clock`이다.** `Date.now()`, `new Date()`, `performance.now()`, `setTimeout`, `setInterval`, `Bun.sleep`은 entry에서만, 아니면 `// ambient-time: <이유>` 주석과 함께 쓴다(`no-ambient-time`). domain과 application은 tsgo의 `globalDate`, `globalRandom`, `globalTimers`, `globalConsole`, `globalFetch`, `processEnv`, `nodeBuiltinImport`가 막는다.
+- **Promise와 throw의 경계:** `Effect.tryPromise({ try, catch })`와 tagged error를 쓴다. `Effect.promise`는 쓰지 않는다(`no-effect-promise`). `node:fs`의 `*Sync` 호출은 entry 밖에서 `Effect.try` 안에만 둔다(`no-sync-fs-outside-try`).
+- **JSON은 Schema로 읽는다.** `JSON.parse`는 packages와 apps의 src에서 쓰지 않는다. test와 tools는 써도 된다(`no-json-parse`).
+- **실행은 entry에서만 한다.** `Effect.run*`과 `ManagedRuntime.make`(`effect-run-only-at-entry`), `process.env`와 `Bun.env`(`env-only-at-entry`)는 `apps/*/src/main.ts`와 `app-layer*.ts`에서만 쓴다. 나머지는 `Config`를 읽는다. 웹(`apps/web`)은 제외한다.
+- **실패를 조용히 값으로 바꾸지 않는다.** `Effect.catch`, `catchCause`, `catchDefect`, `ignoreCause`, `option`, `orElse`, `orElseSucceed`, `exit`, `result`와 Promise `.catch`에는 `// failure-policy: <이유>` 주석을 한 줄 위나 같은 줄에 둔다. `Effect.ignore`는 `{ log: "Warn" }`를 준다(`no-silent-swallow`). 기본은 `catchTag(s)`다.
+- **cast를 줄인다.** `as any`, `as unknown`, 타입 없는 `Object.keys/values/entries`·`JSON.parse`의 cast, 비-null 단언 `!`는 packages와 apps의 src, tools에서 쓰지 않는다(`no-unchecked-casts`).
+- **plugin은 자기 이름만 선언한다.** `definePort("<plugin>/<Name>")`과 `EventEnvelope("<plugin>/<Name>")`의 첫 마디는 그 파일이 있는 plugin 폴더의 이름이다. port 이름, collection, root operation, event type, 표 이름은 한 번만 선언한다(`plugin-owns-its-names`).
+- **route는 spec의 fold이고 URL 규칙을 따른다.** 읽기는 `GET`·`QUERY`, 쓰기는 `POST`·`PATCH`·`DELETE`, 경로는 `/v1/...`에 콜론이 없고 kebab-case, collection은 복수다. 생성한 `docs/api/operations.json`을 검사한다(`routes-follow-url-rules`).
+- **웹 문구:** 화면 문구는 `apps/web/messages/**`에만 있다. `apps/web/src`의 문자열, template, JSX 글에 한글이 있으면 안 된다(`no-raw-korean`). `연체`, `실패`, `놓쳤`, `깨졌`은 메시지와 코드에 쓰지 않는다(`copy-denylist`). `ui/*.tsx`는 400줄을 넘지 않는다(`max-component-size`).
+- **줄 수:** 손으로 쓴 `.ts`와 `.tsx`는 600줄을 넘지 않는다. 생성물(`*.gen.ts`)은 대상이 아니다. 기준선 파일은 없다(`max-file-lines`).
+- **language service의 문이 열려 있지 않다.** `tsconfig.json`의 plugin이 `ignoreEffectErrorsInTscExitCode`를 켜거나 gate한 진단(`floatingEffect`, `outdatedApi`, `missingEffectContext`, `missingEffectError`, `runEffectInsideEffect`, `deterministicKeys`, `schemaNumber`)을 error가 아니게 두면 실패한다(`language-service-gate`).
+- **import의 모양:** package는 `src/index.ts` 하나를 내보내고, package 안에서는 상대 `.ts` import를 쓴다.
+
+## 3. 책임 나누기
+
+module 하나는 일 하나다: 정책(domain), 순서(application use case), 번역(contract schema, adapter codec), 저장(adapter), 전송(HTTP handler·CLI command: 읽고, use case를 부르고, 보여준다). 전송은 정책을 정하지 않고 use case는 출력을 꾸미지 않는다.
+
+## 4. 검사
+
+`bun run check`가 아래 여섯을 차례로 돈다. CI가 같은 명령을 돈다. package.json에 script가 없는 검사는 `check not configured: <이름>`으로 실패하고 나머지는 그대로 돈다.
+
+| 검사 | 명령 | 어디에 있나 | `check:seeded`가 심는 위반 |
+|---|---|---|---|
+| type과 Effect 진단 | `bun run typecheck` | `tsconfig.json`의 language service plugin(`@effect/tsgo` patch) | `floatingEffect`, `globalDate`, `globalRandom`, `globalFetch`, `globalConsole`, `processEnv`, `nodeBuiltinImport`, `schemaNumber` |
+| oxlint | `bun run lint` (`--deny-warnings`) | `vite.config.ts` | `no-debugger` |
+| oxfmt | `bun run fmt:check` | `vite.config.ts` | 서식이 틀린 파일 |
+| layer 규칙과 구조 규칙 | `bun run check:arch` | `.dependency-cruiser.cjs`(1장의 depcruise 규칙), `tools/arch-check/`(2장의 규칙) | 규칙마다 하나 |
+| workerd 한 판 | `bun run check:workerd` | `tools/check-workerd.ts`: `bun.lock`에 `miniflare`와 `workerd`(`@cloudflare/workerd-*`)가 한 판씩인지 본다. 하나도 없으면 통과가 아니라 실행 불가(exit 2)다 | workerd 두 판, miniflare 두 판, workerd 없음 |
+| 웹의 FSD layer | `bun run check:fsd` | `apps/web/steiger.config.ts`(steiger, 모든 규칙을 켠다). 위반이 0건이어야 한다 | 한 feature가 다른 feature를 import |
+| 생성물 | `bun run gen:check` | `tools/gen.ts --check`: 생성기 출력과 체크인된 파일을 바이트로 비교(`--root <dir>`은 다른 tree를 비교한다) | 생성기 출력과 다른 `docs/api/operations.json` |
+
+`tools/arch-check/`의 규칙 id: `no-ambient-time`, `no-effect-promise`, `no-sync-fs-outside-try`, `no-json-parse`, `effect-fn-port-methods`, `no-unchecked-casts`, `tagged-error-tags`, `effect-run-only-at-entry`, `env-only-at-entry`, `max-file-lines`, `no-silent-swallow`, `language-service-gate`, `plugin-owns-its-names`, `routes-follow-url-rules`, `no-raw-korean`, `copy-denylist`, `max-component-size`. 한 줄에 `<rule>: <path>:<line> <message>`로 나온다. exit 0은 통과, 1은 위반, 2는 검사를 돌릴 수 없음이다(분석한 TypeScript 모듈이 0개이거나 소스가 비었거나 파일이 읽히지 않을 때: 아무것도 보지 않고 통과하지 않는다).
+
+- `bun run check:arch --root <dir>`는 다른 tree를 검사한다. `--no-depcruise`는 구조 규칙만 돈다.
+- pack(팀의 `pack-effect-ts`)은 쓰지 않는다. 사설 registry에 있어 GitHub-hosted CI가 받을 수 없다. 같은 규칙을 이 레포의 코드(`tools/arch-check`)와 dependency-cruiser가 가진다.
+
+### check:seeded
+
+`bun run check:seeded`는 검사마다 그 검사만 깨는 파일을 심고, 검사를 돌려, exit가 0이 아니고 규칙 이름이 출력에 있는지 본다. 심은 파일은 끝나면(중간에 끊겨도) 지운다. 통과하는 검사가 있으면 그 이름을 대며 exit 1이다. `ok`와 `MISS`가 한 줄씩 나온다.
+
+- 위치: `tools/seeded-violations.ts`(진입), `tools/seeded/run.ts`(harness), `tools/seeded/seeds-*.ts`(seed). 검사를 더하면 seed를 같이 더한다.
+- seed는 레포에 파일을 쓰거나(`tsc`, lint, fmt, depcruise, 구조 규칙) 임시 tree를 만든다(`routes-follow-url-rules`, `check:workerd`, `check` 자체). 돌리는 동안 같은 tree에서 `bun run check`를 함께 돌리지 않는다.
+- 임시 tree는 `$TMPDIR` 아래에 만든다. 로컬에서는 `TMPDIR`을 저장소 밖 폴더로 둔다.
+- 검사 장치의 설정(`tools/**`, `.dependency-cruiser.cjs`, `tsconfig*.json`, `vite.config.ts`)이 바뀐 PR과 매일 밤 CI가 돌린다.
+
+### test
+
+`bun run test`(`vp test run`)가 돈다. 검사 장치의 test는 `tools/**/test/*.test.ts`에 있고 이름은 canon scenario id로 시작한다(`app.checks.01`부터 `app.seeded.02`까지). `tools/test/real-tree.test.ts`는 이 checkout에서 `bun run check`와 `bun run check:seeded`를 돌린다. CI는 이 둘을 각자의 step으로 돌리므로 `bun run test --exclude tools/test/real-tree.test.ts`로 돈다.

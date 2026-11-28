@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:25:10.873072Z",
+  "attachments": [
+    {
+      "case": "app.logout.01: signing out with writes still to go and a connection > app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    },
+    {
+      "case": "app.logout.01: signing out with writes still to go and a connection > app.logout.01: what the screens keep in memory of the person's writes goes in the first step, before the store is deleted",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    }
+  ],
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 45,
+  "scenario_id": "app.logout.01",
+  "schema": 1,
+  "staging_id": "da25d4d2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

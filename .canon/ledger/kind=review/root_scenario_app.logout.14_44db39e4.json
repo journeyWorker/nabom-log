@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "ReviewR4P2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:08:41.485041Z",
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "kind": "review",
+  "pin": "7be9438945b346a47aaf4e1559729c71dc174b4d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.14: another window of the device signed a person in > app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too",
+          "junit:app.logout.14: another window of the device signed a person in > app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are",
+          "junit:app.logout.14: another window of the device signed a person in > app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "ebe29190d80a3ce38f443165a28e68b8205f0041662f0696d9db58b3efdd0565",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8DC64GDY2QRS8KPKWTG9X4N",
+  "reviewer": "ReviewR4P2",
+  "scenario_id": "app.logout.14",
+  "schema": 2,
+  "worktree_dirty": false
+}

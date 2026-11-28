@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:17.915995Z",
+  "attachments": [
+    {
+      "case": "the mark of a photo on the calendar > record.photo.11: a day with photos has one mark in its cell, whatever their number, and a day without has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 17,
+  "scenario_id": "record.photo.11",
+  "schema": 1,
+  "staging_id": "d8793090",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

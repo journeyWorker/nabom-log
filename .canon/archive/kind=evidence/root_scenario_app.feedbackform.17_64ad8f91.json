@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T03:44:38.386085Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.17: the list when there is nothing, and what the states mean > app.feedbackform.17: an empty list has the green 제안·불편 보내기 line under its words, which opens the report's page, and no list of states",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "641f3e2f55de2191d2d721f5fe521587d19b309bcc3bc8e1c542d4e76828167f"
+    },
+    {
+      "case": "app.feedbackform.17: the list when there is nothing, and what the states mean > app.feedbackform.17: a list with reports ends in one quiet line that says what 보냄, 전달됨 and 반영됨 mean",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "641f3e2f55de2191d2d721f5fe521587d19b309bcc3bc8e1c542d4e76828167f"
+    }
+  ],
+  "code_tree": "1bb98525520ec72293d30e2daee8efed884a3a2d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "14a819cee715cd494c5d0eeb38c50c21b44cbfb3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 30,
+  "scenario_id": "app.feedbackform.17",
+  "schema": 1,
+  "staging_id": "83aadd83",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

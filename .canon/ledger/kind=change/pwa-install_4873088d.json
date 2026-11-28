@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.573348Z",
+  "change_id": "pwa-install",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "정식 PWA (manifest·PNG 아이콘·서비스워커·설치 안내)",
+  "title": "pwa-install"
+}

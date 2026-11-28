@@ -1,0 +1,20 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T14:36:51.381541Z",
+  "change_ids": [
+    "pwa-install",
+    "feedback-report"
+  ],
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 1,
+  "status": "proposed",
+  "subject_id": "app",
+  "summary": "",
+  "title": "앱(PWA)"
+}

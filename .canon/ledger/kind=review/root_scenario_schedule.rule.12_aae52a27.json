@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewRecurrence",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:31:58.155048Z",
+  "code_tree": "5a46ba32cb3433cd187e7b3fcc59f4db9c1382c9",
+  "kind": "review",
+  "pin": "bf8a7f54a519fc2a01d96bb4cf5c9de25d64077c",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the range of a change > schedule.rule.12: changed for one occurrence only, only that one is another; deleted for one, only that one is gone"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a4ebc1a929bcc726c62510a9a97f9ed9e687dd6fabf1b9efc56df5dc2c275dae",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/recurrence-rules/brief.md"
+  },
+  "review_id": "01M8DDGREBZ9QJJDQMAGXTZ3WD",
+  "reviewer": "ReviewRecurrence",
+  "scenario_id": "schedule.rule.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

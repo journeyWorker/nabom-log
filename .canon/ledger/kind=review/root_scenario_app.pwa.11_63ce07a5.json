@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewR4P2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:08:35.633344Z",
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "kind": "review",
+  "pin": "7be9438945b346a47aaf4e1559729c71dc174b4d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.11: signing out leaves the app's own files and its worker > app.pwa.11: the sign-out's answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "47fbee305bbe6c789a560e7d67adc4120d969fbd7904cba04a823d8e7a762e70",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8DC5YSH28TTZXBXCQSVQJFA",
+  "reviewer": "ReviewR4P2",
+  "scenario_id": "app.pwa.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

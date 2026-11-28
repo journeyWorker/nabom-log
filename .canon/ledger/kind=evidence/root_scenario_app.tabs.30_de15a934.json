@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:58:47.432974Z",
+  "attachments": [
+    {
+      "case": "app.tabs.30: the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from > app.tabs.30: the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "573daea22c44f9181406a243742e11a713be0a46bc014c2887ca47d5ab21ae59"
+    }
+  ],
+  "code_tree": "9c6c03057c72cbb7ece0071c37427e7402503589",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "353c9f0d85488dbc00a1e32aaf7a6f3ff89ae6c3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 48,
+  "scenario_id": "app.tabs.30",
+  "schema": 1,
+  "staging_id": "346a1d2c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

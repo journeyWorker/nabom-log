@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:46:42.935855Z",
+  "code_tree": "261489db3d91938d5ec2fb63958dcd167b3c52f9",
+  "kind": "review",
+  "pin": "a23dd126f1688f2332332c5ec00d35e3146eba87",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the issue > app.feedback.06: nothing of the person's days or of the account is in an issue, only what they wrote and the context"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "6a2b54e8ff32094c60216b72681ff279b3cfc66cc0c4d0b0a4d8f2ff83e087b8",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8AVZ1FQBGJB0HFVA46WQ6R0",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedback.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

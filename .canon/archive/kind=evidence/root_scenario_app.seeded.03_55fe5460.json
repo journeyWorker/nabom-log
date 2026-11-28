@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T23:36:34.445423Z",
+  "code_tree": "787af5297a2dba5bde00283bceeface20cc4644a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run tools/test/scratch-checkout.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: app.seeded.03"
+  },
+  "evidence_sha": "2bfc89b92d230ed96ece605369d8c5f7885ec13a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "app.seeded.03",
+  "schema": 1,
+  "staging_id": "45a9807a",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

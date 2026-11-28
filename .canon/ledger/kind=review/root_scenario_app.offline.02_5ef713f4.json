@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:18.691425Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.02: writes made with no connection > app.offline.02: two plans and a 함 change the rows, the count says 3, and a closed and opened app shows the same"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a9e9b52e3590256fb51716c7e7b585483bf3b0cf4b93a182598a3b6cbdb39c9f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/cloud-sync/brief.md"
+  },
+  "review_id": "01M8ASHCW38PVTM1XEM05W90AK",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

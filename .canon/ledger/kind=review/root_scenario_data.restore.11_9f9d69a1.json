@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:04.603136Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:data.restore.11: a photo that carries a place > data.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2a49a46d75cb2f78271b75b5e4197af5a34f61e86bc58e59ddca4ce96a42f057",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/backup-restore/brief.md"
+  },
+  "review_id": "01M8AMNAMV17TY9CXAZP9Z6DRV",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "data.restore.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

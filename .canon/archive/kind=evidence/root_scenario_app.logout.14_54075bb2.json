@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-27T02:09:48.994059Z",
+  "attachments": [
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    },
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    },
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/r4p2-junit.xml",
+      "sha256": "bcc2ccf48ea2c52767dcec0d9927d8cdb6f69c6e017c059353d41df48b8c783e"
+    }
+  ],
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/r4p2-junit.xml"
+  },
+  "evidence_sha": "f69071e16be7a448148c37a79a08b096962f757f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 18,
+  "scenario_id": "app.logout.14",
+  "schema": 1,
+  "staging_id": "ab14c87f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

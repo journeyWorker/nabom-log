@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewR4P2",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:08:41.485041Z",
+  "code_tree": "c6601a6a73b1641ca78e979cd76e2a40e557a307",
+  "kind": "review",
+  "pin": "7be9438945b346a47aaf4e1559729c71dc174b4d",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.33: the app goes to the back or away > app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (hidden), not a second later",
+          "junit:app.offline.33: the app goes to the back or away > app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (pagehide), not a second later"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "6ef01658f5509871f1e701f3a382ff337aa28c46ab7e19b7506d657f18d1e5b3",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8DC64GDY2QRS8KPKWTG9X4N",
+  "reviewer": "ReviewR4P2",
+  "scenario_id": "app.offline.33",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:24:24.851399Z",
+  "attachments": [
+    {
+      "case": "app.design.33: C-419: the status slot looks pressable and the moment the connection goes says one line over the head > app.design.33: the disc has an edge and is pressed down; the bubble is out of the flow, takes no press, is a status and goes after 3s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    },
+    {
+      "case": "app.design.33: C-419: the status slot looks pressable and the moment the connection goes says one line over the head > app.design.33: an app opened with no connection says nothing at the moment: the bubble is for the change",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    }
+  ],
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 154,
+  "scenario_id": "app.design.33",
+  "schema": 1,
+  "staging_id": "56acdf3b",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

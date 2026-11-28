@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T15:05:53.036620Z",
+  "change_ids": [
+    "google-login",
+    "cloud-sync"
+  ],
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 1,
+  "status": "building",
+  "status_reason": {
+    "actor": {
+      "agent_id": "nabom-log-OCO",
+      "role": "orchestrator",
+      "session_id": "ses_6e602c835779288ea420c8ef"
+    },
+    "reason": "증분 1 서버·contract 독립 리뷰 2라운드 승인(docs/reviews/code/increment-1-round-2.json); 화면 연동과 디자인 리뷰가 남음"
+  },
+  "subject_id": "account",
+  "summary": "",
+  "title": "계정·동기화"
+}

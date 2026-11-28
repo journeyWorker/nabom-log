@@ -1,0 +1,20 @@
+{
+  "contractVersion": "1.6",
+  "env": {
+    "NABOM_URL": "http://127.0.0.1:18787"
+  },
+  "timeoutSeconds": 30,
+  "probe": "skills show",
+  "registry": "from-schema",
+  "globalOptions": [],
+  "commands": {
+    "status": {
+      "ok": [["status", "--json"]]
+    },
+    "trial-item list": {
+      "ok": [["trial-item", "list", "--json"]],
+      "paged": [["trial-item", "list", "--limit", "1", "--json"]],
+      "missingValue": [["trial-item", "list", "--limit", "--json"]]
+    }
+  }
+}

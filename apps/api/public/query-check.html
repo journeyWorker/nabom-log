@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUERY check</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        margin: 1rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.75rem 1rem;
+        min-height: 44px;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: #f3f3f3;
+        padding: 0.75rem;
+      }
+      .ok {
+        color: #0a6b2d;
+      }
+      .no {
+        color: #b00020;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>QUERY</h1>
+    <button id="run" type="button">QUERY /v1/trial-items</button>
+    <p id="verdict" role="status"></p>
+    <pre id="detail"></pre>
+    <script>
+      const verdict = document.getElementById("verdict");
+      const detail = document.getElementById("detail");
+      async function run() {
+        verdict.textContent = "";
+        detail.textContent = "";
+        try {
+          const response = await fetch("/v1/trial-items?limit=2", {
+            method: "QUERY",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              where: { status: "open" },
+              sort: [{ field: "on", dir: "asc" }],
+            }),
+          });
+          const body = await response.json();
+          const sent = response.status === 200 && body.ok === true;
+          verdict.className = sent ? "ok" : "no";
+          verdict.textContent = sent ? "200 ok" : String(response.status);
+          detail.textContent = [
+            navigator.userAgent,
+            "accept-query: " + response.headers.get("accept-query"),
+            JSON.stringify(body, null, 2),
+          ].join("\n");
+        } catch (error) {
+          verdict.className = "no";
+          verdict.textContent = "not sent";
+          detail.textContent = navigator.userAgent + "\n" + String(error);
+        }
+      }
+      document.getElementById("run").addEventListener("click", run);
+      run();
+    </script>
+  </body>
+</html>

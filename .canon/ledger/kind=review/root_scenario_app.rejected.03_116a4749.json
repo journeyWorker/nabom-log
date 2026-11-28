@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:23.099337Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.03: deleting a refused record > app.rejected.03: a refused sticker names its day and leads to it; 지우기 asks, then the row is gone and the count is one less"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "e7a855c13284c7bc8d3cc8fbf4148092e858c6604e41fc192602fe2df3ac519b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/rejected-records/brief.md"
+  },
+  "review_id": "01M8ASHH5VH97QFWAYJBXQBEW0",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.rejected.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

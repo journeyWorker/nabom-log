@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:07.508893Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.sync.06: a device that cannot keep a write > account.sync.06: the write is not taken, the reason is said, and nothing is sent"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "817443d5677004e83a31978273a9b313c6db0a17df85e4001cb0f7cc5f508ceb",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/cloud-sync/brief.md"
+  },
+  "review_id": "01M8AMNDFMHV7XHKVZKDPEG00V",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "account.sync.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

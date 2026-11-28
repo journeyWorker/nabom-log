@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T18:24:03.400383Z",
+  "attachments": [
+    {
+      "case": "app.logout.08: a tab of the old build holds the old database > app.logout.08: the screen is drawn at once, the old rows stay where they are, and they are moved on the next open",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "96cb2e3bfb5d718ecbb6cd4b43b0ec116a75d2d48630afc5b7984108eac62a6e"
+    }
+  ],
+  "code_tree": "4727db83ae5ad7dffaaec9b7d95c8f9837c08461",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b923a28d18669f156f7a99025c1b1d680b6a94a6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.logout.08",
+  "schema": 1,
+  "staging_id": "39ee848d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

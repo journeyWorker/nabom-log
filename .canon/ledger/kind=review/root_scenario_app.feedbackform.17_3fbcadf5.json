@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "ReviewP1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T18:30:50.926240Z",
+  "code_tree": "1c88415db35199fdaea99b1985f963776e96eb20",
+  "kind": "review",
+  "pin": "43fed7ceb3e23d29fac231bf4edadb5764875772",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.17: the list when there is nothing, and what the states mean > app.feedbackform.17: a list with reports says each state once, by its label, and has no line after it that says what the states mean",
+          "junit:app.feedbackform.17: the list when there is nothing, and what the states mean > app.feedbackform.17: an empty list has the green 제안·불편 보내기 line under its words, which opens the report's page, and no list of states"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "16b970826910bdbe6fb101508bce522b0898ab4c0cf7e71ef6db7db41e326118",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8CHZSSE11GR7BG3PGFCQV5R",
+  "reviewer": "ReviewP1",
+  "scenario_id": "app.feedbackform.17",
+  "schema": 2,
+  "worktree_dirty": false
+}

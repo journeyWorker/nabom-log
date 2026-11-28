@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:47:55.140765Z",
+  "attachments": [
+    {
+      "case": "app.design.37: C-423: a record the server refused has the mark of an error, not of information > app.design.37: the refusal's mark is the exclamation (a triangle) and the unsent one is the circle of information",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 133,
+  "scenario_id": "app.design.37",
+  "schema": 1,
+  "staging_id": "3006c5b5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

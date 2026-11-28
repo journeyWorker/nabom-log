@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-26T02:10:36.644095Z",
+  "attachments": [
+    {
+      "case": "the issue > app.feedback.05: the same report sent twice, and a filing run twice or whose answer was lost, is one report and one issue",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/feedback-junit.xml",
+      "sha256": "87ab202fb73e5a4f90cb5312e0ee804d6defb98e22674491a6a2e87e727e9a4b"
+    },
+    {
+      "case": "the issue > app.feedback.05: filing is three steps: the issue is made and its number is the step's result, writing it needs no GitHub, and a kept number is not made again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/feedback-junit.xml",
+      "sha256": "87ab202fb73e5a4f90cb5312e0ee804d6defb98e22674491a6a2e87e727e9a4b"
+    }
+  ],
+  "code_tree": "20150915f59110bb8c7fb3e3bd6ec3ccc0ea662f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/feedback-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed: app.feedback.05 (two tests)"
+  },
+  "evidence_sha": "035c810504ab6bd9e944a04c74afb779bf3deadf",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.feedback.05",
+  "schema": 1,
+  "staging_id": "bcbb9c8b",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:20.121816Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.login.10: the app closed and opened again > account.login.10: a signed-in person's next open is the calendar, with no login screen and no sign-in sent"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3c2bb7ca4d95c8ffd7191fd19a3861ac5fafa06db2a6e8208c5d55eb07264625",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/google-login/brief.md"
+  },
+  "review_id": "01M8ASHE8STENQCY3JN0ET9YAQ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "account.login.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

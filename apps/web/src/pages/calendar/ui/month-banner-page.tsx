@@ -1,0 +1,237 @@
+import { animate, useReducedMotion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  PlanCountLine,
+  useFirstOpening,
+  useMonthInsight,
+  type PlanCounts,
+} from "~/entities/insight/index.ts";
+import { EmotionFaceById, PhotoThumb, useEmotions } from "~/entities/day-record/index.ts";
+import { RoutineDot, useMonthRoutineStickers } from "~/entities/routine/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
+import { characters } from "~/shared/brand/index.ts";
+import { AcornSticker, StickerDisc } from "~/shared/ui/art/index.ts";
+import { ErrorState, FullLayer, AppBar, Skeleton } from "~/shared/ui/index.ts";
+import { tiltOf } from "~/shared/ui/motion/index.ts";
+import type { Category } from "~/shared/api/index.ts";
+import type { RoutineColor } from "@nabom/domain";
+
+/** The most stickers the pile draws: a month holds a few dozen, and the pile is a picture, not a count. */
+const PILE = 36;
+/** The most stickers of one routine color the pile draws. */
+const PILE_COLOR = 12;
+/** The pair jumps once, 400ms (docs/design/system/motion.md: 기뻐 뛰기), after the page has come in (it slides in 200ms). */
+const JUMP = { duration: 0.4, ease: "easeOut" } as const;
+const SETTLE_MS = 200;
+
+type Done = ReadonlyArray<{ readonly key: string; readonly category: Category }>;
+
+type Heap = ReadonlyArray<{ readonly key: string; readonly color: RoutineColor }>;
+
+/** The month's routine stickers planned and stuck, heaped by color: each color is one run of the pile. */
+const heapsOf = (
+  byDay: ReturnType<typeof useMonthRoutineStickers>["byDay"],
+): ReadonlyArray<Heap> => {
+  const heaps = new Map<RoutineColor, Array<Heap[number]>>();
+  for (const stickers of byDay.values())
+    for (const sticker of stickers) {
+      if (sticker.kind !== "planned") continue;
+      const heap = heaps.get(sticker.color) ?? [];
+      heap.push({ key: sticker.id, color: sticker.color });
+      heaps.set(sticker.color, heap);
+    }
+  return [...heaps.values()].map((heap) => heap.slice(0, PILE_COLOR));
+};
+
+function Pile({
+  done,
+  bonus,
+  month,
+}: {
+  readonly done: Done;
+  readonly bonus: number;
+  readonly month: YearMonth;
+}) {
+  const { byDay } = useMonthRoutineStickers(month);
+  const heaps = useMemo(() => heapsOf(byDay), [byDay]);
+  const shown = done.slice(0, PILE);
+  return (
+    <div aria-hidden className="flex flex-wrap items-center justify-center px-page">
+      {shown.map((each) => (
+        <span
+          key={each.key}
+          className="-m-0.5 inline-flex"
+          style={{ transform: `rotate(${tiltOf(each.key)}deg)` }}
+        >
+          <StickerDisc category={each.category} size={28} />
+        </span>
+      ))}
+      {heaps.flat().map((each) => (
+        <span
+          key={each.key}
+          className="-m-0.5 inline-flex"
+          style={{ transform: `rotate(${tiltOf(each.key)}deg)` }}
+        >
+          <RoutineDot color={each.color} size={28} />
+        </span>
+      ))}
+      {Array.from({ length: Math.min(bonus, PILE) }, (_, index) => (
+        <span
+          key={`bonus-${index}`}
+          className="-m-0.5 inline-flex"
+          style={{ transform: `rotate(${tiltOf(`bonus-${index}`)}deg)` }}
+        >
+          <AcornSticker size={28} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** The top mood and the latest three photos of the month, read from the server; a failure shows in their place only. */
+function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
+  const { insight, status, refetch } = useMonthInsight(month, ["moods", "photos"]);
+  const { byId } = useEmotions();
+  if (status === "error")
+    return (
+      <ErrorState
+        title={m.growth_month_page_load_title()}
+        detail={m.growth_month_page_load_detail()}
+        onRetry={refetch}
+      />
+    );
+  if (insight === undefined)
+    return (
+      <div aria-hidden className="flex justify-center gap-3 px-page">
+        <Skeleton className="size-target-large rounded-full" />
+        <Skeleton className="size-target-large rounded-surface" />
+      </div>
+    );
+  const top = insight.topMood;
+  const photos = insight.photos ?? [];
+  return (
+    <>
+      {top !== undefined && (
+        <div className="flex flex-col items-center gap-1">
+          <EmotionFaceById emotionId={top} size={64} />
+          <span className="text-label text-muted-foreground">{byId.get(top)?.name}</span>
+        </div>
+      )}
+      {photos.length > 0 && (
+        <ul className="flex justify-center gap-2 px-page">
+          {photos.map((photo) => (
+            <li key={photo.id} className="size-24">
+              <PhotoThumb photoId={photo.id} size="fill" />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+/**
+ * Ttongguri and ttottungi as a pair, 64px, beside the line that is the same whatever the month was. On the first opening
+ * of the month's page ttongguri jumps once, after the page has settled (not while it slides in), and never when motion
+ * is reduced; it wears the jumping picture only while it jumps.
+ */
+function Pair({ first }: { readonly first: boolean }) {
+  const reduce = useReducedMotion() === true;
+  const jumper = useRef<HTMLImageElement>(null);
+  const [jumping, setJumping] = useState(false);
+  const moving = first && !reduce;
+  useEffect(() => {
+    if (!moving) return;
+    let controls: ReturnType<typeof animate> | undefined;
+    const timer = setTimeout(() => {
+      if (jumper.current === null) return;
+      setJumping(true);
+      controls = animate(jumper.current, { y: [0, -12, 0] }, JUMP);
+      void controls.then(() => setJumping(false));
+    }, SETTLE_MS);
+    return () => {
+      clearTimeout(timer);
+      controls?.stop();
+    };
+  }, [moving]);
+  return (
+    <div className="flex items-center justify-center gap-3 px-page">
+      <div
+        role="img"
+        aria-label={m.growth_month_page_pair()}
+        className="flex shrink-0 items-end gap-1"
+      >
+        <img src={characters.ttottungi.sit} alt="" className="h-16 w-auto" />
+        <img
+          ref={jumper}
+          src={jumping ? characters.ttongguri.jump : characters.ttongguri.sit}
+          alt=""
+          className="h-16 w-auto"
+        />
+      </div>
+      <p className="hand text-title text-foreground">{m.growth_month_page_green()}</p>
+    </div>
+  );
+}
+
+function MonthPage({
+  month,
+  counts,
+  doneStickers,
+  onClose,
+}: {
+  readonly month: YearMonth;
+  readonly counts: PlanCounts;
+  readonly doneStickers: Done;
+  readonly onClose: () => void;
+}) {
+  const first = useFirstOpening(month);
+  return (
+    <div className="flex min-h-dvh flex-col gap-5 pb-8">
+      <AppBar
+        title={m.growth_month_page_title({ month: partsOf(`${month}-01`).month })}
+        backLabel={m.common_close()}
+        onBack={onClose}
+      />
+      <Pile done={doneStickers} bonus={counts.bonus} month={month} />
+      <PlanCountLine counts={counts} large className="justify-center px-page" />
+      <MoodAndPhotos month={month} />
+      <Pair first={first} />
+    </div>
+  );
+}
+
+/**
+ * The page of a month that is over, as a full-screen layer over the calendar (the way a day's page is): the month's
+ * stickers, its one line, its top mood and latest photos, the pair, and under them one line that is the same whatever
+ * the month was.
+ */
+export function MonthPageLayer({
+  month,
+  open,
+  onClose,
+  counts,
+  doneStickers,
+}: {
+  readonly month: YearMonth;
+  readonly open: boolean;
+  readonly onClose: () => void;
+  readonly counts: PlanCounts;
+  readonly doneStickers: Done;
+}) {
+  return (
+    <FullLayer
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      aria-label={m.growth_month_page_title({ month: partsOf(`${month}-01`).month })}
+      className="h-dvh w-full overflow-y-auto overscroll-contain bg-background outline-none [scroll-padding-top:calc(var(--spacing-appbar)+env(safe-area-inset-top)+var(--spacing-page))]"
+    >
+      <div className="mx-auto min-h-dvh max-w-md outline-none">
+        <MonthPage month={month} counts={counts} doneStickers={doneStickers} onClose={onClose} />
+      </div>
+    </FullLayer>
+  );
+}

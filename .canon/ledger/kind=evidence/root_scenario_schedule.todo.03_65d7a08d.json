@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T17:52:25.985410Z",
+  "attachments": [
+    {
+      "case": "the to-do tab: a to-do with no day > schedule.todo.03: checking a to-do with no day leaves it done today and takes it off the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/todo-tab/junit.xml",
+      "sha256": "b28527f98bf251a9341ac396fc76d0ff1c0a888ece0d754d11fbcd4496d133f2"
+    }
+  ],
+  "code_tree": "a2f0cf4cca358c66bb114b18f237048d5a1556ce",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/todo-tab/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.todo.03 test passes"
+  },
+  "evidence_sha": "5244c7b200c07daa5d3e78fb590aa749c9f3e9e6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "schedule.todo.03",
+  "schema": 1,
+  "staging_id": "f813e75c",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

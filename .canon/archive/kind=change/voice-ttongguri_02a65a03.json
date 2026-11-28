@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:58.175223Z",
+  "change_id": "voice-ttongguri",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "문구를 똥구리의 목소리로",
+  "title": "voice-ttongguri"
+}

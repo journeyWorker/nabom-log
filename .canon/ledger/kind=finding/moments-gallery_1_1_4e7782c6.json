@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review6",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:54:28.692158Z",
+  "change_id": "moments-gallery",
+  "code_tree": "bcfe7bf5b76053e3ee41d2bab9662f2434144402",
+  "disposition": "fixed",
+  "file_ref": "packages/adapters/src/sql-d1/insight-reader.ts:197-208",
+  "introduced_by": "1036732a00216637ae290b8c090f989a676fa53c",
+  "kind": "finding",
+  "resolution_code_tree": "786741ada9bcf2acac307b689ceced41f811f489",
+  "resolution_sha": "60da7bba1c640f157cd08a166d77ed67d44d5526",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "ae61d200d8b5c38bee99b398a8fdfd8056207b5e",
+  "reviewer": "Review6",
+  "round": 1,
+  "scenario_ids": [
+    "insight.moments.03"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "note",
+  "summary": "[Standards] monthsWithMoments scans all day_entries and photos for the owner without pushing month bounds into SQL. Acceptable at 2-user scale via PK/index on owner, worth pushing month bounds into SQL if history grows large.",
+  "worktree_dirty": false
+}

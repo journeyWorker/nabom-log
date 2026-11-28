@@ -1,0 +1,221 @@
+import { useNavigate } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import {
+  categoryName,
+  chainEndOf,
+  datedEntries,
+  endDay,
+  linksOf,
+  useScheduleActions,
+  type ChainEnd,
+  type Entry,
+} from "~/entities/plan-item/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { formatClockRange } from "~/shared/lib/clock.ts";
+import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
+import { IconTrash } from "~/shared/ui/art/index.ts";
+import {
+  Button,
+  ErrorState,
+  ExternalLink,
+  PageShell,
+  Skeleton,
+  useStaleMark,
+  usePageBack,
+} from "~/shared/ui/index.ts";
+import { useOnline } from "~/widgets/app-shell/index.ts";
+import { dayAddress, entryAt } from "../model/address.ts";
+import { useDayPlan } from "../model/use-day-plan.ts";
+import { DeferSheet } from "./defer-sheet.tsx";
+import { DeleteDialogs } from "./delete-dialogs.tsx";
+import { ScheduleEditor } from "./schedule-editor.tsx";
+
+/**
+ * `/day/$date/items/$id`: one row of a day (a plan, or an occurrence of a rule). A plan is the page of a plan
+ * (`ScheduleEditor`: the fields to change, `미루기`, `삭제`, `저장`); a rule's occurrence, and a plan that was postponed,
+ * are read and can be postponed or deleted (an occurrence is deleted and made again, a postponement is taken back).
+ */
+export function EntryDetailPage({ date, id }: { readonly date: LocalDate; readonly id: string }) {
+  return (
+    <PageShell title={m.day_form_title_edit()} fallback={dayAddress(date)} foot>
+      <EntryLoader date={date} id={id} />
+    </PageShell>
+  );
+}
+
+function EntryLoader({ date, id }: { readonly date: LocalDate; readonly id: string }) {
+  const online = useOnline();
+  const navigate = useNavigate();
+  const plan = useDayPlan(date, online);
+  const { result } = plan;
+  useStaleMark((plan.lastSeen || !online) && result.status === "success");
+  const entry = useMemo(
+    () => entryAt(datedEntries(result.snapshot), date, id),
+    [result.snapshot, date, id],
+  );
+  /* the row stays on the page while it leaves: a deleted row is no longer in the read, and the page is not "gone" for that.
+     The read hands out new objects at every render, so a row is the same row when its fields are the same. */
+  const [shown, setShown] = useState(entry);
+  if (entry !== undefined && JSON.stringify(entry) !== JSON.stringify(shown)) setShown(entry);
+  const end = shown === undefined ? undefined : chainEndOf(result.snapshot, shown);
+
+  return (
+    <>
+      {plan.unreachable && (
+        <ErrorState
+          title={m.errors_load_title()}
+          detail={m.errors_load_detail()}
+          onRetry={plan.refetch}
+        />
+      )}
+      {result.status === "pending" && !plan.unreachable && <Skeleton className="h-40 w-full" />}
+      {result.status === "success" &&
+        (shown === undefined ? (
+          <ErrorState
+            title={m.day_gone()}
+            detail={m.day_gone_detail()}
+            exit={{
+              label: m.day_gone_back(),
+              /* the page is not left in the history: the way back from the day is not this page again */
+              onClick: () => void navigate({ ...dayAddress(date), replace: true }),
+            }}
+          />
+        ) : (
+          <EntryDetail key={shown.key} entry={shown} end={end} />
+        ))}
+    </>
+  );
+}
+
+function EntryDetail({
+  entry,
+  end,
+}: {
+  readonly entry: Entry;
+  readonly end: ChainEnd | undefined;
+}) {
+  /* a rule's occurrence is not edited: it is deleted and made again; a postponed plan is the trace of one */
+  return entry.state !== "postponed" && !entry.recurring ? (
+    <ScheduleEditor date={entry.on} entry={entry} />
+  ) : (
+    <FixedEntry entry={entry} end={end} />
+  );
+}
+
+/** What a row says of its time and its note, to read. */
+function EntryFacts({ entry }: { readonly entry: Entry }) {
+  const links = entry.memo === undefined ? [] : linksOf(entry.memo);
+  return (
+    <>
+      {entry.when?.kind === "timed" && (
+        <p className="tabular text-label text-muted-foreground">
+          {formatClockRange(entry.when.start, entry.when.end)}
+        </p>
+      )}
+      {entry.memo !== undefined && (
+        <p className="whitespace-pre-line break-words text-body">{entry.memo}</p>
+      )}
+      {links.length > 0 && (
+        <ul aria-label={m.day_memo_links()} className="flex flex-col">
+          {links.map((address) => (
+            <li key={address}>
+              <ExternalLink href={address} label={m.day_memo_link_new_tab({ url: address })}>
+                {address}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function FixedEntry({ entry, end }: { readonly entry: Entry; readonly end: ChainEnd | undefined }) {
+  const actions = useScheduleActions();
+  const navigate = useNavigate();
+  const leave = usePageBack();
+  const [deferring, setDeferring] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const endedOn = end !== undefined ? endDay(end) : undefined;
+  const blocked = end !== undefined && end.outcome === "done";
+
+  return (
+    <>
+      <div className="flex flex-col gap-1">
+        <h2 className="text-title font-bold">{entry.title}</h2>
+        <p className="text-label text-muted-foreground">
+          {categoryName(entry.category)} · {formatFullDate(entry.on)}
+        </p>
+      </div>
+      <EntryFacts entry={entry} />
+      {entry.state === "open" && (
+        <Button variant="outline" size="touch" onClick={() => setDeferring(true)}>
+          {m.day_postpone()}
+        </Button>
+      )}
+      {entry.state === "postponed" && !blocked && (
+        <Button
+          variant="outline"
+          size="touch"
+          onClick={async () => {
+            if (await actions.cancelPostpone(entry)) leave();
+          }}
+        >
+          {m.day_cancel_postpone()}
+        </Button>
+      )}
+      {blocked && (
+        <div className="flex flex-col gap-2">
+          <p className="text-label text-muted-foreground">
+            {endedOn !== undefined
+              ? m.day_cannot_cancel({ date: formatShort(endedOn) })
+              : m.day_cannot_cancel_someday()}
+          </p>
+          {endedOn !== undefined && (
+            <Button
+              variant="outline"
+              size="touch"
+              onClick={() =>
+                void navigate({
+                  to: "/day/$date",
+                  params: { date: endedOn },
+                  replace: true,
+                })
+              }
+            >
+              {m.day_view_date({ date: formatShort(endedOn) })}
+            </Button>
+          )}
+        </div>
+      )}
+      <Button variant="destructive-text" size="touch" onClick={() => setAsking(true)}>
+        <IconTrash size={20} />
+        {m.common_delete()}
+      </Button>
+
+      <DeferSheet
+        target={deferring ? { title: entry.title, on: entry.on } : undefined}
+        onClose={() => setDeferring(false)}
+        onChoose={async (to) => {
+          setDeferring(false);
+          if (!(await actions.postpone(entry, to))) return;
+          leave();
+        }}
+      />
+      <DeleteDialogs
+        entry={entry}
+        open={asking}
+        onOpenChange={setAsking}
+        onDelete={async (scope) => {
+          const removed = await (scope === "series" && entry.ref.kind === "occurrence"
+            ? actions.removeSeries(entry.ref.seriesId)
+            : scope === "thisOnly"
+              ? actions.excludeOccurrence(entry)
+              : entry.ref.kind === "item" && actions.remove(entry.ref.id));
+          if (!removed) return;
+          leave();
+        }}
+      />
+    </>
+  );
+}

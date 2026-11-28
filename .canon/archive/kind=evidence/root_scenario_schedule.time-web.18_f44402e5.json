@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T13:22:29.588584Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.18: the sheet is readable without the wheels > schedule.time-web.18: the wheels say nothing to a reader (hidden, not read as bare boxes) and the same time is in two named fields",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "8716b1a356fdd55a66e929c5667f9f209233e5b85201165bed60b23c0b83e856"
+    }
+  ],
+  "code_tree": "507068a213b5721f7cd301b49da0f72434604587",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "85e3dc8b95d499b8eadbf4f1c174959d891970a7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 26,
+  "scenario_id": "schedule.time-web.18",
+  "schema": 1,
+  "staging_id": "267b3b45",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:48:31.205913Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a report still on the device opens to all its words and shuts again, and a row the server gave opens to its first line whole and never to words the list does not have",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a row that is open when its report goes up stays open with its words, only the state changes, and shuts as the others do",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    },
+    {
+      "case": "app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a row whose first line is all there is, and shows whole, has nothing to open",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 101,
+  "scenario_id": "app.feedbackform.16",
+  "schema": 1,
+  "staging_id": "fdfd0a6f",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

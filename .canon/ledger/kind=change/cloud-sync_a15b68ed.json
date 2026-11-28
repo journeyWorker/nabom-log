@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.230604Z",
+  "change_id": "cloud-sync",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "서버 저장·기기 간 동기화",
+  "title": "cloud-sync"
+}

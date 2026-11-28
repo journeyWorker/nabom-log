@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:51:44.676279Z",
+  "attachments": [
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: Burst is twelve pieces by default, three for a sticker, aria-hidden, takes no press, and is gone within 1.2s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/review1-junit.xml",
+      "sha256": "41a3233fb0c6bf0614df0dab19f898185d6c163dee7f36a8d17194bf82d58bea"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: StickerStick that lands has a burst of three; one that does not, and a calendar cell's, has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/review1-junit.xml",
+      "sha256": "41a3233fb0c6bf0614df0dab19f898185d6c163dee7f36a8d17194bf82d58bea"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: the circle that is pressed to stick has no grey face round it, on the day's plans and on the routines",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/review1-junit.xml",
+      "sha256": "41a3233fb0c6bf0614df0dab19f898185d6c163dee7f36a8d17194bf82d58bea"
+    }
+  ],
+  "code_tree": "193899e0b0528dcd4d4da42a0a7ef4df16015068",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/design-review1-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "passed on the real clock (a Saturday) and on a faked Sunday, Tuesday and Thursday"
+  },
+  "evidence_sha": "a4c690faa230a6268ded1c937c78c33b2683f3e2",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 100,
+  "scenario_id": "app.design.25",
+  "schema": 1,
+  "staging_id": "492063ea",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

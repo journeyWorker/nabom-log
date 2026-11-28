@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T04:25:47.065560Z",
+  "attachments": [
+    {
+      "case": "app.design.04: a button that is waited for goes faint, turns a mark and takes no second press > app.design.04: the faint fill and label at 40%, the turning mark beside the label that is not moved, aria-busy, and no press while it waits",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "e108beb3d29143ab63e6842a5c31515b591b97a9b00901009672247baf616dd6"
+    },
+    {
+      "case": "app.design.04: a button that is waited for goes faint, turns a mark and takes no second press > app.design.04: pressing 보내기 on the report's page twice in one pass is one request; the button is faint and busy while it goes, and the page leaves when the server has the report",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "e108beb3d29143ab63e6842a5c31515b591b97a9b00901009672247baf616dd6"
+    }
+  ],
+  "code_tree": "4bbb16b2346c490a012bc8840a7e0a696af67ad8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9a6bcd9afb22601b382a76dd99cc2d12a615bd35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "app.design.04",
+  "schema": 1,
+  "staging_id": "6c60981e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

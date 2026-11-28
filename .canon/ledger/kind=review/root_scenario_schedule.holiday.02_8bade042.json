@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewHoliday",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:35:44.226696Z",
+  "code_tree": "88c377dca8a9a2b755128a655ea124c9232d3a50",
+  "kind": "review",
+  "pin": "77511c91c06d628480c4f607fe376d0a34acb79b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:holiday: the red days of South Korea > schedule.holiday.02: a day that is only remembered is not red"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9983ae9b45dff331bedf88b2b2dd30ada7f10e2fe4081164823e87927d8ac40e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/kr-holidays/brief.md"
+  },
+  "review_id": "01M8DDQN72JNDYTB3ZXEX44XBY",
+  "reviewer": "ReviewHoliday",
+  "scenario_id": "schedule.holiday.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,88 @@
+# nabom-log checks, on GitHub-hosted runners (ubuntu-latest). Every pull request: `bun run check`
+# (typecheck + Effect diagnostics, oxlint, oxfmt, check:arch, check:workerd, gen:check), then `bun run test`.
+# `bun run check:seeded` (the proof that each check fails on a seeded violation) runs when the checks' own tooling
+# changed (tools/**, .dependency-cruiser.cjs, tsconfig*.json, vite.config.ts) and every night on main.
+#
+# No pack: the team's `pack-effect-ts` lives on a private registry that a GitHub-hosted runner cannot reach, so the
+# same rules run as our own code: layers in .dependency-cruiser.cjs, the Effect and structure rules in
+# tools/arch-check (docs/agents/architecture-backend.md). Nothing here needs a secret or a private package, and nothing
+# deploys: the dev Worker is deployed by hand with the `cf` CLI.
+#
+# `bun run test` leaves out tools/test/real-tree.test.ts: that file runs `bun run check` and `bun run check:seeded` on
+# the checkout (scenarios app.checks.01 and app.seeded.01), which this workflow runs as steps of their own.
+name: CI
+
+on:
+  # main is only fast-forwarded to a commit whose pull request already passed, so a push to main does not run again
+  pull_request:
+  # the nightly, 03:30 KST, on main's tip
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A pull request's newer push replaces its running check; the nightly and a manual run are queued, never cancelled.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # the whole history of the branch: the step "Seeded" compares the change with its base
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run test --exclude tools/test/real-tree.test.ts
+      # the production web build (vite-plugin-pwa included) that `deploy:prod` serves; the checks above do not bundle
+      - run: bun run --cwd apps/web build
+      # check:seeded when the tooling that makes the checks changed in this pull request or push, and always at night
+      # and on a manual run. A base that cannot be read (a new branch) counts as changed.
+      - name: Seeded
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          tooling='^tools/|^\.dependency-cruiser\.cjs$|(^|/)tsconfig[^/]*\.json$|^vite\.config\.ts$'
+          case "$GITHUB_EVENT_NAME" in
+            schedule | workflow_dispatch) run=true ;;
+            pull_request) base="origin/$BASE_REF" ;;
+            *) base="$BEFORE" ;;
+          esac
+          if [ -z "${run:-}" ]; then
+            if git rev-parse --verify --quiet "$base^{commit}" > /dev/null; then
+              if git diff --name-only "$base" HEAD | grep -Eq "$tooling"; then run=true; else run=false; fi
+            else
+              run=true
+            fi
+          fi
+          echo "check:seeded: $run"
+          if [ "$run" = true ]; then bun run check:seeded; fi
+
+  # The atip contract's checker from npm over the CLI (tools/check-atip.ts): L1, contract 1.6.
+  atip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bun tools/check-atip.ts

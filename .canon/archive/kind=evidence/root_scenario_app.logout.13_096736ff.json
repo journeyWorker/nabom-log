@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T00:21:53.407082Z",
+  "attachments": [
+    {
+      "case": "app.logout.13: another window of the device signed the person out > app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed the person out > app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    }
+  ],
+  "code_tree": "d2f3ba30056988fbac4c24e4afc0eb7f1ad9089a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "ffc4f3f440b7da14319f14c7e4d0782351bb61a6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.logout.13",
+  "schema": 1,
+  "staging_id": "eb99f41e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="11" failures="0" errors="0" time="1.599212125">
+    <testsuite name="apps/api/test/holiday.test.ts" timestamp="2026-11-27T02:31:35.611Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="1.587797375">
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.01: the table has the election days and Labour Day and not Arbor Day" time="0.146546709">
+            <system-out>
+[11:31:34.627] INFO (#73) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.653] INFO (#79) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.674] INFO (#83) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.692] INFO (#87) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.02: a day that is only remembered is not red" time="0.064974667">
+            <system-out>
+[11:31:34.739] INFO (#137) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.758] INFO (#142) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.03: names are tidied by the server and the rest are the calendar&apos;s own" time="0.126763208">
+            <system-out>
+[11:31:34.791] INFO (#191) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.809] INFO (#195) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.828] INFO (#199) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.848] INFO (#203) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.869] INFO (#207) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:34.885] INFO (#211) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.04: a failed fetch keeps the table and a later good one replaces it" time="0.1715325">
+            <system-out>
+[11:31:34.925] INFO (#261) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] ERROR (#265): holidays kept as they were: the holiday calendar answered 503
+
+[11:31:34.944] INFO (#308) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] ERROR (#312): holidays kept as they were: the holiday calendar did not answer: no network
+
+[11:31:34.965] INFO (#355) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] ERROR (#359): holidays kept as they were: the holiday calendar is not a calendar
+
+[11:31:34.984] INFO (#402) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] ERROR (#406): holidays kept as they were: the calendar has no public holiday in it
+
+[11:31:35.005] INFO (#449) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] ERROR (#453): holidays kept as they were: the holiday calendar is not a calendar
+
+[11:31:35.024] INFO (#496) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.056] INFO (#545) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.05: asking again each day leaves each holiday once and takes away one that is gone" time="0.13977575">
+            <system-out>
+[11:31:35.094] INFO (#595) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.125] INFO (#645) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.152] INFO (#694) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.181] INFO (#743) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.196] INFO (#747) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.06: a month is read in the order of the days, two holidays of one day are both there, and a page goes on" time="0.083322542">
+            <system-out>
+[11:31:35.228] INFO (#797) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.243] INFO (#802) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.260] INFO (#806) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.279] INFO (#811) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.07: a day with no holiday and a day outside the table are an empty list, a wrong question is refused and no login is refused" time="0.067711917">
+            <system-out>
+[11:31:35.317] INFO (#863) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.334] INFO (#867) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.345] INFO (#871) http.span=10ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 422
+}
+
+[11:31:35.347] INFO (#875) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 401
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.08: with no table yet the list is empty and there is no error" time="0.04192825">
+            <system-out>
+[11:31:35.370] INFO (#876) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:00:00.000] ERROR (#880): holidays kept as they were: the holiday calendar answered 503
+
+[11:31:35.389] INFO (#923) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/holiday.test.ts" name="holiday: the red days of South Korea &gt; schedule.holiday.09: a holiday does not rest a routine or move a plan" time="0.198075667">
+            <system-out>
+[11:31:35.440] INFO (#927) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.478] INFO (#938) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.505] INFO (#948) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.528] INFO (#995) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/holidays&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.551] INFO (#999) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.568] INFO (#1000) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:31:35.587] INFO (#1002) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/holiday.test.ts" timestamp="2026-11-27T02:31:35.616Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.01141475">
+        <testcase classname="packages/domain/test/holiday.test.ts" name="holiday calendar &gt; schedule.holiday.10: an event of several days is a red day for each, a folded line is one line, and a calendar that is not one has none" time="0.010352875">
+        </testcase>
+        <testcase classname="packages/domain/test/holiday.test.ts" name="holiday calendar &gt; schedule.holiday.03: the name tidy-up is the two rules and nothing else" time="0.000243875">
+        </testcase>
+    </testsuite>
+</testsuites>

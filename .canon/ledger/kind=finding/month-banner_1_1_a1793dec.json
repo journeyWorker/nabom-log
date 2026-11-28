@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Review6",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:54:26.079049Z",
+  "change_id": "month-banner",
+  "code_tree": "bcfe7bf5b76053e3ee41d2bab9662f2434144402",
+  "disposition": "fixed",
+  "file_ref": "packages/domain/src/bonus.ts:9-31",
+  "introduced_by": "f96842a83d08bcb953e76b0969fb17c33a13891b",
+  "kind": "finding",
+  "resolution_code_tree": "786741ada9bcf2acac307b689ceced41f811f489",
+  "resolution_sha": "60da7bba1c640f157cd08a166d77ed67d44d5526",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "ae61d200d8b5c38bee99b398a8fdfd8056207b5e",
+  "reviewer": "Review6",
+  "round": 1,
+  "scenario_ids": [
+    "insight.banner.04"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] bonusCount() excludes early-done repeat occurrences (counted separately by earlyOccurrenceCount() inside planNumbers()). A web caller using bonusCount() alone diverges from the server; unify bonusCount to accept overrides or use planNumbers() as the single shared entry.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:20.560580Z",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.moments.06: a photo that cannot be read > insight.moments.06: the place of that photo says why and the card stays, and the card still opens its day"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "9c8d8b805cefb4cfbe003f321a9efb88c512eebf73389ffa6611fa61f582439f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/moments-gallery/brief.md"
+  },
+  "review_id": "01M8ASHEPG1GRY6V9CQFCR5SR4",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "insight.moments.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

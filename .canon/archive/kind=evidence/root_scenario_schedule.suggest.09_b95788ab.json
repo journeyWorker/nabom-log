@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T02:51:56.072917Z",
+  "attachments": [
+    {
+      "case": "schedule.suggest.09: the plans that wait cannot be read > schedule.suggest.09: the calendar opens without a card, nothing is written, and the period is not used up: the next open with the server back shows the card",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "30d8db4388bf7e46a5f4d5b6850b59b5414bd2afd6b4417480bab1ba238e0249"
+    }
+  ],
+  "code_tree": "d0748c19545966a266867234253314e0c4673d47",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a29f083a685fca433fb27fd5040a3db349025d07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 29,
+  "scenario_id": "schedule.suggest.09",
+  "schema": 1,
+  "staging_id": "e73fe503",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewTZ",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T16:23:13.241194Z",
+  "code_tree": "0cdc1b12a458e190ada59c7fdfcf0f5186f44dc3",
+  "kind": "review",
+  "pin": "ff8cc3c10284585e9d42da79476368c23c265074",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.rejected.01: the records the server refused > app.rejected.01: two refused plans are counted, and the list says the kind, the day, the words and a reason with no code"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "468290e6e7d284ed38198d0b7a46c31c67c56b5fb0e18b3b0944cdab4f9eb1ad",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CAP3JSCC7P67410FW7H5DT",
+  "reviewer": "ReviewTZ",
+  "scenario_id": "app.rejected.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

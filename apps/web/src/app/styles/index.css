@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./palette.css";
+@import "./tokens.css";
+@import "./product.css";
+@custom-variant dark (&:is(.dark *));
+/* from 840px the tabs are a column beside the screen (`useWide` reads the same number): a screen that covers the window starts at its edge */
+@custom-variant rail (@media (min-width: 840px));
+
+@font-face {
+  font-family: "Nabom Hand";
+  src: url("../../shared/brand/fonts/nabom-hand.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    background-color: var(--color-background);
+    color-scheme: light;
+    /* the app bar (and the bands under it: `AppBar` keeps this up to date) stays at the top and the tab bar at the foot: what takes the focus scrolls to between them, not behind them (WCAG 2.4.11) */
+    scroll-padding-top: calc(
+      var(--spacing-appbar) + env(safe-area-inset-top) + var(--spacing-page)
+    );
+    scroll-padding-bottom: calc(var(--bar-room, 0px) + env(safe-area-inset-bottom));
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-foreground);
+    background: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  #root {
+    min-height: 100dvh;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: var(--color-selected);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* a control of a form that is waited for (`shared/lib/form-lock.ts`): half strength, taking nothing */
+  [data-locked] {
+    opacity: 0.5;
+  }
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  /* the room a screen keeps at its foot for the tab bar: `--bar-room` is what the bar measures (its height, its 12px from the foot and 16px) and is not set where there is no bar */
+  .pb-above-bar {
+    padding-bottom: calc(var(--bar-room, 0px) + env(safe-area-inset-bottom));
+  }
+  /* where a toast stands: just over the bar, or at the foot when there is none */
+  .bottom-above-bar {
+    bottom: calc(max(0px, var(--bar-room, 0px) - 16px) + env(safe-area-inset-bottom));
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* iOS Safari zooms into a field under 16px: on touch and on a phone's width a field is 16px whatever a component says (unlayered, so shadcn's `md:text-sm` does not win) */
+@media (pointer: coarse), (width < 48rem) {
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+}
+
+/* reduced motion: movement goes, state changes stay */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

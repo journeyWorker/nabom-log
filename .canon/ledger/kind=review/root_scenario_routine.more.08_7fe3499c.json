@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:13.333498Z",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:routine.more.08: a take-off that was already made > routine.more.08: taking off an acorn that is gone ends with no acorn and no error"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "318eba7f829fb4f4b8e207a6ae7b36deb39a8cb40f18b6a14fc60b821f1baa55",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/extra-sticker/brief.md"
+  },
+  "review_id": "01M8AMNK5N6BT61H3YS4BNZMZQ",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "routine.more.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

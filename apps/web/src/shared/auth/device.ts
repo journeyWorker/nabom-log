@@ -1,0 +1,187 @@
+/**
+ * What the device itself remembers about who is signed in (decisions D27). Two marks, both in `localStorage`:
+ *
+ * - the last viewer: the person the server last said is signed in. With no connection the app opens that person's
+ *   screen; the server's answer decides later (it says no, and the mark and everything read for them are let go,
+ *   `forget.ts`). No mark means the login screen opens, with or without a connection.
+ * - the sign-out waiting: a sign-out that could not reach the server. The cookie is the server's and the device cannot
+ *   delete it, so until the server has signed out no other request leaves (`settleLogout`, which the gate of
+ *   `shared/api` calls before every request).
+ */
+import type { Whoami } from "@nabom/contract";
+import { Result, Schema } from "effect";
+import { useSyncExternalStore } from "react";
+import { REQUEST_TIMEOUT_MS, withTimeout } from "../api/call.ts";
+import { registerServiceWorker } from "../pwa/index.ts";
+
+const VIEWER = "nabom.lastViewer";
+const LOGOUT_WAITING = "nabom.logoutWaiting";
+
+const listeners = new Set<() => void>();
+const notify = (): void => {
+  for (const listener of listeners) listener();
+};
+
+const read = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const decodeViewer = Schema.decodeUnknownResult(
+  Schema.fromJsonString(
+    Schema.Struct({ id: Schema.String, name: Schema.String, operator: Schema.Boolean }),
+  ),
+);
+
+/** The person this device last had signed in, as the server last told it; none when the device has let them go. */
+export const lastViewer = (): Whoami | undefined => {
+  const raw = read(VIEWER);
+  if (raw === null) return undefined;
+  const decoded = decodeViewer(raw);
+  return Result.isSuccess(decoded) ? decoded.success : undefined;
+};
+
+/** Whether this window has seen the mark of who is signed in (put by it, or found by `onViewerForgotten`/`onViewerTaken`) and not seen it go: a device whose storage keeps no marks has none to see go. */
+let marked = false;
+
+export const rememberViewer = (viewer: Whoami): void => {
+  try {
+    localStorage.setItem(VIEWER, JSON.stringify(viewer));
+    marked = true;
+  } catch {
+    // failure-policy: the mark is what lets a closed app open with no connection; without it the next open asks the server
+  }
+};
+
+export const forgetViewer = (): void => {
+  marked = false;
+  try {
+    localStorage.removeItem(VIEWER);
+  } catch {
+    // failure-policy: nothing to take back when the store cannot be written
+  }
+};
+
+/**
+ * Calls `look` when the mark of who is signed in may have changed in another window: at the browser's storage event, and
+ * as the window wakes or comes to the front (a window the browser froze is sent no storage event). Returns the way to stop.
+ */
+const watchMark = (look: () => void): (() => void) => {
+  const stored = (event: StorageEvent): void => {
+    if (event.key === null || event.key === VIEWER) look();
+  };
+  const front = (): void => {
+    if (document.visibilityState === "visible") look();
+  };
+  window.addEventListener("storage", stored);
+  document.addEventListener("resume", look);
+  document.addEventListener("visibilitychange", front);
+  return () => {
+    window.removeEventListener("storage", stored);
+    document.removeEventListener("resume", look);
+    document.removeEventListener("visibilitychange", front);
+  };
+};
+
+/**
+ * `listener` is called when another window of the device took the mark of who was signed in (a sign-out, the server's
+ * 403, a login that ended), which this window, still drawing them, did not hear from the server. Returns the way to stop.
+ */
+export const onViewerForgotten = (listener: () => void): (() => void) => {
+  marked ||= lastViewer() !== undefined;
+  return watchMark(() => {
+    if (!marked || lastViewer() !== undefined) return;
+    marked = false;
+    listener();
+  });
+};
+
+/**
+ * `listener` is called when another window of the device put the mark of who is signed in (a login), which this window,
+ * with none, did not hear from the server. Returns the way to stop.
+ */
+export const onViewerTaken = (listener: () => void): (() => void) => {
+  marked ||= lastViewer() !== undefined;
+  return watchMark(() => {
+    if (marked || lastViewer() === undefined) return;
+    marked = true;
+    listener();
+  });
+};
+
+/** A sign-out is waiting for the server. */
+export const logoutWaiting = (): boolean => read(LOGOUT_WAITING) !== null;
+
+const setLogoutWaiting = (waiting: boolean): void => {
+  try {
+    if (waiting) localStorage.setItem(LOGOUT_WAITING, String(Date.now()));
+    else localStorage.removeItem(LOGOUT_WAITING);
+  } catch {
+    // failure-policy: the sign-out is then only as waiting as the page that asked for it
+  }
+  notify();
+};
+
+const subscribe = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+};
+
+export const useLogoutWaiting = (): boolean =>
+  useSyncExternalStore(subscribe, logoutWaiting, () => false);
+
+/**
+ * The server's own sign-out. It is done when the server answered at all but for a failure of its own. It waits for the
+ * answer no longer than any request does (`REQUEST_TIMEOUT_MS`): every other request waits for this one, so one that is
+ * never answered would hold them all.
+ */
+const signOutOnServer = async (): Promise<boolean> => {
+  // the browser knows it has no connection: asking would only fail, and nothing else may leave in the meantime
+  if (!navigator.onLine) return false;
+  try {
+    const response = await withTimeout(REQUEST_TIMEOUT_MS, undefined, (signal) =>
+      fetch("/api/auth/sign-out", { method: "POST", credentials: "same-origin", signal }),
+    );
+    if (response.status >= 500) return false;
+    // the server's answer clears what the browser kept of the origin, the worker and the app's files with it: they are asked for again now, so the files are kept again while the next person signs in
+    registerServiceWorker();
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+let settling: Promise<boolean> | undefined;
+
+/**
+ * Finishes a sign-out that is waiting, before anything else is sent. True when none waits or the server has signed
+ * out now; false while the server cannot be reached, so the request that asked must not go.
+ */
+export const settleLogout = async (): Promise<boolean> => {
+  if (!logoutWaiting()) return true;
+  settling ??= signOutOnServer()
+    .then((done) => {
+      if (done) setLogoutWaiting(false);
+      return done;
+    })
+    .finally(() => {
+      settling = undefined;
+    });
+  return settling;
+};
+
+/**
+ * Signs out on the server, now if it can be reached and when it can be if not. The wait is put down first, so no
+ * other request goes out in between. `pending` is a sign-out the server has not heard yet.
+ */
+export const startLogout = async (): Promise<"done" | "pending"> => {
+  setLogoutWaiting(true);
+  return (await settleLogout()) ? "done" : "pending";
+};

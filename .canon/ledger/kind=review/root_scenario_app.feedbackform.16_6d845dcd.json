@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review2W",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T04:06:51.068022Z",
+  "code_tree": "4afbd4ffd8bb01e8a0fcf869d1c324f0358e2716",
+  "kind": "review",
+  "pin": "c752beb88655a88e1fc6bbf7c54bb9c88522c498",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a report still on the device opens to all its words and shuts again, and a row the server gave opens to its first line whole and never to words the list does not have",
+          "junit:app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a row that is open when its report goes up stays open with its words, only the state changes, and shuts as the others do",
+          "junit:app.feedbackform.16: a row of the list opens in place > app.feedbackform.16: a row whose first line is all there is, and shows whole, has nothing to open"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5a6a2e831a1414b2993d6e63cb63989aa1ebfe73dc21d0e11079b9d1af731af7",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8B0HRXWN2JMWXE943YJFTC0",
+  "reviewer": "Review2W",
+  "scenario_id": "app.feedbackform.16",
+  "schema": 2,
+  "worktree_dirty": false
+}

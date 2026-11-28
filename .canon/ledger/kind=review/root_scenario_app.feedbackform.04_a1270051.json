@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewOffline",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T20:41:38.278991Z",
+  "code_tree": "748f2a55b52b35d01a6ab59248fae4cab44ceaec",
+  "kind": "review",
+  "pin": "fe089a075bc65e1489a8443dc99a376e33847ea2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: every screen a person can be on has a name, so no address is ever what is read; the value sent is still the pattern",
+          "junit:app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: the device, the failures and the screen are shown and sent as tokens, never as free text or a date",
+          "junit:app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: the page left and opened again from the menu names itself, not its address",
+          "junit:app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: the screen is the one the person came from, as the router's pattern, and the menu when the page was opened by its address"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "60ad171aa71447d6012760b12c303489ca4c1e67aec9c3b4df4c29c474107218",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/feedback-report/brief.md"
+  },
+  "review_id": "01M8CSF976B32K1YNP5MWWWH2H",
+  "reviewer": "ReviewOffline",
+  "scenario_id": "app.feedbackform.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

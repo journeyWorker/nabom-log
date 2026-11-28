@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review8",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T17:19:33.801113Z",
+  "change_id": "backup-export",
+  "code_tree": "c6e541ec243dcbe5f0f6d3fc5dbd2b7387e562ff",
+  "disposition": "open",
+  "file_ref": "packages/application/src/data/build.ts:87",
+  "introduced_by": "d6f211518234af7735efc34f6a1ee856d46a8f78",
+  "kind": "finding",
+  "reviewed_sha": "82d93063fdad80c663d0dfc3912caba0a341cabc",
+  "reviewer": "Review8",
+  "round": 1,
+  "scenario_ids": [
+    "data.export.02"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Standards] advanceBuild writes journal chunks up to detail.head (pinned at job start) but reads store.snapshotOf(owner) from live projection tables at the final step; concurrent writes during a multi-step export cause bundle.snapshot to include events beyond detail.head, diverging from folding bundle.events.",
+  "worktree_dirty": false
+}

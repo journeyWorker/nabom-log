@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T00:21:46.150214Z",
+  "attachments": [
+    {
+      "case": "app.offline.30: the version of a person's database > app.offline.30: a database made as shipped opens, in as many connections as there are windows, with no new version and nothing said by Dexie of its shape",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    },
+    {
+      "case": "app.offline.30: the version of a person's database > app.offline.30: a database that does not exist yet is made at that same version by whichever window opens it first, and the others open it as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "0d09ab0c04dac4b6b1a593907a83ab4ca75b380e451e8efec69e4770903419b4"
+    }
+  ],
+  "code_tree": "d2f3ba30056988fbac4c24e4afc0eb7f1ad9089a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "ffc4f3f440b7da14319f14c7e4d0782351bb61a6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "app.offline.30",
+  "schema": 1,
+  "staging_id": "b3aad630",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

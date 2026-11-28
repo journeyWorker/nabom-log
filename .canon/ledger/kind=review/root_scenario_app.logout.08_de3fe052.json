@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewP1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T18:30:49.488595Z",
+  "code_tree": "1c88415db35199fdaea99b1985f963776e96eb20",
+  "kind": "review",
+  "pin": "43fed7ceb3e23d29fac231bf4edadb5764875772",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.logout.08: a tab of the old build holds the old database > app.logout.08: the screen is drawn at once, the old rows stay where they are, and they are moved on the next open"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "51ff4fe478187fb3426db7472e503497e3aaa2a31ffa9871129aa5d4019a9442",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8CHZRCGRKW11R3WHK7502V8",
+  "reviewer": "ReviewP1",
+  "scenario_id": "app.logout.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

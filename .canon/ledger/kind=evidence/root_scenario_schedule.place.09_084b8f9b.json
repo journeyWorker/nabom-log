@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T18:15:15.462528Z",
+  "attachments": [
+    {
+      "case": "the place of a plan > schedule.place.09: a change that names nothing a place or an outdoor mark could be is refused, and a plan with nothing changed writes nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/plan-place/junit.xml",
+      "sha256": "69e76d15917afb6b0be6fb611ee9af4f098bc29fa5dee9744e762a1809325b07"
+    }
+  ],
+  "code_tree": "c3af3b9791da10aaa145713ccca9912c73c26d1e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/plan-place/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "schedule.place.09 test passes"
+  },
+  "evidence_sha": "de942c5d404794d3a3a3f15759c3b1e4d9b111e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "schedule.place.09",
+  "schema": 1,
+  "staging_id": "465c264c",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

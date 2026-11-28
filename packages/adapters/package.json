@@ -1,0 +1,28 @@
+{
+  "name": "@nabom/adapters",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./qa": "./src/account-better-auth/qa.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:generate:custom": "drizzle-kit generate --custom"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "catalog:",
+    "@effect/sql-d1": "catalog:",
+    "@nabom/application": "workspace:*",
+    "@nabom/contract": "workspace:*",
+    "@nabom/domain": "workspace:*",
+    "@nabom/kernel": "workspace:*",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "drizzle-kit": "catalog:"
+  }
+}

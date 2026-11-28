@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="0.030559834">
+    <testsuite name="apps/web/test/account-web.test.ts" timestamp="2026-11-28T03:58:31.850Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.030559834">
+        <testcase classname="apps/web/test/account-web.test.ts" name="account.login.08: the menu of someone who is not an operator &gt; account.login.08: the 초대 row is in the menu of an operator and in no one else&apos;s" time="0.017122541">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/account-web.test.ts" name="account.sync.06: a device that cannot keep a write &gt; account.sync.06: the write is not taken, the reason is said, and nothing is sent" time="0.003469542">
+        </testcase>
+        <testcase classname="apps/web/test/account-web.test.ts" name="account.sync.07: the plans of the other device cannot be read &gt; account.sync.07: the month says why and offers 다시 시도 instead of a month with nothing" time="0.008965625">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="58.81948425">
+    <testsuite name="tools/test/real-tree.test.ts" timestamp="2026-11-25T22:22:55.522Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="58.81948425">
+        <testcase classname="tools/test/real-tree.test.ts" name="app.checks.01: a clean checkout passes bun run check with every check run" time="7.326142084">
+        </testcase>
+        <testcase classname="tools/test/real-tree.test.ts" name="app.seeded.01: every seeded violation makes its check fail and name the rule" time="51.492427666">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewPlanTime",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:05:02.766121Z",
+  "code_tree": "3d4d61ba419e80572eaad0f299605b251ca66d93",
+  "kind": "review",
+  "pin": "b135408e038471098d8a5221f6823cad94ca6ee2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:old apps > app.client.01: a write from a contract the server no longer reads is 422 CLIENT_UNSUPPORTED"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "39906a2dfd4e84f4e6040dd35c0704ab9b0b3564edfddd6328b78e04dd88d145",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-time/brief.md"
+  },
+  "review_id": "01M8DBZEXEVT91B8DBFBKGXA8Q",
+  "reviewer": "ReviewPlanTime",
+  "scenario_id": "app.client.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

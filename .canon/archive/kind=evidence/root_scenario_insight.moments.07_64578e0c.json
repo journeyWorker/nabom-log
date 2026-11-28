@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:00:49.182723Z",
+  "attachments": [
+    {
+      "case": "insight.moments.07: what is taken away from a day > insight.moments.07: a day whose only photo was taken off and a day whose diary was emptied have no card any more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "7f9586d24d0ff99236151e4684c6df31e2f418d9b7d3a4c33b9b016616751d81"
+    }
+  ],
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "3ba1ed38162f576ee64946adc3cbeb32fcfa4d22",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 19,
+  "scenario_id": "insight.moments.07",
+  "schema": 1,
+  "staging_id": "c6aa153a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

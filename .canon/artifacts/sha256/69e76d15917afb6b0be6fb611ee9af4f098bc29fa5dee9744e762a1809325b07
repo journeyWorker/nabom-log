@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="2.768228542">
+    <testsuite name="apps/api/test/schedule-place.test.ts" timestamp="2026-11-27T18:14:57.810Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="2.738447">
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.01: a place written with a plan is read with it on its day, and a plan with none has none" time="0.268091375">
+            <system-out>
+[03:14:55.830] INFO (#27) http.span=79ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:55.902] INFO (#37) http.span=59ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:55.939] INFO (#47) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:55.965] INFO (#51) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.008] INFO (#56) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.02: a hundred characters are a place and the hundred and first is refused; blanks are no place and text of no characters takes it off" time="0.266973042">
+            <system-out>
+[03:14:56.052] INFO (#60) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.098] INFO (#64) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.119] INFO (#68) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:56.163] INFO (#72) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.194] INFO (#76) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.236] INFO (#80) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5390-7b65-8348-30e8c549efaa&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.271] INFO (#84) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5390-7b65-8348-30e8c549efaa&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.03: a new place takes the place of the old with its region, the same place writes nothing, and a place written in the memo stays there" time="0.165622166">
+            <system-out>
+[03:14:56.307] INFO (#88) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.351] INFO (#92) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.380] INFO (#96) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5396-70c4-8e26-8fa4314305b7&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.412] INFO (#100) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5396-70c4-8e26-8fa4314305b7&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.04: the outdoor mark is off at first, stays on after reopening, and goes off when it is turned off" time="0.28887175">
+            <system-out>
+[03:14:56.477] INFO (#106) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.518] INFO (#110) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.534] INFO (#114) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.581] INFO (#118) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539c-74d7-8907-de37084cb0bc&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.600] INFO (#122) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.635] INFO (#126) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539c-74d7-8907-de37084cb0bc&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.677] INFO (#130) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539c-74d7-8907-de37084cb0bc&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.708] INFO (#134) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.05: a region of the table is kept with the place and read back, and the region goes when the place is written again without it" time="0.206654958">
+            <system-out>
+[03:14:56.772] INFO (#142) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.819] INFO (#146) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.837] INFO (#150) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.906] INFO (#154) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a5-75e6-888c-c871674355a5&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:56.937] INFO (#158) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a5-75e6-888c-c871674355a5&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.06: a region that is not in the table is refused wherever it is written and nothing is written" time="0.219655458">
+            <system-out>
+[03:14:56.976] INFO (#162) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.020] INFO (#166) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.041] INFO (#170) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.055] INFO (#174) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ab-7712-850d-e5f3134bfe87&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.067] INFO (#178) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.077] INFO (#182) http.span=9ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ab-7712-850d-e5f3134bfe87&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.090] INFO (#186) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.104] INFO (#190) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ab-7712-850d-e5f3134bfe87&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.115] INFO (#194) http.span=11ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.125] INFO (#198) http.span=9ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ab-7712-850d-e5f3134bfe87&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.138] INFO (#202) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.152] INFO (#206) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ab-7712-850d-e5f3134bfe87&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.07: a repeat has a place and an outdoor mark, one day of it can have another or none, and what follows from a day takes the change" time="0.28171175">
+            <system-out>
+[03:14:57.192] INFO (#210) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.241] INFO (#214) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.273] INFO (#220) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/expand&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.311] INFO (#226) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53be-75a2-85e1-9a9c9145619d/occurrences/2026-12-14&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.344] INFO (#232) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53be-75a2-85e1-9a9c9145619d/occurrences/2026-12-21&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.361] INFO (#236) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/expand&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.395] INFO (#240) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/ser_01a210a5-53be-75a2-85e1-9a9c9145619d&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.419] INFO (#246) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series/expand&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.08: postponing a plan or making it repeat keeps its place and outdoor mark" time="0.196355083">
+            <system-out>
+[03:14:57.473] INFO (#254) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.514] INFO (#258) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.552] INFO (#262) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c5-7c77-89b9-cea9c742a8b0/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.580] INFO (#266) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.615] INFO (#270) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c9-709c-8ede-b888e942fe85/repeat&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-place.test.ts" name="the place of a plan &gt; schedule.place.09: a change that names nothing a place or an outdoor mark could be is refused, and a plan with nothing changed writes nothing" time="0.148141375">
+            <system-out>
+[03:14:57.667] INFO (#281) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.702] INFO (#285) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.726] INFO (#289) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cf-7e46-8485-3188ea4e95aa&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[03:14:57.752] INFO (#293) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cf-7e46-8485-3188ea4e95aa&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[03:14:57.777] INFO (#297) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cf-7e46-8485-3188ea4e95aa&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/calendar-file.test.ts" timestamp="2026-11-27T18:14:57.814Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.020520292">
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a plan with a time, days and a memo &gt; schedule.time.17: a time is a floating start and an end, days end on their last day, a memo is the description, all day is the date alone" time="0.015123958">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a to-do that hangs on a plan &gt; schedule.child.12: a to-do names the plan or the day of a repeat it hangs on by RELATED-TO;RELTYPE=PARENT, and a plan that hangs on nothing names none" time="0.000475833">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a place &gt; schedule.place.10: a place is LOCATION with its text escaped, its region and outdoor mark are the file&apos;s own properties, and a plan with none has none" time="0.001250916">
+        </testcase>
+        <testcase classname="packages/domain/test/calendar-file.test.ts" name="the calendar file of a repeat &gt; schedule.rule.16: each stretch has its rule, an end is an UNTIL, and what was changed for one day is a RECURRENCE-ID" time="0.002689042">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/regions.test.ts" timestamp="2026-11-27T18:14:57.815Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.00926125">
+        <testcase classname="packages/domain/test/regions.test.ts" name="the region table &gt; schedule.place.11: each city, county and district of the table is there once with a five-digit code, a place keeps only a code of the table" time="0.008472292">
+        </testcase>
+    </testsuite>
+</testsuites>

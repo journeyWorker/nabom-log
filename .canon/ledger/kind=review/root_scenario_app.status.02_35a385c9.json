@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_e047ddf687d7d8368aca6053"
+  },
+  "at": "2026-11-25T14:30:02.184576Z",
+  "code_tree": "0129d2e812adda724f454d8ac499391a45c04aaf",
+  "kind": "review",
+  "pin": "5129d0e01af8393330a06a105d575a065f6b43b6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:status > app.status.02: a path that does not exist is a 404 error envelope"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "e0a394b67ed0924588410e57a6913d97398b48be1b37c39c5143c6e65145ed13",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M89HT4P83V34F6PYBATE6FN2",
+  "reviewer": "Review0",
+  "scenario_id": "app.status.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T17:45:34.299189Z",
+  "code_tree": "97b90db5393e91e69a3a77addff21d5aa4c08f9b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/access-token.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: account.token.08"
+  },
+  "evidence_sha": "b6dc4d5d0d88779c5e6372b41532b02a492513a9",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "account.token.08",
+  "schema": 1,
+  "staging_id": "e104476f",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

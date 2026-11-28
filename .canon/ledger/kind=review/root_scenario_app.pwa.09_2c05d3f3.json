@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "ReviewP1",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T18:30:44.289913Z",
+  "code_tree": "1c88415db35199fdaea99b1985f963776e96eb20",
+  "kind": "review",
+  "pin": "43fed7ceb3e23d29fac231bf4edadb5764875772",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.09: the build registers its service worker > app.pwa.09: the page's script asks the browser to register the build's sw.js, and the worker takes over only when the app is opened again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "4db5c66b09235ec4bdad607f2f011d19de3e9bb0aea4577e635cf261be1af81e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8CHZKA1TJC55BFA2AT3PXZR",
+  "reviewer": "ReviewP1",
+  "scenario_id": "app.pwa.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

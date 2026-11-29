@@ -4,6 +4,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { save } from "../mocks/store.ts";
 import {
   forgetSentRequests,
+  keptReadsAreOld,
   mockState,
   openApp,
   requestsSent,
@@ -12,6 +13,7 @@ import {
   settle,
   useApp,
   waitFor,
+  waitUntilSaved,
 } from "./support/dom.tsx";
 import { theDay } from "./support/dom.tsx";
 import { todayCell } from "./support/flows.tsx";
@@ -57,6 +59,12 @@ describe("account.login.11: the login did not stay", () => {
   test("account.login.11: when the server no longer knows the person, the next open is the login screen and not the calendar that was seen", async () => {
     await openApp("/calendar");
     await todayCell();
+    // the app is closed with what it read kept on the device, and opened again some time later (a read is fresh for 30
+    // seconds, and a test that opens twice in a moment would not ask the server at all: whether the copy was saved yet
+    // is the clock's, so the test says it was, and old)
+    await waitUntilSaved("2026-");
+    window.dispatchEvent(new Event("pagehide"));
+    await keptReadsAreOld();
     // the cookie is gone: the server says nobody is signed in
     mockState().session = "none";
     save();

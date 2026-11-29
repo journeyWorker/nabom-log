@@ -18,13 +18,22 @@
  * the login screen asks for the worker at once and its files are kept while the next person signs in, not after.
  * Asking for a worker that is registered changes nothing.
  */
+import posthog from "posthog-js";
+import { posthogEnabled } from "~/routes/__root.tsx";
+
 export const registerServiceWorker = (): void => {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   const register = (): void => {
     // failure-policy: without a worker the app works as it did, only with no frame kept for opening with no connection; the browser's reason is logged
-    void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error: unknown) => {
-      console.warn("the service worker was not registered", error);
-    });
+    void navigator.serviceWorker
+      .register("/sw.js", { scope: "/" })
+      .then(() => {
+        if (posthogEnabled) posthog.logger.info("service_worker_registered", { runtime: "browser" });
+      })
+      .catch((error: unknown) => {
+        if (posthogEnabled) posthog.logger.warn("service_worker_registration_failed", { runtime: "browser" });
+        console.warn("the service worker was not registered", error);
+      });
   };
   // after the page has loaded: the first screen's files are not made to wait for the worker's
   if (document.readyState === "complete") register();

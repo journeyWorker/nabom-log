@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import posthog from "posthog-js";
 import {
   ApiError,
   call,
@@ -12,6 +13,7 @@ import {
   type ExportFile,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
+import { posthogEnabled } from "~/routes/__root.tsx";
 import { dateOf } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { saveFile } from "~/shared/lib/save-file.ts";
@@ -90,6 +92,7 @@ export const useExport = () => {
         keep(next);
         setReceiveError(false);
         setReceived(new Set());
+        if (posthogEnabled) posthog.capture("backup_export_requested");
       } catch {
         setRequestError(true);
       } finally {
@@ -116,6 +119,7 @@ export const useExport = () => {
         const name = file === "someday" ? `nabom-log-someday-${day}` : `nabom-log-${day}`;
         saveFile(await download(exportFilePath(id, file)), `${name}.${EXTENSIONS[file]}`);
         setReceived((was) => new Set([...was, file]));
+        if (posthogEnabled) posthog.capture("backup_file_downloaded", { file_type: file });
       } catch (error) {
         if (error instanceof ApiError && error.code === "EXPORT_NOT_FOUND") expired();
         else setReceiveError(true);

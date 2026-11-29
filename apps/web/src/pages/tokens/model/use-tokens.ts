@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import posthog from "posthog-js";
 import {
   ApiError,
   call,
@@ -13,6 +14,7 @@ import {
   type TokenMode,
 } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
+import { posthogEnabled } from "~/routes/__root.tsx";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 
 /** Why a make or a revoke did not go, as the message that says it with what to do next. */
@@ -70,6 +72,7 @@ export const useTokens = () => {
           uuidv7(),
         )) as IssuedToken;
         void reread();
+        if (posthogEnabled) posthog.capture("access_token_created");
         return issued;
       } catch (error) {
         // a limit or a refused name is the list's truth too: read it again
@@ -81,6 +84,7 @@ export const useTokens = () => {
     revoke: async (id: string): Promise<void> => {
       try {
         await send(tokensDelete, { id }, uuidv7());
+        if (posthogEnabled) posthog.capture("access_token_revoked");
       } catch (error) {
         throw new TokenFailure(reasonOf(error, REVOKE_REASONS, m.tokens_error_revoke));
       } finally {

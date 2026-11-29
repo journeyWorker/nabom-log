@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import posthog from "posthog-js";
 import {
   ApiError,
   call,
@@ -11,6 +12,7 @@ import {
   type Import,
 } from "~/shared/api/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
+import { posthogEnabled } from "~/routes/__root.tsx";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { openPack } from "~/shared/lib/zip.ts";
@@ -105,6 +107,7 @@ export const useImport = () => {
         setPack(undefined);
         setTally(undefined);
         keep(next);
+        if (posthogEnabled) posthog.capture("backup_import_previewed");
       } catch (error) {
         if (error instanceof ApiError && error.code === "IMPORT_INVALID")
           setNotice(error.reason === "format" ? "format" : "unreadable");
@@ -165,6 +168,7 @@ export const useImport = () => {
           uuidv7(),
         )) as Import;
         client.setQueryData(["imports.get", held.id], applying);
+        if (posthogEnabled) posthog.capture("backup_import_applied");
       } catch (error) {
         if (error instanceof ApiError && error.code === "IMPORT_NOT_FOUND") void query.refetch();
         else if (error instanceof ApiError && error.code === "IMPORT_CONFLICT")

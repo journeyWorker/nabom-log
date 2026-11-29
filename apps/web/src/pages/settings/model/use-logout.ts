@@ -1,10 +1,12 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import posthog from "posthog-js";
 import { startLogout, useLogoutWaiting, useViewer, wipeDevice } from "~/shared/auth/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { countLeftOnDevice } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
+import { posthogEnabled } from "~/routes/__root.tsx";
 
 /** How long 로그아웃 waits for what is still to go up before it asks about what is left. */
 const SEND_LIMIT_MS = 5000;
@@ -39,6 +41,7 @@ export const useLogout = () => {
 
   const signOut = async (): Promise<void> => {
     // the first step of both is synchronous: the mark and the reads are gone before the server is asked anything
+    if (posthogEnabled) posthog.reset();
     const forgetting = wipeDevice(queryClient);
     const outcome = startLogout();
     await navigate({ to: "/login" });

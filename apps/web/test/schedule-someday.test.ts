@@ -28,7 +28,8 @@ const list = () =>
     routines: null,
     onOpenTodo: noop,
     onOpenEvent: noop,
-    onWrite: noop,
+    onWriteSchedule: noop,
+    onWriteEvent: noop,
     onPlace: noop,
   });
 

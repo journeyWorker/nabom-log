@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:27:04.702732Z",
+  "attachments": [
+    {
+      "case": "app.day.40: with no weather the weather's own line has no width, so the way to choose the place stands where the date does",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "ee3efd52c9bd4ab3b8f8dc6dd32ba6639a63a47ad106f32b79fb1ab517fe6b02"
+    }
+  ],
+  "code_tree": "f79c46c5c4a05d3b781be1270f63b9687cc0380f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "459e421ccaa1c43d9da62d49ecc1135184a783ae",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 214,
+  "scenario_id": "app.day.40",
+  "schema": 1,
+  "staging_id": "c8de3810",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

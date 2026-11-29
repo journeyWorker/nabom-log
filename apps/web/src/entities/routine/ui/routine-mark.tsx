@@ -1,19 +1,28 @@
+import type { RoutineColor } from "@nabom/domain";
 import type { StripLine } from "../model/derive.ts";
 import { RoutineDot } from "./routine-sticker.tsx";
 import { m } from "~/shared/i18n/index.ts";
-import { StickerSlot } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { StickerPresence, StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";
 import { useJustChanged } from "../model/use-just-changed.ts";
+
+/** The pale face and ring of a routine's color, the same rule as the circle of a plan or a to-do (`KindCircle`, D71): written whole so the classes are found. */
+const PALE: Readonly<Record<RoutineColor, string>> = {
+  green: "bg-kind-todo-soft ring-kind-todo-mark",
+  coral: "bg-kind-appointment-soft ring-kind-appointment-mark",
+  yellow: "bg-kind-anniversary-soft ring-kind-anniversary-mark",
+  blue: "bg-kind-important-soft ring-kind-important-mark",
+  purple: "bg-kind-fixed-soft ring-kind-fixed-mark",
+};
 
 /** The one diameter of a routine's mark, as the schedule's rows have it; the press area around it is the 44px `size-target`. */
 const MARK = 28;
 
 /**
- * One routine of the line over the axis: its circle (44px to press) with its name under it. The circle is the dotted
- * place or the sticker in the routine's color; a press sticks it or takes it off and asks nothing (but for a sticker that
+ * One routine of the line over the axis: its circle (44px to press) with its name under it. The circle is the pale face and ring of the
+ * routine's color, or its sticker in the same color, darker; a press sticks it or takes it off and asks nothing (but for a sticker that
  * cannot be stuck again, which the strip asks about). A routine that rests on the day is a still mark that takes no press. On a day that has not come the
- * circle is the dotted place and does not take a press.
+ * circle is the pale one and does not take a press.
  */
 export function RoutineMark({
   line,
@@ -50,7 +59,14 @@ export function RoutineMark({
               </span>
             ) : (
               <>
-                {!stuck && <StickerSlot size={MARK} />}
+                {!stuck && (
+                  <span
+                    aria-hidden
+                    data-slot="routine-circle"
+                    style={{ width: MARK, height: MARK }}
+                    className={`rounded-full ring-2 ring-inset ${PALE[routine.color]}`}
+                  />
+                )}
                 <StickerPresence show={stuck}>
                   <StickerStick tilt={tiltOf(sticker?.id ?? routine.id)} play={landed}>
                     <RoutineDot

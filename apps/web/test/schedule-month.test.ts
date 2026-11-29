@@ -15,7 +15,11 @@ vi.mock("@tanstack/react-router", async (original) => ({
   useSearch: () => seen.search,
   useNavigate: () => () => {},
   useCanGoBack: () => false,
-  useRouter: () => ({ history: { back: () => {} }, navigate: async () => {} }),
+  useRouter: () => ({
+    history: { back: () => {} },
+    navigate: async () => {},
+    subscribe: () => () => {},
+  }),
   Link: ({ children }: { children: unknown }) => createElement("a", null, children as never),
 }));
 vi.mock("~/shared/sync/index.ts", async (original) => ({

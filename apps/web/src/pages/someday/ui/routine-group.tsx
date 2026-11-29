@@ -1,49 +1,30 @@
+import { NAME_MAX } from "@nabom/domain";
 import { daysLabel, plannedDays, RoutineDot, useRoutines } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
-import { IconPlus } from "~/shared/ui/art/index.ts";
-import { AddLine, Button, ListRow } from "~/shared/ui/index.ts";
+import { AddLine, ListRow } from "~/shared/ui/index.ts";
 import { ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
 import { TILE, TileGroup } from "./tile-group.tsx";
 
-/** What names `루틴 추가` for the focus to come back to when the page it opens is left. */
-export const ROUTINE_ADD_OPENER = "routine-add";
-
 /**
  * The 루틴 group (D56): a tile for each routine in the person's order, with its sticker color, its name and its
- * weekdays; a press opens the routine's settings (the same screen as 루틴 관리's). `루틴 추가` is at the end of the
- * group's name and opens the screen that adds one.
+ * weekdays; a press opens the routine's settings (the same screen as 루틴 관리's). The group's last line, `루틴 적기`,
+ * is the one way to add one: the name typed there (as long as a routine's name can be) opens the screen that adds it.
  */
 export function RoutineGroup({
   selected,
   onOpen,
-  onAdd,
   onAddNamed,
 }: {
   readonly selected: string | undefined;
   readonly onOpen: (id: string) => void;
-  readonly onAdd: () => void;
   /** A name typed on the group's last line: the form that adds a routine opens with it. */
   readonly onAddNamed: (name: string) => void;
 }) {
   const { routines, status, refetch } = useRoutines();
   const listed = routines.filter((routine) => routine.archivedFrom === undefined);
   return (
-    <TileGroup
-      title={m.someday_routines_title()}
-      action={
-        <Button
-          {...openerProps(ROUTINE_ADD_OPENER)}
-          variant="ghost"
-          size="touch"
-          className="-mr-3 px-3 text-label text-foreground"
-          onClick={onAdd}
-        >
-          <IconPlus size={20} />
-          {m.routine_add()}
-        </Button>
-      }
-    >
+    <TileGroup title={m.someday_routines_title()}>
       {status === "pending" && <WaitingTiles />}
       {status === "error" && (
         <ReadFailedTile message={m.someday_routines_load()} onRetry={refetch} />
@@ -68,6 +49,7 @@ export function RoutineGroup({
           className={`${TILE} bg-tile`}
           label={m.someday_routine_line()}
           rows={listed.length}
+          maxLength={NAME_MAX}
           onAdd={(name) => {
             onAddNamed(name);
             return true;

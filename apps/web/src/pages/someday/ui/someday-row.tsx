@@ -30,7 +30,7 @@ const noteOf = (item: SomedayItem): string | undefined => {
  * One to-do with no day, a grey tile: the dotted circle (a press does it: the line stays where it is as a done line, with
  * its sticker, and the circle takes it back: D69), the title (opens the to-do's page; two lines at most, and the day it
  * was put off from in quiet letters under it), and `날짜에 놓기` at the end. A done line has no page, no handle and no
- * `날짜에 놓기`.
+ * `날짜에 놓기`, and keeps the open line's height: the same title and the same quiet line.
  */
 export function SomedayRow({
   item,
@@ -94,8 +94,14 @@ export function SomedayRow({
           </span>
         </Pressable>
         {done ? (
-          <span className="line-clamp-2 min-w-0 flex-1 break-words px-1 py-2 text-body text-muted-foreground line-through">
-            {item.title}
+          /* the same two lines in the same boxes as the open line's (`ListRow`), so it does not get lower or higher when it is done: the lines under it stay where they are (D40) */
+          <span className="flex min-h-row min-w-0 flex-1 items-center px-1 text-body text-muted-foreground">
+            <span className="flex min-w-0 flex-1 flex-col py-2">
+              <span className="line-clamp-2 break-words line-through">{item.title}</span>
+              {noteOf(item) !== undefined && (
+                <span className="tabular truncate text-caption">{noteOf(item)}</span>
+              )}
+            </span>
           </span>
         ) : (
           <>

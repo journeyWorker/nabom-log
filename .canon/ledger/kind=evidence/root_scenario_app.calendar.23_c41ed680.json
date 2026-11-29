@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:38.996182Z",
+  "attachments": [
+    {
+      "case": "app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다 > app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "41acb19731335535ce93a09291dde8668ae95cc905279eac48e6a1650b1de82a"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 107,
+  "scenario_id": "app.calendar.23",
+  "schema": 1,
+  "staging_id": "40e61a4e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

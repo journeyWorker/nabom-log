@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T10:05:29.823183Z",
+  "attachments": [
+    {
+      "case": "app.kind.05: 달력 칸의 일정 표시는 종류의 면과 링뿐인 20px 동그라미이고 해낸 것에는 그 위에 초록 스티커가 붙는다 > app.kind.05: 달력 칸의 일정 표시는 종류의 면과 링뿐인 20px 동그라미이고 해낸 것에는 그 위에 초록 스티커가 붙는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-k.xml",
+      "sha256": "a738f8074ed9bf19c8b785bc9872d1135f3741669177b3be0f325f86c212417e"
+    }
+  ],
+  "code_tree": "a40c54deb7d6c50f402eee56f848ba85666906eb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-k.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.kind.05",
+  "schema": 1,
+  "staging_id": "f96c4a46",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -193,7 +193,7 @@ describe("app.design.19: C-404: the way to another screen from a group's title i
     const routines = await within(day).findByRole("button", { name: m.routine_section() });
     expect(classesOf(routines)).not.toContain("text-primary");
     const add = await within(day).findByRole("textbox", { name: m.day_add() });
-    const mark = add.closest("form")?.querySelector("span.bg-primary") as HTMLElement;
+    const mark = add.closest("li")?.querySelector("span.bg-primary") as HTMLElement;
     expect(classesOf(mark)).toContain("text-primary-foreground");
   });
 });

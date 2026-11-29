@@ -6,3 +6,4 @@ export {
   type UpcomingDay,
 } from "./model/upcoming.ts";
 export { useUpcomingDays, type UpcomingDays } from "./model/use-upcoming.ts";
+export { UpcomingSheet, type UpcomingRow } from "./ui/upcoming.tsx";

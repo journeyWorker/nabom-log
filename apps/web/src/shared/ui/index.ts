@@ -25,6 +25,7 @@ export { AddLine } from "./add-line.tsx";
 export { Banner } from "./banner.tsx";
 export { BottomSheet } from "./bottom-sheet.tsx";
 export { Columns } from "./columns.tsx";
+export { MissingLine } from "./missing-line.tsx";
 export { ConfirmDialog, type ConfirmAction } from "./confirm-dialog.tsx";
 export { EmptyStart } from "./empty-start.tsx";
 export { ErrorState } from "./error-state.tsx";

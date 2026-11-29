@@ -50,11 +50,12 @@ export function DateLine({
           {holiday}
         </p>
       </div>
-      <div className="flex h-6 items-center gap-3">
+      <div className="flex h-6 items-center">
+        {/* the line's own height is held; the weather has no width of its own while it is nothing, so the way to choose the place of it begins where the summary and the date do (C-656) */}
         <div
           data-slot="weather"
           aria-label={m.day_weather_slot()}
-          className="flex h-6 min-w-0 items-center"
+          className="flex h-6 min-w-0 items-center empty:hidden"
         >
           {weather}
         </div>

@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the shell, the growth tab, the day's page and a page shell with no connection and records waiting have a slot in each head and no band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the day's page, in the day tab, has its own slot that says what the shell's says",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: a page shell has a slot in its own head, once, over the shell's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 302,
+  "scenario_id": "app.design.29",
+  "schema": 1,
+  "staging_id": "a00b7d43",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

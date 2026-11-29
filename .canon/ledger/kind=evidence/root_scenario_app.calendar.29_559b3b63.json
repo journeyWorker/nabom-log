@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:32:03.353122Z",
+  "attachments": [
+    {
+      "case": "app.calendar.29: ‹ › and 오늘 move the calendar > app.calendar.29: › puts the next month's name under the weekday names, and ‹ puts this one back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "2ddddc71dc8555556eb86e7f0725360465004e70fa614ecaa21fe500a4ff0f17"
+    },
+    {
+      "case": "app.calendar.29: ‹ › and 오늘 move the calendar > app.calendar.29: 오늘 from months away brings the calendar back to this month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "2ddddc71dc8555556eb86e7f0725360465004e70fa614ecaa21fe500a4ff0f17"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 113,
+  "scenario_id": "app.calendar.29",
+  "schema": 1,
+  "staging_id": "c2adf586",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

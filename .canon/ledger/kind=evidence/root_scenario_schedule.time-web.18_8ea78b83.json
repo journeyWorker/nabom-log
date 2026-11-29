@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:27:23.756638Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.18: the sheet is readable without the wheels > schedule.time-web.18: the wheels say nothing to a reader (hidden, not read as bare boxes) and the same time is in two named fields",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "ee3efd52c9bd4ab3b8f8dc6dd32ba6639a63a47ad106f32b79fb1ab517fe6b02"
+    }
+  ],
+  "code_tree": "f79c46c5c4a05d3b781be1270f63b9687cc0380f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "459e421ccaa1c43d9da62d49ecc1135184a783ae",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "schedule.time-web.18",
+  "schema": 1,
+  "staging_id": "0d018a6e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:30:51.482985Z",
+  "attachments": [
+    {
+      "case": "app.calendar.11: the face of a day's emotion stays in its cell > app.calendar.11: at 840px, where the calendar column is 328px and a cell 44px wide, no cell has its number or its emotion face going out at its right",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "2ddddc71dc8555556eb86e7f0725360465004e70fa614ecaa21fe500a4ff0f17"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 96,
+  "scenario_id": "app.calendar.11",
+  "schema": 1,
+  "staging_id": "344643e8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

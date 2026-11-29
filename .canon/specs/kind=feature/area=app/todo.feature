@@ -407,3 +407,80 @@ Feature: app todo
     Given 이번 달에 날짜 없는 할 일을 해냈다
     When 성장 탭의 달 줄을 본다
     Then 해낸 할 일의 수가 줄의 한 부분으로 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:01Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:todo-tab.F1
+  @app.todo.38
+  Scenario: 할 일 탭의 다가오는 날 묶음은 가까운 셋만 보이고 모두 보기는 캘린더와 같은 시트를 연다
+    Given 이벤트가 다섯 개 다가온다
+    When 할 일 탭을 열고 다가오는 날 모두 보기를 누른다
+    Then 묶음에는 가까운 셋만 있고 시트에는 다섯 개가 모두 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:07Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:todo-tab.F1
+  @app.todo.39
+  Scenario: 이벤트 적기와 루틴 적기는 묶음 끝 줄 하나이고 위 알약과 머리 단추는 없다
+    Given 할 일 탭이 열려 있다
+    When 묶음의 끝을 본다
+    Then 이벤트 적기와 루틴 적기는 끝 줄 하나씩이고 위 알약과 머리 단추는 없고 루틴 적기 줄은 8자에서 멈춘다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:11Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:event-write.F2
+  @app.todo.40
+  Scenario: 이벤트 적기 달력 위에 고른 날이 글로 보이고 여러 날이면 반복과 시간 아래에 안내가 보인다
+    Given 이벤트 적기가 열려 있다
+    When 하루를 누르고 이어서 이틀 뒤를 누른다
+    Then 달력 위에 고른 날이 글로 보이고 반복과 시간 아래에 여러 날 안내가 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:15Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:event-write.F5
+  @app.todo.41
+  Scenario: 이벤트 적기의 적기는 일정 화면의 저장처럼 아래 막대에 고정되어 있다
+    Given 이벤트 적기가 열려 있다
+    When 적기의 자리를 본다
+    Then 적기는 양식 바깥의 아래 막대에 있고 그 양식의 단추다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:20Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:event-write.F5
+  @app.todo.42
+  Scenario: 이벤트를 적은 뒤의 한 줄에서 되돌리기를 누르면 적은 이벤트가 없어진다
+    Given 이벤트를 하나 적었다
+    When 한 줄의 되돌리기를 누른다
+    Then 적은 이벤트가 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:27Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:todo-tab.F4
+  @app.todo.43
+  Scenario: 루틴 추가는 이름이나 요일이 비면 단추가 옅고 눌리지 않으며 빠진 것을 한 줄로 말한다
+    Given 루틴 추가가 열려 있다
+    When 이름과 요일을 하나씩 채운다
+    Then 이름이 비면 추가가 눌리지 않고 이름을 적어 주세요가 보이며 이름만 있으면 요일을 골라 주세요가 보이고 둘이 차면 눌린다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:14:33Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:todo-tab.F2
+  @app.todo.44
+  Scenario: 해낸 언젠가 줄은 열린 줄과 같은 두 줄을 지켜 아래 줄이 움직이지 않는다
+    Given 메모가 있는 할 일이 언젠가에 있다
+    When 그 할 일을 해낸다
+    Then 해낸 줄에도 메모 줄이 있어 높이가 그대로다

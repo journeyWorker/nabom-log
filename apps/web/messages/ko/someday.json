@@ -19,7 +19,7 @@
   "someday_write_event": "이벤트 적기",
   "someday_write_untimed": "시간 없이 이 날에",
   "someday_wrote_toast": "{when}에 적었어요.",
-  "someday_events_title": "이벤트",
+  "someday_events_title": "다가오는 날",
   "someday_event_line": "이벤트 적기",
   "someday_event_open": "{title}, 이벤트 열기",
   "someday_event_dday": "D-{days}",
@@ -46,5 +46,8 @@
   "someday_write_time_clear": "하루 종일로",
   "someday_write_time_end_clear": "끝 시각 없이",
   "someday_done_fold": "해낸 것 {count}개",
-  "someday_write_pick_day": "날을 골라 주세요"
+  "someday_write_pick_day": "날을 골라 주세요",
+  "someday_events_all": "다가오는 날 모두 보기",
+  "someday_write_days_span": "{from} ~ {to}",
+  "someday_write_stretch_note": "여러 날이면 반복과 시간은 정하지 않아요"
 }

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:08.295402Z",
+  "attachments": [
+    {
+      "case": "app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다 > app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "41acb19731335535ce93a09291dde8668ae95cc905279eac48e6a1650b1de82a"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 100,
+  "scenario_id": "app.calendar.15",
+  "schema": 1,
+  "staging_id": "1bb30bd7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

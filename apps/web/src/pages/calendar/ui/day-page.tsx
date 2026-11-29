@@ -36,6 +36,7 @@ import { DayAddLine } from "./day-add-line.tsx";
 import { DateLine } from "./day/date-line.tsx";
 import { DoneScene } from "./day/done-scene.tsx";
 import { EveningAsk } from "./day/evening-ask.tsx";
+import { NextDay } from "./day/next-day.tsx";
 import { FaceSpot } from "./day/face-spot.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
 import { PassedLine } from "./day/passed-line.tsx";
@@ -44,7 +45,12 @@ import { WeekHead } from "./day/week-head.tsx";
 import { WeekStrip } from "./day/week-strip.tsx";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
-import { dayLines, RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
+import {
+  foldCounts,
+  routineFoldText,
+  RoutineStrip,
+  useRoutineData,
+} from "~/entities/routine/index.ts";
 import { useSlideLength } from "../model/use-slide-length.ts";
 import { useDayPlacing } from "../model/use-day-placing.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
@@ -193,24 +199,17 @@ export function DayPage({
         : { to: "/day/$date", params: { date: target }, replace: true },
     );
 
-  const routineLines = useMemo(
-    () => (routines.status === "success" ? dayLines(routines.data, date) : []),
-    [routines.status, routines.data, date],
-  );
   /* the line over the axis counts as the date line does (D9): the same function, and a bonus sticker is in neither the total nor the done */
   const untimedDay = summarize(
     untimed.filter((entry) => !bonus.includes(entry)),
     [],
   );
-  const doneRoutines = routineLines.filter((line) => line.sticker !== undefined).length;
   const foldedParts = [
-    ...(routineLines.length > 0
-      ? [m.day_fold_routines({ done: doneRoutines, total: routineLines.length })]
-      : []),
-    ...(untimedDay.total > 0
-      ? [m.day_fold_untimed({ done: untimedDay.done, total: untimedDay.total })]
-      : []),
-  ];
+    routines.status === "success" ? routineFoldText(foldCounts(routines.data, date)) : undefined,
+    untimedDay.total > 0
+      ? m.day_fold_untimed({ done: untimedDay.done, total: untimedDay.total })
+      : undefined,
+  ].filter((part) => part !== undefined);
 
   const week = <WeekHead date={date} today={today} onGo={goTo} />;
 
@@ -322,6 +321,7 @@ export function DayPage({
               }
             />
           )}
+          {!unreachable && <NextDay date={date} onGo={goTo} />}
           {/* room under the last hour, so that every hour (the late ones too) can be scrolled to the top of the day, under the line over the axis */}
           {!unreachable && (
             <div

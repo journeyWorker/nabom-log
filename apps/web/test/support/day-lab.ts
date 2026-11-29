@@ -87,7 +87,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       await tab.goto(`${origin}${path}`);
       await untilTrue(
         tab,
-        "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
+        "[...document.querySelectorAll(\"[class*='touch-pan-y'][class*='overflow-y-auto']\")].some((each) => each.clientHeight > 0 && each.querySelectorAll('button').length >= 28)",
         90_000,
       );
       await untilTrue(

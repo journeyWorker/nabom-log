@@ -70,6 +70,7 @@ export function AppBar({
   title,
   titleLabel,
   compact = false,
+  oneLine = false,
   backLabel,
   backIcon = "arrow",
   onBack,
@@ -82,6 +83,8 @@ export function AppBar({
   readonly titleLabel?: string;
   /** The name of a tab's screen is long (`2025년 10월`): it is set at the size of an entered screen's name and breaks at its space onto two lines (the year over the month), so it is whole in the tightest head (360px) in any face. */
   readonly compact?: boolean;
+  /** With `compact`: the name stays on one line (`2027년 7월`) and the controls make room for it (the calendar tab folds the words of `다가오는 날`). */
+  readonly oneLine?: boolean;
   readonly backLabel?: string;
   /** The mark of the way out: the arrow of a screen that is entered, or `×` of a page that stands in a column beside another (it closes). */
   readonly backIcon?: "arrow" | "close";
@@ -118,7 +121,9 @@ export function AppBar({
             "min-w-0 font-sans font-bold text-foreground outline-none",
             back || compact ? "text-title" : "text-display",
             // a name is two lines at a space, never cut: the widest face a phone has (Noto Sans CJK) is wider than the one the head was drawn with, a head at 205px (the page zoomed to 200%) has little room, and a name cut says nothing
-            compact ? "leading-5 break-keep" : "py-1 leading-tight break-keep",
+            compact
+              ? cx("leading-5 break-keep", oneLine && "whitespace-nowrap")
+              : "py-1 leading-tight break-keep",
           )}
         >
           {onTitle === undefined ? (

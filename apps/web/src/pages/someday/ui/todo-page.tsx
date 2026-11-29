@@ -9,8 +9,8 @@ import type { Pane } from "../model/pane.ts";
 import { useCarry } from "../model/use-carry.ts";
 import { CarriedRow } from "./carried-row.tsx";
 import { PlacePane } from "./place-pane.tsx";
-import { ROUTINE_ADD_OPENER, RoutineGroup } from "./routine-group.tsx";
-import { TodoList, WRITE_EVENT_OPENER, WRITE_SCHEDULE_OPENER } from "./todo-list.tsx";
+import { RoutineGroup } from "./routine-group.tsx";
+import { TodoList, WRITE_SCHEDULE_OPENER } from "./todo-list.tsx";
 import { TodoPane } from "./todo-pane.tsx";
 
 /** What the place screen holds, from the address (`/someday/place?ids=…&p=…&d=…`): the to-dos in order, the plan they hang on and the day it opens on. */
@@ -54,8 +54,8 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
   const carry = useCarry({ day: chosen, onDay: setChosen });
 
   /* what opens is a page of its own: what opened it is named first, so the focus is back on it when it is left; another opened while one is open takes its place, so the way back is the list */
-  const open = (to: NavigateOptions, opener: string): void => {
-    remember(opener);
+  const open = (to: NavigateOptions, opener?: string): void => {
+    if (opener !== undefined) remember(opener);
     void navigate(pane === undefined ? to : { ...to, replace: true });
   };
   const place = (id: string): void =>
@@ -65,10 +65,7 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
     <RoutineGroup
       selected={pane?.kind === "routine" ? pane.id : undefined}
       onOpen={(id) => open({ to: "/someday/routines/$id", params: { id } }, id)}
-      onAdd={() => open({ to: "/someday/routines/new" }, ROUTINE_ADD_OPENER)}
-      onAddNamed={(name) =>
-        open({ to: "/someday/routines/new", search: { name } }, ROUTINE_ADD_OPENER)
-      }
+      onAddNamed={(name) => open({ to: "/someday/routines/new", search: { name } })}
     />
   );
   const placing = pane?.kind === "place";
@@ -105,15 +102,8 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
                 : { to: "/day/$date/items/$id", params: { date, id } },
             )
           }
-          onWrite={(kind, title) =>
-            open(
-              {
-                to: kind === "schedule" ? "/someday/write/schedule" : "/someday/write/event",
-                ...(title === undefined ? {} : { search: { title } }),
-              },
-              kind === "schedule" ? WRITE_SCHEDULE_OPENER : WRITE_EVENT_OPENER,
-            )
-          }
+          onWriteSchedule={() => open({ to: "/someday/write/schedule" }, WRITE_SCHEDULE_OPENER)}
+          onWriteEvent={(title) => open({ to: "/someday/write/event", search: { title } })}
           onPlace={place}
           drag={{
             grip: carry.grip,

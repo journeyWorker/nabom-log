@@ -121,11 +121,11 @@ function PickerBody({
           },
         ]}
       />
-      {/* the wheels say nothing to a screen reader, so the same time is in two fields that do */}
+      {/* the wheels say nothing to a screen reader, so the same time is in two fields that do: they are the wheels' own reading, not a second control beside them, so they are for a reader and for the keyboard (drawn when one of them has the focus) and a person who looks has the wheels alone */}
       <div
         role="group"
         aria-label={m.time_picker_label()}
-        className="flex items-center justify-center gap-3"
+        className="sr-only flex items-center justify-center gap-3 focus-within:not-sr-only"
       >
         <Segmented
           options={MERIDIEMS}
@@ -163,7 +163,7 @@ function PickerBody({
 
 /**
  * The sheet that chooses a time of day: 오전·오후, the hour and the minute (in steps of five) rolled on three wheels of
- * 44px lines, or typed in the fields under them (오전·오후, the hour 1 to 12 and the minute: what the wheels say, never another clock), and `완료`. `onDone` gets the time as `HH:MM`; leaving the sheet any
+ * 44px lines, and `완료`; the same time is in fields for a reader and the keyboard (오전·오후, the hour 1 to 12 and the minute: what the wheels say, never another clock), which are drawn while one has the focus. `onDone` gets the time as `HH:MM`; leaving the sheet any
  * other way (the scrim, Esc, a drag down) chooses nothing. `onClear` is for a time that may be left empty (an end).
  */
 export function TimePickerSheet({

@@ -281,7 +281,17 @@ export const implementations: Readonly<Record<string, Implementation>> = {
   ),
   "plan-series.delete": impl((state, input: EndPlanSeries) =>
     seriesAnswer(
-      run(state, { kind: "end-series", id: input.id, today: input.today }, input.id),
+      run(
+        state,
+        {
+          kind: "end-series",
+          id: input.id,
+          today: input.today,
+          ...(input.scope === undefined ? {} : { scope: input.scope }),
+          ...(input.from === undefined ? {} : { from: input.from }),
+        },
+        input.id,
+      ),
       input.id,
     ),
   ),

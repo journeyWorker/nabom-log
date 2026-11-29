@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:27:09.136787Z",
+  "attachments": [
+    {
+      "case": "app.design.19: C-404: the way to another screen from a group's title is quiet text; green is for the line that adds > app.design.19: 감정 관리 and 바꾸기 on the day's review are in the muted colour, the day's 루틴 is not green, and 일정 추가 is the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "ee3efd52c9bd4ab3b8f8dc6dd32ba6639a63a47ad106f32b79fb1ab517fe6b02"
+    }
+  ],
+  "code_tree": "f79c46c5c4a05d3b781be1270f63b9687cc0380f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "459e421ccaa1c43d9da62d49ecc1135184a783ae",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 302,
+  "scenario_id": "app.design.19",
+  "schema": 1,
+  "staging_id": "a6434133",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,10 +1,12 @@
 import { useState, type HTMLAttributes, type ReactNode } from "react";
 import { m } from "~/shared/i18n/index.ts";
+import { todayOf } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { AddLine, Button } from "~/shared/ui/index.ts";
+import { AddLine, Button, ListRow } from "~/shared/ui/index.ts";
 import { MotionRows } from "~/shared/ui/motion/index.ts";
-import { useEvents } from "../model/use-events.ts";
+import { UPCOMING_ROWS, UpcomingSheet } from "~/features/upcoming-days/index.ts";
+import { daysUntil, useEvents } from "../model/use-events.ts";
 import { useSomedayItems, type SomedayItem } from "../model/use-someday-items.ts";
 import { EventCard } from "./event-card.tsx";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
@@ -16,14 +18,14 @@ import { TILE, TileGroup } from "./tile-group.tsx";
 /** The face of the last line of a group of the tab: a grey tile. */
 export const ADD_TILE = `${TILE} bg-tile`;
 
-/** What names the two buttons that write a plan with a day, for the focus to come back to. */
+/** What names the button that writes a plan with a day, for the focus to come back to. */
 export const WRITE_SCHEDULE_OPENER = "write-schedule";
-export const WRITE_EVENT_OPENER = "write-event";
 
 /**
- * The list of the 할 일 tab, in the order of what is done with it: the two ways to write a plan with a day, the 이벤트
- * group (the events, and no other plan), the 언젠가 group (to-dos with no day, and the line a new one is written on at
- * its end) and the 루틴 group (`routines`). The column at the right is the place a to-do is put on a day, so the 루틴 group
+ * The list of the 할 일 tab, in the order of what is done with it: the way to write a plan with a day, the 다가오는 날
+ * group (the nearest three of the events and important plans that are coming, `다가오는 날 모두 보기` for the rest in the
+ * calendar's sheet, and the line an event is written on at its end), the 언젠가 group (to-dos with no day, and the line a
+ * new one is written on at its end, so it is in the first screen) and the 루틴 group (`routines`). The column at the right is the place a to-do is put on a day, so the 루틴 group
  * is always at the end of this list. A group that cannot be read says so in a line of its own and the others stay.
  */
 export function TodoList({
@@ -32,7 +34,8 @@ export function TodoList({
   routines,
   onOpenTodo,
   onOpenEvent,
-  onWrite,
+  onWriteSchedule,
+  onWriteEvent,
   onPlace,
   drag,
 }: {
@@ -44,8 +47,10 @@ export function TodoList({
   readonly onOpenTodo: (id: string) => void;
   /** An event or an important plan opens its page (`id`); a red day opens the day. */
   readonly onOpenEvent: (id: string | undefined, on: string) => void;
-  /** The two ways to write a plan with a day; a title already typed (the line of the 이벤트 group) is carried over. */
-  readonly onWrite: (kind: "schedule" | "event", title?: string) => void;
+  /** `일정 적기`: the page that writes a plan on a day opens. */
+  readonly onWriteSchedule: () => void;
+  /** A title typed on the 다가오는 날 group's last line: the page that writes an event opens with it. */
+  readonly onWriteEvent: (title: string) => void;
   /** `날짜에 놓기` of a to-do: the place screen opens holding it. */
   readonly onPlace: (id: string) => void;
   /** Carrying a row onto the place column (from 600px): the props of its handle and body, and the one being carried. */
@@ -56,6 +61,7 @@ export function TodoList({
   };
 }) {
   const events = useEvents();
+  const [allOpen, setAllOpen] = useState(false);
   const waiting = useSomedayItems();
   const { addToSomeday } = useScheduleActions();
   /* the to-dos done on this list stay in their places as done lines until the tab is left (D69); the ones done earlier are folded at the end of the group */
@@ -84,19 +90,10 @@ export function TodoList({
           {...openerProps(WRITE_SCHEDULE_OPENER)}
           variant="outline"
           size="touch"
-          onClick={() => onWrite("schedule")}
+          onClick={onWriteSchedule}
         >
           <IconPlus size={20} />
           {m.someday_write_schedule()}
-        </Button>
-        <Button
-          {...openerProps(WRITE_EVENT_OPENER)}
-          variant="outline"
-          size="touch"
-          onClick={() => onWrite("event")}
-        >
-          <IconPlus size={20} />
-          {m.someday_write_event()}
         </Button>
       </div>
 
@@ -107,20 +104,29 @@ export function TodoList({
           ) : (
             <WaitingTiles rows={1} />
           ))}
-        {events.cards?.map((card) => (
+        {events.cards?.slice(0, UPCOMING_ROWS).map((card) => (
           <EventCard
             key={card.key}
             card={card}
             onOpen={() => onOpenEvent(card.page?.id, card.page?.on ?? card.day)}
           />
         ))}
+        {events.cards !== undefined && events.cards.length > UPCOMING_ROWS && (
+          <li className={`${TILE} bg-tile`}>
+            <ListRow
+              title={m.someday_events_all()}
+              aria-haspopup="dialog"
+              onClick={() => setAllOpen(true)}
+            />
+          </li>
+        )}
         {events.cards !== undefined && (
           <AddLine
             className={ADD_TILE}
             label={m.someday_event_line()}
-            rows={events.cards.length}
+            rows={Math.min(events.cards.length, UPCOMING_ROWS)}
             onAdd={(title) => {
-              onWrite("event", title);
+              onWriteEvent(title);
               return true;
             }}
           />
@@ -158,6 +164,22 @@ export function TodoList({
       </TileGroup>
 
       {routines}
+
+      <UpcomingSheet
+        open={allOpen}
+        onOpenChange={setAllOpen}
+        days={(events.cards ?? []).map((card) => ({
+          key: card.key,
+          date: card.day,
+          title: card.title,
+          away: Math.max(0, daysUntil(card, todayOf())),
+          card,
+        }))}
+        onOpen={({ card }) => {
+          setAllOpen(false);
+          onOpenEvent(card.page?.id, card.page?.on ?? card.day);
+        }}
+      />
     </div>
   );
 }

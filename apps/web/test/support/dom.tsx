@@ -484,3 +484,9 @@ export const theDay = async (date?: string): Promise<HTMLElement> => {
   ).catch(() => undefined);
   return day;
 };
+
+/** A control that cannot be pressed: disabled, or told so (`aria-disabled`, `data-disabled`). */
+export const isDisabled = (element: HTMLElement): boolean =>
+  (element as HTMLButtonElement).disabled ||
+  element.getAttribute("aria-disabled") === "true" ||
+  element.hasAttribute("data-disabled");

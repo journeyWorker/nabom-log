@@ -19,7 +19,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
-import type { LocalDate } from "~/shared/lib/dates.ts";
+import { addDays, formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";
 import { useAxisDraft } from "../../model/use-axis-draft.ts";
 import { NewBlock, TimeBlock } from "./time-block.tsx";
 
@@ -157,12 +157,21 @@ export function TimeAxis({
             aria-hidden
             className={cx(
               "pointer-events-none absolute inset-y-px right-page left-14 flex items-center justify-center gap-1 rounded-surface text-label text-muted-foreground transition-opacity duration-75 group-active:bg-tile group-active:opacity-100 motion-reduce:transition-none",
-              hour === hintHour ? "opacity-60" : "opacity-0",
+              hour === hintHour ? "opacity-100" : "opacity-0",
             )}
           >
             <IconPlus size={20} />
             {hour === hintHour && m.day_slot_hint()}
           </span>
+          {hour >= 24 && hour % 24 === 0 && (
+            <span
+              aria-hidden
+              data-slot="day-turn"
+              className="pointer-events-none absolute top-0 right-page tabular-nums -translate-y-1/2 rounded-chip bg-background px-2 text-caption font-medium text-muted-foreground"
+            >
+              {formatShortWeekday(addDays(date, 1))}
+            </span>
+          )}
         </Pressable>
       ))}
       <div

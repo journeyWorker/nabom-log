@@ -45,12 +45,20 @@ const seenOf = (item: SomedayCheck): PlanItem => ({
 const CHECKED_TOAST_MS = 4000;
 
 export interface ScheduleActions {
-  /** `parent`: the plan or event a to-do hangs on (only a to-do hangs). */
+  /** `parent`: the plan or event a to-do hangs on (only a to-do hangs). `id`: the id it gets, when the screen needs it (to take it back). */
   readonly add: (
-    input: { title: string; category: Category; on: LocalDate; parent?: ItemParent } & PlanDetails,
+    input: {
+      id?: string;
+      title: string;
+      category: Category;
+      on: LocalDate;
+      parent?: ItemParent;
+    } & PlanDetails,
   ) => Promise<boolean>;
   /** A repeat that begins on `start`, by the rule `rrule`; all day when `when` is left out. */
   readonly addSeries: (input: {
+    /** The series' own id, when the screen needs it (to take it back). */
+    id?: string;
     title: string;
     category: Category;
     start: LocalDate;
@@ -97,7 +105,8 @@ export interface ScheduleActions {
   /** Postpones the row to a day or to 언젠가; a toast offers 되돌리기 for 6 seconds. */
   readonly postpone: (entry: Entry, to: Placement) => Promise<boolean>;
   readonly cancelPostpone: (entry: Entry) => Promise<boolean>;
-  readonly removeSeries: (seriesId: string) => Promise<boolean>;
+  /** Ends a repeat from today on; `all` takes it back whole, as if it had never been made (what 되돌리기 of a repeat just written does). */
+  readonly removeSeries: (seriesId: string, scope?: "all") => Promise<boolean>;
   readonly excludeOccurrence: (entry: Entry) => Promise<boolean>;
   /** A plan waiting in 언젠가 goes to a day, at a time when `when` is given; `seen` is the plan as the screen had it. */
   readonly promote: (
@@ -176,9 +185,9 @@ export const useScheduleActions = (): ScheduleActions => {
     };
 
     return {
-      add: ({ title, category, on, when, memo, place, outdoor, parent }) =>
+      add: ({ id, title, category, on, when, memo, place, outdoor, parent }) =>
         write("plan-items.create", {
-          id: newId("itm"),
+          id: id ?? newId("itm"),
           title,
           category,
           placement: { kind: "date", on },
@@ -188,9 +197,9 @@ export const useScheduleActions = (): ScheduleActions => {
           ...(outdoor === true ? { outdoor } : {}),
           ...(parent === undefined ? {} : { parent }),
         }),
-      addSeries: ({ title, category, start, rrule, when }) =>
+      addSeries: ({ id, title, category, start, rrule, when }) =>
         write("plan-series.create", {
-          id: newId("ser"),
+          id: id ?? newId("ser"),
           title,
           category,
           rrule,
@@ -266,7 +275,12 @@ export const useScheduleActions = (): ScheduleActions => {
       remove: (id) => write("plan-items.delete", { id }),
       postpone,
       cancelPostpone: (entry) => revert(entry, false),
-      removeSeries: (seriesId) => write("plan-series.delete", { id: seriesId, today: todayOf() }),
+      removeSeries: (seriesId, scope) =>
+        write("plan-series.delete", {
+          id: seriesId,
+          today: todayOf(),
+          ...(scope === undefined ? {} : { scope }),
+        }),
       excludeOccurrence: (entry) =>
         entry.ref.kind === "occurrence"
           ? write("occurrences.exclude", { seriesId: entry.ref.seriesId, date: entry.ref.date })

@@ -308,3 +308,47 @@ Feature: app calendar
     Given 내일과 스무 날 뒤에 이벤트가 있다
     When 달력 탭을 열고 단추와 시트를 본다
     Then 단추에도 시트 첫 줄에도 내일이 있고 먼 날의 D-20은 단추에 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F1
+  @app.calendar.29
+  Scenario: 이전 달과 다음 달과 오늘을 누르면 달력이 그 달로 옮겨 가 그 달의 이름 줄이 요일 줄 아래에 선다
+    Given 달력 탭이 열려 있다
+    When 다음 달을 누르고 이전 달을 누르고 몇 달 먼 달에서 오늘을 누른다
+    Then 머리의 이름과 주소만이 아니라 달력이 그 달로 옮겨 가 이름 줄이 요일 줄 아래에 선다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F1
+  @app.calendar.30
+  Scenario: 새로 고쳐도 달력은 주소의 달에 서고 달이 물러나지 않는다
+    Given 달력을 한 달 스크롤해 주소가 그 달이다
+    When 페이지를 네 번 이어서 새로 고친다
+    Then 머리의 달과 주소는 매번 그 달 그대로이다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F3
+  @app.calendar.31
+  Scenario: 날짜를 고르는 달력에도 달력 탭과 같은 머리가 있다
+    Given 일정 적기, 이벤트 적기, 루틴 만들기 화면의 달력이다
+    When 머리를 본다
+    Then 이전 달과 다음 달이 있고 이 달이 보일 때는 오늘이 없으며 다음 달을 누르면 창이 그 달로 가고 오늘이 생겨 눌러 돌아온다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F1
+  @app.calendar.32
+  Scenario: 다른 해의 달 이름은 한 줄이고 자리가 모자라면 다가오는 날의 글자를 접고 개수만 남긴다
+    Given 다른 해의 달인 달력 탭을 390과 360px 폭으로 연다
+    When 머리를 잰다
+    Then 이름은 한 줄이고 단추는 모두 창 안에 있으며 다가오는 날은 개수만 보인다

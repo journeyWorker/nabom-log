@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:27:30.375043Z",
+  "attachments": [
+    {
+      "case": "app.design.50: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄도 없어 루틴 줄이 아예 없다 > app.design.50: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄도 없어 루틴 줄이 아예 없다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "ee3efd52c9bd4ab3b8f8dc6dd32ba6639a63a47ad106f32b79fb1ab517fe6b02"
+    }
+  ],
+  "code_tree": "f79c46c5c4a05d3b781be1270f63b9687cc0380f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "459e421ccaa1c43d9da62d49ecc1135184a783ae",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 303,
+  "scenario_id": "app.design.50",
+  "schema": 1,
+  "staging_id": "df760af5",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

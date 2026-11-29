@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T10:05:29.823183Z",
+  "attachments": [
+    {
+      "case": "app.kind.03: 일정 화면 머리의 동그라미도 그 일정의 종류로 채워져 있다 > app.kind.03: 일정 화면 머리의 동그라미도 그 일정의 종류로 채워져 있다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-k.xml",
+      "sha256": "a738f8074ed9bf19c8b785bc9872d1135f3741669177b3be0f325f86c212417e"
+    }
+  ],
+  "code_tree": "a40c54deb7d6c50f402eee56f848ba85666906eb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-k.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 12,
+  "scenario_id": "app.kind.03",
+  "schema": 1,
+  "staging_id": "797eb468",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

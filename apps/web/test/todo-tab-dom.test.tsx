@@ -5,13 +5,8 @@
  */
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import {
-  addDays,
-  formatShortWeekday,
-  monthOf,
-  todayOf,
-  weekdayShortLabel,
-} from "~/shared/lib/dates.ts";
+import { newId } from "~/shared/lib/ids.ts";
+import { addDays, todayOf, weekdayShortLabel } from "~/shared/lib/dates.ts";
 import {
   device,
   mockState,
@@ -22,8 +17,7 @@ import {
   serverIs,
   theDay,
   untilSettled,
-  type Opened,
-  deviceIsFull,
+  isDisabled,
   useApp,
   waitFor,
   within,
@@ -32,10 +26,6 @@ import {
 useApp();
 
 const today = todayOf();
-
-/** `12월 16일`: how a day of the calendar begins its name. */
-const dayWords = (date: string): string =>
-  `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`;
 
 describe("the 언젠가 group", () => {
   test("app.todo.01: three titles and three Enters make three lines at the end, and no screen asks for a day", async () => {
@@ -103,206 +93,18 @@ describe("the toast of a done to-do", () => {
   });
 });
 
-describe("이벤트 적기", () => {
-  /** The page's own calendar (the list's column holds the calendar too): the day is pressed in the page; the months are one scroll, so the days of the next month are there to press. */
-  const pageOf = (): HTMLElement => document.querySelector("[data-form-scope]") as HTMLElement;
-  const dayButton = (date: string): Promise<HTMLElement> =>
-    within(pageOf()).findByRole("button", {
-      name: new RegExp(`^(${m.calendar_cell_today()}, )?${dayWords(date)}`),
-    });
-  const title = async (user: Opened["user"], text: string): Promise<void> => {
-    await user.type(await screen.findByRole("textbox", { name: m.someday_title_label() }), text);
-  };
-  const make = async (user: Opened["user"]): Promise<void> => {
-    await user.click(await screen.findByRole("button", { name: m.someday_write_make() }));
-    await untilSettled();
-  };
-  const disabled = (element: HTMLElement): boolean =>
-    (element as HTMLButtonElement).disabled ||
-    element.getAttribute("aria-disabled") === "true" ||
-    element.hasAttribute("data-disabled");
-
-  test("app.todo.05: a day pressed 17 days ahead and 적기 make the event, and its card says D-17", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "제주 여행");
-    const target = addDays(today, 17);
-    await user.click(await dayButton(target));
-    await make(user);
-    const card = await screen.findByRole("button", {
-      name: m.someday_event_open({ title: "제주 여행" }),
-    });
-    expect(within(card).getByText(m.someday_event_dday({ days: 17 }))).toBeDefined();
-    const made = mockState().items.find((each) => each.title === "제주 여행");
-    expect(made?.category).toBe("anniversary");
-    expect(made?.when).toBeUndefined();
-  });
-
-  test("app.todo.06: 적기 does not press with no title or with no day", async () => {
-    const { user } = await openApp("/someday/write/event");
-    const add = await screen.findByRole("button", { name: m.someday_write_make() });
-    expect(disabled(add)).toBe(true);
-    // what is missing is said in a line whose place is there all the time: first the title, then the day, then nothing
-    const reason = (): HTMLElement =>
-      document.querySelector("[data-form-scope] p[role=status]") as HTMLElement;
-    const place = reason();
-    expect(place.textContent).toBe(m.errors_title_required());
-    await title(user, "제목");
-    expect(reason()).toBe(place);
-    expect(place.textContent).toBe(m.someday_write_pick_day());
-    expect(disabled(add)).toBe(true);
-    await user.click(await dayButton(today));
-    expect(reason()).toBe(place);
-    expect(place.textContent).toBe("");
-    expect(disabled(add)).toBe(false);
-  });
-
-  test("app.todo.26: a title with no day and a day with no title do not press 적기", async () => {
-    const { user } = await openApp("/someday/write/event");
-    const add = await screen.findByRole("button", { name: m.someday_write_make() });
-    await title(user, "제목만");
-    expect(disabled(add)).toBe(true);
-    await user.clear(await screen.findByRole("textbox", { name: m.someday_title_label() }));
-    await user.click(await dayButton(today));
-    expect(disabled(add)).toBe(true);
-  });
-
-  test("app.todo.20: two days pressed are the first and the last day of one event over several days", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "여름 휴가");
-    const first = addDays(today, 3);
-    const last = addDays(first, 2);
-    await user.click(await dayButton(first));
-    await user.click(await dayButton(last));
-    await make(user);
-    const made = mockState().items.find((each) => each.title === "여름 휴가");
-    expect(made?.placement).toEqual({ kind: "date", on: first });
-    expect(made?.when).toEqual({ kind: "span", to: last });
-  });
-
-  test("app.todo.21: with several days chosen the repeat and the time do not press", async () => {
-    const { user } = await openApp("/someday/write/event");
-    const first = addDays(today, 3);
-    const last = addDays(first, 2);
-    await user.click(await dayButton(first));
-    const repeat = await screen.findByRole("radio", { name: m.someday_repeat_yearly() });
-    expect(disabled(repeat)).toBe(false);
-    await user.click(await dayButton(last));
-    expect(disabled(await screen.findByRole("radio", { name: m.someday_repeat_yearly() }))).toBe(
-      true,
-    );
-    expect(
-      disabled(
-        await screen.findByRole("button", { name: new RegExp(`^${m.someday_write_time()}`) }),
-      ),
-    ).toBe(true);
-  });
-
-  test("app.todo.22: every year from a day that has passed is a repeat that begins on that day", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "똥구리 생일");
-    /* a day that has passed, in the months the calendar draws around today: the past is pressed too (no `min`) */
-    const past = addDays(today, -30);
-    await user.click(await dayButton(past));
-    await user.click(await screen.findByRole("radio", { name: m.someday_repeat_yearly() }));
-    await make(user);
-    const series = mockState().series.find((each) => each.title === "똥구리 생일");
-    expect(series?.start).toBe(past);
-    expect(series?.rrule).toContain("FREQ=YEARLY");
-    expect(series?.category).toBe("anniversary");
-  });
-
-  test("app.todo.23: a time chosen is the time of the one day, and none is all day", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "저녁 모임");
-    await user.click(await dayButton(today));
-    await user.click(
-      await screen.findByRole("button", {
-        name: new RegExp(`^${m.someday_write_time()} ${m.someday_write_all_day()}`),
-      }),
-    );
-    await user.click(await screen.findByRole("button", { name: m.time_done() }));
-    await make(user);
-    const made = mockState().items.find((each) => each.title === "저녁 모임");
-    expect(made?.when).toMatchObject({ kind: "timed", start: "09:00" });
-  });
-
-  test("app.todo.27: a day before the first day is the new first day, not a stretch", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "앞의 날");
-    const month = monthOf(today);
-    await user.click(await dayButton(`${month}-20`));
-    await user.click(await dayButton(`${month}-10`));
-    await make(user);
-    const made = mockState().items.find((each) => each.title === "앞의 날");
-    expect(made?.placement).toEqual({ kind: "date", on: `${month}-10` });
-    expect(made?.when).toBeUndefined();
-  });
-
-  test("app.todo.28: the time put back to all day takes the end with it", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await user.click(await dayButton(today));
-    const timeRow = () =>
-      screen.findByRole("button", { name: new RegExp(`^${m.someday_write_time()} `) });
-    await user.click(await timeRow());
-    await user.click(await screen.findByRole("button", { name: m.time_done() }));
-    await user.click(
-      await screen.findByRole("button", { name: new RegExp(`^${m.someday_write_time_end()} `) }),
-    );
-    await user.click(await screen.findByRole("button", { name: m.time_done() }));
-    await user.click(await timeRow());
-    await user.click(await screen.findByRole("button", { name: m.someday_write_time_clear() }));
-    expect(await timeRow()).toHaveProperty(
-      "ariaLabel",
-      `${m.someday_write_time()} ${m.someday_write_all_day()}`,
-    );
-    expect(
-      screen.queryByRole("button", { name: new RegExp(`^${m.someday_write_time_end()} `) }),
-    ).toBeNull();
-  });
-
-  test("app.todo.29: 적기 makes the event, opens the 할 일 tab and says which day it was written on", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "돌아오기");
-    await user.click(await dayButton(today));
-    await make(user);
-    expect(
-      await screen.findByText(new RegExp(`${formatShortWeekday(today)}에 적었어요`)),
-    ).toBeDefined();
-    expect(screen.queryByRole("button", { name: m.someday_write_make() })).toBeNull();
-    expect(await screen.findByRole("heading", { name: m.someday_events_title() })).toBeDefined();
-  });
-
-  test("app.todo.30: a device that cannot keep the write leaves what was typed and 적기 pressable again", async () => {
-    const { user } = await openApp("/someday/write/event");
-    await title(user, "못 적음");
-    await user.click(await dayButton(today));
-    deviceIsFull();
-    await make(user);
-    const field = (await screen.findByRole("textbox", {
-      name: m.someday_title_label(),
-    })) as HTMLInputElement;
-    expect(field.value).toBe("못 적음");
-    expect(disabled(await screen.findByRole("button", { name: m.someday_write_make() }))).toBe(
-      false,
-    );
-  });
-
-  test("app.todo.24: a title typed on the 이벤트 group's last line opens 이벤트 적기 with it", async () => {
-    const { user } = await openApp("/someday");
-    await user.type(
-      await screen.findByRole("textbox", { name: m.someday_event_line() }),
-      "새 이벤트{Enter}",
-    );
-    const field = await screen.findByRole("textbox", { name: m.someday_title_label() });
-    expect((field as HTMLInputElement).value).toBe("새 이벤트");
-  });
-});
-
 describe("the 루틴 group", () => {
   test("app.todo.07: a routine added from the group stands in it, and a press opens its settings", async () => {
     const { user } = await openApp("/someday");
-    await user.click(await screen.findByRole("button", { name: m.routine_add() }));
-    await user.type(await screen.findByRole("textbox", { name: m.routine_name_label() }), "산책");
+    // the group's last line is the one way in: the name typed there is the name in the form
+    await user.type(
+      await screen.findByRole("textbox", { name: m.someday_routine_line() }),
+      "산책{Enter}",
+    );
+    expect(
+      ((await screen.findByRole("textbox", { name: m.routine_name_label() })) as HTMLInputElement)
+        .value,
+    ).toBe("산책");
     await user.click(await screen.findByRole("button", { name: weekdayShortLabel(1) }));
     await user.click(screen.getByRole("button", { name: m.common_add() }));
     await untilSettled();
@@ -382,7 +184,10 @@ describe("the 할 일 tab's two columns", () => {
     expect(columnOf(m.someday_events_title())).toBe("column-main");
     expect(columnOf(m.routine_section())).toBe("column-main");
     expect(document.querySelector("[data-slot=column-side] [data-slot=place-pane]")).not.toBeNull();
-    await user.click(await screen.findByRole("button", { name: m.routine_add() }));
+    await user.type(
+      await screen.findByRole("textbox", { name: m.someday_routine_line() }),
+      "산책{Enter}",
+    );
     expect(await screen.findByRole("complementary", { name: m.routine_add() })).toBeDefined();
     expect(document.querySelector("[data-slot=place-pane]")).toBeNull();
     // 690px: one column (D59): the side column is not drawn beside the list, a page that opens is the whole screen
@@ -391,7 +196,10 @@ describe("the 할 일 tab's two columns", () => {
     await screen.findByRole("heading", { name: m.routine_section() });
     const side = document.querySelector("[data-slot=column-side]");
     expect(side === null || /(^|\s)hidden(\s|$)/.test(side.className)).toBe(true);
-    await user.click(await screen.findByRole("button", { name: m.routine_add() }));
+    await user.type(
+      await screen.findByRole("textbox", { name: m.someday_routine_line() }),
+      "산책{Enter}",
+    );
     const page = await screen
       .findByRole("complementary", { name: m.routine_add() })
       .catch(() => undefined);
@@ -542,5 +350,110 @@ describe("a to-do done where it is (D69)", () => {
     expect(
       await screen.findByRole("button", { name: m.day_row_open({ title: "먼저 해낸 일" }) }),
     ).toBeDefined();
+  });
+});
+
+describe("다가오는 날 group, 이벤트 적기 and the lines that write", () => {
+  const manyEvents = (): void => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        ["가을 소풍", "나들이", "다과회", "라면 파티", "마라톤"].forEach((title, at) => {
+          const id = newId("itm");
+          state.items.push({
+            id,
+            title,
+            category: "anniversary",
+            placement: { kind: "date", on: addDays(today, 2 + at) },
+            outcome: "open",
+            chainRoot: id,
+          });
+        });
+      },
+    });
+  };
+  const eventCards = (): ReadonlyArray<HTMLElement> =>
+    screen.queryAllByRole("button", { name: /, 이벤트 열기$/ });
+
+  test("app.todo.38: the group is 다가오는 날 with the nearest three, and 다가오는 날 모두 보기 opens the sheet of all of them", async () => {
+    manyEvents();
+    const { user } = await openApp("/someday");
+    expect(await screen.findByRole("heading", { name: m.someday_events_title() })).toBeDefined();
+    expect(m.someday_events_title()).toBe("다가오는 날");
+    await screen.findByRole("button", { name: m.someday_event_open({ title: "가을 소풍" }) });
+    // three cards (a red day of the next 30 days is one of the days that are coming too), the nearest first
+    await waitFor(() => expect(eventCards().length).toBeLessThanOrEqual(3));
+    expect(
+      screen.queryByRole("button", { name: m.someday_event_open({ title: "마라톤" }) }),
+    ).toBeNull();
+    await user.click(await screen.findByRole("button", { name: m.someday_events_all() }));
+    const sheet = await screen.findByRole("dialog");
+    for (const title of ["가을 소풍", "나들이", "다과회", "라면 파티", "마라톤"])
+      expect(within(sheet).getByText(title)).toBeDefined();
+  });
+
+  test("app.todo.38: with three or fewer days that are coming there is no 모두 보기", async () => {
+    serverIs({ empty: true });
+    await openApp("/someday");
+    await screen.findByRole("textbox", { name: m.someday_event_line() });
+    expect(screen.queryByRole("button", { name: m.someday_events_all() })).toBeNull();
+  });
+
+  test("app.todo.39: the same job is one line: no 이벤트 적기 pill and no 루틴 추가 button, only the lines at the end, and the routine line stops at 8", async () => {
+    await openApp("/someday");
+    const routine = await screen.findByRole("textbox", { name: m.someday_routine_line() });
+    expect(screen.queryByRole("button", { name: m.someday_write_event() })).toBeNull();
+    expect(screen.queryByRole("button", { name: m.routine_add() })).toBeNull();
+    expect(screen.getByRole("textbox", { name: m.someday_event_line() })).toBeDefined();
+    expect((routine as HTMLInputElement).maxLength).toBe(8);
+  });
+
+  test("app.todo.43: a routine with no name or no weekday has 추가 faded and not pressable, and the line over it says which", async () => {
+    const { user } = await openApp("/someday/routines/new");
+    const add = await screen.findByRole("button", { name: m.common_add() });
+    const reason = (): HTMLElement =>
+      add.parentElement?.querySelector("p[role=status]") as HTMLElement;
+    const place = reason();
+    expect(isDisabled(add)).toBe(true);
+    expect(place.textContent).toBe(m.routine_name_required());
+    await user.type(await screen.findByRole("textbox", { name: m.routine_name_label() }), "산책");
+    expect(reason()).toBe(place);
+    expect(place.textContent).toBe(m.routine_days_required());
+    expect(isDisabled(add)).toBe(true);
+    await user.click(await screen.findByRole("button", { name: weekdayShortLabel(1) }));
+    expect(place.textContent).toBe("");
+    expect(isDisabled(add)).toBe(false);
+  });
+
+  test("app.todo.44: a to-do put off from a day keeps its two lines when it is done: the line does not get lower and the ones under it stay", async () => {
+    serverIs({
+      seed: (state) => {
+        const id = newId("itm");
+        state.items.push({
+          id,
+          title: "메모 있는 일",
+          category: "todo",
+          placement: { kind: "someday" },
+          outcome: "open",
+          memo: "메모의 첫 줄",
+          chainRoot: id,
+        });
+      },
+    });
+    const { user } = await openApp("/someday");
+    const open = await screen.findByRole("button", {
+      name: m.day_row_open({ title: "메모 있는 일" }),
+    });
+    const row = open.closest("li") as HTMLElement;
+    expect(within(row).getByText("메모의 첫 줄")).toBeDefined();
+    await user.click(open);
+    await untilSettled();
+    const done = (
+      await screen.findByRole("button", {
+        name: m.day_row_done({ title: "메모 있는 일" }),
+      })
+    ).closest("li") as HTMLElement;
+    expect(within(done).getByText("메모의 첫 줄")).toBeDefined();
+    expect(within(done).getByText("메모 있는 일").parentElement?.className).toContain("flex-col");
   });
 });

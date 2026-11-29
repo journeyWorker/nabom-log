@@ -121,13 +121,16 @@ const READ_LINES = `(() => {
   const date = [...document.querySelectorAll("h2")].find((each) => /요일/.test(each.textContent));
   const summary = [...document.querySelectorAll("p")].find((each) => /해냄/.test(each.textContent));
   const weather = document.querySelector("[data-slot=weather]");
+  const pickLink = [...document.querySelectorAll("a")].find((each) => /동네/.test(each.textContent));
   const strip = [...document.querySelectorAll("[role=group] button")].slice(0, 7).map((each) => each.getBoundingClientRect().width);
   return {
+    pick: pickLink === undefined ? null : box(pickLink),
     pill: pill === null ? null : box(pill.firstElementChild),
     line: now === null ? null : box(now.lastElementChild),
     names: [...document.querySelectorAll("[data-slot=time-axis] button > span.tabular, [data-slot=axis-end] > span")].map((each) => box(each)),
     end: (() => { const end = document.querySelector("[data-slot=axis-end]"); return end === null ? null : box(end); })(),
     date: box(date),
+    dateBox: box(date),
     summary: box(summary),
     weather: box(weather),
     strip,
@@ -135,11 +138,14 @@ const READ_LINES = `(() => {
 })()`;
 
 interface Lines {
+  /** The way to choose the place of the weather, when none is chosen. */
+  readonly pick: { left: number } | null;
   readonly pill: { left: number; right: number; top: number; bottom: number } | null;
   readonly line: { left: number; top: number; bottom: number } | null;
   readonly names: ReadonlyArray<{ left: number; right: number; top: number; bottom: number }>;
   readonly end: { top: number } | null;
   readonly date: { height: number };
+  readonly dateBox: { left: number };
   readonly summary: { left: number; right: number; top: number; bottom: number };
   readonly weather: { left: number; right: number; top: number; bottom: number };
   readonly strip: ReadonlyArray<number>;
@@ -179,6 +185,9 @@ describe("app.day.32: the line of now is at the time, and the date line holds at
           );
       }
       expect(seen.end).not.toBeNull();
+      // the way to choose the place begins where the date does (C-656): no width of the weather's is put before it
+      if (seen.pick !== null)
+        expect(Math.abs(seen.pick.left - seen.dateBox.left), `at ${width}px`).toBeLessThan(1);
       expect(seen.date.height).toBeLessThan(36);
       expect(apart(seen.summary, seen.weather), `at ${width}px`).toBe(true);
       for (const each of seen.strip) expect(each, `at ${width}px`).toBeGreaterThanOrEqual(44);

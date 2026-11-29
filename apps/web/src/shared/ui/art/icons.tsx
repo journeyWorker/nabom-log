@@ -289,11 +289,11 @@ export function IconExternal(props: ArtProps) {
 
 /* The five kinds of a plan, drawn small enough for the circle of a line (`KindCircle`): one simple drawing each. */
 
-/** Kind: to-do. A tick. */
+/** Kind: to-do. An empty square: a thing still to do. The tick is the sticker of what is done, never this drawing. */
 export function IconKindTodo(props: ArtProps) {
   return (
     <Icon {...props}>
-      <path d="M5 12.5L10 17.5L19 7" />
+      <rect x="6" y="6" width="12" height="12" rx="3" />
     </Icon>
   );
 }

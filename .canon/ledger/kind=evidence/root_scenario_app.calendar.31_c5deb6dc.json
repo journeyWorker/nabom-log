@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:32:11.620239Z",
+  "attachments": [
+    {
+      "case": "app.calendar.31: a calendar that is chosen from has the head of the tab > app.calendar.31: the month, ‹ › and 오늘 are over it, and › moves the window to the next month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "2ddddc71dc8555556eb86e7f0725360465004e70fa614ecaa21fe500a4ff0f17"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 115,
+  "scenario_id": "app.calendar.31",
+  "schema": 1,
+  "staging_id": "55eedc74",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -12,25 +12,16 @@ import {
 } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import {
-  AppBar,
-  BottomSheet,
-  Button,
-  Columns,
-  DrawerTitle,
-  IconButton,
-} from "~/shared/ui/index.ts";
-import { DayCalendar } from "~/widgets/day-calendar/index.ts";
+import { AppBar, Button, Columns } from "~/shared/ui/index.ts";
+import { DayCalendar, MonthSteps } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
-import { awayText, useUpcomingDays } from "~/features/upcoming-days/index.ts";
+import { UpcomingSheet, useUpcomingDays } from "~/features/upcoming-days/index.ts";
 import { DayPage } from "./day-page.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { entryIdOf } from "../model/address.ts";
 import { MonthPicker } from "./month-picker.tsx";
-import { Upcoming } from "./upcoming.tsx";
 
 /** How tall the head is now (56px and the top safe area; two lines for the month of another year): the weeks of the month take the rest of the window. */
 const useHeadHeight = (page: RefObject<HTMLElement | null>): number => {
@@ -143,38 +134,40 @@ export function CalendarPage() {
           title={formatMonthHead(shown)}
           titleLabel={formatMonthTitle(shown)}
           compact={isOtherYear(shown)}
+          oneLine
+          className="@container/bar"
           onTitle={() => setPicking(true)}
           actions={
             <div className="flex shrink-0 items-center">
               <Button
                 variant="ghost"
                 size="touch"
+                aria-label={
+                  nearest === undefined
+                    ? m.calendar_upcoming_title()
+                    : m.calendar_upcoming_count({ count: upcoming.length })
+                }
                 className="gap-1 px-2"
                 onClick={() => setComing(true)}
               >
-                {m.calendar_upcoming_title()}
+                {/* the words fold into the count when the head is short and the month's name is long (`2027년 7월`) */}
+                <span
+                  aria-hidden
+                  className={isOtherYear(shown) ? "@max-[480px]/bar:hidden" : undefined}
+                >
+                  {m.calendar_upcoming_title()}
+                </span>
                 {nearest !== undefined && (
-                  <span className="tabular text-caption font-bold text-primary-text">
-                    {awayText(nearest.away)}
+                  <span aria-hidden className="tabular text-caption font-bold text-primary-text">
+                    {upcoming.length}
                   </span>
                 )}
               </Button>
-              {shown !== thisMonth && (
-                <Button
-                  variant="ghost"
-                  size="touch"
-                  className="min-w-target px-2"
-                  onClick={() => goMonth(thisMonth)}
-                >
-                  {m.common_today()}
-                </Button>
-              )}
-              <IconButton variant="ghost" label={m.common_prev_month()} onClick={() => step(-1)}>
-                <IconChevronLeft size={24} />
-              </IconButton>
-              <IconButton variant="ghost" label={m.common_next_month()} onClick={() => step(1)}>
-                <IconChevronRight size={24} />
-              </IconButton>
+              <MonthSteps
+                away={shown !== thisMonth}
+                onStep={step}
+                onToday={() => goMonth(thisMonth)}
+              />
             </div>
           }
         />
@@ -195,14 +188,12 @@ export function CalendarPage() {
             onVisibleMonth={seen}
           />
         </div>
-        <BottomSheet open={coming} onOpenChange={setComing}>
-          <div className="flex flex-col gap-2">
-            <DrawerTitle className="text-title font-bold">
-              {m.calendar_upcoming_title()}
-            </DrawerTitle>
-            <Upcoming days={upcoming} onOpen={openDay} />
-          </div>
-        </BottomSheet>
+        <UpcomingSheet
+          open={coming}
+          onOpenChange={setComing}
+          days={upcoming}
+          onOpen={(day) => openDay(day.date)}
+        />
         <MonthPicker
           open={picking}
           month={shown}

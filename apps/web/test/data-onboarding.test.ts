@@ -76,7 +76,8 @@ describe("the someday tab", () => {
       routines: null,
       onOpenTodo: noop,
       onOpenEvent: noop,
-      onWrite: noop,
+      onWriteSchedule: noop,
+      onWriteEvent: noop,
       onPlace: noop,
     });
   const held = (items: ReadonlyArray<unknown>): ReadonlyArray<Held> => [

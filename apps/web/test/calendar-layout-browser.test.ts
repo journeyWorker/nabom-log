@@ -272,14 +272,20 @@ describe("app.calendar.14: a day is chosen from the same calendar", () => {
 });
 
 describe("app.calendar.27: the routine dots stay inside the tile", () => {
-  for (const [width, height] of [
-    [390, 844],
-    [360, 740],
-    [840, 900],
+  for (const [width, height, page] of [
+    [390, 844, undefined],
+    [360, 740, undefined],
+    [840, 900, undefined],
+    // the calendar that is chosen from has tiles of 44px at 360px: the same rule
+    [360, 740, "/someday/write/schedule"],
+    [390, 844, "/someday/write/schedule"],
   ] as const) {
-    test(`app.calendar.27: at ${width}×${height} a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut`, async () => {
+    test(`app.calendar.27: at ${width}×${height}${page === undefined ? "" : ` in ${page}`} a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut`, async () => {
       if (lab === undefined) throw new Error("the lab did not start");
-      const tab = await lab.openCalendar(width, height, "2026-11");
+      const tab =
+        page === undefined
+          ? await lab.openCalendar(width, height, "2026-11")
+          : await lab.openPage(page, width, height);
       const seen = await tab.evaluate<{
         crowded: number;
         cut: ReadonlyArray<string>;
@@ -307,6 +313,135 @@ describe("app.calendar.27: the routine dots stay inside the tile", () => {
       expect(seen.crowded).toBeGreaterThan(0);
       expect(seen.cut).toEqual([]);
       expect(seen.rest).toEqual([]);
+    }, 120_000);
+  }
+});
+
+describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
+  const settled = (): string =>
+    `new Promise((done) => { const scroller = ${SCROLLER}; let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`;
+  const gap = (year: number, month: number): string =>
+    `${group(year, month)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top`;
+
+  test("app.calendar.29: › puts the next month's name under the weekday names, and ‹ puts this one back", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(390, 844, "2026-11");
+    await tab.evaluate(`document.querySelector("button[aria-label='다음 달']").click()`);
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "12월"`,
+    );
+    await tab.evaluate(settled());
+    expect(Math.abs((await tab.evaluate<number>(gap(2026, 12))) - 32)).toBeLessThan(2);
+    await tab.evaluate(`document.querySelector("button[aria-label='이전 달']").click()`);
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "11월"`,
+    );
+    await tab.evaluate(settled());
+    expect(Math.abs((await tab.evaluate<number>(gap(2026, 11))) - 32)).toBeLessThan(2);
+  }, 120_000);
+
+  test("app.calendar.29: 오늘 from months away brings the calendar back to this month", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(390, 844, "2027-07");
+    await tab.evaluate(
+      `[...document.querySelectorAll("[data-slot=app-bar] button")].find((each) => each.textContent.trim() === "오늘").click()`,
+    );
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "11월"`,
+    );
+    await tab.evaluate(settled());
+    expect(Math.abs((await tab.evaluate<number>(gap(2026, 11))) - 32)).toBeLessThan(2);
+  }, 120_000);
+});
+
+describe("app.calendar.30: a refresh stands on the month of the address", () => {
+  test("app.calendar.30: after the calendar was scrolled, four refreshes in a row leave the month and the address as they were", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(390, 844, "2026-11");
+    await tab.evaluate(
+      `(() => { const scroller = ${SCROLLER}; scroller.scrollTop += ${group(2026, 12)}.getBoundingClientRect().top - scroller.getBoundingClientRect().top; })()`,
+    );
+    await untilTrue(tab, `location.search.includes("m=2026-12")`);
+    for (let turn = 0; turn < 4; turn += 1) {
+      await tab.evaluate("location.reload()");
+      await untilTrue(
+        tab,
+        "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
+        90_000,
+      );
+      // the restoration of the page has had its say: the calendar is still on the address's month
+      await tab.evaluate("new Promise((done) => setTimeout(done, 900))");
+      const seen = await tab.evaluate<{ title: string | null; search: string }>(
+        `({ title: document.querySelector("[data-slot=app-bar] h1")?.textContent ?? null, search: location.search })`,
+      );
+      expect(seen).toEqual({ title: "12월", search: "?m=2026-12" });
+    }
+  }, 180_000);
+});
+
+/** The month of the calendar that is seen (a page may hold another, folded away). */
+const seenGroup = (year: number, month: number): string =>
+  `${SCROLLER}.querySelector("[role=group][aria-label='${year}년 ${month}월 캘린더']")`;
+
+describe("app.calendar.31: a calendar that is chosen from has the head of the tab", () => {
+  test("app.calendar.31: the month, ‹ › and 오늘 are over it, and › moves the window to the next month", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openPage("/someday/write/schedule", 390, 844);
+    const head = await tab.evaluate<{ names: boolean; away: boolean }>(`(() => {
+      const labels = [...document.querySelectorAll("button")].map((each) => each.getAttribute("aria-label"));
+      return { names: labels.includes("이전 달") && labels.includes("다음 달"), away: [...document.querySelectorAll("button")].some((each) => each.offsetParent !== null && each.textContent.trim() === "오늘") };
+    })()`);
+    expect(head).toEqual({ names: true, away: false });
+    await tab.evaluate(
+      `[...document.querySelectorAll("button[aria-label='다음 달']")].find((each) => each.offsetParent !== null).click()`,
+    );
+    await untilTrue(
+      tab,
+      `Math.abs(${seenGroup(2026, 12)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+    );
+    // another month is shown: 오늘 is there, and it takes the window back
+    await untilTrue(
+      tab,
+      `[...document.querySelectorAll("button")].some((each) => each.offsetParent !== null && each.textContent.trim() === "오늘")`,
+    );
+    await tab.evaluate(
+      `[...document.querySelectorAll("button")].find((each) => each.offsetParent !== null && each.textContent.trim() === "오늘").click()`,
+    );
+    await untilTrue(
+      tab,
+      `Math.abs(${seenGroup(2026, 11)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+    );
+  }, 120_000);
+});
+
+describe("app.calendar.32: the name of another year is one line", () => {
+  for (const width of [390, 360] as const) {
+    test(`app.calendar.32: at ${width}px the head of 2027년 7월 is one line and everything in it is inside the window`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      const tab = await lab.openCalendar(width, 740, "2027-07");
+      const seen = await tab.evaluate<{
+        lines: number;
+        outside: ReadonlyArray<string>;
+        words: boolean;
+      }>(`(() => {
+        const bar = document.querySelector("[data-slot=app-bar]");
+        const title = bar.querySelector("h1 button, h1");
+        const lineHeight = parseFloat(getComputedStyle(title).lineHeight) || 20;
+        const buttons = [...bar.querySelectorAll("button")];
+        const upcoming = buttons.find((each) => (each.getAttribute("aria-label") ?? "").startsWith("다가오는 날"));
+        return {
+          lines: Math.round(title.getBoundingClientRect().height / lineHeight),
+          outside: buttons.filter((each) => each.getBoundingClientRect().right > innerWidth + 0.5 || each.getBoundingClientRect().left < 0).map((each) => each.getAttribute("aria-label") ?? each.textContent),
+          words: (upcoming?.textContent ?? "").includes("다가오는 날") && getComputedStyle(upcoming.querySelector("span")).display !== "none",
+        };
+      })()`);
+      expect(seen.lines).toBeLessThanOrEqual(2);
+      expect(seen.outside).toEqual([]);
+      // the words of 다가오는 날 are folded into its count when the month's name is long
+      expect(seen.words).toBe(false);
     }, 120_000);
   }
 });

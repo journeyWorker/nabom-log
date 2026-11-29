@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "app.layout.10: where a small window stands > app.layout.10: beside what was pressed, to its right when there is room, else to its left, else in the middle, and never nearer the edge than 24px",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    },
+    {
+      "case": "app.layout.10: where a small window stands > app.layout.10: from the pressed thing's top down in the upper half, from its bottom up in the lower, and in the middle on the foot when nothing was pressed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 28,
+  "scenario_id": "app.layout.10",
+  "schema": 1,
+  "staging_id": "474c6043",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

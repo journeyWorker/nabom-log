@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:26:07.616798Z",
+  "attachments": [
+    {
+      "case": "app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own > app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "ee3efd52c9bd4ab3b8f8dc6dd32ba6639a63a47ad106f32b79fb1ab517fe6b02"
+    }
+  ],
+  "code_tree": "f79c46c5c4a05d3b781be1270f63b9687cc0380f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "459e421ccaa1c43d9da62d49ecc1135184a783ae",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 206,
+  "scenario_id": "app.day.12",
+  "schema": 1,
+  "staging_id": "e8ace99a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

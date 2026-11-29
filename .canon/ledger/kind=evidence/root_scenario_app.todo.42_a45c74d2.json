@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "이벤트 적기 > app.todo.42: the line after an event is written has 되돌리기, which takes the event back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    },
+    {
+      "case": "이벤트 적기 > app.todo.42: and the line after a repeat is written takes the whole repeat back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 278,
+  "scenario_id": "app.todo.42",
+  "schema": 1,
+  "staging_id": "50358ce2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -15,6 +15,7 @@ import {
   type YearMonth,
 } from "~/shared/lib/dates.ts";
 import { WeekdayRow } from "~/shared/ui/index.ts";
+import { MonthSteps } from "./month-steps.tsx";
 import { monthAt, LABEL_PX } from "../model/months.ts";
 import { nextPicked, standingIn, type Picked, type PickView } from "../model/selection.ts";
 import { PICK_WINDOW, useMonthScroll } from "../model/use-month-scroll.ts";
@@ -215,6 +216,19 @@ export function DayCalendar(props: DayCalendarProps) {
 
   return (
     <div className={cx("flex min-h-0 flex-col", fill && "flex-1", props.className)}>
+      {/* a calendar that is chosen from has the head the calendar tab has: the month in the window, `‹ ›` and `오늘`; the tab's own is its screen's head */}
+      {!fill && (
+        <div className="flex min-h-target items-center justify-between pl-1">
+          <p aria-live="polite" className="text-body font-bold">
+            {formatMonthHead(scroll.visible)}
+          </p>
+          <MonthSteps
+            away={scroll.visible !== monthOf(todayOf())}
+            onStep={scroll.step}
+            onToday={scroll.today}
+          />
+        </div>
+      )}
       <WeekdayRow />
       <div
         ref={scroll.scroller}

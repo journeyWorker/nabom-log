@@ -30,6 +30,27 @@ export const dayLines = (data: RoutineData, date: LocalDate): ReadonlyArray<DayL
       : [];
   });
 
+/**
+ * What the line folded over the axis counts of the routines (C-645): the routines that have an occurrence on the day are
+ * the total and the done among them; a routine with no weekday is on no day's total, and a sticker on it (or on a day that
+ * is none of its occurrences) is `extra`, said as `+1` beside the count.
+ */
+export const foldCounts = (
+  data: RoutineData,
+  date: LocalDate,
+): { readonly done: number; readonly total: number; readonly extra: number } => {
+  let done = 0;
+  let total = 0;
+  let extra = 0;
+  for (const { routine, sticker } of dayLines(data, date)) {
+    if (isPlannedDay(routine, data.rests, date)) {
+      total += 1;
+      if (sticker !== undefined) done += 1;
+    } else if (sticker !== undefined) extra += 1;
+  }
+  return { done, total, extra };
+};
+
 /** A routine of the day's line: the dotted place, its sticker, or (on a day it rests) the mark of its rest. */
 export interface StripLine extends DayLine {
   readonly resting: boolean;

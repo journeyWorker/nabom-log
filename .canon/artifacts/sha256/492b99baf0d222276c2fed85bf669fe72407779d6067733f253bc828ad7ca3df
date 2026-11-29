@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="114" failures="0" errors="0" time="113.025733791">
+    <testsuite name="apps/web/test/data-onboarding.test.ts" timestamp="2026-11-29T10:31:01.644Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.090176583">
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.03: the start of an empty month &gt; data.onboarding.03: an empty month is the grid and nothing else: no line under it, no sentence" time="0.028162709">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.04: the past has no start &gt; data.onboarding.04: last month, empty as it is, has no 오늘 일정 추가" time="0.006718166">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가" time="0.016115167">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.06: a plan put off from a day is in the list, with the day it was put off from" time="0.004095584">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.07: no routine line, and 루틴 만들기 once" time="0.006468584">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.08: a routine of today makes its line appear" time="0.00362925">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.09: a day with nothing in an account that has plans &gt; data.onboarding.09: the empty day&apos;s cell reads as its date alone and draws no place" time="0.006352792">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.10: the quiet of an empty month &gt; data.onboarding.10: a past month with no plan says nothing in the calendar or on the growth tab" time="0.007548125">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.11: the way into the restore &gt; data.onboarding.11: the calendar of a first month has no way into the restore: it is in the settings" time="0.006461875">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.12: a month that could not be read &gt; data.onboarding.12: the reason and 다시 시도 are there, the starts are not" time="0.00204075">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-dom.test.tsx" timestamp="2026-11-29T10:31:01.646Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="9.577538792">
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다 &gt; app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다" time="1.621553708">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다 &gt; app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다" time="0.951653375">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다 &gt; app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다" time="0.933446916">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다 &gt; app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다" time="1.557739875">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다 &gt; app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다" time="0.846279833">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다 &gt; app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다" time="0.82403975">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다 &gt; app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다" time="0.938784875">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.22: 달력 탭에는 달력이 하나이고 다가오는 날은 머리의 글자 단추가 여는 시트다 &gt; app.calendar.22: 달력 탭에는 달력이 하나이고 다가오는 날은 머리의 글자 단추가 여는 시트다" time="0.891971542">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다 &gt; app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다" time="0.972889917">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다 &gt; app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다" time="0.034695917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/event-write-dom.test.tsx" timestamp="2026-11-29T10:31:01.648Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="30.025735792">
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.05: a day pressed 17 days ahead and 적기 make the event, and its card says D-17" time="3.933627542">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.06: 적기 does not press with no title or with no day" time="1.122920167">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.26: a title with no day and a day with no title do not press 적기" time="1.191114375">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.20: two days pressed are the first and the last day of one event over several days" time="2.170362334">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.21: with several days chosen the repeat and the time do not press" time="1.037104041">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.22: every year from a day that has passed is a repeat that begins on that day" time="2.285640583">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.23: a time chosen is the time of the one day, and none is all day" time="2.197877917">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.27: a day before the first day is the new first day, not a stretch" time="2.127249584">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.28: the time put back to all day takes the end with it" time="1.381406834">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.29: 적기 makes the event, opens the 할 일 tab and says which day it was written on" time="1.947573125">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.30: a device that cannot keep the write leaves what was typed and 적기 pressable again" time="1.779055667">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.24: a title typed on the 이벤트 group&apos;s last line opens 이벤트 적기 with it" time="0.998234667">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.40: the days chosen are written over the calendar, and with several days the note is under the faded repeat and time" time="1.158599583">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.41: 적기 is in the bar at the foot, the form&apos;s own button, not in the flow of the form" time="0.948376958">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.42: the line after an event is written has 되돌리기, which takes the event back" time="2.874388041">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.42: and the line after a repeat is written takes the whole repeat back" time="2.867948292">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layout-dom.test.tsx" timestamp="2026-11-29T10:31:01.649Z" hostname="journeyMac16.local" tests="19" failures="0" errors="0" skipped="0" time="11.948525583">
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.01: a window 412px wide is one column with the tabs under it &gt; app.layout.01: a window 412px wide is one column with the tabs under it" time="1.76974525">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.02: a phone on its side is one column and the tabs stand beside the screen &gt; app.layout.02: a phone on its side is one column and the tabs stand beside the screen" time="0.951102">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under &gt; app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under" time="0.01384175">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.04: a window under 480px tall is one column whatever its width &gt; app.layout.04: a window under 480px tall is one column whatever its width" time="0.013480083">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.05: from 840px the side column is 360 to 400px and from 1200px there are three columns, the first 320px &gt; app.layout.05: from 840px the side column is 360 to 400px and from 1200px there are three columns, the first 320px" time="0.013760459">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge &gt; app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge" time="0.616502625">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played &gt; app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played" time="0.957879459">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.08: the gear stands at the foot of the side navigation, and the growth head does not draw it a second time &gt; app.layout.08: the gear stands at the foot of the side navigation, and the growth head does not draw it a second time" time="0.603686458">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle &gt; app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle" time="0.803865958">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.10: where a small window stands &gt; app.layout.10: beside what was pressed, to its right when there is room, else to its left, else in the middle, and never nearer the edge than 24px" time="0.011881541">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.10: where a small window stands &gt; app.layout.10: from the pressed thing&apos;s top down in the upper half, from its bottom up in the lower, and in the middle on the foot when nothing was pressed" time="0.011494375">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable &gt; app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable" time="0.62795025">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.12: Esc closes the dialog and the focus goes back to the gear &gt; app.layout.12: Esc closes the dialog and the focus goes back to the gear" time="0.636134875">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.13: under 600px the same screen is a page, and Esc does not close it &gt; app.layout.13: under 600px the same screen is a page, and Esc does not close it" time="0.566870791">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.14: a form that was a whole screen is a dialog from 600px: the same page element with a style for it &gt; app.layout.14: a form that was a whole screen is a dialog from 600px: the same page element with a style for it" time="0.784297875">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element &gt; app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element" time="0.983740458">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open &gt; app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open" time="0.021786916">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.17: folding and unfolding keeps the chosen day: the day&apos;s screen is the same element and the tab the same &gt; app.layout.17: folding and unfolding keeps the chosen day: the day&apos;s screen is the same element and the tab the same" time="0.73286475">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar &gt; app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar" time="1.822790958">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/routine-anyday-dom.test.tsx" timestamp="2026-11-29T10:31:01.650Z" hostname="journeyMac16.local" tests="11" failures="0" errors="0" skipped="0" time="12.202366709">
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="the circle of a routine with no weekday &gt; routine.anyday.11: it is on today&apos;s line, a press sticks the day and a second press takes it off" time="2.5150105">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="the circle of a routine with no weekday &gt; routine.anyday.12: a day that has not come shows it dim and a press does nothing" time="1.03185775">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="the circle of a routine with no weekday &gt; routine.anyday.13: a past day, and a day before the routine was made, have it too" time="0.776587125">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="routine.anyday.14: a sticker from before D68 on a day that is no occurrence &gt; routine.anyday.14: it is read as a day done, takes the press with a question, and goes only when the question is answered" time="0.845704292">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="routine.anyday.15: the form chooses weekdays or 요일 없이 &gt; routine.anyday.15: the two answers clear each other, and the routine is made with no weekday" time="1.1645305">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="routine.anyday.25: nothing chosen for the weekdays &gt; routine.anyday.25: the form says why it does not save, and no routine is made" time="1.231189458">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="the month beside the weekdays of a routine &gt; routine.anyday.23: a routine that is changed has its month, whether it has weekdays or none" time="1.699253708">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="the month beside the weekdays of a routine &gt; routine.anyday.24: a routine that is not made has none with 요일 없이, and has it again with a weekday" time="1.053763458">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="routine.anyday.16: the growth tab counts the days a routine with no weekday was done &gt; routine.anyday.16: the card says the days, and the routine with weekdays keeps its days of its own" time="0.622689625">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="routine.anyday.20: 루틴 더 해냄 is nowhere &gt; routine.anyday.20: neither the day&apos;s page nor the routines&apos; page has the word or a button for it" time="1.24100875">
+        </testcase>
+        <testcase classname="apps/web/test/routine-anyday-dom.test.tsx" name="routine.anyday.21: a line with more circles than the width has &gt; routine.anyday.21: the end that has more behind it fades, a line that fits has no fade, and the line keeps its size" time="0.015739916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule-edit-dom.test.tsx" timestamp="2026-11-29T10:31:01.651Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="4.226222708">
+        <testcase classname="apps/web/test/schedule-edit-dom.test.tsx" name="schedule.item.09: the title of a row is emptied and saved &gt; schedule.item.09: the reason is said over the bar, 저장 is off, the page stays, and the row and the server have what they had" time="3.114370333">
+        </testcase>
+        <testcase classname="apps/web/test/schedule-edit-dom.test.tsx" name="schedule.item.10: the server does not take the new title &gt; schedule.item.10: the row has its old title again, the reason is on the day, and the refused write is kept" time="1.107672667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule-someday.test.ts" timestamp="2026-11-29T10:31:01.651Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.023966">
+        <testcase classname="apps/web/test/schedule-someday.test.ts" name="schedule.someday.09: a someday list that could not be read &gt; schedule.someday.09: the reason and 다시 불러오기 are there, and no row is" time="0.020731125">
+        </testcase>
+        <testcase classname="apps/web/test/schedule-someday.test.ts" name="schedule.someday.10: a plan put off to someday leaves its day&apos;s count &gt; schedule.someday.10: the day counts one plan less, the list has the plan, and the month counts it nowhere" time="0.00225075">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/status-slot-dom.test.tsx" timestamp="2026-11-29T10:31:01.652Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="11.144439708">
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection" time="1.963992375">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more" time="0.646004292">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot" time="0.128813583">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: with a connection a write that goes up as it is pressed never makes a status" time="0.9018015">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away" time="0.582740333">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list" time="0.683915">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: a screen that draws what was last seen says it in the sheet, once" time="0.992435166">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it" time="0.608983709">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: an app out of date is a line with 새로 열기" time="0.593056333">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: the slot is a press target of 44px at least, a button that opens a dialog" time="0.579033625">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: a reader is told once when the status changes, and not again while it stays &gt; app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert" time="0.888731042">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: the shell, the growth tab, the day&apos;s page and a page shell with no connection and records waiting have a slot in each head and no band" time="0.909192625">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: the day&apos;s page, in the day tab, has its own slot that says what the shell&apos;s says" time="0.758674125">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: a page shell has a slot in its own head, once, over the shell&apos;s" time="0.902348916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/todo-tab-dom.test.tsx" timestamp="2026-11-29T10:31:01.653Z" hostname="journeyMac16.local" tests="24" failures="0" errors="0" skipped="0" time="33.752032375">
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.01: three titles and three Enters make three lines at the end, and no screen asks for a day" time="3.744541959">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.02: an empty title and Enter does nothing" time="1.556222375">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.03: the circle does it in place: the line stays as a done line, and the circle takes it back" time="2.625200875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the toast of a done to-do &gt; app.todo.25: it says 해냈어요 with 되돌리기, no word of today, and 되돌리기 gives the line back" time="1.924921541">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 루틴 group &gt; app.todo.07: a routine added from the group stands in it, and a press opens its settings" time="2.030329166">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.09: a note saved on the page is the first line under the title in the list" time="1.389791042">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.10: the address of a to-do that is gone says so in one line, and the way back is the list" time="0.875191542">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.11: at 802px the list stays and a routine&apos;s form stands beside it, with the tabs under" time="0.864246541">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.12: a title being typed is still there when the window is folded and unfolded" time="1.093531">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.14: from 840px the list is the left column and the place of a to-do the right one, with the 루틴 group in the list; from 600 to 839px the tab is one column, and a page that opens is the whole screen" time="1.968148833">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the card&apos;s face" time="0.881615208">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.16: a routine&apos;s 저장 is in the foot from the first look, not enabled until something is changed, and 쉬기 and 보관 do not move when it is" time="0.834055458">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.17: the name&apos;s letters are counted as they are typed, and a ninth says so in its place at once" time="1.07743975">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.31: a name typed on the emotions&apos; last line opens the form that adds one, with the name" time="0.601768958">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.32: a name typed on the access keys&apos; last line opens the page that makes one, with the name; the list says nothing of there being none" time="0.607876833">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.33: a to-do typed on the unplaced to-dos&apos; last line beside the day is written with no day" time="1.397089875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.34: the preparing of an event is written on its page&apos;s last line, hanging on the event" time="1.438678625">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do done where it is (D69) &gt; app.todo.35: it is not on today&apos;s day, in its plan or as an acorn, and it stays on the list" time="1.778662959">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do done where it is (D69) &gt; app.todo.36: the to-dos done on earlier visits are folded at the end of the lines as 해낸 것 N개, and the circle of one takes it back" time="1.759270583">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.38: the group is 다가오는 날 with the nearest three, and 다가오는 날 모두 보기 opens the sheet of all of them" time="0.893640083">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.38: with three or fewer days that are coming there is no 모두 보기" time="0.863078708">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.39: the same job is one line: no 이벤트 적기 pill and no 루틴 추가 button, only the lines at the end, and the routine line stops at 8" time="0.915742916">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.43: a routine with no name or no weekday has 추가 faded and not pressable, and the line over it says which" time="0.915143625">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.44: a to-do put off from a day keeps its two lines when it is done: the line does not get lower and the ones under it stay" time="1.710678792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/todo-tab-read.test.ts" timestamp="2026-11-29T10:31:01.655Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="0.034729541">
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.04: a group of the 할 일 tab that could not be read &gt; app.todo.04: the 이벤트 group says so in one line with 다시 불러오기 and the 언젠가 group stays" time="0.021885875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.08: the 루틴 group when the routines could not be read &gt; app.todo.08: it is one line and 다시 불러오기, with no routine line" time="0.001893125">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.13: the 이벤트 group holds the days that are coming: events, important plans and red days &gt; app.todo.13: an appointment is not a card, an event and an important plan are" time="0.003998208">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.18: the days that are coming are one list under the calendar and in the group &gt; app.todo.18: a red day of the next 30 days is in the group, as it is under the calendar" time="0.002968084">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.19: every group of the tab ends with a line to write on, empty or not &gt; app.todo.19: with nothing in any group there are three lines, one for each, and no sentence that there is nothing" time="0.00231825">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.37: the to-dos done in a month are said in the month&apos;s line &gt; app.todo.37: 해낸 할 일 N is a part of the line, and a month with only those has the line" time="0.000547875">
+        </testcase>
+    </testsuite>
+</testsuites>

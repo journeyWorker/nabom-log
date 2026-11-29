@@ -20,6 +20,7 @@ import {
   DrawerTitle,
   Input,
   LocalWait,
+  MissingLine,
   PageFoot,
   usePageBack,
 } from "~/shared/ui/index.ts";
@@ -212,9 +213,7 @@ export function ScheduleEditor({
       <PageFoot>
         <div className="flex flex-col gap-1">
           {/* the place of the reason is held: the bar is the same height whether it says one or not */}
-          <p role="status" className="h-5 text-center text-label text-destructive">
-            {problems.title ? m.errors_title_required() : ""}
-          </p>
+          <MissingLine>{problems.title ? m.errors_title_required() : ""}</MissingLine>
           {/* the button is in the bar, outside the form's place in the tree, and the form's own (`form`): its wait locks the form */}
           <Button type="submit" form={formId} size="primary" disabled={!savable} pending={saving}>
             {m.common_save()}

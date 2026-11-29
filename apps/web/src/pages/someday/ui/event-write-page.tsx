@@ -1,15 +1,18 @@
 import { useSearch } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { anHourAfter, formatClock, type ClockTime } from "~/shared/lib/clock.ts";
-import { formatShort, formatShortWeekday } from "~/shared/lib/dates.ts";
+import { formatShortWeekday } from "~/shared/lib/dates.ts";
+import { newId } from "~/shared/lib/ids.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
   Button,
   DraftNote,
   ListRow,
   LocalWait,
+  MissingLine,
+  PageFoot,
   PageShell,
   Segmented,
   showToast,
@@ -17,6 +20,7 @@ import {
   TimePickerSheet,
   usePageBack,
 } from "~/shared/ui/index.ts";
+import { Collapse } from "~/shared/ui/motion/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { WriteEventFields } from "../model/drafts.ts";
 import {
@@ -36,24 +40,34 @@ const REPEAT_NAMES: Readonly<Record<Repeat, () => string>> = {
   daily: m.someday_repeat_daily,
 };
 
+/** `12/3 수 ~ 12/5 금`: a stretch of days written out. */
+const daysLine = (days: Required<Days>): string =>
+  m.someday_write_days_span({
+    from: formatShortWeekday(days.from),
+    to: formatShortWeekday(days.to),
+  });
+
 /** The time a sheet opens on when none is chosen yet. */
 const FIRST_TIME: ClockTime = "09:00";
 
 /**
- * `이벤트 적기` (`/someday/write/event`): a title, the days in the calendar (one, or a stretch from the first press to the
- * second), how it repeats (one day only) and a time (one day only; none is all day), and `적기`. Days that have passed
- * are pressed too. `?title=` is a title already typed on the 이벤트 group's last line.
+ * `이벤트 적기` (`/someday/write/event`): a title, how it repeats (one day only) and a time (one day only; none is all
+ * day), the days in the calendar (one, or a stretch from the first press to the second) with the days chosen written
+ * above it, and in the bar fixed at the foot `적기`, which is faded and takes no press while the title or the day is
+ * missing, a line over it saying which. Days that have passed are pressed too. `?title=` is a title already typed on
+ * the 다가오는 날 group's last line. The line after it is made says the day and takes it back (`되돌리기`).
  */
 export function EventWritePage() {
   return (
-    <PageShell title={m.someday_write_event()} fallback={{ to: "/someday" }}>
+    <PageShell title={m.someday_write_event()} fallback={{ to: "/someday" }} foot>
       <EventForm />
     </PageShell>
   );
 }
 
 function EventForm() {
-  const { add, addSeries } = useScheduleActions();
+  const { add, addSeries, remove, removeSeries } = useScheduleActions();
+  const formId = useId();
   const leave = usePageBack();
   const { title: given } = useSearch({ strict: false }) as { title?: string };
   /* what is typed is kept on the device until the event is made: back, a reload or a fold does not take it */
@@ -89,8 +103,11 @@ function EventForm() {
         ? undefined
         : ({ kind: "timed", start, ...(end === "" ? {} : { end }) } as const);
     let kept: boolean;
+    /* the id is the screen's own, so the line after the write can take it back */
+    const id = newId(repeat !== "none" && !stretch ? "ser" : "itm");
     if (stretch) {
       kept = await add({
+        id,
         title: trimmed,
         category: "anniversary",
         on: days.from,
@@ -98,6 +115,7 @@ function EventForm() {
       });
     } else if (repeat !== "none") {
       kept = await addSeries({
+        id,
         title: trimmed,
         category: "anniversary",
         start: days.from,
@@ -106,6 +124,7 @@ function EventForm() {
       });
     } else {
       kept = await add({
+        id,
         title: trimmed,
         category: "anniversary",
         on: days.from,
@@ -115,13 +134,16 @@ function EventForm() {
     setWaiting(false);
     if (!kept) return;
     draft.discard();
-    const when = stretch
-      ? m.someday_event_span({ from: formatShort(days.from), to: formatShort(days.to) })
-      : formatShortWeekday(days.from);
+    const when = stretch ? daysLine(days) : formatShortWeekday(days.from);
+    const series = repeat !== "none" && !stretch;
     showToast({
       message: m.someday_wrote_toast({
-        when: repeat === "none" || stretch ? when : `${REPEAT_NAMES[repeat]()} ${when}`,
+        when: series ? `${REPEAT_NAMES[repeat]()} ${when}` : when,
       }),
+      action: {
+        label: m.common_undo(),
+        onClick: () => void (series ? removeSeries(id, "all") : remove(id)),
+      },
     });
     leave();
   };
@@ -129,6 +151,7 @@ function EventForm() {
   return (
     <form
       noValidate
+      id={formId}
       onSubmit={(event) => {
         event.preventDefault();
         void make();
@@ -171,22 +194,34 @@ function EventForm() {
           />
         )}
       </div>
+      {/* why the repeat and the time are faded: they are for one day; it folds in under them when a stretch is chosen */}
+      <Collapse show={stretch}>
+        <p className="text-caption text-muted-foreground">{m.someday_write_stretch_note()}</p>
+      </Collapse>
+      {/* the days chosen, in words: the calendar alone does not say where a stretch ends; its place is held */}
+      <p aria-live="polite" className="tabular -mb-2 h-6 text-body font-bold">
+        {days === undefined ? "" : stretch ? daysLine(days) : formatShortWeekday(days.from)}
+      </p>
       <DayCalendar
         mode="range"
         selected={days}
         onChange={(next) => draft.patch({ from: next.from, to: next.to ?? "" })}
       />
-      {/* what is missing is said in a line whose place is held, so 적기 and what is under it do not move when it goes */}
-      <p role="status" className="h-5 text-center text-label text-muted-foreground">
-        {trimmed === ""
-          ? m.errors_title_required()
-          : days === undefined
-            ? m.someday_write_pick_day()
-            : ""}
-      </p>
-      <Button type="submit" size="primary" pending={waiting} disabled={!ready}>
-        {m.someday_write_make()}
-      </Button>
+      <PageFoot>
+        <div className="flex flex-col gap-1">
+          <MissingLine>
+            {trimmed === ""
+              ? m.errors_title_required()
+              : days === undefined
+                ? m.someday_write_pick_day()
+                : ""}
+          </MissingLine>
+          {/* the button is in the bar, outside the form's place in the tree, and the form's own (`form`): its wait locks the form */}
+          <Button type="submit" form={formId} size="primary" pending={waiting} disabled={!ready}>
+            {m.someday_write_make()}
+          </Button>
+        </div>
+      </PageFoot>
       <TimePickerSheet
         open={picking === "start"}
         onOpenChange={(open) => !open && setPicking(undefined)}

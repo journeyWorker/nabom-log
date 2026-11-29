@@ -359,3 +359,72 @@ Feature: app day timeline
     Given 일정이 있는 하루 보기이다
     When 회고 페이지를 열었다가 뒤로 간다
     Then 열려 있는 동안 하루는 inert이고 aria-hidden이며 main은 하나이고 닫으면 같은 하루 요소에서 둘 다 풀려 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:08:50Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-timeline.F4
+  @app.day.34
+  Scenario: 시간 없는 일 묶음의 끝은 다른 묶음과 같은 적는 줄이고 옛 테두리 칸이 아니다
+    Given 오늘의 하루 보기이다
+    When 시간 없는 일 묶음의 끝을 본다
+    Then 끝 줄은 다른 묶음과 같은 적는 줄이고 목록의 마지막이며 따로 테두리 칸이 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:08:55Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:routine-row.F2
+  @app.day.35
+  Scenario: 붙이지 않은 루틴의 동그라미는 그 루틴 색의 옅은 면과 색 고리이고 붙이면 그 색의 스티커가 된다
+    Given 루틴 하나가 있는 오늘의 하루 보기이다
+    When 붙이지 않은 동그라미를 보고 누른다
+    Then 붙이기 전은 그 루틴 색의 옅은 면과 색 고리이고 점선이 없으며 누르면 그 색의 스티커가 된다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:08:58Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:edge
+  @flow:routine-anyday.F2
+  @app.day.36
+  Scenario: 접힌 줄의 루틴 수는 그날 회차 있는 루틴만 세고 요일 없는 루틴은 붙인 날에만 더하기로 적는다
+    Given 그날 회차 있는 루틴 하나와 요일 없는 루틴 하나가 있다
+    When 접힌 줄의 루틴 수를 읽는다
+    Then 분모는 회차 있는 루틴만 세고 요일 없는 루틴은 붙인 날에만 더하기 하나로 적히며 하나도 없으면 아무 말도 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:09:02Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-start.F4
+  @app.day.37
+  Scenario: 시작이 0시가 아니면 자정 줄에 다음 날의 날짜 이름표가 있고 축 끝 아래의 다음 날 보기를 누르면 다음 날 하루 보기가 열린다
+    Given 하루 시작 시각이 오전 6시인 오늘의 하루 보기이다
+    When 자정 줄을 보고 축 끝 아래의 다음 날 보기를 누른다
+    Then 자정 줄에 다음 날의 날짜 이름표가 있고 다음 날의 하루 보기가 열리며 시작이 0시이면 이름표가 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:09:07Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @app.day.38
+  Scenario: 시간 고르는 시트는 고른 줄이 선택 표시이고 돌리는 칸 하나만 보이며 읽는 칸은 포커스를 받을 때만 그려진다
+    Given 시간을 고르는 시트가 열려 있다
+    When 돌리는 칸과 읽는 칸을 본다
+    Then 고른 줄은 카드 면에 잉크 선의 선택 표시이고 읽는 칸은 포커스를 받을 때만 그려진다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:09:11Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:edge
+  @flow:day-timeline.F1
+  @app.day.39
+  Scenario: 빈 하루의 일정 넣기 안내는 보조 글자색이고 옅은 불투명도가 아니다
+    Given 일정이 없는 오늘의 하루 보기이다
+    When 일정 넣기 안내를 본다
+    Then 안내는 보조 글자색이고 불투명도를 낮추지 않았다
+
+  # canon: {"schema":1,"at":"2026-11-29T10:09:14Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:edge
+  @flow:day-timeline.F1
+  @app.day.40
+  Scenario: 날씨 볼 동네 고르기는 날짜와 요약이 시작하는 왼쪽 끝에서 시작한다
+    Given 동네를 고르지 않은 오늘의 하루 보기이고 날씨 칸은 비어 있다
+    When 날짜 줄을 본다
+    Then 날씨 볼 동네 고르기는 날씨 칸의 너비를 앞에 두지 않아 날짜와 같은 왼쪽 끝에서 시작한다

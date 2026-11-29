@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:30:59.961099Z",
+  "attachments": [
+    {
+      "case": "app.calendar.13: a swipe across turns one month > app.calendar.13: a move of 180px to the left puts the next month's name and then its first week under the weekday names",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "2ddddc71dc8555556eb86e7f0725360465004e70fa614ecaa21fe500a4ff0f17"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 98,
+  "scenario_id": "app.calendar.13",
+  "schema": 1,
+  "staging_id": "bc01d3d9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

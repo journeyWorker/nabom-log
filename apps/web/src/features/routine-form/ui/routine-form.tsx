@@ -15,8 +15,8 @@ import {
   Button,
   DraftNote,
   Field,
-  FieldError,
   FieldLabel,
+  MissingLine,
   PageFoot,
   TextField,
   ToggleGroup,
@@ -86,22 +86,18 @@ function WeekdayPicker({
   value,
   anyday,
   onChange,
-  error,
 }: {
   readonly value: ReadonlyArray<number>;
   readonly anyday: boolean;
   readonly onChange: (days: ReadonlyArray<number>, anyday: boolean) => void;
-  readonly error: string | undefined;
 }) {
   const label = useId();
-  const errorId = useId();
   return (
-    <Field className="gap-2" data-invalid={error !== undefined}>
+    <Field className="gap-2">
       <FieldLabel id={label}>{m.routine_days_label()}</FieldLabel>
       <ToggleGroup
         multiple
         aria-labelledby={label}
-        aria-describedby={error === undefined ? undefined : errorId}
         value={value.map(String)}
         onValueChange={(keys) =>
           onChange(normalizeDays(WEEKDAYS.filter((day) => keys.includes(String(day)))), false)
@@ -134,7 +130,6 @@ function WeekdayPicker({
           {m.routine_no_weekday_chip()}
         </ToggleGroupItem>
       </ToggleGroup>
-      <FieldError id={errorId}>{error}</FieldError>
     </Field>
   );
 }
@@ -174,8 +169,6 @@ export function RoutineForm({
   readonly onSubmit: (draft: RoutineDraft) => void | Promise<void>;
 }) {
   const { name, color, days, anyday } = draft.value;
-  const [nameError, setNameError] = useState<string | undefined>(undefined);
-  const [daysError, setDaysError] = useState<string | undefined>(undefined);
   const [saving, setSaving] = useState(false);
   const formId = useId();
   const changed =
@@ -190,20 +183,22 @@ export function RoutineForm({
   const tooLong = length > NAME_MAX;
   const tooLongSaid = m.routine_name_too_long({ max: NAME_MAX });
 
+  /* the one rule of the forms that name a thing: while the name or the weekdays are missing the button is faded and takes no press, and the line over it says which */
+  const missing =
+    length === 0
+      ? m.routine_name_required()
+      : days.length === 0 && !anyday
+        ? m.routine_days_required()
+        : undefined;
+  const blocked = missing !== undefined || tooLong;
+
   const submit = (): void => {
-    const trimmed = name.trim();
-    const badName = trimmed.length === 0 ? m.routine_name_required() : undefined;
-    const unchosen = days.length === 0 && !anyday;
-    const badDays = unchosen ? m.routine_days_required() : undefined;
-    setNameError(badName);
-    setDaysError(badDays);
-    if (badName === undefined && badDays === undefined && !tooLong && !saving) {
-      /* the button waits while the device keeps the write, and the form with it (`Button pending`) */
-      setSaving(true);
-      void Promise.resolve(onSubmit({ name: trimmed, color, days, anyday })).finally(() =>
-        setSaving(false),
-      );
-    }
+    if (blocked || saving) return;
+    /* the button waits while the device keeps the write, and the form with it (`Button pending`) */
+    setSaving(true);
+    void Promise.resolve(onSubmit({ name: name.trim(), color, days, anyday })).finally(() =>
+      setSaving(false),
+    );
   };
 
   return (
@@ -229,11 +224,8 @@ export function RoutineForm({
           </span>
         }
         value={name}
-        onValueChange={(next) => {
-          draft.patch({ name: next });
-          setNameError(undefined);
-        }}
-        error={tooLong ? tooLongSaid : nameError}
+        onValueChange={(next) => draft.patch({ name: next })}
+        error={tooLong ? tooLongSaid : undefined}
         autoFocus={initial === undefined}
       />
       <ColorPicker value={color} onChange={(next) => draft.patch({ color: next })} />
@@ -243,11 +235,7 @@ export function RoutineForm({
           <WeekdayPicker
             value={days}
             anyday={anyday}
-            onChange={(next, none) => {
-              draft.patch({ days: next, anyday: none });
-              setDaysError(undefined);
-            }}
-            error={daysError}
+            onChange={(next, none) => draft.patch({ days: next, anyday: none })}
           />
         </div>
         <div className="min-w-0 flex-1">
@@ -258,22 +246,28 @@ export function RoutineForm({
         </div>
       </div>
       {initial === undefined ? (
-        <Button type="submit" size="primary" pending={saving} disabled={tooLong}>
-          {submitLabel}
-        </Button>
+        <div className="flex flex-col gap-1">
+          <MissingLine>{tooLong ? "" : missing}</MissingLine>
+          <Button type="submit" size="primary" pending={saving} disabled={blocked}>
+            {submitLabel}
+          </Button>
+        </div>
       ) : (
         /* a routine that is changed has its button in the bar at the foot of the page, there from the first look and not enabled until something is changed: the button coming would push 쉬기 and 보관 down (as the plan's page does) */
         <PageFoot>
-          <Button
-            type="submit"
-            form={formId}
-            size="primary"
-            className="w-full"
-            pending={saving}
-            disabled={!changed || tooLong}
-          >
-            {submitLabel}
-          </Button>
+          <div className="flex flex-col gap-1">
+            <MissingLine>{tooLong ? "" : missing}</MissingLine>
+            <Button
+              type="submit"
+              form={formId}
+              size="primary"
+              className="w-full"
+              pending={saving}
+              disabled={!changed || blocked}
+            >
+              {submitLabel}
+            </Button>
+          </div>
         </PageFoot>
       )}
       {extra}

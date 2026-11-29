@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:51.072790Z",
+  "attachments": [
+    {
+      "case": "app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다 > app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "41acb19731335535ce93a09291dde8668ae95cc905279eac48e6a1650b1de82a"
+    }
+  ],
+  "code_tree": "729fb7b39b201bf4dc0fe01e3cf1fb6a8be17249",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "e38c1a487e206df33b89de3e339a33e6499da3d1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 110,
+  "scenario_id": "app.calendar.26",
+  "schema": 1,
+  "staging_id": "5efe5d85",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

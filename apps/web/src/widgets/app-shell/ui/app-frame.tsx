@@ -72,6 +72,7 @@ export function AppFrame({
           title={formatMonthHead(month)}
           titleLabel={formatMonthTitle(month)}
           compact={isOtherYear(month)}
+          oneLine
           actions={
             <div aria-hidden className="flex">
               <span className="flex size-target items-center justify-center">

@@ -89,6 +89,9 @@ scenario(
     expect(circle.dataset["done"]).toBeUndefined();
     expect(circle.className).toContain("bg-kind-todo-soft");
     expect(circle.querySelectorAll("svg")).toHaveLength(1);
+    // an open to-do is an empty square: a tick before it is done would read as done (C-640)
+    expect(circle.querySelector("svg rect")).not.toBeNull();
+    expect(circle.querySelector("svg path")).toBeNull();
   },
 );
 

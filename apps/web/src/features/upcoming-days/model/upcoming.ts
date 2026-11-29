@@ -4,7 +4,7 @@ import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
 
 /** How far ahead the days that are coming are looked for. */
 export const UPCOMING_DAYS = 30;
-/** How many of them the calendar shows under its month (the 할 일 tab shows all of them). */
+/** How many of them the 할 일 tab shows before `다가오는 날 모두 보기`, which opens the sheet that has all of them (the calendar's head opens the same sheet). */
 export const UPCOMING_ROWS = 3;
 
 export interface UpcomingDay {
@@ -27,7 +27,7 @@ const daysBetween = (from: LocalDate, to: LocalDate): number =>
  * The days to look forward to, in date order, from today for 30 days: an event (category 이벤트), an important plan
  * (중요일정) that is not done or postponed, and a red day. A plan over several days counts from its first day, and from
  * today while it goes on. The same title on the same day is one. It is the one list of the calendar's `다가오는 날` (its
- * first three) and of the 이벤트 group of the 할 일 tab (all of it): D66.
+ * sheet, all of it) and of the 다가오는 날 group of the 할 일 tab (its first three, and the same sheet): D66.
  */
 export const upcomingOf = (
   today: LocalDate,

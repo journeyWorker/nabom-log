@@ -15,7 +15,7 @@ const RING = 16;
 /** What the library draws on the chosen line and on the others: the product's own type and colours (tokens only). */
 const CLASS_NAMES = {
   optionItem: "tabular text-body text-muted-foreground",
-  highlightWrapper: "rounded-md bg-selected",
+  highlightWrapper: "rounded-md selected-mark",
   highlightItem: "tabular text-body font-bold text-foreground",
 } as const;
 

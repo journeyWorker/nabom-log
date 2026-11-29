@@ -218,38 +218,76 @@ scenario(
     const button = await screen.findByRole("button", {
       name: new RegExp(`^${m.calendar_upcoming_title()}`),
     });
-    await waitFor(() => expect(button.textContent).toContain("D-10"));
+    await waitFor(() => expect(button.getAttribute("aria-label")).toMatch(/\d+개$/));
+    expect(button.textContent).not.toContain("오늘");
     await user.click(button);
     const sheet = await screen.findByRole("dialog");
+    // the count of the head is the rows of the sheet
+    expect(button.getAttribute("aria-label")).toBe(
+      m.calendar_upcoming_count({ count: within(sheet).getAllByRole("button").length }),
+    );
     expect(await within(sheet).findByText("제주 여행")).toBeTruthy();
   },
 );
 
-scenario("app.calendar.28", "머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다", async () => {
-  const tomorrow = addDays(today, 1);
-  const later = addDays(today, 20);
-  serverIs({
-    empty: true,
-    seed: (state) => {
-      state.items = [
-        plan(later, "먼 이벤트", { category: "anniversary" }),
-        plan(tomorrow, "가까운 이벤트", { category: "anniversary" }),
-      ] as never;
+scenario(
+  "app.calendar.28",
+  "머리의 다가오는 날 단추는 개수를 말하고 시트의 줄은 거리를 말하며 오늘은 오늘로 가는 단추 하나뿐이다",
+  async () => {
+    const tomorrow = addDays(today, 1);
+    const later = addDays(today, 20);
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.items = [
+          plan(later, "먼 이벤트", { category: "anniversary" }),
+          plan(tomorrow, "가까운 이벤트", { category: "anniversary" }),
+        ] as never;
+      },
+    });
+    device.viewport(390, 844);
+    const { user } = await openApp("/calendar");
+    const button = await screen.findByRole("button", {
+      name: new RegExp(`^${m.calendar_upcoming_title()}`),
+    });
+    await waitFor(() => expect(button.getAttribute("aria-label")).toMatch(/\d+개$/));
+    // the count is the number, and no distance is in the head: 오늘 is the one way to today and is not there while this month is shown
+    expect(button.textContent).not.toContain("D-");
+    expect(screen.queryByRole("button", { name: m.common_today() })).toBeNull();
+    await user.click(button);
+    const sheet = await screen.findByRole("dialog");
+    const rows = within(sheet).getAllByRole("button");
+    expect(button.getAttribute("aria-label")).toBe(
+      m.calendar_upcoming_count({ count: rows.length }),
+    );
+    const first = rows[0] as HTMLElement;
+    expect(first.textContent).toContain("가까운 이벤트");
+    expect(first.textContent).toContain(m.calendar_upcoming_tomorrow());
+  },
+);
+
+for (const [path, name] of [
+  ["/someday/write/schedule", "일정 적기"],
+  ["/someday/write/event", "이벤트 적기"],
+  ["/routines/new", "루틴 만들기"],
+] as const)
+  scenario(
+    "app.calendar.31",
+    `${name}의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달`,
+    async () => {
+      serverIs({ empty: true });
+      device.viewport(390, 844);
+      await openApp(path);
+      expect(
+        (await screen.findAllByRole("button", { name: m.common_next_month() })).length,
+      ).toBeGreaterThan(0);
+      expect(screen.getAllByRole("button", { name: m.common_prev_month() }).length).toBeGreaterThan(
+        0,
+      );
+      // this month is shown: 오늘 is not offered, as in the tab
+      expect(screen.queryAllByRole("button", { name: m.common_today() })).toHaveLength(0);
     },
-  });
-  device.viewport(390, 844);
-  const { user } = await openApp("/calendar");
-  const button = await screen.findByRole("button", {
-    name: new RegExp(`^${m.calendar_upcoming_title()}`),
-  });
-  await waitFor(() => expect(button.textContent).toContain(m.calendar_upcoming_tomorrow()));
-  expect(button.textContent).not.toContain("D-20");
-  await user.click(button);
-  const sheet = await screen.findByRole("dialog");
-  const first = within(sheet).getAllByRole("button")[0] as HTMLElement;
-  expect(first.textContent).toContain("가까운 이벤트");
-  expect(first.textContent).toContain(m.calendar_upcoming_tomorrow());
-});
+  );
 
 const walk = (dir: string): ReadonlyArray<string> =>
   readdirSync(dir).flatMap((name) => {

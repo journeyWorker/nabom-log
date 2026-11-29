@@ -17,6 +17,7 @@ import { openPack } from "~/shared/lib/zip.ts";
 import { checkBundleFile, type Refusal } from "./check-file.ts";
 import { EMPTY_TALLY, uploadPack, type PhotoTally } from "./restore-photos.ts";
 import { useStoredId } from "./stored-id.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /** How often a restore under way is asked about again. */
 const POLL_MS = 1000;
@@ -164,6 +165,7 @@ export const useImport = () => {
           },
           uuidv7(),
         )) as Import;
+        telemetry.track(Event.ImportApplied, {});
         client.setQueryData(["imports.get", held.id], applying);
       } catch (error) {
         if (error instanceof ApiError && error.code === "IMPORT_NOT_FOUND") void query.refetch();

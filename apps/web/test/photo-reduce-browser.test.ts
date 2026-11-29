@@ -1,0 +1,172 @@
+/**
+ * A photo is made small in a real browser (Chrome, which is the browser of the phone this is for): a photo of a hundred
+ * million pixels is decoded straight to the size it is sent at and not held whole, a photo turned by its Exif rotation is
+ * upright, a file the browser cannot open is told as such, and none of it takes longer than a person waits. The page runs
+ * the app's own `reducePhoto`, built for the browser; the pictures are made in the page (a canvas written as a JPEG,
+ * with an Exif rotation put in by hand).
+ */
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { launchBrowser, type Tab } from "./support/browser.ts";
+import { serveBuild } from "./support/static-server.ts";
+
+const web = new URL("../", import.meta.url);
+let dir = "";
+let bundle = "";
+let worker = "";
+
+beforeAll(() => {
+  dir = mkdtempSync(join(tmpdir(), "nabom-photo-"));
+  execFileSync(
+    "bun",
+    [
+      "build",
+      "test/support/photo-probe.ts",
+      "--outfile",
+      join(dir, "probe.js"),
+      "--target=browser",
+      "--format=esm",
+    ],
+    { cwd: fileURLToPath(web), stdio: "pipe" },
+  );
+  // the worker file the app starts (`new Worker(new URL("./reduce.worker.ts", import.meta.url))`), made as the build makes it
+  execFileSync(
+    "bun",
+    [
+      "build",
+      "src/shared/lib/image/reduce.worker.ts",
+      "--outfile",
+      join(dir, "worker.js"),
+      "--target=browser",
+      "--format=esm",
+    ],
+    { cwd: fileURLToPath(web), stdio: "pipe" },
+  );
+  bundle = readFileSync(join(dir, "probe.js"), "utf8");
+  worker = readFileSync(join(dir, "worker.js"), "utf8");
+  writeFileSync(join(dir, "index.html"), "<!doctype html><title>photo</title>");
+}, 120_000);
+afterAll(() => {
+  if (dir !== "") rmSync(dir, { recursive: true, force: true });
+});
+
+interface Made {
+  readonly ok: boolean;
+  readonly ms: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly thumbnail?: string;
+  readonly bytes?: number;
+  readonly why?: string;
+}
+
+const withPage = async (run: (tab: Tab) => Promise<void>): Promise<void> => {
+  const server = await serveBuild(dir, 0, (request, response) => {
+    const path = (request.url ?? "/").split("?")[0];
+    if (path === "/reduce.worker.ts") {
+      response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+      response.end(worker);
+      return true;
+    }
+    if (path === "/probe.js") {
+      response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+      response.end(bundle);
+      return true;
+    }
+    if (path === "/v1/photos" && request.method === "POST") {
+      // the server takes the body and answers as the server does
+      request.on("data", () => undefined);
+      request.on("end", () => {
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(
+          JSON.stringify({ ok: true, data: { id: "pho_test" }, meta: { requestId: "r" } }),
+        );
+      });
+      return true;
+    }
+    if (path === "/") {
+      response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      response.end(
+        '<!doctype html><meta charset="utf-8"><script type="module" src="/probe.js"></script>',
+      );
+      return true;
+    }
+    return false;
+  });
+  const browser = await launchBrowser();
+  try {
+    const tab = await browser.newTab();
+    await tab.goto(`${server.origin}/`);
+    // a real browser's clock, on purpose: the page's script is loaded in the browser's own time
+    for (let tries = 0; tries < 200; tries += 1) {
+      if (await tab.evaluate<boolean>("typeof probe === 'object'").catch(() => false)) break;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    await run(tab);
+  } finally {
+    await browser.quit();
+    await server.stop();
+  }
+};
+
+describe("app.photo.01: a photo is made small on a phone's browser, whatever its size", () => {
+  test("app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes", async () => {
+    await withPage(async (tab) => {
+      for (const [width, height] of [
+        [4000, 3000],
+        [8160, 6120],
+        [12000, 9000],
+      ] as const) {
+        const made = await tab.evaluate<Made>(`probe.reduceMade(${width}, ${height}, 1)`);
+        expect(made.ok, JSON.stringify(made)).toBe(true);
+        expect([made.width, made.height]).toEqual([2048, 1536]);
+        expect(made.thumbnail).toBe("512x384");
+        // the phone's person waits: a few seconds at the most, in a browser on a laptop's memory
+        // (the time is the app's `reducePhoto` alone: the picture is made before it is asked)
+        console.log(`reducePhoto ${width}x${height}: ${made.ms} ms, ${made.bytes} bytes`);
+        expect(made.ms).toBeLessThan(15_000);
+      }
+    });
+  }, 180_000);
+
+  test("app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so", async () => {
+    await withPage(async (tab) => {
+      const made = await tab.evaluate<Made>("probe.reduceMade(4000, 3000, 6)");
+      expect(made.ok, JSON.stringify(made)).toBe(true);
+      expect([made.width, made.height]).toEqual([1536, 2048]);
+      expect(made.thumbnail).toBe("384x512");
+      // a small one is not made larger
+      const small = await tab.evaluate<Made>("probe.reduceMade(800, 600, 1)");
+      expect([small.width, small.height]).toEqual([800, 600]);
+    });
+  }, 120_000);
+
+  test("app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once", async () => {
+    await withPage(async (tab) => {
+      const made = await tab.evaluate<Made>("probe.reduceGarbage()");
+      expect(made.ok).toBe(false);
+      expect(made.why).toBe("format");
+      expect(made.ms).toBeLessThan(5_000);
+    });
+  }, 60_000);
+});
+
+describe("app.photo.04: how much of a photo has gone up", () => {
+  test("app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server's answer ends the upload", async () => {
+    await withPage(async (tab) => {
+      const sent = await tab.evaluate<{ seen: ReadonlyArray<number>; answered: boolean }>(
+        "probe.send(8)",
+      );
+      expect(sent.answered).toBe(true);
+      expect(sent.seen.length).toBeGreaterThanOrEqual(1);
+      expect(sent.seen.every((fraction) => fraction >= 0 && fraction <= 1)).toBe(true);
+      // it only goes forward, and ends at the whole of it
+      expect(sent.seen).toEqual(sent.seen.toSorted((a, b) => a - b));
+      expect(sent.seen.at(-1)).toBe(1);
+    });
+  }, 60_000);
+});

@@ -15,6 +15,8 @@ import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
 export const Whoami = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
+  /** The address the person signed in with: the app puts it on the person in its analytics, never on an event. Absent from what a device kept before it was asked for. */
+  email: Schema.optionalKey(Schema.String),
   operator: Schema.Boolean,
 });
 export type Whoami = typeof Whoami.Type;

@@ -13,7 +13,14 @@
  * Another window of the device that signs the person out ends this window's session too, and one that signs a person in
  * takes this window, if it is at the login, on to where a signed-in person goes.
  */
-import { NetworkError, onSessionEnd, gateRequests, REVOKED_CODE } from "~/shared/api/index.ts";
+import {
+  NetworkError,
+  onSessionEnd,
+  onUnsupported,
+  gateRequests,
+  REVOKED_CODE,
+} from "~/shared/api/index.ts";
+import { updateNow } from "~/shared/pwa/index.ts";
 import {
   lapseSession,
   onViewerForgotten,
@@ -23,6 +30,7 @@ import {
   viewerQuery,
   wipeDevice,
 } from "~/shared/auth/index.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { queryClient } from "./query-client.ts";
 import { router } from "./router.tsx";
 
@@ -31,6 +39,8 @@ export const startSession = (): (() => void) => {
     if (!(await settleLogout())) throw new NetworkError();
   });
   const endSession = (revoked: boolean): void => {
+    telemetry.track(Event.UserSessionEnded, { end_reason: revoked ? "revoked" : "expired" });
+    telemetry.reset();
     // the mark and the reads go in this call's first step, before the login screen is asked for
     void (revoked ? wipeDevice(queryClient) : lapseSession(queryClient));
     // where the person was goes along, so the login ends there; not from a login screen, and not from the calendar's own address
@@ -41,6 +51,8 @@ export const startSession = (): (() => void) => {
       search: asked === undefined || asked === "/" ? {} : { redirect: asked },
     });
   };
+  // the server turns this build away as too old: the new build is fetched and the app is drawn again at once (D82); what waits to be sent is on the device
+  const stopUnsupported = onUnsupported(() => void updateNow());
   const stopEnd = onSessionEnd((code) => endSession(code === REVOKED_CODE));
   // another window of the device ended the person's session (it took the mark of who was signed in, and with a sign-out
   // their store) while this one still draws them: it lets go of what it holds of them and opens the login, as it does
@@ -64,6 +76,7 @@ export const startSession = (): (() => void) => {
   return () => {
     stopGate();
     stopEnd();
+    stopUnsupported();
     stopForgotten();
     stopTaken();
     window.removeEventListener("online", settle);

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:09:44.116777Z",
+  "attachments": [
+    {
+      "case": "app.photo.03: a photo that cannot be made small says why, in words, and 다시 해보기 makes it again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    },
+    {
+      "case": "app.photo.03: a photo that takes too long says so, and the photos that are fine go on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    }
+  ],
+  "code_tree": "3416f0f218af7beb6b66839f044d8e51dce4ca50",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "0fd39377365741de9e2b5c454565a1effbe9edc5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.photo.03",
+  "schema": 1,
+  "staging_id": "4da14543",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

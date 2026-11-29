@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:09:39.758496Z",
+  "attachments": [
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    }
+  ],
+  "code_tree": "3416f0f218af7beb6b66839f044d8e51dce4ca50",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "0fd39377365741de9e2b5c454565a1effbe9edc5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.photo.02",
+  "schema": 1,
+  "staging_id": "ed508118",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -911,7 +911,7 @@ drizzle schema와 journal·projection의 관계.
 - 오래된 캐시는 버린다(Linear에서 가져온 규칙. Linear는 28일 넘은 로컬 data를 초기화한다). 캐시의 계약 버전이 앱과 다르거나 30일 넘게 열지 않았고 `outbox`가 비어 있으면 `queryCache`를 지우고 서버에서 다시 읽는다. `outbox`, `rejected`, `photos`는 이 규칙으로 지우지 않는다.
 - 쓰기 오류를 숨기지 않는다. `outbox`의 `put`이 실패하면(저장 공간 부족 포함) 그 자리에서 "기록하지 못했어요"를 보인다. Linear처럼 DB를 지우고 다시 시작하는 반응은 쓰지 않는다. 보내지 않은 기록이 거기 있다.
 - 실패의 분류는 한 곳(`shared/outbox`)에서 한 번 한다: 닿지 않음(그대로 두고 다시), 다시 보낼 수 있음, 로그인 필요(멈춤), 거절(`rejected`로). 4.2의 failure 표가 그 대응이다.
-- 앱 갱신: 새 버전의 service worker는 outbox가 빈 뒤에 켜진다. 옛 형식의 command가 새 서버로 가는 일을 만들지 않는다.
+- 앱 갱신(D82): 앱은 스스로 최신으로 바뀐다. 앱이 보일 때마다(그리고 열려 있으면 10분마다) 새 빌드를 찾고, 기다리는 새 service worker는 사람이 입력칸에 쓰거나 손가락을 대고 있지 않을 때 곧바로 켜져 화면을 다시 그린다(그렇지 않으면 입력이 끝나거나 앱이 뒤로 갈 때). 서버가 422 `CLIENT_UNSUPPORTED`로 옛 앱을 거절하면 기다리지 않고 바로 바꾼다. 보내지 않은 기록(`outbox`)과 초안은 IndexedDB에 있어 다시 그려도 남는다. worker는 `clients.claim`을 하지 않는다(옛 빌드로 그린 화면에 새 파일을 내주지 않으려고 새 worker가 켜진 뒤 화면을 다시 그린다).
 
 두 플랫폼의 차이(비공개 자료 `05-platform-and-sync` 4.1이 WebKit의 글, MDN browser-compat-data, Chromium 문서에서 확인).
 

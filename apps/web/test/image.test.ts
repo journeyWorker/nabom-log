@@ -2,11 +2,11 @@ import { checkJpeg, PHOTO_MAX_BYTES } from "@nabom/domain";
 import { describe, expect, test } from "vite-plus/test";
 import {
   fitWithin,
-  firstWithin,
   PhotoUnreadable,
-  STEPS,
+  QUALITIES,
   stripJpegMetadata,
-} from "~/shared/lib/image.ts";
+  withinLimit,
+} from "~/shared/lib/image/jpeg.ts";
 
 /** A JPEG segment: the marker, its length (which counts itself) and the payload. */
 const segment = (marker: number, payload: ReadonlyArray<number>): ReadonlyArray<number> => [
@@ -76,17 +76,17 @@ describe("a photo is made smaller by the same sizes the server expects", () => {
     expect(fitWithin(800, 600, 2048)).toEqual({ width: 800, height: 600 });
   });
 
-  test("the first step under the limit is taken, and none under it is a photo that cannot be sent", async () => {
-    const sizes = [PHOTO_MAX_BYTES + 1, PHOTO_MAX_BYTES + 1, PHOTO_MAX_BYTES - 1];
+  test("the first quality under the limit is taken, and none under it is a photo that cannot be sent", async () => {
+    const sizes = [PHOTO_MAX_BYTES + 1, PHOTO_MAX_BYTES - 1];
     const tried: Array<number> = [];
-    const blob = await firstWithin(PHOTO_MAX_BYTES, (step) => {
-      tried.push(STEPS.indexOf(step));
+    const blob = await withinLimit(PHOTO_MAX_BYTES, (quality) => {
+      tried.push(quality);
       return Promise.resolve({ size: sizes[tried.length - 1] } as Blob);
     });
-    expect(tried).toEqual([0, 1, 2]);
+    expect(tried).toEqual([...QUALITIES]);
     expect(blob.size).toBe(PHOTO_MAX_BYTES - 1);
     await expect(
-      firstWithin(10, () => Promise.resolve({ size: 11 } as Blob)),
+      withinLimit(10, () => Promise.resolve({ size: 11 } as Blob)),
     ).rejects.toBeInstanceOf(PhotoUnreadable);
   });
 });

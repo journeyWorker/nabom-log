@@ -1,0 +1,148 @@
+// @vitest-environment jsdom
+import type { PostHog } from "posthog-js";
+import { describe, expect, test, vi } from "vite-plus/test";
+import { upload } from "~/shared/api/call.ts";
+import { clientHeaders, noteSession } from "~/shared/telemetry/client-tag.ts";
+import { Event, type EventName } from "~/shared/telemetry/events.ts";
+import { createTelemetry } from "~/shared/telemetry/telemetry.ts";
+import { handlersOf } from "~/shared/telemetry/write-events.ts";
+
+/** A PostHog that keeps the calls made to it, loaded when `release` is called. */
+const fakePostHog = () => {
+  const calls: Array<readonly [string, ...unknown[]]> = [];
+  const posthog = {
+    capture: (...args: unknown[]) => calls.push(["capture", ...args]),
+    identify: (...args: unknown[]) => calls.push(["identify", ...args]),
+    reset: () => calls.push(["reset"]),
+    captureException: (...args: unknown[]) => calls.push(["exception", ...args]),
+  } as unknown as PostHog;
+  const { promise, resolve } = Promise.withResolvers<PostHog>();
+  return { calls, load: () => promise, release: () => resolve(posthog) };
+};
+
+const settle = () => new Promise((done) => setTimeout(done, 0));
+
+describe("what the app tells PostHog", () => {
+  test("what is told before PostHog has loaded waits and goes in the order it was told; a person is identified once, again when more is known of them, and forgotten on a reset", async () => {
+    const { calls, load, release } = fakePostHog();
+    const telemetry = createTelemetry(() => load);
+    telemetry.track(Event.AppOpened, { is_installed: true });
+    telemetry.identify("usr_1", { name: "또뚱이", is_operator: false });
+    telemetry.identify("usr_1", { name: "또뚱이", is_operator: false });
+    telemetry.pageview("/_app/calendar");
+    await settle();
+    expect(calls).toEqual([]);
+    release();
+    await settle();
+    telemetry.identify("usr_1", { name: "또뚱이", email: "a@example.com", is_operator: false });
+    telemetry.reset();
+    telemetry.identify("usr_2", { name: "승상", is_operator: true });
+    await settle();
+    expect(calls.map(([call, ...rest]) => [call, rest[0]])).toEqual([
+      ["capture", "App Opened"],
+      ["identify", "usr_1"],
+      ["capture", "$pageview"],
+      ["identify", "usr_1"],
+      ["reset", undefined],
+      ["identify", "usr_2"],
+    ]);
+    expect(calls[3]?.[2]).toMatchObject({ email: "a@example.com" });
+  });
+
+  test("with PostHog off nothing is loaded or sent and nothing throws", () => {
+    const telemetry = createTelemetry(() => undefined);
+    telemetry.track(Event.AppOpened, { is_installed: false });
+    telemetry.identify("usr_1", { name: "x", is_operator: false });
+    telemetry.exception(new Error("x"));
+    telemetry.reset();
+  });
+
+  test("a write tells what was done and never what was written: titles, notes, lines, diaries and names are not in what is sent", () => {
+    const told: Array<readonly [EventName, unknown]> = [];
+    const handlers = handlersOf((event, props) => void told.push([event, props]));
+    handlers["plan-items.create"]?.({
+      id: "itm_1",
+      title: "비밀 제목",
+      category: "todo",
+      placement: { kind: "someday" },
+      memo: "비밀 메모",
+      place: { text: "비밀 장소" },
+    } as never);
+    handlers["days.diary"]?.({
+      day: "2026-11-20",
+      today: "2026-11-20",
+      text: "비밀 일기 내용",
+    } as never);
+    handlers["days.line"]?.({ day: "2026-11-20", today: "2026-11-20", text: "   " } as never);
+    handlers["routines.create"]?.({
+      id: "rtn_1",
+      name: "비밀 루틴",
+      color: "blue",
+      days: [1, 2, 3],
+      today: "2026-11-20",
+    } as never);
+    handlers["emotions.create"]?.({
+      id: "emo_1",
+      name: "비밀 감정",
+      emoji: "🙂",
+      today: "2026-11-20",
+    } as never);
+    expect(told).toEqual([
+      [
+        Event.PlanCreated,
+        {
+          item_kind: "todo",
+          plan_category: "todo",
+          plan_placement: "someday",
+          has_time: false,
+          has_place: true,
+          has_note: true,
+          has_parent: false,
+        },
+      ],
+      [Event.DayDiaryWritten, { is_cleared: false, char_count: 8 }],
+      [Event.DayLineWritten, { is_cleared: true, char_count: 0 }],
+      [Event.RoutineCreated, { weekday_count: 3 }],
+      [Event.EmotionCreated, {}],
+    ]);
+    expect(JSON.stringify(told)).not.toMatch(/비밀 (제목|메모|장소|루틴|감정)|일기 내용/);
+  });
+
+  test("every request says which build, contract and mode it is, and has an id of its own; the visit's session rides along once PostHog has one", () => {
+    const first = new Headers();
+    const second = new Headers();
+    clientHeaders(first);
+    noteSession("0198f3a0-1111-7222-8333-444455556666");
+    clientHeaders(second);
+    noteSession(undefined);
+    expect(first.get("x-nabom-client")).toMatch(/^[0-9a-z.-]+;\d+;(standalone|browser)$/);
+    expect(first.get("nabom-contract")).toMatch(/^\d+$/);
+    expect(first.get("x-request-id")).not.toBe(second.get("x-request-id"));
+    expect(first.has("x-nabom-session")).toBe(false);
+    expect(second.get("x-nabom-session")).toBe("0198f3a0-1111-7222-8333-444455556666");
+  });
+
+  test("a photo's upload with its progress is sent by XMLHttpRequest and carries the same headers as every request", async () => {
+    const sent = new Map<string, string>();
+    class FakeRequest {
+      status = 200;
+      responseText = JSON.stringify({ ok: true, data: {}, meta: {} });
+      timeout = 0;
+      upload = { onprogress: undefined as unknown };
+      onload: (() => void) | undefined;
+      open = () => undefined;
+      addEventListener = () => undefined;
+      setRequestHeader = (name: string, value: string) => void sent.set(name.toLowerCase(), value);
+      send = () => queueMicrotask(() => this.onload?.());
+    }
+    vi.stubGlobal("XMLHttpRequest", FakeRequest);
+    try {
+      await upload("/v1/photos", new FormData(), () => undefined);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(sent.get("nabom-contract")).toMatch(/^\d+$/);
+    expect(sent.get("x-nabom-client")).toMatch(/;(standalone|browser)$/);
+    expect(sent.get("x-request-id")).toBeTruthy();
+  });
+});

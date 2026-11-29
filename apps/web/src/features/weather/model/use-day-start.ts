@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { profileGet, profilesUpdate, queryKeyOf, send, type Profile } from "~/shared/api/index.ts";
 import { setDayStart, useDayStart } from "~/shared/lib/day/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { useProfile } from "./queries.ts";
 
 /**
@@ -36,6 +37,7 @@ export const useChosenDayStart = () => {
         dayStart: chosen,
       }));
       setDayStart(chosen);
+      telemetry.track(Event.SettingChanged, { setting_name: "day_start" });
       await client.invalidateQueries({ refetchType: "all" });
       return true;
     },

@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { startLogout, useLogoutWaiting, useViewer, wipeDevice } from "~/shared/auth/index.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { countLeftOnDevice } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
@@ -39,6 +40,8 @@ export const useLogout = () => {
 
   const signOut = async (): Promise<void> => {
     // the first step of both is synchronous: the mark and the reads are gone before the server is asked anything
+    telemetry.track(Event.UserSignedOut, {});
+    telemetry.reset();
     const forgetting = wipeDevice(queryClient);
     const outcome = startLogout();
     await navigate({ to: "/login" });

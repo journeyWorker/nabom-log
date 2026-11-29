@@ -1,0 +1,13 @@
+{
+  // The reverse proxy of PostHog on track.chorok.day (docs/agents/telemetry.md): the web app sends its events and loads the
+  // recorder through it, so an ad blocker that knows posthog.com does not drop them. No bindings, no secrets, no D1.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nabom-track",
+  "main": "src/index.ts",
+  // workerd 1.20261117.1's own date: the one `miniflare` and `wrangler` of the catalog run
+  "compatibility_date": "2026-11-17",
+  "workers_dev": false,
+  "routes": [{ "pattern": "track.chorok.day", "custom_domain": true }],
+  // a tenth of the invocations are logged: enough to see that it runs and what it answers, not a line for every event
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
+}

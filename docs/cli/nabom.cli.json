@@ -1290,6 +1290,9 @@
               "name": {
                 "type": "string"
               },
+              "email": {
+                "type": "string"
+              },
               "operator": {
                 "type": "boolean"
               }

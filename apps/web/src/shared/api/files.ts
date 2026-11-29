@@ -5,7 +5,8 @@
  * the connection as `call.ts`, which is why they live next to it: a refusal is an `ApiError`, a connection that does not
  * answer is a `NetworkError`, and a login that ended is heard once (`session-end.ts`).
  */
-import { CONTRACT_HEADER, CONTRACT_VERSION, type ErrorBody, type HttpMeta } from "@nabom/contract";
+import type { ErrorBody, HttpMeta } from "@nabom/contract";
+import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
 import { beforeRequest, reportFailure } from "./session-end.ts";
 
@@ -29,7 +30,7 @@ const send = async (
   await beforeRequest();
   try {
     const headers = new Headers(init.headers);
-    headers.set(CONTRACT_HEADER, String(CONTRACT_VERSION));
+    clientHeaders(headers);
     return await fetch(path, { ...init, headers, method, credentials: "same-origin" });
   } catch (cause) {
     if (init.signal?.aborted === true) throw cause;

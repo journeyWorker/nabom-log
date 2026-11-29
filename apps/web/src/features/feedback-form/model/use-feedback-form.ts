@@ -25,6 +25,7 @@ import { showToast } from "~/shared/ui/index.ts";
 import { buildContext } from "./context.ts";
 import { BLANK_REPORT, FeedbackFields } from "./drafts.ts";
 import { screenBeforeMenu } from "./screen.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /** A report the server refused for the day's limit, with the words kept so nothing the person wrote is lost. */
 export interface KeptReport {
@@ -156,6 +157,7 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
         return;
       }
       if (sent.status === "taken") {
+        telemetry.track(Event.FeedbackSent, { feedback_kind: input.kind });
         await dropEarlier();
         void client.invalidateQueries({ queryKey: [feedbackReportsList.name] });
         left(m.feedback_sent_toast());

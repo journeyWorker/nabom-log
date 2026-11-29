@@ -25,6 +25,9 @@ declare namespace Cloudflare {
     VAPID_PUBLIC_KEY?: string;
     VAPID_PRIVATE_KEY?: string;
     VAPID_SUBJECT?: string;
+    // PostHog (docs/agents/telemetry.md): the public ingest key and host the exceptions are told to; passed at deploy, never in this file
+    POSTHOG_KEY?: string;
+    POSTHOG_HOST?: string;
   }
 }
 interface Env extends Cloudflare.Env {}

@@ -12,7 +12,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { QA_OPERATOR_EMAILS, QA_PERSONAS, isQaPersona, makeQa } from "@nabom/adapters/qa";
 import { Clock, Effect } from "effect";
-import { type Bindings, webHandler } from "./app-layer.ts";
+import { type Bindings, type Options, webHandler } from "./app-layer.ts";
 
 const NOW_HEADER = "x-qa-now";
 
@@ -53,9 +53,9 @@ export const qaBindings = (bindings: Bindings): Bindings => ({
 });
 
 /** The app of the dev Worker: the product's app, the test routes, and the request clock. */
-export const qaWebHandler = (bindings: Bindings) => {
+export const qaWebHandler = (bindings: Bindings, options: Options = {}) => {
   const own = qaBindings(bindings);
-  const web = webHandler(own, { clock });
+  const web = webHandler(own, { ...options, clock });
   const qa = makeQa({
     db: own.DB,
     baseURL: own.PUBLIC_BASE_URL,

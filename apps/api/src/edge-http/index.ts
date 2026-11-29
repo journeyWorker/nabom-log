@@ -16,7 +16,7 @@ import { mcpRoutes } from "./mcp/index.ts";
 import type { PromiseBridge } from "./promise-bridge.ts";
 import { photoRoutes } from "./photo-files.ts";
 import { runOperation } from "./run.ts";
-import { checkClient, failureResponse, JSON_TYPE, respond } from "./respond.ts";
+import { checkClient, failureResponse, JSON_TYPE, REQUEST_ID_ANSWER, respond } from "./respond.ts";
 
 /** The caller of an operation whose `audience` is anyone: nobody in particular. */
 const ANONYMOUS: Call["principal"] = { id: "anonymous" };
@@ -124,7 +124,9 @@ const handler =
           ...(key === undefined ? {} : { idempotencyKey: key }),
         };
         const { data, acked } = yield* runOperation(operation, call, input);
-        return respond(200, successOf(data, requestId, acked), query);
+        return respond(200, successOf(data, requestId, acked), query, {
+          [REQUEST_ID_ANSWER]: requestId,
+        });
       });
       return yield* program.pipe(
         // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
@@ -141,6 +143,14 @@ const handler =
               ),
             ),
           );
+        }),
+        // every line the operation logs, a defect's too, says which request it was in
+        Effect.annotateLogs({
+          request_id: requestId,
+          operation: operation.name,
+          ...(request.headers["x-request-id"] === undefined
+            ? {}
+            : { client_request_id: request.headers["x-request-id"] }),
         }),
       );
     });

@@ -6,10 +6,19 @@ import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
 import { Banner, Button, SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
+import type { UnreadableWhy } from "~/shared/lib/image/index.ts";
 import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
 import { PhotoGrid } from "./photo-grid.tsx";
 import { PhotoViewer } from "./photo-viewer.tsx";
+
+/** Why the photos could not be made smaller, said so that the person knows what to do. */
+const whyLine = (why: UnreadableWhy | undefined): string =>
+  why === "format"
+    ? m.record_photo_why_format()
+    : why === "size"
+      ? m.record_photo_why_size()
+      : m.record_photo_why_other();
 
 /** The places of the photos and of the diary while they are read, the height they will have. */
 function Skeletons() {
@@ -80,6 +89,8 @@ export function PhotoDiary({
           <PhotoGrid
             photos={photos.photos}
             reducing={add.reducing}
+            done={add.done}
+            total={add.total}
             onOpen={(photo) => setOpenId(photo.id)}
             onPick={add.pick}
           />
@@ -89,12 +100,18 @@ export function PhotoDiary({
               role="alert"
               tone="error"
               action={
-                <Button variant="ghost" size="touch" onClick={add.dismissFailed}>
-                  {m.common_close()}
-                </Button>
+                <div className="flex shrink-0 gap-1">
+                  <Button variant="outline" size="touch" onClick={add.retry}>
+                    {m.record_photo_retry()}
+                  </Button>
+                  <Button variant="ghost" size="touch" onClick={add.dismissFailed}>
+                    {m.common_close()}
+                  </Button>
+                </div>
               }
             >
-              {m.record_photo_reduce_failed({ count: add.failed })}
+              <span className="block">{m.record_photo_reduce_failed({ count: add.failed })}</span>
+              <span className="block text-caption">{whyLine(add.why)}</span>
             </Banner>
           )}
           <DiaryField key={date} date={date} held={day.record.diary} online={online} />

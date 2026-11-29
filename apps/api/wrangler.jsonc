@@ -11,8 +11,15 @@
   "workers_dev": true,
   // better-auth runs on Node APIs (ADR 0009)
   "compatibility_flags": ["nodejs_compat"],
-  // Workers Logs: the invocation logs carry the CPU time each request used (docs/architecture/measurements/increment-0.md)
-  "observability": { "enabled": true },
+  // Workers Logs: the invocation logs carry the CPU time each request used (docs/architecture/measurements/increment-0.md).
+  // Workers Traces (OpenTelemetry spans of the request, D1, R2 and outgoing fetches) stay in Cloudflare: PostHog takes no OTLP
+  // traces. The query string is cut from what is logged (docs/agents/telemetry.md). The values POSTHOG_KEY and POSTHOG_HOST are
+  // given by `bun run deploy:dev` / `deploy:prod` (`--var`), never written here.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 1 },
+  },
   // The Worker runs next to D1 (region APAC): a request asks D1 several times one after another, and each round trip from
   // another colo cost ~0.17 s (docs/architecture/measurements/insights-latency.md). Both people are in Korea.
   "placement": { "region": "aws:ap-southeast-1" },
@@ -56,7 +63,14 @@
       "workers_dev": false,
       "routes": [{ "pattern": "nabom.chorok.day", "custom_domain": true }],
       "compatibility_flags": ["nodejs_compat"],
-      "observability": { "enabled": true },
+      // as above, and the logs go to PostHog Logs too (OTLP) through the destination `bun run setup:posthog-logs` makes: it must
+      // exist before the deploy
+      "observability": {
+        "enabled": true,
+        "redact_query_string": true,
+        "traces": { "enabled": true, "head_sampling_rate": 1 },
+        "logs": { "destinations": ["posthog-logs"] },
+      },
       "placement": { "region": "aws:ap-southeast-1" },
       "vars": {
         "APP_BUILD": "production",

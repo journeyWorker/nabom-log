@@ -47,6 +47,7 @@ import {
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
+import { trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
 import { rereadFailed } from "./reread.ts";
 
 interface Sync {
@@ -169,8 +170,9 @@ export function SyncProvider({
           changed = true;
           holdApplied(row);
         },
-        rejected: () => {
+        rejected: (row, error) => {
           changed = true;
+          trackRejection(row.operation, error);
         },
         stopped: () => undefined,
       },
@@ -275,6 +277,7 @@ export function SyncProvider({
         // not awaited: a read paused by no connection never settles, and the press must show at once
         void onWrite();
         await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
+        trackWrite(operation, input);
       } catch (error) {
         // the person has gone (a sign-out in this or another window, or the server's 403, let their store go and took the mark of who was here; another account signed in): nobody is left to tell, but this window still draws them, so it asks the server who is signed in and hears the login is over. Whoever is still here, with a store that fails or one that is not open yet, is told why this was not kept
         if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner)

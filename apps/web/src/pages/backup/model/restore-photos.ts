@@ -7,7 +7,8 @@ import {
   photosList,
   upload,
 } from "~/shared/api/index.ts";
-import { reducePhoto } from "~/shared/lib/image.ts";
+import { reducePhoto } from "~/shared/lib/image/index.ts";
+import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 
 /** What became of the photos of a pack: the ones put on the server, the ones it already had, and the ones left, by why. */
 export interface PhotoTally {
@@ -52,6 +53,7 @@ export const uploadPack = async (input: {
       await upload(PHOTO_UPLOAD_PATH, await photoForm(id, await reducePhoto(input.read(id))));
       tally = { ...tally, uploaded: tally.uploaded + 1 };
     } catch (error) {
+      reportPhotoFailure(error);
       if (error instanceof NetworkError) {
         // no connection: this photo and the ones after it wait for another try
         return { ...tally, network: tally.network + (ids.length - at) };

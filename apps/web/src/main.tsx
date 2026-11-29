@@ -2,7 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { registerServiceWorker } from "~/shared/pwa/index.ts";
 import { startDevice } from "./app/start-device.ts";
+import { queryClient } from "./app/query-client.ts";
+import { router } from "./app/router.tsx";
 import { startSession } from "./app/session.ts";
+import { configureBuild, startTelemetry } from "./app/telemetry.ts";
 import { Providers } from "./app/bootstrap.tsx";
 import "./app/styles/index.css";
 
@@ -14,6 +17,9 @@ const startMocks = async (): Promise<void> => {
   }
 };
 
+/* what the build is, before any request leaves: every request names the build */
+configureBuild();
+
 const root = document.getElementById("root");
 if (root === null) throw new Error("#root is missing");
 
@@ -24,6 +30,8 @@ await startMocks();
 const start = await startDevice();
 /* before the first screen asks for anything: the gate of a waiting sign-out and what the end of a session does */
 startSession();
+/* PostHog is told what the app does; it loads after the first screen and the app does not wait for it */
+startTelemetry(router, queryClient);
 createRoot(root).render(
   <StrictMode>
     <Providers start={start} />

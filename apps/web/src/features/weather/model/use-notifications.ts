@@ -9,6 +9,7 @@ import {
 import { uuidv7 } from "~/shared/lib/ids.ts";
 import { currentSubscription, pushSupported, subscribe } from "./push.ts";
 import { useDevices, usePushKey } from "./queries.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 export type NotifyState =
   /** This browser, or this deployment, cannot take notifications: nothing is shown. */
@@ -81,6 +82,7 @@ export const useNotifications = () => {
         if (mine !== undefined) await send(pushSubscriptionsDelete, { id: mine.id }, uuidv7());
         await (await currentSubscription())?.unsubscribe();
         setOwn({ read: true });
+        telemetry.track(Event.NotificationsToggled, { is_enabled: false });
       } else {
         const asked = await Notification.requestPermission();
         setPermission(asked);
@@ -88,6 +90,7 @@ export const useNotifications = () => {
           const parts = await subscribe(publicKey);
           await send(pushSubscriptionsCreate, parts, uuidv7());
           setOwn({ read: true, endpoint: parts.endpoint });
+          telemetry.track(Event.NotificationsToggled, { is_enabled: true });
         }
       }
       await client.invalidateQueries({ queryKey: [pushSubscriptionsList.name] });

@@ -29,6 +29,8 @@
     "dev:seed-qa": "bun tools/qa/seed.ts",
     "deploy:dev": "bun run --cwd apps/api deploy:dev",
     "deploy:prod": "bun tools/deploy-prod.ts",
+    "deploy:track": "bun tools/deploy-track.ts",
+    "setup:posthog-logs": "bun tools/setup-posthog-logs.ts",
     "prepare": "effect-tsgo patch --typescript --oxlint && bun run i18n:compile"
   },
   "devDependencies": {
@@ -72,6 +74,7 @@
     "dependency-cruiser": "18.9.0",
     "ajv": "8.20.0",
     "date-fns": "4.4.0",
+    "posthog-js": "1.455.4",
     "rrule-temporal": "2.3.0",
     "temporal-polyfill": "1.0.8",
     "fflate": "0.8.3",

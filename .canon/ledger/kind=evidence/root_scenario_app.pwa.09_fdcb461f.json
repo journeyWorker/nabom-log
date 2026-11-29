@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:09:02.794952Z",
+  "attachments": [
+    {
+      "case": "app.pwa.09: the build registers its service worker > app.pwa.09: the page's script asks the browser to register the build's sw.js and looks for a new build itself, and a new worker takes over only when the page tells it to",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    }
+  ],
+  "code_tree": "3416f0f218af7beb6b66839f044d8e51dce4ca50",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "0fd39377365741de9e2b5c454565a1effbe9edc5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 53,
+  "scenario_id": "app.pwa.09",
+  "schema": 1,
+  "staging_id": "dc870b27",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

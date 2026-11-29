@@ -18,6 +18,7 @@ import { euro } from "~/shared/lib/josa.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /**
  * What a plan is besides its words and its day: a time or several days (all day when left out), a note, and where it is.
@@ -150,6 +151,11 @@ export const useScheduleActions = (): ScheduleActions => {
               today,
             });
       if (sent)
+        telemetry.track(Event.PlanPostponed, {
+          is_repeat: entry.ref.kind !== "item",
+          target_placement: to.kind,
+        });
+      if (sent)
         showToast({
           message:
             to.kind === "date"
@@ -173,6 +179,7 @@ export const useScheduleActions = (): ScheduleActions => {
         today: todayOf(),
         ...(options.seen === undefined ? {} : { seen: options.seen }),
       });
+      if (sent) telemetry.track(Event.TodoPlaced, { has_time: options.when !== undefined });
       if (sent && options.quiet !== true)
         showToast({
           message: m.someday_promoted_toast({ to: formatShort(to) }),

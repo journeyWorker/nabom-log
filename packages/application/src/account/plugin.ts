@@ -123,6 +123,7 @@ export const account = (): Plugin<
           return {
             id: user.id,
             name: user.name,
+            email: user.email,
             // a token is never an operator's
             operator:
               call.principal.token === undefined &&

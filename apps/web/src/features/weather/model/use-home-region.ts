@@ -11,6 +11,7 @@ import {
 import { dayStartHour } from "~/shared/lib/day/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
 import { useProfile, weatherDaysOptions } from "./queries.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /**
  * The city, county or district the person lives in. `loaded` is that the profile has been read: before it nothing is
@@ -38,6 +39,7 @@ export const useHomeRegion = () => {
         ...(held ?? { id: "me", dayStart: dayStartHour() }),
         homeRegion: chosen,
       }));
+      telemetry.track(Event.SettingChanged, { setting_name: "home_region" });
       void client.prefetchQuery(weatherDaysOptions(chosen));
       await Promise.all([
         client.invalidateQueries({ queryKey: [profileGet.name] }),

@@ -6,6 +6,7 @@
 import type { Whoami } from "@nabom/contract";
 import { call } from "../api/call.ts";
 import { whoami } from "../api/operations.ts";
+import { markSignInStarted } from "../telemetry/index.ts";
 import { settleLogout } from "./device.ts";
 import { safeRedirect } from "./redirect.ts";
 
@@ -21,6 +22,7 @@ export const signInWithGoogle = async (redirect?: string): Promise<void> => {
   const target = safeRedirect(redirect);
   // a sign-out still waiting for the server is finished first: the new login must not meet the old cookie
   if (!(await settleLogout())) throw new Error("sign-in");
+  markSignInStarted();
   const response = await fetch("/api/auth/sign-in/social", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -19,6 +19,7 @@ import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { usePendingPhotos } from "~/shared/outbox/index.ts";
 import { useStoredId } from "./stored-id.ts";
 import { usePhotoPack } from "./use-photo-pack.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /** How often a pending export is asked about again. */
 const POLL_MS = 2000;
@@ -86,6 +87,7 @@ export const useExport = () => {
           { id: next },
           uuidv7(),
         )) as Export;
+        telemetry.track(Event.ExportRequested, {});
         client.setQueryData(["exports.get", next], created);
         keep(next);
         setReceiveError(false);

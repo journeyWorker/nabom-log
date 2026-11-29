@@ -6,8 +6,12 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
+import { buildId, posthogEnv } from "../../tools/lib/posthog-env.ts";
 
 const require = createRequire(import.meta.url);
+
+// what the page says to PostHog and about itself: public values, put into the bundle by the build (docs/agents/telemetry.md)
+const posthog = posthogEnv();
 
 /** The mock service worker file is served by the dev server only; it is never copied into the build. */
 const mockWorker = (): Plugin => ({
@@ -23,6 +27,11 @@ const mockWorker = (): Plugin => ({
 });
 
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(posthog?.key ?? ""),
+    "import.meta.env.VITE_POSTHOG_API_HOST": JSON.stringify(posthog?.proxy ?? ""),
+    "import.meta.env.VITE_APP_BUILD": JSON.stringify(buildId()),
+  },
   plugins: [
     // compiles `messages/` into `src/shared/i18n/paraglide` (options: project.inlang/paraglide.config.ts)
     paraglideVitePlugin({ project: "./project.inlang" }),

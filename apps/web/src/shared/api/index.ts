@@ -1,7 +1,7 @@
 export { call, callAll, queryKeyOf, send, upload } from "./call.ts";
 export { download, photoForm, uploadJson } from "./files.ts";
 export * from "./errors.ts";
-export { gateRequests, onSessionEnd } from "./session-end.ts";
+export { gateRequests, onSessionEnd, onUnsupported } from "./session-end.ts";
 export type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
 export * from "./operations.ts";
 export * from "./operations-account.ts";

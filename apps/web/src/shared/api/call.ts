@@ -5,7 +5,9 @@
  * when none comes in `REQUEST_TIMEOUT_MS` (`UPLOAD_TIMEOUT_MS` for a photo's files); a write that timed out after the
  * server took it is sent again with the same key, and the server applies it once.
  */
-import { CONTRACT_HEADER, CONTRACT_VERSION, type ErrorBody, type HttpMeta } from "@nabom/contract";
+import type { ErrorBody, HttpMeta } from "@nabom/contract";
+import { Schema } from "effect";
+import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
 import { beforeRequest, reportFailure } from "./session-end.ts";
 import type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
@@ -63,7 +65,7 @@ const request = async (
   try {
     ({ status, body } = await withTimeout(timeout, init.signal ?? undefined, async (signal) => {
       const headers = new Headers(init.headers);
-      headers.set(CONTRACT_HEADER, String(CONTRACT_VERSION));
+      clientHeaders(headers);
       const response = await fetch(url, {
         ...init,
         headers,
@@ -78,6 +80,14 @@ const request = async (
     // no answer in time, a connection that failed, or an answer that is not JSON: none of them is an answer a screen can read
     throw new NetworkError({ cause });
   }
+  return answerOf(status, body);
+};
+
+/** What an answer is: the envelope's data, or the refusal it says (remembered, and heard once when it ends the login or turns the build away). */
+/** The text of an answer read as JSON; text that is not JSON is not an answer. */
+const readJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
+
+const answerOf = (status: number, body: unknown): unknown => {
   if (!isEnvelope(body)) throw new NetworkError();
   if (body.ok) return body.data;
   const error = new ApiError(body.error, status, body.meta.requestId);
@@ -159,8 +169,61 @@ export const send = async <In>(
  * A file, sent as multipart (`POST /v1/photos`): the browser writes the boundary into `Content-Type`, so none is set
  * here. The answer is the envelope every route gives.
  */
-export const upload = (path: string, form: FormData): Promise<unknown> =>
-  request("POST", path, { headers: { Accept: "application/json" }, body: form }, UPLOAD_TIMEOUT_MS);
+export const upload = (
+  path: string,
+  form: FormData,
+  onProgress?: (fraction: number) => void,
+): Promise<unknown> =>
+  onProgress === undefined
+    ? request(
+        "POST",
+        path,
+        { headers: { Accept: "application/json" }, body: form },
+        UPLOAD_TIMEOUT_MS,
+      )
+    : uploadWithProgress(path, form, onProgress);
+
+/**
+ * The same upload, with how much of it has gone (`fetch` cannot say: only a request of `XMLHttpRequest` reports what its
+ * body has sent). It ends as `request` does: the server's answer, or a `NetworkError` when none comes in the time, the
+ * connection fails or the answer is not JSON.
+ */
+const uploadWithProgress = async (
+  path: string,
+  form: FormData,
+  onProgress: (fraction: number) => void,
+): Promise<unknown> => {
+  await beforeRequest();
+  const { promise, resolve, reject } = Promise.withResolvers<{ status: number; body: unknown }>();
+  const exchange = new XMLHttpRequest();
+  exchange.open("POST", path);
+  exchange.setRequestHeader("Accept", "application/json");
+  /* the same headers as every request of `request`: the contract, the build, the request id, the visit */
+  const tagged = new Headers();
+  clientHeaders(tagged);
+  tagged.forEach((value, name) => exchange.setRequestHeader(name, value));
+  exchange.timeout = UPLOAD_TIMEOUT_MS;
+  exchange.upload.onprogress = (event) => {
+    if (event.lengthComputable && event.total > 0) onProgress(event.loaded / event.total);
+  };
+  exchange.onload = () => {
+    try {
+      resolve({ status: exchange.status, body: readJson(exchange.responseText) });
+    } catch (cause) {
+      reject(cause);
+    }
+  };
+  for (const type of ["error", "timeout", "abort"] as const)
+    exchange.addEventListener(type, () => reject(new Error(`the upload ended: ${type}`)));
+  exchange.send(form);
+  let sent: { status: number; body: unknown };
+  try {
+    sent = await promise;
+  } catch (cause) {
+    throw new NetworkError({ cause });
+  }
+  return answerOf(sent.status, sent.body);
+};
 
 /** The query key of a read: `[operation, { where, sort, include }, { limit, cursor }]`. */
 export const queryKeyOf = (

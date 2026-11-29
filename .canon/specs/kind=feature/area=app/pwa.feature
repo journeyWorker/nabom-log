@@ -85,10 +85,10 @@ Feature: app pwa
   @case:happy
   @flow:pwa-install.F4
   @app.pwa.09
-  Scenario: 앱 화면의 스크립트가 빌드한 서비스 워커를 브라우저에 등록하고 새 버전은 다음에 열 때 적용된다
+  Scenario: 앱 화면의 스크립트가 빌드한 서비스 워커를 브라우저에 등록하고 스스로 새 빌드를 찾으며 새 서비스 워커는 페이지가 알릴 때만 켜진다
     Given 앱을 빌드했고 빌드한 앱 화면과 서비스 워커 파일이 있다
     When 앱 화면이 불러오는 스크립트와 서비스 워커 파일을 읽는다
-    Then 스크립트가 브라우저의 서비스 워커 등록을 서비스 워커 파일 주소와 앱 범위로 부르고 서비스 워커는 메시지가 와야만 기다림을 건너뛰며 열려 있는 화면을 가로채지 않는다
+    Then 스크립트가 브라우저의 서비스 워커 등록을 서비스 워커 파일 주소와 앱 범위로 부르고 새 빌드를 찾아 기다리는 워커에게 켜라고 알리며 서비스 워커는 메시지가 와야만 기다림을 건너뛰고 열려 있는 화면을 가로채지 않는다
 
   # canon: {"schema":1,"at":"2026-11-27T04:10:01Z","actor":{"agent_id":"WebUI.PersonaSw","role":"implementer"}}
   @subject:app
@@ -111,3 +111,43 @@ Feature: app pwa
     Given 빌드한 앱을 실제 브라우저로 열어 서비스 워커가 켜졌고 앱 틀이 보관되어 있으며 서버의 로그아웃이 브라우저에 저장소를 지우라고 응답한다
     When 앱이 로그아웃을 서버에 알린다
     Then 서비스 워커가 다시 등록되어 켜지고 앱 틀이 다시 보관되어 다음 사람이 로그인하는 동안에 앱 틀이 채워진다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:16Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:pwa-install.F4
+  @app.pwa.12
+  Scenario: 서버에 더 새로운 빌드가 있으면 앱이 다시 보일 때 스스로 찾아 새 빌드로 다시 그려진다
+    Given 앱이 켜져 있고 서버에 더 새로운 빌드가 있다
+    When 앱이 다시 보인다
+    Then 앱이 새 빌드를 찾아 켜고 화면이 다시 그려지며 더 새로운 것이 없으면 다시 그려지지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:20Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.13
+  Scenario: 입력칸에 쓰는 동안에는 새 빌드가 기다리고 입력칸을 떠나면 새 빌드로 바뀐다
+    Given 앱이 켜져 있고 입력칸에 포커스가 있으며 서버에 더 새로운 빌드가 있다
+    When 앱이 다시 보인다
+    Then 새 빌드는 찾아져 기다리고 화면은 다시 그려지지 않으며 입력칸을 떠나면 새 빌드로 바뀐다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:23Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.14
+  Scenario: 서버가 옛 빌드를 거절하면 기다리지 않고 새 빌드를 받아 다시 그리고 되풀이해서 다시 그리지는 않는다
+    Given 앱이 켜져 있고 입력칸에 포커스가 있으며 서버에 더 새로운 빌드가 있다
+    When 서버가 옛 빌드를 거절한다
+    Then 기다리지 않고 새 빌드로 화면이 다시 그려지고 바로 뒤에 또 거절해도 되풀이해서 다시 그리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:42:13Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:pwa-install.F4
+  @app.pwa.15
+  Scenario: 빌드한 앱의 서비스 워커는 더 새로운 워커로 앱이 다시 보일 때 스스로 바뀌고 첫 설치는 화면을 다시 그리지 않는다
+    Given 빌드한 앱을 실제 Chrome으로 열어 서비스 워커가 켜졌고 서버에는 바이트가 다른 새 워커 파일이 있다
+    When 앱이 다시 보인다
+    Then 앱이 새 워커를 찾아 켜고 화면이 다시 그려지며 기다리는 워커가 남지 않는다

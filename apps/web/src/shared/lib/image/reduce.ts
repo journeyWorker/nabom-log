@@ -1,0 +1,40 @@
+/**
+ * A photo as it leaves the device: two JPEGs the browser draws again from the pixels (a long side of 2048 px and a
+ * thumbnail of 512 px), so nothing of the original file comes with them (no place, no device, no time: ADR 0010). The work
+ * is done by a worker made for each photo (`reduce.worker.ts`), which is ended when the photo is done, or when it has had
+ * `REDUCE_TIMEOUT_MS` and is not: a photo that is too much for the device does not hold the page or its memory.
+ */
+import { PhotoUnreadable } from "./jpeg.ts";
+import type { ReduceReply, ReduceRequest } from "./reduce.worker.ts";
+
+export interface ReducedPhoto {
+  readonly image: Blob;
+  readonly thumbnail: Blob;
+}
+
+/** The longest a photo is given to be made small: past it the worker is ended, the person is told, and the rest of the photos go on. */
+export const REDUCE_TIMEOUT_MS = 40_000;
+
+/** The two JPEGs of a picked file. A file that is not a picture, that is too large, or that cannot be made small enough, is `PhotoUnreadable` (with its `why`). */
+export const reducePhoto = (file: Blob): Promise<ReducedPhoto> => {
+  const { promise, resolve, reject } = Promise.withResolvers<ReducedPhoto>();
+  const worker = new Worker(new URL("./reduce.worker.ts", import.meta.url), { type: "module" });
+  const timer = setTimeout(
+    () => reject(new PhotoUnreadable("the photo took too long to make small", "size")),
+    REDUCE_TIMEOUT_MS,
+  );
+  worker.onmessage = (event: MessageEvent<ReduceReply>) => {
+    const reply = event.data;
+    if (reply.ok) resolve({ image: reply.image, thumbnail: reply.thumbnail });
+    else reject(new PhotoUnreadable(reply.message, reply.why));
+  };
+  worker.onerror = (event) => {
+    event.preventDefault();
+    reject(new PhotoUnreadable(`the worker failed: ${event.message}`, "other"));
+  };
+  worker.postMessage({ file } satisfies ReduceRequest);
+  return promise.finally(() => {
+    clearTimeout(timer);
+    worker.terminate();
+  });
+};

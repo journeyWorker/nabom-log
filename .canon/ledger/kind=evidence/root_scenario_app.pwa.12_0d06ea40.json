@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:09:16.863300Z",
+  "attachments": [
+    {
+      "case": "app.pwa.12: the app is drawn again from a newer build by itself > app.pwa.12: a newer build is found when the app is seen again, and the page is drawn again from it with nobody pressing anything",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    },
+    {
+      "case": "app.pwa.12: the app is drawn again from a newer build by itself > app.pwa.13: while a person is writing in a field the newer build waits, and takes over when the field is left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    },
+    {
+      "case": "app.pwa.12: the app is drawn again from a newer build by itself > app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, though the newer worker took over by itself",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    },
+    {
+      "case": "app.pwa.12: the app is drawn again from a newer build by itself > app.pwa.14: the server turning the build away as too old draws the app again from the newer build at once, with a field in hand",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    }
+  ],
+  "code_tree": "3416f0f218af7beb6b66839f044d8e51dce4ca50",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "0fd39377365741de9e2b5c454565a1effbe9edc5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 54,
+  "scenario_id": "app.pwa.12",
+  "schema": 1,
+  "staging_id": "4c0e9159",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

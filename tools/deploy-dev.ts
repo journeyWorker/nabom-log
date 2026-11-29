@@ -10,10 +10,17 @@
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { personalEnv } from "./lib/cf-profile.ts";
+import { posthogEnv } from "./lib/posthog-env.ts";
 
 const API = resolve(import.meta.dirname, "../apps/api");
 const WEB = resolve(import.meta.dirname, "../apps/web");
 const env = personalEnv("deploy:dev");
+/** The public values PostHog needs on the Worker, as `--var` for wrangler; none when the build has no key. */
+const posthog = posthogEnv();
+const posthogVars =
+  posthog === undefined
+    ? []
+    : ["--var", `POSTHOG_KEY:${posthog.key}`, "--var", `POSTHOG_HOST:${posthog.host}`];
 
 const run = (
   command: string,
@@ -43,6 +50,14 @@ run(
 // `--config wrangler.jsonc` is explicit (a `vp build` of the Worker leaves a redirect to its own build); the entry and the assets are the dev ones
 run(
   "../../node_modules/.bin/wrangler",
-  ["deploy", "src/main-qa.ts", "--config", "wrangler.jsonc", "--assets", "../web/dist-qa"],
+  [
+    "deploy",
+    "src/main-qa.ts",
+    "--config",
+    "wrangler.jsonc",
+    "--assets",
+    "../web/dist-qa",
+    ...posthogVars,
+  ],
   env,
 );

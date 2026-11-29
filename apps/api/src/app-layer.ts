@@ -56,9 +56,10 @@ import {
 } from "@nabom/application";
 import { isOperator, mayJoin, normalizeEmail, operatorEmailsOf } from "@nabom/domain";
 import type { AnyPlugin, App, AppOperation, Setup } from "@nabom/kernel";
-import { Clock, Effect, Layer } from "effect";
+import { Clock, Effect, Layer, Logger } from "effect";
 import { nabom } from "./app.ts";
 import { webHandlerOf as edgeHandler } from "./edge-http/index.ts";
+import { type ExceptionReport, exceptionLogger } from "./exception-report.ts";
 import { PromiseBridge } from "./edge-http/promise-bridge.ts";
 
 /** The bindings and variables the Worker is deployed with. Read by `main.ts` and handed here: nothing else reads them. */
@@ -93,6 +94,9 @@ export interface Bindings {
   readonly VAPID_PRIVATE_KEY?: string | undefined;
   /** `mailto:` or `https:` contact the push services may reach. */
   readonly VAPID_SUBJECT?: string | undefined;
+  /** The public ingest key and host of PostHog, where the Worker's exceptions are told; without the key none is. */
+  readonly POSTHOG_KEY?: string | undefined;
+  readonly POSTHOG_HOST?: string | undefined;
 }
 
 /** What the app is put together with besides its bindings: a test fixes the clock and puts a fake GitHub in the place of the real one. */
@@ -105,6 +109,8 @@ export interface Options {
   readonly weatherFetch?: FetchForecast;
   /** What answers for a device's push service: a test puts one of its own in its place. */
   readonly pushFetch?: (input: string, init: RequestInit) => Promise<Response>;
+  /** Where the lines logged at `Error` level are also told as exceptions (PostHog): the deployed Worker gives it, a test does not. */
+  readonly reportException?: ((report: ExceptionReport) => void) | undefined;
 }
 
 /**
@@ -234,11 +240,17 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     BundleFilesService.pipe(Layer.provide(adapters)),
     Layer.succeed(PromiseBridge, (services, effect) => Effect.runPromiseWith(services)(effect)),
   );
+  // one JSON line for every log, with the request's id; an exception where the Worker tells PostHog
+  const logging = Logger.layer([
+    Logger.consoleJson,
+    Logger.tracerLogger,
+    ...(options.reportException === undefined ? [] : [exceptionLogger(options.reportException)]),
+  ]);
   // a test fixes the time the app sees; the deployed Worker keeps the runtime's clock
   const services =
     options.clock === undefined
-      ? plugins
-      : Layer.mergeAll(plugins, Layer.succeed(Clock.Clock, options.clock));
+      ? Layer.mergeAll(plugins, logging)
+      : Layer.mergeAll(plugins, logging, Layer.succeed(Clock.Clock, options.clock));
   // the scheduled run of the Worker: what it needs is the files' service and, in a test, the same fixed clock
   const sweeping = Layer.mergeAll(
     weather,
@@ -254,8 +266,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
   );
   const sweepLayer =
     options.clock === undefined
-      ? sweeping
-      : Layer.mergeAll(sweeping, Layer.succeed(Clock.Clock, options.clock));
+      ? Layer.mergeAll(sweeping, logging)
+      : Layer.mergeAll(sweeping, logging, Layer.succeed(Clock.Clock, options.clock));
   const { operations } = chosen;
   if (!servesAuthenticator(services) || !askedAuthenticator(operations))
     throw new Error("unreachable");

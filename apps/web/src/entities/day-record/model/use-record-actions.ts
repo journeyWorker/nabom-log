@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
-import type { ReducedPhoto } from "~/shared/lib/image.ts";
+import type { ReducedPhoto } from "~/shared/lib/image/index.ts";
 import { dropPhoto, keepPhoto } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { m } from "~/shared/i18n/index.ts";

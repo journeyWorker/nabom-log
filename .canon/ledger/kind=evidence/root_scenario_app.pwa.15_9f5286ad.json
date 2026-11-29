@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:09:30.574538Z",
+  "attachments": [
+    {
+      "case": "app.pwa.15: the built app is drawn again from a newer build by itself > app.pwa.15: the build's own worker is replaced by a newer one when the app is seen again, with nobody pressing anything",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "69cffa63ecd560dad84724b0fe04b485f355bfe680ea894e9c5fe6b6860bc992"
+    }
+  ],
+  "code_tree": "3416f0f218af7beb6b66839f044d8e51dce4ca50",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "0fd39377365741de9e2b5c454565a1effbe9edc5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 57,
+  "scenario_id": "app.pwa.15",
+  "schema": 1,
+  "staging_id": "7609b69b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

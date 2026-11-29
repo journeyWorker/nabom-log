@@ -9,6 +9,7 @@ import {
 } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
+import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import {
   Button,
@@ -77,6 +78,10 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   };
 
   const { step } = flow;
+  /* the look back is done when its last step, the day's card, is reached */
+  useEffect(() => {
+    if (step === "card") telemetry.track(Event.DayReviewCompleted, {});
+  }, [step]);
   return (
     <>
       <div className="relative flex flex-1 flex-col">

@@ -12,6 +12,9 @@ import { HTTP_STATUS } from "./status.ts";
 
 export const JSON_TYPE = "application/json";
 
+/** The id of the request in the answer's headers, the same as `meta.requestId`, so the Worker's log line can say which answer it was. */
+export const REQUEST_ID_ANSWER = "x-request-id";
+
 /** `Nabom-Contract` older than the oldest version the server reads: the app is out of date (ADR 0003 decision 18). */
 export const checkClient = (request: HttpServerRequest.HttpServerRequest) => {
   const sent = request.headers[CONTRACT_HEADER.toLowerCase()];
@@ -47,4 +50,7 @@ const retryAfterOf = (code: FailureCode): Readonly<Record<string, string>> | und
 };
 
 export const failureResponse = (parts: FailureParts, requestId: string, query: boolean) =>
-  respond(HTTP_STATUS[parts.code], failureOf(parts, requestId), query, retryAfterOf(parts.code));
+  respond(HTTP_STATUS[parts.code], failureOf(parts, requestId), query, {
+    ...retryAfterOf(parts.code),
+    [REQUEST_ID_ANSWER]: requestId,
+  });

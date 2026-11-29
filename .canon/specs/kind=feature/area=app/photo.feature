@@ -1,0 +1,42 @@
+Feature: app photo
+  # canon: {"schema":1,"at":"2026-11-29T11:22:27Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:27Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-photo.F1
+  @app.photo.01
+  Scenario: 큰 사진도 폰의 브라우저에서 긴 변 2048로 빠르게 줄고 Exif 회전은 바로 선다
+    Given 폰 크기의 Chrome에 1200만 화소와 1억 8백만 화소의 사진과 Exif 회전이 든 사진이 있다
+    When 사진을 줄인다
+    Then 긴 변이 2048이고 몇 초 안에 끝나며 서버의 JPEG 규칙에 맞고 회전한 사진은 세로로 서며 작은 사진은 커지지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:30Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:day-photo.F1
+  @app.photo.02
+  Scenario: 브라우저가 열 수 없는 파일은 이유와 함께 바로 줄이지 못한 사진이 된다
+    Given 브라우저가 열 수 없는 형식의 파일이다
+    When 사진을 줄인다
+    Then 시간을 끌지 않고 열 수 없는 형식이라는 이유와 함께 줄이지 못한 사진이 된다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:34Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:day-photo.F1
+  @app.photo.03
+  Scenario: 사진을 못 줄이면 이유가 한 줄로 보이고 다시 해보기로 다시 줄이며 나머지 사진은 이어 간다
+    Given 사진 두 장을 골랐는데 한 장이 너무 커서 시간 안에 줄지 않는다
+    When 사진 추가에서 고르고 실패를 본다
+    Then 이유가 한 줄로 보이고 다시 해보기가 있으며 줄어든 한 장은 하루에 올라가고 다시 해보기는 못 줄인 사진을 다시 줄인다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:22:38Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-photo.F3
+  @app.photo.04
+  Scenario: 올라가는 사진은 브라우저가 알려 주는 만큼의 진행을 보인다
+    Given 사진의 파일이 서버로 올라가고 있다
+    When 브라우저가 보낸 만큼을 알려 준다
+    Then 사진의 올리는 표시는 0에서 전체까지 앞으로만 차오르고 서버의 답으로 끝난다

@@ -4,13 +4,16 @@
  *
  * - the gate: what must be done before a request leaves. A sign-out that could not reach the server is finished first
  *   (`auth/device.ts`), and while it cannot be, nothing is sent (the gate throws a `NetworkError`).
+ * - the turning away: the server says this build is too old for it (422 `CLIENT_UNSUPPORTED`). Heard by whoever asked; the
+ *   app fetches the new build and is drawn again (`pwa/auto-update.ts`).
  * - the end: the server says the login is over (401) or the invite is gone (403). It is heard once, by whoever asked,
  *   whether a read, a write or the question of who is signed in; the device lets go of what was read for the person.
  */
-import { ApiError, endsSession } from "./errors.ts";
+import { ApiError, endsSession, UNSUPPORTED_CODE } from "./errors.ts";
 
 let gate: (() => Promise<void>) | undefined;
 let ended: ((code: string) => void) | undefined;
+let turnedAway: (() => void) | undefined;
 
 /** Registers what runs before each request; returns the way to take it back. */
 export const gateRequests = (next: () => Promise<void>): (() => void) => {
@@ -28,10 +31,19 @@ export const onSessionEnd = (next: (code: string) => void): (() => void) => {
   };
 };
 
+/** Registers what happens when the server turns this build away as too old (`CLIENT_UNSUPPORTED`); returns the way to take it back. */
+export const onUnsupported = (next: () => void): (() => void) => {
+  turnedAway = next;
+  return () => {
+    if (turnedAway === next) turnedAway = undefined;
+  };
+};
+
 export const beforeRequest = async (): Promise<void> => {
   await gate?.();
 };
 
 export const reportFailure = (error: ApiError): void => {
   if (endsSession(error.code)) ended?.(error.code);
+  else if (error.code === UNSUPPORTED_CODE) turnedAway?.();
 };

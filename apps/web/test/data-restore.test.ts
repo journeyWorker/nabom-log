@@ -32,7 +32,7 @@ import { screenOf, wordsOf } from "./support/screen.ts";
 // A browser draws the pixels again and so leaves no place or device in the file; a test has no canvas. The stand-in
 // gives the file back as it is, so a file that still carries a place reaches the server as it would from a browser
 // that failed to strip it, and the server's own rule is what refuses it.
-vi.mock("~/shared/lib/image.ts", () => ({
+vi.mock("~/shared/lib/image/index.ts", () => ({
   reducePhoto: async (file: Blob) => ({ image: file, thumbnail: file }),
 }));
 

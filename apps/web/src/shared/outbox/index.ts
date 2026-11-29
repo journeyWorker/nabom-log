@@ -45,6 +45,7 @@ export {
 export { UnsentMark, useUnsentAt } from "./unsent.tsx";
 export { RefusalLines } from "./refusal-lines.tsx";
 export { dropPhoto, keepPhoto } from "./photos.ts";
+export { usePhotoProgress } from "./photo-progress.ts";
 export type { OutboxRow, PhotoRow, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";
 export { moveLegacyStore } from "./legacy-store.ts";

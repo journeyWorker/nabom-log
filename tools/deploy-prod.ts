@@ -13,9 +13,16 @@
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { personalEnv } from "./lib/cf-profile.ts";
+import { posthogEnv } from "./lib/posthog-env.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const env = personalEnv("deploy:prod");
+/** The public values PostHog needs on the Worker, as `--var` for wrangler; none when the build has no key. */
+const posthog = posthogEnv();
+const posthogVars =
+  posthog === undefined
+    ? []
+    : ["--var", `POSTHOG_KEY:${posthog.key}`, "--var", `POSTHOG_HOST:${posthog.host}`];
 
 const run = (
   cwd: string,
@@ -51,4 +58,9 @@ run(
   ],
   env,
 );
-run(api, wrangler, ["deploy", "--config", "wrangler.jsonc", "--env", "production"], env);
+run(
+  api,
+  wrangler,
+  ["deploy", "--config", "wrangler.jsonc", "--env", "production", ...posthogVars],
+  env,
+);

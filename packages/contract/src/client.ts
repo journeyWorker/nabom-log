@@ -5,6 +5,19 @@
  */
 export const CONTRACT_HEADER = "Nabom-Contract";
 
+/**
+ * Which app is asking, for the Worker's request log and nothing else: `<build>;<contract>;<standalone|browser>` (the web
+ * app's build, the contract version it speaks, and whether it runs installed or in a browser tab). A server never decides
+ * anything by it: a request without it, or with a value it cannot read, is served as any other.
+ */
+export const CLIENT_HEADER = "X-Nabom-Client";
+
+/** One id for one request, made by the app, so a screen's event and the Worker's log line of the same request are one search apart. */
+export const REQUEST_ID_HEADER = "X-Request-Id";
+
+/** The id of the visit's PostHog session, so a log line can be found from the recording that shows it. */
+export const SESSION_HEADER = "X-Nabom-Session";
+
 /** The contract version this build of the API and of its clients speaks. */
 export const CONTRACT_VERSION = 11;
 

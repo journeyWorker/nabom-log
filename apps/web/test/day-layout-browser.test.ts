@@ -117,13 +117,16 @@ describe("app.day.27: the day is one scroll in which the band is as high as it i
 const READ_LINES = `(() => {
   const box = (element) => { const rect = element.getBoundingClientRect(); return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, height: rect.height }; };
   const now = document.querySelector("[data-slot=now-line]");
+  const pill = document.querySelector("[data-slot=now-pill]");
   const date = [...document.querySelectorAll("h2")].find((each) => /요일/.test(each.textContent));
   const summary = [...document.querySelectorAll("p")].find((each) => /해냄/.test(each.textContent));
   const weather = document.querySelector("[data-slot=weather]");
   const strip = [...document.querySelectorAll("[role=group] button")].slice(0, 7).map((each) => each.getBoundingClientRect().width);
   return {
-    pill: now === null ? null : box(now.firstElementChild),
+    pill: pill === null ? null : box(pill.firstElementChild),
     line: now === null ? null : box(now.lastElementChild),
+    names: [...document.querySelectorAll("[data-slot=time-axis] button > span.tabular, [data-slot=axis-end] > span")].map((each) => box(each)),
+    end: (() => { const end = document.querySelector("[data-slot=axis-end]"); return end === null ? null : box(end); })(),
     date: box(date),
     summary: box(summary),
     weather: box(weather),
@@ -132,8 +135,10 @@ const READ_LINES = `(() => {
 })()`;
 
 interface Lines {
-  readonly pill: { top: number; bottom: number } | null;
-  readonly line: { top: number; bottom: number } | null;
+  readonly pill: { left: number; right: number; top: number; bottom: number } | null;
+  readonly line: { left: number; top: number; bottom: number } | null;
+  readonly names: ReadonlyArray<{ left: number; right: number; top: number; bottom: number }>;
+  readonly end: { top: number } | null;
   readonly date: { height: number };
   readonly summary: { left: number; right: number; top: number; bottom: number };
   readonly weather: { left: number; right: number; top: number; bottom: number };
@@ -157,6 +162,23 @@ describe("app.day.32: the line of now is at the time, and the date line holds at
         expect(
           Math.abs((seen.pill.top + seen.pill.bottom) / 2 - (seen.line.top + seen.line.bottom) / 2),
         ).toBeLessThan(1.5);
+      // no name of an hour is under the pill or the line, and the day's end has its name and line (a name is not hidden by the time)
+      expect(seen.names).toHaveLength(25);
+      for (const name of seen.names) {
+        if (seen.pill !== null)
+          expect(
+            name.right <= seen.pill.left ||
+              seen.pill.right <= name.left ||
+              name.bottom <= seen.pill.top ||
+              seen.pill.bottom <= name.top,
+            `a name is under the pill at ${width}px`,
+          ).toBe(true);
+        if (seen.line !== null)
+          expect(name.right, `a name is under the line at ${width}px`).toBeLessThanOrEqual(
+            seen.line.left + 0.5,
+          );
+      }
+      expect(seen.end).not.toBeNull();
       expect(seen.date.height).toBeLessThan(36);
       expect(apart(seen.summary, seen.weather), `at ${width}px`).toBe(true);
       for (const each of seen.strip) expect(each, `at ${width}px`).toBeGreaterThanOrEqual(44);

@@ -366,20 +366,29 @@ scenario(
 
 scenario(
   "app.day.12",
-  "the line of now is on today alone, behind the blocks, with its label in the column of the hours",
+  "the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own",
   async () => {
     dayHolds(today);
     await openApp("/day");
     const day = await theDayAsDrawn(today);
     const line = day.querySelector("[data-slot=now-line]") as HTMLElement;
     expect(line).not.toBeNull();
-    expect(line.textContent).toBe(m.day_now());
-    // behind the blocks, which are at z-10, and it takes no press
+    // behind the blocks, which are at z-10, and it takes no press; it starts after the column of the hours' names
     expect(line.className).toContain("z-0");
     expect(line.className).toContain("pointer-events-none");
-    // the label stands over the hours' column (48px wide), not over the blocks' column
-    const label = line.firstElementChild as HTMLElement;
-    expect(label.className).toContain("w-12");
+    expect(line.className).toContain("pl-12");
+    // the label is over the blocks (a plan going on does not hide it), at the right end, and takes no press
+    const pill = day.querySelector("[data-slot=now-pill]") as HTMLElement;
+    expect(pill.textContent).toBe(m.day_now());
+    expect(pill.className).toContain("z-20");
+    expect(pill.className).toContain("justify-end");
+    expect(pill.className).toContain("pointer-events-none");
+    // all of the 24 names are there whatever the time is, and the day ends on the name of midnight
+    expect(day.querySelectorAll("[data-slot=time-axis] button span.tabular")).toHaveLength(24);
+    expect(day.querySelector("[data-slot=time-axis] button span.invisible")).toBeNull();
+    expect(day.querySelector("[data-slot=axis-end]")?.textContent).toBe(
+      m.day_hour({ meridiem: m.time_am(), hour: 12 }),
+    );
   },
 );
 

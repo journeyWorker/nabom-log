@@ -128,10 +128,10 @@ Feature: app day timeline
   @case:edge
   @flow:day-timeline.F1
   @app.day.12
-  Scenario: 지금 선은 오늘에만 있고 블록 뒤에 있으며 지금 표시는 시간 열에 있다
+  Scenario: 지금 선은 오늘에만 있고 블록 뒤에 있으며 지금 표시는 선의 오른쪽 끝에서 블록 위에 있다
     Given 오늘의 하루다
     When 지금 선을 본다
-    Then 선은 눌리지 않고 블록 아래이며 표시가 시간 열의 자리에 선다
+    Then 선은 눌리지 않고 블록 아래이며 선은 시간 이름 열 오른쪽부터 가고 알약은 선의 오른쪽 끝에서 블록 위에 서며 24개의 시각 이름과 맨 끝의 오전 12시가 모두 보인다
 
   # canon: {"schema":1,"at":"2026-11-28T13:12:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -344,10 +344,10 @@ Feature: app day timeline
   @case:happy
   @flow:day-timeline.F1
   @app.day.32
-  Scenario: 지금 선은 시각 자리에 있고 날짜 줄은 390 690 859에서 한 줄이며 요약이 날씨와 겹치지 않는다
+  Scenario: 지금 선은 시각 자리에 있고 시각 이름을 가리지 않으며 날짜 줄은 390 690 859에서 한 줄이고 요약이 날씨와 겹치지 않는다
     Given 폰 크기와 펼친 폴드 크기의 Chrome에 오늘의 하루가 열려 있다
     When 지금 선과 날짜 줄을 잰다
-    Then 알약과 선의 가운데가 같고 날짜는 한 줄이고 요약은 날씨 밑에 깔리지 않으며 한 주의 날은 44px 이상이다
+    Then 알약과 선의 가운데가 같고 시각 이름은 알약과 선 밑에 깔리지 않으며 맨 끝에 오전 12시 이름과 줄이 있고 날짜는 한 줄이고 요약은 날씨 밑에 깔리지 않으며 한 주의 날은 44px 이상이다
 
   # canon: {"schema":1,"at":"2026-11-29T01:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app

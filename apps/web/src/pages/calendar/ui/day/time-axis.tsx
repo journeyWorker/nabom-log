@@ -22,23 +22,33 @@ import { useAxisDraft } from "../../model/use-axis-draft.ts";
 import { NewBlock, TimeBlock } from "./time-block.tsx";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-/** An hour's label is left out where the line of now is this near (px): the `지금` label stands there. */
-const LABEL_CLEAR = 22;
-
-/** The line of now across today's axis, behind the blocks, with its label in the column of the hours so no block is over it. */
+/**
+ * The line of now across today's axis, behind the blocks, from the hours' column on: the names of the hours are never
+ * under it. Its label, `지금`, is at the right end of the line and over the blocks, so it is seen when a plan is going on;
+ * it takes no press. Both stand on the same centre: the minute of now.
+ */
 function NowLine({ at }: { readonly at: number }) {
   return (
-    <div
-      aria-hidden
-      data-slot="now-line"
-      style={{ top: toPx(at) }}
-      className="pointer-events-none absolute inset-x-0 z-0 flex h-0 items-center"
-    >
-      <span className="tabular flex h-5 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-caption font-bold text-primary-foreground">
-        {m.day_now()}
-      </span>
-      <span className="h-0.5 flex-1 bg-primary" />
-    </div>
+    <>
+      <div
+        aria-hidden
+        data-slot="now-line"
+        style={{ top: toPx(at) }}
+        className="pointer-events-none absolute inset-x-0 z-0 flex h-0 items-center pl-12"
+      >
+        <span className="h-0.5 flex-1 bg-primary" />
+      </div>
+      <div
+        aria-hidden
+        data-slot="now-pill"
+        style={{ top: toPx(at) }}
+        className="pointer-events-none absolute inset-x-0 z-20 flex h-0 items-center justify-end pr-1"
+      >
+        <span className="tabular flex h-5 shrink-0 items-center justify-center rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground">
+          {m.day_now()}
+        </span>
+      </div>
+    </>
   );
 }
 
@@ -125,37 +135,31 @@ export function TimeAxis({
       }}
     >
       {/* the day has nothing on it: one faint place says what a press here does, at the next hour (the first of a morning when the day is not today) */}
-      {HOURS.map((hour) => {
-        const near = now !== undefined && Math.abs(toPx(now) - toPx(hour * 60)) < LABEL_CLEAR;
-        return (
-          <Pressable
-            key={hour}
-            aria-label={m.day_slot({ hour: hourName(hour) })}
-            onClick={(event) => press(hour, event)}
-            className="group relative flex h-hour w-full items-start rounded-none border-t border-dashed border-border text-left"
+      {HOURS.map((hour) => (
+        <Pressable
+          key={hour}
+          aria-label={m.day_slot({ hour: hourName(hour) })}
+          onClick={(event) => press(hour, event)}
+          className="group relative flex h-hour w-full items-start rounded-none border-t border-dashed border-border text-left"
+        >
+          <span
+            aria-hidden
+            className="tabular -mt-2.5 w-12 shrink-0 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground"
           >
-            <span
-              aria-hidden
-              className={cx(
-                "tabular -mt-2.5 w-12 shrink-0 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground",
-                near && "invisible",
-              )}
-            >
-              {hourName(hour)}
-            </span>
-            <span
-              aria-hidden
-              className={cx(
-                "pointer-events-none absolute inset-y-px right-page left-14 flex items-center justify-center gap-1 rounded-surface text-label text-muted-foreground transition-opacity duration-75 group-active:bg-tile group-active:opacity-100 motion-reduce:transition-none",
-                hour === hintHour ? "opacity-60" : "opacity-0",
-              )}
-            >
-              <IconPlus size={20} />
-              {hour === hintHour && m.day_slot_hint()}
-            </span>
-          </Pressable>
-        );
-      })}
+            {hourName(hour)}
+          </span>
+          <span
+            aria-hidden
+            className={cx(
+              "pointer-events-none absolute inset-y-px right-page left-14 flex items-center justify-center gap-1 rounded-surface text-label text-muted-foreground transition-opacity duration-75 group-active:bg-tile group-active:opacity-100 motion-reduce:transition-none",
+              hour === hintHour ? "opacity-60" : "opacity-0",
+            )}
+          >
+            <IconPlus size={20} />
+            {hour === hintHour && m.day_slot_hint()}
+          </span>
+        </Pressable>
+      ))}
       <div
         className="pointer-events-none absolute right-0 bottom-0 left-0"
         style={{ top: AXIS_TOP_ROOM }}
@@ -212,6 +216,16 @@ export function TimeAxis({
             />
           </div>
         )}
+        {/* the end of the day: the line and the name of midnight, where the next day begins */}
+        <div
+          aria-hidden
+          data-slot="axis-end"
+          className="absolute inset-x-0 top-full border-t border-dashed border-border"
+        >
+          <span className="tabular -mt-2.5 block w-12 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground">
+            {hourName(0)}
+          </span>
+        </div>
         {draft !== undefined && (
           <div className="absolute inset-y-0 right-page left-14">
             <NewBlock

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:00:24.816475Z",
+  "attachments": [
+    {
+      "case": "app.day.32: the line of now is at the time, and the date line holds at 390, 690 and 859 > app.day.32: the pill and its line share one centre, the date is one line, the summary is not under the weather, and a day of the week is 44px or more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/now-junit.xml",
+      "sha256": "4ff2570ac2d3c777bba86a20e9ab832866ddeff7dac33d2d639b81c7d3bc3072"
+    }
+  ],
+  "code_tree": "50c3b24465d16906da53a573706f93ac2c9829e0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (day-timeline-dom, day-layout-browser)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "7991fa05673b6174b0b0665f169c22a4e2ffdb61",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 203,
+  "scenario_id": "app.day.32",
+  "schema": 1,
+  "staging_id": "d4ada67b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

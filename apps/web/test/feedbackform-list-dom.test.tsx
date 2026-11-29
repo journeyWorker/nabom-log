@@ -15,7 +15,7 @@ import {
   waitingWrites,
 } from "./support/dom.tsx";
 import { m } from "~/shared/i18n/index.ts";
-import { formatShort } from "~/shared/lib/dates.ts";
+import { dateOf, formatShort } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import {
   cutConnection,
@@ -23,7 +23,6 @@ import {
   openReportPage,
   writeWords,
   OWNER,
-  today,
   kind,
   send,
   validContext,
@@ -71,7 +70,10 @@ describe("app.feedbackform.08: the reports a person sent", () => {
       m.feedback_state_delivered(),
       m.feedback_state_done(),
     ]);
-    expect(rows[0]?.textContent).toContain(`${m.feedback_kind_idea()} · ${formatShort(today)}`);
+    // the day a report shows is the calendar day of the moment it was sent (as a clock shows it), not the day the person is in: from midnight to six they differ
+    expect(rows[0]?.textContent).toContain(
+      `${m.feedback_kind_idea()} · ${formatShort(dateOf(new Date()))}`,
+    );
     expect(rows[1]?.textContent).toContain(m.feedback_kind_bug());
     // the second line of what was written is not on the list: only the first
     expect(screen.queryByText("둘째 줄")).toBeNull();

@@ -44,6 +44,8 @@ export default defineConfig({
   test: {
     // compiles apps/web/messages first: the screens import the message functions Paraglide generates (never committed)
     globalSetup: ["./tools/i18n-setup.ts"],
+    // a clock for the whole run when `NABOM_TEST_NOW` is set (apps/web/test/support/test-clock.ts); nothing otherwise
+    setupFiles: ["./apps/web/test/support/test-clock.ts"],
     include: [
       "packages/*/test/**/*.test.ts",
       "apps/*/test/**/*.test.{ts,tsx}",

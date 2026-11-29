@@ -139,9 +139,9 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       today: now,
       short: { base: `${now}T05`, hours: forecast.hours, extremes: [] },
       midLand: { regId: "mock", tmFc: `${now.replaceAll("-", "")}1800`, days: forecast.mid },
-      // the observation of this hour (8° with a wind, dry), as the server keeps it: it is today's `now` and the hour it was made on
+      // the observation of this hour (8° with a wind, dry), as the server keeps it: made on an hour of the calendar day of Korea, and it is today's `now` all the same: from midnight to six the person's today is yesterday's date
       ultraNow: {
-        base: `${now}T${String(Math.floor(koreanNow(Date.now()).minute / 60)).padStart(2, "0")}`,
+        base: `${koreanNow(Date.now()).day}T${String(Math.floor(koreanNow(Date.now()).minute / 60)).padStart(2, "0")}`,
         temp: 8,
         humidity: 50,
         wind: 4,

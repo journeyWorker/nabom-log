@@ -5,6 +5,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { holdPagesAt } from "./support/test-clock.ts";
 
 let lab: DayLab | undefined;
 beforeAll(async () => {
@@ -72,7 +73,9 @@ const READ_ROWS = `(() => {
 describe("app.day.27: the day is one scroll in which the band is as high as it is, and nothing of it is cut", () => {
   test("app.day.27: it opens past the band on an hour whose label is whole, the line over the axis brings the scroll back to the band, and after N개 더 every plan is there to be reached whole", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
-    const tab = await lab.open(390, 844);
+    // the day opens on the line of now: in the afternoon, whatever hour the tests are run at (in the first hour of the day the band is still in view, in the last the axis ends under it)
+    const release = holdPagesAt("2026-11-30T14:00:00+09:00");
+    const tab = await lab.open(390, 844).finally(release);
     // the day opens on the axis: the band is above, one scroll away, and its line stands over the axis
     const opening = await tab.evaluate<Opening>(READ_OPENING);
     expect(opening.clippers).toEqual([]);

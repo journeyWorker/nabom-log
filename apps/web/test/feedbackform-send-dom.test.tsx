@@ -19,7 +19,7 @@ import {
   useApp,
 } from "./support/dom.tsx";
 import { m } from "~/shared/i18n/index.ts";
-import { formatShort } from "~/shared/lib/dates.ts";
+import { dateOf, formatShort } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { deviceOf, rowsInTable } from "./support/device-store.ts";
 import {
@@ -30,7 +30,6 @@ import {
   restoreConnection,
   writeWords,
   OWNER,
-  today,
   kind,
   chosen,
   send,
@@ -364,7 +363,10 @@ describe("app.feedbackform.06: a report sent with no connection", () => {
     const row = (await screen.findByText("연결이 없을 때 쓴 제안")).closest("li") as HTMLElement;
     expect(within(row).getByText(m.feedback_state_waiting())).toBeTruthy();
     expect(within(row).queryByText(m.feedback_state_sent())).toBeNull();
-    expect(row.textContent).toContain(`${m.feedback_kind_idea()} · ${formatShort(today)}`);
+    // the calendar day of the moment it was written, not the day the person is in (they differ from midnight to six)
+    expect(row.textContent).toContain(
+      `${m.feedback_kind_idea()} · ${formatShort(dateOf(new Date()))}`,
+    );
 
     // the connection is back: it goes up with what it carried, and the list holds it once, as sent
     restoreConnection();

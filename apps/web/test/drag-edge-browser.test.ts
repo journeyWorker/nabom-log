@@ -24,6 +24,8 @@ const wait = (ms: number): Promise<void> => {
 describe("app.place.11: a row carried to the bottom edge of the hours", () => {
   test("app.place.11: a stay of two seconds at the edge moves the hours one hour at most, and a lifted finger stops them", async () => {
     const tab = await lab!.openSomeday(1280, 800);
+    // the hours open at the time of now, which at the foot of the day (from one in the morning) leaves nothing below to move to: the test starts from the top, whatever the time
+    await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 0`);
     const grip = await tab.evaluate<{ x: number; y: number }>(
       `(() => { const handle = document.querySelector("[aria-label$='끌어서 놓기']"); /* the 이벤트 group is the list of the days that are coming: the first handle may be below the first screen */ handle.scrollIntoView({ block: "center" }); const box = handle.getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()`,
     );

@@ -7,6 +7,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
+import { clockShim, OFFSET_ENV } from "./test-clock.ts";
 
 /** Where a Chrome (or the Chromium that Playwright keeps) lives on a developer's Mac and on the CI's Linux runner. */
 const candidates = (): ReadonlyArray<string> => {
@@ -154,6 +155,16 @@ export const launchBrowser = async (): Promise<Browser> => {
       const { sessionId } = (await send("Target.attachToTarget", { targetId, flatten: true })) as {
         sessionId: string;
       };
+      // the page has the clock of the run (`test-clock.ts`), if it has one: the page and the test must agree on what day it is
+      const offset = Number(process.env[OFFSET_ENV]);
+      if (Number.isFinite(offset) && offset !== 0) {
+        await send("Page.enable", {}, sessionId);
+        await send(
+          "Page.addScriptToEvaluateOnNewDocument",
+          { source: clockShim(offset) },
+          sessionId,
+        );
+      }
       const evaluate = async <Value>(expression: string): Promise<Value> => {
         const answer = (await send(
           "Runtime.evaluate",

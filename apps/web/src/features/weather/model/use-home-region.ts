@@ -3,12 +3,12 @@ import { regionOf, type Region } from "@nabom/domain";
 import {
   profileGet,
   profilesUpdate,
+  queryKeyOf,
   rainNoticesList,
   send,
-  weatherDaysList,
 } from "~/shared/api/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
-import { useProfile } from "./queries.ts";
+import { useProfile, weatherDaysOptions } from "./queries.ts";
 
 /**
  * The city, county or district the person lives in. `loaded` is that the profile has been read: before it nothing is
@@ -30,11 +30,14 @@ export const useHomeRegion = () => {
         // failure-policy: the screen says the place was not chosen and the person presses again
         return false;
       }
-      await Promise.all(
-        [profileGet, weatherDaysList, rainNoticesList].map((operation) =>
-          client.invalidateQueries({ queryKey: [operation.name] }),
-        ),
-      );
+      // the server has the place: the profile says so at once (no read to wait for), and the place's weather is read now
+      // (its own key, so nothing read for no place or for another is shown), whatever screen is open, ready when the day is
+      client.setQueryData(queryKeyOf(profileGet), { id: "me", homeRegion: chosen });
+      void client.prefetchQuery(weatherDaysOptions(chosen));
+      await Promise.all([
+        client.invalidateQueries({ queryKey: [profileGet.name] }),
+        client.invalidateQueries({ queryKey: [rainNoticesList.name], refetchType: "all" }),
+      ]);
       return true;
     },
   };

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T04:29:55.464066Z",
+  "attachments": [
+    {
+      "case": "app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder > app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "6d3e039dfedf7ff5c24c72e840cbfd24003907fd1a518db0c09b73c3159dc539"
+    }
+  ],
+  "code_tree": "e6d5c2b2c02937f6a9c6a5774af4cbcd66b9c1ee",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full, 192 files 1487 tests passed)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "e8720275ee61fc70b3f2a80068509098349d89e2",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "app.review.09",
+  "schema": 1,
+  "staging_id": "ee8e8dd9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

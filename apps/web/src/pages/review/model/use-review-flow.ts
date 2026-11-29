@@ -27,13 +27,15 @@ export interface ReviewFlow {
  * follows the order; `go` jumps; `back` returns along the steps that were visited, so after a jump from the card the way
  * back is the card, not the step before the jump in the order.
  */
-export function useReviewFlow(date: LocalDate): ReviewFlow {
+export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const record = useDayRecord(date);
-  const { settled, stickers } = useDayStickers(date);
+  const { pending, stickers } = useDayStickers(date);
+  /* online, what an earlier visit left on the device is not what the day holds (an emotion taken back elsewhere would still start the flow at the card): nothing begins before the server has answered. With no connection the answer does not come, and the flow begins with what the device holds (the day is written there and goes up later) */
+  const waiting = online && (!record.heard || pending);
   const written = record.record.mood !== undefined;
   const [began, setBegan] = useState<{ first: Step; today: boolean } | undefined>(undefined);
   /* where the flow begins is decided once, when what it stands on is read: choosing the emotion must not move the start to the card, and a read going again must not take the screen away */
-  if (began === undefined && record.status !== "pending" && settled)
+  if (began === undefined && !waiting)
     setBegan({
       first: written ? "card" : stickers.length > 0 ? "today" : "mood",
       today: stickers.length > 0,

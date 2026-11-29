@@ -7,7 +7,19 @@ import { DEFAULT_EMOTIONS, LINE_MAX } from "@nabom/domain";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
-import { mockState, openApp, screen, serverIs, useApp, waitFor, within } from "./support/dom.tsx";
+import {
+  keptReadsAreOld,
+  mockState,
+  openApp,
+  screen,
+  serverIs,
+  serverTakesTime,
+  settle,
+  useApp,
+  waitFor,
+  waitUntilSaved,
+  within,
+} from "./support/dom.tsx";
 import { plan, scenario } from "./support/day-world.ts";
 import { toReviewStep } from "./support/review.ts";
 
@@ -147,5 +159,79 @@ scenario(
     await user.type(field, "가".repeat(LINE_MAX));
     expect(field.value).toHaveLength(LINE_MAX);
     expect(screen.getByText(m.record_count({ count: LINE_MAX, max: LINE_MAX }))).toBeTruthy();
+  },
+);
+
+scenario(
+  "app.review.08",
+  "the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer",
+  async () => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.items = [
+          plan(today, "방 정리", { category: "todo", outcome: "done", doneOn: today }),
+        ] as never;
+      },
+    });
+    serverTakesTime(400);
+    await openApp(review);
+    // before any read has answered the body is not empty: the placeholder stands in it and says it is loading
+    expect(await screen.findByRole("status", { name: m.common_loading() })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: m.record_step_today() })).toBeNull();
+    // then the day's first step: what was done
+    await region(m.record_step_today());
+    expect(screen.queryByRole("status", { name: m.common_loading() })).toBeNull();
+    expect(screen.getByRole("button", { name: m.record_next() })).toBeTruthy();
+  },
+);
+
+scenario(
+  "app.review.09",
+  "a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder",
+  async () => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.record.days.push({ day: today, mood: first.id, line: "산책을 했다." });
+      },
+    });
+    serverTakesTime(400);
+    await openApp(review);
+    expect(await screen.findByRole("status", { name: m.common_loading() })).toBeTruthy();
+    const card = await region(m.record_step_card());
+    expect(within(card).getByText("산책을 했다.")).toBeTruthy();
+  },
+);
+
+scenario(
+  "app.review.10",
+  "the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept",
+  async () => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.record.days.push({ day: today, mood: first.id, line: "산책을 했다." });
+      },
+    });
+    await openApp(review);
+    await region(m.record_step_card());
+    await waitUntilSaved("산책을 했다.");
+    window.dispatchEvent(new Event("pagehide"));
+    await keptReadsAreOld();
+    // the day was emptied elsewhere, and the server is slow to say so
+    serverIs({ empty: true });
+    serverTakesTime(600);
+
+    await openApp(review);
+    let card = false;
+    const watch = new MutationObserver(() => {
+      card ||= screen.queryByRole("region", { name: m.record_step_card() }) !== null;
+    });
+    watch.observe(document, { childList: true, subtree: true, attributes: true });
+    await region(m.record_step_mood());
+    await settle(500);
+    watch.disconnect();
+    expect(card).toBe(false);
   },
 );

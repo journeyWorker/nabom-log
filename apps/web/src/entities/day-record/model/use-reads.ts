@@ -134,6 +134,8 @@ export const useMonthDays = (month: YearMonth): MonthDays => {
 export interface DayRecordRead extends ReadState {
   /** What the day holds that is left: `{ day }` when nothing is. */
   readonly record: DayState;
+  /** The server has answered for the day, or refused to, since this page was opened: what is shown is not only what an earlier visit left on the device. */
+  readonly heard: boolean;
 }
 
 /** One day whole, with its diary, and the writes waiting on the device applied. */
@@ -149,7 +151,12 @@ export const useDayRecord = (day: LocalDate): DayRecordRead => {
     const held = read.data === undefined ? [] : [read.data];
     return applyPending({ emotions: emotions.data, days: held }, writes).days.get(day) ?? { day };
   }, [read.data, emotions.data, writes, day]);
-  return { record, ...combine(read) };
+  /* what was restored with the app is older than this page: it is not an answer of the server for this visit (`heard`) */
+  return {
+    record,
+    heard: read.dataUpdatedAt >= performance.timeOrigin || read.isError,
+    ...combine(read),
+  };
 };
 
 /** A photo on a day: its place, and its files while they are still on this device. */

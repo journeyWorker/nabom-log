@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WeatherUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T04:46:55.729562Z",
+  "attachments": [
+    {
+      "case": "app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today > app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/weather-web-junit.xml",
+      "sha256": "9bf94cccf90ddda21b67314748ba6752c75ca14c853786bf53c62a162573252e"
+    }
+  ],
+  "code_tree": "3d491e64624d6c08cca5f057f5de0a64457d20e7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test -- apps/web/test/weather-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "passed in jsdom"
+  },
+  "evidence_sha": "72559610f2206075a603441d4cf01baeb9cadd39",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 182,
+  "scenario_id": "app.day.02",
+  "schema": 1,
+  "staging_id": "4c3740b5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

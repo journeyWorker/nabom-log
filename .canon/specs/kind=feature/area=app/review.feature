@@ -70,3 +70,33 @@ Feature: app review
     Given 회고의 한 줄 단계가 열려 있다
     When 100자를 넘게 적는다
     Then 100자에서 멈추고 글자 수는 90자를 넘을 때부터만 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T04:24:14Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.08
+  Scenario: 주소로 직접 연 회고는 읽는 동안 자리 표시를 바로 그리고 읽은 뒤 첫 단계가 나온다
+    Given 해낸 계획이 있는 날의 회고 주소를 기기에 아무것도 없이 직접 연다
+    When 읽기가 답하기를 기다린다
+    Then 먼저 불러오는 중 자리 표시가 보이고 그 뒤 오늘 한 일 단계와 다음 버튼이 나온다
+
+  # canon: {"schema":1,"at":"2026-11-29T04:24:18Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:evening-review.F6
+  @app.review.09
+  Scenario: 감정을 남긴 날을 주소로 직접 열면 자리 표시 뒤에 한 장이 나온다
+    Given 감정을 남긴 날의 회고 주소를 기기에 아무것도 없이 직접 연다
+    When 읽기가 답하기를 기다린다
+    Then 먼저 자리 표시가 보이고 한 장이 한 줄과 함께 나온다
+
+  # canon: {"schema":1,"at":"2026-11-29T04:33:52Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:evening-review.F6
+  @app.review.10
+  Scenario: 복원된 옛 감정이 있어도 서버가 답하기 전에는 첫 단계를 정하지 않고 답한 대로 시작한다
+    Given 기기가 감정을 남긴 날을 옛 읽기로 들고 있고 서버에서는 그 감정이 없다
+    When 회고 주소를 다시 열고 서버가 느리게 답한다
+    Then 한 장은 한 번도 보이지 않고 감정 단계로 시작한다

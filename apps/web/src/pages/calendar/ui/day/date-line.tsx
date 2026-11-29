@@ -18,6 +18,7 @@ export function DateLine({
   summary,
   face,
   weather,
+  pick,
 }: {
   readonly date: LocalDate;
   readonly holiday: string | undefined;
@@ -27,6 +28,8 @@ export function DateLine({
   readonly face: ReactNode;
   /** The day's weather, when it is read (a place of 88px by 32px is held for it). */
   readonly weather?: ReactNode;
+  /** What stands at the right end of the summary's line: the way to choose the place of the weather, while none is chosen. */
+  readonly pick?: ReactNode;
 }) {
   return (
     <div className="@container shrink-0 px-page pt-1 pb-2">
@@ -50,6 +53,7 @@ export function DateLine({
               <DaySummaryLine summary={summary} />
             </span>
           )}
+          {pick}
         </div>
         <div
           data-slot="weather"

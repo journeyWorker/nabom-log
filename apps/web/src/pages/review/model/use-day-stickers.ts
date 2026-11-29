@@ -24,7 +24,7 @@ export type DaySticker =
 
 export interface DayStickers {
   /** Every read it stands on has an answer (or cannot have one): the flow knows whether the day had a sticker. */
-  readonly settled: boolean;
+  readonly pending: boolean;
   readonly stickers: ReadonlyArray<DaySticker>;
 }
 
@@ -75,5 +75,5 @@ export function useDayStickers(date: LocalDate): DayStickers {
     () => [...planStickers, ...routineStickers],
     [planStickers, routineStickers],
   );
-  return { settled: plans.status !== "pending" && routines.status !== "pending", stickers };
+  return { pending: plans.status === "pending" || routines.status === "pending", stickers };
 }

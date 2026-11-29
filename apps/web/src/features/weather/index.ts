@@ -4,7 +4,7 @@ export { useCellWeather } from "./model/use-cell-weather.ts";
 export { newsWords } from "./model/block-weather.ts";
 export { BlockWeather } from "./ui/block-weather.tsx";
 export { CellWeather } from "./ui/cell-weather.tsx";
-export { DayWeather } from "./ui/day-weather.tsx";
+export { DayWeather, PickRegion } from "./ui/day-weather.tsx";
 export { NotifyRow } from "./ui/notify-row.tsx";
 export { RainBands } from "./ui/rain-bands.tsx";
 export { RegionList } from "./ui/region-list.tsx";

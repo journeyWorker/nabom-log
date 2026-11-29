@@ -15,7 +15,7 @@ import {
   type Entry,
 } from "~/entities/plan-item/index.ts";
 import { InstallGuide } from "~/features/install-guide/index.ts";
-import { DayWeather, RainBands, WeatherLines } from "~/features/weather/index.ts";
+import { DayWeather, PickRegion, RainBands, WeatherLines } from "~/features/weather/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, monthOf, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
@@ -236,6 +236,7 @@ export function DayPage({
           summary={result.status === "success" && lines.length > 0 ? summary : undefined}
           face={<FaceSpot date={date} onPress={openReview} />}
           weather={<DayWeather date={date} />}
+          pick={<PickRegion />}
         />
         <WeatherLines date={date} entries={rows} />
         <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />

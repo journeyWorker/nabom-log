@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T04:38:02.659777Z",
+  "attachments": [
+    {
+      "case": "app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept > app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "d15942cc62197161c49290c157b9feff1104ffb2e44efa04211b1de0c48659d9"
+    }
+  ],
+  "code_tree": "046dbe89842035cc61cb209cdb7c0cfe8134a678",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full, 192 files 1488 tests passed)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "08860b072829012bcf8792d808570ffa8026ecb3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "app.review.10",
+  "schema": 1,
+  "staging_id": "0cd34829",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

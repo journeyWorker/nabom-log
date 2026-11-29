@@ -6,11 +6,13 @@ import { newId } from "~/shared/lib/ids.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import {
   forgetSentRequests,
+  goTo,
   mockState,
   openApp,
   pageOfPlan,
   requestsSent,
   screen,
+  serverGivesNoDaysFirst,
   serverIs,
   settle,
   useApp,
@@ -89,6 +91,54 @@ describe("the weather of the day", () => {
     serverIs({ seed: withHome });
     await openApp("/");
     await waitFor(() => expect(slot().textContent).toMatch(/8°/), { timeout: 5_000 });
+  });
+
+  test("weather.web.21: a place chosen in the settings fills the weather of the day when it is opened again, with no wait and no reload", async () => {
+    serverIs();
+    const { user } = await openApp("/");
+    // the day was read with no place: the weather is nothing and the way to choose one is there
+    await screen.findByRole("link", { name: m.weather_pick_region() });
+    await goTo("/settings/weather");
+    await user.click(await screen.findByRole("link", { name: new RegExp(m.weather_region()) }));
+    await user.click(await screen.findByRole("button", { name: "마포구" }));
+    await screen.findByText(m.weather_source());
+    await goTo("/day");
+    await waitFor(() => expect(slot().textContent).toMatch(/\d+°/), { timeout: 3_000 });
+    expect(screen.queryByRole("link", { name: m.weather_pick_region() })).toBeNull();
+  });
+
+  test("weather.web.22: a server that has no days for the place yet shows a mark in the place of the weather, and what it gives later fills it when the app is come back to", async () => {
+    serverIs({ seed: withHome });
+    const lag = serverGivesNoDaysFirst(1, 300);
+    await openApp("/");
+    // the read is on its way: the place holds a mark of its own size, and no word of it
+    await waitFor(() =>
+      expect(document.querySelector("[data-slot=weather-waiting]")).not.toBeNull(),
+    );
+    await waitFor(() => expect(lag.given()).toBe(1));
+    await settle(500);
+    expect(slot().textContent).toBe("");
+    expect(screen.queryByRole("alert")).toBeNull();
+    // the empty answer is good for no time: the app coming back reads it again, and the weather is there
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 1_000 });
+    try {
+      turn("hidden");
+      turn("visible");
+      await waitFor(() => expect(slot().textContent).toMatch(/\d+°/), { timeout: 3_000 });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test("weather.web.23: `날씨 볼 동네 고르기` stands in the line of the summary, at its right end, on one line", async () => {
+    serverIs();
+    await openApp("/");
+    const link = await screen.findByRole("link", { name: m.weather_pick_region() });
+    const line = link.closest("div");
+    expect(line?.querySelector("[data-slot=holiday-name]")).not.toBeNull();
+    expect(line?.lastElementChild).toBe(link);
+    expect(link.className).toContain("whitespace-nowrap");
+    expect(slot().textContent).toBe("");
   });
 
   test("weather.web.04: a weather the server cannot give leaves the date line as it was, with no word of it", async () => {

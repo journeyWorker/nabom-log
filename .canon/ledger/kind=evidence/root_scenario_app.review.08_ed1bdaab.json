@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T04:29:52.005649Z",
+  "attachments": [
+    {
+      "case": "app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer > app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "6d3e039dfedf7ff5c24c72e840cbfd24003907fd1a518db0c09b73c3159dc539"
+    }
+  ],
+  "code_tree": "e6d5c2b2c02937f6a9c6a5774af4cbcd66b9c1ee",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full, 192 files 1487 tests passed)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "e8720275ee61fc70b3f2a80068509098349d89e2",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.review.08",
+  "schema": 1,
+  "staging_id": "b64c974e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

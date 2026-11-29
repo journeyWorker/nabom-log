@@ -14,7 +14,6 @@ import {
   Button,
   ErrorState,
   IconButton,
-  LocalWait,
   PageFoot,
   PageShell,
   usePageBack,
@@ -25,6 +24,7 @@ import { CardStep } from "./card-step.tsx";
 import { DiaryStep } from "./diary-step.tsx";
 import { LineStep } from "./line-step.tsx";
 import { MoodStep } from "./mood-step.tsx";
+import { ReviewPending } from "./review-pending.tsx";
 import { TodayStep } from "./today-step.tsx";
 
 /** The way the face flies to the head of the line's step takes this long (the press that starts it is held for it): 160ms. */
@@ -98,7 +98,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
                 onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
               />
             ) : emotions.status === "pending" && !unread ? (
-              <LocalWait className="h-60 w-full" />
+              <ReviewPending />
             ) : (
               <ErrorState
                 title={m.record_faces_unread()}
@@ -157,7 +157,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
  * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced.
  */
 export function ReviewPage({ date }: { readonly date: LocalDate }) {
-  const flow = useReviewFlow(date);
+  const flow = useReviewFlow(date, useOnline());
   return (
     <PageShell
       title={formatFullDate(date)}
@@ -167,7 +167,7 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
       stepBack={flow.back}
       actions={<CloseButton />}
     >
-      {flow.ready ? <Body date={date} flow={flow} /> : <LocalWait className="h-60 w-full" />}
+      {flow.ready ? <Body date={date} flow={flow} /> : <ReviewPending />}
     </PageShell>
   );
 }

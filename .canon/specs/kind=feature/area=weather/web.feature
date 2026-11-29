@@ -200,3 +200,33 @@ Feature: weather web
     Given 오늘의 관측이 지금 비를 말하거나 체감이 기온과 다르다
     When 오늘의 날짜 줄을 본다
     Then 관측의 체감이 보이고 지금 비가 앞의 소식보다 먼저 있으며 관측이 없으면 예보의 그 시간의 값이다
+
+  # canon: {"schema":1,"at":"2026-11-29T04:45:34Z","actor":{"agent_id":"WeatherUI","role":"implementer"}}
+  @subject:weather
+  @case:happy
+  @flow:weather-rain.F2
+  @weather.web.21
+  Scenario: 설정에서 고른 동네의 날씨는 하루로 돌아오면 기다림 없이, 새로 고치지 않아도 채워진다
+    Given 동네를 고르지 않은 채 하루 보기를 읽었다
+    When 설정의 날씨에서 마포구를 고르고 하루 보기로 돌아온다
+    Then 날씨 칸에 기온이 보이고 동네 고르기는 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T04:45:41Z","actor":{"agent_id":"WeatherUI","role":"implementer"}}
+  @subject:weather
+  @case:failure
+  @flow:weather-rain.F2
+  @weather.web.22
+  Scenario: 서버가 아직 날씨를 주지 못하는 동안 날씨 자리는 같은 크기의 표시로 있고, 앱으로 돌아오면 다시 읽어 채운다
+    Given 동네를 골랐고 서버가 처음 읽을 때 날짜를 주지 못한다
+    When 하루 보기를 열고 앱이 뒤로 갔다가 앞으로 온다
+    Then 읽는 동안 날씨 칸에 표시가 있고 오류 문장은 없으며 돌아온 뒤 기온이 채워진다
+
+  # canon: {"schema":1,"at":"2026-11-29T04:45:46Z","actor":{"agent_id":"WeatherUI","role":"implementer"}}
+  @subject:weather
+  @case:edge
+  @flow:weather-rain.F2
+  @weather.web.23
+  Scenario: 날씨 볼 동네 고르기는 요약 줄 오른쪽 끝에 한 줄로 있다
+    Given 동네를 고르지 않았다
+    When 하루 보기를 연다
+    Then 날씨 볼 동네 고르기가 요약 줄 오른쪽 끝에 한 줄로 있고 날씨 칸은 비어 있다

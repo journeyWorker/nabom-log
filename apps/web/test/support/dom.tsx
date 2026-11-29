@@ -246,6 +246,23 @@ export const serverTakesTime = (ms: number): void =>
     }),
   );
 
+/**
+ * The first `times` reads of the weather answer with no days, after `ms` (the server that has not taken a place just chosen
+ * yet, or answers late); the next ones are the mock's. `given()` is how many were answered so.
+ */
+export const serverGivesNoDaysFirst = (times: number, ms = 0): { readonly given: () => number } => {
+  let given = 0;
+  server.use(
+    http.all("*/v1/weather-days", async ({ request }) => {
+      if (request.method !== "QUERY" || given >= times) return undefined;
+      given += 1;
+      if (ms > 0) await delay(ms);
+      return ok({ items: [] });
+    }),
+  );
+  return { given: () => given };
+};
+
 const KEY_KEPT_FOR = 89 * 24 * 60 * 60 * 1000;
 
 /** The server refuses a write whose key was made more than 89 days ago, as the real one does (`OPERATION_EXPIRED`); newer keys go on to the mock. */

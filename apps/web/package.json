@@ -29,6 +29,7 @@
     "jotai": "catalog:",
     "lucide-react": "catalog:",
     "motion": "catalog:",
+    "posthog-js": "^1.368.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "workbox-window": "catalog:",

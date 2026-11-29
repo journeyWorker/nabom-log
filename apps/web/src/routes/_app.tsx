@@ -1,9 +1,31 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { safeRedirect, viewerQuery } from "~/shared/auth/index.ts";
+import { useEffect, useRef } from "react";
+import posthog from "posthog-js";
+import { safeRedirect, useViewer, viewerQuery } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/index.ts";
 import { warmDeviceRows } from "~/shared/outbox/index.ts";
 import { AppShell } from "~/widgets/app-shell/index.ts";
 import { AppPending } from "./-app-pending.tsx";
+import { posthogEnabled } from "./__root.tsx";
+
+/**
+ * The signed-in layout is the earliest browser boundary where the server-verified
+ * viewer is available. Identifying here also restores identity after a refresh.
+ */
+function IdentifiedApp() {
+  const viewer = useViewer().data;
+  const identified = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (!posthogEnabled || viewer === undefined || identified.current === viewer.id) return;
+
+    if (identified.current !== undefined) posthog.reset();
+    posthog.identify(viewer.id);
+    identified.current = viewer.id;
+  }, [viewer]);
+
+  return <AppShell />;
+}
 
 /**
  * Everything but the login screens needs a signed-in person; the server's answer decides where an unsigned one goes.
@@ -29,5 +51,5 @@ export const Route = createFileRoute("/_app")({
   /* while the person is being read, `AppPending` draws their frame when the device knows who they are, and the bare paper when it does not: it is drawn from the first moment (a wait with nothing on the paper is not a place to put the frame of a screen) */
   pendingMs: 0,
   pendingComponent: AppPending,
-  component: AppShell,
+  component: IdentifiedApp,
 });

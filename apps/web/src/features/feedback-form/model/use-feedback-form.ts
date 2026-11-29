@@ -3,6 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Option, Schema } from "effect";
 import { useEffect, useRef, useState } from "react";
+import posthog from "posthog-js";
+import { posthogEnabled } from "~/routes/__root.tsx";
 import { DAILY_LIMIT_CODE, feedbackReportsList } from "~/shared/api/index.ts";
 import type { FeedbackContext, NewFeedbackReport } from "~/shared/api/index.ts";
 import { type LocalDate, todayOf } from "~/shared/lib/dates.ts";
@@ -129,7 +131,8 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
         : [],
     );
 
-  const left = (message: string): void => {
+  const left = (message: string, delivery: "direct" | "queued"): void => {
+    if (posthogEnabled) posthog.capture("feedback_submitted", { delivery });
     draft.discard();
     showToast({
       message,
@@ -158,7 +161,7 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
       if (sent.status === "taken") {
         await dropEarlier();
         void client.invalidateQueries({ queryKey: [feedbackReportsList.name] });
-        left(m.feedback_sent_toast());
+        left(m.feedback_sent_toast(), "direct");
         return;
       }
       unreachable = sent.unreachable;
@@ -166,7 +169,7 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
     // no connection, or a server that cannot answer now: the report waits on the device, under the same key
     if (!(await write("feedback-reports.create", input, key))) return;
     await dropEarlier();
-    left((unreachable ? m.feedback_offline_toast : m.feedback_waiting_toast)());
+    left((unreachable ? m.feedback_offline_toast : m.feedback_waiting_toast)(), "queued");
   };
 
   /* met today: here a moment ago, or kept on the device from an earlier try of today (the page was left and opened again) */

@@ -10,6 +10,8 @@ import {
   type When,
 } from "@nabom/domain";
 import { useMemo } from "react";
+import posthog from "posthog-js";
+import { posthogEnabled } from "~/routes/__root.tsx";
 import { useSync } from "~/shared/sync/index.ts";
 import type { Entry } from "./entry.ts";
 import type { Category, Placement, PlanItem } from "~/shared/api/index.ts";
@@ -140,7 +142,12 @@ export const useScheduleActions = (): ScheduleActions => {
               to,
               today,
             });
-      if (sent)
+      if (sent) {
+        if (posthogEnabled)
+          posthog.capture("plan_item_postponed", {
+            target: to.kind,
+            is_recurring: entry.ref.kind === "occurrence",
+          });
         showToast({
           message:
             to.kind === "date"
@@ -148,6 +155,7 @@ export const useScheduleActions = (): ScheduleActions => {
               : m.day_postponed_someday_toast(),
           action: { label: m.common_undo(), onClick: () => void revert(entry, true) },
         });
+      }
       return sent;
     };
 
@@ -176,8 +184,8 @@ export const useScheduleActions = (): ScheduleActions => {
     };
 
     return {
-      add: ({ title, category, on, when, memo, place, outdoor, parent }) =>
-        write("plan-items.create", {
+      add: async ({ title, category, on, when, memo, place, outdoor, parent }) => {
+        const sent = await write("plan-items.create", {
           id: newId("itm"),
           title,
           category,
@@ -187,18 +195,24 @@ export const useScheduleActions = (): ScheduleActions => {
           ...(place === undefined || place.text.trim() === "" ? {} : { place }),
           ...(outdoor === true ? { outdoor } : {}),
           ...(parent === undefined ? {} : { parent }),
-        }),
-      addSeries: ({ title, category, start, rrule, when }) =>
-        write("plan-series.create", {
+        });
+        if (sent && posthogEnabled) posthog.capture("plan_item_created", { placement: "date" });
+        return sent;
+      },
+      addSeries: async ({ title, category, start, rrule, when }) => {
+        const sent = await write("plan-series.create", {
           id: newId("ser"),
           title,
           category,
           rrule,
           start,
           ...(when === undefined ? {} : { when }),
-        }),
-      addToSomeday: ({ title, category, memo, place, outdoor, parent }) =>
-        write("plan-items.create", {
+        });
+        if (sent && posthogEnabled) posthog.capture("plan_series_created");
+        return sent;
+      },
+      addToSomeday: async ({ title, category, memo, place, outdoor, parent }) => {
+        const sent = await write("plan-items.create", {
           id: newId("itm"),
           title,
           category,
@@ -207,7 +221,10 @@ export const useScheduleActions = (): ScheduleActions => {
           ...(place === undefined || place.text.trim() === "" ? {} : { place }),
           ...(outdoor === true ? { outdoor } : {}),
           ...(parent === undefined ? {} : { parent }),
-        }),
+        });
+        if (sent && posthogEnabled) posthog.capture("plan_item_created", { placement: "someday" });
+        return sent;
+      },
       repeatMonthly: (entry) =>
         entry.ref.kind === "item"
           ? write("plan-items.repeat", {
@@ -216,16 +233,23 @@ export const useScheduleActions = (): ScheduleActions => {
               rrule: monthlyRrule(partsOf(entry.on).day),
             })
           : Promise.resolve(false),
-      toggle: (entry) => {
+      toggle: async (entry) => {
         const today = todayOf();
-        if (entry.ref.kind === "item")
-          return entry.state === "done"
-            ? write("plan-items.reopen", { id: entry.ref.id })
-            : write("plan-items.complete", { id: entry.ref.id, today });
-        const ref = { seriesId: entry.ref.seriesId, date: entry.ref.date };
-        return entry.state === "done"
-          ? write("occurrences.reopen", ref)
-          : write("occurrences.complete", { ...ref, today });
+        const sent =
+          entry.ref.kind === "item"
+            ? entry.state === "done"
+              ? await write("plan-items.reopen", { id: entry.ref.id })
+              : await write("plan-items.complete", { id: entry.ref.id, today })
+            : entry.state === "done"
+              ? await write("occurrences.reopen", { seriesId: entry.ref.seriesId, date: entry.ref.date })
+              : await write("occurrences.complete", {
+                  seriesId: entry.ref.seriesId,
+                  date: entry.ref.date,
+                  today,
+                });
+        if (sent && entry.state !== "done" && posthogEnabled)
+          posthog.capture("plan_item_completed", { is_recurring: entry.ref.kind === "occurrence" });
+        return sent;
       },
       checkSomeday: async (item) => {
         const sent = await write("plan-items.complete", {
@@ -233,7 +257,8 @@ export const useScheduleActions = (): ScheduleActions => {
           today: todayOf(),
           seen: seenOf(item),
         });
-        if (sent)
+        if (sent) {
+          if (posthogEnabled) posthog.capture("plan_item_completed", { is_recurring: false });
           showToast({
             message: m.someday_checked_toast(),
             timeout: CHECKED_TOAST_MS,
@@ -242,6 +267,7 @@ export const useScheduleActions = (): ScheduleActions => {
               onClick: () => void write("plan-items.reopen", { id: item.id }),
             },
           });
+        }
         return sent;
       },
       uncheckSomeday: (item) => write("plan-items.reopen", { id: item.id }),

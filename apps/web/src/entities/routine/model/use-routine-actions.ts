@@ -5,6 +5,8 @@
  */
 import type { RoutineColor } from "@nabom/domain";
 import { useMemo } from "react";
+import posthog from "posthog-js";
+import { posthogEnabled } from "~/routes/__root.tsx";
 import { newId } from "~/shared/lib/ids.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useSync } from "~/shared/sync/index.ts";
@@ -40,14 +42,17 @@ export const useRoutineActions = (): RoutineActions => {
   const { write } = useSync();
   return useMemo(
     () => ({
-      add: ({ name, color, days }) =>
-        write("routines.create", {
+      add: async ({ name, color, days }) => {
+        const sent = await write("routines.create", {
           id: newId("rtn"),
           name,
           color,
           days: [...days],
           today: todayOf(),
-        }),
+        });
+        if (sent && posthogEnabled) posthog.capture("routine_created", { days_count: days.length });
+        return sent;
+      },
       revise: (id, { name, color, days }) =>
         write("routines.update", {
           id,
@@ -56,10 +61,17 @@ export const useRoutineActions = (): RoutineActions => {
           ...(days === undefined ? {} : { days: [...days] }),
           today: todayOf(),
         }),
-      archive: (id) => write("routines.archive", { id, today: todayOf() }),
+      archive: async (id) => {
+        const sent = await write("routines.archive", { id, today: todayOf() });
+        if (sent && posthogEnabled) posthog.capture("routine_archived");
+        return sent;
+      },
       reorder: (order) => write("routines.reorder", { order: [...order], today: todayOf() }),
-      stick: (routineId, on) =>
-        write("stickers.create", { id: newId("stk"), routineId, on, today: todayOf() }),
+      stick: async (routineId, on) => {
+        const sent = await write("stickers.create", { id: newId("stk"), routineId, on, today: todayOf() });
+        if (sent && posthogEnabled) posthog.capture("routine_completed");
+        return sent;
+      },
       unstick: (stickerId) => write("stickers.delete", { id: stickerId }),
       rest: async ({ routines, from, to, reviewOn }) => {
         const id = newId("rst");

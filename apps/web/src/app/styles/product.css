@@ -7,8 +7,9 @@
  * A kind has three steps (docs/design/visual-v4/01-tokens-delta.md 2.2): `soft` is the face of a block, a row, a tag; `mark` is
  * what a dot, a band or a bar of progress is drawn in (1.24 to 1.72 against the paper: a meaning is never in the
  * colour alone); `ink` is the text and the empty ring on a soft face. The kinds are those of a plan item: todo (mint),
- * appointment (peach), anniversary (butter, the 이벤트), important (sky), fixed (lilac). The dark values are the light
- * ones until a dark screen is drawn.
+ * appointment (peach), anniversary (butter, the 이벤트), important (sky), fixed (lilac). In the dark the `soft` face is a deep tint of the
+ * kind (as dark as `tile`, so the cream text of the paper reads on it at 4.5:1 or more: `test/kind-dark-contrast.test.ts`),
+ * `ink` is a light tint of it, and `mark` stays as bright as it is on the light paper.
  */
 :root {
   --kind-todo-soft: oklch(0.94 0.05 135);
@@ -32,21 +33,21 @@
 }
 
 .dark {
-  --kind-todo-soft: oklch(0.94 0.05 135);
+  --kind-todo-soft: oklch(0.32 0.045 135);
   --kind-todo-mark: oklch(0.83 0.12 136);
-  --kind-todo-ink: oklch(0.47 0.11 142);
-  --kind-appointment-soft: oklch(0.935 0.04 45);
+  --kind-todo-ink: oklch(0.86 0.1 136);
+  --kind-appointment-soft: oklch(0.32 0.04 45);
   --kind-appointment-mark: oklch(0.82 0.095 42);
-  --kind-appointment-ink: oklch(0.5 0.11 40);
-  --kind-anniversary-soft: oklch(0.955 0.065 95);
+  --kind-appointment-ink: oklch(0.86 0.09 42);
+  --kind-anniversary-soft: oklch(0.32 0.05 90);
   --kind-anniversary-mark: oklch(0.88 0.13 93);
-  --kind-anniversary-ink: oklch(0.5 0.1 80);
-  --kind-important-soft: oklch(0.94 0.035 240);
+  --kind-anniversary-ink: oklch(0.88 0.11 93);
+  --kind-important-soft: oklch(0.32 0.04 240);
   --kind-important-mark: oklch(0.82 0.08 240);
-  --kind-important-ink: oklch(0.5 0.11 245);
-  --kind-fixed-soft: oklch(0.935 0.038 305);
+  --kind-important-ink: oklch(0.86 0.08 240);
+  --kind-fixed-soft: oklch(0.32 0.045 305);
   --kind-fixed-mark: oklch(0.82 0.08 305);
-  --kind-fixed-ink: oklch(0.5 0.11 305);
+  --kind-fixed-ink: oklch(0.86 0.08 305);
   --sticker-edge: oklch(0.94 0.01 78);
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);

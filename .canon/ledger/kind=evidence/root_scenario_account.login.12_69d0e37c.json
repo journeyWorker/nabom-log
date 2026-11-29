@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-28T05:19:50.844603Z",
+  "attachments": [
+    {
+      "case": "coming back from Google > account.login.12: a person who signed in with Google before comes back through the callback, is signed in and whoami answers with them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/hotfix-auth/junit.xml",
+      "sha256": "69b91c0cfc3ec4c7d4da5ca16a95e69442b020c9cbaade3184f378a9597bef1b"
+    }
+  ],
+  "code_tree": "2fd1a0dec28548835036ca43da7e8e748679cae0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/hotfix-auth/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "account.login.12 test passes"
+  },
+  "evidence_sha": "4fd9177308ef8e87235b8c6acd0c9fc9b7a42c55",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 30,
+  "scenario_id": "account.login.12",
+  "schema": 1,
+  "staging_id": "a804829c",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

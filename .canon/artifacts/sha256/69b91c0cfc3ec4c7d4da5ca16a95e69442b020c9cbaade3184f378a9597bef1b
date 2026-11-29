@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="1.30324775">
+    <testsuite name="apps/api/test/account-google.test.ts" timestamp="2026-11-28T05:19:50.343Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="1.30324775">
+        <testcase classname="apps/api/test/account-google.test.ts" name="coming back from Google &gt; account.login.12: a person who signed in with Google before comes back through the callback, is signed in and whoami answers with them" time="0.318196667">
+            <system-out>
+[14:19:49.775] INFO (#25) http.span=91ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[14:19:49.982] INFO (#37) http.span=19ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-google.test.ts" name="coming back from Google &gt; account.login.13: an invited, verified Google account signing in for the first time through the callback is made a person and signed in" time="0.154178792">
+            <system-out>
+[14:19:50.037] INFO (#38) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[14:19:50.139] INFO (#44) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-google.test.ts" name="coming back from Google &gt; account.login.14: a Google account that is not invited or not verified coming back through the callback is sent back with a reason, makes no person and is not a server error" time="0.166805083">
+            <system-out>
+[14:19:50.250] INFO (#47) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <system-err>
+2026-11-28T05:19:50.209Z ERROR [Better Auth]: unable_to_create_user
+
+2026-11-28T05:19:50.308Z ERROR [Better Auth]: unable_to_create_user
+
+            </system-err>
+        </testcase>
+    </testsuite>
+</testsuites>

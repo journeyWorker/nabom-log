@@ -121,3 +121,36 @@ Feature: account login
     Given 캘린더를 본 사람을 서버가 이제 로그인한 사람으로 알지 못한다
     When 앱을 다시 연다
     Then 로그인 화면이 열려 Google로 로그인이 보이고 보았던 캘린더는 열리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-28T05:19:19Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
+  @subject:account
+  @lane:behavior
+  @case:happy
+  @flow:google-login.F1
+  @account.login.12
+  Scenario: 전에 Google로 가입한 사람이 콜백으로 돌아오면 로그인되고 whoami가 그 사람을 답한다
+    Given 전에 Google로 가입한 초대된 사람이 있다
+    When Google에서 돌아오는 콜백으로 다시 들어온다
+    Then 계정의 주인을 읽어 로그인되고 오류 없이 돌아가며 whoami가 답하고 사람은 하나다
+
+  # canon: {"schema":1,"at":"2026-11-28T05:19:20Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
+  @subject:account
+  @lane:behavior
+  @case:happy
+  @flow:google-login.F1
+  @account.login.13
+  Scenario: 초대된 인증된 Google 계정이 콜백으로 처음 들어오면 사람이 만들어지고 로그인된다
+    Given 초대된 인증된 이메일의 Google 계정이 있고 가입한 적이 없다
+    When Google에서 돌아오는 콜백으로 처음 들어온다
+    Then 사람과 Google 계정이 만들어지고 로그인된다
+
+  # canon: {"schema":1,"at":"2026-11-28T05:19:21Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
+  @subject:account
+  @lane:behavior
+  @case:failure
+  @flow:google-login.F2
+  @account.login.14
+  Scenario: 초대 없거나 인증 안 된 Google 계정이 콜백으로 오면 이유와 함께 돌려보내고 서버 오류가 아니며 사람이 만들어지지 않는다
+    Given 초대에 없는 이메일과 초대됐지만 인증 안 된 이메일의 Google 계정이 있다
+    When 각각 Google에서 돌아오는 콜백으로 들어온다
+    Then 둘 다 오류 이유와 함께 돌려보내지고 서버 오류가 아니며 사람이 만들어지지 않는다

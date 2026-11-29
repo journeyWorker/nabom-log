@@ -24,14 +24,19 @@ export interface AuthConfig {
 }
 
 /**
- * What better-auth's drizzle adapter needs to read a session with its user in one statement (its `joins` option): the
- * tables under the model names it uses and the relations it joins by. Without them a session is two reads.
+ * What better-auth's drizzle adapter needs to read a row with the row it belongs to in one statement (its `joins` option):
+ * the tables under the model names it uses and the relations it joins by. Without them a session is two reads, and a
+ * relation that is missing is not slower but an error. better-auth joins exactly these (`internal-adapter` of 1.7, every
+ * `join:` of it): a session with its `user`, an account with its `user` (who owns the Google account that came back), and
+ * a user with its `account`s. `verification` is never joined. A new better-auth version is read for its joins again.
  */
 const authRelations = defineRelations(
   { user: authUser, session: authSession, account: authAccount },
   (r) => ({
     session: { user: r.one.user({ from: r.session.userId, to: r.user.id }) },
-    // read with a user by the test sign-in (a password account); better-auth names it by the model, plural
+    // read with the account that came back from Google: whose it is (`findAccountOwnerByKey`)
+    account: { user: r.one.user({ from: r.account.userId, to: r.user.id }) },
+    // read with a user by sign-in by password and by linking an account; better-auth names it by the model, plural
     user: { accounts: r.many.account({ from: r.user.id, to: r.account.userId }) },
   }),
 );

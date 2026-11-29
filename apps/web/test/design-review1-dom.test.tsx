@@ -426,6 +426,8 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
           .hasAttribute("inert"),
         name,
       ).toBe(true);
+      // the form is drawn once the device has read its draft (a wait stands in its place until then)
+      await waitFor(() => expect(page?.querySelector("[data-form-scope]"), name).not.toBeNull());
       const body = page?.querySelector("[data-form-scope]") as HTMLElement;
       expect(classesOf(body), name).toContain("pt-formtop");
       // no screen puts a padding or a margin of its own over the first thing of the form

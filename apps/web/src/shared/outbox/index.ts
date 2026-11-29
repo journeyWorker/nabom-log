@@ -20,7 +20,6 @@ export {
   compact,
   enqueue,
   flush,
-  pendingRows,
   sendDirect,
   type FlushHooks,
   type FlushStop,
@@ -47,7 +46,8 @@ export {
 export { UnsentMark, useUnsentAt } from "./unsent.tsx";
 export { RefusalLines } from "./refusal-lines.tsx";
 export { dropPhoto, keepPhoto } from "./photos.ts";
+export { usePendingPhotoUrl } from "./photo-files.ts";
 export { usePhotoProgress } from "./photo-progress.ts";
-export type { OutboxRow, PhotoRow, RejectedRow } from "./db.ts";
+export type { OutboxRow, PhotoMeta, PhotoRow, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";
 export { moveLegacyStore } from "./legacy-store.ts";

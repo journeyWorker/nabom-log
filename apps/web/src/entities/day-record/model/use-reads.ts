@@ -13,13 +13,15 @@ import {
   daysGet,
   daysList,
   emotionsList,
+  MONTH_FRESH_MS,
+  MONTH_GC_MS,
   photosList,
   queryKeyOf,
   readCouldNotBeMade,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import type { LocalDate, YearMonth } from "~/shared/lib/dates.ts";
-import { usePendingPhotos, useShownWrites, type PhotoRow } from "~/shared/outbox/index.ts";
+import { usePendingPhotos, useShownWrites } from "~/shared/outbox/index.ts";
 import { applyPending, dayOfSummary, photosAfter, summariesAfter } from "./overlay.ts";
 import { dayPhotosInput, EMOTIONS_INPUT, monthInput } from "./queries.ts";
 
@@ -90,19 +92,29 @@ export interface MonthDays extends ReadState {
 }
 
 /** What a calendar reads of a month: the days that hold something and the days that have a photo. */
-export const useMonthDays = (month: YearMonth): MonthDays => {
+export const useMonthDays = (
+  month: YearMonth,
+  options: { readonly enabled?: boolean } = {},
+): MonthDays => {
   const input = monthInput(month);
+  const enabled = options.enabled ?? true;
   const days = useQuery({
     queryKey: queryKeyOf(daysList, input),
     queryFn: ({ signal }) => callAll(daysList, input, signal),
     placeholderData: (previous) => previous,
     select: (page) => page.items,
+    enabled,
+    gcTime: MONTH_GC_MS,
+    staleTime: MONTH_FRESH_MS,
   });
   const photos = useQuery({
     queryKey: queryKeyOf(photosList, input),
     queryFn: ({ signal }) => callAll(photosList, input, signal),
     placeholderData: (previous) => previous,
     select: (page) => page.items,
+    enabled,
+    gcTime: MONTH_GC_MS,
+    staleTime: MONTH_FRESH_MS,
   });
   const emotions = useEmotionList();
   const writes = useWrites(
@@ -161,9 +173,9 @@ export const useDayRecord = (day: LocalDate): DayRecordRead => {
   };
 };
 
-/** A photo on a day: its place, and its files while they are still on this device. */
+/** A photo on a day: its place, and whether its files are still on this device (the tile that draws it reads them). */
 export interface DayPhoto extends PhotoState {
-  readonly local?: PhotoRow;
+  readonly waiting?: true;
 }
 
 export interface DayPhotos extends ReadState {
@@ -182,12 +194,11 @@ export const useDayPhotos = (day: LocalDate): DayPhotos => {
   const writes = useWrites(read.dataUpdatedAt);
   const waiting = usePendingPhotos(useViewer().data?.id);
   const photos = useMemo(() => {
-    const files = new Map(waiting.map((photo) => [photo.id, photo]));
+    const files = new Set(waiting.map((photo) => photo.id));
     return photosAfter({ photos: read.data }, writes)
       .filter((photo) => photo.day === day)
       .map((photo): DayPhoto => {
-        const local = files.get(photo.id);
-        return local === undefined ? photo : { ...photo, local };
+        return files.has(photo.id) ? { ...photo, waiting: true } : photo;
       });
   }, [read.data, writes, waiting, day]);
   return { photos, ...combine(read) };

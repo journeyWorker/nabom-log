@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
+import { REGIONS } from "@nabom/domain";
 import { signInAs, startApi, type StartedApi, testNow } from "../../../tools/test-support/api.ts";
 import { as, person, TODAY } from "./support.ts";
 import {
@@ -132,6 +133,23 @@ describe("weather: taking the forecasts", () => {
     expect(kma.calls).toHaveLength(1);
   });
 
+  test("weather.forecast.07: a service that does not answer is asked three times in a run, not once for every place", async () => {
+    const grids = new Map<string, string>();
+    for (const region of REGIONS)
+      if (!grids.has(`${region.nx},${region.ny}`))
+        grids.set(`${region.nx},${region.ny}`, region.code);
+    const codes = [...grids.values()].slice(0, 6);
+    for (const [at, code] of codes.entries()) {
+      const who = await person(api, boss, `grid${String(at)}`);
+      await atKst(TODAY, "05:15", () => choose(who.cookie, code));
+    }
+    await api.db.prepare("DELETE FROM forecast_short").run();
+    kma.weather.mode = "down";
+    kma.calls.length = 0;
+    await atKst(TODAY, "08:15", () => api.refreshWeather());
+    expect(kma.calls.length).toBe(3);
+  });
+
   test("weather.forecast.05: a forecast of two pages is read whole", async () => {
     kma.weather.reach = 84;
     await atKst(TODAY, "05:15", () => choose(boss));
@@ -248,6 +266,9 @@ describe("weather: reading the days", () => {
       await choose(boss);
       const only = await daysOf(boss, { on: { $eq: day(1) } });
       expect(only.map((each) => each.on)).toEqual([day(1)]);
+      // a place nobody has read yet is empty for this read and taken after it: the next read has it (a screen reads again)
+      expect(await daysOf(boss, { region: { $eq: ULLEUNG } })).toEqual([]);
+      await api.idle();
       const elsewhere = await daysOf(boss, { region: { $eq: ULLEUNG } });
       expect(elsewhere.length).toBeGreaterThan(0);
       expect(await countOf(api, "forecast_short")).toBe(2);

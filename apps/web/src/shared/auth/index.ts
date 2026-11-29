@@ -12,11 +12,13 @@ export {
 export { forgetReads, lapseSession, wipeDevice } from "./forget.ts";
 export { personalKey } from "./personal.ts";
 export {
+  bringReadsBack,
   CACHE_VERSION,
-  closingPersister,
+  forgetSavedReads,
   KEEP_FOR,
+  keepReadsOnDevice,
   prepareCache,
-  queryPersister,
   verdictOf,
+  type KeptReads,
 } from "./persist.ts";
 export { knownViewer, useViewer, viewerQuery } from "./viewer.ts";

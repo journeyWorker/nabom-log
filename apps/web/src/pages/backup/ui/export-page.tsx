@@ -93,6 +93,7 @@ export function ExportPage() {
             waiting={exported.pendingPhotos}
             online={online}
             onClick={() => void exported.photos.press()}
+            onCancel={exported.photos.cancel}
           />
           <StartButton
             variant="outline"

@@ -1,8 +1,9 @@
 /**
- * The query cache's copy on the device: TanStack Query's cache is kept in the `queryCache` table of the person's own
- * store (`nabom:<owner>`, the one the device has open) so a closed app shows its last read. Beside it is one small row,
- * who read it, with which version of the contract and when the app was last opened. At the next open `prepareCache`
- * decides from that row whether the copy may be read (decisions D27, ADR 0008 decision 10):
+ * The query cache's copy on the device: the reads TanStack Query holds are kept in the `queryCache` table of the person's
+ * own store (`nabom:<owner>`, the one the device has open) so a closed app shows its last read. A read is a row of its
+ * own (`q:<queryHash>`), so a read that lands writes that row and no other, and a window that opens reads rows back;
+ * beside them is one small row, who read them, with which version of the contract and when the app was last opened. At
+ * the next open `prepareCache` decides from that row whether the copy may be read (decisions D27, ADR 0008 decision 10):
  *
  * - another version of the contract than the app's: the copy is dropped, never read;
  * - not the person the device last had signed in, or nobody (a sign-out, the server's 401/403): dropped;
@@ -13,16 +14,17 @@
  * tables and nothing in this file touches them. With no mark of who was last here there is no store open, so there is
  * nothing to read, keep or drop.
  *
- * The installed app and every tab each hold their own cache in memory and all save it into this one row. A save keeps,
- * of every read, the one made last, whichever window made it (`mergeReads`, inside the transaction that writes): a
- * window that holds an older read of a day (a tab left behind, an app that was not told of a write another window sent)
- * saves it with the rest of its cache and must not put it over what another window read after the write.
+ * The installed app and every tab each hold their own cache in memory and all save into these rows. A row keeps the
+ * read made last, whichever window made it (`keeps`, inside the transaction that writes): a window that holds an older
+ * read of a day (a tab left behind, an app that was not told of a write another window sent) saves it only when it
+ * reads it again, and must not put it over what another window read after the write. The rows are the app's own: they
+ * are written as the reads are held and read back as they were written, never checked against a schema (what comes from
+ * the server was checked when it came).
  */
 import { CONTRACT_VERSION } from "@nabom/contract";
+import { hydrate, type DehydratedState, type Query, type QueryClient } from "@tanstack/react-query";
 import { Result, Schema } from "effect";
-import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
-import type { AsyncStorage } from "@tanstack/react-query-persist-client";
-import { openStore, openStoreOf, type NabomDb } from "../outbox/db.ts";
+import { openStore, openStoreOf, type CacheRow, type NabomDb } from "../outbox/db.ts";
 import { lastViewer } from "./device.ts";
 
 export const CACHE_VERSION = String(CONTRACT_VERSION);
@@ -30,8 +32,15 @@ const DAY = 24 * 60 * 60 * 1000;
 /** How long a copy that nothing was sent from stays on a device nobody opens. */
 export const KEEP_FOR = 30 * DAY;
 
-const CLIENT_KEY = "nabom-query-cache";
+/** The row of a read is `q:<queryHash>`. */
+const READ_ROW = "q:";
+/** Where the whole copy was one row (the app of before): it is split into rows at the first open. */
+const OLD_COPY_KEY = "nabom-query-cache";
 const META_KEY = "nabom-query-meta";
+/** The reads that land are saved together, at most once in this long. */
+const SAVE_WAIT_MS = 1000;
+/** The longest a restore holds the thread of the screen before it lets it draw. */
+const SLICE_MS = 8;
 
 const decodeMeta = Schema.decodeUnknownResult(
   Schema.fromJsonString(
@@ -55,92 +64,198 @@ const readMeta = async (store: NabomDb): Promise<Meta | undefined> => {
 const writeMeta = (store: NabomDb, meta: Meta): Promise<unknown> =>
   store.queryCache.put({ key: META_KEY, value: JSON.stringify(meta) });
 
-/** What is left of the rest of an object the copy holds: kept as it was written, never looked at. */
-const Rest = [Schema.Record(Schema.String, Schema.Unknown)] as const;
+const readRowKey = (queryHash: string): string => `${READ_ROW}${queryHash}`;
 
-/** One read of a saved copy: only its name and the moment it was read are looked at, the rest of it is kept as written. */
-const SavedRead = Schema.StructWithRest(
-  Schema.Struct({
-    queryHash: Schema.String,
-    state: Schema.StructWithRest(Schema.Struct({ dataUpdatedAt: Schema.Finite }), Rest),
+/** The row a read is kept as: what it holds and when it was read (`at`, the one thing the rows are compared by). */
+export const rowOf = (query: Query): CacheRow => ({
+  key: readRowKey(query.queryHash),
+  at: query.state.dataUpdatedAt,
+  value: JSON.stringify({
+    queryKey: query.queryKey,
+    queryHash: query.queryHash,
+    state: {
+      data: query.state.data,
+      dataUpdateCount: query.state.dataUpdateCount,
+      dataUpdatedAt: query.state.dataUpdatedAt,
+    },
   }),
-  Rest,
-);
+});
 
-/** A copy TanStack's `persistQueryClientSave` made: the version it was made for, and the reads in it. */
-const decodeSaved = Schema.decodeUnknownResult(
-  Schema.fromJsonString(
-    Schema.StructWithRest(
-      Schema.Struct({
-        buster: Schema.String,
-        clientState: Schema.StructWithRest(
-          Schema.Struct({ queries: Schema.Array(SavedRead) }),
-          Rest,
-        ),
-      }),
-      Rest,
-    ),
-  ),
-);
+/** Whether `mine` is to replace the row `held` (the one another window, or this one before, saved): the read made last stays, `mine` when they were made at the same moment. Pure. */
+export const keeps = (held: CacheRow | undefined, mine: CacheRow): boolean =>
+  held?.at === undefined || held.at <= (mine.at ?? 0);
 
-/**
- * The copy to keep when `mine` is saved over `held`, the copy another window (or this one, before) saved: the reads of
- * both, and of each read the one made last (`mine` when they were made at the same moment). A read of `held` older
- * than `KEEP_FOR` is let go, as one of `mine` is (`query-client.ts`). `mine` as it is when either is not a copy of this
- * version: there is nothing to keep of what cannot be read. Pure.
- */
-export const mergeReads = (held: string | undefined, mine: string, now: number): string => {
-  const before = held === undefined ? undefined : decodeSaved(held);
-  const after = decodeSaved(mine);
-  if (before === undefined || !Result.isSuccess(before) || !Result.isSuccess(after)) return mine;
-  if (before.success.buster !== after.success.buster) return mine;
-  const latest = new Map<string, (typeof SavedRead)["Type"]>();
-  for (const read of before.success.clientState.queries)
-    if (now - read.state.dataUpdatedAt <= KEEP_FOR) latest.set(read.queryHash, read);
-  for (const read of after.success.clientState.queries) {
-    const kept = latest.get(read.queryHash);
-    if (kept === undefined || kept.state.dataUpdatedAt <= read.state.dataUpdatedAt)
-      latest.set(read.queryHash, read);
-  }
-  return JSON.stringify({
-    ...after.success,
-    clientState: { ...after.success.clientState, queries: [...latest.values()] },
+/** One read as its row holds it: the data is kept as it was written and never looked into (it was checked when it came from the server). */
+const SavedRead = Schema.Struct({
+  queryKey: Schema.Array(Schema.Unknown),
+  queryHash: Schema.String,
+  state: Schema.Struct({
+    data: Schema.Unknown,
+    dataUpdateCount: Schema.Finite,
+    dataUpdatedAt: Schema.Finite,
+  }),
+});
+const decodeRow = Schema.decodeUnknownResult(Schema.fromJsonString(SavedRead));
+
+/** What `hydrate` takes of a row: a read that was made, as it was. A row that cannot be read is no read. */
+const readOf = (value: string): DehydratedState["queries"][number] | undefined => {
+  const decoded = decodeRow(value);
+  if (!Result.isSuccess(decoded)) return undefined;
+  const saved = decoded.success;
+  return {
+    queryKey: saved.queryKey,
+    queryHash: saved.queryHash,
+    dehydratedAt: saved.state.dataUpdatedAt,
+    state: {
+      ...saved.state,
+      error: null,
+      errorUpdateCount: 0,
+      errorUpdatedAt: 0,
+      fetchFailureCount: 0,
+      fetchFailureReason: null,
+      fetchMeta: null,
+      isInvalidated: false,
+      status: "success",
+      fetchStatus: "idle",
+    },
+  };
+};
+
+/** Puts the reads that changed into their rows, each only when it is the latest made, and stamps the copy as opened now. */
+const saveRows = async (queries: ReadonlyArray<Query>): Promise<void> => {
+  // nobody is signed in (a sign-out, the server's 401/403): a read still on its way is not kept for no one; and only
+  // into the store of the person it is read for, never into one the device has open for someone else
+  const owner = lastViewer()?.id;
+  const store = owner === undefined ? undefined : openStoreOf(owner);
+  if (owner === undefined || store === undefined) return;
+  const mine = queries.map(rowOf);
+  await store.transaction("rw", store.queryCache, async () => {
+    const held = await store.queryCache.bulkGet(mine.map((row) => row.key));
+    const latest = mine.filter((row, index) => keeps(held[index], row));
+    if (latest.length > 0) await store.queryCache.bulkPut(latest);
+    await writeMeta(store, { owner, version: CACHE_VERSION, openedAt: Date.now() });
   });
 };
 
-const storage: AsyncStorage<string> = {
-  getItem: async (key) => (await openStore()?.store.queryCache.get(key))?.value ?? null,
-  setItem: async (key, value) => {
-    // nobody is signed in (a sign-out, the server's 401/403): a read still on its way is not kept for no one; and only
-    // into the store of the person it is read for, never into one the device has open for someone else
-    const owner = lastViewer()?.id;
-    const store = owner === undefined ? undefined : openStoreOf(owner);
-    if (owner === undefined || store === undefined) return;
-    await store.transaction("rw", store.queryCache, async () => {
-      const held = await store.queryCache.get(key);
-      await store.queryCache.put({ key, value: mergeReads(held?.value, value, Date.now()) });
-      await writeMeta(store, { owner, version: CACHE_VERSION, openedAt: Date.now() });
-    });
-  },
-  removeItem: async (key) => {
-    const store = openStore()?.store;
-    if (store === undefined) return;
-    await store.transaction("rw", store.queryCache, async () => {
-      await store.queryCache.delete(key);
-      await store.queryCache.delete(META_KEY);
-    });
-  },
+export interface KeptReads {
+  /** Saves what changed at once: for the moment the app goes to the back or away, when there may be no later save. */
+  readonly saveNow: () => Promise<void>;
+}
+
+/**
+ * Keeps the reads on the device as they land: a read that landed is saved a moment later (with the ones that landed in
+ * that moment), and only the reads that landed and `kept` says are for the device, never the whole cache. A read that
+ * `kept` leaves out is in no row, which is the point: the screen that asks it again reads it.
+ */
+export const keepReadsOnDevice = (
+  client: QueryClient,
+  kept: (query: Query) => boolean,
+): KeptReads => {
+  const changed = new Map<string, Query>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const saveNow = async (): Promise<void> => {
+    clearTimeout(timer);
+    timer = undefined;
+    const queries = [...changed.values()].filter(
+      (query) => query.state.data !== undefined && kept(query),
+    );
+    changed.clear();
+    if (queries.length === 0) return;
+    // failure-policy: a save that did not go leaves the rows as they were; the next read that lands saves it again
+    await saveRows(queries).catch(() => undefined);
+  };
+  client.getQueryCache().subscribe((event) => {
+    if (event.type !== "updated" || event.action.type !== "success") return;
+    changed.set(event.query.queryHash, event.query);
+    timer ??= setTimeout(() => void saveNow(), SAVE_WAIT_MS);
+  });
+  return { saveNow };
 };
 
-/** Saves the cache at most once a second (TanStack's default wait between saves): every read that lands is a change. */
-export const queryPersister = createAsyncStoragePersister({ key: CLIENT_KEY, storage });
-
-/** Saves at once, with no wait after the last save: for the moment the app goes to the back or away, when there may be no later save. */
-export const closingPersister = createAsyncStoragePersister({
-  key: CLIENT_KEY,
-  storage,
-  throttleTime: 0,
+/** The copy of the app of before: one row that holds every read; only the reads' names and moments are looked at. */
+const OldRead = Schema.Struct({
+  queryHash: Schema.String,
+  queryKey: Schema.Array(Schema.Unknown),
+  state: Schema.Struct({
+    data: Schema.Unknown,
+    dataUpdatedAt: Schema.Finite,
+    dataUpdateCount: Schema.optionalKey(Schema.Finite),
+  }),
 });
+const decodeOldRead = Schema.decodeUnknownResult(OldRead);
+const decodeOldCopy = Schema.decodeUnknownResult(
+  Schema.fromJsonString(
+    Schema.Struct({ clientState: Schema.Struct({ queries: Schema.Array(Schema.Unknown) }) }),
+  ),
+);
+
+/** The app of before kept every read in one row: it is split into rows, once, and that row goes. A copy that cannot be read is let go, as a copy of another version is. */
+const splitOldCopy = async (store: NabomDb): Promise<void> => {
+  const old = await store.queryCache.get(OLD_COPY_KEY);
+  if (old === undefined) return;
+  const rows: Array<CacheRow> = [];
+  const copy = decodeOldCopy(old.value);
+  for (const each of Result.isSuccess(copy) ? copy.success.clientState.queries : []) {
+    const read = decodeOldRead(each);
+    if (!Result.isSuccess(read)) continue;
+    const saved = read.success;
+    rows.push({
+      key: readRowKey(saved.queryHash),
+      at: saved.state.dataUpdatedAt,
+      value: JSON.stringify({
+        queryKey: saved.queryKey,
+        queryHash: saved.queryHash,
+        state: {
+          data: saved.state.data,
+          dataUpdateCount: saved.state.dataUpdateCount ?? 1,
+          dataUpdatedAt: saved.state.dataUpdatedAt,
+        },
+      }),
+    });
+  }
+  await store.transaction("rw", store.queryCache, async () => {
+    const held = await store.queryCache.bulkGet(rows.map((row) => row.key));
+    await store.queryCache.bulkPut(rows.filter((row, index) => keeps(held[index], row)));
+    await store.queryCache.delete(OLD_COPY_KEY);
+  });
+};
+
+const slice = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
+/**
+ * Brings the reads back from their rows into `client`, a slice of a few milliseconds at a time so the screen is drawn
+ * between them. A row older than `KEEP_FOR` is let go instead. A read the client already holds newer stays (`hydrate`).
+ */
+export const bringReadsBack = async (client: QueryClient): Promise<void> => {
+  const store = openStore()?.store;
+  if (store === undefined) return;
+  await splitOldCopy(store);
+  const rows = await store.queryCache.where("key").startsWith(READ_ROW).toArray();
+  const now = Date.now();
+  const gone = new Set(rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key));
+  if (gone.size > 0) await store.queryCache.bulkDelete([...gone]);
+  let from = performance.now();
+  for (const row of rows) {
+    if (gone.has(row.key)) continue;
+    const read = readOf(row.value);
+    if (read !== undefined) hydrate(client, { mutations: [], queries: [read] });
+    if (performance.now() - from > SLICE_MS) {
+      await slice();
+      from = performance.now();
+    }
+  }
+};
+
+/** Lets go of every row (and the copy of before) and the mark of whose they are. */
+export const forgetSavedReads = async (): Promise<void> => {
+  const store = openStore()?.store;
+  if (store === undefined) return;
+  await store.transaction("rw", store.queryCache, async () => {
+    await store.queryCache.where("key").startsWith(READ_ROW).delete();
+    await store.queryCache.delete(OLD_COPY_KEY);
+    await store.queryCache.delete(META_KEY);
+  });
+};
 
 export type CacheVerdict = "restore" | "drop";
 
@@ -173,7 +288,7 @@ export const prepareCache = async (): Promise<CacheVerdict> => {
       (await store.photos.where("owner").equals(meta.owner).count()) >
       0;
   const verdict = verdictOf({ meta, viewer: lastViewer()?.id, now: Date.now(), waiting });
-  if (verdict === "drop") await queryPersister.removeClient();
+  if (verdict === "drop") await forgetSavedReads();
   else if (meta !== undefined) await writeMeta(store, { ...meta, openedAt: Date.now() });
   return verdict;
 };

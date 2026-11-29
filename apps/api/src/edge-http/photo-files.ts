@@ -1,4 +1,4 @@
-import { Authenticator, PhotoFiles, type PhotoVariant } from "@nabom/application";
+import { admit, Authenticator, PhotoFiles, type PhotoVariant } from "@nabom/application";
 import {
   failureParts,
   isKnownFailure,
@@ -10,7 +10,7 @@ import { PhotoId } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
 import { Cause, Effect, Result, Schema } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
-import { checkClient, failureResponse, respond } from "./respond.ts";
+import { checkClient, failureResponse, logFailure, respond } from "./respond.ts";
 
 /** Two files of a photo, the form's fields and the boundaries: far over what the two limits add up to, so a flood is stopped at the door. */
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
@@ -52,16 +52,11 @@ const enveloped = <R>(
     // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
     Effect.catchCause((cause) => {
       const failure = Cause.squash(cause);
-      if (isKnownFailure(failure))
-        return Effect.succeed(failureResponse(failureParts(failure), requestId, false));
-      return Effect.logError("photo route failed", cause).pipe(
-        Effect.as(
-          failureResponse(
-            { code: "INTERNAL", message: "the service failed; the cause is in its logs" },
-            requestId,
-            false,
-          ),
-        ),
+      const parts = isKnownFailure(failure)
+        ? failureParts(failure)
+        : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
+      return logFailure("photo route failed", cause).pipe(
+        Effect.as(failureResponse(parts, requestId, false)),
       );
     }),
   );
@@ -73,7 +68,11 @@ const upload = (request: HttpServerRequest.HttpServerRequest) => {
     requestId,
     Effect.gen(function* () {
       yield* checkClient(request);
-      const who = yield* (yield* Authenticator).authenticate(new Headers(request.headers));
+      // the same door every operation goes through: a token that only reads puts no file on the server
+      const who = yield* admit(
+        { effect: "write", audience: ["member"] },
+        yield* (yield* Authenticator).authenticate(new Headers(request.headers)),
+      );
       const type = request.headers["content-type"] ?? "";
       if (!type.toLowerCase().startsWith("multipart/form-data"))
         return yield* new MediaUnsupported({
@@ -115,7 +114,10 @@ const open = (variant: PhotoVariant) => (request: HttpServerRequest.HttpServerRe
   return enveloped(
     requestId,
     Effect.gen(function* () {
-      const who = yield* (yield* Authenticator).authenticate(new Headers(request.headers));
+      const who = yield* admit(
+        { effect: "read", audience: ["member"] },
+        yield* (yield* Authenticator).authenticate(new Headers(request.headers)),
+      );
       const params = yield* HttpRouter.params;
       const id = yield* idOf(params["id"], "/id");
       const file = yield* (yield* PhotoFiles).open(who.id, id, variant);

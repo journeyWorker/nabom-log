@@ -363,3 +363,14 @@ Feature: app calendar
     Given 넓은 창에서 달력을 다음 달로 스크롤했다
     When 같은 순간에 날을 눌러 주소가 바뀐다
     Then 라우터가 스크롤을 되돌려 놓으려 해도 달력은 그 달에 서 있고 머리의 이름도 그 달이다
+
+  # canon: {"schema":1,"at":"2026-11-29T16:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F1
+  @app.calendar.34
+  Scenario: 라우터는 캘린더 탭의 스크롤을 되돌려 놓지 않는다
+    Given 달력 탭에서 다음 달로 스크롤했다
+    When 주소가 바뀌거나 새로 고친다
+    Then 라우터의 공식 옵션이 캘린더 탭만 빼고 달력은 주소의 달에 서며 달력에는 라우터 안쪽을 건드리는 코드가 없다

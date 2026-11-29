@@ -1,0 +1,51 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:34:48.833369Z",
+  "attachments": [
+    {
+      "case": "app.offline.46: one schedule of tries > app.offline.46: five calls that found the server out of reach leave one timer, and the wait doubles once, not five times",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.46: one schedule of tries > app.offline.46: a timer for a recheck takes the place of the backoff's, and cancel leaves none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.46: sendAll stops asking when its time is out > app.offline.46: while another window sends it asks again every recheck, and after the limit it asks no more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.46: sendAll stops asking when its time is out > app.offline.46: it ends as soon as a try is not `elsewhere`",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    }
+  ],
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/ao.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 210,
+  "scenario_id": "app.offline.46",
+  "schema": 1,
+  "staging_id": "48d85d53",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -50,12 +50,18 @@ export const uploadPack = async (input: {
   for (const [at, id] of ids.entries()) {
     if (input.signal.aborted) break;
     try {
-      await upload(PHOTO_UPLOAD_PATH, await photoForm(id, await reducePhoto(input.read(id))));
+      await upload(
+        PHOTO_UPLOAD_PATH,
+        await photoForm(id, await reducePhoto(input.read(id))),
+        undefined,
+        input.signal,
+      );
       tally = { ...tally, uploaded: tally.uploaded + 1 };
     } catch (error) {
       reportPhotoFailure(error);
-      if (error instanceof NetworkError) {
-        // no connection: this photo and the ones after it wait for another try
+      if (input.signal.aborted) return { ...tally, network: tally.network + (ids.length - at) };
+      if (error instanceof NetworkError || (error instanceof ApiError && error.retryable)) {
+        // no connection, or a server that says to try again: this photo and the ones after it wait for another try
         return { ...tally, network: tally.network + (ids.length - at) };
       }
       if (error instanceof ApiError)

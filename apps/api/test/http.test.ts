@@ -1,4 +1,10 @@
-import { TrialSpec, encodeCursor, parseQuery } from "@nabom/contract";
+import {
+  CONTRACT_VERSION,
+  MIN_CLIENT_CONTRACT,
+  TrialSpec,
+  encodeCursor,
+  parseQuery,
+} from "@nabom/contract";
 import { Result } from "effect";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { startApi, type StartedApi } from "../../../tools/test-support/api.ts";
@@ -43,11 +49,30 @@ describe("status", () => {
     expect(response.status).toBe(200);
     expect(body).toMatchObject({
       ok: true,
-      data: { service: "nabom-log", build: "test" },
+      data: {
+        service: "nabom-log",
+        build: "test",
+        contract: CONTRACT_VERSION,
+        minClient: MIN_CLIENT_CONTRACT,
+      },
       meta: { schemaVersion: "1.0" },
     });
     expect(body.meta.requestId).toMatch(/^req_/);
     expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+  test("app.status.03: an app newer than the server (it was rolled back) is told to wait and nothing is run, and an older one the server reads is served", async () => {
+    const ahead = await fetch(`${api.url}/v1/status`, {
+      headers: { "nabom-contract": String(CONTRACT_VERSION + 1) },
+    });
+    const body = await ahead.json<Body>();
+    expect(ahead.status).toBe(503);
+    expect(body.error).toMatchObject({ code: "STORE_UNAVAILABLE", retryable: true });
+    expect(ahead.headers.get("retry-after")).not.toBeNull();
+    const same = await fetch(`${api.url}/v1/status`, {
+      headers: { "nabom-contract": String(CONTRACT_VERSION) },
+    });
+    expect(same.status).toBe(200);
   });
 
   test("app.status.02: a path that does not exist is a 404 error envelope", async () => {

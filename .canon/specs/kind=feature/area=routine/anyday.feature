@@ -164,7 +164,7 @@ Feature: 요일 없는 루틴
   Scenario: 새벽에 기기가 보낸 어제의 날짜가 오늘이라 앞날이 그 기준으로 가려진다
     Given 하루 시작이 6시인 사람의 새벽 1시 30분이다
     When 기기가 어제 날짜를 오늘로 보내 오늘 달력 날짜에 붙인다
-    Then 앞날이라 거절되고 어제 날짜에는 붙으며 하루 넘게 다른 오늘은 거절된다
+    Then 앞날이라 거절되고 어제 날짜에는 붙으며 며칠 전의 오늘은 그날 기준으로 받아들이고 하루 넘게 앞선 오늘은 거절된다
 
   # canon: {"schema":1,"at":"2026-11-29T07:51:02Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:routine

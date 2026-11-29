@@ -41,12 +41,20 @@ export interface RejectedRow {
 export interface CacheRow {
   readonly key: string;
   readonly value: string;
+  /** For a saved read: when it was read (`dataUpdatedAt`), the one thing the rows are compared by. */
+  readonly at?: number;
 }
 
 /**
  * A photo reduced on this device that the server has not got yet: its two JPEGs wait here, under the person who
  * picked it, until the outbox uploads them just before it attaches the photo to its day. Gone once uploaded.
  */
+/** A photo waiting on the device, without its files: what a list of them holds (the files are read by the tile that draws one). */
+export interface PhotoMeta {
+  readonly id: string;
+  readonly owner: string;
+}
+
 export interface PhotoRow {
   readonly id: string;
   readonly owner: string;

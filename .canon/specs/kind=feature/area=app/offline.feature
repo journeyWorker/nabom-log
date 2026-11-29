@@ -418,3 +418,113 @@ Feature: app offline
     Given 한 줄 칸에 글을 적었다
     When 다른 곳으로 포커스를 옮긴다
     Then 1.5초를 기다리지 않고 한 줄 쓰기가 기기에 하나 생긴다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:32Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.38
+  Scenario: 이 빌드가 모르는 operation의 쓰기는 지우지 않고 보내기를 멈춰 새 빌드가 이어서 보낸다
+    Given 기기의 아웃박스에 이 빌드가 모르는 이름의 쓰기가 맨 앞에 있다
+    When 보내기를 한다
+    Then 행은 그대로 있고 적용됐다고 알리지 않으며 보내기는 지원하지 않음으로 멈춘다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:37Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.39
+  Scenario: 사진 파일은 첨부가 서버에 반영된 뒤에만 기기에서 지운다
+    Given 사진 첨부가 올라갔지만 첨부 요청은 서버에 닿지 않았다
+    When 보내기를 하고 다시 한다
+    Then 첫 번째에는 사진 파일이 기기에 남고 첨부가 반영된 두 번째에 행과 함께 지워진다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:41Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.40
+  Scenario: 거절된 사진 첨부는 사진 파일을 남겨 두고 다시 보내거나 치울 때 함께 정리된다
+    Given 서버가 사진 첨부를 거절했다
+    When 기록을 다시 보내거나 치운다
+    Then 거절된 기록 동안 사진 파일이 남고 다시 보내면 첨부되고 치우면 사진 파일도 함께 사라진다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:45Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.41
+  Scenario: 기기에서 읽지 못하는 행은 따로 떼어 두고 뒤의 쓰기가 계속 가며 기기 전체가 실패해도 보내기가 거부로 끝나지 않는다
+    Given 쓰기 하나가 이 기기에서 만들 수 없는 값이고 그 뒤에 보통 쓰기가 있다
+    When 보내기를 한다
+    Then 앞의 것은 읽지 못함으로 거절 목록에 가고 뒤의 것은 서버에 가며 기기 저장소가 통째로 실패하면 보내기는 다시 시도할 멈춤으로 끝나고 PostHog가 듣는다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:49Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.42
+  Scenario: 서버가 누구인지 답하지 못하면(5xx) 마지막 사람의 화면을 유지하고 401만 로그인으로 보낸다
+    Given 서버가 누구인지 묻는 요청에 일시 오류로 답한다
+    When 앱을 연다
+    Then 마지막 사람의 캘린더가 열리고 로그인으로 가지 않으며 401이면 로그인이 열린다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:53Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.43
+  Scenario: 화면을 그리다 예외가 나면 또뚱이 말투의 안내와 다시 시도와 처음으로가 보인다
+    Given 성장 화면이 그리다가 예외를 던진다
+    When 성장 탭을 연다
+    Then 또뚱이 말투의 안내와 다시 시도와 처음으로가 보이고 예외의 글은 보이지 않으며 처음으로가 하루를 연다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:11:56Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.44
+  Scenario: 파일 받기와 보내기는 크기에 비례한 시간 안에 끝나고 사람이 멈추면 멈춘 그대로이다
+    Given 서버가 답하지 않거나 몸이 중간에 멈춘다
+    When 파일을 받거나 글을 올린다
+    Then 답은 30초 몸은 크기에 비례한 시간 뒤 닿지 않음으로 끝나고 사람이 멈추면 멈춘 그대로 끝난다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:12:00Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.45
+  Scenario: 사진 받기는 실패한 사진부터 이어 하고 그만두기로 멈출 수 있으며 복원은 멈춤을 올리기에 전하고 다시 해 보라는 답은 거절로 세지 않는다
+    Given 사진 받기가 다섯 장 가운데 셋째에서 실패했다
+    When 다시 누르거나 그만두기를 누른다
+    Then 가져온 사진은 남아 셋째부터 이어지고 그만두기는 진행 중인 요청을 끝내며 복원은 다시 해 보라는 답을 거절로 세지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:12:04Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.46
+  Scenario: 서버에 닿지 않을 때 다음 시도의 타이머는 하나이고 기다림은 시도마다 한 번 두 배가 되며 모두 보내기는 시간이 지나면 묻기를 멈춘다
+    Given 서버에 닿지 않는 상태에서 보내기가 여러 번 불렸다
+    When 시간이 흐른다
+    Then 다음 시도의 타이머는 하나이고 기다림은 한 번에 한 번씩 두 배가 되며 모두 보내기는 시간이 지나면 다시 묻지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:12:07Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.47
+  Scenario: 자동 저장은 저장하는 사이에 적은 글의 초안을 지우지 않고 저장하지 못한 글은 곧바로 초안으로 남긴다
+    Given 자동 저장 글의 저장이 끝나기 전에 다른 글을 적었거나 저장이 기기에 남지 않았다
+    When 저장이 끝난다
+    Then 적은 글의 초안은 지워지지 않고 남지 않은 글은 곧바로 초안으로 남는다

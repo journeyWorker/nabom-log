@@ -78,6 +78,7 @@ const REASONS: Readonly<Record<string, Say>> = {
   REST_PERIOD_CONFLICT: m.routine_rejected_rest,
   REST_PERIOD_NOT_FOUND: m.routine_rejected_rest_gone,
   OPERATION_EXPIRED: m.rejected_expired,
+  DEVICE_UNREADABLE: m.rejected_unreadable,
   FEEDBACK_COUNT_TOO_LARGE: m.rejected_daily_limit,
   OPERATION_REUSED: m.rejected_reused,
   ACCESS_DENIED: m.rejected_operator_only,

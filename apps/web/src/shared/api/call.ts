@@ -173,15 +173,20 @@ export const upload = (
   path: string,
   form: FormData,
   onProgress?: (fraction: number) => void,
+  signal?: AbortSignal,
 ): Promise<unknown> =>
   onProgress === undefined
     ? request(
         "POST",
         path,
-        { headers: { Accept: "application/json" }, body: form },
+        {
+          headers: { Accept: "application/json" },
+          body: form,
+          ...(signal === undefined ? {} : { signal }),
+        },
         UPLOAD_TIMEOUT_MS,
       )
-    : uploadWithProgress(path, form, onProgress);
+    : uploadWithProgress(path, form, onProgress, signal);
 
 /**
  * The same upload, with how much of it has gone (`fetch` cannot say: only a request of `XMLHttpRequest` reports what its
@@ -192,6 +197,7 @@ const uploadWithProgress = async (
   path: string,
   form: FormData,
   onProgress: (fraction: number) => void,
+  signal?: AbortSignal,
 ): Promise<unknown> => {
   await beforeRequest();
   const { promise, resolve, reject } = Promise.withResolvers<{ status: number; body: unknown }>();
@@ -215,6 +221,10 @@ const uploadWithProgress = async (
   };
   for (const type of ["error", "timeout", "abort"] as const)
     exchange.addEventListener(type, () => reject(new Error(`the upload ended: ${type}`)));
+  /* the person's stop ends the request in flight, and is the stop they asked for */
+  const stop = (): void => exchange.abort();
+  if (signal?.aborted === true) stop();
+  else signal?.addEventListener("abort", stop, { once: true });
   exchange.send(form);
   let sent: { status: number; body: unknown };
   try {

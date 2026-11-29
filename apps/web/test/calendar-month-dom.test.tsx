@@ -91,8 +91,9 @@ describe("app.calendar.05: a month that cannot be read", () => {
     device.viewport(390, 844);
     serverFailsReadsOf('"endOn"');
     await openApp("/calendar");
-    expect(await screen.findByText(m.calendar_load_title())).toBeTruthy();
-    expect(screen.getByRole("button", { name: m.common_retry() })).toBeTruthy();
+    // the months are one scroll and each month that is drawn says it could not be read (how many are drawn is the window's size and when it was measured): the first of them is what is looked at
+    expect((await screen.findAllByText(m.calendar_load_title())).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: m.common_retry() }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: m.common_next_month() })).toBeTruthy();
   });
 });

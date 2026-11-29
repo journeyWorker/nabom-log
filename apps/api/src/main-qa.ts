@@ -9,6 +9,7 @@ import { logged } from "./request-log.ts";
 import { jobsOf, scheduledOf } from "./worker.ts";
 
 const web = qaWebHandler(env, {
+  waitUntil,
   reportException: exceptionReporterOf(env, {
     send: (url, init) => fetch(url, init),
     waitUntil,

@@ -128,19 +128,28 @@ describe("the test sign-in of the dev Worker", () => {
       )
       .first<{ at: number }>();
     expect(row?.at).toBe(threeWeeks);
-    // without the header the same day is no longer today
-    const late = await fetch(`${api.url}/v1/routines`, {
-      method: "POST",
-      headers: { cookie, "content-type": "application/json", "idempotency-key": uuid7() },
-      body: JSON.stringify({
-        id: `rtn_${uuid7()}`,
-        name: "늦게",
-        color: "blue",
-        days: [1],
-        today: day,
-      }),
-    });
-    expect(late.status).toBe(400);
+    // a day three weeks ahead is a wrong clock without the header, and today with it
+    const ahead = Date.now() + 21 * 24 * 60 * 60 * 1000;
+    const aheadDay = new Date(ahead).toISOString().slice(0, 10);
+    const send = (headers: Record<string, string>) =>
+      fetch(`${api.url}/v1/routines`, {
+        method: "POST",
+        headers: {
+          cookie,
+          "content-type": "application/json",
+          "idempotency-key": uuid7(),
+          ...headers,
+        },
+        body: JSON.stringify({
+          id: `rtn_${uuid7()}`,
+          name: "늦게",
+          color: "blue",
+          days: [1],
+          today: aheadDay,
+        }),
+      });
+    expect((await send({})).status).toBe(400);
+    expect((await send({ "x-qa-now": String(ahead) })).status).toBe(200);
   });
 
   test("the product's own app has no test sign-in", async () => {

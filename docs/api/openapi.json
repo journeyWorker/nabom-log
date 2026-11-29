@@ -3696,11 +3696,23 @@
                         },
                         "build": {
                           "type": "string"
+                        },
+                        "contract": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "minClient": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
                         }
                       },
                       "required": [
                         "service",
-                        "build"
+                        "build",
+                        "contract",
+                        "minClient"
                       ],
                       "additionalProperties": true
                     },

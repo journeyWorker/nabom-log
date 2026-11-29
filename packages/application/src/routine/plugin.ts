@@ -35,12 +35,14 @@ export const routine = (): Plugin<"routine", Routine, RoutineStore | DayStarts> 
       ) {
         const sink = yield* AckSink;
         const key = yield* keyOf(call);
-        if ("today" in command) yield* checkToday(days, call.principal.id, command.today);
         const written: RoutineWritten = yield* store
           .write(viaOf(call, { owner: call.principal.id, method, key, input }), (reader) =>
-            Effect.map(loadRoutinesFor(reader, command), () =>
-              decideRoutine(reader.snapshot(), command),
-            ),
+            Effect.gen(function* () {
+              // see `schedule/plugin.ts`: after the store has looked for the key
+              if ("today" in command) yield* checkToday(days, call.principal.id, command.today);
+              yield* loadRoutinesFor(reader, command);
+              return decideRoutine(reader.snapshot(), command);
+            }),
           )
           .pipe(
             Effect.catchTag("RoutineRefused", (refused) =>

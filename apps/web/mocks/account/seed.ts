@@ -1,6 +1,6 @@
 /** Three tokens for the screens: one in use, one in its last seven days, one past its day. Relative to `today`. */
 import { addDays, type LocalDate } from "../../src/shared/lib/dates.ts";
-import { uuidv7 } from "../../src/shared/lib/ids.ts";
+import { seededUuid } from "../seeded-uuid.ts";
 import type { AccountMock, TokenMockRow } from "./state.ts";
 
 const SEEDED_AT = Date.UTC(2025, 0, 1);
@@ -17,7 +17,7 @@ export const seedAccount = (today: LocalDate): AccountMock => {
   ): TokenMockRow => {
     const { created, expires, ...row } = rest;
     return {
-      id: `tok_${uuidv7(SEEDED_AT + 1000 + order)}`,
+      id: `tok_${seededUuid(SEEDED_AT + 1000 + order)}`,
       createdAt: Date.parse(`${created}${NOON_UTC}`),
       expiresAt: Date.parse(`${expires}${NOON_UTC}`),
       ...row,

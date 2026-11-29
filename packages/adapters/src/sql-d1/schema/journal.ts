@@ -1,4 +1,4 @@
-import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 /**
  * One fact in a person's journal (ADR 0004). `owner` is the route of the event's subject; `seq` runs from 1 without
@@ -23,7 +23,11 @@ export const journal = sqliteTable(
     cause: text("cause"),
     payload: text("payload").notNull(),
   },
-  (table) => [primaryKey({ columns: [table.owner, table.seq] })],
+  (table) => [
+    primaryKey({ columns: [table.owner, table.seq] }),
+    // which of these events a person already holds (a restore asks by id)
+    index("journal_owner_id").on(table.owner, table.id),
+  ],
 );
 
 /**
@@ -41,7 +45,11 @@ export const idempotency = sqliteTable(
     result: text("result").notNull(),
     committedAt: integer("committed_at").notNull(),
   },
-  (table) => [primaryKey({ columns: [table.owner, table.port, table.method, table.key] })],
+  (table) => [
+    primaryKey({ columns: [table.owner, table.port, table.method, table.key] }),
+    // the daily clean-up takes what is past its 90 days
+    index("idempotency_committed_at").on(table.committedAt),
+  ],
 );
 
 /** "Erase for good": a row here lets the `UPDATE` that clears the `payload` of that one event through the trigger. */

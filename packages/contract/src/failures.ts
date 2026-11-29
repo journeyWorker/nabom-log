@@ -540,7 +540,12 @@ export const failureParts = (failure: KnownFailure): FailureParts =>
       expected: f.expected,
     }),
     StoreUnavailable: (f) => partsOf("STORE_UNAVAILABLE", f),
-    StoreFailed: (f) => partsOf("STORE_FAILED", f),
+    // what the store says of itself is its own words (SQL, the table, the driver): the cause is in the service's log, under
+    // the id of this request, and the person is told one sentence
+    StoreFailed: (): FailureParts => ({
+      code: "STORE_FAILED",
+      message: "the service could not read or write its data just now; the cause is in its logs",
+    }),
     AuthRequired: (f) => partsOf("AUTH_REQUIRED", f),
     AuthExpired: (f) => partsOf("AUTH_EXPIRED", f),
     MemberDenied: (f) => partsOf("MEMBER_DENIED", f),

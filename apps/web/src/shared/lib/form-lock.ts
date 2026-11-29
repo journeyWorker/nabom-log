@@ -3,7 +3,8 @@
  * of that form is locked: it takes no focus, no key and no press, it is drawn at half strength (`[data-locked]`, in
  * `index.css`) and what is typed in it stays where it is. The scope is the button's `<form>`, or for a screen that is
  * one form without being a `<form>` (the import) the nearest ancestor marked `data-form-scope`. The pending button is
- * not locked: it keeps its place and its focus.
+ * not locked: it keeps its place and its focus. Nor is a button that stops the wait (`data-stops-wait`: `그만두기` of a
+ * transfer): a wait the person cannot end is a screen that is stuck.
  */
 
 const CONTROLS =
@@ -31,7 +32,7 @@ const controlsOf = (scope: HTMLElement): ReadonlyArray<HTMLElement> => {
   return [...found].filter(
     (control): control is HTMLElement =>
       control instanceof HTMLElement &&
-      control.closest("[data-pending]") === null &&
+      control.closest("[data-pending], [data-stops-wait]") === null &&
       control.getAttribute("type") !== "hidden",
   );
 };

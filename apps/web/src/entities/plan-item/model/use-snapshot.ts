@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { call, callAll, queryKeyOf } from "~/shared/api/index.ts";
+import { call, callAll, MONTH_FRESH_MS, MONTH_GC_MS, queryKeyOf } from "~/shared/api/index.ts";
 import { planItemsList, planSeriesExpand, readCouldNotBeMade } from "~/shared/api/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useShownWrites } from "~/shared/outbox/index.ts";
@@ -17,18 +17,32 @@ export interface SnapshotResult {
   readonly refetch: () => void;
 }
 
-/** The plans between two days: the server's answer with the writes still waiting on the device applied on top. */
-export const usePlanSnapshot = (from: LocalDate, to: LocalDate): SnapshotResult => {
+/**
+ * The plans between two days: the server's answer with the writes still waiting on the device applied on top. A read that is
+ * not `enabled` is not asked, and what it already holds (an earlier read, the cache kept on the device) is still given.
+ */
+export const usePlanSnapshot = (
+  from: LocalDate,
+  to: LocalDate,
+  options: { readonly enabled?: boolean } = {},
+): SnapshotResult => {
+  const enabled = options.enabled ?? true;
   const viewer = useViewer();
   const items = useQuery({
     queryKey: queryKeyOf(planItemsList, stretchInput(from, to)),
     queryFn: ({ signal }) => callAll(planItemsList, stretchInput(from, to), signal),
     placeholderData: (previous) => previous,
+    enabled,
+    gcTime: MONTH_GC_MS,
+    staleTime: MONTH_FRESH_MS,
   });
   const occurrences = useQuery({
     queryKey: queryKeyOf(planSeriesExpand, {}).concat([from, to]),
     queryFn: ({ signal }) => call(planSeriesExpand, { from, to }, signal),
     placeholderData: (previous) => previous,
+    enabled,
+    gcTime: MONTH_GC_MS,
+    staleTime: MONTH_FRESH_MS,
   });
   /* the writes the reads lack: those waiting to go, and those the server applied after the older of the two was read */
   const pending = useShownWrites(

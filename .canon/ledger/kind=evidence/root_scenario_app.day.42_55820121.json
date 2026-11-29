@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T14:07:15.487895Z",
+  "attachments": [
+    {
+      "case": "app.day.42: 하루를 열면 그날의 일정만 읽고 그 달 전체는 읽지 않는다(그날을 못 읽을 때만 달의 것을 쓴다) > app.day.42: 하루를 열면 그날의 일정만 읽고 그 달 전체는 읽지 않는다(그날을 못 읽을 때만 달의 것을 쓴다)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f26cf888eedb7d198f984ef1692a28be1e2a4146c7607caf6490be5acdf76de0"
+    }
+  ],
+  "code_tree": "7447527740b82652ab70d1bfe31dfed051de307a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "7959bd63640ced1905ad8c6ef335b24ba78eaa11",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 216,
+  "scenario_id": "app.day.42",
+  "schema": 1,
+  "staging_id": "ccfe552f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

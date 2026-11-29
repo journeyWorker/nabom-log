@@ -19,6 +19,7 @@ import {
   taggedErrorTags,
 } from "./rules-effect.ts";
 import { languageServiceGate, maxFileLines } from "./rules-files.ts";
+import { migrationsOnlyAdd } from "./rules-migrations.ts";
 import { pluginOwnsItsNames } from "./rules-repo.ts";
 import { routesFollowUrlRules } from "./rules-routes.ts";
 import { noDecorativeRotate, noPrimitiveColor, radiusRoles } from "./rules-style.ts";
@@ -46,6 +47,7 @@ export const RULES: ReadonlyArray<ArchRule> = [
   noSilentSwallow,
   languageServiceGate,
   pluginOwnsItsNames,
+  migrationsOnlyAdd,
   routesFollowUrlRules,
   noRawKorean,
   copyDenylist,

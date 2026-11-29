@@ -1,4 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { cx } from "~/shared/lib/cx.ts";
 import {
   addDays,
@@ -123,13 +131,21 @@ export function DayCalendar(props: DayCalendarProps) {
     if (!fill && selected !== undefined) reveal(selected);
   }, [fill, selected, reveal]);
 
-  const disabled = (date: LocalDate): boolean =>
-    (min !== undefined && date < min) || (max !== undefined && date > max);
-  const press = (date: LocalDate): void => {
-    if (disabled(date)) return;
-    if (props.mode === "day") props.onSelect(date);
-    else if (props.mode === "range") props.onChange(nextPicked(props.selected, date));
-  };
+  const disabled = useCallback(
+    (date: LocalDate): boolean =>
+      (min !== undefined && date < min) || (max !== undefined && date > max),
+    [min, max],
+  );
+  /* the press is the same function at every render (the cells are drawn again only when what they show changed): it reads what the calendar was given last */
+  const latest = useRef(props);
+  latest.current = props;
+  const press = useCallback((date: LocalDate): void => {
+    const now = latest.current;
+    if ((now.min !== undefined && date < now.min) || (now.max !== undefined && date > now.max))
+      return;
+    if (now.mode === "day") now.onSelect(date);
+    else if (now.mode === "range") now.onChange(nextPicked(now.selected, date));
+  }, []);
 
   /* Tab stops on one day: the focused one, the chosen one or today, or the first that can be chosen of the month in the window */
   const firstChoosable = (): LocalDate | undefined => {
@@ -146,21 +162,28 @@ export function DayCalendar(props: DayCalendarProps) {
         ? wanted
         : firstChoosable();
 
-  const view: PickView = {
-    interactive: mode !== "look",
-    standing: (date) =>
-      props.mode === "day"
-        ? date === props.selected
-          ? "edge"
-          : undefined
-        : props.mode === "range"
-          ? standingIn(props.selected, date)
-          : undefined,
-    disabled,
-    tabStop,
-    drop: props.drop === true,
-    overlay: props.overlay,
-  };
+  const { overlay, drop } = props;
+  const rangeSelected = props.mode === "range" ? props.selected : undefined;
+  const daySelected = props.mode === "day" ? props.selected : undefined;
+  /* one object while nothing it says changed: a month is drawn again only when it does */
+  const view = useMemo(
+    (): PickView => ({
+      interactive: mode !== "look",
+      standing: (date) =>
+        mode === "day"
+          ? date === daySelected
+            ? "edge"
+            : undefined
+          : mode === "range"
+            ? standingIn(rangeSelected, date)
+            : undefined,
+      disabled,
+      tabStop,
+      drop: drop === true,
+      overlay,
+    }),
+    [mode, daySelected, rangeSelected, disabled, tabStop, drop, overlay],
+  );
 
   /* the arrow keys move between days, PageUp and PageDown between months; the day is scrolled to and then focused */
   const onKeyDown = (event: KeyboardEvent): void => {
@@ -208,6 +231,7 @@ export function DayCalendar(props: DayCalendarProps) {
           openDay={undefined}
           tile={scroll.tile}
           pick={view}
+          reading={index >= scroll.reading.first && index <= scroll.reading.last}
           onSelectDay={press}
         />
       </div>,
@@ -232,7 +256,6 @@ export function DayCalendar(props: DayCalendarProps) {
       <WeekdayRow />
       <div
         ref={scroll.scroller}
-        data-scroll-restoration-id={scroll.restoreId}
         tabIndex={mode === "look" ? 0 : undefined}
         role={mode === "look" ? "group" : undefined}
         aria-label={mode === "look" ? props.label : undefined}

@@ -93,21 +93,42 @@ export const restoreConnection = (): void => {
 
 /** Every request that reached the network (the mock server saw it), as `METHOD /path`, in the order sent. */
 const sentRequests: Array<string> = [];
+/** The same, with what a read was asked (the body of a QUERY): `METHOD /path body`. */
+const sentBodies: Array<string> = [];
 server.events.on("request:start", ({ request }) => {
-  sentRequests.push(`${request.method} ${new URL(request.url).pathname}`);
+  const line = `${request.method} ${new URL(request.url).pathname}`;
+  sentRequests.push(line);
+  const mine = sentBodies.length;
+  sentBodies.push(line);
+  if (request.method === "QUERY" || request.method === "POST")
+    void request
+      .clone()
+      .text()
+      .then((body) => {
+        sentBodies[mine] = `${line} ${body}`;
+      })
+      .catch(() => undefined);
 });
 
 /** What the device sent over the network since the last `forgetSentRequests`. */
 export const requestsSent = (): ReadonlyArray<string> => [...sentRequests];
 
+/** What the device sent over the network, each with what it asked (the order is the order sent; a body is there once it has been read). */
+export const requestsAsked = (): ReadonlyArray<string> => [...sentBodies];
+
 /** From here on `requestsSent` lists only what is sent next. */
 export const forgetSentRequests = (): void => {
   sentRequests.length = 0;
+  sentBodies.length = 0;
 };
 
 /** Another person is the one the server says is signed in (until the test ends). */
 export const serverSaysViewerIs = (viewer: { id: string; name: string }): void =>
   server.use(http.get("*/v1/whoami", () => ok({ ...viewer, operator: false })));
+
+/** The server answers as `handlers` say (until the test ends), before the mock does: a test that needs one route to fail or to be told apart. */
+export const serverUses = (...handlers: Parameters<typeof server.use>): void =>
+  server.use(...handlers);
 
 /** Whatever a test made the server do on top of the mock (who is signed in, which keys are old) is taken back. */
 export const serverBackToMock = (): void => server.resetHandlers();
@@ -281,14 +302,19 @@ export const serverRefusesOldKeys = (): void =>
     }),
   );
 
-const CACHE_ROWS = "nabom-query-cache";
 const CACHE_META = "nabom-query-meta";
+
+type CacheRowOnDevice = { key: string; value: string; at?: number };
+
+/** The rows of the reads the device keeps for a closed app (a row for each read), in whichever store has them. */
+const savedRows = async (): Promise<ReadonlyArray<CacheRowOnDevice>> =>
+  ((await rowsInTable("queryCache")) as ReadonlyArray<CacheRowOnDevice>).filter((row) =>
+    row.key.startsWith("q:"),
+  );
 
 /** The reads the device keeps for a closed app as text, in whichever store has them (empty when it keeps none). */
 const savedReads = async (): Promise<string> =>
-  ((await rowsInTable("queryCache")) as ReadonlyArray<{ key: string; value: string }>).find(
-    (row) => row.key === CACHE_ROWS,
-  )?.value ?? "";
+  (await savedRows()).map((row) => row.value).join("\n");
 
 /** Waits until the device's copy of the reads holds `text` (the app saves a moment after it reads). */
 export const waitUntilSaved = (text: string): Promise<void> =>
@@ -303,15 +329,18 @@ export const deviceHolds = async (text: string): Promise<boolean> =>
  * 30 seconds, and a test that opens the app twice in a moment would otherwise never ask).
  */
 export const keptReadsAreOld = async (): Promise<void> => {
-  const rows = (await rowsInTable("queryCache")) as ReadonlyArray<{ key: string; value: string }>;
-  const copy = rows.find((each) => each.key === CACHE_ROWS);
+  const rows = (await rowsInTable("queryCache")) as ReadonlyArray<CacheRowOnDevice>;
   const meta = rows.find((each) => each.key === CACHE_META);
-  if (copy === undefined || meta === undefined) throw new Error("the device keeps no reads to age");
+  const reads = rows.filter((row) => row.key.startsWith("q:"));
+  if (reads.length === 0 || meta === undefined) throw new Error("the device keeps no reads to age");
   const { owner } = JSON.parse(meta.value) as { owner: string };
-  await deviceOf(owner).queryCache.put({
-    key: CACHE_ROWS,
-    value: copy.value.replace(/"dataUpdatedAt":\d+/g, '"dataUpdatedAt":1000'),
-  });
+  await deviceOf(owner).queryCache.bulkPut(
+    reads.map((row) => ({
+      ...row,
+      at: 1000,
+      value: row.value.replace(/"dataUpdatedAt":\d+/g, '"dataUpdatedAt":1000'),
+    })),
+  );
 };
 
 /** The app was last opened `days` ago, as far as the device's copy of the reads knows. */

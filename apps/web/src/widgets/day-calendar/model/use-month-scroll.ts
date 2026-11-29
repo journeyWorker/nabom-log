@@ -1,4 +1,3 @@
-import { useRouter } from "@tanstack/react-router";
 import { useReducedMotion } from "motion/react";
 import {
   useCallback,
@@ -30,16 +29,18 @@ export const TILE_FLOOR = 96;
 /** The height of a tile in a calendar that is chosen from, and of the window it is seen in. */
 export const PICK_TILE = 72;
 export const PICK_WINDOW = 412;
+/** The scroll has stopped when it has not moved for this long: only then are the months in the window asked of the server. */
+const SETTLED_MS = 160;
 /** A horizontal move past this many px turns the month. */
 const SWIPE = 56;
 
 export interface MonthScroll {
   readonly scroller: RefObject<HTMLDivElement | null>;
-  /** The first restoration id of the scroller (the hook changes it at every navigation). */
-  readonly restoreId: string;
   readonly strip: Strip;
   readonly tile: number;
   readonly span: { readonly first: number; readonly last: number };
+  /** The months drawn where the scroll stopped, the window and its buffer (the ones asked of the server): never a month that went by in a fling. */
+  readonly reading: { readonly first: number; readonly last: number };
   /** The month that has the most of the window. */
   readonly visible: YearMonth;
   readonly onScroll: () => void;
@@ -104,6 +105,29 @@ export function useMonthScroll({
   const [span, setSpan] = useState(() =>
     rangeAt(strip, strip.offsets[start] ?? 0, viewHeight, buffer),
   );
+  const [reading, setReading] = useState(() =>
+    rangeAt(strip, strip.offsets[start] ?? 0, viewHeight, buffer),
+  );
+  const readingRef = useRef(reading);
+  readingRef.current = reading;
+  const settling = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(settling.current), []);
+  /* the months drawn when the scroll has not moved for a moment are the months that are read: a fling that crosses a year asks for the months it ends on, and one that is scrolled slowly finds the next month read already */
+  const settle = useCallback((): void => {
+    window.clearTimeout(settling.current);
+    settling.current = window.setTimeout(() => {
+      const element = scroller.current;
+      if (element === null) return;
+      const next = rangeAt(
+        stripRef.current,
+        element.scrollTop,
+        heightRef.current,
+        heightRef.current / 2,
+      );
+      if (next.first !== readingRef.current.first || next.last !== readingRef.current.last)
+        setReading(next);
+    }, SETTLED_MS);
+  }, []);
   const [visible, setVisible] = useState(start);
   const visibleRef = useRef(start);
   /* where a scroll that was asked for is going: a scroll that is stopped on its way (the address changing under it, a new frame) is taken the rest of the way */
@@ -137,6 +161,7 @@ export function useMonthScroll({
     const top = strip.offsets[visibleRef.current] ?? 0;
     element.scrollTop = top;
     draw(element.scrollTop);
+    settle();
     if (Math.abs(element.scrollTop - top) <= 1) return undefined;
     let frames = 0;
     let frame = 0;
@@ -149,12 +174,13 @@ export function useMonthScroll({
     };
     frame = requestAnimationFrame(again);
     return () => cancelAnimationFrame(frame);
-  }, [strip, draw]);
+  }, [strip, draw, settle]);
 
   useEffect(() => {
     const element = scroller.current;
     if (element !== null) draw(element.scrollTop);
-  }, [viewHeight, draw]);
+    settle();
+  }, [viewHeight, draw, settle]);
 
   const scrollToTop = useCallback(
     (top: number, smooth: boolean): void => {
@@ -167,20 +193,6 @@ export function useMonthScroll({
     },
     [reduce, draw],
   );
-
-  /* the router keeps the scroll of every element that scrolled and puts it back at every navigation (`?m=` turning, a reload): the one it kept is the old tile's or the previous address's, not the calendar's. It finds the element by its restoration id: the calendar has one id for each look of the address, so what the router kept is for an element that is no longer there, and it puts nothing back (no timer waits for the router to be done, so nothing is put back late either) */
-  const router = useRouter({ warn: false });
-  const restoreId = useRef(`calendar-${Math.random().toString(36).slice(2)}`);
-  useEffect(() => {
-    if (router === undefined || router === null || typeof router.subscribe !== "function")
-      return undefined;
-    let turn = 0;
-    /* after the router's own listener has kept the scroll under the id it has now (it was there first), the element gets another */
-    return router.subscribe("onBeforeLoad", () => {
-      turn += 1;
-      scroller.current?.setAttribute("data-scroll-restoration-id", `${restoreId.current}-${turn}`);
-    });
-  }, [router]);
 
   /* a month that was asked for is the month in the window at once, though the scroll to it takes a moment: the months it passes are not named */
   const moving = useRef(0);
@@ -197,14 +209,16 @@ export function useMonthScroll({
       moving.current = Date.now() + (smooth ? 500 : 50);
       goingTo.current = stripRef.current.offsets[target] ?? 0;
       scrollToTop(stripRef.current.offsets[target] ?? 0, smooth);
+      settle();
     },
-    [scrollToTop],
+    [scrollToTop, settle],
   );
 
   const onScroll = useCallback((): void => {
     const element = scroller.current;
     if (element === null) return;
     draw(element.scrollTop);
+    settle();
     if (goingTo.current !== undefined) {
       window.clearTimeout(stopped.current);
       stopped.current = window.setTimeout(() => {
@@ -221,7 +235,7 @@ export function useMonthScroll({
     visibleRef.current = index;
     setVisible(index);
     named.current?.(monthAt(stripRef.current, index));
-  }, [draw]);
+  }, [draw, settle]);
 
   /* a month that is asked for (a button, the month picker, an address) is scrolled to; the month the person scrolled to is not asked again */
   useEffect(() => {
@@ -270,8 +284,9 @@ export function useMonthScroll({
       else if (bottom > element.scrollTop + heightRef.current)
         element.scrollTop = bottom - heightRef.current;
       draw(element.scrollTop);
+      settle();
     },
-    [draw],
+    [draw, settle],
   );
 
   const step = useCallback((by: number): void => goTo(visibleRef.current + by, true), [goTo]);
@@ -287,10 +302,10 @@ export function useMonthScroll({
 
   return {
     scroller,
-    restoreId: `${restoreId.current}-0`,
     strip,
     tile,
     span,
+    reading,
     visible: monthAt(strip, visible),
     onScroll,
     swipe,

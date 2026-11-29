@@ -88,12 +88,16 @@ export const useAutosavedText = ({
       return;
     }
     void write(next).then((saved) => {
-      if (saved) forget();
-      // not kept on the device: the draft stays, and the next change saves again
-      else {
-        dirty.current = true;
-        setTyping(true);
+      // a text typed while this one was being kept is the person's now and has its draft: this one's is not the draft to clear
+      if (saved) {
+        if (!dirty.current && latest.current.text === next) forget();
+        return;
       }
+      // not kept on the device: the text is a draft at once (the flush cleared the timer that would have written it, and a
+      // screen that is left now has nothing else), and the next change saves again
+      if (owner !== undefined && !dirty.current) void saveDraft(owner, draftKey, next);
+      dirty.current = true;
+      setTyping(true);
     });
   }, [owner, draftKey]);
 

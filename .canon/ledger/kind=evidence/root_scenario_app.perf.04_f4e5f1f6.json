@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T14:10:31.825017Z",
+  "attachments": [
+    {
+      "case": "app.perf.04: 기기에서 이미 사라진 사진의 파일은 주소를 만들지 않고 타일은 자리를 지킨다 > app.perf.04: 기기에서 이미 사라진 사진의 파일은 주소를 만들지 않고 타일은 자리를 지킨다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/perf.xml",
+      "sha256": "eac5ff94de8323bcdfb506a86db1849f00b979023ce162ffce9d3d2f7f1e5430"
+    }
+  ],
+  "code_tree": "42929c17619cb4a851db5dc0b4c1d05c944a9463",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "baea4cba233e70e77b5336caf9c0d0d1ce969e11",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.perf.04",
+  "schema": 1,
+  "staging_id": "81cf92cd",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -84,7 +84,7 @@ Feature: schedule item
   @case:failure
   @flow:schedule-crud.F2
   @schedule.item.08
-  Scenario: 기기의 오늘이 서버의 날과 하루 넘게 다르면 거절된다
+  Scenario: 기기의 오늘이 서버의 날보다 하루 넘게 앞서면 거절된다
     Given 기기의 시계가 이틀 어긋나 있다
     When 오늘을 보내 함·미루기·반복 삭제를 요청한다
     Then 400 INPUT_INVALID이고 error.field가 /today다

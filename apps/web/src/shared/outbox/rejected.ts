@@ -6,6 +6,7 @@
 import { uuidv7 } from "../lib/ids.ts";
 import { deviceStore, type NabomDb, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
+import { photoIdOf } from "./outbox.ts";
 
 /** The writes of `owner` the server refused, as the device has them now. */
 export const refusedRows = (owner: string): Promise<RejectedRow[]> =>
@@ -23,11 +24,14 @@ const dropRefusedDraft = async (store: NabomDb, row: RejectedRow): Promise<void>
 /** Deletes a refused write of `owner`. False when it is not there or is not theirs; nothing is touched then. */
 export const deleteRejected = (owner: string, id: number): Promise<boolean> => {
   const store = deviceStore(owner);
-  return store.transaction("rw", store.rejected, store.drafts, async () => {
+  return store.transaction("rw", store.rejected, store.drafts, store.photos, async () => {
     const row = await store.rejected.get(id);
     if (row === undefined || row.owner !== owner) return false;
     await store.rejected.delete(id);
     await dropRefusedDraft(store, row);
+    // the files a refused photo kept go with its record
+    const photo = photoIdOf(row);
+    if (photo !== undefined) await store.photos.delete(photo);
     return true;
   });
 };

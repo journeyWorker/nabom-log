@@ -13,7 +13,7 @@ export const EIGHT_WEEKS_MS = 56 * 24 * 60 * 60 * 1000;
  * a person's copy costs about four, an expired job about five, so the three together stay well inside it. What a run
  * leaves is taken up by the next one: the position is the `jobs` table itself.
  */
-export const DAILY_LIMITS = { expired: 50, resumed: 50, backups: 100 } as const;
+export const DAILY_LIMITS = { expired: 50, resumed: 50, backups: 100, keys: 1000 } as const;
 export type DailyLimits = { readonly [Kind in keyof typeof DAILY_LIMITS]?: number };
 
 /** Events a step of a build reads: enough to be few steps, few enough to stay inside what a Worker may do in one. */

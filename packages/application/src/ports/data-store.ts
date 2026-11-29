@@ -49,6 +49,8 @@ export interface DataStoreShape {
     limit: number,
   ) => Effect.Effect<ReadonlyArray<JobRow>, StoreFailed>;
   readonly deleteJob: (owner: string, id: string) => Effect.Effect<void, StoreFailed>;
+  /** Deletes the answers kept for commands committed before `before` (epoch ms), at most `limit`; how many went. */
+  readonly expireKeys: (before: number, limit: number) => Effect.Effect<number, StoreFailed>;
 
   /** The last `seq` of a person's journal: 0 for an empty one. */
   readonly journalHead: (owner: string) => Effect.Effect<number, StoreFailed>;

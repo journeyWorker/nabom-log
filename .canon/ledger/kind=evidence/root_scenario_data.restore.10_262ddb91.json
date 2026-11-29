@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:34:48.833369Z",
+  "attachments": [
+    {
+      "case": "data.restore.10: the photos of a pack go up one at a time > data.restore.10: two photos the records name go up, and the result says two were uploaded and none are left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    }
+  ],
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/ao.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 36,
+  "scenario_id": "data.restore.10",
+  "schema": 1,
+  "staging_id": "038875c9",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -10,12 +10,13 @@ import { useRoutineData, type ReadStatus } from "./use-routine-data.ts";
  */
 export const useMonthRoutineStickers = (
   month: YearMonth,
+  options: { readonly enabled?: boolean } = {},
 ): {
   readonly byDay: ReadonlyMap<LocalDate, ReadonlyArray<DaySticker>>;
   readonly status: ReadStatus;
   readonly refetch: () => void;
 } => {
-  const { data, status, refetch } = useRoutineData(month);
+  const { data, status, refetch } = useRoutineData(month, options);
   const byDay = useMemo(() => stickersByDay(data, month), [data, month]);
   return { byDay, status, refetch };
 };

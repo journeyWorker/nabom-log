@@ -6,6 +6,7 @@ import { jobsOf, scheduledOf } from "./worker.ts";
 
 // Built once per isolate, at module scope: Effect's fibers belong to the layer, not to one request.
 const web = webHandler(env, {
+  waitUntil,
   reportException: exceptionReporterOf(env, {
     send: (url, init) => fetch(url, init),
     waitUntil,

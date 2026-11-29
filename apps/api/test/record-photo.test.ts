@@ -247,3 +247,33 @@ describe("photos", () => {
     expect((await fetchPhoto(api, p.cookie, taken)).status).toBe(200);
   });
 });
+
+describe("the same photo sent at once", () => {
+  test("record.photo.race: of several uploads of one id with different bytes at once, one is kept and the others are refused, and the files are the kept one's", async () => {
+    const p = await person(api, boss, "phrace");
+    const id = photoId();
+    const sizes = [300, 400, 500, 600, 700, 800];
+    const sent = await Promise.all(
+      sizes.map((size) =>
+        upload(api, p.cookie, id, { image: cleanJpeg(size), thumbnail: cleanJpeg(10) }),
+      ),
+    );
+    const taken = sent.filter((each) => each.status === 200);
+    expect(taken).toHaveLength(1);
+    expect(sent.filter((each) => each.status === 409).map((each) => each.body.error.code)).toEqual(
+      Array.from({ length: sizes.length - 1 }, () => "PHOTO_CONFLICT"),
+    );
+    const row = await api.db
+      .prepare("SELECT size FROM uploads WHERE owner = ? AND id = ?")
+      .bind(p.id, id)
+      .first<{ size: number }>();
+    const stored = await api.media.get(`u/${p.id}/p/${id}/image.jpg`);
+    expect(stored?.size).toBe(row?.size);
+    // the same file sent again is taken, whenever it comes
+    const again = sizes.find((size) => cleanJpeg(size).length === row?.size);
+    expect(
+      (await upload(api, p.cookie, id, { image: cleanJpeg(again ?? 0), thumbnail: cleanJpeg(10) }))
+        .status,
+    ).toBe(200);
+  });
+});

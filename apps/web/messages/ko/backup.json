@@ -7,6 +7,7 @@
   "backup_export_ready_until": "{date}까지 받을 수 있어요",
   "backup_export_receive": "기록 파일 받기",
   "backup_export_photos": "사진 받기",
+  "backup_export_photos_cancel": "그만두기",
   "backup_export_photos_next": "다음 사진 받기",
   "backup_export_calendar": "캘린더 파일 받기",
   "backup_export_someday": "언젠가 파일 받기",

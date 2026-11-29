@@ -22,7 +22,7 @@ const NONE: ReadonlyArray<never> = [];
  */
 export function MonthGrid({
   month,
-  entries,
+  bonusByDay,
   byDay,
   held,
   delays,
@@ -39,7 +39,8 @@ export function MonthGrid({
   onSelectDay,
 }: {
   readonly month: YearMonth;
-  readonly entries: ReadonlyArray<Entry>;
+  /** The plans done that day that were planned for a later one (the acorns of the day), by day. */
+  readonly bonusByDay: ReadonlyMap<LocalDate, ReadonlyArray<Entry>>;
   readonly byDay: ReadonlyMap<LocalDate, ReadonlyArray<Entry>>;
   readonly held: ReadonlySet<string>;
   readonly delays: ReadonlyMap<string, number>;
@@ -83,7 +84,7 @@ export function MonthGrid({
               drop={pick.drop}
               overlay={pick.overlay?.(date, { stickers: stickersByDay.get(date) ?? NONE })}
               dayEntries={byDay.get(date) ?? NONE}
-              allEntries={entries}
+              bonus={bonusByDay.get(date) ?? NONE}
               held={held}
               delays={delays}
               stickers={stickersByDay.get(date) ?? NONE}

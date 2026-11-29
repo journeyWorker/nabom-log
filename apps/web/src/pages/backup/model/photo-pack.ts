@@ -35,38 +35,52 @@ export interface PackMade {
   readonly carried: Carried | undefined;
   /** Photos the server no longer has, which are left out. */
   readonly missing: number;
+  /** The bytes the entries take in the zip. */
+  readonly used: number;
+  /** What stopped the zip before its end: the photo at `next` was not fetched, and the entries before it are kept to go on from. */
+  readonly failure?: unknown;
 }
 
 /**
  * One zip's photos, from `from` on: each is fetched (`fetchPhoto`: its file, or `undefined` when the server has none) and
- * taken while the zip is within `max`. `onPhoto` is told how many photos of the list are done.
+ * taken while the zip is within `max`. `onPhoto` is told how many photos of the list are done. A photo that cannot be
+ * fetched does not take the zip with it: the result says what stopped it (`failure`) with the entries fetched so far, and
+ * a call with them (`entries`, `used`) from `next` goes on, so a long zip is not begun again for one bad request.
  */
 export const makePack = async (input: {
   readonly photos: ReadonlyArray<BundlePhoto>;
   readonly from: number;
   readonly carried: Carried | undefined;
+  /** What the zip already holds when this goes on from a failure. */
+  readonly entries?: ReadonlyArray<PackEntry>;
+  readonly used?: number;
   readonly fetchPhoto: (photo: BundlePhoto) => Promise<Blob | undefined>;
   readonly onPhoto: (done: number) => void;
   readonly max?: number;
 }): Promise<PackMade> => {
   const { photos, from, fetchPhoto, onPhoto, max = PACK_MAX_BYTES } = input;
-  const entries: Array<PackEntry> = [];
-  let used = 0;
+  const entries: Array<PackEntry> = [...(input.entries ?? [])];
+  let used = input.used ?? 0;
   let missing = 0;
   for (let index = from; index < photos.length; index += 1) {
     const photo = photos[index];
     if (photo === undefined) continue;
-    const file = input.carried?.index === index ? input.carried.file : await fetchPhoto(photo);
+    let file: Blob | undefined;
+    try {
+      file = input.carried?.index === index ? input.carried.file : await fetchPhoto(photo);
+    } catch (failure) {
+      return { entries, used, next: index, carried: undefined, missing, failure };
+    }
     if (file === undefined) {
       missing += 1;
       onPhoto(index + 1);
       continue;
     }
     if (!fitsPack(used, file.size, max))
-      return { entries, next: index, carried: { index, file }, missing };
+      return { entries, used, next: index, carried: { index, file }, missing };
     entries.push({ name: photo.file, file });
     used += packedSize(file.size);
     onPhoto(index + 1);
   }
-  return { entries, next: photos.length, carried: undefined, missing };
+  return { entries, used, next: photos.length, carried: undefined, missing };
 };

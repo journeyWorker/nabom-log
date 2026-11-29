@@ -1,4 +1,5 @@
 import { m } from "~/shared/i18n/index.ts";
+import { Button } from "~/shared/ui/index.ts";
 import type { PackStatus } from "../model/use-photo-pack.ts";
 import { ProgressLine } from "./progress-line.tsx";
 import { StartButton } from "./start-button.tsx";
@@ -13,12 +14,15 @@ export function PhotoBlock({
   waiting,
   online,
   onClick,
+  onCancel,
 }: {
   readonly status: PackStatus;
   /** Photos picked on this device that have not gone up. */
   readonly waiting: number;
   readonly online: boolean;
   readonly onClick: () => void;
+  /** Stops the zip that is being made: the photos fetched so far are kept for the next press. */
+  readonly onCancel: () => void;
 }) {
   const making = status.kind === "making";
   return (
@@ -39,6 +43,17 @@ export function PhotoBlock({
           done={status.done}
           total={status.total}
         />
+      )}
+      {making && (
+        <Button
+          variant="ghost"
+          size="touch"
+          data-stops-wait=""
+          className="self-start px-3 text-label"
+          onClick={onCancel}
+        >
+          {m.backup_export_photos_cancel()}
+        </Button>
       )}
       {status.kind === "partial" && (
         <p role="status" className="text-label text-muted-foreground">

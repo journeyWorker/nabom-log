@@ -69,7 +69,10 @@ describe("account.login.11: the login did not stay", () => {
     mockState().session = "none";
     save();
     await openApp("/calendar");
-    expect(await screen.findByRole("button", { name: m.auth_google() })).toBeTruthy();
+    // the calendar draws from the kept reads while the server is asked who it is: the login comes when it has answered, however long a loaded machine takes (a late answer is `whoami-5xx-dom.test.tsx`)
+    expect(
+      await screen.findByRole("button", { name: m.auth_google() }, { timeout: 8000 }),
+    ).toBeTruthy();
     expect(screen.queryByRole("group", { name: /캘린더$/ })).toBeNull();
     expect(window.location.pathname).toBe("/login");
   });

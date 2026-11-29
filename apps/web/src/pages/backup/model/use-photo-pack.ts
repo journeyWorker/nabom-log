@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ApiError, download, exportFilePath, photoFileUrl } from "~/shared/api/index.ts";
 import { saveFile } from "~/shared/lib/save-file.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
-import { zipOf } from "~/shared/lib/zip.ts";
+import { zipOf, type PackEntry } from "~/shared/lib/zip.ts";
 import { makePack, photosOfBundle, type BundlePhoto, type Carried } from "./photo-pack.ts";
 
 export type PackStatus =
@@ -26,6 +26,9 @@ interface Where {
   readonly missing: number;
   /** The zip the press makes is the `part`th. */
   readonly part: number;
+  /** What the zip being made holds already: a press that failed leaves it, and the next goes on from the photo that failed. */
+  readonly entries: ReadonlyArray<PackEntry>;
+  readonly used: number;
 }
 
 /** A photo's file; the server not having it any more is `undefined`, any other refusal or no connection stops the zip. */
@@ -43,7 +46,8 @@ const fetchImage =
 /**
  * `사진 받기`: the list of photos is the export's bundle, the files are fetched one at a time and zipped on the device, and
  * a zip that reaches the limit is saved and the next press begins where it stopped. A press that fails (no connection)
- * leaves the place as it was, so the same press goes on from there.
+ * leaves the place and the photos already fetched as they were, so the same press goes on from the photo that failed; `cancel`
+ * stops the press that is being made and leaves them the same way.
  */
 export const usePhotoPack = (input: {
   readonly exportId: string;
@@ -57,6 +61,8 @@ export const usePhotoPack = (input: {
   const where = useRef<Where | undefined>(undefined);
   const once = useSingleFlight();
   const stop = useRef(new AbortController());
+  /** The person stopped the press: its abort is theirs, and says so on the screen (nothing is left running). */
+  const cancelled = useRef(false);
   useEffect(() => {
     const controller = new AbortController();
     stop.current = controller;
@@ -71,17 +77,39 @@ export const usePhotoPack = (input: {
       if (where.current === undefined) {
         const bundle = await download(exportFilePath(input.exportId, "bundle"), signal);
         const photos = photosOfBundle(await bundle.text());
-        where.current = { photos, next: 0, carried: undefined, missing: 0, part: 1 };
+        where.current = {
+          photos,
+          next: 0,
+          carried: undefined,
+          missing: 0,
+          part: 1,
+          entries: [],
+          used: 0,
+        };
       }
       const here = where.current;
       const made = await makePack({
         photos: here.photos,
         from: here.next,
         carried: here.carried,
+        entries: here.entries,
+        used: here.used,
         fetchPhoto: fetchImage(signal),
         onPhoto: (done) => setStatus({ kind: "making", done, total: here.photos.length }),
       });
       const missing = here.missing + made.missing;
+      if (made.failure !== undefined) {
+        // the photos fetched so far are kept: the next press goes on from the one that failed
+        where.current = {
+          ...here,
+          next: made.next,
+          carried: made.carried,
+          missing,
+          entries: made.entries,
+          used: made.used,
+        };
+        throw made.failure;
+      }
       if (made.entries.length > 0)
         saveFile(await zipOf(made.entries, new Date(input.createdAt)), input.nameOf(here.part));
       const left = here.photos.length - missing;
@@ -92,6 +120,8 @@ export const usePhotoPack = (input: {
           carried: made.carried,
           missing,
           part: made.entries.length > 0 ? here.part + 1 : here.part,
+          entries: [],
+          used: 0,
         };
         setStatus({ kind: "partial", done: made.next, total: here.photos.length, missing });
       } else {
@@ -100,7 +130,14 @@ export const usePhotoPack = (input: {
         setStatus(left === 0 ? { kind: "none" } : { kind: "done", count: left, missing });
       }
     } catch (error) {
-      if (signal.aborted) return;
+      if (signal.aborted) {
+        // stopped by the person: the place is kept, the press is not being made, and the next press goes on
+        if (cancelled.current) {
+          cancelled.current = false;
+          setStatus({ kind: "idle" });
+        }
+        return;
+      }
       if (error instanceof ApiError && error.code === "EXPORT_NOT_FOUND") input.onExpired();
       else setStatus({ kind: "error" });
     }
@@ -109,5 +146,12 @@ export const usePhotoPack = (input: {
   /* a second press that comes before the first is drawn as waiting is let go */
   const press = (): Promise<unknown> => once("pack", makeZip);
 
-  return { status, press };
+  /* the press that is being made is stopped; a new signal is made for the next one */
+  const cancel = (): void => {
+    cancelled.current = true;
+    stop.current.abort();
+    stop.current = new AbortController();
+  };
+
+  return { status, press, cancel };
 };

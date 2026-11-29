@@ -1,19 +1,25 @@
 import type { Whoami } from "@nabom/contract";
 import { queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
-import { NetworkError } from "../api/errors.ts";
+import { ApiError, endsSession, NetworkError } from "../api/errors.ts";
 import { lastViewer } from "./device.ts";
 import { noteViewer } from "./forget.ts";
 import { fetchWhoami } from "./session.ts";
 
 /**
  * Who is signed in. The server's session answers. When it cannot be reached the person the device last had signed in
- * is who it opens for (decisions D27: a closed app with no connection is that person's screen); the server's answer
+ * is who it opens for (decisions D27: a closed app with no connection is that person's screen; so is a server that says it
+ * cannot answer now, a 5xx the store being busy is answered with); the server's answer
  * decides as soon as there is one. When the server says nobody is signed in (or the invite is gone) the one that
  * heard it, whichever request it was, has the device let go of the person (`app/session.ts`).
  *
  * `networkMode: "always"`: the question is asked whatever the browser says about the connection, so a device that
  * thinks it is offline (and has no copy of the answer) opens the screen of the last person instead of waiting.
  */
+/** Whether `error` is the server not being able to say who is signed in (nothing came back, or it said to try again), as opposed to it saying nobody is. */
+const unansweredNow = (error: unknown): boolean =>
+  error instanceof NetworkError ||
+  (error instanceof ApiError && !endsSession(error.code) && error.retryable);
+
 export const viewerQuery = queryOptions({
   queryKey: ["whoami"],
   queryFn: async ({ signal, client }) => {
@@ -22,7 +28,8 @@ export const viewerQuery = queryOptions({
       await noteViewer(client, viewer);
       return viewer;
     } catch (error) {
-      const last = error instanceof NetworkError ? lastViewer() : undefined;
+      // no answer, or an answer that says it cannot answer now (the store busy: a 5xx in the server's envelope): the person the device last had is who it opens for. Only the end of the login (401, 403) decides otherwise
+      const last = unansweredNow(error) ? lastViewer() : undefined;
       if (last !== undefined) return last;
       throw error;
     }

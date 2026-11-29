@@ -7,7 +7,7 @@ import { RoutineGroup } from "~/pages/someday/ui/routine-group.tsx";
 import { PREPARING_INPUT, upcomingInput } from "~/pages/someday/model/use-events.ts";
 import { ROUTINES_INPUT } from "~/entities/routine/model/queries.ts";
 import { WAITING_INPUT } from "~/entities/plan-item/index.ts";
-import { holidaysInput } from "~/entities/holiday/index.ts";
+import { HOLIDAYS_INPUT } from "~/entities/holiday/index.ts";
 import { stretchInput } from "~/entities/plan-item/model/queries.ts";
 import { RESTS_INPUT, stickersInput } from "~/entities/routine/model/queries.ts";
 import {
@@ -87,10 +87,7 @@ const COMING = (items: ReadonlyArray<unknown>, holidays: ReadonlyArray<unknown> 
     { key: queryKeyOf(planSeriesExpand, {}).concat([today, last]), data: { items: [] } },
     { key: queryKeyOf(planItemsList, upcomingInput(today)), data: { items: [] } },
     { key: queryKeyOf(planItemsList, PREPARING_INPUT), data: { items: [] } },
-    ...[...new Set([monthOf(today), monthOf(last)])].map((month) => ({
-      key: queryKeyOf(holidaysList, holidaysInput(month)),
-      data: { items: holidays },
-    })),
+    { key: queryKeyOf(holidaysList, HOLIDAYS_INPUT), data: { items: holidays } },
     { key: queryKeyOf(routinesList, ROUTINES_INPUT), data: { items: [] } },
     { key: queryKeyOf(restPeriodsList, RESTS_INPUT), data: { items: [] } },
     { key: queryKeyOf(stickersList, stickersInput(monthOf(today))), data: { items: [] } },

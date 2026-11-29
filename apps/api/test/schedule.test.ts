@@ -220,7 +220,7 @@ describe("a plan item", () => {
 });
 
 describe("the device's clock", () => {
-  test("schedule.item.08: a today more than a day from the server's is refused on every write that reads it", async () => {
+  test("schedule.item.08: a today more than a day ahead of the server's is refused on every write that reads it", async () => {
     const id: string = (await add(tto, "2026-11-25", "시계")).body.data.id;
     const wrong = { today: "2026-11-28" };
     const attempts = [

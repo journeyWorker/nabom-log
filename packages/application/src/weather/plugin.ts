@@ -6,9 +6,10 @@ import {
   type PushSubscription,
   type RainNotice,
 } from "@nabom/contract";
-import { dayOf, regionOf, weatherDays, type WeatherDay } from "@nabom/domain";
+import { dayOf, regionOf, weatherDays, type Region, type WeatherDay } from "@nabom/domain";
 import { InputInvalid, type Plugin } from "@nabom/kernel";
 import { Clock, Effect, Layer, Semaphore } from "effect";
+import { Background } from "../ports/background.ts";
 import { DayStarts } from "../ports/day-starts.ts";
 import { ForecastSource } from "../ports/forecast-source.ts";
 import { NoticeStore } from "../ports/notice-store.ts";
@@ -18,6 +19,9 @@ import { Weather } from "../ports/weather.ts";
 import { WeatherStore } from "../ports/weather-store.ts";
 import { ensureUltra, refreshFor, ULTRA_READ_MAX_AGE_MS } from "./forecasts.ts";
 import { noticesOf, type NoticeRow } from "./notices.ts";
+
+/** How long a place that was asked for is not asked for again, answered or not. */
+const ASK_AGAIN_AFTER_MS = 5 * 60_000;
 
 const dayRegistry = WeatherSpec.collections["weather-days"].query;
 
@@ -68,6 +72,7 @@ const noticeView = (row: NoticeRow): RainNotice => ({
 export const weather = (): Plugin<
   "weather",
   Weather,
+  | Background
   | DayStarts
   | ForecastSource
   | NoticeStore
@@ -86,6 +91,7 @@ export const weather = (): Plugin<
       const notices = yield* NoticeStore;
       const publicKey = yield* PushPublicKey;
       const dayStarts = yield* DayStarts;
+      const background = yield* Background;
       const services = yield* Effect.context<
         DayStarts | ForecastSource | NoticeStore | OutdoorReader | WeatherStore
       >();
@@ -100,18 +106,50 @@ export const weather = (): Plugin<
         gates.set(key, made);
         return made;
       };
+      // a grid that was asked for and still has no fresh forecast is not asked for again for a while (the negative cache): a
+      // service that does not answer is not asked by every read (in this isolate: another is a few more calls, which the
+      // Cron's own count bounds)
+      const failedAt = new Map<string, number>();
 
-      /** The days of a place from the person's today (D65: before their day begins it is still yesterday). */
-      const daysOf = Effect.fn("Weather.daysOf")(function* (code: string, owner: string) {
+      /** Asks for the weather of a place in the background, so a read never waits for the weather service. */
+      const takeLater = Effect.fn("Weather.takeLater")(function* (code: string) {
         const region = regionOf(code);
-        if (region === undefined) return [] as ReadonlyArray<WeatherDay>;
+        if (region === undefined) return;
         const now = yield* Clock.currentTimeMillis;
-        const today = dayOf(now, yield* dayStarts.of(owner));
-        const read = Effect.gen(function* () {
+        const key = `${region.nx},${region.ny}`;
+        const before = failedAt.get(key);
+        if (before !== undefined && now - before < ASK_AGAIN_AFTER_MS) return;
+        yield* background.run(
+          gateOf(key).withPermit(
+            Effect.gen(function* () {
+              const again = yield* readOf(region);
+              if (again.short === undefined || !again.linked)
+                yield* provide(refreshFor([code], "missing"));
+              yield* provide(ensureUltra(region));
+              const after = yield* readOf(region);
+              const stamp = yield* Clock.currentTimeMillis;
+              if (isFresh(after, stamp)) failedAt.delete(key);
+              else failedAt.set(key, stamp);
+            }),
+          ),
+        );
+      });
+
+      /** Whether what is kept is enough to answer with: the short-term forecast, the zone links and an ultra-short-term one taken within the hour. */
+      const isFresh = (found: Effect.Success<ReturnType<typeof readOf>>, now: number): boolean =>
+        found.short !== undefined &&
+        found.linked &&
+        found.ultraNow !== undefined &&
+        found.ultra !== undefined &&
+        now - Math.min(found.ultraNow.takenAt, found.ultra.takenAt) <= ULTRA_READ_MAX_AGE_MS;
+
+      /** What is kept for a place: every forecast a day of it is made of. */
+      const readOf = (region: Region) =>
+        Effect.gen(function* () {
           const links = yield* store.links;
-          const link = links.find((each) => each.code === code);
+          const link = links.find((each) => each.code === region.code);
           const short = yield* store.short(region.nx, region.ny);
-          const uv = yield* store.uv(`${code}00000`);
+          const uv = yield* store.uv(`${region.code}00000`);
           const land =
             link?.landRegId === undefined ? undefined : yield* store.midLand(link.landRegId);
           const ta = link === undefined ? undefined : yield* store.midTa(link.taRegId);
@@ -119,25 +157,19 @@ export const weather = (): Plugin<
           const ultra = yield* store.ultra(region.nx, region.ny);
           return { short, uv, land, ta, ultraNow, ultra, linked: link !== undefined };
         });
-        const fresh = (found: Effect.Success<typeof read>) =>
-          found.short !== undefined &&
-          found.linked &&
-          found.ultraNow !== undefined &&
-          found.ultra !== undefined &&
-          now - Math.min(found.ultraNow.takenAt, found.ultra.takenAt) <= ULTRA_READ_MAX_AGE_MS;
-        let found = yield* read;
-        if (!fresh(found)) {
-          // the ones that came at the same time wait here, and find what the first took
-          found = yield* gateOf(`${region.nx},${region.ny}`).withPermit(
-            Effect.gen(function* () {
-              const again = yield* read;
-              if (again.short === undefined || !again.linked)
-                yield* provide(refreshFor([code], "missing"));
-              yield* provide(ensureUltra(region));
-              return yield* read;
-            }),
-          );
-        }
+
+      /**
+       * The days of a place from the person's today (D65: before their day begins it is still yesterday), from what is kept.
+       * A place whose forecast is missing or old is asked for after the answer: this read is what there is, and the next has
+       * the rest.
+       */
+      const daysOf = Effect.fn("Weather.daysOf")(function* (code: string, owner: string) {
+        const region = regionOf(code);
+        if (region === undefined) return [] as ReadonlyArray<WeatherDay>;
+        const now = yield* Clock.currentTimeMillis;
+        const today = dayOf(now, yield* dayStarts.of(owner));
+        const found = yield* readOf(region);
+        if (!isFresh(found, now)) yield* takeLater(code);
         return weatherDays({
           today,
           short: found.short,
@@ -184,7 +216,8 @@ export const weather = (): Plugin<
           if (input.dayStart !== undefined) yield* dayStarts.set(call.principal.id, input.dayStart);
           if (input.homeRegion !== undefined) {
             yield* store.setHomeRegion(call.principal.id, input.homeRegion);
-            yield* daysOf(input.homeRegion, call.principal.id);
+            // the place's weather is asked for after the answer: choosing a place does not wait for the weather service
+            yield* takeLater(input.homeRegion);
           }
           const homeRegion = yield* store.homeRegionOf(call.principal.id);
           return {

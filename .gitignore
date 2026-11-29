@@ -45,3 +45,4 @@ apps/web/project.inlang/cache/
 
 # TanStack Router's scratch files -- local, never committed.
 apps/web/.tanstack/
+.deploy-bookmarks.log

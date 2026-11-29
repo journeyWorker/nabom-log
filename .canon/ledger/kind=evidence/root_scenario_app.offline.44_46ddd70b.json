@@ -1,0 +1,51 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:34:48.833369Z",
+  "attachments": [
+    {
+      "case": "app.offline.44: a file transfer ends > app.offline.44: a download that no answer comes to is a NetworkError after the wait for the headers",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.44: a file transfer ends > app.offline.44: a body that stops partway is waited for in proportion to its size: 1 KB for 30 seconds, 5 MB for more than two minutes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.44: a file transfer ends > app.offline.44: a download the person stops is the stop they asked for, not a lost connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.44: a file transfer ends > app.offline.44: a text sent as the body that no answer comes to is a NetworkError too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    }
+  ],
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/ao.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 208,
+  "scenario_id": "app.offline.44",
+  "schema": 1,
+  "staging_id": "66b23e2f",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

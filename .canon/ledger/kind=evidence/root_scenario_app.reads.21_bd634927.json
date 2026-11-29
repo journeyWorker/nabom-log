@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T14:08:01.042441Z",
+  "attachments": [
+    {
+      "case": "app.reads.21: 달력을 빠르게 넘기는 동안에는 지나가는 달을 읽지 않고, 멈춘 뒤 창에 있는 달만 읽는다 > app.reads.21: 달력을 빠르게 넘기는 동안에는 지나가는 달을 읽지 않고, 멈춘 뒤 창에 있는 달만 읽는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f26cf888eedb7d198f984ef1692a28be1e2a4146c7607caf6490be5acdf76de0"
+    }
+  ],
+  "code_tree": "7447527740b82652ab70d1bfe31dfed051de307a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "7959bd63640ced1905ad8c6ef335b24ba78eaa11",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "app.reads.21",
+  "schema": 1,
+  "staging_id": "71532450",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -103,7 +103,7 @@ export function CardStep({
                 key={photo.id}
                 photoId={photo.id}
                 size="fill"
-                {...(photo.local === undefined ? {} : { file: photo.local.thumbnail })}
+                waiting={photo.waiting === true}
               />
             ))}
           </Pressable>

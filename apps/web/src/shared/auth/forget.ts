@@ -22,7 +22,7 @@ import { forgetWatchedRows } from "../outbox/hooks.ts";
 import { releaseApplied } from "../outbox/settling.ts";
 import { forgetViewer, lastViewer, rememberViewer } from "./device.ts";
 import { forgetPersonalKeys } from "./personal.ts";
-import { queryPersister } from "./persist.ts";
+import { forgetSavedReads } from "./persist.ts";
 
 const PHOTO_FILES = "/v1/photos/";
 
@@ -55,7 +55,7 @@ export const forgetReads = async (
     predicate: (query) => options.keepViewer !== true || query.queryKey[0] !== "whoami",
   });
   forgetDrawn();
-  await Promise.all([queryPersister.removeClient(), forgetPhotoFiles()]);
+  await Promise.all([forgetSavedReads(), forgetPhotoFiles()]);
 };
 
 /**

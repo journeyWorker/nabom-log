@@ -260,19 +260,23 @@ describe("the calendar files", () => {
 describe("the weekly copy", () => {
   const SUNDAY = Date.UTC(2026, 10, 29, 3, 0, 0);
 
-  test("data.export.05: on Sunday every person with a journal gets a copy, on other days nobody", async () => {
+  test("data.export.05: every person with a journal gets the week's copy, named by its Sunday, on the first run of the week that finds none; the same week is not begun twice", async () => {
     const a = await person(api, boss, "de5a");
     const b = await person(api, boss, "de5b");
     await plan(api, a, "2026-11-10");
     await plan(api, b, "2026-11-11");
+    // a Wednesday: the Sunday before it is the name of the week's copy
+    expect((await clockAt(FIXED_NOW, () => api.runDaily())).backups).toBeGreaterThanOrEqual(2);
     expect((await clockAt(FIXED_NOW, () => api.runDaily())).backups).toBe(0);
     const ran = await clockAt(SUNDAY, () => api.runDaily());
     expect(ran.backups).toBeGreaterThanOrEqual(2);
     await clockAt(SUNDAY, () => api.advanceAll());
     for (const who of [a, b]) {
-      expect(await jobsOf(who.id)).toMatchObject([
-        { kind: "backup", id: "bkp_2026-11-29", state: "ready" },
+      expect((await jobsOf(who.id)).map((job) => job.id)).toEqual([
+        "bkp_2026-11-22",
+        "bkp_2026-11-29",
       ]);
+      expect((await jobsOf(who.id)).at(-1)).toMatchObject({ kind: "backup", state: "ready" });
       expect(await keysOf(`backups/${who.id}/bkp_2026-11-29/`)).toEqual(
         expect.arrayContaining([
           `backups/${who.id}/bkp_2026-11-29/head.txt`,
@@ -307,6 +311,31 @@ describe("the weekly copy", () => {
     const swept = await clockAt(later, () => api.runDaily());
     expect(swept.expired).toBeGreaterThanOrEqual(2);
     expect(await keysOf(prefix)).toEqual([]);
-    expect(await jobsOf(good.id)).toEqual([]);
+    // the copy past eight weeks is gone; the run that deleted it began the copy of its own week
+    expect((await jobsOf(good.id)).map((job) => job.id)).toEqual(["bkp_2027-01-31"]);
+  });
+});
+
+describe("a store that does not answer while a job runs", () => {
+  test("data.export.13: the step goes back to the runner to be tried again and the job is not failed by it; a job given up says one sentence with no SQL, and one tried again after the store is back is made", async () => {
+    const p = await person(api, boss, "de13");
+    await plan(api, p, "2026-11-10");
+    const { id } = await requestExport(api, p);
+    await api.db.exec("ALTER TABLE journal RENAME TO journal_away");
+    try {
+      await expect(api.advanceJob(p.id, id)).rejects.toThrow();
+      const waiting = await as(api, p.cookie).get(`/v1/exports/${id}`);
+      expect(waiting.body.data.state).toBe("pending");
+      // the runner gave up on it
+      await api.failJob(p.id, id);
+    } finally {
+      await api.db.exec("ALTER TABLE journal_away RENAME TO journal");
+    }
+    const failed = await as(api, p.cookie).get(`/v1/exports/${id}`);
+    expect(failed.body.data.state).toBe("failed");
+    expect(failed.body.data.reason).not.toMatch(/journal|SELECT|D1_ERROR/i);
+    // asked again with the store back
+    const again = await exported(api, p);
+    expect(again.text.length).toBeGreaterThan(0);
   });
 });

@@ -1,6 +1,12 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
-import { deviceStore, type OutboxRow, type PhotoRow, type RejectedRow } from "./db.ts";
+import {
+  deviceStore,
+  type OutboxRow,
+  type PhotoMeta,
+  type PhotoRow,
+  type RejectedRow,
+} from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
 import { useSettlingRows } from "./settling.ts";
 import { useHidden } from "./visibility.ts";
@@ -13,8 +19,11 @@ const waiting = watchedRows<OutboxRow>((owner) =>
 const refused = watchedRows<RejectedRow>((owner) =>
   deviceStore(owner).rejected.where("owner").equals(owner).toArray(),
 );
-const picked = watchedRows<PhotoRow>((owner) =>
-  deviceStore(owner).photos.where("owner").equals(owner).sortBy("createdAt"),
+/* the photos are listed by their ids (made in the order they were picked), never by their rows: a row holds two JPEGs, and the list is read again at every change of the table */
+const picked = watchedRows<PhotoMeta>(async (owner) =>
+  (await deviceStore(owner).photos.where("owner").equals(owner).primaryKeys())
+    .map((id) => ({ id: String(id), owner }))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
 );
 
 /** How long the first screen waits for the store's rows: a store that holds on to its answer (another connection has it) is left to the screens, which draw without the rows until it answers. */
@@ -84,8 +93,8 @@ export const useShownWrites = (
   }, [settling, pending]);
 };
 
-/** The photos this person picked that are still on the device, waiting to go: their files, oldest first. */
-export const usePendingPhotos = (owner: string | undefined): ReadonlyArray<PhotoRow> =>
+/** The photos this person picked that are still on the device, waiting to go, oldest first: which they are, not their files (`usePendingPhotoUrl`). */
+export const usePendingPhotos = (owner: string | undefined): ReadonlyArray<PhotoMeta> =>
   useWatchedRows(picked, owner);
 
 export type RecordLists =

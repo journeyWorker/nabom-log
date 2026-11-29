@@ -29,10 +29,13 @@ const dayWords = (date: string): string =>
 
 /** The page's own calendar (the list's column holds the calendar too): the day is pressed in the page; the months are one scroll, so the days of the next month are there to press. */
 const pageOf = (): HTMLElement => document.querySelector("[data-form-scope]") as HTMLElement;
-const dayButton = (date: string): Promise<HTMLElement> =>
-  within(pageOf()).findByRole("button", {
+const dayButton = async (date: string): Promise<HTMLElement> => {
+  // the form is there when the device has read the draft of it (a wait stands in its place until then), not when the screen is
+  await screen.findByRole("textbox", { name: m.someday_title_label() });
+  return within(pageOf()).findByRole("button", {
     name: new RegExp(`^(${m.calendar_cell_today()}, )?${dayWords(date)}`),
   });
+};
 const title = async (user: Opened["user"], text: string): Promise<void> => {
   await user.type(await screen.findByRole("textbox", { name: m.someday_title_label() }), text);
 };
@@ -225,6 +228,8 @@ describe("이벤트 적기", () => {
     const last = addDays(first, 2);
     const line = (): HTMLElement =>
       document.querySelector("[data-form-scope] p[aria-live=polite]") as HTMLElement;
+    // the form is there when the device has read the draft of it (a wait stands in its place until then), not when the screen is
+    await screen.findByRole("textbox", { name: m.someday_title_label() });
     const held = line();
     expect(held.textContent).toBe("");
     expect(screen.queryByText(m.someday_write_stretch_note())).toBeNull();

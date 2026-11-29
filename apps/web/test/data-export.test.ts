@@ -80,6 +80,7 @@ describe("data.export.09: the photos of an export are zipped on the device", () 
             waiting: 0,
             online: true,
             onClick: noop,
+            onCancel: noop,
           }),
         ),
       ),
@@ -121,6 +122,7 @@ describe("data.export.10: more than a phone can hold", () => {
           waiting: 2,
           online: true,
           onClick: noop,
+          onCancel: noop,
         }),
       ),
     );

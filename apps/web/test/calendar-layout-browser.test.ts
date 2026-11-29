@@ -7,6 +7,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { formatMonthHead, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
+import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 
 let lab: DayLab | undefined;
@@ -371,6 +372,28 @@ describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
 const NOW = monthOf(todayOf());
 const PLUS_ONE = shiftMonth(NOW, 1);
 const PLUS_TWO = shiftMonth(NOW, 2);
+/**
+ * The page is a new document (not the one that began at `before`, which is what `location.reload()` leaves in place until the
+ * reload is committed) and `condition` is true in it. A real browser's own clock: the reload takes as long as it takes, and what is waited
+ * for is the condition; the page that is going is asked again by the next ask, which a destroyed page cannot answer.
+ */
+const untilReloaded = async (tab: Tab, before: number, condition: string): Promise<void> => {
+  const deadline = Date.now() + 90_000;
+  while (Date.now() < deadline) {
+    const done = await tab
+      .evaluate<boolean>(`performance.timeOrigin !== ${before} && (${condition})`)
+      .catch(() => false);
+    if (done) return;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  const evidence = await tab
+    .evaluate<string>(
+      `JSON.stringify({ href: location.href, timeOrigin: performance.timeOrigin, readyState: document.readyState, busy: document.querySelector("main[aria-busy]") !== null, head: document.querySelector("[data-slot=app-bar]")?.outerHTML.slice(0, 700) ?? null, cells: document.querySelectorAll("[role=group][aria-label$='캘린더'] button").length })`,
+    )
+    .catch((error: unknown) => `the page did not answer: ${String(error)}`);
+  throw new Error(`the reloaded page never showed: ${condition}; ${evidence}`);
+};
+
 const yearOf = (month: string): number => Number(month.slice(0, 4));
 const numberOf = (month: string): number => Number(month.slice(5));
 
@@ -396,18 +419,37 @@ describe("app.calendar.30: a refresh stands on the month of the address", () => 
       const address = to === NOW ? "" : `?m=${to}`;
       await untilTrue(tab, `location.search === ${JSON.stringify(address)}`);
       for (let turn = 0; turn < 4; turn += 1) {
+        const before = await tab.evaluate<number>("performance.timeOrigin");
         await tab.evaluate("location.reload()");
-        await untilTrue(
+        // the screen of the new document: not the old one that is still there until the reload is committed, not the frame the app opens in (it has the cells, and stays half a second after the load is done), and its head drawn
+        await untilReloaded(
           tab,
-          "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
-          90_000,
+          before,
+          'document.querySelectorAll("[role=group][aria-label$=\'캘린더\'] button").length >= 28 && document.querySelector("main[aria-busy]") === null && document.querySelector("[data-slot=app-bar] h1") !== null',
         );
         // the restoration of the page has had its say: the calendar is still on the address's month
         await tab.evaluate("new Promise((done) => setTimeout(done, 900))");
         const seen = await tab.evaluate<{ title: string | null; search: string }>(
           `({ title: document.querySelector("[data-slot=app-bar] h1")?.textContent ?? null, search: location.search })`,
         );
-        expect(seen).toEqual({ title, search: address });
+        if (seen.title !== title || seen.search !== address) {
+          // what a failed run on a runner says about itself: where the page is, what its head holds and which months are in the window
+          const evidence = await tab.evaluate<string>(
+            `JSON.stringify({
+              href: location.href,
+              turn: ${turn},
+              timeOrigin: performance.timeOrigin,
+              readyState: document.readyState,
+              busy: document.querySelector("main[aria-busy]") !== null,
+              head: document.querySelector("[data-slot=app-bar]")?.outerHTML.slice(0, 700) ?? null,
+              months: [...document.querySelectorAll("[role=group][aria-label$='캘린더']")].map((group) => group.getAttribute("aria-label")),
+              scrollTop: (${SCROLLER}).scrollTop,
+            })`,
+          );
+          throw new Error(
+            `app.calendar.30 turn ${turn}: wanted ${JSON.stringify({ title, search: address })}, the page said ${JSON.stringify(seen)}; ${evidence}`,
+          );
+        }
       }
     }, 180_000);
 });

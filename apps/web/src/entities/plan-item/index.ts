@@ -1,4 +1,5 @@
 export {
+  bonusByDay,
   bonusOn,
   datedEntries,
   entriesByDay,

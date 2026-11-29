@@ -6,7 +6,7 @@ import { cx } from "~/shared/lib/cx.ts";
 import { useDayStart } from "~/shared/lib/day/index.ts";
 import { useRememberFocusedOpener, useRestoreOpenerOnReturn } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { isOverlaidRead, SyncProvider } from "~/shared/sync/index.ts";
+import { cancelTouched, readLacking, SyncProvider } from "~/shared/sync/index.ts";
 import { TABS } from "../model/tabs.ts";
 import { useTabs } from "../model/use-tabs.ts";
 import { DeviceStatus } from "./device-status.tsx";
@@ -75,14 +75,12 @@ function useDialogFocus(
 /** The frame of every signed-in screen: what is true about the writes, the screen, the tabs. */
 export function AppShell() {
   const client = useQueryClient();
-  // after the server applied writes every read is read again once; a read that left before a write must not land over it.
-  // The two are the same functions at every render: the sync restarts what it does when they change
-  const invalidate = useCallback(async () => {
-    await client.invalidateQueries();
-    // a tab that was left keeps what it read; that is read again too, so what it shows (and what the device keeps) is not older than the write
-    await client.refetchQueries({ type: "inactive", predicate: isOverlaidRead });
-  }, [client]);
-  const cancel = useCallback(() => client.cancelQueries(), [client]);
+  // after the server applied writes the reads that lack one are read again (the open ones now, the others when they open), and a read of what a write touches that was under way is dropped. The two are the same functions at every render: the sync restarts what it does when they change
+  const invalidate = useCallback(
+    (refused: ReadonlyArray<string>) => readLacking(client, refused),
+    [client],
+  );
+  const cancel = useCallback((operation: string) => cancelTouched(client, operation), [client]);
   useDayStartSync();
   const dayStart = useDayStart();
   const tabs = useTabs();

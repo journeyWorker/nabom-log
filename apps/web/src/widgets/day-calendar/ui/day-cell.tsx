@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { CELL_FACE, CELL_FRAME, Pressable } from "~/shared/ui/index.ts";
 import type { EmotionState, RainKind } from "@nabom/domain";
 import { EmotionFace } from "~/entities/day-record/index.ts";
-import { bonusOn, summarize, type Entry } from "~/entities/plan-item/index.ts";
+import { summarize, type Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
@@ -79,7 +79,7 @@ function PostponedMark({ trace }: { readonly trace: Trace }) {
  * One day: its number, the places of its plans, the arrow of a postponed plan. The whole cell is one button; nothing
  * inside it is pressed on its own. While the month is read the cell holds only its number.
  */
-export function DayCell({
+export const DayCell = memo(function DayCell({
   date,
   isToday,
   selected = false,
@@ -92,7 +92,7 @@ export function DayCell({
   weather,
   height = 0,
   dayEntries,
-  allEntries,
+  bonus,
   held,
   delays,
   stickers,
@@ -124,7 +124,8 @@ export function DayCell({
   /** The height of the tile in px (0 while it is not measured): the places that fit under the number. */
   readonly height?: number;
   readonly dayEntries: ReadonlyArray<Entry>;
-  readonly allEntries: ReadonlyArray<Entry>;
+  /** The plans done on this day that were planned for a later one: acorns of the day. */
+  readonly bonus: ReadonlyArray<Entry>;
   readonly held: ReadonlySet<string>;
   readonly delays: ReadonlyMap<string, number>;
   /** The routine stickers stuck on the day; the month's read is made once, by the grid. */
@@ -139,7 +140,6 @@ export function DayCell({
   readonly lanes: number;
   readonly onSelect: (date: LocalDate) => void;
 }) {
-  const bonus = bonusOn(allEntries, date);
   const dots = dotsOf(stickers);
   const trace = traceOf(dayEntries);
   const { shown, more } = layoutOf(
@@ -226,4 +226,4 @@ export function DayCell({
       {inside}
     </Pressable>
   );
-}
+});

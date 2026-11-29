@@ -4,8 +4,11 @@
  *
  * A photo goes through the same line: the row that attaches it to a day (`photos.attach`) is the one that is waiting,
  * and its files wait in the `photos` table under the person who picked them. Just before that row is sent the files
- * are uploaded (`POST /v1/photos`) and dropped from the device, so the attach is always after the upload, in the
- * order the photos were picked, with the same retry, the same sign-out stop and the same refusal as any other row.
+ * are uploaded (`POST /v1/photos`), so the attach is always after the upload, in the order the photos were picked, with
+ * the same retry, the same sign-out stop and the same refusal as any other row. The files leave the device when the
+ * server has the attach (the same step that lets go of the row), not when it has the upload: an upload the server's
+ * clean-up takes away before an attach that could not be sent is sent again with the files that were kept. A refused
+ * attach keeps them with the refused record (`rejected.ts` lets them go with it, or sends them again with it).
  */
 import type { Transaction } from "dexie";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
@@ -15,7 +18,7 @@ import { clearProgress, noteProgress } from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
 import { PHOTO_UPLOAD_PATH } from "../api/operations-record.ts";
 import { uuidv7 } from "../lib/ids.ts";
-import { reportPhotoFailure } from "../telemetry/index.ts";
+import { reportPhotoFailure, telemetry } from "../telemetry/index.ts";
 import {
   deviceStore,
   openStoreOf,
@@ -37,11 +40,30 @@ export type FlushStop =
   | "unsupported"
   | "elsewhere";
 
+/** Why a row was set apart: what the server answered (`ApiError`), or what this device could not do (`DEVICE_UNREADABLE`). */
+export interface Refusal {
+  readonly code: string;
+  readonly message: string;
+  readonly reason?: string | undefined;
+  readonly field?: string | undefined;
+}
+
+/** The code of a row that this device cannot send (a file it cannot read, a value it cannot write): the server never saw it. */
+export const UNREADABLE_CODE = "DEVICE_UNREADABLE";
+
+/** What went wrong on this device while a row was being made ready to send, as opposed to what the network or the server said. */
+class LocalFailure extends Error {
+  constructor(cause: unknown) {
+    super(cause instanceof Error ? cause.message : "unreadable", { cause });
+    this.name = "LocalFailure";
+  }
+}
+
 export interface FlushHooks {
   /** A row was applied by the server. Said before the device lets go of the row, so a screen never has it in neither place. */
   readonly applied: (row: OutboxRow) => void;
   /** A row was refused and moved to the rejected table. */
-  readonly rejected: (row: OutboxRow, error: ApiError) => void;
+  readonly rejected: (row: OutboxRow, refusal: Refusal) => void;
   readonly stopped: (reason: FlushStop) => void;
 }
 
@@ -55,21 +77,24 @@ const sending = new Set<number>();
 /**
  * The text of a day's line or diary is one record of the person's, however many times it was put on the device while
  * they typed: of the writes of the same field that have not gone, only the last is kept. A write that is being sent is not
- * touched. `own` is a transaction over the outbox; the rows taken are returned for the screens to stop drawing them.
+ * touched; `keep` is the row that stays (the last, when the rows are already there). Call it inside a transaction over the
+ * outbox; the rows taken are returned for the screens to stop drawing them.
  */
-const takeOlderOf = async (
+const takeSuperseded = async (
   store: NabomDb,
   owner: string,
-  row: Pick<OutboxRow, "operation" | "input">,
+  field: string,
+  keep?: number,
 ): Promise<ReadonlyArray<OutboxRow>> => {
-  const field = textOfWrite(row)?.key;
-  if (field === undefined) return [];
   const older = await store.outbox
     .where("owner")
     .equals(owner)
     .filter(
       (other) =>
-        other.seq !== undefined && !sending.has(other.seq) && textOfWrite(other)?.key === field,
+        other.seq !== undefined &&
+        other.seq !== keep &&
+        !sending.has(other.seq) &&
+        textOfWrite(other)?.key === field,
     )
     .toArray();
   await store.outbox.bulkDelete(older.map((other) => other.seq as number));
@@ -78,30 +103,20 @@ const takeOlderOf = async (
 
 /**
  * Puts the writes that were put on the device one by one while a text was typed (an app of before the coalescing, a store
- * that kept them while it was offline) together: for each field the last of the writes that have not gone stays. Run when
- * the app opens, so what the person left with 38 rows is one row when they come back.
+ * that kept them while it was offline) together, by the same rule `enqueue` keeps: for each field the last of the writes
+ * that have not gone stays. Run when the app opens, so what the person left with 38 rows is one row when they come back.
  */
 export const compact = async (owner: string): Promise<void> => {
   const store = deviceStore(owner);
   const taken: OutboxRow[] = [];
   await store.transaction("rw", store.outbox, async () => {
-    const rows = await store.outbox.where("owner").equals(owner).sortBy("seq");
     const last = new Map<string, number>();
-    for (const row of rows) {
+    for (const row of await store.outbox.where("owner").equals(owner).sortBy("seq")) {
       const field = textOfWrite(row)?.key;
       if (field !== undefined && row.seq !== undefined) last.set(field, row.seq);
     }
-    const older = rows.filter((row) => {
-      const field = textOfWrite(row)?.key;
-      return (
-        field !== undefined &&
-        row.seq !== undefined &&
-        !sending.has(row.seq) &&
-        last.get(field) !== row.seq
-      );
-    });
-    await store.outbox.bulkDelete(older.map((row) => row.seq as number));
-    taken.push(...older);
+    for (const [field, keep] of last)
+      taken.push(...(await takeSuperseded(store, owner, field, keep)));
   });
   for (const row of taken) noteLeft(row);
 };
@@ -135,7 +150,8 @@ export const enqueue = async <Name extends WriteName>(
       own.abort();
       return undefined;
     }
-    taken = await takeOlderOf(store, owner, row);
+    const field = textOfWrite(row)?.key;
+    if (field !== undefined) taken = await takeSuperseded(store, owner, field);
     return store.outbox.add(row);
   });
   const timer =
@@ -167,7 +183,7 @@ export const enqueue = async <Name extends WriteName>(
 };
 
 /** The photo an attach row names; any other row names none. */
-const photoIdOf = (row: OutboxRow): string | undefined => {
+export const photoIdOf = (row: Pick<OutboxRow, "operation" | "input">): string | undefined => {
   const input = row.input;
   return row.operation === "photos.attach" &&
     typeof input === "object" &&
@@ -189,14 +205,12 @@ const operationOf = (name: string) =>
   Object.hasOwn(WRITE_OPERATIONS, name) ? WRITE_OPERATIONS[name as WriteName] : undefined;
 
 /**
- * Puts a refused write in the `rejected` table; call it inside a transaction of `store` over `outbox`, `rejected`,
- * `photos` and `drafts`. The one rule for every refusal, whether the write came from the outbox or was sent straight to
+ * Puts a refused write in the `rejected` table; call it inside a transaction of `store` over `outbox`, `rejected`
+ * and `drafts`. The one rule for every refusal, whether the write came from the outbox or was sent straight to
  * the server.
  */
-const refuse = async (store: NabomDb, row: OutboxRow, error: ApiError): Promise<void> => {
-  // a photo the server refused has no use for its files, and the person picks it again
-  const refusedId = photoIdOf(row);
-  if (refusedId !== undefined) await store.photos.delete(refusedId);
+const refuse = async (store: NabomDb, row: OutboxRow, error: Refusal): Promise<void> => {
+  // the files of a refused photo stay: the refused record can be sent again with them, and goes with them when it is cleared
   await store.rejected.add({
     owner: row.owner,
     operation: row.operation,
@@ -222,7 +236,7 @@ const refuseSent = <Name extends WriteName>(
   error: ApiError,
 ): Promise<void> => {
   const store = deviceStore(owner);
-  return store.transaction("rw", store.outbox, store.rejected, store.photos, store.drafts, () =>
+  return store.transaction("rw", store.outbox, store.rejected, store.drafts, () =>
     refuse(store, { key: "", owner, operation, input, createdAt: Date.now() }, error),
   );
 };
@@ -278,35 +292,80 @@ const answered = async <Answer>(owner: string, asked: Promise<Answer>): Promise<
   }
 };
 
+/**
+ * Uploads the files of a photo (when the row is the attach of one) and sends the row. What the device itself could not do
+ * (a file it cannot read, a value it cannot write) is a `LocalFailure`: it is not the network's and not the server's, and
+ * the same row would fail the same way every time, so it is told apart from them.
+ */
+const sendRow = async (
+  operation: (typeof WRITE_OPERATIONS)[WriteName],
+  row: OutboxRow,
+  photo: PhotoRow | undefined,
+): Promise<void> => {
+  try {
+    if (photo !== undefined) {
+      try {
+        await upload(PHOTO_UPLOAD_PATH, await photoForm(photo.id, photo), (fraction) =>
+          noteProgress(photo.id, fraction),
+        );
+      } catch (error) {
+        // told to PostHog, then handled by the caller as any failure of this row is
+        reportPhotoFailure(error);
+        throw error;
+      } finally {
+        clearProgress(photo.id);
+      }
+    }
+    await send(operation as never, row.input as never, row.key);
+  } catch (error) {
+    if (error instanceof NetworkError || error instanceof ApiError) throw error;
+    throw new LocalFailure(error);
+  }
+};
+
+/**
+ * Sets a row apart as refused, once: another window may have sent or refused it meanwhile (a lock taken from this one, a
+ * browser without locks), so it is refused by whoever finds it still here. True when this call moved it.
+ */
+const setApart = async (store: NabomDb, row: OutboxRow, refusal: Refusal): Promise<boolean> => {
+  const moved = await answered(
+    row.owner,
+    store.transaction("rw", store.outbox, store.rejected, store.drafts, async () => {
+      if ((await store.outbox.get(row.seq as number)) === undefined) return false;
+      await refuse(store, row, refusal);
+      await store.outbox.delete(row.seq as number);
+      return true;
+    }),
+  );
+  noteLeft(row);
+  return moved;
+};
+
 const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
   for (;;) {
     const store = deviceStore(owner);
     const row = await answered(owner, store.outbox.where("owner").equals(owner).first());
     if (row === undefined) return "idle";
     const operation = operationOf(row.operation);
+    // a row of an operation this build does not know was written by a newer one (another window not yet updated, or a
+    // build that was rolled back): it is not this build's to send or to give up. It stays, and the line stops until the
+    // app is the build that knows it (D82)
+    if (operation === undefined) return "unsupported";
     const seq = row.seq;
     if (seq !== undefined) sending.add(seq);
     try {
       const photo = await answered(owner, waitingPhoto(store, row));
-      if (photo !== undefined) {
-        try {
-          await upload(PHOTO_UPLOAD_PATH, await photoForm(photo.id, photo), (fraction) =>
-            noteProgress(photo.id, fraction),
-          );
-        } catch (error) {
-          // told to PostHog, then handled below as any failure of this row is
-          reportPhotoFailure(error);
-          throw error;
-        } finally {
-          clearProgress(photo.id);
-        }
-        // uploaded: the server has them; a retry of the attach below does not send them again
-        await answered(owner, store.photos.delete(photo.id));
-      }
-      if (operation !== undefined) await send(operation as never, row.input as never, row.key);
+      await sendRow(operation, row, photo);
       tellApplied(row);
       hooks.applied(row);
-      await answered(owner, store.outbox.delete(row.seq as number));
+      // the server has the row: the row and the files it carried leave the device in one step
+      await answered(
+        owner,
+        store.transaction("rw", store.outbox, store.photos, async () => {
+          await store.outbox.delete(row.seq as number);
+          if (photo !== undefined) await store.photos.delete(photo.id);
+        }),
+      );
       noteLeft(row);
     } catch (error) {
       if (error instanceof NetworkError) return "unreachable";
@@ -314,25 +373,14 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
         if (endsSession(error.code)) return "signed-out";
         if (error.code === UNSUPPORTED_CODE) return "unsupported";
         if (error.retryable) return "unreachable";
-        // another window may have sent or refused this row meanwhile (a lock taken from this one, a browser without locks): it is refused once, by whoever finds it still here
-        const refused = await answered(
-          owner,
-          store.transaction(
-            "rw",
-            store.outbox,
-            store.rejected,
-            store.photos,
-            store.drafts,
-            async () => {
-              if ((await store.outbox.get(row.seq as number)) === undefined) return false;
-              await refuse(store, row, error);
-              await store.outbox.delete(row.seq as number);
-              return true;
-            },
-          ),
-        );
-        noteLeft(row);
-        if (refused) hooks.rejected(row, error);
+        if (await setApart(store, row, error)) hooks.rejected(row, error);
+        continue;
+      }
+      if (error instanceof LocalFailure) {
+        // this row cannot be made ready here, now or later: it is set apart and the rows behind it go on, not held for ever
+        telemetry.exception(error.cause ?? error, { failure: "outbox-row" });
+        const refusal = { code: UNREADABLE_CODE, message: error.message };
+        if (await setApart(store, row, refusal)) hooks.rejected(row, refusal);
         continue;
       }
       throw error;
@@ -342,16 +390,26 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
   }
 };
 
+/** What the device failed at, told to PostHog once for each kind in a visit (a flush that is tried again does not tell it again). */
+const told = new Set<string>();
+const tell = (error: unknown): void => {
+  const kind = error instanceof Error ? `${error.name}:${error.message}` : "unknown";
+  if (told.has(kind)) return;
+  told.add(kind);
+  telemetry.exception(error, { failure: "outbox" });
+};
+
 const run = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
   try {
     return await drain(owner, hooks);
   } catch (error) {
     // the store was let go while the line was running (a sign-out, the server's 403): nothing is left to send. A store
     // that is still open and does not answer is `unreadable`: the lock is let go and the line is tried again. One that
-    // is open and fails otherwise is the device failing, and is the caller's to hear
+    // is open and fails otherwise (a full device, a store that cannot be read) is the same stop and is told to PostHog:
+    // a flush that ended by throwing would be an unheard rejection, with no retry, and every write behind it left waiting
     if (openStoreOf(owner) === undefined) return "signed-out";
-    if (error instanceof StoreSilent) return "unreadable";
-    throw error;
+    if (!(error instanceof StoreSilent)) tell(error);
+    return "unreadable";
   }
 };
 
@@ -392,7 +450,12 @@ export const flush = (
 ): Promise<FlushStop> => {
   const running = flushing.get(owner);
   if (running !== undefined) return running;
+  // failure-policy: the lock itself failed (a browser that has the API and will not give it): the same stop as a store that fails, told to PostHog once and tried again
   const started = alone(owner, options.steal === true, () => run(owner, hooks))
+    .catch((error: unknown): FlushStop => {
+      tell(error);
+      return "unreadable";
+    })
     .then((reason) => {
       hooks.stopped(reason);
       return reason;
@@ -403,6 +466,3 @@ export const flush = (
   flushing.set(owner, started);
   return started;
 };
-
-export const pendingRows = (owner: string): Promise<OutboxRow[]> =>
-  deviceStore(owner).outbox.where("owner").equals(owner).toArray();

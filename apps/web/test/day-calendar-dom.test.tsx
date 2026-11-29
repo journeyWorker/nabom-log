@@ -184,6 +184,7 @@ scenario(
     const { user } = await openApp("/someday/write/schedule");
     await waitFor(() => expect(cellOf(today)).not.toBeNull());
     // the page holds one more calendar, folded away in the column of the 할 일 tab; the one in the page is the one pressed
+    await screen.findByRole("textbox", { name: m.someday_title_label() });
     const page = document.querySelector("[data-form-scope]") as HTMLElement;
     const stops = (): ReadonlyArray<string | null> =>
       [...page.querySelectorAll<HTMLElement>("[data-date]")]

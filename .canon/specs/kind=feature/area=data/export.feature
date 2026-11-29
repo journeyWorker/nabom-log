@@ -51,10 +51,10 @@ Feature: data export
   @case:happy
   @flow:backup-export.F5
   @data.export.05
-  Scenario: 일요일에 사람마다 주간 사본이 생긴다
+  Scenario: 주의 첫 일일 작업에서 사람마다 그 주의 사본이 생기고 같은 주에는 다시 시작하지 않는다
     Given 두 사람의 기록이 있다
-    When 일요일의 일일 작업을 돌린다
-    Then 사람마다 사본 하나가 있고 다른 날에는 없다
+    When 수요일과 일요일의 일일 작업을 돌린다
+    Then 사람마다 그 주 일요일의 이름이 붙은 사본이 한 번씩 있고 같은 주를 다시 시작하지 않는다
 
   # canon: {"schema":1,"at":"2026-11-25T17:06:38Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:data
@@ -84,10 +84,10 @@ Feature: data export
   @case:failure
   @flow:backup-export.F5
   @data.export.08
-  Scenario: 일요일에 시작하지 않은 주에는 다른 날에도 사본을 시작하지 않고 다음 일요일이 다음 주를 시작한다
+  Scenario: 일요일에 일일 작업이 돌지 않은 주는 다음 날의 작업이 그 일요일의 이름으로 시작하고 다음 일요일이 다음 주를 시작한다
     Given 일요일에 일일 작업이 돌지 않은 주가 있다
     When 그 주의 월요일부터 토요일까지 일일 작업을 돌린다
-    Then 사본이 시작되지 않고 다음 일요일에 새 주의 사본이 생긴다
+    Then 월요일의 작업이 그 일요일 이름의 사본을 사람마다 시작하고 나머지 날은 다시 시작하지 않으며 다음 일요일에 새 주의 사본이 생긴다
 
   # canon: {"schema":1,"at":"2026-11-25T21:54:01Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:data

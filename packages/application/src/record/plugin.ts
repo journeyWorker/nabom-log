@@ -60,13 +60,15 @@ export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => (
       ) {
         const sink = yield* AckSink;
         const key = yield* keyOf(call);
-        yield* checkToday(days, call.principal.id, command.today);
         const written: RecordWritten = yield* store.write(
           viaOf(call, { owner: call.principal.id, method, key, input }),
           (reader) =>
-            Effect.map(loadRecordFor(reader, command), () =>
-              decideRecord(reader.snapshot(), command),
-            ),
+            Effect.gen(function* () {
+              // see `schedule/plugin.ts`: after the store has looked for the key
+              yield* checkToday(days, call.principal.id, command.today);
+              yield* loadRecordFor(reader, command);
+              return decideRecord(reader.snapshot(), command);
+            }),
         );
         sink.record({ head: written.head, scopes: written.scopes });
         return written;

@@ -283,7 +283,7 @@ describe("a routine with no weekday (D68)", () => {
     await expectFoldIsProjection(p);
   });
 
-  test("routine.anyday.17: the today the device sends is the one a day ahead is judged by, so the day before today's date is still today in the small hours", async () => {
+  test("routine.anyday.17: the today the device sends is the one a day ahead is judged by, so the day before today's date is still today in the small hours, and a today days behind is taken as the offline device's day", async () => {
     const p = await person(api, boss, "ra17");
     const id = await make(p, "스트레칭", [], 9);
     // a person whose day begins at six, at half past one: the device sends yesterday's date as today
@@ -292,8 +292,11 @@ describe("a routine with no weekday (D68)", () => {
     expect(ahead.body.error.field).toBe("/on");
     expect((await stick(p, id, "2026-11-24", undefined, "2026-11-24")).status).toBe(200);
     expect((await stickersOf(p)).map((each) => each.on)).toEqual(["2026-11-24"]);
-    // a today that is further from the person's day than a day is not taken
-    expect((await stick(p, id, "2026-11-20", undefined, "2026-11-20")).status).toBe(400);
+    // a today behind the person's day is what an offline device wrote on that day: it is taken, and judged by that day
+    expect((await stick(p, id, "2026-11-20", undefined, "2026-11-20")).status).toBe(200);
+    expect((await stick(p, id, "2026-11-21", undefined, "2026-11-20")).status).toBe(400);
+    // a today more than a day ahead is a wrong clock
+    expect((await stick(p, id, TODAY, undefined, "2026-11-28")).status).toBe(400);
   });
 
   test("routine.anyday.06: an archived routine takes no sticker from its archiving on, and the days before it keep theirs", async () => {

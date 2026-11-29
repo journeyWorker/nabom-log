@@ -21,7 +21,7 @@ import {
   restKey,
   type World,
 } from "@nabom/domain";
-import { and, asc, eq, gt, inArray, lte, max, notInArray } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, lte, max, notInArray, sql } from "drizzle-orm";
 import * as SQLiteD1Drizzle from "drizzle-orm/effect-d1";
 import { Effect, Layer, Result, Schema } from "effect";
 import { SqlD1 } from "./client.ts";
@@ -34,7 +34,7 @@ import { changesOf as routineChanges } from "./routine-store.ts";
 import { itemOfRow, overrideOfRow, seriesOfRow } from "./schedule-rows.ts";
 import { changesOf as scheduleChanges } from "./schedule-store.ts";
 import { jobs } from "./schema/data.ts";
-import { journal } from "./schema/journal.ts";
+import { idempotency, journal } from "./schema/journal.ts";
 import { dayEntries, moods, photos, uploads } from "./schema/record.ts";
 import { restPeriods, routines, stickers } from "./schema/routine.ts";
 import { occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
@@ -218,6 +218,16 @@ export const DataStoreD1 = (db: D1Database): Layer.Layer<DataStore> =>
             .delete(jobs)
             .where(and(eq(jobs.owner, owner), eq(jobs.id, id)))
             .pipe(Effect.mapError(failed("delete a job")));
+        }),
+        expireKeys: Effect.fn("DataStoreD1.expireKeys")(function* (before, limit) {
+          const gone = yield* drizzle
+            .delete(idempotency)
+            .where(
+              sql`rowid IN (SELECT rowid FROM idempotency WHERE committed_at < ${before} LIMIT ${limit})`,
+            )
+            .returning({ key: idempotency.key })
+            .pipe(Effect.mapError(failed("delete the answers past their days")));
+          return gone.length;
         }),
         journalHead: Effect.fn("DataStoreD1.journalHead")(function* (owner) {
           const rows = yield* drizzle

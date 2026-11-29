@@ -52,7 +52,7 @@ export function PhotoViewer({
               photoId={shown.id}
               size="natural"
               variant="image"
-              {...(shown.local === undefined ? {} : { file: shown.local.image })}
+              waiting={shown.waiting === true}
             />
           )}
         </div>

@@ -1,11 +1,15 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
-import { isDailyRun } from "@nabom/domain";
+import { runCron } from "./cron.ts";
 import type { webHandler } from "./app-layer.ts";
 
 /** What the Worker's two entries share: the app they put together, and what a Workflow and the Cron ask of it. */
 export type Web = Pick<
   ReturnType<typeof webHandler>,
   | "advanceJob"
+  | "beginRun"
+  | "cronFailed"
+  | "endRun"
+  | "failJob"
   | "authorizeTracker"
   | "failFeedback"
   | "fileIssue"
@@ -67,13 +71,19 @@ export const jobsOf = (web: Web) =>
         }
         return;
       }
-      for (let n = 0; n < STEPS_PER_RUN; n += 1) {
-        const more = await step.do(
-          `step ${n}`,
-          { retries: { limit: 3, delay: "5 seconds", backoff: "exponential" } },
-          () => web.advanceJob(owner, id),
-        );
-        if (!more) return;
+      try {
+        for (let n = 0; n < STEPS_PER_RUN; n += 1) {
+          // a step that the store would not answer is tried again with growing pauses (`advanceJob` lets that failure out)
+          const more = await step.do(
+            `step ${n}`,
+            { retries: { limit: 3, delay: "5 seconds", backoff: "exponential" } },
+            () => web.advanceJob(owner, id),
+          );
+          if (!more) return;
+        }
+      } catch {
+        // failure-policy: the tries are used up: the job ends as failed, for the person to ask again (the step's failure is in the log)
+        await step.do("give up the job", () => web.failJob(owner, id));
       }
     }
   };
@@ -89,16 +99,24 @@ export const jobsOf = (web: Web) =>
 export const scheduledOf =
   (web: Web) =>
   (controller: ScheduledController, _env: Env, ctx: ExecutionContext): void => {
-    const daily = isDailyRun(controller.scheduledTime)
-      ? [
-          web.sweepUploads(),
-          web.runDaily(),
-          web.resumeFeedback(),
-          web.refreshHolidays(),
-          web.refreshZones(),
-        ]
-      : [];
-    // the notices are sent from what this run has taken
-    const weather = web.refreshWeather().then(() => web.sendRainNotices());
-    ctx.waitUntil(Promise.all([weather, ...daily]));
+    ctx.waitUntil(
+      runCron(
+        {
+          sweepUploads: () => web.sweepUploads(),
+          runDaily: () => web.runDaily(),
+          resumeFeedback: () => web.resumeFeedback(),
+          refreshHolidays: () => web.refreshHolidays(),
+          refreshZones: () => web.refreshZones(),
+          refreshWeather: () => web.refreshWeather(),
+          sendRainNotices: () => web.sendRainNotices(),
+          begin: () => web.beginRun(),
+          end: () => web.endRun(),
+          cronFailed: (task, error) => web.cronFailed(task, error),
+        },
+        controller.scheduledTime,
+        // ambient-time: how long a task took is a log field, not a use case's clock
+        () => performance.now(),
+        (line) => console.log(line),
+      ),
+    );
   };

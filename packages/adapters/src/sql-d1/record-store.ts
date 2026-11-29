@@ -186,6 +186,13 @@ export const changesOf = (
   return statements;
 };
 
+/** What makes an upload one the sweep may take: old, and never put on a day (a photo put on a day and taken off is kept, ADR 0010 decision 12). */
+const STALE = (before: number) => [
+  lt(uploads.uploadedAt, before),
+  sql`NOT EXISTS (SELECT 1 FROM photos AS p WHERE p.owner = uploads.owner AND p.id = uploads.id)`,
+  sql`NOT EXISTS (SELECT 1 FROM journal AS j WHERE j.owner = uploads.owner AND j.type = 'record/PhotoAttached' AND j.subject_id = uploads.id)`,
+];
+
 /**
  * The SQL facade of the days, the emotions, the photos and the uploads, and the journal's write path for them: a write
  * loads the rows the rule decides on, folds the decision's events over them and commits the events, the idempotency
@@ -270,30 +277,27 @@ export const RecordStoreD1 = (db: D1Database): Layer.Layer<RecordStore> =>
           const rows = yield* drizzle
             .select({ owner: uploads.owner, id: uploads.id })
             .from(uploads)
-            .where(
-              and(
-                lt(uploads.uploadedAt, before),
-                // never on a day, and never was: a photo put on a day and taken off is kept (ADR 0010 decision 12)
-                sql`NOT EXISTS (SELECT 1 FROM photos AS p WHERE p.owner = uploads.owner AND p.id = uploads.id)`,
-                sql`NOT EXISTS (SELECT 1 FROM journal AS j WHERE j.owner = uploads.owner AND j.type = 'record/PhotoAttached' AND j.subject_id = uploads.id)`,
-              ),
-            )
+            .where(and(...STALE(before)))
             .limit(limit)
             .pipe(Effect.mapError((error) => storeFailed("find stale uploads", error)));
           return rows;
         }),
-        deleteUpload: Effect.fn("RecordStoreD1.deleteUpload")(function* (owner, id) {
-          yield* drizzle
+        claimUpload: Effect.fn("RecordStoreD1.claimUpload")(function* (owner, id, before) {
+          const taken = yield* drizzle
             .delete(uploads)
-            .where(and(eq(uploads.owner, owner), eq(uploads.id, id)))
-            .pipe(Effect.mapError((error) => storeFailed("delete an upload", error)));
+            .where(and(eq(uploads.owner, owner), eq(uploads.id, id), ...STALE(before)))
+            .returning({ id: uploads.id })
+            .pipe(Effect.mapError((error) => storeFailed("claim an upload", error)));
+          return taken.length > 0;
         }),
         saveUpload: Effect.fn("RecordStoreD1.saveUpload")(function* (owner, file) {
-          yield* drizzle
+          const made = yield* drizzle
             .insert(uploads)
             .values({ owner, ...file })
             .onConflictDoNothing()
+            .returning({ id: uploads.id })
             .pipe(Effect.mapError((error) => storeFailed("save an upload", error)));
+          return made.length > 0;
         }),
         write: Effect.fn("RecordStoreD1.write")(function* (request, run) {
           const { owner } = request;

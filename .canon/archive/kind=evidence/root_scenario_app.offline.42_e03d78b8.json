@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:36:43.481544Z",
+  "attachments": [
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: STORE_UNAVAILABLE keeps the last person's calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "00c081370d489e5f7d246648d3fd2d5987ea9e05880c3c6dbe81248dd668b313"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: STORE_FAILED keeps the last person's calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "00c081370d489e5f7d246648d3fd2d5987ea9e05880c3c6dbe81248dd668b313"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: a 401 still opens the login",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "00c081370d489e5f7d246648d3fd2d5987ea9e05880c3c6dbe81248dd668b313"
+    }
+  ],
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/w.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 212,
+  "scenario_id": "app.offline.42",
+  "schema": 1,
+  "staging_id": "0cf0fff4",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

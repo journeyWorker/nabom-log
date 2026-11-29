@@ -83,7 +83,9 @@ export const account = (): Plugin<
               return yield* new MemberDenied({
                 message: "this account has no invite: it was cancelled or never made",
               });
-            yield* tokens.touch(row.id, todayIn("UTC", now));
+            // the day it was used is written once a day, not by every request
+            const usedOn = todayIn("UTC", now);
+            if (row.lastUsedOn !== usedOn) yield* tokens.touch(row.id, usedOn);
             // a token is never an operator's: what it reaches is its owner's own records
             return { id: owner.id, operator: false, token: { id: row.id, mode: row.mode } };
           }

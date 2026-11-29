@@ -43,19 +43,28 @@ export function useRowDrag<Item>(options: Options<Item>) {
     const hold = (move: TouchEvent): void => {
       if (move.cancelable) move.preventDefault();
     };
-    const float = (): void => latest.current.onFloat({ item, point });
+    /* where the screen was last told the row floats: it is told again only when the finger moved or the axis scrolled under it (the place the row would land in moves with the scroll) */
+    let told: Point | undefined;
+    const float = (scrolled = false): void => {
+      if (!scrolled && told !== undefined && told.x === point.x && told.y === point.y) return;
+      told = point;
+      latest.current.onFloat({ item, point });
+    };
+    /* the scroller does not move while a row is carried (a turn or a fold of the window lets the row go): it is measured once */
+    let box: { left: number; right: number; top: number; bottom: number } | undefined;
     const scrollUnder = (): void => {
       const scroller = dayScroller();
+      let scrolled = false;
       if (scroller !== null) {
-        const box = scroller.getBoundingClientRect();
+        box ??= scroller.getBoundingClientRect();
         const over =
           point.x >= box.left &&
           point.x <= box.right &&
           point.y >= box.top &&
           point.y <= box.bottom;
-        scrollEdge(scroller, over ? point.y : undefined);
+        scrolled = scrollEdge(scroller, over ? point.y : undefined, box);
       }
-      float();
+      float(scrolled);
       frame = window.requestAnimationFrame(scrollUnder);
     };
     const pickUp = (): void => {

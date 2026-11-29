@@ -55,7 +55,8 @@ export const useUnplaced = () => {
     queryKey: queryKeyOf(planItemsList, EVENTS_INPUT),
     queryFn: ({ signal }) => callAll(planItemsList, EVENTS_INPUT, signal),
   });
-  const seen = Math.max(loose.dataUpdatedAt, hanging.dataUpdatedAt, events.dataUpdatedAt);
+  /* the oldest of the reads: a write the server applied after it is one the oldest read lacks, as in every screen that draws on several reads */
+  const seen = Math.min(loose.dataUpdatedAt, hanging.dataUpdatedAt, events.dataUpdatedAt);
   const pending = useShownWrites(owner, seen);
 
   const read = loose.data !== undefined && hanging.data !== undefined && events.data !== undefined;

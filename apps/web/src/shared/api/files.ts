@@ -21,19 +21,69 @@ type Envelope = FailureEnvelope | { readonly ok: true; readonly data: unknown };
 const isEnvelope = (value: unknown): value is Envelope =>
   typeof value === "object" && value !== null && "ok" in value && "meta" in value;
 
-/** A request that went out; a connection that does not answer is a `NetworkError`, a call that was stopped stays as it was. */
+/** How long a file transfer waits for the server's answer (its headers) before it gives up: the connection did not carry it. */
+const ANSWER_MS = 30_000;
+/** The least a line is taken to carry, in bytes for each second: past `ANSWER_MS` a body is given the time it would take at this rate (50 KB/s, a poor mobile line). */
+const SLOWEST_BYTES_PER_SECOND = 50 * 1024;
+/** What a body of unknown length (no `Content-Length`) is taken to be, for the time it is given. */
+const UNKNOWN_BYTES = 16 * 1024 * 1024;
+
+/** The time a body of `bytes` is given: the wait for an answer, and what the size needs at the slowest line. */
+const bodyMs = (bytes: number): number =>
+  ANSWER_MS + Math.ceil((bytes / SLOWEST_BYTES_PER_SECOND) * 1000);
+
+/**
+ * A transfer's own signal: it ends when the timer `arm` runs out, or when the caller's `signal` does (a person who
+ * stopped it). `stoppedByCaller` tells the two apart: a stop stays what it was, a timer that ran out is a connection
+ * that did not carry the file (`NetworkError`).
+ */
+const guarded = (caller: AbortSignal | undefined) => {
+  const own = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const follow = (): void => own.abort(caller?.reason);
+  if (caller?.aborted === true) follow();
+  else caller?.addEventListener("abort", follow, { once: true });
+  return {
+    signal: own.signal,
+    arm: (ms: number): void => {
+      clearTimeout(timer);
+      timer = setTimeout(
+        () => own.abort(new DOMException("the server did not answer in time", "TimeoutError")),
+        ms,
+      );
+    },
+    stoppedByCaller: (): boolean => caller?.aborted === true,
+    release: (): void => {
+      clearTimeout(timer);
+      caller?.removeEventListener("abort", follow);
+    },
+  };
+};
+
+type Guard = ReturnType<typeof guarded>;
+
+/** A request that went out; a connection that does not answer is a `NetworkError`, a call that the caller stopped stays as it was. */
 const send = async (
   method: string,
   path: string,
-  init: RequestInit & { readonly signal?: AbortSignal },
+  init: RequestInit,
+  transfer: Guard,
+  waitMs: number = ANSWER_MS,
 ): Promise<Response> => {
   await beforeRequest();
   try {
     const headers = new Headers(init.headers);
     clientHeaders(headers);
-    return await fetch(path, { ...init, headers, method, credentials: "same-origin" });
+    transfer.arm(waitMs);
+    return await fetch(path, {
+      ...init,
+      headers,
+      method,
+      credentials: "same-origin",
+      signal: transfer.signal,
+    });
   } catch (cause) {
-    if (init.signal?.aborted === true) throw cause;
+    if (transfer.stoppedByCaller()) throw cause;
     throw new NetworkError({ cause });
   }
 };
@@ -58,30 +108,53 @@ const refusalOf = (body: FailureEnvelope, status: number): ApiError => {
   return error;
 };
 
-/** A file the server gives to its owner: its bytes, or the failure it answered with. `signal` stops the transfer. */
+/**
+ * A file the server gives to its owner: its bytes, or the failure it answered with. `signal` stops the transfer. It
+ * ends in any case: the answer is waited for `ANSWER_MS`, and the body for the time its size needs at the slowest line
+ * (`Content-Length`).
+ */
 export const download = async (path: string, signal?: AbortSignal): Promise<Blob> => {
-  const response = await send("GET", path, signal === undefined ? {} : { signal });
-  if (!response.ok) {
-    const body = await envelopeOf(response);
-    throw body.ok ? new NetworkError() : refusalOf(body, response.status);
-  }
+  const transfer = guarded(signal);
   try {
-    return await response.blob();
-  } catch (cause) {
-    if (signal?.aborted === true) throw cause;
-    throw new NetworkError({ cause });
+    const response = await send("GET", path, {}, transfer);
+    if (!response.ok) {
+      const body = await envelopeOf(response);
+      throw body.ok ? new NetworkError() : refusalOf(body, response.status);
+    }
+    const length = Number(response.headers.get("content-length"));
+    transfer.arm(bodyMs(Number.isFinite(length) && length > 0 ? length : UNKNOWN_BYTES));
+    try {
+      return await response.blob();
+    } catch (cause) {
+      if (transfer.stoppedByCaller()) throw cause;
+      throw new NetworkError({ cause });
+    }
+  } finally {
+    transfer.release();
   }
 };
 
-/** A text sent as the body, as JSON; the answer is the envelope's `data`. */
+/** A text sent as the body, as JSON; the answer is the envelope's `data`. It ends as `download` does, the time its size needs included. */
 export const uploadJson = async (path: string, text: string): Promise<unknown> => {
-  const response = await send("POST", path, {
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: text,
-  });
-  const body = await envelopeOf(response);
-  if (body.ok) return body.data;
-  throw refusalOf(body, response.status);
+  const transfer = guarded(undefined);
+  try {
+    const response = await send(
+      "POST",
+      path,
+      {
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: text,
+      },
+      transfer,
+      // the body goes up before the answer comes: the time the size needs is in the wait
+      bodyMs(text.length),
+    );
+    const body = await envelopeOf(response);
+    if (body.ok) return body.data;
+    throw refusalOf(body, response.status);
+  } finally {
+    transfer.release();
+  }
 };
 
 const hex = (digest: ArrayBuffer): string =>

@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="1" errors="0" time="16.31443">
+    <testsuite name="apps/web/test/whoami-5xx-dom.test.tsx" timestamp="2026-11-29T13:36:40.417Z" hostname="journeyMac16.local" tests="3" failures="1" errors="0" skipped="0" time="16.31443">
+        <testcase classname="apps/web/test/whoami-5xx-dom.test.tsx" name="app.offline.42: a server that cannot answer who is signed in does not send the person to the login &gt; app.offline.42: STORE_UNAVAILABLE keeps the last person&apos;s calendar" time="5.963485541">
+        </testcase>
+        <testcase classname="apps/web/test/whoami-5xx-dom.test.tsx" name="app.offline.42: a server that cannot answer who is signed in does not send the person to the login &gt; app.offline.42: STORE_FAILED keeps the last person&apos;s calendar" time="3.0469765">
+        </testcase>
+        <testcase classname="apps/web/test/whoami-5xx-dom.test.tsx" name="app.offline.42: a server that cannot answer who is signed in does not send the person to the login &gt; app.offline.42: a 401 still opens the login" time="7.298093833">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;Google로 로그인&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;Google로 로그인&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ apps/web/test/whoami-5xx-dom.test.tsx:36:20
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

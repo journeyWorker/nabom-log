@@ -5,7 +5,7 @@
  */
 import { monthlyRrule, type PlanItemState } from "@nabom/domain";
 import { addDays, type LocalDate } from "../src/shared/lib/dates.ts";
-import { uuidv7 } from "../src/shared/lib/ids.ts";
+import { seededUuid } from "./seeded-uuid.ts";
 import { emptyData } from "./data/state.ts";
 import { seedFeedback } from "./feedback/index.ts";
 import { emptyWeather } from "./weather/index.ts";
@@ -16,7 +16,7 @@ import type { MockState } from "./types.ts";
 
 const SEEDED_AT = Date.UTC(2025, 0, 1);
 let counter = 0;
-const seedId = (prefix: string): string => `${prefix}_${uuidv7(SEEDED_AT + counter++)}`;
+const seedId = (prefix: string): string => `${prefix}_${seededUuid(SEEDED_AT + counter++)}`;
 
 const dated = (
   title: string,

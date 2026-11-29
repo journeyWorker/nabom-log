@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T13:39:29.738557Z",
+  "attachments": [
+    {
+      "case": "the device's clock > schedule.item.08: a today more than a day ahead of the server's is refused on every write that reads it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/audit-server/junit.xml",
+      "sha256": "e75a1432adf0da43ad252ca14e3f717d85034f4d70ebb9a8a3566777a32c05d6"
+    }
+  ],
+  "code_tree": "1645d7084e8e52878d5e6eedd49365ed5932f10e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/audit-server/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run: audit-server"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 49,
+  "scenario_id": "schedule.item.08",
+  "schema": 1,
+  "staging_id": "275d418f",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

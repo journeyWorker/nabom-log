@@ -21,14 +21,14 @@ import {
 } from "./support/dom.tsx";
 import { completePlan, todayCell } from "./support/flows.tsx";
 import { deviceOf } from "./support/device-store.ts";
-import { KEEP_FOR, mergeReads } from "~/shared/auth/persist.ts";
+import { keeps } from "~/shared/auth/persist.ts";
 
 useApp();
 
 const today = todayOf();
 const TITLE = "방 정리";
 const DAY = `/day/${today}`;
-const CLIENT_KEY = "nabom-query-cache";
+const META_KEY = "nabom-query-meta";
 
 /** The calendar and the day seen with a connection, kept by the device, and the app closed. */
 const seenOnce = async (): Promise<void> => {
@@ -40,8 +40,10 @@ const seenOnce = async (): Promise<void> => {
 };
 
 /** The device's copy of the reads as the text it is; nothing when it keeps none. */
-const savedText = async (): Promise<string> =>
-  (await deviceOf().queryCache.get(CLIENT_KEY))?.value ?? "";
+const savedText = async (): Promise<string> => {
+  const rows = (await deviceOf().queryCache.toArray()).filter((row) => row.key.startsWith("q:"));
+  return rows.length === 0 ? "" : `[${rows.map((row) => row.value).join(",")}]`;
+};
 
 /** What the device's copy says the plan is: every `outcome` it holds for it (the month and the day each hold the plan). */
 const savedOutcomes = async (): Promise<ReadonlyArray<string>> => {
@@ -57,25 +59,23 @@ const savedOutcomes = async (): Promise<ReadonlyArray<string>> => {
   return found;
 };
 
-/** When the device's copy was last saved, by the clock of the window that saved it. */
+/** When the device's copy was last saved, by the clock of the window that saved it (every save stamps it). */
 const savedAt = async (): Promise<number> => {
-  const text = await savedText();
-  const copy: unknown = text === "" ? undefined : JSON.parse(text);
-  return typeof copy === "object" && copy !== null && "timestamp" in copy
-    ? Number(copy.timestamp)
-    : 0;
+  const meta = await deviceOf().queryCache.get(META_KEY);
+  return meta === undefined ? 0 : Number((JSON.parse(meta.value) as { openedAt: number }).openedAt);
 };
 
 /** The press has gone up and the reads that follow it have landed: nothing the app reads is older than the write. */
 const writeIsRead = async (): Promise<void> => {
   // dynamic on purpose, as `openApp`'s are: the outbox and the query client are the open launch's own
-  const { appliedRows } = await import("~/shared/outbox/index.ts");
   const { queryClient } = await import("~/app/query-client.ts");
+  const { behind } = await import("~/shared/sync/touched.ts");
   await waitFor(
     async () => {
       expect(mockState().items.find((item) => item.title === TITLE)?.outcome).toBe("done");
       expect(await waitingWrites()).toEqual([]);
-      expect(appliedRows()).toEqual([]);
+      // a read nobody has open is not read again now (it is when it opens): no read that is open lacks the write
+      expect(behind(queryClient)).toBe(false);
       expect(queryClient.isFetching()).toBe(0);
     },
     { timeout: 8000, interval: 5 },
@@ -101,15 +101,19 @@ describe("app.offline.32: windows of one device saving the reads", () => {
     await user.click(screen.getByRole("link", { name: m.common_tab_day() }));
     await completePlan(user, TITLE);
     await writeIsRead();
-    await waitFor(async () => expect(await savedOutcomes()).not.toContain("open"), {
+    // the day's own read was open now: it is read again and saved. (A month nobody has open is read when it opens, so the copy may still hold the old one)
+    await waitFor(async () => expect(await savedOutcomes()).toContain("done"), {
       timeout: 4000,
     });
     const before = await savedAt();
 
-    // the connection comes back for the window left behind: it asks who is signed in, and saves what it holds with that
-    await behind.queryClient.refetchQueries({ queryKey: ["whoami"] });
+    // the window left behind saves what it holds (every read it made is older than the write)
+    for (const query of behind.queryClient.getQueryCache().findAll())
+      behind.queryClient.setQueryData(query.queryKey, query.state.data, {
+        updatedAt: query.state.dataUpdatedAt + 1,
+      });
     await waitFor(async () => expect(await savedAt()).toBeGreaterThan(before), { timeout: 4000 });
-    expect(await savedOutcomes()).not.toContain("open");
+    expect(await savedOutcomes()).toContain("done");
 
     cutConnection();
     await openApp(DAY);
@@ -117,51 +121,54 @@ describe("app.offline.32: windows of one device saving the reads", () => {
     expect(await within(day).findByLabelText(m.day_row_done({ title: TITLE }))).toBeTruthy();
   });
 
-  describe("the copy a save keeps", () => {
+  describe("the rows a save keeps", () => {
     const NOW = Date.UTC(2026, 10, 27);
-    const read = (hash: string, readAt: number, data: string) => ({
-      queryHash: hash,
-      queryKey: [hash],
-      state: { data, dataUpdatedAt: readAt, status: "success" },
-    });
-    const copy = (reads: ReadonlyArray<object>, buster = "7") =>
-      JSON.stringify({ timestamp: NOW, buster, clientState: { mutations: [], queries: reads } });
+    const row = (at: number | undefined, value: string) => ({ key: "q:day", value, at });
 
-    test("app.offline.32: of each read the one made last is kept whichever window saved it, a read only one window has is kept, and what is not looked at is kept as written", () => {
-      const held = copy([read("day", NOW - 10, "after"), read("month", NOW - 50, "old month")]);
-      const mine = copy([read("day", NOW - 90, "before"), read("someday", NOW - 20, "only mine")]);
-      const merged: unknown = JSON.parse(mergeReads(held, mine, NOW));
-      expect(merged).toEqual({
-        timestamp: NOW,
-        buster: "7",
-        clientState: {
-          mutations: [],
-          queries: [
-            read("day", NOW - 10, "after"),
-            read("month", NOW - 50, "old month"),
-            read("someday", NOW - 20, "only mine"),
-          ],
-        },
-      });
-      // made at the same moment: the one being saved
-      expect(
-        JSON.parse(
-          mergeReads(copy([read("day", NOW, "held")]), copy([read("day", NOW, "mine")]), NOW),
-        ),
-      ).toMatchObject({ clientState: { queries: [read("day", NOW, "mine")] } });
+    test("app.offline.32: of a read the one made last is kept whichever window saved it, the one being saved when they were made at the same moment, and a row with no moment is replaced", () => {
+      // another window read the day after this one did: this one's older read does not go over it
+      expect(keeps(row(NOW - 10, "after"), row(NOW - 90, "before"))).toBe(false);
+      expect(keeps(row(NOW - 90, "before"), row(NOW - 10, "after"))).toBe(true);
+      expect(keeps(row(NOW, "held"), row(NOW, "mine"))).toBe(true);
+      expect(keeps(undefined, row(NOW, "mine"))).toBe(true);
+      expect(keeps(row(undefined, "held"), row(NOW, "mine"))).toBe(true);
     });
 
-    test("app.offline.32: a read older than the time reads are kept for is let go, and a copy that cannot be read or is of another version is not merged", () => {
-      const stale = read("old", NOW - KEEP_FOR - 1, "gone");
-      const held = read("month", NOW - 5, "held month");
-      const fresh = read("day", NOW, "kept");
-      expect(JSON.parse(mergeReads(copy([stale, held]), copy([fresh]), NOW))).toMatchObject({
-        clientState: { queries: [held, fresh] },
-      });
-      const mine = copy([fresh]);
-      expect(mergeReads(undefined, mine, NOW)).toBe(mine);
-      expect(mergeReads("not a copy", mine, NOW)).toBe(mine);
-      expect(mergeReads(copy([read("day", NOW + 1, "other")], "6"), mine, NOW)).toBe(mine);
+    test("app.offline.32: a row older than the time reads are kept for is let go at the next open, and the copy of before (one row) is split into rows", async () => {
+      await seenOnce();
+      const stale = {
+        key: 'q:["old"]',
+        value: JSON.stringify({
+          queryKey: ["old"],
+          queryHash: '["old"]',
+          state: { data: "gone", dataUpdatedAt: 1000, dataUpdateCount: 1 },
+        }),
+        at: 1000,
+      };
+      const before = {
+        key: "nabom-query-cache",
+        value: JSON.stringify({
+          buster: "x",
+          clientState: {
+            queries: [
+              {
+                queryKey: ["split"],
+                queryHash: '["split"]',
+                state: { data: "from-the-old-copy", dataUpdatedAt: Date.now(), dataUpdateCount: 1 },
+              },
+            ],
+          },
+        }),
+      };
+      await deviceOf().queryCache.bulkPut([stale, before]);
+      await openApp(DAY);
+      await waitFor(async () =>
+        expect(await deviceOf().queryCache.get('q:["old"]')).toBeUndefined(),
+      );
+      expect(await deviceOf().queryCache.get("nabom-query-cache")).toBeUndefined();
+      expect((await deviceOf().queryCache.get('q:["split"]'))?.value).toContain(
+        "from-the-old-copy",
+      );
     });
   });
 });
@@ -187,10 +194,10 @@ describe("app.offline.33: the app goes to the back or away", () => {
       // dynamic on purpose, as `openApp`'s are: the query client is the open launch's own
       const { queryClient } = await import("~/app/query-client.ts");
       // the last save has just been made: the wait before the next one has begun
-      queryClient.setQueryData(["last-save"], "one");
+      queryClient.setQueryData(["stickers.list", { n: 0 }, {}], "one");
       await waitUntilSaved("one");
       // a read lands now; the app goes away before the wait is over
-      queryClient.setQueryData(["last-read"], "two");
+      queryClient.setQueryData(["stickers.list", { n: 1 }, {}], "two");
       goesToTheBack(how);
       await waitFor(async () => expect(await savedText()).toContain("two"), { timeout: 500 });
     },

@@ -12,12 +12,12 @@ import {
   type StickerState,
 } from "@nabom/domain";
 import { addDays, type LocalDate } from "../../src/shared/lib/dates.ts";
-import { uuidv7 } from "../../src/shared/lib/ids.ts";
+import { seededUuid } from "../seeded-uuid.ts";
 import type { RoutineMock } from "./state.ts";
 
 const SEEDED_AT = Date.UTC(2025, 0, 2);
 let counter = 0;
-const seedId = (prefix: string): string => `${prefix}_${uuidv7(SEEDED_AT + counter++)}`;
+const seedId = (prefix: string): string => `${prefix}_${seededUuid(SEEDED_AT + counter++)}`;
 
 const routine = (
   name: string,

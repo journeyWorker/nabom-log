@@ -2,10 +2,13 @@ import { definePort } from "@nabom/kernel";
 import { Schema } from "effect";
 import { feedbackReports } from "./feedback.ts";
 
-/** What `GET /v1/status` and `nabom status` answer: which service, and which build of it. */
+/** What `GET /v1/status` and `nabom status` answer: which service, which build of it, and which contract versions it reads. */
 export const AppStatus = Schema.Struct({
   service: Schema.Literal("nabom-log"),
   build: Schema.String,
+  /** The contract version the server speaks, and the oldest app it reads: an app can tell whether it is behind or ahead. */
+  contract: Schema.Int,
+  minClient: Schema.Int,
 });
 export type AppStatus = typeof AppStatus.Type;
 

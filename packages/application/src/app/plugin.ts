@@ -1,5 +1,5 @@
 import { App as AppSpecTag } from "../ports/app.ts";
-import { AppSpec } from "@nabom/contract";
+import { AppSpec, CONTRACT_VERSION, MIN_CLIENT_CONTRACT } from "@nabom/contract";
 import type { Plugin } from "@nabom/kernel";
 import { Effect, Layer } from "effect";
 import { BuildInfo } from "../ports/build-info.ts";
@@ -39,7 +39,12 @@ export const app = (): Plugin<
         );
       return AppSpecTag.of({
         status: Effect.fn("App.status")(() =>
-          Effect.succeed({ service: "nabom-log" as const, build: info.build }),
+          Effect.succeed({
+            service: "nabom-log" as const,
+            build: info.build,
+            contract: CONTRACT_VERSION,
+            minClient: MIN_CLIENT_CONTRACT,
+          }),
         ),
         "feedback-reports.create": Effect.fn("App.feedbackReportsCreate")(function* (call, input) {
           return yield* services(sendReport(call, input));

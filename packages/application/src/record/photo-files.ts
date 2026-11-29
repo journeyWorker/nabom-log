@@ -53,14 +53,27 @@ export const PhotoFilesService: Layer.Layer<PhotoFiles, never, RecordStore | Blo
           return yield* new PhotoInvalid({
             message: "the SHA-256 sent is not the file's: it broke on the way",
           });
-        const known = yield* store.findUpload(owner, file.id);
-        if (known !== undefined) {
-          if (known.imageSha256 === imageSha256 && known.thumbnailSha256 === thumbnailSha256)
-            return;
-          return yield* new PhotoConflict({
-            message: "a different file was already uploaded under this id",
-          });
+        // the id is taken first, in one statement: of several uploads of one id at once only one makes the row, and the
+        // others are the same file (they go on, to put the same bytes) or a different one (refused before it writes a byte)
+        const made = yield* store.saveUpload(owner, {
+          id: file.id,
+          size: file.image.length,
+          thumbnailSize: file.thumbnail.length,
+          imageSha256,
+          thumbnailSha256,
+          uploadedAt: yield* Clock.currentTimeMillis,
+        });
+        if (!made) {
+          const known = yield* store.findUpload(owner, file.id);
+          if (
+            known !== undefined &&
+            (known.imageSha256 !== imageSha256 || known.thumbnailSha256 !== thumbnailSha256)
+          )
+            return yield* new PhotoConflict({
+              message: "a different file was already uploaded under this id",
+            });
         }
+        // the same bytes under the same key, so a retry after a crash between the row and the files heals what it left
         yield* blobs.put(photoKey(owner, file.id, "image"), file.image, {
           sha256: imageSha256,
           contentType: "image/jpeg",
@@ -69,24 +82,20 @@ export const PhotoFilesService: Layer.Layer<PhotoFiles, never, RecordStore | Blo
           sha256: thumbnailSha256,
           contentType: "image/jpeg",
         });
-        yield* store.saveUpload(owner, {
-          id: file.id,
-          size: file.image.length,
-          thumbnailSize: file.thumbnail.length,
-          imageSha256,
-          thumbnailSha256,
-          uploadedAt: yield* Clock.currentTimeMillis,
-        });
       }),
       sweepUploads: Effect.gen(function* () {
         const now = yield* Clock.currentTimeMillis;
         const stale = yield* store.staleUploads(now - UNATTACHED_MS, SWEEP_BATCH);
+        let swept = 0;
         for (const upload of stale) {
+          // the row is taken first, by a statement that holds only while the upload is still unattached: one put on a day
+          // since the list was read is left whole, files and all
+          if (!(yield* store.claimUpload(upload.owner, upload.id, now - UNATTACHED_MS))) continue;
           yield* blobs.delete(photoKey(upload.owner, upload.id, "image"));
           yield* blobs.delete(photoKey(upload.owner, upload.id, "thumbnail"));
-          yield* store.deleteUpload(upload.owner, upload.id);
+          swept += 1;
         }
-        return stale.length;
+        return swept;
       }),
       open: Effect.fn("PhotoFiles.open")(function* (owner, id, variant) {
         const known = yield* store.findUpload(owner, id);

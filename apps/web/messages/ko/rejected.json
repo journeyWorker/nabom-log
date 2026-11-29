@@ -19,6 +19,7 @@
   "rejected_menu_count": "{count}개",
   "rejected_expired": "너무 오래 올리지 못해 받을 수 없어요. 다시 보낼 수 있어요.",
   "rejected_daily_limit": "오늘은 더 보낼 수 없어요. 내일 다시 보내 주세요.",
+  "rejected_unreadable": "이 기기에서 읽지 못해 보내지 못했어요. 이 기록은 치우고 다시 해 주세요.",
   "rejected_reused": "다른 기기의 기록과 맞지 않아 반영하지 못했어요. 이 기록은 지워 주세요.",
   "rejected_operator_only": "운영자만 할 수 있어서 반영하지 못했어요. 이 기록은 지워 주세요.",
   "rejected_invite_exists": "이미 초대한 이메일이라 반영하지 못했어요. 이 기록은 지워 주세요.",

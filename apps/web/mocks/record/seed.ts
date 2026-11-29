@@ -5,7 +5,7 @@
  */
 import { DEFAULT_EMOTIONS, type DayState, type EmotionState, type PhotoState } from "@nabom/domain";
 import { addDays } from "../../src/shared/lib/dates.ts";
-import { uuidv7 } from "../../src/shared/lib/ids.ts";
+import { seededUuid } from "../seeded-uuid.ts";
 import type { RecordMock } from "./state.ts";
 
 const SEEDED_AT = Date.UTC(2025, 0, 1);
@@ -20,7 +20,7 @@ const defaults = (): RecordMock => ({
 export const emptyRecord = defaults;
 
 const own = (n: number, name: string, emoji: string, hidden = false): EmotionState => ({
-  id: `emo_${uuidv7(SEEDED_AT + n)}`,
+  id: `emo_${seededUuid(SEEDED_AT + n)}`,
   name,
   emoji,
   order: DEFAULT_EMOTIONS.length + n,
@@ -55,7 +55,7 @@ export const seedRecord = (today: string): RecordMock => {
     if (Object.keys(rest).length > 0) days.push({ day: on, ...rest });
     for (let order = 1; order <= photoCount; order += 1)
       photos.push({
-        id: `pho_${uuidv7(SEEDED_AT + 1000 * photos.length + 1)}`,
+        id: `pho_${seededUuid(SEEDED_AT + 1000 * photos.length + 1)}`,
         day: on,
         order,
       });

@@ -1,4 +1,4 @@
-import { Authenticator, BundleFiles, PREVIEW_MAX_BYTES } from "@nabom/application";
+import { admit, Authenticator, BundleFiles, PREVIEW_MAX_BYTES } from "@nabom/application";
 import {
   ExportId,
   failureParts,
@@ -11,7 +11,7 @@ import {
 import { InputInvalid } from "@nabom/kernel";
 import { Cause, Effect, Result, Schema } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
-import { checkClient, failureResponse, respond } from "./respond.ts";
+import { checkClient, failureResponse, logFailure, respond } from "./respond.ts";
 
 const decodeImportId = Schema.decodeUnknownResult(ImportId);
 const decodeExportId = Schema.decodeUnknownResult(ExportId);
@@ -25,16 +25,11 @@ const enveloped = <R>(
     // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
     Effect.catchCause((cause) => {
       const failure = Cause.squash(cause);
-      if (isKnownFailure(failure))
-        return Effect.succeed(failureResponse(failureParts(failure), requestId, false));
-      return Effect.logError("bundle route failed", cause).pipe(
-        Effect.as(
-          failureResponse(
-            { code: "INTERNAL", message: "the service failed; the cause is in its logs" },
-            requestId,
-            false,
-          ),
-        ),
+      const parts = isKnownFailure(failure)
+        ? failureParts(failure)
+        : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
+      return logFailure("bundle route failed", cause).pipe(
+        Effect.as(failureResponse(parts, requestId, false)),
       );
     }),
   );
@@ -49,7 +44,11 @@ const preview = (request: HttpServerRequest.HttpServerRequest) => {
     requestId,
     Effect.gen(function* () {
       yield* checkClient(request);
-      const who = yield* (yield* Authenticator).authenticate(new Headers(request.headers));
+      // a preview makes a job and keeps the file: a token that only reads does neither
+      const who = yield* admit(
+        { effect: "write", audience: ["member"] },
+        yield* (yield* Authenticator).authenticate(new Headers(request.headers)),
+      );
       if (!(request.headers["content-type"] ?? "").toLowerCase().startsWith("application/json"))
         return yield* new MediaUnsupported({
           message: "a bundle is sent as application/json",
@@ -81,7 +80,10 @@ const download =
     return enveloped(
       requestId,
       Effect.gen(function* () {
-        const who = yield* (yield* Authenticator).authenticate(new Headers(request.headers));
+        const who = yield* admit(
+          { effect: "read", audience: ["member"] },
+          yield* (yield* Authenticator).authenticate(new Headers(request.headers)),
+        );
         const params = yield* HttpRouter.params;
         const parsed = decodeExportId(params["id"]);
         if (Result.isFailure(parsed))

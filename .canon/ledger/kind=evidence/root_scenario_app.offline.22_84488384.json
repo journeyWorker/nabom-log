@@ -1,0 +1,58 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:34:48.833369Z",
+  "attachments": [
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with the lock, one window sends, the other waits its turn, and every write goes once in the order written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with no lock (a browser without it) every window sends, and every write still reaches the server and none is refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a window that never finishes loses the lock to the one that takes it, which sends the same key",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a write the server refuses is kept as refused once, though two windows sent it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: the window that does not send hears what the other sent: its waiting rows empty, and it is told which were applied",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    }
+  ],
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/ao.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 201,
+  "scenario_id": "app.offline.22",
+  "schema": 1,
+  "staging_id": "5fab45d5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

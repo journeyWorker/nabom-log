@@ -134,6 +134,8 @@ const decideItem = (
           if (current.movedTo !== undefined) return refused("moved");
           if (current.outcome === "done") return refused("done");
           if (compareDays(on, command.today) < 0) return refused("date-locked");
+          // a day that has passed is not put on by changing a plan, as a move does not either: the past stays as it was
+          if (compareDays(wantedOn, command.today) < 0) return refused("past-day");
           newOn = wantedOn;
         }
         if (wanted !== undefined && (moving || !sameWhen(keptOf(wanted), current.when)))

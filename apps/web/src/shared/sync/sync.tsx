@@ -8,7 +8,7 @@
  * session the server ended stops it without losing anything (what the device lets go of is `app/session.ts`'s);
  * an out-of-date app stops it and asks for a new open.
  */
-import { onlineManager, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
+import { onlineManager, useQueryClient } from "@tanstack/react-query";
 import {
   createContext,
   useCallback,
@@ -20,20 +20,9 @@ import {
   type ReactNode,
 } from "react";
 import { lastViewer, useViewer } from "~/shared/auth/index.ts";
+import { ApiError } from "~/shared/api/errors.ts";
+import { type WriteInput, type WriteName } from "~/shared/api/index.ts";
 import {
-  daysList,
-  emotionsList,
-  photosList,
-  planItemsList,
-  planSeriesExpand,
-  restPeriodsList,
-  routinesList,
-  stickersList,
-  type WriteInput,
-  type WriteName,
-} from "~/shared/api/index.ts";
-import {
-  appliedRows,
   compact,
   enqueue,
   flush,
@@ -43,13 +32,15 @@ import {
   releaseApplied,
   StoreClosed,
   StoreSilent,
-  type AppliedRow,
   type FlushStop,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
+import { createRetrySchedule } from "./retry-schedule.ts";
 import { rereadFailed } from "./reread.ts";
+import { sendAllWithin } from "./send-all.ts";
+import { behind, reflected } from "./touched.ts";
 
 interface Sync {
   /**
@@ -83,71 +74,37 @@ const STEAL_AFTER_MS = 30_000;
 /** The longest a write waits for the device's store to keep it: past it the write is not kept and the person is told (`enqueue`). */
 const STORE_ANSWER_MS = 5000;
 
-/**
- * The reads a write is drawn over (the ones `useShownWrites` is given the time of): the days, photos, emotions, plans,
- * series, routines, rests and stickers. A read of one of them that nobody has open now (the page a form left for) is
- * still old when that page opens again, so it counts like an open one; a read of anything else (the invites, the
- * access keys, the reports, the insights) draws no write over itself, so it holds none.
- */
-const OVERLAID_READS: ReadonlySet<string> = new Set([
-  daysList.name,
-  photosList.name,
-  emotionsList.name,
-  planItemsList.name,
-  planSeriesExpand.name,
-  routinesList.name,
-  restPeriodsList.name,
-  stickersList.name,
-]);
-
-/** A read of the kinds a write is drawn over: the app re-reads one that a tab left behind once a write is applied, so the copy the device keeps is not older than the write. */
-export const isOverlaidRead = (query: Query): boolean =>
-  OVERLAID_READS.has(String(query.queryKey[0]));
-
-/**
- * Whether every read a screen draws a write over (one open now, or one of the overlaid kinds a page left for) was made
- * after the server applied `row`: nothing needs to draw it over a read any more. A read that was cancelled, that failed,
- * or that nobody has opened since is older than the write, and the write is drawn over it until it is not.
- */
-const reflected =
-  (client: QueryClient) =>
-  (row: AppliedRow): boolean =>
-    client
-      .getQueryCache()
-      .findAll()
-      .every(
-        (query) =>
-          query.state.data === undefined ||
-          query.state.dataUpdatedAt >= row.appliedAt ||
-          (!query.isActive() && !OVERLAID_READS.has(String(query.queryKey[0]))),
-      );
-
-/** Whether a read a screen draws on now is older than a write the server applied: it is read again when it can be. */
-const behind = (client: QueryClient): boolean =>
-  appliedRows().some((row) =>
-    client
-      .getQueryCache()
-      .findAll({ type: "active" })
-      .some((query) => query.state.data !== undefined && query.state.dataUpdatedAt < row.appliedAt),
-  );
-
 export function SyncProvider({
   children,
   onChange,
   onWrite,
 }: {
   readonly children: ReactNode;
-  /** The flush is over and the server changed something: read again, once. Resolves when the read has landed. */
-  readonly onChange: () => Promise<void>;
-  /** A write is about to be kept: what is being read now is out of date, drop it. */
-  readonly onWrite: () => Promise<void>;
+  /**
+   * The flush is over and the server changed something: read again, once, what the writes it applied touch (`appliedRows`)
+   * and what the writes it refused touch (`refused`, their operations: the screen drew them and must go back to what the
+   * server has). Resolves when the reads have landed.
+   */
+  readonly onChange: (refused: ReadonlyArray<string>) => Promise<void>;
+  /** A write (its operation) is about to be kept: what is being read now of what it touches is out of date, drop it. */
+  readonly onWrite: (operation: string) => Promise<void>;
 }) {
   const viewer = useViewer();
   const owner = viewer.data?.id;
   const client = useQueryClient();
   const [unsupported, setUnsupported] = useState(false);
-  const wait = useRef(FIRST_WAIT);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /* the one timer of the next try (`retry-schedule.ts`), and the flush that is running: every call while one runs waits on it and hears its answer, so what follows an answer (the next try, the wait that doubles) is done once and not once for each call */
+  const latestRun = useRef<() => void>(() => undefined);
+  const [retry] = useState(() =>
+    createRetrySchedule({
+      first: FIRST_WAIT,
+      longest: LONGEST_WAIT,
+      run: () => latestRun.current(),
+    }),
+  );
+  const running = useRef<Promise<FlushStop | undefined> | undefined>(undefined);
+  /* the read that follows what the server changed: `run` waits for it, `sendAll` (a sign-out asking for the writes to be gone) does not */
+  const refreshing = useRef<Promise<void>>(Promise.resolve());
   /* since when another window has been sending this person's writes with this one not having its turn */
   const busySince = useRef<number | undefined>(undefined);
 
@@ -164,57 +121,72 @@ export function SyncProvider({
     void compact(owner).catch(() => undefined);
   }, [owner]);
 
-  const run = useCallback(async (): Promise<FlushStop | undefined> => {
-    if (owner === undefined || !navigator.onLine) return undefined;
-    clearTimeout(timer.current);
-    let changed = false;
-    /* the window that sends has not finished in `STEAL_AFTER_MS`: this one sends in its place */
-    const stealing =
-      busySince.current !== undefined && Date.now() - busySince.current > STEAL_AFTER_MS;
-    const reason = await flush(
-      owner,
-      {
-        applied: (row) => {
-          changed = true;
-          holdApplied(row);
+  const flushOnce = useCallback((): Promise<FlushStop | undefined> => {
+    if (owner === undefined || !navigator.onLine) return Promise.resolve(undefined);
+    if (running.current !== undefined) return running.current;
+    const started = (async (): Promise<FlushStop> => {
+      retry.cancel();
+      let changed = false;
+      const refused: Array<string> = [];
+      /* the window that sends has not finished in `STEAL_AFTER_MS`: this one sends in its place */
+      const stealing =
+        busySince.current !== undefined && Date.now() - busySince.current > STEAL_AFTER_MS;
+      const reason = await flush(
+        owner,
+        {
+          applied: (row) => {
+            changed = true;
+            holdApplied(row);
+          },
+          rejected: (row, refusal) => {
+            changed = true;
+            refused.push(row.operation);
+            // what the device could not do was told to PostHog where it was found; what the server refused is told here
+            if (refusal instanceof ApiError) trackRejection(row.operation, refusal);
+          },
+          stopped: () => undefined,
         },
-        rejected: (row, error) => {
-          changed = true;
-          trackRejection(row.operation, error);
-        },
-        stopped: () => undefined,
-      },
-      { steal: stealing },
-    );
-    if (reason === "elsewhere") {
-      /* another window of the device sends these writes (and tells this one what the server applied): look again soon */
-      busySince.current ??= Date.now();
-      timer.current = setTimeout(() => void run(), ELSEWHERE_RECHECK_MS);
+        { steal: stealing },
+      );
+      if (reason === "elsewhere") {
+        /* another window of the device sends these writes (and tells this one what the server applied): look again soon */
+        busySince.current ??= Date.now();
+        retry.at(ELSEWHERE_RECHECK_MS);
+        return reason;
+      }
+      busySince.current = undefined;
+      /* what the server applied stays drawn over every read made before it (a cancelled one, one nobody has opened since, one that cannot be made now): a read that lands later holds it, and the write goes then */
+      refreshing.current = (changed ? onChange(refused) : Promise.resolve()).then(() =>
+        releaseApplied(reflected(client)),
+      );
+      if (reason === "idle") retry.reset();
+      if (reason === "unreachable" || reason === "unreadable") retry.backoff();
+      if (reason === "unsupported") setUnsupported(true);
       return reason;
-    }
-    busySince.current = undefined;
-    if (changed) await onChange();
-    /* what the server applied stays drawn over every read made before it (a cancelled one, one nobody has opened since, one that cannot be made now): a read that lands later holds it, and the write goes then */
-    releaseApplied(reflected(client));
-    if (reason === "idle") wait.current = FIRST_WAIT;
-    if (reason === "unreachable" || reason === "unreadable") {
-      timer.current = setTimeout(() => void run(), wait.current);
-      wait.current = Math.min(wait.current * 2, LONGEST_WAIT);
-    }
-    if (reason === "unsupported") setUnsupported(true);
+    })().finally(() => {
+      running.current = undefined;
+    });
+    running.current = started;
+    return started;
+  }, [owner, onChange, client, retry]);
+  /** Sends what waits and reads again what the server changed; the answer comes when both are done. */
+  const run = useCallback(async (): Promise<FlushStop | undefined> => {
+    const reason = await flushOnce();
+    await refreshing.current;
     return reason;
-  }, [owner, onChange, client]);
+  }, [flushOnce]);
+  latestRun.current = () => void run();
 
   useEffect(() => {
     void run();
     /* the reads that failed for want of a connection are read again when it is back, and on a schedule while they still fail */
     const rereading = rereadFailed(client, () => navigator.onLine);
     const again = () => {
-      wait.current = FIRST_WAIT;
+      retry.reset();
       rereading.now();
       void run().then(async () => {
         if (behind(client) && onlineManager.isOnline()) {
-          await onChange();
+          await onChange([]);
           releaseApplied(reflected(client));
         }
       });
@@ -241,11 +213,11 @@ export function SyncProvider({
       window.removeEventListener("online", back);
       window.removeEventListener("online", again);
       document.removeEventListener("visibilitychange", visible);
-      clearTimeout(timer.current);
+      retry.cancel();
       rereading.stop();
       unsubscribe();
     };
-  }, [run, client, onChange]);
+  }, [run, client, onChange, retry]);
 
   /* the writes another window of the device sent: this window never heard the server's answer to them, so it draws them as applied until its reads have them, and reads again */
   useEffect(() => {
@@ -257,7 +229,7 @@ export function SyncProvider({
         again = true;
         return;
       }
-      reading = onChange()
+      reading = onChange([])
         .then(() => releaseApplied(reflected(client)))
         .finally(() => {
           reading = undefined;
@@ -283,7 +255,7 @@ export function SyncProvider({
       if (owner === undefined) return false;
       try {
         // not awaited: a read paused by no connection never settles, and the press must show at once
-        void onWrite();
+        void onWrite(operation);
         await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
         trackWrite(operation, input);
       } catch (error) {
@@ -305,24 +277,8 @@ export function SyncProvider({
 
   const sendNow = useCallback(() => void run(), [run]);
   const sendAll = useCallback(
-    async (limit: number): Promise<void> => {
-      const { promise: late, resolve } = Promise.withResolvers<void>();
-      const timer = setTimeout(resolve, limit);
-      /* what the person asked to go is waited for even when another window of the device sends it: it is asked after again until it has gone or `limit` has passed */
-      const sending = async (): Promise<void> => {
-        while ((await run()) === "elsewhere") {
-          const { promise: next, resolve: ready } = Promise.withResolvers<void>();
-          setTimeout(ready, ELSEWHERE_RECHECK_MS);
-          await next;
-        }
-      };
-      try {
-        await Promise.race([sending(), late]);
-      } finally {
-        clearTimeout(timer);
-      }
-    },
-    [run],
+    (limit: number): Promise<void> => sendAllWithin(flushOnce, limit, ELSEWHERE_RECHECK_MS),
+    [flushOnce],
   );
   const value = useMemo(
     () => ({ write, sendNow, sendAll, unsupported }),

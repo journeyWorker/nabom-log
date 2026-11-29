@@ -16,7 +16,14 @@ import { mcpRoutes } from "./mcp/index.ts";
 import type { PromiseBridge } from "./promise-bridge.ts";
 import { photoRoutes } from "./photo-files.ts";
 import { runOperation } from "./run.ts";
-import { checkClient, failureResponse, JSON_TYPE, REQUEST_ID_ANSWER, respond } from "./respond.ts";
+import {
+  checkClient,
+  failureResponse,
+  JSON_TYPE,
+  logFailure,
+  REQUEST_ID_ANSWER,
+  respond,
+} from "./respond.ts";
 
 /** The caller of an operation whose `audience` is anyone: nobody in particular. */
 const ANONYMOUS: Call["principal"] = { id: "anonymous" };
@@ -132,16 +139,14 @@ const handler =
         // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
         Effect.catchCause((cause) => {
           const failure = Cause.squash(cause);
-          if (isKnownFailure(failure))
-            return Effect.succeed(failureResponse(failureParts(failure), requestId, query));
-          return Effect.logError("operation failed", cause).pipe(
-            Effect.as(
-              failureResponse(
-                { code: "INTERNAL", message: "the service failed; the cause is in its logs" },
-                requestId,
-                query,
-              ),
-            ),
+          const parts = isKnownFailure(failure)
+            ? failureParts(failure)
+            : {
+                code: "INTERNAL" as const,
+                message: "the service failed; the cause is in its logs",
+              };
+          return logFailure("operation failed", cause).pipe(
+            Effect.as(failureResponse(parts, requestId, query)),
           );
         }),
         // every line the operation logs, a defect's too, says which request it was in

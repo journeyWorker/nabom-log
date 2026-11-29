@@ -173,6 +173,20 @@ export const entriesByDay = (
 export const bonusOn = (entries: ReadonlyArray<Entry>, day: LocalDate): ReadonlyArray<Entry> =>
   entries.filter((entry) => entry.early && entry.doneOn === day);
 
+/** The same for every day of the entries at once (`bonusOn` for each day, read once): a day with no bonus is not a key. */
+export const bonusByDay = (
+  entries: ReadonlyArray<Entry>,
+): ReadonlyMap<LocalDate, ReadonlyArray<Entry>> => {
+  const days = new Map<LocalDate, Array<Entry>>();
+  for (const entry of entries) {
+    if (!entry.early || entry.doneOn === undefined) continue;
+    const held = days.get(entry.doneOn);
+    if (held === undefined) days.set(entry.doneOn, [entry]);
+    else held.push(entry);
+  }
+  return days;
+};
+
 /** A to-do with no day that was checked into its day: it is on that day's page, and in none of its numbers but the bonus. */
 const checkedIntoDay = (entry: Entry): boolean => entry.early && entry.doneOn === entry.lastOn;
 

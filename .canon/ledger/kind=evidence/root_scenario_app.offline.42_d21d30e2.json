@@ -1,0 +1,86 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:39:51.274843Z",
+  "attachments": [
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: no connection: the last person",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the store is busy (503): the last person",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the store failed (500): the last person",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the login ran out (401): nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: no login (401): nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the invite was withdrawn (403): nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: another refusal: nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: STORE_UNAVAILABLE keeps the last person's calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: STORE_FAILED keeps the last person's calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/w.xml",
+      "sha256": "bd3966730737feae4da1a82cc59e273d1116ef61cfd867684238420ca25cdf24"
+    }
+  ],
+  "code_tree": "b1dc26f0905e22b94a5a30e9c1f5d941b88a5dee",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/w.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 213,
+  "scenario_id": "app.offline.42",
+  "schema": 1,
+  "staging_id": "3faeaf12",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

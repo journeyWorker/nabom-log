@@ -34,6 +34,8 @@ import {
   type Authenticator,
   advanceAll,
   advanceJob,
+  Background,
+  failJob,
   type DailyLimits,
   authorizeTracker,
   failFeedback,
@@ -56,8 +58,9 @@ import {
 } from "@nabom/application";
 import { isOperator, mayJoin, normalizeEmail, operatorEmailsOf } from "@nabom/domain";
 import type { AnyPlugin, App, AppOperation, Setup } from "@nabom/kernel";
-import { Clock, Effect, Layer, Logger } from "effect";
+import { Cause, Clock, Effect, Layer, Logger } from "effect";
 import { nabom } from "./app.ts";
+import { counted, makeBudget } from "./budget.ts";
 import { webHandlerOf as edgeHandler } from "./edge-http/index.ts";
 import { type ExceptionReport, exceptionLogger } from "./exception-report.ts";
 import { PromiseBridge } from "./edge-http/promise-bridge.ts";
@@ -109,6 +112,8 @@ export interface Options {
   readonly weatherFetch?: FetchForecast;
   /** What answers for a device's push service: a test puts one of its own in its place. */
   readonly pushFetch?: (input: string, init: RequestInit) => Promise<Response>;
+  /** Runs work after the answer has gone (the Worker's `waitUntil`); a test collects it. Without it the work is started and not waited for. */
+  readonly waitUntil?: ((work: Promise<unknown>) => void) | undefined;
   /** Where the lines logged at `Error` level are also told as exceptions (PostHog): the deployed Worker gives it, a test does not. */
   readonly reportException?: ((report: ExceptionReport) => void) | undefined;
 }
@@ -188,9 +193,11 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
           fetch: options.githubFetch ?? ((input, init) => fetch(input, init)),
         })
       : IssueTrackerUnset;
+  // the outgoing requests of a Cron run are counted together, the weather's, the holidays' and the notices' (`budget.ts`)
+  const budget = makeBudget();
   const forecasts = ForecastSourceKma(
     bindings.KMA_SERVICE_KEY,
-    options.weatherFetch ?? ((url, init) => fetch(url, init)),
+    counted(budget, "weather", options.weatherFetch ?? ((url, init) => fetch(url, init))),
   );
   const pushing =
     bindings.VAPID_PUBLIC_KEY !== undefined &&
@@ -200,7 +207,11 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
           publicKey: bindings.VAPID_PUBLIC_KEY,
           privateKey: bindings.VAPID_PRIVATE_KEY,
           subject: bindings.VAPID_SUBJECT,
-          fetch: options.pushFetch ?? ((input, init) => fetch(input, init)),
+          fetch: counted(
+            budget,
+            "push",
+            options.pushFetch ?? ((input, init) => fetch(input, init)),
+          ),
         })
       : PushSenderUnset;
   const weather = Layer.mergeAll(
@@ -214,7 +225,30 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
       key: bindings.VAPID_PRIVATE_KEY === undefined ? undefined : bindings.VAPID_PUBLIC_KEY,
     }),
   );
+  // one JSON line for every log, with the request's id; an exception where the Worker tells PostHog
+  const logging = Logger.layer([
+    Logger.consoleJson,
+    Logger.tracerLogger,
+    ...(options.reportException === undefined ? [] : [exceptionLogger(options.reportException)]),
+  ]);
+  // work asked for after the answer has gone (`waitUntil` of the Worker): a failure of it is a line in the log
+  const waitUntil = options.waitUntil ?? ((work: Promise<unknown>) => void work);
+  const background = Layer.succeed(Background, {
+    // the work runs in the context of the request that asked for it: its clock, its loggers and the request's id in its log lines
+    run: Effect.fn("Background.run")(function* (work) {
+      const context = yield* Effect.context<never>();
+      waitUntil(
+        Effect.runPromiseWith(context)(
+          work.pipe(
+            // failure-policy: work after the answer has no one to tell: its failure is a warning in the log, and the next read asks again
+            Effect.catchCause((cause) => Effect.logWarning("background work failed", cause)),
+          ),
+        ),
+      );
+    }),
+  });
   const adapters = Layer.mergeAll(
+    background,
     weather,
     TrialStoreD1(bindings.DB),
     HolidayStoreD1(bindings.DB),
@@ -240,12 +274,6 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     BundleFilesService.pipe(Layer.provide(adapters)),
     Layer.succeed(PromiseBridge, (services, effect) => Effect.runPromiseWith(services)(effect)),
   );
-  // one JSON line for every log, with the request's id; an exception where the Worker tells PostHog
-  const logging = Logger.layer([
-    Logger.consoleJson,
-    Logger.tracerLogger,
-    ...(options.reportException === undefined ? [] : [exceptionLogger(options.reportException)]),
-  ]);
   // a test fixes the time the app sees; the deployed Worker keeps the runtime's clock
   const services =
     options.clock === undefined
@@ -259,7 +287,9 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     DataStoreD1(bindings.DB),
     FeedbackStoreD1(bindings.DB),
     HolidayStoreD1(bindings.DB),
-    HolidaySourceGoogle(options.holidayFetch ?? ((url, init) => fetch(url, init))),
+    HolidaySourceGoogle(
+      counted(budget, "other", options.holidayFetch ?? ((url, init) => fetch(url, init))),
+    ),
     tracker,
     BlobsR2(bindings.MEDIA),
     JobStarterWorkflows(bindings.JOBS),
@@ -287,13 +317,16 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     /** One step of a job: whether more remain. What a Workflow step calls. */
     advanceJob: (owner: string, id: string): Promise<boolean> =>
       Effect.runPromise(advanceJob(owner, id).pipe(Effect.provide(sweepLayer))),
+    /** The Workflow used up its tries on a job's step: the job ends as failed, for the person to ask again. */
+    failJob: (owner: string, id: string): Promise<void> =>
+      Effect.runPromise(failJob(owner, id).pipe(Effect.provide(sweepLayer))),
     /** Every unfinished job to its end: for a test, and for a run that finds work left. */
     advanceAll: (): Promise<number> =>
       Effect.runPromise(advanceAll().pipe(Effect.provide(sweepLayer))),
     /** The Cron's daily work of the data plugin: what is past its days is deleted, unfinished jobs are handed on, Sunday's copy is started. */
     runDaily: (
       limits?: DailyLimits,
-    ): Promise<{ expired: number; resumed: number; backups: number }> =>
+    ): Promise<{ expired: number; resumed: number; backups: number; keys: number }> =>
       Effect.runPromise(runDaily(limits).pipe(Effect.provide(sweepLayer))),
     /** Step 1 of filing a report: the token for GitHub, kept in memory. Nothing of it is returned. */
     authorizeTracker: (): Promise<void> =>
@@ -319,6 +352,17 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     /** The Cron's work for notifications: the rain notices not yet sent are sent between 08:00 and 21:00; how many people were told. */
     sendRainNotices: (): Promise<number> =>
       Effect.runPromise(sendRainNotices().pipe(Effect.provide(sweepLayer))),
+    /** A Cron run begins and ends: the outgoing requests are counted between (`budget.ts`). */
+    beginRun: budget.begin,
+    endRun: budget.end,
+    /** A task of the Cron failed: it is an error in the log and an exception in PostHog, with the task's name. */
+    cronFailed: (task: string, error: unknown): Promise<void> =>
+      Effect.runPromise(
+        Effect.logError("a cron task failed", Cause.die(error)).pipe(
+          Effect.annotateLogs({ cron_task: task }),
+          Effect.provide(sweepLayer),
+        ),
+      ),
     /** The Cron's work for reports: the ones with no runner are started; how many. */
     resumeFeedback: (limit?: number): Promise<number> =>
       Effect.runPromise(resumeFeedback(limit).pipe(Effect.provide(sweepLayer))),

@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="50" failures="1" errors="0" time="78.305336749">
+    <testsuite name="apps/web/test/autosave-race-dom.test.tsx" timestamp="2026-11-29T13:34:44.843Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.076388208">
+        <testcase classname="apps/web/test/autosave-race-dom.test.tsx" name="app.offline.47: the draft of a text that was typed while the last was being kept &gt; app.offline.47: the write of A finishes after B was typed: the draft of B is not cleared with A&apos;s" time="0.05357025">
+        </testcase>
+        <testcase classname="apps/web/test/autosave-race-dom.test.tsx" name="app.offline.47: the draft of a text that was typed while the last was being kept &gt; app.offline.47: a text the device could not keep, saved as the screen is left before its draft was written, is a draft at once" time="0.02184975">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/data-export.test.ts" timestamp="2026-11-29T13:34:44.848Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.544529625">
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.09: the photos of an export are zipped on the device &gt; data.export.09: three photos are fetched one by one and come out as one file of three, by the bundle&apos;s names" time="0.350837458">
+        </testcase>
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.10: more than a phone can hold &gt; data.export.10: photos go in several files, none lost, and the ones not uploaded yet are counted as left out" time="0.060752833">
+        </testcase>
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.11: a bundle that cannot be received &gt; data.export.11: the server refuses a number it does not know, and the screen says the time is over and offers to export again" time="0.051254791">
+        </testcase>
+        <testcase classname="apps/web/test/data-export.test.ts" name="data.export.12: no connection &gt; data.export.12: the button is off and says why, and a request that does not get through ends as a connection error" time="0.075688875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/data-restore.test.ts" timestamp="2026-11-29T13:34:44.858Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="8.124296334">
+        <testcase classname="apps/web/test/data-restore.test.ts" name="data.restore.10: the photos of a pack go up one at a time &gt; data.restore.10: two photos the records name go up, and the result says two were uploaded and none are left" time="2.549362375">
+            <system-out>
+[22:34:03.977] INFO (#35) http.span=381ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:04.182] INFO (#45) http.span=110ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:04.371] INFO (#49) http.span=143ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[22:34:04.471] INFO (#53) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-7fe5-a34e-a99435855f9d/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:04.518] INFO (#65) http.span=44ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[22:34:04.596] INFO (#68) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-72ba-86f3-f1b5f5521c2d/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:04.652] INFO (#72) http.span=54ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.023] INFO (#166) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-5380-74fb-a9cc-c1b99d584e7d/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.207] INFO (#167) http.span=178ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.279] INFO (#182) http.span=70ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-7dd4-9f15-8cb7405f2325/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.587] INFO (#272) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-7dd4-9f15-8cb7405f2325&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.705] INFO (#273) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.851] INFO (#278) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:05.966] INFO (#282) http.span=113ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[22:34:06.019] INFO (#285) http.span=51ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/web/test/data-restore.test.ts" name="data.restore.11: a photo that carries a place &gt; data.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand" time="1.41953475">
+            <system-out>
+[22:34:06.201] INFO (#288) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:06.349] INFO (#292) http.span=124ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:06.418] INFO (#296) http.span=51ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[22:34:06.488] INFO (#299) http.span=68ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-7513-8bb9-80039dd712ba/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:06.528] INFO (#303) http.span=39ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[22:34:06.602] INFO (#306) http.span=73ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-5380-7c77-b2fb-7df8837ca1a9/attach&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:06.641] INFO (#310) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:06.865] INFO (#402) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-5380-7e63-92ca-12bb990ade6c/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:06.976] INFO (#403) http.span=110ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:07.031] INFO (#416) http.span=53ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-78f7-8768-ea17b9e6d3c9/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:07.356] INFO (#505) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5380-78f7-8768-ea17b9e6d3c9&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:07.393] INFO (#506) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[22:34:07.420] INFO (#510) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 422 }
+
+[22:34:07.500] INFO (#513) http.span=77ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/photos&apos;, &apos;http.status&apos;: 200 }
+
+[22:34:07.542] INFO (#516) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/files-timeout.test.ts" timestamp="2026-11-29T13:34:44.872Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.046081541">
+        <testcase classname="apps/web/test/files-timeout.test.ts" name="app.offline.44: a file transfer ends &gt; app.offline.44: a download that no answer comes to is a NetworkError after the wait for the headers" time="0.0369175">
+        </testcase>
+        <testcase classname="apps/web/test/files-timeout.test.ts" name="app.offline.44: a file transfer ends &gt; app.offline.44: a body that stops partway is waited for in proportion to its size: 1 KB for 30 seconds, 5 MB for more than two minutes" time="0.001128917">
+        </testcase>
+        <testcase classname="apps/web/test/files-timeout.test.ts" name="app.offline.44: a file transfer ends &gt; app.offline.44: a download the person stops is the stop they asked for, not a lost connection" time="0.000450625">
+        </testcase>
+        <testcase classname="apps/web/test/files-timeout.test.ts" name="app.offline.44: a file transfer ends &gt; app.offline.44: a text sent as the body that no answer comes to is a NetworkError too" time="0.004123167">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-11-29T13:34:44.873Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="45.623110958">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="7.3777435">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.99554175">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="9.495461125">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="3.51681825">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.639221083">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="3.2821655">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="3.532984792">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="3.905432167">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="2.897286584">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="2.669406709">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="0.799351917">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.636175875">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.867979167">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/outbox-audit-dom.test.tsx" timestamp="2026-11-29T13:34:44.875Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.854160625">
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.38: a row of an operation this build does not know &gt; app.offline.38: it is kept, nothing is told as applied, and the flush stops as unsupported so a newer build sends it" time="0.220869708">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.39: the files of a photo wait for the attach &gt; app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go" time="0.227703208">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.40: a refused attach keeps the files of the photo with the refused record &gt; app.offline.40: the refused record has its files; sending it again attaches them, and clearing it lets them go" time="0.259979792">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.41: a row the device cannot read does not stop the rows behind it &gt; app.offline.41: it is set apart as a refused record the person can clear, and the next write goes" time="0.064543083">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.41: a row the device cannot read does not stop the rows behind it &gt; app.offline.41: a device that fails as a whole ends the flush as a stop to try again, is told to PostHog, and does not reject" time="0.076909">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-pack-resume.test.tsx" timestamp="2026-11-29T13:34:44.876Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.163109334">
+        <testcase classname="apps/web/test/photo-pack-resume.test.tsx" name="app.offline.45: a zip of photos goes on from the photo that failed &gt; app.offline.45: the photo that cannot be fetched stops the zip with what was fetched kept, and the next try ends it with all five" time="0.0021215">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pack-resume.test.tsx" name="app.offline.45: a press that is being made can be stopped &gt; app.offline.45: while the zip is made there is 그만두기, and pressing it says so" time="0.156938209">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pack-resume.test.tsx" name="app.offline.45: a press that is being made can be stopped &gt; app.offline.45: when nothing is being made there is none" time="0.003151166">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/restore-photos-stop.test.ts" timestamp="2026-11-29T13:34:44.877Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.023741292">
+        <testcase classname="apps/web/test/restore-photos-stop.test.ts" name="app.offline.45: the photos of a pack that go up &gt; app.offline.45: the person&apos;s signal is given to each upload" time="0.019704833">
+        </testcase>
+        <testcase classname="apps/web/test/restore-photos-stop.test.ts" name="app.offline.45: the photos of a pack that go up &gt; app.offline.45: an answer that says to try again leaves that photo and the ones after it for another try, not refused" time="0.001712291">
+        </testcase>
+        <testcase classname="apps/web/test/restore-photos-stop.test.ts" name="app.offline.45: the photos of a pack that go up &gt; app.offline.45: a lost connection is the same" time="0.000480042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/route-error-dom.test.tsx" timestamp="2026-11-29T13:34:44.877Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.872772583">
+        <testcase classname="apps/web/test/route-error-dom.test.tsx" name="app.offline.43: a screen that throws as it is drawn &gt; app.offline.43: it says what happened in the app&apos;s words with 다시 시도 and a way home, and none of the exception&apos;s own" time="3.864671875">
+            <system-err>
+Error: secret internals of the growth page
+    at GrowthPage (/Volumes/External/wt/nabom-log/audit-outbox/apps/web/test/route-error-dom.test.tsx:16:11)
+    at Object.react_stack_bottom_frame (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20)
+    at renderWithHooks (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19)
+    at beginWork (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18)
+    at runWithFiberInDEV (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at performUnitOfWork (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22)
+    at workLoopSync (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41)
+    at renderRootSync (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:18985:11)
+    at performWorkOnRoot (/Volumes/External/wt/nabom-log/audit-outbox/node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.development.js:18094:35) {
+  [stack]: [Getter/Setter],
+  [message]: &apos;secret internals of the growth page&apos;
+}
+
+The above error occurred in the &lt;GrowthPage&gt; component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+
+Warning: Error in route match: /_app/growth/growth
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/sync-schedule.test.ts" timestamp="2026-11-29T13:34:44.879Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.008459541">
+        <testcase classname="apps/web/test/sync-schedule.test.ts" name="app.offline.46: one schedule of tries &gt; app.offline.46: five calls that found the server out of reach leave one timer, and the wait doubles once, not five times" time="0.003809333">
+        </testcase>
+        <testcase classname="apps/web/test/sync-schedule.test.ts" name="app.offline.46: one schedule of tries &gt; app.offline.46: a timer for a recheck takes the place of the backoff&apos;s, and cancel leaves none" time="0.000492334">
+        </testcase>
+        <testcase classname="apps/web/test/sync-schedule.test.ts" name="app.offline.46: sendAll stops asking when its time is out &gt; app.offline.46: while another window sends it asks again every recheck, and after the limit it asks no more" time="0.001851625">
+        </testcase>
+        <testcase classname="apps/web/test/sync-schedule.test.ts" name="app.offline.46: sendAll stops asking when its time is out &gt; app.offline.46: it ends as soon as a try is not `elsewhere`" time="0.001169417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/use-photo-pack-cancel.test.tsx" timestamp="2026-11-29T13:34:44.879Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.069666333">
+        <testcase classname="apps/web/test/use-photo-pack-cancel.test.tsx" name="app.offline.45: a press of 사진 받기 that is stopped &gt; app.offline.45: the fetch in flight ends, the status is idle, and the next press goes on and saves one zip of both" time="0.068239917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/whoami-5xx-dom.test.tsx" timestamp="2026-11-29T13:34:44.879Z" hostname="journeyMac16.local" tests="3" failures="1" errors="0" skipped="0" time="16.647517791">
+        <testcase classname="apps/web/test/whoami-5xx-dom.test.tsx" name="app.offline.42: a server that cannot answer who is signed in does not send the person to the login &gt; app.offline.42: STORE_UNAVAILABLE keeps the last person&apos;s calendar" time="6.296465125">
+        </testcase>
+        <testcase classname="apps/web/test/whoami-5xx-dom.test.tsx" name="app.offline.42: a server that cannot answer who is signed in does not send the person to the login &gt; app.offline.42: STORE_FAILED keeps the last person&apos;s calendar" time="2.871254458">
+        </testcase>
+        <testcase classname="apps/web/test/whoami-5xx-dom.test.tsx" name="app.offline.42: a server that cannot answer who is signed in does not send the person to the login &gt; app.offline.42: a 401 still opens the login" time="7.475501958">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;Google로 로그인&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;Google로 로그인&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-none&quot;
+            &gt;
+              &lt;main
+                class=&quot;relative flex flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none @container/bar&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-1 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      aria-label=&quot;2026년 11월&quot;
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      &lt;button
+                        aria-haspopup=&quot;dialog&quot;
+                        class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-chip px-1 text-left&quot;
+                        data-slot=&quot;pressable&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        11월
+                      &lt;/button&gt;
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;flex shrink-0 items-center&quot;
+                    &gt;
+                      &lt;button
+                        aria-label=&quot;다가오는 날 7개&quot;
+                        class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-11 text-sm data-pending:pointer-events-none data-pending:opacity-40 gap-1 px-2&quot;
+                        data-slot=&quot;button&quot;
+                        tabindex=&quot;0&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;tabular text-caption font-bold text-primary-text&quot;
+                        &gt;
+                          7
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                      &lt;div
+                        class=&quot;flex shrink-0 items-center&quot;
+                      &gt;
+                        &lt;button
+                          aria-label=&quot;이전 달&quot;
+                          class=&quot;group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                          data-slot=&quot;button&quot;
+                          tabindex=&quot;0&quot;
+                          type=&quot;button&quot;
+                        &gt;
+                          &lt;svg
+                            aria-hidden=&quot;true&quot;
+                            focusable=&quot;false&quot;
+                            height=&quot;24&quot;
+                            viewBox=&quot;0 0 24 24&quot;
+                            width=&quot;24&quot;
+                            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                          &gt;
+                            &lt;g
+                              fill=&quot;none&quot;
+                              stroke=&quot;currentCol...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ apps/web/test/whoami-5xx-dom.test.tsx:36:20
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-dom.test.tsx" timestamp="2026-11-29T13:34:44.882Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="2.251502584">
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: with the lock, one window sends, the other waits its turn, and every write goes once in the order written" time="1.768178292">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: with no lock (a browser without it) every window sends, and every write still reaches the server and none is refused" time="0.252485959">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: a window that never finishes loses the lock to the one that takes it, which sends the same key" time="0.061570042">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: a write the server refuses is kept as refused once, though two windows sent it" time="0.047714209">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: the window that does not send hears what the other sent: its waiting rows empty, and it is told which were applied" time="0.118991541">
+        </testcase>
+    </testsuite>
+</testsuites>

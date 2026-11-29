@@ -39,7 +39,6 @@ describe("the weekly copy in batches", () => {
   test("data.export.07: a run starts only as many copies as it may, and the next days take up the people left, once each", async () => {
     const group = await people(["w1", "w2", "w3", "w4", "w5", "w6", "w7"]);
     const limits = { backups: 3 };
-    expect((await clockAt(day(11, 25), () => api.runDaily(limits))).backups).toBe(0);
     expect((await clockAt(SUNDAY, () => api.runDaily(limits))).backups).toBe(3);
     expect(await backupsOf()).toHaveLength(3);
     // the same day again takes up the next ones: nobody is started twice
@@ -57,17 +56,21 @@ describe("the weekly copy in batches", () => {
     expect((await backupsOf()).at(-1)).toMatchObject({ owner: late?.id, id: "bkp_2026-11-29" });
   });
 
-  test("data.export.08: a week that was not begun on its Sunday is not begun on another day, and the next Sunday begins the next week", async () => {
+  test("data.export.08: a week whose Sunday the Cron missed is begun by the next run, named by that Sunday, and nobody is begun twice; the next Sunday begins the next week", async () => {
     await people(["w9"]);
     const before = (await backupsOf()).length;
-    // Monday to Saturday of a week whose Sunday the Cron did not run
-    for (const date of [7, 8, 9, 10, 11, 12])
+    // the Cron did not run on Sunday the 6th: Monday's run begins that week's copies
+    const monday = await clockAt(day(12, 7), () => api.runDaily());
+    expect(monday.backups).toBeGreaterThan(0);
+    const late = (await backupsOf()).filter((row) => row.id === "bkp_2026-12-06");
+    expect(late).toHaveLength(monday.backups);
+    for (const date of [8, 9, 10, 11, 12])
       expect((await clockAt(day(12, date), () => api.runDaily())).backups).toBe(0);
-    expect(await backupsOf()).toHaveLength(before);
+    expect(await backupsOf()).toHaveLength(before + monday.backups);
     const sunday = await clockAt(day(12, 13), () => api.runDaily());
     expect(sunday.backups).toBeGreaterThan(0);
     const named = (await backupsOf()).filter((row) => row.id === "bkp_2026-12-13");
     expect(named.length).toBe(sunday.backups);
-    expect((await backupsOf()).length).toBe(before + sunday.backups);
+    expect((await backupsOf()).length).toBe(before + monday.backups + sunday.backups);
   });
 });

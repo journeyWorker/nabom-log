@@ -8,14 +8,17 @@ import {
   type Page,
   type Holiday,
 } from "~/shared/api/index.ts";
-import { firstDayOf, lastDayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
+import type { LocalDate, YearMonth } from "~/shared/lib/dates.ts";
 
-/** The red days of a month. A month holds a few at most; one page of the collection is the whole table (`maxLimit` 500). */
-export const holidaysInput = (month: YearMonth): ListInput => ({
-  where: { on: { $gte: firstDayOf(month), $lte: lastDayOf(month) } },
+/** Every red day: the table is a few hundred rows (`maxLimit` 500), so one read is all of it for every month the calendar draws, not one read for each month. */
+export const HOLIDAYS_INPUT: ListInput = {
+  where: {},
   sort: [{ field: "on", dir: "asc" }],
-  limit: 100,
-});
+  limit: 500,
+};
+
+/** They hardly ever change, and what a month needs of them is in the read already: it is read again after this long. */
+const HOLIDAYS_FRESH_MS = 6 * 60 * 60 * 1000;
 
 const NONE: ReadonlyMap<LocalDate, string> = new Map();
 
@@ -26,20 +29,23 @@ const NONE: ReadonlyMap<LocalDate, string> = new Map();
  */
 export const useHolidays = (
   month: YearMonth,
+  options: { readonly enabled?: boolean } = {},
 ): { readonly byDay: ReadonlyMap<LocalDate, string>; readonly pending: boolean } => {
-  const input = holidaysInput(month);
   const read = useQuery({
-    queryKey: queryKeyOf(holidaysList, input),
-    queryFn: ({ signal }) => callAll(holidaysList, input, signal),
+    queryKey: queryKeyOf(holidaysList, HOLIDAYS_INPUT),
+    queryFn: ({ signal }) => callAll(holidaysList, HOLIDAYS_INPUT, signal),
     placeholderData: (previous: Page<Holiday> | undefined) => previous,
+    staleTime: HOLIDAYS_FRESH_MS,
+    enabled: options.enabled ?? true,
     select: (page) => page.items,
   });
   const byDay = useMemo(() => {
     if (read.data === undefined || read.data.length === 0) return NONE;
     const result = new Map<LocalDate, string>();
     for (const holiday of read.data)
-      if (!result.has(holiday.on)) result.set(holiday.on, holiday.name);
+      if (holiday.on.startsWith(month) && !result.has(holiday.on))
+        result.set(holiday.on, holiday.name);
     return result;
-  }, [read.data]);
+  }, [read.data, month]);
   return { byDay, pending: read.isPending };
 };

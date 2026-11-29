@@ -53,8 +53,8 @@ Feature: weather day
   @weather.day.05
   Scenario: 날의 조건과 다른 동네를 걸어 읽을 수 있다
     Given 마포구를 고른 사람이 있다
-    When 하루만 읽고 울릉군의 날씨를 읽는다
-    Then 그 하루만 나오고 울릉군의 예보도 받아 보관된다
+    When 하루만 읽고 울릉군의 날씨를 읽고 한 번 더 읽는다
+    Then 그 하루만 나오고 울릉군은 처음 읽을 땐 비어 있고 받아 온 뒤의 읽기에는 예보가 있다
 
   # canon: {"schema":1,"at":"2026-11-28T09:35:14Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:weather

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T13:40:29.865653Z",
+  "attachments": [
+    {
+      "case": "weather: reading the days > weather.day.05: conditions on the day and a place of one's own are read, and a place is not needed when the person has chosen theirs",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/audit-server/junit.xml",
+      "sha256": "e75a1432adf0da43ad252ca14e3f717d85034f4d70ebb9a8a3566777a32c05d6"
+    }
+  ],
+  "code_tree": "1645d7084e8e52878d5e6eedd49365ed5932f10e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/audit-server/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run: audit-server"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 15,
+  "scenario_id": "weather.day.05",
+  "schema": 1,
+  "staging_id": "17073071",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

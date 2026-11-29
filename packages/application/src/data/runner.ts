@@ -1,5 +1,6 @@
-import { previousDay, todayIn, weekdayOf } from "@nabom/domain";
-import { Clock, Effect } from "effect";
+import { previousDay, RECORD_RETENTION_DAYS, todayIn, weekdayOf } from "@nabom/domain";
+import { StoreFailed, StoreUnavailable } from "@nabom/kernel";
+import { Cause, Clock, Effect } from "effect";
 import { Blobs } from "../ports/blobs.ts";
 import { DataStore, type JobRow } from "../ports/data-store.ts";
 import { JobStarter } from "../ports/job-starter.ts";
@@ -18,17 +19,45 @@ export const advanceJob = Effect.fn("Data.advanceJob")(function* (owner: string,
   if (job === undefined) return false;
   const run = <R>(step: (row: JobRow) => Effect.Effect<boolean, unknown, R>) =>
     step(job).pipe(
-      // failure-policy: a step that fails ends its job as `failed` with the reason, for the person to ask again; the runner goes on
-      Effect.catchCause((cause) =>
-        store
-          .saveJob({ ...job, state: "failed", reason: String(cause).slice(0, 300) })
-          .pipe(Effect.as(false)),
-      ),
+      // failure-policy: the store not answering goes on (below); any other failure ends the job as `failed` with one sentence, and the cause is in the log
+      Effect.catchCause((cause) => {
+        const failure = Cause.squash(cause);
+        // the store not answering is not the job's fault: it goes on to the Workflow, which tries the step again, and
+        // `failJob` ends the job only when the tries are used up
+        if (failure instanceof StoreFailed || failure instanceof StoreUnavailable)
+          return Effect.failCause(cause);
+        return Effect.logError("a job step failed", cause).pipe(
+          Effect.andThen(
+            store.saveJob({
+              ...job,
+              state: "failed",
+              reason: "the step failed: the cause is in the service's logs",
+            }),
+          ),
+          Effect.as(false),
+        );
+      }),
     );
   if ((job.kind === "export" || job.kind === "backup") && job.state === "pending")
     return yield* run(advanceBuild);
   if (job.kind === "import" && job.state === "applying") return yield* run(advanceImport);
   return false;
+});
+
+/**
+ * The Workflow gave up on a job after trying its step again (the store did not answer): it ends as `failed`, for the person
+ * to ask again, and the cause is in the log.
+ */
+export const failJob = Effect.fn("Data.failJob")(function* (owner: string, id: string) {
+  const store = yield* DataStore;
+  const job = yield* store.getJob(owner, id);
+  if (job === undefined || (job.state !== "pending" && job.state !== "applying")) return;
+  yield* Effect.logError("a job was given up after its step could not be run again", { owner, id });
+  yield* store.saveJob({
+    ...job,
+    state: "failed",
+    reason: "the service's store did not answer in time: ask again",
+  });
 });
 
 /** Runs every unfinished job to its end, one step after another. For a test, and for a Cron that finds work a run left. */
@@ -58,13 +87,18 @@ const sundayOf = (day: string): string => {
 /**
  * What the Cron does each day (ADR 0014): deletes what is past its seven days (bundles, previews) or its eight weeks
  * (the weekly copy), hands the jobs that were left unfinished to the runner again, and starts the weekly copy of the
- * people who have none yet. The week's copies begin on Sunday and are named by that Sunday (`bkp_<Sunday>`); a run
- * starts at most `limits.backups` of them and the following days' runs take up the people left, so no run goes past what
- * a Worker may do. A week that was not begun on its Sunday is not begun on another day. A person's copy is a job of its
+ * people who have none yet. The week's copies are named by its Sunday (`bkp_<Sunday>`); a run starts at most
+ * `limits.backups` of them and the following days' runs take up the people left, so no run goes past what a Worker may
+ * do. A week whose Sunday was missed is begun by the next run, with the Sunday's name. A person's copy is a job of its
  * own, so one that fails leaves the others, and it is not asked again.
  */
 export const runDaily = Effect.fn("Data.runDaily")(function* (limits: DailyLimits = {}) {
-  const { expired: expiredLimit, resumed, backups: backupLimit } = { ...DAILY_LIMITS, ...limits };
+  const {
+    expired: expiredLimit,
+    resumed,
+    backups: backupLimit,
+    keys: keysLimit,
+  } = { ...DAILY_LIMITS, ...limits };
   const store = yield* DataStore;
   const blobs = yield* Blobs;
   const starter = yield* JobStarter;
@@ -81,14 +115,19 @@ export const runDaily = Effect.fn("Data.runDaily")(function* (limits: DailyLimit
   let backups = 0;
   const today = todayIn("UTC", now);
   const id = `bkp_${sundayOf(today)}`;
-  if (weekdayOf(today) === 0 || (yield* store.jobNamed(id))) {
-    for (const owner of yield* store.ownersWithoutJob(id, backupLimit)) {
-      const job = yield* newBuild("backup", owner, id);
-      if (job.state === "pending") {
-        yield* starter.start({ owner, id, kind: "backup" });
-        backups += 1;
-      }
+  // any day of the week takes up the people who have no copy of it yet: a Sunday the Cron missed (or a run that
+  // failed) is made up by the next day's run, and the copies keep the Sunday's name
+  for (const owner of yield* store.ownersWithoutJob(id, backupLimit)) {
+    const job = yield* newBuild("backup", owner, id);
+    if (job.state === "pending") {
+      yield* starter.start({ owner, id, kind: "backup" });
+      backups += 1;
     }
   }
-  return { expired, resumed: open.length, backups };
+  // what a command answered is kept 90 days (architecture 4.2): the answers past them go, a batch a day until none is left
+  const keys = yield* store.expireKeys(
+    now - RECORD_RETENTION_DAYS * 24 * 60 * 60 * 1000,
+    keysLimit,
+  );
+  return { expired, resumed: open.length, backups, keys };
 });

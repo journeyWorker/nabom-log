@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T14:09:15.070040Z",
+  "attachments": [
+    {
+      "case": "the mark of a photo on the calendar > record.photo.11: a day with photos has one mark in its cell, whatever their number, and a day without has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f26cf888eedb7d198f984ef1692a28be1e2a4146c7607caf6490be5acdf76de0"
+    }
+  ],
+  "code_tree": "7447527740b82652ab70d1bfe31dfed051de307a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "7959bd63640ced1905ad8c6ef335b24ba78eaa11",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 57,
+  "scenario_id": "record.photo.11",
+  "schema": 1,
+  "staging_id": "9f4bd51c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

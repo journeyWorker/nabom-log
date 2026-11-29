@@ -42,6 +42,8 @@ export const NOTICE_DAYS = 10;
  * (`limit`) or the key is refused the run stops, and what is kept stays.
  */
 export const MAX_CALLS_PER_RUN = 45;
+/** Calls in a row the weather service does not answer before the run stops asking. */
+export const UNANSWERED_STOP = 3;
 /** A grid whose ultra-short-term weather was taken longer ago than this is taken again when someone reads it (`weather-days`). */
 export const ULTRA_READ_MAX_AGE_MS = 3_600_000;
 
@@ -95,6 +97,9 @@ const wantedOf = (codes: Iterable<string>, links: ReadonlyArray<RegionZones>): W
 const takerOf = (done: { failed: number }) => {
   let calls = 0;
   let halted = false;
+  // the service that does not answer is not asked on: after this many calls in a row that did not get through the run stops (the
+  // next run, ten minutes on, asks again)
+  let unanswered = 0;
   const guard = <A, E extends { readonly reason: string; readonly message: string }>(
     what: string,
     effect: Effect.Effect<A, E>,
@@ -104,9 +109,15 @@ const takerOf = (done: { failed: number }) => {
       calls += 1;
       // failure-policy: a forecast that cannot be had is logged and counted, what is kept stays, and the next run asks again
       const result = yield* effect.pipe(Effect.result);
-      if (result._tag === "Success") return result.success;
+      if (result._tag === "Success") {
+        unanswered = 0;
+        return result.success;
+      }
       done.failed += 1;
       if (result.failure.reason === "limit" || result.failure.reason === "key") halted = true;
+      // an issue that is not out yet (`no-data`) is an answer; a service that is down is not
+      unanswered = result.failure.reason === "unavailable" ? unanswered + 1 : 0;
+      if (unanswered >= UNANSWERED_STOP) halted = true;
       yield* Effect.logWarning(
         `${what} was not taken (${result.failure.reason}): ${result.failure.message}`,
       );

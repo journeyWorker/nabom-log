@@ -14,7 +14,7 @@ import { Cause, Effect, Result, Schema } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 import { z } from "zod";
 import { PromiseBridge } from "../promise-bridge.ts";
-import { checkClient, respond } from "../respond.ts";
+import { checkClient, logFailure, respond } from "../respond.ts";
 import { runOperation } from "../run.ts";
 import { HTTP_STATUS } from "../status.ts";
 import { isTextRequest, redactTexts } from "./redact.ts";
@@ -150,11 +150,9 @@ export const mcpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) => {
                   // failure-policy: a call that fails is an answer of the tool: a known failure by its code, a defect logged and told as INTERNAL
                   Effect.catchCause((cause) => {
                     const failure = Cause.squash(cause);
-                    return (
-                      isKnownFailure(failure)
-                        ? Effect.void
-                        : Effect.logError("an MCP call failed", cause)
-                    ).pipe(Effect.as({ ok: false as const, failure }));
+                    return logFailure("an MCP call failed", cause).pipe(
+                      Effect.as({ ok: false as const, failure }),
+                    );
                   }),
                 ),
               );
@@ -208,9 +206,7 @@ export const mcpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) => {
             parts.code === "AUTH_REQUIRED" || parts.code === "AUTH_EXPIRED"
               ? { "www-authenticate": 'Bearer realm="nabom-log"' }
               : undefined;
-          return (
-            isKnownFailure(failure) ? Effect.void : Effect.logError("mcp failed", cause)
-          ).pipe(
+          return logFailure("mcp failed", cause).pipe(
             Effect.as(respond(HTTP_STATUS[parts.code], failureOf(parts, requestId), false, extra)),
           );
         }),

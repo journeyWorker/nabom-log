@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:34:48.833369Z",
+  "attachments": [
+    {
+      "case": "data.export.12: no connection > data.export.12: the button is off and says why, and a request that does not get through ends as a connection error",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    }
+  ],
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/ao.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 47,
+  "scenario_id": "data.export.12",
+  "schema": 1,
+  "staging_id": "802315c5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

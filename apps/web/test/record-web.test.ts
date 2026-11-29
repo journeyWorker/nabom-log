@@ -11,7 +11,7 @@ import {
 } from "~/entities/day-record/model/overlay.ts";
 import { wouldChange } from "~/entities/day-record/model/use-autosave.ts";
 import { applyPending as planAfter } from "~/entities/plan-item/model/overlay.ts";
-import { datedEntries } from "~/entities/plan-item/model/entry.ts";
+import { bonusOn, datedEntries } from "~/entities/plan-item/model/entry.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
 import { DayCell } from "~/widgets/day-calendar/ui/day-cell.tsx";
 import { slotsOf } from "~/widgets/day-calendar/model/slots.ts";
@@ -92,11 +92,11 @@ const cell = (
   extras: { mood?: (typeof DEFAULT_EMOTIONS)[number]; photo?: boolean; holiday?: string } = {},
 ) => {
   const entries = datedEntries(shown);
-  return DayCell({
+  return DayCell.type({
     date: DAY,
     isToday: false,
     dayEntries: entries.filter((entry) => entry.on === DAY),
-    allEntries: entries,
+    bonus: bonusOn(entries, DAY),
     held: new Set(),
     bands: [],
     lanes: 0,
@@ -135,11 +135,11 @@ describe("schedule.month.05: a cell is one press", () => {
       context,
     );
     const opened = vi.fn();
-    const direct = DayCell({
+    const direct = DayCell.type({
       date: DAY,
       isToday: false,
       dayEntries: datedEntries(shown).filter((entry) => entry.on === DAY),
-      allEntries: datedEntries(shown),
+      bonus: bonusOn(datedEntries(shown), DAY),
       held: new Set(),
       bands: [],
       lanes: 0,

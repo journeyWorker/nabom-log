@@ -48,6 +48,10 @@ export const planItems = sqliteTable(
     index("plan_items_owner_on").on(table.owner, table.on, table.id),
     index("plan_items_owner_parent").on(table.owner, table.parentRoot),
     index("plan_items_owner_chain").on(table.owner, table.chainRoot),
+    // the numbers of a month read what was done in it
+    index("plan_items_owner_done").on(table.owner, table.doneOn),
+    // the Cron asks for the places of the outdoor plans of every person: by the mark and the day, not by a person
+    index("plan_items_outdoor_on").on(table.outdoor, table.outcome, table.on),
   ],
 );
 
@@ -75,6 +79,7 @@ export const planSeries = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.owner, table.id] }),
     index("plan_series_owner_start").on(table.owner, table.start),
+    index("plan_series_outdoor_start").on(table.outdoor, table.start),
   ],
 );
 
@@ -105,5 +110,8 @@ export const occurrenceOverrides = sqliteTable(
     placeRegion: text("place_region"),
     outdoor: integer("outdoor"),
   },
-  (table) => [primaryKey({ columns: [table.owner, table.seriesId, table.originalDate] })],
+  (table) => [
+    primaryKey({ columns: [table.owner, table.seriesId, table.originalDate] }),
+    index("occurrence_overrides_outdoor_date").on(table.outdoor, table.originalDate),
+  ],
 );

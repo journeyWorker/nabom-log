@@ -12,18 +12,22 @@ const STEP = 56;
  * after `DWELL_MS`, moves the scroller one `STEP` at `SPEED` and then it stands still, however long the finger stays; a
  * finger that leaves the edge (or the scroller, or is lifted) stops it at once, and the next stay is a new one. So a
  * carried row goes down the day an hour at a time, never past the hour it was aimed at. Call the function it returns at
- * every frame with the finger's `y` (`undefined` when the finger is not over the scroller); it says whether it scrolled.
+ * every frame with the finger's `y` (`undefined` when the finger is not over the scroller) and the scroller's box when it is known already (it does not move while a row is carried, so it is measured once); it says whether it scrolled.
  */
-export const edgeScroll = (): ((scroller: HTMLElement, y: number | undefined) => boolean) => {
+export const edgeScroll = (): ((
+  scroller: HTMLElement,
+  y: number | undefined,
+  box?: { readonly top: number; readonly bottom: number },
+) => boolean) => {
   let side = 0;
   let since = 0;
   let spent = 0;
   let last = performance.now();
-  return (scroller, y) => {
+  return (scroller, y, known) => {
     const now = performance.now();
     const dt = Math.min(now - last, 50);
     last = now;
-    const box = scroller.getBoundingClientRect();
+    const box = known ?? scroller.getBoundingClientRect();
     const at = y === undefined ? 0 : y < box.top + EDGE ? -1 : y > box.bottom - EDGE ? 1 : 0;
     if (at !== side) {
       side = at;

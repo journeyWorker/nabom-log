@@ -3,6 +3,8 @@ import { useMemo } from "react";
 import type { RestRow, RoutineState, RoutineWorld, StickerState } from "@nabom/domain";
 import {
   callAll,
+  MONTH_FRESH_MS,
+  MONTH_GC_MS,
   queryKeyOf,
   restPeriodsList,
   routinesList,
@@ -57,14 +59,28 @@ const listQuery = <Item>(operation: ReadOperation<ListInput, Page<Item>>, input:
  * on): the rows the rules need to say which days are occurrences. The waiting writes are applied on top by the
  * domain's own rules.
  */
-export const useRoutineData = (month: YearMonth): RoutineDataResult => {
+export const useRoutineData = (
+  month: YearMonth,
+  options: { readonly enabled?: boolean } = {},
+): RoutineDataResult => {
+  const enabled = options.enabled ?? true;
   const viewer = useViewer();
   const current = monthOf(todayOf());
   const other = current !== month;
   const routines = useQuery(listQuery(routinesList, ROUTINES_INPUT));
   const rests = useQuery(listQuery(restPeriodsList, RESTS_INPUT));
-  const asked = useQuery(listQuery(stickersList, stickersInput(month)));
-  const now = useQuery({ ...listQuery(stickersList, stickersInput(current)), enabled: other });
+  const asked = useQuery({
+    ...listQuery(stickersList, stickersInput(month)),
+    enabled,
+    gcTime: MONTH_GC_MS,
+    staleTime: MONTH_FRESH_MS,
+  });
+  const now = useQuery({
+    ...listQuery(stickersList, stickersInput(current)),
+    enabled: other && enabled,
+    gcTime: MONTH_GC_MS,
+    staleTime: MONTH_FRESH_MS,
+  });
   /* the writes the reads lack: those waiting to go, and those the server applied after the oldest of the reads was made */
   const pending = useShownWrites(
     viewer.data?.id,

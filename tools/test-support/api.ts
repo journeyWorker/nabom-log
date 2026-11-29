@@ -83,6 +83,9 @@ export interface StartedApi {
   advanceAll(): Promise<number>;
   /** One step of one job: whether more remain. What a Workflow step calls. */
   advanceJob(owner: string, id: string): Promise<boolean>;
+  failJob(owner: string, id: string): Promise<void>;
+  /** Waits for the work the app asked for after its answers (`waitUntil`). */
+  idle(): Promise<void>;
   /** The runs the app asked the durable runner for, in order. */
   readonly started: ReadonlyArray<StartedRun>;
   /** The three steps of filing a report in a row, as the Workflow runs them: rejects while GitHub is out. */
@@ -104,7 +107,9 @@ export interface StartedApi {
   /** What the Cron does for notifications: sends the rain notices that are due; how many people were told. */
   sendRainNotices(): Promise<number>;
   /** What the Cron does each day for exports, restores and the weekly copy. */
-  runDaily(limits?: DailyLimits): Promise<{ expired: number; resumed: number; backups: number }>;
+  runDaily(
+    limits?: DailyLimits,
+  ): Promise<{ expired: number; resumed: number; backups: number; keys: number }>;
   /** The sign-in library of the app in process: tests ask it what a sign-up does. */
   readonly auth: ReturnType<typeof webHandler>["auth"];
   close(): Promise<void>;
@@ -170,11 +175,21 @@ export const startApi = async (
       readonly subject: string;
     };
     readonly kmaKey?: string;
+    /**
+     * Work the app asks for after the answer (the Worker's `waitUntil`) is waited for before a request is answered, so a test
+     * reads what it asked for as it did when it was done in the request. With this on, the request is answered at once and the
+     * work is waited for by `idle()`: what the deployed Worker does.
+     */
+    readonly detachBackground?: boolean;
   } = {},
 ): Promise<StartedApi> => {
   const d1 = await startD1("api-test");
   const { db } = d1;
   const started: Array<StartedRun> = [];
+  const background = new Set<Promise<unknown>>();
+  const idle = async (): Promise<void> => {
+    while (background.size > 0) await Promise.allSettled(background);
+  };
   const bindings = {
     ...testBindings(db, d1.media, started, options.github),
     ...(options.vapid === undefined
@@ -192,6 +207,10 @@ export const startApi = async (
       ? qaWebHandler(bindings)
       : webHandler(bindings, {
           clock: fixedClock,
+          waitUntil: (work) => {
+            const tracked = work.finally(() => background.delete(tracked));
+            background.add(tracked);
+          },
           ...(options.github === undefined ? {} : { githubFetch: options.github.fetch }),
           ...(options.holidayFetch === undefined ? {} : { holidayFetch: options.holidayFetch }),
           ...(options.weatherFetch === undefined ? {} : { weatherFetch: options.weatherFetch }),
@@ -215,6 +234,7 @@ export const startApi = async (
         },
       );
       void web.handler(request).then(async (response) => {
+        if (options.detachBackground !== true) await idle();
         outgoing.writeHead(response.status, Object.fromEntries(response.headers));
         outgoing.end(Buffer.from(await response.arrayBuffer()));
       });
@@ -243,6 +263,8 @@ export const startApi = async (
     sweepUploads: web.sweepUploads,
     advanceAll: web.advanceAll,
     advanceJob: web.advanceJob,
+    failJob: web.failJob,
+    idle,
     runDaily: web.runDaily,
     refreshHolidays: web.refreshHolidays,
     refreshWeather: web.refreshWeather,

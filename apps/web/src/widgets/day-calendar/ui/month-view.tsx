@@ -1,11 +1,12 @@
 import type { EmotionState } from "@nabom/domain";
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { failedIndexes, monthReadFailed } from "../model/read-failed.ts";
 import { useCellWeather } from "~/features/weather/index.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
 import { useMonthRoutineStickers, type DaySticker } from "~/entities/routine/index.ts";
 import {
+  bonusByDay,
   datedEntries,
   entriesByDay,
   usePlanSnapshot,
@@ -21,7 +22,6 @@ import { OPEN_PICK, type PickView } from "../model/selection.ts";
 import { MonthGrid } from "./month-grid.tsx";
 
 const NO_STICKERS: ReadonlyMap<LocalDate, ReadonlyArray<DaySticker>> = new Map();
-const NO_ENTRIES: ReadonlyArray<Entry> = [];
 const NO_BY_DAY: ReadonlyMap<LocalDate, ReadonlyArray<Entry>> = new Map();
 const NO_MOODS: ReadonlyMap<LocalDate, EmotionState> = new Map();
 const NO_DAYS: ReadonlySet<LocalDate> = new Set();
@@ -34,32 +34,44 @@ const NO_HOLIDAYS: ReadonlyMap<LocalDate, string> = new Map();
  * it and its retry are in the first screen. `openDay` is the day whose page is open over the calendar; `pick` says how the
  * calendar's mode draws each day (the chosen one, the days between, those that cannot be chosen).
  */
-export function MonthView({
+export const MonthView = memo(function MonthView({
   month,
   openDay,
   tile = 96,
   pick = OPEN_PICK,
+  reading = true,
   onSelectDay,
 }: {
   readonly month: YearMonth;
   readonly openDay: LocalDate | undefined;
   readonly tile?: number;
   readonly pick?: PickView;
+  /** The month is in the window and the scroll has stopped: only then is it asked of the server (a month that went by in a fling is not). What it already holds is drawn either way. */
+  readonly reading?: boolean;
   readonly onSelectDay: (date: LocalDate) => void;
 }) {
   const online = useOnline();
-  const { snapshot, status, stale, refetch } = usePlanSnapshot(firstDayOf(month), lastDayOf(month));
+  const { snapshot, status, stale, refetch } = usePlanSnapshot(
+    firstDayOf(month),
+    lastDayOf(month),
+    {
+      enabled: reading,
+    },
+  );
   useStaleMark(stale || (status === "success" && !online));
   const entries = useMemo(() => datedEntries(snapshot), [snapshot]);
   const byDay = useMemo(() => entriesByDay(entries), [entries]);
   const bands = useMemo(() => bandsOf(entries), [entries]);
+  /* the bonus of every day is found once for the month, not by each cell looking through every plan of the month */
+  const bonus = useMemo(() => bonusByDay(entries), [entries]);
+  const lanes = useMemo(() => lanesOf(bands), [bands]);
   const done = useMemo(
     () => new Set(entries.filter((entry) => entry.state === "done").map((entry) => entry.key)),
     [entries],
   );
-  const routine = useMonthRoutineStickers(month);
-  const record = useMonthDays(month);
-  const holidays = useHolidays(month);
+  const routine = useMonthRoutineStickers(month, { enabled: reading });
+  const record = useMonthDays(month, { enabled: reading });
+  const holidays = useHolidays(month, { enabled: reading });
   const emotions = useEmotions();
   const weatherByDay = useCellWeather();
   /* the cells draw these only once the month is read: while it is read a cell holds its number */
@@ -92,7 +104,7 @@ export function MonthView({
   ) : (
     <MonthGrid
       month={month}
-      entries={drawn ? entries : NO_ENTRIES}
+      bonusByDay={drawn ? bonus : NO_BY_DAY}
       byDay={drawn ? byDay : NO_BY_DAY}
       held={held}
       delays={delays}
@@ -102,11 +114,11 @@ export function MonthView({
       holidayByDay={drawn ? holidays.byDay : NO_HOLIDAYS}
       weatherByDay={weatherByDay}
       bands={drawn ? bands : NO_BANDS}
-      lanes={drawn ? lanesOf(bands) : 0}
+      lanes={drawn ? lanes : 0}
       loading={!drawn}
       tile={tile}
       pick={pick}
       onSelectDay={onSelectDay}
     />
   );
-}
+});

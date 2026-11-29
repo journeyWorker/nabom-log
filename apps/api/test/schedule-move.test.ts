@@ -204,3 +204,24 @@ describe("what stays", () => {
     expect((await as(api, p.cookie).write("DELETE", `/v1/plan-items/${id}`)).status).toBe(200);
   });
 });
+
+describe("changing the day of a plan in place", () => {
+  test("schedule.move.10: a plan cannot be put on a day that has passed by changing it: it is refused as a move is, and the past stays as it was", async () => {
+    const p = await person(api, boss, "move10");
+    const id = await add(p.cookie, "2026-11-27");
+    const past = await as(api, p.cookie).write("PATCH", `/v1/plan-items/${id}`, {
+      placement: { kind: "date", on: "2026-11-24" },
+      today: TODAY,
+    });
+    expect(past.status).toBe(400);
+    expect(past.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/to" });
+    const rows = await month(p.cookie);
+    expect(rows.map((item) => item.placement.on)).toEqual(["2026-11-27"]);
+    // the day of today and a day after it are taken
+    const later = await as(api, p.cookie).write("PATCH", `/v1/plan-items/${id}`, {
+      placement: { kind: "date", on: TODAY },
+      today: TODAY,
+    });
+    expect(later.status).toBe(200);
+  });
+});

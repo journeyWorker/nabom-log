@@ -5,6 +5,7 @@
  * server takes 120ms for every answer here, so the flush and the reads happen while the screen is watched.
  */
 import { DEFAULT_EMOTIONS } from "@nabom/domain";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
@@ -343,8 +344,13 @@ describe("the small picture of a photo that has not gone up", () => {
   test("is not drawn, in the frame before the device has made its address, as a photo that cannot be opened", async () => {
     const { PhotoThumb } = await import("~/entities/day-record/ui/photo-thumb.tsx");
     // the first frame of the tile: what is drawn before any effect has run
+    const { queryClient } = await import("~/app/query-client.ts");
     const first = renderToStaticMarkup(
-      createElement(PhotoThumb, { photoId: "pho_1", size: "fill", file: new Blob(["x"]) }),
+      createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        createElement(PhotoThumb, { photoId: "pho_1", size: "fill", waiting: true }),
+      ),
     );
     expect(first).not.toContain(m.record_photo_load_failed());
   });

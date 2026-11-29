@@ -1,1 +1,1 @@
-export { holidaysInput, useHolidays } from "./model/use-holidays.ts";
+export { HOLIDAYS_INPUT, useHolidays } from "./model/use-holidays.ts";

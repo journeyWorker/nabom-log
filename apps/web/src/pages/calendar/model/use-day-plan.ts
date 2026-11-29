@@ -17,7 +17,10 @@ export interface DayPlan {
  */
 export function useDayPlan(date: LocalDate, online: boolean): DayPlan {
   const own = usePlanSnapshot(date, date);
-  const month = usePlanSnapshot(firstDayOf(monthOf(date)), lastDayOf(monthOf(date)));
+  /* the month is asked only when the day's own read could not come: otherwise it is a second read of the same plans (what it already holds is still used) */
+  const month = usePlanSnapshot(firstDayOf(monthOf(date)), lastDayOf(monthOf(date)), {
+    enabled: own.status === "error",
+  });
   const fallback = own.status !== "success" && month.status === "success";
   const result = own.status === "success" || !fallback ? own : month;
   return {

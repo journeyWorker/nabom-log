@@ -10,6 +10,7 @@ import { useMemo } from "react";
 import {
   callAll,
   planItemsList,
+  type Page,
   queryKeyOf,
   type ListInput,
   type PlanItem,
@@ -37,6 +38,49 @@ export const childrenInput = (key: string): ListInput => ({
   limit: ITEMS_PAGE,
 });
 
+/** What `plan-items.list` is asked for the to-dos of several keys at once (`parent` in the keys): one key is asked as `childrenInput`. */
+export const childrenBatchInput = (keys: ReadonlyArray<string>): ListInput =>
+  keys.length === 1
+    ? childrenInput(keys[0] ?? "")
+    : { where: { parent: { $in: keys } }, limit: ITEMS_PAGE };
+
+type Waiting = {
+  readonly key: string;
+  readonly resolve: (items: Page<PlanItem>) => void;
+  readonly reject: (error: unknown) => void;
+};
+
+let waiting: Array<Waiting> = [];
+
+const readBatch = async (batch: ReadonlyArray<Waiting>): Promise<void> => {
+  const keys = [...new Set(batch.map((one) => one.key))];
+  try {
+    const page = await callAll(planItemsList, childrenBatchInput(keys));
+    const byKey = new Map<string, Array<PlanItem>>(keys.map((key) => [key, []]));
+    for (const item of page.items)
+      if (item.parent !== undefined) byKey.get(parentKey(item.parent))?.push(item);
+    for (const one of batch) one.resolve({ items: byKey.get(one.key) ?? [] });
+  } catch (error) {
+    for (const one of batch) one.reject(error);
+  }
+};
+
+/**
+ * The to-dos of one key, read together with the ones of every key asked for in the same turn (a day of twenty plans asks
+ * for twenty keys: that is one read, `parent` in them all, not twenty). Each key keeps its own query (and its range tag),
+ * so a write that touches one key's to-dos still reads again just that one.
+ */
+export const loadChildren = (key: string): Promise<Page<PlanItem>> =>
+  new Promise((resolve, reject) => {
+    if (waiting.length === 0)
+      queueMicrotask(() => {
+        const batch = waiting;
+        waiting = [];
+        void readBatch(batch);
+      });
+    waiting.push({ key, resolve, reject });
+  });
+
 /** The query key of the to-dos of one key: the list's own key, and the range it is tagged with. */
 export const childrenQueryKey = (key: string): ReadonlyArray<unknown> => [
   ...queryKeyOf(planItemsList, childrenInput(key)),
@@ -58,7 +102,7 @@ export const useChildren = (key: string | undefined) => {
   const owner = useViewer().data?.id;
   const query = useQuery({
     queryKey: childrenQueryKey(key ?? ""),
-    queryFn: ({ signal }) => callAll(planItemsList, childrenInput(key ?? ""), signal),
+    queryFn: () => loadChildren(key ?? ""),
     enabled: key !== undefined,
   });
   const pending = useShownWrites(owner, query.dataUpdatedAt);

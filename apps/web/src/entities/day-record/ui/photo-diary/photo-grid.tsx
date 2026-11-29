@@ -46,12 +46,8 @@ export function PhotoGrid({
             onClick={() => onOpen(photo)}
             className={`${TILE} block`}
           >
-            <PhotoThumb
-              photoId={photo.id}
-              size="fill"
-              {...(photo.local === undefined ? {} : { file: photo.local.thumbnail })}
-            />
-            {photo.local !== undefined && <Sending id={photo.id} />}
+            <PhotoThumb photoId={photo.id} size="fill" waiting={photo.waiting === true} />
+            {photo.waiting === true && <Sending id={photo.id} />}
           </Pressable>
         </li>
       ))}

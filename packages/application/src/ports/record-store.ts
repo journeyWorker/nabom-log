@@ -7,7 +7,7 @@ import {
   type RecordDecision,
   type RecordWorld,
 } from "@nabom/domain";
-import type { StoreFailed } from "@nabom/kernel";
+import type { InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Context, type Effect, Schema } from "effect";
 import type { CommitErrors, CommitRequestKey } from "./commit-key.ts";
 
@@ -76,7 +76,7 @@ export interface RecordStoreShape {
   /** One command, written once: the store folds the decision's events over the loaded rows and commits them with the idempotency record. */
   readonly write: (
     request: CommitRequestKey,
-    run: (reader: RecordReader) => Effect.Effect<RecordDecision, StoreFailed>,
+    run: (reader: RecordReader) => Effect.Effect<RecordDecision, StoreFailed | InputInvalid>,
   ) => Effect.Effect<RecordWritten, CommitErrors | RecordRefused>;
   /** The upload of this person with this id (another person's is not found). */
   readonly findUpload: (
@@ -88,8 +88,18 @@ export interface RecordStoreShape {
     before: number,
     limit: number,
   ) => Effect.Effect<ReadonlyArray<StaleUpload>, StoreFailed>;
-  readonly deleteUpload: (owner: string, id: string) => Effect.Effect<void, StoreFailed>;
-  readonly saveUpload: (owner: string, file: UploadedFile) => Effect.Effect<void, StoreFailed>;
+  /**
+   * Takes the upload's row away if it is still one the sweep may take: older than `before` and on no day, never on one.
+   * One statement, so a photo put on a day since the sweep looked is not taken: the answer says whether this call took the
+   * row, and only the one that did may delete the files.
+   */
+  readonly claimUpload: (
+    owner: string,
+    id: string,
+    before: number,
+  ) => Effect.Effect<boolean, StoreFailed>;
+  /** Records the upload unless its id has one: the answer says whether this call is the one that made it. */
+  readonly saveUpload: (owner: string, file: UploadedFile) => Effect.Effect<boolean, StoreFailed>;
 }
 
 /** Needed by `record`: the SQL facade of the days, the emotions and the photos, and the journal's write path for them. */

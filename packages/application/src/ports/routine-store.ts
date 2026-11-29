@@ -7,7 +7,7 @@ import {
   type RoutineWorld,
   StickerState,
 } from "@nabom/domain";
-import type { StoreFailed } from "@nabom/kernel";
+import type { InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Context, type Effect, Schema } from "effect";
 import type { CommitErrors, CommitRequestKey } from "./commit-key.ts";
 
@@ -64,7 +64,7 @@ export interface RoutineStoreShape {
   /** One command, written once: the store folds the decision's events over the loaded rows and commits them with the idempotency record. */
   readonly write: (
     request: CommitRequestKey,
-    run: (reader: RoutineReader) => Effect.Effect<RoutineDecision, StoreFailed>,
+    run: (reader: RoutineReader) => Effect.Effect<RoutineDecision, StoreFailed | InputInvalid>,
   ) => Effect.Effect<RoutineWritten, CommitErrors | RoutineRefused>;
 }
 

@@ -3,6 +3,7 @@ export { download, photoForm, uploadJson } from "./files.ts";
 export * from "./errors.ts";
 export { gateRequests, onSessionEnd, onUnsupported } from "./session-end.ts";
 export type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
+export { MONTH_FRESH_MS, MONTH_GC_MS } from "./read-times.ts";
 export * from "./operations.ts";
 export * from "./operations-account.ts";
 export * from "./operations-data.ts";

@@ -45,12 +45,15 @@ export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore | DayStar
       ) {
         const sink = yield* AckSink;
         const key = yield* keyOf(call);
-        if ("today" in command) yield* checkToday(days, call.principal.id, command.today);
         const written: Written = yield* store
           .write(viaOf(call, { owner: call.principal.id, method, key, input }), (reader) =>
-            Effect.as(loadFor(reader, command), undefined).pipe(
-              Effect.map(() => decide(reader.snapshot(), command)),
-            ),
+            Effect.gen(function* () {
+              // checked where the command is run, after the store has looked for its key: a command already taken is
+              // answered as it was, however late it is sent again (docs/design: the offline outbox)
+              if ("today" in command) yield* checkToday(days, call.principal.id, command.today);
+              yield* loadFor(reader, command);
+              return decide(reader.snapshot(), command);
+            }),
           )
           .pipe(
             Effect.catchTag("ScheduleRefused", (refused) =>

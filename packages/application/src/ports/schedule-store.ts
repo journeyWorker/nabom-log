@@ -7,7 +7,7 @@ import {
   SeriesState,
   type World,
 } from "@nabom/domain";
-import type { StoreFailed } from "@nabom/kernel";
+import type { InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Context, type Effect, Schema } from "effect";
 import type { CommitErrors, CommitRequestKey } from "./commit-key.ts";
 
@@ -77,7 +77,7 @@ export interface ScheduleStoreShape {
    */
   readonly write: (
     request: CommitRequestKey,
-    run: (reader: ScheduleReader) => Effect.Effect<Decision, StoreFailed>,
+    run: (reader: ScheduleReader) => Effect.Effect<Decision, StoreFailed | InputInvalid>,
   ) => Effect.Effect<Written, CommitErrors | ScheduleRefused>;
 }
 

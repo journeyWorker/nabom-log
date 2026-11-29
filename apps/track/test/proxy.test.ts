@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { ASSET_HOST, INGEST_HOST, proxy, type Upstream } from "../src/index.ts";
+import { ASSET_HOST, INGEST_HOST, MAX_BODY_BYTES, proxy, type Upstream } from "../src/index.ts";
 
 /** An upstream that answers `status` and keeps what was asked of it, with a cache that holds what was put in it. */
 const upstreamOf = (status = 200) => {
@@ -81,5 +81,47 @@ describe("the PostHog proxy on track.chorok.day", () => {
     await Promise.all(waiting);
     expect(answer.status).toBe(404);
     expect(kept.size).toBe(0);
+  });
+
+  test("a path PostHog has and the app does not use is not forwarded, nor a method it does not use, nor a body larger than a recording", async () => {
+    const { upstream, asked } = upstreamOf();
+    for (const path of ["/", "/api/projects/1/", "/admin", "/i/v1/logs", "/static"]) {
+      const refused = await proxy(new Request(`https://track.chorok.day${path}`), upstream, ctx);
+      expect(refused.status, path).toBe(404);
+    }
+    const put = await proxy(
+      new Request("https://track.chorok.day/e/", { method: "PUT", body: "{}" }),
+      upstream,
+      ctx,
+    );
+    expect(put.status).toBe(405);
+    const large = await proxy(
+      new Request("https://track.chorok.day/s/", {
+        method: "POST",
+        headers: { "content-length": String(MAX_BODY_BYTES + 1) },
+        body: "{}",
+      }),
+      upstream,
+      ctx,
+    );
+    expect(large.status).toBe(413);
+    expect(asked).toEqual([]);
+  });
+
+  test("a script is asked for without the cookies of this domain too, and a host that does not answer is a 502, not a crash", async () => {
+    const { upstream, asked } = upstreamOf();
+    await proxy(
+      new Request("https://track.chorok.day/static/array.js", { headers: { cookie: "a=b" } }),
+      upstream,
+      ctx,
+    );
+    expect(asked[0]?.headers.get("cookie")).toBeNull();
+    const down: Upstream = { ...upstream, fetch: () => Promise.reject(new TypeError("network")) };
+    const answer = await proxy(
+      new Request("https://track.chorok.day/flags/?v=2", { method: "POST", body: "{}" }),
+      down,
+      ctx,
+    );
+    expect(answer.status).toBe(502);
   });
 });

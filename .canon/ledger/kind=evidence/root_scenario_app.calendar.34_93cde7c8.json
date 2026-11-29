@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T14:06:57.948040Z",
+  "attachments": [
+    {
+      "case": "app.calendar.34: the router leaves the calendar's scroll alone > app.calendar.34: no scroll is put back on the calendar tab and every other screen has its scroll put back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f26cf888eedb7d198f984ef1692a28be1e2a4146c7607caf6490be5acdf76de0"
+    },
+    {
+      "case": "app.calendar.34: the router leaves the calendar's scroll alone > app.calendar.34: the router is told so by its option, not by a listener on its inside that rewrites an attribute of the scroller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f26cf888eedb7d198f984ef1692a28be1e2a4146c7607caf6490be5acdf76de0"
+    }
+  ],
+  "code_tree": "7447527740b82652ab70d1bfe31dfed051de307a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "7959bd63640ced1905ad8c6ef335b24ba78eaa11",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 133,
+  "scenario_id": "app.calendar.34",
+  "schema": 1,
+  "staging_id": "8492e706",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

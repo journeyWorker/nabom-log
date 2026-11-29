@@ -1,18 +1,22 @@
-import { QueryClient, onlineManager, type DehydrateOptions } from "@tanstack/react-query";
+import { QueryClient, onlineManager, type Query } from "@tanstack/react-query";
 import {
-  persistQueryClientRestore,
-  persistQueryClientSave,
-  persistQueryClientSubscribe,
-} from "@tanstack/react-query-persist-client";
-import { NetworkError } from "~/shared/api/index.ts";
+  daysGet,
+  daysList,
+  emotionsList,
+  holidaysList,
+  insightsList,
+  NetworkError,
+  photosList,
+  planItemsList,
+  planSeriesExpand,
+  profileGet,
+  restPeriodsList,
+  routinesList,
+  stickersList,
+  whoami,
+} from "~/shared/api/index.ts";
 import { rememberReadNames } from "~/shared/outbox/index.ts";
-import {
-  CACHE_VERSION,
-  closingPersister,
-  KEEP_FOR,
-  prepareCache,
-  queryPersister,
-} from "~/shared/auth/index.ts";
+import { bringReadsBack, keepReadsOnDevice, KEEP_FOR, prepareCache } from "~/shared/auth/index.ts";
 
 /**
  * How long a read with nobody looking at it stays in memory: the longest a timer can wait (2^31 - 1 ms, about 24.8
@@ -46,36 +50,46 @@ queryClient.getQueryCache().subscribe((event) => {
 });
 
 /**
- * Brings the last reads back from the device before the first screen asks for them, then keeps saving. What the copy
- * may be used for is decided first (`prepareCache`: the version of the contract, whose it is, how long since it was
- * opened); the age is that decision's, so the restore itself has none. What is saved is every read that was made
- * (the month, each day opened, the someday list, the growth numbers, the routines, the emotions, the profile) and
- * read within the last 30 days; the photos are not in it (a photo's file is the browser's cache, not this). Several
- * windows of the device save into the one copy and each read keeps the latest made (`mergeReads`).
+ * The reads a closed app shows: the plans and their repeats (the month, each day opened, the someday list, the to-dos
+ * of a plan), the days, emotions and photos of a month, the routines, stickers and rests, the holidays, the growth
+ * numbers, the profile and who is signed in. What else the app reads (the invites, the reports, the access keys, the
+ * weather, the exports) is asked again when its screen opens, and is not kept.
+ */
+const KEPT_READS: ReadonlySet<string> = new Set([
+  planItemsList.name,
+  planSeriesExpand.name,
+  daysList.name,
+  daysGet.name,
+  emotionsList.name,
+  photosList.name,
+  routinesList.name,
+  stickersList.name,
+  restPeriodsList.name,
+  holidaysList.name,
+  insightsList.name,
+  profileGet.name,
+  whoami.name,
+]);
+
+/** Whether a read is kept on the device: one of the kinds above, read within the last 30 days (a read whose latest try failed still holds what was read before: that is what a closed app shows). */
+const isKept = (query: Query): boolean =>
+  KEPT_READS.has(String(query.queryKey[0])) && Date.now() - query.state.dataUpdatedAt <= KEEP_FOR;
+
+/**
+ * Brings the last reads back from the device before the first screen asks for them, then keeps saving: each read that
+ * lands is put in its row, the reads that did not change are not written again (`persist.ts`). What the copy may be used
+ * for is decided first (`prepareCache`: the version of the contract, whose it is, how long since it was opened).
+ * Several windows of the device save into the same rows and each read keeps the latest made.
  */
 export const restoreQueryCache = async (): Promise<void> => {
   if ((await prepareCache()) === "restore") {
-    await persistQueryClientRestore({
-      queryClient,
-      persister: queryPersister,
-      maxAge: Infinity,
-      buster: CACHE_VERSION,
-    });
+    await bringReadsBack(queryClient);
     for (const query of queryClient.getQueryCache().findAll())
       rememberReadNames(query.queryKey[0], query.state.data);
   }
-  const dehydrateOptions: DehydrateOptions = {
-    /* a read whose latest try failed (no connection) still holds what was read before: that is what a closed app shows */
-    shouldDehydrateQuery: (query) =>
-      query.state.data !== undefined && Date.now() - query.state.dataUpdatedAt <= KEEP_FOR,
-  };
-  const save = { queryClient, buster: CACHE_VERSION, dehydrateOptions };
-  persistQueryClientSubscribe({ ...save, persister: queryPersister });
-  // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what is held is saved now
-  const saveNow = (): void => {
-    // failure-policy: a copy that could not be saved leaves the one before it; the next save of this app tries again
-    persistQueryClientSave({ ...save, persister: closingPersister }).catch(() => undefined);
-  };
+  const kept = keepReadsOnDevice(queryClient, isKept);
+  // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what changed is saved now
+  const saveNow = (): void => void kept.saveNow();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") saveNow();
   });

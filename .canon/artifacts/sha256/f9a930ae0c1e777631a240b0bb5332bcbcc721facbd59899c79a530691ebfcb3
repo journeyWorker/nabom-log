@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="40" failures="0" errors="0" time="110.348856542">
+    <testsuite name="apps/web/test/calendar-layout-browser.test.ts" timestamp="2026-11-29T05:02:24.528Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="17.02466">
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the month is six rows that fill the window &gt; app.calendar.01: at 390×844 the six rows are all there above the tab bar, and 다가오는 날 is under them" time="2.756550208">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the month is six rows that fill the window &gt; app.calendar.01: at 390×740 the six rows are all there above the tab bar, and 다가오는 날 is under them" time="1.306394708">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: the weeks of the month &gt; app.calendar.07: a month of five weeks draws five rows and one of six draws six, no row is empty, and the calendar is as high in both" time="2.678999708">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: the weeks of the month &gt; app.calendar.07: 다가오는 날 is not on the first screen, not even a line of it behind the tab bar, and at the end of the scroll it is whole above the bar" time="1.785808875">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×740 no tile has more in it than its height holds, and the places and +N개 do not touch" time="1.2033155">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 690×740 no tile has more in it than its height holds, and the places and +N개 do not touch" time="1.136943417">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×844 no tile has more in it than its height holds, and the places and +N개 do not touch" time="1.132639625">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.10: a day tile is never lower than 96px &gt; app.calendar.10: in a window too short for six weeks of 96px the calendar is scrolled and no tile is under 96px or cut" time="1.101785292">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.11: the face of a day&apos;s emotion stays in its cell &gt; app.calendar.11: at 840px, where the calendar column is 328px and a cell 44px wide, no cell has its number or its emotion face going out at its right" time="1.21399475">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-layout-browser.test.ts" timestamp="2026-11-29T05:02:24.531Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="11.943933875">
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.27: the day is one scroll in which the band is as high as it is, and nothing of it is cut &gt; app.day.27: it opens past the band on an hour whose label is whole, the line over the axis brings the scroll back to the band, and after N개 더 every plan is there to be reached whole" time="4.238327125">
+        </testcase>
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.32: the line of now is at the time, and the date line holds at 390, 690 and 859 &gt; app.day.32: the pill and its line share one centre, the date is one line, the summary is not under the weather, and a day of the week is 44px or more" time="4.980223584">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-appbar-browser.test.ts" timestamp="2026-11-29T05:02:24.531Z" hostname="journeyMac16.local" tests="20" failures="0" errors="0" skipped="0" time="11.336459208">
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.02: the head stays where it is while the screen under it scrolls &gt; app.design.02: a screen of a tab (the month and the tab bar): scrolled to its end, the head is at the top of the window, square and flat, and the tab bar is at the foot" time="0.354186375">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.02: the head stays where it is while the screen under it scrolls &gt; app.design.02: an entered screen (the way back and the name): scrolled to its end, the head is at the top of the window, square and flat, and the tab bar is at the foot" time="0.508386875">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the month&apos;s head over its first frame, with the tab bar: none, no connection, waiting records, a refused record and none again are the same places to the pixel" time="0.467335542">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the calendar&apos;s head in another month: the large name, 오늘, the step and the menu: none, no connection, waiting records, a refused record and none again are the same places to the pixel" time="0.463138125">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: an entered screen: none, no connection, waiting records, a refused record and none again are the same places to the pixel" time="0.68006525">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the month&apos;s head of another year is whole at 360px in a face wider than the one it was drawn with: two lines at the space, never cut" time="0.483566208">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the month&apos;s head of another year is whole at 390px in a face wider than the one it was drawn with: two lines at the space, never cut" time="0.464767916">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the check can fail: a band in the flow under the head moves the first line" time="0.181859042">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.tabs.33: in a window of 205px (the page zoomed to 200%) a name is on lines and a field has its room &gt; app.tabs.33: the head of an entered screen is whole at 205px on more than one line, nothing goes past the window" time="0.685578542">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of this year (10월, 오늘, the step and the settings gear) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.3234355">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of another year (the long name and all the controls) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.4244255">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the day&apos;s page (the way back and a whole date) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.44837175">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: an entered screen at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.631463959">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head over its first frame, with the tab bar at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.39817475">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of this year (10월, 오늘, the step and the settings gear) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.394228334">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of another year (the long name and all the controls) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.317781625">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the day&apos;s page (the way back and a whole date) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.452718292">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: an entered screen at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.682259333">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head over its first frame, with the tab bar at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.38181475">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the check can fail: a line put over the name is a box that covers it" time="0.338829333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-browser.test.ts" timestamp="2026-11-29T05:02:24.533Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="24.945507542">
+        <testcase classname="apps/web/test/windows-browser.test.ts" name="app.offline.26: windows of one device in a real browser &gt; app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost" time="23.942968875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-three-browser.test.ts" timestamp="2026-11-29T05:02:24.533Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="45.098295917">
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.27: a window of the device that does not answer &gt; app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept" time="21.032393">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.28: a window behind another tab &gt; app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again" time="1.81901075">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.29: the window that sends and cannot read the store &gt; app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers" time="6.40131475">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.30: a window of another build &gt; app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer" time="1.119628042">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it" time="6.50197075">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again" time="1.50573025">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.12: another window of the device is told &gt; app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device" time="1.491497666">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.31: three windows write at the same time &gt; app.offline.31: with an old tab holding the old database, the two tabs and the window write at once, one of them sends, and the server has every write once" time="5.224089541">
+        </testcase>
+    </testsuite>
+</testsuites>

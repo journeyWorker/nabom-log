@@ -4,6 +4,8 @@ import {
   hourName,
   layoutDay,
   minuteOfPress,
+  overlapsBlock,
+  DropGhost,
   newSlot,
   toPx,
   toTime,
@@ -12,7 +14,6 @@ import {
   type TimeBlock as Block,
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatClock } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
@@ -203,15 +204,12 @@ export function TimeAxis({
           ))}
         {ghost !== undefined && (
           <div className="absolute inset-y-0 right-page left-14">
-            <div
-              data-slot="drop-ghost"
-              style={{ top: toPx(ghost.start) + 2, height: toPx(ghost.end - ghost.start) - 4 }}
-              className="absolute inset-x-0 z-20 flex items-start rounded-surface border-2 border-dashed border-selected-outline bg-background/60 px-3 pt-1 text-caption font-bold"
-            >
-              <span className="tabular">
-                {m.plan_drop_at({ time: formatClock(toTime(ghost.start)) })}
-              </span>
-            </div>
+            <DropGhost
+              start={ghost.start}
+              end={ghost.end}
+              busy={overlapsBlock(blocks, ghost)}
+              z="z-20"
+            />
           </div>
         )}
         {draft !== undefined && (

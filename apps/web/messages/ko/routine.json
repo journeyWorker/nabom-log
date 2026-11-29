@@ -3,6 +3,7 @@
   "routine_add": "루틴 추가",
   "routine_more": "더 해냄 붙이기",
   "routine_more_title": "더 해냄",
+  "routine_more_alone": "루틴 더 해냄",
   "routine_manage": "루틴 관리",
   "routine_row_done": "{name}, 함",
   "routine_row_open": "{name}, 안함",

@@ -26,6 +26,8 @@ export interface DayLab {
   readonly open: (width?: number, height?: number) => Promise<Tab>;
   /** The calendar tab (this month) at `width` by `height`, once its six rows are drawn. */
   readonly openCalendar: (width: number, height: number, month?: string) => Promise<Tab>;
+  /** The 할 일 tab at `width` by `height` (600px or more: the place column is beside the list), once the list's handles and the hours are drawn. */
+  readonly openSomeday: (width: number, height: number) => Promise<Tab>;
   readonly quit: () => Promise<void>;
 }
 
@@ -90,6 +92,23 @@ export const openDayLab = async (): Promise<DayLab> => {
       await untilTrue(
         tab,
         "document.querySelector(\"[role=group][aria-label$='캘린더']\").getAttribute('aria-busy') === 'false'",
+      );
+      return tab;
+    },
+    openSomeday: async (width, height) => {
+      const tab = await browser.newTab();
+      tabs.push(tab);
+      await tab.viewport(width, height);
+      await tab.goto(`${origin}/someday`);
+      // the list's handles and the place column's hours are drawn
+      await untilTrue(
+        tab,
+        'document.querySelector("[data-slot=day-scroll]") !== null && document.querySelectorAll("[aria-label$=\'끌어서 놓기\']").length > 0',
+        90_000,
+      );
+      // the scroll that opens the hours has come to rest
+      await tab.evaluate(
+        `new Promise((done) => { const scroller = document.querySelector('[data-slot=day-scroll]'); let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
       );
       return tab;
     },

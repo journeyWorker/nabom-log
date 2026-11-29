@@ -15,10 +15,12 @@ import {
   type Entry,
   type Span,
   type TimeBlock,
+  DropGhost,
+  overlapsBlock,
 } from "~/entities/plan-item/index.ts";
 import { RainBands } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatClock, formatClockRange } from "~/shared/lib/clock.ts";
+import { formatClockRange } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
@@ -146,6 +148,19 @@ export function PlaceAxis({
       }, undefined),
     [entries, placed],
   );
+  /* the place a carried row would stand in has a plan over it already */
+  const busy = useMemo(
+    () =>
+      ghost !== undefined &&
+      overlapsBlock(
+        entries.flatMap((entry) => {
+          const block = entry.state === "postponed" ? undefined : blockOf(entry);
+          return block === undefined ? [] : [block];
+        }),
+        ghost,
+      ),
+    [entries, ghost],
+  );
 
   /* the day opens an hour before the plan that was put, an hour before now (today), or at 7 */
   useEffect(() => {
@@ -222,15 +237,7 @@ export function PlaceAxis({
           </ul>
           {ghost !== undefined && (
             <div className="absolute inset-y-0 right-page left-14">
-              <div
-                data-slot="drop-ghost"
-                style={{ top: toPx(ghost.start) + 2, height: toPx(ghost.end - ghost.start) - 4 }}
-                className="absolute inset-x-0 z-30 flex items-start rounded-surface border-2 border-dashed border-selected-outline bg-background/60 px-3 pt-1 text-caption font-bold"
-              >
-                <span className="tabular">
-                  {m.plan_drop_at({ time: formatClock(toTime(ghost.start)) })}
-                </span>
-              </div>
+              <DropGhost start={ghost.start} end={ghost.end} busy={busy} z="z-30" />
             </div>
           )}
         </div>

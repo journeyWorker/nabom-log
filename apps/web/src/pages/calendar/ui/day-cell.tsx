@@ -154,7 +154,11 @@ export function DayCell({
         hasPhoto && "pb-5",
       )}
     >
-      <span aria-hidden className="flex w-full items-center justify-between">
+      {/* a cell with less than 44px inside (the number of 24px and the face of 20px side by side; the calendar column at 840px is 44px wide, 40px inside: container queries measure the inside) has no room for the number and the face side by side: the face goes on a line under the number */}
+      <span
+        aria-hidden
+        className="flex w-full items-center justify-between @max-[44px]/cell:flex-col @max-[44px]/cell:items-start @max-[44px]/cell:justify-start"
+      >
         <span
           aria-hidden
           className={cx(

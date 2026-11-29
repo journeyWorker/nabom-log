@@ -53,7 +53,7 @@ export function useRowDrag<Item>(options: Options<Item>) {
           point.x <= box.right &&
           point.y >= box.top &&
           point.y <= box.bottom;
-        if (over) scrollEdge(scroller, point.y);
+        scrollEdge(scroller, over ? point.y : undefined);
       }
       float();
       frame = window.requestAnimationFrame(scrollUnder);

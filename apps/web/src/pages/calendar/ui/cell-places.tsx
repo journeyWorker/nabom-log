@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { RoutineColor } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
+import { DONE_STICKER } from "~/entities/plan-item/index.ts";
 import { AcornSticker, StickerDisc, StickerSlot } from "~/shared/ui/art/index.ts";
 import { StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";
 import type { Dot, Slot, TitleLine } from "../model/slots.ts";
@@ -36,7 +37,7 @@ function LandingSticker({
   if (waiting) return <StickerSlot size={CELL} />;
   return (
     <StickerStick tilt={tiltOf(slot.key)} play={delay !== undefined} burst={false}>
-      <StickerDisc category={slot.category} size={CELL} />
+      <StickerDisc category={DONE_STICKER} size={CELL} />
     </StickerStick>
   );
 }
@@ -74,7 +75,7 @@ export function CellPlaces({
               className="flex min-w-0 items-center gap-1 rounded-chip bg-card px-1 text-label"
             >
               {line.done ? (
-                <StickerDisc category={line.category} size={14} className="shrink-0" />
+                <StickerDisc category={DONE_STICKER} size={14} className="shrink-0" />
               ) : (
                 <StickerSlot size={14} className="shrink-0" />
               )}
@@ -113,7 +114,15 @@ export function CellPlaces({
         )}
       </span>
       {dots.length > 0 && (
-        <span aria-hidden className={cx("ml-0.5 flex", dots.length > 4 ? "-space-x-1" : "gap-px")}>
+        <span
+          aria-hidden
+          className={cx(
+            "ml-0.5 flex",
+            dots.length > 4 ? "-space-x-1" : "gap-px",
+            /* the column of 840px has cells of 44px: the dots overlap more to stay inside (C-625) */
+            "@max-[44px]/cell:gap-0 @max-[44px]/cell:-space-x-2",
+          )}
+        >
           {dots.map((dot) => (
             <span key={dot.key} className={cx("size-3 rounded-full", DOT[dot.color])} />
           ))}

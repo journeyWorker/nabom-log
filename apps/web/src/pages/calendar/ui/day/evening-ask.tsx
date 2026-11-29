@@ -22,7 +22,7 @@ function Line({
     >
       <img src={characters.ttottungi.wave} alt="" draggable={false} className="h-10 w-auto" />
       <p className="min-w-0 flex-1 text-body font-medium">{m.day_evening_ask()}</p>
-      <Button variant="secondary" size="touch" onClick={onWrite}>
+      <Button variant="outline" size="touch" className="rounded-full" onClick={onWrite}>
         {m.day_evening_write()}
       </Button>
       <IconButton variant="ghost" label={m.day_evening_skip()} onClick={onSkip}>

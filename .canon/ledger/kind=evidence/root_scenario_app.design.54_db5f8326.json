@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T05:15:43.578985Z",
+  "attachments": [
+    {
+      "case": "app.design.54: 공휴일 이름이 나중에 읽혀도 요약은 제자리이고 이름은 같은 줄의 오른쪽 끝에 온다 > app.design.54: 공휴일 이름이 나중에 읽혀도 요약은 제자리이고 이름은 같은 줄의 오른쪽 끝에 온다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "e06e869880094ba55ff2d13cd6c3fd92c2091213f5486c985c661ac9373268fa"
+    }
+  ],
+  "code_tree": "61ab7467b58dfc5f44b57fcd68c51fb3b308b55b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "133ae3e930ba11c2b8fe2d27f5b0f6c08b48f49a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 252,
+  "scenario_id": "app.design.54",
+  "schema": 1,
+  "staging_id": "a23a5c94",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

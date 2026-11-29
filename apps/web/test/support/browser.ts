@@ -50,6 +50,12 @@ export interface Tab {
   readonly beforeLoad: (source: string) => Promise<void>;
   /** The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. */
   readonly viewport: (width: number, height: number) => Promise<void>;
+  /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. */
+  readonly touch: (
+    type: "touchStart" | "touchMove" | "touchEnd",
+    x: number,
+    y: number,
+  ) => Promise<void>;
   /** The tab is brought to the front of its window: the tabs it was beside are hidden, as when a person switches tabs. */
   readonly show: () => Promise<void>;
   readonly close: () => Promise<void>;
@@ -172,6 +178,14 @@ export const launchBrowser = async (): Promise<Browser> => {
           await send(
             "Emulation.setDeviceMetricsOverride",
             { width, height, deviceScaleFactor: 1, mobile: false },
+            sessionId,
+          );
+        },
+        touch: async (type, x, y) => {
+          await send("Emulation.setTouchEmulationEnabled", { enabled: true }, sessionId);
+          await send(
+            "Input.dispatchTouchEvent",
+            { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] },
             sessionId,
           );
         },

@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T05:17:59.456058Z",
+  "attachments": [
+    {
+      "case": "app.place.11: a row carried to the bottom edge of the hours > app.place.11: a stay of two seconds at the edge moves the hours one hour at most, and a lifted finger stops them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "c15367de42c0d32c0cc3ede07bed4af26296f0d2fbf78ff17d66104b00e2c6f7"
+    },
+    {
+      "case": "app.place.11: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 한 번 머묾에 한 시간만 가며 떼면 멈춘다 > app.place.11: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 한 번 머묾에 한 시간만 가며 떼면 멈춘다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "c15367de42c0d32c0cc3ede07bed4af26296f0d2fbf78ff17d66104b00e2c6f7"
+    }
+  ],
+  "code_tree": "2bf5b6a9db689a68efb4679c1aa5316f28331869",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "e273fc38af74df468ed5d8ab93b027ba2aa7f84c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 42,
+  "scenario_id": "app.place.11",
+  "schema": 1,
+  "staging_id": "efd33bdc",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

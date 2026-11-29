@@ -105,10 +105,10 @@ Feature: app place
   @case:edge
   @flow:place-on-date.F7
   @app.place.11
-  Scenario: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 가장 빨라도 초당 240px을 넘지 않아 오후 11시까지 쓸려 가지 않는다
+  Scenario: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 한 번 머묾에 한 시간만 가며 떼면 멈춘다
     Given 시간 축의 아래 가장자리에 손가락이 있다
     When 손가락이 거기 머무는 시간을 늘려 가며 축을 센다
-    Then 잠깐은 스크롤되지 않고 그 뒤에도 초당 240px보다 빨리 가지 않으며 가장자리 밖에서는 서 있는다
+    Then 잠깐은 스크롤되지 않고 머문 뒤에도 한 시간만 가며 가장자리를 떠나면 서고 다시 머물러야 한 시간 더 간다
 
   # canon: {"schema":1,"at":"2026-11-29T02:13:37Z","actor":{"agent_id":"PlaceScreenUI","role":"implementer"}}
   @subject:app
@@ -120,3 +120,25 @@ Feature: app place
     Given 오늘 오후 2시의 약속을 from 날짜로 적어 든 놓기 화면이 내일을 열고 있다
     When 오후 4시 자리를 누른다
     Then 약속이 내일 오후 4:00 – 5:00에 놓이고 오늘의 약속에는 옮겨 간 자국이 남는다
+
+  # canon: {"schema":1,"at":"2026-11-29T05:09:28Z","actor":{"agent_id":"PlaceScreenUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:place-on-date.F1
+  @app.place.12
+  Scenario: 시각 이름 위쪽이나 아래쪽을 누르면 이름이 가리키는 줄의 시각에 놓이고 하루 보기와 같다
+    Given 오전 10시 줄의 윗부분과 가운데, 그 위 줄의 아랫부분을 차례로 누른다
+    When 놓기 화면과 하루 보기가 각각 눌린 높이를 받는다
+    Then 윗부분과 위 줄의 아랫부분은 10:00, 가운데는 10:30에 놓이고 두 화면이 같은 시각을 낸다
+
+  # canon: {"schema":1,"at":"2026-11-29T05:09:33Z","actor":{"agent_id":"PlaceScreenUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:place-on-date.F7
+  @app.place.13
+  Scenario: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다
+    Given 오후 2시에 일정이 있는 날의 시간 축 위로 할 일을 끌고 있다
+    When 끌고 가는 자리가 그 일정과 겹치거나 겹치지 않는다
+    Then 겹치면 미리보기가 겹친다고 말하고 경고 색이며 겹치지 않으면 그냥 놓기라고 말한다

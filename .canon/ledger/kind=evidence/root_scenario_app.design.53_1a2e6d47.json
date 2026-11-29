@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T05:03:54.117851Z",
+  "attachments": [
+    {
+      "case": "app.design.53: 회고의 머리는 날짜 옆에 몇 번째 단계인지 1/4처럼 말하고 첫 단계의 글은 오늘 붙인 스티커 개수다 > app.design.53: 회고의 머리는 날짜 옆에 몇 번째 단계인지 1/4처럼 말하고 첫 단계의 글은 오늘 붙인 스티커 개수다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "748b3c2677ed32ffb951bbf433e687414ef1b04b951a9ee12af2eeed0120bc50"
+    }
+  ],
+  "code_tree": "57355c8794b34828912244f99b4878cf8874fe4c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "0dd26bc2d5d05bd4c025f288a4fee64654a57553",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 250,
+  "scenario_id": "app.design.53",
+  "schema": 1,
+  "staging_id": "cfce7410",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

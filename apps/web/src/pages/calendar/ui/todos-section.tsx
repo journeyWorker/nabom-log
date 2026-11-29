@@ -15,11 +15,11 @@ import { cx } from "~/shared/lib/cx.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import {
   Button,
+  InlineField,
   Pressable,
   RoundCheck,
   SectionTitle,
   showToast,
-  TextField,
 } from "~/shared/ui/index.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { TITLE_MAX } from "../model/schedule-fields.ts";
@@ -182,23 +182,23 @@ export function TodosSection({
               press.preventDefault();
               add();
             }}
-            className="flex min-h-row items-center gap-1"
+            className="flex min-h-row items-center gap-1 pr-3 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline"
           >
             <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
               <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <IconPlus size={20} />
               </span>
             </span>
-            <TextField
-              label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-              hideLabel
-              placeholder={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-              enterKeyHint="done"
-              value={title}
-              onValueChange={setTitle}
-              maxLength={TITLE_MAX}
-              className="min-w-40 flex-1"
-            />
+            <label className="flex min-h-row min-w-0 flex-1 items-center">
+              <InlineField
+                label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+                placeholder={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+                enterKeyHint="done"
+                value={title}
+                onValueChange={setTitle}
+                maxLength={TITLE_MAX}
+              />
+            </label>
           </div>
         </li>
       </ul>

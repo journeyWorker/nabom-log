@@ -1,34 +1,40 @@
-/** A finger this near the top or the bottom of the scroller (px) scrolls it. */
+/** A finger this near the top or the bottom of the scroller (px) is at its edge. */
 const EDGE = 56;
-/** How fast it scrolls at the very edge (px a second): the day is 1,344px long, so a carried row is never swept past the hour it was aimed at. */
-const MAX_SPEED = 240;
-/** The finger waits this long (ms) in the zone before the scroll begins: a row passing the edge on its way elsewhere moves nothing. */
+/** How fast the scroller goes while the finger is at the edge (px a second): the same at every depth and at every moment, it never gathers speed. */
+const SPEED = 240;
+/** The finger waits this long (ms) at the edge before the scroller goes: a row passing the edge on its way elsewhere moves nothing. */
 const DWELL_MS = 300;
+/** One stay at the edge moves the scroller this far (px), an hour of the day's axis: for the next hour the finger leaves the edge and comes back. */
+const STEP = 56;
 
 /**
- * The scroll under a finger that carries something over a scroller (a block, a row of the list): it begins after the finger
- * has stayed in the zone at the top or the bottom for a moment, and goes faster the nearer the edge the finger is, never
- * faster than `MAX_SPEED`. Call the function it returns at every frame with the finger's `y`; it scrolls as much as
- * the time since the last call allows, and says whether it scrolled.
+ * The scroll under a finger that carries something over a scroller (a block, a row of the list). A stay at the edge,
+ * after `DWELL_MS`, moves the scroller one `STEP` at `SPEED` and then it stands still, however long the finger stays; a
+ * finger that leaves the edge (or the scroller, or is lifted) stops it at once, and the next stay is a new one. So a
+ * carried row goes down the day an hour at a time, never past the hour it was aimed at. Call the function it returns at
+ * every frame with the finger's `y` (`undefined` when the finger is not over the scroller); it says whether it scrolled.
  */
-export const edgeScroll = (): ((scroller: HTMLElement, y: number) => boolean) => {
-  let since: number | undefined;
+export const edgeScroll = (): ((scroller: HTMLElement, y: number | undefined) => boolean) => {
+  let side = 0;
+  let since = 0;
+  let spent = 0;
   let last = performance.now();
   return (scroller, y) => {
     const now = performance.now();
     const dt = Math.min(now - last, 50);
     last = now;
     const box = scroller.getBoundingClientRect();
-    const up = Math.min(Math.max((box.top + EDGE - y) / EDGE, 0), 1);
-    const down = Math.min(Math.max((y - (box.bottom - EDGE)) / EDGE, 0), 1);
-    if (up === 0 && down === 0) {
-      since = undefined;
-      return false;
+    const at = y === undefined ? 0 : y < box.top + EDGE ? -1 : y > box.bottom - EDGE ? 1 : 0;
+    if (at !== side) {
+      side = at;
+      since = now;
+      spent = 0;
     }
-    since ??= now;
-    if (now - since < DWELL_MS) return false;
+    if (side === 0 || now - since < DWELL_MS || spent >= STEP) return false;
     const before = scroller.scrollTop;
-    scroller.scrollTop += ((down - up) * MAX_SPEED * dt) / 1000;
-    return scroller.scrollTop !== before;
+    scroller.scrollTop += side * Math.min((SPEED * dt) / 1000, STEP - spent);
+    const moved = Math.abs(scroller.scrollTop - before);
+    spent += moved;
+    return moved > 0;
   };
 };

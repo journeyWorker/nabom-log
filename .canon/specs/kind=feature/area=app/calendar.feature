@@ -111,3 +111,13 @@ Feature: app calendar
     When 칸의 높이와 달력의 스크롤을 잰다
     Then 어느 칸도 96px보다 낮지 않고 잘리지 않으며 달력은 스크롤된다
 
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-month-only.F1
+  @app.calendar.11
+  Scenario: 좁은 칸에서 감정 얼굴이 칸 밖으로 나가 잘리지 않는다
+    Given 폭 900px의 달력을 연다
+    When 칸 안의 표시들의 오른쪽 끝을 잰다
+    Then 어느 칸도 표시가 칸의 오른쪽 밖으로 나가지 않는다

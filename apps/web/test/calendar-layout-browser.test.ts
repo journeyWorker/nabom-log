@@ -174,3 +174,20 @@ describe("app.calendar.10: a day tile is never lower than 96px", () => {
     expect(seen.cut).toBe(0);
   }, 120_000);
 });
+
+describe("app.calendar.11: the face of a day's emotion stays in its cell", () => {
+  test("app.calendar.11: at 840px, where the calendar column is 328px and a cell 44px wide, no cell has its number or its emotion face going out at its right", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(840, 900, "2026-11");
+    const out = await tab.evaluate<ReadonlyArray<string>>(`(() => {
+      const grid = document.querySelector("[role=group][aria-label$='캘린더']");
+      return [...grid.querySelectorAll("button")].flatMap((cell) => {
+        const box = cell.getBoundingClientRect();
+        const first = cell.querySelector("span[aria-hidden]");
+        const over = [...first.children].some((part) => part.getBoundingClientRect().right > box.right + 0.5);
+        return over ? [cell.getAttribute("aria-label")] : [];
+      });
+    })()`);
+    expect(out).toEqual([]);
+  }, 120_000);
+});

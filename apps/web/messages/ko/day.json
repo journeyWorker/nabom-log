@@ -39,6 +39,7 @@
   "day_end_before_start": "끝은 시작보다 뒤여야 해요",
   "day_end_date_before_start": "끝 날짜는 시작 날짜보다 뒤여야 해요",
   "day_date_locked": "지난 날의 일정은 미루기로 옮길 수 있어요",
+  "day_date_locked_done": "끝낸 일정은 날짜를 바꿀 수 없어요",
   "day_span_title": "{title} ({from} – {to})",
   "day_week_title": "{month}월 {nth} 주",
   "day_week_nth_1": "첫째",

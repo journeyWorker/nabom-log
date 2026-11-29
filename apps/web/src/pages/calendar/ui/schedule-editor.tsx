@@ -168,8 +168,10 @@ export function ScheduleEditor({
               locked={dateLocked}
               onPress={() => setDateOpen(true)}
             />
-            {past && (
-              <p className="px-4 pb-2 text-caption text-muted-foreground">{m.day_date_locked()}</p>
+            {dateLocked && (
+              <p className="px-4 pb-2 text-caption text-muted-foreground">
+                {past ? m.day_date_locked() : m.day_date_locked_done()}
+              </p>
             )}
           </Tile>
           <TimeRows

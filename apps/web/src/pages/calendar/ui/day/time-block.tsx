@@ -159,7 +159,6 @@ export function TimeBlock({
         <ToggleMark
           entry={entry}
           tilt={tiltOf(entry.key)}
-          mark="todo"
           stick={justChanged && entry.state === "done"}
           onToggle={() => onToggle(entry)}
         />

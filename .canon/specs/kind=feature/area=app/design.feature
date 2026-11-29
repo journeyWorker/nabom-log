@@ -451,3 +451,146 @@ Feature: app design
     Given 이미 있는 것을 여는 폼을 연다
     When 칸을 바꾸고 되돌리는 동안 아래 줄의 위치를 프레임마다 잰다
     Then 아래 줄은 슬롯이 생기는 순간에 그대로이고 간격과 단추를 합친 길이만큼만 한 방향으로 움직이며 슬롯이 나갈 때도 뛰지 않고 스크롤은 열린 뒤 한 번 일어난다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.42
+  Scenario: 일정 화면의 할 일 적기 칸은 자기 테두리가 없고 타일 안쪽 12px에서 끝난다
+    Given 할 일이 딸린 일정의 화면을 연다
+    When 할 일 적기 칸을 본다
+    Then 칸은 테두리와 고리가 없고 타일의 오른쪽 가장자리에서 12px 안에서 끝나며 눌리면 타일의 잉크 선 하나만 생긴다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.43
+  Scenario: 안쪽이 44px보다 좁은 달력 칸은 감정 얼굴을 날짜 숫자 아래 줄에 그린다
+    Given 840px 폭의 달력을 연다
+    When 칸의 숫자 줄을 본다
+    Then 좁은 칸의 줄은 세로로 쌓이고 넓은 칸은 숫자 오른쪽에 얼굴이 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.44
+  Scenario: 야외 전환은 이름 있는 줄 전체가 눌린다
+    Given 일정 화면을 연다
+    When 야외 줄을 본다
+    Then 이름표가 줄 전체에 펼쳐져 어디를 눌러도 전환이 바뀌고 전환 단추는 그 위에 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.45
+  Scenario: 끝낸 일정의 스티커는 종류와 상관없이 초록이다
+    Given 종류가 약속인 일정을 끝낸 날을 하루 보기와 달력으로 연다
+    When 시간 없는 줄과 달력 칸을 본다
+    Then 두 곳의 스티커 모두 초록이고 약속의 색은 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.46
+  Scenario: 날짜에 놓기의 달은 고른 날이 둥근 잉크 선이고 오늘이 초록 면이다
+    Given 날짜에 놓기 화면을 연다
+    When 오늘과 다른 날을 누른다
+    Then 오늘은 둥근 초록 면이고 누른 날은 둥근 카드 면에 잉크 2px 선이다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.47
+  Scenario: 시간 없이 이 날에는 card 면의 알약이다
+    Given 일정 적기 화면을 연다
+    When 시간 없이 이 날에를 본다
+    Then 도토리색이 아니라 card 면의 둥근 알약이다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F6
+  @app.design.48
+  Scenario: 루틴 고치기의 저장은 한 줄 전체 길이의 단추다
+    Given 루틴 고치기 화면을 연다
+    When 저장 단추를 본다
+    Then 다른 양식처럼 폭이 한 줄 전체다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.49
+  Scenario: 공휴일이 아닌 날의 요약은 날짜와 같은 왼쪽에서 시작한다
+    Given 공휴일이 아닌 날의 하루 보기를 연다
+    When 날짜 줄을 본다
+    Then 빈 공휴일 이름 자리가 폭이 없어 요약이 날짜의 왼쪽에서 시작한다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.50
+  Scenario: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄만 루틴 더 해냄이라는 이름으로 혼자 남는다
+    Given 다른 요일에만 하는 루틴이 하나 있는 날의 하루 보기를 연다
+    When 루틴이 있는 줄을 찾는다
+    Then 루틴 이름과 쉬기와 동그라미는 없고 루틴 더 해냄 단추만 있어 보너스 도토리를 붙일 수 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.51
+  Scenario: 끝낸 일정의 잠긴 날짜 줄 아래에 까닭 한 줄이 있다
+    Given 끝낸 일정의 화면을 연다
+    When 잠긴 날짜 줄을 본다
+    Then 끝낸 일정은 날짜를 바꿀 수 없어요 한 줄이 아래에 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.52
+  Scenario: 든 것이 없는 놓기 단은 할 일을 왼쪽에서 고르라고 하고 놓기 화면의 머리는 닫기다
+    Given 840px 폭에서 할 일 탭을 연다
+    When 할 일을 고르기 전과 후의 오른쪽 단을 본다
+    Then 고르기 전에는 맨 위 한 줄이 말하고 고른 뒤에는 그 줄이 없고 머리 오른쪽이 닫기다
+
+  # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.53
+  Scenario: 회고의 머리는 날짜 옆에 몇 번째 단계인지 말하고 첫 단계의 글은 오늘 붙인 스티커 개수다
+    Given 오늘의 회고를 연다
+    When 머리와 스티커 줄의 글을 본다
+    Then 머리에 1/4가 있고 글은 오늘 붙인 스티커 N개다
+
+  # canon: {"schema":1,"at":"2026-11-29T08:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:ds-base.F4
+  @app.design.54
+  Scenario: 공휴일 이름이 나중에 읽혀도 날짜 줄의 요약은 제자리이고 이름은 같은 줄의 오른쪽 끝에 온다
+    Given 요약이 있는 하루 보기의 날짜 줄에 공휴일 이름이 아직 없다
+    When 공휴일 이름이 읽힌다
+    Then 요약의 요소와 자리는 그대로이고 이름은 요약 뒤 오른쪽 끝에 생긴다

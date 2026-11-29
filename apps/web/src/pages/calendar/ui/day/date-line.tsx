@@ -40,19 +40,19 @@ export function DateLine({
         <div className="col-start-2 row-start-1 self-center @min-[20rem]:col-start-3 @min-[20rem]:row-span-2">
           {face}
         </div>
-        <div className="col-span-2 col-start-1 row-start-2 flex h-5 min-w-0 items-baseline gap-3 @min-[20rem]:col-span-2">
-          {/* the day's holiday name has its line from the first frame (empty on a day that is none), so the read of the holidays moves nothing */}
-          <p
-            data-slot="holiday-name"
-            className="min-w-0 truncate text-label font-medium text-holiday"
-          >
-            {holiday}
-          </p>
+        <div className="col-span-2 col-start-1 row-start-2 flex h-5 min-w-0 items-baseline @min-[20rem]:col-span-2">
+          {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
           {summary !== undefined && (
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0">
               <DaySummaryLine summary={summary} />
             </span>
           )}
+          <p
+            data-slot="holiday-name"
+            className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
+          >
+            {holiday}
+          </p>
           {pick}
         </div>
         <div

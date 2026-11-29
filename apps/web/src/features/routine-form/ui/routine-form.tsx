@@ -234,6 +234,7 @@ export function RoutineForm({
             type="submit"
             form={formId}
             size="primary"
+            className="w-full"
             pending={saving}
             disabled={!changed || days.length === 0 || tooLong}
           >

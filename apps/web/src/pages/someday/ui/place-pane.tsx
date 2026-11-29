@@ -35,7 +35,7 @@ const minutesNow = (): number => {
  * and `시간 없이 이 날에`, and the day's hours. Putting is the act and is kept at once: a press on a free place puts the to-do
  * there (an hour long), the handles of what was put fit its length, another press moves it. With several held the next
  * one comes up after each is put, and after the last (or the last skipped) the screen is left; with one it stays, so it
- * can be moved or taken back (`되돌리기`), and `완료` leaves.
+ * can be moved or taken back (`되돌리기`), and `닫기` leaves.
  */
 function PlaceBody({
   ids,
@@ -199,7 +199,7 @@ function DoneButton() {
 }
 
 /**
- * The place screen (`날짜에 놓기`): the head with `←` and `완료`, what is in hand, a small month, and the chosen day's hours,
+ * The place screen (`날짜에 놓기`): the head with `←` and `닫기`, what is in hand, a small month, and the chosen day's hours,
  * for a to-do to be put on a day and a time. It is the whole screen under 600px (no tab bar) and the column at the right of
  * the 할 일 tab from 600px, the same elements at both. With nothing in hand (from 600px the column is always there) it is
  * the month and the hours with a head and no way out: a row of the list is carried onto them.
@@ -230,7 +230,9 @@ export function PlacePane({
         <div className="flex min-h-14 items-center px-page">
           <h2 className="font-sans text-title">{m.plan_sheet_title()}</h2>
         </div>
-        <div className="px-page pt-2">
+        <div className="flex flex-col gap-3 px-page pt-2">
+          {/* nothing is in hand: the column says what it waits for (C-630) */}
+          <p className="text-body text-muted-foreground">{m.plan_place_pick()}</p>
           <PlaceBody
             ids={ids}
             parent={undefined}

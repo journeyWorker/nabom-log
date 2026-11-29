@@ -26,9 +26,10 @@ export function NotifyRow({ regionChosen }: { readonly regionChosen: boolean }) 
       ? m.weather_notify_error()
       : undefined;
   return (
-    <li className="flex min-h-row items-center justify-between gap-3 px-4 py-2">
+    <li className="relative flex min-h-row items-center justify-between gap-3 px-4 py-2">
       <div className="flex min-w-0 flex-col">
-        <label htmlFor={id} className="text-body">
+        {/* the label reaches over the whole row: a press anywhere on the named row turns the switch (48px tall), the switch is above it */}
+        <label htmlFor={id} className="text-body after:absolute after:inset-0">
           {m.weather_notify()}
         </label>
         {note !== undefined &&

@@ -10,6 +10,8 @@ export interface ReviewFlow {
   /** The reads that say where the flow begins have an answer: nothing is drawn of a step before. */
   readonly ready: boolean;
   readonly step: Step;
+  /** Where the step stands among the steps this look back has (1 for the first) and how many it has: the head says `1/4`. */
+  readonly position: { readonly of: number; readonly total: number };
   readonly stickers: ReadonlyArray<DaySticker>;
   /** The card was reached by `다음` from the diary, not by opening a day that was already written. */
   readonly fresh: boolean;
@@ -50,6 +52,7 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   return {
     ready: began !== undefined,
     step,
+    position: { of: Math.max(1, order.indexOf(step) + 1), total: order.length },
     stickers,
     fresh: step === "card" && at?.trail.at(-1) === "diary",
     next: () => {

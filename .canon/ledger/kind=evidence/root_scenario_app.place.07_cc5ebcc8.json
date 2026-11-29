@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T05:17:59.456058Z",
+  "attachments": [
+    {
+      "case": "app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다 > app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "c15367de42c0d32c0cc3ede07bed4af26296f0d2fbf78ff17d66104b00e2c6f7"
+    }
+  ],
+  "code_tree": "2bf5b6a9db689a68efb4679c1aa5316f28331869",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "e273fc38af74df468ed5d8ab93b027ba2aa7f84c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 38,
+  "scenario_id": "app.place.07",
+  "schema": 1,
+  "staging_id": "1ad23c5c",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

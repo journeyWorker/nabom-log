@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { formatClockRange } from "~/shared/lib/clock.ts";
+import { fireEvent, render } from "@testing-library/react";
+import { formatClock, formatClockRange } from "~/shared/lib/clock.ts";
 import { addDays, formatFullDate } from "~/shared/lib/dates.ts";
 import {
   device,
@@ -16,6 +17,7 @@ import {
   within,
 } from "./support/dom.tsx";
 import { blocks, dayAt, plan, scenario, today } from "./support/day-world.ts";
+import { DropGhost, overlapsBlock } from "~/entities/plan-item/index.ts";
 
 useApp();
 
@@ -347,5 +349,56 @@ scenario(
     expect(put?.placement).toEqual({ kind: "date", on: tomorrow });
     expect(put?.when).toEqual({ kind: "timed", start: "16:00", end: "17:00" });
     expect(mockState().items.find((each) => each.id === appointment.id)?.movedTo).toBeTruthy();
+  },
+);
+
+scenario(
+  "app.place.12",
+  "시각 이름 위쪽이나 아래쪽을 누르면 이름이 가리키는 줄의 시각에 놓이고 하루 보기와 같다",
+  async () => {
+    seed(waiting(SHOES));
+    device.viewport(390, 844);
+    const { user } = await openApp("/someday");
+    await user.click(
+      await screen.findByRole("button", { name: m.someday_place({ title: SHOES }) }),
+    );
+    const button = await slot(10);
+    // jsdom has no layout: the hour's box is told (56px from y=100)
+    button.getBoundingClientRect = () =>
+      ({ top: 100, height: 56, bottom: 156, left: 0, right: 300, width: 300 }) as DOMRect;
+    const startAfter = async (clientY: number): Promise<string | undefined> => {
+      fireEvent.click(button, { clientY, detail: 1 });
+      await untilSettled();
+      const put = mockState().items.find(
+        (each) => each.title === SHOES && each.placement.kind === "date",
+      );
+      return put?.when?.kind === "timed" ? put.when.start : undefined;
+    };
+    // the label of 10시 stands half over its line: a press on it (above the box, or in its upper quarter) is 10:00
+    expect(await startAfter(95)).toBe("10:00");
+    // the middle of the hour is the half hour
+    expect(await startAfter(128)).toBe("10:30");
+    // the lowest part of the hour is the next line
+    expect(await startAfter(154)).toBe("11:00");
+  },
+);
+
+scenario(
+  "app.place.13",
+  "끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다",
+  async () => {
+    const here = [{ start: 14 * 60, end: 15 * 60 }];
+    expect(overlapsBlock(here, { start: 14 * 60 + 30, end: 15 * 60 + 30 })).toBe(true);
+    expect(overlapsBlock(here, { start: 15 * 60, end: 16 * 60 })).toBe(false);
+    expect(overlapsBlock(here, { start: 13 * 60, end: 14 * 60 })).toBe(false);
+    const view = render(<DropGhost start={14 * 60 + 30} end={15 * 60 + 30} busy z="z-30" />);
+    const busy = view.container.querySelector("[data-slot=drop-ghost]") as HTMLElement;
+    expect(busy.dataset["busy"]).toBe("");
+    expect(busy.textContent).toBe(m.plan_drop_busy({ time: formatClock("14:30") }));
+    expect(busy.className).toContain("border-warning-mark");
+    view.rerender(<DropGhost start={15 * 60} end={16 * 60} busy={false} z="z-30" />);
+    const free = view.container.querySelector("[data-slot=drop-ghost]") as HTMLElement;
+    expect(free.dataset["busy"]).toBeUndefined();
+    expect(free.textContent).toBe(m.plan_drop_at({ time: formatClock("15:00") }));
   },
 );

@@ -101,52 +101,70 @@ function Line({
         </Button>
       </div>
     );
-  if (lines.length === 0 && candidates.length === 0) return null;
+  /* a day none of the routines is planned on has no `루틴` name and no row of circles (C-636), but the bonus is still there to stick: it is named for what it is (`루틴 더 해냄`) and stands alone, since a `더 해냄` under no `루틴` would say nothing */
+  if (lines.length === 0 && (candidates.length === 0 || ahead)) return null;
+  const alone = lines.length === 0;
 
   return (
     <div className="flex flex-col">
-      <div className={`relative flex ${LINE} items-start`}>
-        <Pressable
-          {...openerProps(MANAGE_OPENER)}
-          onClick={() => leaveFor(MANAGE_OPENER, onManage)}
-          className="flex h-target shrink-0 items-center rounded-chip pr-1 text-label font-bold"
-        >
-          {m.routine_section()}
-        </Pressable>
-        <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
-          {lines.map((line) => (
-            <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
-          ))}
-          {candidates.length > 0 && !ahead && (
-            <li className="shrink-0">
-              <Pressable
-                aria-label={m.routine_more()}
-                onClick={() => setPicking(true)}
-                className="flex w-16 flex-col items-center rounded-chip"
-              >
-                <span className="flex size-target items-center justify-center">
-                  <AcornSticker size={28} />
-                </span>
-                <span
-                  aria-hidden
-                  className="-mt-1 line-clamp-2 w-full px-1 text-center text-caption leading-4 break-words text-muted-foreground"
-                >
-                  {m.routine_more_title()}
-                </span>
-              </Pressable>
-            </li>
-          )}
-        </ul>
-        {lines.length > 0 && (
-          <Button
-            {...openerProps(REST_OPENER)}
-            variant="ghost"
-            size="touch"
-            className="-mr-3 shrink-0 px-3 text-label text-muted-foreground"
-            onClick={() => leaveFor(REST_OPENER, onRest)}
+      <div className={`relative flex ${LINE} ${alone ? "items-center" : "items-start"}`}>
+        {alone && (
+          <Pressable
+            aria-label={m.routine_more()}
+            onClick={() => setPicking(true)}
+            className="flex h-target items-center gap-2 rounded-chip pr-3 text-label font-bold"
           >
-            {m.routine_rest()}
-          </Button>
+            <span className="flex size-target items-center justify-center">
+              <AcornSticker size={28} />
+            </span>
+            {m.routine_more_alone()}
+          </Pressable>
+        )}
+        {!alone && (
+          <>
+            <Pressable
+              {...openerProps(MANAGE_OPENER)}
+              onClick={() => leaveFor(MANAGE_OPENER, onManage)}
+              className="flex h-target shrink-0 items-center rounded-chip pr-1 text-label font-bold"
+            >
+              {m.routine_section()}
+            </Pressable>
+            <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
+              {lines.map((line) => (
+                <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
+              ))}
+              {candidates.length > 0 && !ahead && (
+                <li className="shrink-0">
+                  <Pressable
+                    aria-label={m.routine_more()}
+                    onClick={() => setPicking(true)}
+                    className="flex w-16 flex-col items-center rounded-chip"
+                  >
+                    <span className="flex size-target items-center justify-center">
+                      <AcornSticker size={28} />
+                    </span>
+                    <span
+                      aria-hidden
+                      className="-mt-1 line-clamp-2 w-full px-1 text-center text-caption leading-4 break-words text-muted-foreground"
+                    >
+                      {m.routine_more_title()}
+                    </span>
+                  </Pressable>
+                </li>
+              )}
+            </ul>
+            {lines.length > 0 && (
+              <Button
+                {...openerProps(REST_OPENER)}
+                variant="ghost"
+                size="touch"
+                className="-mr-3 shrink-0 px-3 text-label text-muted-foreground"
+                onClick={() => leaveFor(REST_OPENER, onRest)}
+              >
+                {m.routine_rest()}
+              </Button>
+            )}
+          </>
         )}
         <BonusMoment
           show={lines.some((line) => line.sticker !== undefined && line.sticker.id === moment)}
@@ -174,7 +192,7 @@ function Line({
  * it is pushed sideways), and `쉬기` at the end. The line is as tall as a circle and its name whatever it holds, so the
  * list of routines is never a column that takes the screen from the axis. With no routine at all it is `루틴 만들기`
  * alone; a read that cannot be answered is one sentence and `다시 불러오기` in the same place. A day with no occurrence
- * has no line and no sentence. A routine that rests on the day is its mark and takes no press.
+ * has no line of circles and no sentence: when the bonus can still be stuck there it stands alone as `루틴 더 해냄`. A routine that rests on the day is its mark and takes no press.
  */
 export function RoutineStrip({
   date,

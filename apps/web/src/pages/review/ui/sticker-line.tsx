@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { CategorySticker } from "~/entities/plan-item/index.ts";
+import { DoneSticker } from "~/entities/plan-item/index.ts";
 import { RoutineSticker } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { AcornSticker } from "~/shared/ui/art/index.ts";
@@ -9,13 +9,13 @@ import type { DaySticker } from "../model/use-day-stickers.ts";
 const STEP_S = 0.06;
 
 function Mark({ sticker, size }: { readonly sticker: DaySticker; readonly size: number }) {
-  if (sticker.kind === "plan") return <CategorySticker category={sticker.category} size={size} />;
+  if (sticker.kind === "plan") return <DoneSticker size={size} />;
   if (sticker.kind === "acorn") return <AcornSticker size={size} />;
   return <RoutineSticker color={sticker.color} kind={sticker.sticker} size={size} />;
 }
 
 /**
- * What was stuck on the day, in one line that wraps: the plans' stickers in their category colour, the routines', and
+ * What was stuck on the day, in one line that wraps: the plans' stickers (the green of 함), the routines', and
  * the acorns. With `lay` they are put down one after another, 60ms apart, each from small and a little turned (the
  * day is looked at before the emotion is chosen); without it, or with motion reduced, they are there. `size` is the
  * sticker's diameter.

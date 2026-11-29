@@ -36,10 +36,11 @@ export { useRowDrag } from "./model/use-row-drag.ts";
 export { chainEndOf, endDay, type ChainEnd } from "./model/chain.ts";
 export { MemoField } from "./ui/memo-field.tsx";
 export { CategoryPicker } from "./ui/category-picker.tsx";
-export { CategorySticker } from "./ui/category-sticker.tsx";
+export { DONE_STICKER, DoneSticker } from "./ui/done-sticker.tsx";
 export {
   useScheduleActions,
   type PlanDetails,
   type ScheduleActions,
   type SomedayCheck,
 } from "./model/use-schedule-actions.ts";
+export { DropGhost } from "./ui/drop-ghost.tsx";

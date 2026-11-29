@@ -88,7 +88,7 @@ function ScheduleForm() {
       <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
         <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
         <Button
-          variant="secondary"
+          variant="outline"
           size="touch"
           className="self-start rounded-full"
           pending={waiting}

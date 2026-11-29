@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T05:17:59.456058Z",
+  "attachments": [
+    {
+      "case": "app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다 > app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "c15367de42c0d32c0cc3ede07bed4af26296f0d2fbf78ff17d66104b00e2c6f7"
+    }
+  ],
+  "code_tree": "2bf5b6a9db689a68efb4679c1aa5316f28331869",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "e273fc38af74df468ed5d8ab93b027ba2aa7f84c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 40,
+  "scenario_id": "app.place.09",
+  "schema": 1,
+  "staging_id": "82de59b0",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

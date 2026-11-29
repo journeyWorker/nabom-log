@@ -103,22 +103,20 @@ export function PlaceMonth({
               aria-label={`${count > 0 ? m.plan_place_day_cell({ date: formatShort(date), count }) : m.plan_place_day_cell_empty({ date: formatShort(date) })}${tag === undefined ? "" : `, ${tag}`}${news === undefined ? "" : `, ${newsWords(news)}`}`}
               onClick={() => onPick(date)}
               className={cx(
-                "relative flex min-h-11 flex-col items-center justify-start gap-0.5 rounded-control py-1 text-body",
-                chosen && "selected-mark",
+                "relative flex aspect-square min-h-11 flex-col items-center justify-start gap-0.5 rounded-full py-1 text-body",
+                /* the one shape of a month that is picked from (C-632): the chosen day is a round with the ink line, today the green face */
+                chosen ? "selected-mark" : date === today && "bg-primary text-primary-foreground",
                 over && "text-muted-foreground opacity-40",
               )}
             >
               <span className="tabular">{partsOf(date).day}</span>
               <span aria-hidden className="flex h-1.5 gap-0.5">
                 {Array.from({ length: Math.min(count, MAX_DOTS) }, (_, dot) => (
-                  <span key={dot} className="size-1 rounded-full bg-primary" />
+                  <span key={dot} className="size-1 rounded-full bg-current" />
                 ))}
               </span>
               {tag !== undefined && (
-                <span
-                  aria-hidden
-                  className="max-w-full truncate px-0.5 text-caption font-bold text-foreground"
-                >
+                <span aria-hidden className="max-w-full truncate px-0.5 text-caption font-bold">
                   {tag}
                 </span>
               )}

@@ -160,7 +160,7 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
   const flow = useReviewFlow(date, useOnline());
   return (
     <PageShell
-      title={formatFullDate(date)}
+      title={`${formatFullDate(date)} · ${m.record_step_position({ of: flow.position.of, total: flow.position.total })}`}
       fallback={{ to: "/day/$date", params: { date } }}
       placement="window"
       foot

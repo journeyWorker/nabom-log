@@ -1,6 +1,5 @@
 import { Pressable } from "~/shared/ui/index.ts";
-import type { Category } from "~/shared/api/index.ts";
-import type { Entry } from "~/entities/plan-item/index.ts";
+import { DONE_STICKER, type Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { euro } from "~/shared/lib/josa.ts";
@@ -24,15 +23,12 @@ export function ToggleMark({
   tilt,
   stick,
   onToggle,
-  mark,
 }: {
   readonly entry: Entry;
   readonly tilt: number;
   /** This render is the one where the row became 함: the sticker lands. */
   readonly stick: boolean;
   readonly onToggle: () => void;
-  /** The sticker's colour when it is not the plan's category (a block that is done is the green of 함). */
-  readonly mark?: Category;
 }) {
   const done = entry.state === "done";
   return (
@@ -46,7 +42,7 @@ export function ToggleMark({
         <StickerPresence show={done}>
           <StickerStick tilt={tilt} play={stick}>
             <StickerDisc
-              category={mark ?? entry.category}
+              category={DONE_STICKER}
               size={MARK}
               className="rounded-full shadow-raised"
             />

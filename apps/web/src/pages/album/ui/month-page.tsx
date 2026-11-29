@@ -7,6 +7,7 @@ import {
   type PlanCounts,
 } from "~/entities/insight/index.ts";
 import { EmotionFaceById, PhotoThumb, useEmotions } from "~/entities/day-record/index.ts";
+import { DONE_STICKER } from "~/entities/plan-item/index.ts";
 import { RoutineDot, useMonthRoutineStickers } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
@@ -64,7 +65,7 @@ function Pile({
           className="-m-0.5 inline-flex"
           style={{ transform: `rotate(${tiltOf(each.key)}deg)` }}
         >
-          <StickerDisc category={each.category} size={28} />
+          <StickerDisc category={DONE_STICKER} size={28} />
         </span>
       ))}
       {heaps.flat().map((each) => (

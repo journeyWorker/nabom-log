@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T05:15:39.192098Z",
+  "attachments": [
+    {
+      "case": "app.design.50: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄만 루틴 더 해냄이라는 이름으로 혼자 남는다 > app.design.50: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄만 루틴 더 해냄이라는 이름으로 혼자 남는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "e06e869880094ba55ff2d13cd6c3fd92c2091213f5486c985c661ac9373268fa"
+    }
+  ],
+  "code_tree": "61ab7467b58dfc5f44b57fcd68c51fb3b308b55b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "133ae3e930ba11c2b8fe2d27f5b0f6c08b48f49a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 251,
+  "scenario_id": "app.design.50",
+  "schema": 1,
+  "staging_id": "4227f540",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

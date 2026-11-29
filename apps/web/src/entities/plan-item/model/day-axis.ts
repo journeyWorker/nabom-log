@@ -53,12 +53,21 @@ export const hourName = (hour: number): string =>
     hour: hour % 12 === 0 ? 12 : hour % 12,
   });
 
-/** The minute a press at `clientY` is at inside the hour button: 0 or 30 (a press that has no place, a key, is the hour). */
+/**
+ * The minute a press at `clientY` is at inside the hour button, to the nearest half hour: 0, 30, or 60 (the next hour's line).
+ * The label of an hour stands over its line, half above it, so what is pressed at the label is the line it names; a press that has no place, a key, is the hour.
+ */
 export const minuteOfPress = (event: MouseEvent<HTMLElement>): number => {
   const box = event.currentTarget.getBoundingClientRect();
   if (event.detail === 0 || box.height === 0) return 0;
-  return event.clientY - box.top >= box.height / 2 ? 30 : 0;
+  return Math.max(0, Math.round(((event.clientY - box.top) / box.height) * 2) * 30);
 };
+
+/** Whether a span lies over some block of the day (a free place is one it does not). */
+export const overlapsBlock = (
+  blocks: ReadonlyArray<{ readonly start: number; readonly end: number }>,
+  span: { readonly start: number; readonly end: number },
+): boolean => blocks.some((block) => block.start < span.end && span.start < block.end);
 
 export const toPx = (minutes: number): number => (minutes / 60) * HOUR_PX;
 export const toMinutes = (time: ClockTime): number => {

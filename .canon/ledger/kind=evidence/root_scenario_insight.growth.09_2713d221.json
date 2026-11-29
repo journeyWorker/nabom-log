@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:44:46.879511Z",
+  "attachments": [
+    {
+      "case": "insight.growth.09: the growth tab that could not be read > insight.growth.09: the reason and 다시 시도 take the place of the cards",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel8/rel8.xml",
+      "sha256": "b7107628c0cde7605c10a7d3961ad67704828fc7dff7790459e69943ac17bddf"
+    },
+    {
+      "case": "insight.growth.09: the growth tab that could not be read > insight.growth.09: a month whose counts were read earlier shows them, not the reason, when only another read fails",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel8/rel8.xml",
+      "sha256": "b7107628c0cde7605c10a7d3961ad67704828fc7dff7790459e69943ac17bddf"
+    }
+  ],
+  "code_tree": "3761ce46a55fac2b4bb227efea2f321b25db8fdb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel8/rel8.xml"
+  },
+  "evidence_sha": "5bee04bcd0ff6aae0cbee6b755cdccce5b5ef969",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 54,
+  "scenario_id": "insight.growth.09",
+  "schema": 1,
+  "staging_id": "061e4e2d",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

@@ -61,6 +61,8 @@ export interface Emotions extends ReadState {
   /** The whole list, hidden ones included, first to last. */
   readonly emotions: ReadonlyArray<EmotionState>;
   readonly byId: ReadonlyMap<string, EmotionState>;
+  /** A read of the list is on its way. */
+  readonly fetching: boolean;
 }
 
 /** The emotion list with the writes waiting on the device applied. */
@@ -77,7 +79,7 @@ export const useEmotions = (): Emotions => {
     [read.data, writes],
   );
   const byId = useMemo(() => new Map(emotions.map((emotion) => [emotion.id, emotion])), [emotions]);
-  return { emotions, byId, ...combine(read) };
+  return { emotions, byId, fetching: read.isFetching, ...combine(read) };
 };
 
 export interface MonthDays extends ReadState {

@@ -4,11 +4,12 @@ import type { Entry } from "~/entities/plan-item/index.ts";
 import type { RainNotice } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { dayStartHour } from "~/shared/lib/day/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { Button, IconButton } from "~/shared/ui/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
-import { outdoorCaution, outdoorSaid } from "../model/day-view.ts";
+import { forecastDayOf, outdoorCaution, outdoorSaid } from "../model/day-view.ts";
 import { useRainNotices, useWeatherDays } from "../model/queries.ts";
 import { useDismissNotice } from "../model/use-dismiss.ts";
 import { useMoveNotice } from "../model/use-move-notice.ts";
@@ -144,7 +145,7 @@ function OutdoorLine({
   readonly date: LocalDate;
   readonly entries: ReadonlyArray<Entry>;
 }) {
-  const day = useWeatherDays().get(date);
+  const days = useWeatherDays();
   const closed = usePrefs((state) => state.outdoorClosed);
   const close = usePrefs((state) => state.closeOutdoor);
   const found = useMemo(() => {
@@ -153,11 +154,21 @@ function OutdoorLine({
         continue;
       if (entry.when?.kind === "span") continue;
       const when = entry.when?.kind === "timed" ? entry.when : {};
-      const line = outdoorCaution(when, day);
+      /* a plan before the hour the day begins is the next morning's: its heat, cold and ultraviolet are that morning's forecast */
+      const line = outdoorCaution(
+        when,
+        days.get(
+          forecastDayOf(
+            date,
+            entry.when?.kind === "timed" ? entry.when.start : undefined,
+            dayStartHour(),
+          ),
+        ),
+      );
       if (line !== undefined) return { entry, line };
     }
     return undefined;
-  }, [entries, closed, day]);
+  }, [entries, closed, days, date]);
   if (found === undefined) return null;
   return (
     <LineCard>

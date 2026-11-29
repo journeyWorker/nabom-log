@@ -230,3 +230,13 @@ Feature: weather web
     Given 동네를 고르지 않았다
     When 하루 보기를 연다
     Then 날씨 볼 동네 고르기가 날씨 줄에 한 줄로 있고 회고 단추와 한 줄에 있지 않으며 날씨 칸은 비어 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:weather
+  @case:failure
+  @flow:weather-rain.F2
+  @weather.web.24
+  Scenario: 하루가 시작되기 전 시각의 야외 일정은 다음 날 아침 예보로 더위와 추위와 자외선을 읽는다
+    Given 하루 시작 시각이 6시이고 새벽 1시의 야외 일정이 있다
+    When 그 일정의 예보를 읽을 날을 정한다
+    Then 그 날은 일정이 있는 날의 다음 날이고 6시 이후의 시각은 그 날 자신이다

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:51:32.238644Z",
+  "attachments": [
+    {
+      "case": "weather.web.24: the forecast of a plan before the day begins > weather.web.24: a time before the hour the day begins is read on the next calendar day, any other time on its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "85669c1f7dd6b64b044e5fc9a0b970071f34f20494b2e01a709d397d9f598be7"
+    }
+  ],
+  "code_tree": "a1a7763ec42c0079d06d5bff3d61274f8881b2af",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "15b31e9c12c6eaecc805a4b5f7e794a2d8717446",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 79,
+  "scenario_id": "weather.web.24",
+  "schema": 1,
+  "staging_id": "07c29c09",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

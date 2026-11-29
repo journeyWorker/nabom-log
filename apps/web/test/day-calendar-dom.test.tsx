@@ -225,6 +225,32 @@ scenario(
   },
 );
 
+scenario("app.calendar.28", "머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다", async () => {
+  const tomorrow = addDays(today, 1);
+  const later = addDays(today, 20);
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      state.items = [
+        plan(later, "먼 이벤트", { category: "anniversary" }),
+        plan(tomorrow, "가까운 이벤트", { category: "anniversary" }),
+      ] as never;
+    },
+  });
+  device.viewport(390, 844);
+  const { user } = await openApp("/calendar");
+  const button = await screen.findByRole("button", {
+    name: new RegExp(`^${m.calendar_upcoming_title()}`),
+  });
+  await waitFor(() => expect(button.textContent).toContain(m.calendar_upcoming_tomorrow()));
+  expect(button.textContent).not.toContain("D-20");
+  await user.click(button);
+  const sheet = await screen.findByRole("dialog");
+  const first = within(sheet).getAllByRole("button")[0] as HTMLElement;
+  expect(first.textContent).toContain("가까운 이벤트");
+  expect(first.textContent).toContain(m.calendar_upcoming_tomorrow());
+});
+
 const walk = (dir: string): ReadonlyArray<string> =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);

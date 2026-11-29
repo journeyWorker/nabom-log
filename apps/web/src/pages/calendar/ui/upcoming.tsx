@@ -1,14 +1,7 @@
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
-import type { UpcomingDay } from "~/features/upcoming-days/index.ts";
-
-const awayText = (away: number): string =>
-  away === 0
-    ? m.calendar_upcoming_today()
-    : away === 1
-      ? m.calendar_upcoming_tomorrow()
-      : m.calendar_upcoming_away({ count: away });
+import { awayText, type UpcomingDay } from "~/features/upcoming-days/index.ts";
 
 /**
  * `다가오는 날`: the events, important plans and red days of the next 30 days, three at most, in the sheet the head opens.

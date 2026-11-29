@@ -45,5 +45,6 @@
   "someday_write_time_unset": "정하지 않음",
   "someday_write_time_clear": "하루 종일로",
   "someday_write_time_end_clear": "끝 시각 없이",
-  "someday_done_fold": "해낸 것 {count}개"
+  "someday_done_fold": "해낸 것 {count}개",
+  "someday_write_pick_day": "날을 골라 주세요"
 }

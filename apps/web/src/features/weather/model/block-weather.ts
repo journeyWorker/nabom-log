@@ -3,7 +3,8 @@ import type { OutdoorLine, RainKind } from "@nabom/domain";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { RainNotice } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { outdoorCaution } from "./day-view.ts";
+import { dayStartHour } from "~/shared/lib/day/index.ts";
+import { forecastDayOf, outdoorCaution } from "./day-view.ts";
 import { useRainNotices, useWeatherDays } from "./queries.ts";
 
 /** `비 소식`, `눈 소식`, `비나 눈 소식`: what a day or a plan with rain or snow is told as. */
@@ -35,7 +36,7 @@ const NOTHING: BlockWeather = { news: undefined, caution: undefined };
 /** The small words and the umbrella on the block of an outdoor plan; a plan that is not outdoors has none. */
 export const useBlockWeather = (entry: Entry): BlockWeather => {
   const notices = useRainNotices();
-  const day = useWeatherDays().get(entry.on);
+  const days = useWeatherDays();
   return useMemo(() => {
     if (entry.outdoor !== true) return NOTHING;
     const news = notices.find((notice) => isAbout(notice, entry))?.kind;
@@ -46,10 +47,16 @@ export const useBlockWeather = (entry: Entry): BlockWeather => {
             ...(entry.when.end === undefined ? {} : { end: entry.when.end }),
           }
         : {},
-      day,
+      days.get(
+        forecastDayOf(
+          entry.on,
+          entry.when?.kind === "timed" ? entry.when.start : undefined,
+          dayStartHour(),
+        ),
+      ),
     );
     return { news, caution };
-  }, [entry, notices, day]);
+  }, [entry, notices, days]);
 };
 
 /** `체감 34°`, `체감 -13°` or `자외선 높음`. */

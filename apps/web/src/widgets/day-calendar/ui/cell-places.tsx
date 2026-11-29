@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RoutineColor } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
@@ -44,10 +44,55 @@ function LandingSticker({
   );
 }
 
+/** A dot is 12px and the next stands 1px from it; `+N` is as wide as two figures of the caption size. */
+const DOT_PX = 12;
+const DOT_GAP = 1;
+const MORE_PX = 22;
+
+/** How many of `total` dots a line `width` px wide draws: all that fit, and when not all fit, the room of `+N` is kept. */
+export const dotsThatFit = (total: number, width: number): number => {
+  if (width <= 0) return total;
+  const all = Math.floor((width + DOT_GAP) / (DOT_PX + DOT_GAP));
+  if (total <= all) return total;
+  return Math.max(0, Math.floor((width - MORE_PX + DOT_GAP) / (DOT_PX + DOT_GAP)));
+};
+
+/**
+ * The routines stuck on a day, one flat dot each on one line that takes no place. A dot is drawn only if it fits the
+ * tile's width; the ones that do not are `+N` (the same rule as the places above, C-625), so none is cut at the tile's edge.
+ */
+function DotLine({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
+  const line = useRef<HTMLSpanElement>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const element = line.current;
+    if (element === null || typeof ResizeObserver === "undefined") return undefined;
+    const read = (): void => setWidth(element.clientWidth);
+    read();
+    const watch = new ResizeObserver(read);
+    watch.observe(element);
+    return () => watch.disconnect();
+  }, []);
+  if (dots.length === 0) return null;
+  const fit = dotsThatFit(dots.length, width);
+  return (
+    <span ref={line} aria-hidden className="flex w-full min-w-0 items-center gap-px pl-0.5">
+      {dots.slice(0, fit).map((dot) => (
+        <span key={dot.key} className={cx("size-3 shrink-0 rounded-full", DOT[dot.color])} />
+      ))}
+      {fit < dots.length && (
+        <span className="tabular pl-0.5 text-caption font-bold whitespace-nowrap text-muted-foreground">
+          {m.calendar_more_places({ count: dots.length - fit })}
+        </span>
+      )}
+    </span>
+  );
+}
+
 /**
  * The places of one day, two by three from the top left, and `+N개` in the last when there are more: each is the kind's
  * circle at 20px, only its face and ring (D71), with the green sticker over it once done; under them, on
- * one line that takes no place, a 12px dot for each routine stuck that day. Five dots overlap a little to stay on it.
+ * one line that takes no place, a 12px dot for each routine stuck that day. Dots that do not fit the width are `+N`.
  */
 export function CellPlaces({
   shown,
@@ -117,21 +162,7 @@ export function CellPlaces({
           </span>
         )}
       </span>
-      {dots.length > 0 && (
-        <span
-          aria-hidden
-          className={cx(
-            "ml-0.5 flex",
-            dots.length > 4 ? "-space-x-1" : "gap-px",
-            /* the column of 840px has cells of 44px: the dots overlap more to stay inside (C-625) */
-            "@max-[44px]/cell:gap-0 @max-[44px]/cell:-space-x-2",
-          )}
-        >
-          {dots.map((dot) => (
-            <span key={dot.key} className={cx("size-3 rounded-full", DOT[dot.color])} />
-          ))}
-        </span>
-      )}
+      <DotLine dots={dots} />
     </>
   );
 }

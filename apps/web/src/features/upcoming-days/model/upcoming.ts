@@ -1,4 +1,5 @@
 import type { Entry } from "~/entities/plan-item/index.ts";
+import { m } from "~/shared/i18n/index.ts";
 import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
 
 /** How far ahead the days that are coming are looked for. */
@@ -65,3 +66,11 @@ export const upcomingOf = (
       a.title.localeCompare(b.title),
   );
 };
+
+/** How far a day is, in the words the list and the button both use: `오늘`, `내일`, then `D-n`. One function, so the two never say it differently. */
+export const awayText = (away: number): string =>
+  away === 0
+    ? m.calendar_upcoming_today()
+    : away === 1
+      ? m.calendar_upcoming_tomorrow()
+      : m.calendar_upcoming_away({ count: away });

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useMonthInsight, useMoments, type MomentsResult } from "~/entities/insight/index.ts";
 import { useEmotions } from "~/entities/day-record/index.ts";
 import { useRoutines } from "~/entities/routine/index.ts";
@@ -19,6 +20,8 @@ export interface Cards {
   readonly insightStatus: Reads;
   /** A read of the three could not be made for want of a connection (`readCouldNotBeMade`). */
   readonly stale: boolean;
+  /** The month names emotions the list read on this device does not hold (added elsewhere, or after it was read): the list is read again, and the card waits for it. */
+  readonly moodsNaming: boolean;
   /** A read of the month or of the routines is on its way. */
   readonly fetching: boolean;
   /** Reads again every read that failed. */
@@ -34,6 +37,19 @@ export const useGrowth = (
   const emotions = useEmotions();
   const recovered = useRecovered(month);
   const moments = useMoments(month);
+  /* an emotion the person added after this device read the list is not in it: the names are asked again once for what is missing, and the card is held meanwhile, not drawn with a bare circle and no name */
+  const missing = (read.insight?.moods ?? [])
+    .filter((row) => !emotions.byId.has(row.emotionId))
+    .map((row) => row.emotionId)
+    .join(",");
+  const [asked, setAsked] = useState<string | undefined>(undefined);
+  const { refetch: reloadEmotions } = emotions;
+  useEffect(() => {
+    if (missing === "" || asked === missing || emotions.status === "pending") return;
+    setAsked(missing);
+    reloadEmotions();
+  }, [missing, asked, emotions.status, reloadEmotions]);
+  const moodsNaming = missing !== "" && (asked !== missing || emotions.fetching);
   const statuses = [read.status, routines.status, emotions.status];
   const status: Reads = statuses.includes("error")
     ? "error"
@@ -48,6 +64,7 @@ export const useGrowth = (
       recovered,
       status,
       insightStatus: read.status,
+      moodsNaming,
       stale: read.stale || routines.stale || emotions.stale,
       fetching: read.fetching || routines.fetching,
       retry: () => {

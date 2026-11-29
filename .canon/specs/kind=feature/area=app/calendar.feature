@@ -286,3 +286,25 @@ Feature: app calendar
     Given 저장소를 본다
     When 따로 만든 달력의 파일과 의존을 찾는다
     Then 날짜 고르기, 날짜에 놓기의 달, 달 미리보기, 달 틀, 달력 라이브러리 의존이 모두 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F3
+  @app.calendar.27
+  Scenario: 루틴 점은 칸 폭에 드는 만큼만 그리고 나머지는 +N이며 어느 점도 칸 밖으로 잘리지 않는다
+    Given 루틴이 네 개에서 여섯 개 붙은 날이 있는 달력을 390, 360, 840px 폭으로 연다
+    When 칸마다 점과 +N의 오른쪽 끝을 잰다
+    Then 점과 +N은 모두 칸 안에 있고 다 못 그린 날에는 +N이 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T11:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F1
+  @app.calendar.28
+  Scenario: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다
+    Given 내일과 스무 날 뒤에 이벤트가 있다
+    When 달력 탭을 열고 단추와 시트를 본다
+    Then 단추에도 시트 첫 줄에도 내일이 있고 먼 날의 D-20은 단추에 없다

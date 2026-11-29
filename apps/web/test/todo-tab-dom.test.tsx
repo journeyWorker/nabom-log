@@ -141,9 +141,18 @@ describe("이벤트 적기", () => {
     const { user } = await openApp("/someday/write/event");
     const add = await screen.findByRole("button", { name: m.someday_write_make() });
     expect(disabled(add)).toBe(true);
-    await user.click(await dayButton(today));
-    expect(disabled(add)).toBe(true);
+    // what is missing is said in a line whose place is there all the time: first the title, then the day, then nothing
+    const reason = (): HTMLElement =>
+      document.querySelector("[data-form-scope] p[role=status]") as HTMLElement;
+    const place = reason();
+    expect(place.textContent).toBe(m.errors_title_required());
     await title(user, "제목");
+    expect(reason()).toBe(place);
+    expect(place.textContent).toBe(m.someday_write_pick_day());
+    expect(disabled(add)).toBe(true);
+    await user.click(await dayButton(today));
+    expect(reason()).toBe(place);
+    expect(place.textContent).toBe("");
     expect(disabled(add)).toBe(false);
   });
 

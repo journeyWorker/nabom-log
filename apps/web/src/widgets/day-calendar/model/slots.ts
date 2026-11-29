@@ -48,11 +48,9 @@ export interface Dot {
 }
 
 /** The most dots a cell draws: the line is one, and the cell is about 55px wide. */
-export const MAX_DOTS = 6;
-
-/** The dots of a day: the routines stuck, in the order of the routines. */
+/** The dots of a day: every routine stuck, in the order of the routines (the line draws as many as the tile is wide and says `+N` for the rest). */
 export const dotsOf = (routines: ReadonlyArray<DaySticker>): ReadonlyArray<Dot> =>
-  routines.slice(0, MAX_DOTS).map((sticker) => ({ key: sticker.id, color: sticker.color }));
+  routines.map((sticker) => ({ key: sticker.id, color: sticker.color }));
 
 /** Up to six places; with more, five places and `+N개` in the sixth with the number left over. */
 export const layoutOf = (

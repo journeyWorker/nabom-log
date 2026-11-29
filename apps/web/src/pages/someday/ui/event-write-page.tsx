@@ -62,7 +62,6 @@ function EventForm() {
     schema: WriteEventFields,
     initial: { title: "", from: "", to: "", repeat: "none", start: "", end: "" },
   });
-  const [error, setError] = useState<string | undefined>(undefined);
   const [waiting, setWaiting] = useState(false);
   const [picking, setPicking] = useState<"start" | "end" | undefined>(undefined);
   /* a title typed in the group's line is the title, over a draft of an earlier visit: once, when the form is there */
@@ -83,7 +82,7 @@ function EventForm() {
 
   const make = async (): Promise<void> => {
     if (days === undefined || waiting) return;
-    if (trimmed === "") return setError(m.errors_title_required());
+    if (trimmed === "") return;
     setWaiting(true);
     const timed =
       start === ""
@@ -140,11 +139,7 @@ function EventForm() {
         label={m.someday_title_label()}
         note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
         value={title}
-        onValueChange={(next) => {
-          draft.patch({ title: next });
-          setError(undefined);
-        }}
-        error={error}
+        onValueChange={(next) => draft.patch({ title: next })}
         maxLength={100}
         autoFocus={given === undefined}
       />
@@ -181,6 +176,14 @@ function EventForm() {
         selected={days}
         onChange={(next) => draft.patch({ from: next.from, to: next.to ?? "" })}
       />
+      {/* what is missing is said in a line whose place is held, so 적기 and what is under it do not move when it goes */}
+      <p role="status" className="h-5 text-center text-label text-muted-foreground">
+        {trimmed === ""
+          ? m.errors_title_required()
+          : days === undefined
+            ? m.someday_write_pick_day()
+            : ""}
+      </p>
       <Button type="submit" size="primary" pending={waiting} disabled={!ready}>
         {m.someday_write_make()}
       </Button>

@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:49:22.860720Z",
+  "attachments": [
+    {
+      "case": "app.calendar.01: the months fill the window between the head and the tab bar > app.calendar.01: at 390×844 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "8808cc825488e6e085ef27801121eb8c732a16038d69bc2f107659427bcdf9ae"
+    },
+    {
+      "case": "app.calendar.01: the months fill the window between the head and the tab bar > app.calendar.01: at 390×740 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "8808cc825488e6e085ef27801121eb8c732a16038d69bc2f107659427bcdf9ae"
+    }
+  ],
+  "code_tree": "a1a7763ec42c0079d06d5bff3d61274f8881b2af",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "a83647618f74c9b7f1416138c88f44fa91f28a9a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 71,
+  "scenario_id": "app.calendar.01",
+  "schema": 1,
+  "staging_id": "5273030c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

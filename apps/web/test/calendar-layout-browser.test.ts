@@ -270,3 +270,43 @@ describe("app.calendar.14: a day is chosen from the same calendar", () => {
     expect(seen.names).toBe(7);
   }, 120_000);
 });
+
+describe("app.calendar.27: the routine dots stay inside the tile", () => {
+  for (const [width, height] of [
+    [390, 844],
+    [360, 740],
+    [840, 900],
+  ] as const) {
+    test(`app.calendar.27: at ${width}×${height} a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      const tab = await lab.openCalendar(width, height, "2026-11");
+      const seen = await tab.evaluate<{
+        crowded: number;
+        cut: ReadonlyArray<string>;
+        rest: ReadonlyArray<string>;
+      }>(`(() => {
+        const cells = [...${group(2026, 11)}.querySelectorAll("button")];
+        const crowded = cells.filter((cell) => /루틴 스티커 ([4-9]|1\\d)개/.test(cell.getAttribute("aria-label") ?? ""));
+        const cut = [];
+        const rest = [];
+        for (const cell of crowded) {
+          const box = cell.getBoundingClientRect();
+          const line = [...cell.querySelectorAll("span[aria-hidden].flex")].find((each) => each.querySelector(".size-3.rounded-full"));
+          if (line === undefined) continue;
+          const dots = [...line.querySelectorAll(".size-3.rounded-full")];
+          const label = cell.getAttribute("aria-label");
+          if (dots.some((dot) => dot.getBoundingClientRect().right > box.right + 0.5)) cut.push(label);
+          const more = [...line.children].find((each) => /^\\+\\d+$/.test(each.textContent ?? ""));
+          const total = Number((/루틴 스티커 (\\d+)개/.exec(label ?? "") ?? [])[1]);
+          if (dots.length < total && more === undefined) rest.push(label);
+          if (more !== undefined && more.getBoundingClientRect().right > box.right + 0.5) cut.push(label + " +N");
+        }
+        return { crowded: crowded.length, cut, rest };
+      })()`);
+      // the seed has days with four, five and six routines
+      expect(seen.crowded).toBeGreaterThan(0);
+      expect(seen.cut).toEqual([]);
+      expect(seen.rest).toEqual([]);
+    }, 120_000);
+  }
+});

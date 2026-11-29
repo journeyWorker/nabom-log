@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="3.858492667">
+    <testsuite name="apps/web/test/growth-moods-dom.test.tsx" timestamp="2026-11-29T09:44:36.391Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.836729417">
+        <testcase classname="apps/web/test/growth-moods-dom.test.tsx" name="insight.growth.12: the moods of a month name the emotions the person added &gt; insight.growth.12: with the list read before 산책 was added, the card is held, the list is read again, and 산책 has its emoji and its name" time="3.832380291">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/insight-web.test.ts" timestamp="2026-11-29T09:44:36.392Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.02176325">
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.banner.10: a month has its own numbers &gt; insight.banner.10: the plans of last month are not counted in this month" time="0.003909042">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.08: the numbers of a month &gt; insight.growth.08: each month shows the line of its own counts" time="0.006029334">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: the reason and 다시 시도 take the place of the cards" time="0.003873333">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: a month whose counts were read earlier shows them, not the reason, when only another read fails" time="0.000584625">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.10: the first month of an account &gt; insight.growth.10: one start, 오늘 일정 추가, and no card" time="0.002013625">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.11: an empty month of an account that has records &gt; insight.growth.11: no card, no sentence and no start" time="0.000805625">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.moments.05: a card opens its day &gt; insight.moments.05: pressing it goes to the day&apos;s month and date, marked as coming from the growth tab" time="0.002672791">
+        </testcase>
+    </testsuite>
+</testsuites>

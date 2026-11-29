@@ -32,8 +32,18 @@ export function MonthCards({
   readonly moments: MomentsResult;
 }) {
   const navigate = useNavigate();
-  const { insight, routines, emotions, recovered, status, insightStatus, stale, fetching, retry } =
-    cards;
+  const {
+    insight,
+    routines,
+    emotions,
+    recovered,
+    status,
+    insightStatus,
+    moodsNaming,
+    stale,
+    fetching,
+    retry,
+  } = cards;
   const online = useOnline();
   const unread = status === "error" && insight === undefined;
   const lastSeen = stale || moments.stale || (status === "success" && !online);
@@ -50,7 +60,10 @@ export function MonthCards({
 
   /* a routine whose name could not be read is not drawn: a bar without its name says nothing */
   const routineRows = (insight?.routines ?? []).filter((row) => routines.byId.has(row.routineId));
-  const moodRows = (insight?.moods ?? []).toSorted((a, b) => b.days - a.days);
+  /* an emotion whose name is still not known after the list was read again is not drawn: a circle without its name says nothing */
+  const moodRows = (insight?.moods ?? [])
+    .filter((row) => emotions.byId.has(row.emotionId))
+    .toSorted((a, b) => b.days - a.days);
   const loaded = status !== "pending";
   /* the month says it has routines but none is named yet (the names are read on their own, and a read kept from an earlier visit may not hold them): the card is there, held, while they are read */
   const routinesNaming =
@@ -62,6 +75,7 @@ export function MonthCards({
     !routinesNaming &&
     routineRows.length === 0 &&
     moodRows.length === 0 &&
+    !moodsNaming &&
     recovered.length === 0;
 
   if (nothing) {
@@ -125,10 +139,10 @@ export function MonthCards({
           </ul>
         </Card>
       )}
-      {(!loaded || moodRows.length > 0) && (
+      {(!loaded || moodsNaming || moodRows.length > 0) && (
         <Card
           title={m.growth_card_moods()}
-          pending={insightStatus === "pending" || emotions.status === "pending"}
+          pending={insightStatus === "pending" || emotions.status === "pending" || moodsNaming}
           placeholder="h-37"
         >
           <ul className="flex flex-wrap gap-x-3 gap-y-3">

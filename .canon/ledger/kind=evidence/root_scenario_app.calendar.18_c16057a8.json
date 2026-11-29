@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:50:16.717252Z",
+  "attachments": [
+    {
+      "case": "app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다 > app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "85669c1f7dd6b64b044e5fc9a0b970071f34f20494b2e01a709d397d9f598be7"
+    },
+    {
+      "case": "app.calendar.18: a start and an end are chosen by presses > app.calendar.18: the first press is the start, a day after it is the end, a press after that starts again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "85669c1f7dd6b64b044e5fc9a0b970071f34f20494b2e01a709d397d9f598be7"
+    },
+    {
+      "case": "app.calendar.18: a start and an end are chosen by presses > app.calendar.18: the start and the end are the edges and the days between them are between",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "85669c1f7dd6b64b044e5fc9a0b970071f34f20494b2e01a709d397d9f598be7"
+    }
+  ],
+  "code_tree": "a1a7763ec42c0079d06d5bff3d61274f8881b2af",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a83647618f74c9b7f1416138c88f44fa91f28a9a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 82,
+  "scenario_id": "app.calendar.18",
+  "schema": 1,
+  "staging_id": "bc7def74",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -25,7 +25,7 @@ import {
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
-import { useUpcomingDays } from "~/features/upcoming-days/index.ts";
+import { awayText, useUpcomingDays } from "~/features/upcoming-days/index.ts";
 import { DayPage } from "./day-page.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { entryIdOf } from "../model/address.ts";
@@ -67,7 +67,7 @@ export function CalendarPage() {
   const [coming, setComing] = useState(false);
   const main = useRef<HTMLElement>(null);
   const head = useHeadHeight(main);
-  const { days: upcoming } = useUpcomingDays();
+  const { days: upcoming, status: upcomingStatus } = useUpcomingDays();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
   /* the title is the month that has most of the window, and it changes as the window moves */
@@ -123,7 +123,8 @@ export function CalendarPage() {
       replace: search.e !== undefined,
     });
   };
-  const nearest = upcoming[0];
+  /* the first row of the sheet, said as the sheet says it; not before the plans are read (the red days alone would name a day that is not the first) */
+  const nearest = upcomingStatus === "success" ? upcoming[0] : undefined;
 
   return (
     <Columns
@@ -154,7 +155,7 @@ export function CalendarPage() {
                 {m.calendar_upcoming_title()}
                 {nearest !== undefined && (
                   <span className="tabular text-caption font-bold text-primary-text">
-                    {nearest.away === 0 ? m.calendar_upcoming_today() : `D-${nearest.away}`}
+                    {awayText(nearest.away)}
                   </span>
                 )}
               </Button>

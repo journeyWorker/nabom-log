@@ -5,6 +5,7 @@
  */
 import {
   feelShown,
+  isDawn,
   joinKinds,
   midKind,
   outdoorLineOf,
@@ -17,6 +18,7 @@ import {
   type WeatherHour,
 } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
+import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
 
 const NO_HOURS: ReadonlyArray<WeatherHour> = [];
 
@@ -159,6 +161,16 @@ export interface OutdoorWhen {
   readonly start?: string;
   readonly end?: string;
 }
+
+/**
+ * The calendar day whose forecast an outdoor plan at `start` on `on` is read from: a time before the hour the person's day
+ * begins is the next morning's, so it is read on the next calendar day (as `rainNoticeOf` does), though the plan stays on `on`.
+ */
+export const forecastDayOf = (
+  on: LocalDate,
+  start: string | undefined,
+  dayStart: number,
+): LocalDate => (start !== undefined && isDawn(start, dayStart) ? addDays(on, 1) : on);
 
 /** The heat, cold or ultraviolet that an outdoor plan has at its time, from the hours of its day. */
 export const outdoorCaution = (

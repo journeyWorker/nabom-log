@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:50:47.335714Z",
+  "attachments": [
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 390×844 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "8808cc825488e6e085ef27801121eb8c732a16038d69bc2f107659427bcdf9ae"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 360×740 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "8808cc825488e6e085ef27801121eb8c732a16038d69bc2f107659427bcdf9ae"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 840×900 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "8808cc825488e6e085ef27801121eb8c732a16038d69bc2f107659427bcdf9ae"
+    }
+  ],
+  "code_tree": "a1a7763ec42c0079d06d5bff3d61274f8881b2af",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "a83647618f74c9b7f1416138c88f44fa91f28a9a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 90,
+  "scenario_id": "app.calendar.27",
+  "schema": 1,
+  "staging_id": "67419e9d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

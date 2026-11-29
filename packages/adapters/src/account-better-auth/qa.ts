@@ -51,6 +51,32 @@ const uuid7 = (at: number): string => {
 };
 
 /**
+ * The password of a test account is kept as a salted SHA-256, not as better-auth's scrypt: scrypt in the Workers runtime is
+ * pure JS and costs more CPU than the free plan allows ("Worker exceeded CPU time limit", 503 at the sign-in). The test
+ * accounts hold fake data and a password that is public (above), so a fast hash loses nothing; the product's own
+ * better-auth (`main.ts`) is not touched and has no password sign-in at all.
+ */
+const HASH_PREFIX = "qa$";
+
+const hex = (bytes: ArrayBuffer): string =>
+  Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
+
+const digestOf = async (salt: string, password: string): Promise<string> =>
+  hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${password}`)));
+
+const hashOf = async (password: string): Promise<string> => {
+  const salt = crypto.randomUUID();
+  return `${HASH_PREFIX}${salt}$${await digestOf(salt, password)}`;
+};
+
+const verifyHash = async ({ hash, password }: { hash: string; password: string }) => {
+  const [salt, digest] = hash.startsWith(HASH_PREFIX)
+    ? hash.slice(HASH_PREFIX.length).split("$")
+    : [];
+  return salt !== undefined && digest !== undefined && (await digestOf(salt, password)) === digest;
+};
+
+/**
  * The test sign-in over the same database, secret and cookie settings as the Worker's own better-auth, with the email
  * and password way switched on and an address of {@link QA_DOMAIN} the only one that may be made. The cookie it sets
  * is read by the Worker's own better-auth: same secret, same tables.
@@ -61,7 +87,11 @@ export const makeQa = (config: AuthConfig) => {
       ...config,
       mayJoin: (email) => Promise.resolve(email.toLowerCase().endsWith(`@${QA_DOMAIN}`)),
     }),
-    emailAndPassword: { enabled: true, autoSignIn: false },
+    emailAndPassword: {
+      enabled: true,
+      autoSignIn: false,
+      password: { hash: hashOf, verify: verifyHash },
+    },
   });
   const { db } = config;
 
@@ -82,7 +112,14 @@ export const makeQa = (config: AuthConfig) => {
       });
     // ambient-time: the dev Worker's own wall clock stamps its test accounts; no use case runs here
     const now = Date.now();
+    const kept = await hashOf(QA_PASSWORD);
     await db.batch([
+      // an account made before the fast hash keeps a scrypt one that nothing here can verify: it is rewritten once
+      db
+        .prepare(
+          "UPDATE auth_account SET password = ? WHERE provider_id = 'credential' AND password NOT LIKE 'qa$%' AND user_id = (SELECT id FROM auth_user WHERE email = ?)",
+        )
+        .bind(kept, persona.email),
       db.prepare("UPDATE auth_user SET email_verified = 1 WHERE email = ?").bind(persona.email),
       ...(persona.operator
         ? []

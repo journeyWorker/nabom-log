@@ -71,6 +71,18 @@ describe("the test sign-in of the dev Worker", () => {
     expect(direct.ok).toBe(false);
   });
 
+  test("an account made before the light hash, with a scrypt password, signs in all the same", async () => {
+    expect((await post("/api/qa/login", { persona: "journey" })).status).toBe(200);
+    await api.db
+      .prepare(
+        "UPDATE auth_account SET password = 'a1b2c3:d4e5f6' WHERE provider_id = 'credential' AND user_id = (SELECT id FROM auth_user WHERE email = 'qa-journey@qa.nabom.test')",
+      )
+      .run();
+    const again = await post("/api/qa/login", { persona: "journey" });
+    expect(again.status).toBe(200);
+    expect((await whoami(cookieOf(again))).status).toBe(200);
+  });
+
   test("a reset gives the next sign-in an empty account, and the old session ends", async () => {
     const first = cookieOf(await post("/api/qa/login", { persona: "empty" }));
     const before = await whoami(first);

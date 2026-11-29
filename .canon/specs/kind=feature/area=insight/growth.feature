@@ -121,3 +121,14 @@ Feature: insight growth
     Given 기록이 있던 계정의 일정도 기록도 없는 지난 달이다
     When 성장 탭에서 그 달을 연다
     Then 카드도 문구도 시작 동작도 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:40:08Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:insight
+  @lane:behavior
+  @case:failure
+  @flow:growth-stats.F5
+  @insight.growth.12
+  Scenario: 이 기기가 읽은 감정 목록에 없는 감정이 달에 있으면 목록을 다시 읽고 이름과 이모지를 그린다
+    Given 이 기기가 읽은 감정 목록 뒤에 사용자가 감정 산책을 더했다
+    When 성장 탭의 감정 분포를 본다
+    Then 이름 없는 일 수는 그려지지 않고 목록을 다시 읽은 뒤 산책이 이모지와 이름으로 그려진다

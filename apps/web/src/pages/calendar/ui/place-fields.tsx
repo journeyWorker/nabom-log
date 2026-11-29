@@ -1,34 +1,29 @@
-import { REGIONS } from "@nabom/domain";
-import { useId } from "react";
+import { regionOf } from "@nabom/domain";
+import { useId, useState } from "react";
+import { RegionList } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
+  BottomSheet,
+  Button,
+  DrawerTitle,
   ExternalLink,
-  NativeSelect,
-  NativeSelectOption,
+  Input,
   Switch,
-  TextField,
 } from "~/shared/ui/index.ts";
+import { OutdoorAsk } from "./outdoor-ask.tsx";
 import { PLACE_MAX, type ScheduleFields } from "../model/schedule-fields.ts";
-
-/** The provinces of the region table, each with its cities, counties and districts, in the table's order. */
-const SIDOS = REGIONS.reduce<ReadonlyArray<{ sido: string; regions: typeof REGIONS }>>(
-  (groups, region) => {
-    const last = groups.at(-1);
-    return last?.sido === region.sido
-      ? [...groups.slice(0, -1), { sido: last.sido, regions: [...last.regions, region] }]
-      : [...groups, { sido: region.sido, regions: [region] }];
-  },
-  [],
-);
+import { PickRow } from "./pick-row.tsx";
+import { Tile, Tiles } from "./tile.tsx";
 
 /** The address the device's map app finds the written place by: the app is not given a map, the device is given the search. */
 export const mapAddressOf = (place: string): string =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.trim())}`;
 
 /**
- * Where a plan is: the place as text (100 characters, none when it is empty), `지도 열기` once there is one, the region
- * when it is not where the person lives (a place of no text has no region, so the row waits), and `야외`, a switch that
- * starts off. A place is text and nothing more.
+ * Where a plan is, as a group of tiles: the place as text (100 characters, none when it is empty), `지도 열기` once there is
+ * one, `야외` (a switch that starts off) and, when there is a place, the region it is in when that is not where the person
+ * lives: a row that opens the list of cities, counties and districts with its search (the same list as the weather's
+ * place in the settings). A place is text and nothing more.
  */
 export function PlaceFields({
   fields,
@@ -38,59 +33,86 @@ export function PlaceFields({
   readonly onPatch: (fields: Partial<ScheduleFields>) => void;
 }) {
   const outdoorId = useId();
-  const regionId = useId();
+  const placeId = useId();
+  const [choosing, setChoosing] = useState(false);
   const written = fields.place.trim() !== "";
+  const region = fields.region === "" ? undefined : regionOf(fields.region);
   return (
-    <div className="flex flex-col gap-2">
-      <TextField
-        label={m.plan_place_label()}
-        value={fields.place}
-        onValueChange={(place) => onPatch(place.trim() === "" ? { place, region: "" } : { place })}
-        maxLength={PLACE_MAX}
-        enterKeyHint="done"
-      />
-      {written && (
-        <ExternalLink
-          href={mapAddressOf(fields.place)}
-          label={m.plan_place_map_label({ place: fields.place.trim() })}
-        >
-          {m.plan_place_map()}
-        </ExternalLink>
-      )}
-      <div className="flex min-h-row items-center justify-between gap-3 border-b border-border">
-        <label htmlFor={regionId} className="text-body">
-          {m.plan_region_label()}
+    <Tiles>
+      <Tile className="flex flex-col gap-1 px-4 py-2">
+        <label htmlFor={placeId} className="text-caption text-muted-foreground">
+          {m.plan_place_label()}
         </label>
-        <NativeSelect
-          id={regionId}
-          size="touch"
-          disabled={!written}
-          value={fields.region}
-          onChange={(event) => onPatch({ region: event.target.value })}
-          className="min-w-0 max-w-[60%]"
-        >
-          <NativeSelectOption value="">{m.plan_region_own()}</NativeSelectOption>
-          {SIDOS.map(({ sido, regions }) => (
-            <optgroup key={sido} label={sido}>
-              {regions.map((region) => (
-                <NativeSelectOption key={region.code} value={region.code}>
-                  {region.name}
-                </NativeSelectOption>
-              ))}
-            </optgroup>
-          ))}
-        </NativeSelect>
-      </div>
-      <div className="flex min-h-row items-center justify-between gap-3 border-b border-border">
-        <label htmlFor={outdoorId} className="text-body">
-          {m.plan_outdoor_label()}
-        </label>
-        <Switch
-          id={outdoorId}
-          checked={fields.outdoor}
-          onCheckedChange={(outdoor) => onPatch({ outdoor })}
+        <Input
+          id={placeId}
+          autoComplete="off"
+          enterKeyHint="done"
+          value={fields.place}
+          maxLength={PLACE_MAX}
+          onChange={(event) => {
+            const place = event.target.value;
+            onPatch(place.trim() === "" ? { place, region: "" } : { place });
+          }}
+          className="h-9 min-h-0 rounded-none border-0 bg-transparent p-0 text-body font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-base"
         />
-      </div>
-    </div>
+      </Tile>
+      {written && (
+        <Tile>
+          <ExternalLink
+            href={mapAddressOf(fields.place)}
+            label={m.plan_place_map_label({ place: fields.place.trim() })}
+            className="px-4 no-underline"
+          >
+            {m.plan_place_map()}
+          </ExternalLink>
+        </Tile>
+      )}
+      <Tile className="px-4">
+        <div className="flex min-h-row items-center justify-between gap-3">
+          <label htmlFor={outdoorId} className="text-body">
+            {m.plan_outdoor_label()}
+          </label>
+          <Switch
+            id={outdoorId}
+            checked={fields.outdoor}
+            onCheckedChange={(outdoor) => onPatch({ outdoor })}
+          />
+        </div>
+        <OutdoorAsk outdoor={fields.outdoor} />
+      </Tile>
+      {written && (
+        <Tile>
+          <PickRow
+            label={m.plan_region_label()}
+            value={region?.name ?? m.plan_region_own()}
+            onPress={() => setChoosing(true)}
+          />
+        </Tile>
+      )}
+      <BottomSheet open={choosing} onOpenChange={setChoosing}>
+        <div className="flex flex-col gap-3">
+          <DrawerTitle className="text-title font-bold">{m.plan_region_label()}</DrawerTitle>
+          <Button
+            variant="outline"
+            size="touch"
+            disabled={fields.region === ""}
+            onClick={() => {
+              onPatch({ region: "" });
+              setChoosing(false);
+            }}
+          >
+            {m.plan_region_own()}
+          </Button>
+          <RegionList
+            selected={fields.region === "" ? undefined : fields.region}
+            disabled={false}
+            onChoose={(code) => {
+              onPatch({ region: code });
+              setChoosing(false);
+            }}
+          />
+        </div>
+      </BottomSheet>
+    </Tiles>
   );
 }

@@ -4,6 +4,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { partsOf } from "~/shared/lib/dates.ts";
 import { BottomSheet, Button, DrawerTitle, usePageBack } from "~/shared/ui/index.ts";
 import { PickRow } from "./pick-row.tsx";
+import { Tile } from "./tile.tsx";
 
 /**
  * Whether a plan can become a repeat: one on a day (its own, not a repeat's day), at a time or all day, that was not put
@@ -45,14 +46,16 @@ export function RepeatRow({
   };
 
   return (
-    <div className="flex flex-col">
+    <Tile>
       <PickRow
         label={m.repeat_label()}
         value={m.repeat_off()}
         locked={locked}
         onPress={() => setOpen(true)}
       />
-      {locked && <p className="pt-1 text-caption text-muted-foreground">{m.repeat_after_save()}</p>}
+      {locked && (
+        <p className="px-4 pb-2 text-caption text-muted-foreground">{m.repeat_after_save()}</p>
+      )}
       <BottomSheet open={open} onOpenChange={setOpen}>
         <div className="flex flex-col gap-3">
           <DrawerTitle className="text-title font-bold">{m.repeat_sheet_title()}</DrawerTitle>
@@ -62,6 +65,6 @@ export function RepeatRow({
           </Button>
         </div>
       </BottomSheet>
-    </div>
+    </Tile>
   );
 }

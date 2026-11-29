@@ -6,11 +6,15 @@ import type {
   MidTa,
   ShortForecast,
   ShortHour,
+  UltraForecast,
+  UltraNow,
   UvForecast,
   UvPoint,
   WeatherDay,
   WeatherHour,
+  WeatherNow,
 } from "./model.ts";
+import { liveUltra, overlayUltra } from "./ultra.ts";
 
 /** The days the weather is given for: today and the ten after it (the mid-term forecast reaches the tenth after the 18:00 issue). */
 export const WEATHER_DAYS = 11;
@@ -66,6 +70,8 @@ export const mergeUv = (
 };
 
 const issuedShort = (base: string): string => `${base}:00:00+09:00`;
+/** An hourly issue as a time: the observation is made on the hour, the ultra-short-term forecast at half past it. */
+const issuedUltra = (base: string, minutes: "00" | "30"): string => `${base}:${minutes}:00+09:00`;
 const issuedMid = (tmFc: string): string =>
   `${tmFc.slice(0, 4)}-${tmFc.slice(4, 6)}-${tmFc.slice(6, 8)}T${tmFc.slice(8, 10)}:${tmFc.slice(10, 12)}:00+09:00`;
 
@@ -85,11 +91,30 @@ const extremesOf = (hours: ReadonlyArray<ShortHour>, given: DayExtremes | undefi
   return { ...(min === undefined ? {} : { min }), ...(max === undefined ? {} : { max }) };
 };
 
+const nowOf = (now: UltraNow): WeatherNow => {
+  const feel = feelsLike({
+    day: now.base.slice(0, 10),
+    temp: now.temp,
+    wind: now.wind,
+    humidity: now.humidity,
+  });
+  return {
+    at: issuedUltra(now.base, "00"),
+    ...(now.temp === undefined ? {} : { temp: now.temp }),
+    ...(feel === undefined ? {} : { feel }),
+    ...(now.humidity === undefined ? {} : { humidity: now.humidity }),
+    ...(now.wind === undefined ? {} : { wind: now.wind }),
+    ...(now.rain === undefined ? {} : { rain: now.rain }),
+    pty: now.pty,
+  };
+};
+
 /**
  * The weather of the days from today to ten days after it, from what the server keeps of the forecasts of a place: a day
  * the short-term forecast reaches has its hours (with the feels-like temperature where it is worked out and the
- * ultraviolet index), the next days the mid-term forecast reaches have halves or the whole day. A day with no forecast is
- * not there.
+ * ultraviolet index), the next days the mid-term forecast reaches have halves or the whole day. The observation and the
+ * ultra-short-term forecast, when they are not too old (`nowMs`, when it is given), are put over the hours of the short-term
+ * one (`overlayUltra`), and the observation is today's `now`. A day with no forecast is not there.
  */
 export const weatherDays = (input: {
   readonly today: string;
@@ -97,13 +122,19 @@ export const weatherDays = (input: {
   readonly uv?: UvForecast | undefined;
   readonly midLand?: MidLand | undefined;
   readonly midTa?: MidTa | undefined;
+  readonly ultraNow?: UltraNow | undefined;
+  readonly ultra?: UltraForecast | undefined;
+  readonly nowMs?: number | undefined;
 }): ReadonlyArray<WeatherDay> => {
   const { today, short, uv, midLand, midTa } = input;
+  const sources = { now: input.ultraNow, ultra: input.ultra };
+  const live = input.nowMs === undefined ? sources : liveUltra(sources, input.nowMs);
+  const all = overlayUltra(short?.hours ?? [], live);
   const days: Array<WeatherDay> = [];
   for (let ahead = 0; ahead < WEATHER_DAYS; ahead += 1) {
     const on = addDaysTo(today, ahead);
-    const hours = short?.hours.filter((hour) => hour.on === on) ?? [];
-    if (short !== undefined && hours.length > 0) {
+    const hours = all.filter((hour) => hour.on === on);
+    if (hours.length > 0) {
       const made: ReadonlyArray<WeatherHour> = hours.map((hour) => {
         const feel = feelsLike({
           day: hour.on,
@@ -114,19 +145,31 @@ export const weatherDays = (input: {
         const index = uv === undefined ? undefined : uvAt(uv.points, hour);
         return {
           ...hour,
+          source: hour.source ?? "short",
           ...(feel === undefined ? {} : { feel }),
           ...(index === undefined ? {} : { uv: index }),
         };
       });
+      const issues = [
+        ...(short === undefined ? [] : [issuedShort(short.base)]),
+        ...(hours.some((hour) => hour.source === "ultra") && live.ultra !== undefined
+          ? [issuedUltra(live.ultra.base, "30")]
+          : []),
+        ...(hours.some((hour) => hour.source === "obs") && live.now !== undefined
+          ? [issuedUltra(live.now.base, "00")]
+          : []),
+      ];
       days.push({
         on,
         source: "short",
-        issued: issuedShort(short.base),
+        // the newest of the issues the day is made of
+        issued: issues.toSorted().at(-1) ?? "",
         ...extremesOf(
           hours,
-          short.extremes.find((each) => each.on === on),
+          short?.extremes.find((each) => each.on === on),
         ),
         hours: made,
+        ...(on === today && live.now !== undefined ? { now: nowOf(live.now) } : {}),
       });
       continue;
     }

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoPolishUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:38:56.229143Z",
+  "attachments": [
+    {
+      "case": "the form of a routine > app.todo.16: a routine's 저장 is in the foot from the first look, not enabled until something is changed, and 쉬기 and 보관 do not move when it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/todo-polish/junit.xml",
+      "sha256": "2f9c7a6d6ce855554234451b65bcd9a10ed089df14715099e5cedb229d85564a"
+    }
+  ],
+  "code_tree": "c768c957c1ae962353926ace84775748ad6d3a82",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/todo-tab-dom.test.tsx apps/web/test/todo-tab-read.test.ts"
+  },
+  "evidence_note": {
+    "summary": "todo tab scenarios app.todo.01-17 passed"
+  },
+  "evidence_sha": "89ab9f0c29146e3a900a79253b186a4e03e5352d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 43,
+  "scenario_id": "app.todo.16",
+  "schema": 1,
+  "staging_id": "88774ac9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

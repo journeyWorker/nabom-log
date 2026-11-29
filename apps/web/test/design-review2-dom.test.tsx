@@ -186,7 +186,6 @@ describe("app.design.35: C-421: what the form says of the first field's words is
   const FORMS: ReadonlyArray<readonly [string, () => string, string, RegExp]> = [
     ["a new routine", () => "/routines/new", m.routine_name_label(), /./],
     ["a new access key", () => "/settings/tokens/new", m.tokens_form_name(), /./],
-    ["a plan", () => pageOfPlan(), m.day_title_label(), /./],
   ];
   for (const [name, pathOf, label] of FORMS)
     test(`app.design.35: ${name}: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label`, async () => {
@@ -199,7 +198,8 @@ describe("app.design.35: C-421: what the form says of the first field's words is
       await screen.findByRole("textbox", { name: label });
       void user;
       const note = await screen.findByText(m.common_draft_restored());
-      const row = note.parentElement?.parentElement as HTMLElement;
+      // the label's line is the div that holds the label and the note (a form may put a count beside the note, in a span)
+      const row = note.closest("div") as HTMLElement;
       // the label and the note are one line; the note is as tall as the label (14px) so the line does not grow with it
       expect(within(row).getByText(label)).toBeTruthy();
       expect(note.parentElement?.className).toContain("h-3.5");
@@ -219,6 +219,25 @@ describe("app.design.35: C-421: what the form says of the first field's words is
     const form = field.closest("form") as HTMLElement;
     expect(screen.queryByText(m.common_draft_restored())).toBeNull();
     expect(form.firstElementChild?.contains(field)).toBe(true);
+  });
+
+  test("app.design.35: a plan: the title is the tile's own words with no label above it, and the restored-draft words and 되돌리기 stand under the tile", async () => {
+    const path = pageOfPlan();
+    const first = await openApp(path);
+    await first.user.type(
+      await screen.findByRole("textbox", { name: m.day_title_label() }),
+      "쓰다 만",
+    );
+    await settle(700);
+    await openApp(path);
+    const field = await screen.findByRole("textbox", { name: m.day_title_label() });
+    const note = await screen.findByText(m.common_draft_restored());
+    expect(
+      within(note.closest("form") as HTMLElement).getByRole("button", { name: m.common_undo() }),
+    ).toBeTruthy();
+    // the field has no label line of its own: nothing but the tile is above the note
+    expect(field.closest("label")).toBeNull();
+    expect(note.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 });
 

@@ -16,6 +16,8 @@ import {
   inputIdOf,
   kindKeyOf,
   nameOfRecord,
+  changeOfRecord,
+  rememberedName,
   previewOf,
   resendRejected,
   subjectIdOf,
@@ -40,6 +42,8 @@ export interface RecordView {
   readonly day: string | undefined;
   /** What the person named (a title, a routine, an email), or the thing the write is about when it can be found. */
   readonly name: string | undefined;
+  /** What the write was going to change in it, as the person says it (`시간 바꾸기`). */
+  readonly change: string | undefined;
   /** The first line of the text (the diary's first two). */
   readonly preview: string | undefined;
   /** The whole text, for copying it before the record goes. */
@@ -145,7 +149,10 @@ const viewOf = (
           ? formatShortWeekday(sentOn)
           : undefined,
     day,
-    name: nameOfRecord(row) ?? (subject === undefined ? undefined : known.names.get(subject)),
+    name:
+      nameOfRecord(row) ??
+      (subject === undefined ? undefined : (known.names.get(subject) ?? rememberedName(subject))),
+    change: changeOfRecord(row),
     preview: written === undefined ? undefined : previewOf(row.operation, written),
     text: written,
     reason: extra.rejected === undefined ? undefined : fullReasonOf(extra.rejected),

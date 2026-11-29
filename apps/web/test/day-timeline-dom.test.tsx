@@ -67,7 +67,7 @@ scenario(
         .getAttribute("aria-current"),
     ).toBe("date");
     // the places are there: with no 동네 chosen the weather place offers choosing one, the face waits for a look back
-    expect(day.querySelector("[data-slot=weather]")?.textContent).toBe("동네 고르기");
+    expect(day.querySelector("[data-slot=weather]")?.textContent).toBe("날씨 볼 동네 고르기");
     expect(within(day).getByRole("button", { name: m.day_face_add() })).toBeTruthy();
     expect(day.querySelector("[data-slot=holiday-name]")).not.toBeNull();
     // 24 hours, 0 to 23, each a place to press
@@ -303,7 +303,7 @@ scenario(
     // the day opens on the axis, not at the head of the band
     expect(scroller.scrollTop).toBeGreaterThan(0);
     const passed = await within(scroller).findByRole("button", {
-      name: m.day_fold_untimed({ done: 1, total: 2 }),
+      name: `${m.day_fold_untimed({ done: 1, total: 2 })} ${m.day_fold_expand()}`,
     });
     expect(passed.closest("[data-slot=passed-line]")).not.toBeNull();
     // the band is not hidden or shut by it: nothing in it is inert, and it is the same line with what was typed
@@ -460,7 +460,9 @@ scenario(
     const day = await theDayAsDrawn(today);
     await within(day).findByRole("button", { name: m.routine_row_open({ name: "책 읽기" }) });
     const scroller = day.querySelector("[data-slot=day-scroll]") as HTMLElement;
-    const folded = await within(scroller).findByRole("button", { name: /^루틴 \d+\/\d+$/ });
+    const folded = await within(scroller).findByRole("button", {
+      name: new RegExp(`^루틴 \\d+/\\d+ ${m.day_fold_expand()}$`),
+    });
     expect(folded.textContent).not.toContain(m.day_fold_untimed({ done: 0, total: 0 }));
     expect(folded.textContent).not.toContain("시간 없는 일");
     await user.click(folded);
@@ -499,7 +501,7 @@ scenario(
 
 scenario(
   "app.day.28",
-  "the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with a chevron",
+  "the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with the word 펼치기",
   async () => {
     // a plan of a later day done today is the bonus sticker (`dayHolds` puts every plan on the day: this one is put on its own)
     serverIs({
@@ -516,7 +518,7 @@ scenario(
     const day = await theDayAsDrawn(today);
     // (a day with routines says them first: 루틴 0/1 · 시간 없는 일 1/2)
     const line = await within(day).findByRole("button", {
-      name: new RegExp(`${m.day_fold_untimed({ done: 1, total: 2 })}$`),
+      name: new RegExp(`${m.day_fold_untimed({ done: 1, total: 2 })} ${m.day_fold_expand()}$`),
     });
     // the date line says the same two numbers, and the bonus apart
     expect(
@@ -524,10 +526,58 @@ scenario(
         `${m.day_summary_done({ total: 2, done: 1 })} · ${m.day_summary_bonus({ count: 1 })}`,
       ),
     ).toBeTruthy();
-    // drawn as what it is: a surface and the ink of the text, with a chevron
+    // drawn as what it is: a surface and the ink of the text, with the word that says what it does (a chevron is for the month and the week)
     expect(line.className).toContain("bg-tile");
     expect(line.className).toContain("text-foreground");
     expect(line.className).not.toContain("text-muted-foreground");
-    expect(line.querySelector("svg")).not.toBeNull();
+    expect(line.textContent).toContain(m.day_fold_expand());
+    expect(line.querySelector("svg")).toBeNull();
   },
 );
+
+scenario(
+  "app.day.29",
+  "a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan",
+  async () => {
+    dayHolds(past);
+    const { user } = await openApp(dayAt(past));
+    const day = await theDayAsDrawn(past);
+    pressAt(hourButton(day, `${m.time_pm()} 2시`), "upper");
+    const field = (await within(day).findByRole("textbox", {
+      name: m.day_new_block(),
+    })) as HTMLInputElement;
+    await user.type(field, "접어도 남는 제목");
+    device.viewport(802, 740);
+    await settle(300);
+    expect(field.isConnected).toBe(true);
+    expect(field.value).toBe("접어도 남는 제목");
+    device.viewport(390, 844);
+    await settle(300);
+    const again = within(day).getByRole("textbox", { name: m.day_new_block() }) as HTMLInputElement;
+    expect(again).toBe(field);
+    expect(again.value).toBe("접어도 남는 제목");
+    await user.type(again, "{Enter}");
+    await waitFor(() => expect(blocks(day)).toHaveLength(1));
+    await untilSettled();
+    expect(mockState().items.find((item) => item.title === "접어도 남는 제목")).toBeDefined();
+  },
+);
+
+scenario(
+  "app.day.30",
+  "a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there",
+  async () => {
+    dayHolds(past);
+    await openApp(dayAt(past));
+    const empty = await theDayAsDrawn(past);
+    await waitFor(() => expect(within(empty).getAllByText(m.day_slot_hint())).toHaveLength(1));
+  },
+);
+
+scenario("app.day.31", "a day that has a plan has no `일정 넣기` on its axis", async () => {
+  dayHolds(past, [plan(past, "산책", { when: { kind: "timed", start: "14:00", end: "15:00" } })]);
+  await openApp(dayAt(past));
+  const day = await theDayAsDrawn(past);
+  await waitFor(() => expect(blocks(day)).toHaveLength(1));
+  expect(within(day).queryByText(m.day_slot_hint())).toBeNull();
+});

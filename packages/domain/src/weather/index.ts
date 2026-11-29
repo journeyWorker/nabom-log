@@ -7,3 +7,4 @@ export * from "./outdoor.ts";
 export * from "./rain.ts";
 export * from "./schedule.ts";
 export * from "./text.ts";
+export * from "./ultra.ts";

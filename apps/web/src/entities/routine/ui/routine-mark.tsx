@@ -40,7 +40,7 @@ export function RoutineMark({
         aria-label={label}
         disabled={locked || resting}
         onClick={() => onToggle(line)}
-        className="group flex w-16 flex-col items-center rounded-chip"
+        className="group flex w-16 flex-col items-center rounded-chip disabled:opacity-40"
       >
         <span className="flex size-target items-center justify-center">
           <span className="grid size-mark place-items-center transition-transform duration-75 ease-out group-active:scale-92 motion-reduce:transition-none *:col-start-1 *:row-start-1">
@@ -71,7 +71,7 @@ export function RoutineMark({
         <span
           aria-hidden
           title={routine.name}
-          className="-mt-1 w-full truncate px-1 text-center text-caption text-muted-foreground"
+          className="-mt-1 line-clamp-2 w-full px-1 text-center text-caption leading-4 break-words text-muted-foreground"
         >
           {routine.name}
         </span>

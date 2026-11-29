@@ -24,6 +24,7 @@ import {
   type Opened,
   theDay,
 } from "./support/dom.tsx";
+import { toReviewStep } from "./support/review.ts";
 
 useApp();
 
@@ -99,9 +100,9 @@ const withPhoto = (state: MockState, on: string) => {
 
 /** The calendar tab, on the month of the days these tests write on: a day opened by its address has no month behind it, so it opens this month. */
 const closeDay = async (user: Opened["user"]) => {
-  // the look back is a page over the tabs: its way back is the day
-  const back = screen.queryByRole("button", { name: m.common_back() });
-  if (back !== null) await user.click(back);
+  // the look back is a page over the tabs: its `×` closes it, and the day is behind it
+  const [close] = screen.queryAllByRole("button", { name: m.common_close() });
+  if (close !== undefined) await user.click(close);
   await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
   await waitFor(() => expect(screen.queryByRole("main", { name: /월 \d+일 .요일$/ })).toBeNull());
   const head = await screen.findByRole("heading", { level: 1 });
@@ -111,9 +112,8 @@ const closeDay = async (user: Opened["user"]) => {
 
 /** On the open day page: the feeling that was chosen is pressed again, which takes it off. */
 const takeFeelingOff = async (user: Opened["user"]) => {
-  await user.click(await screen.findByRole("button", { name: m.record_change() }));
-  const faces = await screen.findByLabelText(m.record_mood_group());
-  await user.click(within(faces).getByText(feeling.name));
+  await toReviewStep(user, "mood");
+  await user.click(await screen.findByRole("button", { name: m.record_unchoose() }));
 };
 
 const noWriteWaits = () =>
@@ -176,6 +176,7 @@ describe("record.empty.08: the diary is emptied on a day that has a photo", () =
       withPhoto(state, date);
     });
     const { user } = await openApp(reviewPage(date));
+    await toReviewStep(user, "diary");
     const diary = await screen.findByRole("textbox", { name: m.record_diary_label() });
     expect((diary as HTMLTextAreaElement).value).not.toBe("");
     await user.clear(diary);

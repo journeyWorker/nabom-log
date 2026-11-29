@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useScheduleActions } from "~/entities/plan-item/index.ts";
-import { MemoField } from "~/entities/plan-item/index.ts";
+import { MemoField, placeAddress, useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import { IconTrash } from "~/shared/ui/art/index.ts";
@@ -19,7 +18,6 @@ import {
 } from "~/shared/ui/index.ts";
 import { SomedayEditFields } from "../model/drafts.ts";
 import { useSomedayItems, type SomedayItem } from "../model/use-someday-items.ts";
-import { PlaceSheet } from "./place-sheet.tsx";
 
 /**
  * A to-do with no day, at the address of its id (`/someday/$id`): its title and its note, and under them `날짜에 놓기`
@@ -79,7 +77,7 @@ function Detail({ item }: { readonly item: SomedayItem }) {
   });
   const { title, memo } = draft.value;
   const [error, setError] = useState<string | undefined>(undefined);
-  const [placing, setPlacing] = useState(false);
+  const navigate = useNavigate();
   const [discarding, setDiscarding] = useState(false);
 
   /* 저장 is there only once the title or the note was changed */
@@ -127,7 +125,12 @@ function Detail({ item }: { readonly item: SomedayItem }) {
         </SaveSlot>
       </form>
       <div className="flex flex-col gap-2 border-t border-border pt-4">
-        <Button variant="outline" size="touch" className="w-full" onClick={() => setPlacing(true)}>
+        <Button
+          variant="outline"
+          size="touch"
+          className="w-full"
+          onClick={() => void navigate({ ...placeAddress([item.id]), replace: true })}
+        >
           {m.someday_promote()}
         </Button>
         <Button variant="ghost" size="touch" className="w-full" onClick={() => setDiscarding(true)}>
@@ -135,15 +138,6 @@ function Detail({ item }: { readonly item: SomedayItem }) {
           {m.someday_discard()}
         </Button>
       </div>
-
-      <PlaceSheet
-        placing={placing ? { id: item.id, title: item.title } : undefined}
-        onClose={() => setPlacing(false)}
-        onPlaced={() => {
-          draft.discard();
-          leave();
-        }}
-      />
       <ConfirmDialog
         open={discarding}
         onOpenChange={setDiscarding}

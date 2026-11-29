@@ -30,6 +30,15 @@
   --sticker-edge: var(--white);
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);
+  /* the tile behind an emotion's face on the look back and the album: the face asset's own ground mixed 52:48 with white (visual-v3 02-token-delta 2.2) */
+  --emotion-1: oklch(0.956 0.051 91);
+  --emotion-2: oklch(0.934 0.029 20);
+  --emotion-3: oklch(0.949 0.032 141);
+  --emotion-4: oklch(0.936 0.022 244);
+  --emotion-5: oklch(0.932 0.042 61);
+  --emotion-6: oklch(0.924 0.038 314);
+  --emotion-7: oklch(0.93 0.026 267);
+  --emotion-8: oklch(0.936 0.029 321);
 }
 
 .dark {
@@ -51,6 +60,15 @@
   --sticker-edge: oklch(0.94 0.01 78);
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);
+  /* the emotion tiles in the dark: the same hues as the light ones, as deep as the kinds' faces, so cream text reads on them at 4.5:1 */
+  --emotion-1: oklch(0.32 0.05 91);
+  --emotion-2: oklch(0.32 0.04 20);
+  --emotion-3: oklch(0.32 0.04 141);
+  --emotion-4: oklch(0.32 0.035 244);
+  --emotion-5: oklch(0.32 0.045 61);
+  --emotion-6: oklch(0.32 0.045 314);
+  --emotion-7: oklch(0.32 0.04 267);
+  --emotion-8: oklch(0.32 0.04 321);
 }
 
 @theme inline {

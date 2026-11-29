@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:54:52.074100Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.07: several days are one plan, counted on its last day > schedule.time-web.07: a day between the first and the last has the row and does not count it; the last day counts it once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "schedule.time-web.07: several days are one plan, counted on its last day > schedule.time-web.07: the bands are one line over the days, overlapping ones in two lanes, and a trace of a postponement has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "schedule.time-web.07: several days are one plan, counted on its last day > schedule.time-web.07: the month counts a plan over several days in the month of its last day, as the server does, and early when done before it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "schedule.time-web.07: several days are one plan, counted on its last day > schedule.time-web.07: a month is read with the plans that reach into it: on before its end and ending after its start",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    }
+  ],
+  "code_tree": "5c542130f71d79cee54350920c29bd59789a2d83",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "47000384a8d28a2f7b4b0cad6ac33ec75c97ce54",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 117,
+  "scenario_id": "schedule.time-web.07",
+  "schema": 1,
+  "staging_id": "fc37d276",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -8,7 +8,7 @@ import { useWeatherDays } from "../model/queries.ts";
 
 /**
  * What goes in the weather place of the date line (88px by 32px, held whether or not there is anything in it): the
- * temperature over the rain, the ultraviolet or the sky. Before a place is chosen it is `동네 고르기`; where the weather
+ * temperature over the rain, the ultraviolet or the sky. Before a place is chosen it is `날씨 볼 동네 고르기` (two lines in the place that is held); where the weather
  * is not read, or does not reach the day, it is nothing. A weather that cannot be read says nothing of itself.
  */
 export function DayWeather({ date }: { readonly date: LocalDate }) {
@@ -20,7 +20,7 @@ export function DayWeather({ date }: { readonly date: LocalDate }) {
     return home.loaded && home.region === undefined ? (
       <Link
         to="/settings/weather/region"
-        className="flex min-h-target items-center rounded-chip text-label font-medium whitespace-nowrap text-primary-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-h-target items-center rounded-chip text-right text-caption leading-4 font-medium text-primary-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {m.weather_pick_region()}
       </Link>

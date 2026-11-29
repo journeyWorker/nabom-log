@@ -1,14 +1,17 @@
+import { useId } from "react";
 import { m } from "~/shared/i18n/index.ts";
-import { ListRow } from "~/shared/ui/index.ts";
+import { Switch } from "~/shared/ui/index.ts";
 import { useNotifications } from "../model/use-notifications.ts";
 
 /**
- * The settings row for the notifications of rain and snow on this device. It is not there where the browser cannot take
- * notifications; where the device has refused them it is a line that says so and the way to turn them on (a press that
- * cannot do anything is not offered).
+ * The settings row for the notifications of rain and snow on this device: a switch. Where the browser cannot take
+ * notifications there is no row; where the device has refused them it is a line that says so and the way to turn them on
+ * (a switch that cannot be turned on is not offered). Without a place chosen the switch is off and cannot be turned on,
+ * and a line says the place comes first: no rain is told for a place that is not known.
  */
-export function NotifyRow() {
+export function NotifyRow({ regionChosen }: { readonly regionChosen: boolean }) {
   const { state, pending, failed, toggle } = useNotifications();
+  const id = useId();
   if (state === "hidden") return null;
   if (state === "blocked")
     return (
@@ -17,15 +20,31 @@ export function NotifyRow() {
         <span className="text-caption text-muted-foreground">{m.weather_notify_blocked_way()}</span>
       </li>
     );
+  const note = !regionChosen
+    ? m.weather_notify_need_region()
+    : failed
+      ? m.weather_notify_error()
+      : undefined;
   return (
-    <li>
-      <ListRow
-        title={m.weather_notify()}
-        subtitle={failed ? m.weather_notify_error() : undefined}
-        invalid={failed}
-        pending={pending}
-        trailing={state === "on" ? m.weather_notify_on() : m.weather_notify_off()}
-        onClick={() => void toggle()}
+    <li className="flex min-h-row items-center justify-between gap-3 px-4 py-2">
+      <div className="flex min-w-0 flex-col">
+        <label htmlFor={id} className="text-body">
+          {m.weather_notify()}
+        </label>
+        {note !== undefined &&
+          (failed && regionChosen ? (
+            <span role="alert" className="text-caption text-destructive">
+              {note}
+            </span>
+          ) : (
+            <span className="text-caption text-muted-foreground">{note}</span>
+          ))}
+      </div>
+      <Switch
+        id={id}
+        checked={state === "on"}
+        disabled={(!regionChosen && state !== "on") || pending}
+        onCheckedChange={() => void toggle()}
       />
     </li>
   );

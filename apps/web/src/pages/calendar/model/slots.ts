@@ -65,10 +65,40 @@ export const dotsOf = (routines: ReadonlyArray<DaySticker>): ReadonlyArray<Dot> 
 /** Up to six places; with more, five places and `+N개` in the sixth with the number left over. */
 export const layoutOf = (
   slots: ReadonlyArray<Slot>,
+  max: number = MAX_PLACES,
 ): { readonly shown: ReadonlyArray<Slot>; readonly more: number } =>
-  slots.length > MAX_PLACES
-    ? { shown: slots.slice(0, MAX_PLACES - 1), more: slots.length - (MAX_PLACES - 1) }
+  slots.length > max
+    ? { shown: slots.slice(0, max - 1), more: slots.length - (max - 1) }
     : { shown: slots, more: 0 };
+
+/** The room a tile keeps for what is not the places: the number's line, the routine dots' line (12px), the pen arrow's line, and a lane of a band each. */
+const NUMBER_LINE = 28;
+const DOTS_LINE = 14;
+const TRACE_LINE = 24;
+const LANE_LINE = 8;
+/** A line of places is the place (20px) and the gap (2px); a line holds two. */
+const PLACES_LINE = 22;
+
+/**
+ * How many places a tile of `height` px can hold (two to a line, at least one line): a tile that cannot hold all of
+ * its day's places gives the last of what it can to `+N개`, so the places and the count never overlap. 0 is a tile that is not
+ * measured yet: all six.
+ */
+export const placesThatFit = (
+  height: number,
+  hasDots: boolean,
+  hasTrace: boolean,
+  lanes: number,
+): number => {
+  if (height <= 0) return MAX_PLACES;
+  const room =
+    height -
+    NUMBER_LINE -
+    (hasDots ? DOTS_LINE : 0) -
+    (hasTrace ? TRACE_LINE : 0) -
+    lanes * LANE_LINE;
+  return Math.min(MAX_PLACES, Math.max(1, Math.floor(room / PLACES_LINE)) * 2);
+};
 
 export interface Trace {
   readonly count: number;

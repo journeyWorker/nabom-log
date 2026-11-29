@@ -1,8 +1,8 @@
 import { ListRow } from "~/shared/ui/index.ts";
 
 /**
- * A field that is chosen in a sheet: its name at the left, what it holds at the right, 48px and the
- * width of the page, with a rule under it. `invalid` puts the value in the error colour; `locked` keeps it from
+ * A field that is chosen in a sheet, as a tile (or a line in one): its name at the left, what it holds at the right, 48px.
+ * `invalid` puts the value in the error colour; `locked` keeps it from
  * opening. A sheet gives the focus back to this row when it closes.
  */
 export function PickRow({
@@ -29,7 +29,7 @@ export function PickRow({
       invalid={invalid}
       disabled={locked}
       onClick={onPress}
-      className={indent ? "border-b border-border px-0 pl-4" : "border-b border-border px-0"}
+      className={indent ? "pl-8" : undefined}
     />
   );
 }

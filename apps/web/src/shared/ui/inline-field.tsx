@@ -13,6 +13,7 @@ export function InlineField({
   maxLength,
   autoFocus = false,
   enterKeyHint,
+  placeholder,
 }: {
   readonly label: string;
   readonly value: string;
@@ -21,6 +22,8 @@ export function InlineField({
   readonly maxLength?: number;
   readonly autoFocus?: boolean;
   readonly enterKeyHint?: "enter" | "done" | "send";
+  /** What stands in the empty field, seen only (the name is `label`). */
+  readonly placeholder?: string;
 }) {
   return (
     <Input
@@ -32,6 +35,7 @@ export function InlineField({
       autoFocus={autoFocus}
       autoComplete="off"
       enterKeyHint={enterKeyHint}
+      placeholder={placeholder}
       className="h-6 min-h-0 rounded-none border-0 bg-transparent p-0 text-body font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-base"
     />
   );

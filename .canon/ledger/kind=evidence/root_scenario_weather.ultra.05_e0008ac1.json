@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T02:16:46.567957Z",
+  "attachments": [
+    {
+      "case": "when the ultra-short-term issues can be had > weather.ultra.05: the forecast issued at half past the hour is had forty-five minutes later: 10:30's at 11:15, not at 11:14",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/weather-fresh/junit.xml",
+      "sha256": "397c29d4c38f4e211973def4178cdbcebdcda540c139cac3c699f1c9a17e22ae"
+    }
+  ],
+  "code_tree": "bf1e9f9975b3fe7bc4e90b35d42d666eccc528fb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/weather-fresh/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run, 78 tests passed (weather, ultra-short-term)"
+  },
+  "evidence_sha": "0e1189a264927acfaa89e5ca4546378484d7b350",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "weather.ultra.05",
+  "schema": 1,
+  "staging_id": "e63f7f18",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -58,7 +58,9 @@
   "day_more_overlap": "{count}개 더 보기",
   "day_fold_routines": "루틴 {done}/{total}",
   "day_fold_untimed": "시간 없는 일 {done}/{total}",
-  "day_fold_open": "시간 없는 일 펼치기",
+  "day_fold_empty": "루틴 0 · 시간 없는 일 0",
+  "day_fold_expand": "펼치기",
+  "day_slot_hint": "일정 넣기",
   "day_weather_slot": "날씨",
   "day_face_add": "회고 적기",
   "day_face_open": "{name}, 회고 열기",
@@ -72,7 +74,6 @@
   "day_done_write": "오늘 어땠는지 적기",
   "day_done_later": "나중에",
   "day_week_mood": "{date}, {name}",
-  "day_review_load": "회고를 못 불러왔어요.",
   "day_axis": "하루의 시간",
   "day_reload": "다시 불러오기",
   "day_side_label": "일정 상세"

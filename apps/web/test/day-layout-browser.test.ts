@@ -112,3 +112,54 @@ describe("app.day.27: the day is one scroll in which the band is as high as it i
     expect(read.cut).toEqual([]);
   }, 120_000);
 });
+
+/** The pill of now and its line, and the date line's date, summary and weather: where they are on the page. */
+const READ_LINES = `(() => {
+  const box = (element) => { const rect = element.getBoundingClientRect(); return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, height: rect.height }; };
+  const now = document.querySelector("[data-slot=now-line]");
+  const date = [...document.querySelectorAll("h2")].find((each) => /요일/.test(each.textContent));
+  const summary = [...document.querySelectorAll("p")].find((each) => /해냄/.test(each.textContent));
+  const weather = document.querySelector("[data-slot=weather]");
+  const strip = [...document.querySelectorAll("[role=group] button")].slice(0, 7).map((each) => each.getBoundingClientRect().width);
+  return {
+    pill: now === null ? null : box(now.firstElementChild),
+    line: now === null ? null : box(now.lastElementChild),
+    date: box(date),
+    summary: box(summary),
+    weather: box(weather),
+    strip,
+  };
+})()`;
+
+interface Lines {
+  readonly pill: { top: number; bottom: number } | null;
+  readonly line: { top: number; bottom: number } | null;
+  readonly date: { height: number };
+  readonly summary: { left: number; right: number; top: number; bottom: number };
+  readonly weather: { left: number; right: number; top: number; bottom: number };
+  readonly strip: ReadonlyArray<number>;
+}
+
+const apart = (a: Lines["summary"], b: Lines["weather"]): boolean =>
+  a.right <= b.left + 0.5 ||
+  b.right <= a.left + 0.5 ||
+  a.bottom <= b.top + 0.5 ||
+  b.bottom <= a.top + 0.5;
+
+describe("app.day.32: the line of now is at the time, and the date line holds at 390, 690 and 859", () => {
+  test("app.day.32: the pill and its line share one centre, the date is one line, the summary is not under the weather, and a day of the week is 44px or more", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    for (const width of [390, 690, 859]) {
+      const tab = await lab.open(width, 844);
+      const seen = await tab.evaluate<Lines>(READ_LINES);
+      // the line is drawn where the time is: the pill's centre is the line's centre
+      if (seen.pill !== null && seen.line !== null)
+        expect(
+          Math.abs((seen.pill.top + seen.pill.bottom) / 2 - (seen.line.top + seen.line.bottom) / 2),
+        ).toBeLessThan(1.5);
+      expect(seen.date.height).toBeLessThan(36);
+      expect(apart(seen.summary, seen.weather), `at ${width}px`).toBe(true);
+      for (const each of seen.strip) expect(each, `at ${width}px`).toBeGreaterThanOrEqual(44);
+    }
+  });
+});

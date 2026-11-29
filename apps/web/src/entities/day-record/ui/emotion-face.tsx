@@ -7,10 +7,10 @@ import { useEmotionList } from "../model/use-reads.ts";
  * The sizes a face is drawn at, in px; no other. 20 is a calendar cell (`face-cell`, the same circle as a sticker),
  * 28 a row of a list (`sticker`), 44 the least a face that is pressed may be (`target`) and the chosen face of a day,
  * 52 a face of the choice (five to a row of the day page: `size-13` of the spacing scale, no name of its own), 64 the
- * face of a month (`target-large`). Up to 28 the head on its pastel circle is drawn (the hearts and flames of the full
+ * face of a month (`target-large`), 160 the big face of the look back's choice (`size-40`). Up to 28 the head on its pastel circle is drawn (the hearts and flames of the full
  * face are too small to read there); from 44 on, the full face.
  */
-export type FaceSize = 20 | 28 | 44 | 52 | 64;
+export type FaceSize = 20 | 28 | 44 | 52 | 64 | 160;
 
 export const FACE_BOX: Readonly<Record<FaceSize, string>> = {
   20: "size-face-cell",
@@ -18,6 +18,7 @@ export const FACE_BOX: Readonly<Record<FaceSize, string>> = {
   44: "size-target",
   52: "size-13",
   64: "size-target-large",
+  160: "size-40",
 };
 const EMOJI: Readonly<Record<FaceSize, string>> = {
   20: "text-caption",
@@ -25,11 +26,17 @@ const EMOJI: Readonly<Record<FaceSize, string>> = {
   44: "text-title",
   52: "text-display",
   64: "text-display",
+  160: "text-display",
 };
 
 const builtinIndex = (emotion: EmotionState): number =>
   emotion.face === "builtin" ? DEFAULT_EMOTIONS.findIndex((each) => each.id === emotion.id) : -1;
 
+/** The tile colour behind an emotion's face (`--emotion-1`…`8`): the ground of the face asset; an emotion the person added has none and is on `selected`. */
+export const emotionTint = (emotion: EmotionState): string => {
+  const index = builtinIndex(emotion);
+  return index < 0 ? "var(--selected)" : `var(--emotion-${index + 1})`;
+};
 /**
  * An emotion as a circle: Ttottungi's face when it is one of the eight and still wears it, the emoji the person gave
  * it otherwise (a change of the emoji of one of the eight makes it an emoji). A hidden emotion is drawn as any other:

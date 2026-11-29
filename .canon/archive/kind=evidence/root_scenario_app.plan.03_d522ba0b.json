@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T02:38:28.147928Z",
+  "attachments": [
+    {
+      "case": "app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다 > app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "1c796fdd41392e7b69f9ae3ae9c0e760347abac1da6e0c81e889b6bbac050486"
+    }
+  ],
+  "code_tree": "580d3588f215f198770563ecdf8794ca7d68aa2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "cd905d5d265976fd8a28527c95b9fec1596b1892",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "app.plan.03",
+  "schema": 1,
+  "staging_id": "54359af2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

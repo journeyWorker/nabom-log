@@ -26,6 +26,7 @@ export { BottomSheet } from "./bottom-sheet.tsx";
 export { Columns } from "./columns.tsx";
 export { ConfirmDialog, type ConfirmAction } from "./confirm-dialog.tsx";
 export { DatePicker } from "./date-picker.tsx";
+export { EmptyStart } from "./empty-start.tsx";
 export { ErrorState } from "./error-state.tsx";
 export { ExternalLink } from "./external-link.tsx";
 export { FilePick } from "./file-pick.tsx";

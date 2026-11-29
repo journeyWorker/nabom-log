@@ -145,6 +145,25 @@ export function IconCloud(props: ArtProps) {
   );
 }
 
+/** The rain a plan or a day has: an umbrella. */
+export function IconUmbrella(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 12a9 9 0 0 1 18 0Z" />
+      <path d="M12 12v6a2 2 0 0 0 4 0" />
+    </Icon>
+  );
+}
+
+/** The snow a day has: a flake. */
+export function IconSnow(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+    </Icon>
+  );
+}
+
 /** Tab: growth and photo album. */
 export function IconSprout(props: ArtProps) {
   return (

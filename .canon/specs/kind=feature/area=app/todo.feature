@@ -132,3 +132,58 @@ Feature: app todo
     Given 폭 802px에서 끝 줄에 제목을 적고 있다
     When 창을 접었다 펼친다
     Then 적던 글이 그대로 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:53:30Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:todo-tab.F1
+  @app.todo.13
+  Scenario: 이벤트 묶음에는 종류가 이벤트인 것만 있고 다른 일정에 딸린 할 일은 카드가 되지 않는다
+    Given 딸린 할 일이 있는 약속과 30일 안의 이벤트가 있다
+    When 할 일 탭의 이벤트 묶음을 본다
+    Then 이벤트만 카드로 있고 약속은 카드가 아니다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:53:49Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:todo-tab.F1
+  @app.todo.14
+  Scenario: 폭 802px에서 왼쪽 단이 이벤트와 언젠가와 루틴, 오른쪽 단이 날짜에 놓는 자리이고 항목의 페이지가 열리면 오른쪽 단이 그 페이지가 된다
+    Given 폭 802px에서 할 일 탭을 연다
+    When 화면을 보고 루틴 추가를 누른다
+    Then 이벤트와 언젠가와 루틴은 왼쪽 단, 오른쪽 단은 놓는 자리였다가 루틴 추가의 페이지가 오른쪽 단이 된다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:54:10Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:todo-tab.F2
+  @app.todo.15
+  Scenario: 언젠가의 적는 칸은 자기 고리 없이 타일의 선 하나만 쓰고 날짜에 놓기는 카드 면의 알약이다
+    Given 언젠가에 줄이 있다
+    When 적는 칸과 날짜에 놓기를 본다
+    Then 적는 칸에 테두리와 포커스 고리가 없고 날짜에 놓기는 카드 면의 알약이며 초록 글자가 아니다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:15:39Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:routine-row.F4
+  @app.todo.16
+  Scenario: 루틴 고치기의 저장은 처음부터 화면 아래 막대에 있고 바꾸기 전에는 눌리지 않으며 바꿔도 쉬기와 보관이 밀리지 않는다
+    Given 루틴 고치기 화면을 연다
+    When 이름을 바꾼다
+    Then 저장은 열 때부터 아래 막대에 있고 바꾸기 전에는 눌리지 않으며 바꾼 뒤 눌리고 쉬기와 보관은 제자리다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:15:49Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:routine-row.F4
+  @app.todo.17
+  Scenario: 루틴 이름의 글자 수가 적는 동안 보이고 여덟 자를 넘으면 그 자리에서 알리며 추가가 눌리지 않는다
+    Given 루틴 추가를 열고 요일을 골랐다
+    When 이름에 여덟 자를 적고 한 자를 더 적는다
+    Then 글자 수 8/8이 9/8이 되고 제한 문구가 그 자리에 바로 보이며 추가는 눌리지 않는다

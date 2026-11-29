@@ -25,28 +25,25 @@ vi.mock("~/shared/sync/index.ts", async (original) => ({
 const noop = () => {};
 const list = () =>
   createElement(TodoList, {
-    selection: {},
     onOpenTodo: noop,
     onOpenEvent: noop,
-    onOpenRoutine: noop,
-    onAddRoutine: noop,
     onWrite: noop,
+    onPlace: noop,
   });
 
 describe("schedule.someday.09: a someday list that could not be read", () => {
   test("schedule.someday.09: the reason and 다시 불러오기 are there, and no row is", () => {
-    const words = wordsOf(
-      screenOf(list(), [
-        { key: ["whoami"], data: VIEWER },
-        {
-          key: queryKeyOf(planItemsList, WAITING_INPUT),
-          failed: new Error("the read did not go through"),
-        },
-      ]),
-    );
+    const html = screenOf(list(), [
+      { key: ["whoami"], data: VIEWER },
+      {
+        key: queryKeyOf(planItemsList, WAITING_INPUT),
+        failed: new Error("the read did not go through"),
+      },
+    ]);
+    const words = wordsOf(html);
     expect(words).toContain(m.someday_load_title());
     expect(words).toContain(m.day_reload());
-    expect(words).not.toContain(m.someday_add());
+    expect(html).not.toContain(`aria-label="${m.someday_add()}"`);
   });
 });
 

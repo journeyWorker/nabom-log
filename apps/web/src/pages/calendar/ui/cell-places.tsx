@@ -105,7 +105,7 @@ export function CellPlaces({
         ))}
         {more > 0 && (
           <span className="tabular flex h-sticker-cell items-center justify-start text-caption font-bold whitespace-nowrap text-muted-foreground">
-            {m.calendar_more({ count: more })}
+            {m.calendar_more_places({ count: more })}
           </span>
         )}
       </span>

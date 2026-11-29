@@ -1,15 +1,22 @@
 import { useEffect, useRef } from "react";
 import type { Category } from "~/shared/api/index.ts";
-import { useChildren, type Entry } from "~/entities/plan-item/index.ts";
+import {
+  blockBox,
+  SEAM,
+  toTime,
+  useBlockGesture,
+  useChildren,
+  type Entry,
+  type Placed,
+  type Span,
+} from "~/entities/plan-item/index.ts";
+import { BlockWeather } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClockRange } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { InlineField, Pressable } from "~/shared/ui/index.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
-import { toPx, toTime, type Placed } from "../../model/day-axis.ts";
-import { useBlockGesture } from "../../model/use-block-gesture.ts";
-import type { Span } from "../../model/time-steps.ts";
 import { useJustChanged } from "../../model/use-just-changed.ts";
 import { TITLE_MAX } from "../../model/schedule-fields.ts";
 import { ToggleMark } from "../row-mark.tsx";
@@ -23,28 +30,25 @@ const FACE: Record<Category, string> = {
   fixed: "bg-kind-fixed-soft",
 };
 
-/** A block is 44px tall at least, to be pressed; the 4px between two blocks that stand side by side or one over the other is the tile seam. */
-const MIN_PX = 44;
-const SEAM = 4;
+/** The same faces one step paler, for a block that is done: the green sticker says 함 and the face stands back. */
+const FACE_DONE: Record<Category, string> = {
+  todo: "bg-[color-mix(in_oklab,var(--kind-todo-soft)_50%,var(--background))]",
+  appointment: "bg-[color-mix(in_oklab,var(--kind-appointment-soft)_50%,var(--background))]",
+  anniversary: "bg-[color-mix(in_oklab,var(--kind-anniversary-soft)_50%,var(--background))]",
+  important: "bg-[color-mix(in_oklab,var(--kind-important-soft)_50%,var(--background))]",
+  fixed: "bg-[color-mix(in_oklab,var(--kind-fixed-soft)_50%,var(--background))]",
+};
+
 /** A block shorter than this has its title and its time on one line. */
 const ONE_LINE_PX = 56;
 /** A block shorter than this has no room for the line of where it was planned: the dotted place says it, and a reader is told. */
 const PLAN_LINE_PX = 76;
 
-const geometry = (start: number, end: number, col: number, cols: number) => {
-  const height = Math.max(toPx(end) - toPx(start), MIN_PX);
-  return {
-    top: toPx(start) + SEAM / 2,
-    height: height - SEAM,
-    left: `calc(${(col / cols) * 100}% + ${col === 0 ? 0 : SEAM / 2}px)`,
-    width: `calc(${100 / cols}% - ${cols === 1 ? 0 : SEAM / 2}px)`,
-  };
-};
-
 /**
  * A plan at a time, drawn from its start to its end on the axis: the circle that makes it 함 or 안함 (the place of the
- * row stays), the title, which opens the plan's page, and its time (with where it is, when it has a place), which opens
- * `시간 맞추기`. The block is at least 44px tall; plans that overlap stand side by side.
+ * row stays), and the rest of the block (its title, its time, with where it is when it has a place), which is one press
+ * and opens the plan's page: the time is set there (C-603). The block is at least 44px tall; plans that overlap stand
+ * side by side.
  *
  * A plan that is done stands where it really was, and says where it was planned under its time and by a dotted place on
  * the axis. A block held 300ms is chosen: its ends have handles, and the handles and the body are dragged to a quarter of
@@ -56,18 +60,16 @@ export function TimeBlock({
   preview,
   onToggle,
   onOpen,
-  onAdjust,
   onSelect,
   onPreview,
   onCommit,
 }: {
   readonly placed: Placed;
   readonly selected: boolean;
-  /** Where the block is while it is dragged or adjusted, not yet kept. */
+  /** Where the block is while it is dragged, not yet kept. */
   readonly preview: Span | undefined;
   readonly onToggle: (entry: Entry) => void;
   readonly onOpen: (entry: Entry) => void;
-  readonly onAdjust: (entry: Entry) => void;
   readonly onSelect: (entry: Entry) => void;
   readonly onPreview: (key: string, span: Span | undefined) => void;
   readonly onCommit: (entry: Entry, span: Span) => Promise<unknown>;
@@ -77,7 +79,7 @@ export function TimeBlock({
   const justChanged = useJustChanged(entry.state);
   const kids = useChildren(entry.childKey);
   const span = preview ?? block;
-  const place = geometry(span.start, span.end, col, cols);
+  const place = blockBox(span.start, span.end, col, cols);
   const timeId = `time-${entry.key}`;
   /* a plan that has no end is drawn an hour long and says its start only, until its time is given or changed */
   const shows =
@@ -123,10 +125,13 @@ export function TimeBlock({
       : undefined;
   const timeLine = (
     <>
-      <span className="tabular shrink-0">{clock}</span>
+      <span className="tabular shrink-0 text-caption">{clock}</span>
       {entry.place !== undefined && (
-        <span className="min-w-0 truncate before:content-['_·_']">{entry.place.text}</span>
+        <span className="min-w-0 truncate text-caption before:content-['_·_']">
+          {entry.place.text}
+        </span>
       )}
+      <BlockWeather entry={entry} />
     </>
   );
   return (
@@ -135,7 +140,7 @@ export function TimeBlock({
         <li
           aria-hidden
           data-slot="planned-place"
-          style={geometry(planned.start, planned.end, col, cols)}
+          style={blockBox(planned.start, planned.end, col, cols)}
           className="pointer-events-none absolute z-0 rounded-surface border-2 border-dashed border-border"
         />
       )}
@@ -146,7 +151,7 @@ export function TimeBlock({
         {...gesture.body}
         className={cx(
           "pointer-events-auto absolute z-10 flex items-center rounded-surface",
-          FACE[entry.category],
+          (entry.state === "done" ? FACE_DONE : FACE)[entry.category],
           selected && "z-20 touch-none ring-2 ring-selected-outline",
           preview !== undefined && "shadow-raised",
         )}
@@ -154,22 +159,21 @@ export function TimeBlock({
         <ToggleMark
           entry={entry}
           tilt={tiltOf(entry.key)}
+          mark="todo"
           stick={justChanged && entry.state === "done"}
           onToggle={() => onToggle(entry)}
         />
-        <div
+        <Pressable
+          {...openerProps(entry.key)}
+          aria-label={m.day_detail({ title: entry.title })}
+          aria-describedby={timeId}
+          onClick={() => onOpen(entry)}
           className={cx(
-            "flex h-full min-w-0 flex-1 pr-3",
+            "flex h-full min-h-0 min-w-0 flex-1 rounded-control pr-3 text-left",
             oneLine ? "items-center gap-2" : "flex-col justify-center",
           )}
         >
-          <Pressable
-            {...openerProps(entry.key)}
-            aria-label={m.day_detail({ title: entry.title })}
-            aria-describedby={timeId}
-            onClick={() => onOpen(entry)}
-            className="flex min-h-0 min-w-0 items-center gap-2 rounded-control text-left"
-          >
+          <span className="flex min-w-0 items-center gap-2">
             <span
               className={cx("min-w-0 font-bold text-body", oneLine ? "truncate" : "line-clamp-2")}
             >
@@ -183,24 +187,13 @@ export function TimeBlock({
                 {todos.text}
               </span>
             )}
-          </Pressable>
-          {movable ? (
-            <Pressable
-              id={timeId}
-              aria-label={m.plan_time_open({ title: entry.title })}
-              onClick={() => onAdjust(entry)}
-              className="flex min-h-0 min-w-0 items-center rounded-control text-left text-caption text-muted-foreground"
-            >
-              {timeLine}
-            </Pressable>
-          ) : (
-            <span
-              id={timeId}
-              className="flex min-w-0 items-center text-caption text-muted-foreground"
-            >
-              {timeLine}
-            </span>
-          )}
+          </span>
+          <span
+            id={timeId}
+            className="flex min-w-0 items-center text-caption text-muted-foreground"
+          >
+            {timeLine}
+          </span>
           {plannedLine !== undefined && (
             <span
               className={cx(
@@ -212,7 +205,7 @@ export function TimeBlock({
               {plannedLine}
             </span>
           )}
-        </div>
+        </Pressable>
         {selected && movable && (
           <>
             <span
@@ -264,7 +257,7 @@ export function NewBlock({
 }) {
   const form = useRef<HTMLFormElement>(null);
   const settled = useRef(false);
-  const place = geometry(start, end, 0, 1);
+  const place = blockBox(start, end, 0, 1);
   useEffect(() => {
     form.current?.scrollIntoView({ block: "nearest" });
   }, []);

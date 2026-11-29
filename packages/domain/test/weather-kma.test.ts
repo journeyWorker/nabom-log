@@ -169,12 +169,12 @@ describe("when a forecast is taken, and when a notice may go", () => {
     expect(latestMidTmFc(kst("2026-11-28", "17:00"))).toBe("202611271800");
   });
 
-  test("weather.schedule.02: a notice goes from 08:00 to 21:00 KST, and the daily work is the run of 02:15 UTC alone", () => {
+  test("weather.schedule.02: a notice goes from 08:00 to 21:00 KST, and the daily work is the run of 02:10 UTC alone", () => {
     expect(maySendAt(kst("2026-11-28", "08:15"))).toBe(true);
     expect(maySendAt(kst("2026-11-28", "20:59"))).toBe(true);
     expect(maySendAt(kst("2026-11-28", "23:15"))).toBe(false);
     expect(maySendAt(kst("2026-11-28", "05:15"))).toBe(false);
-    expect(isDailyRun(Date.parse("2026-11-28T02:15:00Z"))).toBe(true);
-    expect(isDailyRun(Date.parse("2026-11-28T05:15:00Z"))).toBe(false);
+    expect(isDailyRun(Date.parse("2026-11-28T02:10:00Z"))).toBe(true);
+    expect(isDailyRun(Date.parse("2026-11-28T05:10:00Z"))).toBe(false);
   });
 });

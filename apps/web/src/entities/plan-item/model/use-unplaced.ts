@@ -70,9 +70,13 @@ export const useUnplaced = () => {
     };
     const items = applyPending(base, pending, { today, from: today, to: today }).items;
     const titles = new Map<string, string>();
+    const eventDays = new Map<string, string>();
     for (const item of items)
-      if (item.category === "anniversary" && item.movedTo === undefined)
-        titles.set(item.chainRoot ?? item.id, item.title);
+      if (item.category === "anniversary" && item.movedTo === undefined) {
+        const key = item.chainRoot ?? item.id;
+        titles.set(key, item.title);
+        if (item.placement.kind === "date") eventDays.set(key, item.placement.on);
+      }
     const waiting = items.filter(
       (item) =>
         item.placement.kind === "someday" && item.outcome === "open" && item.movedTo === undefined,
@@ -86,6 +90,8 @@ export const useUnplaced = () => {
     }
     return {
       titles,
+      eventDays,
+      waiting,
       loose: unparented,
       groups: [...groups].map(([key, rows]): UnplacedGroup => ({
         key,
@@ -99,6 +105,10 @@ export const useUnplaced = () => {
     read,
     /** The names of the events by the key their to-dos hang by. */
     titles: shown?.titles,
+    /** The day of each event by the same key. */
+    eventDays: shown?.eventDays,
+    /** Every to-do waiting with no day, the ones of an event too. */
+    waiting: shown?.waiting,
     loose: shown?.loose,
     groups: shown?.groups,
     isError: loose.isError || hanging.isError || events.isError,

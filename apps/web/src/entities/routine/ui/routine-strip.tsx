@@ -8,7 +8,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { openerProps, useRememberOpener } from "~/shared/lib/opener-focus.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
-import { AcornSticker, IconChevronRight } from "~/shared/ui/art/index.ts";
+import { AcornSticker } from "~/shared/ui/art/index.ts";
 import { Button, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import { BonusMoment } from "./bonus-moment.tsx";
 import { MoreSheet } from "./more-sheet.tsx";
@@ -20,7 +20,7 @@ const MANAGE_OPENER = "routine-manage";
 const REST_OPENER = "routine-rest";
 
 /** The height of the line, whatever it holds (a circle of 44px and the name under it): what is read comes into a place that is there. */
-const LINE = "h-16";
+const LINE = "h-19";
 
 /** The places of the circles while the routines are read. */
 function Placeholders() {
@@ -112,7 +112,6 @@ function Line({
           className="flex h-target shrink-0 items-center rounded-chip pr-1 text-label font-bold"
         >
           {m.routine_section()}
-          <IconChevronRight size={16} aria-hidden />
         </Pressable>
         <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
           {lines.map((line) => (
@@ -130,7 +129,7 @@ function Line({
                 </span>
                 <span
                   aria-hidden
-                  className="-mt-1 w-full truncate px-1 text-center text-caption text-muted-foreground"
+                  className="-mt-1 line-clamp-2 w-full px-1 text-center text-caption leading-4 break-words text-muted-foreground"
                 >
                   {m.routine_more_title()}
                 </span>

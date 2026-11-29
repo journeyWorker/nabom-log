@@ -18,10 +18,10 @@ Feature: app calendar
   @case:happy
   @flow:calendar-month-only.F2
   @app.calendar.02
-  Scenario: 600px 밑에서는 날짜 칸이 하루 탭을 열고 600px부터는 오른쪽 단의 날을 바꾸며 탭은 그대로다
+  Scenario: 840px 밑에서는 날짜 칸이 하루 탭을 열고 840px부터는 오른쪽 단의 날을 바꾸며 탭은 그대로다
     Given 이번 달 달력이 열려 있다
-    When 폰 폭과 802px 폭에서 26일 칸을 누른다
-    Then 폰 폭에서는 하루 탭에 26일이 열리고 802px에서는 오른쪽 단이 26일이 되며 칸에 고른 표시가 있고 캘린더 탭이 서 있다
+    When 폰 폭과 690px 폭과 900px 폭에서 26일 칸을 누른다
+    Then 폰 폭과 690px에서는 달력이 한 단 전체이고 하루 탭에 26일이 열리며 900px에서는 오른쪽 단이 26일이 되며 칸에 고른 표시가 있고 캘린더 탭이 서 있다
 
   # canon: {"schema":1,"at":"2026-11-28T12:03:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -73,10 +73,10 @@ Feature: app calendar
   @case:failure
   @flow:calendar-month-only.F3
   @app.calendar.07
-  Scenario: 다섯 주인 달과 여섯 주인 달 사이에서도 칸의 높이는 같다
-    Given 폰 크기 창의 이번 달 달력이다
-    When 다음 달로 넘긴다
-    Then 칸 높이가 1px 안에서 같다
+  Scenario: 달의 주 수만큼만 줄을 그리고 달력의 높이는 다섯 주인 달과 여섯 주인 달에서 같으며 다가오는 날은 첫 화면 밖에서 탭 바 위로 온전히 닿는다
+    Given 폰 크기 창에 다섯 주인 달과 여섯 주인 달이 있다
+    When 두 달의 달력과 끝까지 민 다가오는 날을 본다
+    Then 줄은 5와 6이고 빈 줄이 없으며 달력 높이는 같고 칸은 다섯 주에서 더 크며 다가오는 날은 첫 화면에 한 줄도 안 보이고 끝에서 탭 바 위에 있다
 
   # canon: {"schema":1,"at":"2026-11-28T12:08:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -88,3 +88,14 @@ Feature: app calendar
     Given 30일 안에 이벤트도 중요일정도 빨간 날도 없다
     When 다가오는 날을 만든다
     Then 아무 줄도 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:01:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-month-only.F1
+  @app.calendar.09
+  Scenario: 칸은 높이에 드는 만큼만 그리고 나머지는 +N개로 적어 자리와 개수가 겹치지 않는다
+    Given 390×740, 690×740, 390×844의 이번 달 달력이다
+    When 칸마다 안에 든 것의 높이를 잰다
+    Then 어느 칸도 자기 높이보다 많이 담지 않고 자리와 +N개가 닿지 않으며 칸에 드는 자리 수는 두 개씩 한 줄이다

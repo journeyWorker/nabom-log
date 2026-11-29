@@ -161,7 +161,7 @@ describe("app.design.08: the shapes of the screens follow their roles", () => {
     const grid = await screen.findByRole("group", {
       name: m.calendar_grid_label({ year, month }),
     });
-    const cells = [...grid.querySelectorAll(".border-r.border-b")];
+    const cells = [...grid.querySelectorAll("button")];
     expect(cells.length).toBeGreaterThanOrEqual(28);
     for (const cell of cells) expect(cell.className).not.toMatch(/(^|\s)rounded/);
     const tabs = screen.getByRole("navigation", { name: m.common_tab_bar() });

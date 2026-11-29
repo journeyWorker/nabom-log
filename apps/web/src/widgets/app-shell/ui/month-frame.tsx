@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   monthGrid,
   weekdayShortLabel,
@@ -11,15 +11,14 @@ const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 /** Sunday's name is the red of a holiday and Saturday's the blue; the others are the quiet text. */
 const WEEKDAY_COLOUR: Readonly<Record<number, string>> = { 0: "text-holiday", 6: "text-saturday" };
 
-/** The pencil frame of one day. The month is six rows that share the height they are given, so a cell holds what fits and cuts the rest (`min-h-0`). */
-export const CELL_FRAME = "min-h-0 overflow-hidden border-r border-b border-border";
-
-/** The rows of a month: always six, so the height of a cell is the same in a month of five weeks and of six (D42). */
-const ROWS = 6;
+/** The tile of one day: the card's face, square, 3px from the next (no line between days).  The month is six rows that share the height they are given, so a cell holds what fits and cuts the rest (`min-h-0`). */
+export const CELL_FRAME = "min-h-0 overflow-hidden bg-card";
 
 /**
- * A month as the paper draws it: the weekday names over a Sunday-first frame of days, always six rows. It takes the
- * height it is given, split between the rows. The calendar fills the days; the frame shown while the app opens leaves them empty.
+ * A month as the paper draws it: the weekday names over a Sunday-first frame of days, the weeks the month has (five or
+ * six: no empty row is drawn for a month that has five). It takes the height it is given, split between the weeks, so
+ * the calendar is as high in a month of five weeks as in one of six and a cell is taller in the first (D58). The calendar fills the days; the frame shown while the app opens leaves them
+ * empty.
  */
 export function MonthFrame({
   month,
@@ -30,8 +29,22 @@ export function MonthFrame({
   readonly month: YearMonth;
   readonly label: string;
   readonly busy: boolean;
-  readonly renderDay: (date: LocalDate) => ReactNode;
+  /** `height` is the height of a day tile in px (0 until the frame is measured): what a tile can hold depends on it. */
+  readonly renderDay: (date: LocalDate, height: number) => ReactNode;
 }) {
+  const weeks = monthGrid(month);
+  const grid = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+  useLayoutEffect(() => {
+    const element = grid.current;
+    if (element === null || typeof ResizeObserver === "undefined") return undefined;
+    const read = (): void =>
+      setHeight((element.clientHeight - 3 * (weeks.length - 1)) / weeks.length);
+    read();
+    const watch = new ResizeObserver(read);
+    watch.observe(element);
+    return () => watch.disconnect();
+  }, [weeks.length]);
   return (
     <div
       role="group"
@@ -49,14 +62,18 @@ export function MonthFrame({
           </span>
         ))}
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-7 grid-rows-6 border-t border-l border-border">
-        {[...monthGrid(month).flat(), ...Array.from({ length: ROWS * 7 }, () => undefined)]
-          .slice(0, ROWS * 7)
+      <div
+        ref={grid}
+        style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+        className="grid min-h-0 flex-1 grid-cols-7 gap-[3px]"
+      >
+        {weeks
+          .flat()
           .map((date, index) =>
             date === undefined ? (
-              <div key={`blank-${index}`} aria-hidden className={CELL_FRAME} />
+              <div key={`blank-${index}`} aria-hidden />
             ) : (
-              <Fragment key={date}>{renderDay(date)}</Fragment>
+              <Fragment key={date}>{renderDay(date, height)}</Fragment>
             ),
           )}
       </div>

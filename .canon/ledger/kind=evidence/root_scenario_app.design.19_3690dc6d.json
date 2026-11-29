@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:49:59.760273Z",
+  "attachments": [
+    {
+      "case": "app.design.19: C-404: the way to another screen from a group's title is quiet text; green is for the line that adds > app.design.19: 감정 관리, 바꾸기 and 루틴 관리 are in the muted colour, and 일정 추가 is the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    }
+  ],
+  "code_tree": "5c542130f71d79cee54350920c29bd59789a2d83",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "47000384a8d28a2f7b4b0cad6ac33ec75c97ce54",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 220,
+  "scenario_id": "app.design.19",
+  "schema": 1,
+  "staging_id": "a8e64f91",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

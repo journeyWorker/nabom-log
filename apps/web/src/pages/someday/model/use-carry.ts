@@ -1,0 +1,77 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  landingAt,
+  toTime,
+  useRowDrag,
+  usePutOnDay,
+  useUnplaced,
+  type Point,
+  type Span,
+} from "~/entities/plan-item/index.ts";
+import type { LocalDate } from "~/shared/lib/dates.ts";
+
+/** A row held over a day of the month this long (ms) turns the hours to that day. */
+const DWELL_MS = 600;
+
+/** What a row of a list is for the carry: its id (the to-do it names) and its title (what floats under the finger). */
+export interface Carried {
+  readonly id: string;
+  readonly title: string;
+}
+
+/**
+ * Carrying a row of the list onto the place column beside it (07-responsive 5.1): the hour it would stand in is outlined
+ * as it goes over the hours, a day it is held over for 600ms becomes the day the hours show, and let go over a free hour it is
+ * put there (a quarter of an hour down, an hour long), over a day of the month it is put on that day with no time, and
+ * anywhere else it goes back and nothing changes. `grip` and `body` are the props of a row's handle and body.
+ */
+export function useCarry({
+  day,
+  onDay,
+}: {
+  readonly day: LocalDate;
+  readonly onDay: (day: LocalDate) => void;
+}) {
+  const unplaced = useUnplaced();
+  const put = usePutOnDay();
+  const [floating, setFloating] = useState<{ item: Carried; point: Point } | undefined>(undefined);
+  const [ghost, setGhost] = useState<Span | undefined>(undefined);
+  const dwell = useRef<{ day: LocalDate; timer: number } | undefined>(undefined);
+  const latest = useRef({ day, onDay });
+  useEffect(() => {
+    latest.current = { day, onDay };
+  });
+  useEffect(() => () => window.clearTimeout(dwell.current?.timer), []);
+
+  const drag = useRowDrag<Carried>({
+    onFloat: (next) => {
+      setFloating(next);
+      const landing = next === undefined ? undefined : landingAt(next.point);
+      setGhost((was) => {
+        const span = landing?.kind === "time" ? landing.span : undefined;
+        return span?.start === was?.start && span?.end === was?.end ? was : span;
+      });
+      const over = landing?.kind === "day" ? landing.day : undefined;
+      if (over === dwell.current?.day) return;
+      window.clearTimeout(dwell.current?.timer);
+      dwell.current =
+        over === undefined || over === latest.current.day
+          ? undefined
+          : {
+              day: over,
+              timer: window.setTimeout(() => latest.current.onDay(over), DWELL_MS),
+            };
+    },
+    onDrop: (carried, point) => {
+      const landing = landingAt(point);
+      const item = unplaced.waiting?.find((each) => each.id === carried.id);
+      if (landing === undefined || item === undefined) return;
+      const at =
+        landing.kind === "time"
+          ? { start: toTime(landing.span.start), end: toTime(landing.span.end) }
+          : undefined;
+      void put.put(item, landing.kind === "day" ? landing.day : latest.current.day, at);
+    },
+  });
+  return { ...drag, floating, ghost };
+}

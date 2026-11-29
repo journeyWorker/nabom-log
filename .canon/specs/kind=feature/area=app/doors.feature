@@ -50,3 +50,23 @@ Feature: app doors
     Given 계획이 하나 남은 오늘의 하루 보기이다
     When 그 계획을 체크한다
     Then 하루를 덮는 장면이 숫자와 함께 뜨고 오늘 어땠는지 적기가 회고를 연다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:43:24Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:review-doors.F2
+  @app.doors.06
+  Scenario: 하루를 연 뒤에 읽힌 저녁 한 줄은 하루의 발치에 떠서 자리를 밀지 않는다
+    Given 오후 7시에 감정이 읽히기 전에 하루 보기를 연다
+    When 감정이 읽혀 남기지 않은 날로 정해진다
+    Then 저녁의 한 줄이 하루 발치 위에 떠서 나타나고 페이지의 자리를 만들지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:43:37Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:review-doors.F2
+  @app.doors.07
+  Scenario: 감정을 남긴 날은 저녁에도 묻지 않는다
+    Given 오후 8시에 이미 감정을 남긴 오늘의 하루 보기를 연다
+    When 화면을 본다
+    Then 저녁의 한 줄이 없다

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="50" failures="0" errors="0" time="69.957791666">
+    <testsuite name="apps/web/test/day-timeline-dom.test.tsx" timestamp="2026-11-29T02:00:18.893Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="38.207285875">
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day &gt; app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day" time="6.418140667">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today &gt; app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today" time="2.265269667">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00 &gt; app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00" time="2.156663708">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing &gt; app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing" time="1.477385208">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page &gt; app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page" time="1.761121208">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더 &gt; app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더" time="2.640807625">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again &gt; app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again" time="1.442879">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out &gt; app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out" time="1.709513917">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.09: the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays &gt; app.day.09: the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays" time="1.623932667">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was &gt; app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was" time="2.604024333">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there &gt; app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there" time="1.384492417">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.12: the line of now is on today alone, behind the blocks, with its label in the column of the hours &gt; app.day.12: the line of now is on today alone, behind the blocks, with its label in the column of the hours" time="1.532721959">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day &gt; app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day" time="2.482448833">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing &gt; app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing" time="2.127591625">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once &gt; app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once" time="2.862387916">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.22: a day with routines and nothing without a time folds to a line of the routines alone &gt; app.day.22: a day with routines and nothing without a time folds to a line of the routines alone" time="1.131922666">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts &gt; app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts" time="1.378868583">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.28: the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with a chevron &gt; app.day.28: the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with a chevron" time="1.200827333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/push-sw.test.ts" timestamp="2026-11-29T02:00:18.899Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.006411208">
+        <testcase classname="apps/web/test/push-sw.test.ts" name="the worker shows what a push brings, and opens only the app&apos;s own addresses &gt; weather.web.16: a push whose body is not JSON still shows a notification with the app&apos;s name" time="0.00278775">
+        </testcase>
+        <testcase classname="apps/web/test/push-sw.test.ts" name="the worker shows what a push brings, and opens only the app&apos;s own addresses &gt; weather.web.17: a push with a body shows its words" time="0.0009665">
+        </testcase>
+        <testcase classname="apps/web/test/push-sw.test.ts" name="the worker shows what a push brings, and opens only the app&apos;s own addresses &gt; weather.web.18: a press opens the day, whatever address the notification holds from another origin" time="0.001728291">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/weather-dom.test.tsx" timestamp="2026-11-29T02:00:18.900Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="31.735962958">
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.01: before a place is chosen the date line offers 날씨 볼 동네 고르기; choosing 마포구 puts the temperature there" time="8.023421583">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.02: a rain notice for an outdoor plan is said at the top of today, and 그대로 둘게요 takes it away for good" time="1.207864083">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.03: 옮기기 opens the plan" time="1.813265792">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.04: a weather the server cannot give leaves the date line as it was, with no word of it" time="1.285354375">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.05: a browser that cannot take them has no row in the settings&apos; weather, and says nothing of it" time="0.716963417">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.06: the place row shows what is chosen or `정하지 않음`, and the switch waits for a place" time="0.649450459">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.07: allowing them subscribes this device, and the switch can turn them off again" time="0.725300625">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.08: a device that refuses is told so, with the way to turn them on, and has no switch to press" time="0.767282833">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.09: turning `야외` on asks once: 알림 받기 subscribes this device; the question is not asked again" time="1.688379417">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.10: `괜찮아요` closes the question for this device: turning `야외` on again does not ask" time="2.753201167">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.11: the block of an outdoor plan with rain says 비 소식 in its time line; the axis has the strip of the wet hours" time="1.614975625">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.12: a day with rain is named so in the calendar cell" time="2.874030667">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.13: with several notices the line says 외 1개; 보기 lists them; 그대로 둘게요 leaves them all" time="1.817328417">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.14: a row of the open list leaves only its own plan" time="2.875795">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.15: coming back to the app reads the weather again" time="2.91798075">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/weather-rules.test.ts" timestamp="2026-11-29T02:00:18.908Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="0.008131625">
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the web&apos;s weather operations are the contract&apos;s &gt; each read is a route of the contract" time="0.001319875">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the web&apos;s weather operations are the contract&apos;s &gt; profiles.update: the method, the path and the body" time="0.002074208">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the web&apos;s weather operations are the contract&apos;s &gt; push-subscriptions.create: the method, the path and the body" time="0.000395292">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the web&apos;s weather operations are the contract&apos;s &gt; push-subscriptions.delete: the method, the path and the body" time="0.000186125">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the web&apos;s weather operations are the contract&apos;s &gt; rain-notices.dismiss: the method, the path and the body" time="0.000126416">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="what the date line says of a day &gt; today: the temperature now, the feels-like only when it differs by 2 degrees, the rain that begins" time="0.0012915">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="what the date line says of a day &gt; the ultraviolet is said when it is high in what is left of the day and nothing wet comes" time="0.000235208">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="what the date line says of a day &gt; another day: the lowest and the highest, then the sky; a day of the mid-term forecast: its words" time="0.00021125">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="what the date line says of a day &gt; a day with no number is no line" time="0.000105">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the marks of the calendar and the line of an outdoor plan &gt; rain, snow or both for a day the short-term forecast reaches; a dry day has none" time="0.000220208">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the marks of the calendar and the line of an outdoor plan &gt; a day of the mid-term forecast is wet by the chance or by its words" time="0.000120708">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the marks of the calendar and the line of an outdoor plan &gt; heat, cold and ultraviolet are read at the plan&apos;s time only, and only from the short-term forecast" time="0.000271084">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the wet stretches of the axis &gt; hours that follow each other with the same kind are one stretch; a dry hour breaks it" time="0.000162917">
+        </testcase>
+        <testcase classname="apps/web/test/weather-rules.test.ts" name="the wet stretches of the axis &gt; a day of the mid-term forecast is its wet half, or the whole day from the eighth" time="0.000123375">
+        </testcase>
+    </testsuite>
+</testsuites>

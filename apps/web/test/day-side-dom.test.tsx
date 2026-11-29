@@ -3,6 +3,7 @@ import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import {
   device,
+  goTo,
   mockState,
   openApp,
   screen,
@@ -142,6 +143,31 @@ scenario(
     await user.click(within(day).getByRole("button", { name: m.day_detail({ title: "병원" }) }));
     const side = await screen.findByRole("complementary", { name: m.day_side_label() });
     expect(within(side).getByRole("heading", { level: 1 })).toBeTruthy();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+  },
+);
+
+scenario(
+  "app.day.33",
+  "a page over the day (the look back, a plan under 600px) holds the day behind it with inert and aria-hidden, so the window has one main, and the day is the same element and open again when the page closes",
+  async () => {
+    dayHolds(past, [plan(past, "병원", { when: { kind: "timed", start: "10:00", end: "11:00" } })]);
+    const { user } = await openApp(dayAt(past));
+    const day = await theDayAsDrawn(past);
+    expect(day.closest("[inert]")).toBeNull();
+    // the look back: opened by its address over the day
+    await goTo(`/day/${past}/review`);
+    await screen.findByRole("heading", { level: 1 });
+    await waitFor(() => expect(day.closest("[inert]")).not.toBeNull());
+    expect(day.closest("[aria-hidden=true]")).not.toBeNull();
+    expect(day.isConnected).toBe(true);
+    // one main for a reader: the page over the day
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    // closing it gives the day back as it was: the same element, with nothing held
+    await user.click(screen.getByRole("button", { name: m.common_back() }));
+    await waitFor(() => expect(day.closest("[inert]")).toBeNull());
+    expect(day.closest("[aria-hidden=true]")).toBeNull();
+    expect(await theDayAsDrawn(past)).toBe(day);
     expect(screen.getAllByRole("main")).toHaveLength(1);
   },
 );

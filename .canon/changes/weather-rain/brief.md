@@ -11,6 +11,14 @@ waive:
   - rule: prose.ko-ending
     section: intent
     reason: "승상 원문 인용이라 끝맺음을 고치지 않는다"
+    match: "갱신해줘야지"
+  - rule: prose.ko-ending
+    section: intent
+    reason: "승상 원문 인용이라 끝맺음을 고치지 않는다"
+    match: "날씨.."
+  - rule: prose.ko-ending
+    section: intent
+    reason: "승상 원문 인용이라 끝맺음을 고치지 않는다"
     match: "있게"
   - rule: prose.ko-ending
     section: intent
@@ -40,11 +48,11 @@ waive:
 ---
 # 날씨와 야외 일정의 비·눈 알림
 
-Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows-and-wireframes.md` 9절, `docs/design/service-v3/03-data-and-server.md` 8절, `docs/design/service-v3/05-voice.md` 5.4절, `docs/design/service-v3/07-responsive.md` 9절, `docs/design/decisions.md` D52·D53·D54, `docs/research/08-journey-feedback-2026-11-27.md` 37번. 기상청(공공데이터포털): 단기예보 조회서비스 15084084(수정일 2026-10-19, 활용가이드 2610판) https://www.data.go.kr/data/15084084/openapi.do , 중기예보 조회서비스 15059468(수정일 2026-11-27, 활용가이드 261127판) https://www.data.go.kr/data/15059468/openapi.do , 생활기상지수 조회서비스(4.0) 15085288(수정일 2026-10-30) https://www.data.go.kr/data/15085288/openapi.do , 예보구역정보 조회서비스 15057111(수정일 2025-09-17) https://www.data.go.kr/data/15057111/openapi.do . 체감온도의 식: https://data.kma.go.kr/climate/windChill/selectWindChillChart.do . 특보 기준: https://www.weather.go.kr/w/forecast/guide/standard.do . 2026-11-28에 승상의 키로 넷을 불러 확인했다. Web Push: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ , https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers , https://developer.mozilla.org/en-US/docs/Web/API/PushManager , RFC 8030, RFC 8291, RFC 8292. Cloudflare Workers: https://developers.cloudflare.com/workers/configuration/cron-triggers/ , https://developers.cloudflare.com/workers/configuration/secrets/ .
+Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows-and-wireframes.md` 9절, `docs/design/service-v3/03-data-and-server.md` 8절, `docs/design/service-v3/05-voice.md` 5.4절, `docs/design/service-v3/07-responsive.md` 9절, `docs/design/decisions.md` D52·D53·D54, `docs/research/08-journey-feedback-2026-11-27.md` 37번. 기상청(공공데이터포털): 단기예보 조회서비스 15084084(수정일 2026-10-19, 활용가이드 2610판) https://www.data.go.kr/data/15084084/openapi.do , 중기예보 조회서비스 15059468(수정일 2026-11-27, 활용가이드 261127판) https://www.data.go.kr/data/15059468/openapi.do , 생활기상지수 조회서비스(4.0) 15085288(수정일 2026-10-30) https://www.data.go.kr/data/15085288/openapi.do , 예보구역정보 조회서비스 15057111(수정일 2025-09-17) https://www.data.go.kr/data/15057111/openapi.do . 체감온도의 식: https://data.kma.go.kr/climate/windChill/selectWindChillChart.do . 특보 기준: https://www.weather.go.kr/w/forecast/guide/standard.do . 2026-11-28에 승상의 키로 넷을 불러 확인했다. Web Push: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ , https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers , https://developer.mozilla.org/en-US/docs/Web/API/PushManager , RFC 8030, RFC 8291, RFC 8292. Cloudflare Workers: https://developers.cloudflare.com/workers/configuration/cron-triggers/ , https://developers.cloudflare.com/workers/configuration/secrets/ . 초단기 호출: `getUltraSrtNcst`(초단기실황), `getUltraSrtFcst`(초단기예보), 같은 서비스 15084084.
 
 ## Intent
 
-앱에는 날씨가 없다. 야외에서 할 일을 계획한 날에 비가 와도 앱은 알지 못한다. 알림도 없다. 승상: "오늘 날씨도 바로 알 수 있어야하지만. 예를들어 야외에서 하는 활동을 계획했는데 비소식이 있으면 알려줘야해. 재배치할 수 있게." 승상: "그냥 뭔가 같이 보여줄까 체감온도같은거..? 자외선 주의 이런거랑." 승상은 기상청의 서비스 넷을 신청했고 키는 하나다.
+앱에는 날씨가 없다. 야외에서 할 일을 계획한 날에 비가 와도 앱은 알지 못한다. 알림도 없다. 승상: "오늘 날씨도 바로 알 수 있어야하지만. 예를들어 야외에서 하는 활동을 계획했는데 비소식이 있으면 알려줘야해. 재배치할 수 있게." 승상: "그냥 뭔가 같이 보여줄까 체감온도같은거..? 자외선 주의 이런거랑." 승상은 기상청의 서비스 넷을 신청했고 키는 하나다. 승상: "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허"
 
 ## Desired outcome
 
@@ -66,6 +74,7 @@ Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows
 7. F7 `그대로 둘게요`를 누르면 → 한 줄이 사라지고 그 일정의 알림도 오지 않는다.
 8. F8 서버가 하루 한 번 → 기상청의 구역 목록을 받아 시·군·구마다 중기예보의 구역을 잇는다.
 9. F9 야외 일정이 있는 날의 하루 보기를 열면 → 그 시간의 더위, 추위, 자외선이 한 줄로 보인다.
+10. F10 서버가 매시 → 초단기실황과 초단기예보를 받아 오늘의 지금과 앞 여섯 시간의 비를 그것으로 덮는다.
 
 ## Step detail
 
@@ -91,7 +100,7 @@ Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows
 ### F3 날씨 줄
 
 - 날씨 줄은 날짜 줄 안에서 날짜 바로 아래에 있다. 날짜 줄의 높이는 날씨가 없어도 같다.
-- 오늘은 `5° · 체감 1° · 저녁에 눈`처럼 보인다. 지금 기온은 이 시각의 예보값이다.
+- 오늘은 `5° · 체감 1° · 저녁에 눈`처럼 보인다. 지금 기온은 가장 가까운 관측값이다(F10).
 - 체감온도는 기상청의 식으로 단기예보의 기온, 풍속, 습도에서 셈한다. 기상청은 체감온도를 주지 않는다.
 - 겨울 식은 10월부터 4월까지, 기온 10° 이하이고 풍속 1.3m/s 이상인 시간에 쓴다.
 - 여름 식은 5월부터 9월까지 쓴다. 체감온도는 기온과 2° 이상 다를 때만 보인다.
@@ -155,6 +164,18 @@ Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows
 - 한 줄의 `×`를 누르면 그 일정에 대해 그 기기에서 다시 나오지 않는다.
 - 이 줄은 단기예보가 닿는 날에만 나온다. 알림으로 보내지 않는다.
 
+### F10 자주 갱신
+
+- 승상: "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허". 단기예보는 하루 여덟 번이라 지금과 앞 몇 시간이 낡는다.
+- 단기예보 서비스의 초단기실황과 초단기예보를 더 받는다. 키와 격자는 그대로다.
+- 초단기실황은 매시 정시의 관측이고 40분 뒤에 받을 수 있다. 초단기예보는 매시 30분의 발표이고 45분 뒤에 받을 수 있다. 앞 여섯 시간을 한 시간씩 준다.
+- Cron은 10분마다 돈다. 한 번에 낡은 것만 받는다. 초단기는 매시, 단기예보는 하루 여덟 번, 자외선은 세 시간마다, 중기예보는 오후 6시 발표다. 발표 사이의 실행은 기상청을 부르지 않는다.
+- 초단기는 사는 동네와 오늘의 야외 일정이 있는 동네만 받는다. 열흘 앞의 일정은 단기와 중기예보로 본다.
+- 오늘의 지금 기온, 체감, 강수는 관측값이다. 관측한 시간과 앞 여섯 시간은 초단기가 단기예보를 덮는다. 나머지 시간은 단기예보다. 관측이 두 발표, 초단기예보가 세 발표보다 낡았으면 덮지 않는다.
+- 하루 호출은 격자 수의 74배쯤이다. 서비스마다 하루 10,000회의 한도 안에서 쓴다. 한 번의 실행은 45번까지만 부르고 가장 빨리 낡는 것부터 받는다. 한도에 닿았다고 답하면 그 실행을 멈춘다.
+- 앱이 날씨를 읽을 때 그 동네의 초단기가 한 시간보다 낡았으면 그 자리에서 받는다. 같은 때에 여럿이 읽어도 한 번만 받는다.
+- 비·눈 소식은 매번 새 예보로 다시 가린다. 이미 보낸 알림은 다시 가지 않는다. 초단기가 앞 여섯 시간 안에 비를 새로 보면 오늘의 일정에도 알림이 간다. 비가 사라지면 한 줄만 사라진다.
+
 ## Acceptance
 
 - F1: 키를 넣은 dev 서버에서 Cron이 돈 뒤 마포구 격자 `59, 127`의 단기예보가 보관되어 있다. 실패: 기상청이 답하지 않으면 앞의 예보가 남는다.
@@ -171,6 +192,11 @@ Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows
 - F7: `그대로 둘게요`를 누른 뒤 다른 기기에서 열어도 그 일정의 한 줄이 없다. 실패: 블록의 우산 표시는 남아 있다.
 - F8: 구역 목록을 받은 뒤 마포구가 기온 구역 `서울`과 육상 구역 `서울.인천.경기`에 이어져 있다. 실패: 육상 구역이 없는 울릉군은 단기예보의 날에만 소식이 걸린다.
 - F9: 체감온도 34°인 시간에 야외 일정이 있는 날을 열면 더위의 한 줄이 보인다. 실패: 그날 비 소식의 한 줄이 있으면 이 줄은 없고 블록의 글자만 있다.
+- F10: 오후 2시 45분의 Cron 뒤에 마포구 격자의 2시 관측과 1시 30분 초단기예보가 보관되어 있고 오늘의 지금 기온이 관측값이다. 실패: 기상청이 자료 없음이라고 하면 앞의 값이 남고 날씨 줄은 단기예보로 보인다.
+- F10: 발표 사이의 Cron은 초단기를 부르지 않고, 오후 3시 15분은 초단기예보를, 3시 40분은 관측을 부른다. 실패: 한도에 닿았다고 답하면 그 실행은 멈추고 다음 실행이 다시 받는다.
+- F10: 단기예보가 오후 3시부터 비라고 해도 초단기가 앞 여섯 시간을 맑다고 하면 그 시간은 맑게 보인다. 실패: 초단기가 낡았으면 덮지 않는다.
+- F10: 동네의 초단기가 한 시간보다 낡았을 때 날씨를 읽으면 그 자리에서 받고 같은 때에 여섯 사람이 읽어도 한 번만 부른다. 실패: 한 시간 안이면 부르지 않는다.
+- F10: 오늘 오후 6시 일정에 초단기가 비를 보면 알림이 한 번 오고, 다음 시간에 비가 사라지면 한 줄이 사라지고 알림은 더 오지 않는다. 실패: 격자 서른 곳을 한 번에 받을 때 한 실행이 45번을 넘으면 안 된다.
 - 전체: 기상청이 답하지 않는 동안 일정 넣기와 체크가 된다. 실패: 화면이 날씨를 기다리며 멈추면 끝나지 않은 것이다.
 - 전체: 저장소와 설정 파일 어디에도 키의 값이 없다. 실패: 값이 보이면 끝나지 않은 것이다.
 - 전체: 넓은 화면은 Android 에뮬레이터의 폴더블(접힘, 펼침)과 태블릿 프로필의 Chrome에서 본다. 실패: 접고 펼칠 때 한 줄이 사라지면 끝나지 않은 것이다.
@@ -181,7 +207,8 @@ Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows
 - 가정: 비·눈 소식 말고는 알림을 보내지 않는다. 더위, 추위, 자외선, 회고, 루틴을 알림으로 보내지 않는다.
 - 가정: 체감온도를 보이는 차이 2°와 한 줄의 기준 33°, 영하 12°, 자외선 6은 써 보고 고칠 값이다.
 - 가정: 33°는 폭염주의보의 체감온도 값이다. 영하 12°는 한파주의보의 기온 값에서 숫자를 빌렸다.
-- 가정: 생활기상지수의 대기정체지수는 쓰지 않는다. 지금 기온에 관측값을 쓰지 않는다.
+- 가정: 생활기상지수의 대기정체지수는 쓰지 않는다.
+- 확인하지 못함: 중기예보의 오전 6시 발표. 2026-11-29 오전 10시 30분에 그날 `0600`을 불렀더니 자료 없음이었다. 그래서 오후 6시 발표만 받는다.
 - 가정: iPhone에서 홈 화면에 추가하는 안내는 승인된 pwa-install의 것을 쓴다.
 - 가정: 지역 표에 위도와 경도를 더한다. 구역을 이을 때 좌표를 쓰기 때문이다.
 - 확인하지 못함: Worker가 도는 곳에서 포털이 답하는지. 2026-11-28의 호출은 승상의 기기에서 했다.
@@ -195,4 +222,4 @@ Source: `docs/design/service-v3/04-weather.md`, `docs/design/service-v3/02-flows
 - 비·눈 소식이 아닌 알림, 알림의 시간대를 고르는 설정.
 - 기온에 따른 옷차림 권유, 바다의 예보, 기상특보.
 
-Approved: 승상 2026-11-28T09:01:47Z — "범위 넓힘 위임 승인 (2026-11-28, chat). 원문: 그.. 그냥 뭔가 같이 보여줄까 체감온도같은거..? 자외선 주의 이런거랑. 일단 위임할게 승인" (relayed by orchestrator nabom-log-OCO via chat) (code tree 4b76bea2991458c882bfdbb6f3f1719783aa4d89) (brief sha256:804761d7d1d4c35b76f517672246425c84a6812b853a0a048b201105b7fe1a58)
+Approved: 승상 2026-11-29T02:09:32Z — "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허" (relayed by orchestrator nabom-log-OCO via chat) (code tree bf1e9f9975b3fe7bc4e90b35d42d666eccc528fb) (brief sha256:dff9df0f1ea71f3d94007963d75532e3594b5bc511552a3f367f874b60898284)

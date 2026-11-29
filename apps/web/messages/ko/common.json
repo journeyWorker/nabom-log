@@ -35,7 +35,7 @@
   "common_short_date_weekday": "{month}/{day} {weekday}",
   "common_category_todo": "할 일",
   "common_category_appointment": "약속",
-  "common_category_anniversary": "기념일",
+  "common_category_anniversary": "이벤트",
   "common_category_important": "중요일정",
   "common_category_fixed": "고정일정",
   "common_tab_calendar": "캘린더",

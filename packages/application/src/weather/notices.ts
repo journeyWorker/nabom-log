@@ -2,6 +2,8 @@ import {
   addDaysTo,
   atOf,
   koreanNow,
+  liveUltra,
+  overlayUltra,
   outdoorPlansOf,
   type OutdoorPlan,
   type RainForecast,
@@ -26,15 +28,29 @@ export interface NoticeRow {
   readonly state: NoticeState | undefined;
 }
 
-/** What is expected for the forecast of each place: the short-term hours of its grid and the mid-term days of its land zone. */
+/**
+ * What is expected for the forecast of each place: the short-term hours of its grid with the observation and the
+ * ultra-short-term hours over them (the next six hours are judged from the newest), and the mid-term days of its land zone.
+ */
 const forecastOf = Effect.fn("Weather.forecastOf")(function* (code: string) {
   const store = yield* WeatherStore;
   const region = regionOf(code);
   if (region === undefined) return undefined;
+  const now = yield* Clock.currentTimeMillis;
   const short = yield* store.short(region.nx, region.ny);
+  const ultra = liveUltra(
+    {
+      now: yield* store.ultraNow(region.nx, region.ny),
+      ultra: yield* store.ultra(region.nx, region.ny),
+    },
+    now,
+  );
   const link = (yield* store.links).find((each) => each.code === code);
   const land = link?.landRegId === undefined ? undefined : yield* store.midLand(link.landRegId);
-  const forecast: RainForecast = { hours: short?.hours ?? [], mid: land?.days ?? [] };
+  const forecast: RainForecast = {
+    hours: overlayUltra(short?.hours ?? [], ultra),
+    mid: land?.days ?? [],
+  };
   return forecast;
 });
 

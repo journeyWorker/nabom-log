@@ -92,7 +92,13 @@ export interface ScheduleActions {
   readonly promote: (
     id: string,
     to: LocalDate,
-    options?: { quiet?: boolean; when?: typeof Timed.Type; seen?: PlanItem },
+    options?: {
+      quiet?: boolean;
+      /** The id the plan gets on its day, when the screen needs to know it (to change it after). */
+      newId?: string;
+      when?: typeof Timed.Type;
+      seen?: PlanItem;
+    },
   ) => Promise<boolean>;
   readonly promoteMany: (ids: ReadonlyArray<string>, to: LocalDate) => Promise<boolean>;
 }
@@ -137,11 +143,11 @@ export const useScheduleActions = (): ScheduleActions => {
     const promote = async (
       id: string,
       to: LocalDate,
-      options: { quiet?: boolean; when?: typeof Timed.Type; seen?: PlanItem } = {},
+      options: { quiet?: boolean; when?: typeof Timed.Type; seen?: PlanItem; newId?: string } = {},
     ): Promise<boolean> => {
       const sent = await write("plan-items.move", {
         id,
-        newId: newId("itm"),
+        newId: options.newId ?? newId("itm"),
         to: { kind: "date", on: to },
         ...(options.when === undefined ? {} : { when: options.when }),
         today: todayOf(),
@@ -149,7 +155,7 @@ export const useScheduleActions = (): ScheduleActions => {
       });
       if (sent && options.quiet !== true)
         showToast({
-          message: m.someday_promoted_toast({ to: formatShort(to), ro: euro(formatShort(to)) }),
+          message: m.someday_promoted_toast({ to: formatShort(to) }),
           action: {
             label: m.common_undo(),
             onClick: () => void write("plan-items.revert-move", { id, correction: true }),
@@ -252,11 +258,7 @@ export const useScheduleActions = (): ScheduleActions => {
         const count = results.filter(Boolean).length;
         if (count > 0)
           showToast({
-            message: m.suggest_moved_toast({
-              count,
-              to: formatShort(to),
-              ro: euro(formatShort(to)),
-            }),
+            message: m.suggest_moved_toast({ count, to: formatShort(to) }),
             action: {
               label: m.common_undo(),
               onClick: () => {

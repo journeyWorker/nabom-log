@@ -10,5 +10,5 @@ export function DaySummaryLine({ summary }: { readonly summary: DaySummary }) {
     ...(summary.postponed > 0 ? [m.day_summary_postponed({ count: summary.postponed })] : []),
     ...(summary.bonus > 0 ? [m.day_summary_bonus({ count: summary.bonus })] : []),
   ];
-  return <p className="tabular text-label text-muted-foreground">{parts.join(" · ")}</p>;
+  return <p className="tabular truncate text-label text-muted-foreground">{parts.join(" · ")}</p>;
 }

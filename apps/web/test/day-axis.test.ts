@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import type { Entry } from "~/entities/plan-item/index.ts";
+import type { Entry } from "~/entities/plan-item/model/entry.ts";
 import {
   blockOf,
   firstSight,
@@ -8,7 +8,7 @@ import {
   toMinutes,
   toPx,
   type TimeBlock,
-} from "~/pages/calendar/model/day-axis.ts";
+} from "~/entities/plan-item/model/day-axis.ts";
 import {
   formatWeekTitle,
   stepWeek,

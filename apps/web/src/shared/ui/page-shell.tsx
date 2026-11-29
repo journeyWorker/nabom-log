@@ -13,7 +13,7 @@ import { AppBar } from "./app-bar.tsx";
  * What the pages open now keep inert, with how many hold each (a page over a page): an element that was inert before
  * any page came (`own` false) is left as it was.
  */
-const held = new Map<Element, { count: number; own: boolean }>();
+const held = new Map<Element, { count: number; own: boolean; hidden: string | null }>();
 
 /**
  * What stays reachable behind the page: the layers (a bottom sheet) and the toasts that mark their portal on `<body>` for
@@ -37,9 +37,17 @@ function holdBehind(page: HTMLElement): () => void {
     for (const sibling of parent.children) {
       if (sibling === node || sibling.matches(LEFT_ALONE)) continue;
       const was = held.get(sibling);
-      if (was === undefined) held.set(sibling, { count: 1, own: !sibling.hasAttribute("inert") });
+      if (was === undefined)
+        held.set(sibling, {
+          count: 1,
+          own: !sibling.hasAttribute("inert"),
+          hidden: sibling.getAttribute("aria-hidden"),
+        });
       else was.count += 1;
+      // inert takes it out of Tab and of what a reader walks; what holds a main (the day behind) says it to a reader that looks at the tree too: the window has the one main, the page's
       sibling.setAttribute("inert", "");
+      if (sibling.matches("main") || sibling.querySelector("main") !== null)
+        sibling.setAttribute("aria-hidden", "true");
       mine.push(sibling);
     }
     node = parent;
@@ -52,6 +60,8 @@ function holdBehind(page: HTMLElement): () => void {
       if (was.count > 0) continue;
       held.delete(sibling);
       if (was.own) sibling.removeAttribute("inert");
+      if (was.hidden === null) sibling.removeAttribute("aria-hidden");
+      else sibling.setAttribute("aria-hidden", was.hidden);
     }
   };
 }
@@ -103,6 +113,10 @@ export function usePageBack(): () => void {
  * behind it is not held; under 600px it is the whole screen as every page is. It is the same elements at both, so what was
  * typed and how far it was scrolled are still there when the window is folded or unfolded.
  *
+ * `placement="window"` is the whole window at every width (a flow that is a place of its own, the look back): from 600px
+ * the paper is the window's and the content stands in the middle at 560px, not in a dialog over a scrim. `stepBack` lets
+ * such a flow take the head's way back for its own steps.
+ *
  * `foot` is a bar that stays at the bottom edge of the screen, above the keyboard, whatever is scrolled (a form's `저장`);
  * what is in it is put there by a `PageFoot`, and the bar is not drawn while it holds nothing.
  *
@@ -116,6 +130,7 @@ export function PageShell({
   beforeLeave,
   actions,
   foot,
+  stepBack,
   placement = "screen",
   sideLabel,
   className,
@@ -128,7 +143,9 @@ export function PageShell({
   /** The page has a bar fixed at the foot of the screen (what a `PageFoot` in it holds: the button that saves), over what scrolls: it keeps its place, and the keyboard lifts it. */
   readonly foot?: boolean;
   /** `side`: from 600px the page stands in the column the screen laid out for it, not over the window. */
-  readonly placement?: "screen" | "side";
+  readonly placement?: "screen" | "side" | "window";
+  /** The head's way back is asked first: when it returns true it went back a step of its own (a flow of steps) and the page stays; otherwise the page is left as the way back leaves it. The browser's back and `usePageBack()` leave whatever it says. */
+  readonly stepBack?: () => boolean;
   /** The name of the column the page stands in (an `aside`) when it is laid out beside the screen's own page, from 600px. */
   readonly sideLabel?: string;
   /** For the body (what is under the head). */
@@ -185,7 +202,9 @@ export function PageShell({
             "fixed inset-0 rail:left-rail z-40 overflow-x-clip overflow-y-auto overscroll-contain bg-background",
             placement === "side"
               ? "two:static two:z-auto two:flex two:flex-1 two:flex-col two:overflow-x-clip two:overflow-y-visible two:bg-transparent"
-              : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-scrim",
+              : placement === "window"
+                ? ""
+                : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-scrim",
             foot === true
               ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--spacing-page)+env(safe-area-inset-bottom))]"
               : "[scroll-padding-bottom:calc(var(--spacing-page)+env(safe-area-inset-bottom))]",
@@ -207,9 +226,11 @@ export function PageShell({
               "mx-auto w-full max-w-md outline-none two:max-w-[560px]",
               placement === "side"
                 ? "two:flex-1"
-                : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal",
+                : placement === "window"
+                  ? ""
+                  : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal",
               foot === true
-                ? "flex min-h-dvh flex-col two:min-h-0"
+                ? cx("flex min-h-dvh flex-col", placement !== "window" && "two:min-h-0")
                 : "pb-[calc(var(--spacing-page)*2+env(safe-area-inset-bottom))]",
             )}
           >
@@ -217,7 +238,9 @@ export function PageShell({
               title={title}
               backLabel={inline ? m.common_close() : m.common_back()}
               backIcon={inline ? "close" : "arrow"}
-              onBack={leave}
+              onBack={() => {
+                if (stepBack?.() !== true) leave();
+              }}
               actions={actions}
             />
             <motion.div

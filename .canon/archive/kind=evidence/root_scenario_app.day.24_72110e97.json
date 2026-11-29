@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:42:21.211906Z",
+  "attachments": [
+    {
+      "case": "app.day.24: a plan made with a title alone gets its repeat on its own page: the row waits for what was changed to be saved, opens the sheet, and the one write makes the rule from the plan > app.day.24: a plan made with a title alone gets its repeat on its own page: the row waits for what was changed to be saved, opens the sheet, and the one write makes the rule from the plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "bff790557716a1f747bc551864fcec0b1cc5d31769e960ac3a7f2669d4b14641"
+    }
+  ],
+  "code_tree": "69ff9d55e15943cf63db8f5b10074402b3033977",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite (or alone when the real-Chrome run was loaded)"
+  },
+  "evidence_sha": "cd50f2ac1d9c4cc9cba4a92608705ac3691d9121",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "app.day.24",
+  "schema": 1,
+  "staging_id": "478a5e5b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

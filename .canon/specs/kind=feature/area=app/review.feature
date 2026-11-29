@@ -1,0 +1,72 @@
+Feature: app review
+  # canon: {"schema":1,"at":"2026-11-29T01:43:23Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+
+  # canon: {"schema":1,"at":"2026-11-29T01:43:46Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:evening-review.F1
+  @app.review.01
+  Scenario: 스티커가 없는 날의 회고는 감정에서 시작한다
+    Given 해낸 것이 없는 날의 회고를 연다
+    When 처음 화면을 본다
+    Then 감정 단계가 열려 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:43:59Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:evening-review.F2
+  @app.review.02
+  Scenario: 스티커가 붙은 날의 회고는 오늘 한 일에서 시작해 다음이 감정이다
+    Given 오늘 해낸 계획이 있는 날의 회고를 연다
+    When 오늘 한 일을 본다
+    Then 스티커 줄이 보이고 다음이 감정이다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:44:09Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:evening-review.F3
+  @app.review.03
+  Scenario: 얼굴 줄에서 고르고 이 감정으로를 누르면 저장되고 한 줄 단계가 열린다
+    Given 감정 단계의 얼굴 줄이 있다
+    When 얼굴을 고르고 이 감정으로를 누른다
+    Then 그 감정이 저장되고 한 줄 단계가 열린다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:44:18Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:evening-review.F1
+  @app.review.04
+  Scenario: 머리의 뒤로는 앞 단계이고 첫 단계에서는 회고를 닫는다
+    Given 한 줄 단계가 열려 있다
+    When 머리의 뒤로를 두 번 누른다
+    Then 감정 단계를 지나 회고가 닫힌다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:44:27Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:evening-review.F4
+  @app.review.05
+  Scenario: 한 줄을 비워도 넘어가 일기 다음에 한 장이 만들어진다
+    Given 한 줄 단계에서 아무것도 적지 않았다
+    When 다음을 두 번 누른다
+    Then 한 장이 열리고 오늘도 한 장 남겼어요가 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:44:35Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:evening-review.F6
+  @app.review.06
+  Scenario: 남긴 날은 한 장에서 시작하고 얼굴을 누르면 감정 단계로 가 감정 빼기가 된다
+    Given 감정과 한 줄을 남긴 오늘의 회고를 연다
+    When 한 장의 얼굴을 누르고 감정 빼기를 누른다
+    Then 감정 단계가 열렸다가 그날의 감정이 없어진다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:44:43Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:evening-review.F4
+  @app.review.07
+  Scenario: 한 줄은 100자까지이고 글자 수는 한도의 90%를 넘을 때만 보인다
+    Given 회고의 한 줄 단계가 열려 있다
+    When 100자를 넘게 적는다
+    Then 100자에서 멈추고 글자 수는 90자를 넘을 때부터만 보인다

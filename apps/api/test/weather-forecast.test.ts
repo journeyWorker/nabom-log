@@ -36,9 +36,14 @@ afterAll(async () => {
 beforeEach(async () => {
   kma = fakeKma(ZONES, testNow);
   await api.db.batch(
-    ["forecast_short", "forecast_uv", "forecast_mid", "region_zones", "weather_settings"].map(
-      (table) => api.db.prepare(`DELETE FROM ${table}`),
-    ),
+    [
+      "forecast_short",
+      "forecast_ultra",
+      "forecast_uv",
+      "forecast_mid",
+      "region_zones",
+      "weather_settings",
+    ].map((table) => api.db.prepare(`DELETE FROM ${table}`)),
   );
 });
 
@@ -194,6 +199,7 @@ describe("weather: the zones", () => {
 describe("weather: reading the days", () => {
   test("weather.day.03: choosing Mapo gives today's hours and the days after, with the feels-like temperature and the ultraviolet index", async () => {
     kma.weather.uv = 7;
+    kma.weather.nowTemp = 2;
     await atKst(TODAY, "05:15", async () => {
       const chosen = await choose(boss);
       expect(chosen.body.data).toEqual({ id: "me", homeRegion: MAPO });
@@ -206,7 +212,8 @@ describe("weather: reading the days", () => {
       expect(days[0]?.min).toBe(-1);
       expect(days[0]?.max).toBe(7);
       // 2° with a wind of 5 m/s: a winter day that feels colder than it is
-      expect(days[0]?.hours?.[0]).toMatchObject({ temp: 2, uv: 7 });
+      // the hour it is now is what was measured
+      expect(days[0]?.hours?.[0]).toMatchObject({ temp: 2, uv: 7, source: "obs" });
       expect(days[0]?.hours?.[0]?.feel).toBeCloseTo(-2.4, 1);
       // the short-term hours to the third day, then the mid-term days of yesterday's 18:00 issue
       expect(days.map((each) => `${each.on}:${each.source}`)).toEqual([

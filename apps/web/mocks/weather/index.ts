@@ -1,7 +1,7 @@
 /**
  * The `weather` plugin as the mock server runs it, by the rules of `packages/application/src/weather/`: the weather of
  * the next ten days for a place (a made-up forecast: dry today, rain on the third day and on the ninth, by the short-term
- * hours and the mid-term halves, so that every line of the weather can be seen), the profile's place, devices, and the
+ * hours and the mid-term halves, and this hour's observation as today's `now`, so that every line of the weather can be seen), the profile's place, devices, and the
  * rain notices of the outdoor plans, judged by the same `rainNoticeOf` the server asks. A place chosen with no forecast
  * (the server could not take one) is the empty list, never an error.
  */
@@ -137,6 +137,16 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       today: now,
       short: { base: `${now}T05`, hours: forecast.hours, extremes: [] },
       midLand: { regId: "mock", tmFc: `${now.replaceAll("-", "")}1800`, days: forecast.mid },
+      // the observation of this hour (8° with a wind, dry), as the server keeps it: it is today's `now` and the hour it was made on
+      ultraNow: {
+        base: `${now}T${String(Math.floor(koreanNow(Date.now()).minute / 60)).padStart(2, "0")}`,
+        temp: 8,
+        humidity: 50,
+        wind: 4,
+        pty: 0,
+        takenAt: Date.now(),
+      },
+      nowMs: Date.now(),
     });
     return { data: { items: days } };
   },

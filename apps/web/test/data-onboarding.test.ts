@@ -73,12 +73,10 @@ describe("data.onboarding.04: the past has no start", () => {
 describe("the someday tab", () => {
   const list = () =>
     createElement(TodoList, {
-      selection: {},
       onOpenTodo: noop,
       onOpenEvent: noop,
-      onOpenRoutine: noop,
-      onAddRoutine: noop,
       onWrite: noop,
+      onPlace: noop,
     });
   const held = (items: ReadonlyArray<unknown>): ReadonlyArray<Held> => [
     { key: ["whoami"], data: VIEWER },
@@ -87,7 +85,7 @@ describe("the someday tab", () => {
   test("data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가", () => {
     const html = screenOf(list(), held([]));
     expect(html).not.toContain(characters.ttongguri.sit);
-    expect(wordsOf(html)).toContain(m.someday_add());
+    expect(html).toContain(`aria-label="${m.someday_add()}"`);
   });
 
   test("data.onboarding.06: a plan put off from a day is in the list, with the day it was put off from", () => {

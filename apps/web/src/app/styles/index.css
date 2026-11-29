@@ -83,6 +83,12 @@
   }
 }
 
+/* what is chosen: the card's face and one 2px line of ink inside its edge (`selected-outline`), the same wherever something is chosen (a day, a weekday, a kind, a colour, a place). Green is for what is done and for the one main act, never for a choice. */
+@utility selected-mark {
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 2px var(--selected-outline);
+}
+
 @layer utilities {
   /* the room a screen keeps at its foot for the tab bar: `--bar-room` is what the bar measures (its height, its 12px from the foot and 16px) and is not set where there is no bar */
   .pb-above-bar {

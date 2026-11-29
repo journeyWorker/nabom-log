@@ -42,7 +42,7 @@ Feature: app plan
   @app.plan.04
   Scenario: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다
     Given 오후 7:30 – 9:30에 함인 일정의 하루 보기다
-    When 시각을 눌러 끝을 5분 뒤로 두 번 옮겨 저장한다
+    When 블록을 눌러 일정 화면을 열고 끝 줄에서 끝을 5분 뒤로 두 번 옮겨 저장한다
     Then 블록에 오후 7:30 – 9:40과 계획 오후 7:30 – 9:30이 보인다
 
   # canon: {"schema":1,"at":"2026-11-28T11:29:00Z","actor":{"agent_id":"PlanPageUI","role":"implementer"}}
@@ -77,3 +77,36 @@ Feature: app plan
     Given 할 일이 쉰 개 딸린 일정의 화면이다
     When 할 일 적는 줄에 글을 적고 Enter를 누른다
     Then 새 줄은 생기지 않고 쉰 개까지라는 한 줄이 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:00:00Z","actor":{"agent_id":"PlaceScreenUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:actual-time.F3
+  @app.plan.08
+  Scenario: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다
+    Given 안함인 일정의 화면에서 끝 줄로 시간 맞추기를 열었다 닫았다
+    When 일정을 체크하고 시작 줄을 다시 누른다
+    Then 시트의 머리가 실제 걸린 시간이고 저장은 실제 시간을 쓴다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:00:59Z","actor":{"agent_id":"PlaceScreenUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:actual-time.F3
+  @app.plan.10
+  Scenario: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다
+    Given 오후 7:30 – 9:30의 안함인 일정 화면이다
+    When 끝 줄을 눌러 5분 뒤로 두 번 옮겨 저장하고 일정을 체크한 뒤 시작 줄을 누른다
+    Then 처음엔 계획한 시간 시트가 열려 끝이 9:40이 되고 체크한 뒤엔 실제 걸린 시간 시트가 열린다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:11:39Z","actor":{"agent_id":"PlaceScreenUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:actual-time.F2
+  @app.plan.09
+  Scenario: 길게 누른 손가락이 그대로 움직이면 블록이 골라지고 몸통이 끌려 15분 단위로 통째로 옮겨 간다
+    Given 손가락이 선택되지 않은 블록 몸통을 누르고 있다
+    When 300ms 동안 움직이지 않다가 한 시간만큼 아래로 움직이고 뗀다
+    Then 블록이 골라지고 같은 손가락으로 통째로 한 시간 뒤로 옮겨 가며 뗄 때의 클릭은 막힌다

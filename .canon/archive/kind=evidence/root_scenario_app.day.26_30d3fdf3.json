@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:42:24.249040Z",
+  "attachments": [
+    {
+      "case": "app.day.26: the day is the one main of the window and a plan beside it is an aside with its name, as one landmark and not two mains; under 600px the plan alone is the main > app.day.26: the day is the one main of the window and a plan beside it is an aside with its name, as one landmark and not two mains; under 600px the plan alone is the main",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "bff790557716a1f747bc551864fcec0b1cc5d31769e960ac3a7f2669d4b14641"
+    }
+  ],
+  "code_tree": "69ff9d55e15943cf63db8f5b10074402b3033977",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite (or alone when the real-Chrome run was loaded)"
+  },
+  "evidence_sha": "cd50f2ac1d9c4cc9cba4a92608705ac3691d9121",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 122,
+  "scenario_id": "app.day.26",
+  "schema": 1,
+  "staging_id": "e38382c8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

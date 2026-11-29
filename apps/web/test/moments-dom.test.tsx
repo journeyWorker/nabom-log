@@ -18,6 +18,7 @@ import {
   waitingWrites,
   within,
 } from "./support/dom.tsx";
+import { toReviewStep } from "./support/review.ts";
 
 useApp();
 
@@ -93,12 +94,14 @@ describe("insight.moments.07: what is taken away from a day", () => {
     await screen.findByRole("button", { name: cardOf(PHOTO_ONLY) });
     await screen.findByRole("button", { name: cardOf(DIARY_ONLY) });
     const first = await openApp(dayPage(PHOTO_ONLY));
+    await toReviewStep(first.user, "diary");
     await first.user.click(
       await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) }),
     );
     await first.user.click(await screen.findByRole("button", { name: m.record_photo_detach() }));
     await sent();
     const second = await openApp(dayPage(DIARY_ONLY));
+    await toReviewStep(second.user, "diary");
     const diary = await screen.findByRole(
       "textbox",
       { name: m.record_diary_label() },
@@ -143,6 +146,7 @@ describe("insight.moments.09: what the server did not let be taken away", () => 
   test("insight.moments.09: a diary that was emptied but whose emptying the server refused still has its card", async () => {
     withRecordOfFourDays();
     const { user } = await openApp(dayPage(DIARY_ONLY));
+    await toReviewStep(user, "diary");
     const diary = await screen.findByRole(
       "textbox",
       { name: m.record_diary_label() },

@@ -23,6 +23,7 @@ import {
   goTo,
 } from "./support/dom.tsx";
 import { addPlan, seenThenCutOff } from "./support/flows.tsx";
+import { toReviewStep } from "./support/review.ts";
 
 useApp();
 
@@ -40,11 +41,10 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
     // the schedule says it in the place the day has for it
     const scheduleSaid = await within(page).findAllByText(m.record_unsent());
     expect(scheduleSaid).toHaveLength(1);
-    // the emotion is written in the look back, and says it there, in one place
+    // the line is written in the look back, and says it there, in one place
     await goTo(`/day/${today}/review`);
-    await user.click(await screen.findByRole("button", { name: m.record_change() }));
-    const faces = await screen.findByRole("radiogroup", { name: m.record_mood_group() });
-    await user.click(within(faces).getAllByRole("radio")[0] as HTMLElement);
+    await toReviewStep(user, "line");
+    await user.type(await screen.findByRole("textbox", { name: m.record_line_label() }), "오늘");
     const said = [...scheduleSaid, ...(await screen.findAllByText(m.record_unsent()))];
     expect(said.length).toBeGreaterThanOrEqual(2);
     expect(said.every((mark) => mark.getAttribute("role") === "status")).toBe(true);
@@ -65,12 +65,14 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
     const photoDay = addDays(today, -4);
     // the photos are in the day's look back
     const path = `/day/${photoDay}/review`;
-    await openApp(path);
+    const first = await openApp(path);
+    await toReviewStep(first.user, "diary");
     await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) });
     await waitUntilSaved("pho_");
     cutConnection();
 
     const { user } = await openApp(path);
+    await toReviewStep(user, "diary");
     await user.click(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) }));
     await user.click(await screen.findByRole("button", { name: m.record_photo_detach() }));
     const [said] = await screen.findAllByText(m.record_unsent());

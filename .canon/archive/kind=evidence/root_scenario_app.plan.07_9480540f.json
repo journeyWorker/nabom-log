@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T02:38:28.147928Z",
+  "attachments": [
+    {
+      "case": "app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다 > app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "1c796fdd41392e7b69f9ae3ae9c0e760347abac1da6e0c81e889b6bbac050486"
+    }
+  ],
+  "code_tree": "580d3588f215f198770563ecdf8794ca7d68aa2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "cd905d5d265976fd8a28527c95b9fec1596b1892",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.plan.07",
+  "schema": 1,
+  "staging_id": "f66171b5",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

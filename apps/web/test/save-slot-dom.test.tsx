@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * `저장` is for a change, and the change is the person's own: the button is not there until something was changed, it
+ * `저장` is for a change (a routine's page has it in the foot bar, held from the first look: `app.todo.16`), and the change is the person's own: the button is not there until something was changed, it
  * comes when they type (D40: what a person does makes room, in 200ms, and what they did not do moves nothing), and it
  * leaves when the change is taken back. jsdom draws no layout, so what is proved here is the tree: no held place before,
  * the button in the form's foot after, the room it opens by (a motion that ends at `height: auto`) and gone again.
@@ -58,14 +58,6 @@ describe("app.design.38: 저장 comes with the change on the pages that change w
     await comesWithTheChange(user, field);
   });
 
-  test("app.design.38: a routine shows it when something is changed", async () => {
-    const routine = mockState().routine.routines.find((each) => each.name === "스트레칭");
-    if (routine === undefined) throw new Error("the routine the test changes is not in the seed");
-    const { user } = await openApp(`/routines/${routine.id}`);
-    const field = await screen.findByRole("textbox", { name: m.routine_name_label() });
-    await comesWithTheChange(user, field);
-  });
-
   test("app.design.38: an emotion shows it when something is changed", async () => {
     const { user } = await openApp("/moods");
     await user.click(
@@ -108,15 +100,6 @@ const FORMS: ReadonlyArray<
       if (waiting === undefined) throw new Error("the plan the test changes is not in the seed");
       const { user } = await openApp(`/someday/${waiting.id}`);
       return { user, field: await screen.findByRole("textbox", { name: m.day_title_label() }) };
-    },
-  ],
-  [
-    "a routine",
-    async () => {
-      const routine = mockState().routine.routines.find((each) => each.name === "스트레칭");
-      if (routine === undefined) throw new Error("the routine the test changes is not in the seed");
-      const { user } = await openApp(`/routines/${routine.id}`);
-      return { user, field: await screen.findByRole("textbox", { name: m.routine_name_label() }) };
     },
   ],
   [

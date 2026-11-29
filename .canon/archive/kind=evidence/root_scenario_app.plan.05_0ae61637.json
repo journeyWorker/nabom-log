@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T02:38:28.147928Z",
+  "attachments": [
+    {
+      "case": "app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다 > app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "1c796fdd41392e7b69f9ae3ae9c0e760347abac1da6e0c81e889b6bbac050486"
+    }
+  ],
+  "code_tree": "580d3588f215f198770563ecdf8794ca7d68aa2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "cd905d5d265976fd8a28527c95b9fec1596b1892",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 12,
+  "scenario_id": "app.plan.05",
+  "schema": 1,
+  "staging_id": "be5ea7d2",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

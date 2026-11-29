@@ -1,3 +1,4 @@
+import { useMemo, type ComponentProps } from "react";
 import { m } from "../i18n/index.ts";
 import {
   firstDayOf,
@@ -11,7 +12,17 @@ import {
   type LocalDate,
   type YearMonth,
 } from "../lib/dates.ts";
-import { Calendar } from "./calendar.tsx";
+import { IconSnow, IconUmbrella } from "./art/index.ts";
+import { Calendar, CalendarDayButton } from "./calendar.tsx";
+
+/** What the weather says of a day that has rain or snow: a mark under its number, and words for a reader. */
+export type DayMark = "rain" | "snow" | "both";
+
+const MARK_WORDS: Record<DayMark, () => string> = {
+  rain: m.weather_news_rain,
+  snow: m.weather_news_snow,
+  both: m.weather_news_both,
+};
 
 /** A `LocalDate` as the picker's day: midnight of that day on the device's own clock, which is all the picker reads. */
 const dayOf = (date: LocalDate): Date => {
@@ -35,6 +46,7 @@ export function DatePicker({
   initialMonth,
   hint,
   selected,
+  marks,
 }: {
   readonly onSelect: (date: LocalDate) => void;
   /** The day that is chosen now, drawn as chosen (a picker whose choice is not the end of it). */
@@ -43,7 +55,31 @@ export function DatePicker({
   readonly initialMonth?: YearMonth;
   /** One line under the month, for a rule the picker enforces. */
   readonly hint?: string;
+  /** Days with rain or snow, marked under their numbers (the place of a plan is chosen with the weather in sight). */
+  readonly marks?: ReadonlyMap<LocalDate, DayMark>;
 }) {
+  /* the day button is one component for as long as the marks are the same, so the month is not drawn anew */
+  const components = useMemo(
+    () => ({
+      DayButton: (props: ComponentProps<typeof CalendarDayButton>) => {
+        const mark = marks?.get(dateOf(props.day.date));
+        return (
+          <CalendarDayButton {...props}>
+            {props.children}
+            {mark !== undefined && (
+              <span
+                aria-hidden
+                className="absolute bottom-1 left-1/2 -translate-x-1/2 text-muted-foreground"
+              >
+                {mark === "snow" ? <IconSnow size={12} /> : <IconUmbrella size={12} />}
+              </span>
+            )}
+          </CalendarDayButton>
+        );
+      },
+    }),
+    [marks],
+  );
   return (
     <div className="flex flex-col gap-2">
       <Calendar
@@ -57,6 +93,7 @@ export function DatePicker({
         defaultMonth={dayOf(firstDayOf(initialMonth ?? monthOf(min)))}
         today={dayOf(todayOf())}
         weekStartsOn={0}
+        {...(marks === undefined ? {} : { components })}
         showOutsideDays={false}
         formatters={{
           formatCaption: (month) => formatMonthTitle(monthOf(dateOf(month))),
@@ -67,7 +104,11 @@ export function DatePicker({
           labelNext: () => m.common_next_month(),
           labelNav: () => m.common_month_nav(),
           labelGrid: (month) => formatMonthTitle(monthOf(dateOf(month))),
-          labelDayButton: (day) => formatFullDate(dateOf(day)),
+          labelDayButton: (day) => {
+            const mark = marks?.get(dateOf(day));
+            const name = formatFullDate(dateOf(day));
+            return mark === undefined ? name : `${name}, ${MARK_WORDS[mark]()}`;
+          },
         }}
         // the cells are the 44px target, a row 8px under the one above
         className="self-center bg-transparent p-0 [--cell-size:--spacing(11)]"

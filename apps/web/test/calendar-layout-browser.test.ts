@@ -69,18 +69,78 @@ describe("app.calendar.01: the month is six rows that fill the window", () => {
   }
 });
 
-describe("app.calendar.07: turning the month", () => {
-  test("app.calendar.07: the height of a row is the same in a month of five weeks and of six", async () => {
+describe("app.calendar.07: the weeks of the month", () => {
+  const SHAPE = `(() => {
+    const grid = document.querySelector("[role=group][aria-label$='캘린더']");
+    const box = grid.getBoundingClientRect();
+    const cells = [...grid.querySelectorAll("button")];
+    const rows = new Set(cells.map((cell) => Math.round(cell.getBoundingClientRect().top)));
+    
+    return { height: Math.round(box.height), days: cells.length, rows: rows.size, cell: Math.round(cells[0].getBoundingClientRect().height), tiles: grid.lastElementChild.children.length };
+  })()`;
+  interface Shape {
+    readonly height: number;
+    readonly days: number;
+    readonly rows: number;
+    readonly cell: number;
+    readonly tiles: number;
+  }
+
+  test("app.calendar.07: a month of five weeks draws five rows and one of six draws six, no row is empty, and the calendar is as high in both", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
-    const tab = await lab.openCalendar(390, 844);
-    const heightOfRow = `(() => { const cells = [...document.querySelectorAll("[role=group][aria-label$='캘린더'] button")]; return Math.round(cells[0].getBoundingClientRect().height); })()`;
-    const five = await tab.evaluate<number>(heightOfRow);
-    await tab.evaluate("document.querySelector(\"button[aria-label='다음 달']\").click()");
-    await tab.evaluate(
-      `new Promise((resolve) => { const ask = () => document.querySelector("h1").textContent.includes("12") ? resolve(true) : requestAnimationFrame(ask); ask(); })`,
-    );
-    await tab.evaluate(`new Promise((resolve) => setTimeout(resolve, 600))`);
-    const six = await tab.evaluate<number>(heightOfRow);
-    expect(Math.abs(five - six)).toBeLessThanOrEqual(1);
+    // 2026-11 begins on a Sunday and has 30 days (five weeks); 2026-08 begins on a Saturday and has 31 (six)
+    const five = await (await lab.openCalendar(390, 844, "2026-11")).evaluate<Shape>(SHAPE);
+    const six = await (await lab.openCalendar(390, 844, "2026-08")).evaluate<Shape>(SHAPE);
+    expect(five.rows).toBe(5);
+    expect(six.rows).toBe(6);
+    // every cell is a day of the month: no empty row under the last day
+    expect(five.days).toBe(30);
+    expect(six.days).toBe(31);
+    expect(five.tiles).toBe(35);
+    expect(six.tiles).toBe(42);
+    // the window is shared by the weeks: the calendar is as high, a cell is taller with five
+    expect(Math.abs(five.height - six.height)).toBeLessThanOrEqual(1);
+    expect(five.cell).toBeGreaterThan(six.cell + 10);
   }, 120_000);
+
+  test("app.calendar.07: 다가오는 날 is not on the first screen, not even a line of it behind the tab bar, and at the end of the scroll it is whole above the bar", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(390, 844, "2026-11");
+    const before = await tab.evaluate<Frame>(READ_FRAME);
+    expect(before.upcomingTop).not.toBeNull();
+    expect(before.upcomingTop ?? 0).toBeGreaterThanOrEqual(before.innerHeight);
+    await tab.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)");
+    await tab.evaluate("new Promise((resolve) => setTimeout(resolve, 400))");
+    const seen = await tab.evaluate<{ last: number; bar: number }>(`(() => {
+      const section = [...document.querySelectorAll("section")].find((each) => each.querySelector("h2")?.textContent.includes("다가오는 날"));
+      const bar = document.querySelector("nav").getBoundingClientRect();
+      const rows = [...section.querySelectorAll("li")];
+      return { last: rows[rows.length - 1].getBoundingClientRect().bottom, bar: bar.top };
+    })()`);
+    expect(seen.last).toBeLessThanOrEqual(seen.bar);
+  }, 120_000);
+});
+
+describe("app.calendar.09: what a day tile holds fits in it", () => {
+  for (const [width, height] of [
+    [390, 740],
+    [690, 740],
+    [390, 844],
+  ] as const) {
+    test(`app.calendar.09: at ${width}×${height} no tile has more in it than its height holds, and the places and +N개 do not touch`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      const tab = await lab.openCalendar(width, height, "2026-11");
+      const over = await tab.evaluate<ReadonlyArray<string>>(`(() => {
+        const grid = document.querySelector("[role=group][aria-label$='캘린더']");
+        return [...grid.querySelectorAll("button")].flatMap((cell) => {
+          const box = cell.getBoundingClientRect();
+          const cut = cell.scrollHeight > cell.clientHeight + 1;
+          const parts = [...cell.querySelectorAll("span[aria-hidden]")].map((each) => each.getBoundingClientRect()).filter((r) => r.height > 0);
+          const lowest = Math.max(0, ...parts.map((r) => r.bottom));
+          return cut || lowest > box.bottom + 1 ? [cell.getAttribute("aria-label")] : [];
+        });
+      })()`);
+      expect(over).toEqual([]);
+    }, 120_000);
+  }
 });

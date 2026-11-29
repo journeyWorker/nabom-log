@@ -2,15 +2,20 @@ import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useDayRecord } from "~/entities/day-record/index.ts";
 import {
+  blockOf,
   bonusOn,
   countedOn,
+  firstSight,
+  LABEL_LEAD,
+  PASSED_LINE_PX,
   rowsOn,
   summarize,
+  toPx,
   useScheduleActions,
   type Entry,
 } from "~/entities/plan-item/index.ts";
 import { InstallGuide } from "~/features/install-guide/index.ts";
-import { DayWeather, WeatherLines } from "~/features/weather/index.ts";
+import { DayWeather, RainBands, WeatherLines } from "~/features/weather/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, monthOf, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
@@ -18,7 +23,6 @@ import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.t
 import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
-import { blockOf, firstSight, LABEL_LEAD, PASSED_LINE_PX, toPx } from "../model/day-axis.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
 import { useEveningAsk } from "../model/use-evening-ask.ts";
@@ -45,7 +49,6 @@ import { useDayPlacing } from "../model/use-day-placing.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
 import { HeldLine } from "./held-line.tsx";
 import { SidePlace } from "./side-place.tsx";
-import { TimeAdjustSheet } from "./time-adjust-sheet.tsx";
 
 /** What names the door to the look back, for the focus to come back to when the day is. */
 const FACE_OPENER = "face-spot";
@@ -70,12 +73,15 @@ export function DayPage({
   date,
   selected,
   embedded = false,
+  onOpenEntry,
 }: {
   readonly date: LocalDate;
   /** The day stands in the column beside the calendar: no head, install guide or week strip, and no column of its own. */
   readonly embedded?: boolean;
   /** The id of the row of the day that is open (`/day/$date/items/$id`): its page is the column at the right from 600px, the whole screen under it. */
   readonly selected?: string | undefined;
+  /** Where a press on a block goes when the day is not a tab of its own (beside the calendar: the plan opens in the same column). */
+  readonly onOpenEntry?: (entry: Entry) => void;
 }) {
   const online = useOnline();
   const owner = useViewer().data?.id;
@@ -97,7 +103,7 @@ export function DayPage({
   const [added, setAdded] = useState(0);
   const dayRecord = useDayRecord(date);
   const written = dayRecord.record.mood !== undefined;
-  const ask = useEveningAsk(date, { status: dayRecord.status, online, written });
+  const ask = useEveningAsk(date, { status: dayRecord.status, written });
 
   /* the to-dos that hang on an event are named by it where they stand on a day (`생일 · 선물 고르기`) */
   const { entries: all, unplaced } = useNamedEntries(result.snapshot);
@@ -161,9 +167,7 @@ export function DayPage({
     }
   };
 
-  /* the to-dos in hand, the blocks whose time is set, and what is put on the day */
-  const placing = useDayPlacing(date, lines);
-  const { held, setHeld } = placing;
+  const placing = useDayPlacing(date);
   /* the page is a screen of its own: the opener is named first, so the focus is back on it when the day is */
   const open = (to: NavigateOptions, opener: string): void => {
     remember(opener);
@@ -171,10 +175,12 @@ export function DayPage({
     void navigate(selected === undefined ? to : { ...to, replace: true });
   };
   const openEntry = (entry: Entry): void =>
-    open(
-      { to: "/day/$date/items/$id", params: { date: entry.on, id: entryIdOf(entry) } },
-      entry.key,
-    );
+    onOpenEntry !== undefined
+      ? onOpenEntry(entry)
+      : open(
+          { to: "/day/$date/items/$id", params: { date: entry.on, id: entryIdOf(entry) } },
+          entry.key,
+        );
   const openReview = (): void => {
     remember(FACE_OPENER);
     void navigate({ to: "/day/$date/review", params: { date } });
@@ -236,7 +242,7 @@ export function DayPage({
           weather={<DayWeather date={date} />}
         />
         <WeatherLines date={date} entries={rows} />
-        <HeldLine item={held[0]} onCancel={() => setHeld([])} />
+        <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
         <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} />
         <div
           ref={scroll.ref}
@@ -250,7 +256,7 @@ export function DayPage({
         >
           {scroll.passed && (
             <PassedLine
-              text={foldedParts.length > 0 ? foldedParts.join(" · ") : m.day_fold_open()}
+              text={foldedParts.length > 0 ? foldedParts.join(" · ") : m.day_fold_empty()}
               onPress={scroll.toBand}
             />
           )}
@@ -300,9 +306,12 @@ export function DayPage({
 
           {!unreachable && (
             <TimeAxis
+              date={date}
               blocks={blocks}
               now={isToday ? now : undefined}
+              empty={result.status === "success" && lines.length === 0}
               {...placing.axis}
+              rain={<RainBands date={date} />}
               onToggle={toggle}
               onOpen={openEntry}
               onCreate={({ title, start, end }) =>
@@ -359,7 +368,6 @@ export function DayPage({
           if (deferred !== undefined) void actions.postpone(deferred, to);
         }}
       />
-      <TimeAdjustSheet {...placing.sheet} now={isToday ? now : undefined} />
     </Frame>
   );
   if (embedded) return body;
@@ -380,8 +388,8 @@ export function DayPage({
             key={selected}
             date={date}
             id={selected}
-            heldId={held[0]?.id}
-            onHold={setHeld}
+            heldId={placing.side.heldId}
+            onHold={placing.side.onHold}
           />
         )
       }

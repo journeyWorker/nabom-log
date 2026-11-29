@@ -54,7 +54,7 @@ export function DayFrame({ date = todayOf() }: { readonly date?: string }) {
 
 /**
  * The paper while the app opens and the person is being read: this month's head, its empty frame and the tabs, in the
- * places the calendar will put them, so nothing jumps when the real screen comes: the head and six rows are the height of the
+ * places the calendar will put them, so nothing jumps when the real screen comes: the head and the weeks are the height of the
  * window between the head and the tabs, as the calendar's are.
  */
 export function AppFrame({
@@ -62,7 +62,7 @@ export function AppFrame({
   below,
 }: {
   readonly month?: YearMonth;
-  /** What is under the six rows, seen by scrolling (a test puts a long body there: the head must stay over it). */
+  /** What is under the weeks, seen by scrolling (a test puts a long body there: the head must stay over it). */
   readonly below?: ReactNode;
 }) {
   const { year, month: monthNumber } = partsOf(`${month}-01`);

@@ -26,6 +26,7 @@ export {
 } from "./outbox.ts";
 export { clearDraft, loadDraft, saveDraft, textDraftKey, textOfWrite } from "./drafts.ts";
 export { onAppliedElsewhere } from "./elsewhere.ts";
+export { rememberedName, rememberReadNames } from "./names.ts";
 export { handOverDraft } from "./hand-over.ts";
 export { usePageDraft, type PageDraft } from "./use-page-draft.ts";
 export { fullReasonOf, useRefusalsAt } from "./rejections.ts";
@@ -39,6 +40,7 @@ export {
   previewOf,
   subjectIdOf,
   writtenTextOf,
+  changeOfRecord,
 } from "./records.ts";
 export { UnsentMark, useUnsentAt } from "./unsent.tsx";
 export { RefusalLines } from "./refusal-lines.tsx";

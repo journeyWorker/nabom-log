@@ -36,6 +36,7 @@ import { Route as AppSettingsExportRouteImport } from './routes/_app.settings.ex
 import { Route as AppSettingsImportRouteImport } from './routes/_app.settings.import'
 import { Route as AppSomedayIndexRouteImport } from './routes/_app.someday.index'
 import { Route as AppSomedayIdRouteImport } from './routes/_app.someday.$id'
+import { Route as AppSomedayPlaceRouteImport } from './routes/_app.someday.place'
 import { Route as AppDayDateIndexRouteImport } from './routes/_app.day.$date.index'
 import { Route as AppDayDateReviewRouteImport } from './routes/_app.day.$date.review'
 import { Route as AppSettingsTokensIndexRouteImport } from './routes/_app.settings.tokens.index'
@@ -182,6 +183,11 @@ const AppSomedayIdRoute = AppSomedayIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AppSomedayRoute,
 } as any)
+const AppSomedayPlaceRoute = AppSomedayPlaceRouteImport.update({
+  id: '/place',
+  path: '/place',
+  getParentRoute: () => AppSomedayRoute,
+} as any)
 const AppDayDateIndexRoute = AppDayDateIndexRouteImport.update({
   id: '/$date/',
   path: '/$date/',
@@ -262,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/settings/export': typeof AppSettingsExportRoute
   '/settings/import': typeof AppSettingsImportRoute
   '/someday/$id': typeof AppSomedayIdRoute
+  '/someday/place': typeof AppSomedayPlaceRoute
   '/day/': typeof AppDayIndexRoute
   '/routines/': typeof AppRoutinesIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/settings/export': typeof AppSettingsExportRoute
   '/settings/import': typeof AppSettingsImportRoute
   '/someday/$id': typeof AppSomedayIdRoute
+  '/someday/place': typeof AppSomedayPlaceRoute
   '/day': typeof AppDayIndexRoute
   '/routines': typeof AppRoutinesIndexRoute
   '/settings': typeof AppSettingsIndexRoute
@@ -339,6 +347,7 @@ export interface FileRoutesById {
   '/_app/settings/export': typeof AppSettingsExportRoute
   '/_app/settings/import': typeof AppSettingsImportRoute
   '/_app/someday/$id': typeof AppSomedayIdRoute
+  '/_app/someday/place': typeof AppSomedayPlaceRoute
   '/_app/day/': typeof AppDayIndexRoute
   '/_app/routines/': typeof AppRoutinesIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
@@ -380,6 +389,7 @@ export interface FileRouteTypes {
     | '/settings/export'
     | '/settings/import'
     | '/someday/$id'
+    | '/someday/place'
     | '/day/'
     | '/routines/'
     | '/settings/'
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/settings/export'
     | '/settings/import'
     | '/someday/$id'
+    | '/someday/place'
     | '/day'
     | '/routines'
     | '/settings'
@@ -456,6 +467,7 @@ export interface FileRouteTypes {
     | '/_app/settings/export'
     | '/_app/settings/import'
     | '/_app/someday/$id'
+    | '/_app/someday/place'
     | '/_app/day/'
     | '/_app/routines/'
     | '/_app/settings/'
@@ -670,6 +682,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSomedayIdRouteImport
       parentRoute: typeof AppSomedayRoute
     }
+    '/_app/someday/place': {
+      id: '/_app/someday/place'
+      path: '/place'
+      fullPath: '/someday/place'
+      preLoaderRoute: typeof AppSomedayPlaceRouteImport
+      parentRoute: typeof AppSomedayRoute
+    }
     '/_app/day/$date/': {
       id: '/_app/day/$date/'
       path: '/$date'
@@ -769,6 +788,7 @@ const AppDayRouteWithChildren =
 
 interface AppSomedayRouteChildren {
   AppSomedayIdRoute: typeof AppSomedayIdRoute
+  AppSomedayPlaceRoute: typeof AppSomedayPlaceRoute
   AppSomedayIndexRoute: typeof AppSomedayIndexRoute
   AppSomedayRoutinesIdRoute: typeof AppSomedayRoutinesIdRoute
   AppSomedayRoutinesNewRoute: typeof AppSomedayRoutinesNewRoute
@@ -778,6 +798,7 @@ interface AppSomedayRouteChildren {
 
 const AppSomedayRouteChildren: AppSomedayRouteChildren = {
   AppSomedayIdRoute: AppSomedayIdRoute,
+  AppSomedayPlaceRoute: AppSomedayPlaceRoute,
   AppSomedayIndexRoute: AppSomedayIndexRoute,
   AppSomedayRoutinesIdRoute: AppSomedayRoutinesIdRoute,
   AppSomedayRoutinesNewRoute: AppSomedayRoutinesNewRoute,

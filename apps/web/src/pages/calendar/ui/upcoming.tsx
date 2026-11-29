@@ -11,8 +11,8 @@ const awayText = (away: number): string =>
       : m.calendar_upcoming_away({ count: away });
 
 /**
- * `다가오는 날`: the events, important plans and red days of the next 30 days, three at most, under the calendar (it is
- * seen by scrolling the calendar up). A row opens that day. With none there is nothing here, not even the name.
+ * `다가오는 날`: the events, important plans and red days of the next 30 days, three at most, under the calendar, past the foot of the first screen (it is
+ * seen by scrolling the calendar up: its top is where the tab bar ends, so no line of it shows behind the bar). A row opens that day. With none there is nothing here, not even the name.
  */
 export function Upcoming({
   days,
@@ -23,7 +23,10 @@ export function Upcoming({
 }) {
   if (days.length === 0) return null;
   return (
-    <section aria-label={m.calendar_upcoming_title()} className="flex flex-col px-page pt-4">
+    <section
+      aria-label={m.calendar_upcoming_title()}
+      className="flex flex-col px-page pt-[max(1rem,calc(var(--bar-room,0px)+env(safe-area-inset-bottom)))]"
+    >
       <h2 className="text-title font-bold">{m.calendar_upcoming_title()}</h2>
       <ul className="flex flex-col">
         {days.map((day) => (

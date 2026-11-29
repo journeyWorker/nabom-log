@@ -33,7 +33,12 @@ export function DiaryField({
   if (!field.ready) return <LocalWait className="h-36 w-full rounded-control" />;
   return (
     <div ref={field.frame} className="flex flex-col gap-1">
-      <TextArea label={m.record_diary_label()} value={field.text} onValueChange={field.onChange} />
+      <TextArea
+        label={m.record_diary_label()}
+        value={field.text}
+        onValueChange={field.onChange}
+        large
+      />
       <FieldFoot
         kind="diary"
         date={date}

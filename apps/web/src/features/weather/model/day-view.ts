@@ -95,7 +95,8 @@ export interface DayWeatherView {
 }
 
 /**
- * Today: `5° 체감 1°` over `저녁에 눈`; another day the forecast reaches: `3° / 16°` over `구름많음`; a day of the mid-term
+ * Today: `5° 체감 1°` over `저녁에 눈` (the temperature and the feels-like are what was measured last when the server has it,
+ * and rain or snow now, as measured, is said first: `지금 비`); another day the forecast reaches: `3° / 16°` over `구름많음`; a day of the mid-term
  * forecast: `4° / 10°` over `흐리고 비`. The second line is the rain or snow when there is some, else `자외선 주의` when the
  * index is high in what is left of the day, else the sky. A day with no number to say is nothing.
  */
@@ -110,11 +111,14 @@ export const dayView = (
     min !== undefined && max !== undefined
       ? m.weather_range({ min: Math.round(min), max: Math.round(max) })
       : undefined;
-  const now = isToday ? hourAt(hours, nowHour) : undefined;
-  const temp = now?.temp;
+  /* today's now is what was measured last when the server has it (`day.now`), else the hour of the forecast that holds it */
+  const measured = isToday ? day.now : undefined;
+  const hourNow = isToday ? hourAt(hours, nowHour) : undefined;
+  const temp = measured?.temp ?? hourNow?.temp;
+  const nowFeel = measured?.temp === undefined ? hourNow?.feel : measured.feel;
   const feel =
-    temp !== undefined && now?.feel !== undefined && feelShown(temp, now.feel)
-      ? Math.round(now.feel)
+    temp !== undefined && nowFeel !== undefined && feelShown(temp, nowFeel)
+      ? Math.round(nowFeel)
       : undefined;
   const headline =
     temp === undefined
@@ -128,7 +132,10 @@ export const dayView = (
   const detail =
     day.source === "mid"
       ? midText(day.parts ?? [])
-      : (precipPhrase(hours, from) ??
+      : ((measured !== undefined && measured.pty !== 0
+          ? m.weather_now_precip({ word: precipWord(measured.pty) })
+          : undefined) ??
+        precipPhrase(hours, from) ??
         (caution ? m.weather_uv_caution() : undefined) ??
         daySky(hours));
   const whole = [

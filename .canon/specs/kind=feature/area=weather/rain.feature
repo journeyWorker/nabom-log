@@ -165,3 +165,25 @@ Feature: weather rain
     Given 울릉군에서 엿새 뒤 일정과 모레 일정이 있고 둘 다 비가 온다
     When 소식을 읽는다
     Then 모레 일정에만 걸린다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:42:24Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
+  @subject:weather
+  @lane:behavior
+  @case:happy
+  @flow:weather-rain.F6
+  @weather.rain.16
+  Scenario: 다른 날로 옮긴 일정은 새 날로 다시 판단되고 남은 자취에는 소식이 없으며 비 오는 날로 되돌리면 소식이 다시 걸린다
+    Given 모레 오후 야외 일정에 비 소식이 걸려 있다
+    When 맑은 날로 옮기고 다시 비 오는 날로 옮긴다
+    Then 맑은 날로 옮기면 소식이 없고 비 오는 날로 되돌리면 새 일정에 소식이 걸린다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:07:02Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
+  @subject:weather
+  @lane:behavior
+  @case:failure
+  @flow:weather-rain.F6
+  @weather.rain.17
+  Scenario: 서버가 거절한 옮기기는 일정과 그 소식을 그대로 둔다
+    Given 모레 오후 야외 일정에 비 소식이 걸려 있다
+    When 지난 날로 옮기려 한다
+    Then 서버가 거절하고 일정과 그 소식이 그대로다

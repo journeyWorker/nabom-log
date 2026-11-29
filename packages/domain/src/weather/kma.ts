@@ -6,8 +6,11 @@ import type {
   MidLandDay,
   MidPart,
   MidTa,
+  Pty,
   ShortForecast,
   ShortHour,
+  UltraForecastBody,
+  UltraNowBody,
   UvForecast,
   UvPoint,
   Zone,
@@ -181,6 +184,114 @@ export const parseShort = (
     ...(highs.has(on) ? { max: highs.get(on) as number } : {}),
   }));
   return Result.succeed({ base, hours, extremes });
+};
+
+/** The precipitation type of the ultra-short-term services: 5 (drizzle), 6 (drizzle and sleet) and 7 (snow flurries) are rain, rain and snow, and snow. */
+const ULTRA_PTY: ReadonlyMap<number, Pty> = new Map<number, Pty>([
+  [0, 0],
+  [1, 1],
+  [2, 2],
+  [3, 3],
+  [5, 1],
+  [6, 2],
+  [7, 3],
+]);
+
+const NO_RAIN = new Set(["", "0", "강수없음"]);
+
+const UltraNcstItem = Schema.Struct({
+  baseDate: Schema.String,
+  baseTime: Schema.String,
+  category: Schema.String,
+  obsrValue: Schema.Unknown,
+});
+const decodeUltraNcstItem = Schema.decodeUnknownResult(UltraNcstItem);
+
+/**
+ * The ultra-short-term observation (`getUltraSrtNcst`) of a grid: one value a row, measured on the hour `base`. `T1H` is the
+ * temperature, `REH` the humidity, `WSD` the wind, `RN1` the rain of the hour and `PTY` the precipitation type.
+ */
+export const parseUltraNcst = (
+  items: ReadonlyArray<unknown>,
+): Result.Result<UltraNowBody, KmaFailure> => {
+  const values = new Map<string, unknown>();
+  let base: string | undefined;
+  for (const raw of items) {
+    const row = decodeUltraNcstItem(raw);
+    if (Result.isFailure(row))
+      return Result.fail(failure("unreadable", "a row of the observation does not read"));
+    base ??= `${dayOfCompact(row.success.baseDate)}T${row.success.baseTime.slice(0, 2)}`;
+    values.set(row.success.category, row.success.obsrValue);
+  }
+  if (base === undefined) return Result.fail(failure("no-data", "the observation has no rows"));
+  const temp = numberOf(values.get("T1H"));
+  const humidity = intOf(values.get("REH"));
+  const wind = numberOf(values.get("WSD"));
+  const rain = values.get("RN1");
+  const pty = ULTRA_PTY.get(intOf(values.get("PTY")) ?? 0) ?? 0;
+  return Result.succeed({
+    base,
+    ...(temp === undefined ? {} : { temp }),
+    ...(humidity === undefined || humidity < 0 || humidity > 100 ? {} : { humidity }),
+    ...(wind === undefined ? {} : { wind }),
+    ...(typeof rain === "string" && !NO_RAIN.has(rain) ? { rain } : {}),
+    pty,
+  });
+};
+
+/**
+ * The ultra-short-term forecast (`getUltraSrtFcst`) of a grid: the six hours after the issue, one hour each. The service
+ * words the issue as the hour (`1000`) though it is made at half past it.
+ */
+export const parseUltraFcst = (
+  items: ReadonlyArray<unknown>,
+): Result.Result<UltraForecastBody, KmaFailure> => {
+  const cells = new Map<string, Cell>();
+  let base: string | undefined;
+  for (const raw of items) {
+    const row = decodeShortItem(raw);
+    if (Result.isFailure(row))
+      return Result.fail(
+        failure("unreadable", "a row of the ultra-short-term forecast does not read"),
+      );
+    const { baseDate, baseTime, category, fcstDate, fcstTime, fcstValue } = row.success;
+    base ??= `${dayOfCompact(baseDate)}T${baseTime.slice(0, 2)}`;
+    const key = `${fcstDate}${fcstTime}`;
+    const cell = cells.get(key) ?? {
+      on: dayOfCompact(fcstDate),
+      hour: Number(fcstTime.slice(0, 2)),
+      values: new Map(),
+    };
+    cell.values.set(category, fcstValue);
+    cells.set(key, cell);
+  }
+  if (base === undefined)
+    return Result.fail(failure("no-data", "the ultra-short-term forecast has no rows"));
+  const hours = [...cells.values()]
+    .toSorted((a, b) => (a.on === b.on ? a.hour - b.hour : a.on < b.on ? -1 : 1))
+    .map((cell): ShortHour => {
+      const temp = numberOf(cell.values.get("T1H"));
+      const pop = intOf(cell.values.get("POP"));
+      const sky = intOf(cell.values.get("SKY"));
+      const wind = numberOf(cell.values.get("WSD"));
+      const humidity = intOf(cell.values.get("REH"));
+      const rain = cell.values.get("RN1");
+      const skyValue = SKY_VALUES.find((each) => each === sky);
+      return {
+        on: cell.on,
+        hour: cell.hour,
+        span: 1,
+        ...(temp === undefined ? {} : { temp }),
+        ...(pop === undefined || pop < 0 || pop > 100 ? {} : { pop }),
+        pty: ULTRA_PTY.get(intOf(cell.values.get("PTY")) ?? 0) ?? 0,
+        ...(typeof rain === "string" && !NO_RAIN.has(rain) ? { rain } : {}),
+        ...(skyValue === undefined ? {} : { sky: skyValue }),
+        ...(wind === undefined ? {} : { wind }),
+        ...(humidity === undefined || humidity < 0 || humidity > 100 ? {} : { humidity }),
+        source: "ultra",
+      };
+    });
+  return Result.succeed({ base, hours });
 };
 
 const decodeUvItem = Schema.decodeUnknownResult(Schema.Struct({ date: Schema.String }));

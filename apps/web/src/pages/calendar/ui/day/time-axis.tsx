@@ -1,38 +1,28 @@
-import { useMemo, useState, type MouseEvent } from "react";
-import type { Entry } from "~/entities/plan-item/index.ts";
+import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  AXIS_TOP_ROOM,
+  hourName,
+  layoutDay,
+  minuteOfPress,
+  newSlot,
+  toPx,
+  toTime,
+  type Entry,
+  type Span,
+  type TimeBlock as Block,
+} from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
-import {
-  AXIS_TOP_ROOM,
-  layoutDay,
-  newSlot,
-  toPx,
-  toTime,
-  type TimeBlock as Block,
-} from "../../model/day-axis.ts";
-import type { Span } from "../../model/time-steps.ts";
+import type { LocalDate } from "~/shared/lib/dates.ts";
+import { useAxisDraft } from "../../model/use-axis-draft.ts";
 import { NewBlock, TimeBlock } from "./time-block.tsx";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-
 /** An hour's label is left out where the line of now is this near (px): the `지금` label stands there. */
 const LABEL_CLEAR = 22;
-
-const hourName = (hour: number): string =>
-  m.day_hour({
-    meridiem: (hour >= 12 ? m.time_pm : m.time_am)(),
-    hour: hour % 12 === 0 ? 12 : hour % 12,
-  });
-
-/** The minute a press at `clientY` is at inside the hour button: 0 or 30 (a press that has no place, a key, is the hour). */
-const minuteOfPress = (event: MouseEvent<HTMLElement>): number => {
-  const box = event.currentTarget.getBoundingClientRect();
-  if (event.detail === 0 || box.height === 0) return 0;
-  return event.clientY - box.top >= box.height / 2 ? 30 : 0;
-};
 
 /** The line of now across today's axis, behind the blocks, with its label in the column of the hours so no block is over it. */
 function NowLine({ at }: { readonly at: number }) {
@@ -41,7 +31,7 @@ function NowLine({ at }: { readonly at: number }) {
       aria-hidden
       data-slot="now-line"
       style={{ top: toPx(at) }}
-      className="pointer-events-none absolute inset-x-0 z-0 flex items-center"
+      className="pointer-events-none absolute inset-x-0 z-0 flex h-0 items-center"
     >
       <span className="tabular flex h-5 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-caption font-bold text-primary-foreground">
         {m.day_now()}
@@ -58,30 +48,34 @@ function NowLine({ at }: { readonly at: number }) {
  * begins the block at the half hour before it; a title and Enter keep it there.
  */
 export function TimeAxis({
+  date,
   blocks,
   now,
-  adjusting,
+  empty,
   held,
   ghost,
+  rain,
   onToggle,
   onOpen,
-  onAdjust,
   onCommit,
   onPlace,
   onCreate,
 }: {
+  /** The day the axis is of: its new block is kept for it. */
+  readonly date: LocalDate;
   readonly blocks: ReadonlyArray<Block>;
   /** Minutes since midnight when the day is today: the line of now is drawn; `undefined` for any other day. */
   readonly now: number | undefined;
-  /** The block whose time is being set in `시간 맞추기`: it stands where the buttons have put it, not yet kept. */
-  readonly adjusting: { readonly key: string; readonly span: Span } | undefined;
+  /** The day has no plan: the free place of the next hour says `일정 넣기`, once. */
+  readonly empty: boolean;
   /** A to-do is in hand: a press on a free place puts it there. */
   readonly held: boolean;
   /** Where a row that is dragged over the axis would land: its outline. */
   readonly ghost: Span | undefined;
+  /** The strip of the hours with rain or snow, laid in the axis's box (it is the weather's, not the axis's). */
+  readonly rain?: ReactNode;
   readonly onToggle: (entry: Entry) => void;
   readonly onOpen: (entry: Entry) => void;
-  readonly onAdjust: (entry: Entry) => void;
   /** A block was dragged: the new time (a plan that is done changes its real time). */
   readonly onCommit: (entry: Entry, span: Span) => Promise<unknown>;
   readonly onPlace: (slot: Span) => void;
@@ -92,7 +86,7 @@ export function TimeAxis({
     readonly end: string;
   }) => Promise<boolean>;
 }) {
-  const [draft, setDraft] = useState<{ start: number; end: number; title: string } | undefined>();
+  const [draft, setDraft] = useAxisDraft(date);
   const [selected, setSelected] = useState<string | undefined>(undefined);
   const [dragging, setDragging] = useState<{ key: string; span: Span } | undefined>(undefined);
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
@@ -111,6 +105,12 @@ export function TimeAxis({
       if (!next.delete(key)) next.add(key);
       return next;
     });
+  const hintHour =
+    empty && draft === undefined
+      ? now === undefined
+        ? 9
+        : Math.min(23, Math.floor(now / 60) + 1)
+      : undefined;
 
   return (
     <div
@@ -123,6 +123,7 @@ export function TimeAxis({
         if (event.key === "Escape" && selected !== undefined) setSelected(undefined);
       }}
     >
+      {/* the day has nothing on it: one faint place says what a press here does, at the next hour (the first of a morning when the day is not today) */}
       {HOURS.map((hour) => {
         const near = now !== undefined && Math.abs(toPx(now) - toPx(hour * 60)) < LABEL_CLEAR;
         return (
@@ -143,9 +144,13 @@ export function TimeAxis({
             </span>
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-y-px right-page left-14 flex items-center justify-center rounded-surface text-muted-foreground opacity-0 transition-opacity duration-75 group-active:bg-tile group-active:opacity-100 motion-reduce:transition-none"
+              className={cx(
+                "pointer-events-none absolute inset-y-px right-page left-14 flex items-center justify-center gap-1 rounded-surface text-label text-muted-foreground transition-opacity duration-75 group-active:bg-tile group-active:opacity-100 motion-reduce:transition-none",
+                hour === hintHour ? "opacity-60" : "opacity-0",
+              )}
             >
               <IconPlus size={20} />
+              {hour === hintHour && m.day_slot_hint()}
             </span>
           </Pressable>
         );
@@ -154,6 +159,7 @@ export function TimeAxis({
         className="pointer-events-none absolute right-0 bottom-0 left-0"
         style={{ top: AXIS_TOP_ROOM }}
       >
+        {rain}
         {now !== undefined && <NowLine at={now} />}
         <ul className="absolute inset-y-0 right-page left-14">
           {clusters.flatMap((cluster) =>
@@ -164,16 +170,9 @@ export function TimeAxis({
                   key={key}
                   placed={placed}
                   selected={selected === key}
-                  preview={
-                    dragging?.key === key
-                      ? dragging.span
-                      : adjusting?.key === key
-                        ? adjusting.span
-                        : undefined
-                  }
+                  preview={dragging?.key === key ? dragging.span : undefined}
                   onToggle={onToggle}
                   onOpen={onOpen}
-                  onAdjust={onAdjust}
                   onSelect={(entry) => setSelected(entry.key)}
                   onPreview={(at, span) =>
                     setDragging(span === undefined ? undefined : { key: at, span })
@@ -221,7 +220,7 @@ export function TimeAxis({
               start={draft.start}
               end={draft.end}
               title={draft.title}
-              onTitle={(title) => setDraft((now) => (now === undefined ? now : { ...now, title }))}
+              onTitle={(title) => setDraft({ ...draft, title })}
               onCancel={() => setDraft(undefined)}
               onKeep={async (title) => {
                 const kept = await onCreate({

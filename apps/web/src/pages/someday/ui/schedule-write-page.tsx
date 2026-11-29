@@ -1,3 +1,4 @@
+import { useCellWeather } from "~/features/weather/index.ts";
 import { useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -40,6 +41,7 @@ function ScheduleForm() {
   });
   const [error, setError] = useState<string | undefined>(undefined);
   const [day, setDay] = useState<LocalDate>(todayOf());
+  const marks = useCellWeather();
   const [waiting, setWaiting] = useState(false);
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
@@ -82,7 +84,7 @@ function ScheduleForm() {
         maxLength={100}
         autoFocus
       />
-      <DatePicker selected={day} onSelect={setDay} />
+      <DatePicker selected={day} onSelect={setDay} marks={marks} />
       <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
         <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
         <Button

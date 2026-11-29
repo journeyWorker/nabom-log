@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T02:38:28.147928Z",
+  "attachments": [
+    {
+      "case": "app.place.11: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 가장 빨라도 초당 240px을 넘지 않아 오후 11시까지 쓸려 가지 않는다 > app.place.11: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 가장 빨라도 초당 240px을 넘지 않아 오후 11시까지 쓸려 가지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "1c796fdd41392e7b69f9ae3ae9c0e760347abac1da6e0c81e889b6bbac050486"
+    }
+  ],
+  "code_tree": "580d3588f215f198770563ecdf8794ca7d68aa2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "cd905d5d265976fd8a28527c95b9fec1596b1892",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "app.place.11",
+  "schema": 1,
+  "staging_id": "87d4ca40",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

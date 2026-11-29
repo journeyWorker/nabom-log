@@ -51,7 +51,7 @@ export function FieldFoot({
             </motion.span>
           )}
         </AnimatePresence>
-        {text.length >= max && <span>{m.record_count({ count: text.length, max })}</span>}
+        {text.length > max * 0.9 && <span>{m.record_count({ count: text.length, max })}</span>}
       </p>
     </div>
   );

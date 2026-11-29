@@ -1,7 +1,10 @@
+import { useNavigate } from "@tanstack/react-router";
 import { MAX_CHILDREN, type ItemParent } from "@nabom/domain";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   datedEntries,
+  placeAddress,
+  placedAt,
   useChildren,
   useScheduleActions,
   type Entry,
@@ -19,9 +22,7 @@ import {
   TextField,
 } from "~/shared/ui/index.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { placedAt } from "../model/put-on-day.ts";
 import { TITLE_MAX } from "../model/schedule-fields.ts";
-import { PlaceSheet } from "./place-sheet.tsx";
 
 /** The parent a to-do of this row hangs on: the plan's chain (its first plan), or the day of a repeat. */
 export const parentOf = (entry: Entry): ItemParent =>
@@ -54,13 +55,14 @@ export function TodosSection({
 }: {
   readonly entry: Entry;
   /** The to-do that is held now, to be put on the axis. */
-  readonly heldId: string | undefined;
-  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+  readonly heldId?: string | undefined;
+  /** Beside the day's axis: holds the to-dos to be put on it. Without it the place screen opens. */
+  readonly onHold?: ((items: ReadonlyArray<PlanItem>) => void) | undefined;
 }) {
   const actions = useScheduleActions();
   const kids = useChildren(entry.childKey);
   const { columns } = useWindowClass();
-  const [sheet, setSheet] = useState<ReadonlyArray<PlanItem> | undefined>(undefined);
+  const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const event = entry.category === "anniversary";
   const items = kids.items ?? [];
@@ -81,9 +83,16 @@ export function TodosSection({
     wasAll.current = all;
   }, [all, kids.items, entry.title]);
 
+  /* the day's axis is beside the plan's page (the day tab, from 600px): the line is held and a free place of the axis is pressed. Anywhere else the place screen is opened holding them */
   const place = (list: ReadonlyArray<PlanItem>): void => {
-    if (columns >= 2) onHold(list);
-    else setSheet(list);
+    if (columns >= 2 && onHold !== undefined) onHold(list);
+    else
+      void navigate(
+        placeAddress(
+          list.map((item) => item.id),
+          { parent: entry.childKey },
+        ),
+      );
   };
   const toggle = (item: PlanItem): void => {
     const row = rowOf(item);
@@ -104,7 +113,7 @@ export function TodosSection({
   const head = event ? m.plan_todos_event() : m.plan_todos_plan();
   const action = event ? m.plan_todo_place() : m.plan_todo_place_apart();
   return (
-    <section aria-label={head} className="flex flex-col">
+    <section aria-label={head} className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-2">
         <SectionTitle>{head}</SectionTitle>
         {items.length > 0 && (
@@ -113,7 +122,7 @@ export function TodosSection({
           </span>
         )}
       </div>
-      <ul className="flex flex-col">
+      <ul className="flex flex-col gap-seam">
         {items.map((item) => {
           const at = whenOf(item);
           const checked = item.outcome === "done";
@@ -122,8 +131,8 @@ export function TodosSection({
               key={item.id}
               data-held={heldId === item.id ? "" : undefined}
               className={cx(
-                "flex min-h-row items-center gap-1 rounded-surface",
-                heldId === item.id && "ring-2 ring-selected-outline",
+                "flex min-h-row items-center gap-1 overflow-hidden rounded-chip bg-tile first:rounded-t-group last:rounded-b-group",
+                heldId === item.id && "outline-2 -outline-offset-2 outline-selected-outline",
               )}
             >
               <Pressable
@@ -165,39 +174,40 @@ export function TodosSection({
             </li>
           );
         })}
+        <li className="overflow-hidden rounded-chip bg-tile first:rounded-t-group last:rounded-b-group">
+          {/* not a form: this section stands inside the plan's own form, and Enter here writes the line, not the plan */}
+          <div
+            onKeyDown={(press) => {
+              if (press.key !== "Enter") return;
+              press.preventDefault();
+              add();
+            }}
+            className="flex min-h-row items-center gap-1"
+          >
+            <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
+              <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <IconPlus size={20} />
+              </span>
+            </span>
+            <TextField
+              label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+              hideLabel
+              placeholder={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+              enterKeyHint="done"
+              value={title}
+              onValueChange={setTitle}
+              maxLength={TITLE_MAX}
+              className="min-w-40 flex-1"
+            />
+          </div>
+        </li>
       </ul>
-      {/* not a form: this section stands inside the plan's own form, and Enter here writes the line, not the plan */}
-      <div
-        onKeyDown={(press) => {
-          if (press.key !== "Enter") return;
-          press.preventDefault();
-          add();
-        }}
-        className="flex min-h-row items-center gap-1"
-      >
-        <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
-          <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <IconPlus size={20} />
-          </span>
-        </span>
-        <TextField
-          label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-          hideLabel
-          placeholder={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-          enterKeyHint="done"
-          value={title}
-          onValueChange={setTitle}
-          maxLength={TITLE_MAX}
-          className="min-w-40 flex-1"
-        />
-      </div>
       {full && <p className="text-caption text-muted-foreground">{m.plan_todos_full()}</p>}
       {event && unplaced.length > 0 && (
         <Button variant="outline" size="touch" className="mt-2" onClick={() => place(unplaced)}>
           {m.plan_todos_place_all({ count: unplaced.length })}
         </Button>
       )}
-      <PlaceSheet targets={sheet} onClose={() => setSheet(undefined)} />
     </section>
   );
 }

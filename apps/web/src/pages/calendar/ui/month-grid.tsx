@@ -64,7 +64,7 @@ export function MonthGrid({
       month={month}
       label={m.calendar_grid_label({ year, month: monthNumber })}
       busy={loading}
-      renderDay={(date) => (
+      renderDay={(date, height) => (
         <DayCell
           date={date}
           isToday={date === today}
@@ -78,6 +78,7 @@ export function MonthGrid({
           hasPhoto={photoDays.has(date)}
           holiday={holidayByDay.get(date)}
           weather={weatherByDay.get(date)}
+          height={height}
           bands={bands}
           lanes={lanes}
           onSelect={onSelectDay}

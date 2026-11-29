@@ -54,7 +54,7 @@ export function WeekStrip({
         const by = turnOfDrag(info.offset);
         if (by !== 0) onStep(by);
       }}
-      className="grid shrink-0 touch-pan-y grid-cols-7 px-2"
+      className="grid shrink-0 touch-pan-y grid-cols-7 overflow-x-auto px-0 [scrollbar-width:none]"
     >
       {days.map((day) => {
         const weekday = weekdayOf(day);
@@ -72,7 +72,7 @@ export function WeekStrip({
             }
             aria-current={chosen ? "date" : undefined}
             onClick={() => onPick(day)}
-            className="group flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 rounded-chip"
+            className="group flex min-h-20 min-w-target flex-col items-center justify-center gap-1 rounded-chip"
           >
             <span className="text-caption text-muted-foreground">{weekdayShortLabel(weekday)}</span>
             <span

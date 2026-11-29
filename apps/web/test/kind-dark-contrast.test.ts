@@ -74,4 +74,13 @@ describe("app.design.dark-tiles: the faces of the tiles in the dark theme", () =
       expect(contrast("--muted-foreground", face)).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+  for (const at of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    test(`app.design.dark-tiles: the tile behind emotion ${at}'s face is its own deep value in the dark, and text reads on it at 4.5:1`, () => {
+      const tile = `--emotion-${at}`;
+      expect(dark.has(tile)).toBe(true);
+      expect(contrast("--foreground", tile)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast("--muted-foreground", tile)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
 });

@@ -7,10 +7,18 @@ import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { partsOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { IconPhoto, PenArrow } from "~/shared/ui/art/index.ts";
-import { CellWeather } from "~/features/weather/index.ts";
+import { CellWeather, newsWords } from "~/features/weather/index.ts";
 import { CELL_FRAME } from "~/widgets/app-shell/index.ts";
 import { bandsOn, type Band } from "../model/bands.ts";
-import { dotsOf, layoutOf, slotsOf, titlesOf, traceOf, type Trace } from "../model/slots.ts";
+import {
+  dotsOf,
+  layoutOf,
+  placesThatFit,
+  slotsOf,
+  titlesOf,
+  traceOf,
+  type Trace,
+} from "../model/slots.ts";
 import { CellBands } from "./cell-bands.tsx";
 import { CellPlaces } from "./cell-places.tsx";
 
@@ -26,6 +34,7 @@ const labelOf = (
     holiday: string | undefined;
     spans: number;
     selected: boolean;
+    weather: RainKind | undefined;
   },
 ): string => {
   const { month, day } = partsOf(date);
@@ -41,6 +50,7 @@ const labelOf = (
     ...(extras.stickers > 0 ? [m.calendar_cell_routine({ count: extras.stickers })] : []),
     ...(extras.mood === undefined ? [] : [m.calendar_cell_mood({ name: extras.mood.name })]),
     ...(extras.photo ? [m.calendar_cell_photo()] : []),
+    ...(extras.weather === undefined ? [] : [newsWords(extras.weather)]),
   ];
   const named = extras.selected ? [...parts, m.calendar_cell_selected()] : parts;
   return isToday ? `${m.calendar_cell_today()}, ${named.join(", ")}` : named.join(", ");
@@ -74,6 +84,7 @@ export function DayCell({
   isToday,
   selected = false,
   weather,
+  height = 0,
   dayEntries,
   allEntries,
   held,
@@ -92,6 +103,8 @@ export function DayCell({
   readonly selected?: boolean;
   /** What the forecast says for the day: the mark of rain or snow; none when it says neither or the forecast is not read. */
   readonly weather?: RainKind | undefined;
+  /** The height of the tile in px (0 while it is not measured): the places that fit under the number. */
+  readonly height?: number;
   readonly dayEntries: ReadonlyArray<Entry>;
   readonly allEntries: ReadonlyArray<Entry>;
   readonly held: ReadonlySet<string>;
@@ -109,10 +122,13 @@ export function DayCell({
   readonly onSelect: (date: LocalDate) => void;
 }) {
   const bonus = bonusOn(allEntries, date);
-  const { shown, more } = layoutOf(slotsOf(dayEntries, bonus, held, stickers));
-  const { shown: titles, more: titlesMore } = titlesOf(dayEntries);
   const dots = dotsOf(stickers);
   const trace = traceOf(dayEntries);
+  const { shown, more } = layoutOf(
+    slotsOf(dayEntries, bonus, held, stickers),
+    placesThatFit(height, dots.length > 0, trace !== undefined, lanes),
+  );
+  const { shown: titles, more: titlesMore } = titlesOf(dayEntries);
   const weekday = weekdayOf(date);
   /* Sundays and the public holidays are the one red; the colour never says it alone: the cell's name says `공휴일` */
   const red = holiday !== undefined || weekday === 0;
@@ -126,13 +142,14 @@ export function DayCell({
         holiday,
         spans: crossing.length,
         selected,
+        weather,
       })}
       aria-current={selected ? "date" : undefined}
       onClick={() => onSelect(date)}
       className={cx(
         "group/cell @container/cell relative flex flex-col items-start gap-0.5 px-0.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none",
         "hover:bg-accent active:bg-selected focus-visible:ring-inset",
-        selected && "ring-2 ring-primary-mark ring-inset",
+        selected && "selected-mark",
         CELL_FRAME,
         hasPhoto && "pb-5",
       )}
@@ -141,8 +158,8 @@ export function DayCell({
         <span
           aria-hidden
           className={cx(
-            "tabular flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-label",
-            isToday ? "border-primary-mark font-bold text-primary-text" : "border-transparent",
+            "tabular flex size-6 shrink-0 items-center justify-center rounded-full text-label",
+            isToday && "bg-primary font-bold text-primary-foreground",
             !isToday && red && "text-holiday group-active/cell:text-foreground",
             !isToday && !red && weekday === 6 && "text-saturday group-active/cell:text-foreground",
           )}

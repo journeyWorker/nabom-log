@@ -30595,6 +30595,14 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
+                                    "source": {
+                                      "type": "string",
+                                      "enum": [
+                                        "short",
+                                        "ultra",
+                                        "obs"
+                                      ]
+                                    },
                                     "feel": {
                                       "type": "number"
                                     },
@@ -30612,6 +30620,46 @@
                                   ],
                                   "additionalProperties": true
                                 }
+                              },
+                              "now": {
+                                "type": "object",
+                                "properties": {
+                                  "at": {
+                                    "type": "string"
+                                  },
+                                  "temp": {
+                                    "type": "number"
+                                  },
+                                  "feel": {
+                                    "type": "number"
+                                  },
+                                  "humidity": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                  },
+                                  "wind": {
+                                    "type": "number"
+                                  },
+                                  "rain": {
+                                    "type": "string"
+                                  },
+                                  "pty": {
+                                    "type": "number",
+                                    "enum": [
+                                      0,
+                                      1,
+                                      2,
+                                      3,
+                                      4
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "at",
+                                  "pty"
+                                ],
+                                "additionalProperties": true
                               },
                               "parts": {
                                 "type": "array",
@@ -31018,6 +31066,14 @@
                                         "minimum": 0,
                                         "maximum": 100
                                       },
+                                      "source": {
+                                        "type": "string",
+                                        "enum": [
+                                          "short",
+                                          "ultra",
+                                          "obs"
+                                        ]
+                                      },
                                       "feel": {
                                         "type": "number"
                                       },
@@ -31035,6 +31091,46 @@
                                     ],
                                     "additionalProperties": true
                                   }
+                                },
+                                "now": {
+                                  "type": "object",
+                                  "properties": {
+                                    "at": {
+                                      "type": "string"
+                                    },
+                                    "temp": {
+                                      "type": "number"
+                                    },
+                                    "feel": {
+                                      "type": "number"
+                                    },
+                                    "humidity": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 100
+                                    },
+                                    "wind": {
+                                      "type": "number"
+                                    },
+                                    "rain": {
+                                      "type": "string"
+                                    },
+                                    "pty": {
+                                      "type": "number",
+                                      "enum": [
+                                        0,
+                                        1,
+                                        2,
+                                        3,
+                                        4
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "at",
+                                    "pty"
+                                  ],
+                                  "additionalProperties": true
                                 },
                                 "parts": {
                                   "type": "array",

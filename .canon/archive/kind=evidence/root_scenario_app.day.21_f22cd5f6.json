@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WeatherUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:12:53.581048Z",
+  "attachments": [
+    {
+      "case": "app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once > app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/weather-web-junit.xml",
+      "sha256": "21f360ca46472d921fac385011106b15d098b2c5348477b1ff26c6a2234f37a0"
+    }
+  ],
+  "code_tree": "c72e3d6df26c05b5e6309f8f3d1232163aaee174",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test -- apps/web/test/weather-dom.test.tsx apps/web/test/weather-rules.test.ts apps/web/test/push-sw.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in jsdom"
+  },
+  "evidence_sha": "103aebb436bb809846f8ceee0bdbf3cd388d10a5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 152,
+  "scenario_id": "app.day.21",
+  "schema": 1,
+  "staging_id": "399c6c26",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

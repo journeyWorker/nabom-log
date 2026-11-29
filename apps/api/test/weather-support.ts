@@ -20,6 +20,11 @@ export interface Weather {
   mode: "normal" | "down" | "silent" | { readonly code: string };
   /** The hours the short-term forecast reaches from its issue (a long forecast has two pages). */
   reach: number;
+  /** What the observation says: the temperature and the precipitation type (0 none, 1 rain). */
+  nowTemp: number;
+  nowPty: number;
+  /** The wet hours of the ultra-short-term forecast, by `YYYY-MM-DDTHH` (Korean time): the chance of rain. */
+  ultraRain: Map<string, number>;
 }
 
 export interface Call {
@@ -100,6 +105,65 @@ const shortRows = (weather: Weather, date: string, time: string): ReadonlyArray<
   return rows;
 };
 
+/** The observation rows of a grid: one value a row, measured on the hour `time`. */
+const ncstRows = (weather: Weather, date: string, time: string): ReadonlyArray<unknown> =>
+  Object.entries({
+    PTY: String(weather.nowPty),
+    REH: "50",
+    RN1: weather.nowPty === 0 ? "0" : "1.0",
+    T1H: String(weather.nowTemp),
+    UUU: "1",
+    VEC: "270",
+    VVV: "1",
+    WSD: "5",
+  }).map(([category, obsrValue]) => ({
+    baseDate: date,
+    baseTime: time,
+    category,
+    nx: 59,
+    ny: 127,
+    obsrValue,
+  }));
+
+/** The six hours of the ultra-short-term forecast issued at half past the hour of `time`: the service words its base as the hour. */
+const ultraRows = (weather: Weather, date: string, time: string): ReadonlyArray<unknown> => {
+  const start = Date.parse(
+    `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}T${time.slice(0, 2)}:00:00Z`,
+  );
+  const rows: Array<unknown> = [];
+  for (let ahead = 1; ahead <= 6; ahead += 1) {
+    const at = new Date(start + ahead * 3_600_000);
+    const day = at.toISOString().slice(0, 10);
+    const hour = at.getUTCHours();
+    const wet = weather.ultraRain.get(`${day}T${hh(hour)}`);
+    const values: Record<string, string> = {
+      LGT: "0",
+      PTY: wet === undefined ? "0" : "1",
+      POP: wet === undefined ? "0" : String(wet),
+      REH: "50",
+      RN1: wet === undefined ? "강수없음" : "1.0mm",
+      SKY: wet === undefined ? "1" : "4",
+      T1H: String(weather.nowTemp),
+      UUU: "1",
+      VEC: "270",
+      VVV: "1",
+      WSD: "5",
+    };
+    for (const [category, fcstValue] of Object.entries(values))
+      rows.push({
+        baseDate: date,
+        baseTime: `${time.slice(0, 2)}00`,
+        category,
+        fcstDate: compact(day),
+        fcstTime: `${hh(hour)}00`,
+        fcstValue,
+        nx: 59,
+        ny: 127,
+      });
+  }
+  return rows;
+};
+
 /** The ultraviolet row: `h0`, `h3` … `h75`; the last four are empty as the service leaves them. */
 const uvRow = (weather: Weather, areaNo: string, time: string): unknown => ({
   code: "A07_2",
@@ -148,6 +212,9 @@ export const fakeKma = (zones: string, now: () => number) => {
     uv: 3,
     mode: "normal",
     reach: 72,
+    nowTemp: 4,
+    nowPty: 0,
+    ultraRain: new Map(),
   };
   const calls: Array<Call> = [];
   const fetch = (url: string): Promise<Response> => {
@@ -171,6 +238,20 @@ export const fakeKma = (zones: string, now: () => number) => {
         const slice = rows.slice((page - 1) * 1000, page * 1000);
         return Promise.resolve(slice.length === 0 ? envelope("03") : envelope("00", slice));
       }
+      case "getUltraSrtNcst":
+        return Promise.resolve(
+          envelope(
+            "00",
+            ncstRows(weather, params.get("base_date") ?? "", params.get("base_time") ?? ""),
+          ),
+        );
+      case "getUltraSrtFcst":
+        return Promise.resolve(
+          envelope(
+            "00",
+            ultraRows(weather, params.get("base_date") ?? "", params.get("base_time") ?? ""),
+          ),
+        );
       case "getUVIdxV5":
         return Promise.resolve(
           envelope("00", [uvRow(weather, params.get("areaNo") ?? "", params.get("time") ?? "")]),

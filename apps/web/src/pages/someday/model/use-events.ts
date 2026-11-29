@@ -13,7 +13,7 @@ import { useViewer } from "~/shared/auth/index.ts";
 import { addDays, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useShownWrites } from "~/shared/outbox/index.ts";
 
-/** Events that are not waited on for their to-dos show for this many days before the day. */
+/** An event with nothing left to prepare shows for this many days before its day. */
 export const EVENT_DAYS = 30;
 
 /** One page of plan items is the most the collection gives; a longer answer is read page by page (`callAll`). */
@@ -29,7 +29,7 @@ export const upcomingInput = (today: LocalDate): ListInput => ({
 /** The to-dos that hang on a plan or an event, done or not: the preparing of each, counted. */
 export const PREPARING_INPUT: ListInput = { where: { parent: { $exists: true } }, limit: PAGE };
 
-/** An event, or a plan that still has to-dos to do, as the 할 일 tab's card draws it. */
+/** An event as the 할 일 tab's card draws it. */
 export interface EventCard {
   readonly item: PlanItem;
   readonly day: LocalDate;
@@ -54,8 +54,9 @@ export const daysUntil = (card: EventCard, today: LocalDate): number =>
   daysBetween(today, card.day);
 
 /**
- * The cards of the 이벤트 group, the nearest day first: the events that still have a to-do to do (until their day has
- * passed), the events in the next {@link EVENT_DAYS} days, and the plans that are not events but have a to-do left.
+ * The cards of the 이벤트 group, the nearest day first: the events (a plan of the kind 이벤트 and no other: the to-dos
+ * that hang on another plan are in that plan's block of the day) that still have a to-do to do until their day has passed,
+ * and the ones in the next {@link EVENT_DAYS} days.
  * A card is as the rows say now: the writes waiting on the device are applied on top.
  */
 export const useEvents = () => {
@@ -89,6 +90,7 @@ export const useEvents = () => {
       .flatMap((item): ReadonlyArray<EventCard> => {
         if (
           item.parent !== undefined ||
+          item.category !== "anniversary" ||
           item.placement.kind !== "date" ||
           item.movedTo !== undefined ||
           item.outcome === "done"
@@ -99,8 +101,7 @@ export const useEvents = () => {
         if (lastDay < today) return [];
         const children = hanging.get(childKeyOf(item)) ?? [];
         const left = children.filter((child) => child.outcome === "open");
-        const isEvent = item.category === "anniversary";
-        if (!(left.length > 0 || (isEvent && day <= near))) return [];
+        if (left.length === 0 && day > near) return [];
         return [
           {
             item,

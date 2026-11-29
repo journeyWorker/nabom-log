@@ -58,6 +58,9 @@ export function RecordRow({
                 {view.date !== undefined && <span className="tabular"> · {view.date}</span>}
               </p>
               {view.name !== undefined && <p className="break-words text-body">{view.name}</p>}
+              {view.change !== undefined && (
+                <p className="text-label text-muted-foreground">{view.change}</p>
+              )}
               {view.preview !== undefined && (
                 <p className="line-clamp-3 break-words whitespace-pre-line text-body select-text">
                   {view.preview}

@@ -14,6 +14,7 @@ import {
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { withTimed, type Problems, type ScheduleFields } from "../model/schedule-fields.ts";
 import { PickRow } from "./pick-row.tsx";
+import { Tile } from "./tile.tsx";
 
 /** What a person opens (the rows of a time, the last day) gives its surroundings room in 200ms, and gives it back in the same (D40). */
 const SPAN = 0.2;
@@ -31,11 +32,16 @@ const KINDS = [
 export function TimeRows({
   fields,
   problems,
+  actual,
   onPatch,
+  onAdjust,
 }: {
   readonly fields: ScheduleFields;
   readonly problems: Problems;
+  /** When it really was, once the plan is done and was at a time: the start and the end rows say it and open `시간 맞추기` (`onAdjust`) instead of the wheels. */
+  readonly actual?: { readonly start: string; readonly end: string } | undefined;
   readonly onPatch: (fields: Partial<ScheduleFields>) => void;
+  readonly onAdjust?: (() => void) | undefined;
 }) {
   const label = useId();
   const [sheet, setSheet] = useState<"start" | "end" | "endOn" | undefined>(undefined);
@@ -43,8 +49,8 @@ export function TimeRows({
   const { timed, start, end, endOn, on } = fields;
 
   return (
-    <div className="flex flex-col">
-      <div role="group" aria-labelledby={label} className="flex flex-col gap-2 pb-2">
+    <Tile>
+      <div role="group" aria-labelledby={label} className="flex flex-col gap-2 px-4 pt-3 pb-2">
         <span id={label} className="text-label font-medium">
           {m.day_time_label()}
         </span>
@@ -60,18 +66,24 @@ export function TimeRows({
           <PickRow
             indent
             label={m.day_time_start()}
-            value={formatClock(start)}
-            onPress={() => setSheet("start")}
+            value={formatClock(actual?.start ?? start)}
+            onPress={onAdjust ?? (() => setSheet("start"))}
           />
           <PickRow
             indent
             label={m.day_time_end()}
-            value={end === "" ? m.time_none() : formatClock(end)}
+            value={
+              actual !== undefined
+                ? formatClock(actual.end)
+                : end === ""
+                  ? m.time_none()
+                  : formatClock(end)
+            }
             invalid={problems.end}
-            onPress={() => setSheet("end")}
+            onPress={onAdjust ?? (() => setSheet("end"))}
           />
           <Collapse show={problems.end} opens={SPAN} closes={SPAN}>
-            <FieldError className="py-1 pl-4" role="alert">
+            <FieldError className="pb-2 pl-8" role="alert">
               {m.day_end_before_start()}
             </FieldError>
           </Collapse>
@@ -86,7 +98,7 @@ export function TimeRows({
             onPress={() => setSheet("endOn")}
           />
           <Collapse show={problems.endOn} opens={SPAN} closes={SPAN}>
-            <FieldError className="py-1" role="alert">
+            <FieldError className="px-4 pb-2" role="alert">
               {m.day_end_date_before_start()}
             </FieldError>
           </Collapse>
@@ -147,6 +159,6 @@ export function TimeRows({
           )}
         </div>
       </BottomSheet>
-    </div>
+    </Tile>
   );
 }

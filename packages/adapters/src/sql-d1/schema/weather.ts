@@ -18,6 +18,20 @@ export const forecastShort = sqliteTable(
   (table) => [primaryKey({ columns: [table.nx, table.ny] })],
 );
 
+/** The ultra-short-term services of a grid: the observation (`now`) and the next six hours (`fcst`), one row each, replaced every hour. */
+export const forecastUltra = sqliteTable(
+  "forecast_ultra",
+  {
+    nx: integer("nx").notNull(),
+    ny: integer("ny").notNull(),
+    kind: text("kind").notNull(),
+    base: text("base").notNull(),
+    body: text("body").notNull(),
+    takenAt: integer("taken_at").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.nx, table.ny, table.kind] })],
+);
+
 export const forecastUv = sqliteTable("forecast_uv", {
   areaNo: text("area_no").primaryKey(),
   base: text("base").notNull(),

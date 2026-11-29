@@ -79,8 +79,8 @@ export const jobsOf = (web: Web) =>
   };
 
 /**
- * The Cron Trigger (wrangler.jsonc), at :15 of the hours after the forecast issues. Every run takes the forecasts that are
- * stale and sends the rain notices that are due (docs/design/service-v3/04-weather.md). The run at 02:15 UTC also does
+ * The Cron Trigger (wrangler.jsonc), every ten minutes. Every run takes the forecasts that are older than the issue it can
+ * have now (a run between two issues takes nothing) and sends the rain notices that are due (docs/design/service-v3/04-weather.md). The run at 02:10 UTC also does
  * the daily work: uploads nobody put on a day within 24 hours are deleted (ADR 0010 decision 12); what is past its days of
  * exports, restores and weekly copies is deleted, unfinished jobs are handed on, and on Sunday every person's copy is started
  * (ADR 0014); reports with no runner are handed one again (ADR 0013); the red days of the public holiday calendar and the

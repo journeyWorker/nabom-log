@@ -32,7 +32,7 @@ export function CategoryPicker({
             value={category}
             className="h-auto w-full min-w-0 flex-col gap-1 px-0 hover:bg-transparent aria-pressed:bg-transparent"
           >
-            <span className="flex size-target items-center justify-center rounded-full border-2 border-transparent group-hover/toggle:bg-accent group-data-pressed/toggle:border-primary">
+            <span className="flex size-target items-center justify-center rounded-full group-hover/toggle:bg-accent group-data-pressed/toggle:selected-mark">
               <StickerDisc category={category} className="size-sticker" />
             </span>
             <span className="text-caption text-muted-foreground group-data-pressed/toggle:font-bold group-data-pressed/toggle:text-foreground">

@@ -52,6 +52,7 @@ beforeEach(async () => {
   await api.db.batch(
     [
       "forecast_short",
+      "forecast_ultra",
       "forecast_uv",
       "forecast_mid",
       "region_zones",
@@ -346,6 +347,45 @@ describe("weather: rain notices", () => {
       const near = await addPlan(me.cookie, { title: "바닷가", place });
       await api.refreshWeather();
       expect((await noticesOf(me.cookie)).map((each) => each.id)).toEqual([near]);
+    });
+  });
+  test("weather.rain.16: a plan put on another day is judged for that day: the trace it leaves has no notice, a dry day has none, and putting it back on the rainy day brings it", async () => {
+    const me = await person(api, boss, "putter");
+    rainOnThird();
+    await atKst(TODAY, "09:15", async () => {
+      await choose(me.cookie);
+      const first = await addPlan(me.cookie, {});
+      expect((await noticesOf(me.cookie)).map((each) => each.id)).toEqual([first]);
+      const move = (id: string, on: string) =>
+        as(api, me.cookie).write("POST", `/v1/plan-items/${id}/move`, {
+          newId: itemId(),
+          to: { kind: "date", on },
+          today: TODAY,
+        });
+      const dry = await move(first, day(3));
+      expect(dry.status).toBe(200);
+      expect(dry.body.data).toMatchObject({ outdoor: true, placement: { on: day(3) } });
+      expect(await noticesOf(me.cookie)).toEqual([]);
+      const back = await move(dry.body.data.id, day(2));
+      expect(back.status).toBe(200);
+      const found = await noticesOf(me.cookie);
+      expect(found.map((each) => each.id)).toEqual([back.body.data.id]);
+      expect(found[0]?.on).toBe(day(2));
+    });
+  });
+  test("weather.rain.17: a move the server refuses leaves the plan where it was, and its notice with it", async () => {
+    const me = await person(api, boss, "stuck");
+    rainOnThird();
+    await atKst(TODAY, "09:15", async () => {
+      await choose(me.cookie);
+      const id = await addPlan(me.cookie, {});
+      const refused = await as(api, me.cookie).write("POST", `/v1/plan-items/${id}/move`, {
+        newId: itemId(),
+        to: { kind: "date", on: day(-3) },
+        today: TODAY,
+      });
+      expect(refused.status).toBeGreaterThanOrEqual(400);
+      expect((await noticesOf(me.cookie)).map((each) => each.id)).toEqual([id]);
     });
   });
 });

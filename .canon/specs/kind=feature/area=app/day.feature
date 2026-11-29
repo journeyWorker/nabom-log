@@ -309,3 +309,53 @@ Feature: app day timeline
     When 하루를 열어 두 줄을 본다
     Then 축 위의 줄은 보너스를 빼고 날짜 줄과 같은 개수를 말하며 본문 색 글자와 표면과 위쪽 꺾쇠가 있다
 
+  # canon: {"schema":1,"at":"2026-11-29T02:16:33Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:day-timeline.F1
+  @app.day.29
+  Scenario: 접고 펼쳐도 축의 새 일정 제목이 같은 칸에 남는다
+    Given 시간 축의 빈 자리를 눌러 새 일정의 제목을 쓰고 있다
+    When 창을 접었다 펼친다
+    Then 같은 칸에 제목이 그대로 있고 Enter로 일정이 저장된다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:16:55Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-timeline.F1
+  @app.day.30
+  Scenario: 일정이 없는 날의 축은 다음 빈 시간에 일정 넣기를 한 번 보인다
+    Given 일정이 없는 날이다
+    When 하루 보기를 연다
+    Then 일정 넣기가 시간 축에 한 번만 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:17:08Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:day-timeline.F1
+  @app.day.31
+  Scenario: 일정이 있는 날의 축에는 일정 넣기 안내가 없다
+    Given 일정이 하나 있는 날이다
+    When 하루 보기를 연다
+    Then 시간 축에 일정 넣기 안내가 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T02:17:16Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-timeline.F1
+  @app.day.32
+  Scenario: 지금 선은 시각 자리에 있고 날짜 줄은 390 690 859에서 한 줄이며 요약이 날씨와 겹치지 않는다
+    Given 폰 크기와 펼친 폴드 크기의 Chrome에 오늘의 하루가 열려 있다
+    When 지금 선과 날짜 줄을 잰다
+    Then 알약과 선의 가운데가 같고 날짜는 한 줄이고 요약은 날씨 밑에 깔리지 않으며 한 주의 날은 44px 이상이다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:day-timeline.F5
+  @app.day.33
+  Scenario: 하루 위에 열린 페이지는 뒤의 하루를 inert와 aria-hidden으로 잡아 main이 하나이고 닫으면 같은 요소가 열려 돌아온다
+    Given 일정이 있는 하루 보기이다
+    When 회고 페이지를 열었다가 뒤로 간다
+    Then 열려 있는 동안 하루는 inert이고 aria-hidden이며 main은 하나이고 닫으면 같은 하루 요소에서 둘 다 풀려 있다

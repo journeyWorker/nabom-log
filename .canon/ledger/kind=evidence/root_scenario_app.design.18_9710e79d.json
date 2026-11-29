@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:49:55.963193Z",
+  "attachments": [
+    {
+      "case": "app.design.18: C-403, C-412: the acorn fill is for the bonus alone; outline is the card's face and a line > app.design.18: 더 해냄 붙이기 is the acorn-filled button of 44px",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "app.design.18: C-403, C-412: the acorn fill is for the bonus alone; outline is the card's face and a line > app.design.18: 감정 추가, 이 달의 한 장 and the retry of an error are outline, and no screen button but the bonus one is acorn",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    }
+  ],
+  "code_tree": "5c542130f71d79cee54350920c29bd59789a2d83",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "47000384a8d28a2f7b4b0cad6ac33ec75c97ce54",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 219,
+  "scenario_id": "app.design.18",
+  "schema": 1,
+  "staging_id": "51773778",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

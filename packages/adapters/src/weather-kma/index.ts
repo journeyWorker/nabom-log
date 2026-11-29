@@ -5,6 +5,8 @@ import {
   parseMidLand,
   parseMidTa,
   parseShort,
+  parseUltraFcst,
+  parseUltraNcst,
   parseUv,
   parseZones,
 } from "@nabom/domain";
@@ -156,6 +158,28 @@ export const ForecastSourceKma = (
           ny,
         });
         return yield* read(parseShort(items));
+      }),
+      ultraNow: Effect.fn("ForecastSourceKma.ultraNow")(function* (nx, ny, base) {
+        const items = yield* page("VilageFcstInfoService_2.0/getUltraSrtNcst", {
+          base_date: base.date,
+          base_time: base.time,
+          nx,
+          ny,
+          pageNo: 1,
+          numOfRows: 100,
+        });
+        return yield* read(parseUltraNcst(items));
+      }),
+      ultraForecast: Effect.fn("ForecastSourceKma.ultraForecast")(function* (nx, ny, base) {
+        const items = yield* page("VilageFcstInfoService_2.0/getUltraSrtFcst", {
+          base_date: base.date,
+          base_time: base.time,
+          nx,
+          ny,
+          pageNo: 1,
+          numOfRows: 100,
+        });
+        return yield* read(parseUltraFcst(items));
       }),
       uv: Effect.fn("ForecastSourceKma.uv")(function* (areaNo, time) {
         const items = yield* page("LivingWthrIdxServiceV5/getUVIdxV5", {

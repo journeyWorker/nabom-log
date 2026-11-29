@@ -14,6 +14,7 @@ export const SCREEN_NAMES: Readonly<Record<string, Say>> = {
   "/day/$date/review": m.common_tab_day,
   "/someday": m.common_tab_todo,
   "/someday/$id": m.common_tab_todo,
+  "/someday/place": m.plan_sheet_title,
   "/someday/routines/new": m.routine_add,
   "/someday/routines/$id": m.routine_form_title_edit,
   "/someday/write/schedule": m.someday_write_schedule,

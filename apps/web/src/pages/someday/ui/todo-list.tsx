@@ -1,14 +1,13 @@
-import { useState } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
-import { Pressable } from "~/shared/ui/index.ts";
+import { IconPlus } from "~/shared/ui/art/index.ts";
+import { Button } from "~/shared/ui/index.ts";
 import { MotionRows } from "~/shared/ui/motion/index.ts";
 import { useEvents } from "../model/use-events.ts";
 import { useSomedayItems } from "../model/use-someday-items.ts";
 import { EventCard } from "./event-card.tsx";
-import { PlaceSheet, type Placing } from "./place-sheet.tsx";
 import { EmptyTile, ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
-import { RoutineGroup } from "./routine-group.tsx";
 import { SomedayAddLine } from "./someday-add-line.tsx";
 import { SomedayRow } from "./someday-row.tsx";
 import { TileGroup } from "./tile-group.tsx";
@@ -17,57 +16,63 @@ import { TileGroup } from "./tile-group.tsx";
 export const WRITE_SCHEDULE_OPENER = "write-schedule";
 export const WRITE_EVENT_OPENER = "write-event";
 
-/** A pill on a tile's face: the two ways to write a plan with a day. */
-const WRITE_PILL =
-  "flex flex-1 items-center justify-center rounded-full bg-tile px-4 text-body font-medium transition-colors duration-instant ease-out hover:bg-tile-pressed active:bg-tile-pressed motion-reduce:transition-none";
-
-/** What is open in the column at the right (a to-do, a routine), for its tile to be marked. */
-export interface TodoSelection {
-  readonly todo?: string;
-  readonly routine?: string;
-}
-
 /**
- * The body of the 할 일 tab, in the order of what is done with it: the two ways to write a plan with a day, the 이벤트
- * group (events and plans that have to-dos left), the 언젠가 group (to-dos with no day, and the line a new one is written on at
- * its end) and the 루틴 group. A group that cannot be read says so in a line of its own and the others stay.
+ * The list of the 할 일 tab, in the order of what is done with it: the two ways to write a plan with a day, the 이벤트
+ * group (the events, and no other plan), the 언젠가 group (to-dos with no day, and the line a new one is written on at
+ * its end) and the 루틴 group (`routines`). The column at the right is the place a to-do is put on a day, so the 루틴 group
+ * is always at the end of this list. A group that cannot be read says so in a line of its own and the others stay.
  */
 export function TodoList({
-  selection,
+  selected,
+  held,
+  routines,
   onOpenTodo,
   onOpenEvent,
-  onOpenRoutine,
-  onAddRoutine,
   onWrite,
+  onPlace,
+  drag,
 }: {
-  readonly selection: TodoSelection;
+  /** The to-do whose page is open, for its tile to be marked. */
+  readonly selected?: string | undefined;
+  /** The to-dos the place screen holds, for their tiles to be marked. */
+  readonly held?: ReadonlyArray<string>;
+  readonly routines?: ReactNode;
   readonly onOpenTodo: (id: string) => void;
   readonly onOpenEvent: (id: string, on: string) => void;
-  readonly onOpenRoutine: (id: string) => void;
-  readonly onAddRoutine: () => void;
   readonly onWrite: (kind: "schedule" | "event") => void;
+  /** `날짜에 놓기` of a to-do: the place screen opens holding it. */
+  readonly onPlace: (id: string) => void;
+  /** Carrying a row onto the place column (from 600px): the props of its handle and body, and the one being carried. */
+  readonly drag?: {
+    readonly grip: (item: { id: string; title: string }) => HTMLAttributes<HTMLElement>;
+    readonly body: (item: { id: string; title: string }) => HTMLAttributes<HTMLElement>;
+    readonly carriedId: string | undefined;
+  };
 }) {
   const events = useEvents();
   const waiting = useSomedayItems();
-  const [placing, setPlacing] = useState<Placing | undefined>(undefined);
 
   return (
     <div className="flex flex-col gap-group px-page pt-2 pb-6">
-      <div className="flex gap-2">
-        <Pressable
+      <div className="flex flex-wrap gap-2">
+        <Button
           {...openerProps(WRITE_SCHEDULE_OPENER)}
-          className={WRITE_PILL}
+          variant="outline"
+          size="touch"
           onClick={() => onWrite("schedule")}
         >
+          <IconPlus size={20} />
           {m.someday_write_schedule()}
-        </Pressable>
-        <Pressable
+        </Button>
+        <Button
           {...openerProps(WRITE_EVENT_OPENER)}
-          className={WRITE_PILL}
+          variant="outline"
+          size="touch"
           onClick={() => onWrite("event")}
         >
+          <IconPlus size={20} />
           {m.someday_write_event()}
-        </Pressable>
+        </Button>
       </div>
 
       <TileGroup title={m.someday_events_title()}>
@@ -100,9 +105,13 @@ export function TodoList({
               <SomedayRow
                 key={item.id}
                 item={item}
-                selected={selection.todo === item.id}
+                selected={selected === item.id || held?.includes(item.id) === true}
+                carried={drag?.carriedId === item.id}
+                {...(drag === undefined
+                  ? {}
+                  : { drag: { grip: drag.grip(item), body: drag.body(item) } })}
                 onOpen={() => onOpenTodo(item.id)}
-                onPlace={() => setPlacing({ id: item.id, title: item.title })}
+                onPlace={() => onPlace(item.id)}
               />
             ))}
             <SomedayAddLine key="add" rows={waiting.items.length} />
@@ -110,9 +119,7 @@ export function TodoList({
         )}
       </TileGroup>
 
-      <RoutineGroup selected={selection.routine} onOpen={onOpenRoutine} onAdd={onAddRoutine} />
-
-      <PlaceSheet placing={placing} onClose={() => setPlacing(undefined)} />
+      {routines}
     </div>
   );
 }

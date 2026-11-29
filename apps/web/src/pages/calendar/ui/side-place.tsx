@@ -1,15 +1,20 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useScheduleActions, type UnplacedGroup } from "~/entities/plan-item/index.ts";
+import {
+  landingAt,
+  useRowDrag,
+  useScheduleActions,
+  type Landing,
+  type Point,
+  type Span,
+  type UnplacedGroup,
+} from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Button, Pressable, RoundCheck, SectionTitle, TextField } from "~/shared/ui/index.ts";
-import { landingAt, type Landing, type Point } from "../model/axis-point.ts";
 import { TITLE_MAX } from "../model/schedule-fields.ts";
-import type { Span } from "../model/time-steps.ts";
-import { useRowDrag } from "../model/use-row-drag.ts";
 
 /**
  * What is beside the day from 600px when no plan is open there: the to-dos not put on a day yet, the ones of an event under

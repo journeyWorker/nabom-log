@@ -4,6 +4,7 @@
  * flush, the reads that follow it and the writes that let go of the rows must not draw it away and draw it again. The
  * server takes 120ms for every answer here, so the flush and the reads happen while the screen is watched.
  */
+import { DEFAULT_EMOTIONS } from "@nabom/domain";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
@@ -35,6 +36,7 @@ import {
   withWords,
 } from "./support/flicker.ts";
 import { deviceOf } from "./support/device-store.ts";
+import { toReviewStep } from "./support/review.ts";
 
 useApp();
 
@@ -173,30 +175,28 @@ describe("a routine stuck on the day's page", () => {
 });
 
 describe("a day's emotion chosen in the look back", () => {
-  test("the chosen face changes once at the press", async () => {
+  test("the chosen face is saved once at the press and the line's step comes with it", async () => {
     const { user } = await openApp(`${dayAddress}/review`);
-    const day = document.body;
-    await user.click(await within(day).findByRole("button", { name: m.record_change() }));
-    const faces = await within(day).findByRole("radiogroup", { name: m.record_mood_group() });
+    await toReviewStep(user, "mood");
+    const faces = await screen.findByRole("radiogroup", { name: m.record_mood_group() });
     const target = within(faces).getAllByRole("radio")[0] as HTMLElement;
     serverTakesTime(120);
-    const chosen = watchPlace(() => {
-      const section = withWords("section", m.record_section_mood())();
-      return section?.querySelector("span.font-bold.text-primary-text") ?? null;
-    });
     forgetSentRequests();
     await user.click(target);
+    await user.click(screen.getByRole("button", { name: m.record_choose() }));
     await untilSettled();
-    expect(chosen.looks()).toHaveLength(2);
-    expect(chosen.elements().length).toBeLessThanOrEqual(2);
+    expect(await screen.findByRole("textbox", { name: m.record_line_label() })).toBeTruthy();
+    expect(mockState().record.days.find((each) => each.day === today)?.mood).toBe(
+      DEFAULT_EMOTIONS[0]?.id,
+    );
   });
 });
 
 describe("the diary typed in the look back", () => {
   test("the field holds what was typed from the first key to the end, through the save and the reads after it", async () => {
     const { user } = await openApp(`${dayAddress}/review`);
-    const day = document.body;
-    const field = await within(day).findByRole("textbox", { name: m.record_diary_label() });
+    await toReviewStep(user, "diary");
+    const field = await screen.findByRole("textbox", { name: m.record_diary_label() });
     serverTakesTime(120);
     const typed = watchPlace(
       () => document.querySelector("textarea"),
@@ -250,15 +250,20 @@ describe("a plan put in 언젠가", () => {
     if (waiting === undefined) throw new Error("the plan the test sends is not in the seed");
     const { user } = await openApp(`/someday/${waiting.id}`);
     await user.click(await screen.findByRole("button", { name: m.someday_promote() }));
-    const sheet = await screen.findByRole("dialog");
+    const slot = await screen.findByRole("button", {
+      name: m.plan_place_slot({ hour: `${m.time_pm()} 2시` }),
+    });
     serverTakesTime(120);
-    const row = watchPlace(withWords("li", "새 운동화 알아보기"));
-    forgetSentRequests();
-    // the picker opens on this month: today is a day it takes
-    const [, month, day] = today.split("-").map(Number);
-    await user.click(
-      within(sheet).getByRole("button", { name: new RegExp(`^${month}월 ${day}일 `) }),
+    // the list's row (the hours beside it draw the plan as a block once it is put)
+    const row = watchPlace(
+      (): Element | null =>
+        [...(document.querySelector("[data-slot=column-main]")?.querySelectorAll("li") ?? [])].find(
+          (each) => (each.textContent ?? "").includes("새 운동화 알아보기"),
+        ) ?? null,
     );
+    forgetSentRequests();
+    // a free place of the hours is pressed: today is the day it opens on
+    await user.click(slot);
     await untilSettled();
     // the list is beside the page: its row is there at the press, goes at once, and does not come back
     expect(row.looks()).toHaveLength(2);

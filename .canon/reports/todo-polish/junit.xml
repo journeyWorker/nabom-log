@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="17" failures="0" errors="0" time="13.798161375">
+    <testsuite name="apps/web/test/todo-tab-dom.test.tsx" timestamp="2026-11-29T02:38:54.707Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="13.770840167">
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.01: three titles and three Enters make three lines at the end, and no screen asks for a day" time="2.1501295">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.02: an empty title and Enter does nothing" time="1.207980334">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.03: the circle leaves the line and the to-do is done in today, outside the day&apos;s plan" time="1.258412875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="이벤트 적기 &gt; app.todo.05: a day pressed 17 days ahead makes the event, and its card says D-17" time="1.384902958">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="이벤트 적기 &gt; app.todo.06: a day that has passed cannot be pressed" time="0.653926375">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 루틴 group &gt; app.todo.07: a routine added from the group stands in it, and a press opens its settings" time="1.353311209">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.09: a note saved on the page is the first line under the title in the list" time="1.330961333">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.10: the address of a to-do that is gone says so in one line, and the way back is the list" time="0.603862292">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.11: at 802px the list stays and a routine&apos;s form stands beside it, with the tabs under" time="0.591024208">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.12: a title being typed is still there when the window is folded and unfolded" time="0.805186666">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.14: at 802px the 이벤트 and 언젠가 groups are the left column and the 루틴 group the right, until a page opens there" time="0.611306875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the card&apos;s face" time="0.582344042">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.16: a routine&apos;s 저장 is in the foot from the first look, not enabled until something is changed, and 쉬기 and 보관 do not move when it is" time="0.594621708">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.17: the name&apos;s letters are counted as they are typed, and a ninth says so in its place at once" time="0.637299834">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/todo-tab-read.test.ts" timestamp="2026-11-29T02:38:54.709Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.027321208">
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.04: a group of the 할 일 tab that could not be read &gt; app.todo.04: the 이벤트 group says so in one line with 다시 불러오기 and the 언젠가 group stays" time="0.021071375">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.08: the 루틴 group when the routines could not be read &gt; app.todo.08: it is one line and 다시 불러오기, with no routine and no empty line" time="0.002388916">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-read.test.ts" name="app.todo.13: the 이벤트 group holds events and no other plan &gt; app.todo.13: an appointment with a to-do hanging on it is not a card, and an event in 30 days is" time="0.00289125">
+        </testcase>
+    </testsuite>
+</testsuites>

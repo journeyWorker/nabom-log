@@ -1,27 +1,9 @@
-import type { Category } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort, formatShortWeekday, todayOf } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { daysUntil, type EventCard as Card } from "../model/use-events.ts";
 import { TILE } from "./tile-group.tsx";
-
-/** An event is butter, a plan that has to-dos left keeps its own kind's color. */
-const FACE: Readonly<Record<Category, string>> = {
-  todo: "bg-kind-todo-soft",
-  appointment: "bg-kind-appointment-soft",
-  anniversary: "bg-kind-anniversary-soft",
-  important: "bg-kind-important-soft",
-  fixed: "bg-kind-fixed-soft",
-};
-
-const INK: Readonly<Record<Category, string>> = {
-  todo: "text-kind-todo-ink",
-  appointment: "text-kind-appointment-ink",
-  anniversary: "text-kind-anniversary-ink",
-  important: "text-kind-important-ink",
-  fixed: "text-kind-fixed-ink",
-};
 
 /** `D-17`, `오늘`, or `진행 중` once a stretch of days has begun. */
 const waitingOf = (days: number): string =>
@@ -48,7 +30,7 @@ export function EventCard({ card, onOpen }: { readonly card: Card; readonly onOp
         ? m.someday_event_prep_unplaced({ done, total, count: unplaced })
         : m.someday_event_prep({ done, total });
   return (
-    <li className={`${TILE} ${FACE[item.category]}`}>
+    <li className={`${TILE} bg-kind-anniversary-soft`}>
       <Pressable
         {...openerProps(item.id)}
         aria-label={m.someday_event_open({ title: item.title })}
@@ -57,7 +39,7 @@ export function EventCard({ card, onOpen }: { readonly card: Card; readonly onOp
       >
         <span className="flex items-start justify-between gap-3">
           <span className="line-clamp-2 min-w-0 break-words text-body font-bold">{item.title}</span>
-          <span className={`tabular shrink-0 text-label font-bold ${INK[item.category]}`}>
+          <span className={`tabular shrink-0 text-label font-bold text-kind-anniversary-ink`}>
             {waitingOf(daysUntil(card, todayOf()))}
           </span>
         </span>

@@ -22,5 +22,6 @@
   "calendar_pick_year_next": "다음 해",
   "calendar_pick_month_option": "{month}월",
   "calendar_cell_selected": "고른 날",
-  "calendar_add_today": "오늘 일정 추가"
+  "calendar_add_today": "오늘 일정 추가",
+  "calendar_more_places": "+{count}"
 }

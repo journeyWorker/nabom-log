@@ -27,9 +27,10 @@ export function WeatherPage() {
           <SettingsRow
             to="/settings/weather/region"
             label={m.weather_region()}
-            {...(region === undefined ? {} : { detail: region.name })}
+            detail={region === undefined ? m.weather_region_unset() : region.name}
+            chevron
           />
-          <NotifyRow />
+          <NotifyRow regionChosen={region !== undefined} />
         </ul>
         <p className="text-caption text-muted-foreground">{m.weather_source()}</p>
       </div>

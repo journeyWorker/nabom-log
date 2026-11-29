@@ -1,6 +1,14 @@
 import { D1Client } from "@effect/sql-d1/D1Client";
 import { WeatherStore } from "@nabom/application";
-import { MidLand, MidTa, RegionZones, ShortForecast, UvForecast } from "@nabom/domain";
+import {
+  MidLand,
+  MidTa,
+  RegionZones,
+  ShortForecast,
+  UltraForecast,
+  UltraNow,
+  UvForecast,
+} from "@nabom/domain";
 import { and, eq } from "drizzle-orm";
 import * as SQLiteD1Drizzle from "drizzle-orm/effect-d1";
 import { Clock, Effect, Layer, Schema } from "effect";
@@ -9,12 +17,15 @@ import { storeFailed } from "./errors.ts";
 import {
   forecastMid,
   forecastShort,
+  forecastUltra,
   forecastUv,
   regionZones,
   weatherSettings,
 } from "./schema/weather.ts";
 
 const ShortJson = Schema.fromJsonString(ShortForecast);
+const UltraNowJson = Schema.fromJsonString(UltraNow);
+const UltraJson = Schema.fromJsonString(UltraForecast);
 const UvJson = Schema.fromJsonString(UvForecast);
 const LandJson = Schema.fromJsonString(MidLand);
 const TaJson = Schema.fromJsonString(MidTa);
@@ -60,7 +71,67 @@ export const WeatherStoreD1 = (db: D1Database): Layer.Layer<WeatherStore> =>
           .pipe(Effect.mapError(failed("keep a mid-term forecast")));
       });
 
+      const ultraBody = Effect.fn("WeatherStoreD1.ultraBody")(function* (
+        nx: number,
+        ny: number,
+        kind: "now" | "fcst",
+      ) {
+        const rows = yield* drizzle
+          .select({ body: forecastUltra.body })
+          .from(forecastUltra)
+          .where(
+            and(eq(forecastUltra.nx, nx), eq(forecastUltra.ny, ny), eq(forecastUltra.kind, kind)),
+          )
+          .pipe(Effect.mapError(failed("read an ultra-short-term forecast")));
+        return rows[0]?.body;
+      });
+      const saveUltraBody = Effect.fn("WeatherStoreD1.saveUltraBody")(function* (
+        nx: number,
+        ny: number,
+        kind: "now" | "fcst",
+        base: string,
+        body: string,
+        takenAt: number,
+      ) {
+        yield* drizzle
+          .insert(forecastUltra)
+          .values({ nx, ny, kind, base, body, takenAt })
+          .onConflictDoUpdate({
+            target: [forecastUltra.nx, forecastUltra.ny, forecastUltra.kind],
+            set: { base, body, takenAt },
+          })
+          .pipe(Effect.mapError(failed("keep an ultra-short-term forecast")));
+      });
+
       return WeatherStore.of({
+        ultraNow: Effect.fn("WeatherStoreD1.ultraNow")(function* (nx, ny) {
+          const body = yield* ultraBody(nx, ny, "now");
+          return body === undefined
+            ? undefined
+            : yield* Schema.decodeEffect(UltraNowJson)(body).pipe(
+                Effect.mapError(failed("read an observation")),
+              );
+        }),
+        saveUltraNow: Effect.fn("WeatherStoreD1.saveUltraNow")(function* (nx, ny, now) {
+          const body = yield* Schema.encodeEffect(UltraNowJson)(now).pipe(
+            Effect.mapError(failed("write an observation")),
+          );
+          yield* saveUltraBody(nx, ny, "now", now.base, body, now.takenAt);
+        }),
+        ultra: Effect.fn("WeatherStoreD1.ultra")(function* (nx, ny) {
+          const body = yield* ultraBody(nx, ny, "fcst");
+          return body === undefined
+            ? undefined
+            : yield* Schema.decodeEffect(UltraJson)(body).pipe(
+                Effect.mapError(failed("read an ultra-short-term forecast")),
+              );
+        }),
+        saveUltra: Effect.fn("WeatherStoreD1.saveUltra")(function* (nx, ny, forecast) {
+          const body = yield* Schema.encodeEffect(UltraJson)(forecast).pipe(
+            Effect.mapError(failed("write an ultra-short-term forecast")),
+          );
+          yield* saveUltraBody(nx, ny, "fcst", forecast.base, body, forecast.takenAt);
+        }),
         short: Effect.fn("WeatherStoreD1.short")(function* (nx, ny) {
           const rows = yield* drizzle
             .select({ body: forecastShort.body })

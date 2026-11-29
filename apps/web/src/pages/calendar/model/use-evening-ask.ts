@@ -30,42 +30,36 @@ const useSkipped = create<Skipped>()(
 );
 
 /**
- * `ask`: the line is there and says its question. `held`: it will be asked once the day's emotion is read, and its place is
- * kept until then (so what is read moves nothing). `off`: there is no line.
+ * `off`: no line. `inline`: the line stands under the date line in a place it has from the day's first frame (the
+ * emotion was already read when the day was opened, so nothing is held or pushed for it). `float`: the emotion was read
+ * after the day was opened, so the line comes over the foot of the day, in no place of the page's own: it pushes
+ * nothing when it comes and nothing when it goes.
  */
-export type EveningState = "off" | "held" | "ask";
+export type EveningState = "off" | "inline" | "float";
 
 /**
- * The one evening question of a day (`오늘 하루 어땠어요?`): whether it is asked is decided once, when the day is
- * opened, and a page that is being looked at is never given a line it did not have. It is asked on today, from six in the
- * evening, when it was not closed with `×` today and the day's emotion is not there. While the emotion is being read the
- * line holds its place; it is `off` when that cannot be read, goes once the emotion is left (the person came back from
- * the look back), and `skip` closes it for the day.
+ * The one evening question of a day (`오늘 하루 어땠어요?`). It is asked on today, from six in the evening, when it was
+ * not closed with `×` today and the day's emotion is read and not there. How it is drawn is decided when the day is
+ * opened and never changes after: a day whose emotion was read by then gets the inline line (a place of the page's own
+ * from the first frame), a day whose emotion is still being read gets the floating one when the read says so. A read that
+ * fails asks nothing. The question goes when the emotion is left (the person came back from the look back) and `skip`
+ * closes it for the day.
  */
 export function useEveningAsk(
   date: LocalDate,
   mood: {
     readonly status: "pending" | "error" | "success";
-    readonly online: boolean;
     readonly written: boolean;
   },
 ): { readonly state: EveningState; readonly skip: () => void } {
   const skipped = useSkipped((state) => state.days.includes(date));
-  const decide = (): boolean =>
-    date === todayOf() &&
-    minutesNow() >= EVENING_FROM &&
-    !useSkipped.getState().days.includes(date);
-  const [opened, setOpened] = useState(() => ({ date, asked: decide() }));
-  if (opened.date !== date) setOpened({ date, asked: decide() });
-  const asked = opened.date === date && opened.asked && !skipped;
-  const state: EveningState = !asked
-    ? "off"
-    : mood.status === "success"
-      ? mood.written
-        ? "off"
-        : "ask"
-      : mood.status === "pending" && mood.online
-        ? "held"
-        : "off";
-  return { state, skip: () => useSkipped.getState().skip(date) };
+  const decide = (): EveningState => {
+    if (date !== todayOf() || minutesNow() < EVENING_FROM) return "off";
+    if (useSkipped.getState().days.includes(date)) return "off";
+    return mood.status === "success" && !mood.written ? "inline" : "float";
+  };
+  const [opened, setOpened] = useState(() => ({ date, way: decide() }));
+  if (opened.date !== date) setOpened({ date, way: decide() });
+  const asks = opened.date === date && !skipped && mood.status === "success" && !mood.written;
+  return { state: asks ? opened.way : "off", skip: () => useSkipped.getState().skip(date) };
 }

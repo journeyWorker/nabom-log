@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Integrator",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-11-29T02:59:43.948180Z",
+  "attachments": [
+    {
+      "case": "the weather on the blocks, the axis and the calendar > weather.web.13: with several notices the line says 외 1개; 보기 lists them; 그대로 둘게요 leaves them all",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/release-2-junit.xml",
+      "sha256": "4b7554f53fb2a2833b47dd197c3bc2ac72e2f43e7fdc809f6f557c181221cc47"
+    }
+  ],
+  "code_tree": "0e996d547af2f189dcefa5b69a50a4ade1f54694",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (changed files of v4/release-2)"
+  },
+  "evidence_note": {
+    "summary": "passed in the release-2 integration run"
+  },
+  "evidence_sha": "6591e234a975be5e0cd983aa2376e224eabd58ff",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 51,
+  "scenario_id": "weather.web.13",
+  "schema": 1,
+  "staging_id": "7a53f84f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -18,7 +18,7 @@ Feature: weather schedule
   @case:failure
   @flow:weather-rain.F5
   @weather.schedule.02
-  Scenario: 알림은 오전 8시부터 오후 9시 사이에만 가고 하루에 한 번 하는 일은 02시 15분 UTC의 Cron에서만 한다
+  Scenario: 알림은 오전 8시부터 오후 9시 사이에만 가고 하루에 한 번 하는 일은 02시 10분 UTC의 Cron에서만 한다
     Given 한국 시각 밤과 새벽과 낮이 있다
     When 알림을 보내도 되는 때와 하루 한 번의 Cron인지를 묻는다
-    Then 8시에서 21시 사이만 되고 밤과 새벽은 안 되며 02시 15분 UTC만 하루 한 번의 Cron이다
+    Then 8시에서 21시 사이만 되고 밤과 새벽은 안 되며 02시 10분 UTC만 하루 한 번의 Cron이다

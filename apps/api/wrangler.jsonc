@@ -42,9 +42,12 @@
   ],
   // Photos: private, no public address (ADR 0010 decision 9). Created with `cf --profile personal r2 bucket create`.
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media-dev" }],
-  // At :15 of the hours after the forecast issues (short-term 02 05 08 11 14 17 20 23 KST, mid-term 18 KST; UTC here) the stale
-  // forecasts are taken and the rain notices sent. The run at 02:15 UTC also does the daily work: clean-up, copies, holidays, zones.
-  "triggers": { "crons": ["15 2,5,8,9,11,14,17,20,23 * * *"] },
+  // Every ten minutes. Each run takes only the forecasts that are older than the issue it can have now (the observation every
+  // hour on the hour +40 minutes, the ultra-short-term every hour at :30 +45, the short-term eight times a day, the ultraviolet
+  // index every third hour, the mid-term at 18:00 KST) and sends the rain notices that are due; a run between two issues asks for
+  // nothing. The run at 02:10 UTC also does the daily work: clean-up, copies, holidays, zones. The calls a day are counted in
+  // packages/application/src/weather/forecasts.ts.
+  "triggers": { "crons": ["*/10 * * * *"] },
   // The durable runner of exports, restores, the weekly copy (ADR 0014) and the filing of reports as issues (ADR 0013)
   "workflows": [{ "name": "nabom-log-jobs-dev", "binding": "JOBS", "class_name": "DataJobs" }],
   "env": {
@@ -69,7 +72,7 @@
         "run_worker_first": ["/v1/*", "/api/*", "/mcp"],
       },
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media" }],
-      "triggers": { "crons": ["15 2,5,8,9,11,14,17,20,23 * * *"] },
+      "triggers": { "crons": ["*/10 * * * *"] },
       "workflows": [{ "name": "nabom-log-jobs", "binding": "JOBS", "class_name": "DataJobs" }],
       "d1_databases": [
         {

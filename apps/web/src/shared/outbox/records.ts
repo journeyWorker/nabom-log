@@ -191,3 +191,23 @@ export const subjectIdOf = (row: Pick<RejectedRow, "operation" | "input">): stri
  */
 export const canSendAgain = (row: Pick<RejectedRow, "code">): boolean =>
   row.code === EXPIRED_CODE || row.code === DAILY_LIMIT_CODE;
+
+/** The members of a plan's change and the word each is said by (`시간 바꾸기`). */
+const CHANGED: ReadonlyArray<readonly [string, Say]> = [
+  ["title", m.rejected_changed_title],
+  ["on", m.rejected_changed_day],
+  ["when", m.rejected_changed_time],
+  ["memo", m.rejected_changed_memo],
+  ["category", m.rejected_changed_category],
+  ["place", m.rejected_changed_place],
+];
+
+/** What a change of a plan was going to change, said as the person did it (`시간 바꾸기`); none for any other write. */
+export const changeOfRecord = (
+  row: Pick<RejectedRow, "operation" | "input">,
+): string | undefined => {
+  if (row.operation !== "plan-items.update") return undefined;
+  const input = fieldsOf(row.input);
+  const what = CHANGED.filter(([member]) => Object.hasOwn(input, member)).map(([, say]) => say());
+  return what.length === 0 ? undefined : m.rejected_change({ what: what.join(", ") });
+};

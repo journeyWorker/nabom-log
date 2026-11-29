@@ -23,6 +23,8 @@ interface FieldProps {
   readonly enterKeyHint?: "enter" | "done" | "send";
   /** A field of several lines that begins at three lines (the room of a note), not six. */
   readonly compact?: boolean;
+  /** A writing surface: the text is 17px (`subtitle`) at every width, as a page that is only for writing has it. */
+  readonly large?: boolean;
   /** The control itself, for a screen that moves the focus to it (to what an error is about). */
   readonly inputRef?: Ref<HTMLTextAreaElement>;
   readonly name?: string;
@@ -106,7 +108,7 @@ export function TextArea(props: FieldProps) {
             autoComplete="off"
             autoFocus={props.autoFocus === true}
             placeholder={props.placeholder}
-            className={`${SURFACE} ${props.compact === true ? "min-h-24" : "min-h-36"} px-4 md:text-base`}
+            className={`${SURFACE} ${props.compact === true ? "min-h-24" : "min-h-36"} px-4 ${props.large === true ? "text-subtitle md:text-subtitle" : "md:text-base"}`}
             // the lines of the field's own line height, and its 12px of padding above and below
             style={
               props.maxLines === undefined

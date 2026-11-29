@@ -5,11 +5,10 @@ import { RoutineDot } from "~/entities/routine/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort, monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
-import { ErrorState, useStaleMark } from "~/shared/ui/index.ts";
+import { EmptyStart, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import type { Cards } from "../model/use-growth.ts";
 import { Card } from "./card.tsx";
-import { StartRow } from "./start-row.tsx";
 
 /** The share of a routine's occurrences that have a sticker, as the length of its bar: no minimum, nothing added. */
 const barWidth = (stuck: number, occurrences: number): string =>
@@ -68,13 +67,14 @@ export function MonthCards({
   if (nothing) {
     const first =
       month === monthOf(todayOf()) && moments.status === "success" && moments.months.length === 0;
+    // the first month of a person says what gathers here and gives the first thing to do; any other month with nothing has no card and no sentence
     if (!first) return null;
     return (
-      <div className="flex flex-col items-start gap-1 px-page">
-        <img src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />
-        <p className="text-body text-muted-foreground">{m.growth_empty()}</p>
-        <StartRow onClick={() => void navigate({ to: "/day" })} />
-      </div>
+      <EmptyStart
+        picture={<img src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
+        line={m.growth_empty()}
+        start={{ label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }}
+      />
     );
   }
 

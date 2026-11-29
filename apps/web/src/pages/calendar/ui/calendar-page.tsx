@@ -17,11 +17,18 @@ import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.t
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Button, Columns, IconButton } from "~/shared/ui/index.ts";
-import { datedEntries, usePlanSnapshot, useScheduleActions } from "~/entities/plan-item/index.ts";
+import {
+  datedEntries,
+  usePlanSnapshot,
+  useScheduleActions,
+  type Entry,
+} from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
 import { UPCOMING_DAYS, upcomingOf } from "../model/upcoming.ts";
 import { useHolidays } from "../model/use-holidays.ts";
 import { DayPage } from "./day-page.tsx";
+import { EntryDetailPage } from "./entry-detail.tsx";
+import { entryIdOf } from "../model/address.ts";
 import { MonthPicker } from "./month-picker.tsx";
 import { MonthView } from "./month-view.tsx";
 import { Upcoming } from "./upcoming.tsx";
@@ -64,7 +71,7 @@ function Drawn({
   return null;
 }
 
-/** How tall the head is now (56px and the top safe area; two lines for the month of another year): the six rows take the rest of the window. */
+/** How tall the head is now (56px and the top safe area; two lines for the month of another year): the weeks of the month take the rest of the window. */
 const useHeadHeight = (page: RefObject<HTMLElement | null>): number => {
   const [height, setHeight] = useState(56);
   useLayoutEffect(() => {
@@ -95,8 +102,8 @@ function UpcomingDays({ onOpen }: { readonly onOpen: (date: LocalDate) => void }
 }
 
 /**
- * The calendar: one month, six rows that fill the window between the head and the tabs, and under it (seen by scrolling)
- * `다가오는 날`. A press on a day opens it in the day tab; from 600px the column beside the calendar shows the day that is
+ * The calendar: one month, its five or six weeks filling the window between the head and the tabs, and under it (seen by scrolling)
+ * `다가오는 날`. A press on a day opens it in the day tab; from 840px the column beside the calendar shows the day that is
  * chosen (today at first, `?d=` in the address) and a press on a day chooses it, the tab staying.
  */
 export function CalendarPage() {
@@ -106,7 +113,8 @@ export function CalendarPage() {
   const remember = useRememberOpener();
   useRestoreOpener();
   const reduce = useReducedMotion() === true;
-  const { columns } = useWindowClass();
+  /* the day of the chosen date stands beside the calendar from 840px (expanded): in 600 to 839px the calendar has the whole width, since half of it is a week of 40px tiles (D59) */
+  const beside = useWindowClass().size === "expanded";
   const [picking, setPicking] = useState(false);
   const main = useRef<HTMLElement>(null);
   const head = useHeadHeight(main);
@@ -124,6 +132,7 @@ export function CalendarPage() {
       search: {
         ...(target === thisMonth ? {} : { m: target }),
         ...(search.d === undefined ? {} : { d: search.d }),
+        ...(search.e === undefined ? {} : { e: search.e }),
       },
     });
   const step = (by: number) => goMonth(shiftMonth(month, by));
@@ -132,18 +141,41 @@ export function CalendarPage() {
     remember(`day:${date}`);
     void navigate({ to: "/day/$date", params: { date } });
   };
-  /* from 600px the day is chosen for the column beside the calendar and the tab stays; under it the day opens in the day tab */
+  /* from 840px the day is chosen for the column beside the calendar and the tab stays; under it (and in 600 to 839px) the day opens in the day tab */
   const pressDay = (date: LocalDate) => {
-    if (columns < 2) return openDay(date);
+    if (!beside) return openDay(date);
     void navigate({
       to: "/calendar",
       search: { ...(search.m === undefined ? {} : { m: search.m }), d: date },
       replace: true,
     });
   };
+  /* a block of the day in the column beside the calendar: the plan opens in that column, the calendar and its day stay */
+  const openEntry = (entry: Entry) => {
+    remember(entry.key);
+    void navigate({
+      to: "/calendar",
+      search: {
+        ...(search.m === undefined ? {} : { m: search.m }),
+        d: entry.on,
+        e: entryIdOf(entry),
+      },
+      replace: search.e !== undefined,
+    });
+  };
 
   return (
-    <Columns wide side={<DayPage key={chosen} date={chosen} embedded />}>
+    <Columns
+      wide
+      sideOpen={beside && search.e !== undefined}
+      side={
+        !beside ? undefined : search.e === undefined ? (
+          <DayPage key={chosen} date={chosen} embedded onOpenEntry={openEntry} />
+        ) : (
+          <EntryDetailPage key={search.e} date={chosen} id={search.e} />
+        )
+      }
+    >
       <main ref={main} className="relative flex flex-col pb-4">
         <AppBar
           title={formatMonthHead(shown)}
@@ -171,7 +203,7 @@ export function CalendarPage() {
             </div>
           }
         />
-        {/* the six rows are the window between the head and the tabs: the head is out of this box, so it stays at the top while the calendar is scrolled up to the days that are coming */}
+        {/* the weeks are the window between the head and the tabs: the head is out of this box, so it stays at the top while the calendar is scrolled up to the days that are coming */}
         <div
           style={{
             height: `calc(100dvh - var(--bar-room, 0px) - env(safe-area-inset-bottom) - ${head}px)`,
@@ -207,7 +239,7 @@ export function CalendarPage() {
                 <MonthView
                   month={month}
                   openDay={undefined}
-                  selected={columns >= 2 ? chosen : undefined}
+                  selected={beside ? chosen : undefined}
                   onSelectDay={pressDay}
                 />
               </motion.div>

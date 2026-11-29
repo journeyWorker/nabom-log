@@ -46,8 +46,8 @@ export function EntryDetailPage({
   readonly date: LocalDate;
   readonly id: string;
   /** The to-do held to be put on the day's axis (from 600px). */
-  readonly heldId: string | undefined;
-  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+  readonly heldId?: string | undefined;
+  readonly onHold?: ((items: ReadonlyArray<PlanItem>) => void) | undefined;
 }) {
   return (
     <PageShell
@@ -70,8 +70,8 @@ function EntryLoader({
 }: {
   readonly date: LocalDate;
   readonly id: string;
-  readonly heldId: string | undefined;
-  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+  readonly heldId?: string | undefined;
+  readonly onHold?: ((items: ReadonlyArray<PlanItem>) => void) | undefined;
 }) {
   const online = useOnline();
   const navigate = useNavigate();
@@ -124,8 +124,8 @@ function EntryDetail({
 }: {
   readonly entry: Entry;
   readonly end: ChainEnd | undefined;
-  readonly heldId: string | undefined;
-  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+  readonly heldId?: string | undefined;
+  readonly onHold?: ((items: ReadonlyArray<PlanItem>) => void) | undefined;
 }) {
   /* a rule's occurrence is not edited: it is deleted and made again; a postponed plan is the trace of one */
   return entry.state !== "postponed" && !entry.recurring ? (
@@ -172,8 +172,8 @@ function FixedEntry({
 }: {
   readonly entry: Entry;
   readonly end: ChainEnd | undefined;
-  readonly heldId: string | undefined;
-  readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+  readonly heldId?: string | undefined;
+  readonly onHold?: ((items: ReadonlyArray<PlanItem>) => void) | undefined;
 }) {
   const actions = useScheduleActions();
   const navigate = useNavigate();

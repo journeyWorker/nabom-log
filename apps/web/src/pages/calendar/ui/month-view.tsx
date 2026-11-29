@@ -25,9 +25,10 @@ const NO_BY_DAY: ReadonlyMap<LocalDate, ReadonlyArray<Entry>> = new Map();
 const NO_MOODS: ReadonlyMap<LocalDate, EmotionState> = new Map();
 const NO_DAYS: ReadonlySet<LocalDate> = new Set();
 const NO_BANDS: ReadonlyArray<Band> = [];
+const NO_HOLIDAYS: ReadonlyMap<LocalDate, string> = new Map();
 
 /**
- * One month of the calendar: its six rows of days and nothing else (no line under it, no sentence for a month with
+ * One month of the calendar: its weeks of days and nothing else (no line under it, no sentence for a month with
  * nothing in it). The frame stays while the month is read; when it cannot be read the error takes the frame's place, so
  * it and its retry are in the first screen. `openDay` is the day whose page is open over the calendar; `selected` is
  * the day the column beside the calendar shows (an outline on its cell).
@@ -95,7 +96,7 @@ export function MonthView({
       stickersByDay={drawn ? routine.byDay : NO_STICKERS}
       moodByDay={drawn ? moodByDay : NO_MOODS}
       photoDays={drawn ? record.photoDays : NO_DAYS}
-      holidayByDay={holidays.byDay}
+      holidayByDay={drawn ? holidays.byDay : NO_HOLIDAYS}
       weatherByDay={weatherByDay}
       bands={drawn ? bands : NO_BANDS}
       lanes={drawn ? lanesOf(bands) : 0}

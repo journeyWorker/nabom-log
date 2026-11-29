@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoPolishUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:38:56.229143Z",
+  "attachments": [
+    {
+      "case": "a to-do's page > app.todo.09: a note saved on the page is the first line under the title in the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/todo-polish/junit.xml",
+      "sha256": "2f9c7a6d6ce855554234451b65bcd9a10ed089df14715099e5cedb229d85564a"
+    }
+  ],
+  "code_tree": "c768c957c1ae962353926ace84775748ad6d3a82",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/todo-tab-dom.test.tsx apps/web/test/todo-tab-read.test.ts"
+  },
+  "evidence_note": {
+    "summary": "todo tab scenarios app.todo.01-17 passed"
+  },
+  "evidence_sha": "89ab9f0c29146e3a900a79253b186a4e03e5352d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 36,
+  "scenario_id": "app.todo.09",
+  "schema": 1,
+  "staging_id": "da432fce",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

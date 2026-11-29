@@ -1,3 +1,4 @@
+import { useCellWeather } from "~/features/weather/index.ts";
 import { useState } from "react";
 import type { Placement } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -57,6 +58,7 @@ function DeferBody({
 }) {
   const [picking, setPicking] = useState(false);
   const tomorrow = addDays(todayOf(), 1);
+  const marks = useCellWeather();
 
   const chooseDate = (on: LocalDate): void => {
     if (on === target.on) {
@@ -76,7 +78,12 @@ function DeferBody({
       </div>
       {picking ? (
         <div className="w-full">
-          <DatePicker min={tomorrow} onSelect={chooseDate} hint={m.deferral_picker_hint()} />
+          <DatePicker
+            min={tomorrow}
+            onSelect={chooseDate}
+            hint={m.deferral_picker_hint()}
+            marks={marks}
+          />
         </div>
       ) : (
         <div className="flex w-full justify-center gap-2 pt-2">

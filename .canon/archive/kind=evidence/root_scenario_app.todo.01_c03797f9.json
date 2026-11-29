@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoPolishUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:07:16.823977Z",
+  "attachments": [
+    {
+      "case": "the 언젠가 group > app.todo.01: three titles and three Enters make three lines at the end, and no screen asks for a day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/todo-polish/junit.xml",
+      "sha256": "a1b3c7e33075a3c42e16e7dc98bfafbdb244030550219a79c146c9303b5d18f2"
+    }
+  ],
+  "code_tree": "4b721b7e564ef9fcc68d94cca59d724331c2041a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/todo-tab-dom.test.tsx apps/web/test/todo-tab-read.test.ts"
+  },
+  "evidence_note": {
+    "summary": "todo tab scenarios app.todo.01-15 passed"
+  },
+  "evidence_sha": "2c9ccd2882b24de8638e16e46bae72e0b8ef851a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 13,
+  "scenario_id": "app.todo.01",
+  "schema": 1,
+  "staging_id": "3deba1ef",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -68,9 +68,7 @@ export function ListRow({
       className={cn(
         "flex min-h-row w-full items-center gap-2 text-left text-body transition-colors duration-instant ease-out focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50 data-pending:pointer-events-none data-pending:opacity-40 motion-reduce:transition-none",
         card ? "rounded-group bg-tile" : "rounded-none",
-        spread
-          ? FACE_SPREAD
-          : cn(FACE, "data-selected:bg-selected data-selected:text-selected-foreground"),
+        spread ? FACE_SPREAD : cn(FACE, "data-selected:selected-mark data-selected:font-bold"),
         leading === undefined ? "px-4" : "pr-4",
         className,
       )}

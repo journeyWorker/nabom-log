@@ -17,7 +17,7 @@ import {
   Field,
   FieldError,
   FieldLabel,
-  SaveSlot,
+  PageFoot,
   TextField,
   ToggleGroup,
   ToggleGroupItem,
@@ -66,7 +66,7 @@ function ColorPicker({
             value={color}
             className="h-auto w-16 flex-col gap-1 px-0 hover:bg-transparent aria-pressed:bg-transparent"
           >
-            <span className="flex size-target items-center justify-center rounded-full border-2 border-transparent group-hover/toggle:bg-accent group-data-pressed/toggle:border-primary">
+            <span className="flex size-target items-center justify-center rounded-full group-hover/toggle:bg-accent group-data-pressed/toggle:selected-mark">
               <RoutineDot color={color} className="size-sticker" />
             </span>
             <span className="text-caption text-muted-foreground group-data-pressed/toggle:font-bold group-data-pressed/toggle:text-foreground">
@@ -108,7 +108,7 @@ function WeekdayPicker({
             key={day}
             value={String(day)}
             size="touch"
-            className="w-target rounded-full border border-input bg-card px-0 text-body hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            className="w-target rounded-full border border-input bg-card px-0 text-body hover:bg-accent aria-pressed:selected-mark aria-pressed:font-bold"
           >
             {weekdayShortLabel(day)}
           </ToggleGroupItem>
@@ -123,8 +123,8 @@ function WeekdayPicker({
  * A routine's name (1 to 8 characters), color (one of five) and weekdays (one or more, none chosen at first): the body
  * of the page that adds a routine and of the page that changes one. What is wrong is said under the field and nothing
  * typed is lost: the fields are the page's `draft`, kept on the device (the page discards it when it saves). A form
- * opened on a routine shows its save button only once a name, color or weekday was changed (the way the detail of a
- * schedule does); the add form always has it.
+ * opened on a routine has its save button in the page's foot bar, enabled once a name, color or weekday was changed (the
+ * way the plan's page does); the add form has it at its end. The name's length is counted beside its label as it is typed.
  */
 export function RoutineForm({
   draft,
@@ -144,24 +144,25 @@ export function RoutineForm({
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [daysError, setDaysError] = useState<string | undefined>(undefined);
   const [saving, setSaving] = useState(false);
+  const formId = useId();
   const changed =
     initial === undefined ||
     name.trim() !== initial.name ||
     color !== initial.color ||
     !sameDays(days, initial.days);
 
+  /* a name past the limit is said in its place as it is typed, not when the button is pressed */
+  const length = name.trim().length;
+  const tooLong = length > NAME_MAX;
+  const tooLongSaid = m.routine_name_too_long({ max: NAME_MAX });
+
   const submit = (): void => {
     const trimmed = name.trim();
-    const badName =
-      trimmed.length === 0
-        ? m.routine_name_required()
-        : trimmed.length > NAME_MAX
-          ? m.routine_name_too_long({ max: NAME_MAX })
-          : undefined;
+    const badName = trimmed.length === 0 ? m.routine_name_required() : undefined;
     const badDays = days.length === 0 ? m.routine_days_required() : undefined;
     setNameError(badName);
     setDaysError(badDays);
-    if (badName === undefined && badDays === undefined && !saving) {
+    if (badName === undefined && badDays === undefined && !tooLong && !saving) {
       /* the button waits while the device keeps the write, and the form with it (`Button pending`) */
       setSaving(true);
       void Promise.resolve(onSubmit({ name: trimmed, color, days })).finally(() =>
@@ -172,6 +173,7 @@ export function RoutineForm({
 
   return (
     <form
+      id={formId}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -181,13 +183,22 @@ export function RoutineForm({
     >
       <TextField
         label={m.routine_name_label()}
-        note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+        note={
+          <span className="flex min-w-0 items-center gap-2">
+            <DraftNote restored={draft.restored} onRevert={draft.revert} />
+            <span
+              className={`tabular shrink-0 text-caption ${tooLong ? "font-bold text-foreground" : "text-muted-foreground"}`}
+            >
+              {m.routine_name_count({ count: length, max: NAME_MAX })}
+            </span>
+          </span>
+        }
         value={name}
         onValueChange={(next) => {
           draft.patch({ name: next });
           setNameError(undefined);
         }}
-        error={nameError}
+        error={tooLong ? tooLongSaid : nameError}
         autoFocus={initial === undefined}
       />
       <ColorPicker value={color} onChange={(next) => draft.patch({ color: next })} />
@@ -207,12 +218,29 @@ export function RoutineForm({
           <MonthPreview days={days} color={color} />
         </div>
       </div>
-      {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
-      <SaveSlot show={changed}>
-        <Button type="submit" size="primary" pending={saving} disabled={days.length === 0}>
+      {initial === undefined ? (
+        <Button
+          type="submit"
+          size="primary"
+          pending={saving}
+          disabled={days.length === 0 || tooLong}
+        >
           {submitLabel}
         </Button>
-      </SaveSlot>
+      ) : (
+        /* a routine that is changed has its button in the bar at the foot of the page, there from the first look and not enabled until something is changed: the button coming would push 쉬기 and 보관 down (as the plan's page does) */
+        <PageFoot>
+          <Button
+            type="submit"
+            form={formId}
+            size="primary"
+            pending={saving}
+            disabled={!changed || days.length === 0 || tooLong}
+          >
+            {submitLabel}
+          </Button>
+        </PageFoot>
+      )}
       {extra}
     </form>
   );

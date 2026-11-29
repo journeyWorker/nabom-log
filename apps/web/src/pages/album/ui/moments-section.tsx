@@ -1,8 +1,9 @@
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import type { MomentsResult } from "~/entities/insight/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
-import { Button, ErrorState, Skeleton } from "~/shared/ui/index.ts";
+import { monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
+import { Button, EmptyStart, ErrorState, Skeleton } from "~/shared/ui/index.ts";
 import { MomentCard } from "./moment-card.tsx";
 
 /** The frames of the cards while they are read: two days of a card's height. */
@@ -29,6 +30,7 @@ export function MomentsSection({
 }) {
   /* how many months before the head's the person has asked for */
   const [before, setBefore] = useState(0);
+  const navigate = useNavigate();
   if (moments.status === "error")
     return (
       <ErrorState
@@ -38,6 +40,17 @@ export function MomentsSection({
       />
     );
   if (moments.status === "pending") return <MomentsPending />;
+  // an account with no photo and no diary in any month: what gathers here, and the first thing to do (not a sentence about this month)
+  if (month === monthOf(todayOf()) && moments.months.length === 0 && !moments.hasMore)
+    return (
+      <EmptyStart
+        line={m.growth_album_empty()}
+        start={{
+          label: m.growth_album_start(),
+          onClick: () => void navigate({ to: "/day/$date/review", params: { date: todayOf() } }),
+        }}
+      />
+    );
   /* the months read start at the head's month when it has days, and at the latest month before it when it has none */
   const own = moments.months[0]?.month === month ? 1 : 0;
   const shown = moments.months.slice(0, own + before);

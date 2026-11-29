@@ -29,6 +29,8 @@ export const ShortHour = Schema.Struct({
   sky: Schema.optionalKey(Sky),
   wind: Schema.optionalKey(Schema.Finite),
   humidity: Schema.optionalKey(Percent),
+  /** Which forecast gave the hour: the short-term (the absence of it in what is kept), the ultra-short-term, or what was observed. */
+  source: Schema.optionalKey(Schema.Literals(["short", "ultra", "obs"])),
 });
 export type ShortHour = typeof ShortHour.Type;
 
@@ -49,6 +51,37 @@ export const ShortForecast = Schema.Struct({
   extremes: Schema.Array(DayExtremes),
 });
 export type ShortForecast = typeof ShortForecast.Type;
+
+/**
+ * What the ultra-short-term observation (초단기실황) of one grid says: the weather as it was measured at `base` (the hour, in
+ * Korean time: `2026-11-28T14`). `rain` is the rain of the last hour as the service words it (none: absent).
+ */
+export const UltraNowBody = Schema.Struct({
+  base: Schema.String,
+  temp: Schema.optionalKey(Schema.Finite),
+  humidity: Schema.optionalKey(Percent),
+  wind: Schema.optionalKey(Schema.Finite),
+  rain: Schema.optionalKey(Schema.String),
+  pty: Pty,
+});
+export type UltraNowBody = typeof UltraNowBody.Type;
+
+/** What is kept of an observation: what the service said, and when the server took it (a reader asks how old it is). */
+export const UltraNow = Schema.Struct({ ...UltraNowBody.fields, takenAt: Schema.Finite });
+export type UltraNow = typeof UltraNow.Type;
+
+/**
+ * The ultra-short-term forecast (초단기예보) of one grid: the next six hours, one by one, from the issue `base` (the hour
+ * of the issue, `2026-11-28T14`, which is half past it). It has the chance of rain, unlike the observation.
+ */
+export const UltraForecastBody = Schema.Struct({
+  base: Schema.String,
+  hours: Schema.Array(ShortHour),
+});
+export type UltraForecastBody = typeof UltraForecastBody.Type;
+
+export const UltraForecast = Schema.Struct({ ...UltraForecastBody.fields, takenAt: Schema.Finite });
+export type UltraForecast = typeof UltraForecast.Type;
 
 /** The ultraviolet index at an hour, standing for the three hours from it. */
 export const UvPoint = Schema.Struct({ on: Day, hour: Hour24, value: Schema.Int });
@@ -112,6 +145,18 @@ export const WeatherHour = Schema.Struct({
 });
 export type WeatherHour = typeof WeatherHour.Type;
 
+/** The weather as it is now, measured, as the app reads it: with the feels-like temperature where it is worked out. `at` is when it was measured. */
+export const WeatherNow = Schema.Struct({
+  at: Schema.String,
+  temp: Schema.optionalKey(Schema.Finite),
+  feel: Schema.optionalKey(Schema.Finite),
+  humidity: Schema.optionalKey(Percent),
+  wind: Schema.optionalKey(Schema.Finite),
+  rain: Schema.optionalKey(Schema.String),
+  pty: Pty,
+});
+export type WeatherNow = typeof WeatherNow.Type;
+
 /**
  * What the weather of a day is, from the forecast that reaches it: `short` (hours, and the lowest and the highest) or
  * `mid` (halves of the day or the whole day, and the lowest and the highest). `issued` is when the forecast was issued.
@@ -123,6 +168,8 @@ export const WeatherDay = Schema.Struct({
   min: Schema.optionalKey(Schema.Finite),
   max: Schema.optionalKey(Schema.Finite),
   hours: Schema.optionalKey(Schema.Array(WeatherHour)),
+  /** Only on today: what was measured last, which the hours of the next six hours are then judged from. */
+  now: Schema.optionalKey(WeatherNow),
   parts: Schema.optionalKey(Schema.Array(MidPart)),
 });
 export type WeatherDay = typeof WeatherDay.Type;

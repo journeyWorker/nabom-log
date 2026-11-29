@@ -78,10 +78,12 @@ describe("이벤트 적기", () => {
       "제주 여행",
     );
     const target = addDays(today, 17);
+    // the list's own column holds the small month too: the day is pressed in the page
+    const page = document.querySelector("[data-form-scope]") as HTMLElement;
     if (monthOf(target) !== monthOf(today))
-      await user.click(await screen.findByRole("button", { name: m.common_next_month() }));
+      await user.click(await within(page).findByRole("button", { name: m.common_next_month() }));
     await user.click(
-      await screen.findByRole("button", { name: new RegExp(`^${formatFullDate(target)}`) }),
+      await within(page).findByRole("button", { name: new RegExp(`^${formatFullDate(target)}`) }),
     );
     await untilSettled();
     const card = await screen.findByRole("button", {
@@ -173,5 +175,79 @@ describe("the 할 일 tab in a window of two columns", () => {
     expect(
       ((await screen.findByRole("textbox", { name: m.someday_add() })) as HTMLInputElement).value,
     ).toBe("적던 줄");
+  });
+});
+
+describe("the 할 일 tab's two columns", () => {
+  const columnOf = (name: string): string | null =>
+    screen
+      .getByRole("heading", { name })
+      .closest("[data-slot^=column-]")
+      ?.getAttribute("data-slot") ?? null;
+
+  test("app.todo.14: at 802px the 이벤트, 언젠가 and 루틴 groups are the left column and the right one is the place a to-do is put on a day, until a page opens there", async () => {
+    device.viewport(802, 1000);
+    const { user } = await openApp("/someday");
+    await screen.findByRole("heading", { name: m.routine_section() });
+    expect(columnOf(m.someday_events_title())).toBe("column-main");
+    expect(columnOf(m.someday_title())).toBe("column-main");
+    expect(columnOf(m.routine_section())).toBe("column-main");
+    expect(document.querySelector("[data-slot=column-side] [data-slot=place-pane]")).not.toBeNull();
+    await user.click(await screen.findByRole("button", { name: m.routine_add() }));
+    expect(await screen.findByRole("complementary", { name: m.routine_add() })).toBeDefined();
+    expect(document.querySelector("[data-slot=place-pane]")).toBeNull();
+    expect(columnOf(m.routine_section())).toBe("column-main");
+  });
+
+  test("app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the card's face", async () => {
+    await openApp("/someday");
+    const field = await screen.findByRole("textbox", { name: m.someday_add() });
+    expect(field.className).toContain("focus-visible:ring-0");
+    expect(field.className).toContain("border-0");
+    const pill = (
+      await screen.findAllByRole("button", { name: new RegExp(m.someday_promote()) })
+    )[0];
+    expect(pill?.className).toContain("bg-card");
+    expect(pill?.className).not.toContain("text-primary-text");
+  });
+});
+
+describe("the form of a routine", () => {
+  const stretching = () => {
+    const routine = mockState().routine.routines.find((each) => each.name === "스트레칭");
+    if (routine === undefined) throw new Error("the routine the test changes is not in the seed");
+    return routine;
+  };
+
+  test("app.todo.16: a routine's 저장 is in the foot from the first look, not enabled until something is changed, and 쉬기 and 보관 do not move when it is", async () => {
+    const { user } = await openApp(`/routines/${stretching().id}`);
+    const field = await screen.findByRole("textbox", { name: m.routine_name_label() });
+    const rest = screen.getByRole("button", { name: m.routine_rest() });
+    const save = screen.getByRole("button", { name: m.common_save() }) as HTMLButtonElement;
+    expect(save.getAttribute("aria-disabled") === "true" || save.disabled).toBe(true);
+    expect(document.querySelector("[data-slot=save-slot]")).toBeNull();
+    const before = rest.compareDocumentPosition(save);
+    await user.type(field, "x");
+    const after = screen.getByRole("button", { name: m.common_save() }) as HTMLButtonElement;
+    expect(after).toBe(save);
+    expect(after.getAttribute("aria-disabled") === "true" || after.disabled).toBe(false);
+    expect(screen.getByRole("button", { name: m.routine_rest() })).toBe(rest);
+    expect(rest.compareDocumentPosition(after)).toBe(before);
+    expect(document.querySelector("[data-slot=save-slot]")).toBeNull();
+  });
+
+  test("app.todo.17: the name's letters are counted as they are typed, and a ninth says so in its place at once", async () => {
+    const { user } = await openApp("/routines/new");
+    const field = await screen.findByRole("textbox", { name: m.routine_name_label() });
+    expect(screen.getByText(m.routine_name_count({ count: 0, max: 8 }))).toBeDefined();
+    await user.type(field, "12345678");
+    expect(screen.getByText(m.routine_name_count({ count: 8, max: 8 }))).toBeDefined();
+    expect(screen.queryByText(m.routine_name_too_long({ max: 8 }))).toBeNull();
+    await user.type(field, "9");
+    expect(screen.getByText(m.routine_name_count({ count: 9, max: 8 }))).toBeDefined();
+    expect(await screen.findByText(m.routine_name_too_long({ max: 8 }))).toBeDefined();
+    await user.click(await screen.findByRole("button", { name: weekdayShortLabel(1) }));
+    const add = screen.getByRole("button", { name: m.common_add() }) as HTMLButtonElement;
+    expect(add.getAttribute("aria-disabled") === "true" || add.disabled).toBe(true);
   });
 });

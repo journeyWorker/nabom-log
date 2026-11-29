@@ -8,8 +8,15 @@ export const UV_ISSUE_HOURS = [0, 3, 6, 9, 12, 15, 18, 21] as const;
 
 /** Minutes after the issue a forecast can be had: the service says ten for the short-term and the ultraviolet index. */
 const AFTER_ISSUE = 10;
-/** The mid-term forecast is issued once a day, at 18:00. */
+/** The mid-term forecast is issued once a day, at 18:00 (a call for the 06:00 issue answered `no data` all day when tried on 2026-11-29). */
 const MID_ISSUE_HOUR = 18;
+/**
+ * The ultra-short-term observation is made on the hour and can be had forty minutes after it; the ultra-short-term forecast
+ * is issued at half past each hour and can be had forty-five minutes after that (the weather service's own words). Both come
+ * every hour.
+ */
+const NCST_AFTER = 40;
+const ULTRA_AFTER = 30 + 45;
 
 const compact = (day: string): string => day.replaceAll("-", "");
 
@@ -52,6 +59,31 @@ export const latestMidTmFc = (epochMs: number): string => {
   return `${compact(day)}${hh(MID_ISSUE_HOUR)}00`;
 };
 
+/** The hour (in Korean time) of the last hourly issue that can be had at `epochMs`, when each takes `delay` minutes after its hour to be had. */
+const hourlyIssue = (
+  epochMs: number,
+  delay: number,
+): { readonly day: string; readonly hour: number } => {
+  const shifted = epochMs - delay * 60_000;
+  return { day: todayIn(DEFAULT_ZONE, shifted), hour: Math.floor(minuteOfDay(shifted) / 60) };
+};
+
+/** The observation to ask for now: `base_date`, `base_time` (the hour) and `base` as it is kept (`2026-11-28T14`). */
+export const latestNcstBase = (
+  epochMs: number,
+): { readonly date: string; readonly time: string; readonly base: string } => {
+  const { day, hour } = hourlyIssue(epochMs, NCST_AFTER);
+  return { date: compact(day), time: `${hh(hour)}00`, base: `${day}T${hh(hour)}` };
+};
+
+/** The ultra-short-term forecast to ask for now: the issue at half past the hour; `base` is kept as the hour (`2026-11-28T14`), as the service words it. */
+export const latestUltraBase = (
+  epochMs: number,
+): { readonly date: string; readonly time: string; readonly base: string } => {
+  const { day, hour } = hourlyIssue(epochMs, ULTRA_AFTER);
+  return { date: compact(day), time: `${hh(hour)}30`, base: `${day}T${hh(hour)}` };
+};
+
 /** The day of an epoch in Korean time, and the minute of it: what a forecast is read against. */
 export const koreanNow = (epochMs: number): { readonly day: string; readonly minute: number } => ({
   day: todayIn(DEFAULT_ZONE, epochMs),
@@ -60,10 +92,13 @@ export const koreanNow = (epochMs: number): { readonly day: string; readonly min
 
 /**
  * Whether the Cron run at `scheduledMs` is the day's one for the work that is done once a day (the clean-up, the weekly
- * copy, the holidays, the zone list): the run at 02:15 UTC. The other runs take only what is stale.
+ * copy, the holidays, the zone list): the one run at 02:10 UTC of the Cron that runs every ten minutes (a run a few minutes late
+ * still counts, the one before and the one after it do not). The other runs take only what is stale.
  */
-export const isDailyRun = (scheduledMs: number): boolean =>
-  new TZDate(scheduledMs, "UTC").getHours() === 2;
+export const isDailyRun = (scheduledMs: number): boolean => {
+  const at = new TZDate(scheduledMs, "UTC");
+  return at.getHours() === 2 && at.getMinutes() >= 10 && at.getMinutes() < 20;
+};
 
 /** When a notice may be sent: from 08:00 to 21:00 Korean time. What is found at night waits for the 08:15 run. */
 export const MAY_SEND_FROM = 8 * 60;

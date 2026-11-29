@@ -21,6 +21,7 @@
   "routine_color_yellow": "노랑",
   "routine_color_blue": "파랑",
   "routine_color_purple": "보라",
+  "routine_name_count": "{count}/{max}",
   "routine_name_required": "이름을 적어 주세요",
   "routine_name_too_long": "이름은 {max}자까지 쓸 수 있어요",
   "routine_days_required": "요일을 하나 이상 골라 주세요",

@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:54:42.487280Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a plan added with a time and a note is drawn with both, and a time that is all day keeps none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a change of the time, the note and the day is applied in place, with no trace and no new plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a plan over several days put on another day keeps its length, and takes its time off when it is all day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a postponement carries the time, the note and the length to the new plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    }
+  ],
+  "code_tree": "5c542130f71d79cee54350920c29bd59789a2d83",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "47000384a8d28a2f7b4b0cad6ac33ec75c97ce54",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 114,
+  "scenario_id": "schedule.time-web.03",
+  "schema": 1,
+  "staging_id": "b53415ef",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

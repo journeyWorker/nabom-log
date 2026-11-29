@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:42:00.970753Z",
+  "attachments": [
+    {
+      "case": "app.calendar.04: 다가오는 날 > app.calendar.04: the events, important plans and red days of the next 30 days, by date, three at most, with D-n",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "bff790557716a1f747bc551864fcec0b1cc5d31769e960ac3a7f2669d4b14641"
+    }
+  ],
+  "code_tree": "69ff9d55e15943cf63db8f5b10074402b3033977",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite (or alone when the real-Chrome run was loaded)"
+  },
+  "evidence_sha": "cd50f2ac1d9c4cc9cba4a92608705ac3691d9121",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 12,
+  "scenario_id": "app.calendar.04",
+  "schema": 1,
+  "staging_id": "b8f0be2e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

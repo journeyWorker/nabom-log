@@ -1,10 +1,17 @@
 import { useEffect, useState } from "react";
-import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
+import {
+  BUTTON_STEP,
+  blockOf,
+  shifted,
+  toMinutes,
+  toTime,
+  useScheduleActions,
+  type Entry,
+  type Span,
+} from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock, makeTime, type ClockTime } from "~/shared/lib/clock.ts";
 import { BottomSheet, Button, DrawerTitle, Input } from "~/shared/ui/index.ts";
-import { blockOf, toMinutes, toTime } from "../model/day-axis.ts";
-import { BUTTON_STEP, shifted, type Span } from "../model/time-steps.ts";
 
 /**
  * `시간 맞추기`: the start and the end of a block, each moved five minutes at a time or rolled on the device's own clock.
@@ -18,6 +25,7 @@ export function TimeAdjustSheet({
   now,
   onPreview,
   onClose,
+  onSaved,
 }: {
   /** The block whose time is set; the sheet is open while one is given. */
   readonly entry: Entry | undefined;
@@ -25,10 +33,15 @@ export function TimeAdjustSheet({
   readonly now: number | undefined;
   readonly onPreview: (span: Span | undefined) => void;
   readonly onClose: () => void;
+  /** The time was kept: what a page that holds a copy of it (the fields of a plan's page) takes. */
+  readonly onSaved?: ((time: { start: string; end: string }) => void) | undefined;
 }) {
-  /* the body keeps the last block while the sheet slides away */
+  /* the body keeps the last block while the sheet slides away, and is the newest read of it: a plan that was done meanwhile is set in its real time. Each opening is a new body, so a reopened block is not the one that was closed */
   const [shown, setShown] = useState(entry);
-  if (entry !== undefined && entry.key !== shown?.key) setShown(entry);
+  const [opened, setOpened] = useState({ open: entry !== undefined, times: 0 });
+  if (entry !== undefined && entry !== shown) setShown(entry);
+  if ((entry !== undefined) !== opened.open)
+    setOpened({ open: entry !== undefined, times: opened.times + (entry === undefined ? 0 : 1) });
   return (
     <BottomSheet
       open={entry !== undefined}
@@ -41,11 +54,12 @@ export function TimeAdjustSheet({
     >
       {shown !== undefined && (
         <AdjustBody
-          key={shown.key}
+          key={`${shown.key}:${opened.times}`}
           entry={shown}
           now={now}
           onPreview={onPreview}
           onClose={onClose}
+          onSaved={onSaved}
         />
       )}
     </BottomSheet>
@@ -104,11 +118,13 @@ function AdjustBody({
   now,
   onPreview,
   onClose,
+  onSaved,
 }: {
   readonly entry: Entry;
   readonly now: number | undefined;
   readonly onPreview: (span: Span | undefined) => void;
   readonly onClose: () => void;
+  readonly onSaved: ((time: { start: string; end: string }) => void) | undefined;
 }) {
   const actions = useScheduleActions();
   const block = blockOf(entry);
@@ -139,11 +155,14 @@ function AdjustBody({
     onClose();
   };
   const save = (): Promise<void> =>
-    finish(() =>
-      done || entry.ref.kind !== "item"
-        ? actions.recordTime(entry, { start, end })
-        : actions.update(entry.ref.id, { when: { kind: "timed", start, end } }),
-    );
+    finish(async () => {
+      const kept =
+        done || entry.ref.kind !== "item"
+          ? await actions.recordTime(entry, { start, end })
+          : await actions.update(entry.ref.id, { when: { kind: "timed", start, end } });
+      if (kept) onSaved?.({ start, end });
+      return kept;
+    });
   const endNow = (): Promise<void> =>
     finish(async () => {
       if (now === undefined) return false;

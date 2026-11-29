@@ -6,10 +6,10 @@
 export const CONTRACT_HEADER = "Nabom-Contract";
 
 /** The contract version this build of the API and of its clients speaks. */
-export const CONTRACT_VERSION = 8;
+export const CONTRACT_VERSION = 9;
 
 /** The oldest client version the server still reads. It moves up when a change of meaning ships (ADR 0003 decision 18). */
-export const MIN_CLIENT_CONTRACT = 8;
+export const MIN_CLIENT_CONTRACT = 9;
 
 /*
  * 2: a plan item has a time or several days (`when`) and a note (`memo`), and the day of a plan is changed in place
@@ -44,4 +44,10 @@ export const MIN_CLIENT_CONTRACT = 8;
  * 8: the weather (`weather-days`), the profile's city, county or district (`profiles`), the devices that take notifications
  * (`push-subscriptions`, `push-key`) and the rain and snow expected for outdoor plans (`rain-notices`). Only added: an app of
  * version 7 would not ask for them, but a plan's weather line would never come, so it is asked to open again.
+ */
+/*
+ * 9: `weather-days` has `now` (what was measured last, on today) and each hour has `source` (`short`, `ultra`, `obs`): the
+ * ultra-short-term observation and forecast are put over the short-term hours, so the weather now and the rain of the next six
+ * hours are the newest. Only added: an app of version 8 would draw the short-term forecast as the weather now, hours old, so it is
+ * asked to open again.
  */

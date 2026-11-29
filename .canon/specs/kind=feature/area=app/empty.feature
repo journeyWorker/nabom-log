@@ -1,0 +1,24 @@
+Feature: app empty
+  # canon: {"schema":1,"at":"2026-11-29T01:10:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+
+  # canon: {"schema":1,"at":"2026-11-29T01:11:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:release-judge.F1
+  @app.empty.01
+  Scenario: 아무것도 남기지 않은 계정의 사진첩은 무엇이 모이는지 한 줄과 첫 행동을 준다
+    Given 사진도 일기도 없는 계정이다
+    When 사진첩을 연다
+    Then 남긴 사진과 일기가 모인다는 한 줄과 오늘 기록 남기기가 있고 누르면 오늘의 회고가 열린다
+
+  # canon: {"schema":1,"at":"2026-11-29T01:12:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @app.empty.02
+  Scenario: 성장 탭은 이번 달에는 모이는 것과 첫 행동을 주고 다른 달에는 카드도 시작도 없다
+    Given 아무것도 시작하지 않은 계정이다
+    When 성장 탭의 이번 달과 다른 달을 연다
+    Then 이번 달에는 모이는 것의 한 줄과 오늘 일정 추가가 있고 다른 달에는 그 줄도 시작 버튼도 없다

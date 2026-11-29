@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T02:38:28.147928Z",
+  "attachments": [
+    {
+      "case": "app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다 > app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "1c796fdd41392e7b69f9ae3ae9c0e760347abac1da6e0c81e889b6bbac050486"
+    }
+  ],
+  "code_tree": "580d3588f215f198770563ecdf8794ca7d68aa2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "cd905d5d265976fd8a28527c95b9fec1596b1892",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.plan.01",
+  "schema": 1,
+  "staging_id": "5d079e58",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

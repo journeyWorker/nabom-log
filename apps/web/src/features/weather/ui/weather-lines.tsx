@@ -1,5 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
-import { useMemo, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { rainNoticeText } from "@nabom/domain";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { RainNotice } from "~/shared/api/index.ts";
@@ -8,9 +7,11 @@ import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { Button, IconButton } from "~/shared/ui/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
+import { Collapse } from "~/shared/ui/motion/index.ts";
 import { outdoorCaution, outdoorSaid } from "../model/day-view.ts";
 import { useRainNotices, useWeatherDays } from "../model/queries.ts";
 import { useDismissNotice } from "../model/use-dismiss.ts";
+import { useMoveNotice } from "../model/use-move-notice.ts";
 
 /**
  * A line laid over the top of what the day scrolls, under the date line. It stands in a place of no height, so the
@@ -32,29 +33,59 @@ function LineCard({ children }: { readonly children: ReactNode }) {
 const byDayAndTime = (a: RainNotice, b: RainNotice): number =>
   a.on === b.on ? (a.start ?? "").localeCompare(b.start ?? "") : a.on < b.on ? -1 : 1;
 
-/** The plan's page: where `옮기기` and `보기` open it (a repeat is named by its series, the day is the plan's own). */
-const planAddress = (notice: RainNotice) =>
-  notice.plan.kind === "item"
-    ? { to: "/day/$date/items/$id" as const, params: { date: notice.on, id: notice.plan.id } }
-    : {
-        to: "/day/$date/items/$id" as const,
-        params: { date: notice.plan.date, id: notice.plan.seriesId },
-      };
+const lineOf = (notice: RainNotice) => ({
+  title: notice.title,
+  on: notice.on,
+  ...(notice.start === undefined ? {} : { start: notice.start }),
+  kind: notice.kind,
+});
 
-/** The rain notice of today's day: the nearest plan said in the voice of the notification, with `옮기기` and `그대로 둘게요`. */
-function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }) {
-  const navigate = useNavigate();
-  const { dismiss, pending, failed } = useDismissNotice();
-  const nearest = notices[0];
-  const text = rainNoticeText(
-    notices.map((notice) => ({
-      title: notice.title,
-      on: notice.on,
-      ...(notice.start === undefined ? {} : { start: notice.start }),
-      kind: notice.kind,
-    })),
+/** One notice of the open list: its own words, and its own `옮기기` and `그대로 둘게요`. */
+function NoticeRow({
+  notice,
+  disabled,
+  onMove,
+  onKeep,
+}: {
+  readonly notice: RainNotice;
+  readonly disabled: boolean;
+  readonly onMove: (notice: RainNotice) => void;
+  readonly onKeep: (ids: ReadonlyArray<string>) => void;
+}) {
+  const text = rainNoticeText([lineOf(notice)]);
+  return (
+    <li className="flex flex-col gap-1 border-t border-border pt-2">
+      <p className="text-label">{text?.title}</p>
+      <div className="flex items-center justify-between gap-2">
+        <Button variant="outline" size="touch" onClick={() => onMove(notice)}>
+          {m.weather_notice_move()}
+        </Button>
+        <Button
+          variant="ghost"
+          size="touch"
+          disabled={disabled}
+          onClick={() => onKeep([notice.id])}
+        >
+          {m.weather_notice_keep()}
+        </Button>
+      </div>
+    </li>
   );
+}
+
+/**
+ * The rain notice of today's day: the nearest plan said in the voice of the notification, with `옮기기` and `그대로 둘게요`.
+ * With several it says `외 1개` and has `보기`, which opens the list in 200ms, one row for each with its own two buttons;
+ * the line's `그대로 둘게요` leaves them all where they are, since the line speaks for all of them.
+ */
+function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }) {
+  const move = useMoveNotice();
+  const { dismiss, pending, failed } = useDismissNotice();
+  const [open, setOpen] = useState(false);
+  const nearest = notices[0];
+  const text = rainNoticeText(notices.map(lineOf));
   if (nearest === undefined || text === undefined) return null;
+  const several = notices.length > 1;
   return (
     <LineCard>
       <p className="text-label">
@@ -67,18 +98,40 @@ function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }
         </p>
       )}
       <div className="flex items-center justify-between gap-2">
-        <Button size="touch" onClick={() => void navigate(planAddress(nearest))}>
-          {notices.length > 1 ? m.weather_notice_view() : m.weather_notice_move()}
-        </Button>
+        {several ? (
+          <Button size="touch" aria-expanded={open} onClick={() => setOpen((now) => !now)}>
+            {m.weather_notice_view()}
+          </Button>
+        ) : (
+          <Button size="touch" onClick={() => move(nearest)}>
+            {m.weather_notice_move()}
+          </Button>
+        )}
         <Button
           variant="ghost"
           size="touch"
           disabled={pending}
-          onClick={() => void dismiss(nearest.id)}
+          onClick={() => void dismiss(notices.map((notice) => notice.id))}
         >
           {m.weather_notice_keep()}
         </Button>
       </div>
+      <Collapse show={several && open} opens={0.2} closes={0.2}>
+        <ul
+          aria-label={m.weather_notice_list({ count: notices.length })}
+          className="flex flex-col gap-2"
+        >
+          {notices.map((notice) => (
+            <NoticeRow
+              key={notice.id}
+              notice={notice}
+              disabled={pending}
+              onMove={move}
+              onKeep={(ids) => void dismiss(ids)}
+            />
+          ))}
+        </ul>
+      </Collapse>
     </LineCard>
   );
 }

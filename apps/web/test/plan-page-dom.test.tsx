@@ -2,7 +2,7 @@
 import { fireEvent } from "@testing-library/react";
 import { expect } from "vite-plus/test";
 import { REGIONS } from "@nabom/domain";
-import { formatClockRange } from "~/shared/lib/clock.ts";
+import { formatClock, formatClockRange } from "~/shared/lib/clock.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
   device,
@@ -78,10 +78,15 @@ scenario(
     const region = REGIONS.find((each) => each.name === "제주시");
     expect(region).toBeDefined();
     await user.click(await screen.findByRole("switch", { name: m.plan_outdoor_label() }));
-    await user.selectOptions(
-      screen.getByRole("combobox", { name: m.plan_region_label() }),
+    await user.click(
+      screen.getByRole("button", { name: `${m.plan_region_label()} ${m.plan_region_own()}` }),
+    );
+    // the list of the settings' place, with its search: the district is found by typing, and pressed
+    await user.type(
+      await screen.findByRole("textbox", { name: m.weather_region_search() }),
       "제주시",
     );
+    await user.click(await screen.findByRole("button", { name: "제주시" }));
     await user.click(screen.getByRole("button", { name: m.common_save() }));
     await untilSettled();
     expect(mockState().items[0]?.outdoor).toBe(true);
@@ -95,8 +100,10 @@ scenario(
       ),
     ).toBe("true");
     expect(
-      (screen.getByRole("combobox", { name: m.plan_region_label() }) as HTMLSelectElement).value,
-    ).toBe(region?.code);
+      await screen.findByRole("button", {
+        name: `${m.plan_region_label()} 제주시`,
+      }),
+    ).toBeTruthy();
   },
 );
 
@@ -142,38 +149,40 @@ scenario(
         actual: { start: "19:30", end: "21:30" },
       }),
     ]);
-    const { user } = await (async () => {
-      const { user: who } = await openApp(dayAt(past));
-      return { user: who };
-    })();
+    const { user } = await openApp(dayAt(past));
     const day = await theDayAsDrawn(past);
     await waitFor(() => expect(blocks(day)).toHaveLength(1));
     // a block that is on time has no dotted place and no line of the plan
     expect(day.querySelector("[data-slot=planned-place]")).toBeNull();
-    await user.click(within(day).getByRole("button", { name: m.plan_time_open({ title: BOOK }) }));
+    // the block is one press: its time is not a button of its own, the plan's page is where the time is set
+    await user.click(within(day).getByRole("button", { name: m.day_detail({ title: BOOK }) }));
+    await user.click(
+      await screen.findByRole("button", { name: `${m.day_time_end()} ${formatClock("21:30")}` }),
+    );
     // the head says it is the real time that is set
     expect(await screen.findByText(m.plan_time_title_actual())).toBeTruthy();
-    const later = await screen.findAllByRole("button", { name: m.plan_time_later() });
+    const sheet = within(screen.getByRole("dialog"));
+    const later = await sheet.findAllByRole("button", { name: m.plan_time_later() });
     const [startLater, endLater] = later;
     expect(startLater).toBeDefined();
     await user.click(endLater as HTMLElement);
     await user.click(endLater as HTMLElement);
     // the end before the start cannot be saved
-    const endField = screen.getAllByLabelText(
+    const endField = sheet.getAllByLabelText(
       m.plan_time_field({ what: m.plan_time_end() }),
     )[0] as HTMLInputElement;
     fireEvent.change(endField, { target: { value: "19:00" } });
     expect(
-      (screen.getByRole("button", { name: m.common_save() }) as HTMLButtonElement).disabled,
+      (sheet.getByRole("button", { name: m.common_save() }) as HTMLButtonElement).disabled,
     ).toBe(true);
-    expect(screen.getByRole("alert").textContent).toBe(m.plan_time_invalid());
+    expect(sheet.getByRole("alert").textContent).toBe(m.plan_time_invalid());
     fireEvent.change(endField, { target: { value: "21:40" } });
     await waitFor(() =>
       expect(
-        (screen.getByRole("button", { name: m.common_save() }) as HTMLButtonElement).disabled,
+        (sheet.getByRole("button", { name: m.common_save() }) as HTMLButtonElement).disabled,
       ).toBe(false),
     );
-    await user.click(screen.getByRole("button", { name: m.common_save() }));
+    await user.click(sheet.getByRole("button", { name: m.common_save() }));
     await untilSettled();
     await waitFor(() =>
       expect(
@@ -247,5 +256,64 @@ scenario(
     await untilSettled();
     expect(mockState().items.filter((each) => each.parent !== undefined)).toHaveLength(50);
     expect(within(todos()).queryByText("쉰한 번째")).toBeNull();
+  },
+);
+
+scenario(
+  "app.plan.08",
+  "시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다",
+  async () => {
+    dayHolds(past, [plan(past, BOOK, { when: evening })]);
+    const { user } = await openPlan();
+    const end = () =>
+      screen.findByRole("button", { name: `${m.day_time_end()} ${formatClock("21:30")}` });
+    await user.click(await end());
+    expect(await screen.findByText(m.plan_time_title_plan())).toBeTruthy();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByText(m.plan_time_title_plan())).toBeNull());
+    const column = document.querySelector("[data-slot=column-side]") as HTMLElement;
+    await user.click(within(column).getByRole("button", { name: m.day_row_open({ title: BOOK }) }));
+    await untilSettled();
+    await user.click(
+      await screen.findByRole("button", { name: `${m.day_time_start()} ${formatClock("19:30")}` }),
+    );
+    expect(await screen.findByText(m.plan_time_title_actual())).toBeTruthy();
+    expect(screen.queryByText(m.plan_time_title_plan())).toBeNull();
+  },
+);
+
+scenario(
+  "app.plan.10",
+  "일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다",
+  async () => {
+    dayHolds(past, [plan(past, BOOK, { when: evening })]);
+    const { user } = await openPlan();
+    // not done: the end row opens the sheet of the time planned, and what it keeps is on the page at once
+    await user.click(
+      await screen.findByRole("button", {
+        name: `${m.day_time_end()} ${formatClock("21:30")}`,
+      }),
+    );
+    expect(await screen.findByText(m.plan_time_title_plan())).toBeTruthy();
+    const later = await screen.findAllByRole("button", { name: m.plan_time_later() });
+    await user.click(later[1] as HTMLElement);
+    await user.click(later[1] as HTMLElement);
+    await user.click(screen.getAllByRole("button", { name: m.common_save() })[0] as HTMLElement);
+    await untilSettled();
+    expect(mockState().items[0]?.when).toEqual({ kind: "timed", start: "19:30", end: "21:40" });
+    expect(
+      await screen.findByRole("button", { name: `${m.day_time_end()} ${formatClock("21:40")}` }),
+    ).toBeTruthy();
+    // done: the start row opens the sheet of the time it really took
+    await user.click(
+      within(document.querySelector("[data-slot=column-side]") as HTMLElement).getByRole("button", {
+        name: m.day_row_open({ title: BOOK }),
+      }),
+    );
+    await untilSettled();
+    await user.click(
+      await screen.findByRole("button", { name: `${m.day_time_start()} ${formatClock("19:30")}` }),
+    );
+    expect(await screen.findByText(m.plan_time_title_actual())).toBeTruthy();
   },
 );

@@ -1,11 +1,11 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "승상",
-  "approved_at": "2026-11-28T02:03:08Z",
-  "note": "할 일 탭 루틴 묶음 추가 승인 (2026-11-28, ask). 원문: 그리고 루틴관리도 할 일쪽에 루틴 설정하고 추가하고 하는게 있어야겠다",
+  "approved_at": "2026-11-29T02:09:32Z",
+  "note": "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-log-OCO",
-    "tool": "ask"
+    "tool": "chat"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T11:49:01.189014Z",
+  "attachments": [
+    {
+      "case": "app.day.11: from 600px the column at the right is the place of what is put on the day next and holds nothing, and under 600px it is not there > app.day.11: from 600px the column at the right is the place of what is put on the day next and holds nothing, and under 600px it is not there",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "45bf61de27ed16260c777f1021bb659a24b80b19e000ba1c21fb37d6e728d7e1"
+    }
+  ],
+  "code_tree": "5c542130f71d79cee54350920c29bd59789a2d83",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "47000384a8d28a2f7b4b0cad6ac33ec75c97ce54",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 112,
+  "scenario_id": "app.day.11",
+  "schema": 1,
+  "staging_id": "602ce740",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

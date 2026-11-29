@@ -1,0 +1,151 @@
+// @vitest-environment jsdom
+/**
+ * The look back of a day (`/day/$date/review`): what was done, the emotion, the line, the photos and the diary, and the
+ * day's one card; the head's `←` is the step before and `×` closes it.
+ */
+import { DEFAULT_EMOTIONS, LINE_MAX } from "@nabom/domain";
+import { expect } from "vite-plus/test";
+import { m } from "~/shared/i18n/index.ts";
+import { todayOf } from "~/shared/lib/dates.ts";
+import { mockState, openApp, screen, serverIs, useApp, waitFor, within } from "./support/dom.tsx";
+import { plan, scenario } from "./support/day-world.ts";
+import { toReviewStep } from "./support/review.ts";
+
+useApp();
+
+const today = todayOf();
+const review = `/day/${today}/review`;
+const first = DEFAULT_EMOTIONS[0];
+const second = DEFAULT_EMOTIONS[1];
+if (first === undefined || second === undefined)
+  throw new Error("the first emotions are not there");
+
+const region = (name: string) => screen.findByRole("region", { name });
+const back = () => screen.getByRole("button", { name: m.common_back() });
+const moodOf = () => mockState().record.days.find((each) => each.day === today)?.mood;
+const lineField = () => screen.findByRole("textbox", { name: m.record_line_label() });
+
+scenario(
+  "app.review.01",
+  "a day with nothing stuck begins at the emotion, a day with stickers begins at what was done",
+  async () => {
+    serverIs({ empty: true });
+    await openApp(review);
+    await region(m.record_step_mood());
+    expect(screen.queryByRole("region", { name: m.record_step_today() })).toBeNull();
+  },
+);
+
+scenario(
+  "app.review.02",
+  "a day with a plan that was done begins at what was done, and the next step is the emotion",
+  async () => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.items = [
+          plan(today, "방 정리", { category: "todo", outcome: "done", doneOn: today }),
+        ] as never;
+      },
+    });
+    const { user } = await openApp(review);
+    const stickers = await region(m.record_step_today());
+    expect(within(stickers).getAllByRole("listitem")).toHaveLength(1);
+    await user.click(screen.getByRole("button", { name: m.record_next() }));
+    await region(m.record_step_mood());
+  },
+);
+
+scenario(
+  "app.review.03",
+  "the face in the middle is chosen with the row's radios, `이 감정으로` saves it and the line's step comes with its face",
+  async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp(review);
+    const faces = await screen.findByRole("radiogroup", { name: m.record_mood_group() });
+    const radios = within(faces).getAllByRole("radio");
+    // the row reads the name and the place: `뿌듯함, 8개 중 1번째`
+    expect(radios[1]?.getAttribute("aria-label")).toBe(
+      m.record_face_option({ name: second.name, total: DEFAULT_EMOTIONS.length, n: 2 }),
+    );
+    await user.click(radios[1] as HTMLElement);
+    await user.click(screen.getByRole("button", { name: m.record_choose() }));
+    await lineField();
+    await waitFor(() => expect(moodOf()).toBe(second.id));
+  },
+);
+
+scenario(
+  "app.review.04",
+  "the head's back goes to the step before and from the first step leaves the look back",
+  async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp(review);
+    await toReviewStep(user, "line");
+    await user.click(back());
+    await region(m.record_step_mood());
+    await user.click(back());
+    await waitFor(() =>
+      expect(screen.queryByRole("region", { name: m.record_step_mood() })).toBeNull(),
+    );
+  },
+);
+
+scenario(
+  "app.review.05",
+  "the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made",
+  async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp(review);
+    await toReviewStep(user, "diary");
+    await user.click(screen.getByRole("button", { name: m.record_next() }));
+    await region(m.record_step_card());
+    expect(screen.getByText(m.record_card_done())).toBeTruthy();
+    // closing it leaves the look back
+    await user.click(
+      screen.getAllByRole("button", { name: m.common_close() }).at(-1) as HTMLElement,
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("region", { name: m.record_step_card() })).toBeNull(),
+    );
+  },
+);
+
+scenario(
+  "app.review.06",
+  "a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off",
+  async () => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.record.days.push({ day: today, mood: first.id, line: "산책을 했다." });
+      },
+    });
+    const { user } = await openApp(review);
+    const card = await region(m.record_step_card());
+    expect(within(card).getByText("산책을 했다.")).toBeTruthy();
+    expect(screen.queryByText(m.record_card_done())).toBeNull();
+    await user.click(
+      within(card).getByRole("button", { name: m.record_card_edit_mood({ name: first.name }) }),
+    );
+    await region(m.record_step_mood());
+    await user.click(screen.getByRole("button", { name: m.record_unchoose() }));
+    await waitFor(() => expect(moodOf()).toBeUndefined());
+  },
+);
+
+scenario(
+  "app.review.07",
+  "the line takes 100 characters and no more, and its count is said only past nine tenths of that",
+  async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp(review);
+    await toReviewStep(user, "line");
+    const field = (await lineField()) as HTMLInputElement;
+    await user.type(field, "가".repeat(LINE_MAX * 0.9));
+    expect(screen.queryByText(m.record_count({ count: LINE_MAX * 0.9, max: LINE_MAX }))).toBeNull();
+    await user.type(field, "가".repeat(LINE_MAX));
+    expect(field.value).toHaveLength(LINE_MAX);
+    expect(screen.getByText(m.record_count({ count: LINE_MAX, max: LINE_MAX }))).toBeTruthy();
+  },
+);

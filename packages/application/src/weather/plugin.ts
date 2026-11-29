@@ -8,14 +8,14 @@ import {
 } from "@nabom/contract";
 import { koreanNow, regionOf, weatherDays, type WeatherDay } from "@nabom/domain";
 import { InputInvalid, type Plugin } from "@nabom/kernel";
-import { Clock, Effect, Layer } from "effect";
+import { Clock, Effect, Layer, Semaphore } from "effect";
 import { ForecastSource } from "../ports/forecast-source.ts";
 import { NoticeStore } from "../ports/notice-store.ts";
 import { OutdoorReader } from "../ports/outdoor-reader.ts";
 import { PushPublicKey, PushStore } from "../ports/push-store.ts";
 import { Weather } from "../ports/weather.ts";
 import { WeatherStore } from "../ports/weather-store.ts";
-import { refreshFor } from "./forecasts.ts";
+import { ensureUltra, refreshFor, ULTRA_READ_MAX_AGE_MS } from "./forecasts.ts";
 import { noticesOf, type NoticeRow } from "./notices.ts";
 
 const dayRegistry = WeatherSpec.collections["weather-days"].query;
@@ -83,6 +83,16 @@ export const weather = (): Plugin<
       >();
       const provide = Effect.provideContext(services);
 
+      // one grid is taken by one reader at a time: the ones that come while it is being taken wait for it, then find it fresh
+      const gates = new Map<string, Semaphore.Semaphore>();
+      const gateOf = (key: string): Semaphore.Semaphore => {
+        const known = gates.get(key);
+        if (known !== undefined) return known;
+        const made = Semaphore.makeUnsafe(1);
+        gates.set(key, made);
+        return made;
+      };
+
       const daysOf = Effect.fn("Weather.daysOf")(function* (code: string) {
         const region = regionOf(code);
         if (region === undefined) return [] as ReadonlyArray<WeatherDay>;
@@ -95,12 +105,28 @@ export const weather = (): Plugin<
           const land =
             link?.landRegId === undefined ? undefined : yield* store.midLand(link.landRegId);
           const ta = link === undefined ? undefined : yield* store.midTa(link.taRegId);
-          return { short, uv, land, ta, linked: link !== undefined };
+          const ultraNow = yield* store.ultraNow(region.nx, region.ny);
+          const ultra = yield* store.ultra(region.nx, region.ny);
+          return { short, uv, land, ta, ultraNow, ultra, linked: link !== undefined };
         });
+        const fresh = (found: Effect.Success<typeof read>) =>
+          found.short !== undefined &&
+          found.linked &&
+          found.ultraNow !== undefined &&
+          found.ultra !== undefined &&
+          now - Math.min(found.ultraNow.takenAt, found.ultra.takenAt) <= ULTRA_READ_MAX_AGE_MS;
         let found = yield* read;
-        if (found.short === undefined || !found.linked) {
-          yield* provide(refreshFor([code], "missing"));
-          found = yield* read;
+        if (!fresh(found)) {
+          // the ones that came at the same time wait here, and find what the first took
+          found = yield* gateOf(`${region.nx},${region.ny}`).withPermit(
+            Effect.gen(function* () {
+              const again = yield* read;
+              if (again.short === undefined || !again.linked)
+                yield* provide(refreshFor([code], "missing"));
+              yield* provide(ensureUltra(region));
+              return yield* read;
+            }),
+          );
         }
         return weatherDays({
           today: koreanNow(now).day,
@@ -108,6 +134,9 @@ export const weather = (): Plugin<
           uv: found.uv,
           midLand: found.land,
           midTa: found.ta,
+          ultraNow: found.ultraNow,
+          ultra: found.ultra,
+          nowMs: now,
         });
       });
 

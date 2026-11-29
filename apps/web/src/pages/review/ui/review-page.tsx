@@ -1,34 +1,173 @@
 import { useNavigate } from "@tanstack/react-router";
-import { DayMood, PhotoDiary, useDayRecordFailure } from "~/entities/day-record/index.ts";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  useDayPhotos,
+  useDayRecord,
+  useEmotions,
+  useRecordActions,
+} from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
-import { ErrorState, PageShell } from "~/shared/ui/index.ts";
+import { IconClose } from "~/shared/ui/art/index.ts";
+import {
+  Button,
+  ErrorState,
+  IconButton,
+  LocalWait,
+  PageFoot,
+  PageShell,
+  usePageBack,
+} from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
+import { useReviewFlow, type ReviewFlow } from "../model/use-review-flow.ts";
+import { CardStep } from "./card-step.tsx";
+import { DiaryStep } from "./diary-step.tsx";
+import { LineStep } from "./line-step.tsx";
+import { MoodStep } from "./mood-step.tsx";
+import { TodayStep } from "./today-step.tsx";
 
-/**
- * The look back of a day (`/day/$date/review`): the day's emotion and its one line, and the photos and the diary. It is
- * the place the day's face spot, the evening question and the scene of the day's last check open, a page of its own over
- * the tabs (`PageShell`): its way back goes to where it was opened from. What is written here is kept as the day's
- * sections kept it (on the device first), so closing it at any point leaves what was written.
- */
-export function ReviewPage({ date }: { readonly date: LocalDate }) {
+/** The way the face flies to the head of the line's step takes this long (the press that starts it is held for it): 160ms. */
+const PRESS_MS = 160;
+
+/** `×` at the head: the whole look back is closed, whatever step it is on. */
+function CloseButton() {
+  const leave = usePageBack();
+  return (
+    <IconButton variant="ghost" label={m.common_close()} onClick={leave}>
+      <IconClose size={24} />
+    </IconButton>
+  );
+}
+
+function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewFlow }) {
   const online = useOnline();
   const navigate = useNavigate();
-  const failure = useDayRecordFailure(date, online);
+  const actions = useRecordActions();
+  const leave = usePageBack();
+  const reduce = useReducedMotion() === true;
+  const day = useDayRecord(date);
+  const emotions = useEmotions();
+  const photos = useDayPhotos(date);
+  const [picked, setPicked] = useState<string | undefined>(undefined);
+  const [pressed, setPressed] = useState(0);
+  const [flying, setFlying] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const mood = day.record.mood;
+  /* the choice is the visible emotions; the one the day was given stays even when it is hidden since */
+  const choices = emotions.emotions.filter((emotion) => !emotion.hidden || emotion.id === mood);
+  const selectedId = picked ?? mood ?? choices[0]?.id;
+  const chosen = mood === undefined ? undefined : emotions.byId.get(mood);
+  const unread = emotions.status === "error" || (emotions.status === "pending" && !online);
+
+  const choose = (): void => {
+    if (selectedId === undefined || flying) return;
+    setFlying(true);
+    void actions.chooseMood(date, selectedId);
+    setPressed((count) => count + 1);
+    timer.current = window.setTimeout(
+      () => {
+        setFlying(false);
+        flow.next();
+      },
+      reduce ? 0 : PRESS_MS,
+    );
+  };
+
+  const { step } = flow;
+  return (
+    <>
+      <div className="relative flex flex-1 flex-col">
+        <motion.div
+          key={step}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: reduce ? 0 : 0.15, ease: "easeOut" } }}
+          className="flex flex-1 flex-col"
+        >
+          {step === "today" && <TodayStep stickers={flow.stickers} />}
+          {step === "mood" &&
+            (selectedId !== undefined && choices.length > 0 ? (
+              <MoodStep
+                choices={choices}
+                selectedId={selectedId}
+                pressed={pressed}
+                onSelect={setPicked}
+                onManage={() => void navigate({ to: "/moods" })}
+                onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
+              />
+            ) : emotions.status === "pending" && !unread ? (
+              <LocalWait className="h-60 w-full" />
+            ) : (
+              <ErrorState
+                title={m.record_faces_unread()}
+                exit={{
+                  label: m.day_reload(),
+                  onClick: () => {
+                    emotions.refetch();
+                  },
+                }}
+              />
+            ))}
+          {step === "line" && (
+            <LineStep date={date} emotion={chosen} held={day.record.line} online={online} />
+          )}
+          {step === "diary" && <DiaryStep date={date} online={online} />}
+          {step === "card" && (
+            <CardStep
+              date={date}
+              emotion={chosen}
+              line={day.record.line}
+              diary={day.record.diary}
+              photos={photos.photos}
+              stickers={flow.stickers}
+              fresh={flow.fresh}
+              onGo={flow.go}
+            />
+          )}
+        </motion.div>
+      </div>
+      <PageFoot>
+        {step === "card" ? (
+          <Button size="primary" className="w-full" onClick={leave}>
+            {m.common_close()}
+          </Button>
+        ) : step === "mood" && selectedId !== undefined && choices.length > 0 ? (
+          <Button size="primary" className="w-full" disabled={flying} onClick={choose}>
+            {m.record_choose()}
+          </Button>
+        ) : (
+          <Button size="primary" className="w-full" onClick={flow.next}>
+            {m.record_next()}
+          </Button>
+        )}
+      </PageFoot>
+    </>
+  );
+}
+
+/**
+ * The look back of a day (`/day/$date/review`), a place of its own over the whole window (`PageShell` `window`; the
+ * content stands in the middle at 560px from 600px): what was stuck, the emotion, the line, the photos and the diary,
+ * and the day's one card (docs/design/service-v3/02 §10, brief evening-review). The head's `←` is the step before (the
+ * page is left from the first step) and `×` closes it; the day's face spot, the evening question, the scene of the last
+ * check and the album's day all open it. A day whose emotion is already left opens at its card. Everything that is
+ * written is kept as it is written, on the device first, so closing at any step leaves it; what the screen needs to
+ * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced.
+ */
+export function ReviewPage({ date }: { readonly date: LocalDate }) {
+  const flow = useReviewFlow(date);
   return (
     <PageShell
       title={formatFullDate(date)}
       fallback={{ to: "/day/$date", params: { date } }}
-      className="gap-0 pb-6"
+      placement="window"
+      foot
+      stepBack={flow.back}
+      actions={<CloseButton />}
     >
-      <DayMood date={date} online={online} onManage={() => void navigate({ to: "/moods" })} />
-      <PhotoDiary date={date} online={online} />
-      {failure.failed && (
-        <ErrorState
-          title={m.day_review_load()}
-          exit={{ label: m.day_reload(), onClick: failure.retry }}
-        />
-      )}
+      {flow.ready ? <Body date={date} flow={flow} /> : <LocalWait className="h-60 w-full" />}
     </PageShell>
   );
 }

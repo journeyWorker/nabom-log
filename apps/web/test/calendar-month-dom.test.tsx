@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vite-plus/test";
+import { layoutOf, placesThatFit } from "~/pages/calendar/model/slots.ts";
 import { upcomingOf } from "~/pages/calendar/model/upcoming.ts";
 import { addDays, monthOf, partsOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -31,8 +32,17 @@ describe("app.calendar.02: a press on a day", () => {
     await waitFor(() => expect(window.location.pathname).toBe(`/day/${month}-26`));
   });
 
-  test("app.calendar.02: from 600px it chooses the day for the column beside the calendar, and the calendar tab stays", async () => {
-    device.viewport(802, 740);
+  test("app.calendar.02: from 600 to 839px the calendar has the whole width and a press opens the day tab", async () => {
+    device.viewport(690, 740);
+    const { user } = await openApp("/calendar");
+    await cellOf(26);
+    expect(document.querySelector("[data-slot=column-side]")).toBeNull();
+    await user.click(await cellOf(26));
+    await waitFor(() => expect(window.location.pathname).toBe(`/day/${month}-26`));
+  });
+
+  test("app.calendar.02: from 840px it chooses the day for the column beside the calendar, and the calendar tab stays", async () => {
+    device.viewport(900, 740);
     const { user } = await openApp("/calendar");
     // today is chosen at first: its day is in the column
     expect(
@@ -101,6 +111,20 @@ describe("app.calendar.06: the way back from a day", () => {
     window.history.back();
     await waitFor(() => expect(window.location.pathname).toBe("/calendar"));
     expect(window.location.search).toContain(`m=${last}`);
+  });
+});
+
+describe("app.calendar.09: the places a tile holds", () => {
+  test("app.calendar.09: the places that fit a tile are two to a line with the last line giving its place to +N개, and an unmeasured tile holds all six", () => {
+    expect(placesThatFit(0, false, false, 0)).toBe(6);
+    expect(placesThatFit(134, true, false, 0)).toBe(6);
+    // 94px: the number and the routine dots leave two lines of places; with the pen arrow too, one
+    expect(placesThatFit(94, true, false, 0)).toBe(4);
+    expect(placesThatFit(94, true, true, 0)).toBe(2);
+    expect(placesThatFit(40, true, true, 2)).toBe(2);
+    const slots = ["a", "b", "c"].map((key) => ({ kind: "open", key }) as const);
+    expect(layoutOf(slots, 2)).toEqual({ shown: [slots[0]], more: 2 });
+    expect(layoutOf(slots).more).toBe(0);
   });
 });
 

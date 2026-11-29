@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:34:08.731132Z",
+  "attachments": [
+    {
+      "case": "app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back > app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "469b006dca8a3fb68f21dbd8a10cc01aa1b31709ec2e0c33d46a2ee4e921ebd9"
+    }
+  ],
+  "code_tree": "98550d8b769e6ba98b8c43bf587de36d912341f2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "7e89a8135a25b11ae4bba99092357ba7640c6960",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.doors.03",
+  "schema": 1,
+  "staging_id": "44356b47",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

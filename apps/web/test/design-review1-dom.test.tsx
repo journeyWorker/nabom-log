@@ -30,6 +30,7 @@ import {
 import { openScreen } from "./support/design-screens.tsx";
 import { said, slotButton } from "./support/status.ts";
 import { deviceOf } from "./support/device-store.ts";
+import { toReviewStep } from "./support/review.ts";
 
 useApp();
 
@@ -192,7 +193,8 @@ describe("app.design.18: C-403, C-412: the acorn fill is for the bonus alone; ou
 
 describe("app.design.19: C-404: the way to another screen from a group's title is quiet text; green is for the line that adds", () => {
   test("app.design.19: 감정 관리 and 바꾸기 on the day's review are in the muted colour, the day's 루틴 is not green, and 일정 추가 is the green", async () => {
-    await openApp(`/day/${today}/review`);
+    const { user } = await openApp(`/day/${today}/review`);
+    await toReviewStep(user, "mood");
     for (const name of [m.record_manage()]) {
       const button = await screen.findByRole("button", { name });
       expect(classesOf(button), name).toContain("text-muted-foreground");

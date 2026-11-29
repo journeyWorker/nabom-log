@@ -132,3 +132,25 @@ Feature: app rejected
     Given 기기가 쓴 기록을 읽지 못한다
     When 반영하지 못한 기록을 열고 다시 시도를 누른다
     Then 이유와 다시 시도가 보이고 누르면 목록이 열린다
+
+  # canon: {"schema":1,"at":"2026-11-29T03:01:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:rejected-records.F1
+  @app.rejected.13
+  Scenario: 반영하지 못한 기록은 무엇에 대한 것이고 무엇을 하려던 것인지를 또뚱이의 말로 알려 준다
+    Given 다른 곳에서 지워진 일정의 시간 바꾸기를 서버가 받지 않았다
+    When 반영하지 못한 기록 목록을 연다
+    Then 일정 이름과 시간 바꾸기가 보이고 이유는 줄이나 서버를 말하지 않으며 지우는 단추는 이 기록 치우기이고 설명은 이 기록만 치운다고 말한다
+
+  # canon: {"schema":1,"at":"2026-11-29T03:02:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:rejected-records.F1
+  @app.rejected.14
+  Scenario: 머리의 빨간 경고는 처음 말할 때만 빨갛고 목록을 본 뒤에는 표시만 남으며 더 새로운 거절이 오면 다시 빨갛다
+    Given 반영하지 못한 기록이 하나 있다
+    When 목록을 열었다가 다른 화면에서 머리를 보고 새 거절이 생긴 뒤 다시 본다
+    Then 처음에는 빨갛고 본 뒤에는 빨강 없이 같은 표시이며 새 거절 뒤에는 다시 빨갛다

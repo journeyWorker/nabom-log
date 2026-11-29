@@ -327,6 +327,7 @@ export const useApp = (): void => {
   });
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
     serverIs();
   });
   afterEach(async () => {

@@ -9,7 +9,7 @@ import { SomedayEditPage } from "./someday-edit-page.tsx";
  * routine. Each is a page that stands in the column from 600px and is the whole screen under it, the same elements
  * at both, so what was typed in it is still there when the window is folded or unfolded.
  */
-export function TodoPane({ pane }: { readonly pane: Pane }) {
+export function TodoPane({ pane }: { readonly pane: Exclude<Pane, { readonly kind: "place" }> }) {
   switch (pane.kind) {
     case "todo":
       return <SomedayEditPage key={pane.id} id={pane.id} />;
@@ -21,6 +21,7 @@ export function TodoPane({ pane }: { readonly pane: Pane }) {
           fallback={{ to: "/someday" }}
           placement="side"
           sideLabel={m.routine_form_title_edit()}
+          foot
         >
           <RoutineEditPanel id={pane.id} home="/someday" />
         </PageShell>

@@ -5,6 +5,7 @@ import {
   persistQueryClientSubscribe,
 } from "@tanstack/react-query-persist-client";
 import { NetworkError } from "~/shared/api/index.ts";
+import { rememberReadNames } from "~/shared/outbox/index.ts";
 import {
   CACHE_VERSION,
   closingPersister,
@@ -38,6 +39,12 @@ export const queryClient = new QueryClient({
   },
 });
 
+/* the names of the plans and routines that are read are kept: a refused record is told with the name of what it was about, which may be gone from the reads by then */
+queryClient.getQueryCache().subscribe((event) => {
+  if (event.type === "updated" && event.action.type === "success")
+    rememberReadNames(event.query.queryKey[0], event.query.state.data);
+});
+
 /**
  * Brings the last reads back from the device before the first screen asks for them, then keeps saving. What the copy
  * may be used for is decided first (`prepareCache`: the version of the contract, whose it is, how long since it was
@@ -47,13 +54,16 @@ export const queryClient = new QueryClient({
  * windows of the device save into the one copy and each read keeps the latest made (`mergeReads`).
  */
 export const restoreQueryCache = async (): Promise<void> => {
-  if ((await prepareCache()) === "restore")
+  if ((await prepareCache()) === "restore") {
     await persistQueryClientRestore({
       queryClient,
       persister: queryPersister,
       maxAge: Infinity,
       buster: CACHE_VERSION,
     });
+    for (const query of queryClient.getQueryCache().findAll())
+      rememberReadNames(query.queryKey[0], query.state.data);
+  }
   const dehydrateOptions: DehydrateOptions = {
     /* a read whose latest try failed (no connection) still holds what was read before: that is what a closed app shows */
     shouldDehydrateQuery: (query) =>

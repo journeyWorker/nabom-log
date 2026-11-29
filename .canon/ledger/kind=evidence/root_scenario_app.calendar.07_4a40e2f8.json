@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:42:09.656541Z",
+  "attachments": [
+    {
+      "case": "app.calendar.07: the weeks of the month > app.calendar.07: a month of five weeks draws five rows and one of six draws six, no row is empty, and the calendar is as high in both",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "bff790557716a1f747bc551864fcec0b1cc5d31769e960ac3a7f2669d4b14641"
+    },
+    {
+      "case": "app.calendar.07: the weeks of the month > app.calendar.07: 다가오는 날 is not on the first screen, not even a line of it behind the tab bar, and at the end of the scroll it is whole above the bar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "bff790557716a1f747bc551864fcec0b1cc5d31769e960ac3a7f2669d4b14641"
+    }
+  ],
+  "code_tree": "69ff9d55e15943cf63db8f5b10074402b3033977",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite (or alone when the real-Chrome run was loaded)"
+  },
+  "evidence_sha": "cd50f2ac1d9c4cc9cba4a92608705ac3691d9121",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 15,
+  "scenario_id": "app.calendar.07",
+  "schema": 1,
+  "staging_id": "0e5785db",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T02:17:19.180470Z",
+  "attachments": [
+    {
+      "case": "the ultra-short-term over the short-term > weather.ultra.07: an hour the observation or the forecast covers is theirs whole, a chance of rain made hours before included, and the rest stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/weather-fresh/junit.xml",
+      "sha256": "397c29d4c38f4e211973def4178cdbcebdcda540c139cac3c699f1c9a17e22ae"
+    }
+  ],
+  "code_tree": "bf1e9f9975b3fe7bc4e90b35d42d666eccc528fb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/weather-fresh/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run, 78 tests passed (weather, ultra-short-term)"
+  },
+  "evidence_sha": "0e1189a264927acfaa89e5ca4546378484d7b350",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "weather.ultra.07",
+  "schema": 1,
+  "staging_id": "6cdea654",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

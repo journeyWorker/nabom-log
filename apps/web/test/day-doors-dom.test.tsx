@@ -3,6 +3,7 @@
  * The doors of a day's page to the look back: the face spot at the end of the date line, the evening question under it,
  * and the scene that covers the day when its last plan is checked. The clock is the device's, so each test sets the hour.
  */
+import { DEFAULT_EMOTIONS } from "@nabom/domain";
 import { vi } from "vite-plus/test";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
@@ -26,7 +27,11 @@ const at = (hour: number): void => {
   vi.setSystemTime(new Date(Date.UTC(2026, 11, 10, hour - 9, 30)));
 };
 
-const lookBack = () => screen.findByRole("heading", { name: m.record_section_mood() });
+/** The look back is open: it begins at what was done when the day has a sticker, at the emotion when it has none. */
+const lookBack = () =>
+  screen.findByRole("region", {
+    name: new RegExp(`^(${m.record_step_mood()}|${m.record_step_today()})$`),
+  });
 
 scenario("app.doors.01", "the face spot of today opens the look back, over the day", async () => {
   at(12);
@@ -35,7 +40,7 @@ scenario("app.doors.01", "the face spot of today opens the look back, over the d
   const day = await theDayAsDrawn();
   await user.click(await within(day).findByRole("button", { name: m.day_face_add() }));
   expect(await lookBack()).toBeTruthy();
-  expect(within(day).queryByRole("heading", { name: m.record_section_mood() })).toBeNull();
+  expect(within(day).queryByRole("region", { name: m.record_step_mood() })).toBeNull();
 });
 
 scenario(
@@ -97,3 +102,31 @@ scenario(
     expect(await lookBack()).toBeTruthy();
   },
 );
+
+scenario(
+  "app.doors.06",
+  "the evening question that comes after the day was opened floats over the foot of the day and takes no place in the page",
+  async () => {
+    at(19);
+    serverIs({ empty: true });
+    await openApp("/day");
+    await theDayAsDrawn();
+    const line = (await screen.findByText(m.day_evening_ask())).closest("[data-slot=evening-ask]");
+    // its box is out of the flow: nothing of the page is pushed when it comes or goes
+    expect(line?.parentElement?.className).toContain("absolute");
+  },
+);
+
+scenario("app.doors.07", "a day whose emotion is left asks nothing in the evening", async () => {
+  at(20);
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      state.record.days.push({ day: "2026-12-10", mood: DEFAULT_EMOTIONS[0]?.id });
+    },
+  });
+  await openApp("/day");
+  await theDayAsDrawn();
+  await waitFor(() => expect(screen.getByRole("button", { name: /회고 열기$/ })).toBeTruthy());
+  expect(screen.queryByText(m.day_evening_ask())).toBeNull();
+});

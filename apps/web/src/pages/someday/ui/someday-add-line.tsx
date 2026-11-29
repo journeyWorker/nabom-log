@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { TextField } from "~/shared/ui/index.ts";
+import { InlineField } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
 import { TILE } from "./tile-group.tsx";
 
@@ -55,16 +55,17 @@ export function SomedayAddLine({ rows }: { readonly rows: number }) {
             <IconPlus size={20} />
           </span>
         </span>
-        <TextField
-          label={m.someday_add()}
-          hideLabel
-          placeholder={m.someday_add()}
-          enterKeyHint="done"
-          value={title}
-          onValueChange={setTitle}
-          maxLength={TITLE_MAX}
-          className="min-w-0 flex-1"
-        />
+        {/* the tile's one ink line is the only mark of the focus: the field draws no ring or edge of its own */}
+        <label className="flex min-h-row min-w-0 flex-1 items-center">
+          <InlineField
+            label={m.someday_add()}
+            placeholder={m.someday_add()}
+            enterKeyHint="done"
+            value={title}
+            onValueChange={setTitle}
+            maxLength={TITLE_MAX}
+          />
+        </label>
       </form>
     </MotionRow>
   );

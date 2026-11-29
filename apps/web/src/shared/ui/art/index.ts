@@ -30,9 +30,11 @@ export {
   IconRepeat,
   IconSettings,
   IconShare,
+  IconSnow,
   IconSprout,
   IconTodo,
   IconTrash,
+  IconUmbrella,
   IconWifiOff,
 } from "./icons.tsx";
 export { ArtSvg } from "./art-svg.tsx";

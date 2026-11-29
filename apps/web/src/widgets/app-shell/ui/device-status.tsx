@@ -12,6 +12,7 @@ import {
   type StatusSummary,
   type StatusView,
 } from "~/shared/ui/index.ts";
+import { usePrefs } from "~/shared/prefs/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 
 const subscribe = (notify: () => void): (() => void) => {
@@ -164,12 +165,19 @@ function Serving({ children }: { readonly children: ReactNode }) {
   const stale = useStaleSeen();
   const { unsupported } = useSync();
   const onList = pathname === "/rejected";
+  /* the red of a refused record is for the first time it is told: once its list was opened the head keeps the mark, quietly, until something newer is refused */
+  const seen = usePrefs((state) => state.rejectedSeen);
+  const markSeen = usePrefs((state) => state.markRejectedSeen);
+  const newest = rejected.reduce((most, row) => Math.max(most, row.id ?? 0), 0);
+  useEffect(() => {
+    if (onList && newest > 0) markSeen(newest);
+  }, [onList, newest, markSeen]);
 
   const lines: Array<Line> = [];
   if (!onList && rejected.length > 0)
     lines.push({
       id: "rejected",
-      tone: "error",
+      tone: newest > seen ? "error" : "info",
       mark: "alert",
       count: rejected.length,
       label: m.sync_rejected({ count: rejected.length }),

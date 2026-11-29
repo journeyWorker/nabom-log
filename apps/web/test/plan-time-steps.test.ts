@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vite-plus/test";
-import type { Entry } from "~/entities/plan-item/index.ts";
-import { blockOf, toMinutes } from "~/pages/calendar/model/day-axis.ts";
-import { dragged, shifted } from "~/pages/calendar/model/time-steps.ts";
+import { blockOf, toMinutes } from "~/entities/plan-item/model/day-axis.ts";
+import type { Entry } from "~/entities/plan-item/model/entry.ts";
+import { dragged, shifted } from "~/entities/plan-item/model/time-steps.ts";
 
 const entry = (extra: Partial<Entry>): Entry =>
   ({

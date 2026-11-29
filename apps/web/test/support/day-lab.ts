@@ -25,7 +25,7 @@ export interface DayLab {
   /** The day screen of today at `width` by `height`, once its band and axis are drawn and the scroll has come to rest. */
   readonly open: (width?: number, height?: number) => Promise<Tab>;
   /** The calendar tab (this month) at `width` by `height`, once its six rows are drawn. */
-  readonly openCalendar: (width: number, height: number) => Promise<Tab>;
+  readonly openCalendar: (width: number, height: number, month?: string) => Promise<Tab>;
   readonly quit: () => Promise<void>;
 }
 
@@ -76,11 +76,11 @@ export const openDayLab = async (): Promise<DayLab> => {
       );
       return tab;
     },
-    openCalendar: async (width, height) => {
+    openCalendar: async (width, height, month) => {
       const tab = await browser.newTab();
       tabs.push(tab);
       await tab.viewport(width, height);
-      await tab.goto(`${origin}/calendar`);
+      await tab.goto(`${origin}/calendar${month === undefined ? "" : `?m=${month}`}`);
       await untilTrue(
         tab,
         "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",

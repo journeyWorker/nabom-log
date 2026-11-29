@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable } from "./pressable.tsx";
 
-/** The 64px round button of a sheet with its label under it: a place to send something (내일, 날짜 고르기, 언젠가). */
+/** The 64px round button of a sheet, on a tile face (green is where a person is and what was done, not a place to send), with its label under it: 내일, 날짜 고르기, 언젠가. */
 export function RoundAction({
   icon,
   label,
@@ -18,7 +18,7 @@ export function RoundAction({
       onClick={onClick}
       className="group flex w-24 flex-col items-center gap-2 text-foreground"
     >
-      <span className="flex size-target-large items-center justify-center rounded-full bg-selected transition-transform duration-100 ease-out group-active:scale-95 group-hover:brightness-95 motion-reduce:transition-none">
+      <span className="flex size-target-large items-center justify-center rounded-full bg-tile transition-transform duration-100 ease-out group-active:scale-95 group-hover:brightness-95 motion-reduce:transition-none">
         {icon}
       </span>
       <span className="flex flex-col items-center">

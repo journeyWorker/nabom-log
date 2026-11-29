@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T03:07:15.204035Z",
+  "attachments": [
+    {
+      "case": "app.calendar.10: a day tile is never lower than 96px > app.calendar.10: in a window too short for six weeks of 96px the calendar is scrolled and no tile is under 96px or cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "d6810b746303494db11a3c5a47351d7c2a367e7cce924b61a8f12e3119d19a4b"
+    }
+  ],
+  "code_tree": "081bca1178b8f47dada89b24030efc2c538029a3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "52a468ac633937b35bd16d58559047ae49573df8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 21,
+  "scenario_id": "app.calendar.10",
+  "schema": 1,
+  "staging_id": "f66314fa",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -8,7 +8,7 @@ import { cx } from "../lib/cx.ts";
  *
  * - under 600px, or under 480px tall: one column. The main one is shown; the side one only while `sideOpen` (a screen
  *   that was opened on the side is the whole screen when folded, and its `×` is its way back);
- * - from 600px: two columns of one half each; from 840px the side one is 360 to 400px and the main one has what is left;
+ * - from 600px (`from="expanded"`: 840px): two columns of one half each; from 840px the side one is 360 to 400px and the main one has what is left;
  * - from 1200px: three, the `lead` one 320px, the main one what is left, the side one 360 to 400px.
  *
  * The columns are as tall as the window less the room the tab bar keeps (the shell adds that room back under them, so
@@ -18,12 +18,42 @@ import { cx } from "../lib/cx.ts";
  * there whatever is open when `sideAlways` (the day's list of things not yet put on a day); when it is not, it is only
  * there while `sideOpen`, and the others share the room it leaves (a calendar with no day opened beside it).
  */
+const TWO = {
+  frame:
+    "two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6",
+  main: "two:h-full two:overflow-y-auto",
+  mainShut: "hidden two:flex",
+  inner: "two:min-h-0",
+  narrow: "two:max-w-[560px]",
+  wide: "two:max-w-none",
+  sideShown:
+    "two:flex two:h-full two:flex-1 two:basis-0 two:overflow-y-auto expanded:w-[clamp(360px,32vw,400px)] expanded:flex-none expanded:basis-auto",
+  sideHidden: "two:hidden",
+  sideInner: "two:min-h-0 two:max-w-[560px]",
+} as const;
+
+/** The same frame that begins at 840px: from 600 to 839px the screen is one column, as under 600px. */
+const EXPANDED = {
+  frame:
+    "expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] expanded:flex-none expanded:flex-row expanded:gap-6 expanded:overflow-hidden expanded:px-6",
+  main: "expanded:h-full expanded:overflow-y-auto",
+  mainShut: "hidden expanded:flex",
+  inner: "expanded:min-h-0",
+  narrow: "expanded:max-w-[560px]",
+  wide: "expanded:max-w-none",
+  sideShown:
+    "expanded:flex expanded:h-full expanded:flex-1 expanded:basis-0 expanded:overflow-y-auto expanded:w-[clamp(360px,32vw,400px)] expanded:flex-none expanded:basis-auto",
+  sideHidden: "expanded:hidden",
+  sideInner: "expanded:min-h-0 expanded:max-w-[560px]",
+} as const;
+
 export function Columns({
   lead,
   side,
   sideOpen = false,
   sideAlways = true,
   wide = false,
+  from = "two",
   children,
 }: {
   /** The column at the left of the main one, from 1200px (the small calendar, the list). Not drawn under that. */
@@ -36,15 +66,18 @@ export function Columns({
   readonly sideAlways?: boolean;
   /** The main column is not held to 560px: a month grid has cells wide enough to write in. */
   readonly wide?: boolean;
+  /** Where the second column begins: `two` is 600px, `expanded` is 840px (below it the screen is one column, and what is opened is the whole screen). */
+  readonly from?: "two" | "expanded";
   /** The main column. */
   readonly children: ReactNode;
 }) {
   const sideShown = sideOpen || sideAlways;
+  const at = from === "expanded" ? EXPANDED : TWO;
   return (
     <div
       data-slot="columns"
       data-side={sideOpen ? "open" : undefined}
-      className="flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6"
+      className={cx("flex flex-1 flex-col", at.frame)}
     >
       {lead !== undefined && (
         <div
@@ -56,15 +89,13 @@ export function Columns({
       )}
       <div
         data-slot="column-main"
-        className={cx(
-          "flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto",
-          sideOpen && "hidden two:flex",
-        )}
+        className={cx("flex min-w-0 flex-1 flex-col", at.main, sideOpen && at.mainShut)}
       >
         <div
           className={cx(
-            "mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0",
-            wide ? "two:max-w-none" : "two:max-w-[560px]",
+            "mx-auto flex w-full max-w-md flex-1 flex-col",
+            at.inner,
+            wide ? at.wide : at.narrow,
           )}
         >
           {children}
@@ -76,12 +107,10 @@ export function Columns({
           className={cx(
             "min-w-0 flex-col",
             sideOpen ? "flex" : "hidden",
-            sideShown
-              ? "two:flex two:h-full two:flex-1 two:basis-0 two:overflow-y-auto expanded:w-[clamp(360px,32vw,400px)] expanded:flex-none expanded:basis-auto"
-              : "two:hidden",
+            sideShown ? at.sideShown : at.sideHidden,
           )}
         >
-          <div className="mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]">
+          <div className={cx("mx-auto flex w-full max-w-md flex-1 flex-col", at.sideInner)}>
             {side}
           </div>
         </div>

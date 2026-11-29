@@ -83,8 +83,11 @@ export function useTabs(): TabState {
   const beside = useWindowClass().nav === "rail";
   const own = tabOf(pathname, beside);
   const lit = own ?? enteredFrom;
-  /* a row of the day, a to-do or a routine opens in the column beside its list from 600px: the list stays, and so does its bar */
-  const beside600 = useWindowClass().columns >= 2 && (isDayRow(pathname) || isTodoPane(pathname));
+  /* a row of the day opens in the column beside the day from 600px, a to-do or a routine beside its list from 840px: the list stays, and so does its bar */
+  const sizes = useWindowClass();
+  const beside600 =
+    (sizes.columns >= 2 && isDayRow(pathname)) ||
+    (sizes.size === "expanded" && isTodoPane(pathname));
   const shown = !hidesBar(pathname) || beside600;
   const gear = beside && isGearPath(pathname);
   useEffect(() => {

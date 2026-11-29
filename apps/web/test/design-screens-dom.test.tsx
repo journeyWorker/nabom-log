@@ -155,7 +155,7 @@ describe("app.design.07: a screen with two filled green buttons is reported", ()
 });
 
 describe("app.design.08: the shapes of the screens follow their roles", () => {
-  test("app.design.08: the month's grid, its cells, the tab bar and the head are square; the pill and the circle are for what is pressed and what a person puts on", async () => {
+  test("app.design.08: the month's days are tiles of the tile face with 12px corners and no line between them (D60), the tab bar and the head are square; the pill and the circle are for what is pressed and what a person puts on", async () => {
     await openScreen("/calendar");
     const { year, month } = partsOf(`${monthOf(todayOf())}-01`);
     const grid = await screen.findByRole("group", {
@@ -163,7 +163,11 @@ describe("app.design.08: the shapes of the screens follow their roles", () => {
     });
     const cells = [...grid.querySelectorAll("button")];
     expect(cells.length).toBeGreaterThanOrEqual(28);
-    for (const cell of cells) expect(cell.className).not.toMatch(/(^|\s)rounded/);
+    for (const cell of cells) {
+      expect(cell.className).toMatch(/(^|\s)rounded-control(\s|$)/);
+      expect(cell.className).toMatch(/(^|\s)bg-tile(\s|$)|selected-mark/);
+      expect(cell.className).not.toMatch(/border-(r|b|t|l)\b/);
+    }
     const tabs = screen.getByRole("navigation", { name: m.common_tab_bar() });
     expect(tabs.className).not.toMatch(/(^|\s)rounded/);
     expect(document.querySelector("[data-slot=app-bar]")?.className).toContain("rounded-none");

@@ -11,8 +11,11 @@ const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 /** Sunday's name is the red of a holiday and Saturday's the blue; the others are the quiet text. */
 const WEEKDAY_COLOUR: Readonly<Record<number, string>> = { 0: "text-holiday", 6: "text-saturday" };
 
-/** The tile of one day: the card's face, square, 3px from the next (no line between days).  The month is six rows that share the height they are given, so a cell holds what fits and cuts the rest (`min-h-0`). */
-export const CELL_FRAME = "min-h-0 overflow-hidden bg-card";
+/** A day tile is never lower than this: when the window is too short for it the calendar is scrolled (tokens-delta 3.2). */
+const TILE_FLOOR = 96;
+
+/** The tile of one day: the `tile` face with 12px corners (`control`), 3px from the next (no line between days).  The month is six rows that share the height they are given, so a cell holds what fits and cuts the rest (`min-h-0`). */
+export const CELL_FRAME = "min-h-0 overflow-hidden rounded-control bg-tile";
 
 /**
  * A month as the paper draws it: the weekday names over a Sunday-first frame of days, the weeks the month has (five or
@@ -64,8 +67,8 @@ export function MonthFrame({
       </div>
       <div
         ref={grid}
-        style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))` }}
-        className="grid min-h-0 flex-1 grid-cols-7 gap-[3px]"
+        style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(${TILE_FLOOR}px, 1fr))` }}
+        className="grid flex-1 grid-cols-7 gap-[3px]"
       >
         {weeks
           .flat()

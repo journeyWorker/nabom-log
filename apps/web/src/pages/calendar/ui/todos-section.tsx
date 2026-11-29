@@ -131,8 +131,8 @@ export function TodosSection({
               key={item.id}
               data-held={heldId === item.id ? "" : undefined}
               className={cx(
-                "flex min-h-row items-center gap-1 overflow-hidden rounded-chip bg-tile first:rounded-t-group last:rounded-b-group",
-                heldId === item.id && "outline-2 -outline-offset-2 outline-selected-outline",
+                "flex min-h-row items-center gap-1 overflow-hidden rounded-chip first:rounded-t-group last:rounded-b-group",
+                heldId === item.id ? "selected-mark" : "bg-tile",
               )}
             >
               <Pressable

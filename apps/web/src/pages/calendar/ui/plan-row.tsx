@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ListRow } from "~/shared/ui/index.ts";
-import type { Entry } from "~/entities/plan-item/index.ts";
+import { useChildren, type Entry } from "~/entities/plan-item/index.ts";
 import { BonusMoment, useBonusMoment } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
@@ -73,6 +73,9 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
       : undefined;
   const tagged = (postponed && entry.movedTo !== undefined) || from !== undefined || bonus;
   const open = gestures.guard(() => onOpen(entry));
+  /* the to-dos that hang on this plan, counted as in the block of the axis (`0/1`): the plan with no time says it too */
+  const kids = useChildren(entry.childKey);
+  const hanging = kids.items ?? [];
 
   return (
     <MotionRow slides={slides} className="relative border-b border-border">
@@ -127,6 +130,20 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
               </span>
               {entry.recurring && (
                 <IconRepeat size={20} className="shrink-0 text-muted-foreground" />
+              )}
+              {hanging.length > 0 && (
+                <span
+                  title={m.plan_block_todos({
+                    done: hanging.filter((item) => item.outcome === "done").length,
+                    total: hanging.length,
+                  })}
+                  className="tabular shrink-0 text-caption text-muted-foreground"
+                >
+                  {m.plan_todos_count({
+                    done: hanging.filter((item) => item.outcome === "done").length,
+                    total: hanging.length,
+                  })}
+                </span>
               )}
             </span>
           }

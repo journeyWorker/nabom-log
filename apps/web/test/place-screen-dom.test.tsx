@@ -178,10 +178,10 @@ scenario(
 
 scenario(
   "app.place.05",
-  "802px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다",
+  "900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다",
   async () => {
     seed(waiting(SHOES));
-    device.viewport(802, 740);
+    device.viewport(900, 740);
     const { user } = await openApp("/someday");
     const pane = await waitFor(() => {
       const found = document.querySelector("[data-slot=place-pane]");

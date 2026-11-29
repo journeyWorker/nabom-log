@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T03:09:51.478385Z",
+  "attachments": [
+    {
+      "case": "이벤트 적기 > app.todo.05: a day pressed 17 days ahead makes the event, and its card says D-17",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "a65e3204a7d153584af051b7977d5346d881562b9c4f1e4c69435634840c32a7"
+    }
+  ],
+  "code_tree": "081bca1178b8f47dada89b24030efc2c538029a3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "52a468ac633937b35bd16d58559047ae49573df8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 65,
+  "scenario_id": "app.todo.05",
+  "schema": 1,
+  "staging_id": "096c7e28",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

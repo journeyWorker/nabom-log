@@ -148,7 +148,7 @@ export function DayCell({
       onClick={() => onSelect(date)}
       className={cx(
         "group/cell @container/cell relative flex flex-col items-start gap-0.5 px-0.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none",
-        "hover:bg-accent active:bg-selected focus-visible:ring-inset",
+        "hover:bg-accent active:bg-tile-pressed focus-visible:ring-inset",
         selected && "selected-mark",
         CELL_FRAME,
         hasPhoto && "pb-5",

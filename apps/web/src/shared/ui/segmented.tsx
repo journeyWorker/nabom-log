@@ -62,7 +62,7 @@ export function Segmented<Value extends string>({
         <Radio.Root
           key={option.value}
           value={option.value}
-          className="flex h-target flex-1 cursor-pointer items-center justify-center rounded-md border border-input bg-card text-body font-medium transition-colors outline-none hover:bg-muted data-checked:border-transparent data-checked:bg-card data-checked:font-bold data-checked:text-foreground data-checked:ring-2 data-checked:ring-selected-outline data-checked:ring-inset data-checked:hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex h-target flex-1 cursor-pointer items-center justify-center rounded-md border border-input bg-card text-body font-medium transition-colors outline-none hover:bg-muted data-checked:border-transparent data-checked:selected-mark data-checked:font-bold data-checked:text-foreground data-checked:hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {option.label}
         </Radio.Root>

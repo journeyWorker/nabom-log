@@ -147,7 +147,7 @@ export function MoodStep({
                 total: choices.length,
                 n: place + 1,
               })}
-              className="flex shrink-0 items-center justify-center rounded-full p-0.5 ring-offset-2 ring-offset-background data-checked:ring-2 data-checked:ring-primary"
+              className="flex shrink-0 items-center justify-center rounded-full p-0.5 data-checked:selected-mark"
             >
               <EmotionFace emotion={emotion} size={52} decorative />
             </Choice>

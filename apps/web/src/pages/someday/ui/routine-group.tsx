@@ -33,7 +33,7 @@ export function RoutineGroup({
           {...openerProps(ROUTINE_ADD_OPENER)}
           variant="ghost"
           size="touch"
-          className="-mr-3 px-3 text-label text-primary-text"
+          className="-mr-3 px-3 text-label text-foreground"
           onClick={onAdd}
         >
           <IconPlus size={20} />
@@ -51,7 +51,7 @@ export function RoutineGroup({
       {listed.map((routine) => (
         <li
           key={routine.id}
-          className={`${TILE} bg-tile ${selected === routine.id ? "outline-2 -outline-offset-2 outline-selected-outline" : ""}`}
+          className={`${TILE} ${selected === routine.id ? "selected-mark" : "bg-tile"}`}
         >
           <ListRow
             {...openerProps(routine.id)}

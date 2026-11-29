@@ -201,14 +201,10 @@ export function DayPage({
     untimed.filter((entry) => !bonus.includes(entry)),
     [],
   );
+  const doneRoutines = routineLines.filter((line) => line.sticker !== undefined).length;
   const foldedParts = [
     ...(routineLines.length > 0
-      ? [
-          m.day_fold_routines({
-            done: routineLines.filter((line) => line.sticker !== undefined).length,
-            total: routineLines.length,
-          }),
-        ]
+      ? [m.day_fold_routines({ done: doneRoutines, total: routineLines.length })]
       : []),
     ...(untimedDay.total > 0
       ? [m.day_fold_untimed({ done: untimedDay.done, total: untimedDay.total })]

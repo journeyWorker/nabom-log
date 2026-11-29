@@ -73,6 +73,7 @@ describe("data.onboarding.04: the past has no start", () => {
 describe("the someday tab", () => {
   const list = () =>
     createElement(TodoList, {
+      routines: null,
       onOpenTodo: noop,
       onOpenEvent: noop,
       onWrite: noop,

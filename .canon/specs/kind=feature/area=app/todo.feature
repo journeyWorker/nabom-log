@@ -150,10 +150,10 @@ Feature: app todo
   @case:happy
   @flow:todo-tab.F1
   @app.todo.14
-  Scenario: 폭 802px에서 왼쪽 단이 이벤트와 언젠가와 루틴, 오른쪽 단이 날짜에 놓는 자리이고 항목의 페이지가 열리면 오른쪽 단이 그 페이지가 된다
-    Given 폭 802px에서 할 일 탭을 연다
-    When 화면을 보고 루틴 추가를 누른다
-    Then 이벤트와 언젠가와 루틴은 왼쪽 단, 오른쪽 단은 놓는 자리였다가 루틴 추가의 페이지가 오른쪽 단이 된다
+  Scenario: 두 단은 840px부터이고 600에서 839px까지는 한 단이며 열린 페이지는 화면 전체다
+    Given 폭 900px과 690px에서 할 일 탭을 연다
+    When 900px에서 루틴 추가를 누르고 690px에서도 누른다
+    Then 900px에서는 목록이 왼쪽 단, 놓을 자리와 열린 페이지가 오른쪽 단이고 690px에서는 한 단이며 열린 페이지가 화면 전체다
 
   # canon: {"schema":1,"at":"2026-11-29T01:54:10Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
   @subject:app

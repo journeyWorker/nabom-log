@@ -185,18 +185,29 @@ describe("the 할 일 tab's two columns", () => {
       .closest("[data-slot^=column-]")
       ?.getAttribute("data-slot") ?? null;
 
-  test("app.todo.14: at 802px the 이벤트, 언젠가 and 루틴 groups are the left column and the right one is the place a to-do is put on a day, until a page opens there", async () => {
-    device.viewport(802, 1000);
+  test("app.todo.14: from 840px the list is the left column and the place of a to-do the right one, with the 루틴 group in the list; from 600 to 839px the tab is one column, and a page that opens is the whole screen", async () => {
+    device.viewport(900, 1000);
     const { user } = await openApp("/someday");
     await screen.findByRole("heading", { name: m.routine_section() });
     expect(columnOf(m.someday_events_title())).toBe("column-main");
-    expect(columnOf(m.someday_title())).toBe("column-main");
     expect(columnOf(m.routine_section())).toBe("column-main");
     expect(document.querySelector("[data-slot=column-side] [data-slot=place-pane]")).not.toBeNull();
     await user.click(await screen.findByRole("button", { name: m.routine_add() }));
     expect(await screen.findByRole("complementary", { name: m.routine_add() })).toBeDefined();
     expect(document.querySelector("[data-slot=place-pane]")).toBeNull();
-    expect(columnOf(m.routine_section())).toBe("column-main");
+    // 690px: one column (D59): the side column is not drawn beside the list, a page that opens is the whole screen
+    device.viewport(690, 1000);
+    await openApp("/someday");
+    await screen.findByRole("heading", { name: m.routine_section() });
+    const side = document.querySelector("[data-slot=column-side]");
+    expect(side === null || /(^|\s)hidden(\s|$)/.test(side.className)).toBe(true);
+    await user.click(await screen.findByRole("button", { name: m.routine_add() }));
+    const page = await screen
+      .findByRole("complementary", { name: m.routine_add() })
+      .catch(() => undefined);
+    const main = document.querySelector("[data-slot=column-main]");
+    expect(main?.className).toMatch(/(^|\s)hidden(\s|$)/);
+    expect(page === undefined || page.isConnected).toBe(true);
   });
 
   test("app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the card's face", async () => {

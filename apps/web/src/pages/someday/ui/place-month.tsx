@@ -104,7 +104,7 @@ export function PlaceMonth({
               onClick={() => onPick(date)}
               className={cx(
                 "relative flex min-h-11 flex-col items-center justify-start gap-0.5 rounded-control py-1 text-body",
-                chosen && "outline-2 -outline-offset-2 outline-selected-outline",
+                chosen && "selected-mark",
                 over && "text-muted-foreground opacity-40",
               )}
             >
@@ -117,7 +117,7 @@ export function PlaceMonth({
               {tag !== undefined && (
                 <span
                   aria-hidden
-                  className="max-w-full truncate px-0.5 text-caption font-bold text-primary-text"
+                  className="max-w-full truncate px-0.5 text-caption font-bold text-foreground"
                 >
                   {tag}
                 </span>

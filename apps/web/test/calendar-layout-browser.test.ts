@@ -144,3 +144,33 @@ describe("app.calendar.09: what a day tile holds fits in it", () => {
     }, 120_000);
   }
 });
+
+describe("app.calendar.10: a day tile is never lower than 96px", () => {
+  test("app.calendar.10: in a window too short for six weeks of 96px the calendar is scrolled and no tile is under 96px or cut", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    // 2026-08 begins on a Saturday and has 31 days: six weeks
+    const tab = await lab.openCalendar(390, 560, "2026-08");
+    const seen = await tab.evaluate<{
+      least: number;
+      scrolls: boolean;
+      cut: number;
+      bottom: number;
+      grid: number;
+    }>(`(() => {
+      const grid = document.querySelector("[role=group][aria-label$='캘린더']");
+      const cells = [...grid.querySelectorAll("button")];
+      const heights = cells.map((cell) => cell.getBoundingClientRect().height);
+      const box = grid.getBoundingClientRect();
+      return {
+        least: Math.min(...heights),
+        scrolls: document.documentElement.scrollHeight > innerHeight + 1,
+        cut: cells.filter((cell) => cell.scrollHeight > cell.clientHeight + 1).length,
+        bottom: box.bottom,
+        grid: box.height,
+      };
+    })()`);
+    expect(seen.least).toBeGreaterThanOrEqual(95.5);
+    expect(seen.scrolls).toBe(true);
+    expect(seen.cut).toBe(0);
+  }, 120_000);
+});

@@ -84,7 +84,7 @@ export function AppFrame({
             </div>
           }
         />
-        <div className="flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-appbar)-env(safe-area-inset-top))] flex-col">
+        <div className="flex min-h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-appbar)-env(safe-area-inset-top))] flex-col">
           <MonthFrame
             month={month}
             label={m.calendar_grid_label({ year, month: monthNumber })}

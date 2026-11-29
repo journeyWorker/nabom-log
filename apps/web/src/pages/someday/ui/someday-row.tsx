@@ -51,7 +51,7 @@ export function SomedayRow({
   readonly onOpen: () => void;
   readonly onPlace: () => void;
 }) {
-  const { columns } = useWindowClass();
+  const beside = useWindowClass().size === "expanded";
   const { checkSomeday } = useScheduleActions();
   const [checking, setChecking] = useState(false);
   const check = (): void => {
@@ -61,12 +61,10 @@ export function SomedayRow({
     void checkSomeday(item).finally(() => setChecking(false));
   };
   return (
-    <MotionRow
-      className={`${TILE} bg-tile ${selected ? "outline-2 -outline-offset-2 outline-selected-outline" : ""}`}
-    >
+    <MotionRow className={`${TILE} ${selected ? "selected-mark" : "bg-tile"}`}>
       <div className={`flex items-center ${carried ? "opacity-40" : ""}`}>
         {/* the handle is there only where the place column is beside the list: from 600px */}
-        {drag !== undefined && columns >= 2 && (
+        {drag !== undefined && beside && (
           <Pressable
             aria-label={m.plan_side_grip({ title: item.title })}
             {...drag.grip}
@@ -101,7 +99,7 @@ export function SomedayRow({
         <Pressable
           aria-label={m.someday_place({ title: item.title })}
           onClick={onPlace}
-          className="mr-2 shrink-0 rounded-full bg-card px-3 text-label font-medium text-foreground shadow-raised transition-transform duration-75 ease-out active:scale-95 focus-visible:ring-inset motion-reduce:transition-none"
+          className="mr-2 shrink-0 rounded-full bg-card px-3 text-label font-medium text-foreground transition-transform duration-75 ease-out active:scale-95 focus-visible:ring-inset motion-reduce:transition-none"
         >
           {m.someday_promote()}
         </Pressable>

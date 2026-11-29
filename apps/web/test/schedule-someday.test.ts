@@ -25,6 +25,7 @@ vi.mock("~/shared/sync/index.ts", async (original) => ({
 const noop = () => {};
 const list = () =>
   createElement(TodoList, {
+    routines: null,
     onOpenTodo: noop,
     onOpenEvent: noop,
     onWrite: noop,

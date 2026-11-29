@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T03:07:38.575482Z",
+  "attachments": [
+    {
+      "case": "app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다 > app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "a65e3204a7d153584af051b7977d5346d881562b9c4f1e4c69435634840c32a7"
+    }
+  ],
+  "code_tree": "081bca1178b8f47dada89b24030efc2c538029a3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "52a468ac633937b35bd16d58559047ae49573df8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 23,
+  "scenario_id": "app.place.02",
+  "schema": 1,
+  "staging_id": "82a9a15e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

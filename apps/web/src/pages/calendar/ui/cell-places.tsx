@@ -69,7 +69,10 @@ export function CellPlaces({
           className="ml-0.5 hidden w-full min-w-0 flex-col gap-0.5 @[96px]/cell:flex"
         >
           {titles.map((line) => (
-            <span key={line.key} className="flex min-w-0 items-center gap-1 text-label">
+            <span
+              key={line.key}
+              className="flex min-w-0 items-center gap-1 rounded-chip bg-card px-1 text-label"
+            >
               {line.done ? (
                 <StickerDisc category={line.category} size={14} className="shrink-0" />
               ) : (
@@ -80,7 +83,7 @@ export function CellPlaces({
           ))}
           {titlesMore > 0 && (
             <span className="tabular text-caption font-bold whitespace-nowrap text-muted-foreground">
-              {m.calendar_more({ count: titlesMore })}
+              {m.calendar_more_places({ count: titlesMore })}
             </span>
           )}
         </span>

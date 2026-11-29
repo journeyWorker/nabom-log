@@ -24,9 +24,9 @@ const heldOf = (search: { ids?: string; p?: string; d?: string; from?: string })
 /**
  * The 할 일 tab: what is written before it has a day. The list is the main column (the two ways to write a plan with a
  * day, the 이벤트, 언젠가 and 루틴 groups); what a press opens (a to-do, a routine's settings, the form that adds a
- * routine) is the column at the right from 600px and the whole screen under it. The column at the right is there whether
+ * routine) is the column at the right from 840px and the whole screen under it (D59: from 600 to 839px the tab is one column). The column at the right is there whether
  * or not something is open: it is the place a to-do is put on a day (the small month and the day's hours), and a row of the
- * list is carried onto it, or `날짜에 놓기` holds it there and a free hour is pressed. Under 600px `날짜에 놓기` opens the
+ * list is carried onto it, or `날짜에 놓기` holds it there and a free hour is pressed. Under 840px `날짜에 놓기` opens the
  * same place as a screen of its own. The list is drawn here, once, so the line being written, how far it was scrolled and
  * what is open are the same elements through a fold and an unfold.
  */
@@ -71,6 +71,7 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
   const placing = pane?.kind === "place";
   return (
     <Columns
+      from="expanded"
       sideOpen={placing ? held.ids.length > 0 : pane !== undefined}
       side={
         pane === undefined || pane.kind === "place" ? (

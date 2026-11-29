@@ -115,10 +115,10 @@ export function DatePicker({
         classNames={{
           // the month is a heading in body size
           caption_label: "text-body font-bold select-none",
-          // shadcn tints today and dims a day that is off to 50%; here today is a ring in the primary colour and a
+          // shadcn tints today and dims a day that is off to 50%; here today is the green face (as on the calendar and the week strip) and a
           // day that is off is the secondary colour alone
           today:
-            "[&_button]:border-2 [&_button]:border-primary-mark [&_button]:font-bold [&_button]:text-primary-text",
+            "[&_button:not([data-selected-single=true])]:bg-primary [&_button]:font-bold [&_button:not([data-selected-single=true])]:text-primary-foreground",
           disabled: "text-muted-foreground",
           day_button: "tabular text-body disabled:opacity-100",
         }}

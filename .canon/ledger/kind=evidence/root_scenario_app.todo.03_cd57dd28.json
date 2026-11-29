@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T03:09:48.197639Z",
+  "attachments": [
+    {
+      "case": "the 언젠가 group > app.todo.03: the circle leaves the line and the to-do is done in today, outside the day's plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "a65e3204a7d153584af051b7977d5346d881562b9c4f1e4c69435634840c32a7"
+    }
+  ],
+  "code_tree": "081bca1178b8f47dada89b24030efc2c538029a3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "52a468ac633937b35bd16d58559047ae49573df8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 64,
+  "scenario_id": "app.todo.03",
+  "schema": 1,
+  "staging_id": "66cef4ad",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

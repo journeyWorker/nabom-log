@@ -99,3 +99,15 @@ Feature: app calendar
     Given 390×740, 690×740, 390×844의 이번 달 달력이다
     When 칸마다 안에 든 것의 높이를 잰다
     Then 어느 칸도 자기 높이보다 많이 담지 않고 자리와 +N개가 닿지 않으며 칸에 드는 자리 수는 두 개씩 한 줄이다
+
+  # canon: {"schema":1,"at":"2026-11-29T05:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-month-only.F1
+  @app.calendar.10
+  Scenario: 칸의 높이는 96px 밑으로 줄지 않고 창이 모자라면 달력이 스크롤된다
+    Given 여섯 주인 달이 아주 낮은 폰 창에 열려 있다
+    When 칸의 높이와 달력의 스크롤을 잰다
+    Then 어느 칸도 96px보다 낮지 않고 잘리지 않으며 달력은 스크롤된다
+

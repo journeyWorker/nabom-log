@@ -206,7 +206,7 @@ export function CalendarPage() {
         {/* the weeks are the window between the head and the tabs: the head is out of this box, so it stays at the top while the calendar is scrolled up to the days that are coming */}
         <div
           style={{
-            height: `calc(100dvh - var(--bar-room, 0px) - env(safe-area-inset-bottom) - ${head}px)`,
+            minHeight: `calc(100dvh - var(--bar-room, 0px) - env(safe-area-inset-bottom) - ${head}px)`,
           }}
           className="flex flex-col"
         >

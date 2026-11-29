@@ -536,8 +536,7 @@ scenario(
       />,
     );
     const chosen = within(segmented.container).getByRole("radio", { name: "A" });
-    expect(chosen.className).toContain("data-checked:ring-selected-outline");
-    expect(chosen.className).toContain("data-checked:ring-2");
+    expect(chosen.className).toContain("data-checked:selected-mark");
     expect(chosen.className).not.toContain("data-checked:bg-selected");
     segmented.unmount();
     await openApp("/day");

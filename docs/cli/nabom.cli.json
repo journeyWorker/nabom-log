@@ -63,7 +63,7 @@
       {
         "name": "today",
         "valueName": "DAY",
-        "defaultNote": "today in Asia/Seoul, the zone of the app",
+        "defaultNote": "the day it is in Asia/Seoul, a day beginning at six in the morning",
         "domain": {
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
         },

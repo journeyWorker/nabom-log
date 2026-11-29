@@ -30,6 +30,11 @@ if (new URL(base).hostname.endsWith("chorok.day")) {
   );
   process.exit(2);
 }
+const moment = option("now") === undefined ? Date.now() : Date.parse(option("now") ?? "");
+if (Number.isNaN(moment)) {
+  console.error("dev:seed-qa: --now is a moment like 2026-11-30T00:30:00+09:00");
+  process.exit(2);
+}
 const only = (option("only") ?? Object.keys(PERSONAS).join(","))
   .split(",")
   .map((name) => name.trim())
@@ -91,7 +96,7 @@ const seed = async (name: string): Promise<number> => {
   const login = await post("/api/qa/login", { persona: name });
   if (!login.ok) throw new Error(`${name}: login answered ${login.status}`);
   const cookie = cookieOf(login);
-  const life = new Life(Date.now());
+  const life = new Life(moment);
   PERSONAS[name]?.(life);
   const { steps } = life.script();
   let done = 0;

@@ -4,6 +4,7 @@
  * a routine can be made on the day it begins, a sticker stuck on a day that has come. Nothing here knows a URL or a cookie.
  */
 
+import { DEFAULT_DAY_START, dayOf } from "@nabom/domain";
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const SEOUL = 9 * HOUR;
@@ -22,8 +23,12 @@ export interface Script {
   readonly steps: ReadonlyArray<Step>;
 }
 
-/** The calendar day in Seoul at an instant: the day the person's own clock says. */
-export const seoulDay = (at: number): string => new Date(at + SEOUL).toISOString().slice(0, 10);
+/**
+ * The day a person is in at an instant: the same `dayOf` the server answers with (D65), at the hour a day begins until one
+ * is chosen (the test accounts choose none). The calendar day of Seoul is not it: from midnight to six the person is still
+ * in the day before, and a seed that wrote on the calendar's day wrote on a day that had not come for the server.
+ */
+export const personDay = (at: number): string => dayOf(at, DEFAULT_DAY_START);
 
 export const uuid7 = (at: number): string => {
   const time = at.toString(16).padStart(12, "0");
@@ -43,29 +48,38 @@ const weekdayOf = (day: string): number => new Date(`${day}T00:00:00Z`).getUTCDa
 
 export class Life {
   readonly steps: Array<Step> = [];
-  /** Today in Seoul, and the real moment the seed runs at: nothing is written for a moment that has not come. */
+  /** The day the person is in, and the real moment the seed runs at: nothing is written for a moment that has not come. */
   readonly today: string;
+  /** The moment today began: the hour the day begins at, on the Seoul date of today. */
+  readonly begun: number;
   constructor(readonly now: number) {
-    this.today = seoulDay(now);
+    this.today = personDay(now);
+    this.begun = Date.parse(`${this.today}T00:00:00Z`) - SEOUL + DEFAULT_DAY_START * HOUR;
   }
 
-  /** The Seoul day `offset` days from today. */
+  /** The day `offset` days from today. */
   day(offset: number): string {
-    return seoulDay(this.now + offset * DAY);
+    return new Date(Date.parse(`${this.today}T00:00:00Z`) + offset * DAY)
+      .toISOString()
+      .slice(0, 10);
   }
 
-  /** The moment on the day `offset` from today at `hh:mm` in Seoul (today's later times are a minute ago). */
+  /**
+   * The moment on the day `offset` from today at `hh:mm` in Seoul (today's later times are a minute ago). A time before the
+   * hour the day begins at is the next morning's, as the person's day has it.
+   */
   at(offset: number, hhmm: string): number {
     const [h = "0", m = "0"] = hhmm.split(":");
     const midnight = Date.parse(`${this.day(offset)}T00:00:00Z`) - SEOUL;
-    const moment = midnight + Number(h) * HOUR + Number(m) * 60_000;
-    // a time of today that has not come yet is a minute ago: what a person does today is on the page when she opens it
-    return offset === 0 && moment > this.now ? this.now - 60_000 : moment;
+    const dawn = Number(h) < DEFAULT_DAY_START ? DAY : 0;
+    const moment = midnight + dawn + Number(h) * HOUR + Number(m) * 60_000;
+    // a time of today that has not come yet is a minute ago, but not before today began: what a person does today is on the page when she opens it, and on today's page
+    return offset === 0 && moment > this.now ? Math.max(this.begun, this.now - 60_000) : moment;
   }
 
-  /** The Seoul day of a moment: the `today` a device sends. */
+  /** The day the person is in at a moment: the `today` a device sends. */
   d(at: number): string {
-    return seoulDay(at);
+    return personDay(at);
   }
 
   id(prefix: string, at: number): string {

@@ -254,7 +254,7 @@ export const foldInput = (operation: ContractOperation, routePath: string): Fold
         Schema.String.check(Schema.isPattern(DAY)).annotate({
           valueName: "DAY",
           description: "Today, YYYY-MM-DD: the day the command is made on",
-          defaultNote: "today in Asia/Seoul, the zone of the app",
+          defaultNote: "the day it is in Asia/Seoul, a day beginning at six in the morning",
         }),
       );
       continue;

@@ -1,4 +1,4 @@
-import { DEFAULT_ZONE, todayIn } from "@nabom/domain";
+import { DEFAULT_DAY_START, DEFAULT_ZONE, dayOf } from "@nabom/domain";
 import { Clock, Effect, Random } from "effect";
 import { TodayRequired } from "./failures.ts";
 
@@ -24,11 +24,15 @@ export const uuidV7 = Effect.gen(function* () {
   return `${time.slice(0, 8)}-${time.slice(8, 12)}-7${hex(a, 3)}-${hex(0x8000 + b, 4)}-${hex(c, 4)}${hex(d, 8)}`;
 });
 
-/** Today in the zone of the app (`DEFAULT_ZONE`), or the reason it cannot be told. */
+/**
+ * The day the person is in, in the zone of the app (`DEFAULT_ZONE`) and at the hour a day begins at until one is chosen
+ * (D65: from midnight to six it is still yesterday), or the reason it cannot be told. It is the `today` a write carries,
+ * which the server judges a day against with its own `dayOf`: the calendar day is a day ahead of it in those hours.
+ */
 export const todayHere = Effect.gen(function* () {
   const now = yield* Clock.currentTimeMillis;
   const day = yield* Effect.try({
-    try: () => todayIn(DEFAULT_ZONE, now),
+    try: () => dayOf(now, DEFAULT_DAY_START),
     // failure-policy: a clock or a zone that cannot give a day is the refusal TODAY_REQUIRED, with the cause in its message
     catch: (cause) =>
       TodayRequired.make({

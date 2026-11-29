@@ -105,6 +105,25 @@ test("the seed gives 또뚱이 three weeks she lives in, 승상 ten days and the
   expect((await items(await login("ttottungi"), "/v1/routines")).length).toBe(5);
 }, 240_000);
 
+// the person's day changes at six, not at midnight (D65): a seed run between them wrote for a day the server said had not come
+test.each([
+  ["00:00", "2026-11-30T00:00:00+09:00"],
+  ["00:30", "2026-11-30T00:30:00+09:00"],
+  ["05:59", "2026-11-30T05:59:00+09:00"],
+  ["06:00", "2026-11-30T06:00:00+09:00"],
+  ["06:00:30", "2026-11-30T06:00:30+09:00"],
+  ["12:00", "2026-11-30T12:00:00+09:00"],
+  ["the first of the month 00:00", "2026-12-01T00:00:00+09:00"],
+])(
+  "the seed run at %s Korean time is taken whole",
+  async (_, at) => {
+    const ran = await seed("--now", at);
+    expect(ran.status, `${ran.stdout}\n${ran.stderr}`).toBe(0);
+    expect((await items(await login("ttottungi"), "/v1/routines")).length).toBe(5);
+  },
+  240_000,
+);
+
 test("the seed refuses production", async () => {
   const production = await run(["--url", "https://nabom.chorok.day"]);
   expect(production.status).toBe(2);

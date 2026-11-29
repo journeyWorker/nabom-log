@@ -20,7 +20,8 @@ import {
 import {
   addDaysTo,
   atOf,
-  DEFAULT_ZONE,
+  DEFAULT_DAY_START,
+  dayOf,
   koreanNow,
   type MidLandDay,
   outdoorPlansOf,
@@ -28,7 +29,6 @@ import {
   rainNoticeOf,
   regionOf,
   type ShortHour,
-  todayIn,
   weatherDays,
 } from "@nabom/domain";
 import { Result } from "effect";
@@ -117,7 +117,9 @@ const noticesOf = (state: MockState, today: string): ReadonlyArray<RainNotice> =
   });
 };
 
-const today = (): string => todayIn(DEFAULT_ZONE, Date.now());
+/** The day the person is in (D65), as the server's weather reads it: before the hour their day begins it is still yesterday. */
+const today = (state: MockState): string =>
+  dayOf(Date.now(), state.weather.dayStart ?? DEFAULT_DAY_START);
 
 export const weatherImplementations: Readonly<Record<string, Implementation>> = {
   "weather-days.list": (state, input: QueryRequest) => {
@@ -131,7 +133,7 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
         message: `${region} is not a city, county or district`,
         field: "/where/region",
       });
-    const now = today();
+    const now = today(state);
     const forecast = forecastOf(now);
     const days = weatherDays({
       today: now,
@@ -186,9 +188,9 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
     state.weather.devices = state.weather.devices.filter((device) => device.id !== input.id);
     return { data: { id: input.id } };
   },
-  "rain-notices.list": (state) => ({ data: { items: noticesOf(state, today()) } }),
+  "rain-notices.list": (state) => ({ data: { items: noticesOf(state, today(state)) } }),
   "rain-notices.dismiss": (state, input: RainNoticeRef) => {
-    const now = today();
+    const now = today(state);
     const home = state.weather.homeRegion;
     const plan = outdoorPlansOf({
       items: state.items,

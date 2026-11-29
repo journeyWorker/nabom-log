@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: with a connection a write that goes up as it is pressed never makes a status",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a screen that draws what was last seen says it in the sheet, once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: an app out of date is a line with 새로 열기",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the slot is a press target of 44px at least, a button that opens a dialog",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.design.30: a reader is told once when the status changes, and not again while it stays > app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 305,
+  "scenario_id": "app.design.30",
+  "schema": 1,
+  "staging_id": "f2e65f6b",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

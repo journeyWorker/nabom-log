@@ -151,3 +151,33 @@ Feature: app pwa
     Given 빌드한 앱을 실제 Chrome으로 열어 서비스 워커가 켜졌고 서버에는 바이트가 다른 새 워커 파일이 있다
     When 앱이 다시 보인다
     Then 앱이 새 워커를 찾아 켜고 화면이 다시 그려지며 기다리는 워커가 남지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:03:52Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:pwa-install.F4
+  @app.pwa.16
+  Scenario: 빌드의 파일이 사라진 옛 화면은 곧바로 새 빌드로 다시 그려지고 반복하지 않는다
+    Given 앱이 켜져 있고 입력칸에 포커스가 있으며 서버에 더 새로운 빌드가 있다
+    When 이 화면이 불러오려던 빌드의 파일이 이미 사라졌다
+    Then 기다리지 않고 새 빌드로 화면이 다시 그려지고 바로 뒤에 또 그래도 되풀이해서 다시 그리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:03:58Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:pwa-install.F4
+  @app.pwa.17
+  Scenario: 로그아웃으로 서비스 워커가 지워진 뒤에 새로 받은 워커도 계속 최신으로 바뀐다
+    Given 앱이 켜져 있고 로그아웃으로 브라우저가 서비스 워커를 지운 뒤 앱이 서비스 워커를 새로 받았다
+    When 서버에 더 새로운 빌드가 생기고 앱이 다시 보인다
+    Then 앱이 새 빌드를 찾아 켜고 화면이 새 빌드로 다시 그려진다
+
+  # canon: {"schema":1,"at":"2026-11-29T13:04:02Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:pwa-install.F4
+  @app.pwa.18
+  Scenario: 다른 창이 새 빌드를 켜서 이 화면의 워커가 바뀌면 입력칸을 벗어난 뒤 새 빌드로 다시 그려진다
+    Given 앱이 켜져 있고 입력칸에 포커스가 있으며 다른 창이 서버의 더 새로운 빌드를 이미 켰다
+    When 이 화면의 서비스 워커가 바뀐 것을 화면이 알게 된다
+    Then 입력하는 동안은 화면이 다시 그려지지 않고 입력칸을 떠나면 새 빌드로 다시 그려진다

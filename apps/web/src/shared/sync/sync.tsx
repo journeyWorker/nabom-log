@@ -34,6 +34,7 @@ import {
 } from "~/shared/api/index.ts";
 import {
   appliedRows,
+  compact,
   enqueue,
   flush,
   holdApplied,
@@ -154,6 +155,13 @@ export function SyncProvider({
   useEffect(() => {
     releaseApplied((row) => row.owner !== owner);
     return () => releaseApplied(() => true);
+  }, [owner]);
+
+  /* what was put on the device one by one while a text was typed (by an app of before, or while there was no connection) is one record per field when the app opens, before anything is counted or sent */
+  useEffect(() => {
+    if (owner === undefined) return;
+    // failure-policy: the rows stay as they are, and the next open puts them together; sending does not wait for it
+    void compact(owner).catch(() => undefined);
   }, [owner]);
 
   const run = useCallback(async (): Promise<FlushStop | undefined> => {

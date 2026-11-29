@@ -1,5 +1,6 @@
 export {
   countLeftOnDevice,
+  recordsOf,
   usePendingPhotos,
   usePendingRows,
   useRecordLists,
@@ -16,6 +17,7 @@ export {
   type AppliedRow,
 } from "./settling.ts";
 export {
+  compact,
   enqueue,
   flush,
   pendingRows,

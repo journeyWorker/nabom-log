@@ -11,6 +11,7 @@ import { emptyDevice, rowsIn, SEED_OWNER, storeNameOf } from "./support/device-s
 import { liveQuery } from "dexie";
 import type { OutboxRow } from "~/shared/outbox/db.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
+import { distinctDay } from "./support/distinct-day.ts";
 import { installLocks, removeLocks } from "./support/locks.ts";
 
 const OWNER = SEED_OWNER;
@@ -95,7 +96,7 @@ const openWindow = async (): Promise<Window> => {
   db.openDeviceStore(OWNER);
   windows.push(db.closeDeviceStore);
   return {
-    enqueue: (text) => outbox.enqueue(OWNER, "days.line", { id: today, text, today }),
+    enqueue: (text) => outbox.enqueue(OWNER, "days.line", { id: distinctDay(text), text, today }),
     flush: (options) => outbox.flush(OWNER, hooks, options),
     outbox: () => db.deviceStore(OWNER).outbox.count(),
     onApplied: elsewhere.onAppliedElsewhere,

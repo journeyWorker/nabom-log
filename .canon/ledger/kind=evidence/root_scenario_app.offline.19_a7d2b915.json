@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.offline.19: a write that waits behind another window's transaction > app.offline.19: is given up at the limit, and the row is not made when the other window lets go",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    },
+    {
+      "case": "app.offline.19: a write that waits behind another window's transaction > app.offline.19: a store that answers in time keeps the row, with or without a limit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 189,
+  "scenario_id": "app.offline.19",
+  "schema": 1,
+  "staging_id": "20d3d563",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

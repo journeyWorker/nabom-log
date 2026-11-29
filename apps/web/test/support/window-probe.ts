@@ -12,6 +12,7 @@ import { deviceStore, eraseDeviceStore, openStoreOf, storeNameOf } from "~/share
 import { onAppliedElsewhere } from "~/shared/outbox/elsewhere.ts";
 import { usePendingPhotos, usePendingRows, useRejectedRows } from "~/shared/outbox/hooks.ts";
 import { enqueue, flush } from "~/shared/outbox/outbox.ts";
+import { distinctDay } from "./distinct-day.ts";
 
 /** The person the device is for: the mark `nabom.lastViewer` names, which the test puts in this origin's storage. */
 export const OWNER = "usr_g1";
@@ -138,7 +139,7 @@ export const probe = {
       const row = await enqueue(
         OWNER,
         "days.line",
-        { id: "2026-11-27", text: `${tag} ${each}`, today: "2026-11-27" },
+        { id: distinctDay(`${tag} ${each}`), text: `${tag} ${each}`, today: "2026-11-27" },
         undefined,
         5000,
       );
@@ -155,7 +156,7 @@ export const probe = {
         await enqueue(
           OWNER,
           "days.line",
-          { id: "2026-11-27", text: tag, today: "2026-11-27" },
+          { id: distinctDay(tag), text: tag, today: "2026-11-27" },
           undefined,
           limit,
         )

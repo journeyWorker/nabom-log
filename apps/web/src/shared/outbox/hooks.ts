@@ -1,6 +1,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
 import { deviceStore, type OutboxRow, type PhotoRow, type RejectedRow } from "./db.ts";
+import { textOfWrite } from "./drafts.ts";
 import { useSettlingRows } from "./settling.ts";
 import { useHidden } from "./visibility.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
@@ -49,6 +50,14 @@ export const noteWaiting = (row: OutboxRow): void =>
 /** A write left the device (the server has it, or refused it): the screens stop drawing it as waiting now. */
 export const noteLeft = (row: OutboxRow): void =>
   waiting.change(row.owner, (rows) => rows.filter((each) => each.key !== row.key));
+
+/**
+ * How many records the writes are: the text of one field written again and again is one record (a row that is being sent
+ * and the newer one behind it are the same line of the same day), every other write is one.
+ */
+export const recordsOf = (
+  rows: ReadonlyArray<Pick<OutboxRow, "key" | "operation" | "input">>,
+): number => new Set(rows.map((row) => textOfWrite(row)?.key ?? row.key)).size;
 
 /** The signed-in person's writes that have not gone yet, oldest first. */
 export const usePendingRows = (owner: string | undefined): ReadonlyArray<OutboxRow> =>
@@ -114,7 +123,7 @@ const readLists = (owner: string) => {
  */
 export const countLeftOnDevice = async (owner: string): Promise<number> => {
   const [pending, rejected] = await readLists(owner);
-  return pending.length + rejected.length;
+  return recordsOf(pending) + rejected.length;
 };
 
 /**

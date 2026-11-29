@@ -47,7 +47,7 @@ journey의 말(2026-11-25): "일단 PWA 는 ios, android 둘 다야. 그 나는 
 
 1. **서버가 권위다.** 저장되는 판정은 서버 use case가 한다. 기기는 낙관적으로 그릴 뿐이다.
 2. **코드는 하나다.** 같은 service worker, outbox, manifest가 iOS와 Android에 올라간다. 플랫폼마다 다른 것은 설치 안내와 시험 절차뿐이다.
-3. **쓰기는 outbox를 지난다.** command를 기기 DB에 쓴 뒤에만 화면이 받았다고 한다. 각 command는 만들 때 정한 idempotency key를 끝까지 쓴다. key는 UUIDv7이고 outbox가 command를 넣는 순간에 만든다([0003](0003-one-declaration-three-surfaces.md) 결정 10). 읽기(`GET`, `QUERY`)는 outbox에 넣지 않는다. safe라 그냥 다시 보낸다.
+3. **쓰기는 outbox를 지난다.** command를 기기 DB에 쓴 뒤에만 화면이 받았다고 한다. 각 command는 만들 때 정한 idempotency key를 끝까지 쓴다. key는 UUIDv7이고 outbox가 command를 넣는 순간에 만든다([0003](0003-one-declaration-three-surfaces.md) 결정 10). 읽기(`GET`, `QUERY`)는 outbox에 넣지 않는다. safe라 그냥 다시 보낸다. 글을 적는 동안은 글자마다 쓰지 않는다: 적는 글은 기기의 초안 한 행(`drafts`, 그 기록 키당 하나)만 갱신하고, 입력이 1.5초 쉬거나 칸을 떠나거나 앱이 뒤로 가면 쓰기 하나로 넣는다(한 줄과 일기는 `useAutosavedText`, 쪽 양식은 저장 단추). 같은 날의 같은 한 줄이나 일기를 쓰는 보내지 않은 행은 넣을 때 마지막 하나로 합쳐지고(`enqueue`), 보내는 중인 행은 건드리지 않는다. 옛 앱이 줄줄이 남긴 행은 앱이 열릴 때 합친다(`compact`). 머리의 '보내지 않은 기록 N개'는 이 합친 기록 수다(`recordsOf`).
 4. **기기의 저장소는 Dexie로 여는 IndexedDB DB이고, 사람마다 하나(`nabom:<쓴 사람의 id>`)다.** Dexie 4.4.7. 앱은 마지막으로 로그인한 사람의 DB만 연다(표시가 없으면 열 DB가 없다). 표는 넷이다.
 
 | 표 | 담는 것 | 규칙 |

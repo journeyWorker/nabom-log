@@ -24,7 +24,7 @@ import {
   type OutboxRow,
   type PhotoRow,
 } from "./db.ts";
-import { keepRefusedText } from "./drafts.ts";
+import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, noteWaiting } from "./hooks.ts";
 
@@ -44,6 +44,67 @@ export interface FlushHooks {
   readonly rejected: (row: OutboxRow, error: ApiError) => void;
   readonly stopped: (reason: FlushStop) => void;
 }
+
+/**
+ * The rows this window is sending now, by `seq`: a row that is on its way is not taken back by a newer write of the same
+ * text (`enqueue`, `compact`). Another window that sends holds the lock, and a row it is sending may be taken: the server
+ * applies each key once and the newer write goes after it, so the field ends as the last text either way.
+ */
+const sending = new Set<number>();
+
+/**
+ * The text of a day's line or diary is one record of the person's, however many times it was put on the device while
+ * they typed: of the writes of the same field that have not gone, only the last is kept. A write that is being sent is not
+ * touched. `own` is a transaction over the outbox; the rows taken are returned for the screens to stop drawing them.
+ */
+const takeOlderOf = async (
+  store: NabomDb,
+  owner: string,
+  row: Pick<OutboxRow, "operation" | "input">,
+): Promise<ReadonlyArray<OutboxRow>> => {
+  const field = textOfWrite(row)?.key;
+  if (field === undefined) return [];
+  const older = await store.outbox
+    .where("owner")
+    .equals(owner)
+    .filter(
+      (other) =>
+        other.seq !== undefined && !sending.has(other.seq) && textOfWrite(other)?.key === field,
+    )
+    .toArray();
+  await store.outbox.bulkDelete(older.map((other) => other.seq as number));
+  return older;
+};
+
+/**
+ * Puts the writes that were put on the device one by one while a text was typed (an app of before the coalescing, a store
+ * that kept them while it was offline) together: for each field the last of the writes that have not gone stays. Run when
+ * the app opens, so what the person left with 38 rows is one row when they come back.
+ */
+export const compact = async (owner: string): Promise<void> => {
+  const store = deviceStore(owner);
+  const taken: OutboxRow[] = [];
+  await store.transaction("rw", store.outbox, async () => {
+    const rows = await store.outbox.where("owner").equals(owner).sortBy("seq");
+    const last = new Map<string, number>();
+    for (const row of rows) {
+      const field = textOfWrite(row)?.key;
+      if (field !== undefined && row.seq !== undefined) last.set(field, row.seq);
+    }
+    const older = rows.filter((row) => {
+      const field = textOfWrite(row)?.key;
+      return (
+        field !== undefined &&
+        row.seq !== undefined &&
+        !sending.has(row.seq) &&
+        last.get(field) !== row.seq
+      );
+    });
+    await store.outbox.bulkDelete(older.map((row) => row.seq as number));
+    taken.push(...older);
+  });
+  for (const row of taken) noteLeft(row);
+};
 
 /**
  * `key` is given when the write was already sent once with it (straight to the server): a retry carries the same key.
@@ -66,13 +127,15 @@ export const enqueue = async <Name extends WriteName>(
   const store = deviceStore(owner);
   let transaction: Transaction | undefined;
   let givenUp = false;
+  let taken: ReadonlyArray<OutboxRow> = [];
   const { promise: silent, reject } = Promise.withResolvers<never>();
-  const keeping = store.transaction("rw", store.outbox, (own) => {
+  const keeping = store.transaction("rw", store.outbox, async (own) => {
     transaction = own;
     if (givenUp) {
       own.abort();
       return undefined;
     }
+    taken = await takeOlderOf(store, owner, row);
     return store.outbox.add(row);
   });
   const timer =
@@ -98,6 +161,7 @@ export const enqueue = async <Name extends WriteName>(
     clearTimeout(timer);
   }
   const kept = seq === undefined ? row : { ...row, seq };
+  for (const older of taken) noteLeft(older);
   noteWaiting(kept);
   return kept;
 };
@@ -220,6 +284,8 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
     const row = await answered(owner, store.outbox.where("owner").equals(owner).first());
     if (row === undefined) return "idle";
     const operation = operationOf(row.operation);
+    const seq = row.seq;
+    if (seq !== undefined) sending.add(seq);
     try {
       const photo = await answered(owner, waitingPhoto(store, row));
       if (photo !== undefined) {
@@ -270,6 +336,8 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
         continue;
       }
       throw error;
+    } finally {
+      if (seq !== undefined) sending.delete(seq);
     }
   }
 };

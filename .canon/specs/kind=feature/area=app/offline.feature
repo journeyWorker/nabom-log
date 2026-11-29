@@ -374,3 +374,47 @@ Feature: app offline
     Given 방금 기기에 저장했고 그 뒤 읽기가 하나 더 들어왔으며 다음 저장까지 1초가 남아 있다
     When 창이 숨겨지거나 페이지가 떠난다
     Then 0.5초 안에 그 읽기가 기기의 복사본에 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T12:16:24Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.34
+  Scenario: 연결 없이 일기를 끊어 적어도 기기에는 일기 쓰기 하나만 남고 연결이 돌아오면 요청 하나가 간다
+    Given 연결이 끊긴 기기에서 일기 칸에 있다
+    When 생각하느라 쉬어 가며 네 번에 나눠 적는다
+    Then 기기의 보내지 않은 쓰기는 일기 하나이고 머리는 기록 1개라고 하며 연결이 돌아오면 일기를 올리는 요청이 하나 간다
+
+  # canon: {"schema":1,"at":"2026-11-29T12:16:28Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:offline-cache.F2
+  @app.offline.35
+  Scenario: 옛 앱이 줄줄이 남긴 같은 글의 쓰기는 앱을 열 때 하나로 합쳐지고 머리는 기록 하나로 센다
+    Given 앞선 앱이 같은 날 일기 쓰기 38개와 한 줄 쓰기 하나를 기기에 남겨 두었다
+    When 앱을 연다
+    Then 일기 쓰기는 마지막 하나만 남고 한 줄 쓰기는 그대로이다
+
+  # canon: {"schema":1,"at":"2026-11-29T12:16:31Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:offline-cache.F2
+  @app.offline.36
+  Scenario: 적다 만 글은 기기에 초안 하나로 남아 앱을 닫았다 열어도 돌아온다
+    Given 연결이 끊긴 기기에서 일기를 적다가 쉬었다
+    When 앱을 닫았다 다시 연다
+    Then 그 글의 초안은 기기에 하나뿐이었고 일기 칸에 적던 글이 그대로 돌아온다
+
+  # canon: {"schema":1,"at":"2026-11-29T12:16:34Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:offline-cache.F2
+  @app.offline.37
+  Scenario: 칸을 떠나면 입력이 쉬기를 기다리지 않고 바로 기록 하나로 적힌다
+    Given 한 줄 칸에 글을 적었다
+    When 다른 곳으로 포커스를 옮긴다
+    Then 1.5초를 기다리지 않고 한 줄 쓰기가 기기에 하나 생긴다

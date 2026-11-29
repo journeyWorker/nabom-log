@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.logout.12: another window of the device is told > app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 59,
+  "scenario_id": "app.logout.12",
+  "schema": 1,
+  "staging_id": "123940c6",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

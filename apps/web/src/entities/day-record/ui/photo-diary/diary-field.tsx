@@ -32,7 +32,7 @@ export function DiaryField({
   });
   if (!field.ready) return <LocalWait className="h-36 w-full rounded-control" />;
   return (
-    <div ref={field.frame} className="flex flex-col gap-1">
+    <div ref={field.frame} onBlur={field.onBlur} className="flex flex-col gap-1">
       <TextArea
         label={m.record_diary_label()}
         value={field.text}

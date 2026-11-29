@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="19" failures="0" errors="0" time="70.766207542">
+    <testsuite name="apps/web/test/app-pwa.test.ts" timestamp="2026-11-29T13:13:57.677Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="21.176321875">
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.01: what the browser reads to install the app &gt; app.pwa.01: the built manifest has the name, a window of its own, a green theme and three PNG icons that are files of the right size" time="0.030308083">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.02: no 앱 설치 where the browser has not said it can install &gt; app.pwa.02: a browser that has not offered the install has no button, and neither has an app already installed" time="0.179053875">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.03: the steps on an iPhone &gt; app.pwa.03: Safari on an iPhone is offered the steps, the icon is 180 px, and closing them is kept on the device" time="0.079909833">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.04: the installed iOS app &gt; app.pwa.04: the same iPhone and Safari offer the steps in a tab and none from the home screen" time="0.139683917">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.05: the installed app is a window of its own that can be zoomed &gt; app.pwa.05: the built page links the manifest, which says standalone, and its viewport does not stop the zoom" time="0.174183">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.07: what the service worker keeps &gt; app.pwa.07: installing keeps the files of the app&apos;s frame and nothing the server answers, and the server&apos;s paths are not answered from it" time="0.432958458">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.09: the build registers its service worker &gt; app.pwa.09: the page&apos;s script asks the browser to register the build&apos;s sw.js and looks for a new build itself, and a new worker takes over only when the page tells it to" time="0.008128042">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.10: a real browser installs the build and opens it with no connection &gt; app.pwa.10: the worker is registered and active, controls the next open, and with the server gone a new tab opens the app&apos;s frame" time="2.991307958">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.08: a month that cannot be read with no connection &gt; app.pwa.08: the reason and 다시 시도 are shown, and the copy of another person&apos;s reads is never used" time="0.065889375">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa.test.ts" name="app.pwa.15: the built app is drawn again from a newer build by itself &gt; app.pwa.15: the build&apos;s own worker is replaced by a newer one when the app is seen again, with nobody pressing anything" time="3.361922625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/auto-update-browser.test.ts" timestamp="2026-11-29T13:13:57.682Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="37.071504667">
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.12: a newer build is found when the app is seen again, and the page is drawn again from it with nobody pressing anything" time="2.750076583">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: while a person is writing in a field the newer build waits, and takes over when the field is left" time="4.442467459">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, the newer worker having taken over by itself" time="4.41147825">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, the newer worker taking over when told" time="4.478453625">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.14: the server turning the build away as too old draws the app again from the newer build at once, with a field in hand" time="3.982878834">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.16: a chunk of the page&apos;s own build that is gone draws the page again from the newer build at once, once and not in a loop" time="4.000511667">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.17: after a sign-out has cleared the worker, the page keeps the worker it asks for next up to date" time="3.004849792">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.18: the worker of a page changes under it because another window took the newer build over: the page is drawn again once the field is left" time="9.884185125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/pwa-logout-browser.test.ts" timestamp="2026-11-29T13:13:57.683Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="12.518381">
+        <testcase classname="apps/web/test/pwa-logout-browser.test.ts" name="app.pwa.11: signing out leaves the app&apos;s own files and its worker &gt; app.pwa.11: the sign-out&apos;s answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in" time="2.261030292">
+        </testcase>
+    </testsuite>
+</testsuites>

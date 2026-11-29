@@ -1,7 +1,7 @@
 /**
  * A text that saves itself: the line and the diary of a day. Typing writes nothing to the server. When the typing
- * stops for 1.5 seconds, or the screen is closed or hidden, the text is saved once (a write on the device, sent by the
- * outbox). A draft is kept on the device at each pause (`draftKey`), under the person who wrote it, so an app closed
+ * stops for 1.5 seconds, or the focus leaves the field, or the screen is closed or hidden, the text is saved once (a
+ * write on the device, sent by the outbox, which keeps of the writes of one field that have not gone only the last). A draft is kept on the device at each pause (`draftKey`), under the person who wrote it, so an app closed
  * without warning still has what was typed; the next open puts the draft back and saves it. A text the server refused
  * is kept as a draft too and is put back the same way, but it is not sent again until the person changes it.
  *
@@ -9,7 +9,7 @@
  * them replaces it, whether it is being typed, waiting to go, sent, refused or turned down. Only a field nobody has
  * typed in, which is empty and does not hold the focus, follows what the server says (a text written on another device).
  */
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type RefObject } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { clearDraft, loadDraft, saveDraft } from "~/shared/outbox/index.ts";
 
@@ -41,6 +41,8 @@ export interface AutosavedText {
   /** Goes on the box around the field: while the focus is inside it the server's answer does not touch the text. */
   readonly frame: RefObject<HTMLDivElement | null>;
   readonly onChange: (next: string) => void;
+  /** Goes on the box around the field: the focus leaving the box saves what waits (a press elsewhere, the keyboard closed). */
+  readonly onBlur: (event: FocusEvent) => void;
 }
 
 export const useAutosavedText = ({
@@ -160,6 +162,11 @@ export const useAutosavedText = ({
     };
   }, [flush]);
 
+  const onBlur = (event: FocusEvent): void => {
+    if (event.currentTarget.contains(event.relatedTarget)) return;
+    flush();
+  };
+
   const onChange = (next: string): void => {
     own.current = true;
     const kept = clampText(singleLine ? next.replaceAll(/[\r\n]+/g, " ") : next, max);
@@ -168,5 +175,5 @@ export const useAutosavedText = ({
     arm(kept);
   };
 
-  return { text, ready: ready || owner === undefined, typing, frame, onChange };
+  return { text, ready: ready || owner === undefined, typing, frame, onChange, onBlur };
 };

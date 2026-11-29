@@ -1,5 +1,5 @@
 import { Event, telemetry } from "../telemetry/index.ts";
-import { keepUpToDate } from "./auto-update.ts";
+import { keepUpToDate, listenForStaleChunks } from "./auto-update.ts";
 /**
  * Registers the build's service worker (`/sw.js`, which `vite-plugin-pwa` makes from `vite.config.ts` with
  * `injectRegister: false`: the page registers it itself, as the plugin's documentation shows for a manual registration)
@@ -18,7 +18,10 @@ import { keepUpToDate } from "./auto-update.ts";
  * Asking for a worker that is registered changes nothing.
  */
 export const registerServiceWorker = (): void => {
-  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  if (!import.meta.env.PROD) return;
+  // a page older than the build's files asks for chunks that are gone, whether or not a worker serves it
+  listenForStaleChunks();
+  if (!("serviceWorker" in navigator)) return;
   const register = (): void => {
     // failure-policy: without a worker the app works as it did, only with no frame kept for opening with no connection; the browser's reason is logged
     void navigator.serviceWorker

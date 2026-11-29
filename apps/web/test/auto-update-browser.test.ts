@@ -44,12 +44,17 @@ afterAll(() => {
 
 const PAGE = `<!doctype html><meta charset="utf-8"><title>app</title><input id="field" aria-label="field"><button id="button">b</button><script src="/probe.js"></script>`;
 
-/** A build's worker: it says which build it is and takes over only when told (as the build's own worker does). */
-const workerOf = (build: string): string => `
-self.addEventListener("install", () => {});
+/**
+ * A build's worker: it tells the server that it is active (the test asks the server: asking the worker keeps it at work, and a
+ * browser takes a waiting worker over when the active one has none) and takes over only when told (as the build's own worker does). A worker
+ * that `itself` takes over does it as it installs: a browser may do that for a waiting worker whose page it does not
+ * control, when it likes, and what is asked here is how the page is with a worker that did, so the test makes it so.
+ */
+const workerOf = (build: string, itself: boolean): string => `
+self.addEventListener("install", () => { ${itself ? "self.skipWaiting();" : ""} });
+self.addEventListener("activate", (event) => event.waitUntil(fetch("/activated/" + ${JSON.stringify(build)})));
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
-  if (event.data?.type === "WHICH") event.ports[0].postMessage(${JSON.stringify(build)});
 });
 `;
 
@@ -73,13 +78,17 @@ const leaveField = (tab: Tab): Promise<unknown> =>
 const withApp = async (
   run: (app: {
     readonly tab: Tab;
-    readonly publish: (build: string) => void;
+    readonly publish: (build: string, itself?: boolean) => void;
     readonly active: () => Promise<string>;
     readonly loads: () => Promise<number>;
     readonly seen: () => Promise<void>;
+    /** Another window of the app on the device, in front of the person (the first is then at the back). */
+    readonly another: () => Promise<Tab>;
   }) => Promise<void>,
 ): Promise<void> => {
   let build = "build-1";
+  let itself = false;
+  let activated = "none";
   const server = await serveBuild(dir, 0, (request, response) => {
     const path = (request.url ?? "/").split("?")[0];
     const send = (type: string, body: string): true => {
@@ -87,8 +96,14 @@ const withApp = async (
       response.end(body);
       return true;
     };
+    if (path?.startsWith("/activated/")) {
+      activated = path.slice("/activated/".length);
+      response.writeHead(204);
+      response.end();
+      return true;
+    }
     if (path === "/probe.js") return send("text/javascript; charset=utf-8", probe);
-    if (path === "/sw.js") return send("text/javascript; charset=utf-8", workerOf(build));
+    if (path === "/sw.js") return send("text/javascript; charset=utf-8", workerOf(build, itself));
     if (path === "/" || path === "/app") return send("text/html; charset=utf-8", PAGE);
     return false;
   });
@@ -104,19 +119,30 @@ const withApp = async (
       "Object.defineProperty(document, 'visibilityState', { get: () => 'visible', configurable: true })",
     );
     await tab.evaluate("probe.register()");
-    const active = async (): Promise<string> =>
-      (await tab.evaluate<{ active: string }>("probe.workers()")).active;
+    const active = async (): Promise<string> => activated;
     await until(async () => (await active()) === "build-1", "the first build active");
     await run({
       tab,
-      publish: (next) => {
+      publish: (next, takesOverItself = false) => {
         build = next;
+        itself = takesOverItself;
       },
       active,
       loads: () => tab.evaluate<number>("probe.loads()"),
       // the app comes to the front again: the page hears it and looks for a new build
       seen: async () => {
         await tab.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
+      },
+      another: async () => {
+        const window = await browser.newTab();
+        await window.show();
+        await window.goto(`${server.origin}/`);
+        await until(
+          () => window.evaluate<boolean>("typeof probe === 'object'"),
+          "the other window's script",
+        );
+        await window.evaluate("probe.register()");
+        return window;
       },
     });
   } finally {
@@ -177,21 +203,32 @@ describe("app.pwa.12: the app is drawn again from a newer build by itself", () =
     });
   }, 120_000);
 
-  test("app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, though the newer worker took over by itself", async () => {
-    await withApp(async ({ tab, publish, active, loads, seen }) => {
-      await tab.evaluate("document.getElementById('field').focus()");
-      publish("build-2");
-      await seen();
-      // nothing waits for an uncontrolled page: the newer worker is active, and the page, in a person's hands, is as it was
-      await until(async () => (await active()) === "build-2", "the newer worker active");
-      expect(await loads()).toBe(1);
-      await leaveField(tab);
-      await until(
-        async () => (await loads()) === 2,
-        "the page drawn again after the field was left",
-      );
-    });
-  }, 120_000);
+  // a page no worker controls yet (the first open after an install): the newer worker may take over by itself, or wait; the page is
+  // drawn again from it once the field is left, either way
+  for (const itself of [true, false]) {
+    test(`app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, ${itself ? "the newer worker having taken over by itself" : "the newer worker taking over when told"}`, async () => {
+      await withApp(async ({ tab, publish, active, loads, seen }) => {
+        await tab.evaluate("document.getElementById('field').focus()");
+        publish("build-2", itself);
+        await seen();
+        const found = async (): Promise<boolean> =>
+          (await tab.evaluate<{ waiting: boolean }>("probe.workers()")).waiting ||
+          (await active()) === "build-2";
+        if (itself)
+          await until(async () => (await active()) === "build-2", "the newer worker active");
+        else await until(found, "the newer build found");
+        // the person is writing: the page is as it was
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        expect(await loads()).toBe(1);
+        await leaveField(tab);
+        await until(
+          async () => (await loads()) === 2,
+          "the page drawn again after the field was left",
+        );
+        await until(async () => (await active()) === "build-2", "the newer worker active");
+      });
+    }, 120_000);
+  }
 
   test("app.pwa.14: the server turning the build away as too old draws the app again from the newer build at once, with a field in hand", async () => {
     await withApp(async ({ tab, publish, active, loads }) => {
@@ -205,6 +242,85 @@ describe("app.pwa.12: the app is drawn again from a newer build by itself", () =
       await tab.evaluate("probe.turnedAway()");
       await new Promise((resolve) => setTimeout(resolve, 800));
       expect(await tab.evaluate<number>("probe.loads()")).toBe(2);
+    });
+  }, 120_000);
+});
+
+describe("app.pwa.16: a window that heard nothing of the update is drawn again from the newer build", () => {
+  test("app.pwa.16: a chunk of the page's own build that is gone draws the page again from the newer build at once, once and not in a loop", async () => {
+    await withApp(async ({ tab, publish, active, loads }) => {
+      // the person is writing: a page that cannot load what it needs is not kept for that
+      await tab.evaluate("document.getElementById('field').focus()");
+      publish("build-2");
+      const prevented = await tab.evaluate<boolean>(
+        "(() => { const event = new Event('vite:preloadError', { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented; })()",
+      );
+      expect(prevented).toBe(true);
+      await until(async () => (await loads()) === 2, "the page drawn again");
+      await until(async () => (await active()) === "build-2", "the newer build active");
+      // the page drawn again meets the same at once: it is not drawn again in a loop
+      await tab.evaluate(
+        "window.dispatchEvent(new Event('vite:preloadError', { cancelable: true }))",
+      );
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      expect(await loads()).toBe(2);
+    });
+  }, 120_000);
+
+  test("app.pwa.17: after a sign-out has cleared the worker, the page keeps the worker it asks for next up to date", async () => {
+    await withApp(async ({ tab, publish, active, loads, seen }) => {
+      // the sign-out: the browser forgets the worker, and the page asks for a worker again (`auth/device.ts`)
+      await tab.evaluate(
+        "navigator.serviceWorker.getRegistration().then((registration) => registration.unregister())",
+      );
+      await tab.evaluate("probe.register()");
+      await until(
+        () =>
+          tab.evaluate<boolean>(
+            "navigator.serviceWorker.getRegistration().then((registration) => registration?.active?.state === 'activated')",
+          ),
+        "the worker asked for again, active",
+      );
+      publish("build-2");
+      await seen();
+      await until(async () => (await loads()) === 2, "the page drawn again from the newer build");
+      await until(async () => (await active()) === "build-2", "the newer build active");
+    });
+  }, 120_000);
+
+  test("app.pwa.18: the worker of a page changes under it because another window took the newer build over: the page is drawn again once the field is left", async () => {
+    await withApp(async ({ tab, publish, active, loads, another }) => {
+      // an app that has been opened before: its worker controls the page
+      await tab.evaluate("location.reload()");
+      await until(
+        () =>
+          tab.evaluate<boolean>(
+            "typeof probe === 'object' && navigator.serviceWorker.controller !== null",
+          ),
+        "the page controlled by the first build",
+      );
+      await tab.evaluate("probe.register()");
+      await tab.evaluate(
+        "Object.defineProperty(document, 'visibilityState', { get: () => 'visible', configurable: true })",
+      );
+      const drawn = await loads();
+      await tab.evaluate("document.getElementById('field').focus()");
+      publish("build-2");
+      // the other window, in front, finds the newer build and takes it over; this page is under a finger of the person
+      const front = await another();
+      await front.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
+      await until(
+        async () => (await front.evaluate<number>("probe.loads()")) === 2,
+        "the other window drawn again",
+      );
+      await until(async () => (await active()) === "build-2", "the newer build active");
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      expect(await loads()).toBe(drawn);
+      await leaveField(tab);
+      await until(
+        async () => (await loads()) === drawn + 1,
+        "the page drawn again after the field was left",
+      );
     });
   }, 120_000);
 });

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="93" failures="0" errors="0" time="199.744607124">
+    <testsuite name="apps/web/test/day-review-dom.test.tsx" timestamp="2026-11-29T12:28:44.540Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="14.484913375">
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done &gt; app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done" time="2.413710958">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.02: a day with a plan that was done begins at what was done, and the next step is the emotion &gt; app.review.02: a day with a plan that was done begins at what was done, and the next step is the emotion" time="1.072973333">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.03: the face in the middle is chosen with the row&apos;s radios, `이 감정으로` saves it and the line&apos;s step comes with its face &gt; app.review.03: the face in the middle is chosen with the row&apos;s radios, `이 감정으로` saves it and the line&apos;s step comes with its face" time="0.941056042">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.04: the head&apos;s back goes to the step before and from the first step leaves the look back &gt; app.review.04: the head&apos;s back goes to the step before and from the first step leaves the look back" time="1.178231875">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.05: the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made &gt; app.review.05: the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made" time="1.322320458">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.06: a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off &gt; app.review.06: a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off" time="0.7610585">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.07: the line takes 100 characters and no more, and its count is said only past nine tenths of that &gt; app.review.07: the line takes 100 characters and no more, and its count is said only past nine tenths of that" time="1.612914375">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer &gt; app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer" time="1.195225208">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder &gt; app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder" time="1.115163459">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept &gt; app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept" time="2.866678916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/draft-note-dom.test.tsx" timestamp="2026-11-29T12:28:44.542Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="7.87354775">
+        <testcase classname="apps/web/test/draft-note-dom.test.tsx" name="a page that opens on what was typed before says so &gt; the line is said only for a restored draft, goes when the person types, and 되돌리기 puts the old words back" time="7.294694584">
+        </testcase>
+        <testcase classname="apps/web/test/draft-note-dom.test.tsx" name="a page that opens on what was typed before says so &gt; a page opened on nothing typed has no line" time="0.575100917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/draft-writes-dom.test.tsx" timestamp="2026-11-29T12:28:44.542Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="16.053662834">
+        <testcase classname="apps/web/test/draft-writes-dom.test.tsx" name="app.offline.34: a diary typed in bursts with no connection is one write on the device, and one request when the connection is back &gt; app.offline.34: a diary typed in bursts with no connection is one write on the device, and one request when the connection is back" time="11.162096125">
+        </testcase>
+        <testcase classname="apps/web/test/draft-writes-dom.test.tsx" name="app.offline.35: the writes of one text that an earlier app left one by one on the device are one when the app opens, and the head counts one record &gt; app.offline.35: the writes of one text that an earlier app left one by one on the device are one when the app opens, and the head counts one record" time="1.532707125">
+        </testcase>
+        <testcase classname="apps/web/test/draft-writes-dom.test.tsx" name="app.offline.36: a text typed and not yet written is kept as one draft on the device: the app closed and opened again has it back &gt; app.offline.36: a text typed and not yet written is kept as one draft on the device: the app closed and opened again has it back" time="2.274969458">
+        </testcase>
+        <testcase classname="apps/web/test/draft-writes-dom.test.tsx" name="app.offline.37: the focus leaving the line writes it at once, without waiting for the typing to rest &gt; app.offline.37: the focus leaving the line writes it at once, without waiting for the typing to rest" time="1.079322334">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/enqueue-wait-dom.test.tsx" timestamp="2026-11-29T12:28:44.543Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.065404791">
+        <testcase classname="apps/web/test/enqueue-wait-dom.test.tsx" name="app.offline.19: a write that waits behind another window&apos;s transaction &gt; app.offline.19: is given up at the limit, and the row is not made when the other window lets go" time="0.059623083">
+        </testcase>
+        <testcase classname="apps/web/test/enqueue-wait-dom.test.tsx" name="app.offline.19: a write that waits behind another window&apos;s transaction &gt; app.offline.19: a store that answers in time keeps the row, with or without a limit" time="0.004894792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/flicker-writes-dom.test.tsx" timestamp="2026-11-29T12:28:44.543Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="25.420375375">
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan turned into 함 on the day&apos;s page &gt; the row is 함 at the press and is not 안함 again while the server and the reads catch up" time="3.942202333">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan turned into 함 on the day&apos;s page &gt; a second press while the reads after the first are on the way does not take the first back" time="2.017906167">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the mark of a plan at the press &gt; is never empty and never a sticker not yet seen: the kind&apos;s circle is there from the first frame and the sticker is on it when it is there to be seen" time="1.537271209">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan postponed on its own page &gt; the day it returns to draws the row as postponed at its first frame and keeps it" time="1.783093709">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a routine stuck on the day&apos;s page &gt; the sticker is there at the press and is not taken off while the reads catch up" time="1.837850208">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a day&apos;s emotion chosen in the look back &gt; the chosen face is saved once at the press and the line&apos;s step comes with it" time="1.752729625">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the diary typed in the look back &gt; the field holds what was typed from the first key to the end, through the save and the reads after it" time="3.535095167">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan put in 언젠가 &gt; the row is there at the press and is not gone while the server and the reads catch up" time="2.362122167">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan put in 언젠가 &gt; a plan sent to a day is gone from the list at the press and does not come back" time="2.198910083">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan&apos;s title changed on its own page &gt; the row has the new title at its first frame on the day and keeps it" time="1.794522917">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a screen opened &gt; the day&apos;s page, back from a page of its own, draws no skeleton for the routines and the face, which the device answers in a moment" time="1.336459083">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a write that waited on the device while the app was closed &gt; goes up as the app opens and never makes the status that says writes are not up" time="1.298123834">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the small picture of a photo that has not gone up &gt; is not drawn, in the frame before the device has made its address, as a photo that cannot be opened" time="0.015788791">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-11-29T12:28:44.545Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="36.631493833">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="5.359227375">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.720741209">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="8.39730025">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="2.725589">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.260511625">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="2.619750834">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="2.670113">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.82707725">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="1.970909834">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="1.955155833">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="0.671060833">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.588099334">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.861631583">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/offline-cache-dom.test.tsx" timestamp="2026-11-29T12:28:44.546Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="51.431873083">
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.01: the app opened with no connection &gt; app.offline.01: the calendar last seen is there with the no-connection status, and the day opens" time="4.387984917">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.02: writes made with no connection &gt; app.offline.02: two plans and a 함 change the rows, the count says 3, and a closed and opened app shows the same" time="3.254586334">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.03: a month the device never saw &gt; app.offline.03: the reason and 다시 시도 show instead of an empty month, and the month opens when the connection is back" time="2.658095917">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.04: the connection comes back &gt; app.offline.04: the three writes go up in the order written, the count goes, and a device with nothing kept shows them" time="3.062372667">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.05: reads of a device not opened for 31 days &gt; app.offline.05: the kept reads are emptied, and the calendar is the server&apos;s again" time="3.689502167">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.06: another account on the same device &gt; app.offline.06: after the first account signs out and another signs in, nothing of the first is shown, with no connection either" time="5.85137075">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a login that ran out opens the login screen with no connection, the first person&apos;s calendar is not shown, and the waiting write stays in their own store" time="1.936393667">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a cancelled invite takes everything off the device, writes too: the login screen says so and nothing is left" time="1.997859875">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.08: signing out with no connection &gt; app.offline.08: the calendar is gone and the login opens at once, and the server&apos;s sign-out is the first request when the connection is back" time="1.697375916">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.09: a month the device does not have &gt; app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it" time="2.026960917">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.10: 다시 시도 with no connection yet &gt; app.offline.10: the same reason stays and the month is still not drawn as empty" time="2.415030625">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: the reason is said and nothing waits to go" time="2.701244166">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: a routine that cannot be kept stays on its page with what was typed" time="2.62199575">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.12: the server had already deleted the plan &gt; app.offline.12: the day returns to the server&apos;s lines and the write is kept as one the server did not take" time="2.122332833">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.13: reads kept for a device with something to send &gt; app.offline.13: 31 days without opening do not empty the calendar while a write waits" time="4.407180209">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.14: another account after an offline sign-out &gt; app.offline.14: the first account&apos;s plans are not shown to the second" time="2.474005459">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.15: a login the device did not hear ended &gt; app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it" time="1.990214833">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.16: the sign-out the server has not finished &gt; app.offline.16: only the sign-out is sent, and the server&apos;s login stays until it answers" time="2.13250525">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rejected-dom.test.tsx" timestamp="2026-11-29T12:28:44.548Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="5.826173375">
+        <testcase classname="apps/web/test/rejected-dom.test.tsx" name="app.rejected.03: deleting a refused record &gt; app.rejected.03: a refused sticker names its day and leads to it; 지우기 asks, then the row is gone and the count is one less" time="3.738138458">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-dom.test.tsx" name="반영하지 못한 기록: a row can open its day and goes with a fold &gt; a refused 함으로 바꾸기 says the day of the item it was about, read from the calendar" time="1.374751792">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-dom.test.tsx" name="반영하지 못한 기록: a row can open its day and goes with a fold &gt; a refused text has 글 복사 as an outline button (the card&apos;s face and a line: the acorn is for a bonus) next to 지우기 in the body&apos;s colour, not red (review ds-base C-403, C-409)" time="0.708384708">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/status-slot-dom.test.tsx" timestamp="2026-11-29T12:28:44.549Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="11.868775125">
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection" time="2.200736291">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more" time="0.685535208">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot" time="0.225140583">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: with a connection a write that goes up as it is pressed never makes a status" time="0.9060685">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: the status slot says the most important status, with its sentence for a name &gt; app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away" time="0.576211834">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list" time="0.782673375">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: a screen that draws what was last seen says it in the sheet, once" time="1.010197792">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it" time="0.726108041">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: an app out of date is a line with 새로 열기" time="0.59061675">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: pressed, the slot opens a sheet with a line for each status &gt; app.design.30: the slot is a press target of 44px at least, a button that opens a dialog" time="0.572966958">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.30: a reader is told once when the status changes, and not again while it stays &gt; app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert" time="0.949728291">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: the shell, the growth tab, the day&apos;s page and a page shell with no connection and records waiting have a slot in each head and no band" time="0.945615292">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: the day&apos;s page, in the day tab, has its own slot that says what the shell&apos;s says" time="0.782452708">
+        </testcase>
+        <testcase classname="apps/web/test/status-slot-dom.test.tsx" name="app.design.29: no band is left: nothing says a status in the flow of a screen &gt; app.design.29: a page shell has a slot in its own head, once, over the shell&apos;s" time="0.910107459">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-browser.test.ts" timestamp="2026-11-29T12:28:44.550Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="5.733619708">
+        <testcase classname="apps/web/test/windows-browser.test.ts" name="app.offline.26: windows of one device in a real browser &gt; app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost" time="5.055252625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-dom.test.tsx" timestamp="2026-11-29T12:28:44.550Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.470657667">
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: with the lock, one window sends, the other waits its turn, and every write goes once in the order written" time="0.329008917">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: with no lock (a browser without it) every window sends, and every write still reaches the server and none is refused" time="0.068280917">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: a window that never finishes loses the lock to the one that takes it, which sends the same key" time="0.022569584">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: a write the server refuses is kept as refused once, though two windows sent it" time="0.024563917">
+        </testcase>
+        <testcase classname="apps/web/test/windows-dom.test.tsx" name="app.offline.22: writes sent from several windows &gt; app.offline.22: the window that does not send hears what the other sent: its waiting rows empty, and it is told which were applied" time="0.025074">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-three-browser.test.ts" timestamp="2026-11-29T12:28:44.550Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="23.884110208">
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.27: a window of the device that does not answer &gt; app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept" time="3.418930834">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.28: a window behind another tab &gt; app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again" time="1.088727875">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.29: the window that sends and cannot read the store &gt; app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers" time="6.459089375">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.30: a window of another build &gt; app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer" time="1.556342375">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it" time="5.192146958">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again" time="0.949852584">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.12: another window of the device is told &gt; app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device" time="0.921919292">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.31: three windows write at the same time &gt; app.offline.31: with an old tab holding the old database, the two tabs and the window write at once, one of them sends, and the server has every write once" time="4.295580042">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.review.03: the face in the middle is chosen with the row's radios, `이 감정으로` saves it and the line's step comes with its face > app.review.03: the face in the middle is chosen with the row's radios, `이 감정으로` saves it and the line's step comes with its face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 13,
+  "scenario_id": "app.review.03",
+  "schema": 1,
+  "staging_id": "5ee54c89",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

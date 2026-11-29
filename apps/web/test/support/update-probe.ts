@@ -1,7 +1,7 @@
 /**
  * What the page of the app does to keep itself up to date, as a real browser can be asked: the app's own registration and
  * `updateNow`, built for the browser. The page runs no screen: it counts its own loads (the tab keeps the count across a
- * reload) and can say which build's worker is the active one.
+ * reload) and can say whether a newer worker waits.
  */
 import { registerServiceWorker, updateNow } from "~/shared/pwa/index.ts";
 
@@ -13,17 +13,10 @@ export const probe = {
   register: (): void => registerServiceWorker(),
   /** The server turned the build away. */
   turnedAway: (): Promise<void> => updateNow(),
-  /** Which build the active worker is (the worker says it over a channel), and whether another waits. */
-  workers: async (): Promise<{ readonly active: string; readonly waiting: boolean }> => {
+  /** Whether a newer worker waits (the worker is not asked anything: a worker that is asked is at work). */
+  workers: async (): Promise<{ readonly waiting: boolean }> => {
     const registration = await navigator.serviceWorker.getRegistration();
-    const ask = (worker: ServiceWorker | null | undefined): Promise<string> =>
-      new Promise((resolve) => {
-        if (worker === null || worker === undefined) return resolve("none");
-        const channel = new MessageChannel();
-        channel.port1.onmessage = (event) => resolve(String(event.data));
-        worker.postMessage({ type: "WHICH" }, [channel.port2]);
-      });
-    return { active: await ask(registration?.active), waiting: registration?.waiting != null };
+    return { waiting: registration?.waiting != null };
   },
 };
 

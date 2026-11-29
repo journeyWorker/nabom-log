@@ -1,7 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { settleLogout, useLogoutWaiting, useViewer } from "~/shared/auth/index.ts";
-import { usePendingRows, useRejectedRows, type OutboxRow } from "~/shared/outbox/index.ts";
+import {
+  recordsOf,
+  usePendingRows,
+  useRejectedRows,
+  type OutboxRow,
+} from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
   Button,
@@ -174,8 +179,8 @@ function Serving({ children }: { readonly children: ReactNode }) {
       id: "pending",
       tone: "info",
       mark: "info",
-      count: pending.length,
-      label: m.sync_pending({ count: pending.length }),
+      count: recordsOf(pending),
+      label: m.sync_pending({ count: recordsOf(pending) }),
     });
   if (logoutWaiting)
     lines.push({ id: "logout", tone: "info", mark: "info", label: m.sync_logout_waiting() });

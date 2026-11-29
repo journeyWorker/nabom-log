@@ -12,6 +12,8 @@ import { enqueue } from "~/shared/outbox/outbox.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 
 const today = todayOf();
+import { distinctDay } from "./support/distinct-day.ts";
+
 const input = { id: today, text: "다른 창이 붙잡은 저장소에 적은 한 줄", today };
 
 afterEach(async () => {
@@ -41,7 +43,7 @@ describe("app.offline.19: a write that waits behind another window's transaction
   test("app.offline.19: a store that answers in time keeps the row, with or without a limit", async () => {
     openDeviceStore(SEED_OWNER);
     const kept = await enqueue(SEED_OWNER, "days.line", input, undefined, 5000);
-    const without = await enqueue(SEED_OWNER, "days.line", input);
+    const without = await enqueue(SEED_OWNER, "days.line", { ...input, id: distinctDay("other") });
     expect(kept.seq).toBeDefined();
     expect(without.seq).toBeGreaterThan(kept.seq ?? 0);
     expect(await rowsIn(storeNameOf(SEED_OWNER), "outbox")).toHaveLength(2);

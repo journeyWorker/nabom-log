@@ -11,7 +11,7 @@ import { TextField } from "~/shared/ui/index.ts";
  * The foot under the field keeps its own room (nothing moves when a word comes into it) inside the space the next
  * section leaves above its title, so the field is 40px from that title and not 60 (`-mb-5` is the foot and its gap).
  * The one line of the day: up to 100 characters, no line break. It saves once when the typing has rested for 1.5
- * seconds or the screen is closed. What is typed stays in the field whatever the server says; under the field it is
+ * seconds, the focus leaves it, or the screen is closed. What is typed stays in the field whatever the server says; under the field it is
  * said that the text is not up yet (no connection) or was refused, that it is saved, and when it is as long as it
  * may be.
  */
@@ -33,7 +33,7 @@ export function LineField({
     draftKey: textDraftKey("line", date),
   });
   return (
-    <div ref={field.frame} className="-mb-5 flex flex-col gap-1">
+    <div ref={field.frame} onBlur={field.onBlur} className="-mb-5 flex flex-col gap-1">
       <TextField label={m.record_line_label()} value={field.text} onValueChange={field.onChange} />
       <FieldFoot
         kind="line"

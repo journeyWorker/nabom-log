@@ -23,6 +23,8 @@ import { seedFeedback } from "../mocks/feedback/index.ts";
 
 useApp();
 
+import { distinctDay } from "./support/distinct-day.ts";
+
 const today = todayOf();
 const OWNER = "usr_seed001";
 
@@ -33,7 +35,7 @@ const waiting = (count: number, from = 0): Promise<unknown> =>
       key: `key-${from + index}`,
       owner: OWNER,
       operation: "days.line",
-      input: { id: today, text: `줄 ${from + index}` },
+      input: { id: distinctDay(`줄 ${from + index}`), text: `줄 ${from + index}` },
       createdAt: Date.now() + from + index,
     })),
   );

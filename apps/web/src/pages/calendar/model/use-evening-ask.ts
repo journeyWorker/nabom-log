@@ -2,7 +2,7 @@ import { useState } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
-import { minutesNow } from "./use-now.ts";
+import { minutesNow } from "~/shared/lib/day/index.ts";
 
 /** From six in the evening, by the clock of the device. */
 export const EVENING_FROM = 18 * 60;

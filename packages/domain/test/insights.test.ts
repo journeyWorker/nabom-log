@@ -53,8 +53,8 @@ describe("insights", () => {
       outcome: "done",
       doneOn: "2026-11-25",
     };
-    expect(bonusCount([], [], [early], "2026-11")).toBe(1);
-    expect(bonusCount([], [], [early], "2026-12")).toBe(0);
-    expect(bonusCount([], [], [{ ...early, excluded: true }], "2026-11")).toBe(0);
+    expect(bonusCount([], [early], "2026-11")).toBe(1);
+    expect(bonusCount([], [early], "2026-12")).toBe(0);
+    expect(bonusCount([], [{ ...early, excluded: true }], "2026-11")).toBe(0);
   });
 });

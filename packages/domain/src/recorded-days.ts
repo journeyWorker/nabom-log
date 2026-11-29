@@ -12,7 +12,7 @@ export interface RecordedSources {
   readonly days: ReadonlyArray<DayState>;
   /** The day of each photo that is on a day. */
   readonly photoDays: ReadonlyArray<string>;
-  /** The day of each sticker, planned or bonus. */
+  /** The day of each routine sticker. */
   readonly stickerDays: ReadonlyArray<string>;
   /** The day each plan was done: its own day, not the one it was marked on. */
   readonly doneDays: ReadonlyArray<string>;

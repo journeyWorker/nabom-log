@@ -22,7 +22,12 @@ export interface Numbers {
   readonly open: number;
   readonly recovered: number;
   readonly bonus: number;
-  readonly routines?: ReadonlyArray<{ routineId: string; occurrences: number; stuck: number }>;
+  readonly routines?: ReadonlyArray<{
+    routineId: string;
+    occurrences: number;
+    stuck: number;
+    done: number;
+  }>;
   readonly moods?: ReadonlyArray<{ emotionId: string; days: number }>;
   readonly topMood?: string;
   readonly photos?: ReadonlyArray<{ id: string; day: string }>;

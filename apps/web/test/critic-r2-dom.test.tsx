@@ -9,7 +9,7 @@ import { normalizeDays } from "@nabom/domain";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { DateLine } from "~/pages/calendar/ui/day/date-line.tsx";
-import { addDays, monthOf, todayOf, weekdayOf } from "~/shared/lib/dates.ts";
+import { addDays, todayOf, weekdayOf } from "~/shared/lib/dates.ts";
 import {
   device,
   mockState,
@@ -24,6 +24,12 @@ import {
 import { blocks, dayAt, dayHolds, past, plan, scenario } from "./support/day-world.ts";
 
 useApp();
+
+const thisGridLabel = (): string =>
+  m.calendar_grid_label({
+    year: Number(todayOf().slice(0, 4)),
+    month: Number(todayOf().slice(5, 7)),
+  });
 
 const BOOK = "독서 모임";
 const evening = { kind: "timed", start: "19:30", end: "21:30" } as const;
@@ -45,7 +51,8 @@ scenario(
     const field = await screen.findByRole("textbox", { name: m.plan_todos_add_plan() });
     expect(field.className).toContain("border-0");
     expect(field.className).toContain("focus-visible:ring-0");
-    const line = field.closest("div[class*='pr-3']");
+    // the line is the shared one: the tile it stands in carries the one ink outline
+    const line = field.closest("li");
     expect(line).not.toBeNull();
     expect(line?.className).toContain("focus-within:outline-selected-outline");
   },
@@ -58,9 +65,7 @@ scenario(
     serverIs({ empty: true });
     device.viewport(900, 900);
     await openApp("/calendar");
-    const grid = await screen.findByRole("group", {
-      name: new RegExp(m.calendar_grid_label({ year: 2000, month: 1 }).replace(/\d+/g, "\\d+")),
-    });
+    const grid = await screen.findByRole("group", { name: thisGridLabel() });
     const row = grid.querySelector("button span[aria-hidden].flex");
     expect(row?.className).toContain("@max-[44px]/cell:flex-col");
     expect(row?.className).toContain("@max-[44px]/cell:items-start");
@@ -99,9 +104,7 @@ scenario(
     expect(fills(day)).not.toContain("var(--kind-appointment-mark)");
     // the month's cell of the day
     await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
-    const grid = await screen.findByRole("group", {
-      name: new RegExp(m.calendar_grid_label({ year: 2000, month: 1 }).replace(/\d+/g, "\\d+")),
-    });
+    const grid = await screen.findByRole("group", { name: thisGridLabel() });
     await waitFor(() => expect(fills(grid)).toContain("var(--kind-todo-mark)"));
     expect(fills(grid)).not.toContain("var(--kind-appointment-mark)");
   },
@@ -109,7 +112,7 @@ scenario(
 
 scenario(
   "app.design.46",
-  "날짜에 놓기의 달은 고른 날이 잉크 선의 둥근 모양이고 오늘이 초록 면이다",
+  "날짜에 놓기의 달은 달력 탭과 같은 칸이고 고른 날이 selected-mark이며 오늘의 숫자가 초록 면이다",
   async () => {
     serverIs({
       empty: true,
@@ -129,22 +132,20 @@ scenario(
       expect(found).not.toBeNull();
       return found as HTMLElement;
     });
-    expect(todayCell.className).toContain("rounded-full");
-    if (todayCell.getAttribute("aria-pressed") === "true") {
-      expect(todayCell.className).toContain("selected-mark");
-    } else expect(todayCell.className).toContain("bg-primary");
+    // the same tile as the calendar tab's (12px corners), today's number the green face, the chosen day the one chosen shape
+    expect(todayCell.className).toContain("rounded-control");
+    expect(todayCell.className).toContain("selected-mark");
+    expect(todayCell.querySelector("span span")?.className).toContain("bg-primary");
     const tomorrow = addDays(todayOf(), 1);
-    if (monthOf(tomorrow) === monthOf(todayOf())) {
-      await user.click(document.querySelector(`[data-place-day="${tomorrow}"]`) as HTMLElement);
-      await waitFor(() =>
-        expect(document.querySelector(`[data-place-day="${tomorrow}"]`)?.className).toContain(
-          "selected-mark",
-        ),
-      );
+    await user.click(document.querySelector(`[data-place-day="${tomorrow}"]`) as HTMLElement);
+    await waitFor(() =>
       expect(document.querySelector(`[data-place-day="${tomorrow}"]`)?.className).toContain(
-        "rounded-full",
-      );
-    }
+        "selected-mark",
+      ),
+    );
+    expect(document.querySelector(`[data-place-day="${todayOf()}"]`)?.className).not.toContain(
+      "selected-mark",
+    );
   },
 );
 
@@ -190,9 +191,9 @@ scenario(
 
 scenario(
   "app.design.50",
-  "루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄만 루틴 더 해냄이라는 이름으로 혼자 남는다",
+  "루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄도 없어 루틴 줄이 아예 없다",
   async () => {
-    // today, since the bonus is for a day that has come; the one routine is planned on the day after its weekday
+    // the one routine is planned on the day after its weekday
     const sunday = todayOf();
     const other = (weekdayOf(sunday) + 1) % 7;
     serverIs({
@@ -212,8 +213,6 @@ scenario(
     });
     await openApp(dayAt(sunday));
     await theDayAsDrawn(sunday);
-    const more = await screen.findByRole("button", { name: m.routine_more() });
-    expect(more.textContent).toContain(m.routine_more_alone());
     expect(screen.queryByRole("button", { name: m.routine_section() })).toBeNull();
     expect(screen.queryByRole("button", { name: m.routine_rest() })).toBeNull();
   },

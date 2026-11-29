@@ -1,10 +1,11 @@
 /**
  * A month the routine screens can be judged on, relative to `today`: routines of different weekdays and colors, one
- * archived, a rest that has come and gone, a rest asking to be looked at again today, a rest that has not begun, past
- * stickers (planned, and "more" on days a routine was not planned), and none today so the dotted places show.
+ * archived, a routine with no weekday, a rest that has come and gone, a rest asking to be looked at again today, a rest
+ * that has not begun, past stickers (on the days a routine was planned, and on any day of the one with no weekday), and
+ * none today so the dotted places show.
  */
 import {
-  isPlannedDay,
+  isMarkableDay,
   normalizeDays,
   type RestRow,
   type RoutineState,
@@ -46,7 +47,8 @@ export const seedRoutine = (today: LocalDate): RoutineMock => {
   const stretch = routine("스트레칭", "coral", [2, 4], 3, d(-50));
   const water = routine("물 마시기", "purple", [1, 2, 3, 4, 5], 4, d(-30));
   const swim = routine("수영", "yellow", [6], 5, d(-55), d(-12));
-  const routines = [workout, reading, stretch, water, swim];
+  const walk = routine("명상", "blue", [], 6, d(-45));
+  const routines = [workout, reading, stretch, water, swim, walk];
 
   const rest = (row: Omit<RestRow, "restId">): RestRow => ({ restId: seedId("rst"), ...row });
   const rests: RestRow[] = [
@@ -60,14 +62,9 @@ export const seedRoutine = (today: LocalDate): RoutineMock => {
       const day = d(offset);
       if (day < each.createdOn || (each.archivedFrom !== undefined && day >= each.archivedFrom))
         continue;
-      const planned = isPlannedDay(each, rests, day);
-      if (planned ? stuck(index, offset) : offset % 11 === 0 && offset !== 0)
-        stickers.push({
-          id: seedId("stk"),
-          routineId: each.id,
-          on: day,
-          kind: planned ? "planned" : "more",
-        });
+      const markable = isMarkableDay(each, rests, day);
+      if (markable && stuck(index, offset))
+        stickers.push({ id: seedId("stk"), routineId: each.id, on: day });
     }
   });
   return { routines, rests, stickers };

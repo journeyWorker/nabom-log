@@ -1,27 +1,42 @@
+import { useEffect, useRef } from "react";
 import { useRoutineActions } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import { LocalWait, usePageBack } from "~/shared/ui/index.ts";
 import { RoutineFields } from "../model/drafts.ts";
-import { RoutineForm } from "./routine-form.tsx";
+import { RoutineForm, type RoutineMonthSlot } from "./routine-form.tsx";
 
 /**
  * The body of a page that adds a routine (its name, color and weekdays), in a `PageShell`: the page of `/routines/new`
- * and the column of the 할 일 tab. Saving puts it last in the list and goes back to where the page was opened from.
+ * and the column of the 할 일 tab (`name`: a name typed on the 루틴 group's last line, which the form opens with). Saving puts it last in the list and goes back to where the page was opened from.
  */
-export function RoutineAddPanel() {
+export function RoutineAddPanel({
+  name,
+  renderMonth,
+}: {
+  readonly name?: string | undefined;
+  readonly renderMonth: RoutineMonthSlot;
+}) {
   const actions = useRoutineActions();
   const leave = usePageBack();
   /* what is typed is kept on the device until the routine is added: back, a reload or a closed app does not take it */
   const draft = usePageDraft({
     page: "routine-new",
     schema: RoutineFields,
-    initial: { name: "", color: "green", days: [] },
+    initial: { name: "", color: "green", days: [], anyday: false },
   });
+  /* a name that was typed in the group's line is the name, over a draft of an earlier visit: once, when the form is there */
+  const given = useRef(false);
+  useEffect(() => {
+    if (!draft.ready || given.current || name === undefined) return;
+    given.current = true;
+    draft.patch({ name });
+  }, [draft, name]);
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
   return (
     <RoutineForm
       draft={draft}
+      renderMonth={renderMonth}
       submitLabel={m.common_add()}
       onSubmit={async (fields) => {
         /* a write the device could not keep says so and leaves what was typed where it is */

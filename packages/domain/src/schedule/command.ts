@@ -38,8 +38,6 @@ export type Command =
       readonly kind: "complete";
       readonly id: string;
       readonly today: string;
-      /** For a plan on the someday list: the id of the plan that is made on today, done (the device makes it). */
-      readonly newId?: string;
     }
   | { readonly kind: "reopen"; readonly id: string }
   | {

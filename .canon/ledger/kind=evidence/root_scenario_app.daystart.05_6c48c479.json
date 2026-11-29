@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:58:40.147417Z",
+  "attachments": [
+    {
+      "case": "app.daystart.05: the axis > app.daystart.05: 24 hours from the first, the ones past 23 being the next morning's, and the end is the next start",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    },
+    {
+      "case": "app.daystart.05: the axis > app.daystart.05: a time before the hour the day begins at is the next morning's and stands below midnight",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    },
+    {
+      "case": "app.daystart.05: the axis names 24 hours from the hour the day begins at, and ends on the line and name of the next day's first",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.daystart.05",
+  "schema": 1,
+  "staging_id": "32874359",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

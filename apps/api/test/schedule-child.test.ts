@@ -125,13 +125,6 @@ const expectFoldIsProjection = async (p: Who) => {
   expect(stored).toEqual(folded);
 };
 
-/** Why a plan item conflict was refused: what a screen picks its sentence by. */
-const reasonOf = (reply: {
-  readonly body: {
-    readonly error: { readonly code: string; readonly details?: { readonly reason: string } };
-  };
-}) => reply.body.error.details?.reason;
-
 const types = async (p: Who) => (await journalOf(api, p.id)).map((row) => row.type);
 
 describe("to-dos that hang on a plan or an event", () => {
@@ -224,7 +217,6 @@ describe("to-dos that hang on a plan or an event", () => {
     // checking a to-do with no day leaves it done today, still hanging on the plan
     const checked = await as(api, p.cookie).write("POST", `/v1/plan-items/${ids[0]}/complete`, {
       today: TODAY,
-      newId: itemId(),
     });
     expect(checked.status).toBe(200);
     expect(checked.body.data).toMatchObject({ outcome: "done", parent: onItem(event) });
@@ -478,20 +470,17 @@ describe("to-dos that hang on a plan or an event", () => {
     expect(alive(await hanging(p, event))).toHaveLength(1);
   });
 
-  test("schedule.child.13: a to-do that was checked is not checked again and a plan that is not there cannot have its to-do checked, and what hangs stays as it was", async () => {
+  test("schedule.child.13: a to-do that was checked writes nothing when it is checked again and a plan that is not there cannot have its to-do checked, and what hangs stays as it was", async () => {
     const p = await person(api, boss, "ch13");
     const event = await addPlan(p, "2026-12-20", "행사", "anniversary");
     const id: string = (await hang(p, onItem(event), "한 번만")).body.data.id;
     const check = (target: string) =>
-      as(api, p.cookie).write("POST", `/v1/plan-items/${target}/complete`, {
-        today: TODAY,
-        newId: itemId(),
-      });
+      as(api, p.cookie).write("POST", `/v1/plan-items/${target}/complete`, { today: TODAY });
     expect((await check(id)).status).toBe(200);
     const before = (await journalOf(api, p.id)).length;
+    // ticked again: nothing more is written
     const again = await check(id);
-    expect(again.status).toBe(409);
-    expect(reasonOf(again)).toBe("moved");
+    expect(again.status).toBe(200);
     const missing = await check(itemId());
     expect(missing.status).toBe(404);
     expect((await journalOf(api, p.id)).length).toBe(before);

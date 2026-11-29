@@ -3,7 +3,15 @@
  * long outline it would stand in, on a quarter of an hour), the band over the axis (the day, with no time), a day of the
  * small month of the place column (that day, with no time), or nowhere.
  */
-import { AXIS_TOP_ROOM, DAY_MINUTES, HOUR_PX, MIN_MINUTES, NEW_MINUTES } from "./day-axis.ts";
+import {
+  AXIS_TOP_ROOM,
+  axisEnd,
+  axisStart,
+  HOUR_PX,
+  lastEndFor,
+  MIN_MINUTES,
+  NEW_MINUTES,
+} from "./day-axis.ts";
 import { DRAG_STEP, type Span } from "./time-steps.ts";
 
 export interface Point {
@@ -20,9 +28,6 @@ export type Landing =
 export const dayScroller = (): HTMLElement | null =>
   document.querySelector<HTMLElement>("[data-slot=day-scroll]");
 
-/** The last end a row put by a drag has: five minutes before midnight, the last step of the wheel. */
-const LAST_END = DAY_MINUTES - 5;
-
 export const landingAt = ({ x, y }: Point): Landing | undefined => {
   /* a day of the small month (the place column): dropped on it a row is on that day with no time */
   const cell = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-place-day]");
@@ -35,11 +40,11 @@ export const landingAt = ({ x, y }: Point): Landing | undefined => {
   if (x < box.left || x > box.right || y < box.top || y > box.bottom) return undefined;
   const top = axis.getBoundingClientRect().top + AXIS_TOP_ROOM;
   if (y < top) return { kind: "untimed" };
-  const minutes = ((y - top) / HOUR_PX) * 60;
+  const minutes = axisStart() + ((y - top) / HOUR_PX) * 60;
   const start = Math.min(
     Math.floor(minutes / DRAG_STEP) * DRAG_STEP,
-    LAST_END - MIN_MINUTES,
-    DAY_MINUTES - NEW_MINUTES,
+    lastEndFor(minutes) - MIN_MINUTES,
+    axisEnd() - NEW_MINUTES,
   );
-  return { kind: "time", span: { start, end: Math.min(start + NEW_MINUTES, LAST_END) } };
+  return { kind: "time", span: { start, end: Math.min(start + NEW_MINUTES, lastEndFor(start)) } };
 };

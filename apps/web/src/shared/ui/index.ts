@@ -21,11 +21,11 @@ export { Spinner } from "./spinner.tsx";
 export { ToggleGroup, ToggleGroupItem } from "./toggle-group.tsx";
 
 /* the product's own: what shadcn has no name for, or what composes it for the places that repeat */
+export { AddLine } from "./add-line.tsx";
 export { Banner } from "./banner.tsx";
 export { BottomSheet } from "./bottom-sheet.tsx";
 export { Columns } from "./columns.tsx";
 export { ConfirmDialog, type ConfirmAction } from "./confirm-dialog.tsx";
-export { DatePicker } from "./date-picker.tsx";
 export { EmptyStart } from "./empty-start.tsx";
 export { ErrorState } from "./error-state.tsx";
 export { ExternalLink } from "./external-link.tsx";
@@ -34,6 +34,7 @@ export { FullLayer, FullLayerBody } from "./full-layer.tsx";
 export { IconButton } from "./icon-button.tsx";
 export { ListRow } from "./list-row.tsx";
 export { MoveButtons } from "./move-buttons.tsx";
+export { CELL_FACE, CELL_FRAME, MonthTiles, TILE_GAP, WeekdayRow } from "./month-tiles.tsx";
 export { AppBar } from "./app-bar.tsx";
 export {
   StaleMarkProvider,

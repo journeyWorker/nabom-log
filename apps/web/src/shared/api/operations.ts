@@ -90,8 +90,7 @@ const planItemsComplete = write<CompletePlanItem & PressedOn>(
   "plan-items.complete",
   "POST",
   (i) => `${item(i)}/complete`,
-  // `newId` is for a to-do with no day: it is put on today and done as the plan that is made with it
-  ({ today, newId }) => ({ today, ...(newId === undefined ? {} : { newId }) }),
+  ({ today }) => ({ today }),
 );
 const planItemsReopen = write<PlanItemRef>("plan-items.reopen", "POST", (i) => `${item(i)}/reopen`);
 const planItemsMove = write<MovePlanItem & PressedOn>(

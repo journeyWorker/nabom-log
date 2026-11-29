@@ -125,19 +125,3 @@ export const useRoutines = (): {
   );
   return { routines: data.routines, byId, status, stale, fetching, refetch };
 };
-
-/** The stickers of one month (the raw rows, "more" ones included), for the numbers that count them. */
-export const useMonthStickers = (
-  month: YearMonth,
-): {
-  readonly stickers: ReadonlyArray<StickerState>;
-  readonly status: ReadStatus;
-  readonly refetch: () => void;
-} => {
-  const { data, status, refetch } = useRoutineData(month);
-  const stickers = useMemo(
-    () => data.stickers.filter((sticker) => monthOf(sticker.on) === month),
-    [data.stickers, month],
-  );
-  return { stickers, status, refetch };
-};

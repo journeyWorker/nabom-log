@@ -1,14 +1,8 @@
 import { useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
-import { formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";
-import {
-  BottomSheet,
-  Button,
-  DatePicker,
-  DrawerTitle,
-  Field,
-  FieldLabel,
-} from "~/shared/ui/index.ts";
+import { formatShortWeekday, type LocalDate, monthOf } from "~/shared/lib/dates.ts";
+import { BottomSheet, Button, DrawerTitle, Field, FieldLabel } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 
 /**
  * A day to choose, shown as a field: the label, and the chosen day (or the word for none) on a 44px button that opens
@@ -42,8 +36,11 @@ export function DateField({
       <BottomSheet open={open} onOpenChange={setOpen}>
         <div className="flex flex-col gap-3">
           <DrawerTitle className="text-title font-bold">{label}</DrawerTitle>
-          <DatePicker
+          <DayCalendar
+            mode="day"
+            selected={value}
             min={min}
+            initialMonth={monthOf(value ?? min)}
             onSelect={(date) => {
               setOpen(false);
               onChange(date);

@@ -130,13 +130,14 @@ describe("the weather of the day", () => {
     }
   });
 
-  test("weather.web.23: `날씨 볼 동네 고르기` stands in the line of the summary, at its right end, on one line", async () => {
+  test("weather.web.23: `날씨 볼 동네 고르기` stands in the weather's own line, on one line, apart from the door to the look back", async () => {
     serverIs();
     await openApp("/");
     const link = await screen.findByRole("link", { name: m.weather_pick_region() });
     const line = link.closest("div");
-    expect(line?.querySelector("[data-slot=holiday-name]")).not.toBeNull();
+    expect(line?.querySelector("[data-slot=weather]")).not.toBeNull();
     expect(line?.lastElementChild).toBe(link);
+    expect(line?.querySelector("[data-slot=face-slot]")).toBeNull();
     expect(link.className).toContain("whitespace-nowrap");
     expect(slot().textContent).toBe("");
   });

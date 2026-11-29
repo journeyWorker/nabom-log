@@ -1,14 +1,15 @@
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { useDayStart } from "~/shared/lib/day/index.ts";
 import { newsWords } from "../model/block-weather.ts";
 import { useRainBands, type RainBand } from "../model/rain-bands.ts";
 
 const DAY_MINUTES = 1440;
 
-/** `HH:MM` of a minute of the day; the end of the day is 23:59. */
+/** `HH:MM` of a minute of the axis; a minute past midnight is the next morning's, and the end of the day is 23:59. */
 const timeOf = (minutes: number): string => {
-  const at = Math.min(minutes, DAY_MINUTES - 1);
+  const at = minutes >= DAY_MINUTES ? minutes - DAY_MINUTES : Math.min(minutes, DAY_MINUTES - 1);
   return `${String(Math.floor(at / 60)).padStart(2, "0")}:${String(at % 60).padStart(2, "0")}`;
 };
 
@@ -32,6 +33,7 @@ const saidOf = (band: RainBand): string => {
  */
 export function RainBands({ date }: { readonly date: LocalDate }) {
   const bands = useRainBands(date);
+  const start = useDayStart() * 60;
   if (bands.length === 0) return null;
   return (
     <div data-slot="rain-bands" className="pointer-events-none absolute inset-y-0 left-12 w-1.5">
@@ -40,7 +42,7 @@ export function RainBands({ date }: { readonly date: LocalDate }) {
           key={`${band.start}-${band.kind}`}
           data-kind={band.kind}
           style={{
-            top: `${(band.start / DAY_MINUTES) * 100}%`,
+            top: `${((band.start - start) / DAY_MINUTES) * 100}%`,
             height: `${((band.end - band.start) / DAY_MINUTES) * 100}%`,
           }}
           className="absolute inset-x-0 rounded-full bg-info-foreground/45"

@@ -136,7 +136,10 @@ scenario(
 
     // the emotion form holds what is written: a press of a tab asks it (it closes) and the press waits for the next one
     await openApp("/moods");
-    await user.click(await screen.findByRole("button", { name: m.record_emotion_add() }));
+    await user.type(
+      await screen.findByRole("textbox", { name: m.record_emotion_add() }),
+      "새 감정{Enter}",
+    );
     await screen.findByRole("heading", { level: 1, name: m.record_emotion_form_add() });
     await user.click(tab(m.common_tab_album()));
     await waitFor(() =>

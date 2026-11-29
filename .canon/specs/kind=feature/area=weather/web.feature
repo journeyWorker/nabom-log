@@ -226,7 +226,7 @@ Feature: weather web
   @case:edge
   @flow:weather-rain.F2
   @weather.web.23
-  Scenario: 날씨 볼 동네 고르기는 요약 줄 오른쪽 끝에 한 줄로 있다
+  Scenario: 날씨 볼 동네 고르기는 날씨 줄에 한 줄로 있다
     Given 동네를 고르지 않았다
     When 하루 보기를 연다
-    Then 날씨 볼 동네 고르기가 요약 줄 오른쪽 끝에 한 줄로 있고 날씨 칸은 비어 있다
+    Then 날씨 볼 동네 고르기가 날씨 줄에 한 줄로 있고 회고 단추와 한 줄에 있지 않으며 날씨 칸은 비어 있다

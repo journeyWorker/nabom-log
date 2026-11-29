@@ -17,7 +17,6 @@ import { IconPlus } from "~/shared/ui/art/index.ts";
 import {
   BottomSheet,
   Button,
-  DatePicker,
   DrawerTitle,
   ErrorState,
   PageShell,
@@ -26,6 +25,7 @@ import {
   Skeleton,
   showToast,
 } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { ArchivedList } from "./archived-list.tsx";
 import { Collapse, MotionRows } from "~/shared/ui/motion/index.ts";
 import { RestList } from "./rest-list.tsx";
@@ -218,7 +218,8 @@ export function RoutinesPage() {
       >
         <div className="flex flex-col gap-3">
           <DrawerTitle className="text-title font-bold">{m.routine_rest_more_title()}</DrawerTitle>
-          <DatePicker
+          <DayCalendar
+            mode="day"
             min={today}
             onSelect={(date) => {
               if (asking !== undefined) extendRest(asking, date);

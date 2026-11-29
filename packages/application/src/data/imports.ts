@@ -22,6 +22,7 @@ import { sha256Hex } from "../hash.ts";
 import { Blobs } from "../ports/blobs.ts";
 import { DataStore, type JobRow } from "../ports/data-store.ts";
 import { JobStarter } from "../ports/job-starter.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { checkToday } from "../today.ts";
 import {
   encodeDetail,
@@ -262,7 +263,7 @@ export const applyImport = Effect.fn("Data.applyImport")(function* (
 ) {
   const store = yield* DataStore;
   const starter = yield* JobStarter;
-  yield* checkToday(input.today);
+  yield* checkToday(yield* DayStarts, owner, input.today);
   const job = yield* findImport(owner, input.id);
   const detail = yield* restoreDetailOf(job);
   if (detail.digest !== input.planDigest)

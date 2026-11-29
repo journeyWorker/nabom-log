@@ -20,6 +20,17 @@ export const isArchivedOn = (routine: RoutineState, day: string): boolean =>
   routine.archivedFrom !== undefined && compareDays(routine.archivedFrom, day) <= 0;
 
 /**
+ * Whether the routine has no weekday at `day` (D68, "요일 없이"): the rule in force that day is an empty one, and a day
+ * before the first rule is read by the first rule, so a routine made with no weekday can be marked on days before it was
+ * made. An archived routine has no such day from its archiving on.
+ */
+export const isAnydayOn = (routine: RoutineState, day: string): boolean => {
+  const begun = routine.dayRules.filter((rule) => compareDays(rule.from, day) <= 0);
+  const rule = begun.at(-1) ?? routine.dayRules[0];
+  return rule !== undefined && rule.days.length === 0 && !isArchivedOn(routine, day);
+};
+
+/**
  * Whether `day` is an occurrence of the routine: it was made by then, it is not archived yet, its weekday is planned on
  * that day, and it is not a day off. A day that is not an occurrence is not a miss: it is in no denominator.
  */
@@ -32,6 +43,13 @@ export const isPlannedDay = (
   !isArchivedOn(routine, day) &&
   daysOn(routine, day).includes(weekdayOf(day)) &&
   !isRestDay(rests, routine.id, day);
+
+/** Whether a sticker can be stuck on `day`: an occurrence of the routine, or a day of a routine with no weekday. */
+export const isMarkableDay = (
+  routine: RoutineState,
+  rests: ReadonlyArray<RestRow>,
+  day: string,
+): boolean => isPlannedDay(routine, rests, day) || isAnydayOn(routine, day);
 
 /**
  * The day a change to a routine (its weekdays, archiving, the end of a rest) takes effect: today, or tomorrow when a

@@ -8,7 +8,7 @@ import type { FeedbackContext, NewFeedbackReport } from "~/shared/api/index.ts";
 import { type LocalDate, todayOf } from "~/shared/lib/dates.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { useToday } from "~/shared/lib/profile-day.ts";
+import { useToday } from "~/shared/lib/day/index.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import {

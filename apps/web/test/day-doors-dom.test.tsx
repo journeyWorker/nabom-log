@@ -127,6 +127,6 @@ scenario("app.doors.07", "a day whose emotion is left asks nothing in the evenin
   });
   await openApp("/day");
   await theDayAsDrawn();
-  await waitFor(() => expect(screen.getByRole("button", { name: /회고 열기$/ })).toBeTruthy());
+  await waitFor(() => expect(screen.getByRole("button", { name: /돌아보기$/ })).toBeTruthy());
   expect(screen.queryByText(m.day_evening_ask())).toBeNull();
 });

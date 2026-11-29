@@ -231,7 +231,6 @@ const routineDrafts = (state: MockState): ReadonlyArray<Draft> => {
       draft("routine/StickerPlaced", "sticker", sticker.id, sticker.on, {
         routineId: sticker.routineId,
         on: sticker.on,
-        kind: sticker.kind,
       }),
     );
   return out;

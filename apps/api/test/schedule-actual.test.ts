@@ -146,8 +146,8 @@ describe("the time a plan really took", () => {
     expect((await dayOf(p)).filter((item) => item.actual !== undefined)).toEqual([]);
     const checked = await as(api, p.cookie).write("POST", `/v1/plan-items/${todo}/complete`, {
       today: TODAY,
-      newId: itemId(),
     });
+    expect(checked.status).toBe(200);
     expect(checked.body.data).not.toHaveProperty("actual");
     // a time with no end can be given its end afterwards
     const given = await record(p, open, "19:30", "20:10");

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:44:08.121908Z",
+  "attachments": [
+    {
+      "case": "the 할 일 tab's two columns > app.todo.14: from 840px the list is the left column and the place of a to-do the right one, with the 루틴 group in the list; from 600 to 839px the tab is one column, and a page that opens is the whole screen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "406eb90ccce37c4a93a08228c52a07c28e092ccccb45944a4b2ed3e7093d158c"
+    }
+  ],
+  "code_tree": "22d4737572ec016d1a2242b6cd9ca8772e2063c6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab and event-write scenarios passed"
+  },
+  "evidence_sha": "3c113410ac3ec99a4c5018cc36315e18ed9a2759",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 88,
+  "scenario_id": "app.todo.14",
+  "schema": 1,
+  "staging_id": "890d210a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

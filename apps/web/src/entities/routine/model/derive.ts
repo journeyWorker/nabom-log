@@ -1,12 +1,12 @@
 /**
- * What the screens read off the routine rows. The rules are `@nabom/domain`'s (`isPlannedDay`, `moreCandidates`,
- * `stickerOn`); this only arranges their answers for a day, a month and the rest list. A day that is not an occurrence
- * has no line and no sentence.
+ * What the screens read off the routine rows. The rules are `@nabom/domain`'s (`isMarkableDay`, `isPlannedDay`,
+ * `stickerOn`); this only arranges their answers for a day, a month and the rest list. A day a routine cannot be stuck
+ * on has no line and no sentence.
  */
 import {
   compareDays,
+  isMarkableDay,
   isPlannedDay,
-  moreCandidates,
   stickerOn,
   type RestRow,
   type RoutineState,
@@ -15,17 +15,17 @@ import {
 import { monthOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
 import type { RoutineData } from "./use-routine-data.ts";
 
-/** A routine's line on a day: its dotted place, or the sticker on it (an acorn when the day was not planned). */
+/** A routine's line on a day: its dotted place, or the sticker on it. */
 export interface DayLine {
   readonly routine: RoutineState;
   readonly sticker: StickerState | undefined;
 }
 
-/** The routines of a day, in the person's order: the occurrences, and any routine that has a sticker on it. */
+/** The routines of a day, in the person's order: those that can be stuck on it, and any routine that has a sticker on it. */
 export const dayLines = (data: RoutineData, date: LocalDate): ReadonlyArray<DayLine> =>
   data.routines.flatMap((routine): ReadonlyArray<DayLine> => {
     const sticker = stickerOn(data.stickers, routine.id, date);
-    return sticker !== undefined || isPlannedDay(routine, data.rests, date)
+    return sticker !== undefined || isMarkableDay(routine, data.rests, date)
       ? [{ routine, sticker }]
       : [];
   });
@@ -33,36 +33,36 @@ export const dayLines = (data: RoutineData, date: LocalDate): ReadonlyArray<DayL
 /** A routine of the day's line: the dotted place, its sticker, or (on a day it rests) the mark of its rest. */
 export interface StripLine extends DayLine {
   readonly resting: boolean;
+  /**
+   * The sticker is on a day that is no occurrence of a routine with weekdays: a "더 해냄" from before D68. It is
+   * read as a day done, and taking it off asks first because it cannot be stuck again.
+   */
+  readonly offPlan: boolean;
 }
 
 /**
- * What the line over the axis draws: `dayLines`, and with them the routines that would have an occurrence if they were
- * not resting, in the person's order, so a routine that was rested turns into its rest and does not vanish.
+ * What the line over the axis draws: `dayLines` (a routine with no weekday is on every day), and with them the routines
+ * that would have an occurrence if they were not resting, in the person's order, so a routine that was rested turns into
+ * its rest and does not vanish.
  */
 export const stripLines = (data: RoutineData, date: LocalDate): ReadonlyArray<StripLine> =>
   data.routines.flatMap((routine): ReadonlyArray<StripLine> => {
     const sticker = stickerOn(data.stickers, routine.id, date);
-    if (sticker !== undefined || isPlannedDay(routine, data.rests, date))
-      return [{ routine, sticker, resting: false }];
-    return isPlannedDay(routine, [], date) ? [{ routine, sticker: undefined, resting: true }] : [];
+    const markable = isMarkableDay(routine, data.rests, date);
+    if (sticker !== undefined || markable)
+      return [{ routine, sticker, resting: false, offPlan: sticker !== undefined && !markable }];
+    return isPlannedDay(routine, [], date)
+      ? [{ routine, sticker: undefined, resting: true, offPlan: false }]
+      : [];
   });
-
-/**
- * The routines the "더 해냄 붙이기" button lists on a day: no occurrence, no sticker, active. Whether the day has come
- * is not asked here (a day ahead lists them too and the press says it has not come); `moreCandidates` is asked as if
- * the day were today.
- */
-export const moreOn = (data: RoutineData, date: LocalDate): ReadonlyArray<RoutineState> =>
-  moreCandidates(data.routines, data.rests, data.stickers, date, date);
 
 export const isAhead = (date: LocalDate, today: LocalDate): boolean => compareDays(date, today) > 0;
 
-/** A sticker as a calendar cell draws it: the routine's color and whether it is a planned one or a bonus. */
+/** A sticker as a calendar cell draws it: the routine's color. Every routine sticker is the same dot (D68). */
 export interface DaySticker {
   readonly id: string;
   readonly routineId: string;
   readonly color: RoutineState["color"];
-  readonly kind: StickerState["kind"];
 }
 
 /** The stickers of a month by day, each day's in the order of the routines. */
@@ -75,7 +75,7 @@ export const stickersByDay = (
     for (const sticker of data.stickers) {
       if (sticker.routineId !== routine.id || monthOf(sticker.on) !== month) continue;
       const day = result.get(sticker.on) ?? [];
-      day.push({ id: sticker.id, routineId: routine.id, color: routine.color, kind: sticker.kind });
+      day.push({ id: sticker.id, routineId: routine.id, color: routine.color });
       result.set(sticker.on, day);
     }
   }
@@ -134,6 +134,10 @@ export const restGroups = (data: RoutineData, today: LocalDate): ReadonlyArray<R
 /** The routines still in use: archived ones are gone from the list (archiving is not undone). */
 export const listedRoutines = (data: RoutineData): ReadonlyArray<RoutineState> =>
   data.routines.filter((routine) => routine.archivedFrom === undefined);
+
+/** The routines that can rest: still in use and with weekdays, since a routine with none has no days to rest (D68). */
+export const restableRoutines = (data: RoutineData): ReadonlyArray<RoutineState> =>
+  listedRoutines(data).filter((routine) => plannedDays(routine).length > 0);
 
 /** The routines that were archived: only read, nothing brings one back. */
 export const archivedRoutines = (data: RoutineData): ReadonlyArray<RoutineState> =>

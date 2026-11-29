@@ -30,14 +30,13 @@ type Done = ReadonlyArray<{ readonly key: string; readonly category: Category }>
 
 type Heap = ReadonlyArray<{ readonly key: string; readonly color: RoutineColor }>;
 
-/** The month's routine stickers planned and stuck, heaped by color: each color is one run of the pile. */
+/** The month's routine stickers, heaped by color: each color is one run of the pile. */
 const heapsOf = (
   byDay: ReturnType<typeof useMonthRoutineStickers>["byDay"],
 ): ReadonlyArray<Heap> => {
   const heaps = new Map<RoutineColor, Array<Heap[number]>>();
   for (const stickers of byDay.values())
     for (const sticker of stickers) {
-      if (sticker.kind !== "planned") continue;
       const heap = heaps.get(sticker.color) ?? [];
       heap.push({ key: sticker.id, color: sticker.color });
       heaps.set(sticker.color, heap);

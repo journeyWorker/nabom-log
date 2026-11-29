@@ -2,6 +2,7 @@ export {
   bonusOn,
   datedEntries,
   entriesByDay,
+  somedayDoneEntries,
   somedayEntries,
   summarize,
   type DaySummary,
@@ -37,6 +38,7 @@ export { chainEndOf, endDay, type ChainEnd } from "./model/chain.ts";
 export { MemoField } from "./ui/memo-field.tsx";
 export { CategoryPicker } from "./ui/category-picker.tsx";
 export { DONE_STICKER, DoneSticker } from "./ui/done-sticker.tsx";
+export { KindCircle } from "./ui/kind-circle.tsx";
 export {
   useScheduleActions,
   type PlanDetails,

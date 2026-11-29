@@ -110,7 +110,11 @@ describe("app.design.32: C-418: the place of a card is held while it is read, an
     serverTakesTime(150);
     const month = shiftMonth(monthOf(today), -1);
     const labels = (): string =>
-      [...document.querySelectorAll("[role=group][aria-label$='캘린더'] button")]
+      [
+        ...document.querySelectorAll(
+          `[role=group][aria-label='${m.calendar_grid_label({ year: Number(month.slice(0, 4)), month: Number(month.slice(5)) })}'] button`,
+        ),
+      ]
         .map((cell) => cell.getAttribute("aria-label"))
         .join("|");
     const looks = watchLooks(labels);

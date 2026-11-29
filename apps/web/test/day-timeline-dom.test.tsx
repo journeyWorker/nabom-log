@@ -383,11 +383,11 @@ scenario(
     expect(pill.className).toContain("z-20");
     expect(pill.className).toContain("justify-end");
     expect(pill.className).toContain("pointer-events-none");
-    // all of the 24 names are there whatever the time is, and the day ends on the name of midnight
+    // all of the 24 names are there whatever the time is, and the day ends on the name of the hour the next one begins at (six)
     expect(day.querySelectorAll("[data-slot=time-axis] button span.tabular")).toHaveLength(24);
     expect(day.querySelector("[data-slot=time-axis] button span.invisible")).toBeNull();
     expect(day.querySelector("[data-slot=axis-end]")?.textContent).toBe(
-      m.day_hour({ meridiem: m.time_am(), hour: 12 }),
+      m.day_hour({ meridiem: m.time_am(), hour: 6 }),
     );
   },
 );

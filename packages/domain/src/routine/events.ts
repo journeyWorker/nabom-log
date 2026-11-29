@@ -1,15 +1,7 @@
 import { EventEnvelope } from "@nabom/kernel";
 import { Schema } from "effect";
 import { Day } from "../day.ts";
-import {
-  RestId,
-  RoutineColor,
-  RoutineId,
-  RoutineName,
-  StickerId,
-  StickerKind,
-  Weekdays,
-} from "./values.ts";
+import { RestId, RoutineColor, RoutineId, RoutineName, StickerId, Weekdays } from "./values.ts";
 
 /**
  * The facts of the routines (ADR 0004, 0006). Every change that has an effective day carries it: a replay does not work
@@ -33,12 +25,10 @@ export const RoutinesReorderedData = Schema.Struct({ order: Schema.Array(Routine
 export const StickerPlacedData = Schema.Struct({
   routineId: RoutineId,
   on: Day,
-  kind: StickerKind,
 });
 export const StickerRemovedData = Schema.Struct({
   routineId: RoutineId,
   on: Day,
-  kind: StickerKind,
 });
 export const RestStartedData = Schema.Struct({
   routines: Schema.Array(RoutineId),

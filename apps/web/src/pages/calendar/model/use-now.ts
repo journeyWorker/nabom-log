@@ -1,20 +1,7 @@
 import { useEffect, useState } from "react";
-import { PROFILE_ZONE } from "~/shared/lib/dates.ts";
+import { minutesNow } from "~/shared/lib/day/index.ts";
 
-/** Minutes since midnight in the profile's zone. */
-export const minutesNow = (now: Date = new Date(), zone: string = PROFILE_ZONE): number => {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: zone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const read = (type: string): number =>
-    Number(parts.find((part) => part.type === type)?.value ?? 0);
-  return read("hour") * 60 + read("minute");
-};
-
-/** The time now, as minutes since midnight, drawn again every half minute while `active` (the line of now is only on today). */
+/** The time now, as minutes since the midnight that begins the person's day, drawn again every half minute while `active` (the line of now is only on today). */
 export function useMinutesNow(active: boolean): number {
   const [now, setNow] = useState(() => minutesNow());
   useEffect(() => {

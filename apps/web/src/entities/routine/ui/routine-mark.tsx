@@ -1,5 +1,5 @@
 import type { StripLine } from "../model/derive.ts";
-import { RoutineSticker } from "./routine-sticker.tsx";
+import { RoutineDot } from "./routine-sticker.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { StickerSlot } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
@@ -11,8 +11,8 @@ const MARK = 28;
 
 /**
  * One routine of the line over the axis: its circle (44px to press) with its name under it. The circle is the dotted
- * place or the sticker (the acorn when the day was not one it was planned for); a press sticks it or takes it off and
- * asks nothing. A routine that rests on the day is a still mark that takes no press. On a day that has not come the
+ * place or the sticker in the routine's color; a press sticks it or takes it off and asks nothing (but for a sticker that
+ * cannot be stuck again, which the strip asks about). A routine that rests on the day is a still mark that takes no press. On a day that has not come the
  * circle is the dotted place and does not take a press.
  */
 export function RoutineMark({
@@ -28,12 +28,9 @@ export function RoutineMark({
   const { routine, sticker, resting } = line;
   const stuck = sticker !== undefined;
   const landed = useJustChanged(stuck) && stuck;
-  const bonus = sticker?.kind === "more";
   const label = resting
     ? m.routine_row_resting({ name: routine.name })
-    : (bonus ? m.routine_row_more : stuck ? m.routine_row_done : m.routine_row_open)({
-        name: routine.name,
-      });
+    : (stuck ? m.routine_row_done : m.routine_row_open)({ name: routine.name });
   return (
     <li className="shrink-0">
       <Pressable
@@ -56,11 +53,10 @@ export function RoutineMark({
                 {!stuck && <StickerSlot size={MARK} />}
                 <StickerPresence show={stuck}>
                   <StickerStick tilt={tiltOf(sticker?.id ?? routine.id)} play={landed}>
-                    <RoutineSticker
+                    <RoutineDot
                       color={routine.color}
-                      kind={sticker?.kind ?? "planned"}
                       size={MARK}
-                      className={bonus ? undefined : "rounded-full shadow-raised"}
+                      className="rounded-full shadow-raised"
                     />
                   </StickerStick>
                 </StickerPresence>

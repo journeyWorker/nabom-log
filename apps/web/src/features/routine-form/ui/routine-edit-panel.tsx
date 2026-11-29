@@ -20,7 +20,7 @@ import {
   usePageBack,
 } from "~/shared/ui/index.ts";
 import { RoutineFields } from "../model/drafts.ts";
-import { RoutineForm } from "./routine-form.tsx";
+import { RoutineForm, type RoutineMonthSlot } from "./routine-form.tsx";
 
 /**
  * The body of a page that changes one routine, in a `PageShell` (the page of `/routines/$id` and the column of the 할 일
@@ -31,9 +31,11 @@ import { RoutineForm } from "./routine-form.tsx";
 export function RoutineEditPanel({
   id,
   home,
+  renderMonth,
 }: {
   readonly id: string;
   readonly home: "/routines" | "/someday";
+  readonly renderMonth: RoutineMonthSlot;
 }) {
   const { data, status, refetch } = useRoutineData(monthOf(todayOf()));
   const navigate = useNavigate();
@@ -64,7 +66,9 @@ export function RoutineEditPanel({
           }}
         />
       )}
-      {shown !== undefined && <RoutineEditor key={shown.id} routine={shown} data={data} />}
+      {shown !== undefined && (
+        <RoutineEditor key={shown.id} routine={shown} data={data} renderMonth={renderMonth} />
+      )}
     </>
   );
 }
@@ -72,16 +76,23 @@ export function RoutineEditPanel({
 function RoutineEditor({
   routine,
   data,
+  renderMonth,
 }: {
   readonly routine: RoutineState;
   readonly data: RoutineData;
+  readonly renderMonth: RoutineMonthSlot;
 }) {
   const actions = useRoutineActions();
   const navigate = useNavigate();
   const leave = usePageBack();
   const [archiving, setArchiving] = useState(false);
   const stuckToday = stickerOn(data.world.stickers.values(), routine.id, todayOf()) !== undefined;
-  const initial = { name: routine.name, color: routine.color, days: plannedDays(routine) };
+  const initial = {
+    name: routine.name,
+    color: routine.color,
+    days: plannedDays(routine),
+    anyday: plannedDays(routine).length === 0,
+  };
   /* what is changed is kept on the device until it is saved: back, a reload or a closed app does not take it */
   const draft = usePageDraft({
     page: `routine:${routine.id}`,
@@ -94,6 +105,8 @@ function RoutineEditor({
     <>
       <RoutineForm
         draft={draft}
+        renderMonth={renderMonth}
+        routineId={routine.id}
         submitLabel={m.common_save()}
         initial={initial}
         onSubmit={async (fields) => {
@@ -115,21 +128,23 @@ function RoutineEditor({
         }}
         extra={
           <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="touch"
-              className="flex-1"
-              onClick={() =>
-                /* the rest takes this page's place: its way back is the day or the list this one was opened from */
-                void navigate({
-                  to: "/routines/rest",
-                  search: { routine: routine.id },
-                  replace: true,
-                })
-              }
-            >
-              {m.routine_rest()}
-            </Button>
+            {initial.days.length > 0 && (
+              <Button
+                variant="outline"
+                size="touch"
+                className="flex-1"
+                onClick={() =>
+                  /* the rest takes this page's place: its way back is the day or the list this one was opened from */
+                  void navigate({
+                    to: "/routines/rest",
+                    search: { routine: routine.id },
+                    replace: true,
+                  })
+                }
+              >
+                {m.routine_rest()}
+              </Button>
+            )}
             <Button
               variant="outline"
               size="touch"

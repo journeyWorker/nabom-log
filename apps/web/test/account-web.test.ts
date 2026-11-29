@@ -2,7 +2,7 @@ import type * as Router from "@tanstack/react-router";
 import { createElement } from "react";
 import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { SettingsPage } from "~/pages/settings/index.ts";
-import { MonthView } from "~/pages/calendar/ui/month-view.tsx";
+import { MonthView } from "~/widgets/day-calendar/ui/month-view.tsx";
 import { SyncProvider, useSync } from "~/shared/sync/index.ts";
 import { openDeviceStore } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";

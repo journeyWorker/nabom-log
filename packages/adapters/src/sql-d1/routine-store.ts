@@ -37,7 +37,6 @@ const STICKER_COLUMNS = {
   id: stickers.id,
   on: stickers.on,
   routineId: stickers.routineId,
-  kind: stickers.kind,
 };
 const REST_COLUMNS = {
   id: restPeriods.restId,

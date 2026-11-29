@@ -10,7 +10,7 @@ import { createElement } from "react";
 import type { InstallGuide as InstallGuideOnThisDevice } from "~/features/install-guide/index.ts";
 import type { usePrefs as usePrefsOnThisDevice } from "~/shared/prefs/index.ts";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vite-plus/test";
-import { MonthView } from "~/pages/calendar/ui/month-view.tsx";
+import { MonthView } from "~/widgets/day-calendar/ui/month-view.tsx";
 import { CACHE_VERSION, verdictOf } from "~/shared/auth/persist.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf } from "~/shared/lib/dates.ts";

@@ -1,17 +1,20 @@
 import { useMemo, useState } from "react";
-import { isAhead, listedRoutines, moreOn, stripLines, type StripLine } from "../model/derive.ts";
-import { useBonusMoment } from "../model/use-bonus-moment.ts";
+import {
+  isAhead,
+  listedRoutines,
+  restableRoutines,
+  stripLines,
+  type StripLine,
+} from "../model/derive.ts";
 import { useRoutineActions } from "../model/use-routine-actions.ts";
 import { useRoutineData } from "../model/use-routine-data.ts";
+import { useScrollEdges } from "../model/use-scroll-edges.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { openerProps, useRememberOpener } from "~/shared/lib/opener-focus.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
-import { AcornSticker } from "~/shared/ui/art/index.ts";
-import { Button, Pressable, Skeleton } from "~/shared/ui/index.ts";
-import { BonusMoment } from "./bonus-moment.tsx";
-import { MoreSheet } from "./more-sheet.tsx";
+import { Button, ConfirmDialog, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import { RoutineMark } from "./routine-mark.tsx";
 
 /** What names the buttons of the line that open a page, for the focus to come back to when the day is. */
@@ -55,7 +58,7 @@ function Line({
   const remember = useRememberOpener();
   const reasons = useRefusalsAt(owner, "routine", date);
   const unsent = useUnsentAt(owner, "routine", date, online);
-  const [picking, setPicking] = useState(false);
+  const [erasing, setErasing] = useState<string | undefined>(undefined);
   /* a page is a screen of its own: what opened it is named first, so the focus is back on it when the day is */
   const leaveFor = (opener: string, go: () => void): void => {
     remember(opener);
@@ -65,17 +68,18 @@ function Line({
   const unread = status === "error" || (status === "pending" && !online);
 
   const lines = useMemo(() => stripLines(data, date), [data, date]);
-  const candidates = useMemo(() => moreOn(data, date), [data, date]);
-  const acorns = useMemo(
-    () => lines.flatMap(({ sticker }) => (sticker?.kind === "more" ? [sticker.id] : [])),
-    [lines],
-  );
-  const moment = useBonusMoment(acorns, status === "success");
+  const edges = useScrollEdges<HTMLUListElement>(lines);
+  /* a routine with weekdays is the only one that can rest: a line of routines with none has no `쉬기` */
+  const restable = useMemo(() => restableRoutines(data).length > 0, [data]);
 
-  /** The circle sticks the routine or takes its sticker off, and asks nothing; a day that has not come has no press. */
-  const toggle = ({ routine, sticker }: StripLine): void => {
-    if (sticker !== undefined) void actions.unstick(sticker.id);
-    else void actions.stick(routine.id, date);
+  /**
+   * The circle sticks the routine or takes its sticker off, and asks nothing; a day that has not come has no press. The
+   * one sticker that asks is one on a day that is no occurrence (from before D68): it cannot be stuck again.
+   */
+  const toggle = ({ routine, sticker, offPlan }: StripLine): void => {
+    if (sticker === undefined) void actions.stick(routine.id, date);
+    else if (offPlan) setErasing(sticker.id);
+    else void actions.unstick(sticker.id);
   };
 
   if (unread)
@@ -101,86 +105,58 @@ function Line({
         </Button>
       </div>
     );
-  /* a day none of the routines is planned on has no `루틴` name and no row of circles (C-636), but the bonus is still there to stick: it is named for what it is (`루틴 더 해냄`) and stands alone, since a `더 해냄` under no `루틴` would say nothing */
-  if (lines.length === 0 && (candidates.length === 0 || ahead)) return null;
-  const alone = lines.length === 0;
+  /* a day none of the routines can be stuck on has no `루틴` name and no row of circles, and nothing else stands in its place (C-636, D68) */
+  if (lines.length === 0) return null;
 
   return (
     <div className="flex flex-col">
-      <div className={`relative flex ${LINE} ${alone ? "items-center" : "items-start"}`}>
-        {alone && (
-          <Pressable
-            aria-label={m.routine_more()}
-            onClick={() => setPicking(true)}
-            className="flex h-target items-center gap-2 rounded-chip pr-3 text-label font-bold"
+      <div className={`relative flex ${LINE} items-start`}>
+        <Pressable
+          {...openerProps(MANAGE_OPENER)}
+          onClick={() => leaveFor(MANAGE_OPENER, onManage)}
+          className="flex h-target shrink-0 items-center rounded-chip pr-1 text-label font-bold"
+        >
+          {m.routine_section()}
+        </Pressable>
+        <ul
+          ref={edges.ref}
+          onScroll={edges.onScroll}
+          style={edges.style}
+          className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
+        >
+          {lines.map((line) => (
+            <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
+          ))}
+        </ul>
+        {restable && (
+          <Button
+            {...openerProps(REST_OPENER)}
+            variant="ghost"
+            size="touch"
+            className="-mr-3 shrink-0 px-3 text-label text-muted-foreground"
+            onClick={() => leaveFor(REST_OPENER, onRest)}
           >
-            <span className="flex size-target items-center justify-center">
-              <AcornSticker size={28} />
-            </span>
-            {m.routine_more_alone()}
-          </Pressable>
+            {m.routine_rest()}
+          </Button>
         )}
-        {!alone && (
-          <>
-            <Pressable
-              {...openerProps(MANAGE_OPENER)}
-              onClick={() => leaveFor(MANAGE_OPENER, onManage)}
-              className="flex h-target shrink-0 items-center rounded-chip pr-1 text-label font-bold"
-            >
-              {m.routine_section()}
-            </Pressable>
-            <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
-              {lines.map((line) => (
-                <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
-              ))}
-              {candidates.length > 0 && !ahead && (
-                <li className="shrink-0">
-                  <Pressable
-                    aria-label={m.routine_more()}
-                    onClick={() => setPicking(true)}
-                    className="flex w-16 flex-col items-center rounded-chip"
-                  >
-                    <span className="flex size-target items-center justify-center">
-                      <AcornSticker size={28} />
-                    </span>
-                    <span
-                      aria-hidden
-                      className="-mt-1 line-clamp-2 w-full px-1 text-center text-caption leading-4 break-words text-muted-foreground"
-                    >
-                      {m.routine_more_title()}
-                    </span>
-                  </Pressable>
-                </li>
-              )}
-            </ul>
-            {lines.length > 0 && (
-              <Button
-                {...openerProps(REST_OPENER)}
-                variant="ghost"
-                size="touch"
-                className="-mr-3 shrink-0 px-3 text-label text-muted-foreground"
-                onClick={() => leaveFor(REST_OPENER, onRest)}
-              >
-                {m.routine_rest()}
-              </Button>
-            )}
-          </>
-        )}
-        <BonusMoment
-          show={lines.some((line) => line.sticker !== undefined && line.sticker.id === moment)}
-        />
       </div>
       <UnsentMark show={unsent} />
       <RefusalLines messages={reasons} />
-      <MoreSheet
-        open={picking}
-        date={date}
-        routines={candidates}
-        onClose={() => setPicking(false)}
-        onChoose={(routine) => {
-          setPicking(false);
-          void actions.stick(routine.id, date);
-        }}
+      <ConfirmDialog
+        open={erasing !== undefined}
+        onOpenChange={(open) => !open && setErasing(undefined)}
+        title={m.routine_offplan_title()}
+        detail={m.routine_offplan_detail()}
+        actions={[
+          {
+            label: m.routine_offplan_erase(),
+            onClick: () => {
+              if (erasing !== undefined) void actions.unstick(erasing);
+              setErasing(undefined);
+            },
+          },
+        ]}
+        cancelLabel={m.common_cancel()}
       />
     </div>
   );
@@ -188,11 +164,13 @@ function Line({
 
 /**
  * The routines of the day, one line at the head of the band of what has no time: `루틴` (it opens the routines), a
- * circle with its name for each routine that has an occurrence on the day (a press sticks it or takes it off; past six
- * it is pushed sideways), and `쉬기` at the end. The line is as tall as a circle and its name whatever it holds, so the
- * list of routines is never a column that takes the screen from the axis. With no routine at all it is `루틴 만들기`
- * alone; a read that cannot be answered is one sentence and `다시 불러오기` in the same place. A day with no occurrence
- * has no line of circles and no sentence: when the bonus can still be stuck there it stands alone as `루틴 더 해냄`. A routine that rests on the day is its mark and takes no press.
+ * circle with its name for each routine that can be stuck on the day (a press sticks it or takes it off; a routine with
+ * no weekday is on every day, D68), and `쉬기` at the end when a routine has weekdays to rest. The line is one line
+ * as tall as a circle and its name whatever it holds: with more circles than the width has, it scrolls sideways and the
+ * end that has more behind it fades, so the list of routines is never a column that takes the screen from the axis. With
+ * no routine at all it is `루틴 만들기` alone; a read that cannot be answered is one sentence and `다시 불러오기` in the
+ * same place. A day none of the routines can be stuck on has no line of circles and no sentence. A routine that rests on
+ * the day is its mark and takes no press; a day that has not come has its circles dim and unpressed.
  */
 export function RoutineStrip({
   date,

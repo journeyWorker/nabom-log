@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:07:41.694250Z",
+  "attachments": [
+    {
+      "case": "이벤트 적기 > app.todo.26: a title with no day and a day with no title do not press 적기",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "1ecaf405e7b9db3c7891a85954f381ddbbde778da931d0ba8269859238e26bf6"
+    }
+  ],
+  "code_tree": "f86ff32aa7258deca99b830f3b42e945e66917bb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab, event-write and add-line scenarios passed"
+  },
+  "evidence_sha": "0ab69cac6850f5a493b8474a65987a79d27eace2",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 154,
+  "scenario_id": "app.todo.26",
+  "schema": 1,
+  "staging_id": "9627160c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

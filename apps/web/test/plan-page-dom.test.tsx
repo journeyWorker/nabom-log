@@ -128,12 +128,13 @@ scenario(
     ).toBeTruthy();
     await untilSettled();
     const [parent, ...kids] = mockState().items;
-    // the plan is as it was; two to-dos hang on it (the one that was checked left a trace where it waited), one is done
+    // the plan is as it was; two to-dos hang on it with no day, and the one that was checked is done where it is (D69)
     expect(parent?.outcome).toBe("open");
-    const hanging = kids.filter((each) => each.parent !== undefined && each.movedTo === undefined);
-    expect(hanging).toHaveLength(2);
-    expect(hanging.filter((each) => each.outcome === "done")).toHaveLength(1);
-    expect(hanging.filter((each) => each.placement.kind === "someday")).toHaveLength(1);
+    expect(kids).toHaveLength(2);
+    expect(
+      kids.every((each) => each.parent !== undefined && each.placement.kind === "someday"),
+    ).toBe(true);
+    expect(kids.filter((each) => each.outcome === "done")).toHaveLength(1);
   },
 );
 

@@ -66,6 +66,9 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
       selected={pane?.kind === "routine" ? pane.id : undefined}
       onOpen={(id) => open({ to: "/someday/routines/$id", params: { id } }, id)}
       onAdd={() => open({ to: "/someday/routines/new" }, ROUTINE_ADD_OPENER)}
+      onAddNamed={(name) =>
+        open({ to: "/someday/routines/new", search: { name } }, ROUTINE_ADD_OPENER)
+      }
     />
   );
   const placing = pane?.kind === "place";
@@ -96,11 +99,18 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
           routines={routines}
           onOpenTodo={(id) => open({ to: "/someday/$id", params: { id } }, id)}
           onOpenEvent={(id, date) =>
-            void navigate({ to: "/day/$date/items/$id", params: { date, id } })
+            void navigate(
+              id === undefined
+                ? { to: "/day/$date", params: { date } }
+                : { to: "/day/$date/items/$id", params: { date, id } },
+            )
           }
-          onWrite={(kind) =>
+          onWrite={(kind, title) =>
             open(
-              { to: kind === "schedule" ? "/someday/write/schedule" : "/someday/write/event" },
+              {
+                to: kind === "schedule" ? "/someday/write/schedule" : "/someday/write/event",
+                ...(title === undefined ? {} : { search: { title } }),
+              },
               kind === "schedule" ? WRITE_SCHEDULE_OPENER : WRITE_EVENT_OPENER,
             )
           }

@@ -53,7 +53,7 @@ describe("managing", () => {
     expect(isPlannedDay(list[1] as RoutineState, [], TODAY)).toBe(true);
   });
 
-  test("routine.manage.02: a blank name, a nine-character name and no weekday make no routine", async () => {
+  test("routine.manage.02: a blank name, a nine-character name, a weekday that is none and a color that is none make no routine", async () => {
     const p = await person(api, boss, "rm2");
     const send = (body: Record<string, unknown>) =>
       as(api, p.cookie).write("POST", "/v1/routines", {
@@ -66,7 +66,6 @@ describe("managing", () => {
       { name: "", days: [1] },
       { name: "   ", days: [1] },
       { name: "아홉글자이름이에요요", days: [1] },
-      { name: "운동", days: [] },
       { name: "운동", days: [7] },
       { name: "운동", days: [1], color: "red" },
     ]) {
@@ -356,14 +355,13 @@ describe("days off", () => {
     expect(unknown.body.error.code).toBe("REST_PERIOD_NOT_FOUND");
   });
 
-  test("routine.manage.14: with a sticker today a rest ends tomorrow, and resting longer takes a new day to ask again", async () => {
+  test("routine.manage.14: a rest ends today, and resting longer takes a new day to ask again", async () => {
     const p = await person(api, boss, "rm14");
     const id = await make(p, "운동", [0, 1, 2, 3, 4, 5, 6], 9);
     setNow(FIXED_NOW - DAY_MS);
     const rid = restId();
     await rest(p, [id], { from: "2026-11-24", reviewOn: "2026-11-30", today: "2026-11-24" }, rid);
     setNow(FIXED_NOW);
-    expect((await stick(p, id, TODAY)).body.data.kind).toBe("more");
     const longer = await as(api, p.cookie).write("POST", `/v1/rest-periods/${rid}/extend`, {
       reviewOn: "2026-12-10",
       today: TODAY,
@@ -372,7 +370,7 @@ describe("days off", () => {
     const ended = await as(api, p.cookie).write("POST", `/v1/rest-periods/${rid}/end`, {
       today: TODAY,
     });
-    expect(ended.body.data.items[0]).toMatchObject({ from: "2026-11-24", to: TODAY });
+    expect(ended.body.data.items[0]).toMatchObject({ from: "2026-11-24", to: "2026-11-24" });
     const closed = await as(api, p.cookie).write("POST", `/v1/rest-periods/${rid}/extend`, {
       reviewOn: "2026-12-20",
       today: TODAY,

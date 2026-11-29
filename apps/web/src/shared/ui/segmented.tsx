@@ -12,6 +12,8 @@ export interface SegmentedProps<Value extends string> {
   readonly "aria-labelledby"?: string;
   /** The focus goes to the chosen one when the group is drawn (the first when none is chosen), as a field's `autoFocus` does. */
   readonly autoFocus?: boolean;
+  /** The choice cannot be changed now (it does not apply to what is chosen above it): it is drawn faded and takes no press. */
+  readonly disabled?: boolean;
   readonly className?: string;
 }
 
@@ -28,6 +30,7 @@ export function Segmented<Value extends string>({
   onValueChange,
   className,
   autoFocus = false,
+  disabled = false,
   ...aria
 }: SegmentedProps<Value>) {
   const group = useRef<HTMLDivElement>(null);
@@ -51,6 +54,7 @@ export function Segmented<Value extends string>({
     <RadioGroup
       {...aria}
       ref={group}
+      disabled={disabled}
       value={value}
       onValueChange={(next) => {
         const chosen = options.find((option) => option.value === next);
@@ -62,7 +66,7 @@ export function Segmented<Value extends string>({
         <Radio.Root
           key={option.value}
           value={option.value}
-          className="flex h-target flex-1 cursor-pointer items-center justify-center rounded-md border border-input bg-card text-body font-medium transition-colors outline-none hover:bg-muted data-checked:border-transparent data-checked:selected-mark data-checked:font-bold data-checked:text-foreground data-checked:hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex h-target flex-1 cursor-pointer data-disabled:cursor-default data-disabled:opacity-50 items-center justify-center rounded-md border border-input bg-card text-body font-medium transition-colors outline-none hover:bg-muted data-checked:border-transparent data-checked:selected-mark data-checked:font-bold data-checked:text-foreground data-checked:hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {option.label}
         </Radio.Root>

@@ -306,7 +306,7 @@ describe("the list of what was sent", () => {
 });
 
 describe("the guard", () => {
-  test("app.feedback.12: the 101st report of a day is refused for good, the next day of the person's time zone takes it, and other people are not touched", async () => {
+  test("app.feedback.12: the 101st report of a day is refused for good, the next day of the person (it begins at six, D65) takes it, and other people are not touched", async () => {
     const who = await person(api, boss, "loop");
     const other = await person(api, boss, "calm");
     for (let n = 0; n < 100; n += 1) {
@@ -332,11 +332,12 @@ describe("the guard", () => {
     expect(raw.status).toBe(429);
     expect(raw.headers.get("retry-after")).toBeNull();
     expect((await send(api, other.cookie, { text: "다른 사람" })).reply.status).toBe(200);
-    // 2026-11-25 23:59 in Seoul is still the same day; a minute later it is the next
-    setNow(Date.UTC(2026, 10, 25, 14, 59, 59));
+    // a person's day begins at six unless they chose another hour: 2026-11-26 05:59 in Seoul is still the same day
+    setNow(Date.UTC(2026, 10, 25, 20, 59, 59));
     expect((await send(api, who.cookie, { text: "아직 오늘" })).reply.status).toBe(429);
-    setNow(Date.UTC(2026, 10, 25, 15, 0, 0));
-    expect((await send(api, who.cookie, { text: "자정이 지났어요" })).reply.status).toBe(200);
+    // ... and at six it is the next
+    setNow(Date.UTC(2026, 10, 25, 21, 0, 0));
+    expect((await send(api, who.cookie, { text: "하루가 시작됐어요" })).reply.status).toBe(200);
   });
 });
 

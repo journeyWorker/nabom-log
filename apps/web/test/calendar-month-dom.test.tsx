@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vite-plus/test";
-import { layoutOf, placesThatFit } from "~/pages/calendar/model/slots.ts";
-import { upcomingOf } from "~/pages/calendar/model/upcoming.ts";
+import { layoutOf, placesThatFit } from "~/widgets/day-calendar/model/slots.ts";
+import { upcomingOf } from "~/features/upcoming-days/model/upcoming.ts";
 import { addDays, monthOf, partsOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
@@ -122,7 +122,7 @@ describe("app.calendar.09: the places a tile holds", () => {
     expect(placesThatFit(94, true, false, 0)).toBe(4);
     expect(placesThatFit(94, true, true, 0)).toBe(2);
     expect(placesThatFit(40, true, true, 2)).toBe(2);
-    const slots = ["a", "b", "c"].map((key) => ({ kind: "open", key }) as const);
+    const slots = ["a", "b", "c"].map((key) => ({ kind: "open", key, category: "todo" }) as const);
     expect(layoutOf(slots, 2)).toEqual({ shown: [slots[0]], more: 2 });
     expect(layoutOf(slots).more).toBe(0);
   });
@@ -150,6 +150,18 @@ describe("app.calendar.04: 다가오는 날", () => {
       ["공휴일", 5],
       ["생일", 17],
     ]);
+    // the list is whole (the calendar shows its first three; the 할 일 tab all of it)
+    expect(
+      upcomingOf(
+        today,
+        [entry("g", "넷째", addDays(today, 20), "anniversary")],
+        new Map([
+          [addDays(today, 1), "a"],
+          [addDays(today, 2), "b"],
+          [addDays(today, 3), "c"],
+        ]),
+      ),
+    ).toHaveLength(4);
   });
 });
 

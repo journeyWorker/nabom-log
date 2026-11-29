@@ -33,6 +33,7 @@ export * from "./routine/replay.ts";
 export * from "./routine/scopes.ts";
 export * from "./routine/state.ts";
 export * from "./routine/values.ts";
+export * from "./day-start.ts";
 export * from "./outdoor-plans.ts";
 export * from "./schedule/decide-series.ts";
 export * from "./schedule/decide.ts";

@@ -1,0 +1,961 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="55.05647875">
+    <testsuite name="apps/api/test/feedback.test.ts" timestamp="2026-11-29T07:53:11.180Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="55.05647875">
+        <testcase classname="apps/api/test/feedback.test.ts" name="sending a report &gt; app.feedback.01: a report is taken with what the device sent, and the answer says it was sent" time="0.406313791">
+            <system-out>
+[16:52:20.059] INFO (#45) http.span=368ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="sending a report &gt; app.feedback.02: no text, no kind, or a context that could carry a sentence is refused with 400 and nothing is kept" time="0.786465166">
+            <system-out>
+[16:52:20.127] INFO (#57) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.258] INFO (#61) http.span=99ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.332] INFO (#65) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.381] INFO (#69) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.456] INFO (#73) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.533] INFO (#77) http.span=61ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.683] INFO (#81) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.747] INFO (#85) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:52:20.852] INFO (#89) http.span=80ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="sending a report &gt; app.feedback.03: without a login, or without a key for the command, a report is refused" time="0.092827083">
+            <system-out>
+[16:52:20.879] INFO (#93) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 401
+}
+
+[16:52:20.967] INFO (#94) http.span=86ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the issue &gt; app.feedback.04: a report becomes an issue titled by its kind and first line, labelled, with the marker and the context" time="0.441271167">
+            <system-out>
+[16:52:21.187] INFO (#98) http.span=218ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the issue &gt; app.feedback.05: the same report sent twice, and a filing run twice or whose answer was lost, is one report and one issue" time="0.912572166">
+            <system-out>
+[16:52:21.607] INFO (#290) http.span=195ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:21.808] INFO (#294) http.span=200ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:22.004] INFO (#298) http.span=195ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the issue &gt; app.feedback.05: filing is three steps: the issue is made and its number is the step&apos;s result, writing it needs no GitHub, and a kept number is not made again" time="0.332326125">
+            <system-out>
+[16:52:22.531] INFO (#803) http.span=208ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the issue &gt; app.feedback.06: nothing of the person&apos;s days or of the account is in an issue, only what they wrote and the context" time="2.20577575">
+            <system-out>
+[16:52:22.862] INFO (#996) http.span=207ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:23.219] INFO (#1000) http.span=330ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:23.827] INFO (#1010) http.span=607ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:24.592] INFO (#1020) http.span=752ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="when GitHub cannot be reached &gt; app.feedback.07: a report sent while GitHub is down is taken, and becomes an issue when it comes back" time="0.9200705">
+            <system-out>
+[16:52:25.256] INFO (#1212) http.span=394ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:25.779] INFO (#1466) http.span=80ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="when GitHub cannot be reached &gt; app.feedback.08: when the runner gives up the report stays and reads as sent, and the Cron starts it again a day later" time="1.145674334">
+            <system-out>
+[16:52:26.127] INFO (#1472) http.span=344ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:26.393] INFO (#1601) http.span=86ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the list of what was sent &gt; app.feedback.09: reports come newest first, an open issue reads as delivered and a closed one as done" time="1.946799083">
+            <system-out>
+[16:52:27.198] INFO (#1920) http.span=269ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:27.638] INFO (#1924) http.span=383ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:27.968] INFO (#1928) http.span=329ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:28.268] INFO (#1932) http.span=297ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:28.783] INFO (#2312) http.span=132ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:28.873] INFO (#2315) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the list of what was sent &gt; app.feedback.10: when GitHub cannot be read the list shows the last known state and why it could not be read" time="1.23289375">
+            <system-out>
+[16:52:29.203] INFO (#2317) http.span=328ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:29.531] INFO (#2321) http.span=297ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:29.859] INFO (#2513) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:29.968] INFO (#2515) http.span=106ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:30.106] INFO (#2517) http.span=134ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the list of what was sent &gt; app.feedback.11: another person&apos;s reports are not in the list, and without a login there is no list" time="1.248158333">
+            <system-out>
+[16:52:30.379] INFO (#2519) http.span=271ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:30.663] INFO (#2523) http.span=266ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:31.105] INFO (#2527) http.span=409ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:31.246] INFO (#2531) http.span=141ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:31.353] INFO (#2532) http.span=106ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:31.355] INFO (#2533) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 401
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="the guard &gt; app.feedback.12: the 101st report of a day is refused for good, the next day of the person (it begins at six, D65) takes it, and other people are not touched" time="33.515549916">
+            <system-out>
+[16:52:31.511] INFO (#2534) http.span=155ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:31.730] INFO (#2538) http.span=195ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:32.195] INFO (#2542) http.span=442ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:32.499] INFO (#2546) http.span=303ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:32.826] INFO (#2550) http.span=324ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:33.048] INFO (#2554) http.span=215ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:33.331] INFO (#2558) http.span=281ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:33.649] INFO (#2562) http.span=315ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:34.013] INFO (#2566) http.span=362ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:34.370] INFO (#2570) http.span=355ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:34.715] INFO (#2574) http.span=344ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:34.964] INFO (#2578) http.span=248ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:35.267] INFO (#2582) http.span=298ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:35.714] INFO (#2586) http.span=446ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:35.984] INFO (#2590) http.span=268ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:36.238] INFO (#2594) http.span=253ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:36.493] INFO (#2598) http.span=254ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:36.858] INFO (#2602) http.span=364ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:37.341] INFO (#2606) http.span=482ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:37.747] INFO (#2610) http.span=402ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:38.129] INFO (#2614) http.span=380ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:38.474] INFO (#2618) http.span=342ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:39.152] INFO (#2622) http.span=676ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:39.625] INFO (#2626) http.span=468ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:39.858] INFO (#2630) http.span=232ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:40.077] INFO (#2634) http.span=218ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:40.256] INFO (#2638) http.span=175ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:40.496] INFO (#2642) http.span=239ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:40.718] INFO (#2646) http.span=220ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:40.891] INFO (#2650) http.span=172ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:41.022] INFO (#2654) http.span=130ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:41.318] INFO (#2658) http.span=295ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:41.449] INFO (#2662) http.span=129ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:41.647] INFO (#2666) http.span=196ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:41.931] INFO (#2670) http.span=277ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:42.103] INFO (#2674) http.span=171ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:42.328] INFO (#2678) http.span=224ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:42.569] INFO (#2682) http.span=239ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:42.813] INFO (#2686) http.span=243ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:43.019] INFO (#2690) http.span=205ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:43.324] INFO (#2694) http.span=304ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:43.551] INFO (#2698) http.span=223ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:44.107] INFO (#2702) http.span=555ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:44.915] INFO (#2706) http.span=807ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:45.112] INFO (#2710) http.span=190ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:45.268] INFO (#2714) http.span=155ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:45.446] INFO (#2718) http.span=177ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:45.575] INFO (#2722) http.span=128ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:45.917] INFO (#2726) http.span=341ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:46.103] INFO (#2730) http.span=184ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:46.247] INFO (#2734) http.span=143ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:46.506] INFO (#2738) http.span=258ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:46.656] INFO (#2742) http.span=148ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:46.956] INFO (#2746) http.span=299ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:47.087] INFO (#2750) http.span=129ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:47.281] INFO (#2754) http.span=193ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:47.468] INFO (#2758) http.span=182ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:47.619] INFO (#2762) http.span=149ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:47.845] INFO (#2766) http.span=224ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:48.031] INFO (#2770) http.span=184ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:48.212] INFO (#2774) http.span=174ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:48.395] INFO (#2778) http.span=182ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:48.597] INFO (#2782) http.span=199ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:49.074] INFO (#2786) http.span=476ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:49.468] INFO (#2790) http.span=393ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:49.687] INFO (#2794) http.span=218ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:50.119] INFO (#2798) http.span=430ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:50.488] INFO (#2802) http.span=368ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:50.728] INFO (#2806) http.span=239ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:51.040] INFO (#2810) http.span=304ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:51.148] INFO (#2814) http.span=106ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:51.318] INFO (#2818) http.span=167ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:51.564] INFO (#2822) http.span=243ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:51.675] INFO (#2826) http.span=108ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:51.809] INFO (#2830) http.span=133ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:52.289] INFO (#2834) http.span=476ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:52.677] INFO (#2838) http.span=387ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:52.810] INFO (#2842) http.span=130ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:53.060] INFO (#2846) http.span=249ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:53.263] INFO (#2850) http.span=202ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:53.878] INFO (#2854) http.span=611ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:54.124] INFO (#2858) http.span=241ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:54.385] INFO (#2862) http.span=259ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:54.953] INFO (#2866) http.span=567ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:55.310] INFO (#2870) http.span=354ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:55.596] INFO (#2874) http.span=283ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:56.348] INFO (#2878) http.span=751ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:56.943] INFO (#2882) http.span=590ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:57.205] INFO (#2886) http.span=261ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:57.424] INFO (#2890) http.span=218ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:57.753] INFO (#2894) http.span=328ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:58.265] INFO (#2898) http.span=510ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:58.770] INFO (#2902) http.span=504ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:52:59.405] INFO (#2906) http.span=634ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:00.532] INFO (#2910) http.span=1126ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:01.009] INFO (#2914) http.span=475ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:01.697] INFO (#2918) http.span=688ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:02.130] INFO (#2922) http.span=431ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:02.389] INFO (#2926) http.span=255ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:02.639] INFO (#2930) http.span=249ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:02.900] INFO (#2934) http.span=260ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:03.191] INFO (#2938) http.span=290ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:03.419] INFO (#2942) http.span=227ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 429
+}
+
+[16:53:03.693] INFO (#2946) http.span=215ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 429
+}
+
+[16:53:04.153] INFO (#2950) http.span=459ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:53:04.513] INFO (#2954) http.span=359ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 429
+}
+
+[16:53:04.867] INFO (#2964) http.span=351ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/feedback.test.ts" name="a server without GitHub &gt; app.feedback.13: a server with no credentials for GitHub answers 503 with Retry-After and keeps nothing" time="6.24215125">
+            <system-out>
+[16:53:11.066] INFO (#3003) http.span=278ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 503
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

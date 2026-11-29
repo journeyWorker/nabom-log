@@ -5,7 +5,6 @@ import {
   type RoutineState,
   RoutineColor,
   RoutineName,
-  StickerKind,
   type StickerState,
 } from "@nabom/domain";
 import { Effect, Schema } from "effect";
@@ -36,7 +35,6 @@ const StickerColumns = Schema.Struct({
   id: Schema.String,
   routineId: Schema.String,
   on: Day,
-  kind: StickerKind,
 });
 
 const decodeRoutine = Schema.decodeUnknownEffect(RoutineColumns);
@@ -70,7 +68,6 @@ export const stickerOfRow = (row: unknown) =>
     id: r.id,
     routineId: r.routineId,
     on: r.on,
-    kind: r.kind,
   }));
 
 export const rowOfRoutine = (owner: string, state: RoutineState): RoutineRow => ({
@@ -98,5 +95,6 @@ export const rowOfSticker = (owner: string, state: StickerState): StickerRow => 
   id: state.id,
   routineId: state.routineId,
   on: state.on,
-  kind: state.kind,
+  /* the column stays and is never read: dropping it is a later chore of its own (routine-anyday F6) */
+  kind: "planned",
 });

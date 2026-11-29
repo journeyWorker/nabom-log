@@ -5,7 +5,7 @@ import { linksOf } from "~/entities/plan-item/model/memo.ts";
 import { applyPending } from "~/entities/plan-item/model/overlay.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
 import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
-import { bandsOf, lanesOf } from "~/pages/calendar/model/bands.ts";
+import { bandsOf, lanesOf } from "~/widgets/day-calendar/model/bands.ts";
 import {
   changeOf,
   fieldsOf,
@@ -267,8 +267,8 @@ describe("schedule.time-web.07: several days are one plan, counted on its last d
       span,
       item("cross", "2026-11-29", { when: { kind: "span", to: "2026-12-02" } }),
     );
-    const november = monthNumbersOf(entries, [], "2026-11", "2026-12-10");
-    const december = monthNumbersOf(entries, [], "2026-12", "2026-12-10");
+    const november = monthNumbersOf(entries, "2026-11", "2026-12-10");
+    const december = monthNumbersOf(entries, "2026-12", "2026-12-10");
     expect([november.planned, december.planned]).toEqual([1, 1]);
     const early = applyPending(
       entries,

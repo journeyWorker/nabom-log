@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "RoutineAny",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:10:00.396586Z",
+  "attachments": [
+    {
+      "case": "the month beside the weekdays of a routine > routine.anyday.24: a routine that is not made has none with 요일 없이, and has it again with a weekday",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/routine-anyday/junit.xml",
+      "sha256": "443bffc18e0e3480a95861fcac9f58f6bb3237de98cd9fb2a5c95ebb2c52a760"
+    }
+  ],
+  "code_tree": "762de9a63a10b035eace0b9b8d16f7d89383a5e0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run (junit .canon/reports/routine-anyday/junit.xml)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "e785d3aec67689961a324c08ff70bc8639cb6f8a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "routine.anyday.24",
+  "schema": 1,
+  "staging_id": "1c97e5d9",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

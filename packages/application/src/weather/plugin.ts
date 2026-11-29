@@ -6,9 +6,10 @@ import {
   type PushSubscription,
   type RainNotice,
 } from "@nabom/contract";
-import { koreanNow, regionOf, weatherDays, type WeatherDay } from "@nabom/domain";
+import { dayOf, regionOf, weatherDays, type WeatherDay } from "@nabom/domain";
 import { InputInvalid, type Plugin } from "@nabom/kernel";
 import { Clock, Effect, Layer, Semaphore } from "effect";
+import { DayStarts } from "../ports/day-starts.ts";
 import { ForecastSource } from "../ports/forecast-source.ts";
 import { NoticeStore } from "../ports/notice-store.ts";
 import { OutdoorReader } from "../ports/outdoor-reader.ts";
@@ -67,7 +68,13 @@ const noticeView = (row: NoticeRow): RainNotice => ({
 export const weather = (): Plugin<
   "weather",
   Weather,
-  ForecastSource | NoticeStore | OutdoorReader | PushPublicKey | PushStore | WeatherStore
+  | DayStarts
+  | ForecastSource
+  | NoticeStore
+  | OutdoorReader
+  | PushPublicKey
+  | PushStore
+  | WeatherStore
 > => ({
   id: "weather",
   ports: [{ spec: WeatherSpec, tag: Weather }],
@@ -78,8 +85,9 @@ export const weather = (): Plugin<
       const pushes = yield* PushStore;
       const notices = yield* NoticeStore;
       const publicKey = yield* PushPublicKey;
+      const dayStarts = yield* DayStarts;
       const services = yield* Effect.context<
-        ForecastSource | NoticeStore | OutdoorReader | WeatherStore
+        DayStarts | ForecastSource | NoticeStore | OutdoorReader | WeatherStore
       >();
       const provide = Effect.provideContext(services);
 
@@ -93,10 +101,12 @@ export const weather = (): Plugin<
         return made;
       };
 
-      const daysOf = Effect.fn("Weather.daysOf")(function* (code: string) {
+      /** The days of a place from the person's today (D65: before their day begins it is still yesterday). */
+      const daysOf = Effect.fn("Weather.daysOf")(function* (code: string, owner: string) {
         const region = regionOf(code);
         if (region === undefined) return [] as ReadonlyArray<WeatherDay>;
         const now = yield* Clock.currentTimeMillis;
+        const today = dayOf(now, yield* dayStarts.of(owner));
         const read = Effect.gen(function* () {
           const links = yield* store.links;
           const link = links.find((each) => each.code === code);
@@ -129,7 +139,7 @@ export const weather = (): Plugin<
           );
         }
         return weatherDays({
-          today: koreanNow(now).day,
+          today,
           short: found.short,
           uv: found.uv,
           midLand: found.land,
@@ -151,19 +161,37 @@ export const weather = (): Plugin<
               message: `${region} is not a city, county or district of the region table`,
               field: "where.region",
             });
-          const days = (yield* daysOf(region)).filter((day) =>
+          const days = (yield* daysOf(region, call.principal.id)).filter((day) =>
             asked.days.every((condition) => holds(day.on, condition)),
           );
           return { items: days.slice(0, parsed.limit) };
         }),
         "profiles.get": Effect.fn("Weather.getProfile")(function* (call) {
           const homeRegion = yield* store.homeRegionOf(call.principal.id);
-          return { id: "me" as const, ...(homeRegion === undefined ? {} : { homeRegion }) };
+          const dayStart = yield* dayStarts.of(call.principal.id);
+          return {
+            id: "me" as const,
+            ...(homeRegion === undefined ? {} : { homeRegion }),
+            dayStart,
+          };
         }),
         "profiles.update": Effect.fn("Weather.updateProfile")(function* (call, input) {
-          yield* store.setHomeRegion(call.principal.id, input.homeRegion);
-          yield* daysOf(input.homeRegion);
-          return { id: "me" as const, homeRegion: input.homeRegion };
+          if (input.homeRegion === undefined && input.dayStart === undefined)
+            return yield* new InputInvalid({
+              message: "name what to change: homeRegion, dayStart or both",
+              field: "/homeRegion",
+            });
+          if (input.dayStart !== undefined) yield* dayStarts.set(call.principal.id, input.dayStart);
+          if (input.homeRegion !== undefined) {
+            yield* store.setHomeRegion(call.principal.id, input.homeRegion);
+            yield* daysOf(input.homeRegion, call.principal.id);
+          }
+          const homeRegion = yield* store.homeRegionOf(call.principal.id);
+          return {
+            id: "me" as const,
+            ...(homeRegion === undefined ? {} : { homeRegion }),
+            dayStart: yield* dayStarts.of(call.principal.id),
+          };
         }),
         "push-subscriptions.list": Effect.fn("Weather.listDevices")(function* (call, input) {
           yield* Effect.fromResult(

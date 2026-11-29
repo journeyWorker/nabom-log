@@ -97,12 +97,17 @@ export const OccurrenceTimeRecordedData = Schema.Struct({
   end: Actual.fields.end,
 });
 export const ItemDoneData = Schema.Struct({
-  on: Day,
-  doneOn: Day,
+  // a to-do of the someday list has no day: it is ticked where it is (`tickedOn`, D69), a plan on a day is done on `doneOn`
+  on: Schema.optionalKey(Day),
+  doneOn: Schema.optionalKey(Day),
+  tickedOn: Schema.optionalKey(Day),
   to: Schema.optionalKey(Day),
   bonus: Schema.optionalKey(Schema.Literal(true)),
 });
-export const ItemReopenedData = Schema.Struct({ on: Day, to: Schema.optionalKey(Day) });
+export const ItemReopenedData = Schema.Struct({
+  on: Schema.optionalKey(Day),
+  to: Schema.optionalKey(Day),
+});
 export const ItemDiscardedData = Schema.Struct({
   on: Schema.optionalKey(Day),
   to: Schema.optionalKey(Day),

@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
 import { atDay, complete, insights, monthOf, plan, postpone } from "./insight-support.ts";
 import { cleanJpeg, photoId, upload } from "./record-support.ts";
-import { as, person, TODAY } from "./support.ts";
+import { as, person, TODAY, uuid7 } from "./support.ts";
 
 let api: StartedApi;
 let boss: string;
@@ -19,7 +19,7 @@ afterAll(async () => {
 const day = (n: number): string => `2026-11-${String(n).padStart(2, "0")}`;
 
 describe("the numbers of a month", () => {
-  test("insight.banner.01: twelve plans of which ten are done, two taken up again and three bonuses say so", async () => {
+  test("insight.banner.01: twelve plans of which ten are done, two taken up again and two bonuses say so", async () => {
     const p = await person(api, boss, "ib1");
     for (let n = 2; n <= 9; n += 1) await complete(api, p, await plan(api, p, day(n)));
     await plan(api, p, day(10));
@@ -32,15 +32,15 @@ describe("the numbers of a month", () => {
     }
     // two plans for later days done today: bonuses, in no denominator
     for (const n of [28, 29]) await complete(api, p, await plan(api, p, day(n)));
-    // a routine stuck on a day it is not planned on: a bonus too
-    const routine = `rtn_${(await as(api, p.cookie).write("POST", "/v1/routines", { id: `rtn_${"0193a1b2-0000-7000-8000-000000000001"}`, name: "산책", color: "green", days: [2], today: TODAY })).body.data.id.slice(4)}`;
+    // a routine with no weekday stuck on a day: no acorn, a routine's sticker is never one (D68)
+    const routine = `rtn_${(await as(api, p.cookie).write("POST", "/v1/routines", { id: `rtn_${"0193a1b2-0000-7000-8000-000000000001"}`, name: "산책", color: "green", days: [], today: TODAY })).body.data.id.slice(4)}`;
     const stuck = await as(api, p.cookie).write("POST", "/v1/stickers", {
       id: "stk_0193a1b2-0000-7000-8000-000000000001",
       routineId: routine,
       on: TODAY,
       today: TODAY,
     });
-    expect(stuck.body.data.kind).toBe("more");
+    expect(stuck.status).toBe(200);
     expect(await monthOf(api, p, "2026-11")).toEqual({
       month: "2026-11",
       asOf: TODAY,
@@ -48,8 +48,36 @@ describe("the numbers of a month", () => {
       done: 10,
       open: 2,
       recovered: 2,
-      bonus: 3,
+      bonus: 2,
+      todos: 0,
     });
+  });
+
+  test("routine.anyday.22: the days a routine was done are in no plan number and no acorn", async () => {
+    const p = await person(api, boss, "ra22");
+    for (let n = 2; n <= 12; n += 1) await plan(api, p, day(n));
+    await complete(api, p, await plan(api, p, day(29)));
+    const before = await monthOf(api, p, "2026-11");
+    const walk = `rtn_${uuid7()}`;
+    const made = await as(api, p.cookie).write("POST", "/v1/routines", {
+      id: walk,
+      name: "산책",
+      color: "blue",
+      days: [],
+      today: TODAY,
+    });
+    expect(made.status).toBe(200);
+    for (const on of ["2026-11-03", "2026-11-10", TODAY]) {
+      const stuck = await as(api, p.cookie).write("POST", "/v1/stickers", {
+        id: `stk_${uuid7()}`,
+        routineId: walk,
+        on,
+        today: TODAY,
+      });
+      expect(stuck.status).toBe(200);
+    }
+    expect(await monthOf(api, p, "2026-11")).toEqual(before);
+    expect(before).toMatchObject({ planned: 11, bonus: 1 });
   });
 
   test("insight.banner.02: a plan of today that is not done is in the plans and a plan of tomorrow is not", async () => {
@@ -163,6 +191,7 @@ describe("the numbers of a month", () => {
       open: 0,
       recovered: 0,
       bonus: 0,
+      todos: 0,
     });
     const full = await monthOf(api, p, "2026-11", ["routines", "moods", "photos", "moments"]);
     expect(Object.keys(full).toSorted()).toEqual(
@@ -178,6 +207,7 @@ describe("the numbers of a month", () => {
         "photos",
         "planned",
         "routines",
+        "todos",
       ].toSorted(),
     );
   });

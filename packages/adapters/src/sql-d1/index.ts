@@ -3,6 +3,7 @@ export { SqlD1 } from "./client.ts";
 export { commit, MAX_ATTEMPTS } from "./commit.ts";
 export type { CommitFailure, CommitRequest, NewEvent, Plan, SqlStatement } from "./commit.ts";
 export { DataStoreD1 } from "./data-store.ts";
+export { DayStartStoreD1 } from "./day-start-store.ts";
 export { FeedbackStoreD1 } from "./feedback-store.ts";
 export { HolidayStoreD1 } from "./holiday-store.ts";
 export { InsightReaderD1 } from "./insight-reader.ts";

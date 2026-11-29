@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AppBar } from "~/shared/ui/index.ts";
+import { AppBar, CELL_FACE, CELL_FRAME, MonthTiles, WeekdayRow } from "~/shared/ui/index.ts";
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
@@ -15,7 +15,6 @@ import {
 } from "~/shared/lib/dates.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { useTabs } from "../model/use-tabs.ts";
-import { CELL_FRAME, MonthFrame } from "./month-frame.tsx";
 import { Navigation } from "./tab-bar.tsx";
 
 /** The paper's frame while the app opens: the width of the screens, the room for the tabs, and the tabs. Each screen puts its own frame inside. */
@@ -84,22 +83,32 @@ export function AppFrame({
             </div>
           }
         />
-        <div className="flex min-h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-appbar)-env(safe-area-inset-top))] flex-col">
-          <MonthFrame
-            month={month}
-            label={m.calendar_grid_label({ year, month: monthNumber })}
-            busy
-            renderDay={(date) => (
-              <div className={cx(CELL_FRAME, "px-0.5 pt-0.5")}>
-                <span
-                  aria-hidden
-                  className="tabular flex size-6 items-center justify-center text-label"
-                >
-                  {partsOf(date).day}
-                </span>
-              </div>
-            )}
-          />
+        {/* the calendar's first frame: the same weekday row, month name and tiles as the calendar (the tile is the height that puts five weeks in the window, 96px at the least), so what is read comes into places that are there */}
+        <WeekdayRow />
+        <div className="flex min-h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-appbar)-env(safe-area-inset-top)-2rem)] flex-col overflow-hidden">
+          <p aria-hidden className="flex h-8 items-center px-1 text-label font-bold">
+            {formatMonthHead(month)}
+          </p>
+          <div
+            role="group"
+            aria-label={m.calendar_grid_label({ year, month: monthNumber })}
+            aria-busy
+          >
+            <MonthTiles
+              month={month}
+              tile="max(96px, calc((100dvh - var(--bar-room, 0px) - env(safe-area-inset-bottom) - var(--spacing-appbar) - env(safe-area-inset-top) - 5.25rem) / 5))"
+              renderDay={(date) => (
+                <div className={cx(CELL_FRAME, CELL_FACE, "px-0.5 pt-0.5")}>
+                  <span
+                    aria-hidden
+                    className="tabular flex size-6 items-center justify-center text-label"
+                  >
+                    {partsOf(date).day}
+                  </span>
+                </div>
+              )}
+            />
+          </div>
         </div>
         {below}
       </main>

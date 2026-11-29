@@ -87,7 +87,6 @@ export const evolveRoutines = (world: RoutineWorld, event: RoutineEvent): Routin
           id,
           routineId: event.data.routineId,
           on: event.data.on,
-          kind: event.data.kind,
         }),
       };
     case "routine/StickerRemoved":

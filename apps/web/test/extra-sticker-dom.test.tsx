@@ -3,16 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
-import {
-  device,
-  openApp,
-  screen,
-  settle,
-  theDay,
-  useApp,
-  waitFor,
-  within,
-} from "./support/dom.tsx";
+import { device, openApp, screen, settle, theDay, useApp, waitFor } from "./support/dom.tsx";
 
 useApp();
 
@@ -30,26 +21,7 @@ const ready = async () => {
   await screen.findByRole("button", { name: m.day_row_open({ title: "방 정리" }) });
 };
 
-/** A routine that has no occurrence on `today`: a routine of the seed on a day that is not one of its days. */
-const stickMore = async (user: Awaited<ReturnType<typeof openApp>>["user"]) => {
-  await user.click(await screen.findByRole("button", { name: m.routine_more() }));
-  const sheet = await screen.findByRole("dialog", { name: m.routine_more_title() });
-  const [first] = within(sheet).getAllByRole("button");
-  await user.click(first as HTMLElement);
-};
-
-describe("routine.more.10: ttongguri beside a bonus sticker", () => {
-  test("routine.more.10: the moment an acorn is stuck from 더 해냄 붙이기 ttongguri comes beside it and leaves, and the acorns that were there when the page opened bring none", async () => {
-    const { user } = await openApp(dayPage());
-    await ready();
-    expect(visit()).toBeNull();
-    await stickMore(user);
-    await waitFor(() => expect(visit()).not.toBeNull());
-    expect(document.querySelectorAll(`img[src="${characters.ttongguri.wave}"]`).length).toBe(1);
-    // it leaves after a moment
-    await waitFor(() => expect(visit()).toBeNull(), { timeout: MOMENT + 2000 });
-  });
-
+describe("routine.more.10: ttongguri beside the acorn of an early plan", () => {
   test("routine.more.10: the moment a plan of a day to come is done early ttongguri comes beside its acorn", async () => {
     const tomorrow = addDays(today, 1);
     const { user } = await openApp(dayPage(tomorrow));
@@ -96,9 +68,13 @@ describe("routine.more.11: what brings no ttongguri", () => {
 describe("routine.more.12: ttongguri with motion reduced", () => {
   test("routine.more.12: with the device set to reduce motion the picture comes and goes without the wave", async () => {
     device.reduceMotion(true);
-    const { user } = await openApp(dayPage());
-    await ready();
-    await stickMore(user);
+    const tomorrow = addDays(today, 1);
+    const { user } = await openApp(dayPage(tomorrow));
+    const row = await screen.findByRole("button", {
+      name: m.day_row_open({ title: "세탁소 맡긴 옷 찾기" }),
+    });
+    await user.click(row);
+    await screen.findByRole("button", { name: m.day_row_done({ title: "세탁소 맡긴 옷 찾기" }) });
     await waitFor(() => expect(visit()).not.toBeNull());
     const frame = visit()?.parentElement as HTMLElement;
     // nothing starts it at nothing and nothing turns it

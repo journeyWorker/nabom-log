@@ -12,6 +12,7 @@ import { AckSink } from "../ports/ack.ts";
 import { keyOf, viaOf } from "../ports/key.ts";
 import { Record } from "../ports/record.ts";
 import { RecordStore, type RecordWritten } from "../ports/record-store.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { checkToday } from "../today.ts";
 import { loadRecordFor } from "./load.ts";
 import { dayFailureOf, emotionFailureOf, photoFailureOf } from "./refusals.ts";
@@ -41,13 +42,14 @@ const emotionsAfter = (
 };
 
 /** The `record` plugin: what a day holds, the emotion list, and the photos on days. */
-export const record = (): Plugin<"record", Record, RecordStore> => ({
+export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => ({
   id: "record",
   ports: [{ spec: RecordSpec, tag: Record }],
   layer: Layer.effect(
     Record,
     Effect.gen(function* () {
       const store = yield* RecordStore;
+      const days = yield* DayStarts;
 
       /** One command: the rule decides on the rows it loaded, the store writes it once, the acknowledgement is recorded. */
       const run = Effect.fn("Record.run")(function* (
@@ -58,7 +60,7 @@ export const record = (): Plugin<"record", Record, RecordStore> => ({
       ) {
         const sink = yield* AckSink;
         const key = yield* keyOf(call);
-        yield* checkToday(command.today);
+        yield* checkToday(days, call.principal.id, command.today);
         const written: RecordWritten = yield* store.write(
           viaOf(call, { owner: call.principal.id, method, key, input }),
           (reader) =>

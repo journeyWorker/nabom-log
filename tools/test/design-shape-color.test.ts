@@ -40,14 +40,13 @@ const sourcesOf = (
 
 /** The calendar's own files, where a date and a weekday are drawn: the only places Sunday's and Saturday's colours are written. */
 const DATE_FILES: ReadonlyArray<string> = [
-  "apps/web/src/pages/calendar/ui/day-cell.tsx",
-  "apps/web/src/pages/calendar/ui/month-grid.tsx",
+  "apps/web/src/widgets/day-calendar/ui/day-cell.tsx",
+  "apps/web/src/widgets/day-calendar/ui/month-grid.tsx",
   /* the day names the holiday it is on in the date line's own colour, and the week's strip paints a Sunday's and a holiday's number */
   "apps/web/src/pages/calendar/ui/day/date-line.tsx",
   "apps/web/src/pages/calendar/ui/day/week-strip.tsx",
-  "apps/web/src/widgets/app-shell/ui/month-frame.tsx",
-  "apps/web/src/shared/ui/calendar.tsx",
-  "apps/web/src/shared/ui/date-picker.tsx",
+  /* the weekday names over the months are the one row of the calendar */
+  "apps/web/src/shared/ui/month-tiles.tsx",
 ];
 
 const DAY_COLOUR =
@@ -186,7 +185,7 @@ describe("app.design.09: a shape or a colour outside its role is reported", () =
 
   test("app.design.09: the same colour in a calendar date file and on an alert line is not reported", () => {
     const right = tree({
-      "apps/web/src/pages/calendar/ui/day-cell.tsx":
+      "apps/web/src/widgets/day-calendar/ui/day-cell.tsx":
         'export const A = () => <span className="text-holiday" />;\n',
       "apps/web/src/pages/seeded/ui/note.tsx":
         'export const B = () => <p role="alert" className="text-label text-destructive">안 됐어요</p>;\n',

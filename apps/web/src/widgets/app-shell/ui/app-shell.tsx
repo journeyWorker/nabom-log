@@ -1,7 +1,9 @@
 import { Outlet, useCanGoBack, useRouter, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef } from "react";
+import { useDayStartSync } from "~/features/weather/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
+import { useDayStart } from "~/shared/lib/day/index.ts";
 import { useRememberFocusedOpener, useRestoreOpenerOnReturn } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { isOverlaidRead, SyncProvider } from "~/shared/sync/index.ts";
@@ -81,6 +83,8 @@ export function AppShell() {
     await client.refetchQueries({ type: "inactive", predicate: isOverlaidRead });
   }, [client]);
   const cancel = useCallback(() => client.cancelQueries(), [client]);
+  useDayStartSync();
+  const dayStart = useDayStart();
   const tabs = useTabs();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { nav, columns } = useWindowClass();
@@ -104,7 +108,8 @@ export function AppShell() {
               tabs.dialog && DIALOG_PANEL,
             )}
           >
-            <Outlet />
+            {/* the hour the day begins at changed (chosen here or on another device): every screen is drawn for the new today */}
+            <Outlet key={dayStart} />
           </div>
         </div>
         <Navigation tabs={tabs} wide={wide} where="under" covered={asDialog} />

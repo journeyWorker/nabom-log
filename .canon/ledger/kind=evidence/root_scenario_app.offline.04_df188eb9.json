@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:31:43.229398Z",
+  "attachments": [
+    {
+      "case": "app.offline.04: the connection comes back > app.offline.04: the three writes go up in the order written, the count goes, and a device with nothing kept shows them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    }
+  ],
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 160,
+  "scenario_id": "app.offline.04",
+  "schema": 1,
+  "staging_id": "60f034cf",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

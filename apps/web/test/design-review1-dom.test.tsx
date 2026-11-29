@@ -152,19 +152,10 @@ describe("app.design.17: C-402: a section's name is 17px and the screen's name s
   });
 });
 
-describe("app.design.18: C-403, C-412: the acorn fill is for the bonus alone; outline is the card's face and a line", () => {
-  test("app.design.18: 더 해냄 붙이기 is the acorn itself on the day's line of routines, with a place of 44px to press", async () => {
-    await openApp(`/day/${today}`);
-    const more = await screen.findByRole("button", { name: m.routine_more() });
-    expect(more.querySelector("svg")).not.toBeNull();
-    expect(more.querySelector(".size-target")).not.toBeNull();
-  });
-
-  test("app.design.18: 감정 추가, 이 달의 한 장 and the retry of an error are outline, and no screen button but the bonus one is acorn", async () => {
+describe("app.design.18: C-403, C-412: the acorn fill is for no screen button; outline is the card's face and a line", () => {
+  test("app.design.18: the retry of an error is outline, and no screen button is acorn", async () => {
     await openApp("/moods");
-    expect(
-      classesOf(await screen.findByRole("button", { name: m.record_emotion_add() })),
-    ).not.toContain("bg-secondary");
+    await screen.findByRole("textbox", { name: m.record_emotion_add() });
     for (const path of [
       "/calendar",
       "/moods",
@@ -176,11 +167,8 @@ describe("app.design.18: C-403, C-412: the acorn fill is for the bonus alone; ou
       await openApp(path);
       await waitFor(() => expect(document.querySelector("[data-slot=app-bar]")).not.toBeNull());
       await settle(200);
-      // (the day beside the calendar, from 600px, has the day's own `더 해냄 붙이기`)
-      const acorn = [...document.querySelectorAll("button")].filter(
-        (button) =>
-          classesOf(button).includes("bg-secondary") &&
-          button.textContent?.trim() !== m.routine_more(),
+      const acorn = [...document.querySelectorAll("button")].filter((button) =>
+        classesOf(button).includes("bg-secondary"),
       );
       expect(acorn, path).toEqual([]);
     }
@@ -213,8 +201,9 @@ describe("app.design.19: C-404: the way to another screen from a group's title i
 describe("app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday", () => {
   test("app.design.21: the weekday names over the grid: 일 is holiday, 토 is saturday, the others are quiet", async () => {
     await openApp(`/calendar?m=${monthOf(today)}`);
-    const grid = await screen.findByRole("group", { name: /캘린더/ });
-    const names = [...grid.querySelectorAll("div[aria-hidden] > span")].slice(0, 7);
+    await screen.findAllByRole("group", { name: /캘린더/ });
+    // the names stand over the months (one row, as the months are one scroll), not in each month
+    const names = [...document.querySelectorAll("div[aria-hidden].grid-cols-7 > span")].slice(0, 7);
     expect(names.map((name) => name.textContent)).toEqual([
       "일",
       "월",
@@ -461,7 +450,10 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
 
   test("app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list", async () => {
     const { user } = await openApp("/moods");
-    await user.click(await screen.findByRole("button", { name: m.record_emotion_add() }));
+    await user.type(
+      await screen.findByRole("textbox", { name: m.record_emotion_add() }),
+      "새 감정{Enter}",
+    );
     await waitFor(() =>
       expect(document.querySelector("[data-scroll-restoration-id=page]")).not.toBeNull(),
     );
@@ -479,7 +471,7 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
     await waitFor(() =>
       expect(document.querySelector("[data-scroll-restoration-id=page]")).toBeNull(),
     );
-    expect(screen.getByRole("button", { name: m.record_emotion_add() })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: m.record_emotion_add() })).toBeTruthy();
   });
 });
 

@@ -20,6 +20,7 @@ export function SettingsRow({
     | "/settings/export"
     | "/settings/import"
     | "/settings/tokens"
+    | "/settings/day-start"
     | "/settings/weather"
     | "/settings/weather/region";
   readonly label: string;

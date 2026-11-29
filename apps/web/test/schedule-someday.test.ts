@@ -72,15 +72,15 @@ describe("schedule.someday.10: a plan put off to someday leaves its day's count"
   const context = { today: AS_OF, from: "2026-11-01", to: "2026-11-30" };
 
   test("schedule.someday.10: the day counts one plan less, the list has the plan, and the month counts it nowhere", () => {
-    expect(monthNumbersOf(base, [], "2026-11", AS_OF).planned).toBe(2);
+    expect(monthNumbersOf(base, "2026-11", AS_OF).planned).toBe(2);
     const moved = applyPending(
       base,
       [row("plan-items.move", { id: "b", newId: "c", to: { kind: "someday" } })],
       context,
     );
-    expect(monthNumbersOf(moved, [], "2026-11", AS_OF).planned).toBe(1);
+    expect(monthNumbersOf(moved, "2026-11", AS_OF).planned).toBe(1);
     expect(somedayEntries(moved).map((entry) => entry.title)).toEqual(["b"]);
     expect(datedEntries(moved).filter((entry) => entry.state !== "postponed")).toHaveLength(1);
-    expect(monthNumbersOf(moved, [], "2026-12", AS_OF).planned).toBe(0);
+    expect(monthNumbersOf(moved, "2026-12", AS_OF).planned).toBe(0);
   });
 });

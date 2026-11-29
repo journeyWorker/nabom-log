@@ -1,4 +1,3 @@
-import { useCellWeather } from "~/features/weather/index.ts";
 import { spanDays } from "@nabom/domain";
 import { useId, useMemo, useState } from "react";
 import {
@@ -11,12 +10,12 @@ import {
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { minutesNow } from "~/shared/lib/day/index.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
   BottomSheet,
   Button,
-  DatePicker,
   DraftNote,
   DrawerTitle,
   Input,
@@ -24,6 +23,7 @@ import {
   PageFoot,
   usePageBack,
 } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { entryIdOf } from "../model/address.ts";
 import {
   changeOf,
@@ -47,11 +47,6 @@ import { TodosSection } from "./todos-section.tsx";
 
 /** The time sheet's preview of the axis: nothing here, the day's axis is not on this page. */
 const NO_PREVIEW = (): void => undefined;
-
-const nowMinutes = (): number => {
-  const now = new Date();
-  return now.getHours() * 60 + now.getMinutes();
-};
 
 /**
  * The page of a plan, to change it: a title, the day, when (all day, a time, or several days), a repeat (a row that
@@ -81,7 +76,6 @@ export function ScheduleEditor({
   });
   const fields = draft.value;
   const [dateOpen, setDateOpen] = useState(false);
-  const marks = useCellWeather();
   const [deferring, setDeferring] = useState(false);
   const [asking, setAsking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -205,7 +199,7 @@ export function ScheduleEditor({
       </form>
       <TimeAdjustSheet
         entry={adjusting && timeSet !== undefined ? entry : undefined}
-        now={entry.on === today ? nowMinutes() : undefined}
+        now={entry.on === today ? minutesNow() : undefined}
         onPreview={NO_PREVIEW}
         onClose={() => setAdjusting(false)}
         onSaved={
@@ -231,8 +225,9 @@ export function ScheduleEditor({
       <BottomSheet open={dateOpen} onOpenChange={setDateOpen}>
         <div className="flex flex-col gap-3">
           <DrawerTitle className="text-title font-bold">{m.day_date_label()}</DrawerTitle>
-          <DatePicker
-            marks={marks}
+          <DayCalendar
+            mode="day"
+            selected={fields.on}
             min={first.on < today ? first.on : today}
             initialMonth={monthOf(fields.on)}
             onSelect={(next) => {

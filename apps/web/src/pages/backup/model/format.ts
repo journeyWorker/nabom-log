@@ -1,4 +1,4 @@
-import { formatShort, PROFILE_ZONE, todayOf } from "~/shared/lib/dates.ts";
+import { dateOf, formatShort, PROFILE_ZONE } from "~/shared/lib/dates.ts";
 
 const TIME = new Intl.DateTimeFormat("ko-KR", {
   timeZone: PROFILE_ZONE,
@@ -9,4 +9,4 @@ const TIME = new Intl.DateTimeFormat("ko-KR", {
 
 /** A moment as `11/26 14:30` in the profile's zone. */
 export const whenOf = (moment: Date): string =>
-  `${formatShort(todayOf(moment))} ${TIME.format(moment)}`;
+  `${formatShort(dateOf(moment))} ${TIME.format(moment)}`;

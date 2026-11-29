@@ -282,7 +282,7 @@ const linesOfDays = (screenList: ReadonlyArray<string>): ReadonlyArray<string> =
   screenList.filter((line) => line !== "").toSorted();
 
 describe("schedule.todo-web.06: a to-do with no day is checked with no connection", () => {
-  test("schedule.todo-web.06: it leaves the list and is on today as a bonus at once, and when the connection is back it is the plan the server has", async () => {
+  test("schedule.todo-web.06: it stays on the list with no day and is on no day at once, and when the connection is back the server has it done where it is", async () => {
     serverIs({
       empty: true,
       seed: (state) => state.items.push(todo("t1", "빨래"), todo("t2", "장보기")),
@@ -293,36 +293,31 @@ describe("schedule.todo-web.06: a to-do with no day is checked with no connectio
     cutConnection();
 
     await probe.press(`check ${idOf("t1")}`);
-    // the list has the other one; today has the to-do as done, an acorn, and it is in none of the plan's numbers
-    await waitFor(() => expect(probe.list("waiting")).toEqual(["장보기"]));
-    expect(probe.list("days")).toContain("빨래 | done | bonus");
+    // the list keeps both lines; today has nothing of it: no day, no acorn, no number
+    await waitFor(async () =>
+      expect((await waitingWrites()).map((row) => row.operation)).toEqual(["plan-items.complete"]),
+    );
+    expect(probe.list("waiting").toSorted()).toEqual(["빨래", "장보기"]);
+    expect(probe.list("days")).toEqual([]);
     expect(JSON.parse(screen.getByTestId("numbers").textContent ?? "{}")).toEqual({
       total: 0,
       done: 0,
       postponed: 0,
-      bonus: 1,
+      bonus: 0,
     });
-    const waiting = await waitingWrites();
-    expect(waiting.map((row) => row.operation)).toEqual(["plan-items.complete"]);
-    // the id of the plan that is made is the device's, so that a retry is the same plan, and what the screen knew stays on the device only
-    const written = waiting[0]?.input as { newId?: string } | undefined;
-    expect(written?.newId).toMatch(/^itm_/);
-    const asDrawn = linesOfDays(probe.list("days"));
+    // the write holds the day it was pressed on and nothing else: no id of a new plan
+    const written = (await waitingWrites())[0]?.input as { newId?: string } | undefined;
+    expect(written?.newId).toBeUndefined();
     probe.reset();
 
     restoreConnection();
     await untilTheServerHasIt();
-    // the server has the plan the screen drew, field by field, and the screen never lost the plan on the way to it
-    expect(
-      mockState().items.find((each) => each.title === "빨래" && each.outcome === "done"),
-    ).toBeDefined();
-    expect(linesOfDays(probe.list("days"))).toEqual(asDrawn);
-    expect(linesOfDays(probe.list("days"))).toEqual(
-      serverLines(mockState()).filter((line) => line.startsWith("빨래")),
-    );
-    expect(probe.list("waiting")).toEqual(["장보기"]);
-    for (const look of probe.watch("days")) expect(look).toContain("빨래 | done | bonus");
-    for (const look of probe.watch("waiting")) expect(look).toBe("장보기");
+    const server = mockState().items.find((each) => each.title === "빨래");
+    expect(server?.outcome).toBe("done");
+    expect(server?.placement).toEqual({ kind: "someday" });
+    expect(mockState().items).toHaveLength(2);
+    expect(probe.list("waiting").toSorted()).toEqual(["빨래", "장보기"]);
+    expect(probe.list("days")).toEqual([]);
   });
 });
 
@@ -351,29 +346,30 @@ describe("schedule.todo-web.07: a checked to-do that the server refuses", () => 
 });
 
 describe("schedule.todo-web.08: a checked to-do given back with 되돌리기", () => {
-  test("schedule.todo-web.08: it is on the list again and today has nothing, with no connection, and the server has what the screen drew", async () => {
+  test("schedule.todo-web.08: it is open on the list again and today has nothing, with no connection, and the server has what the screen drew", async () => {
     serverIs({ empty: true, seed: (state) => state.items.push(todo("t1", "빨래")) });
     const probe = await open();
     await waitFor(() => expect(probe.list("waiting")).toEqual(["빨래"]));
     cutConnection();
     await probe.press(`check ${idOf("t1")}`);
-    await waitFor(() => expect(probe.list("days")).toContain("빨래 | done | bonus"));
+    await waitFor(async () => expect(await waitingWrites()).toHaveLength(1));
 
     // the toast says what was done, in the voice of the place, and the button gives it back
     const toast = await screen.findByRole("status");
     expect(within(toast).getByText(m.someday_checked_toast())).toBeDefined();
     await act(async () => within(toast).getByRole("button", { name: m.common_undo() }).click());
-    await waitFor(() => expect(probe.list("waiting")).toEqual(["빨래"]));
+    await waitFor(async () => expect(await waitingWrites()).toHaveLength(2));
+    expect(probe.list("waiting")).toEqual(["빨래"]);
     expect(probe.list("days")).toEqual([]);
     expect((await waitingWrites()).map((row) => row.operation)).toEqual([
       "plan-items.complete",
-      "plan-items.revert-move",
+      "plan-items.reopen",
     ]);
 
     restoreConnection();
     await untilTheServerHasIt();
     expect(mockState().items.map((each) => each.id)).toEqual([idOf("t1")]);
-    expect(mockState().items[0]?.movedTo).toBeUndefined();
+    expect(mockState().items[0]).toMatchObject({ outcome: "open", placement: { kind: "someday" } });
     expect(probe.list("waiting")).toEqual(["빨래"]);
     expect(probe.list("days")).toEqual([]);
   });

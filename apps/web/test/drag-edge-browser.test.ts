@@ -25,7 +25,7 @@ describe("app.place.11: a row carried to the bottom edge of the hours", () => {
   test("app.place.11: a stay of two seconds at the edge moves the hours one hour at most, and a lifted finger stops them", async () => {
     const tab = await lab!.openSomeday(1280, 800);
     const grip = await tab.evaluate<{ x: number; y: number }>(
-      `(() => { const box = document.querySelector("[aria-label$='끌어서 놓기']").getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()`,
+      `(() => { const handle = document.querySelector("[aria-label$='끌어서 놓기']"); /* the 이벤트 group is the list of the days that are coming: the first handle may be below the first screen */ handle.scrollIntoView({ block: "center" }); const box = handle.getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()`,
     );
     const edge = await tab.evaluate<{ x: number; top: number; bottom: number }>(
       `(() => { const box = document.querySelector("[data-slot=day-scroll]").getBoundingClientRect(); return { x: box.left + box.width / 2, top: box.top, bottom: box.bottom }; })()`,

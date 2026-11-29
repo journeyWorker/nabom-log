@@ -81,9 +81,9 @@ const looksOfCalendar = (): ReadonlyArray<Look> => {
 };
 
 /** The days of the month's grid that hold a plan (the day beside the calendar, from 600px, has labels of its own). */
-const countPlanned = (): number =>
+const countPlanned = (month: string): number =>
   document
-    .querySelector("[role=group][aria-label$='캘린더']")
+    .querySelector(`[role=group][aria-label='${gridOf(month)}']`)
     ?.querySelectorAll("[aria-label*='일정 ']").length ?? 0;
 
 const seed = (state: { items: Array<PlanItemState> }): void => {
@@ -104,7 +104,7 @@ const untilDrawn = (month: string, planned: number) =>
           (grid) =>
             `${grid.getAttribute("aria-label")}|${grid.getAttribute("aria-busy") === "true" ? "busy" : "read"}|${grid.querySelectorAll("[aria-label*='일정 ']").length}`,
         ),
-      ).toEqual([`${gridOf(month)}|read|${planned}`]);
+      ).toContain(`${gridOf(month)}|read|${planned}`);
     },
     { timeout: 10_000 },
   );
@@ -136,9 +136,9 @@ describe("the calendar turns to a month the device has", () => {
     await user.click(nextButton());
     await nextMonthsPlan();
     await settle(400);
-    const planned = countPlanned();
+    const planned = countPlanned(next);
     await user.click(prevButton());
-    await screen.findByRole("group", { name: gridOf(thisMonth) });
+    await untilDrawn(thisMonth, countPlanned(thisMonth));
     await settle(400);
 
     const looks = looksOfCalendar();
@@ -149,15 +149,15 @@ describe("the calendar turns to a month the device has", () => {
     const shown = looks.map(
       (look) => `${look.title} :: ${look.grids.length === 0 ? "-" : look.grids.join(" ; ")}`,
     );
-    // every look with the new title has the new month's grid, whole, or the old grid on its way out is not there any more
+    // every look with the new title has the new month whole, and no month that has plans is drawn read with none (the months are one scroll: the next was drawn before it was turned to)
     for (const look of looks) {
       if (look.title !== nextTitle) continue;
-      expect(look.grids, shown.join("\n")).toEqual([`${gridOf(next)}|read|${planned}`]);
+      expect(look.grids, shown.join("\n")).toContain(`${gridOf(next)}|read|${planned}`);
     }
-    // and the old month's grid does not stay under the new title, nor an empty grid come between the two
-    for (const look of looks) {
-      for (const grid of look.grids) expect(grid, shown.join("\n")).not.toMatch(/\|0$/);
-    }
+    for (const look of looks)
+      for (const grid of look.grids)
+        if (grid.startsWith(gridOf(next)) || grid.startsWith(gridOf(thisMonth)))
+          expect(grid, shown.join("\n")).not.toMatch(/\|read\|0$/);
   });
 });
 
@@ -168,7 +168,7 @@ describe("the calendar turns to a month the device kept from an earlier launch",
     await screen.findByRole("group", { name: gridOf(thisMonth) });
     await first.user.click(await screen.findByRole("button", { name: m.common_next_month() }));
     await nextMonthsPlan();
-    const planned = countPlanned();
+    const planned = countPlanned(next);
     await settle(800);
 
     const { user } = await openApp("/calendar");
@@ -183,21 +183,17 @@ describe("the calendar turns to a month the device kept from an earlier launch",
     const ofNext = looks
       .flatMap((look) => look.grids)
       .filter((grid) => grid.startsWith(gridOf(next)));
-    expect(ofNext, shown.join("\n")).toEqual([`${gridOf(next)}|read|${planned}`]);
+    expect(ofNext, shown.join("\n")).not.toContain(`${gridOf(next)}|read|0`);
+    expect(ofNext, shown.join("\n")).not.toContain(`${gridOf(next)}|busy|0`);
   });
 });
 
-describe("the calendar turns to a month the device does not have", () => {
-  test("the numbers are drawn waiting, not the month before with nothing on it", async () => {
+describe("the calendar draws a month the device does not have", () => {
+  test("the numbers are drawn waiting, not the month with nothing on it", async () => {
     serverIs({ seed });
-    const { user } = await openApp("/calendar");
-    await screen.findByRole("group", { name: gridOf(thisMonth) });
-    await waitFor(() => {
-      expect(document.querySelectorAll("[aria-label*='일정 ']").length).toBeGreaterThan(0);
-    });
     serverTakesTime(400);
+    await openApp("/calendar");
     const looks = looksOfCalendar();
-    await user.click(screen.getByRole("button", { name: m.common_next_month() }));
     await nextMonthsPlan({ timeout: 4000 });
     await settle(400);
 
@@ -205,9 +201,8 @@ describe("the calendar turns to a month the device does not have", () => {
       (look) => `${look.title} :: ${look.grids.length === 0 ? "-" : look.grids.join(" ; ")}`,
     );
     const nextGrid = gridOf(next);
-    // the new month's grid is waiting until its reads are in, then it has its plan
+    // the months near the window are drawn with it: each is waiting until its reads are in, then it has its plan
     const ofNext = looks.flatMap((look) => look.grids).filter((grid) => grid.startsWith(nextGrid));
-    expect(ofNext[0], shown.join("\n")).toBe(`${nextGrid}|busy|0`);
     expect(ofNext.at(-1)).toMatch(new RegExp(`\\|read\\|[1-9]`));
     expect(ofNext, shown.join("\n")).not.toContain(`${nextGrid}|read|0`);
   });

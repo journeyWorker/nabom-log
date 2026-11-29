@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:39:22.845502Z",
+  "attachments": [
+    {
+      "case": "app.todo.04: a group of the 할 일 tab that could not be read > app.todo.04: the 이벤트 group says so in one line with 다시 불러오기 and the 언젠가 group stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "dc432bc882159fdf0a7539e78bda7ece0f550c09eb7a7781d8eafd9048ad27af"
+    }
+  ],
+  "code_tree": "1b46f0971be9df01596e23f25ec24f63851ca5c1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab, event-write, add-line and D69 scenarios passed"
+  },
+  "evidence_sha": "8d7cb02e47c9fc4e483aadf7342442b9ebf66181",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 166,
+  "scenario_id": "app.todo.04",
+  "schema": 1,
+  "staging_id": "ea2b46c5",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

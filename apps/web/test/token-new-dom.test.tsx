@@ -26,11 +26,15 @@ describe("접근 키 만들기 is a page, /settings/tokens/new", () => {
   test("the list's 만들기 opens it with the cursor in the name, and Enter in the name makes the key", async () => {
     device.reduceMotion(true);
     const { user } = await openApp("/settings/tokens");
-    await user.click(await screen.findByRole("button", { name: m.tokens_create() }));
+    await user.type(
+      await screen.findByRole("textbox", { name: m.tokens_create() }),
+      "노트북 둘{Enter}",
+    );
     const name = await nameField();
     expect(window.location.pathname).toBe("/settings/tokens/new");
     await waitFor(() => expect(document.activeElement).toBe(name));
-    await user.type(name, "노트북 둘{Enter}");
+    expect((name as HTMLInputElement).value).toBe("노트북 둘");
+    await user.type(name, "{Enter}");
     expect(await screen.findByText(m.tokens_issued_title())).toBeTruthy();
     expect(mockState().account.tokens.some((token) => token.name === "노트북 둘")).toBe(true);
   });
@@ -38,8 +42,8 @@ describe("접근 키 만들기 is a page, /settings/tokens/new", () => {
   test("leaving the value uncopied asks once (닫기 / 돌아가기); copying first asks nothing", async () => {
     device.reduceMotion(true);
     const { user } = await openApp("/settings/tokens");
-    await user.click(await screen.findByRole("button", { name: m.tokens_create() }));
-    await user.type(await nameField(), "하나{Enter}");
+    await user.type(await screen.findByRole("textbox", { name: m.tokens_create() }), "하나{Enter}");
+    await user.type(await nameField(), "{Enter}");
     await screen.findByText(m.tokens_issued_title());
 
     await user.click(screen.getByRole("button", { name: m.tokens_issued_close() }));
@@ -104,8 +108,8 @@ describe("the list of 접근 키", () => {
     });
     await openApp("/settings/tokens");
     await screen.findByRole("button", { name: m.tokens_revoke_named({ name: "마" }) });
-    const create = screen.getByRole("button", { name: m.tokens_create() });
-    expect((create as HTMLButtonElement).disabled).toBe(true);
+    // a full list has no line to write a key on
+    expect(screen.queryByRole("textbox", { name: m.tokens_create() })).toBeNull();
     expect(screen.getByText(m.tokens_limit())).toBeTruthy();
     const words = document.body.textContent ?? "";
     expect(words.indexOf("마")).toBeLessThan(words.indexOf("가"));

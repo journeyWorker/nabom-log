@@ -1,16 +1,16 @@
 import { useState, type HTMLAttributes } from "react";
-import { useScheduleActions } from "~/entities/plan-item/index.ts";
+import { KindCircle, useScheduleActions } from "~/entities/plan-item/index.ts";
 import type { SomedayItem } from "../model/use-someday-items.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { StickerSlot } from "~/shared/ui/art/index.ts";
+
 import { ListRow, Pressable } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
 import { TILE } from "./tile-group.tsx";
 
-/** The dotted place of a to-do not done yet, the same as an open line of the day. */
+/** The circle of a to-do not done yet: the pale face and the drawing of its kind, the same as an open line of the day. */
 const MARK = 28;
 
 /** What stands under the title in quiet letters: the day it was put off from, and the first line of its note. */
@@ -27,20 +27,24 @@ const noteOf = (item: SomedayItem): string | undefined => {
 };
 
 /**
- * One to-do with no day, a grey tile: the dotted circle (a press leaves it as what was done today and the line leaves the
- * list), the title (opens the to-do's page; two lines at most, and the day it was put off from in quiet letters under it),
- * and `날짜에 놓기` at the end.
+ * One to-do with no day, a grey tile: the dotted circle (a press does it: the line stays where it is as a done line, with
+ * its sticker, and the circle takes it back: D69), the title (opens the to-do's page; two lines at most, and the day it
+ * was put off from in quiet letters under it), and `날짜에 놓기` at the end. A done line has no page, no handle and no
+ * `날짜에 놓기`.
  */
 export function SomedayRow({
   item,
   selected,
   carried = false,
   drag,
+  onChecked,
   onOpen,
   onPlace,
 }: {
   readonly item: SomedayItem;
   readonly selected: boolean;
+  /** The circle of an open line was pressed: the list keeps the line in its place as a done line, whatever its group. */
+  readonly onChecked: (id: string) => void;
   /** The row is being carried onto the place column: it is dimmed where it stands. */
   readonly carried?: boolean;
   /** The props of the handle and of the body for carrying the row (from 600px). */
@@ -52,19 +56,21 @@ export function SomedayRow({
   readonly onPlace: () => void;
 }) {
   const beside = useWindowClass().size === "expanded";
-  const { checkSomeday } = useScheduleActions();
+  const { checkSomeday, uncheckSomeday } = useScheduleActions();
+  const { done } = item;
   const [checking, setChecking] = useState(false);
   const check = (): void => {
     if (checking) return;
     setChecking(true);
+    if (!done) onChecked(item.id);
     /* a write the device could not keep leaves the line where it is, to be pressed again */
-    void checkSomeday(item).finally(() => setChecking(false));
+    void (done ? uncheckSomeday(item) : checkSomeday(item)).finally(() => setChecking(false));
   };
   return (
     <MotionRow className={`${TILE} ${selected ? "selected-mark" : "bg-tile"}`}>
       <div className={`flex items-center ${carried ? "opacity-40" : ""}`}>
         {/* the handle is there only where the place column is beside the list: from 600px */}
-        {drag !== undefined && beside && (
+        {drag !== undefined && beside && !done && (
           <Pressable
             aria-label={m.plan_side_grip({ title: item.title })}
             {...drag.grip}
@@ -78,31 +84,39 @@ export function SomedayRow({
           </Pressable>
         )}
         <Pressable
-          aria-label={m.someday_check({ title: item.title })}
+          aria-label={(done ? m.day_row_done : m.day_row_open)({ title: item.title })}
           disabled={checking}
           onClick={check}
           className="group flex size-target shrink-0 items-center justify-center rounded-full focus-visible:ring-inset"
         >
           <span className="flex size-mark items-center justify-center transition-transform duration-75 ease-out group-active:scale-92 motion-reduce:transition-none">
-            <StickerSlot size={MARK} />
+            <KindCircle category={item.category} size={MARK} done={done} />
           </span>
         </Pressable>
-        <ListRow
-          {...openerProps(item.id)}
-          {...drag?.body}
-          aria-label={m.someday_detail({ title: item.title })}
-          onClick={onOpen}
-          className="min-w-0 flex-1 px-1"
-          title={item.title}
-          subtitle={noteOf(item)}
-        />
-        <Pressable
-          aria-label={m.someday_place({ title: item.title })}
-          onClick={onPlace}
-          className="mr-2 shrink-0 rounded-full bg-card px-3 text-label font-medium text-foreground transition-transform duration-75 ease-out active:scale-95 focus-visible:ring-inset motion-reduce:transition-none"
-        >
-          {m.someday_promote()}
-        </Pressable>
+        {done ? (
+          <span className="line-clamp-2 min-w-0 flex-1 break-words px-1 py-2 text-body text-muted-foreground line-through">
+            {item.title}
+          </span>
+        ) : (
+          <>
+            <ListRow
+              {...openerProps(item.id)}
+              {...drag?.body}
+              aria-label={m.someday_detail({ title: item.title })}
+              onClick={onOpen}
+              className="min-w-0 flex-1 px-1"
+              title={item.title}
+              subtitle={noteOf(item)}
+            />
+            <Pressable
+              aria-label={m.someday_place({ title: item.title })}
+              onClick={onPlace}
+              className="mr-2 shrink-0 rounded-full bg-card px-3 text-label font-medium text-foreground transition-transform duration-75 ease-out active:scale-95 focus-visible:ring-inset motion-reduce:transition-none"
+            >
+              {m.someday_promote()}
+            </Pressable>
+          </>
+        )}
       </div>
     </MotionRow>
   );

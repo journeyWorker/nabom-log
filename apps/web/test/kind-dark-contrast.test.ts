@@ -68,6 +68,19 @@ describe("app.design.dark-tiles: the faces of the tiles in the dark theme", () =
     });
   }
 
+  for (const kind of KINDS) {
+    test(`app.design.dark-tiles: the circle of a ${kind} plan: its drawing reads on its face at 4.5:1, and its ring and the sticker stuck on it read at 3:1 on the paper, the grey tile and the pale block`, () => {
+      const face = `--kind-${kind}-soft`;
+      expect(contrast(`--kind-${kind}-ink`, face)).toBeGreaterThanOrEqual(4.5);
+      // the ring is the circle's edge on the page, on a tile and on the kind's own pale block
+      for (const under of ["--background", "--tile", "--card", face])
+        expect(contrast(`--kind-${kind}-mark`, under)).toBeGreaterThanOrEqual(3);
+      // the green sticker (its white edge and its green) is stuck on the circle's face
+      expect(contrast("--sticker-edge", face)).toBeGreaterThanOrEqual(3);
+      expect(contrast("--kind-todo-mark", face)).toBeGreaterThanOrEqual(3);
+    });
+  }
+
   test("app.design.dark-tiles: the grey tile and the card read at 4.5:1 too", () => {
     for (const face of ["--tile", "--card", "--background"]) {
       expect(contrast("--foreground", face)).toBeGreaterThanOrEqual(4.5);

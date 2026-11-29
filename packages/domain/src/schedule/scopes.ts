@@ -52,7 +52,9 @@ const touched = (event: ScheduleEvent): ReadonlyArray<string> => {
         ...(event.data.parent === undefined ? [] : [childrenScope(event.data.parent)]),
       ];
     case "schedule/ItemReopened":
-      return daysScopes(event.data.on, event.data.to);
+      return event.data.on === undefined
+        ? [SOMEDAY_SCOPE]
+        : daysScopes(event.data.on, event.data.to);
     case "schedule/ItemTimeRecorded":
       return daysScopes(event.data.on, event.data.to);
     case "schedule/OccurrenceTimeRecorded":
@@ -81,7 +83,15 @@ const touched = (event: ScheduleEvent): ReadonlyArray<string> => {
         ? [SOMEDAY_SCOPE]
         : daysScopes(event.data.on, event.data.to);
     case "schedule/ItemDone":
-      return [...daysScopes(event.data.on, event.data.to), monthScope(event.data.doneOn)];
+      return event.data.on === undefined
+        ? [
+            SOMEDAY_SCOPE,
+            ...(event.data.tickedOn === undefined ? [] : [monthScope(event.data.tickedOn)]),
+          ]
+        : [
+            ...daysScopes(event.data.on, event.data.to),
+            ...(event.data.doneOn === undefined ? [] : [monthScope(event.data.doneOn)]),
+          ];
     case "schedule/ItemMoved":
       return [
         ...placementScopes(event.data.from, event.data.fromTo),

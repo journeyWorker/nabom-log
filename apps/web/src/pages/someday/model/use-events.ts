@@ -1,27 +1,30 @@
-import { lastDayOf, parentKey } from "@nabom/domain";
+import { parentKey } from "@nabom/domain";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { applyPending, childKeyOf, type Snapshot } from "~/entities/plan-item/index.ts";
+import { applyPending, childKeyOf, type Entry, type Snapshot } from "~/entities/plan-item/index.ts";
 import {
   callAll,
   planItemsList,
   queryKeyOf,
+  type Category,
   type ListInput,
   type PlanItem,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
-import { addDays, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { addDays, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useShownWrites } from "~/shared/outbox/index.ts";
-
-/** An event with nothing left to prepare shows for this many days before its day. */
-export const EVENT_DAYS = 30;
+import {
+  UPCOMING_DAYS,
+  useUpcomingDays,
+  type UpcomingDay,
+} from "~/features/upcoming-days/index.ts";
 
 /** One page of plan items is the most the collection gives; a longer answer is read page by page (`callAll`). */
 const PAGE = 200;
 
-/** The plans on a day that has not passed: an event and the plans that may have to-dos still hanging on them. */
+/** The events from today on: the ones past the next {@link UPCOMING_DAYS} days are cards too while a to-do is left to do for them. */
 export const upcomingInput = (today: LocalDate): ListInput => ({
-  where: { placement: "date", moved: false, endOn: { $gte: today } },
+  where: { category: "anniversary", placement: "date", moved: false, endOn: { $gte: today } },
   sort: [{ field: "on", dir: "asc" }],
   limit: PAGE,
 });
@@ -29,11 +32,16 @@ export const upcomingInput = (today: LocalDate): ListInput => ({
 /** The to-dos that hang on a plan or an event, done or not: the preparing of each, counted. */
 export const PREPARING_INPUT: ListInput = { where: { parent: { $exists: true } }, limit: PAGE };
 
-/** An event as the 할 일 tab's card draws it. */
+/** A card of the 이벤트 group: an event or an important plan, or a red day (which has no plan to open). */
 export interface EventCard {
-  readonly item: PlanItem;
+  readonly key: string;
+  readonly title: string;
+  /** The kind that gives the card its face; none for a red day. */
+  readonly category: Category | undefined;
   readonly day: LocalDate;
   readonly lastDay: LocalDate;
+  /** The address of the plan's page (the id of its row and the day of it), or none for a red day: that opens the day. */
+  readonly page: { readonly id: string; readonly on: LocalDate } | undefined;
   /** The to-dos hanging on it, and how many are done. */
   readonly total: number;
   readonly done: number;
@@ -41,28 +49,30 @@ export interface EventCard {
   readonly unplaced: number;
 }
 
-const daysBetween = (from: LocalDate, to: LocalDate): number => {
-  const a = partsOf(from);
-  const b = partsOf(to);
-  return Math.round(
-    (Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / 86_400_000,
-  );
-};
+const daysBetween = (from: LocalDate, to: LocalDate): number =>
+  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 
-/** How many days from `today` the card's day is: negative once it has begun. */
+/** How many days from `today` the card's day is: negative once a stretch of days has begun. */
 export const daysUntil = (card: EventCard, today: LocalDate): number =>
   daysBetween(today, card.day);
 
+/** What names a row in the address `/day/$date/items/$id`: an item's own id, or the series of an occurrence. */
+const pageOf = (entry: Entry): NonNullable<EventCard["page"]> => ({
+  id: entry.ref.kind === "item" ? entry.ref.id : entry.ref.seriesId,
+  on: entry.on,
+});
+
 /**
- * The cards of the 이벤트 group, the nearest day first: the events (a plan of the kind 이벤트 and no other: the to-dos
- * that hang on another plan are in that plan's block of the day) that still have a to-do to do until their day has passed,
- * and the ones in the next {@link EVENT_DAYS} days.
- * A card is as the rows say now: the writes waiting on the device are applied on top.
+ * The cards of the 이벤트 group, the nearest day first: the days that are coming (`useUpcomingDays`, the list the calendar
+ * shows the first three of: events, important plans and red days of the next 30 days), and the events past them that
+ * still have a to-do to do until their day has passed. A card is as the rows say now: the writes waiting on the device are
+ * applied on top.
  */
 export const useEvents = () => {
   const owner = useViewer().data?.id;
   const today = todayOf();
-  const upcoming = useQuery({
+  const coming = useUpcomingDays();
+  const beyond = useQuery({
     queryKey: queryKeyOf(planItemsList, upcomingInput(today)),
     queryFn: ({ signal }) => callAll(planItemsList, upcomingInput(today), signal),
   });
@@ -70,12 +80,13 @@ export const useEvents = () => {
     queryKey: queryKeyOf(planItemsList, PREPARING_INPUT),
     queryFn: ({ signal }) => callAll(planItemsList, PREPARING_INPUT, signal),
   });
-  const pending = useShownWrites(owner, Math.min(upcoming.dataUpdatedAt, preparing.dataUpdatedAt));
+  const pending = useShownWrites(owner, Math.min(beyond.dataUpdatedAt, preparing.dataUpdatedAt));
 
   const cards = useMemo((): ReadonlyArray<EventCard> | undefined => {
-    if (upcoming.data === undefined || preparing.data === undefined) return undefined;
+    if (coming.status !== "success" || beyond.data === undefined || preparing.data === undefined)
+      return undefined;
     const rows = new Map<string, PlanItem>();
-    for (const item of [...upcoming.data.items, ...preparing.data.items]) rows.set(item.id, item);
+    for (const item of [...beyond.data.items, ...preparing.data.items]) rows.set(item.id, item);
     const base: Snapshot = { items: [...rows.values()], occurrences: [], series: [] };
     const { items } = applyPending(base, pending, { today, from: today, to: today });
 
@@ -85,43 +96,66 @@ export const useEvents = () => {
       const key = parentKey(item.parent);
       hanging.set(key, [...(hanging.get(key) ?? []), item]);
     }
-    const near = addDays(today, EVENT_DAYS);
-    return items
-      .flatMap((item): ReadonlyArray<EventCard> => {
-        if (
-          item.parent !== undefined ||
-          item.category !== "anniversary" ||
-          item.placement.kind !== "date" ||
-          item.movedTo !== undefined ||
-          item.outcome === "done"
-        )
-          return [];
-        const day = item.placement.on;
-        const lastDay = lastDayOf(item) ?? day;
-        if (lastDay < today) return [];
-        const children = hanging.get(childKeyOf(item)) ?? [];
-        const left = children.filter((child) => child.outcome === "open");
-        if (left.length === 0 && day > near) return [];
-        return [
-          {
-            item,
-            day,
-            lastDay,
-            total: children.length,
-            done: children.length - left.length,
-            unplaced: left.filter((child) => child.placement.kind === "someday").length,
-          },
-        ];
-      })
-      .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.item.id < b.item.id ? -1 : 1));
-  }, [upcoming.data, preparing.data, pending, today]);
+    const counted = (key: string | undefined) => {
+      const children = key === undefined ? [] : (hanging.get(key) ?? []);
+      const left = children.filter((child) => child.outcome === "open");
+      return {
+        total: children.length,
+        done: children.length - left.length,
+        unplaced: left.filter((child) => child.placement.kind === "someday").length,
+        left: left.length,
+      };
+    };
 
-  const failed = upcoming.isError || preparing.isError;
+    const near = addDays(today, UPCOMING_DAYS);
+    const shown = new Set(coming.days.flatMap((day) => (day.entry === undefined ? [] : [day.key])));
+    const ofDay = (day: UpcomingDay): EventCard => {
+      const { left: _left, ...count } = counted(day.entry?.childKey);
+      return {
+        key: day.key,
+        title: day.title,
+        category: day.entry?.category,
+        day: day.date,
+        lastDay: day.lastDate,
+        page: day.entry === undefined ? undefined : pageOf(day.entry),
+        ...count,
+      };
+    };
+    const later = items.flatMap((item): ReadonlyArray<EventCard> => {
+      if (
+        item.parent !== undefined ||
+        item.category !== "anniversary" ||
+        item.placement.kind !== "date" ||
+        item.movedTo !== undefined ||
+        item.outcome === "done" ||
+        shown.has(item.id) ||
+        item.placement.on <= near
+      )
+        return [];
+      const { left, ...count } = counted(childKeyOf(item));
+      if (left === 0) return [];
+      return [
+        {
+          key: item.id,
+          title: item.title,
+          category: item.category,
+          day: item.placement.on,
+          lastDay: item.placement.on,
+          page: { id: item.id, on: item.placement.on },
+          ...count,
+        },
+      ];
+    });
+    return [...coming.days.map(ofDay), ...later.toSorted((a, b) => a.day.localeCompare(b.day))];
+  }, [coming.status, coming.days, beyond.data, preparing.data, pending, today]);
+
+  const failed = coming.status === "error" || beyond.isError || preparing.isError;
   return {
     cards,
     isError: cards === undefined && failed,
     retry: () => {
-      void upcoming.refetch();
+      coming.refetch();
+      void beyond.refetch();
       void preparing.refetch();
     },
   };

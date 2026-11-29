@@ -167,26 +167,16 @@ const decideItem = (
     }
     case "complete": {
       if (on === undefined) {
-        // a to-do with no day, checked: it is put on today and done in one write, a bonus that was never in the day's plan
+        // a to-do with no day, ticked: it is done where it is and stays on the someday list (D69); it is in no day, no calendar
+        // and no rate, and the day it was ticked is only what the month of growth counts it in
         if (current.movedTo !== undefined) return refused("moved");
-        if (command.newId === undefined) return refused("no-new-id");
-        if (world.items.has(command.newId)) return refused("exists");
-        const today: Placement = { kind: "date", on: command.today };
-        return accepted(
-          {
-            type: "schedule/ItemMoved",
-            subject: item(command.id),
-            occurredAt: command.today,
-            cause: "change",
-            data: { newId: command.newId, from: current.placement, to: today, kind: "promoted" },
-          },
-          {
-            type: "schedule/ItemDone",
-            subject: item(command.newId),
-            occurredAt: command.today,
-            data: { on: command.today, doneOn: command.today, bonus: true },
-          },
-        );
+        if (current.outcome === "done") return accepted();
+        return accepted({
+          type: "schedule/ItemDone",
+          subject: item(command.id),
+          occurredAt: command.today,
+          data: { tickedOn: command.today },
+        });
       }
       if (current.movedTo !== undefined) return refused("moved");
       if (current.outcome === "done") return accepted();
@@ -199,13 +189,13 @@ const decideItem = (
       });
     }
     case "reopen":
-      if (current.outcome === "open" || on === undefined) return accepted();
+      if (current.outcome === "open") return accepted();
       return accepted({
         type: "schedule/ItemReopened",
         subject: item(command.id),
         occurredAt: on,
         cause: "correction",
-        data: { on, ...spanEnd(current) },
+        data: on === undefined ? {} : { on, ...spanEnd(current) },
       });
     case "discard":
       if (current.movedTo !== undefined) return refused("moved");

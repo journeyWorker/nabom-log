@@ -1,11 +1,11 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "승상",
-  "approved_at": "2026-11-29T02:09:32Z",
-  "note": "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허",
+  "approved_at": "2026-11-29T07:31:30Z",
+  "note": "위임: 나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해 / 이대로 brief로 쓰고 만들어 올림 (2026-11-29, 또뚱이 제보 #77; brief 리뷰 docs/reviews/briefs/routine-anyday-round-2.json approved)",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-log-OCO",
-    "tool": "chat"
+    "tool": "ask"
   }
 }

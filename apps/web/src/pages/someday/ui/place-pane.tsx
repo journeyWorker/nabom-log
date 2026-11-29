@@ -10,13 +10,14 @@ import {
 } from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { minutesNow } from "~/shared/lib/day/index.ts";
 import { Button, ErrorState, PageShell, Skeleton, usePageBack } from "~/shared/ui/index.ts";
 import { useHeldItems } from "../model/use-held-items.ts";
 import { relationOf } from "../model/relation.ts";
 import { HeldCard } from "./held-card.tsx";
 import { PlaceAxis } from "./place-axis.tsx";
-import { PlaceMonth } from "./place-month.tsx";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 
 interface Placed {
   /** The id the plan has on its day: a to-do with no day gets a new one when it is put. */
@@ -24,11 +25,6 @@ interface Placed {
   readonly day: LocalDate;
   readonly span: Span | undefined;
 }
-
-const minutesNow = (): number => {
-  const now = new Date();
-  return now.getHours() * 60 + now.getMinutes();
-};
 
 /**
  * What the place screen holds, under its head: the to-do in hand (`1 / 2` when several), the small month, the chosen day
@@ -121,15 +117,17 @@ function PlaceBody({
           onSkip={items.length > 1 && placed === undefined ? advance : undefined}
         />
       )}
-      <PlaceMonth
-        day={day}
-        event={
-          eventDay === undefined || event === undefined
-            ? undefined
-            : { title: event.title, day: eventDay }
-        }
-        onPick={onDay}
-      />
+      {/* the same calendar as the calendar tab's, with what is written on each day: the day is chosen while looking at it (D63) */}
+      <div data-slot="place-month" role="group" aria-label={m.plan_place_month()}>
+        <DayCalendar
+          mode="day"
+          selected={day}
+          month={monthOf(day)}
+          min={todayOf()}
+          drop
+          onSelect={onDay}
+        />
+      </div>
       <div className="flex flex-col gap-2">
         <p className="text-body font-bold">
           {formatFullDate(day)}

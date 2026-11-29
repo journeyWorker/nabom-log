@@ -2,6 +2,7 @@ import {
   AccountStoreD1,
   BlobsR2,
   DataStoreD1,
+  DayStartStoreD1,
   FeedbackStoreD1,
   HolidaySourceGoogle,
   HolidayStoreD1,
@@ -197,6 +198,7 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
         })
       : PushSenderUnset;
   const weather = Layer.mergeAll(
+    DayStartStoreD1(bindings.DB),
     WeatherStoreD1(bindings.DB),
     PushStoreD1(bindings.DB),
     NoticeStoreD1(bindings.DB),

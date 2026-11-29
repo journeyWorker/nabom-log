@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:39:22.845502Z",
+  "attachments": [
+    {
+      "case": "the 할 일 tab in a window of two columns > app.todo.12: a title being typed is still there when the window is folded and unfolded",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "dc432bc882159fdf0a7539e78bda7ece0f550c09eb7a7781d8eafd9048ad27af"
+    }
+  ],
+  "code_tree": "1b46f0971be9df01596e23f25ec24f63851ca5c1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab, event-write, add-line and D69 scenarios passed"
+  },
+  "evidence_sha": "8d7cb02e47c9fc4e483aadf7342442b9ebf66181",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 174,
+  "scenario_id": "app.todo.12",
+  "schema": 1,
+  "staging_id": "0ee8791b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

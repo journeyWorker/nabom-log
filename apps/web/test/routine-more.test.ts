@@ -13,7 +13,7 @@ const row = (operation: string, input: object): OutboxRow => ({
 });
 
 describe("routine.more.08: a take-off that was already made", () => {
-  test("routine.more.08: taking off an acorn that is gone ends with no acorn and no error", () => {
+  test("routine.more.08: taking off a sticker that is gone ends with no sticker and no error", () => {
     const world = applyPending(
       [
         {
@@ -22,7 +22,7 @@ describe("routine.more.08: a take-off that was already made", () => {
           color: "green",
           order: 1,
           createdOn: "2026-10-01",
-          dayRules: [{ from: "2026-10-01", days: [2] }],
+          dayRules: [{ from: "2026-10-01", days: [3] }],
         },
       ],
       [],
@@ -60,7 +60,7 @@ describe("routine.more.09: an early plan counts once", () => {
       doneOn: "2026-11-26",
     };
     const snapshot: Snapshot = { items: [...planned, early], occurrences: [], series: [] };
-    const numbers = monthNumbersOf(snapshot, [], "2026-11", "2026-11-26");
+    const numbers = monthNumbersOf(snapshot, "2026-11", "2026-11-26");
     expect(numbers.planned).toBe(11);
     expect(numbers.bonus).toBe(1);
     expect(numbers.done).toBe(0);

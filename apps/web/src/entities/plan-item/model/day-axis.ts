@@ -6,6 +6,7 @@
 import type { MouseEvent } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { hoursAndMinutes, makeTime, type ClockTime } from "~/shared/lib/clock.ts";
+import { dayStartMinutes } from "~/shared/lib/day/index.ts";
 import type { Entry } from "./entry.ts";
 
 /** An hour is 56px (`--spacing-hour`), so a quarter of an hour is 14px. */
@@ -21,8 +22,20 @@ export const MIN_MINUTES = 15;
 export const TARGET_MINUTES = Math.ceil((44 / HOUR_PX) * 60);
 /** More than this many plans at one time and the rest is `+N`. */
 export const SIDE_BY_SIDE = 2;
-/** The last time a plan can end at: five minutes before midnight, the last step of the wheel. */
-const LAST_END = DAY_MINUTES - 5;
+/** The minute of the calendar day the axis begins at: the hour the person's day begins at. */
+export const axisStart = (): number => dayStartMinutes();
+/** Where the axis ends: the next day begins, a whole day after it began. */
+export const axisEnd = (): number => axisStart() + DAY_MINUTES;
+/** The hours of the axis from its first, 24 of them: the ones past 23 are the next morning's. */
+export const axisHours = (): ReadonlyArray<number> =>
+  Array.from({ length: 24 }, (_, at) => axisStart() / 60 + at);
+/**
+ * The last time a plan that begins at `start` can end at: five minutes before midnight, the last step of the wheel, when
+ * it begins before midnight; a plan does not pass midnight (a time is a time of one calendar day). Begun after midnight
+ * it can go as far as the axis does.
+ */
+export const lastEndFor = (start: number): number =>
+  start < DAY_MINUTES ? DAY_MINUTES - 5 : axisEnd();
 
 /** The room above the first hour's line, where its label is half over the line. */
 export const AXIS_TOP_ROOM = 12;
@@ -46,10 +59,10 @@ export const blockBox = (start: number, end: number, col: number, cols: number) 
   };
 };
 
-/** `오후 2시`: the name of an hour of the axis. */
+/** `오후 2시`: the name of an hour of the axis (an hour past 23 is the next morning's: 24 is 오전 12시). */
 export const hourName = (hour: number): string =>
   m.day_hour({
-    meridiem: (hour >= 12 ? m.time_pm : m.time_am)(),
+    meridiem: (hour % 24 >= 12 ? m.time_pm : m.time_am)(),
     hour: hour % 12 === 0 ? 12 : hour % 12,
   });
 
@@ -69,13 +82,25 @@ export const overlapsBlock = (
   span: { readonly start: number; readonly end: number },
 ): boolean => blocks.some((block) => block.start < span.end && span.start < block.end);
 
-export const toPx = (minutes: number): number => (minutes / 60) * HOUR_PX;
+/** Where a minute of the axis stands, from the top of the axis (its first hour's line). */
+export const toPx = (minutes: number): number => ((minutes - axisStart()) / 60) * HOUR_PX;
+/** How tall a stretch of minutes is. */
+export const lengthPx = (minutes: number): number => (minutes / 60) * HOUR_PX;
+/** A time of day as the minutes since its calendar midnight (`07:30` is 450): a clock reading, not a place on the axis. */
 export const toMinutes = (time: ClockTime): number => {
   const { h, m } = hoursAndMinutes(time);
   return h * 60 + m;
 };
-export const toTime = (minutes: number): ClockTime =>
-  makeTime(Math.floor(minutes / 60), minutes % 60);
+/** A place on the axis as a time of day: the minutes below midnight are the next morning's (1530 is 01:30). */
+export const toTime = (minutes: number): ClockTime => {
+  const at = ((minutes % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
+  return makeTime(Math.floor(at / 60), at % 60);
+};
+/** A time of day as its place on the axis: before the hour the day begins at it is the next morning's, below midnight. */
+export const shownMinutes = (time: ClockTime): number => {
+  const at = toMinutes(time);
+  return at < axisStart() ? at + DAY_MINUTES : at;
+};
 
 export interface TimeBlock {
   readonly entry: Entry;
@@ -86,14 +111,22 @@ export interface TimeBlock {
   readonly planned?: { readonly start: number; readonly end: number };
 }
 
-/** The span a time and its end make: an hour long when the end is missing or not after the start. */
-const spanOf = (from: ClockTime, to: ClockTime | undefined): { start: number; end: number } => {
-  const start = Math.min(toMinutes(from), DAY_MINUTES - MIN_MINUTES);
-  const given = to === undefined ? undefined : toMinutes(to);
+/**
+ * The span a time and its end make on the axis: an hour long when the end is missing or not after the start. A time
+ * before the hour the day begins at is the next morning's, so it stands below midnight (`shownMinutes`); its end is on
+ * the same side, and a span that would pass the end of the axis stops there.
+ */
+export const spanOf = (
+  from: ClockTime,
+  to: ClockTime | undefined,
+): { start: number; end: number } => {
+  const start = Math.min(shownMinutes(from), axisEnd() - MIN_MINUTES);
+  const given =
+    to === undefined ? undefined : toMinutes(to) + (start >= DAY_MINUTES ? DAY_MINUTES : 0);
   const end =
     given !== undefined && given > start
-      ? Math.min(given, DAY_MINUTES)
-      : Math.min(start + NEW_MINUTES, DAY_MINUTES);
+      ? Math.min(given, axisEnd())
+      : Math.min(start + NEW_MINUTES, axisEnd());
   return { start, end };
 };
 
@@ -187,25 +220,26 @@ export const newSlot = (
   minutes: number,
   blocks: ReadonlyArray<TimeBlock>,
 ): { readonly start: number; readonly end: number } => {
-  let start = Math.min(
-    Math.floor(minutes / SNAP_MINUTES) * SNAP_MINUTES,
-    DAY_MINUTES - SNAP_MINUTES,
-  );
+  let start = Math.min(Math.floor(minutes / SNAP_MINUTES) * SNAP_MINUTES, axisEnd() - SNAP_MINUTES);
   for (;;) {
     const over = blocks.find((block) => block.start <= start && start < block.end);
     if (over === undefined) break;
     start = over.end;
   }
-  start = Math.min(start, DAY_MINUTES - MIN_MINUTES);
+  start = Math.min(start, axisEnd() - MIN_MINUTES);
+  const last = lastEndFor(start);
   const next = Math.min(
-    DAY_MINUTES,
+    axisEnd(),
     ...blocks.filter((block) => block.start > start).map((block) => block.start),
   );
-  const end = Math.min(start + NEW_MINUTES, next, LAST_END);
-  return { start, end: Math.max(end, Math.min(start + MIN_MINUTES, LAST_END)) };
+  const end = Math.min(start + NEW_MINUTES, next, last);
+  return { start, end: Math.max(end, Math.min(start + MIN_MINUTES, last)) };
 };
 
-/** Where the axis starts to be shown: an hour before now (today), or before the first plan, or at 8 in the morning. */
+/**
+ * Where the axis starts to be shown: an hour before now (today), or before the first plan, or at 8 in the morning; never
+ * before the axis begins (the hour the day begins at).
+ */
 export const firstSight = (
   today: boolean,
   now: number,
@@ -216,5 +250,5 @@ export const firstSight = (
     undefined,
   );
   const at = today ? now : (first ?? 8 * 60 + 60);
-  return Math.max(0, at - 60);
+  return Math.max(axisStart(), at - 60);
 };

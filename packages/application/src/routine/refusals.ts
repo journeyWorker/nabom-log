@@ -32,6 +32,12 @@ export const routineFailureOf = (reason: RoutineRefusal, id: string) => {
         message: "the routine did not exist yet on that day",
         field: "/on",
       });
+    case "not-planned":
+      return new InputInvalid({
+        message:
+          "the routine is not planned on that day: change its weekdays, or make it a routine with no weekday",
+        field: "/on",
+      });
     case "sticker-exists":
       return new StickerConflict({ message: "the routine already has a sticker on that day" });
     case "sticker-missing":
@@ -66,6 +72,11 @@ export const routineFailureOf = (reason: RoutineRefusal, id: string) => {
     case "rest-sticker":
       return new RestPeriodConflict({
         message: "a day in it already has a sticker: take the sticker off first, then rest",
+      });
+    case "rest-anyday":
+      return new InputInvalid({
+        message: "a routine with no weekday has no days to rest: choose a routine with weekdays",
+        field: "/routines",
       });
   }
 };

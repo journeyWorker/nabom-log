@@ -1,3 +1,4 @@
 export { useWindowClass, type WindowClass, type WindowSize } from "./window-class.ts";
 export { placeBeside, type Box, type Placement } from "./place-beside.ts";
 export { lastPressedBox, watchPresses } from "./last-pressed.ts";
+export { useOnline } from "./online.ts";

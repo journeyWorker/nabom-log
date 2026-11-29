@@ -1,4 +1,5 @@
 import { addDaysTo, spanDays } from "../calendar.ts";
+import { isDawn } from "../day-start.ts";
 import type { MidLandDay, MidPart, ShortHour } from "./model.ts";
 
 /** What a rain notice is about: rain, snow, or either (rain and snow, or a forecast that says both). */
@@ -29,6 +30,8 @@ export interface OutdoorPlan {
   readonly end?: string;
   /** The city, county or district its forecast is read for. */
   readonly region: string;
+  /** The hour the person's day begins at (D65): a time before it is the next morning's, so its forecast is the next calendar day's. */
+  readonly dayStart?: number;
 }
 
 /** The forecast a notice is judged against: every hour of the short-term forecast and every day of the mid-term one. */
@@ -98,7 +101,9 @@ const noticeOnDay = (
 ): RainNotice | undefined => {
   const hours = forecast.hours.filter((hour) => hour.on === day);
   const [from, until] = intervalOn(plan, day);
-  if (after !== undefined && day === after.day && until <= after.minute) return undefined;
+  // minutes counted from the midnight of the day `after` is in, which is the day of the person and may be yesterday
+  if (after !== undefined && spanDays(after.day, day) * 1440 + until <= after.minute)
+    return undefined;
   if (hours.length > 0) {
     const kind = joinKinds(
       hours.flatMap((hour) => {
@@ -126,18 +131,24 @@ const noticeOnDay = (
  * third hour is read where it overlaps the plan). Where the short-term forecast does not reach, the mid-term is read for
  * the half of the day the plan is in (the whole day from the eighth day on): 60 percent or more, or `비`, `눈` or `소나기` in
  * its wording. A plan with no time is read from six in the morning to ten at night, and in the mid-term in both halves.
- * The app and the server both ask this, so they say the same. `after` leaves out what has already passed today.
+ * The app and the server both ask this, so they say the same. `after` leaves out what has already passed: the day the
+ * person is in and the minute of it, counted from that day's calendar midnight (past 1440 in the hours after midnight
+ * before the day begins). A plan at a time before the hour its person's day begins is the next morning's: it is judged
+ * on the next calendar day, and the notice still names the day the plan is on.
  */
 export const rainNoticeOf = (
   plan: OutdoorPlan,
   forecast: RainForecast,
   after?: { readonly day: string; readonly minute: number },
 ): RainNotice | undefined => {
-  const last = plan.through ?? plan.on;
-  const days = Math.min(spanDays(plan.on, last), 10);
+  const dawn =
+    plan.start !== undefined && plan.dayStart !== undefined && isDawn(plan.start, plan.dayStart);
+  const judged = dawn ? { ...plan, on: addDaysTo(plan.on, 1) } : plan;
+  const last = judged.through ?? judged.on;
+  const days = Math.min(spanDays(judged.on, last), 10);
   for (let ahead = 0; ahead <= days; ahead += 1) {
-    const found = noticeOnDay(plan, addDaysTo(plan.on, ahead), forecast, after);
-    if (found !== undefined) return found;
+    const found = noticeOnDay(judged, addDaysTo(judged.on, ahead), forecast, after);
+    if (found !== undefined) return dawn ? { ...found, on: plan.on } : found;
   }
   return undefined;
 };

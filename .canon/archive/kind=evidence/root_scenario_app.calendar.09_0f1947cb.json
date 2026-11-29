@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:27:46.059961Z",
+  "attachments": [
+    {
+      "case": "app.calendar.09: what a day tile holds fits in it > app.calendar.09: at 390×740 no tile has more in it than its height holds, and the places and +N do not touch",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "4e9c2540328039261f95dbbad4598c923f6504e1c52a203ba368c4d4955d37fa"
+    },
+    {
+      "case": "app.calendar.09: what a day tile holds fits in it > app.calendar.09: at 690×740 no tile has more in it than its height holds, and the places and +N do not touch",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "4e9c2540328039261f95dbbad4598c923f6504e1c52a203ba368c4d4955d37fa"
+    },
+    {
+      "case": "app.calendar.09: what a day tile holds fits in it > app.calendar.09: at 390×844 no tile has more in it than its height holds, and the places and +N do not touch",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "4e9c2540328039261f95dbbad4598c923f6504e1c52a203ba368c4d4955d37fa"
+    }
+  ],
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "app.calendar.09",
+  "schema": 1,
+  "staging_id": "31dabd23",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

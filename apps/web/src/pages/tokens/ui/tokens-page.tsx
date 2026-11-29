@@ -2,18 +2,9 @@ import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import type { AccessToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { openerProps, useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
+import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
-import {
-  Button,
-  ConfirmDialog,
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  ErrorState,
-  AppBar,
-  Skeleton,
-} from "~/shared/ui/index.ts";
+import { AddLine, ConfirmDialog, ErrorState, AppBar, Skeleton } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { TokenFailure, useTokens } from "../model/use-tokens.ts";
 import { TokenRow } from "./token-row.tsx";
@@ -21,6 +12,9 @@ import { MotionRows } from "~/shared/ui/motion/index.ts";
 
 /** How many keys a person may have that are not past their day (the server's limit; a key past its day is not counted). */
 const LIMIT = 5;
+
+/** A key's name is 20 letters at most. */
+const NAME_MAX = 20;
 
 const LIST = "overflow-hidden rounded-surface border border-border bg-card";
 
@@ -83,30 +77,16 @@ export function TokensPage() {
       />
       <div className="flex flex-col gap-4 px-page pt-4">
         <p className="text-label text-muted-foreground">{m.tokens_intro()}</p>
-        <div className="flex flex-col gap-2">
-          <Button
-            {...openerProps("create")}
-            size="primary"
-            className="w-full"
-            disabled={!online || full}
-            onClick={() => {
-              remember("create");
-              void navigate({ to: "/settings/tokens/new" });
-            }}
-          >
-            {m.tokens_create()}
-          </Button>
-          {!online && (
-            <p role="status" className="text-center text-label text-muted-foreground">
-              {m.tokens_offline()}
-            </p>
-          )}
-          {online && full && (
-            <p role="status" className="text-center text-label text-muted-foreground">
-              {m.tokens_limit()}
-            </p>
-          )}
-        </div>
+        {!online && (
+          <p role="status" className="text-center text-label text-muted-foreground">
+            {m.tokens_offline()}
+          </p>
+        )}
+        {online && full && (
+          <p role="status" className="text-center text-label text-muted-foreground">
+            {m.tokens_limit()}
+          </p>
+        )}
         {revokeError !== undefined && (
           <p role="alert" className="text-label text-muted-foreground">
             {revokeError}
@@ -122,16 +102,7 @@ export function TokensPage() {
             onRetry={retry}
           />
         )}
-        {tokens?.length === 0 && (
-          <Empty className="flex-none px-page py-10">
-            <EmptyHeader>
-              <EmptyTitle className="text-body font-normal text-muted-foreground">
-                {m.tokens_empty()}
-              </EmptyTitle>
-            </EmptyHeader>
-          </Empty>
-        )}
-        {live.length > 0 && (
+        {tokens !== undefined && (
           <ul className={LIST}>
             <MotionRows>
               {live.map((token) => (
@@ -144,6 +115,18 @@ export function TokensPage() {
                 />
               ))}
             </MotionRows>
+            {online && !full && (
+              <AddLine
+                label={m.tokens_create()}
+                rows={live.length}
+                maxLength={NAME_MAX}
+                onAdd={(name) => {
+                  remember("create");
+                  void navigate({ to: "/settings/tokens/new", search: { name } });
+                  return true;
+                }}
+              />
+            )}
           </ul>
         )}
         {expired.length > 0 && (

@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:29:32.902517Z",
+  "attachments": [
+    {
+      "case": "app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday > app.design.21: the weekday names over the grid: 일 is holiday, 토 is saturday, the others are quiet",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    },
+    {
+      "case": "app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday > app.design.21: in 2026-10 the numbers of 일요일 and of 한글날 are red, 토요일 is blue, and the holiday's cell is named 공휴일 한글날",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    },
+    {
+      "case": "app.design.21: C-406: Sunday and holidays are the red, Saturday the blue, and a reader is told a holiday > app.design.21: today keeps the green whatever its weekday, and a pressed cell does not keep the red on the selected face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    }
+  ],
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 261,
+  "scenario_id": "app.design.21",
+  "schema": 1,
+  "staging_id": "dfaf33b0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

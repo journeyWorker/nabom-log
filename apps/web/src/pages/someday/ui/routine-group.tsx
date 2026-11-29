@@ -2,8 +2,8 @@ import { daysLabel, plannedDays, RoutineDot, useRoutines } from "~/entities/rout
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { Button, ListRow } from "~/shared/ui/index.ts";
-import { EmptyTile, ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
+import { AddLine, Button, ListRow } from "~/shared/ui/index.ts";
+import { ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
 import { TILE, TileGroup } from "./tile-group.tsx";
 
 /** What names `루틴 추가` for the focus to come back to when the page it opens is left. */
@@ -18,10 +18,13 @@ export function RoutineGroup({
   selected,
   onOpen,
   onAdd,
+  onAddNamed,
 }: {
   readonly selected: string | undefined;
   readonly onOpen: (id: string) => void;
   readonly onAdd: () => void;
+  /** A name typed on the group's last line: the form that adds a routine opens with it. */
+  readonly onAddNamed: (name: string) => void;
 }) {
   const { routines, status, refetch } = useRoutines();
   const listed = routines.filter((routine) => routine.archivedFrom === undefined);
@@ -45,9 +48,6 @@ export function RoutineGroup({
       {status === "error" && (
         <ReadFailedTile message={m.someday_routines_load()} onRetry={refetch} />
       )}
-      {status === "success" && listed.length === 0 && (
-        <EmptyTile>{m.someday_routines_empty()}</EmptyTile>
-      )}
       {listed.map((routine) => (
         <li
           key={routine.id}
@@ -63,6 +63,17 @@ export function RoutineGroup({
           />
         </li>
       ))}
+      {status === "success" && (
+        <AddLine
+          className={`${TILE} bg-tile`}
+          label={m.someday_routine_line()}
+          rows={listed.length}
+          onAdd={(name) => {
+            onAddNamed(name);
+            return true;
+          }}
+        />
+      )}
     </TileGroup>
   );
 }

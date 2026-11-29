@@ -4,9 +4,11 @@ import {
   profileGet,
   profilesUpdate,
   queryKeyOf,
+  type Profile,
   rainNoticesList,
   send,
 } from "~/shared/api/index.ts";
+import { dayStartHour } from "~/shared/lib/day/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
 import { useProfile, weatherDaysOptions } from "./queries.ts";
 
@@ -32,7 +34,10 @@ export const useHomeRegion = () => {
       }
       // the server has the place: the profile says so at once (no read to wait for), and the place's weather is read now
       // (its own key, so nothing read for no place or for another is shown), whatever screen is open, ready when the day is
-      client.setQueryData(queryKeyOf(profileGet), { id: "me", homeRegion: chosen });
+      client.setQueryData<Profile>(queryKeyOf(profileGet), (held) => ({
+        ...(held ?? { id: "me", dayStart: dayStartHour() }),
+        homeRegion: chosen,
+      }));
       void client.prefetchQuery(weatherDaysOptions(chosen));
       await Promise.all([
         client.invalidateQueries({ queryKey: [profileGet.name] }),

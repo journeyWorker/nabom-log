@@ -1,10 +1,10 @@
 import { Schema } from "effect";
 import { bonusCount } from "./bonus.ts";
-import { compareDays, monthBounds } from "./calendar.ts";
+import { compareDays, monthBounds, monthOfDay } from "./calendar.ts";
 import { Day, Month } from "./day.ts";
 import type { DayState, PhotoState } from "./record/state.ts";
 import { EmotionId, PhotoId } from "./record/values.ts";
-import { routineAchievement } from "./routine/metrics.ts";
+import { doneDays, routineAchievement } from "./routine/metrics.ts";
 import type { RestRow, RoutineState, StickerState } from "./routine/state.ts";
 import { RoutineId } from "./routine/values.ts";
 import { completion, type OccurrenceFact, recovered } from "./schedule/metrics.ts";
@@ -27,8 +27,6 @@ export interface PlanSources {
   readonly occurrences: ReadonlyArray<OccurrenceFact>;
   /** What was recorded on occurrences done in the month, whatever day the rule made them. */
   readonly overrides: ReadonlyArray<OverrideState>;
-  /** The stickers of the month. */
-  readonly stickers: ReadonlyArray<StickerState>;
 }
 
 export const PlanNumbers = Schema.Struct({
@@ -39,12 +37,14 @@ export const PlanNumbers = Schema.Struct({
   open: Schema.Int,
   /** Plans postponed at least once that were done in the month. */
   recovered: Schema.Int,
-  /** Plans done before their day and "more" stickers of the month. In no `planned`. */
+  /** Plans done before their day. In no `planned`. A routine's sticker is never one (D68). */
   bonus: Schema.Int,
+  /** To-dos of the someday list ticked in the month (D69): they have no day, and are in no `planned`, no `done` and no calendar. */
+  todos: Schema.Int,
 });
 export type PlanNumbers = typeof PlanNumbers.Type;
 
-/** `planned`, `done`, `open`, `recovered` and `bonus` of a month as of a day. */
+/** `planned`, `done`, `open`, `recovered`, `bonus` and `todos` of a month as of a day. */
 export const planNumbers = (sources: PlanSources): PlanNumbers => {
   const period = monthBounds(sources.month);
   const { planned, done, open } = completion(
@@ -58,20 +58,29 @@ export const planNumbers = (sources: PlanSources): PlanNumbers => {
     done,
     open,
     recovered: recovered(sources.items, sources.month),
-    bonus: bonusCount(sources.items, sources.stickers, sources.overrides, sources.month),
+    bonus: bonusCount(sources.items, sources.overrides, sources.month),
+    todos: sources.items.filter(
+      (item) =>
+        item.placement.kind === "someday" &&
+        item.outcome === "done" &&
+        item.somedayDoneOn !== undefined &&
+        monthOfDay(item.somedayDoneOn) === sources.month,
+    ).length,
   };
 };
 
 export const RoutineNumbers = Schema.Struct({
   routineId: RoutineId,
-  /** The occurrences from the first of the month through the day it is as of (or the last of the month). */
+  /** The occurrences from the first of the month through the day it is as of (or the last of the month). 0 for a routine with no weekday. */
   occurrences: Schema.Int,
-  /** The occurrences with a `planned` sticker. */
+  /** The occurrences with a sticker. */
   stuck: Schema.Int,
+  /** The days of the month through the day it is as of the routine has a sticker on, whatever the weekdays (D68). */
+  done: Schema.Int,
 });
 export type RoutineNumbers = typeof RoutineNumbers.Type;
 
-/** For each routine that had an occurrence in the month: the occurrences and how many have a sticker. In the routines' order. */
+/** For each routine that had an occurrence or a day done in the month: the numbers, in the routines' order. */
 export const routineNumbers = (
   routines: ReadonlyArray<RoutineState>,
   rests: ReadonlyArray<RestRow>,
@@ -82,14 +91,19 @@ export const routineNumbers = (
   routines
     .toSorted((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
     .flatMap((routine) => {
+      const own = stickers.filter((sticker) => sticker.routineId === routine.id);
+      const period = monthBounds(month);
       const { occurrences, stuck } = routineAchievement(
         [routine],
         rests.filter((rest) => rest.routineId === routine.id),
-        stickers.filter((sticker) => sticker.routineId === routine.id),
-        monthBounds(month),
+        own,
+        period,
         asOf,
       );
-      return occurrences === 0 ? [] : [{ routineId: routine.id, occurrences, stuck }];
+      const done = doneDays(own, routine.id, period, asOf);
+      return occurrences === 0 && done === 0
+        ? []
+        : [{ routineId: routine.id, occurrences, stuck, done }];
     });
 
 export const MoodCount = Schema.Struct({ emotionId: EmotionId, days: Schema.Int });

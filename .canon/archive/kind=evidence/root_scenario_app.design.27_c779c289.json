@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:29:58.000146Z",
+  "attachments": [
+    {
+      "case": "app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it > app.design.27: the day's page opened by its address has the date's heading, which can be focused and draws no ring",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    },
+    {
+      "case": "app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it > app.design.27: a page of the forms (쉬기) starts with its title in focus",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    }
+  ],
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 267,
+  "scenario_id": "app.design.27",
+  "schema": 1,
+  "staging_id": "a472ce9a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

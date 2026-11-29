@@ -1,5 +1,5 @@
 import { m } from "~/shared/i18n/index.ts";
-import { formatShort, todayOf } from "~/shared/lib/dates.ts";
+import { dateOf, formatShort } from "~/shared/lib/dates.ts";
 import { ErrorState, PageShell, Skeleton, Spinner } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { useExport } from "../model/use-export.ts";
@@ -75,7 +75,7 @@ export function ExportPage() {
           {view.export.expiresAt !== undefined && (
             <p className="text-label text-muted-foreground">
               {m.backup_export_ready_until({
-                date: formatShort(todayOf(new Date(view.export.expiresAt))),
+                date: formatShort(dateOf(new Date(view.export.expiresAt))),
               })}
             </p>
           )}

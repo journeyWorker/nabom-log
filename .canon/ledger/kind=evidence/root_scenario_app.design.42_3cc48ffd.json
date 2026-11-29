@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:30:36.479440Z",
+  "attachments": [
+    {
+      "case": "app.design.42: 일정 화면의 할 일 적기 칸은 자기 테두리가 없고 타일 안쪽 12px에서 끝나며 눌린 것은 타일의 선 하나다 > app.design.42: 일정 화면의 할 일 적기 칸은 자기 테두리가 없고 타일 안쪽 12px에서 끝나며 눌린 것은 타일의 선 하나다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    }
+  ],
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 276,
+  "scenario_id": "app.design.42",
+  "schema": 1,
+  "staging_id": "76548cd6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

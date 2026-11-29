@@ -86,13 +86,12 @@ export type PlanItemChange = typeof PlanItemChange.Type;
 
 /**
  * `today` is the day the person pressed it, in their time zone: the server dates the done from it and from the plan.
- * A plan on the someday list is done today as a new plan (put on today and done in one write, a bonus that was never in
- * the day's plan): `newId` is the id it is made with, made by the device so that a retry is the same plan. The answer is that plan.
+ * A to-do on the someday list is done where it is (D69): it stays on the list with no day, and is in no day, no calendar and
+ * no rate; `today` is only the month it is counted in. The answer is the same item, done.
  */
 export const CompletePlanItem = Schema.Struct({
   id: PlanItemId,
   today: Day,
-  newId: Schema.optionalKey(PlanItemId),
 });
 export type CompletePlanItem = typeof CompletePlanItem.Type;
 

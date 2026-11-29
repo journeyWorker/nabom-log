@@ -123,12 +123,6 @@ describe("the numbers of a month", () => {
       start: today,
     });
     await send("POST", `/v1/plan-series/${series}/occurrences/${today}/complete`, { today });
-    getState(today).routine.stickers.push({
-      id: newId("stk"),
-      routineId: newId("rtn"),
-      on: today,
-      kind: "more",
-    } as never);
   };
 
   test("the device counts what the server counts from the same records", async () => {
@@ -145,16 +139,17 @@ describe("the numbers of a month", () => {
       occurrences: occurrences.body.data.items,
       series: [],
     } as unknown as Snapshot;
-    const device = monthNumbersOf(snapshot, getState(today).routine.stickers, month, today);
+    const device = monthNumbersOf(snapshot, month, today);
     expect(device).toEqual({
       planned: server?.["planned"],
       done: server?.["done"],
       open: server?.["open"],
       recovered: server?.["recovered"],
       bonus: server?.["bonus"],
+      todos: server?.["todos"],
     });
     // open and done today and the repeat; the postponed one and the early ones are in no denominator
-    expect(device).toEqual({ planned: 3, done: 2, open: 1, recovered: 1, bonus: 3 });
+    expect(device).toEqual({ planned: 3, done: 2, open: 1, recovered: 1, bonus: 2, todos: 0 });
   });
 
   test("a repeat's occurrence of next month done early today is a bonus of this month on the device too", async () => {
@@ -178,7 +173,7 @@ describe("the numbers of a month", () => {
       occurrences: occurrences.body.data.items,
       series: [],
     } as unknown as Snapshot;
-    const device = monthNumbersOf(snapshot, getState(today).routine.stickers, month, today);
+    const device = monthNumbersOf(snapshot, month, today);
     expect(server?.["bonus"]).toBe(1);
     expect(device.bonus).toBe(server?.["bonus"]);
   });

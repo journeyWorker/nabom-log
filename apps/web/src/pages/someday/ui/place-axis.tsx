@@ -3,8 +3,10 @@ import {
   AXIS_TOP_ROOM,
   blockBox,
   blockOf,
-  DAY_MINUTES,
+  axisHours,
+  axisStart,
   hourName,
+  lastEndFor,
   layoutDay,
   minuteOfPress,
   NEW_MINUTES,
@@ -25,16 +27,14 @@ import { cx } from "~/shared/lib/cx.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-/** The last end a plan put here has: five minutes before midnight, the last step of the wheel. */
-const LAST_END = DAY_MINUTES - 5;
 /** The axis opens with this hour at its top, when nothing is put on it. */
 const OPENS_AT = 7;
 
-/** Where a press at the half hour of `hour` puts a plan: an hour long, or what is left of the day. */
+/** Where a press at the half hour of `hour` puts a plan: an hour long, or what is left of the day (a plan does not pass midnight). */
 const slotOf = (hour: number, minute: number): Span => {
-  const start = Math.min(hour * 60 + minute, LAST_END - SNAP_MINUTES);
-  return { start, end: Math.min(start + NEW_MINUTES, LAST_END) };
+  const last = lastEndFor(hour * 60 + minute);
+  const start = Math.min(hour * 60 + minute, last - SNAP_MINUTES);
+  return { start, end: Math.min(start + NEW_MINUTES, lastEndFor(start)) };
 };
 
 /** The block of the plan that was put: its title, its time and the handles at its ends, which are dragged to a quarter of an hour. */
@@ -167,7 +167,7 @@ export function PlaceAxis({
     const element = scroller.current;
     if (element === null) return;
     const at = first ?? (today ? now : OPENS_AT * 60);
-    element.scrollTop = toPx(Math.max(0, at - 60));
+    element.scrollTop = toPx(Math.max(axisStart(), at - 60));
     // the scroll is set when the day is chosen, not as the plan or the clock moves
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [day]);
@@ -188,7 +188,7 @@ export function PlaceAxis({
         className="relative"
         style={{ paddingTop: AXIS_TOP_ROOM }}
       >
-        {HOURS.map((hour) => (
+        {axisHours().map((hour) => (
           <Pressable
             key={hour}
             disabled={!holding}

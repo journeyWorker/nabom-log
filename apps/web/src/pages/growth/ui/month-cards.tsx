@@ -10,7 +10,7 @@ import { useOnline } from "~/widgets/app-shell/index.ts";
 import type { Cards } from "../model/use-growth.ts";
 import { Card } from "./card.tsx";
 
-/** The share of a routine's occurrences that have a sticker, as the length of its bar: no minimum, nothing added. */
+/** The share of a routine's occurrences that have a sticker, as the length of its bar: no minimum, nothing added. A routine with no weekday has none. */
 const barWidth = (stuck: number, occurrences: number): string =>
   `${occurrences === 0 ? 0 : (stuck / occurrences) * 100}%`;
 
@@ -101,19 +101,24 @@ export function MonthCards({
                   <div className="flex items-center gap-2">
                     <RoutineDot color={routine.color} />
                     <span className="tabular text-body">
-                      {m.growth_routine_row({
-                        name: routine.name,
-                        stuck: row.stuck,
-                        occurrences: row.occurrences,
-                      })}
+                      {row.occurrences === 0
+                        ? m.growth_routine_done({ name: routine.name, days: row.done })
+                        : m.growth_routine_row({
+                            name: routine.name,
+                            stuck: row.stuck,
+                            occurrences: row.occurrences,
+                          })}
                     </span>
                   </div>
-                  <div aria-hidden className="h-2 overflow-hidden rounded-full bg-card">
-                    <div
-                      className="h-full rounded-full bg-brand"
-                      style={{ width: barWidth(row.stuck, row.occurrences) }}
-                    />
-                  </div>
+                  {/* a routine with no weekday has no days to fill: only the number of days it was done */}
+                  {row.occurrences > 0 && (
+                    <div aria-hidden className="h-2 overflow-hidden rounded-full bg-card">
+                      <div
+                        className="h-full rounded-full bg-brand"
+                        style={{ width: barWidth(row.stuck, row.occurrences) }}
+                      />
+                    </div>
+                  )}
                 </li>
               );
             })}

@@ -129,10 +129,10 @@ Feature: app feedback
   @case:failure
   @flow:feedback-report.F5
   @app.feedback.12
-  Scenario: 하루 101번째 제보는 다시 보내지 않는 거절이고 자정이 지나면 받으며 다른 사람은 영향이 없다
+  Scenario: 하루 101번째 제보는 다시 보내지 않는 거절이고 그 사람의 하루가 시작하면 받으며 다른 사람은 영향이 없다
     Given 한 사람이 오늘 제보를 100건 보냈다
-    When 101번째를 보내고 프로필 시간대의 자정 전후에 다시 보낸다
-    Then 101번째는 FEEDBACK_COUNT_TOO_LARGE 429이고 다시 보내지 말라는 뜻이며 Retry-After가 없고 자정이 지나면 받고 다른 사람은 받는다
+    When 101번째를 보내고 그 사람의 하루 시작 시각(기본 6시) 전후에 다시 보낸다
+    Then 101번째는 FEEDBACK_COUNT_TOO_LARGE 429이고 다시 보내지 말라는 뜻이며 Retry-After가 없고 하루가 시작하면 받고 다른 사람은 받는다
 
   # canon: {"schema":1,"at":"2026-11-26T01:52:18Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:app

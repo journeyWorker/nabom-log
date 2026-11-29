@@ -1,8 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import { MAX_CHILDREN, type ItemParent } from "@nabom/domain";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   datedEntries,
+  KindCircle,
   placeAddress,
   placedAt,
   useChildren,
@@ -12,17 +13,8 @@ import {
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
-import { IconPlus } from "~/shared/ui/art/index.ts";
-import {
-  Button,
-  InlineField,
-  Pressable,
-  RoundCheck,
-  SectionTitle,
-  showToast,
-} from "~/shared/ui/index.ts";
+import { AddLine, Button, Pressable, SectionTitle, showToast } from "~/shared/ui/index.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { TITLE_MAX } from "../model/schedule-fields.ts";
 
 /** The parent a to-do of this row hangs on: the plan's chain (its first plan), or the day of a repeat. */
 export const parentOf = (entry: Entry): ItemParent =>
@@ -63,7 +55,6 @@ export function TodosSection({
   const kids = useChildren(entry.childKey);
   const { columns } = useWindowClass();
   const navigate = useNavigate();
-  const [title, setTitle] = useState("");
   const event = entry.category === "anniversary";
   const items = kids.items ?? [];
   const done = items.filter((item) => item.outcome === "done").length;
@@ -99,17 +90,6 @@ export function TodosSection({
     if (row !== undefined) void actions.toggle(row);
     else if (item.outcome === "open") void actions.checkSomeday(item);
   };
-  const add = (): void => {
-    const trimmed = title.trim();
-    if (trimmed === "" || full) return;
-    setTitle("");
-    void actions
-      .addToSomeday({ title: trimmed, category: "todo", parent: parentOf(entry) })
-      .then((kept) => {
-        if (!kept) setTitle((now) => (now === "" ? trimmed : now));
-      });
-  };
-
   const head = event ? m.plan_todos_event() : m.plan_todos_plan();
   const action = event ? m.plan_todo_place() : m.plan_todo_place_apart();
   return (
@@ -140,12 +120,7 @@ export function TodosSection({
                 onClick={() => toggle(item)}
                 className="flex size-target shrink-0 items-center justify-center rounded-full"
               >
-                <RoundCheck
-                  checked={checked}
-                  tabIndex={-1}
-                  aria-hidden
-                  className="pointer-events-none"
-                />
+                <KindCircle category={item.category} done={checked} />
               </Pressable>
               <div className="flex min-w-0 flex-1 flex-col py-1">
                 <span className={cx("break-words text-body", checked && "text-muted-foreground")}>
@@ -174,33 +149,14 @@ export function TodosSection({
             </li>
           );
         })}
-        <li className="overflow-hidden rounded-chip bg-tile first:rounded-t-group last:rounded-b-group">
-          {/* not a form: this section stands inside the plan's own form, and Enter here writes the line, not the plan */}
-          <div
-            onKeyDown={(press) => {
-              if (press.key !== "Enter") return;
-              press.preventDefault();
-              add();
-            }}
-            className="flex min-h-row items-center gap-1 pr-3 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline"
-          >
-            <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
-              <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <IconPlus size={20} />
-              </span>
-            </span>
-            <label className="flex min-h-row min-w-0 flex-1 items-center">
-              <InlineField
-                label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-                placeholder={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-                enterKeyHint="done"
-                value={title}
-                onValueChange={setTitle}
-                maxLength={TITLE_MAX}
-              />
-            </label>
-          </div>
-        </li>
+        <AddLine
+          className="overflow-hidden rounded-chip bg-tile first:rounded-t-group last:rounded-b-group"
+          label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+          rows={items.length}
+          onAdd={(title) =>
+            !full && actions.addToSomeday({ title, category: "todo", parent: parentOf(entry) })
+          }
+        />
       </ul>
       {full && <p className="text-caption text-muted-foreground">{m.plan_todos_full()}</p>}
       {event && unplaced.length > 0 && (

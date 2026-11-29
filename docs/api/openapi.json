@@ -6642,6 +6642,11 @@
                                 "minimum": -9007199254740991,
                                 "maximum": 9007199254740991
                               },
+                              "todos": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
                               "routines": {
                                 "type": "array",
                                 "items": {
@@ -6659,12 +6664,18 @@
                                       "type": "integer",
                                       "minimum": -9007199254740991,
                                       "maximum": 9007199254740991
+                                    },
+                                    "done": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
                                     }
                                   },
                                   "required": [
                                     "routineId",
                                     "occurrences",
-                                    "stuck"
+                                    "stuck",
+                                    "done"
                                   ],
                                   "additionalProperties": true
                                 }
@@ -6760,7 +6771,8 @@
                               "done",
                               "open",
                               "recovered",
-                              "bonus"
+                              "bonus",
+                              "todos"
                             ],
                             "additionalProperties": true
                           }
@@ -7085,6 +7097,11 @@
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
                                 },
+                                "todos": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
                                 "routines": {
                                   "type": "array",
                                   "items": {
@@ -7102,12 +7119,18 @@
                                         "type": "integer",
                                         "minimum": -9007199254740991,
                                         "maximum": 9007199254740991
+                                      },
+                                      "done": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
                                       }
                                     },
                                     "required": [
                                       "routineId",
                                       "occurrences",
-                                      "stuck"
+                                      "stuck",
+                                      "done"
                                     ],
                                     "additionalProperties": true
                                   }
@@ -7203,7 +7226,8 @@
                                 "done",
                                 "open",
                                 "recovered",
-                                "bonus"
+                                "bonus",
+                                "todos"
                               ],
                               "additionalProperties": true
                             }
@@ -12794,8 +12818,7 @@
                                         "type": "integer",
                                         "minimum": 0,
                                         "maximum": 6
-                                      },
-                                      "minItems": 1
+                                      }
                                     }
                                   },
                                   "required": [
@@ -13149,8 +13172,7 @@
                                           "type": "integer",
                                           "minimum": 0,
                                           "maximum": 6
-                                        },
-                                        "minItems": 1
+                                        }
                                       }
                                     },
                                     "required": [
@@ -13440,8 +13462,7 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 6
-                    },
-                    "minItems": 1
+                    }
                   },
                   "today": {
                     "type": "string"
@@ -13516,8 +13537,7 @@
                                   "type": "integer",
                                   "minimum": 0,
                                   "maximum": 6
-                                },
-                                "minItems": 1
+                                }
                               }
                             },
                             "required": [
@@ -13798,8 +13818,7 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 6
-                    },
-                    "minItems": 1
+                    }
                   },
                   "today": {
                     "type": "string"
@@ -13871,8 +13890,7 @@
                                   "type": "integer",
                                   "minimum": 0,
                                   "maximum": 6
-                                },
-                                "minItems": 1
+                                }
                               }
                             },
                             "required": [
@@ -14202,8 +14220,7 @@
                                   "type": "integer",
                                   "minimum": 0,
                                   "maximum": 6
-                                },
-                                "minItems": 1
+                                }
                               }
                             },
                             "required": [
@@ -14765,20 +14782,12 @@
                               },
                               "on": {
                                 "type": "string"
-                              },
-                              "kind": {
-                                "type": "string",
-                                "enum": [
-                                  "planned",
-                                  "more"
-                                ]
                               }
                             },
                             "required": [
                               "id",
                               "routineId",
-                              "on",
-                              "kind"
+                              "on"
                             ],
                             "additionalProperties": true
                           }
@@ -15080,20 +15089,12 @@
                                 },
                                 "on": {
                                   "type": "string"
-                                },
-                                "kind": {
-                                  "type": "string",
-                                  "enum": [
-                                    "planned",
-                                    "more"
-                                  ]
                                 }
                               },
                               "required": [
                                 "id",
                                 "routineId",
-                                "on",
-                                "kind"
+                                "on"
                               ],
                               "additionalProperties": true
                             }
@@ -15332,7 +15333,7 @@
       },
       "post": {
         "operationId": "stickers.create.post",
-        "summary": "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+        "summary": "Stick a routine on a day that has come: one of its occurrences, or any day when it has no weekday",
         "requestBody": {
           "content": {
             "application/json": {
@@ -15388,20 +15389,12 @@
                         },
                         "on": {
                           "type": "string"
-                        },
-                        "kind": {
-                          "type": "string",
-                          "enum": [
-                            "planned",
-                            "more"
-                          ]
                         }
                       },
                       "required": [
                         "id",
                         "routineId",
-                        "on",
-                        "kind"
+                        "on"
                       ],
                       "additionalProperties": true
                     },
@@ -20137,7 +20130,7 @@
     "/v1/plan-items/{id}/complete": {
       "post": {
         "operationId": "plan-items.complete.post",
-        "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+        "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is done where it is and stays on the list with no day",
         "requestBody": {
           "content": {
             "application/json": {
@@ -20148,9 +20141,6 @@
                     "type": "string"
                   },
                   "today": {
-                    "type": "string"
-                  },
-                  "newId": {
                     "type": "string"
                   }
                 },
@@ -31405,7 +31395,7 @@
     "/v1/profiles/{id}": {
       "get": {
         "operationId": "profiles.get.get",
-        "summary": "Your profile: the city, county or district you live in",
+        "summary": "Your profile: the city, county or district you live in, and the hour your day begins at",
         "responses": {
           "200": {
             "description": "ok",
@@ -31431,10 +31421,16 @@
                         },
                         "homeRegion": {
                           "type": "string"
+                        },
+                        "dayStart": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 23
                         }
                       },
                       "required": [
-                        "id"
+                        "id",
+                        "dayStart"
                       ],
                       "additionalProperties": true
                     },
@@ -31662,7 +31658,7 @@
       },
       "patch": {
         "operationId": "profiles.update.patch",
-        "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+        "summary": "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
         "requestBody": {
           "content": {
             "application/json": {
@@ -31677,11 +31673,15 @@
                   },
                   "homeRegion": {
                     "type": "string"
+                  },
+                  "dayStart": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23
                   }
                 },
                 "required": [
-                  "id",
-                  "homeRegion"
+                  "id"
                 ],
                 "additionalProperties": true
               }
@@ -31713,10 +31713,16 @@
                         },
                         "homeRegion": {
                           "type": "string"
+                        },
+                        "dayStart": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 23
                         }
                       },
                       "required": [
-                        "id"
+                        "id",
+                        "dayStart"
                       ],
                       "additionalProperties": true
                     },

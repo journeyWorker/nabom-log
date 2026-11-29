@@ -137,7 +137,7 @@ describe("record.empty.06: the feeling is taken off a day that has more", () => 
     await user.click(
       await screen.findByRole("button", { name: new RegExp(`^${Number(month.slice(5))}월 10일`) }),
     );
-    await user.click(await screen.findByRole("button", { name: /회고 (열기|적기)$/ }));
+    await user.click(await screen.findByRole("button", { name: /돌아보기$/ }));
     await takeFeelingOff(user);
     await noWriteWaits();
     await closeDay(user);
@@ -211,7 +211,6 @@ const dayWithPlanDone = (date: string, sticker: boolean) =>
       id: newId("stk"),
       routineId: routine.id,
       on: date,
-      kind: "planned",
     });
   });
 

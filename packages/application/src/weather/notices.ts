@@ -1,7 +1,7 @@
 import {
   addDaysTo,
   atOf,
-  koreanNow,
+  dayNowOf,
   liveUltra,
   overlayUltra,
   outdoorPlansOf,
@@ -13,6 +13,7 @@ import {
 } from "@nabom/domain";
 import { Clock, Effect } from "effect";
 import type { NoticeState } from "../ports/notice-store.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { NoticeStore } from "../ports/notice-store.ts";
 import { OutdoorReader } from "../ports/outdoor-reader.ts";
 import { WeatherStore } from "../ports/weather-store.ts";
@@ -64,11 +65,13 @@ export const noticesOf = Effect.fn("Weather.notices")(function* (owner: string) 
   const reader = yield* OutdoorReader;
   const noticeStore = yield* NoticeStore;
   const now = yield* Clock.currentTimeMillis;
-  const today = koreanNow(now);
+  const dayStart = yield* (yield* DayStarts).of(owner);
+  // the person's today (D65): early in the morning before their day begins it is still yesterday
+  const today = dayNowOf(now, dayStart);
   const to = addDaysTo(today.day, NOTICE_DAYS);
   const facts = yield* reader.read(owner, today.day, to);
   const home = yield* store.homeRegionOf(owner);
-  const plans = outdoorPlansOf({ ...facts, from: today.day, to, home });
+  const plans = outdoorPlansOf({ ...facts, from: today.day, to, home, dayStart });
   const states = yield* noticeStore.states(owner);
   const forecasts = new Map<string, RainForecast | undefined>();
   const rows: Array<NoticeRow> = [];

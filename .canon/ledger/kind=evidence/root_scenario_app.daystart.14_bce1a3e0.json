@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:59:24.523939Z",
+  "attachments": [
+    {
+      "case": "app.daystart.14: midnight is not passed > app.daystart.14: what begins before midnight ends before it, what begins after it goes as far as the axis does",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    },
+    {
+      "case": "app.daystart.14: midnight is not passed > app.daystart.14: a plan that is written across the hour the day begins at stops at the end of the axis",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    },
+    {
+      "case": "app.daystart.14: midnight is not passed > app.daystart.14: a block dragged over midnight does not straddle it, and an end dragged to it stops before it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.daystart.14",
+  "schema": 1,
+  "staging_id": "9f539066",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

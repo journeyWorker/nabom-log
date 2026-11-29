@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:58:27.664052Z",
+  "attachments": [
+    {
+      "case": "app.daystart.02: an hour the server did not take leaves the old one chosen, says so, and the rows are not pressed while it is written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.daystart.02",
+  "schema": 1,
+  "staging_id": "9da9c1dd",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

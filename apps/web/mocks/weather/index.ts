@@ -154,11 +154,25 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
     data: {
       id: "me",
       ...(state.weather.homeRegion === undefined ? {} : { homeRegion: state.weather.homeRegion }),
+      dayStart: state.weather.dayStart ?? 6,
     },
   }),
   "profiles.update": (state, input: ProfileChange) => {
-    state.weather.homeRegion = input.homeRegion;
-    return { data: { id: "me", homeRegion: input.homeRegion } };
+    if (input.homeRegion === undefined && input.dayStart === undefined)
+      throw new Failed({
+        code: "INPUT_INVALID",
+        message: "name what to change: homeRegion, dayStart or both",
+        field: "/homeRegion",
+      });
+    if (input.homeRegion !== undefined) state.weather.homeRegion = input.homeRegion;
+    if (input.dayStart !== undefined) state.weather.dayStart = input.dayStart;
+    return {
+      data: {
+        id: "me",
+        ...(state.weather.homeRegion === undefined ? {} : { homeRegion: state.weather.homeRegion }),
+        dayStart: state.weather.dayStart ?? 6,
+      },
+    };
   },
   "push-subscriptions.list": (state) => ({ data: { items: state.weather.devices } }),
   "push-subscriptions.create": (state, input: NewPushSubscription) => {

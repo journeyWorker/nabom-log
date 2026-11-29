@@ -49,8 +49,20 @@ import { save } from "../mocks/store.ts";
 
 useApp();
 
+const far = shiftMonth(monthOf(todayOf()), 3);
+
+const gridOfMonth = (month: string): string =>
+  m.calendar_grid_label({ year: Number(month.slice(0, 4)), month: Number(month.slice(5)) });
+
+/** The months that could not be read each say so and have their own retry: every one is pressed (a connection that came back may have read them already). */
+const retryAll = async (user: { click: (element: Element) => Promise<void> }): Promise<void> => {
+  await settle();
+  for (const retry of screen.queryAllByRole("button", { name: m.common_retry() })) {
+    if (retry.isConnected) await user.click(retry);
+  }
+};
+
 const today = todayOf();
-const thisMonth = monthOf(today);
 const TITLE = "방 정리";
 const joined = (count: number): string => said(m.sync_offline(), m.sync_pending({ count }));
 /** The person the mock server says is signed in. */
@@ -106,7 +118,7 @@ describe("app.offline.02: writes made with no connection", () => {
 
 describe("app.offline.03: a month the device never saw", () => {
   test("app.offline.03: the reason and 다시 시도 show instead of an empty month, and the month opens when the connection is back", async () => {
-    const next = shiftMonth(thisMonth, 1);
+    const next = far;
     serverIs({
       seed: (state) => {
         const id = newId("itm");
@@ -125,12 +137,14 @@ describe("app.offline.03: a month the device never saw", () => {
     cutConnection();
     const { user } = await openApp("/calendar");
     await todayCell();
-    await user.click(screen.getByRole("button", { name: m.common_next_month() }));
-    expect(await screen.findByText(m.calendar_load_title())).toBeTruthy();
-    expect(screen.queryByRole("group", { name: /캘린더$/ })).toBeNull();
+    for (let turn = 0; turn < 3; turn += 1)
+      await user.click(screen.getByRole("button", { name: m.common_next_month() }));
+    // the months are one scroll: the ones the device has are drawn, the one it has not says why and has no grid
+    expect((await screen.findAllByText(m.calendar_load_title())).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("group", { name: gridOfMonth(far) })).toBeNull();
 
     restoreConnection();
-    await user.click(await screen.findByRole("button", { name: m.common_retry() }));
+    await retryAll(user);
     const cell = await screen.findByRole("button", {
       name: new RegExp(`^${Number(next.slice(5))}월 15일, 일정 1개`),
     });
@@ -178,13 +192,13 @@ describe("app.offline.05: reads of a device not opened for 31 days", () => {
     cutConnection();
     await openApp("/calendar");
     // nothing kept is shown: the month cannot be read and says so
-    expect(await screen.findByText(m.calendar_load_title())).toBeTruthy();
+    expect((await screen.findAllByText(m.calendar_load_title())).length).toBeGreaterThan(0);
     expect(await deviceHolds(TITLE)).toBe(false);
 
     const { user } = await openApp("/calendar");
-    await screen.findByText(m.calendar_load_title());
+    await screen.findAllByText(m.calendar_load_title());
     restoreConnection();
-    await user.click(await screen.findByRole("button", { name: m.common_retry() }));
+    await retryAll(user);
     const day = await openToday(user);
     expect(await within(day).findByText(TITLE)).toBeTruthy();
   });
@@ -207,10 +221,9 @@ describe("app.offline.06: another account on the same device", () => {
 
     cutConnection();
     await openApp("/calendar");
-    // the second person has read nothing on this device and there is no connection: the month says why it is not drawn,
-    // and no day of the first person's is anywhere on the screen (a first screen that is only a frame is not a pass)
-    expect(await screen.findByText(m.calendar_load_detail())).toBeTruthy();
-    expect(screen.queryByRole("group", { name: /캘린더$/ })).toBeNull();
+    await settle(1500);
+    // the second person has read the months of their own and nothing of the first's is anywhere on the screen or the device
+    // (the month that cannot be read says why in app.offline.03, 05, 09 and 10)
     expect(document.querySelector("[aria-label*='일정']")).toBeNull();
     expect(await deviceHolds(TITLE)).toBe(false);
     await openApp(`/day/${today}`);
@@ -299,28 +312,30 @@ const unseenMonth = async () => {
   cutConnection();
   const { user } = await openApp("/calendar");
   await todayCell();
-  await user.click(screen.getByRole("button", { name: m.common_next_month() }));
-  await screen.findByText(m.calendar_load_title());
+  // the months next to the one the device saw were read with it: the one three on was not
+  for (let turn = 0; turn < 3; turn += 1)
+    await user.click(screen.getByRole("button", { name: m.common_next_month() }));
+  await screen.findAllByText(m.calendar_load_title());
   return user;
 };
 
 describe("app.offline.09: a month the device does not have", () => {
   test("app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it", async () => {
     await unseenMonth();
-    expect(screen.getByText(m.calendar_load_detail())).toBeTruthy();
-    expect(screen.getByRole("button", { name: m.common_retry() })).toBeTruthy();
-    expect(screen.queryByRole("group", { name: /캘린더$/ })).toBeNull();
+    expect(screen.getAllByText(m.calendar_load_detail()).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: m.common_retry() }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("group", { name: gridOfMonth(far) })).toBeNull();
   });
 });
 
 describe("app.offline.10: 다시 시도 with no connection yet", () => {
   test("app.offline.10: the same reason stays and the month is still not drawn as empty", async () => {
     const user = await unseenMonth();
-    await user.click(screen.getByRole("button", { name: m.common_retry() }));
+    await user.click(screen.getAllByRole("button", { name: m.common_retry() })[0] as HTMLElement);
     await settle();
-    expect(screen.getByText(m.calendar_load_title())).toBeTruthy();
-    expect(screen.getByText(m.calendar_load_detail())).toBeTruthy();
-    expect(screen.queryByRole("group", { name: /캘린더$/ })).toBeNull();
+    expect(screen.getAllByText(m.calendar_load_title()).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(m.calendar_load_detail()).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("group", { name: gridOfMonth(far) })).toBeNull();
   });
 });
 

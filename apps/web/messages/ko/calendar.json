@@ -16,6 +16,7 @@
   "calendar_upcoming_today": "오늘",
   "calendar_upcoming_tomorrow": "내일",
   "calendar_upcoming_away": "D-{count}",
+  "calendar_upcoming_empty": "30일 안에 다가오는 날이 없어요",
   "calendar_pick_title": "보고 싶은 달",
   "calendar_pick_year_prev": "이전 해",
   "calendar_pick_year_next": "다음 해",

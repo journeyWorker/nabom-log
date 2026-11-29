@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:44:08.121908Z",
+  "attachments": [
+    {
+      "case": "app.todo.13: the 이벤트 group holds the days that are coming: events, important plans and red days > app.todo.13: an appointment is not a card, an event and an important plan are",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "406eb90ccce37c4a93a08228c52a07c28e092ccccb45944a4b2ed3e7093d158c"
+    },
+    {
+      "case": "app.todo.13: the 이벤트 group holds the days that are coming: events, important plans and red days > app.todo.18: a red day of the next 30 days is in the group, as it is under the calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "406eb90ccce37c4a93a08228c52a07c28e092ccccb45944a4b2ed3e7093d158c"
+    }
+  ],
+  "code_tree": "22d4737572ec016d1a2242b6cd9ca8772e2063c6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab and event-write scenarios passed"
+  },
+  "evidence_sha": "3c113410ac3ec99a4c5018cc36315e18ed9a2759",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 87,
+  "scenario_id": "app.todo.13",
+  "schema": 1,
+  "staging_id": "497c2ff8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

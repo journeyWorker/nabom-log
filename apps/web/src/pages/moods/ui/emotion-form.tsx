@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EmotionState } from "@nabom/domain";
 import { emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -14,9 +14,12 @@ import { EmotionFields } from "../model/drafts.ts";
  */
 export function EmotionForm({
   emotion,
+  name: given,
   onBack,
 }: {
   readonly emotion: EmotionState | undefined;
+  /** A name typed on the list's last line: the form opens with it, over a draft of an earlier visit. */
+  readonly name?: string | undefined;
   readonly onBack: () => void;
 }) {
   const actions = useRecordActions();
@@ -26,6 +29,12 @@ export function EmotionForm({
     initial: { name: emotion?.name ?? "", emoji: emotion?.emoji ?? "" },
   });
   const { name, emoji } = draft.value;
+  const handed = useRef(false);
+  useEffect(() => {
+    if (!draft.ready || handed.current || given === undefined) return;
+    handed.current = true;
+    draft.patch({ name: given });
+  }, [draft, given]);
   const [tried, setTried] = useState(false);
   /* a built-in face is drawn, not typed: its emoji is not on any screen, so only its name is changed */
   const ownEmoji = emotion?.face !== "builtin";

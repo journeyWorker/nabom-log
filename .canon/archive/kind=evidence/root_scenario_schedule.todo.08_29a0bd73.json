@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T08:12:15.450101Z",
+  "attachments": [
+    {
+      "case": "the to-do tab: a to-do with no day > schedule.todo.08: a to-do that is done cannot be put on a day any more than a plan that is done, and the one opened again can be",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/someday-done/junit.xml",
+      "sha256": "c77be2765d6627f6cf361334142b0f4469d3738972e32345c8f09283770d32b1"
+    }
+  ],
+  "code_tree": "e4c88836bd3d420712c4a0bdd4945024af64f94f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/someday-done/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run: a someday to-do is done where it is (D69)"
+  },
+  "evidence_sha": "3363e5b8397664a690ac0c1e1f4912ca6cb0c6c9",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "schedule.todo.08",
+  "schema": 1,
+  "staging_id": "4652eb48",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

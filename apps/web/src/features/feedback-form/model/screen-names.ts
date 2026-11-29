@@ -33,6 +33,7 @@ export const SCREEN_NAMES: Readonly<Record<string, Say>> = {
   "/settings": m.settings_title,
   "/settings/export": m.backup_export_title,
   "/settings/import": m.backup_import_title,
+  "/settings/day-start": m.settings_day_start,
   "/settings/weather": m.weather_settings,
   "/settings/weather/region": m.weather_region,
   "/settings/tokens": m.tokens_title,

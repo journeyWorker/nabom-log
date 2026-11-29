@@ -13,8 +13,8 @@ import { wouldChange } from "~/entities/day-record/model/use-autosave.ts";
 import { applyPending as planAfter } from "~/entities/plan-item/model/overlay.ts";
 import { datedEntries } from "~/entities/plan-item/model/entry.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
-import { DayCell } from "~/pages/calendar/ui/day-cell.tsx";
-import { slotsOf } from "~/pages/calendar/model/slots.ts";
+import { DayCell } from "~/widgets/day-calendar/ui/day-cell.tsx";
+import { slotsOf } from "~/widgets/day-calendar/model/slots.ts";
 import { Route } from "~/routes/_app.calendar.tsx";
 import {
   ApiError,
@@ -165,7 +165,6 @@ describe("the cell follows the day page", () => {
       entries.filter((entry) => entry.on === DAY),
       [],
       new Set(),
-      [],
     ).map((slot) => slot.kind);
   };
   const base = snapshot(item("a", DAY));

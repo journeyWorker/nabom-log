@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vite-plus/test";
+import { beforeEach, describe, expect, test } from "vite-plus/test";
+import { setDayStart } from "~/shared/lib/day/index.ts";
 import type { Entry } from "~/entities/plan-item/model/entry.ts";
 import {
   blockOf,
@@ -16,6 +17,9 @@ import {
   weekOf,
   weekNumberOf,
 } from "~/pages/calendar/model/week.ts";
+
+/* these read the axis and the day from midnight, the way a day that begins at 오전 12시 has them (the hour a day begins at is `daystart-axis.test.ts`) */
+beforeEach(() => setDayStart(0));
 
 const timed = (key: string, start: string, end?: string): Entry =>
   ({

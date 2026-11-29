@@ -7,10 +7,10 @@ Feature: insight banner
   @case:happy
   @flow:month-banner.F1
   @insight.banner.01
-  Scenario: 지난 일정 12개 중 10개 해냄에 다시 챙긴 일 2와 보너스 3이면 숫자가 그대로 나온다
-    Given 지난 날 일정 10개와 미뤘다가 해낸 일 2개와 일찍 해낸 일 2개와 더 해냄 스티커 1개가 있다
+  Scenario: 지난 일정 12개 중 10개 해냄에 다시 챙긴 일 2와 보너스 2이면 숫자가 그대로 나온다
+    Given 지난 날 일정 10개와 미뤘다가 해낸 일 2개와 일찍 해낸 일 2개와 요일 없는 루틴의 스티커 1개가 있다
     When 이 달을 읽는다
-    Then 계획한 일 12 해냄 10 안함 2 다시 챙긴 일 2 보너스 3이다
+    Then 계획한 일 12 해냄 10 안함 2 다시 챙긴 일 2 보너스 2이다
 
   # canon: {"schema":1,"at":"2026-11-25T16:36:42Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:insight

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="22.584412334">
+    <testsuite name="apps/api/test/day-start.test.ts" timestamp="2026-11-29T07:30:52.910Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="22.533685834">
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the hour a day begins at &gt; day.start.01: the day begins at six until it is chosen, the hour chosen is kept on every device, and the place and the hour are changed apart" time="3.385079833">
+            <system-out>
+[16:30:34.830] INFO (#35) http.span=344ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:34.973] INFO (#45) http.span=99ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:35.067] INFO (#48) http.span=90ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:35.240] INFO (#52) http.span=145ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:36.262] INFO (#53) http.span=1014ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:36.384] INFO (#72) http.span=117ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:36.505] INFO (#73) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:37.548] INFO (#77) http.span=1041ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:37.704] INFO (#87) http.span=154ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:37.813] INFO (#91) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the hour a day begins at &gt; day.start.02: an hour that is not a whole hour from 0 to 23 is refused and the one before stays, nothing named is refused, and nobody signed in is refused" time="1.026613167">
+            <system-out>
+[16:30:38.054] INFO (#92) http.span=221ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:38.242] INFO (#96) http.span=168ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:38.338] INFO (#100) http.span=94ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:38.376] INFO (#104) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:38.427] INFO (#108) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:38.551] INFO (#112) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:38.616] INFO (#116) http.span=64ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:38.723] INFO (#120) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:38.829] INFO (#124) http.span=104ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:38.838] INFO (#125) http.span=7ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 401
+}
+
+[16:30:38.840] INFO (#126) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 401
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the day a date is sent for &gt; day.start.03: the date a device sends may be a day from the person&apos;s own day: one who begins the day at 23 is a day behind at noon, one who begins at six is not" time="3.002941375">
+            <system-out>
+[16:30:39.012] INFO (#127) http.span=133ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:39.194] INFO (#131) http.span=153ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:39.432] INFO (#135) http.span=237ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:39.681] INFO (#139) http.span=207ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:40.218] INFO (#143) http.span=529ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:40.342] INFO (#153) http.span=120ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5398-7620-811f-85bcdf497ea5/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:40.401] INFO (#157) http.span=58ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5398-7620-811f-85bcdf497ea5/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:40.932] INFO (#161) http.span=530ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5398-7620-811f-85bcdf497ea5/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:41.372] INFO (#165) http.span=438ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:41.539] INFO (#169) http.span=166ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a0-745b-8276-2d9d14416688/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:41.743] INFO (#173) http.span=201ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:41.844] INFO (#177) http.span=99ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a4-78d6-880f-5551c74bd1b1/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the day a date is sent for &gt; day.start.04: the numbers of a month are as of the person&apos;s own day: the same date is refused for the one a day behind and read for the other" time="1.278479208">
+            <system-out>
+[16:30:41.969] INFO (#181) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:42.307] INFO (#185) http.span=314ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:42.658] INFO (#189) http.span=347ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:42.847] INFO (#193) http.span=146ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:42.909] INFO (#197) http.span=59ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:30:42.986] INFO (#201) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:43.122] INFO (#209) http.span=133ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the day a date is sent for &gt; day.start.05: what is done in the small hours with yesterday&apos;s date is yesterday&apos;s, and the plans of today are not counted as done on it" time="0.803847792">
+            <system-out>
+[16:30:43.300] INFO (#213) http.span=128ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:43.461] INFO (#217) http.span=140ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:43.581] INFO (#221) http.span=116ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:43.743] INFO (#225) http.span=161ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b1-7713-8be0-7c0a844bafa1/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:43.856] INFO (#236) http.span=110ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:43.926] INFO (#240) http.span=68ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a2138a-e774-7e2d-80be-dda35542048b/complete&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the day a date is sent for &gt; day.start.06: a report&apos;s day, which counts the day&apos;s limit, is the person&apos;s day: in the small hours it is yesterday for one who begins at six and today for one who begins at midnight" time="1.374179583">
+            <system-out>
+[16:30:44.140] INFO (#245) http.span=177ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:44.406] INFO (#249) http.span=198ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:44.579] INFO (#253) http.span=172ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:44.775] INFO (#257) http.span=142ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:45.039] INFO (#261) http.span=262ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:45.288] INFO (#272) http.span=230ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/feedback-reports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: a plan in the small hours &gt; day.start.14: a plan before the hour the day begins is written on the day it belongs to and read from it, and a time that crosses midnight is still refused" time="0.829746917">
+            <system-out>
+[16:30:45.556] INFO (#276) http.span=235ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:45.814] INFO (#280) http.span=232ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:45.938] INFO (#284) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:45.977] INFO (#288) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:46.028] INFO (#293) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:46.130] INFO (#297) http.span=100ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: the weather of the person&apos;s day &gt; day.start.07: in the small hours the first day is the person&apos;s yesterday and it carries what is measured now; once the day begins it is today" time="3.273345333">
+            <system-out>
+[16:30:46.227] INFO (#301) http.span=73ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:46.483] INFO (#305) http.span=243ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:47.629] INFO (#309) http.span=1143ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:48.041] INFO (#325) http.span=411ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:49.404] INFO (#329) http.span=1362ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/weather-days&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/day-start.test.ts" name="day start: rain for the plans of the day &gt; day.start.08: a plan of yesterday&apos;s day at 23:00 has passed at 01:30 and brings no notice, one at 02:00 of the same day is the coming morning&apos;s and is judged by its forecast" time="3.466331958">
+            <system-out>
+[16:30:49.633] INFO (#343) http.span=168ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:49.747] INFO (#347) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:50.857] INFO (#351) http.span=1108ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:50.978] INFO (#361) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:30:51.242] INFO (#365) http.span=263ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[01:30:00.000] INFO (#369): weather: took 4 ultra-short-term, 2 short-term, 2 ultraviolet, 4 mid-term forecasts and 0 zone lists, 0 not taken
+
+[16:30:52.828] INFO (#452) http.span=547ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/rain-notices&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/day-start.test.ts" timestamp="2026-11-29T07:30:52.961Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.0507265">
+        <testcase classname="packages/domain/test/day-start.test.ts" name="the day of a person &gt; day.start.09: the day changes at the hour it begins at: 05:59 is yesterday&apos;s and 06:00 is today&apos;s for six, midnight changes it for zero, and 23 is a day behind until the evening" time="0.043377334">
+        </testcase>
+        <testcase classname="packages/domain/test/day-start.test.ts" name="the day of a person &gt; day.start.10: the minute of the day counts on past midnight: 01:30 of a day that began yesterday is 1530, and a minute of the day itself is its own" time="0.001524834">
+        </testcase>
+        <testcase classname="packages/domain/test/day-start.test.ts" name="rain for the plans of a day that begins at a set hour &gt; day.start.11: a plan before the hour the day begins is the next morning&apos;s: judged by the next calendar day&apos;s forecast and named for the day it is on" time="0.000982834">
+        </testcase>
+        <testcase classname="packages/domain/test/day-start.test.ts" name="rain for the plans of a day that begins at a set hour &gt; day.start.12: what has passed is counted from the midnight of the person&apos;s day: at 01:30 of a day that began yesterday the 23:00 plan has passed, the 02:00 one has not" time="0.001039167">
+        </testcase>
+        <testcase classname="packages/domain/test/day-start.test.ts" name="the weather of the person&apos;s today &gt; day.start.13: with the hours of yesterday gone, yesterday is still the first day, with what is measured now and no hours" time="0.002564292">
+        </testcase>
+    </testsuite>
+</testsuites>

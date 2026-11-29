@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T07:26:42.403098Z",
+  "attachments": [
+    {
+      "case": "app.kind.01: 하루 줄의 동그라미는 처음부터 종류의 옅은 면과 그림으로 채워져 있고, 해내면 그 위에 초록 스티커가 붙고 종류는 그대로 남는다 > app.kind.01: 하루 줄의 동그라미는 처음부터 종류의 옅은 면과 그림으로 채워져 있고, 해내면 그 위에 초록 스티커가 붙고 종류는 그대로 남는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-kind.xml",
+      "sha256": "f423d0f4dd4afa6814f09e8abd9cc3f05079842c0f46635d8b0951f69a5ff427"
+    }
+  ],
+  "code_tree": "ecf94ddfa61245ce006d58366df46751419d6204",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-kind.xml"
+  },
+  "evidence_sha": "d6f39a94fa40011067d0e916ee3d235ea728478a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "app.kind.01",
+  "schema": 1,
+  "staging_id": "6ed20a7c",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

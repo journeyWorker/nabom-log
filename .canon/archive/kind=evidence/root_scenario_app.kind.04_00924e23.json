@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T07:26:42.403098Z",
+  "attachments": [
+    {
+      "case": "app.kind.04: 미룬 일정 줄에는 누를 동그라미가 없고 펜 화살표만 있다 > app.kind.04: 미룬 일정 줄에는 누를 동그라미가 없고 펜 화살표만 있다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-kind.xml",
+      "sha256": "f423d0f4dd4afa6814f09e8abd9cc3f05079842c0f46635d8b0951f69a5ff427"
+    }
+  ],
+  "code_tree": "ecf94ddfa61245ce006d58366df46751419d6204",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-kind.xml"
+  },
+  "evidence_sha": "d6f39a94fa40011067d0e916ee3d235ea728478a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "app.kind.04",
+  "schema": 1,
+  "staging_id": "93acd738",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

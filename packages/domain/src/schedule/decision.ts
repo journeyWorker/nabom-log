@@ -14,7 +14,6 @@ export const REFUSALS = [
   "past-day",
   "bad-target",
   "someday-kind",
-  "no-new-id",
   "bad-parent",
   "bad-actual",
   "no-actual-time",

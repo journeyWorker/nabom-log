@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Integrator",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-11-29T08:59:46.080963Z",
+  "attachments": [
+    {
+      "case": "a to-do done where it is (D69) > app.todo.35: it is not on today's day, in its plan or as an acorn, and it stays on the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/release-1129b-junit.xml",
+      "sha256": "bcac732cc99655b6b331d43018df1982fc0d2dd3502654f31841a7f4a02cc6e6"
+    }
+  ],
+  "code_tree": "ad0f0baa2e6eed4471b21aae33a076005e28c701",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (changed files of v4/release-1129b)"
+  },
+  "evidence_note": {
+    "summary": "passed in the release-1129b integration run"
+  },
+  "evidence_sha": "4fc60a64635d1b680d04b693320a7afda18ed020",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 234,
+  "scenario_id": "app.todo.35",
+  "schema": 1,
+  "staging_id": "9e045789",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

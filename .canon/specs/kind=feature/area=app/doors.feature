@@ -6,9 +6,9 @@ Feature: app doors
   @case:happy
   @flow:review-doors.F1
   @app.doors.01
-  Scenario: 오늘의 얼굴 자리를 누르면 회고가 하루 위에 열린다
+  Scenario: 오늘의 돌아보기 단추를 누르면 회고가 하루 위에 열린다
     Given 오늘의 하루 보기가 열려 있다
-    When 날짜 줄 오른쪽의 얼굴 자리를 누른다
+    When 날짜 줄 오른쪽의 얼굴 그림과 돌아보기 글자가 있는 단추를 누른다
     Then 회고가 하루 위에 열리고 감정 칸이 있다
 
   # canon: {"schema":1,"at":"2026-11-28T11:32:24Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}

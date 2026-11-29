@@ -280,7 +280,7 @@ export const ScheduleSpec = definePort("schedule/Schedule", {
           ...write,
           on: "item",
           summary:
-            "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+            "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is done where it is and stays on the list with no day",
           input: CompletePlanItem,
           output: PlanItem,
           errors: scheduleWrite,

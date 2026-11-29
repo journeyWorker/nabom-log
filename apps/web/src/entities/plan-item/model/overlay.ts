@@ -189,35 +189,16 @@ const changed = (item: PlanItem, input: Input): PlanItem => {
 };
 
 /**
- * A to-do with no day, checked: it is put on today and done there as the plan `newId` (a bonus that was never in the
- * day's plan, an acorn), and the to-do it was keeps its trace. A to-do that was moved on already, or an id that is
- * already there, changes nothing.
+ * A to-do with no day, checked (D69): it is done where it is and stays on the list with no day; it is in no day, no calendar and
+ * no rate. A to-do that was moved on already, or that is done already, changes nothing.
  */
-const doneToday = (snapshot: Snapshot, origin: PlanItem, input: Input): Snapshot => {
-  const newId = input["newId"];
-  const today = str(input, "today");
-  if (typeof newId !== "string" || origin.movedTo !== undefined) return snapshot;
-  if (snapshot.items.some((item) => item.id === newId)) return snapshot;
-  const to: Placement = { kind: "date", on: today };
-  const made: PlanItem = {
-    id: newId,
-    title: origin.title,
-    category: origin.category,
-    placement: to,
-    ...(origin.memo === undefined ? {} : { memo: origin.memo }),
-    ...placeAndOutdoor(origin, {}),
-    ...(origin.parent === undefined ? {} : { parent: origin.parent }),
-    outcome: "done",
-    doneOn: today,
-    early: true,
-    movedFrom: { id: origin.id },
-    chainRoot: origin.chainRoot ?? origin.id,
-  };
-  return {
-    ...snapshot,
-    items: [...patchItem(snapshot.items, origin.id, (item) => ({ ...item, movedTo: to })), made],
-  };
-};
+const doneWhereItIs = (snapshot: Snapshot, origin: PlanItem): Snapshot =>
+  origin.movedTo !== undefined || origin.outcome === "done"
+    ? snapshot
+    : {
+        ...snapshot,
+        items: patchItem(snapshot.items, origin.id, (item) => ({ ...item, outcome: "done" })),
+      };
 
 const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): Snapshot => {
   const input = row.input as Input;
@@ -270,8 +251,8 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
     case "plan-items.complete": {
       const today = str(input, "today");
       const origin = originOf(items, str(input, "id"), input);
-      // a to-do with no day is put on today and done there, in one write, as the plan that is made with `newId`: a bonus
-      if (origin?.placement.kind === "someday") return doneToday(snapshot, origin, input);
+      // a to-do with no day is done where it is (D69)
+      if (origin?.placement.kind === "someday") return doneWhereItIs(snapshot, origin);
       return {
         ...snapshot,
         items: patchItem(items, str(input, "id"), (item) => {

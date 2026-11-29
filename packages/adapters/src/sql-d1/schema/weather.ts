@@ -93,3 +93,9 @@ export const rainNotices = sqliteTable(
     index("rain_notices_by_time").on(table.updatedAt),
   ],
 );
+
+/** The hour a person's day begins at (D65). A person who never chose has no row and the day begins at the default hour. */
+export const dayStarts = sqliteTable("day_starts", {
+  owner: text("owner").primaryKey(),
+  hour: integer("hour").notNull(),
+});

@@ -1,7 +1,7 @@
 import type * as Router from "@tanstack/react-router";
 import { createElement } from "react";
 import { describe, expect, test, vi } from "vite-plus/test";
-import { MonthView } from "~/pages/calendar/ui/month-view.tsx";
+import { MonthView } from "~/widgets/day-calendar/ui/month-view.tsx";
 import { MonthCards } from "~/pages/growth/ui/month-cards.tsx";
 import { TodoList } from "~/pages/someday/ui/todo-list.tsx";
 import { RoutineStrip } from "~/entities/routine/index.ts";
@@ -122,10 +122,9 @@ describe("the routine section of an account with no routine", () => {
       ],
     );
 
-  test("data.onboarding.07: no routine line, no 더 해냄 붙이기, and 루틴 만들기 once", () => {
+  test("data.onboarding.07: no routine line, and 루틴 만들기 once", () => {
     const words = wordsOf(section([]));
     expect(words).toContain(m.routine_make());
-    expect(words).not.toContain(m.routine_more());
     expect(words.split(m.routine_make())).toHaveLength(2);
   });
 

@@ -18,6 +18,8 @@ export const outdoorPlansOf = (input: {
   readonly from: string;
   readonly to: string;
   readonly home: string | undefined;
+  /** The hour the person's day begins at: a timed plan before it is the next morning's. */
+  readonly dayStart?: number | undefined;
 }): ReadonlyArray<OutdoorPlan> => {
   const plans: Array<OutdoorPlan> = [];
   for (const item of input.items) {
@@ -35,6 +37,7 @@ export const outdoorPlansOf = (input: {
         ? { start: item.when.start, ...(item.when.end === undefined ? {} : { end: item.when.end }) }
         : {}),
       region,
+      ...(input.dayStart === undefined ? {} : { dayStart: input.dayStart }),
     });
   }
   for (const view of occurrencesBetween(input.series, input.overrides, input.from, input.to)) {
@@ -55,6 +58,7 @@ export const outdoorPlansOf = (input: {
             ...(face.when.end === undefined ? {} : { end: face.when.end }),
           }),
       region,
+      ...(input.dayStart === undefined ? {} : { dayStart: input.dayStart }),
     });
   }
   return plans;

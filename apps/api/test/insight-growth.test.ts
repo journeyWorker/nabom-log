@@ -49,13 +49,12 @@ const mood = (p: Who, on: string, emotionId: string) =>
 const [PROUD, HAPPY, , , , , TIRED] = DEFAULT_EMOTIONS.map((each) => each.id);
 
 describe("routines in a month", () => {
-  test("insight.growth.01: a day off and a bonus are in neither count of a routine's days", async () => {
+  test("insight.growth.01: a day off is in neither count of a routine's days, and a day done is counted whatever the weekdays", async () => {
     const p = await person(api, boss, "ig1");
     // Monday, Wednesday, Friday, made on Monday the 16th: the occurrences are the 16th, 18th, 20th, 23rd and the 25th
     const id = await routine(p, "운동", [1, 3, 5], "2026-11-16");
     await stick(p, id, "2026-11-16");
     await stick(p, id, "2026-11-20");
-    expect((await stick(p, id, "2026-11-24")).kind).toBe("more");
     const rest = await as(api, p.cookie).write("POST", "/v1/rest-periods", {
       id: `rst_${uuid7()}`,
       routines: [id],
@@ -65,7 +64,7 @@ describe("routines in a month", () => {
     });
     expect(rest.status).toBe(200);
     expect((await monthOf(api, p, "2026-11", ["routines"])).routines).toEqual([
-      { routineId: id, occurrences: 4, stuck: 2 },
+      { routineId: id, occurrences: 4, stuck: 2, done: 2 },
     ]);
   });
 

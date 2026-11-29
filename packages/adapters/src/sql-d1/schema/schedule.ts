@@ -22,6 +22,8 @@ export const planItems = sqliteTable(
     memo: text("memo"),
     outcome: text("outcome").notNull(),
     doneOn: text("done_on"),
+    // the day a to-do of the someday list was ticked (D69): only the month of growth counts it in; it has no day of its own
+    somedayDoneOn: text("someday_done_on"),
     // when it really was, once it is done at a time: a start and an end (`HH:MM`)
     actualStart: text("actual_start"),
     actualEnd: text("actual_end"),

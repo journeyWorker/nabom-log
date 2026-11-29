@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="0" errors="0" time="4.448357126">
+    <testsuite name="apps/web/test/kind-circle-dom.test.tsx" timestamp="2026-11-29T07:26:40.737Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="4.444016084">
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.01: 하루 줄의 동그라미는 처음부터 종류의 옅은 면과 그림으로 채워져 있고, 해내면 그 위에 초록 스티커가 붙고 종류는 그대로 남는다 &gt; app.kind.01: 하루 줄의 동그라미는 처음부터 종류의 옅은 면과 그림으로 채워져 있고, 해내면 그 위에 초록 스티커가 붙고 종류는 그대로 남는다" time="2.423367875">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.02: 할 일 탭 줄의 동그라미는 할 일 종류의 면과 그림으로 채워져 있다 &gt; app.kind.02: 할 일 탭 줄의 동그라미는 할 일 종류의 면과 그림으로 채워져 있다" time="0.622194083">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.03: 일정 화면 머리의 동그라미도 그 일정의 종류로 채워져 있다 &gt; app.kind.03: 일정 화면 머리의 동그라미도 그 일정의 종류로 채워져 있다" time="0.753523042">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.04: 미룬 일정 줄에는 누를 동그라미가 없고 펜 화살표만 있다 &gt; app.kind.04: 미룬 일정 줄에는 누를 동그라미가 없고 펜 화살표만 있다" time="0.640889375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/kind-dark-contrast.test.ts" timestamp="2026-11-29T07:26:40.739Z" hostname="journeyMac16.local" tests="19" failures="0" errors="0" skipped="0" time="0.004341042">
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: a todo card&apos;s title, quiet line and ink read at 4.5:1 on its face" time="0.00150725">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: a appointment card&apos;s title, quiet line and ink read at 4.5:1 on its face" time="0.000188042">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: a anniversary card&apos;s title, quiet line and ink read at 4.5:1 on its face" time="0.000125083">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: a important card&apos;s title, quiet line and ink read at 4.5:1 on its face" time="0.000114667">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: a fixed card&apos;s title, quiet line and ink read at 4.5:1 on its face" time="0.000088917">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the circle of a todo plan: its drawing reads on its face at 4.5:1, and its ring and the sticker stuck on it read at 3:1 on the paper, the grey tile and the pale block" time="0.00015275">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the circle of a appointment plan: its drawing reads on its face at 4.5:1, and its ring and the sticker stuck on it read at 3:1 on the paper, the grey tile and the pale block" time="0.000162459">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the circle of a anniversary plan: its drawing reads on its face at 4.5:1, and its ring and the sticker stuck on it read at 3:1 on the paper, the grey tile and the pale block" time="0.000130291">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the circle of a important plan: its drawing reads on its face at 4.5:1, and its ring and the sticker stuck on it read at 3:1 on the paper, the grey tile and the pale block" time="0.000130792">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the circle of a fixed plan: its drawing reads on its face at 4.5:1, and its ring and the sticker stuck on it read at 3:1 on the paper, the grey tile and the pale block" time="0.000173458">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the grey tile and the card read at 4.5:1 too" time="0.00012675">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 1&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000138625">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 2&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000052542">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 3&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000061209">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 4&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000045167">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 5&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.0000445">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 6&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000041">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 7&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000045875">
+        </testcase>
+        <testcase classname="apps/web/test/kind-dark-contrast.test.ts" name="app.design.dark-tiles: the faces of the tiles in the dark theme &gt; app.design.dark-tiles: the tile behind emotion 8&apos;s face is its own deep value in the dark, and text reads on it at 4.5:1" time="0.000041209">
+        </testcase>
+    </testsuite>
+</testsuites>

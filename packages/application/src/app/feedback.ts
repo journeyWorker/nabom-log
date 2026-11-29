@@ -9,15 +9,15 @@ import {
   type Scalar,
 } from "@nabom/contract";
 import {
-  DEFAULT_ZONE,
+  dayOf,
   FEEDBACK_DAILY_LIMIT,
   type FeedbackUnread,
   feedbackStateOf,
   firstLineOf,
-  todayIn,
 } from "@nabom/domain";
 import type { Call } from "@nabom/kernel";
 import { Clock, Effect } from "effect";
+import { DayStarts } from "../ports/day-starts.ts";
 import { type FeedbackRow, FeedbackStore } from "../ports/feedback-store.ts";
 import { IssueTracker } from "../ports/issue-tracker.ts";
 import { JobStarter } from "../ports/job-starter.ts";
@@ -51,6 +51,7 @@ export const sendReport = Effect.fn("App.sendReport")(function* (
   const store = yield* FeedbackStore;
   const tracker = yield* IssueTracker;
   const starter = yield* JobStarter;
+  const days = yield* DayStarts;
   if (!tracker.configured)
     return yield* new FeedbackUnavailable({
       message: "this server has no credentials for the issue tracker: it cannot take a report now",
@@ -65,8 +66,8 @@ export const sendReport = Effect.fn("App.sendReport")(function* (
     text: input.text,
     context: input.context,
     createdAt: now,
-    // the day is the server's: the device's "today" is not asked, since what the count guards against is a client that is wrong
-    day: todayIn(DEFAULT_ZONE, now),
+    // the day is the server's, the person's own (D65): the device's "today" is not asked, since what the count guards against is a client that is wrong
+    day: dayOf(now, yield* days.of(owner)),
     state: "received",
     issueNumber: undefined,
     issueState: undefined,

@@ -3,7 +3,7 @@ import { decideRoutine, type RoutineRefusal } from "@nabom/domain";
 import { useId, useState } from "react";
 import type { RestSearch } from "../model/rest-search.ts";
 import {
-  listedRoutines,
+  restableRoutines,
   restStickerConflict,
   RoutineDot,
   useRoutineActions,
@@ -119,7 +119,7 @@ function RestForm() {
   const today = todayOf();
   const { data, status, refetch } = useRoutineData(monthOf(today));
   const actions = useRoutineActions();
-  const listed = listedRoutines(data);
+  const listed = restableRoutines(data);
   /* the choices are in the address (replaced as they are made), so the history brings the form back as it was left */
   const chosen = search.chosen ?? (search.routine === undefined ? [] : [search.routine]);
   const span: Span = search.span ?? "today";

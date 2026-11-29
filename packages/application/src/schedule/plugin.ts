@@ -13,6 +13,7 @@ import { AckSink } from "../ports/ack.ts";
 import { keyOf, viaOf } from "../ports/key.ts";
 import { Schedule } from "../ports/schedule.ts";
 import { ScheduleStore, type Written } from "../ports/schedule-store.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { checkToday } from "../today.ts";
 import { loadFor } from "./load.ts";
 import { failureOf } from "./refusals.ts";
@@ -25,13 +26,14 @@ const seriesRegistry = ScheduleSpec.collections["plan-series"].query;
 const MAX_EXPAND_DAYS = 400;
 
 /** The `schedule` plugin: plan items and their chains, someday, monthly repeats and their occurrences. */
-export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore> => ({
+export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore | DayStarts> => ({
   id: "schedule",
   ports: [{ spec: ScheduleSpec, tag: Schedule }],
   layer: Layer.effect(
     Schedule,
     Effect.gen(function* () {
       const store = yield* ScheduleStore;
+      const days = yield* DayStarts;
 
       /** One command: the rule decides on the rows it loaded, the store writes it once, the acknowledgement is recorded. */
       const run = Effect.fn("Schedule.run")(function* (
@@ -43,7 +45,7 @@ export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore> => ({
       ) {
         const sink = yield* AckSink;
         const key = yield* keyOf(call);
-        if ("today" in command) yield* checkToday(command.today);
+        if ("today" in command) yield* checkToday(days, call.principal.id, command.today);
         const written: Written = yield* store
           .write(viaOf(call, { owner: call.principal.id, method, key, input }), (reader) =>
             Effect.as(loadFor(reader, command), undefined).pipe(
@@ -146,11 +148,7 @@ export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore> => ({
             kind: "complete",
             id: input.id,
             today: input.today,
-            ...(input.newId === undefined ? {} : { newId: input.newId }),
           });
-          // a to-do with no day is answered with the plan that was made for it
-          if (input.newId !== undefined && written.items.some((each) => each.id === input.newId))
-            return yield* itemOf(written, input.newId);
           return yield* itemOf(written, input.id);
         }),
         "plan-items.reopen": Effect.fn("Schedule.reopen")(function* (call, input) {

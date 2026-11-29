@@ -9,7 +9,7 @@ import {
 import { Result } from "effect";
 import { setupServer } from "msw/node";
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
-import { dayLines, moreOn, restGroups, stickersByDay } from "~/entities/routine/model/derive.ts";
+import { dayLines, restGroups, stickersByDay } from "~/entities/routine/model/derive.ts";
 import { applyPending } from "~/entities/routine/model/overlay.ts";
 import { RESTS_INPUT, ROUTINES_INPUT, stickersInput } from "~/entities/routine/model/queries.ts";
 import type { RoutineData } from "~/entities/routine/model/use-routine-data.ts";
@@ -71,11 +71,15 @@ const thisWeekday = weekdayOf(today);
 const otherWeekday = (thisWeekday + 3) % 7;
 
 describe("the mock server keeps the routine rules", () => {
-  test("a sticker on a planned day is planned, on any other day it is a bonus", async () => {
+  test("a sticker is taken on a day of the routine or any day of one with no weekday, and on no other day", async () => {
     const planned = await makeRoutine([thisWeekday]);
     const other = await makeRoutine([otherWeekday], "스트레칭");
-    expect((await stick(planned, today)).body.data["kind"]).toBe("planned");
-    expect((await stick(other, today)).body.data["kind"]).toBe("more");
+    const none = await makeRoutine([], "산책");
+    expect((await stick(planned, today)).status).toBe(200);
+    const refused = await stick(other, today);
+    expect(refused.body.error.code).toBe("INPUT_INVALID");
+    expect(refused.body.error.field).toBe("/on");
+    expect((await stick(none, today)).status).toBe(200);
   });
 
   test("one sticker a day, none for a day that has not come, and a second take-off is refused", async () => {
@@ -157,15 +161,13 @@ const dataOf = (world: RoutineWorld): RoutineData => ({
 describe("what a day page shows", () => {
   const data = dataOf(applyPending([routine], [restOnWednesday], [], []));
 
-  test("a day with no occurrence has no line, and the routine is offered as 더 해냄", () => {
+  test("a day with no occurrence has no line", () => {
     expect(dayLines(data, MONDAY).map((line) => line.routine.id)).toEqual(["rtn_a"]);
     expect(dayLines(data, TUESDAY)).toEqual([]);
     expect(dayLines(data, WEDNESDAY)).toEqual([]);
-    expect(moreOn(data, WEDNESDAY).map((each) => each.id)).toEqual(["rtn_a"]);
-    expect(moreOn(data, MONDAY)).toEqual([]);
   });
 
-  test("a sticker waiting on the device shows at once, as a planned one or an acorn by the day", () => {
+  test("a sticker waiting on the device shows at once on a day of the routine, and one the rule refuses shows nowhere", () => {
     const waiting = dataOf(
       applyPending(
         [routine],
@@ -177,9 +179,8 @@ describe("what a day page shows", () => {
         ],
       ),
     );
-    expect(dayLines(waiting, MONDAY)[0]?.sticker?.kind).toBe("planned");
-    expect(dayLines(waiting, TUESDAY)[0]?.sticker?.kind).toBe("more");
-    expect(moreOn(waiting, TUESDAY)).toEqual([]);
+    expect(dayLines(waiting, MONDAY)[0]?.sticker?.id).toBe("stk_1");
+    expect(dayLines(waiting, TUESDAY)).toEqual([]);
     const month = stickersByDay(waiting, "2026-11");
     expect(month.get(MONDAY)?.[0]?.color).toBe("green");
     // the take-off waiting after it shows too, and a write the server already holds changes nothing twice
@@ -214,8 +215,8 @@ describe("what a day page shows", () => {
   });
 
   test("the achievement of Monday, Wednesday and Friday with Wednesday resting and Mon and Fri stuck is 2 of 2", () => {
-    const monday = { id: "stk_m", routineId: "rtn_a", on: MONDAY, kind: "planned" } as const;
-    const friday = { id: "stk_f", routineId: "rtn_a", on: "2026-11-27", kind: "planned" } as const;
+    const monday = { id: "stk_m", routineId: "rtn_a", on: MONDAY };
+    const friday = { id: "stk_f", routineId: "rtn_a", on: "2026-11-27" };
     const result = routineAchievement(
       [routine],
       [restOnWednesday],
@@ -228,11 +229,11 @@ describe("what a day page shows", () => {
 
   test("the growth row reads the days to do first and the days done after, and done is never more", () => {
     const stuck = [
-      { id: "stk_1", routineId: "rtn_a", on: "2026-11-02", kind: "planned" },
-      { id: "stk_2", routineId: "rtn_a", on: "2026-11-04", kind: "planned" },
-    ] as const;
+      { id: "stk_1", routineId: "rtn_a", on: "2026-11-02" },
+      { id: "stk_2", routineId: "rtn_a", on: "2026-11-04" },
+    ];
     const [numbers] = routineNumbers([routine], [], stuck, "2026-11", NOW);
-    expect(numbers).toEqual({ routineId: "rtn_a", occurrences: 11, stuck: 2 });
+    expect(numbers).toEqual({ routineId: "rtn_a", occurrences: 11, stuck: 2, done: 2 });
     expect(numbers?.stuck).toBeLessThanOrEqual(numbers?.occurrences ?? 0);
     expect(
       m.growth_routine_row({

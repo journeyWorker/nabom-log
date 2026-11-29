@@ -38,6 +38,11 @@ export const PlanItemState = Schema.Struct({
   outdoor: Schema.optionalKey(Schema.Literal(true)),
   outcome: Outcome,
   doneOn: Schema.optionalKey(Day),
+  /**
+   * The day a to-do of the someday list was ticked (D69). It is not the day of the item, which has none: no day, calendar or
+   * rate reads it, and only the month a to-do is counted in (the numbers of growth) does. A plan on a day has `doneOn` instead.
+   */
+  somedayDoneOn: Schema.optionalKey(Day),
   /** When it really was, once it is done and was at a time: it starts as the plan's own time and goes when it is reopened. */
   actual: Schema.optionalKey(Actual),
   /** Done as it was put on today from the someday list: a bonus, in no day's plan. Goes when it is reopened. */

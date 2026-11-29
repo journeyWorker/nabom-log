@@ -6,11 +6,9 @@ import {
   type OverrideState,
   type PlanItemState,
   type PlanNumbers,
-  type StickerState,
 } from "@nabom/domain";
 import { useMemo } from "react";
 import { datedEntries, usePlanSnapshot, type Snapshot } from "~/entities/plan-item/index.ts";
-import { useMonthStickers } from "~/entities/routine/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import {
   firstDayOf,
@@ -86,16 +84,15 @@ export const numbersRangeOf = (
   to: lastDayOf(shiftMonth(month, 1)),
 });
 
-/** The month's numbers from the plans on screen and the month's stickers: `planNumbers`, the server's own function. */
+/** The month's numbers from the plans on screen: `planNumbers`, the server's own function. */
 export const monthNumbersOf = (
   snapshot: Snapshot,
-  stickers: ReadonlyArray<StickerState>,
   month: YearMonth,
   asOf: LocalDate,
-): PlanNumbers => planNumbers({ month, asOf, ...sourcesOf(snapshot, month), stickers });
+): PlanNumbers => planNumbers({ month, asOf, ...sourcesOf(snapshot, month) });
 
 export interface MonthNumbers {
-  /** Counted by the server's own function (`planNumbers`) on the plans and stickers the screen shows. */
+  /** Counted by the server's own function (`planNumbers`) on the plans the screen shows. */
   readonly numbers: PlanNumbers | undefined;
   /** The plans done in the month, one sticker each: the pile of the month's page. */
   readonly doneStickers: ReadonlyArray<{ readonly key: string; readonly category: Category }>;
@@ -104,20 +101,18 @@ export interface MonthNumbers {
 }
 
 /**
- * The month's numbers under the calendar, counted on this device from the plans of the month and its stickers, as of
- * today, by `planNumbers` of `@nabom/domain` (no rule is written here). Until both are read it says nothing: a number
- * made of half the facts would be wrong.
+ * The month's numbers under the calendar, counted on this device from the plans of the month, as of today, by
+ * `planNumbers` of `@nabom/domain` (no rule is written here). Until they are read it says nothing: a number made of
+ * half the facts would be wrong.
  */
 export const useMonthNumbers = (month: YearMonth): MonthNumbers => {
   const { from, to } = numbersRangeOf(month);
   const plan = usePlanSnapshot(from, to);
-  const routine = useMonthStickers(month);
   const asOf = todayOf();
-  const ready = plan.status === "success" && routine.status === "success";
-  const stickers: ReadonlyArray<StickerState> = routine.stickers;
+  const ready = plan.status === "success";
   const numbers = useMemo(
-    () => (ready ? monthNumbersOf(plan.snapshot, stickers, month, asOf) : undefined),
-    [ready, plan.snapshot, stickers, month, asOf],
+    () => (ready ? monthNumbersOf(plan.snapshot, month, asOf) : undefined),
+    [ready, plan.snapshot, month, asOf],
   );
   const entries = useMemo(() => datedEntries(plan.snapshot), [plan.snapshot]);
   const doneStickers = useMemo(
@@ -130,15 +125,7 @@ export const useMonthNumbers = (month: YearMonth): MonthNumbers => {
   return {
     numbers,
     doneStickers,
-    status:
-      plan.status === "error" || routine.status === "error"
-        ? "error"
-        : ready
-          ? "success"
-          : "pending",
-    refetch: () => {
-      plan.refetch();
-      routine.refetch();
-    },
+    status: plan.status === "error" ? "error" : ready ? "success" : "pending",
+    refetch: plan.refetch,
   };
 };

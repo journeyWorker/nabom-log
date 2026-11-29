@@ -27,7 +27,7 @@ import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
 export const Routine = RoutineState;
 export type Routine = typeof Routine.Type;
 
-/** A routine is made today: its first occurrence is today if today's weekday is one of `days`. There is no default day. */
+/** A routine is made today: its first occurrence is today if today's weekday is one of `days`. There is no default day; an empty `days` is a routine with no weekday (D68), which has no occurrence and is marked on any day that has come. */
 export const NewRoutine = Schema.Struct({
   id: RoutineId,
   name: RoutineName,
@@ -57,7 +57,7 @@ export type ReorderRoutines = typeof ReorderRoutines.Type;
 export const Sticker = StickerState;
 export type Sticker = typeof Sticker.Type;
 
-/** `on` is a day that has come: only what was done is stuck. The kind (`planned` or `more`) is decided by the server. */
+/** `on` is a day that has come: only what was done is stuck. A routine with weekdays is stuck on its occurrences; one with none, on any day. */
 export const NewSticker = Schema.Struct({
   id: StickerId,
   routineId: RoutineId,
@@ -127,8 +127,8 @@ const routineWrite = [
 
 /**
  * The `routine` plugin's port: routines and their weekdays, the stickers stuck on them, and the days off. Every write is a
- * fact in the person's journal. The rules are the server's: one sticker a day, a day off or an unplanned weekday is no
- * occurrence, and a change to the weekdays, archiving or the end of a rest begins today, or tomorrow when today has a
+ * fact in the person's journal. The rules are the server's: one sticker a day, a routine with weekdays is stuck only on
+ * its occurrences (a day off or an unplanned weekday is none), and a change to the weekdays, archiving or the end of a rest begins today, or tomorrow when today has a
  * sticker.
  */
 export const RoutineSpec = definePort("routine/Routine", {
@@ -191,7 +191,6 @@ export const RoutineSpec = definePort("routine/Routine", {
         where: {
           on: { type: "date", operators: ["$eq", "$lt", "$lte", "$gt", "$gte", "$in"] },
           routineId: { type: "string", operators: ["$eq", "$in"] },
-          kind: { type: "string", operators: ["$eq", "$in"] },
         },
         sort: ["on"],
         include: [],
@@ -207,7 +206,7 @@ export const RoutineSpec = definePort("routine/Routine", {
         create: {
           ...write,
           summary:
-            "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+            "Stick a routine on a day that has come: one of its occurrences, or any day when it has no weekday",
           input: NewSticker,
           output: Sticker,
           errors: routineWrite,

@@ -3,5 +3,7 @@
   "settings_title": "설정",
   "settings_export": "내보내기",
   "settings_import": "가져오기",
-  "settings_tokens": "접근 키"
+  "settings_tokens": "접근 키",
+  "settings_day_start": "하루 시작 시각",
+  "settings_day_start_error": "시작 시각을 정하지 못했어요. 다시 눌러 주세요."
 }

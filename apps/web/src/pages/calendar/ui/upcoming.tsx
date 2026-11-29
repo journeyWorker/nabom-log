@@ -1,7 +1,7 @@
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
-import type { UpcomingDay } from "../model/upcoming.ts";
+import type { UpcomingDay } from "~/features/upcoming-days/index.ts";
 
 const awayText = (away: number): string =>
   away === 0
@@ -11,8 +11,8 @@ const awayText = (away: number): string =>
       : m.calendar_upcoming_away({ count: away });
 
 /**
- * `다가오는 날`: the events, important plans and red days of the next 30 days, three at most, under the calendar, past the foot of the first screen (it is
- * seen by scrolling the calendar up: its top is where the tab bar ends, so no line of it shows behind the bar). A row opens that day. With none there is nothing here, not even the name.
+ * `다가오는 날`: the events, important plans and red days of the next 30 days, three at most, in the sheet the head opens.
+ * A row opens that day. With none it says so, so the sheet is never a blank.
  */
 export function Upcoming({
   days,
@@ -21,13 +21,10 @@ export function Upcoming({
   readonly days: ReadonlyArray<UpcomingDay>;
   readonly onOpen: (date: LocalDate) => void;
 }) {
-  if (days.length === 0) return null;
+  if (days.length === 0)
+    return <p className="py-2 text-body text-muted-foreground">{m.calendar_upcoming_empty()}</p>;
   return (
-    <section
-      aria-label={m.calendar_upcoming_title()}
-      className="flex flex-col px-page pt-[max(1rem,calc(var(--bar-room,0px)+env(safe-area-inset-bottom)))]"
-    >
-      <h2 className="text-title font-bold">{m.calendar_upcoming_title()}</h2>
+    <section aria-label={m.calendar_upcoming_title()} className="flex flex-col">
       <ul className="flex flex-col">
         {days.map((day) => (
           <li key={day.key} className="border-b border-border last:border-b-0">

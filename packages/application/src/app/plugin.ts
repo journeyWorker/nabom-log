@@ -3,6 +3,7 @@ import { AppSpec } from "@nabom/contract";
 import type { Plugin } from "@nabom/kernel";
 import { Effect, Layer } from "effect";
 import { BuildInfo } from "../ports/build-info.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { FeedbackStore } from "../ports/feedback-store.ts";
 import { IssueTracker } from "../ports/issue-tracker.ts";
 import { JobStarter } from "../ports/job-starter.ts";
@@ -15,7 +16,7 @@ import { listReports, sendReport } from "./feedback.ts";
 export const app = (): Plugin<
   "app",
   AppSpecTag,
-  BuildInfo | FeedbackStore | IssueTracker | JobStarter
+  BuildInfo | DayStarts | FeedbackStore | IssueTracker | JobStarter
 > => ({
   id: "app",
   ports: [{ spec: AppSpec, tag: AppSpecTag }],
@@ -26,10 +27,12 @@ export const app = (): Plugin<
       const store = yield* FeedbackStore;
       const tracker = yield* IssueTracker;
       const starter = yield* JobStarter;
+      const days = yield* DayStarts;
       const services = <A, E>(
-        effect: Effect.Effect<A, E, FeedbackStore | IssueTracker | JobStarter>,
+        effect: Effect.Effect<A, E, DayStarts | FeedbackStore | IssueTracker | JobStarter>,
       ) =>
         effect.pipe(
+          Effect.provideService(DayStarts, days),
           Effect.provideService(FeedbackStore, store),
           Effect.provideService(IssueTracker, tracker),
           Effect.provideService(JobStarter, starter),

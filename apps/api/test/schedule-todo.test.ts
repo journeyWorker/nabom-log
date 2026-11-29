@@ -45,9 +45,9 @@ const waiting = async (p: Who): Promise<Array<Item>> =>
     })
   ).body.data.items;
 
-/** The circle pressed: the to-do is done today as a new plan. */
-const check = (p: Who, id: string, newId = itemId(), key = uuid7()) =>
-  as(api, p.cookie).write("POST", `/v1/plan-items/${id}/complete`, { today: TODAY, newId }, key);
+/** The circle pressed: the to-do is done where it is, on the list with no day. */
+const check = (p: Who, id: string, key = uuid7()) =>
+  as(api, p.cookie).write("POST", `/v1/plan-items/${id}/complete`, { today: TODAY }, key);
 
 /** Why a plan item conflict was refused: what a screen picks its sentence by. */
 const reasonOf = (reply: {
@@ -98,121 +98,139 @@ describe("the to-do tab: a to-do with no day", () => {
     expect(onDay.status).toBe(200);
   });
 
-  test("schedule.todo.03: checking a to-do with no day leaves it done today and takes it off the list", async () => {
+  test("schedule.todo.03: checking a to-do with no day makes it a done line that stays on the list, with no day, and the day and the month have nothing of it", async () => {
     const p = await person(api, boss, "td3");
     const id: string = (await addSomeday(p, "빨래")).body.data.id;
     await addSomeday(p, "남는 일");
-    const newId = itemId();
-    const done = await check(p, id, newId);
+    const done = await check(p, id);
     expect(done.status).toBe(200);
-    // the answer is the plan that was made for it
+    // the answer is the same item, done where it was
     expect(done.body.data).toMatchObject({
-      id: newId,
+      id,
       title: "빨래",
       category: "todo",
-      placement: { kind: "date", on: TODAY },
+      placement: { kind: "someday" },
       outcome: "done",
-      doneOn: TODAY,
-      early: true,
-      movedFrom: { id },
     });
-    expect((await waiting(p)).map((item) => item.title)).toEqual(["남는 일"]);
-    const today = (await monthItems(p)).filter((item) => item.placement.on === TODAY);
-    expect(today).toMatchObject([{ id: newId, outcome: "done", doneOn: TODAY }]);
-    // the one it was checked from keeps the trace
+    expect(done.body.data).not.toHaveProperty("doneOn");
+    expect(done.body.data).not.toHaveProperty("early");
+    expect(done.body.data).not.toHaveProperty("movedTo");
+    const listed = await waiting(p);
+    expect(listed.map((item) => `${item.title}:${item.outcome}`)).toEqual([
+      "빨래:done",
+      "남는 일:open",
+    ]);
+    // no day and no month of the calendar has it, and nothing was put on today
+    expect(await monthItems(p)).toEqual([]);
     const all = (await as(api, p.cookie).query("/v1/plan-items", {})).body.data
       .items as Array<Item>;
-    expect(all.find((item) => item.id === id)?.movedTo).toEqual({ kind: "date", on: TODAY });
+    expect(all).toHaveLength(2);
   });
 
-  test("schedule.todo.04: the putting on today and the done are written together, and a retry writes nothing more", async () => {
+  test("schedule.todo.04: the done is one fact on the someday list, and a retry or a second check writes nothing more", async () => {
     const p = await person(api, boss, "td4");
-    const id: string = (await addSomeday(p, "한 묶음")).body.data.id;
+    const id: string = (await addSomeday(p, "한 번만")).body.data.id;
     const before = await journalOf(api, p.id);
-    const newId = itemId();
     const key = uuid7();
-    const first = await check(p, id, newId, key);
+    const first = await check(p, id, key);
     expect(first.status).toBe(200);
     const written = (await journalOf(api, p.id)).slice(before.length);
-    expect(written.map((row) => row.type)).toEqual(["schedule/ItemMoved", "schedule/ItemDone"]);
-    const again = await check(p, id, newId, key);
+    expect(written.map((row) => row.type)).toEqual(["schedule/ItemDone"]);
+    const again = await check(p, id, key);
     expect(again.status).toBe(200);
     expect(again.body.data).toEqual(first.body.data);
-    expect(await journalOf(api, p.id)).toHaveLength(before.length + 2);
+    // another press, as another command: the item is done already, so nothing is written
+    expect((await check(p, id)).status).toBe(200);
+    expect(await journalOf(api, p.id)).toHaveLength(before.length + 1);
   });
 
-  test("schedule.todo.05: a to-do checked with no day is an acorn: the month's plan numbers stay and its bonus grows", async () => {
+  test("schedule.todo.05: a to-do checked with no day is in no plan and no acorn: the month's plan numbers stay and its to-do count grows", async () => {
     const p = await person(api, boss, "td5");
     const dated = await plan(api, p, "2026-11-10", "계획한 일");
     await completeDay(api, p, dated);
     const open = await plan(api, p, "2026-11-12", "못 한 일");
     expect(open).toBeDefined();
     const before = await monthOf(api, p, "2026-11");
-    expect(before).toMatchObject({ planned: 2, done: 1, open: 1, bonus: 0 });
+    expect(before).toMatchObject({ planned: 2, done: 1, open: 1, bonus: 0, todos: 0 });
     const id: string = (await addSomeday(p, "계획에 없던 일")).body.data.id;
     expect((await check(p, id)).status).toBe(200);
-    const after = await monthOf(api, p, "2026-11");
-    expect(after).toMatchObject({ planned: 2, done: 1, open: 1, bonus: 1 });
+    expect(await monthOf(api, p, "2026-11")).toMatchObject({
+      planned: 2,
+      done: 1,
+      open: 1,
+      bonus: 0,
+      todos: 1,
+    });
+    // the month it was checked in, and no other
+    expect(await monthOf(api, p, "2026-12")).toMatchObject({ planned: 0, bonus: 0, todos: 0 });
   });
 
-  test("schedule.todo.06: a to-do with no id for its new plan, one already checked, a reused id or a missing one is refused and nothing is written", async () => {
+  test("schedule.todo.06: a to-do that is moved on or is not there cannot be checked and nothing is written", async () => {
     const p = await person(api, boss, "td6");
-    const id: string = (await addSomeday(p, "한 번만")).body.data.id;
-    const before = (await journalOf(api, p.id)).length;
-    const noId = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/complete`, {
+    const id: string = (await addSomeday(p, "옮길 일")).body.data.id;
+    const moved = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/move`, {
+      newId: itemId(),
+      to: { kind: "date", on: "2026-12-01" },
       today: TODAY,
     });
-    expect(noId.status).toBe(400);
-    expect(noId.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/newId" });
-    const taken = await addSomeday(p, "이미 있는 id");
-    const reused = await check(p, id, taken.body.data.id);
-    expect(reused.status).toBe(409);
-    expect(reasonOf(reused)).toBe("exists");
-    expect((await journalOf(api, p.id)).length).toBe(before + 1);
-    expect((await check(p, id)).status).toBe(200);
-    const twice = await check(p, id);
-    expect(twice.status).toBe(409);
-    expect(reasonOf(twice)).toBe("moved");
+    expect(moved.status).toBe(200);
+    const before = (await journalOf(api, p.id)).length;
+    const gone = await check(p, id);
+    expect(gone.status).toBe(409);
+    expect(reasonOf(gone)).toBe("moved");
     const none = await check(p, itemId());
     expect(none.status).toBe(404);
-    expect((await journalOf(api, p.id)).length).toBe(before + 3);
+    // a check that names a field the contract does not have is refused at the door
+    const old = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/complete`, {
+      today: TODAY,
+      newId: itemId(),
+    });
+    expect(old.status).toBe(400);
+    expect((await journalOf(api, p.id)).length).toBe(before);
   });
 
-  test("schedule.todo.07: undoing the check gives the to-do back with its line where it was, and the day has nothing of it", async () => {
+  test("schedule.todo.07: undoing the check opens the same line where it was, and the day and the numbers have nothing of it", async () => {
     const p = await person(api, boss, "td7");
     const first: string = (await addSomeday(p, "앞의 줄")).body.data.id;
     const id: string = (await addSomeday(p, "되돌릴 일")).body.data.id;
     const month = await monthOf(api, p, "2026-11");
-    const newId = itemId();
-    expect((await check(p, id, newId)).status).toBe(200);
-    expect((await waiting(p)).map((item) => item.id)).toEqual([first]);
-    const undone = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/revert-move`, {
-      correction: true,
-    });
+    expect((await check(p, id)).status).toBe(200);
+    expect(await monthOf(api, p, "2026-11")).toMatchObject({ todos: 1 });
+    const undone = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/reopen`, {});
     expect(undone.status).toBe(200);
-    expect((await waiting(p)).map((item) => item.id)).toEqual([first, id]);
+    expect(undone.body.data).toMatchObject({ id, outcome: "open", placement: { kind: "someday" } });
+    expect(undone.body.data).not.toHaveProperty("doneOn");
+    expect((await waiting(p)).map((item) => `${item.id}:${item.outcome}`)).toEqual([
+      `${first}:open`,
+      `${id}:open`,
+    ]);
     expect(await monthItems(p)).toEqual([]);
     expect(await monthOf(api, p, "2026-11")).toEqual(month);
-    // and it can be checked again with another id
+    // and it can be checked again
     expect((await check(p, id)).status).toBe(200);
   });
 
-  test("schedule.todo.08: unchecking the to-do that was checked leaves an open plan today and no acorn", async () => {
+  test("schedule.todo.08: a to-do that is done cannot be put on a day any more than a plan that is done, and the one opened again can be", async () => {
     const p = await person(api, boss, "td8");
-    const id: string = (await addSomeday(p, "다시 열 일")).body.data.id;
-    const newId = itemId();
-    await check(p, id, newId);
-    const reopened = await as(api, p.cookie).write("POST", `/v1/plan-items/${newId}/reopen`, {});
-    expect(reopened.status).toBe(200);
-    expect(reopened.body.data).toMatchObject({ outcome: "open", placement: { on: TODAY } });
-    expect(reopened.body.data).not.toHaveProperty("early");
-    expect(reopened.body.data).not.toHaveProperty("doneOn");
-    expect(await monthOf(api, p, "2026-11")).toMatchObject({
-      planned: 1,
-      done: 0,
-      open: 1,
-      bonus: 0,
+    const id: string = (await addSomeday(p, "끝낸 일")).body.data.id;
+    expect((await check(p, id)).status).toBe(200);
+    const put = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/move`, {
+      newId: itemId(),
+      to: { kind: "date", on: "2026-12-01" },
+      today: TODAY,
     });
+    expect(put.status).toBe(409);
+    expect(reasonOf(put)).toBe("done");
+    expect((await waiting(p)).map((item) => item.outcome)).toEqual(["done"]);
+    const reopened = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/reopen`, {});
+    expect(reopened.status).toBe(200);
+    const placed = await as(api, p.cookie).write("POST", `/v1/plan-items/${id}/move`, {
+      newId: itemId(),
+      to: { kind: "date", on: "2026-12-01" },
+      today: TODAY,
+    });
+    expect(placed.status).toBe(200);
+    expect(placed.body.data).toMatchObject({ outcome: "open", placement: { on: "2026-12-01" } });
   });
 
   test("schedule.todo.09: a note on a to-do is kept, and a to-do that was discarded is a 404 the next time", async () => {

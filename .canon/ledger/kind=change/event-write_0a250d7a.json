@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-29T07:15:28.629117Z",
+  "change_id": "event-write",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "이벤트 적기: 반복, 여러 날, 시간, 지난 날",
+  "title": "event-write"
+}

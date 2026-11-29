@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  KindCircle,
   landingAt,
   useRowDrag,
   useScheduleActions,
@@ -12,9 +13,7 @@ import {
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
-import { IconPlus } from "~/shared/ui/art/index.ts";
-import { Button, Pressable, RoundCheck, SectionTitle, TextField } from "~/shared/ui/index.ts";
-import { TITLE_MAX } from "../model/schedule-fields.ts";
+import { AddLine, Button, Pressable, SectionTitle } from "~/shared/ui/index.ts";
 
 /**
  * What is beside the day from 600px when no plan is open there: the to-dos not put on a day yet, the ones of an event under
@@ -47,7 +46,6 @@ export function SidePlace({
   readonly onDrop: (item: PlanItem, landing: Landing) => void;
 }) {
   const actions = useScheduleActions();
-  const [title, setTitle] = useState("");
   const [floating, setFloating] = useState<{ item: PlanItem; point: Point } | undefined>(undefined);
   const ghost = useRef<Span | undefined>(undefined);
 
@@ -65,15 +63,6 @@ export function SidePlace({
       if (landing !== undefined) onDrop(item, landing);
     },
   });
-
-  const add = (): void => {
-    const trimmed = title.trim();
-    if (trimmed === "") return;
-    setTitle("");
-    void actions.addToSomeday({ title: trimmed, category: "todo" }).then((kept) => {
-      if (!kept) setTitle((now) => (now === "" ? trimmed : now));
-    });
-  };
 
   const row = (item: PlanItem) => {
     const held = heldId === item.id;
@@ -104,7 +93,7 @@ export function SidePlace({
           onClick={() => void actions.checkSomeday(item)}
           className="flex size-target shrink-0 items-center justify-center rounded-full"
         >
-          <RoundCheck checked={false} tabIndex={-1} aria-hidden className="pointer-events-none" />
+          <KindCircle category={item.category} />
         </Pressable>
         <Pressable
           aria-label={(held ? m.plan_side_held : m.plan_side_row)({ title: item.title })}
@@ -119,7 +108,6 @@ export function SidePlace({
     );
   };
 
-  const empty = (groups?.length ?? 0) === 0 && (loose?.length ?? 0) === 0;
   return (
     <section
       aria-label={m.plan_side_title()}
@@ -152,33 +140,14 @@ export function SidePlace({
             <ul>{loose.map(row)}</ul>
           </div>
         )}
-        {empty && !failed && groups !== undefined && (
-          <p className="py-2 text-label text-muted-foreground">{m.plan_side_empty()}</p>
-        )}
-        <form
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            add();
-          }}
-          className="flex min-h-row items-center gap-1"
-        >
-          <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
-            <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <IconPlus size={20} />
-            </span>
-          </span>
-          <TextField
+        <ul>
+          <AddLine
+            className="rounded-surface"
             label={m.plan_side_add()}
-            hideLabel
-            placeholder={m.plan_side_add()}
-            enterKeyHint="done"
-            value={title}
-            onValueChange={setTitle}
-            maxLength={TITLE_MAX}
-            className="min-w-40 flex-1"
+            rows={(loose?.length ?? 0) + (groups?.length ?? 0)}
+            onAdd={(title) => actions.addToSomeday({ title, category: "todo" })}
           />
-        </form>
+        </ul>
       </div>
       {floating !== undefined &&
         createPortal(

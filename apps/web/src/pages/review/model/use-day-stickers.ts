@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { RoutineColor, StickerKind } from "@nabom/domain";
+import type { RoutineColor } from "@nabom/domain";
 import {
   bonusOn,
   countedOn,
@@ -11,15 +11,10 @@ import { dayLines, useRoutineData } from "~/entities/routine/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import { monthOf, type LocalDate } from "~/shared/lib/dates.ts";
 
-/** One sticker of the day, in the order it is laid out: a plan's, a routine's, or an acorn (a bonus). */
+/** One sticker of the day, in the order it is laid out: a plan's, a routine's, or an acorn (a plan done early). */
 export type DaySticker =
   | { readonly key: string; readonly kind: "plan"; readonly category: Category }
-  | {
-      readonly key: string;
-      readonly kind: "routine";
-      readonly color: RoutineColor;
-      readonly sticker: StickerKind;
-    }
+  | { readonly key: string; readonly kind: "routine"; readonly color: RoutineColor }
   | { readonly key: string; readonly kind: "acorn" };
 
 export interface DayStickers {
@@ -30,7 +25,7 @@ export interface DayStickers {
 
 /**
  * What was stuck on the day: the plans done on it (a sticker in their category), the routines stuck, and the acorns
- * (plans done early for a later day, a routine stuck on a day it was not planned for). The plans and the routines are
+ * (plans done early for a later day). The plans and the routines are
  * the same reads the day's page makes, so asking here costs no request.
  */
 export function useDayStickers(date: LocalDate): DayStickers {
@@ -57,16 +52,7 @@ export function useDayStickers(date: LocalDate): DayStickers {
         ? dayLines(routines.data, date).flatMap(({ routine, sticker }): ReadonlyArray<DaySticker> =>
             sticker === undefined
               ? []
-              : sticker.kind === "more"
-                ? [{ key: sticker.id, kind: "acorn" }]
-                : [
-                    {
-                      key: sticker.id,
-                      kind: "routine",
-                      color: routine.color,
-                      sticker: sticker.kind,
-                    },
-                  ],
+              : [{ key: sticker.id, kind: "routine", color: routine.color }],
           )
         : [],
     [routines.status, routines.data, date],

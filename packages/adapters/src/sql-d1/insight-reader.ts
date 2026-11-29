@@ -97,11 +97,21 @@ export const InsightReaderD1 = (db: D1Database): Layer.Layer<InsightReader> =>
                     and(
                       eq(planItems.owner, owner),
                       eq(planItems.moved, 0),
-                      eq(planItems.placement, "date"),
-                      // a plan over several days is one plan, in the month of its last day
                       or(
-                        between(sql`coalesce(${planItems.endOn}, ${planItems.on})`, from, to),
-                        and(eq(planItems.outcome, "done"), between(planItems.doneOn, from, to)),
+                        and(
+                          eq(planItems.placement, "date"),
+                          // a plan over several days is one plan, in the month of its last day
+                          or(
+                            between(sql`coalesce(${planItems.endOn}, ${planItems.on})`, from, to),
+                            and(eq(planItems.outcome, "done"), between(planItems.doneOn, from, to)),
+                          ),
+                        ),
+                        // a to-do of the someday list ticked in the month (D69): in the numbers of to-dos only
+                        and(
+                          eq(planItems.placement, "someday"),
+                          eq(planItems.outcome, "done"),
+                          between(planItems.somedayDoneOn, from, to),
+                        ),
                       ),
                     ),
                   ),

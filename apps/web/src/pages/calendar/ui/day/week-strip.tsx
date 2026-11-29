@@ -13,7 +13,7 @@ import {
   type LocalDate,
 } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
-import { useHolidays } from "../../model/use-holidays.ts";
+import { useHolidays } from "~/entities/holiday/index.ts";
 import { turnOfDrag, weekOf } from "../../model/week.ts";
 
 /**

@@ -6,7 +6,7 @@ import { DAILY_LIMIT_CODE } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, type LocalDate, todayOf } from "~/shared/lib/dates.ts";
-import { useToday } from "~/shared/lib/profile-day.ts";
+import { useToday } from "~/shared/lib/day/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import {
   canSendAgain,

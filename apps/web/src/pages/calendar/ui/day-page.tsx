@@ -10,6 +10,7 @@ import {
   PASSED_LINE_PX,
   rowsOn,
   summarize,
+  lengthPx,
   toPx,
   useScheduleActions,
   type Entry,
@@ -26,7 +27,7 @@ import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
 import { useEveningAsk } from "../model/use-evening-ask.ts";
-import { useHolidays } from "../model/use-holidays.ts";
+import { useHolidays } from "~/entities/holiday/index.ts";
 import { useMinutesNow } from "../model/use-now.ts";
 import { stepWeek } from "../model/week.ts";
 import { DeferSheet } from "./defer-sheet.tsx";
@@ -326,7 +327,7 @@ export function DayPage({
             <div
               aria-hidden
               data-slot="axis-runway"
-              style={{ height: `calc(100% - ${PASSED_LINE_PX + LABEL_LEAD + toPx(60)}px)` }}
+              style={{ height: `calc(100% - ${PASSED_LINE_PX + LABEL_LEAD + lengthPx(60)}px)` }}
             />
           )}
           {unreachable && (

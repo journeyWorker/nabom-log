@@ -1,3 +1,5 @@
+import { useSearch } from "@tanstack/react-router";
+import { RoutineMonth } from "~/widgets/day-calendar/index.ts";
 import { RoutineAddPanel, RoutineEditPanel } from "~/features/routine-form/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { PageShell } from "~/shared/ui/index.ts";
@@ -10,6 +12,8 @@ import { SomedayEditPage } from "./someday-edit-page.tsx";
  * at both, so what was typed in it is still there when the window is folded or unfolded.
  */
 export function TodoPane({ pane }: { readonly pane: Exclude<Pane, { readonly kind: "place" }> }) {
+  /* a name typed on the 루틴 group's last line opens the form that adds a routine with it */
+  const { name } = useSearch({ strict: false }) as { name?: string };
   switch (pane.kind) {
     case "todo":
       return <SomedayEditPage key={pane.id} id={pane.id} />;
@@ -23,7 +27,13 @@ export function TodoPane({ pane }: { readonly pane: Exclude<Pane, { readonly kin
           sideLabel={m.routine_form_title_edit()}
           foot
         >
-          <RoutineEditPanel id={pane.id} home="/someday" />
+          <RoutineEditPanel
+            id={pane.id}
+            home="/someday"
+            renderMonth={(days, color, routineId) => (
+              <RoutineMonth days={days} color={color} routineId={routineId} />
+            )}
+          />
         </PageShell>
       );
     case "routine-new":
@@ -34,7 +44,12 @@ export function TodoPane({ pane }: { readonly pane: Exclude<Pane, { readonly kin
           placement="side"
           sideLabel={m.routine_add()}
         >
-          <RoutineAddPanel />
+          <RoutineAddPanel
+            name={name}
+            renderMonth={(days, color, routineId) => (
+              <RoutineMonth days={days} color={color} routineId={routineId} />
+            )}
+          />
         </PageShell>
       );
   }

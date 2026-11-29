@@ -100,20 +100,19 @@ describe("a plan turned into 함 on the day's page", () => {
 });
 
 describe("the mark of a plan at the press", () => {
-  /** What the place of the mark shows: the dotted place, a sticker a person can see, a sticker still at nothing, or nothing. */
+  /** What the place of the mark shows: the kind's circle (it is never gone), the circle with a sticker a person can see, a sticker still at nothing, or no circle. */
   const mark = (button: Element): string => {
-    const place = button.querySelector("span.grid");
-    if (place === null) return "no place";
-    if (place.querySelector("svg circle[stroke-dasharray]") !== null) return "dotted place";
+    const circle = button.querySelector("[data-slot=kind-circle]");
+    if (circle === null) return "no circle";
     /* the burst's own pieces fade to nothing on purpose (review ds-base C-411): they are not the sticker */
-    const faded = [...place.querySelectorAll<HTMLElement>("span")].some(
+    const faded = [...circle.querySelectorAll<HTMLElement>("span")].some(
       (each) => each.closest("[data-slot=burst]") === null && each.style.opacity === "0",
     );
     if (faded) return "sticker not yet seen";
-    return place.children.length === 0 ? "empty" : "sticker";
+    return circle.querySelectorAll("svg").length > 1 ? "kind circle with sticker" : "kind circle";
   };
 
-  test("is never empty and never a sticker not yet seen: the dotted place goes when the sticker is there to be seen", async () => {
+  test("is never empty and never a sticker not yet seen: the kind's circle is there from the first frame and the sticker is on it when it is there to be seen", async () => {
     const { user } = await openApp(dayAddress);
     const day = await theDay();
     const open = await within(day).findByLabelText(m.day_row_open({ title: "방 정리" }));
@@ -126,7 +125,7 @@ describe("the mark of a plan at the press", () => {
     );
     await user.click(open);
     await untilSettled();
-    expect(place.looks()).toEqual(["dotted place", "sticker"]);
+    expect(place.looks()).toEqual(["kind circle", "kind circle with sticker"]);
   });
 });
 

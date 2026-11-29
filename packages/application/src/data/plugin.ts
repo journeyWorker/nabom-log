@@ -6,6 +6,7 @@ import { AckSink } from "../ports/ack.ts";
 import { Blobs } from "../ports/blobs.ts";
 import { Data } from "../ports/data.ts";
 import { DataStore } from "../ports/data-store.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { JobStarter } from "../ports/job-starter.ts";
 import { JournalReader } from "../ports/journal-reader.ts";
 import { exportView, createExport, findExport } from "./exports.ts";
@@ -15,7 +16,11 @@ import { applyImport, closeImport, findImport, importView } from "./imports.ts";
  * The `data` plugin: what changed in a person's journal since the device last looked (`events.summarize`); the export of
  * all of a person's records, and the restore of a file into them, which are jobs of several steps (ADR 0014).
  */
-export const data = (): Plugin<"data", Data, JournalReader | DataStore | Blobs | JobStarter> => ({
+export const data = (): Plugin<
+  "data",
+  Data,
+  JournalReader | DataStore | Blobs | JobStarter | DayStarts
+> => ({
   id: "data",
   ports: [{ spec: DataSpec, tag: Data }],
   layer: Layer.effect(
@@ -25,8 +30,12 @@ export const data = (): Plugin<"data", Data, JournalReader | DataStore | Blobs |
       const store = yield* DataStore;
       const blobs = yield* Blobs;
       const starter = yield* JobStarter;
-      const services = <A, E>(effect: Effect.Effect<A, E, DataStore | Blobs | JobStarter>) =>
+      const days = yield* DayStarts;
+      const services = <A, E>(
+        effect: Effect.Effect<A, E, DataStore | Blobs | JobStarter | DayStarts>,
+      ) =>
         effect.pipe(
+          Effect.provideService(DayStarts, days),
           Effect.provideService(DataStore, store),
           Effect.provideService(Blobs, blobs),
           Effect.provideService(JobStarter, starter),

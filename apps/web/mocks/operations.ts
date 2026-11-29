@@ -205,15 +205,10 @@ export const implementations: Readonly<Record<string, Implementation>> = {
         kind: "complete",
         id: input.id,
         today: input.today,
-        ...(input.newId === undefined ? {} : { newId: input.newId }),
       },
       input.id,
     );
-    // a to-do with no day is answered with the plan that was made for it
-    return itemAnswer(
-      written,
-      input.newId !== undefined && written.world.items.has(input.newId) ? input.newId : input.id,
-    );
+    return itemAnswer(written, input.id);
   }),
   "plan-items.reopen": impl((state, input: PlanItemRef) =>
     itemAnswer(run(state, { kind: "reopen", id: input.id }, input.id), input.id),

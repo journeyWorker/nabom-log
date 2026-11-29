@@ -1,4 +1,4 @@
-import { isPlannedDay, moreCandidates, routineAchievement, type StickerState } from "@nabom/domain";
+import { isPlannedDay, routineAchievement, type StickerState } from "@nabom/domain";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import {
   FIXED_NOW,
@@ -11,6 +11,7 @@ import { as, journalOf, person, TODAY, uuid7 } from "./support.ts";
 
 import {
   DAY_MS,
+  expectFoldIsProjection,
   make,
   MON_WED_FRI,
   rest,
@@ -40,7 +41,7 @@ describe("sticking", () => {
     const id = await make(p, "운동", MON_WED_FRI);
     const made = await stick(p, id, TODAY);
     expect(made.status).toBe(200);
-    expect(made.body.data).toMatchObject({ routineId: id, on: TODAY, kind: "planned" });
+    expect(made.body.data).toMatchObject({ routineId: id, on: TODAY });
     expect(made.body.meta.scopes).toEqual(["routine:month:2026-11"]);
     expect((await journalOf(api, p.id)).map((row) => row.type)).toEqual([
       "routine/RoutineAdded",
@@ -109,7 +110,7 @@ describe("sticking", () => {
     const id = await make(p, "운동", MON_WED_FRI, 9);
     const made = await stick(p, id, "2026-11-20");
     expect(made.status).toBe(200);
-    expect(made.body.data).toMatchObject({ on: "2026-11-20", kind: "planned" });
+    expect(made.body.data).toMatchObject({ on: "2026-11-20" });
     const list = await as(api, p.cookie).query("/v1/stickers", {
       where: { on: { $gte: "2026-11-01", $lte: "2026-11-30" } },
     });
@@ -189,68 +190,122 @@ describe("the days of a routine", () => {
   });
 });
 
-describe("bonus stickers", () => {
-  test("routine.more.01: a sticker on a day the routine is not planned is a bonus, and the denominator does not move", async () => {
-    const p = await person(api, boss, "mo1");
-    const planned = await make(p, "운동", [2, 4], 9);
-    const mon = await make(p, "독서", MON_WED_FRI, 9);
-    const day = TODAY;
-    const routines = await routinesOf(p);
-    const before = routineAchievement(
-      routines,
-      [],
-      [],
-      { from: "2026-11-16", to: "2026-11-22" },
-      TODAY,
-    );
-    const candidates = moreCandidates(routines, [], await stickersOf(p), day, TODAY).map(
-      (each) => each.id,
-    );
-    expect(candidates).toEqual([planned]);
-    const made = await stick(p, planned, day);
-    expect(made.body.data.kind).toBe("more");
-    const stickers = await stickersOf(p);
-    expect(
-      routineAchievement(routines, [], stickers, { from: "2026-11-16", to: "2026-11-22" }, TODAY),
-    ).toEqual(before);
-    expect(routineAchievement(routines, [], stickers, { from: TODAY, to: TODAY }, TODAY)).toEqual({
-      occurrences: 1,
-      stuck: 0,
-    });
-    expect(mon).toBeDefined();
+describe("a routine with no weekday (D68)", () => {
+  test("routine.anyday.01: it is made with no weekday and stuck on any day that has come, before it was made too", async () => {
+    const p = await person(api, boss, "ra1");
+    const id = await make(p, "스트레칭", [], 2);
+    const [routine] = await routinesOf(p);
+    expect(routine?.dayRules).toEqual([{ from: "2026-11-23", days: [] }]);
+    for (const on of [TODAY, "2026-11-24", "2026-11-23", "2026-11-10"]) {
+      const made = await stick(p, id, on);
+      expect(made.status).toBe(200);
+      expect(made.body.data).toEqual({ id: expect.any(String), routineId: id, on });
+    }
+    expect((await stickersOf(p)).map((each) => each.on)).toEqual([
+      "2026-11-10",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+    ]);
+    await expectFoldIsProjection(p);
   });
 
-  test("routine.more.02: a day ahead takes none, a routine already stuck is not offered, and a day when every routine is planned offers none", async () => {
-    const p = await person(api, boss, "mo2");
-    const off = await make(p, "운동", [2, 4], 9);
-    await make(p, "독서", MON_WED_FRI, 9);
-    const refused = await stick(p, off, "2026-11-26");
+  test("routine.anyday.02: a day ahead is refused, one sticker a day, and a sticker taken off is gone", async () => {
+    const p = await person(api, boss, "ra2");
+    const id = await make(p, "스트레칭", [], 2);
+    const ahead = await stick(p, id, "2026-11-26");
+    expect(ahead.status).toBe(400);
+    expect(ahead.body.error.field).toBe("/on");
+    const first = await stick(p, id, TODAY);
+    expect(first.status).toBe(200);
+    expect((await stick(p, id, TODAY)).status).toBe(409);
+    const off = await as(api, p.cookie).write("DELETE", `/v1/stickers/${first.body.data.id}`);
+    expect(off.status).toBe(200);
+    expect(await stickersOf(p)).toEqual([]);
+    await expectFoldIsProjection(p);
+  });
+
+  test("routine.anyday.03: a routine with weekdays is stuck only on its occurrences, and not before it was made", async () => {
+    const p = await person(api, boss, "ra3");
+    const id = await make(p, "운동", TUE_THU, 9);
+    // Wednesday the 25th is not a day of a Tuesday-Thursday routine; the 24th (a Tuesday) is
+    const off = await stick(p, id, TODAY);
+    expect(off.status).toBe(400);
+    expect(off.body.error.field).toBe("/on");
+    expect((await stick(p, id, "2026-11-24")).status).toBe(200);
+    // the 12th is a Thursday, before the routine was made on the 16th
+    expect((await stick(p, id, "2026-11-12")).status).toBe(400);
+    expect(await stickersOf(p)).toHaveLength(1);
+  });
+
+  test("routine.anyday.04: a routine with no weekday has no days to rest", async () => {
+    const p = await person(api, boss, "ra4");
+    const anyday = await make(p, "스트레칭", [], 9);
+    const weekly = await make(p, "운동", MON_WED_FRI, 9);
+    const refused = await rest(p, [anyday], { from: TODAY, to: TODAY });
     expect(refused.status).toBe(400);
-    const routines = await routinesOf(p);
-    expect(moreCandidates(routines, [], [], "2026-11-26", TODAY)).toEqual([]);
-    await stick(p, off, TODAY);
-    expect(moreCandidates(routines, [], await stickersOf(p), TODAY, TODAY)).toEqual([]);
-    expect(moreCandidates(routines, [], [], "2026-11-23", TODAY).map((each) => each.name)).toEqual([
-      "운동",
-    ]);
-    const all = routines.map((each) => ({
-      ...each,
-      dayRules: [{ from: each.createdOn, days: [0, 1, 2, 3, 4, 5, 6] }],
-    }));
-    expect(moreCandidates(all, [], [], TODAY, TODAY)).toEqual([]);
+    expect(refused.body.error.field).toBe("/routines");
+    expect((await rest(p, [weekly, anyday], { from: TODAY, to: TODAY })).status).toBe(400);
+    expect(await restsOf(p)).toEqual([]);
+    expect((await rest(p, [weekly], { from: TODAY, to: TODAY })).status).toBe(200);
   });
 
-  test("routine.more.07: a sticker keeps its kind when the weekdays change afterwards", async () => {
-    const p = await person(api, boss, "mo7");
+  test("routine.anyday.05: changing the weekdays to none and back begins today and leaves the past as it was", async () => {
+    const p = await person(api, boss, "ra5");
     const id = await make(p, "운동", MON_WED_FRI, 9);
-    const planned = (await stick(p, id, "2026-11-20")).body.data;
-    expect(planned.kind).toBe("planned");
-    await as(api, p.cookie).write("PATCH", `/v1/routines/${id}`, { days: TUE_THU, today: TODAY });
-    const more = (await stick(p, id, "2026-11-19")).body.data;
-    expect(more.kind).toBe("more");
-    expect((await stickersOf(p)).map((each) => [each.on, each.kind])).toEqual([
-      ["2026-11-19", "more"],
-      ["2026-11-20", "planned"],
-    ]);
+    expect((await stick(p, id, "2026-11-20")).status).toBe(200);
+    const toNone = await as(api, p.cookie).write("PATCH", `/v1/routines/${id}`, {
+      days: [],
+      today: TODAY,
+    });
+    expect(toNone.status).toBe(200);
+    expect(toNone.body.data.dayRules.at(-1)).toEqual({ from: TODAY, days: [] });
+    // the 17th was a Tuesday of the weekday time: it is still not a day of the routine
+    expect((await stick(p, id, "2026-11-17")).status).toBe(400);
+    expect((await stick(p, id, TODAY)).status).toBe(200);
+    const routines = await routinesOf(p);
+    expect(
+      routineAchievement(
+        routines,
+        [],
+        await stickersOf(p),
+        { from: "2026-11-16", to: "2026-11-30" },
+        TODAY,
+      ),
+    ).toEqual({ occurrences: 4, stuck: 1 });
+    // with a sticker today the change back begins tomorrow
+    const back = await as(api, p.cookie).write("PATCH", `/v1/routines/${id}`, {
+      days: TUE_THU,
+      today: TODAY,
+    });
+    expect(back.status).toBe(200);
+    expect(back.body.data.dayRules.at(-1)).toEqual({ from: "2026-11-26", days: [2, 4] });
+    await expectFoldIsProjection(p);
+  });
+
+  test("routine.anyday.17: the today the device sends is the one a day ahead is judged by, so the day before today's date is still today in the small hours", async () => {
+    const p = await person(api, boss, "ra17");
+    const id = await make(p, "스트레칭", [], 9);
+    // a person whose day begins at six, at half past one: the device sends yesterday's date as today
+    const ahead = await stick(p, id, TODAY, undefined, "2026-11-24");
+    expect(ahead.status).toBe(400);
+    expect(ahead.body.error.field).toBe("/on");
+    expect((await stick(p, id, "2026-11-24", undefined, "2026-11-24")).status).toBe(200);
+    expect((await stickersOf(p)).map((each) => each.on)).toEqual(["2026-11-24"]);
+    // a today that is further from the person's day than a day is not taken
+    expect((await stick(p, id, "2026-11-20", undefined, "2026-11-20")).status).toBe(400);
+  });
+
+  test("routine.anyday.06: an archived routine takes no sticker from its archiving on, and the days before it keep theirs", async () => {
+    const p = await person(api, boss, "ra6");
+    const id = await make(p, "스트레칭", [], 9);
+    expect((await stick(p, id, "2026-11-20")).status).toBe(200);
+    const archived = await as(api, p.cookie).write("POST", `/v1/routines/${id}/archive`, {
+      today: TODAY,
+    });
+    expect(archived.status).toBe(200);
+    expect((await stick(p, id, TODAY)).status).toBe(409);
+    expect((await stick(p, id, "2026-11-21")).status).toBe(200);
+    expect(await stickersOf(p)).toHaveLength(2);
   });
 });

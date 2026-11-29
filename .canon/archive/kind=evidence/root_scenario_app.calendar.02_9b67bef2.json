@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:39:22.845502Z",
+  "attachments": [
+    {
+      "case": "app.calendar.02: a press on a day > app.calendar.02: under 600px it opens the day tab on that day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "dc432bc882159fdf0a7539e78bda7ece0f550c09eb7a7781d8eafd9048ad27af"
+    },
+    {
+      "case": "app.calendar.02: a press on a day > app.calendar.02: from 600 to 839px the calendar has the whole width and a press opens the day tab",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "dc432bc882159fdf0a7539e78bda7ece0f550c09eb7a7781d8eafd9048ad27af"
+    },
+    {
+      "case": "app.calendar.02: a press on a day > app.calendar.02: from 840px it chooses the day for the column beside the calendar, and the calendar tab stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "dc432bc882159fdf0a7539e78bda7ece0f550c09eb7a7781d8eafd9048ad27af"
+    }
+  ],
+  "code_tree": "1b46f0971be9df01596e23f25ec24f63851ca5c1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab, event-write, add-line and D69 scenarios passed"
+  },
+  "evidence_sha": "8d7cb02e47c9fc4e483aadf7342442b9ebf66181",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 48,
+  "scenario_id": "app.calendar.02",
+  "schema": 1,
+  "staging_id": "39819a13",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

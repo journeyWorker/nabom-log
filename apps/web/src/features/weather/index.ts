@@ -1,3 +1,4 @@
+export { useDayStartSync, useChosenDayStart } from "./model/use-day-start.ts";
 export { useHomeRegion } from "./model/use-home-region.ts";
 export { useNotifications } from "./model/use-notifications.ts";
 export { useCellWeather } from "./model/use-cell-weather.ts";

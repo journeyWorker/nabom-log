@@ -1,10 +1,10 @@
 import { Pressable } from "~/shared/ui/index.ts";
-import { DONE_STICKER, type Entry } from "~/entities/plan-item/index.ts";
+import { KindCircle, type Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { euro } from "~/shared/lib/josa.ts";
-import { AcornSticker, PenArrow, StickerDisc, StickerSlot } from "~/shared/ui/art/index.ts";
-import { PenArrowDraw, StickerPresence, StickerStick } from "~/shared/ui/motion/index.ts";
+import { AcornSticker, PenArrow } from "~/shared/ui/art/index.ts";
+import { PenArrowDraw } from "~/shared/ui/motion/index.ts";
 
 /** The one diameter of a row's mark; the press area around it is the 44px `size-target`. */
 const MARK = 28;
@@ -17,7 +17,7 @@ const AREA = "flex size-target shrink-0 items-center justify-center";
 export const destinationOf = (entry: Entry): string =>
   entry.movedTo?.kind === "date" ? formatShort(entry.movedTo.on) : m.common_someday();
 
-/** 안함 is a dotted place, 함 is the category's sticker; one tap changes between them and nothing asks first. */
+/** The kind's circle is there from the first and 함 sticks the green sticker on it; one tap changes between them and nothing asks first. */
 export function ToggleMark({
   entry,
   tilt,
@@ -37,17 +37,13 @@ export function ToggleMark({
       onClick={onToggle}
       className="group flex size-target shrink-0 items-center justify-center rounded-full"
     >
-      <span className="grid size-mark place-items-center transition-transform duration-75 ease-out group-active:scale-92 motion-reduce:transition-none *:col-start-1 *:row-start-1">
-        {!done && <StickerSlot size={MARK} />}
-        <StickerPresence show={done}>
-          <StickerStick tilt={tilt} play={stick}>
-            <StickerDisc
-              category={DONE_STICKER}
-              size={MARK}
-              className="rounded-full shadow-raised"
-            />
-          </StickerStick>
-        </StickerPresence>
+      <span className="grid size-mark place-items-center transition-transform duration-75 ease-out group-active:scale-92 motion-reduce:transition-none">
+        <KindCircle
+          category={entry.category}
+          size={MARK}
+          done={done}
+          landing={{ tilt, play: stick }}
+        />
       </span>
     </Pressable>
   );

@@ -6,6 +6,7 @@ import { AckSink } from "../ports/ack.ts";
 import { keyOf, viaOf } from "../ports/key.ts";
 import { Routine } from "../ports/routine.ts";
 import { RoutineStore, type RoutineWritten } from "../ports/routine-store.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { checkToday } from "../today.ts";
 import { loadRoutinesFor } from "./load.ts";
 import { routineFailureOf } from "./refusals.ts";
@@ -15,13 +16,14 @@ const stickerRegistry = RoutineSpec.collections.stickers.query;
 const restRegistry = RoutineSpec.collections["rest-periods"].query;
 
 /** The `routine` plugin: routines, stickers and days off. */
-export const routine = (): Plugin<"routine", Routine, RoutineStore> => ({
+export const routine = (): Plugin<"routine", Routine, RoutineStore | DayStarts> => ({
   id: "routine",
   ports: [{ spec: RoutineSpec, tag: Routine }],
   layer: Layer.effect(
     Routine,
     Effect.gen(function* () {
       const store = yield* RoutineStore;
+      const days = yield* DayStarts;
 
       /** One command: the rule decides on the rows it loaded, the store writes it once, the acknowledgement is recorded. */
       const run = Effect.fn("Routine.run")(function* (
@@ -33,7 +35,7 @@ export const routine = (): Plugin<"routine", Routine, RoutineStore> => ({
       ) {
         const sink = yield* AckSink;
         const key = yield* keyOf(call);
-        if ("today" in command) yield* checkToday(command.today);
+        if ("today" in command) yield* checkToday(days, call.principal.id, command.today);
         const written: RoutineWritten = yield* store
           .write(viaOf(call, { owner: call.principal.id, method, key, input }), (reader) =>
             Effect.map(loadRoutinesFor(reader, command), () =>

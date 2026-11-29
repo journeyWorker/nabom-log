@@ -42,6 +42,7 @@ const ItemColumns = Schema.Struct({
   memo: Schema.NullOr(Memo),
   outcome: Outcome,
   doneOn: MaybeDay,
+  somedayDoneOn: MaybeDay,
   actualStart: Schema.NullOr(Time),
   actualEnd: Schema.NullOr(Time),
   bonus: Schema.Int,
@@ -153,6 +154,7 @@ export const itemOfRow = (row: unknown) =>
         ...(r.outdoor === 1 ? { outdoor: true as const } : {}),
         outcome: r.outcome,
         ...(r.doneOn === null ? {} : { doneOn: r.doneOn }),
+        ...(r.somedayDoneOn === null ? {} : { somedayDoneOn: r.somedayDoneOn }),
         ...(r.actualStart === null || r.actualEnd === null
           ? {}
           : { actual: { start: r.actualStart, end: r.actualEnd } }),
@@ -259,6 +261,7 @@ export const rowOfItem = (owner: string, state: PlanItemState): ItemRow => ({
   memo: state.memo ?? null,
   outcome: state.outcome,
   doneOn: state.doneOn ?? null,
+  somedayDoneOn: state.somedayDoneOn ?? null,
   actualStart: state.actual?.start ?? null,
   actualEnd: state.actual?.end ?? null,
   bonus: state.bonus === true ? 1 : 0,

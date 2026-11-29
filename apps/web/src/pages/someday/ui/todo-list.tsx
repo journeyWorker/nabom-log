@@ -1,16 +1,20 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { useState, type HTMLAttributes, type ReactNode } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { Button } from "~/shared/ui/index.ts";
+import { AddLine, Button } from "~/shared/ui/index.ts";
 import { MotionRows } from "~/shared/ui/motion/index.ts";
 import { useEvents } from "../model/use-events.ts";
-import { useSomedayItems } from "../model/use-someday-items.ts";
+import { useSomedayItems, type SomedayItem } from "../model/use-someday-items.ts";
 import { EventCard } from "./event-card.tsx";
-import { EmptyTile, ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
-import { SomedayAddLine } from "./someday-add-line.tsx";
+import { useScheduleActions } from "~/entities/plan-item/index.ts";
+import { DoneFold } from "./done-fold.tsx";
+import { ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
 import { SomedayRow } from "./someday-row.tsx";
-import { TileGroup } from "./tile-group.tsx";
+import { TILE, TileGroup } from "./tile-group.tsx";
+
+/** The face of the last line of a group of the tab: a grey tile. */
+export const ADD_TILE = `${TILE} bg-tile`;
 
 /** What names the two buttons that write a plan with a day, for the focus to come back to. */
 export const WRITE_SCHEDULE_OPENER = "write-schedule";
@@ -38,8 +42,10 @@ export function TodoList({
   readonly held?: ReadonlyArray<string>;
   readonly routines?: ReactNode;
   readonly onOpenTodo: (id: string) => void;
-  readonly onOpenEvent: (id: string, on: string) => void;
-  readonly onWrite: (kind: "schedule" | "event") => void;
+  /** An event or an important plan opens its page (`id`); a red day opens the day. */
+  readonly onOpenEvent: (id: string | undefined, on: string) => void;
+  /** The two ways to write a plan with a day; a title already typed (the line of the 이벤트 group) is carried over. */
+  readonly onWrite: (kind: "schedule" | "event", title?: string) => void;
   /** `날짜에 놓기` of a to-do: the place screen opens holding it. */
   readonly onPlace: (id: string) => void;
   /** Carrying a row onto the place column (from 600px): the props of its handle and body, and the one being carried. */
@@ -51,6 +57,25 @@ export function TodoList({
 }) {
   const events = useEvents();
   const waiting = useSomedayItems();
+  const { addToSomeday } = useScheduleActions();
+  /* the to-dos done on this list stay in their places as done lines until the tab is left (D69); the ones done earlier are folded at the end of the group */
+  const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
+  const [folded, setFolded] = useState(true);
+  const check = (id: string): void => setChecked((now) => new Set(now).add(id));
+  const lines = waiting.items?.filter((item) => !item.done || checked.has(item.id));
+  const earlier = waiting.items?.filter((item) => item.done && !checked.has(item.id)) ?? [];
+  const row = (item: SomedayItem) => (
+    <SomedayRow
+      key={item.id}
+      item={item}
+      selected={selected === item.id || held?.includes(item.id) === true}
+      carried={drag?.carriedId === item.id}
+      {...(drag === undefined ? {} : { drag: { grip: drag.grip(item), body: drag.body(item) } })}
+      onChecked={check}
+      onOpen={() => onOpenTodo(item.id)}
+      onPlace={() => onPlace(item.id)}
+    />
+  );
 
   return (
     <div className="flex flex-col gap-group px-page pt-2 pb-6">
@@ -82,18 +107,28 @@ export function TodoList({
           ) : (
             <WaitingTiles rows={1} />
           ))}
-        {events.cards?.length === 0 && <EmptyTile>{m.someday_events_empty()}</EmptyTile>}
         {events.cards?.map((card) => (
           <EventCard
-            key={card.item.id}
+            key={card.key}
             card={card}
-            onOpen={() => onOpenEvent(card.item.id, card.day)}
+            onOpen={() => onOpenEvent(card.page?.id, card.page?.on ?? card.day)}
           />
         ))}
+        {events.cards !== undefined && (
+          <AddLine
+            className={ADD_TILE}
+            label={m.someday_event_line()}
+            rows={events.cards.length}
+            onAdd={(title) => {
+              onWrite("event", title);
+              return true;
+            }}
+          />
+        )}
       </TileGroup>
 
       <TileGroup title={m.someday_title()}>
-        {waiting.items === undefined ? (
+        {lines === undefined ? (
           waiting.isError ? (
             <ReadFailedTile message={m.someday_load_title()} onRetry={waiting.retry} />
           ) : (
@@ -101,20 +136,23 @@ export function TodoList({
           )
         ) : (
           <MotionRows>
-            {waiting.items.map((item) => (
-              <SomedayRow
-                key={item.id}
-                item={item}
-                selected={selected === item.id || held?.includes(item.id) === true}
-                carried={drag?.carriedId === item.id}
-                {...(drag === undefined
-                  ? {}
-                  : { drag: { grip: drag.grip(item), body: drag.body(item) } })}
-                onOpen={() => onOpenTodo(item.id)}
-                onPlace={() => onPlace(item.id)}
+            {lines.map(row)}
+            {earlier.length > 0 && (
+              <DoneFold
+                key="fold"
+                count={earlier.length}
+                open={!folded}
+                onToggle={() => setFolded((now) => !now)}
               />
-            ))}
-            <SomedayAddLine key="add" rows={waiting.items.length} />
+            )}
+            {!folded && earlier.map(row)}
+            <AddLine
+              key="add"
+              className={ADD_TILE}
+              label={m.someday_add()}
+              rows={lines.length + earlier.length}
+              onAdd={(title) => addToSomeday({ title, category: "todo" })}
+            />
           </MotionRows>
         )}
       </TileGroup>

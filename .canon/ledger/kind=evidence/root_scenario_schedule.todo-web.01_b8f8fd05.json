@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T08:32:04.128170Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: it stays the same item on the list with no day, and the screen and the server draw the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/someday-done/junit.xml",
+      "sha256": "40079f1aea3a6fbb5aa434d17161f7144cb468bd79417bb573b514a0ebcc4c3f"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: on today's page, where the to-do was never read, nothing is drawn: it has no day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/someday-done/junit.xml",
+      "sha256": "40079f1aea3a6fbb5aa434d17161f7144cb468bd79417bb573b514a0ebcc4c3f"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: what hangs on the to-do stays hanging where it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/someday-done/junit.xml",
+      "sha256": "40079f1aea3a6fbb5aa434d17161f7144cb468bd79417bb573b514a0ebcc4c3f"
+    }
+  ],
+  "code_tree": "945d4b36d40358e5efd56cdfb55568f61e7651c0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/someday-done/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run: a someday to-do is done where it is (D69)"
+  },
+  "evidence_sha": "3363e5b8397664a690ac0c1e1f4912ca6cb0c6c9",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "schedule.todo-web.01",
+  "schema": 1,
+  "staging_id": "790a3a54",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

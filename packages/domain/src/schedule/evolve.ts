@@ -208,7 +208,8 @@ export const evolve = (world: World, event: ScheduleEvent): World => {
         items: setIn(world.items, id, {
           ...item,
           outcome: "done",
-          doneOn: event.data.doneOn,
+          ...(event.data.doneOn === undefined ? {} : { doneOn: event.data.doneOn }),
+          ...(event.data.tickedOn === undefined ? {} : { somedayDoneOn: event.data.tickedOn }),
           ...(actual === undefined ? {} : { actual }),
           ...(event.data.bonus === true ? { bonus: true as const } : {}),
         }),
@@ -216,7 +217,13 @@ export const evolve = (world: World, event: ScheduleEvent): World => {
     }
     case "schedule/ItemReopened": {
       if (item === undefined) return world;
-      const { doneOn: _gone, bonus: _bonus, actual: _actual, ...open } = item;
+      const {
+        doneOn: _gone,
+        somedayDoneOn: _ticked,
+        bonus: _bonus,
+        actual: _actual,
+        ...open
+      } = item;
       return { ...world, items: setIn(world.items, id, { ...open, outcome: "open" }) };
     }
     case "schedule/ItemDiscarded":

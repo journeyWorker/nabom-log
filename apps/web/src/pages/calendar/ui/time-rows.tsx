@@ -5,12 +5,12 @@ import { addDays, formatFullDate } from "~/shared/lib/dates.ts";
 import {
   BottomSheet,
   Button,
-  DatePicker,
   DrawerTitle,
   FieldError,
   Segmented,
   TimePickerSheet,
 } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { withTimed, type Problems, type ScheduleFields } from "../model/schedule-fields.ts";
 import { PickRow } from "./pick-row.tsx";
@@ -137,7 +137,9 @@ export function TimeRows({
       <BottomSheet open={sheet === "endOn"} onOpenChange={(open) => !open && close()}>
         <div className="flex flex-col gap-3">
           <DrawerTitle className="text-title font-bold">{m.day_end_date()}</DrawerTitle>
-          <DatePicker
+          <DayCalendar
+            mode="day"
+            selected={endOn === "" ? undefined : endOn}
             min={addDays(on, 1)}
             initialMonth={(endOn === "" ? addDays(on, 1) : endOn).slice(0, 7)}
             onSelect={(date) => {

@@ -106,7 +106,6 @@
     "dexie": "4.4.7",
     "dexie-react-hooks": "4.4.0",
     "@base-ui/react": "1.9.0",
-    "react-day-picker": "10.0.2",
     "@ncdai/react-wheel-picker": "1.2.3",
     "tailwindcss": "4.3.5",
     "@tailwindcss/vite": "4.3.5",

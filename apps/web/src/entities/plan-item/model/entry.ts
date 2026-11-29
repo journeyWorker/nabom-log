@@ -123,22 +123,23 @@ export const datedEntries = (snapshot: Snapshot): ReadonlyArray<Entry> => [
   })),
 ];
 
-/** The plans waiting in 언젠가, oldest first: they are on no day and in no count, and hang on no plan (one that does is in its plan's group). */
-export const somedayEntries = (
-  snapshot: Snapshot,
-): ReadonlyArray<{
+/** A to-do with no day as the list of them draws it. */
+export interface SomedayRow {
   readonly id: string;
   readonly title: string;
   readonly category: Category;
   readonly memo?: string;
   readonly from?: LocalDate;
-}> =>
+}
+
+const somedayRows = (snapshot: Snapshot, outcome: "open" | "done"): ReadonlyArray<SomedayRow> =>
   snapshot.items
     .filter(
       (item) =>
         item.placement.kind === "someday" &&
         item.movedTo === undefined &&
-        item.parent === undefined,
+        item.parent === undefined &&
+        item.outcome === outcome,
     )
     .map((item) => ({
       id: item.id,
@@ -147,6 +148,14 @@ export const somedayEntries = (
       ...(item.memo === undefined ? {} : { memo: item.memo }),
       ...(item.movedFrom?.on === undefined ? {} : { from: item.movedFrom.on }),
     }));
+
+/** The plans waiting in 언젠가, oldest first: they are on no day and in no count, and hang on no plan (one that does is in its plan's group). */
+export const somedayEntries = (snapshot: Snapshot): ReadonlyArray<SomedayRow> =>
+  somedayRows(snapshot, "open");
+
+/** The to-dos of 언젠가 that are done where they are (D69): they keep no day and stay on the list. */
+export const somedayDoneEntries = (snapshot: Snapshot): ReadonlyArray<SomedayRow> =>
+  somedayRows(snapshot, "done");
 
 /** The rows by the day they count on (`lastOn`): a plan over several days has its place and its sticker on its last. */
 export const entriesByDay = (

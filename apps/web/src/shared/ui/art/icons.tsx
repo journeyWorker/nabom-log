@@ -257,6 +257,17 @@ export function IconAlert(props: ArtProps) {
   );
 }
 
+/** A face: the day's look back before there is an emotion on it. */
+export function IconFace(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 14C9.4 15.5 10.6 16.2 12 16.2C13.4 16.2 14.6 15.5 15.5 14" />
+      <path d="M9 9.5V10M15 9.5V10" />
+    </Icon>
+  );
+}
+
 export function IconPhoto(props: ArtProps) {
   return (
     <Icon {...props}>
@@ -272,6 +283,57 @@ export function IconExternal(props: ArtProps) {
       <path d="M14 4H20V10" />
       <path d="M20 4L11 13" />
       <path d="M18 14V19A1 1 0 0 1 17 20H5A1 1 0 0 1 4 19V7A1 1 0 0 1 5 6H10" />
+    </Icon>
+  );
+}
+
+/* The five kinds of a plan, drawn small enough for the circle of a line (`KindCircle`): one simple drawing each. */
+
+/** Kind: to-do. A tick. */
+export function IconKindTodo(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 12.5L10 17.5L19 7" />
+    </Icon>
+  );
+}
+
+/** Kind: appointment (약속). A clock. */
+export function IconKindAppointment(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7.5V12L15 14" />
+    </Icon>
+  );
+}
+
+/** Kind: event (이벤트). A star. */
+export function IconKindAnniversary(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3.8L14.5 9L20.2 9.8L16 13.8L17 19.5L12 16.8L7 19.5L8 13.8L3.8 9.8L9.5 9L12 3.8Z" />
+    </Icon>
+  );
+}
+
+/** Kind: important (중요일정). An exclamation mark. */
+export function IconKindImportant(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 5V13" />
+      <path d="M12 18.5H12.01" />
+    </Icon>
+  );
+}
+
+/** Kind: fixed (고정일정). A pin. */
+export function IconKindFixed(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 4H15" />
+      <path d="M10 4V10L7 14H17L14 10V4" />
+      <path d="M12 14V20" />
     </Icon>
   );
 }

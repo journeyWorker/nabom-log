@@ -49,6 +49,14 @@ export interface ScheduleActions {
   readonly add: (
     input: { title: string; category: Category; on: LocalDate; parent?: ItemParent } & PlanDetails,
   ) => Promise<boolean>;
+  /** A repeat that begins on `start`, by the rule `rrule`; all day when `when` is left out. */
+  readonly addSeries: (input: {
+    title: string;
+    category: Category;
+    start: LocalDate;
+    rrule: string;
+    when?: typeof Timed.Type;
+  }) => Promise<boolean>;
   readonly addToSomeday: (input: {
     title: string;
     category: Category;
@@ -64,10 +72,13 @@ export interface ScheduleActions {
   readonly repeatMonthly: (entry: Entry) => Promise<boolean>;
   readonly toggle: (entry: Entry) => Promise<boolean>;
   /**
-   * A to-do with no day is checked: it is put on today and done there, in one write, and stays in no day's plan (a bonus).
-   * A toast says so and offers 되돌리기, which gives the to-do back to the list.
+   * A to-do with no day is checked: it is done (D69). The server writes it as done on today, in one write, in no day's plan
+   * (a bonus), which the screen does not say: the line stays in its place as a done line. A toast offers 되돌리기, which
+   * gives the to-do back to the list.
    */
   readonly checkSomeday: (item: SomedayCheck) => Promise<boolean>;
+  /** Takes the check of a to-do with no day back (what 되돌리기 of {@link checkSomeday} does): it is on the list again. */
+  readonly uncheckSomeday: (item: SomedayCheck) => Promise<boolean>;
   /** Hangs a to-do on a plan or an event, or on another one (it is moved). */
   readonly attach: (item: SomedayCheck, parent: ItemParent) => Promise<boolean>;
   /** Lets a to-do go of the plan it hangs on: it stays where it is. */
@@ -177,6 +188,15 @@ export const useScheduleActions = (): ScheduleActions => {
           ...(outdoor === true ? { outdoor } : {}),
           ...(parent === undefined ? {} : { parent }),
         }),
+      addSeries: ({ title, category, start, rrule, when }) =>
+        write("plan-series.create", {
+          id: newId("ser"),
+          title,
+          category,
+          rrule,
+          start,
+          ...(when === undefined ? {} : { when }),
+        }),
       addToSomeday: ({ title, category, memo, place, outdoor, parent }) =>
         write("plan-items.create", {
           id: newId("itm"),
@@ -210,7 +230,6 @@ export const useScheduleActions = (): ScheduleActions => {
       checkSomeday: async (item) => {
         const sent = await write("plan-items.complete", {
           id: item.id,
-          newId: newId("itm"),
           today: todayOf(),
           seen: seenOf(item),
         });
@@ -220,12 +239,12 @@ export const useScheduleActions = (): ScheduleActions => {
             timeout: CHECKED_TOAST_MS,
             action: {
               label: m.common_undo(),
-              onClick: () =>
-                void write("plan-items.revert-move", { id: item.id, correction: true }),
+              onClick: () => void write("plan-items.reopen", { id: item.id }),
             },
           });
         return sent;
       },
+      uncheckSomeday: (item) => write("plan-items.reopen", { id: item.id }),
       attach: (item, parent) =>
         write("plan-items.attach", { id: item.id, parent, seen: seenOf(item) }),
       detach: (item) => write("plan-items.detach", { id: item.id, seen: seenOf(item) }),

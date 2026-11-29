@@ -34,6 +34,7 @@ export * from "./ports/routine.ts";
 export * from "./ports/schedule-store.ts";
 export * from "./ports/schedule.ts";
 export * from "./ports/sessions.ts";
+export * from "./ports/day-starts.ts";
 export * from "./ports/forecast-source.ts";
 export * from "./ports/notice-store.ts";
 export * from "./ports/outdoor-reader.ts";

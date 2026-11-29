@@ -186,5 +186,15 @@ export const weatherDays = (input: {
         ...(land === undefined ? {} : { parts: land.parts }),
       });
   }
+  // Before a person's day begins (D65) their today is yesterday, whose hours may all be gone: the measurement is theirs to
+  // read all the same, so their today is there with it and no hours.
+  if (live.now !== undefined && days.every((each) => each.on !== today))
+    days.unshift({
+      on: today,
+      source: "short",
+      issued: issuedUltra(live.now.base, "00"),
+      hours: [],
+      now: nowOf(live.now),
+    });
   return days;
 };

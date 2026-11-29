@@ -8,8 +8,8 @@ import {
 import { useId, useState, type ReactNode } from "react";
 import { RoutineDot } from "~/entities/routine/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
-import { MonthPreview } from "./month-preview.tsx";
 import { weekdayShortLabel } from "~/shared/lib/dates.ts";
+import { Collapse } from "~/shared/ui/motion/index.ts";
 import type { PageDraft } from "~/shared/outbox/index.ts";
 import {
   Button,
@@ -36,9 +36,12 @@ export type RoutineDraft = {
   readonly name: string;
   readonly color: RoutineColor;
   readonly days: ReadonlyArray<number>;
+  /** `요일 없이(할 때마다)` is chosen: no weekday, as against none chosen yet. */
+  readonly anyday: boolean;
 };
 
 const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] as const;
+const NO_WEEKDAY = "none";
 
 function ColorPicker({
   value,
@@ -81,11 +84,13 @@ function ColorPicker({
 
 function WeekdayPicker({
   value,
+  anyday,
   onChange,
   error,
 }: {
   readonly value: ReadonlyArray<number>;
-  readonly onChange: (days: ReadonlyArray<number>) => void;
+  readonly anyday: boolean;
+  readonly onChange: (days: ReadonlyArray<number>, anyday: boolean) => void;
   readonly error: string | undefined;
 }) {
   const label = useId();
@@ -99,7 +104,7 @@ function WeekdayPicker({
         aria-describedby={error === undefined ? undefined : errorId}
         value={value.map(String)}
         onValueChange={(keys) =>
-          onChange(normalizeDays(WEEKDAYS.filter((day) => keys.includes(String(day)))))
+          onChange(normalizeDays(WEEKDAYS.filter((day) => keys.includes(String(day)))), false)
         }
         className="w-full justify-between"
       >
@@ -114,13 +119,35 @@ function WeekdayPicker({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
+      {/* `요일 없이` is the other answer of the same question: choosing it clears the weekdays, choosing a weekday clears it */}
+      <ToggleGroup
+        aria-label={m.routine_no_weekday_chip()}
+        value={anyday ? [NO_WEEKDAY] : []}
+        onValueChange={(keys) => onChange([], keys.includes(NO_WEEKDAY))}
+        className="w-full"
+      >
+        <ToggleGroupItem
+          value={NO_WEEKDAY}
+          size="touch"
+          className="rounded-full border border-input bg-card px-4 text-body hover:bg-accent aria-pressed:selected-mark aria-pressed:font-bold"
+        >
+          {m.routine_no_weekday_chip()}
+        </ToggleGroupItem>
+      </ToggleGroup>
       <FieldError id={errorId}>{error}</FieldError>
     </Field>
   );
 }
 
+/** What draws the month a routine falls on: given by the page, which holds the calendar. */
+export type RoutineMonthSlot = (
+  days: ReadonlyArray<number>,
+  color: RoutineColor,
+  routineId: string | undefined,
+) => ReactNode;
+
 /**
- * A routine's name (1 to 8 characters), color (one of five) and weekdays (one or more, none chosen at first): the body
+ * A routine's name (1 to 8 characters), color (one of five) and weekdays (one or more, or `요일 없이`; none chosen at first): the body
  * of the page that adds a routine and of the page that changes one. What is wrong is said under the field and nothing
  * typed is lost: the fields are the page's `draft`, kept on the device (the page discards it when it saves). A form
  * opened on a routine has its save button in the page's foot bar, enabled once a name, color or weekday was changed (the
@@ -131,6 +158,8 @@ export function RoutineForm({
   submitLabel,
   initial,
   extra,
+  routineId,
+  renderMonth,
   onSubmit,
 }: {
   readonly draft: PageDraft<RoutineDraft>;
@@ -138,9 +167,13 @@ export function RoutineForm({
   readonly initial?: RoutineDraft;
   /** More actions under the save button (archiving, resting). */
   readonly extra?: ReactNode;
+  /** The routine that is changed (none in the form that adds one): the calendar shows the days it was done. */
+  readonly routineId?: string;
+  /** The month the routine falls on, as the page draws it (the calendar is the page's: a feature does not hold it). */
+  readonly renderMonth: RoutineMonthSlot;
   readonly onSubmit: (draft: RoutineDraft) => void | Promise<void>;
 }) {
-  const { name, color, days } = draft.value;
+  const { name, color, days, anyday } = draft.value;
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [daysError, setDaysError] = useState<string | undefined>(undefined);
   const [saving, setSaving] = useState(false);
@@ -149,7 +182,8 @@ export function RoutineForm({
     initial === undefined ||
     name.trim() !== initial.name ||
     color !== initial.color ||
-    !sameDays(days, initial.days);
+    !sameDays(days, initial.days) ||
+    anyday !== initial.anyday;
 
   /* a name past the limit is said in its place as it is typed, not when the button is pressed */
   const length = name.trim().length;
@@ -159,13 +193,14 @@ export function RoutineForm({
   const submit = (): void => {
     const trimmed = name.trim();
     const badName = trimmed.length === 0 ? m.routine_name_required() : undefined;
-    const badDays = days.length === 0 ? m.routine_days_required() : undefined;
+    const unchosen = days.length === 0 && !anyday;
+    const badDays = unchosen ? m.routine_days_required() : undefined;
     setNameError(badName);
     setDaysError(badDays);
     if (badName === undefined && badDays === undefined && !tooLong && !saving) {
       /* the button waits while the device keeps the write, and the form with it (`Button pending`) */
       setSaving(true);
-      void Promise.resolve(onSubmit({ name: trimmed, color, days })).finally(() =>
+      void Promise.resolve(onSubmit({ name: trimmed, color, days, anyday })).finally(() =>
         setSaving(false),
       );
     }
@@ -207,24 +242,23 @@ export function RoutineForm({
         <div className="min-w-0 flex-1">
           <WeekdayPicker
             value={days}
-            onChange={(next) => {
-              draft.patch({ days: next });
+            anyday={anyday}
+            onChange={(next, none) => {
+              draft.patch({ days: next, anyday: none });
               setDaysError(undefined);
             }}
             error={daysError}
           />
         </div>
         <div className="min-w-0 flex-1">
-          <MonthPreview days={days} color={color} />
+          {/* a routine that is not made has no day done, so with `요일 없이` there is nothing to show: it folds away in place */}
+          <Collapse show={!(anyday && initial === undefined)}>
+            {renderMonth(days, color, routineId)}
+          </Collapse>
         </div>
       </div>
       {initial === undefined ? (
-        <Button
-          type="submit"
-          size="primary"
-          pending={saving}
-          disabled={days.length === 0 || tooLong}
-        >
+        <Button type="submit" size="primary" pending={saving} disabled={tooLong}>
           {submitLabel}
         </Button>
       ) : (
@@ -236,7 +270,7 @@ export function RoutineForm({
             size="primary"
             className="w-full"
             pending={saving}
-            disabled={!changed || days.length === 0 || tooLong}
+            disabled={!changed || tooLong}
           >
             {submitLabel}
           </Button>

@@ -7,7 +7,7 @@ import { screenOf, wordsOf } from "./support/screen.ts";
 
 const seen = vi.hoisted(() => ({
   search: {} as Record<string, string>,
-  month: "",
+  months: [] as string[],
 }));
 
 vi.mock("@tanstack/react-router", async (original) => ({
@@ -23,9 +23,9 @@ vi.mock("~/shared/sync/index.ts", async (original) => ({
   useSync: () => ({ write: async () => true, sendNow: () => {}, unsupported: false }),
 }));
 // the month is what the page hands the address to: it is looked at, not drawn
-vi.mock("~/pages/calendar/ui/month-view.tsx", () => ({
+vi.mock("~/widgets/day-calendar/ui/month-view.tsx", () => ({
   MonthView: ({ month }: { month: string }) => {
-    seen.month = month;
+    seen.months.push(month);
     return null;
   },
 }));
@@ -46,12 +46,13 @@ const page = (search: Record<string, string>): string => {
 
 afterEach(() => {
   seen.search = {};
+  seen.months = [];
 });
 
 describe("schedule.month.03: the page shows the month of the address", () => {
   test("schedule.month.03: the month in the address is the month drawn, and the head says its year and month", () => {
     const html = page({ m: "2026-10" });
-    expect(seen.month).toBe("2026-10");
+    expect(seen.months).toContain("2026-10");
     expect(wordsOf(html)).toContain(formatMonthHead("2026-10"));
   });
 });
@@ -59,7 +60,7 @@ describe("schedule.month.03: the page shows the month of the address", () => {
 describe("schedule.month.06: a day in the calendar's address", () => {
   test("schedule.month.06: an address day is not a page over the calendar: the month alone opens, and the day is the day tab's address", () => {
     const html = page({ m: "2026-10", d: "2026-10-12" });
-    expect(seen.month).toBe("2026-10");
+    expect(seen.months).toContain("2026-10");
     expect(wordsOf(html)).toContain(formatMonthHead("2026-10"));
     // nothing of a day is drawn over the month
     expect(html).not.toContain("2026-10-12");

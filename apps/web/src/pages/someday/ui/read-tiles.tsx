@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { Button, Skeleton } from "~/shared/ui/index.ts";
 import { TILE } from "./tile-group.tsx";
@@ -35,17 +34,6 @@ export function ReadFailedTile({
       <Button variant="ghost" size="touch" className="shrink-0 px-3" onClick={onRetry}>
         {m.day_reload()}
       </Button>
-    </li>
-  );
-}
-
-/** A group with nothing in it yet says so in a tile of its own, so the group has the same place whether it has tiles or not. */
-export function EmptyTile({ children }: { readonly children: ReactNode }) {
-  return (
-    <li
-      className={`${TILE} flex min-h-row items-center bg-tile px-4 text-label text-muted-foreground`}
-    >
-      {children}
     </li>
   );
 }

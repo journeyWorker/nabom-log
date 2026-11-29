@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T08:32:11.944955Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.03: the day's numbers do not hold a to-do that was checked > schedule.todo-web.03: it is in no day: the day's total, done and bonus leave it out and it is not on the day's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/someday-done/junit.xml",
+      "sha256": "40079f1aea3a6fbb5aa434d17161f7144cb468bd79417bb573b514a0ebcc4c3f"
+    },
+    {
+      "case": "schedule.todo-web.03: the day's numbers do not hold a to-do that was checked > schedule.todo-web.03: a plan done before its day is still a bonus on the day it was done, and in its own day's plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/someday-done/junit.xml",
+      "sha256": "40079f1aea3a6fbb5aa434d17161f7144cb468bd79417bb573b514a0ebcc4c3f"
+    }
+  ],
+  "code_tree": "945d4b36d40358e5efd56cdfb55568f61e7651c0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/someday-done/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run: a someday to-do is done where it is (D69)"
+  },
+  "evidence_sha": "3363e5b8397664a690ac0c1e1f4912ca6cb0c6c9",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "schedule.todo-web.03",
+  "schema": 1,
+  "staging_id": "9162c885",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

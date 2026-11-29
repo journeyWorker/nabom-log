@@ -25,6 +25,8 @@ export interface DayLab {
   /** The day screen of today at `width` by `height`, once its band and axis are drawn and the scroll has come to rest. */
   readonly open: (width?: number, height?: number) => Promise<Tab>;
   /** The calendar tab (this month) at `width` by `height`, once its six rows are drawn. */
+  /** Any page of the app at `width` by `height`, once the calendar in it has drawn and come to rest. */
+  readonly openPage: (path: string, width: number, height: number) => Promise<Tab>;
   readonly openCalendar: (width: number, height: number, month?: string) => Promise<Tab>;
   /** The 할 일 tab at `width` by `height` (600px or more: the place column is beside the list), once the list's handles and the hours are drawn. */
   readonly openSomeday: (width: number, height: number) => Promise<Tab>;
@@ -78,6 +80,25 @@ export const openDayLab = async (): Promise<DayLab> => {
       );
       return tab;
     },
+    openPage: async (path, width, height) => {
+      const tab = await browser.newTab();
+      tabs.push(tab);
+      await tab.viewport(width, height);
+      await tab.goto(`${origin}${path}`);
+      await untilTrue(
+        tab,
+        "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
+        90_000,
+      );
+      await untilTrue(
+        tab,
+        "[...document.querySelectorAll(\"[role=group][aria-label$='캘린더']\")].every((group) => group.getAttribute('aria-busy') === 'false')",
+      );
+      await tab.evaluate(
+        `new Promise((done) => { const scroller = [...document.querySelectorAll("[class*='touch-pan-y'][class*='overflow-y-auto']")].find((each) => each.clientHeight > 0); let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
+      );
+      return tab;
+    },
     openCalendar: async (width, height, month) => {
       const tab = await browser.newTab();
       tabs.push(tab);
@@ -88,10 +109,14 @@ export const openDayLab = async (): Promise<DayLab> => {
         "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
         90_000,
       );
-      // the mock's reads have come: the cells are drawn once, with what they hold
+      // the mock's reads have come: the cells of the months in the window are drawn once, with what they hold
       await untilTrue(
         tab,
-        "document.querySelector(\"[role=group][aria-label$='캘린더']\").getAttribute('aria-busy') === 'false'",
+        "[...document.querySelectorAll(\"[role=group][aria-label$='캘린더']\")].length > 0 && [...document.querySelectorAll(\"[role=group][aria-label$='캘린더']\")].every((group) => group.getAttribute('aria-busy') === 'false')",
+      );
+      // and the scroll that puts the month asked for at the top has come to rest
+      await tab.evaluate(
+        `new Promise((done) => { const scroller = [...document.querySelectorAll("[class*='touch-pan-y'][class*='overflow-y-auto']")].find((each) => each.clientHeight > 0); let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
       );
       return tab;
     },

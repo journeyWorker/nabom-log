@@ -200,20 +200,24 @@ describe("weather: reading the days", () => {
   test("weather.day.03: choosing Mapo gives today's hours and the days after, with the feels-like temperature and the ultraviolet index", async () => {
     kma.weather.uv = 7;
     kma.weather.nowTemp = 2;
-    await atKst(TODAY, "05:15", async () => {
+    // after six: the day of a person who has not chosen another hour has begun (D65)
+    await atKst(TODAY, "06:15", async () => {
       const chosen = await choose(boss);
-      expect(chosen.body.data).toEqual({ id: "me", homeRegion: MAPO });
+      expect(chosen.body.data).toEqual({ id: "me", homeRegion: MAPO, dayStart: 6 });
       const days = await daysOf(boss);
       expect(days[0]).toMatchObject({
         on: TODAY,
         source: "short",
-        issued: `${TODAY}T05:00:00+09:00`,
+        // the newest of the short-term issue (05:00) and the ultra-short-term one (05:30)
+        issued: `${TODAY}T05:30:00+09:00`,
       });
       expect(days[0]?.min).toBe(-1);
       expect(days[0]?.max).toBe(7);
       // 2° with a wind of 5 m/s: a winter day that feels colder than it is
       // the hour it is now is what was measured
-      expect(days[0]?.hours?.[0]).toMatchObject({ temp: 2, uv: 7, source: "obs" });
+      expect(days[0]?.hours?.[0]).toMatchObject({ temp: 2, source: "obs" });
+      // the ultraviolet index is issued at six: the hours from it have it
+      expect(days[0]?.hours?.find((hour) => hour.hour === 7)?.uv).toBe(7);
       expect(days[0]?.hours?.[0]?.feel).toBeCloseTo(-2.4, 1);
       // the short-term hours to the third day, then the mid-term days of yesterday's 18:00 issue
       expect(days.map((each) => `${each.on}:${each.source}`)).toEqual([
@@ -281,14 +285,21 @@ describe("weather: the profile", () => {
   test("weather.profile.01: the place chosen is kept for the person and read on another device, and is nobody else's", async () => {
     const mine = await person(api, boss, "walker");
     const theirs = await person(api, boss, "reader");
-    expect((await as(api, mine.cookie).get("/v1/profiles/me")).body.data).toEqual({ id: "me" });
-    await atKst(TODAY, "05:15", () => choose(mine.cookie, "26110"));
+    expect((await as(api, mine.cookie).get("/v1/profiles/me")).body.data).toEqual({
+      id: "me",
+      dayStart: 6,
+    });
+    await atKst(TODAY, "06:15", () => choose(mine.cookie, "26110"));
     const again = await signInAs(api.db, { id: mine.id, email: "walker@example.com" });
     expect((await as(api, again).get("/v1/profiles/me")).body.data).toEqual({
       id: "me",
       homeRegion: "26110",
+      dayStart: 6,
     });
-    expect((await as(api, theirs.cookie).get("/v1/profiles/me")).body.data).toEqual({ id: "me" });
+    expect((await as(api, theirs.cookie).get("/v1/profiles/me")).body.data).toEqual({
+      id: "me",
+      dayStart: 6,
+    });
   });
 
   test("weather.profile.02: a place that is not a city, county or district of the table is refused, and the one before stays", async () => {

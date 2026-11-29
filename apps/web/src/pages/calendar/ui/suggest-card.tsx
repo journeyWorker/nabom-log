@@ -1,3 +1,4 @@
+import { todayOf } from "~/shared/lib/dates.ts";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
@@ -5,13 +6,13 @@ import type { LocalDate } from "~/shared/lib/dates.ts";
 import {
   BottomSheet,
   Button,
-  DatePicker,
   Field,
   FieldLabel,
   RoundCheck,
   DrawerTitle,
   Pressable,
 } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { CARD_LIMIT, useSuggestion } from "../model/use-suggestion.ts";
 
@@ -118,7 +119,7 @@ export function SuggestCard({
       </Collapse>
       <BottomSheet open={picking} onOpenChange={setPicking}>
         <DrawerTitle className="sr-only">{m.suggest_pick_date()}</DrawerTitle>
-        <DatePicker onSelect={(date) => void send(date)} />
+        <DayCalendar mode="day" min={todayOf()} onSelect={(date) => void send(date)} />
       </BottomSheet>
     </>
   );

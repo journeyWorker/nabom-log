@@ -32,8 +32,8 @@ describe("insight.banner.10: a month has its own numbers", () => {
   test("insight.banner.10: the plans of last month are not counted in this month", () => {
     const first = `${lastMonth}-01`;
     const snapshot = { items: [plan("a", first)], occurrences: [], series: [] } as never;
-    expect(monthNumbersOf(snapshot, [], lastMonth, today).planned).toBe(1);
-    expect(monthNumbersOf(snapshot, [], thisMonth, today).planned).toBe(0);
+    expect(monthNumbersOf(snapshot, lastMonth, today).planned).toBe(1);
+    expect(monthNumbersOf(snapshot, thisMonth, today).planned).toBe(0);
   });
 });
 

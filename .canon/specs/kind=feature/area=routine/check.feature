@@ -7,10 +7,10 @@ Feature: routine check
   @case:happy
   @flow:routine-check.F1
   @routine.check.01
-  Scenario: 월·수·금 루틴의 수요일에 스티커가 붙고 종류는 계획이다
+  Scenario: 월·수·금 루틴의 수요일에 스티커가 붙는다
     Given 월·수·금 루틴이 있다
     When 수요일에 스티커를 붙인다
-    Then 스티커 하나가 planned로 붙고 StickerPlaced 사건이 쌓인다
+    Then 스티커 하나가 붙고 StickerPlaced 사건이 쌓인다
 
   # canon: {"schema":1,"at":"2026-11-25T15:42:03Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:routine
@@ -65,7 +65,7 @@ Feature: routine check
   Scenario: 지난 금요일에 소급해서 붙이면 그 날의 스티커로 나타난다
     Given 루틴이 지난주부터 있다
     When 지난 금요일에 붙이고 그 달을 읽는다
-    Then 그 금요일의 스티커가 planned로 있다
+    Then 그 금요일의 스티커가 있다
 
   # canon: {"schema":1,"at":"2026-11-25T15:42:05Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:routine

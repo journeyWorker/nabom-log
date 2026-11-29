@@ -1,5 +1,5 @@
 import { compareDays, nextDay } from "../calendar.ts";
-import { isArchivedOn, isPlannedDay, stickerOn } from "./plan.ts";
+import { isPlannedDay, stickerOn } from "./plan.ts";
 import type { RestRow, RoutineState, StickerState } from "./state.ts";
 
 /** The days from `from` to `to`, both included. */
@@ -12,7 +12,8 @@ const daysBetween = (from: string, to: string): ReadonlyArray<string> => {
 /**
  * Routine achievement up to `asOf` (brief routine-check F5): the occurrences up to that day that have a sticker, over the
  * occurrences up to that day. A day off and a weekday that is not planned are not occurrences, so they are in neither
- * count. There is no streak: nothing here looks at consecutive days.
+ * count. A sticker on a day that is not an occurrence (a routine with no weekday, D68, or a "more" one from before it)
+ * is not in either count. There is no streak: nothing here looks at consecutive days.
  */
 export const routineAchievement = (
   routines: ReadonlyArray<RoutineState>,
@@ -30,31 +31,24 @@ export const routineAchievement = (
     for (const day of daysBetween(first, last)) {
       if (!isPlannedDay(routine, rests, day)) continue;
       occurrences += 1;
-      if (stickerOn(stickers, routine.id, day)?.kind === "planned") stuck += 1;
+      if (stickerOn(stickers, routine.id, day) !== undefined) stuck += 1;
     }
   }
   return { occurrences, stuck };
 };
 
-/**
- * The routines the "more" button lists on a day (brief extra-sticker F2): active that day, no occurrence on it, no sticker
- * on it yet. A day that is ahead of today has none: only what is done is stuck.
- */
-export const moreCandidates = (
-  routines: ReadonlyArray<RoutineState>,
-  rests: ReadonlyArray<RestRow>,
+/** The days of `period` up to `asOf` the routine has a sticker on: the days it was done (D68), whatever the weekdays. */
+export const doneDays = (
   stickers: ReadonlyArray<StickerState>,
-  day: string,
-  today: string,
-): ReadonlyArray<RoutineState> =>
-  compareDays(day, today) > 0
-    ? []
-    : routines
-        .filter(
-          (routine) =>
-            compareDays(day, routine.createdOn) >= 0 &&
-            !isArchivedOn(routine, day) &&
-            !isPlannedDay(routine, rests, day) &&
-            stickerOn(stickers, routine.id, day) === undefined,
-        )
-        .sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
+  routineId: string,
+  period: { readonly from: string; readonly to: string },
+  asOf: string,
+): number => {
+  const last = compareDays(period.to, asOf) < 0 ? period.to : asOf;
+  return stickers.filter(
+    (sticker) =>
+      sticker.routineId === routineId &&
+      compareDays(sticker.on, period.from) >= 0 &&
+      compareDays(sticker.on, last) <= 0,
+  ).length;
+};

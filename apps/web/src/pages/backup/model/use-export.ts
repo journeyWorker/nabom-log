@@ -12,7 +12,7 @@ import {
   type ExportFile,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
+import { dateOf } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { saveFile } from "~/shared/lib/save-file.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
@@ -97,7 +97,7 @@ export const useExport = () => {
       }
     });
 
-  const day = todayOf(new Date(made?.createdAt ?? Date.now()));
+  const day = dateOf(new Date(made?.createdAt ?? Date.now()));
   const expired = () => void query.refetch();
   const photos = usePhotoPack({
     exportId: id ?? "",

@@ -86,11 +86,6 @@ export const failureOf = (reason: Refusal, id: string) => {
         message: "a plan with to-dos hanging on it cannot become a to-do: let them go first",
         field: "/category",
       });
-    case "no-new-id":
-      return new InputInvalid({
-        message: "a to-do with no day is done today as a new plan: give the id it is made with",
-        field: "/newId",
-      });
     case "moved":
       return new PlanItemConflict({
         message: "this was already moved on: its end is where it goes on",

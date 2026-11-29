@@ -1517,7 +1517,7 @@
     "plugin": "routine",
     "port": "routine/Routine",
     "effect": "write",
-    "summary": "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+    "summary": "Stick a routine on a day that has come: one of its occurrences, or any day when it has no weekday",
     "audience": [
       "member"
     ],
@@ -1931,7 +1931,7 @@
     "plugin": "schedule",
     "port": "schedule/Schedule",
     "effect": "write",
-    "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+    "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is done where it is and stays on the list with no day",
     "audience": [
       "member"
     ],
@@ -2776,7 +2776,7 @@
     "plugin": "weather",
     "port": "weather/Weather",
     "effect": "read",
-    "summary": "Your profile: the city, county or district you live in",
+    "summary": "Your profile: the city, county or district you live in, and the hour your day begins at",
     "audience": [
       "member"
     ],
@@ -2804,7 +2804,7 @@
     "plugin": "weather",
     "port": "weather/Weather",
     "effect": "write",
-    "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+    "summary": "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
     "audience": [
       "member"
     ],

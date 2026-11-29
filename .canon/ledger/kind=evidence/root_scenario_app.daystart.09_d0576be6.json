@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:59:01.973168Z",
+  "attachments": [
+    {
+      "case": "app.daystart.09: where the axis is first shown > app.daystart.09: an hour before now on today, an hour before the first plan on another day, never above the axis",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    },
+    {
+      "case": "app.daystart.09: where the axis is first shown > app.daystart.10: with nothing on the day it is eight in the morning, and the hour the day begins at when that is later",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "app.daystart.09",
+  "schema": 1,
+  "staging_id": "a1c4beca",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -17,12 +17,11 @@ export const RoutineName = Schema.String.check(Schema.isMinLength(1), Schema.isM
 /** A weekday: 0 is Sunday, 6 is Saturday. */
 export const Weekday = Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 6 }));
 
-/** The weekdays a routine is planned on: at least one. Sorted and without repeats once the rule has read it. */
-export const Weekdays = Schema.Array(Weekday).check(Schema.isMinLength(1));
-
-/** `planned`: stuck on a day the routine was planned for. `more`: stuck on a day it was not; a bonus, in no denominator. */
-export const StickerKind = Schema.Literals(["planned", "more"]);
-export type StickerKind = typeof StickerKind.Type;
+/**
+ * The weekdays a routine is planned on, sorted and without repeats once the rule has read it. An empty list is "no
+ * weekday" (D68): the routine has no occurrence, and any day that has come can be marked done.
+ */
+export const Weekdays = Schema.Array(Weekday);
 
 /** Sorted and unique: the one form a weekday set is kept in, so two sets are equal when their arrays are. */
 export const normalizeDays = (days: ReadonlyArray<number>): ReadonlyArray<number> =>

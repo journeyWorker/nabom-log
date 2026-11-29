@@ -1,6 +1,9 @@
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useRememberScreenBeforeMenu } from "~/features/feedback-form/index.ts";
+import { hourName } from "~/entities/plan-item/index.ts";
+
 import { useViewer } from "~/shared/auth/index.ts";
+import { useDayStart } from "~/shared/lib/day/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberFocusedOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useRejectedRows } from "~/shared/outbox/index.ts";
@@ -28,6 +31,7 @@ export function SettingsPage() {
   const litRoot = useLitRoot();
   const viewer = useViewer().data;
   const rejected = useRejectedRows(viewer?.id).length;
+  const dayStart = useDayStart();
   return (
     <main className="w-full pb-6">
       <AppBar
@@ -43,6 +47,11 @@ export function SettingsPage() {
           <SettingsRow to="/moods" label={m.record_manage()} />
         </ul>
         <ul className={LIST}>
+          <SettingsRow
+            to="/settings/day-start"
+            label={m.settings_day_start()}
+            detail={hourName(dayStart)}
+          />
           <WeatherRow />
         </ul>
         <ul className={LIST}>

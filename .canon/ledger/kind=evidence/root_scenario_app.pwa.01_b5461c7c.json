@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:32:31.480892Z",
+  "attachments": [
+    {
+      "case": "app.pwa.01: what the browser reads to install the app > app.pwa.01: the built manifest has the name, a window of its own, a green theme and three PNG icons that are files of the right size",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f9681ace73e2e7b2e6e79bfd3415f4a210bf4e4b8459f6f89bce59e54c382961"
+    }
+  ],
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 44,
+  "scenario_id": "app.pwa.01",
+  "schema": 1,
+  "staging_id": "606c2624",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -7,10 +7,10 @@ Feature: insight growth
   @case:happy
   @flow:growth-stats.F2
   @insight.growth.01
-  Scenario: 쉬는 날과 더 해냄은 루틴 성취의 분모와 분자에 들지 않는다
-    Given 월수금 루틴이 있고 수요일은 쉬는 날이며 스티커 둘과 더 해냄 하나를 붙였다
+  Scenario: 쉬는 날은 루틴 성취의 분모와 분자에 들지 않고 한 날 수는 따로 센다
+    Given 월수금 루틴이 있고 수요일은 쉬는 날이며 스티커 둘을 붙였다
     When routines를 포함해 읽는다
-    Then 회차 4일 중 스티커 2일이다
+    Then 회차 4일 중 스티커 2일이고 한 날 수는 2다
 
   # canon: {"schema":1,"at":"2026-11-25T16:36:44Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:insight

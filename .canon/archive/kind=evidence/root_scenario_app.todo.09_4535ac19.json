@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:44:08.121908Z",
+  "attachments": [
+    {
+      "case": "a to-do's page > app.todo.09: a note saved on the page is the first line under the title in the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "406eb90ccce37c4a93a08228c52a07c28e092ccccb45944a4b2ed3e7093d158c"
+    }
+  ],
+  "code_tree": "22d4737572ec016d1a2242b6cd9ca8772e2063c6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab and event-write scenarios passed"
+  },
+  "evidence_sha": "3c113410ac3ec99a4c5018cc36315e18ed9a2759",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 83,
+  "scenario_id": "app.todo.09",
+  "schema": 1,
+  "staging_id": "2aca39ed",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

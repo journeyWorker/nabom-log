@@ -72,6 +72,16 @@ const refusalParts = (reason: RoutineRefusal, id: string): FailureParts => {
       return invalid("a sticker is for a day that has come", "/on");
     case "before-created":
       return invalid("the routine did not exist yet on that day", "/on");
+    case "not-planned":
+      return invalid(
+        "the routine is not planned on that day: change its weekdays, or make it a routine with no weekday",
+        "/on",
+      );
+    case "rest-anyday":
+      return invalid(
+        "a routine with no weekday has no days to rest: choose a routine with weekdays",
+        "/routines",
+      );
     case "sticker-exists":
       return failureParts(
         new StickerConflict({ message: "the routine already has a sticker on that day" }),
@@ -235,7 +245,7 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
   "stickers.list": impl((state, input: QueryRequest) => ({
     data: listOf(
       state.routine.stickers,
-      (row) => ({ id: row.id, on: row.on, routineId: row.routineId, kind: row.kind }),
+      (row) => ({ id: row.id, on: row.on, routineId: row.routineId }),
       parsed(stickers.query, { ...input, sort: input.sort ?? [{ field: "on", dir: "asc" }] }),
     ),
   })),

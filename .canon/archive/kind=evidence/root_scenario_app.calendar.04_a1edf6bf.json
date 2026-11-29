@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:39:22.845502Z",
+  "attachments": [
+    {
+      "case": "app.calendar.04: 다가오는 날 > app.calendar.04: the events, important plans and red days of the next 30 days, by date, three at most, with D-n",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "dc432bc882159fdf0a7539e78bda7ece0f550c09eb7a7781d8eafd9048ad27af"
+    }
+  ],
+  "code_tree": "1b46f0971be9df01596e23f25ec24f63851ca5c1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab, event-write, add-line and D69 scenarios passed"
+  },
+  "evidence_sha": "8d7cb02e47c9fc4e483aadf7342442b9ebf66181",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 50,
+  "scenario_id": "app.calendar.04",
+  "schema": 1,
+  "staging_id": "0a75bfa2",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

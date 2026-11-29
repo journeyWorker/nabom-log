@@ -18,7 +18,7 @@ Feature: routine manage
   @case:failure
   @flow:routine-manage.F1
   @routine.manage.02
-  Scenario: 빈 이름, 9자 이름, 요일 없음은 만들어지지 않는다
+  Scenario: 빈 이름, 9자 이름, 없는 요일, 없는 색은 만들어지지 않는다
     Given 로그인한 사람이 있다
     When 그런 루틴을 보낸다
     Then 400 INPUT_INVALID이고 루틴이 생기지 않는다
@@ -150,7 +150,7 @@ Feature: routine manage
   @case:edge
   @flow:routine-manage.F6
   @routine.manage.14
-  Scenario: 오늘 스티커가 있으면 쉬기는 내일부터 돌아오고 더 쉬기는 새 다시 볼 날을 받는다
-    Given 오늘 스티커가 있는 쉬는 중 루틴이 있다
-    When 쉬기를 끝내고 다른 쉬기를 더 쉰다
-    Then 오늘은 쉬는 날로 남고 더 쉬기는 reviewOn이 바뀐다
+  Scenario: 쉬기는 오늘 끝나고 더 쉬기는 새 다시 볼 날을 받는다
+    Given 쉬는 중 루틴이 있다
+    When 더 쉬고 쉬기를 끝내고 다시 더 쉰다
+    Then reviewOn이 바뀌고 쉬기는 어제까지 쉰 것으로 끝나며 끝난 쉬기의 더 쉬기는 409다

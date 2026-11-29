@@ -1,15 +1,16 @@
 import type { EmotionState } from "@nabom/domain";
 import { EmotionFace, useEmotions, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { Button, MoveButtons, Pressable } from "~/shared/ui/index.ts";
+import { AddLine, MoveButtons, Pressable } from "~/shared/ui/index.ts";
 import { MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
 
-/** The emotions in the person's order, each to open (to change) and to move, and the way to add one. */
+/** The emotions in the person's order, each to open (to change) and to move, and at the end the line to write the next one on. */
 export function EmotionList({
   onAdd,
   onEdit,
 }: {
-  readonly onAdd: () => void;
+  /** A name typed on the last line: the form that adds an emotion opens with it (it asks the emoji too). */
+  readonly onAdd: (name: string) => void;
   readonly onEdit: (emotion: EmotionState) => void;
 }) {
   const { emotions } = useEmotions();
@@ -52,10 +53,16 @@ export function EmotionList({
             </MotionRow>
           ))}
         </MotionRows>
+        <AddLine
+          className="border-b border-border"
+          label={m.record_emotion_add()}
+          rows={emotions.length}
+          onAdd={(name) => {
+            onAdd(name);
+            return true;
+          }}
+        />
       </ul>
-      <Button variant="outline" size="touch" className="w-full" onClick={onAdd}>
-        {m.record_emotion_add()}
-      </Button>
     </div>
   );
 }

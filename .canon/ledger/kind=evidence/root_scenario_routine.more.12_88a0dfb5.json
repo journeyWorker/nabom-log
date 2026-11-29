@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:59:56.212672Z",
+  "attachments": [
+    {
+      "case": "routine.more.12: ttongguri with motion reduced > routine.more.12: with the device set to reduce motion the picture comes and goes without the wave",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 51,
+  "scenario_id": "routine.more.12",
+  "schema": 1,
+  "staging_id": "b69ac24a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FeedbackState } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
-import { formatShort, todayOf } from "~/shared/lib/dates.ts";
+import { formatShort, dateOf } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import type { ShownReport } from "../model/use-sent-reports.ts";
@@ -71,7 +71,7 @@ export function SentReportRow({ report }: { readonly report: ShownReport }) {
           <span className="font-medium text-foreground">
             {(report.kind === "idea" ? m.feedback_kind_idea : m.feedback_kind_bug)()}
           </span>
-          <span className="tabular"> · {formatShort(todayOf(new Date(report.createdAt)))}</span>
+          <span className="tabular"> · {formatShort(dateOf(new Date(report.createdAt)))}</span>
         </span>
         {!open && (
           <span ref={preview} className="line-clamp-2 block break-words text-body">

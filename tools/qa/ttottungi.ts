@@ -20,7 +20,8 @@ interface Routine {
 
 const ROUTINES: ReadonlyArray<Routine> = [
   { name: "책 읽기", color: "blue", days: [0, 1, 2, 3, 4, 5, 6], keeps: 0.9, when: "22:10" },
-  { name: "필사", color: "purple", days: [1, 2, 3, 4, 5], keeps: 0.7, when: "21:30" },
+  /* no weekday (D68): copied whenever she does, so every day is one she could have */
+  { name: "필사", color: "purple", days: [], keeps: 0.4, when: "21:30" },
   { name: "아침 스트레칭", color: "coral", days: [2, 4, 6], keeps: 0.6, when: "07:40" },
   { name: "물 마시기", color: "green", days: [1, 2, 3, 4, 5], keeps: 0.55, when: "18:00" },
   { name: "시 한 편 쓰기", color: "yellow", days: [0, 6], keeps: 0.6, when: "23:00" },
@@ -107,7 +108,7 @@ export const ttottungi = (life: Life): void => {
   for (let offset = FIRST; offset <= 0; offset += 1) {
     const weekday = life.weekday(offset);
     made.forEach((routine, index) => {
-      const planned = routine.days.includes(weekday);
+      const planned = routine.days.length === 0 || routine.days.includes(weekday);
       const resting = routine.name === "아침 스트레칭" && offset >= -6 && offset <= -4;
       if (resting || offset === FIRST) return;
       const kept = life.roll(offset + 100, index) < routine.keeps;
@@ -123,20 +124,6 @@ export const ttottungi = (life: Life): void => {
         // forgot the night before, stuck it the next morning
         const at = life.at(offset + 1, "08:05");
         life.do(at, "POST", "/v1/stickers", `late sticker ${routine.name} ${life.day(offset)}`, {
-          id: life.id("stk", at),
-          routineId: routine.id,
-          on: life.day(offset),
-          today: life.d(at),
-        });
-      } else if (
-        !planned &&
-        offset < 0 &&
-        routine.name === "필사" &&
-        life.roll(offset + 500, 9) < 0.35
-      ) {
-        // a day she copied a poem although it was not planned: a bonus sticker
-        const at = life.at(offset, "20:00");
-        life.do(at, "POST", "/v1/stickers", `bonus sticker ${routine.name}`, {
           id: life.id("stk", at),
           routineId: routine.id,
           on: life.day(offset),

@@ -21,6 +21,10 @@ import {
 } from "./support/dom.tsx";
 import { deviceOf } from "./support/device-store.ts";
 
+/** How a day of the calendar begins its name: `12월 5일`, then what is written on it. */
+const dayName = (date: string): RegExp =>
+  new RegExp(`^${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일(,|$)`);
+
 useApp();
 
 const today = todayOf();
@@ -211,20 +215,20 @@ describe("schedule.time-web.19: the last day of several is after the first", () 
     const first = later(5);
     const { user } = await openPlan("제주 여행", first);
     await user.click(await rowOf(m.day_end_date(), m.time_none()));
-    const sameDay = await screen.findByRole("button", { name: formatFullDate(first) });
+    const sameDay = await screen.findByRole("button", { name: dayName(first) });
     expect((sameDay as HTMLButtonElement).disabled).toBe(true);
     expect(
       (
         screen.getByRole("button", {
-          name: formatFullDate(addDays(first, -1)),
+          name: dayName(addDays(first, -1)),
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
     const next = screen.getByRole("button", {
-      name: formatFullDate(addDays(first, 1)),
+      name: dayName(addDays(first, 1)),
     }) as HTMLButtonElement;
     expect(next.disabled).toBe(false);
-    await user.click(screen.getByRole("button", { name: formatFullDate(addDays(first, 2)) }));
+    await user.click(screen.getByRole("button", { name: dayName(addDays(first, 2)) }));
     await rowOf(m.day_end_date(), formatFullDate(addDays(first, 2)));
     await user.click(await SAVE());
     await untilSettled();
@@ -430,7 +434,7 @@ describe("schedule.time-web.15: the day of a plan is changed in place", () => {
         name: new RegExp(`^${m.day_date_label()} ${formatFullDate(from)}`),
       }),
     );
-    await user.click(await screen.findByRole("button", { name: formatFullDate(to) }));
+    await user.click(await screen.findByRole("button", { name: dayName(to) }));
     await screen.findByRole("button", {
       name: new RegExp(`^${m.day_date_label()} ${formatFullDate(to)}`),
     });
@@ -517,9 +521,7 @@ describe("schedule.time-web.24: while 저장 is waited for the whole form is loc
     await user.click(memo);
     await user.paste("숙소는 바닷가");
     await user.click(await rowOf(m.day_end_date(), m.time_none()));
-    await user.click(
-      await screen.findByRole("button", { name: formatFullDate(addDays(first, 2)) }),
-    );
+    await user.click(await screen.findByRole("button", { name: dayName(addDays(first, 2)) }));
     await rowOf(m.day_end_date(), formatFullDate(addDays(first, 2)));
     const store = await deviceStopsAnswering();
     const save = await SAVE();

@@ -20,6 +20,7 @@ import {
   startOfWeek,
 } from "date-fns";
 import { m } from "../i18n/index.ts";
+import { dayStartHour } from "./day/start.ts";
 
 export type LocalDate = string;
 export type YearMonth = string;
@@ -31,6 +32,7 @@ const MONTH = /^(\d{4})-(\d{2})$/;
 const DATE_PATTERN = "yyyy-MM-dd";
 const MONTH_PATTERN = "yyyy-MM";
 const UTC = "UTC";
+const HOUR_MS = 3_600_000;
 /** The week the calendar draws starts on Sunday. */
 const WEEK = { weekStartsOn: 0 } as const;
 
@@ -79,14 +81,21 @@ export const firstDayOf = (month: YearMonth): LocalDate => `${month}-01`;
 export const lastDayOf = (month: YearMonth): LocalDate =>
   dateString(endOfMonth(monthStartOf(month)));
 
-/** Today's date in the profile's zone. */
+/**
+ * Today's date in the profile's zone, as the person's day has it: the hours before the hour the day begins at belong to
+ * yesterday (D65). A date that is only the calendar date of a moment (`dateOf`) does not move.
+ */
 export const todayOf = (now: Date = new Date(), zone: string = PROFILE_ZONE): LocalDate =>
-  format(now, DATE_PATTERN, { in: tz(zone) });
+  dateOf(new Date(now.getTime() - dayStartHour() * HOUR_MS), zone);
 
-/** Milliseconds from `now` to the next midnight of `zone`: when the day there changes. */
+/** The calendar date of a moment in the profile's zone: what a report, an export or a clock shows, whatever hour the day begins at. */
+export const dateOf = (moment: Date, zone: string = PROFILE_ZONE): LocalDate =>
+  format(moment, DATE_PATTERN, { in: tz(zone) });
+
+/** Milliseconds from `now` to the moment the person's next day begins: when today changes. */
 export const msUntilNextDay = (now: Date = new Date(), zone: string = PROFILE_ZONE): number => {
   const { year, month, day } = partsOf(todayOf(now, zone));
-  return new TZDate(year, month - 1, day + 1, zone).getTime() - now.getTime();
+  return new TZDate(year, month - 1, day + 1, dayStartHour(), 0, 0, zone).getTime() - now.getTime();
 };
 
 /** The zone this device keeps its clock in (a name like `Asia/Seoul`), for a report; the calendar uses the profile's. */

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:59:40.116861Z",
+  "attachments": [
+    {
+      "case": "app.design.18: C-403, C-412: the acorn fill is for no screen button; outline is the card's face and a line > app.design.18: 감정 추가, 이 달의 한 장 and the retry of an error are outline, and no screen button is acorn",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 253,
+  "scenario_id": "app.design.18",
+  "schema": 1,
+  "staging_id": "f2d0fd53",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

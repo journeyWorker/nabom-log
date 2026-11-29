@@ -21,6 +21,7 @@ import { type Plugin, InputInvalid } from "@nabom/kernel";
 import { Effect, Layer } from "effect";
 import { Insight } from "../ports/insight.ts";
 import { type InsightFacts, InsightReader, type MonthFacts } from "../ports/insight-reader.ts";
+import { DayStarts } from "../ports/day-starts.ts";
 import { checkToday } from "../today.ts";
 
 const registry = InsightSpec.collections.insights.query;
@@ -103,13 +104,14 @@ const matches = (wanted: Wanted, month: string): boolean =>
     (!wanted.upper.open && month === wanted.upper.month));
 
 /** The `insight` plugin: the numbers of months, computed each time they are read. */
-export const insight = (): Plugin<"insight", Insight, InsightReader> => ({
+export const insight = (): Plugin<"insight", Insight, InsightReader | DayStarts> => ({
   id: "insight",
   ports: [{ spec: InsightSpec, tag: Insight }],
   layer: Layer.effect(
     Insight,
     Effect.gen(function* () {
       const reader = yield* InsightReader;
+      const days = yield* DayStarts;
 
       /** The months a query asks for, in the order it asked, after the cursor. */
       const monthsOf = Effect.fn("Insight.months")(function* (owner: string, wanted: Wanted) {
@@ -184,14 +186,15 @@ export const insight = (): Plugin<"insight", Insight, InsightReader> => ({
             return yield* refuse("asOf is required: the day the numbers are as of", "/where/asOf");
           if (!isCalendarDate(wanted.asOf))
             return yield* refuse("asOf is a day YYYY-MM-DD", "/where/asOf");
-          yield* checkToday(wanted.asOf).pipe(
-            Effect.mapError(
-              (failure) =>
+          yield* checkToday(days, call.principal.id, wanted.asOf).pipe(
+            Effect.catchTag("InputInvalid", (failure) =>
+              Effect.fail(
                 new InputInvalid({
                   message: failure.message,
                   field: "/where/asOf",
                   ...(failure.hint === undefined ? {} : { hint: failure.hint }),
                 }),
+              ),
             ),
           );
           const descending = parsed.sort[0]?.direction === "desc";

@@ -1,6 +1,8 @@
 import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import {
   AXIS_TOP_ROOM,
+  axisEnd,
+  axisHours,
   hourName,
   layoutDay,
   minuteOfPress,
@@ -21,7 +23,6 @@ import type { LocalDate } from "~/shared/lib/dates.ts";
 import { useAxisDraft } from "../../model/use-axis-draft.ts";
 import { NewBlock, TimeBlock } from "./time-block.tsx";
 
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 /**
  * The line of now across today's axis, behind the blocks, from the hours' column on: the names of the hours are never
  * under it. Its label, `지금`, is at the right end of the line and over the blocks, so it is seen when a plan is going on;
@@ -116,11 +117,15 @@ export function TimeAxis({
       if (!next.delete(key)) next.add(key);
       return next;
     });
+  const hours = axisHours();
+  /* the one faint place that says what a press does: at the next hour of today, at 9 otherwise, and on the axis whatever the hour the day begins at */
+  const [firstHour = 0] = hours;
+  const lastHour = firstHour + 23;
   const hintHour =
     empty && draft === undefined
       ? now === undefined
-        ? 9
-        : Math.min(23, Math.floor(now / 60) + 1)
+        ? Math.max(firstHour, 9)
+        : Math.min(lastHour, Math.max(firstHour, Math.floor(now / 60) + 1))
       : undefined;
 
   return (
@@ -135,7 +140,7 @@ export function TimeAxis({
       }}
     >
       {/* the day has nothing on it: one faint place says what a press here does, at the next hour (the first of a morning when the day is not today) */}
-      {HOURS.map((hour) => (
+      {hours.map((hour) => (
         <Pressable
           key={hour}
           aria-label={m.day_slot({ hour: hourName(hour) })}
@@ -223,7 +228,7 @@ export function TimeAxis({
           className="absolute inset-x-0 top-full border-t border-dashed border-border"
         >
           <span className="tabular -mt-2.5 block w-12 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground">
-            {hourName(0)}
+            {hourName(axisEnd() / 60)}
           </span>
         </div>
         {draft !== undefined && (

@@ -176,7 +176,9 @@ export const refreshFor = Effect.fn("Weather.refreshFor")(function* (
   const source = yield* ForecastSource;
   const store = yield* WeatherStore;
   const now = yield* Clock.currentTimeMillis;
-  const today = koreanNow(now).day;
+  // the earliest day anyone is in is yesterday (a day begun late the evening before is still on after midnight, D65): what is
+  // kept of the day before is kept
+  const today = addDaysTo(koreanNow(now).day, -1);
   const done = { zones: 0, short: 0, ultra: 0, uv: 0, mid: 0, failed: 0 };
   let links = yield* store.links;
   if (links.length === 0 && (yield* refreshZones())) {
@@ -276,10 +278,11 @@ export const refreshForecasts = Effect.fn("Weather.refreshForecasts")(
     const store = yield* WeatherStore;
     const reader = yield* OutdoorReader;
     const now = yield* Clock.currentTimeMillis;
-    const today = koreanNow(now).day;
+    // the earliest day anyone is in is yesterday: before their day begins (D65) the calendar day is already the next
+    const today = addDaysTo(koreanNow(now).day, -1);
     const homes = yield* store.homeRegions;
     const outdoors = yield* reader.regions(today, addDaysTo(today, NOTICE_DAYS));
-    const outdoorToday = yield* reader.regions(today, today);
+    const outdoorToday = yield* reader.regions(today, addDaysTo(today, 1));
     const done = yield* refreshFor([...homes, ...outdoors], "stale", [...homes, ...outdoorToday]);
     yield* Effect.logInfo(
       `weather: took ${done.ultra} ultra-short-term, ${done.short} short-term, ${done.uv} ultraviolet, ${done.mid} mid-term forecasts and ${done.zones} zone lists, ${done.failed} not taken`,

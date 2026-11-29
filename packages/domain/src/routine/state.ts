@@ -1,14 +1,6 @@
 import { Schema } from "effect";
 import { Day } from "../day.ts";
-import {
-  RestId,
-  RoutineColor,
-  RoutineId,
-  RoutineName,
-  StickerId,
-  StickerKind,
-  Weekdays,
-} from "./values.ts";
+import { RestId, RoutineColor, RoutineId, RoutineName, StickerId, Weekdays } from "./values.ts";
 
 /** From `from` on, the routine is planned on `days`; the last rule whose `from` is not after a day is that day's. */
 export const DayRule = Schema.Struct({ from: Day, days: Weekdays });
@@ -44,7 +36,6 @@ export const StickerState = Schema.Struct({
   id: StickerId,
   routineId: RoutineId,
   on: Day,
-  kind: StickerKind,
 });
 export type StickerState = typeof StickerState.Type;
 

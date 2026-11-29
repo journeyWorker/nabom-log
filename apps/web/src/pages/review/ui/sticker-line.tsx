@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { DoneSticker } from "~/entities/plan-item/index.ts";
-import { RoutineSticker } from "~/entities/routine/index.ts";
+import { RoutineDot } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { AcornSticker } from "~/shared/ui/art/index.ts";
 import type { DaySticker } from "../model/use-day-stickers.ts";
@@ -11,7 +11,7 @@ const STEP_S = 0.06;
 function Mark({ sticker, size }: { readonly sticker: DaySticker; readonly size: number }) {
   if (sticker.kind === "plan") return <DoneSticker size={size} />;
   if (sticker.kind === "acorn") return <AcornSticker size={size} />;
-  return <RoutineSticker color={sticker.color} kind={sticker.sticker} size={size} />;
+  return <RoutineDot color={sticker.color} size={size} />;
 }
 
 /**

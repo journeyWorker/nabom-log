@@ -1,6 +1,6 @@
 import { compareDays, previousDay } from "../calendar.ts";
 import type { RoutineEvent } from "./events.ts";
-import { effectiveDay, isArchivedOn, isPlannedDay, stickerOn } from "./plan.ts";
+import { effectiveDay, isAnydayOn, isArchivedOn, isMarkableDay, stickerOn } from "./plan.ts";
 import { rulesAfter, sameRules } from "./evolve.ts";
 import type { RestRow, RoutineState, RoutineWorld } from "./state.ts";
 import { normalizeDays, type RoutineColor } from "./values.ts";
@@ -13,6 +13,7 @@ export const ROUTINE_REFUSALS = [
   "blank-name",
   "future-day",
   "before-created",
+  "not-planned",
   "sticker-exists",
   "sticker-missing",
   "boundary",
@@ -24,6 +25,7 @@ export const ROUTINE_REFUSALS = [
   "rest-range",
   "rest-open-end",
   "rest-sticker",
+  "rest-anyday",
 ] as const;
 export type RoutineRefusal = (typeof ROUTINE_REFUSALS)[number];
 
@@ -134,17 +136,19 @@ const place = (
   if (routine === undefined) return refused("routine-missing");
   if (isArchivedOn(routine, command.on)) return refused("archived");
   if (compareDays(command.on, command.today) > 0) return refused("future-day");
-  if (compareDays(command.on, routine.createdOn) < 0) return refused("before-created");
+  const anyday = isAnydayOn(routine, command.on);
+  if (!anyday && compareDays(command.on, routine.createdOn) < 0) return refused("before-created");
   const same = world.stickers.get(command.id);
   const there = stickerOn(world.stickers.values(), command.routineId, command.on);
   if (same !== undefined && there?.id === same.id) return accepted();
   if (same !== undefined || there !== undefined) return refused("sticker-exists");
-  const planned = isPlannedDay(routine, restsOf(world, routine.id), command.on);
+  if (!isMarkableDay(routine, restsOf(world, routine.id), command.on))
+    return refused("not-planned");
   return accepted({
     type: "routine/StickerPlaced",
     subject: { kind: "sticker", id: command.id },
     occurredAt: command.on,
-    data: { routineId: routine.id, on: command.on, kind: planned ? "planned" : "more" },
+    data: { routineId: routine.id, on: command.on },
   });
 };
 
@@ -158,6 +162,7 @@ const startRest = (
     const routine = world.routines.get(id);
     if (routine === undefined) return refused("routine-missing");
     if (routine.archivedFrom !== undefined) return refused("archived");
+    if (isAnydayOn(routine, command.from)) return refused("rest-anyday");
   }
   if (compareDays(command.from, command.today) < 0) return refused("rest-past");
   if (command.to !== undefined && compareDays(command.to, command.from) < 0)
@@ -299,7 +304,7 @@ export const decideRoutine = (world: RoutineWorld, command: RoutineCommand): Rou
         subject: { kind: "sticker", id: command.id },
         occurredAt: sticker.on,
         cause: "correction",
-        data: { routineId: sticker.routineId, on: sticker.on, kind: sticker.kind },
+        data: { routineId: sticker.routineId, on: sticker.on },
       });
     }
     case "start-rest":

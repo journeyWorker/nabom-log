@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from "react";
+import { cx } from "../lib/cx.ts";
+import { IconPlus } from "./art/index.ts";
+import { InlineField } from "./inline-field.tsx";
+import { MotionRow } from "./motion/index.ts";
+
+/** A title is 1 to 100 characters. */
+const TITLE_MAX = 100;
+
+/**
+ * The line a list is written on, at its end, there whether or not the list has a line (D70): a green `+` and a field that
+ * says what it writes (`label`, which is also what stands in it while it is empty). A title and Enter hand the title to
+ * `onAdd` and the line is empty again with the focus where it was, for the next (three titles, three Enters, three lines).
+ * An empty title and Enter do nothing and say nothing. `onAdd` resolves whether it was kept: when it was not, what was
+ * typed is put back unless something else was typed since. `error` is what a refused title says, in the line, and goes
+ * when something is typed (`onType`). The field has no ring or edge of its own: the line's one ink outline (the chosen
+ * mark) is the only sign of the focus.
+ *
+ * It is a `li` for the list it ends, with the faces of that list in `className` (a tile of a group, a ruled row), and is
+ * not a form: it may stand inside one (the to-dos of a plan), and Enter here writes the line, not the form. It keeps a
+ * place above the tab bar and is brought into view after each line, so the soft keyboard never covers it. `rows` is how
+ * many lines are above it: when it changes the focused field is scrolled to again, because the new line pushed it down.
+ */
+export function AddLine({
+  label,
+  rows,
+  onAdd,
+  onType,
+  error,
+  maxLength = TITLE_MAX,
+  className,
+}: {
+  /** The name of the field for a reader, and what stands in it while it is empty. */
+  readonly label: string;
+  readonly rows: number;
+  readonly onAdd: (title: string) => Promise<boolean> | boolean;
+  readonly onType?: () => void;
+  readonly error?: string | undefined;
+  readonly maxLength?: number;
+  readonly className?: string;
+}) {
+  const [title, setTitle] = useState("");
+  const line = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (line.current?.contains(document.activeElement) === true)
+      line.current.scrollIntoView({ block: "nearest" });
+  }, [rows]);
+
+  const add = (): void => {
+    const trimmed = title.trim();
+    if (trimmed === "") return;
+    /* the field is empty at once, so the next title can be typed while the line is put on the device */
+    setTitle("");
+    void Promise.resolve(onAdd(trimmed)).then((kept) => {
+      if (!kept) setTitle((now) => (now === "" ? trimmed : now));
+    });
+  };
+
+  return (
+    <MotionRow
+      className={cx(
+        "focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline",
+        className,
+      )}
+    >
+      <div
+        ref={line}
+        onKeyDown={(press) => {
+          if (press.key !== "Enter" || press.nativeEvent.isComposing) return;
+          press.preventDefault();
+          add();
+        }}
+        className="flex min-h-row scroll-mb-tabbar items-center gap-1 pr-2"
+      >
+        <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
+          <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <IconPlus size={20} />
+          </span>
+        </span>
+        <label className="flex min-h-row min-w-0 flex-1 items-center">
+          <InlineField
+            label={label}
+            placeholder={label}
+            enterKeyHint="done"
+            value={title}
+            onValueChange={(next) => {
+              setTitle(next);
+              onType?.();
+            }}
+            maxLength={maxLength}
+          />
+        </label>
+      </div>
+      {error !== undefined && (
+        <p role="alert" className="px-4 pb-2 text-caption text-muted-foreground">
+          {error}
+        </p>
+      )}
+    </MotionRow>
+  );
+}

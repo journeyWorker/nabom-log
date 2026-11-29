@@ -194,10 +194,10 @@ Feature: app design
   @case:happy
   @flow:ds-base.F3
   @app.design.18
-  Scenario: 도토리 채움은 보너스가 걸린 동작에만 있고 그 밖의 보조 버튼은 선만 있다
+  Scenario: 도토리 채움은 보너스·보상이 걸린 동작에만 있고 지금은 그런 단추가 없어 모든 보조 버튼은 선만 있다
     Given 화면의 버튼들을 모은다
     When 도토리 채움의 버튼을 찾는다
-    Then 더 해냄 붙이기만 44px 도토리 채움이고 감정 추가와 이 달의 한 장과 다시 시도는 선만 있다
+    Then 도토리 채움의 버튼은 어느 화면에도 없고 감정 추가와 이 달의 한 장과 다시 시도는 선만 있다
 
   # canon: {"schema":1,"at":"2026-11-27T05:05:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -502,10 +502,10 @@ Feature: app design
   @case:edge
   @flow:ds-base.F4
   @app.design.46
-  Scenario: 날짜에 놓기의 달은 고른 날이 둥근 잉크 선이고 오늘이 초록 면이다
+  Scenario: 날짜에 놓기의 달은 달력 탭과 같은 칸이고 고른 날이 selected-mark이며 오늘의 숫자가 초록 면이다
     Given 날짜에 놓기 화면을 연다
     When 오늘과 다른 날을 누른다
-    Then 오늘은 둥근 초록 면이고 누른 날은 둥근 카드 면에 잉크 2px 선이다
+    Then 칸은 달력 탭의 칸과 같고 누른 날이 selected-mark이며 오늘의 숫자는 초록 면이다
 
   # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -546,10 +546,10 @@ Feature: app design
   @case:edge
   @flow:ds-base.F4
   @app.design.50
-  Scenario: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 없고 더 해냄만 루틴 더 해냄이라는 이름으로 혼자 남는다
+  Scenario: 루틴이 있는데 그날 하는 것이 없는 날에는 루틴 이름도 동그라미 줄도 더 해냄도 없어 루틴 줄이 아예 없다
     Given 다른 요일에만 하는 루틴이 하나 있는 날의 하루 보기를 연다
     When 루틴이 있는 줄을 찾는다
-    Then 루틴 이름과 쉬기와 동그라미는 없고 루틴 더 해냄 단추만 있어 보너스 도토리를 붙일 수 있다
+    Then 루틴 이름과 쉬기와 동그라미와 더 해냄 단추가 모두 없다
 
   # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app

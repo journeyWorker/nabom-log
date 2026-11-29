@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vite-plus/test";
+import { beforeEach, describe, expect, test } from "vite-plus/test";
+import { setDayStart } from "~/shared/lib/day/index.ts";
 import {
   addDays,
   daysInMonth,
@@ -17,6 +18,9 @@ import {
   weekdayOf,
   weekStartOf,
 } from "~/shared/lib/dates.ts";
+
+/* these read the axis and the day from midnight, the way a day that begins at 오전 12시 has them (the hour a day begins at is `daystart-axis.test.ts`) */
+beforeEach(() => setDayStart(0));
 
 describe("LocalDate arithmetic", () => {
   test("validates real days only", () => {

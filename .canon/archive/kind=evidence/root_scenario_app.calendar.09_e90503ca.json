@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:44:08.121908Z",
+  "attachments": [
+    {
+      "case": "app.calendar.09: the places a tile holds > app.calendar.09: the places that fit a tile are two to a line with the last line giving its place to +N개, and an unmeasured tile holds all six",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/event-write/junit.xml",
+      "sha256": "406eb90ccce37c4a93a08228c52a07c28e092ccccb45944a4b2ed3e7093d158c"
+    }
+  ],
+  "code_tree": "22d4737572ec016d1a2242b6cd9ca8772e2063c6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run todo-tab-dom todo-tab-read calendar-month-dom"
+  },
+  "evidence_note": {
+    "summary": "todo tab and event-write scenarios passed"
+  },
+  "evidence_sha": "3c113410ac3ec99a4c5018cc36315e18ed9a2759",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 33,
+  "scenario_id": "app.calendar.09",
+  "schema": 1,
+  "staging_id": "9239b748",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

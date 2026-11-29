@@ -3,14 +3,16 @@ import {
   BUTTON_STEP,
   blockOf,
   shifted,
-  toMinutes,
+  lastEndFor,
+  shownMinutes,
+  spanOf,
   toTime,
   useScheduleActions,
   type Entry,
   type Span,
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatClock, makeTime, type ClockTime } from "~/shared/lib/clock.ts";
+import { formatClock, type ClockTime } from "~/shared/lib/clock.ts";
 import { BottomSheet, Button, DrawerTitle, Input } from "~/shared/ui/index.ts";
 
 /**
@@ -140,10 +142,11 @@ function AdjustBody({
   const done = entry.state === "done";
   /* the end of a plan that is done is now when `지금 끝났어요` is pressed; the start is the planned one */
   const plannedStart = entry.when?.kind === "timed" ? entry.when.start : first.start;
-  const canEndNow = now !== undefined && toMinutes(plannedStart) < now;
+  const planned = shownMinutes(plannedStart);
+  const canEndNow = now !== undefined && planned < now && now <= lastEndFor(planned);
 
   useEffect(() => {
-    if (valid) onPreview({ start: toMinutes(start), end: toMinutes(end) });
+    if (valid) onPreview(spanOf(start, end));
   }, [start, end, valid, onPreview]);
 
   const finish = async (write: () => Promise<boolean>): Promise<void> => {
@@ -169,7 +172,7 @@ function AdjustBody({
       if (!done && !(await actions.toggle(entry))) return false;
       return actions.recordTime(entry, {
         start: plannedStart,
-        end: makeTime(Math.floor(now / 60), now % 60),
+        end: toTime(now),
       });
     });
 

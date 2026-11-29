@@ -3,6 +3,7 @@ import {
   PlanItemId,
   RegionCode,
   ChosenRegion,
+  DayStart,
   SeriesId,
   Time,
   Title,
@@ -14,16 +15,26 @@ import { PlanItemNotFound } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
 import { AUTH_ERRORS } from "./operation-errors.ts";
 
-/** You: the one profile a person has. Today it holds the city, county or district the weather is read for. */
+/**
+ * You: the one profile a person has. It holds the city, county or district the weather is read for, and the hour the
+ * person's day begins at: "today" changes then, and the hours before it are yesterday's (D65).
+ */
 export const ProfileId = Schema.Literal("me");
 export const Profile = Schema.Struct({
   id: ProfileId,
   /** The 시·군·구 the person lives in (a code of the region table), once chosen; the weather is read for it. */
   homeRegion: Schema.optionalKey(RegionCode),
+  /** The hour the day begins at, a whole hour from 0 to 23 in Korean time; always given, 6 until it is chosen. */
+  dayStart: DayStart,
 });
 export type Profile = typeof Profile.Type;
 
-export const ProfileChange = Schema.Struct({ id: ProfileId, homeRegion: ChosenRegion });
+/** What is changed: the place, the hour, or both. What is not sent stays as it is. */
+export const ProfileChange = Schema.Struct({
+  id: ProfileId,
+  homeRegion: Schema.optionalKey(ChosenRegion),
+  dayStart: Schema.optionalKey(DayStart),
+});
 export type ProfileChange = typeof ProfileChange.Type;
 
 export const PushSubscriptionId = idSchema("psb");
@@ -145,7 +156,8 @@ export const WeatherSpec = definePort("weather/Weather", {
         get: {
           ...person,
           effect: "read",
-          summary: "Your profile: the city, county or district you live in",
+          summary:
+            "Your profile: the city, county or district you live in, and the hour your day begins at",
           errors: [...AUTH_ERRORS, StoreFailed],
           examples: ["nabom profile get --id me --json"],
         },
@@ -153,7 +165,7 @@ export const WeatherSpec = definePort("weather/Weather", {
           ...person,
           effect: "write",
           summary:
-            "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+            "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
           input: ProfileChange,
           output: Profile,
           errors: [...AUTH_ERRORS, InputInvalid, StoreFailed],

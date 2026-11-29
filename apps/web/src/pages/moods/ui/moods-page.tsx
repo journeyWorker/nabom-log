@@ -7,7 +7,9 @@ import { AppBar, ErrorState, PageShell, Skeleton } from "~/shared/ui/index.ts";
 import { EmotionForm } from "./emotion-form.tsx";
 import { EmotionList } from "./emotion-list.tsx";
 
-type View = { readonly kind: "list" } | { readonly kind: "form"; readonly emotion?: EmotionState };
+type View =
+  | { readonly kind: "list" }
+  | { readonly kind: "form"; readonly emotion?: EmotionState; readonly name?: string };
 
 /**
  * `/moods`: the emotion list of the person: add one, change a name or an emoji, hide one or bring it back, move one up
@@ -39,7 +41,7 @@ export function MoodsPage() {
           )}
           {status === "success" && (
             <EmotionList
-              onAdd={() => setView({ kind: "form" })}
+              onAdd={(name) => setView({ kind: "form", name })}
               onEdit={(emotion) => setView({ kind: "form", emotion })}
             />
           )}
@@ -59,6 +61,7 @@ export function MoodsPage() {
           <EmotionForm
             key={view.emotion?.id ?? "new"}
             emotion={view.emotion}
+            name={view.name}
             onBack={() => setView({ kind: "list" })}
           />
         </PageShell>

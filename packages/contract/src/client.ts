@@ -6,10 +6,10 @@
 export const CONTRACT_HEADER = "Nabom-Contract";
 
 /** The contract version this build of the API and of its clients speaks. */
-export const CONTRACT_VERSION = 9;
+export const CONTRACT_VERSION = 11;
 
 /** The oldest client version the server still reads. It moves up when a change of meaning ships (ADR 0003 decision 18). */
-export const MIN_CLIENT_CONTRACT = 9;
+export const MIN_CLIENT_CONTRACT = 11;
 
 /*
  * 2: a plan item has a time or several days (`when`) and a note (`memo`), and the day of a plan is changed in place
@@ -50,4 +50,14 @@ export const MIN_CLIENT_CONTRACT = 9;
  * ultra-short-term observation and forecast are put over the short-term hours, so the weather now and the rain of the next six
  * hours are the newest. Only added: an app of version 8 would draw the short-term forecast as the weather now, hours old, so it is
  * asked to open again.
+ */
+/*
+ * 10: the profile has `dayStart` (the hour a day begins at, 6 until chosen) and `profiles.update` takes the place, the hour or
+ * both: an app of version 9 sends the place alone and has no hour, so it would call the hours after midnight today's, which the
+ * server (it refuses a `today` more than a day from the person's own) now reads in the person's day. Asked to open again.
+ */
+/*
+ * 11: a to-do of the someday list is done where it is (D69): `plan-items.complete` no longer takes `newId` and no longer puts the
+ * to-do on today, and the numbers of a month have `todos` (the to-dos ticked in it). An app of version 10 sends `newId` and expects
+ * the plan made on today in the answer, which would be the same item still on the list, so it is asked to open again.
  */

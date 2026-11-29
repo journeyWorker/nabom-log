@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { midKind, shortKind, type RainKind, type WeatherDay } from "@nabom/domain";
-import type { LocalDate } from "~/shared/lib/dates.ts";
+import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
+import { useDayStart } from "~/shared/lib/day/index.ts";
 import { useWeatherDays } from "./queries.ts";
 
 /** A stretch of the day with rain or snow, in minutes since midnight; the mid-term forecast gives halves of the day (`part`). */
@@ -37,8 +38,30 @@ export const rainBandsOf = (day: WeatherDay): ReadonlyArray<RainBand> => {
   return bands;
 };
 
-/** The wet stretches of the day the axis is of; none where the weather does not reach or is not read. */
+/**
+ * The wet stretches of the day the axis is of, in the axis's own minutes (from the hour the day begins at, a day long; the
+ * ones past 1440 are the next morning's): the part of the day's own from that hour on, and the part of the next day's
+ * before it. None where the weather does not reach or is not read.
+ */
 export const useRainBands = (date: LocalDate): ReadonlyArray<RainBand> => {
-  const day = useWeatherDays().get(date);
-  return useMemo(() => (day === undefined ? NONE : rainBandsOf(day)), [day]);
+  const days = useWeatherDays();
+  const start = useDayStart() * 60;
+  const day = days.get(date);
+  const next = days.get(addDays(date, 1));
+  return useMemo(() => {
+    const own = day === undefined ? NONE : rainBandsOf(day);
+    const dawn = next === undefined || start === 0 ? NONE : rainBandsOf(next);
+    return [
+      ...own
+        .filter((band) => band.end > start)
+        .map((band) => ({ ...band, start: Math.max(band.start, start) })),
+      ...dawn
+        .filter((band) => band.start < start)
+        .map((band) => ({
+          ...band,
+          start: band.start + 1440,
+          end: Math.min(band.end, start) + 1440,
+        })),
+    ];
+  }, [day, next, start]);
 };

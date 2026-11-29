@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="24" failures="0" errors="0" time="26.068652042">
+    <testsuite name="apps/api/test/schedule-todo.test.ts" timestamp="2026-11-29T08:11:30.050Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="8.033049542">
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.01: three to-dos written one after another are three lines in order and none asks for a day" time="0.709295458">
+            <system-out>
+[17:11:14.192] INFO (#34) http.span=213ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:14.384] INFO (#44) http.span=159ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:14.511] INFO (#54) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:14.588] INFO (#58) http.span=74ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:14.629] INFO (#62) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:14.674] INFO (#67) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.02: an appointment, an important or fixed plan and an event cannot be written with no day" time="0.531097833">
+            <system-out>
+[17:11:14.817] INFO (#72) http.span=141ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:14.931] INFO (#76) http.span=87ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:11:14.992] INFO (#80) http.span=60ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:11:15.045] INFO (#84) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:11:15.110] INFO (#88) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:11:15.139] INFO (#92) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.205] INFO (#96) http.span=55ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.03: checking a to-do with no day makes it a done line that stays on the list, with no day, and the day and the month have nothing of it" time="0.491271">
+            <system-out>
+[17:11:15.303] INFO (#100) http.span=96ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.400] INFO (#104) http.span=78ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.480] INFO (#108) http.span=75ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.573] INFO (#112) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-5396-7ca0-8a5a-3b08a942f5b9/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.613] INFO (#116) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.659] INFO (#120) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.697] INFO (#124) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.04: the done is one fact on the someday list, and a retry or a second check writes nothing more" time="0.361916916">
+            <system-out>
+[17:11:15.824] INFO (#129) http.span=125ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.902] INFO (#133) http.span=61ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:15.966] INFO (#137) http.span=53ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539d-74c8-8136-9260f649a7a5/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.006] INFO (#141) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539d-74c8-8136-9260f649a7a5/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.052] INFO (#145) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-539d-74c8-8136-9260f649a7a5/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.05: a to-do checked with no day is in no plan and no acorn: the month&apos;s plan numbers stay and its to-do count grows" time="0.783124666">
+            <system-out>
+[17:11:16.121] INFO (#149) http.span=60ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.210] INFO (#153) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.333] INFO (#157) http.span=121ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a3-7b57-8c66-c3c0b14a99b7/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.408] INFO (#161) http.span=73ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.535] INFO (#165) http.span=121ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.644] INFO (#173) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.739] INFO (#177) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53a8-736b-88e3-d453db4c42b7/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.801] INFO (#181) http.span=61ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:16.843] INFO (#185) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.06: a to-do that is moved on or is not there cannot be checked and nothing is written" time="0.431572709">
+            <system-out>
+[17:11:16.933] INFO (#189) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.015] INFO (#193) http.span=58ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.095] INFO (#197) http.span=78ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ad-7280-8e7a-5837c84cf9b6/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.182] INFO (#201) http.span=72ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ad-7280-8e7a-5837c84cf9b6/complete&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:11:17.231] INFO (#205) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53b2-7aee-86cd-360e0a456081/complete&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[17:11:17.255] INFO (#209) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ad-7280-8e7a-5837c84cf9b6/complete&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.07: undoing the check opens the same line where it was, and the day and the numbers have nothing of it" time="1.035213167">
+            <system-out>
+[17:11:17.414] INFO (#213) http.span=135ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.626] INFO (#217) http.span=185ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.740] INFO (#221) http.span=113ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.807] INFO (#225) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.906] INFO (#229) http.span=98ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ba-7b93-802e-2961394370a5/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:17.967] INFO (#233) http.span=59ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.062] INFO (#237) http.span=94ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ba-7b93-802e-2961394370a5/reopen&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.116] INFO (#241) http.span=53ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.148] INFO (#245) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.209] INFO (#249) http.span=60ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.310] INFO (#253) http.span=100ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53ba-7b93-802e-2961394370a5/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.08: a to-do that is done cannot be put on a day any more than a plan that is done, and the one opened again can be" time="0.549564708">
+            <system-out>
+[17:11:18.423] INFO (#257) http.span=112ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.525] INFO (#261) http.span=87ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.590] INFO (#265) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c1-7172-8c80-3c82474ff2b3/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.649] INFO (#269) http.span=58ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c1-7172-8c80-3c82474ff2b3/move&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:11:18.688] INFO (#273) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.772] INFO (#277) http.span=83ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c1-7172-8c80-3c82474ff2b3/reopen&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:18.859] INFO (#281) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53c1-7172-8c80-3c82474ff2b3/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.09: a note on a to-do is kept, and a to-do that was discarded is a 404 the next time" time="0.546794042">
+            <system-out>
+[17:11:18.955] INFO (#285) http.span=95ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.110] INFO (#289) http.span=139ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.196] INFO (#293) http.span=82ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cb-71f9-8388-80b2c8412ca3&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.228] INFO (#297) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.307] INFO (#301) http.span=77ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cb-71f9-8388-80b2c8412ca3&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.348] INFO (#307) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.406] INFO (#311) http.span=56ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53cb-71f9-8388-80b2c8412ca3&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-todo.test.ts" name="the to-do tab: a to-do with no day &gt; schedule.todo.10: a to-do on a day can be made a plan, and what has no day stays a to-do" time="0.722224958">
+            <system-out>
+[17:11:19.483] INFO (#315) http.span=75ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.568] INFO (#319) http.span=73ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.640] INFO (#323) http.span=70ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d2-7736-857a-f59470468187&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.716] INFO (#327) http.span=75ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d2-7736-857a-f59470468187&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.792] INFO (#331) http.span=75ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d2-7736-857a-f59470468187/move&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:11:19.887] INFO (#335) http.span=93ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:19.942] INFO (#339) http.span=54ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53d8-75e1-8f77-9e0ebe4e8782&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:11:19.978] INFO (#343) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:20.045] INFO (#347) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:11:20.128] INFO (#351) http.span=82ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-53db-7bbf-8f8e-f3f19640ce97/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/todo-tab-dom.test.tsx" timestamp="2026-11-29T08:11:30.064Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="18.0356025">
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.01: three titles and three Enters make three lines at the end, and no screen asks for a day" time="4.268851167">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.02: an empty title and Enter does nothing" time="1.318753708">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.03: the circle makes the to-do done where it is: it keeps no day and is not put on today (D69)" time="1.402043458">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="이벤트 적기 &gt; app.todo.05: a day pressed 17 days ahead makes the event, and its card says D-17" time="1.552649875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="이벤트 적기 &gt; app.todo.06: a day that has passed cannot be pressed" time="0.770725542">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 루틴 group &gt; app.todo.07: a routine added from the group stands in it, and a press opens its settings" time="1.537514584">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.09: a note saved on the page is the first line under the title in the list" time="1.441960166">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.10: the address of a to-do that is gone says so in one line, and the way back is the list" time="0.720655375">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.11: at 802px the list stays and a routine&apos;s form stands beside it, with the tabs under" time="0.655514959">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.12: a title being typed is still there when the window is folded and unfolded" time="0.907723625">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.14: from 840px the list is the left column and the place of a to-do the right one, with the 루틴 group in the list; from 600 to 839px the tab is one column, and a page that opens is the whole screen" time="1.457364125">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the card&apos;s face" time="0.655377167">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.16: a routine&apos;s 저장 is in the foot from the first look, not enabled until something is changed, and 쉬기 and 보관 do not move when it is" time="0.628219042">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.17: the name&apos;s letters are counted as they are typed, and a ninth says so in its place at once" time="0.705641417">
+        </testcase>
+    </testsuite>
+</testsuites>

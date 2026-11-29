@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { settleLogout, useLogoutWaiting, useViewer } from "~/shared/auth/index.ts";
 import { usePendingRows, useRejectedRows, type OutboxRow } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -12,24 +12,9 @@ import {
   type StatusSummary,
   type StatusView,
 } from "~/shared/ui/index.ts";
+import { useOnline } from "~/shared/lib/window/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
-
-const subscribe = (notify: () => void): (() => void) => {
-  window.addEventListener("online", notify);
-  window.addEventListener("offline", notify);
-  return () => {
-    window.removeEventListener("online", notify);
-    window.removeEventListener("offline", notify);
-  };
-};
-
-export const useOnline = (): boolean =>
-  useSyncExternalStore(
-    subscribe,
-    () => navigator.onLine,
-    () => true,
-  );
 
 /** How long a write may wait on the device, with a connection, before the slot says it is not up. */
 const WAITED_LONG = 2000;

@@ -35,7 +35,6 @@ import {
   context,
   create,
   event,
-  itemsOf,
   later,
   outcomeOf,
   plan,
@@ -46,83 +45,68 @@ import {
   type Write,
 } from "./support/schedule-v3.ts";
 
-describe("schedule.todo-web.01: a to-do with no day, checked, is on today as a bonus before the server has it", () => {
-  test("schedule.todo-web.01: the plan that is made for it is the plan the server makes, and the to-do keeps its trace", () => {
-    const writes: ReadonlyArray<Write> = [
-      ["plan-items.complete", { id: "t1", newId: "t1b", today }],
-    ];
+describe("schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69)", () => {
+  test("schedule.todo-web.01: it stays the same item on the list with no day, and the screen and the server draw the same", () => {
+    const writes: ReadonlyArray<Write> = [["plan-items.complete", { id: "t1", today }]];
     const { shown, server } = both([someday("t1", "빨래", { memo: "수건도" })], writes);
     expect(shown.items).toEqual(server);
-    const made = server.find((each) => each.id === "t1b");
-    expect(made).toMatchObject({
-      placement: { kind: "date", on: today },
-      outcome: "done",
-      doneOn: today,
-      early: true,
-      movedFrom: { id: "t1" },
-      chainRoot: "t1",
-    });
-    expect(server.find((each) => each.id === "t1")?.movedTo).toEqual({ kind: "date", on: today });
+    expect(server).toHaveLength(1);
+    expect(server[0]).toMatchObject({ id: "t1", placement: { kind: "someday" }, outcome: "done" });
+    expect(server[0]).not.toHaveProperty("doneOn");
+    expect(server[0]).not.toHaveProperty("movedTo");
+    expect(server[0]).not.toHaveProperty("early");
   });
 
-  test("schedule.todo-web.01: on today's page, where the to-do was never read, the plan is drawn from what the screen knew when it was pressed", () => {
-    const { before, server } = both([someday("t1", "빨래")], []);
+  test("schedule.todo-web.01: on today's page, where the to-do was never read, nothing is drawn: it has no day", () => {
+    const { before } = both([someday("t1", "빨래")], []);
     const known = before.items.find((each) => each.id === "t1");
-    const state = resetState(today, true);
-    answer(state, someday("t1", "빨래"));
-    answer(state, ["plan-items.complete", { id: "t1", newId: "t1b", today }]);
     const stretch = applyPending(
       { items: [], occurrences: [], series: [] },
-      [row(["plan-items.complete", { id: "t1", newId: "t1b", today, seen: known }], 0)],
+      [row(["plan-items.complete", { id: "t1", today, seen: known }], 0)],
       context,
     );
-    expect(stretch.items.find((each) => each.id === "t1b")).toEqual(
-      itemsOf(state).find((each) => each.id === "t1b"),
-    );
-    expect(server).toHaveLength(1);
+    expect(stretch.items).toEqual([]);
   });
 
-  test("schedule.todo-web.01: what hung on the to-do goes with it to today", () => {
+  test("schedule.todo-web.01: what hangs on the to-do stays hanging where it is", () => {
     const { shown, server } = both(
       [event("e1", "생일"), someday("t1", "선물 고르기", { parent: { kind: "item", id: "e1" } })],
-      [["plan-items.complete", { id: "t1", newId: "t1b", today }]],
+      [["plan-items.complete", { id: "t1", today }]],
     );
     expect(shown.items).toEqual(server);
-    expect(server.find((each) => each.id === "t1b")?.parent).toEqual({ kind: "item", id: "e1" });
+    expect(server.find((each) => each.id === "t1")).toMatchObject({
+      outcome: "done",
+      parent: { kind: "item", id: "e1" },
+    });
   });
 });
 
 describe("schedule.todo-web.02: giving a checked to-do back", () => {
-  test("schedule.todo-web.02: undone at once, the plan made for it is gone and the to-do is on the list again, as the server has it", () => {
+  test("schedule.todo-web.02: undone at once, the to-do is open on the list again, as the server has it", () => {
     const { shown, server } = both(
       [someday("t1", "빨래")],
       [
-        ["plan-items.complete", { id: "t1", newId: "t1b", today }],
-        ["plan-items.revert-move", { id: "t1", correction: true }],
+        ["plan-items.complete", { id: "t1", today }],
+        ["plan-items.reopen", { id: "t1" }],
       ],
     );
     expect(shown.items).toEqual(server);
     expect(server.map((each) => each.id)).toEqual(["t1"]);
-    expect(server[0]?.movedTo).toBeUndefined();
+    expect(server[0]).toMatchObject({ outcome: "open", placement: { kind: "someday" } });
     expect(somedayEntries(shown).map((each) => each.id)).toEqual(["t1"]);
   });
 });
 
-describe("schedule.todo-web.03: the day's numbers do not hold a to-do that was checked into it", () => {
-  test("schedule.todo-web.03: it is a bonus on its day and not in the plan: the day's total and done leave it out", () => {
+describe("schedule.todo-web.03: the day's numbers do not hold a to-do that was checked", () => {
+  test("schedule.todo-web.03: it is in no day: the day's total, done and bonus leave it out and it is not on the day's page", () => {
     const { shown } = both(
       [someday("t1", "빨래"), create("p1", "산책", { placement: { kind: "date", on: today } })],
-      [["plan-items.complete", { id: "t1", newId: "t1b", today }]],
+      [["plan-items.complete", { id: "t1", today }]],
     );
     const entries = datedEntries(shown);
     const summary = summarize(countedOn(rowsOn(entries, today), today), bonusOn(entries, today));
-    expect(summary).toEqual({ total: 1, done: 0, postponed: 0, bonus: 1 });
-    // the row is on the day's page all the same
-    expect(
-      rowsOn(entries, today)
-        .map((each) => each.title)
-        .toSorted(),
-    ).toEqual(["빨래", "산책"]);
+    expect(summary).toEqual({ total: 1, done: 0, postponed: 0, bonus: 0 });
+    expect(rowsOn(entries, today).map((each) => each.title)).toEqual(["산책"]);
   });
 
   test("schedule.todo-web.03: a plan done before its day is still a bonus on the day it was done, and in its own day's plan", () => {

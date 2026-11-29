@@ -49,8 +49,7 @@ export const loadFor = (
         return yield* reader.children(item.chainRoot);
       }
       case "complete":
-        yield* reader.item(command.id);
-        return command.newId === undefined ? undefined : yield* reader.item(command.newId);
+        return yield* reader.item(command.id);
       case "move":
         yield* reader.item(command.id);
         return yield* reader.item(command.newId);

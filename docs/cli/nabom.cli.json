@@ -383,7 +383,7 @@
       },
       {
         "command": "sticker create",
-        "summary": "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+        "summary": "Stick a routine on a day that has come: one of its occurrences, or any day when it has no weekday",
         "effect": "write"
       },
       {
@@ -443,7 +443,7 @@
       },
       {
         "command": "plan-item complete",
-        "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+        "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is done where it is and stays on the list with no day",
         "effect": "write"
       },
       {
@@ -578,12 +578,12 @@
       },
       {
         "command": "profile get",
-        "summary": "Your profile: the city, county or district you live in",
+        "summary": "Your profile: the city, county or district you live in, and the hour your day begins at",
         "effect": "read"
       },
       {
         "command": "profile update",
-        "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+        "summary": "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
         "effect": "write"
       },
       {
@@ -829,7 +829,7 @@
         },
         {
           "command": "sticker create",
-          "summary": "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+          "summary": "Stick a routine on a day that has come: one of its occurrences, or any day when it has no weekday",
           "effect": "write"
         },
         {
@@ -893,7 +893,7 @@
         },
         {
           "command": "plan-item complete",
-          "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+          "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is done where it is and stays on the list with no day",
           "effect": "write"
         },
         {
@@ -1038,12 +1038,12 @@
       "commands": [
         {
           "command": "profile get",
-          "summary": "Your profile: the city, county or district you live in",
+          "summary": "Your profile: the city, county or district you live in, and the hour your day begins at",
           "effect": "read"
         },
         {
           "command": "profile update",
-          "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+          "summary": "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
           "effect": "write"
         }
       ]
@@ -2395,6 +2395,11 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "todos": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "routines": {
                       "type": "array",
                       "items": {
@@ -2412,12 +2417,18 @@
                             "type": "integer",
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
+                          },
+                          "done": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
                           }
                         },
                         "required": [
                           "routineId",
                           "occurrences",
-                          "stuck"
+                          "stuck",
+                          "done"
                         ],
                         "additionalProperties": false
                       }
@@ -2513,7 +2524,8 @@
                     "done",
                     "open",
                     "recovered",
-                    "bonus"
+                    "bonus",
+                    "todos"
                   ],
                   "additionalProperties": false
                 }
@@ -4004,8 +4016,7 @@
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 6
-                            },
-                            "minItems": 1
+                            }
                           }
                         },
                         "required": [
@@ -4191,8 +4202,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 6
-                      },
-                      "minItems": 1
+                      }
                     }
                   },
                   "required": [
@@ -4389,8 +4399,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 6
-                      },
-                      "minItems": 1
+                      }
                     }
                   },
                   "required": [
@@ -4618,8 +4627,7 @@
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 6
-                          },
-                          "minItems": 1
+                          }
                         }
                       },
                       "required": [
@@ -4818,20 +4826,12 @@
                     },
                     "on": {
                       "type": "string"
-                    },
-                    "kind": {
-                      "type": "string",
-                      "enum": [
-                        "planned",
-                        "more"
-                      ]
                     }
                   },
                   "required": [
                     "id",
                     "routineId",
-                    "on",
-                    "kind"
+                    "on"
                   ],
                   "additionalProperties": false
                 }
@@ -4874,7 +4874,7 @@
       "document": {
         "kind": "command",
         "command": "sticker create",
-        "summary": "Stick a routine on a day that has come: planned on a day it is planned, else a bonus",
+        "summary": "Stick a routine on a day that has come: one of its occurrences, or any day when it has no weekday",
         "effect": "write",
         "idempotency": "replay-safe",
         "options": [
@@ -4950,20 +4950,12 @@
               },
               "on": {
                 "type": "string"
-              },
-              "kind": {
-                "type": "string",
-                "enum": [
-                  "planned",
-                  "more"
-                ]
               }
             },
             "required": [
               "id",
               "routineId",
-              "on",
-              "kind"
+              "on"
             ],
             "additionalProperties": false
           },
@@ -7008,7 +7000,7 @@
       "document": {
         "kind": "command",
         "command": "plan-item complete",
-        "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is put on today and done in one write",
+        "summary": "Mark a plan item done; a plan for a later day is done early, dated today; a to-do on the someday list is done where it is and stays on the list with no day",
         "effect": "write",
         "idempotency": "replay-safe",
         "operands": [
@@ -7020,7 +7012,6 @@
         ],
         "options": [
           "today",
-          "new",
           "operation"
         ],
         "errors": [
@@ -7349,9 +7340,6 @@
                 "items": false
               },
               "today": {
-                "type": "string"
-              },
-              "new": {
                 "type": "string"
               },
               "operation": {
@@ -13091,7 +13079,7 @@
       "document": {
         "kind": "command",
         "command": "profile get",
-        "summary": "Your profile: the city, county or district you live in",
+        "summary": "Your profile: the city, county or district you live in, and the hour your day begins at",
         "effect": "read",
         "operands": [
           {
@@ -13136,10 +13124,16 @@
               },
               "homeRegion": {
                 "type": "string"
+              },
+              "dayStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 23
               }
             },
             "required": [
-              "id"
+              "id",
+              "dayStart"
             ],
             "additionalProperties": false
           }
@@ -13150,7 +13144,7 @@
       "document": {
         "kind": "command",
         "command": "profile update",
-        "summary": "Choose the city, county or district you live in: the weather is read for it, and an outdoor plan with no place of its own is judged by it",
+        "summary": "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
         "effect": "write",
         "idempotency": "replay-safe",
         "operands": [
@@ -13167,8 +13161,16 @@
         "options": [
           {
             "name": "home-region",
-            "required": true,
             "help": "The home region"
+          },
+          {
+            "name": "day-start",
+            "valueType": "integer",
+            "domain": {
+              "minimum": 0,
+              "maximum": 23
+            },
+            "help": "The day start"
           }
         ],
         "errors": [
@@ -13189,12 +13191,11 @@
           "example": {
             "operands": [
               "2026-11-30"
-            ],
-            "homeRegion": "example"
+            ]
           }
         },
         "examples": [
-          "nabom profile update 2026-11-30 --home-region example --json"
+          "nabom profile update 2026-11-30 --json"
         ]
       },
       "schemas": {
@@ -13212,10 +13213,16 @@
               },
               "homeRegion": {
                 "type": "string"
+              },
+              "dayStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 23
               }
             },
             "required": [
-              "id"
+              "id",
+              "dayStart"
             ],
             "additionalProperties": false
           },
@@ -13235,6 +13242,17 @@
               },
               "homeRegion": {
                 "type": "string"
+              },
+              "dayStart": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)$"
+                  }
+                ]
               }
             },
             "additionalProperties": false

@@ -7,10 +7,10 @@ Feature: app calendar
   @case:happy
   @flow:calendar-month-only.F1
   @app.calendar.01
-  Scenario: 달력 여섯 줄이 머리와 탭 막대 사이를 스크롤 없이 채우고 다가오는 날은 그 아래에 있다
+  Scenario: 달력은 머리와 탭 막대 사이 창 높이를 다 쓰는 스크롤이고 칸은 96px 아래로 줄지 않으며 페이지는 스크롤되지 않는다
     Given 폰 크기 창에 이번 달 달력이 열려 있다
     When 844px와 740px 높이에서 달력을 본다
-    Then 여섯 줄이 모두 탭 막대 위에 있고 잘린 칸이 없으며 다가오는 날은 첫 화면 밖에 있다
+    Then 달력은 탭 막대 위에서 끝나고 잘린 칸이 없으며 칸은 96px 이상이고 페이지는 스크롤되지 않는다
 
   # canon: {"schema":1,"at":"2026-11-28T12:02:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -73,10 +73,10 @@ Feature: app calendar
   @case:failure
   @flow:calendar-month-only.F3
   @app.calendar.07
-  Scenario: 달의 주 수만큼만 줄을 그리고 달력의 높이는 다섯 주인 달과 여섯 주인 달에서 같으며 다가오는 날은 첫 화면 밖에서 탭 바 위로 온전히 닿는다
+  Scenario: 한 달은 그 달의 주만큼의 높이이고 다섯 주인 달과 여섯 주인 달의 칸은 같으며 여섯 주인 달이 한 줄 높다
     Given 폰 크기 창에 다섯 주인 달과 여섯 주인 달이 있다
-    When 두 달의 달력과 끝까지 민 다가오는 날을 본다
-    Then 줄은 5와 6이고 빈 줄이 없으며 달력 높이는 같고 칸은 다섯 주에서 더 크며 다가오는 날은 첫 화면에 한 줄도 안 보이고 끝에서 탭 바 위에 있다
+    When 두 달의 칸과 높이를 잰다
+    Then 칸의 높이는 같고 여섯 주인 달은 한 줄과 틈만큼 높으며 한 달이 창에 꽉 차고 다음 달은 그 아래에서 시작한다
 
   # canon: {"schema":1,"at":"2026-11-28T12:08:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -121,3 +121,168 @@ Feature: app calendar
     Given 폭 900px의 달력을 연다
     When 칸 안의 표시들의 오른쪽 끝을 잰다
     Then 어느 칸도 표시가 칸의 오른쪽 밖으로 나가지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F1
+  @app.calendar.12
+  Scenario: 달은 위아래로 한 줄로 이어 붙고 머리의 달 이름은 창에 가장 많이 보이는 달을 따른다
+    Given 달력 탭을 연다
+    When 아래로 쓸어 다음 달이 창에 더 많이 보인다
+    Then 머리의 달 이름과 주소의 월이 그 달로 바뀌고 어느 달도 비어 있지 않다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F1
+  @app.calendar.24
+  Scenario: 두 달 사이에 빈 줄이 없고 창 가까운 달만 그린다
+    Given 달력 탭에 두 달이 이어 붙어 있다
+    When 한 달의 끝과 다음 달의 처음을 잰다
+    Then 사이는 달 이름 줄과 아래 여백뿐이고 창에서 먼 달은 그려지지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F2
+  @app.calendar.13
+  Scenario: 좌우로 56px 넘게 쓸면 한 달씩 넘어간다
+    Given 달력 탭을 연다
+    When 손가락을 왼쪽으로 180px 쓴다
+    Then 다음 달의 이름과 첫 주가 요일 줄 아래에 선다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F2
+  @app.calendar.25
+  Scenario: 세로가 가로보다 큰 움직임은 달을 넘기지 않는다
+    Given 달력 탭을 연다
+    When 손가락을 아래로 220px, 왼쪽으로 100px 쓴다
+    Then 달은 그대로이다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F3
+  @app.calendar.14
+  Scenario: 날짜를 고르는 쪽의 달력도 달력 탭과 같은 칸이고 자기 창이 있다
+    Given 일정 적기 화면을 연다
+    When 달력의 칸과 창을 잰다
+    Then 칸은 72px에 모서리 12px이고 창은 412px이며 요일 줄이 하나다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F3
+  @app.calendar.15
+  Scenario: 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다
+    Given 일정 적기 화면의 달력을 연다
+    When 오늘이 아닌 날을 누른다
+    Then 누른 날이 selected-mark이고 오늘 칸에는 그 모양이 없으며 오늘의 숫자는 초록 면이다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F3
+  @app.calendar.16
+  Scenario: 못 고르는 날은 흐리고 눌러도 고른 날이 되지 않는다
+    Given 가장 이른 날이 오늘인 달력을 연다
+    When 어제를 누른다
+    Then 어제 칸은 눌리지 않고 고른 모양이 생기지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F3
+  @app.calendar.17
+  Scenario: 고르는 달력의 칸에도 그날 적어 둔 일정이 보인다
+    Given 내일에 일정이 있고 일정 적기 화면을 연다
+    When 내일 칸의 이름을 읽는다
+    Then 일정 1개가 있고 일정 없는 날은 날짜만 말한다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F3
+  @app.calendar.21
+  Scenario: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다
+    Given 일정 적기 화면의 달력에 들어간다
+    When 오른쪽과 아래 방향키를 누르고 Enter를 누른다
+    Then 포커스가 하루와 한 주 뒤로 가고 그 날이 고른 날이 되며 Tab 정지는 하나이다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F4
+  @app.calendar.18
+  Scenario: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다
+    Given 범위 모드의 달력을 연다
+    When 오늘 뒤 2일과 5일을 차례로 누른다
+    Then 값은 시작과 끝이고 둘은 selected-mark이며 사이의 날은 card 면이다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F4
+  @app.calendar.19
+  Scenario: 시작보다 앞의 날은 새 시작이 되고 min 앞의 날은 눌리지 않는다
+    Given 시작을 고른 범위 모드의 달력을 연다
+    When 시작보다 앞의 날과 min 앞의 날을 누른다
+    Then 앞의 날이 새 시작이고 끝은 비며 min 앞의 날은 아무 일이 없다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:calendar-one.F5
+  @app.calendar.20
+  Scenario: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다
+    Given 루틴 만들기 화면을 연다
+    When 요일을 고른다
+    Then 달력에 버튼이 없고 고리가 늘어난다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F5
+  @app.calendar.26
+  Scenario: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다
+    Given 루틴 만들기 화면의 달력을 본다
+    When 칸을 누른다
+    Then 칸은 버튼이 아니고 고른 모양이 생기지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F1
+  @app.calendar.22
+  Scenario: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다
+    Given 10일 뒤에 이벤트가 있고 달력 탭을 연다
+    When 다가오는 날 단추를 누른다
+    Then 단추에 D-10이 있고 시트에 그 이벤트가 있다
+
+  # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:calendar-one.F3
+  @app.calendar.23
+  Scenario: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이다
+    Given 저장소를 본다
+    When 따로 만든 달력의 파일과 의존을 찾는다
+    Then 날짜 고르기, 날짜에 놓기의 달, 달 미리보기, 달 틀, 달력 라이브러리 의존이 모두 없다

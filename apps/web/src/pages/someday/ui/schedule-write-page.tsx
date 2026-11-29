@@ -1,4 +1,3 @@
-import { useCellWeather } from "~/features/weather/index.ts";
 import { useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -7,7 +6,6 @@ import { formatFullDate, formatShortWeekday, todayOf, type LocalDate } from "~/s
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
   Button,
-  DatePicker,
   DraftNote,
   LocalWait,
   PageShell,
@@ -15,6 +13,7 @@ import {
   TextField,
   usePageBack,
 } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { WriteFields } from "../model/drafts.ts";
 import { DayHours } from "./day-hours.tsx";
 
@@ -41,7 +40,6 @@ function ScheduleForm() {
   });
   const [error, setError] = useState<string | undefined>(undefined);
   const [day, setDay] = useState<LocalDate>(todayOf());
-  const marks = useCellWeather();
   const [waiting, setWaiting] = useState(false);
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
@@ -84,7 +82,7 @@ function ScheduleForm() {
         maxLength={100}
         autoFocus
       />
-      <DatePicker selected={day} onSelect={setDay} marks={marks} />
+      <DayCalendar mode="day" selected={day} min={todayOf()} onSelect={setDay} />
       <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
         <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
         <Button

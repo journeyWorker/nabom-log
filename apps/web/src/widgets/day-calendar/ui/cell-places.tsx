@@ -62,6 +62,11 @@ export const dotsThatFit = (total: number, width: number): number => {
  * tile's width; the ones that do not are `+N` (the same rule as the places above, C-625), so none is cut at the tile's edge.
  */
 function DotLine({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
+  /* the line is its own component, there while a day has dots: a tile is drawn first with its number alone and its dots arrive with the reads, and a width is read when the line is, not when the tile was */
+  return dots.length === 0 ? null : <MeasuredDots dots={dots} />;
+}
+
+function MeasuredDots({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   const line = useRef<HTMLSpanElement>(null);
   const [width, setWidth] = useState(0);
   useLayoutEffect(() => {
@@ -73,7 +78,6 @@ function DotLine({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
     watch.observe(element);
     return () => watch.disconnect();
   }, []);
-  if (dots.length === 0) return null;
   const fit = dotsThatFit(dots.length, width);
   return (
     <span ref={line} aria-hidden className="flex w-full min-w-0 items-center gap-px pl-0.5">

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:05:45.463936Z",
+  "attachments": [
+    {
+      "case": "app.calendar.33: a navigation does not put the calendar back > app.calendar.33: a day pressed (the address changes) the moment the calendar was scrolled to the next month leaves the calendar on that month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    }
+  ],
+  "code_tree": "c2c5e6d580a9711ec4b89fbd4319e760c86d0d33",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "2173f337cf79c5acb2ba4e4c8e425a0c27e2fa32",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 132,
+  "scenario_id": "app.calendar.33",
+  "schema": 1,
+  "staging_id": "7f3db899",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

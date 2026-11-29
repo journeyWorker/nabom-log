@@ -232,6 +232,7 @@ export function DayCalendar(props: DayCalendarProps) {
       <WeekdayRow />
       <div
         ref={scroll.scroller}
+        data-scroll-restoration-id={scroll.restoreId}
         tabIndex={mode === "look" ? 0 : undefined}
         role={mode === "look" ? "group" : undefined}
         aria-label={mode === "look" ? props.label : undefined}

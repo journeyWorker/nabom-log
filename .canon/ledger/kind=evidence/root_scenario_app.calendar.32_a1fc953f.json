@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:05:14.308581Z",
+  "attachments": [
+    {
+      "case": "app.calendar.32: the name of another year is one line > app.calendar.32: at 390px the head of 2027년 7월 is one line and everything in it is inside the window",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    },
+    {
+      "case": "app.calendar.32: the name of another year is one line > app.calendar.32: at 360px the head of 2027년 7월 is one line and everything in it is inside the window",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    }
+  ],
+  "code_tree": "c2c5e6d580a9711ec4b89fbd4319e760c86d0d33",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "7fecde46f11758889b853e06555e6bc9ed817ec4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 131,
+  "scenario_id": "app.calendar.32",
+  "schema": 1,
+  "staging_id": "0408fb34",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -6,6 +6,7 @@
  * by side.
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { formatMonthHead, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 
 let lab: DayLab | undefined;
@@ -271,26 +272,8 @@ describe("app.calendar.14: a day is chosen from the same calendar", () => {
   }, 120_000);
 });
 
-describe("app.calendar.27: the routine dots stay inside the tile", () => {
-  for (const [width, height, page] of [
-    [390, 844, undefined],
-    [360, 740, undefined],
-    [840, 900, undefined],
-    // the calendar that is chosen from has tiles of 44px at 360px: the same rule
-    [360, 740, "/someday/write/schedule"],
-    [390, 844, "/someday/write/schedule"],
-  ] as const) {
-    test(`app.calendar.27: at ${width}×${height}${page === undefined ? "" : ` in ${page}`} a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut`, async () => {
-      if (lab === undefined) throw new Error("the lab did not start");
-      const tab =
-        page === undefined
-          ? await lab.openCalendar(width, height, "2026-11")
-          : await lab.openPage(page, width, height);
-      const seen = await tab.evaluate<{
-        crowded: number;
-        cut: ReadonlyArray<string>;
-        rest: ReadonlyArray<string>;
-      }>(`(() => {
+/** What the tiles with four or more routines show of their dots: those cut at the tile's edge and those that were not drawn and not counted. */
+const DOTS = `(() => {
         const cells = [...${group(2026, 11)}.querySelectorAll("button")];
         const crowded = cells.filter((cell) => /루틴 스티커 ([4-9]|1\\d)개/.test(cell.getAttribute("aria-label") ?? ""));
         const cut = [];
@@ -308,7 +291,34 @@ describe("app.calendar.27: the routine dots stay inside the tile", () => {
           if (more !== undefined && more.getBoundingClientRect().right > box.right + 0.5) cut.push(label + " +N");
         }
         return { crowded: crowded.length, cut, rest };
-      })()`);
+      })()`;
+
+describe("app.calendar.27: the routine dots stay inside the tile", () => {
+  for (const [width, height, page] of [
+    [390, 844, undefined],
+    [360, 740, undefined],
+    [840, 900, undefined],
+    // the calendar that is chosen from has tiles of 44px at 360px: the same rule
+    [360, 740, "/someday/write/schedule"],
+    [390, 844, "/someday/write/schedule"],
+  ] as const) {
+    test(`app.calendar.27: at ${width}×${height}${page === undefined ? "" : ` in ${page}`} a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      const tab =
+        page === undefined
+          ? await lab.openCalendar(width, height, "2026-11")
+          : await lab.openPage(page, width, height);
+      // a frame or two go by between a tile's width being read and its dots being drawn to it: the state that is asked about is the one that stands
+      await untilTrue(
+        tab,
+        `(() => { const seen = ${DOTS}; return seen.crowded > 0 && seen.cut.length === 0 && seen.rest.length === 0; })()`,
+        8000,
+      ).catch(() => undefined);
+      const seen = await tab.evaluate<{
+        crowded: number;
+        cut: ReadonlyArray<string>;
+        rest: ReadonlyArray<string>;
+      }>(DOTS);
       // the seed has days with four, five and six routines
       expect(seen.crowded).toBeGreaterThan(0);
       expect(seen.cut).toEqual([]);
@@ -357,29 +367,76 @@ describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
   }, 120_000);
 });
 
+/** This month, the month after it and the month after that, whatever day the test runs on (the address leaves `?m=` out for this month). */
+const NOW = monthOf(todayOf());
+const PLUS_ONE = shiftMonth(NOW, 1);
+const PLUS_TWO = shiftMonth(NOW, 2);
+const yearOf = (month: string): number => Number(month.slice(0, 4));
+const numberOf = (month: string): number => Number(month.slice(5));
+
 describe("app.calendar.30: a refresh stands on the month of the address", () => {
-  test("app.calendar.30: after the calendar was scrolled, four refreshes in a row leave the month and the address as they were", async () => {
-    if (lab === undefined) throw new Error("the lab did not start");
-    const tab = await lab.openCalendar(390, 844, "2026-11");
-    await tab.evaluate(
-      `(() => { const scroller = ${SCROLLER}; scroller.scrollTop += ${group(2026, 12)}.getBoundingClientRect().top - scroller.getBoundingClientRect().top; })()`,
-    );
-    await untilTrue(tab, `location.search.includes("m=2026-12")`);
-    for (let turn = 0; turn < 4; turn += 1) {
-      await tab.evaluate("location.reload()");
+  for (const [from, to] of [
+    [PLUS_ONE, PLUS_TWO],
+    [PLUS_ONE, NOW],
+  ] as const)
+    test(`app.calendar.30: after the calendar was scrolled from ${from} to ${to}, four refreshes in a row leave the month and the address as they were`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      const tab = await lab.openCalendar(390, 844, from);
+      // the scroll is the height of the months between: the month asked for is at the top of the window
+      await tab.evaluate(
+        `(() => { const scroller = ${SCROLLER}; scroller.scrollTop += ${group(yearOf(to), numberOf(to))}.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 32; })()`,
+      );
+      // the head names the month that has most of the window, and only then does the address follow it
+      const title = formatMonthHead(to);
       await untilTrue(
         tab,
-        "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
-        90_000,
+        `document.querySelector("[data-slot=app-bar] h1")?.textContent === ${JSON.stringify(title)}`,
       );
-      // the restoration of the page has had its say: the calendar is still on the address's month
-      await tab.evaluate("new Promise((done) => setTimeout(done, 900))");
-      const seen = await tab.evaluate<{ title: string | null; search: string }>(
-        `({ title: document.querySelector("[data-slot=app-bar] h1")?.textContent ?? null, search: location.search })`,
-      );
-      expect(seen).toEqual({ title: "12월", search: "?m=2026-12" });
-    }
-  }, 180_000);
+      // this month is the address without `?m=`, any other is `?m=`
+      const address = to === NOW ? "" : `?m=${to}`;
+      await untilTrue(tab, `location.search === ${JSON.stringify(address)}`);
+      for (let turn = 0; turn < 4; turn += 1) {
+        await tab.evaluate("location.reload()");
+        await untilTrue(
+          tab,
+          "document.querySelectorAll(\"[role=group][aria-label$='캘린더'] button\").length >= 28",
+          90_000,
+        );
+        // the restoration of the page has had its say: the calendar is still on the address's month
+        await tab.evaluate("new Promise((done) => setTimeout(done, 900))");
+        const seen = await tab.evaluate<{ title: string | null; search: string }>(
+          `({ title: document.querySelector("[data-slot=app-bar] h1")?.textContent ?? null, search: location.search })`,
+        );
+        expect(seen).toEqual({ title, search: address });
+      }
+    }, 180_000);
+});
+
+describe("app.calendar.33: a navigation does not put the calendar back", () => {
+  test("app.calendar.33: a day pressed (the address changes) the moment the calendar was scrolled to the next month leaves the calendar on that month", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    // 900px: the day pressed is chosen beside the calendar and the address changes (`?d=`) with the calendar staying
+    const tab = await lab.openCalendar(900, 900, PLUS_ONE);
+    const target = shiftMonth(PLUS_ONE, 1);
+    const day = `${target}-10`;
+    await tab.evaluate(`(() => {
+      const scroller = ${SCROLLER};
+      scroller.scrollTop += ${group(yearOf(target), numberOf(target))}.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 32;
+      scroller.querySelector('[data-date="${day}"]').click();
+    })()`);
+    await untilTrue(tab, `location.search.includes("d=${day}")`);
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-slot=app-bar] h1")?.textContent === ${JSON.stringify(formatMonthHead(target))}`,
+    );
+    // the router has put its scroll back by now: the calendar stands where it was scrolled to
+    await tab.evaluate("new Promise((done) => setTimeout(done, 900))");
+    const seen = await tab.evaluate<{ gap: number; title: string | null }>(
+      `({ gap: ${group(yearOf(target), numberOf(target))}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top, title: document.querySelector("[data-slot=app-bar] h1")?.textContent ?? null })`,
+    );
+    expect(seen.title).toBe(formatMonthHead(target));
+    expect(Math.abs(seen.gap - 32)).toBeLessThan(2);
+  }, 120_000);
 });
 
 /** The month of the calendar that is seen (a page may hold another, folded away). */

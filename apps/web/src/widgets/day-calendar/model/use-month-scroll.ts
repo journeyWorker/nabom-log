@@ -35,6 +35,8 @@ const SWIPE = 56;
 
 export interface MonthScroll {
   readonly scroller: RefObject<HTMLDivElement | null>;
+  /** The first restoration id of the scroller (the hook changes it at every navigation). */
+  readonly restoreId: string;
   readonly strip: Strip;
   readonly tile: number;
   readonly span: { readonly first: number; readonly last: number };
@@ -46,7 +48,6 @@ export interface MonthScroll {
     readonly onPointerUp: (event: PointerEvent) => void;
     readonly onPointerCancel: () => void;
     readonly onClickCapture: (event: { stopPropagation: () => void }) => void;
-    readonly onWheel: () => void;
   };
   /** A month on (`1`) or back (`-1`) from the one in the window: it moves there, softly for a step. */
   readonly step: (by: number) => void;
@@ -105,9 +106,6 @@ export function useMonthScroll({
   );
   const [visible, setVisible] = useState(start);
   const visibleRef = useRef(start);
-  /* where the calendar is meant to stand: what the router's scroll restoration puts back (the position the address had, under another tile) is not it */
-  const desired = useRef(strip.offsets[start] ?? 0);
-  const touched = useRef(false);
   /* where a scroll that was asked for is going: a scroll that is stopped on its way (the address changing under it, a new frame) is taken the rest of the way */
   const goingTo = useRef<number | undefined>(undefined);
   const spanRef = useRef(span);
@@ -132,13 +130,25 @@ export function useMonthScroll({
     return () => watch.disconnect();
   }, []);
 
-  /* a new tile moves every month: the month that was in the window is put back at its top */
+  /* a new tile moves every month: the month that was in the window is put back at its top. A scroller that is not laid out yet (it has no height of its own for a frame or two, and the browser keeps a scroll to what there is) takes it at the next frame, until it stands there */
   useLayoutEffect(() => {
     const element = scroller.current;
-    if (element === null) return;
-    desired.current = strip.offsets[visibleRef.current] ?? 0;
-    element.scrollTop = desired.current;
+    if (element === null) return undefined;
+    const top = strip.offsets[visibleRef.current] ?? 0;
+    element.scrollTop = top;
     draw(element.scrollTop);
+    if (Math.abs(element.scrollTop - top) <= 1) return undefined;
+    let frames = 0;
+    let frame = 0;
+    const again = (): void => {
+      element.scrollTop = top;
+      draw(element.scrollTop);
+      frames += 1;
+      if (Math.abs(element.scrollTop - top) > 1 && frames < 60)
+        frame = requestAnimationFrame(again);
+    };
+    frame = requestAnimationFrame(again);
+    return () => cancelAnimationFrame(frame);
   }, [strip, draw]);
 
   useEffect(() => {
@@ -158,28 +168,19 @@ export function useMonthScroll({
     [reduce, draw],
   );
 
-  /* the router puts a scroll back at every navigation (`?m=` turning, a reload): the one it kept for the element is the old tile's or the page's before this one. The calendar stands where it was meant to, and a scroll that was on its way goes on */
+  /* the router keeps the scroll of every element that scrolled and puts it back at every navigation (`?m=` turning, a reload): the one it kept is the old tile's or the previous address's, not the calendar's. It finds the element by its restoration id: the calendar has one id for each look of the address, so what the router kept is for an element that is no longer there, and it puts nothing back (no timer waits for the router to be done, so nothing is put back late either) */
   const router = useRouter({ warn: false });
-  const standAt = useCallback((): void => {
-    const element = scroller.current;
-    if (element === null) return;
-    const want = goingTo.current ?? desired.current;
-    if (Math.abs(element.scrollTop - want) > 1) scrollToTop(want, goingTo.current !== undefined);
-  }, [scrollToTop]);
+  const restoreId = useRef(`calendar-${Math.random().toString(36).slice(2)}`);
   useEffect(() => {
     if (router === undefined || router === null || typeof router.subscribe !== "function")
       return undefined;
-    return router.subscribe("onRendered", standAt);
-  }, [router, standAt]);
-  /* a calendar that is opened is put back where it is meant to be for a moment after the restoration of the page, until a hand is on it */
-  useEffect(() => {
-    const timers = [0, 60, 200, 500].map((wait) =>
-      window.setTimeout(() => {
-        if (!touched.current && goingTo.current === undefined) standAt();
-      }, wait),
-    );
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [standAt]);
+    let turn = 0;
+    /* after the router's own listener has kept the scroll under the id it has now (it was there first), the element gets another */
+    return router.subscribe("onBeforeLoad", () => {
+      turn += 1;
+      scroller.current?.setAttribute("data-scroll-restoration-id", `${restoreId.current}-${turn}`);
+    });
+  }, [router]);
 
   /* a month that was asked for is the month in the window at once, though the scroll to it takes a moment: the months it passes are not named */
   const moving = useRef(0);
@@ -195,7 +196,6 @@ export function useMonthScroll({
       }
       moving.current = Date.now() + (smooth ? 500 : 50);
       goingTo.current = stripRef.current.offsets[target] ?? 0;
-      desired.current = goingTo.current;
       scrollToTop(stripRef.current.offsets[target] ?? 0, smooth);
     },
     [scrollToTop],
@@ -205,7 +205,6 @@ export function useMonthScroll({
     const element = scroller.current;
     if (element === null) return;
     draw(element.scrollTop);
-    if (goingTo.current === undefined) desired.current = element.scrollTop;
     if (goingTo.current !== undefined) {
       window.clearTimeout(stopped.current);
       stopped.current = window.setTimeout(() => {
@@ -214,7 +213,6 @@ export function useMonthScroll({
         const now = scroller.current;
         if (target !== undefined && now !== null && Math.abs(now.scrollTop - target) > 1)
           now.scrollTop = target;
-        desired.current = target ?? desired.current;
       }, 120);
     }
     if (Date.now() < moving.current) return;
@@ -236,11 +234,7 @@ export function useMonthScroll({
   const origin = useRef<{ x: number; y: number } | undefined>(undefined);
   const swiped = useRef(false);
   const swipe = {
-    onWheel: (): void => {
-      touched.current = true;
-    },
     onPointerDown: (event: PointerEvent): void => {
-      touched.current = true;
       origin.current =
         event.pointerType === "mouse" ? undefined : { x: event.clientX, y: event.clientY };
       swiped.current = false;
@@ -293,6 +287,7 @@ export function useMonthScroll({
 
   return {
     scroller,
+    restoreId: `${restoreId.current}-0`,
     strip,
     tile,
     span,

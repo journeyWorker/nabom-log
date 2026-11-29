@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:04:42.666663Z",
+  "attachments": [
+    {
+      "case": "app.calendar.24: no empty row between two months > app.calendar.24: one month ends where the next begins, with its name and the room under it and no empty row between",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    }
+  ],
+  "code_tree": "c2c5e6d580a9711ec4b89fbd4319e760c86d0d33",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "7fecde46f11758889b853e06555e6bc9ed817ec4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 125,
+  "scenario_id": "app.calendar.24",
+  "schema": 1,
+  "staging_id": "17efca95",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

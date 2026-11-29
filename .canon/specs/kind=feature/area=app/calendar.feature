@@ -352,3 +352,14 @@ Feature: app calendar
     Given 다른 해의 달인 달력 탭을 390과 360px 폭으로 연다
     When 머리를 잰다
     Then 이름은 한 줄이고 단추는 모두 창 안에 있으며 다가오는 날은 개수만 보인다
+
+  # canon: {"schema":1,"at":"2026-11-29T15:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-one.F1
+  @app.calendar.33
+  Scenario: 주소가 바뀌는 순간에도 달력은 스크롤해 간 달에 서 있다
+    Given 넓은 창에서 달력을 다음 달로 스크롤했다
+    When 같은 순간에 날을 눌러 주소가 바뀐다
+    Then 라우터가 스크롤을 되돌려 놓으려 해도 달력은 그 달에 서 있고 머리의 이름도 그 달이다

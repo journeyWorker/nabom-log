@@ -1,0 +1,61 @@
+{
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:04:54.205283Z",
+  "attachments": [
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 390×844 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 360×740 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 840×900 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 360×740 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 390×844 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/alone.xml",
+      "sha256": "94c883387b322311106dfda08e694563902e50ab30c1b91747228b46589aa58a"
+    }
+  ],
+  "code_tree": "c2c5e6d580a9711ec4b89fbd4319e760c86d0d33",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "7fecde46f11758889b853e06555e6bc9ed817ec4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 127,
+  "scenario_id": "app.calendar.27",
+  "schema": 1,
+  "staging_id": "b8238a3d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

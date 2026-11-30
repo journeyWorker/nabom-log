@@ -770,3 +770,14 @@ Feature: app design
     Given 움직임 줄이기를 켠 기기의 화면이다
     When 미루기 시트를 열고 Esc로 닫는다
     Then 시트는 누른 뒤 두 번째 프레임에 제자리에 있고 닫으면 내려가는 프레임 없이 사라지며 움직임 줄이기가 꺼진 기기에서는 같은 프레임에 아직 올라오는 중이다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:44:20Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F5
+  @app.design.71
+  Scenario: 탭 막대의 알약이 가는 중에 다른 탭을 눌러도 알약은 하나이고 움직임 줄이기에서는 누른 다음 프레임에 새 탭에 서며 글자와 막대는 밀리지 않는다
+    Given 412px 화면의 하루 탭이 골라진 탭 막대이고 한 번은 움직임 줄이기를 켠 기기다
+    When 성장 탭을 누르고 알약이 가는 중인 80ms 뒤 사진첩 탭을 누르고 움직임 줄이기를 켠 기기에서는 성장 탭을 누른다
+    Then 어느 프레임에도 알약은 하나이고 사진첩 탭에 서며 탭의 글자와 막대는 움직이지 않고 움직임 줄이기에서는 누른 뒤 첫 프레임부터 알약이 성장 탭에 있어 가는 중의 프레임이 없다

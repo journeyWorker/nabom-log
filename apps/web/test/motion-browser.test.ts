@@ -147,6 +147,45 @@ describe("app.motion.02: a tab pressed while the pill is on its way takes it on 
   }, 60_000);
 });
 
+describe("app.design.71: a tab pressed again on the pill's way leaves one pill, and with reduced motion the pill stands at once", () => {
+  /** The pill's left, how many pills are drawn, and what must not move: the names of the tabs and the bar. */
+  const READ = `[${MARK}.getBoundingClientRect().left, ${PILL_COUNT}, ${LINK("하루")}.getBoundingClientRect().left, ${LINK("사진첩")}.getBoundingClientRect().left, document.querySelector("nav > div").getBoundingClientRect().top]`;
+
+  test("app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay", async () => {
+    const tab = await needLab().open("tabs", 412);
+    const frames = await tab.evaluate<ReadonlyArray<Frame>>(
+      FOLLOW(`${LINK("성장")}.click()`, READ, 500, `${LINK("사진첩")}.click()`, 80),
+    );
+    const first = frames[0] as Frame;
+    for (const frame of frames) {
+      expect(frame.v[1]).toBe(1);
+      expect(near(frame.v[2] as number, first.v[2] as number, 0.01)).toBe(true);
+      expect(near(frame.v[3] as number, first.v[3] as number, 0.01)).toBe(true);
+      expect(near(frame.v[4] as number, first.v[4] as number, 0.01)).toBe(true);
+    }
+    expect(near((frames[frames.length - 1] as Frame).v[0] as number, first.v[3] as number)).toBe(
+      true,
+    );
+  }, 60_000);
+
+  test("app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between", async () => {
+    const tab = await needLab().open("tabs", 412, true);
+    const frames = await tab.evaluate<ReadonlyArray<Frame>>(
+      FOLLOW(
+        `${LINK("성장")}.click()`,
+        `[${MARK}.getBoundingClientRect().left, ${PILL_COUNT}, ${LINK("성장")}.getBoundingClientRect().left]`,
+        300,
+      ),
+    );
+    const to = (frames[0] as Frame).v[2] as number;
+    // every frame drawn after the press has the pill on the new tab: there is no frame of it on its way
+    for (const frame of frames.slice(1)) {
+      expect(near(frame.v[0] as number, to)).toBe(true);
+      expect(frame.v[1]).toBe(1);
+    }
+  }, 60_000);
+});
+
 describe("app.motion.03: the pill of the side navigation glides down and up the same way", () => {
   test("app.motion.03: the pill's top goes from the day to the growth tab through the places between, and its left stays", async () => {
     const tab = await needLab().open("tabs", 1280);

@@ -1,12 +1,25 @@
 #!/usr/bin/env bash
-# land.sh <worktree> <pr-branch> <title> <body>: rebase the worktree's HEAD on origin/main, open the PR, merge only when every check passed.
+# land.sh <worktree> <land-branch> <title> <body>: put the worktree's HEAD on the public repository (journeyWorker/nabom-log)
+# as the branch land/<land-branch>, open the PR there, and fast-forward main only when every check passed (ff.sh).
+# The commits are the worktree's own, by journeyWorker; the PR never carries the private documents.
 set -u
-wt="$1"; b="$2"; title="$3"; body="$4"
+wt="$1"; b="${2#land/}"; title="$3"; body="$4"
 here="$(cd "$(dirname "$0")" && pwd)"
+repo=journeyWorker/nabom-log
+author=(-c user.name=journeyWorker -c user.email=6878608+journeyWorker@users.noreply.github.com)
+private='^(docs/research/|docs/reviews/|docs/architecture/reviews/)'
 cd "$wt" || exit 1
-git fetch -q origin
-git rebase -q origin/main || { echo REBASE-FAILED; git rebase --abort; exit 1; }
-git push -q -f origin HEAD:refs/heads/"$b"
+git fetch -q public || exit 1
+git "${author[@]}" rebase -q --exec "git ${author[*]} commit -q --amend --no-edit --reset-author" public/main || { echo REBASE-FAILED; git rebase --abort; exit 1; }
+# a commit of the PR that touches a private path would publish it
+if leaked=$(git diff --name-only public/main HEAD | grep -E "$private") && [ -n "$leaked" ]; then
+  echo "PRIVATE-PATH-IN-PR (not pushed):"; echo "$leaked"; exit 1
+fi
+if leaked=$(git log --name-only --format= public/main..HEAD | grep -E "$private") && [ -n "$leaked" ]; then
+  echo "PRIVATE-PATH-IN-A-COMMIT (not pushed):"; echo "$leaked" | sort -u; exit 1
+fi
+sha=$(git rev-parse HEAD)
+git push -q -f public HEAD:refs/heads/land/"$b" || exit 1
 cd "$here/../.." || exit 1
-gh pr view "$b" >/dev/null 2>&1 || gh pr create --base main --head "$b" --title "$title" --body "$body" | tail -1
-"$here/ff.sh" "$b"
+gh pr view -R "$repo" land/"$b" >/dev/null 2>&1 || gh pr create -R "$repo" --base main --head land/"$b" --title "$title" --body "$body" | tail -1
+"$here/ff.sh" "$b" "$sha"

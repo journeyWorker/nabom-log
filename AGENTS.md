@@ -8,7 +8,7 @@
 - 제품 결정은 `docs/design/decisions.md`에 번호를 붙여 적는다. 승상의 지적 원문은 고치지 않고 비공개 자료에 남긴다(`.omp/RULES.md`의 "제품·QA"). brief에는 승상의 말을 그대로 인용한다.
 - 변경마다 아키텍처·기획·디자인 세 리뷰를 받는다(`docs/agents/review.md`). 아키텍처는 `reviewer`, 기획은 brief와 승상 원문을 받은 `reviewer`, 디자인은 `design-judge`와 `design-critic`이다. 리뷰 요청에는 그 문서의 표 전체를 판정 기준으로 넘기고, 일감에 맞춰 항목을 줄이지 않는다. 승상 원문: "리뷰기준은 명확하게 루브릭을 잡아야하는거고".
 - 리뷰 JSON과 QA 보고서는 저장소가 아니라 비공개 자료에 쓰고, PR 본문에는 그 이름만 적는다.
-- 변경은 작업 단위마다 PR로 main에 넣는다. `tools/pr/land.sh <worktree> <branch> <title> <body>`가 rebase, push, PR 생성을 하고 `tools/pr/ff.sh`를 부른다. `ff.sh`는 모든 체크가 `pass`일 때만 같은 커밋을 main에 fast-forward로 push한다. `gh pr checks`의 종료 코드만 보고 통과로 판단하지 않는다(취소된 체크에서도 0을 돌려 실패한 PR이 머지된 적이 있다). PR 본문에는 brief, 리뷰 JSON, 검증 명령을 적는다.
+- 변경은 작업 단위마다 PR로 main에 넣는다. `tools/pr/land.sh <worktree> <branch> <title> <body>`가 공개 저장소(remote `public`, journeyWorker/nabom-log)에 `land/<branch>`로 push하고 PR을 만들며(커밋 author는 journeyWorker, 비공개 문서 경로가 들어 있으면 막는다) `tools/pr/ff.sh`를 부른다. `ff.sh`는 `gh pr checks` 상태 열이 모두 `pass`일 때만(`no checks`·HTTP 5xx는 기다린다) 같은 커밋을 `public`의 main에 fast-forward로 push한다. `gh pr checks`의 종료 코드만 보고 통과로 판단하지 않는다(취소된 체크에서도 0을 돌려 실패한 PR이 머지된 적이 있다). PR 본문에는 brief, 검증 명령을 적는다.
 - 배포: `bun run deploy:dev`, `bun run deploy:prod`. 운영은 서버와 웹을 함께 올린다. 되돌릴 수 없는 마이그레이션 전에는 D1 백업을 먼저 한다.
 - 워크트리는 쓴 쪽이 지운다. 작업 브랜치가 main에 머지되면(또는 버려지면) 그 워크트리를 바로 `git worktree remove`로 지우고, 서브에이전트에게 워크트리를 만들게 했으면 그 보고를 받은 뒤 오케스트레이터가 지운다. 커밋되지 않은 파일이 있으면 지우기 전에 `/Volumes/External/archive/<YYYY>/`에 남긴다. 브랜치는 남겨도 된다. 승상 원문: "워크트리.. 쓴건 지워야지..".
 - 운영 먼저, 리뷰는 뒤에: 화면 일감은 `bun run check`를 통과하면 운영에 먼저 올리고 코드·디자인 리뷰와 QA를 뒤에 붙인다. 진짜 또뚱이가 기기에서 써 보며 확인하기 때문이다. 승상 원문: "하나씩 리뷰가 아니라 일단 운영에 넣고 리뷰지. 패르소나 또뚱이말고 진짜 또뚱이도 해볼꺼니까". 운영에 올리기 전에는 D1 백업과 롤백 버전 기록만 한다.

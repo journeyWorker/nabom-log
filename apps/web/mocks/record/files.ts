@@ -18,6 +18,8 @@ const isPhotoId = Schema.is(PhotoId);
 /** What the scenario and the session do to a request before the route sees it. */
 const gate = async (isWrite: boolean): Promise<Response | undefined> => {
   const scenario = currentScenario();
+  /* the connection is down: a photo's file ends as every request does with no network (`serve` in `handlers.ts`) */
+  if (scenario === "offline") return HttpResponse.error();
   if (scenario === "slow") await delay(1500);
   if (getState(todayOf()).session === "none")
     return failure({ code: "AUTH_REQUIRED", message: "sign in first" });

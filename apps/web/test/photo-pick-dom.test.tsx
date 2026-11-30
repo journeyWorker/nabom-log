@@ -85,7 +85,7 @@ test("app.photo.03: a photo that went wrong on the way says why, in words, and �
   // the photo was put on the day
 });
 
-test("a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same", async () => {
+test("app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same", async () => {
   reduce.next.mockRejectedValueOnce(new PhotoUnreadable("cannot open", "format"));
   await pickOnDiary([picture("a.heic")]);
   const alert = await screen.findByRole("alert");
@@ -96,7 +96,7 @@ test("a photo this device cannot open has 닫기 and no 다시 해보기: the sa
   expect(reduce.next).toHaveBeenCalledTimes(1);
 });
 
-test("a photo that takes too long says so with 닫기 alone, and the photos that are fine go on", async () => {
+test("app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on", async () => {
   reduce.next
     .mockRejectedValueOnce(new PhotoUnreadable("too slow", "size"))
     .mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });

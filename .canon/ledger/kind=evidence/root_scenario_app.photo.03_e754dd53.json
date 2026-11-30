@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "agent_id": "QaFixes",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-11-30T11:49:30.928447Z",
+  "attachments": [
+    {
+      "case": "app.photo.03: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-two-junit.xml",
+      "sha256": "dc0b3db392b28ba5aeb40b51cdca6c64121e73ecb20ad6cd94f9f9759b9cccb9"
+    },
+    {
+      "case": "app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-two-junit.xml",
+      "sha256": "dc0b3db392b28ba5aeb40b51cdca6c64121e73ecb20ad6cd94f9f9759b9cccb9"
+    },
+    {
+      "case": "app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-two-junit.xml",
+      "sha256": "dc0b3db392b28ba5aeb40b51cdca6c64121e73ecb20ad6cd94f9f9759b9cccb9"
+    },
+    {
+      "case": "app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-two-junit.xml",
+      "sha256": "dc0b3db392b28ba5aeb40b51cdca6c64121e73ecb20ad6cd94f9f9759b9cccb9"
+    },
+    {
+      "case": "app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-two-junit.xml",
+      "sha256": "dc0b3db392b28ba5aeb40b51cdca6c64121e73ecb20ad6cd94f9f9759b9cccb9"
+    }
+  ],
+  "code_tree": "364395be091a0d8206f5473cb326bd0febe712f8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-two-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "QA 2026-11-30 fixes: the scenario text follows the new behavior; photo-pick-dom and critic-r2-dom pass"
+  },
+  "evidence_sha": "706075ab66226f5c157fc340f32f0e1561f363bf",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.photo.03",
+  "schema": 1,
+  "staging_id": "be9017b3",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

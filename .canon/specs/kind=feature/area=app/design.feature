@@ -513,10 +513,10 @@ Feature: app design
   @case:edge
   @flow:ds-base.F4
   @app.design.47
-  Scenario: 시간 없이 이 날에는 card 면의 알약이다
+  Scenario: 일정 적기의 시간 없이 이 날에는 아래 막대의 주 단추이고 제목이 없으면 옅고 눌리지 않는다
     Given 일정 적기 화면을 연다
-    When 시간 없이 이 날에를 본다
-    Then 도토리색이 아니라 card 면의 둥근 알약이다
+    When 제목이 비어 있을 때와 제목을 적은 뒤의 시간 없이 이 날에를 본다
+    Then 달력 아래가 아니라 아래 막대에 고정된 단추이고 제목이 없으면 옅고 눌리지 않으며 시간 줄도 눌리지 않고 그 위 한 줄이 제목을 적어 달라고 말하며 제목을 적으면 눌리고 키보드의 Enter는 아무것도 적지 않는다
 
   # canon: {"schema":1,"at":"2026-11-29T07:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app

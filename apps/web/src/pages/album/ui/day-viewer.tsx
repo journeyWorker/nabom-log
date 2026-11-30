@@ -3,8 +3,9 @@ import { PhotoViewer, useDayPhotos, type DayPhoto } from "~/entities/day-record/
 
 /**
  * The photos of a day of the album large, from its pile (the shared viewer, without `떼기`: the album only looks). The
- * day's photos are read when it opens; until they are, the ones its card holds are there, so the first one is shown at
- * once and the others join when the read answers.
+ * card already knows how many photos the day has (its three and `+2`), so the viewer counts all of them from the first
+ * frame; the day's photos are read when it opens, and until they are, the card's are there and the rest are places that
+ * wait, of the same size. The read fills the places and changes no number (D40).
  */
 export function DayViewer({
   card,
@@ -16,9 +17,18 @@ export function DayViewer({
   readonly onOpenId: (id: string | undefined) => void;
 }) {
   const read = useDayPhotos(card.day);
-  const photos: ReadonlyArray<DayPhoto> =
-    read.status === "success" && read.photos.length > 0
-      ? read.photos
-      : card.photos.map((id, order) => ({ id, day: card.day, order }));
-  return <PhotoViewer photos={photos} openId={openId} onOpenId={onOpenId} above={false} />;
+  /* once the day is read its photos are what it has (one taken off elsewhere since the card was read is not there) */
+  const answered = read.status === "success";
+  const photos: ReadonlyArray<DayPhoto> = answered
+    ? read.photos
+    : card.photos.map((id, order) => ({ id, day: card.day, order }));
+  return (
+    <PhotoViewer
+      photos={photos}
+      total={answered ? read.photos.length : card.photos.length + card.morePhotos}
+      openId={openId}
+      onOpenId={onOpenId}
+      above={false}
+    />
+  );
 }

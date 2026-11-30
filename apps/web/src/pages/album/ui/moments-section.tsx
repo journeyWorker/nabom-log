@@ -111,6 +111,7 @@ export function MomentsSection({
       )}
       {viewing !== undefined && (
         <DayViewer
+          key={viewing.card.day}
           card={viewing.card}
           openId={viewing.openId}
           onOpenId={(openId) => setViewing({ card: viewing.card, openId })}

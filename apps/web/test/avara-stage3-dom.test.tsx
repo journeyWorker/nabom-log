@@ -11,7 +11,17 @@ import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
-import { mockState, openApp, screen, serverIs, settle, useApp, waitFor } from "./support/dom.tsx";
+import {
+  mockState,
+  openApp,
+  screen,
+  serverIs,
+  serverTakesTime,
+  settle,
+  useApp,
+  waitFor,
+  within,
+} from "./support/dom.tsx";
 
 useApp();
 
@@ -137,6 +147,53 @@ describe("app.design.81: a day's pile opens its photos large, and a slide or ‹
     expect(screen.queryByRole("button", { name: m.record_photo_next() })).toBeNull();
     expect(screen.queryByRole("button", { name: m.record_photo_prev() })).toBeNull();
     expect(single.textContent).not.toContain(m.record_photo_position({ n: 1, total: 1 }));
+  }, 30_000);
+});
+
+const FIVE = `${MONTH}-24`;
+/** The name of any small picture of the viewer's strip (`사진 2 크게 보기`). */
+const THUMB = new RegExp(`^${m.record_photo_open({ n: 0 }).replace("0", "\\d")}$`);
+
+describe("app.design.84: a day of five photos is counted five from the first frame, before its photos are read", () => {
+  test("app.design.84: the pile of three and +2 opens at 1 of 5 with five places, the ones not read yet wait in their size, and the read changes no number", async () => {
+    serverIs({
+      seed: (state) => {
+        const photos = [1, 2, 3, 4, 5].map((order): PhotoState => ({
+          id: newId("pho"),
+          day: FIVE,
+          order,
+        }));
+        state.record.days = [{ day: FIVE, line: "다섯 장 찍은 날" }] as never;
+        state.record.photos = photos;
+        state.record.uploads = photos.map((each) => each.id);
+      },
+    });
+    const { user } = await openApp(`/album?m=${MONTH}`);
+    const pile = await screen.findByRole("button", {
+      name: m.growth_moments_photos({ date: formatShortWeekday(FIVE) }),
+    });
+    /* the day's photos answer late: what the viewer draws before is watched */
+    serverTakesTime(1500);
+    await user.click(pile);
+    const viewer = await screen.findByRole("dialog", { name: m.record_photo_viewer() });
+    expect(viewer.textContent).toContain(m.record_photo_position({ n: 1, total: 5 }));
+    expect(within(viewer).getAllByRole("button", { name: THUMB })).toHaveLength(5);
+    /* the two the card has not are places that wait */
+    expect(within(viewer).getAllByRole("img", { name: m.common_loading() }).length).toBeGreaterThan(
+      0,
+    );
+    await user.click(within(viewer).getByRole("button", { name: m.record_photo_next() }));
+    await user.click(within(viewer).getByRole("button", { name: m.record_photo_next() }));
+    await user.click(within(viewer).getByRole("button", { name: m.record_photo_next() }));
+    expect(viewer.textContent).toContain(m.record_photo_position({ n: 4, total: 5 }));
+    /* the read answers: the places are photos, and the number and the place shown are the same */
+    await waitFor(
+      () =>
+        expect(within(viewer).queryAllByRole("img", { name: m.common_loading() })).toHaveLength(0),
+      { timeout: 5000 },
+    );
+    expect(viewer.textContent).toContain(m.record_photo_position({ n: 4, total: 5 }));
+    expect(within(viewer).getAllByRole("button", { name: THUMB })).toHaveLength(5);
   }, 30_000);
 });
 

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "Redesign4",
+    "role": "implementer",
+    "session_id": "Redesign4"
+  },
+  "at": "2026-11-30T16:24:51.779067Z",
+  "change_id": "avara-redesign",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/shared/ui/art/google-mark.tsx:9",
+  "introduced_by": "019a50c101528f0e4a64d8c3c90f15edd0a32427",
+  "kind": "finding",
+  "resolution_code_tree": "51763e43b0f82fb8d6c6a06c7517445370c449e1",
+  "resolution_sha": "b8de0af422587efd00933f5617e8753562619169",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "reviewer": "Review4",
+  "round": 1,
+  "scenario_ids": [
+    "app.design.85"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "GoogleMark uses bg-white which is stripped by --color-*: initial in tokens.css, leaving the disc transparent so Google G green blends into primary button",
+  "worktree_dirty": false
+}

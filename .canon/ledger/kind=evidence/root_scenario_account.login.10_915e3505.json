@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Redesign4",
+    "role": "implementer",
+    "session_id": "Redesign4"
+  },
+  "at": "2026-11-30T16:24:44.346291Z",
+  "attachments": [
+    {
+      "case": "account.login.10: the app closed and opened again > account.login.10: a signed-in person's next open is the day, with no login screen and no sign-in sent",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "4824549f284fb9fa56772659e3a06d61d2a1d9b5e435a6bd5a667f166d98e9a3"
+    }
+  ],
+  "code_tree": "51763e43b0f82fb8d6c6a06c7517445370c449e1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (stage 4 changed scope after round 1: avara-stage4, daystart, weather, plan-page, design-screens, login, logout, token-new, todo-tab, cn-tokens, design-targets, design-themes, tokens, design-shape-color, shared-ui-used, real-tree)"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed-scope run (D95), 203 tests"
+  },
+  "evidence_sha": "b8de0af422587efd00933f5617e8753562619169",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 51,
+  "scenario_id": "account.login.10",
+  "schema": 1,
+  "staging_id": "2186977c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

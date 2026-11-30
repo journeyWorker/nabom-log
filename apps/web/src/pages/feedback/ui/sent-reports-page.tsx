@@ -3,18 +3,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { openerProps, useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useBackTo } from "~/shared/lib/use-back-to.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import {
-  Banner,
-  Button,
-  Empty,
-  EmptyContent,
-  EmptyHeader,
-  EmptyTitle,
-  ErrorState,
-  AppBar,
-  Pressable,
-  Skeleton,
-} from "~/shared/ui/index.ts";
+import { Alert, Button, Item, ErrorState, AppBar, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import { useSentReports } from "../model/use-sent-reports.ts";
 import { SentReportRow } from "./sent-report-row.tsx";
 
@@ -69,7 +58,7 @@ export function SentReportsPage() {
         )}
         {/* one line of what could not be read, with the way to try again when the read itself failed */}
         {reports !== undefined && isError && (
-          <Banner
+          <Alert
             role="alert"
             tone="error"
             title={m.feedback_state_load_title()}
@@ -80,7 +69,7 @@ export function SentReportsPage() {
             }
           >
             {m.feedback_state_load_detail()}
-          </Banner>
+          </Alert>
         )}
         {unread && !isError && (
           <div className="flex flex-wrap items-center gap-x-3">
@@ -101,16 +90,7 @@ export function SentReportsPage() {
           </div>
         )}
         {reports !== undefined && reports.length === 0 && (
-          <Empty className="flex-none px-page py-10">
-            <EmptyHeader>
-              <EmptyTitle className="text-body font-normal text-muted-foreground">
-                {m.feedback_sent_empty()}
-              </EmptyTitle>
-            </EmptyHeader>
-            <EmptyContent>
-              <SendLine />
-            </EmptyContent>
-          </Empty>
+          <Item variant="card" title={m.feedback_sent_empty()} actions={<SendLine />} />
         )}
         {reports !== undefined && reports.length > 0 && (
           <ul className="flex flex-col">

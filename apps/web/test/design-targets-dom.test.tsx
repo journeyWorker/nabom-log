@@ -8,7 +8,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
-import { Button, IconButton, ListRow, Pressable } from "~/shared/ui/index.ts";
+import { Button, IconButton, Item, Pressable } from "~/shared/ui/index.ts";
 import { SCREENS, openScreen } from "./support/design-screens.tsx";
 import { useApp } from "./support/dom.tsx";
 
@@ -44,7 +44,7 @@ const tall = (element: Element): boolean =>
     ));
 
 describe("app.design.10: what takes a press is 44px or more in both themes", () => {
-  test("app.design.10: Button in the sizes a screen uses (touch, primary), IconButton, Pressable and ListRow are written 44px or taller", () => {
+  test("app.design.10: Button in the sizes a screen uses (touch, primary), IconButton, Pressable and a pressed Item are written 44px or taller", () => {
     const { container } = render(
       <div>
         <Button size="touch">누르기</Button>
@@ -56,7 +56,7 @@ describe("app.design.10: what takes a press is 44px or more in both themes", () 
           <svg />
         </IconButton>
         <Pressable>칸</Pressable>
-        <ListRow title="줄" />
+        <Item title="줄" onClick={() => {}} />
       </div>,
     );
     const names = ["누르기", "주 동작", "더 보기", "뒤로", "칸", "줄"];

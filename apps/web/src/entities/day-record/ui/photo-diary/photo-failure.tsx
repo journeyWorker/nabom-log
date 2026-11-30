@@ -1,5 +1,5 @@
 import { m } from "~/shared/i18n/index.ts";
-import { Banner, Button } from "~/shared/ui/index.ts";
+import { Alert, Button } from "~/shared/ui/index.ts";
 
 /**
  * What a photo that did not get on the day says, whether it could not be made smaller or could not go up: the words and
@@ -19,7 +19,7 @@ export function PhotoFailure({
   readonly onClose: () => void;
 }) {
   return (
-    <Banner
+    <Alert
       role="alert"
       tone="error"
       action={
@@ -37,6 +37,6 @@ export function PhotoFailure({
     >
       <span className="block">{message}</span>
       <span className="block text-caption">{why}</span>
-    </Banner>
+    </Alert>
   );
 }

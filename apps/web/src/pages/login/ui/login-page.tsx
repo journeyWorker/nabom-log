@@ -3,7 +3,7 @@ import { useLogoutWaiting } from "~/shared/auth/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { Banner, Button } from "~/shared/ui/index.ts";
+import { Alert, Button } from "~/shared/ui/index.ts";
 import { useSignIn } from "../model/use-sign-in.ts";
 
 /**
@@ -49,9 +49,9 @@ export function LoginPage({
       {/* a sign-out the server has not heard yet (made with no connection): a line at the top of the screen on a place of its own, taking no height of the centered column, so nothing moves when it comes or goes (the login screen has no head and so no status slot) */}
       {logoutWaiting && (
         <div className="absolute inset-x-0 top-0">
-          <Banner role="status" tone="info" title={m.sync_logout_waiting()}>
+          <Alert role="status" tone="info" title={m.sync_logout_waiting()}>
             {m.sync_logout_waiting_detail()}
-          </Banner>
+          </Alert>
         </div>
       )}
       {/* the file's own size: the picture's place is held before it is loaded, so the title does not move when it comes */}

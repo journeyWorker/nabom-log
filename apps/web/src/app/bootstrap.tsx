@@ -2,7 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
 import { m } from "~/shared/i18n/index.ts";
-import { Banner } from "~/shared/ui/index.ts";
+import { Alert } from "~/shared/ui/index.ts";
 import { queryClient } from "./query-client.ts";
 import { router } from "./router.tsx";
 import type { DeviceStart } from "./start-device.ts";
@@ -18,9 +18,9 @@ export function Providers({ start = "ready" }: { readonly start?: DeviceStart })
         {start === "held" && (
           <div className="pt-safe">
             <div className="mx-auto max-w-md px-page pt-2">
-              <Banner tone="warning" role="status">
+              <Alert tone="warning" role="status">
                 {m.sync_store_held()}
-              </Banner>
+              </Alert>
             </div>
           </div>
         )}

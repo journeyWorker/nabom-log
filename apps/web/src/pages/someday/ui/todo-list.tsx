@@ -3,7 +3,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { AddLine, Button, ListRow } from "~/shared/ui/index.ts";
+import { AddLine, Button, Item } from "~/shared/ui/index.ts";
 import { MotionRows } from "~/shared/ui/motion/index.ts";
 import { UPCOMING_ROWS, UpcomingSheet } from "~/features/upcoming-days/index.ts";
 import { daysUntil, useEvents } from "../model/use-events.ts";
@@ -113,7 +113,7 @@ export function TodoList({
         ))}
         {events.cards !== undefined && events.cards.length > UPCOMING_ROWS && (
           <li className={`${TILE} bg-tile`}>
-            <ListRow
+            <Item
               title={m.someday_events_all()}
               aria-haspopup="dialog"
               onClick={() => setAllOpen(true)}

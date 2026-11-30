@@ -3,7 +3,7 @@ import { useState } from "react";
 import { hourName } from "~/entities/plan-item/index.ts";
 import { useChosenDayStart } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { AppBar, ListRow } from "~/shared/ui/index.ts";
+import { AppBar, Item } from "~/shared/ui/index.ts";
 
 const LIST = "divide-y divide-border overflow-hidden rounded-surface border border-border bg-card";
 
@@ -31,7 +31,7 @@ export function DayStartPage() {
         <ul className={LIST}>
           {HOURS.map((each) => (
             <li key={each}>
-              <ListRow
+              <Item
                 title={hourName(each)}
                 selected={each === hour}
                 disabled={pending}

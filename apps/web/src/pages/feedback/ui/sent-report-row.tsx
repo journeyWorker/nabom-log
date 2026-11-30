@@ -3,8 +3,7 @@ import type { FeedbackState } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
 import { formatShort, dateOf } from "~/shared/lib/dates.ts";
-import { Pressable } from "~/shared/ui/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/shared/ui/index.ts";
 import type { ShownReport } from "../model/use-sent-reports.ts";
 
 /**
@@ -86,28 +85,27 @@ export function SentReportRow({ report }: { readonly report: ShownReport }) {
   return (
     <li className="border-b border-border">
       {expandable ? (
-        <Pressable
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          className="flex min-h-row w-full items-center gap-3 rounded-none py-3 text-left"
+        /* the app's one folding group: the line opens in place to all this device knows of the words, in 200ms */
+        <Accordion
+          type="single"
+          collapsible
+          value={open ? "words" : ""}
+          onValueChange={(value) => setOpen(value === "words")}
         >
-          {head}
-          {/* says what pressing it does: 보기 shut, 접기 open */}
-          <span className="shrink-0 text-muted-foreground">
-            <span className="text-label text-primary-text">
-              {open ? m.common_fold() : m.common_show()}
-            </span>
-          </span>
-        </Pressable>
+          <AccordionItem value="words">
+            <AccordionTrigger className="gap-3 rounded-none py-3 text-body font-normal text-foreground">
+              {head}
+            </AccordionTrigger>
+            <AccordionContent>
+              <p className="whitespace-pre-wrap break-words pb-3 text-body">
+                {words ?? report.firstLine}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       ) : (
         <div className="flex min-h-row items-center gap-3 py-3">{head}</div>
       )}
-      {/* all this device knows of the words: the same 100ms fold a routine's list closes with */}
-      <Collapse show={open}>
-        <p className="whitespace-pre-wrap break-words pb-3 text-body">
-          {words ?? report.firstLine}
-        </p>
-      </Collapse>
     </li>
   );
 }

@@ -56,7 +56,7 @@ const rejected = (count: number): string => m.sync_rejected({ count });
 const offline = m.sync_offline();
 
 const discOf = (button: HTMLElement): string =>
-  button.querySelector("span[aria-hidden]:not([data-slot])")?.className ?? "";
+  button.querySelector("[data-slot=status-disc]")?.className ?? "";
 
 describe("app.design.30: the status slot says the most important status, with its sentence for a name", () => {
   test("app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection", async () => {
@@ -70,6 +70,8 @@ describe("app.design.30: the status slot says the most important status, with it
     // the slot is the only place that says it: no band, no link on the screen
     expect(screen.queryByRole("link", { name: new RegExp(pending(3)) })).toBeNull();
     expect(screen.queryByText(offline)).toBeNull();
+    // with no connection the writes wait: the pill stands still (app.design.73)
+    expect(button.querySelector("[data-slot=status-pulse]")).toBeNull();
   });
 
   test("app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more", async () => {
@@ -108,6 +110,8 @@ describe("app.design.30: the status slot says the most important status, with it
     const button = await slotButton(pending(1));
     expect(discOf(button)).toContain("bg-info");
     expect(button.querySelector("[data-slot=status-more]")).toBeNull();
+    // with a connection they are going up: the pill pulses (app.design.73)
+    expect(button.querySelector("[data-slot=status-pulse]")).not.toBeNull();
   });
 
   test("app.design.30: with a connection a write that goes up as it is pressed never makes a status", async () => {

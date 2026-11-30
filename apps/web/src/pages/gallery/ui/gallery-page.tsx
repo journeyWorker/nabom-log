@@ -4,6 +4,7 @@ import { AvaraSections } from "./avara-sections.tsx";
 import { FieldSections } from "./field-sections.tsx";
 import { FrameSections } from "./frame-sections.tsx";
 import { PressSections } from "./press-sections.tsx";
+import { ShellSections } from "./shell-sections.tsx";
 import { V4Sections } from "./v4-sections.tsx";
 
 type Theme = "light" | "dark";
@@ -38,6 +39,7 @@ export function GalleryPage() {
       <FrameSections />
       <V4Sections />
       <AvaraSections />
+      <ShellSections />
     </main>
   );
 }

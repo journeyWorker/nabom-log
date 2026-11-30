@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import {
   AppBar,
-  Banner,
+  Alert,
   BottomSheet,
   Button,
   ConfirmDialog,
@@ -226,22 +226,22 @@ export function FrameSections() {
         cells={{ default: <SectionTitle>A section of a screen</SectionTitle> }}
       />
       <Specimen
-        name="Banner"
+        name="Alert (Avara alert, soft)"
         cells={{
           default: (
             <div className="col-span-2 flex flex-col gap-2">
-              <Banner role="status" tone="warning" icon={<IconWifiOff size={20} />}>
+              <Alert role="status" tone="warning" media={<IconWifiOff size={20} />}>
                 warning: a condition that stands in the way and can pass
-              </Banner>
-              <Banner role="alert" tone="error">
+              </Alert>
+              <Alert role="alert" tone="error">
                 error: what failed and needs the person
-              </Banner>
-              <Banner role="status" tone="success">
+              </Alert>
+              <Alert role="status" tone="success">
                 success: what went well
-              </Banner>
-              <Banner role="status" tone="info">
+              </Alert>
+              <Alert role="status" tone="info">
                 info: a plain fact
-              </Banner>
+              </Alert>
             </div>
           ),
         }}

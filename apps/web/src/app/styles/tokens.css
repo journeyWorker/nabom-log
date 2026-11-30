@@ -261,4 +261,25 @@
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  /* what loops while something is waited for (Avara's `skeleton` and `live-pulse-pill`): the light that crosses a skeleton, and the ring that spreads from the status while writes go up. Reduced motion draws neither (the callers hide them) */
+  --animate-shimmer: shimmer 1.5s linear infinite;
+  --animate-ripple: ripple 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes ripple {
+    from {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
 }

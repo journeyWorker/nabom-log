@@ -137,9 +137,10 @@ describe("app.design.33: C-419: the status slot looks pressable and the moment t
     expect(document.querySelector("[data-slot=status-bubble]")).toBeNull();
     goOffline();
     const button = await slotButton(said(m.sync_offline()));
-    const disc = button.querySelector("span[aria-hidden]:not([data-slot])");
-    expect(disc?.className).toContain("border");
-    expect(disc?.className).toContain("group-active/slot:scale-95");
+    // the pill (Avara live-pulse-pill) around the disc has the edge and sinks when pressed
+    const pill = button.querySelector("[data-slot=status-pill]");
+    expect(pill?.className).toContain("border");
+    expect(pill?.className).toContain("group-active/slot:scale-95");
     expect(button.parentElement?.className).toContain("size-target");
     const words = await screen.findByText(m.sync_offline_moment());
     const bubble = words.closest("[data-slot=status-bubble]") as HTMLElement;

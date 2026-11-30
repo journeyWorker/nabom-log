@@ -2,7 +2,7 @@ import { useState } from "react";
 import { InstallSteps, promptInstall, useInstallMode } from "~/features/install-guide/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPlusSquare } from "~/shared/ui/art/index.ts";
-import { ListRow } from "~/shared/ui/index.ts";
+import { Item } from "~/shared/ui/index.ts";
 
 /**
  * The settings row for the home screen: there whether or not the offer on the first screen was closed. It looks like the rows
@@ -15,10 +15,10 @@ export function InstallRow() {
   if (mode === "none") return null;
   return (
     <li>
-      <ListRow
+      <Item
         onClick={() => (mode === "prompt" ? void promptInstall() : setStepsOpen(true))}
         title={m.install_title()}
-        trailing={<IconPlusSquare size={20} className="shrink-0" />}
+        actions={<IconPlusSquare size={20} className="shrink-0" />}
       />
       {mode === "steps" && <InstallSteps open={stepsOpen} onOpenChange={setStepsOpen} />}
     </li>

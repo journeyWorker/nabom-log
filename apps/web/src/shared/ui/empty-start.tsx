@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
+import { Item } from "./item.tsx";
 import { Button } from "./waiting-button.tsx";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader } from "./empty.tsx";
 
 /**
- * A screen that has nothing yet because the person has not begun: what gathers here in one line, and the first thing to
- * do. It is not an error and not a sentence about a day that is empty: a line about the place and one way to begin. `picture`
- * is the character's, when the screen is one of those that speak.
+ * A screen that has nothing yet because the person has not begun: Avara's `item` (card) with the character's picture
+ * when the screen is one of those that speak, what gathers here in one line, and under a rule the first thing to do
+ * (its verb only, D22). It is not an error and not a list that is empty: a list answers with its line to write (D70);
+ * only a screen with nothing on it is this card.
  */
 export function EmptyStart({
   line,
@@ -20,16 +21,16 @@ export function EmptyStart({
   readonly className?: string;
 }) {
   return (
-    <Empty data-slot="empty-start" className={cn("flex-none border-0 px-page py-8", className)}>
-      <EmptyHeader>
-        {picture}
-        <EmptyDescription className="text-body text-foreground">{line}</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+    <Item
+      variant="card"
+      media={picture}
+      title={line}
+      actions={
         <Button size="touch" onClick={start.onClick}>
           {start.label}
         </Button>
-      </EmptyContent>
-    </Empty>
+      }
+      className={cn("mx-page my-6 w-auto", className)}
+    />
   );
 }

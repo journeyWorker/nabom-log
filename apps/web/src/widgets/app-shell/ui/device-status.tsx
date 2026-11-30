@@ -12,7 +12,7 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import {
   Button,
-  ListRow,
+  Item,
   StaleMarkProvider,
   StatusProvider,
   useStaleSeen,
@@ -87,10 +87,10 @@ function Say({
     case "rejected":
     case "pending":
       return (
-        <ListRow
+        <Item
           render={<Link to="/rejected" role="link" onClick={close} />}
           title={line.label}
-          trailing={m.sync_open_list()}
+          actions={m.sync_open_list()}
           className="px-0"
         />
       );
@@ -215,6 +215,8 @@ function Serving({ children }: { readonly children: ReactNode }) {
           more: lines.length > 1,
           label: lines.map((line) => line.label).join(" · "),
           key: lines.map((line) => line.id).join("|"),
+          /* the writes that wait with a connection are going up: the pill pulses; with none they wait, and it stands still */
+          ...(top.id === "pending" && online ? { pulse: true } : {}),
         };
   const view: StatusView = {
     summary,

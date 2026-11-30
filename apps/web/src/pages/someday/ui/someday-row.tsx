@@ -6,7 +6,7 @@ import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 
-import { ListRow, Pressable } from "~/shared/ui/index.ts";
+import { Item, Pressable } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
 import { TILE } from "./tile-group.tsx";
 
@@ -94,7 +94,7 @@ export function SomedayRow({
           </span>
         </Pressable>
         {done ? (
-          /* the same two lines in the same boxes as the open line's (`ListRow`), so it does not get lower or higher when it is done: the lines under it stay where they are (D40) */
+          /* the same two lines in the same boxes as the open line's (`Item`), so it does not get lower or higher when it is done: the lines under it stay where they are (D40) */
           <span className="flex min-h-row min-w-0 flex-1 items-center px-1 text-body text-muted-foreground">
             <span className="flex min-w-0 flex-1 flex-col py-2">
               <span className="line-clamp-2 break-words line-through">{item.title}</span>
@@ -105,14 +105,14 @@ export function SomedayRow({
           </span>
         ) : (
           <>
-            <ListRow
+            <Item
               {...openerProps(item.id)}
               {...drag?.body}
               aria-label={m.someday_detail({ title: item.title })}
               onClick={onOpen}
               className="min-w-0 flex-1 px-1"
               title={item.title}
-              subtitle={noteOf(item)}
+              description={noteOf(item)}
             />
             <Pressable
               aria-label={m.someday_place({ title: item.title })}

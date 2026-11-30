@@ -1,72 +1,152 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import type { CSSProperties, ReactNode } from "react";
+import { m } from "../i18n/index.ts";
+import { IconAlert, IconInfo } from "./art/index.ts";
+import { Button } from "./waiting-button.tsx";
 
-const alertVariants = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-lg border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: {
-        default: "bg-card text-card-foreground",
-        destructive:
-          "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
+/**
+ * The colour each tone tints the card with, a role of `tokens.css`: `brand` is Ttottungi speaking (the evening question,
+ * a word under a plan), `info` a plain fact, `success` what went well, `warning` what stands in the way and can pass (no
+ * place to keep records, an app out of date), `error` what failed and needs the person.
+ */
+const TINT = {
+  brand: "var(--primary)",
+  info: "var(--info-foreground)",
+  success: "var(--brand)",
+  warning: "var(--warning-mark)",
+  error: "var(--destructive)",
+} as const;
 
-function Alert({
+/** The mark of a tone, and its colour: a meaning is never in the colour alone, so a warning and an error have a shape. */
+const MARK = {
+  brand: { icon: null, text: "text-primary-text" },
+  info: { icon: <IconInfo size={20} />, text: "text-info-foreground" },
+  success: { icon: null, text: "text-primary-text" },
+  warning: { icon: <IconAlert size={20} />, text: "text-warning-mark" },
+  error: { icon: <IconAlert size={20} />, text: "text-destructive" },
+} as const;
+
+export type AlertTone = keyof typeof TINT;
+
+/** Avara's soft face: the tone comes in from the left corners over the card, the way light comes in from one side. */
+const SOFT =
+  "[background-image:radial-gradient(75%_130%_at_0%_100%,color-mix(in_oklch,var(--alert-tone)_22%,transparent),transparent_70%),radial-gradient(45%_100%_at_0%_0%,color-mix(in_oklch,var(--alert-tone)_14%,transparent),transparent_70%)]";
+
+/**
+ * Avara's `alert` (soft) in the product's tokens: one card that says what is so and what can be done. A mark or a
+ * picture in front (`media`; each tone has its own mark, `null` draws none), the title, the sentence under it
+ * (`children`), and what can be done (`action`: one or two 44px buttons), which stands beside the words from 640px and
+ * under them on a phone. Every band, question, notice and failed read of the app is this card: the same grammar.
+ *
+ * It has no entrance of its own: a card that comes because the person did something opens in its place (the caller's
+ * `Collapse`); one that comes on its own (a late read, the connection) is not drawn in the flow at all (D40). `role`:
+ * an error is an `alert`; a band that says a state that changes is a `status`; a question is neither.
+ */
+export function Alert({
+  tone = "info",
+  media,
+  title,
+  children,
+  action,
+  role = tone === "error" ? "alert" : undefined,
   className,
-  variant,
-  ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
+}: {
+  readonly tone?: AlertTone;
+  readonly media?: ReactNode;
+  readonly title?: ReactNode;
+  readonly children?: ReactNode;
+  readonly action?: ReactNode;
+  readonly role?: "alert" | "status";
+  readonly className?: string;
+}) {
+  const mark = media === undefined ? MARK[tone].icon : media;
   return (
     <div
+      role={role}
       data-slot="alert"
-      role="alert"
-      className={cn(alertVariants({ variant }), className)}
-      {...props}
-    />
-  );
-}
-
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="alert-title"
+      data-tone={tone}
+      style={{ "--alert-tone": TINT[tone] } as CSSProperties}
       className={cn(
-        "font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
+        "flex w-full flex-wrap items-start gap-3 rounded-surface bg-card p-4 text-card-foreground shadow-raised ring-1 ring-border sm:flex-nowrap",
+        SOFT,
         className,
       )}
-      {...props}
-    />
-  );
-}
-
-function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="alert-description"
-      className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
-        className,
+    >
+      {mark !== null && (
+        <span
+          aria-hidden
+          data-slot="alert-media"
+          className={cn("flex shrink-0 items-center justify-center", MARK[tone].text)}
+        >
+          {mark}
+        </span>
       )}
-      {...props}
-    />
+      <div className="min-w-0 flex-1">
+        {title !== undefined && (
+          <p data-slot="alert-title" className="text-body font-bold text-foreground">
+            {title}
+          </p>
+        )}
+        {children !== undefined && (
+          <div
+            data-slot="alert-description"
+            className={cn(
+              "text-foreground",
+              title === undefined ? "text-body font-medium" : "text-label text-foreground/80",
+            )}
+          >
+            {children}
+          </div>
+        )}
+      </div>
+      {action !== undefined && (
+        <div
+          data-slot="alert-action"
+          className="flex shrink-0 items-center gap-2 max-sm:order-last max-sm:w-full max-sm:justify-end sm:self-center"
+        >
+          {action}
+        </div>
+      )}
+    </div>
   );
 }
 
-function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
+/** The one way out of a failed read: try it again (`onRetry`, `다시 시도`), or go where it was (`exit`, a short verb). */
+type Way =
+  | { readonly onRetry: () => void; readonly exit?: undefined }
+  | {
+      readonly exit: { readonly label: string; readonly onClick: () => void };
+      readonly onRetry?: undefined;
+    };
+
+/**
+ * A read that failed, or a page of something that is not there (a row deleted on another device): the `error` card
+ * with the cause in a title and a line, and the one thing to do. It is `Alert`, with the rule of that case: always a
+ * way out, always one.
+ */
+export function ErrorState({
+  title,
+  detail,
+  onRetry,
+  exit,
+  className,
+}: {
+  readonly title: string;
+  readonly detail?: string;
+  readonly className?: string;
+} & Way) {
   return (
-    <div
-      data-slot="alert-action"
-      className={cn("absolute top-2.5 right-3", className)}
-      {...props}
-    />
+    <Alert
+      tone="error"
+      title={title}
+      className={className}
+      action={
+        <Button variant="outline" size="touch" onClick={exit?.onClick ?? onRetry}>
+          {exit?.label ?? m.common_retry()}
+        </Button>
+      }
+    >
+      {detail}
+    </Alert>
   );
 }
-
-export { Alert, AlertTitle, AlertDescription, AlertAction };

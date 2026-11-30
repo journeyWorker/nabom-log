@@ -9,7 +9,7 @@ import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
   Button,
   DraftNote,
-  ListRow,
+  Item,
   LocalWait,
   MissingLine,
   PageFoot,
@@ -177,18 +177,18 @@ function EventForm() {
         />
       </div>
       <div className="flex flex-col overflow-hidden rounded-group bg-tile">
-        <ListRow
+        <Item
           aria-label={`${m.someday_write_time()} ${start === "" ? m.someday_write_all_day() : formatClock(start)}`}
           title={m.someday_write_time()}
-          trailing={start === "" ? m.someday_write_all_day() : formatClock(start)}
+          actions={start === "" ? m.someday_write_all_day() : formatClock(start)}
           disabled={stretch}
           onClick={() => setPicking("start")}
         />
         {start !== "" && !stretch && (
-          <ListRow
+          <Item
             aria-label={`${m.someday_write_time_end()} ${end === "" ? m.someday_write_time_unset() : formatClock(end)}`}
             title={m.someday_write_time_end()}
-            trailing={end === "" ? m.someday_write_time_unset() : formatClock(end)}
+            actions={end === "" ? m.someday_write_time_unset() : formatClock(end)}
             className="pl-8"
             onClick={() => setPicking("end")}
           />

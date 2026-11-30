@@ -1,7 +1,7 @@
 import { REGIONS } from "@nabom/domain";
 import { useMemo, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
-import { ListRow, SectionTitle, TextField } from "~/shared/ui/index.ts";
+import { Item, SectionTitle, TextField } from "~/shared/ui/index.ts";
 
 const LIST = "divide-y divide-border overflow-hidden rounded-surface border border-border bg-card";
 
@@ -54,7 +54,7 @@ export function RegionList({
           <ul className={LIST}>
             {regions.map((region) => (
               <li key={region.code}>
-                <ListRow
+                <Item
                   title={region.name}
                   selected={region.code === selected}
                   disabled={disabled}

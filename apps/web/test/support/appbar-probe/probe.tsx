@@ -39,6 +39,7 @@ import type { TabId } from "~/widgets/app-shell/model/tabs.ts";
 import type { TabState } from "~/widgets/app-shell/model/use-tabs.ts";
 import { Navigation } from "~/widgets/app-shell/ui/tab-bar.tsx";
 import { OverlaysScreen } from "./overlays.tsx";
+import { ShellScreen } from "./shell.tsx";
 import { AppFrame, SettingsLink } from "~/widgets/app-shell/index.ts";
 
 const STATUSES: Readonly<Record<string, StatusSummary | undefined>> = {
@@ -65,6 +66,16 @@ const STATUSES: Readonly<Record<string, StatusSummary | undefined>> = {
     more: true,
     label: "반영하지 못한 기록 1개 · 연결이 없어요",
     key: "rejected|offline",
+  },
+  /* writes going up with a connection: the pill pulses */
+  going: {
+    tone: "info",
+    mark: "info",
+    count: 2,
+    more: false,
+    label: "아직 올리지 못한 기록 2개",
+    key: "pending",
+    pulse: true,
   },
 };
 
@@ -303,6 +314,7 @@ const own = [
   createRoute({ getParentRoute: () => root, path: "/segmented", component: SegmentedScreen }),
   createRoute({ getParentRoute: () => root, path: "/summary", component: SummaryScreen }),
   createRoute({ getParentRoute: () => root, path: "/overlays", component: OverlaysScreen }),
+  createRoute({ getParentRoute: () => root, path: "/shell", component: ShellScreen }),
 ];
 
 const asked = new URLSearchParams(location.search).get("screen") ?? "";
@@ -317,6 +329,7 @@ const screen = [
   "segmented",
   "summary",
   "overlays",
+  "shell",
 ].includes(asked)
   ? `/${asked}`
   : "/";

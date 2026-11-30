@@ -23,8 +23,10 @@ import { Button } from "./waiting-button.tsx";
  * (A band under the head moved the body down by its height and was taken out for that; a floating one covered the
  * line that was about to be pressed.)
  *
- * What it draws is the one most important status now: a disc in the colour role of the status with its mark, and the
- * number of records on it when the status has one. When a lesser one stands beside it, a small dot says there is more.
+ * What it draws is the one most important status now, as Avara's `live-pulse-pill`: a pill of the card's face with a
+ * disc in the colour role of the status and its mark, the number of records on it when the status has one, and a ring
+ * that spreads from it only while writes are going up (`pulse`; no connection is a still disc, and reduced motion draws
+ * no ring). When a lesser one stands beside it, a small dot says there is more. No time is put in it (D27).
  * Pressed, it opens a sheet with every status as a line. The device's statuses are the same on every screen, so one
  * provider (`StatusProvider`, in the app shell) serves every head, a screen over another one included.
  */
@@ -42,6 +44,8 @@ export interface StatusSummary {
   readonly label: string;
   /** Which statuses there are, not how many records: what a reader is told again when it changes, and not when a count does. */
   readonly key: string;
+  /** Records are going up now (with a connection): the pill pulses. */
+  readonly pulse?: boolean;
 }
 
 export interface StatusView {
@@ -63,6 +67,13 @@ const DISC: Readonly<Record<StatusTone, string>> = {
   error: "bg-error text-error-foreground",
   warning: "bg-warning text-warning-mark",
   info: "bg-info text-info-foreground",
+};
+
+/** The ring that spreads from the disc while writes go up: the mark's own colour of the tone. */
+const RING: Readonly<Record<StatusTone, string>> = {
+  error: "border-destructive",
+  warning: "border-warning-mark",
+  info: "border-info-foreground",
 };
 
 /** The number on it is the disc turned round: the text colour as the surface and the surface as the text. */
@@ -163,9 +174,9 @@ export function StatusBubble() {
           type="button"
           data-slot="status-prompt"
           onClick={prompt.run}
-          className="absolute top-1/2 right-0 flex h-11 w-max max-w-full -translate-y-1/2 items-center gap-2 overflow-hidden rounded-full bg-foreground px-4 text-label text-background outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-80 @max-[6.5rem]:hidden"
+          className="absolute top-1/2 right-0 flex h-11 w-max max-w-full -translate-y-1/2 items-center gap-2 overflow-hidden rounded-full border border-border bg-card pr-4 pl-3 text-label text-foreground shadow-raised outline-none before:size-2 before:shrink-0 before:rounded-full before:bg-warning-mark before:content-[''] focus-visible:ring-2 focus-visible:ring-ring active:opacity-80 @max-[6.5rem]:hidden"
         >
-          {/* the sentence where the head has room, the press always (a place under 6.5rem draws nothing: the slot and its sheet say it) */}
+          {/* the pill's still dot (drawn before the words), then the sentence where the head has room, the press always (a place under 6.5rem draws nothing: the slot and its sheet say it) */}
           <span className="hidden @min-[17rem]:inline">{prompt.say}</span>
           <span className="font-bold whitespace-nowrap underline underline-offset-2">
             {prompt.press}
@@ -176,13 +187,13 @@ export function StatusBubble() {
         <span
           role="status"
           data-slot="status-bubble"
-          className="pointer-events-none absolute top-1/2 right-0 block w-max max-w-full -translate-y-1/2 overflow-hidden rounded-full bg-foreground shadow-md @max-[6.5rem]:sr-only"
+          className="pointer-events-none absolute top-1/2 right-0 flex w-max max-w-full -translate-y-1/2 items-center overflow-hidden rounded-full border border-border bg-card pl-3 shadow-raised before:size-2 before:shrink-0 before:rounded-full before:bg-warning-mark before:content-[''] @max-[6.5rem]:sr-only"
         >
-          {/* the whole sentence where it fits; where the head has less room only its first words, whole (`연결이 없어요`), never a sentence cut in the middle: the rest is in the status sheet */}
-          <span className="hidden px-4 py-2 text-center text-label text-background @min-[17rem]:block">
+          {/* the pill's still dot (drawn before the words; no connection is not a going); the whole sentence where it fits, where the head has less room only its first words, whole (`연결이 없어요`), never a sentence cut in the middle: the rest is in the status sheet */}
+          <span className="hidden py-2 pr-4 pl-2 text-center text-label text-foreground @min-[17rem]:block">
             {m.sync_offline_moment()}
           </span>
-          <span className="block px-2.5 py-2 text-center text-label whitespace-nowrap text-background @min-[17rem]:hidden">
+          <span className="block py-2 pr-3 pl-2 text-center text-label whitespace-nowrap text-foreground @min-[17rem]:hidden">
             {m.sync_offline()}
           </span>
         </span>
@@ -237,18 +248,33 @@ export function StatusSlot() {
         >
           <span
             aria-hidden
-            className={cx(
-              "flex size-8 items-center justify-center rounded-full border border-current/30 transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none",
-              DISC[summary.tone],
-            )}
+            data-slot="status-pill"
+            className="relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none"
           >
-            {summary.mark === "offline" ? (
-              <IconWifiOff size={20} />
-            ) : summary.mark === "alert" ? (
-              <IconAlert size={20} />
-            ) : (
-              <IconInfo size={20} />
+            {summary.pulse === true && (
+              <span
+                data-slot="status-pulse"
+                className={cx(
+                  "absolute inset-1 animate-ripple rounded-full border-2 motion-reduce:hidden",
+                  RING[summary.tone],
+                )}
+              />
             )}
+            <span
+              data-slot="status-disc"
+              className={cx(
+                "relative flex size-7 items-center justify-center rounded-full",
+                DISC[summary.tone],
+              )}
+            >
+              {summary.mark === "offline" ? (
+                <IconWifiOff size={18} />
+              ) : summary.mark === "alert" ? (
+                <IconAlert size={18} />
+              ) : (
+                <IconInfo size={18} />
+              )}
+            </span>
           </span>
           {summary.count !== undefined && (
             <span

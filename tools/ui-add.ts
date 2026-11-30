@@ -15,7 +15,8 @@
  *
  * a file with the name of one already there replaces it (the shared component is swapped for the item's, D92), and
  * rewrites the `~/components/custom/`, `~/components/ui/` and `~/lib/` imports of the moved files to match, and the
- * `@radix-ui/react-<name>` imports to `radix-ui` (the one package of the web, in the root `catalog`). A
+ * `@radix-ui/react-<name>` imports to `radix-ui` (the one package of the web, in the root `catalog`); the
+ * `@radix-ui/react-<name>` packages shadcn put in the web's `package.json` for them are taken out again. A
  * `src/shared/lib/utils.ts` that shadcn made is removed: `cn` comes from the `cn` package (`components.json`
  * `aliases.utils`). Exit codes: shadcn's own.
  */
@@ -30,6 +31,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { field, isRecord } from "./lib/jsonc.ts";
 
 const WEB = resolve(import.meta.dirname, "../apps/web");
 const SRC = join(WEB, "src");
@@ -79,6 +81,20 @@ export const radixImports = (text: string): string => {
     `${rest.slice(first)}`,
   );
   return `${rest.slice(0, first)}import { ${names.join(", ")} } from "radix-ui";\n${body}`;
+};
+
+/**
+ * The web's `package.json` without the `@radix-ui/react-<name>` packages shadcn adds for an item: its imports are
+ * `radix-ui`'s once placed, and that one package is in the root `catalog`. Anything else is left as it is.
+ */
+export const withoutRadixParts = (manifest: string): string => {
+  const json: unknown = JSON.parse(manifest);
+  const deps = field(json, "dependencies");
+  if (!isRecord(deps)) return manifest;
+  const parts = Object.keys(deps).filter((name) => name.startsWith("@radix-ui/react-"));
+  if (parts.length === 0) return manifest;
+  for (const name of parts) delete deps[name];
+  return `${JSON.stringify(json, null, 2)}\n`;
 };
 
 const filesUnder = (dir: string): ReadonlyArray<string> =>
@@ -133,6 +149,13 @@ if (import.meta.main) {
   if (add.status !== 0 || args.includes("--dry-run")) process.exit(add.status ?? 1);
   if (!hadUtils && existsSync(utils)) rmSync(utils);
   const placed = place();
+  const manifest = join(WEB, "package.json");
+  const before = readFileSync(manifest, "utf8");
+  const after = withoutRadixParts(before);
+  if (after !== before) {
+    writeFileSync(manifest, after);
+    spawnSync("bun", ["install"], { cwd: WEB, stdio: "inherit" });
+  }
   if (placed.length > 0) {
     console.log(`\nplaced:\n${placed.map((file) => `  ${relative(WEB, file)}`).join("\n")}`);
     spawnSync("bunx", ["vp", "fmt", ...placed], { cwd: WEB, stdio: "inherit" });

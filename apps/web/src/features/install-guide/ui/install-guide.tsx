@@ -2,7 +2,7 @@ import { useState } from "react";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconClose, IconPlusSquare } from "~/shared/ui/art/index.ts";
-import { Banner, Button, IconButton } from "~/shared/ui/index.ts";
+import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { promptInstall, useInstallMode } from "../model/use-install-mode.ts";
 import { InstallSteps } from "./install-steps.tsx";
@@ -26,8 +26,8 @@ export function InstallGuide({ className }: { readonly className?: string }) {
     <>
       <Collapse show={shown}>
         <div className={className}>
-          <Banner
-            icon={<IconPlusSquare size={20} />}
+          <Alert
+            media={<IconPlusSquare size={20} />}
             action={
               <span className="flex shrink-0 items-center gap-1">
                 <Button
@@ -44,7 +44,7 @@ export function InstallGuide({ className }: { readonly className?: string }) {
             }
           >
             {m.install_title()}
-          </Banner>
+          </Alert>
         </div>
       </Collapse>
       {shown && mode === "steps" && <InstallSteps open={stepsOpen} onOpenChange={setStepsOpen} />}

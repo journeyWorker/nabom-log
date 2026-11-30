@@ -155,7 +155,7 @@ scenario(
 
 scenario(
   "app.tabs.32",
-  "the bar's slide moves the translate property it is drawn with, the progress line of the growth is on the card's face, and a disclosure says 보기 and 접기",
+  "the bar's slide moves the translate property it is drawn with, the progress line of the growth is on the card's face, and what shuts an open group says 접기 (the group's own mark is the turning chevron of the Accordion)",
   async () => {
     await openApp(pageOfPlan());
     await screen.findByRole("heading", { level: 1, name: m.day_form_title_edit() });
@@ -165,7 +165,6 @@ scenario(
     expect(hidden.className).toContain("translate-y-[90px]");
     const index = readFileSync(resolve(__dirname, "../index.html"), "utf8");
     expect(index).toContain('<meta name="text-scale" content="scale" />');
-    expect(m.common_show()).toBe("보기");
     expect(m.common_fold()).toBe("접기");
   },
 );

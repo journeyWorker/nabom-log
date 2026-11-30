@@ -1,5 +1,5 @@
 import { IconClose, IconPlus } from "~/shared/ui/art/index.ts";
-import { Button, IconButton, ListRow, Pressable } from "~/shared/ui/index.ts";
+import { Button, IconButton, Item, Pressable } from "~/shared/ui/index.ts";
 import { FORCED, Specimen, Wide } from "./specimen.tsx";
 
 const VARIANTS = [
@@ -175,45 +175,45 @@ export function PressSections() {
         }}
       />
       <Wide
-        name="ListRow"
+        name="Item"
         note="Square, to the edge, 48px. A press takes the accent face; a row with a screen behind it has no mark at its end."
         cells={{
           default: (
-            <ListRow
-              leading={<IconPlus size={20} />}
+            <Item
+              media={<IconPlus size={20} />}
               title="A line of a list"
-              subtitle="and its quiet line"
+              description="and its quiet line"
               onClick={noop}
             />
           ),
           pressed: (
-            <ListRow
+            <Item
               className="bg-accent"
               title="A line of a list"
-              subtitle="pressed"
+              description="pressed"
               onClick={noop}
             />
           ),
           focus: (
-            <ListRow
+            <Item
               className={FORCED.focusInset}
               title="A line of a list"
-              subtitle="focused"
+              description="focused"
               onClick={noop}
             />
           ),
-          disabled: <ListRow title="A line of a list" subtitle="disabled" disabled />,
-          pending: <ListRow title="A line of a list" subtitle="pending" pending />,
+          disabled: <Item title="A line of a list" description="disabled" disabled />,
+          pending: <Item title="A line of a list" description="pending" pending />,
           selected: (
-            <ListRow
+            <Item
               title="A line of a list"
-              subtitle="selected"
-              trailing="2"
+              description="selected"
+              actions="2"
               selected
               onClick={noop}
             />
           ),
-          error: <ListRow title="A line of a list" subtitle="error" invalid onClick={noop} />,
+          error: <Item title="A line of a list" description="error" invalid onClick={noop} />,
         }}
       />
       <Specimen

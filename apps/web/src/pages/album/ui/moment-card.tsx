@@ -3,7 +3,7 @@ import type { MomentCard as Moment } from "@nabom/domain";
 import { EmotionFaceById, PhotoThumb } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday } from "~/shared/lib/dates.ts";
-import { ListRow } from "~/shared/ui/index.ts";
+import { Item } from "~/shared/ui/index.ts";
 
 /**
  * A day with a photo or a diary: its date, its top mood, the first two lines of the diary (or the day's line when it
@@ -15,8 +15,8 @@ export function MomentCard({ card }: { readonly card: Moment }) {
   const lines = card.diaryLines ?? (card.line === undefined ? [] : [card.line]);
   return (
     <li>
-      <ListRow
-        card
+      <Item
+        variant="card"
         aria-label={m.growth_moments_open({ date: formatShortWeekday(card.day) })}
         onClick={() => void navigate({ to: "/day/$date", params: { date: card.day } })}
         className="py-1"

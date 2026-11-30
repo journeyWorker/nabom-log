@@ -1,8 +1,8 @@
-import { ListRow } from "~/shared/ui/index.ts";
+import { Item } from "~/shared/ui/index.ts";
 
 /**
- * A field that is chosen in a sheet, as a tile (or a line in one): its name at the left, what it holds at the right, 48px.
- * `invalid` puts the value in the error colour; `locked` keeps it from
+ * A field that is chosen in a sheet, as an `Item` (a line in a tile): its name at the left, what it holds at the right,
+ * 48px. `invalid` puts the name in the error colour (the `Item`'s own state); `locked` keeps it from
  * opening. A sheet gives the focus back to this row when it closes.
  */
 export function PickRow({
@@ -22,10 +22,10 @@ export function PickRow({
   readonly indent?: boolean;
 }) {
   return (
-    <ListRow
+    <Item
       aria-label={`${label} ${value}`}
       title={label}
-      trailing={value}
+      actions={value}
       invalid={invalid}
       disabled={locked}
       onClick={onPress}

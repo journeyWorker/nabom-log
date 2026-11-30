@@ -1,15 +1,7 @@
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
-import {
-  ConfirmDialog,
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  ErrorState,
-  AppBar,
-  Skeleton,
-} from "~/shared/ui/index.ts";
+import { ConfirmDialog, Item, ErrorState, AppBar, Skeleton } from "~/shared/ui/index.ts";
 import { useRecords, type RecordView } from "../model/use-records.ts";
 import { RecordRow } from "./record-row.tsx";
 import { MotionRows } from "~/shared/ui/motion/index.ts";
@@ -48,15 +40,7 @@ export function RejectedPage() {
             onRetry={records.retry}
           />
         )}
-        {nothing && (
-          <Empty className="flex-none px-page py-10">
-            <EmptyHeader>
-              <EmptyTitle className="text-body font-normal text-muted-foreground">
-                {m.rejected_empty()}
-              </EmptyTitle>
-            </EmptyHeader>
-          </Empty>
-        )}
+        {nothing && <Item variant="card" title={m.rejected_empty()} />}
         {records.waiting.length > 0 && (
           <section className="flex flex-col gap-3">
             <h2 className="text-label font-medium text-muted-foreground">

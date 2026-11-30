@@ -3,7 +3,7 @@ import { daysLabel, plannedDays, RoutineDot } from "~/entities/routine/index.ts"
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
-import { ListRow, MoveButtons } from "~/shared/ui/index.ts";
+import { Item, MoveButtons } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
 
 /** One day of this week for a routine: whether it falls on the day, and whether its sticker is on it. */
@@ -65,15 +65,15 @@ export function RoutineListRow({
 }) {
   return (
     <MotionRow className="flex items-center border-b border-border">
-      <ListRow
+      <Item
         {...openerProps(routine.id)}
         aria-label={m.routine_open_routine({ name: routine.name })}
         onClick={onOpen}
         className="min-w-0 flex-1"
-        leading={<RoutineDot color={routine.color} className="size-sticker" />}
+        media={<RoutineDot color={routine.color} className="size-sticker" />}
         title={routine.name}
-        subtitle={daysLabel(plannedDays(routine))}
-        trailing={<WeekMarks marks={week} color={routine.color} />}
+        description={daysLabel(plannedDays(routine))}
+        actions={<WeekMarks marks={week} color={routine.color} />}
       />
       <MoveButtons
         first={first}

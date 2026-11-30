@@ -11,7 +11,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, shiftMonth, todayOf, weekdayShortLabel } from "~/shared/lib/dates.ts";
 import { formatWeekTitle } from "~/pages/calendar/model/week.ts";
-import { Banner, Button, Progress, SectionTitle } from "~/shared/ui/index.ts";
+import { Alert, Button, Progress, SectionTitle } from "~/shared/ui/index.ts";
 import { Burst, StickerStick } from "~/shared/ui/motion/index.ts";
 import {
   deviceStopsAnswering,
@@ -41,7 +41,7 @@ const today = todayOf();
 
 /** The disc of the status slot: its colour role. */
 const discOf = (button: HTMLElement): string =>
-  button.querySelector("span[aria-hidden]:not([data-slot])")?.className ?? "";
+  button.querySelector("[data-slot=status-disc]")?.className ?? "";
 
 describe("app.design.15: J-2: each emotion of the growth tab's distribution is named under its face with its days", () => {
   test("app.design.15: every emotion's name is on the screen beside its days, on one line that is cut when it is long", async () => {
@@ -63,25 +63,26 @@ describe("app.design.15: J-2: each emotion of the growth tab's distribution is n
 });
 
 describe("app.design.16: C-401: a status wears the colour role of what it says", () => {
-  test("app.design.16: the four tones of Banner are the roles warning, error, success and info, and no other", () => {
+  test("app.design.16: each tone of Alert is tinted by its colour role, and a warning and an error carry a mark of their own, not the colour alone", () => {
     const { container } = render(
       <div>
-        <Banner tone="warning">연결</Banner>
-        <Banner tone="error">잘못</Banner>
-        <Banner tone="success">잘 됨</Banner>
-        <Banner tone="info">알림</Banner>
+        <Alert tone="warning">연결</Alert>
+        <Alert tone="error">잘못</Alert>
+        <Alert tone="success">잘 됨</Alert>
+        <Alert tone="info">알림</Alert>
       </div>,
     );
-    const faces = [...container.querySelectorAll("[data-slot=alert]")].map((band) => [
-      classesOf(band).find((name) => name.startsWith("bg-")),
-      classesOf(band).find((name) => name.startsWith("text-") && name.endsWith("-foreground")),
+    const cards = [...container.querySelectorAll<HTMLElement>("[data-slot=alert]")];
+    expect(cards.map((card) => card.style.getPropertyValue("--alert-tone"))).toEqual([
+      "var(--warning-mark)",
+      "var(--destructive)",
+      "var(--brand)",
+      "var(--info-foreground)",
     ]);
-    expect(faces).toEqual([
-      ["bg-warning", "text-warning-foreground"],
-      ["bg-error", "text-error-foreground"],
-      ["bg-success", "text-success-foreground"],
-      ["bg-info", "text-info-foreground"],
-    ]);
+    expect(cards.map((card) => card.querySelector("[data-slot=alert-media] svg") !== null)).toEqual(
+      [true, true, false, true],
+    );
+    expect(cards.map((card) => card.getAttribute("role"))).toEqual([null, "alert", null, null]);
     expect(container.innerHTML).not.toMatch(/bg-selected|bg-muted/);
   });
 

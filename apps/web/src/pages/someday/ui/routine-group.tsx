@@ -2,7 +2,7 @@ import { NAME_MAX } from "@nabom/domain";
 import { daysLabel, plannedDays, RoutineDot, useRoutines } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
-import { AddLine, ListRow } from "~/shared/ui/index.ts";
+import { AddLine, Item } from "~/shared/ui/index.ts";
 import { ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
 import { TILE, TileGroup } from "./tile-group.tsx";
 
@@ -34,13 +34,13 @@ export function RoutineGroup({
           key={routine.id}
           className={`${TILE} ${selected === routine.id ? "selected-mark" : "bg-tile"}`}
         >
-          <ListRow
+          <Item
             {...openerProps(routine.id)}
             aria-label={m.routine_open_routine({ name: routine.name })}
             onClick={() => onOpen(routine.id)}
-            leading={<RoutineDot color={routine.color} className="size-sticker" />}
+            media={<RoutineDot color={routine.color} className="size-sticker" />}
             title={routine.name}
-            subtitle={daysLabel(plannedDays(routine))}
+            description={daysLabel(plannedDays(routine))}
           />
         </li>
       ))}

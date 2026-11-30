@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { ListRow } from "~/shared/ui/index.ts";
+import { Item } from "~/shared/ui/index.ts";
 import { useChildren, type Entry } from "~/entities/plan-item/index.ts";
 import { BonusMoment, useBonusMoment } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -110,7 +110,7 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
           />
         )}
         {/* the title, its tags and the way on are one button: a tap, a keyboard and a reader all open the detail */}
-        <ListRow
+        <Item
           ref={detailButton}
           {...openerProps(entry.key)}
           aria-label={m.day_detail({ title: entry.title })}
@@ -147,7 +147,7 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
               )}
             </span>
           }
-          trailing={
+          actions={
             tagged ? (
               <>
                 {postponed && entry.movedTo !== undefined && (

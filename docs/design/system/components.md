@@ -2,10 +2,10 @@
 
 이 문서를 읽으면 화면을 만들 때 쓸 부품과 그 상태를 찾고, 받은 shadcn 파일을 갱신할 때 다시 입힐 편집과 부품 사이의 약속, 검사가 막는 것을 안다. 설계의 근거는 `docs/design/ds-v2/`에 있다.
 
-**부품의 바탕은 Avara UI이고 동작은 Radix 하나다**(D92). shadcn/ui의 Radix 계열(`radix-maia`, `apps/web/components.json`)과 Avara UI(`@avara-ui`)에서 `bun run ui:add`한 파일을 `apps/web/src/shared/ui/`에 두고, 그 위에 제품 부품을 만든다. 동작과 접근성(포커스 가둠, 오버레이 밖 숨김, 키보드)은 `radix-ui`가 준다. 아직 Avara 항목으로 바꾸지 않은 스무 파일은 `@base-ui/react` 위에 있고, `headless-base`가 그 스무 파일 밖의 사용을 막는다. 날짜 격자는 `react-day-picker`(shadcn `calendar`)가 준다. React Aria와 `@internationalized/date`는 쓰지 않는다(`headless-base`). 애니메이션 라이브러리는 `motion` 하나다(`one-animation-library`, D97).
+**부품의 바탕은 Avara UI이고 동작은 Radix 하나다**(D92). shadcn/ui의 Radix 계열(`radix-maia`, `apps/web/components.json`)과 Avara UI(`@avara-ui`)에서 `bun run ui:add`한 파일을 `apps/web/src/shared/ui/`에 두고, 그 위에 제품 부품을 만든다. 동작과 접근성(포커스 가둠, 오버레이 밖 숨김, 키보드)은 `radix-ui`가 준다. `@base-ui/react`는 쓰지 않는다(`headless-base`). 날짜 격자는 `react-day-picker`(shadcn `calendar`)가 준다. React Aria와 `@internationalized/date`는 쓰지 않는다(`headless-base`). 애니메이션 라이브러리는 `motion` 하나다(`one-animation-library`, D97).
 
 - 화면(pages, widgets, features, entities, app, routes)은 `radix-ui`와 `react-day-picker`를 직접 import하지 않는다. `shared/ui`의 부품을 쓴다. 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 DOM 요소의 `onClick`도 쓰지 않는다(`interaction-via-shared-ui`). 부품의 `onClick`은 된다. `ui/*.tsx`는 파일당 400줄 이하다.
-- 부품의 props는 DOM과 Base UI의 이름이다: `onClick`, `disabled`, `open`, `onOpenChange`, `checked`, `onCheckedChange`, `onValueChange`, `pending`. 옛 이름(`onPress`, `isDisabled`, `isOpen`)을 받아 주는 어댑터는 없다.
+- 부품의 props는 DOM과 Radix의 이름이다: `onClick`, `disabled`, `open`, `onOpenChange`, `checked`, `onCheckedChange`, `onValueChange`, `pending`. 옛 이름(`onPress`, `isDisabled`, `isOpen`)을 받아 주는 어댑터는 없다.
 - 크기와 색 이름은 [tokens.md](tokens.md)에서만 고른다. 새 부품을 더할 때는 아래 "직접 만든 것"에 이유를 먼저 적는다.
 - 모든 부품과 상태를 한 화면에서 본다: 개발 서버의 `/dev/gallery`([README](README.md#갤러리)).
 
@@ -45,9 +45,9 @@
 | `NativeSelect` | 높이 44 | 기기의 선택기를 그대로 쓴다 | 매월 반복의 일(1~31, 말일) |
 | `Segmented` | 높이 44 | 하나만 고르는 줄. 라디오 그룹이라 화살표가 옮기고 고른다 | 제안/불편, 기간 |
 | `ChoiceGroup`·`Choice` | 높이 44(최소) | 호출부가 모양을 그리는 라디오 그룹. 포커스 링만 가진다 | 감정 얼굴 |
-| `ToggleGroup` | 높이 44(최소) | 단일 선택이 기본, `multiple`로 여럿. `aria-pressed` | 카테고리·색 고르기 |
+| `ToggleGroup` | 높이 44(최소) | `type="single"`(한 번 고른 것은 다시 눌러도 남는다)이나 `type="multiple"`. 고른 칸은 `data-state="on"` | 카테고리·색·요일 고르기 |
 | `RoundCheck`, `Checkbox` | 지름 28(`mark`)·`sticker` | `checked`, `onCheckedChange` | 일정 고르기, 추천 올리기 |
-| `TimePickerSheet` | 휠 줄 44 | 오전·오후, 시, 분(5분 단위) 세 휠과 시·분 숫자 칸 둘, `완료`. 끝에는 `끝 시각 비우기`. 시트 안의 휠은 시트의 끌어 닫기에서 빠진다 | 시작·끝 고르기 |
+| `TimePicker`, `TimePickerSheet` | 줄 44, 다섯 줄이 보이는 칸 | 오전·오후, 시, 분(5분 단위) 세 칸(`listbox`)과 `완료`. 손가락으로 돌리면 가운데 줄이 고른 값이고, 화살표·Home·End·숫자로도 고른다. 끝에는 `끝 시각 비우기`. 칸 위의 끌기는 시트를 끌지 않는다 | 시작·끝 고르기 |
 | `ExternalLink` | 최소 높이 44 | `http(s)` 주소를 새 탭으로(`noopener noreferrer`). 읽는 이름에 새 탭을 말한다 | 메모의 주소 |
 | `DayCalendar` | 칸은 달력 탭과 같은 `DayCell`(D60) | 위아래로 이어 스크롤, 좌우 쓸기로 한 달, 탭이 곧 선택(`day`), 시작–끝(`range`), 보기만(`look`) | 달력 탭과 날짜를 고르는 모든 곳(D63) |
 | `FilePick` | 트리거가 정한다 | 기기의 파일 고르기 | 사진 추가, 기록 가져오기 |
@@ -83,7 +83,7 @@
 ### Button
 
 - 모양 `variant`가 눈을 끄는 세기를 정한다([tokens.md](tokens.md)의 "눈을 끄는 층"): `default`는 채운 초록(주 동작, 한 화면에 하나), `secondary`는 도토리 옅은 면(**보너스·보상이 걸린 동작에만**: `더 해냄 붙이기`), `outline`은 card 면에 1px 선(그 밖의 보조 동작), `ghost`는 글자만(목록 줄의 동작과 묶음 옆의 이동), `destructive`는 채운 빨강이고 확인 창에서만 쓴다. `destructive-text`는 붉은 글자만 있는 위험한 동작이고 **위험한 동작이 하나뿐인 화면**(일정 상세의 `삭제`)에만 둔다. 목록의 줄마다 있는 `폐기`, 초대 `취소`, 거절된 기록의 `지우기`는 `ghost`다.
-- `size`: `touch`(h-44, 화면의 기본), `primary`(h-52, `font-bold`, 주 동작과 같이 쓰면 `shadow-press`), 아이콘은 `icon-touch`(44). shadcn의 `default`(36), `sm`(32), `xs`(24), `lg`(40)와 `icon`류는 44px에 못 미치므로 화면은 `touch`나 `primary`를 쓴다. 크기를 안 주면 36px이 된다(검사가 막지 않고, 테스트가 모든 화면의 누를 곳을 읽는다 — `app.design.10`).
+- `size`: `touch`(h-44, 화면의 기본), `primary`(h-54, `font-bold`, 눌림 턱 없는 초록 알약, D96), 아이콘은 `icon-touch`(44). shadcn의 `default`(36), `sm`(32), `xs`(24), `lg`(40)와 `icon`류는 44px에 못 미치므로 화면은 `touch`나 `primary`를 쓴다. 크기를 안 주면 36px이 된다(검사가 막지 않고, 테스트가 모든 화면의 누를 곳을 읽는다 — `app.design.10`).
 - **`pending`**(기다리는 버튼): `shared/ui/index.ts`의 `Button`은 `waiting-button.tsx`의 것이다. 누르면 무엇을 기다리는 버튼은 `pending={기다리는 중인가}`(true나 false)를 받는다. 기다리는 동안 클릭도 폼의 Enter도 가지 않고(`aria-disabled`, 포커스는 남는다), `aria-busy`가 붙고, 채움과 글자가 40%로 옅어지고, 글자 옆에 도는 표시가 붙는다. 표시는 글자의 폭 밖에 있어서 기다림이 시작되고 끝날 때 글자가 움직이지 않는다. 기다림이 끝나면 표시는 투명으로 자리만 남는다. 화면은 버튼에 기다림의 모양을 따로 그리지 않는다. **양식도 함께 잠긴다**: 버튼의 `<form>`(양식이 `<form>`이 아닌 화면은 `PageShell`의 본문, 곧 `data-form-scope`) 안의 다른 칸과 버튼이 50%로 옅어지고(`[data-locked]`), 포커스도 키도 누름도 받지 않고(`inert`, 글 칸은 읽기 전용, 버튼은 `disabled`, 라디오·토글은 `aria-disabled`), 양식은 `aria-busy`가 된다. 쓴 글은 지워지지 않고, 기다림이 끝나면(성공이든 저장되지 않았든) 모두 풀리며 잠기던 때 포커스가 있던 칸은 포커스를 되찾는다.
 - 기다리는 핸들러가 이중 제출을 막는 것은 `useSingleFlight`가 따로 맡는다: 두 번째 눌림이 첫 눌림이 그려지기 전에 오면 `pending`만으로는 막지 못한다.
 
@@ -94,8 +94,8 @@
 
 ### 층과 시트
 
-- `FullLayer`는 위의 층이 모달이어서 뒤(탭 막대 포함)를 읽는 이도 Tab도 닿지 못하게 숨기고(`aria-hidden`), 포커스는 안(첫 조작 대상인 뒤로)으로 갔다가 닫히면 열었던 칸으로 돌아오고, Esc로 닫힌다. 바깥을 누르는 일은 없다. 탭 막대(`z-30`)를 덮고(`z-35`) 페이지(`z-40`) 아래다. `className`이 종이(스크롤하는 요소 자체)다. 아이폰의 키보드가 레이아웃을 줄이지 않으므로 `VisualViewport`의 높이에 맞춘다. `still`이면 종이와 머리는 제자리이고 `FullLayerBody`(머리 아래)만 오른쪽에서 들어온다. 닫히는 동안 보일 내용은 부르는 쪽이 쥐고 있어야 한다.
-- `BottomSheet`는 Base UI `Drawer`(shadcn `drawer.tsx`) 위에 바닥 고정, 폰 폭, 위 모서리, 손잡이 36×4, safe area, 키보드(`VirtualKeyboardProvider`), 90% 안 스크롤을 입힌 것이다. 이름은 `DrawerTitle`이 붙인다. 포털에 `data-top-layer`를 달아 `PageShell`이 inert로 만들지 않게 한다.
+- `FullLayer`는 위의 층이 모달이어서 뒤(탭 막대 포함)를 읽는 이도 Tab도 닿지 못하게 숨기고(`aria-hidden`), 포커스는 안(첫 조작 대상인 뒤로)으로 갔다가 닫히면 열었던 칸으로 돌아오고, Esc로 닫힌다. 바깥을 누르는 일은 없다. 탭 막대(`z-30`)를 덮고(`z-35`) 페이지(`z-40`) 아래다. `className`이 종이(스크롤하는 요소 자체)다. 아이폰의 키보드가 레이아웃을 줄이지 않으므로 `VisualViewport`의 높이에 맞춘다. 닫히는 동안 보일 내용은 부르는 쪽이 쥐고 있어야 한다.
+- `BottomSheet`는 Avara `ui-sheet`(Radix `Dialog`) 위에 바닥 고정, 폰 폭, 위 모서리(`sheet`), 손잡이 36×4, safe area, 90% 안 스크롤을 입힌 것이다. 끌어 닫기는 `motion`의 drag(`useSheetDrag`)이고, 키보드 위로 붙기는 VisualViewport(`useVisibleArea`)가 준다. 이름은 `DrawerTitle`이 붙인다. 포털의 각 부분에 `data-top-layer`를 달아 `PageShell`이 inert로 만들지 않게 하고, 토스트를 누르는 일은 시트 바깥으로 치지 않는다(`keepToasts`).
 
 ### 탭 막대와 옆 내비게이션
 
@@ -193,7 +193,7 @@
 | 파일 | 편집 | 이유 |
 |---|---|---|
 | `button.tsx` | `size`에 `touch`(`h-11 gap-2 px-5 text-sm`), `primary`(`h-target-primary gap-2 px-6 text-base font-bold`), `icon-touch`(`size-11`)를 더했다 | 누르는 곳 44px, 주 동작 52px. 받은 `default`·`sm`·`xs`·`lg`·`icon`은 그대로 둔다 |
-| `button.tsx` | `compoundVariants`로 `default`+`primary`에 `shadow-press active:translate-y-[3px] active:shadow-none disabled:shadow-none data-pending:shadow-none`을 더했다 | 눌리는 주 동작. 누르거나 기다리면 가장자리가 사라진다 |
+| `button.tsx` | Avara `ui-button`(Radix `Slot`)을 알약(`rounded-full`)·눌림 0.98·`ring` 포커스 링 하나로 고치고, 모양 없는 `Pressable`을 같은 파일의 누름 바탕으로 합쳤다. `asChild`로 링크가 된다 | 누르는 모든 것이 같은 답을 하고 포커스 링과 누름 크기가 한 곳에 있다. 주 동작의 눌림 턱은 뺐다(D96) |
 | `button.tsx` | `destructive-text` 변형(붉은 글자, 눌림·호버 면은 `muted`)을 더했다 | brief ds-base F3: 위험한 동작은 붉은 글자이고 채우는 것은 확인 창뿐이다 |
 | `button.tsx` | `destructive`를 옅은 면(`bg-destructive/10 text-destructive …`)에서 `bg-destructive text-background hover:bg-destructive/90 focus-visible:ring-destructive/30`의 채운 면으로 바꿨다 | 옅은 면은 dark에서 글자 대비가 모자랐고, 위험한 동작은 확인 창에서만 채운다는 규칙의 면이다 |
 | `native-select.tsx` | `size="touch"`를 더했다(`data-[size=touch]:h-11 pl-4 text-base`) | 44px, 16px 글자 |
@@ -230,18 +230,18 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 | `Button` (`waiting-button.tsx`) | `button.tsx`의 `Button`에 기다리는 모습을 입힌 것. `shared/ui/index.ts`가 내보내는 `Button`이 이것이다 | 기다리는 버튼이 열 곳이 넘는데 모양이 활성 그대로라 다시 눌러도 되는 것처럼 보였다. shadcn 파일은 고치지 않는다 |
 | `Pressable`, `ListRow` | 모양 없는 누름 대상, 눌리는 한 줄([위](#pressable과-listrow)) | 같은 상태 모양을 화면마다 다시 적었다. 눌리는 줄·칸·표시의 44px과 포커스 링을 한 곳에 둔다 |
 | `IconButton` | `aria-label`을 반드시 받는 `Button size="icon-touch"`. `outline`은 `pen` 테두리 | 이름 없는 아이콘 버튼을 타입으로 막는다 |
-| `FullLayer`, `FullLayerBody` | Base UI `Dialog` 위의 전체 화면 모달 층([위](#층과-시트)) | 일 보기 층, 사진 뷰어, 달의 한 장이 같은 층이 필요하다. 탭 막대를 덮는다 |
-| `BottomSheet` | Base UI `Drawer` 위의 바닥 시트([위](#층과-시트)). 호출부는 `open`·`onOpenChange`·`DrawerTitle`이다 | 시트를 여러 곳에서 연다. shadcn `DrawerContent`는 떠 있는 카드 모양이어서 `Viewport`·`Popup`을 직접 조립했다. 끌어 닫기의 기준은 Base UI의 값이라 높이의 50% 또는 500px/s이고 30%가 아니다 |
-| `ConfirmDialog` | shadcn `AlertDialog`의 머리·푸터·버튼을 세로로 쌓고 동작마다 한 줄 설명을 붙인 것. 150ms로 0.96에서 커지고 100ms에 나간다(CSS transition) | `이 날만 삭제`/`전체 삭제`처럼 동작 버튼이 여러 개이고 각각 설명이 필요하다 |
-| `Toasts`/`showToast` | Base UI `Toast`의 매니저와 `bg-pen` 면 | shadcn의 `toast`는 카드를 겹쳐 쌓는 모양이다. 우리는 탭 막대 바로 위에 한 줄씩 뜨고 시트가 열리면 시트 위로 옮겨 간다 |
+| `FullLayer` | Avara `dialog`(full) 모양의 Radix `Dialog` 위 전체 화면 모달 층([위](#층과-시트)) | 일 보기 층, 사진 뷰어, 달의 한 장이 같은 층이 필요하다. 탭 막대를 덮는다 |
+| `BottomSheet` | Avara `ui-sheet` 위의 바닥 시트([위](#층과-시트)). 호출부는 `open`·`onOpenChange`·`DrawerTitle`이다 | 시트를 여러 곳에서 연다. Radix에는 끌기와 키보드가 없어서 `motion` drag와 VisualViewport로 입혔다(`vaul`은 쓰지 않는다). 높이의 50% 또는 500px/s를 넘겨 놓으면 닫힌다 |
+| `ConfirmDialog` | Avara `modal`(confirmation)을 Radix `AlertDialog` 위에 올린 것: 경고 표시, 제목, 한 줄, 버튼. 동작이 하나면 `취소` 옆에, 여럿이면 세로로 쌓고 동작마다 한 줄 설명을 붙인다. 150ms로 0.96에서 커지고 100ms에 나간다(`tw-animate-css`) | `이 날만 삭제`/`전체 삭제`처럼 동작 버튼이 여러 개이고 각각 설명이 필요하다 |
+| `Toasts`/`showToast` | Avara `sonner`의 모듈 저장소와 `bg-pen` 면 | shadcn의 `toast`는 카드를 겹쳐 쌓는 모양이다. 우리는 탭 막대 바로 위에 한 줄씩 뜨고 시트가 열리면 시트 위로 옮겨 간다 |
 | `Banner` | shadcn `Alert`를 한 줄로 배치한 것. `tone`은 색 역할의 이름이다: `warning`(지나갈 수 있는 막힘), `error`(잘못된 것), `success`, `info`(기본) | `Alert`의 action은 모서리에 절대 위치로 붙는 작은 버튼이다. 우리는 글 옆의 44px 버튼이다. 색이 회색 한 가지가 아니라 말하는 것의 역할색이다 |
 | `StatusSlot`·`StatusProvider`·`useStaleMark`(`status-slot.tsx`) | 머리줄의 상태 자리. 앱 틀(`DeviceStatus`)이 기기의 상태를 한 번 제공하고 모든 머리줄이 같은 것을 보인다. 화면은 "마지막으로 본 모습"을 `useStaleMark`로 알린다 | 상태 띠가 화면 아래에 떠서 아래 줄을 가렸고, 머리줄 아래로 옮기자 본문이 밀려 누르려던 줄이 바뀌었다(C-408을 뒤집는다). 어느 쪽도 아닌 고정 자리 |
 | `Burst`(`motion/burst.tsx`) | 꿀색·초록 조각이 한 점에서 터져 300ms에 사라지는 순간 부품([motion.md](motion.md)). 조각은 스티커 밖 12px까지(`reach` 26) 퍼지고 `z-10`·`overflow-visible`이라 갇히지 않는다 | 스티커가 붙는 순간(조각 3개)과 뒤의 완료 장면(조각 12개)이 쓴다 |
 | `MotionRows`(`motion/row.tsx`) | `MotionRow`들의 목록. 줄 하나가 나가면 접히고, 목록 전체가 다른 줄로 바뀌면 옛 줄 없이 바로 바뀐다 | 읽어 온 목록의 id가 기기의 것과 다르면 옛 줄 전부가 접히며 새 줄과 한 화면에 있었다(루틴 관리에서 두 벌로 보였다) |
 | `form-lock.ts`(`shared/lib`) | 기다리는 버튼의 양식에서 다른 칸과 버튼을 잠근다(`inert`, 읽기 전용, `aria-disabled`, 50%) | 기다리는 동안 버튼만 옅고 글이 더 쳐지던 칸을 막는다 |
 | `ErrorState` | `Empty`에 제목, 한 문장, `다시 시도`를 고정한 것 | 읽기 오류가 여섯 곳이고 문구 구조(원인 + 다음 행동)가 같다 |
-| `TextField`, `TextArea` | Base UI `Field`가 라벨·입력·invalid를 잇고 shadcn `Field`/`Label`/`Input`/`Textarea`/`FieldError`가 배치한다 | 오류 문장을 `aria-describedby`로 이어야 한다. 값은 `value`·`onValueChange(value: string)` |
-| `Segmented` | Base UI `Radio`로 만든 하나만 고르는 줄. 고른 것은 `bg-secondary` + `border-primary` | shadcn `ToggleGroup`의 선택 모양이 제출 버튼과 같은 채움이라 한 화면에 주 동작이 둘로 보였다. 라디오 그룹이라 Tab이 한 번 들어가고 화살표가 옮기며 고른다 |
+| `TextField`, `TextArea` | `htmlFor`·`aria-invalid`·`aria-describedby`로 라벨·입력·오류를 잇고 shadcn `Field`/`Label`(Radix)/`Input`/`Textarea`/`FieldError`가 배치한다. 입력 면은 Avara `input`(default)이다 | 오류 문장을 `aria-describedby`로 이어야 한다. 값은 `value`·`onValueChange(value: string)` |
+| `Segmented` | Radix `RadioGroup`으로 만든 하나만 고르는 줄. 모양은 Avara `toggle-group`(segmented)의 오목한 띠이고 고른 표시는 `selected-mark` 하나가 미끄러진다 | shadcn `ToggleGroup`의 선택 모양이 제출 버튼과 같은 채움이라 한 화면에 주 동작이 둘로 보였다. 라디오 그룹이라 Tab이 한 번 들어가고 화살표가 옮기며 고른다 |
 | `RoundCheck` | 둥근 체크. dark에서 `Checkbox`의 `dark:bg-input/30`이 꺼진 칸처럼 보이는 것을 덮는다 | 호출 쪽에서 덮는다. `checked`, `onCheckedChange` |
 | `RoundAction` | 원 64 + 라벨 | 미룸 시트의 큰 선택지. shadcn에 없다 |
 | `DayCalendar` | `widgets/day-calendar`. 달은 위아래로 이어 붙은 한 줄(오늘 앞뒤 100년)이고 창 가까운 달만 그린다. 달 이름 줄(32px) + 그 달의 주 + 아래 8px가 한 달의 높이라 스크롤 높이를 그리기 전에 안다 | 칸은 `DayCell`이라 달력 탭과 같은 내용(일정·이벤트·루틴 점·감정·사진·공휴일·비)이 보인다. `LocalDate` 문자열만 쓴다 |
@@ -249,7 +249,7 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 | `Progress`(받은 것) 사용 | `pages/backup/ui/progress-line.tsx`가 라벨과 `done/total`을 붙인다. 퍼센트 글자는 쓰지 않는다 | |
 | `NativeSelect` 사용 | 기기의 선택기를 쓴다. 선택지가 32개(1~31과 말일)인 한 번 쓰는 선택이다. iOS Safari와 Android Chrome의 기본 선택기가 이 길이를 가장 잘 다루고 큰 글자 설정과 보조기술도 기기가 맞춰 둔다. 목록·가상화·키보드를 다시 만들지 않는다. 선택지가 짧고 모양이 중요한 곳(카테고리 5종)은 `ToggleGroup`을 쓴다 | |
 | `native-field.tsx` | `NativeSelect`에 입력 면(`card`)을 입히는 얇은 래퍼 | 받은 `native-select`의 호버·dark 색이 우리 입력 면을 덮는다 |
-| `TimePickerSheet`, `wheel-picker.tsx` | `@ncdai/react-wheel-picker` 1.2.3을 `shared/ui`의 어댑터 한 파일에서만 import해 `Wheels`로 내보낸다(`headless-base`가 지킨다). 시트가 `BottomSheet`에 담는다 | 시각을 세 줄로 굴려 고른다. 라이브러리는 role·이름·값을 내지 않으므로 휠은 통째로 `aria-hidden`이고 같은 시각을 이름 있는 `시`·`분` 숫자 칸이 읽힌다(TalkBack·VoiceOver 실기기는 확인하지 못했다) |
+| `TimePicker`, `TimePickerSheet` | Avara `time-picker`의 칸을 `scroll-snap` 44px 줄로 고친 것. 시트가 `BottomSheet`에 담는다 | 시각을 세 칸으로 굴려 고른다. 칸이 `listbox`이고 고른 줄이 `aria-activedescendant`라 키보드와 낭독기가 같은 칸에서 고른다(D80, D99). 휠 패키지는 지웠다(TalkBack·VoiceOver 실기기는 확인하지 못했다) |
 | `ExternalLink`, `PageFoot` | 바깥 주소 한 줄, 화면의 고정 막대 안 | 메모의 주소, 일정 화면의 `저장` |
 | `Follow`(`shared/ui/motion`) | 목록 아래에 서는 것(한 줄 추가 칸과 그 아래 섹션)을 감싸 목록이 길어질 때 새 자리로 200ms ease-out로 옮겨 준다. `Collapse`는 `opens`·`closes`로 길이를 받는다(시간 줄, 끝 날짜 줄, 오류 줄, 메모의 주소 목록 200ms) | D40: 사용자가 일으킨 줄과 펼침은 둘레가 같은 길이로 자리를 내주고 되돌려 준다 |
 | `SaveSlot` | 이미 있는 것을 여는 폼의 `저장`. 사용자가 바꾼 순간에 생기고(높이가 200ms ease-out로 열린다) 바꾼 것을 되돌리면 나간다. 폼의 간격(`gap` 속성 3·4·5로 폼의 `gap-N`을 말해 준다)은 슬롯 안쪽으로 들어가 간격과 단추가 한 길이로 열린다(`-mt-N` + `pt-N`: 아래 줄이 첫 프레임에 뛰지 않는다, `app.design.41`). 화면에 `저장`을 스크롤해 보이는 것은 열린 뒤 한 번뿐. 움직임 줄이기에서는 바로 | D40: 사용자가 일으킨 요소는 생겨도 되고 둘레가 부드럽게 자리를 내준다. 자리를 미리 비워 두던 쪽은 없앴다(`save-slot-dom.test.tsx`, `design-save-slot-browser.test.ts`) |
@@ -295,18 +295,18 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 
 ## 동작이 바뀐 점
 
-기반을 React Aria에서 Base UI로 바꾸면서 모양이 아니라 동작이 달라진 곳이다.
+기반을 React Aria에서 Base UI로, 다시 Radix로 바꾸면서 모양이 아니라 동작이 달라진 곳이다.
 
 - **`ConfirmDialog`**: 바깥을 눌러도 닫히지 않는다(묻는 창은 답한다). 취소 버튼과 Esc로 닫는다. 열릴 때 포커스는 위험한 버튼이 아니라 패널로 간다.
-- **토스트**: 위치(탭 막대 위, 시트가 열리면 시트 위), 6초(되돌리기)·5초, 둘까지는 그대로다. 달라진 것: 사라질 때 남은 토스트가 미끄러져 내려오는 움직임이 없다(바로 내려앉는다). 세 번째가 오면 가장 오래된 것이 숨고 숨은 동안에도 타이머가 흐른다. 밀어서 닫기는 꺼 두었다. F6으로 토스트 영역에 들어간다. 요소는 `role="status"`다(`dialog`가 아니다).
-- **버튼 `pending`**: 네이티브 `disabled`가 아니라 `aria-disabled`(`focusableWhenDisabled`)로 포커스를 지킨다.
+- **토스트**: 위치(탭 막대 위, 시트가 열리면 시트 위), 6초(되돌리기)·5초, 둘까지는 그대로다. 달라진 것: 사라질 때 남은 토스트가 미끄러져 내려오는 움직임이 없다(바로 내려앉는다). 세 번째가 오면 가장 오래된 것이 숨고 숨은 동안에도 타이머가 흐른다. 손가락·포인터·포커스가 영역에 있는 동안 타이머가 선다. 밀어서 닫기는 없다. 영역은 `aria-live`라 모달이 열려도 낭독기에서 숨지 않는다. F6으로 토스트 영역에 들어간다. 요소는 `role="status"`다(`dialog`가 아니다).
+- **버튼 `pending`**: 네이티브 `disabled`가 아니라 `aria-disabled`로 포커스를 지키고 클릭(그래서 양식 제출도)을 취소한다.
 - **날짜 고르기**: 달력 탭의 달력과 같은 `DayCalendar`다. 못 고르는 날(`min`, `max`)은 흐리고 눌리지 않고, 정하지 않으면 지난 날도 고른다. 오늘은 초록 면, 고른 날은 `selected-mark`이고 오늘이 고른 날이면 고른 모양 하나만 그린다.
 - **시트**: `data-react-aria-top-layer` 우회가 없어졌다. 시트 이름은 `DrawerTitle`이 `aria-labelledby`로 이어 준다. 포털에는 `data-top-layer`가 있다.
-- **층**: 일 보기 층의 뒤는 `inert`가 아니라 Base UI 모달이 `aria-hidden`으로 숨긴다. 탭 막대를 덮는 일은 `z-35`가 맡는다. 처음부터 열려 그려진 층(새로고침, 돌아오기)에는 들어오는 움직임이 없다.
+- **층**: 일 보기 층의 뒤는 `inert`가 아니라 Radix 모달이 `aria-hidden`으로 숨긴다. 탭 막대를 덮는 일은 `z-35`가 맡는다. 처음부터 열려 그려진 층(새로고침, 돌아오기)에는 들어오는 움직임이 없다.
 - **`PageShell`**: 시트·토스트 포털을 inert로 만들지 않는 표시가 `data-top-layer`다.
-- **감정 얼굴**: `ChoiceGroup`·`Choice`(Base UI 라디오 그룹)다. 선택은 부모가 쥐고, 고른 얼굴을 다시 누르면 해제한다(라디오는 값이 바뀌지 않으므로 그 누름은 `onClick`이 받는다).
+- **감정 얼굴**: `ChoiceGroup`·`Choice`(Radix 라디오 그룹)다. 선택은 부모가 쥐고, 고른 얼굴을 다시 누르면 해제한다(라디오는 값이 바뀌지 않으므로 그 누름은 `onClick`이 받는다).
 - **`Segmented`**: 라디오 그룹이라 Tab이 한 번 들어가고 화살표가 옮기며 고른다.
-- **`Progress`**: 막대에 `transition-all`이 붙는다. 총합이 0이면 가득 찬 막대다.
+- **`Progress`**: 막대는 값 그대로이고 움직이지 않는다(D83). 총합이 0이면 가득 찬 막대다.
 - **`FilePick`**: `onFilesChange(files: File[])`이고 고르지 않으면 불리지 않는다.
 
 [INFERENCE] `hover:`는 hover가 되는 포인터에서만 켜진다. iOS Safari의 `:active`가 `<button>`에서 켜지는지는 기기에서 확인하지 못했다.

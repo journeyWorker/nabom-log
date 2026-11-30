@@ -18,7 +18,7 @@
 
 - 화면 요소를 만들거나 고칠 때 Avara에 같은 일을 하는 항목이 있으면 그것을 쓴다. 우리 것을 새로 만들거나 남기려면 Avara에 대응 항목이 없거나 우리 동작을 그 위에 입힐 수 없다는 이유를 보고에 적는다.
 - 설치는 `bun run ui:add @avara-ui/<이름>`(또는 클론의 `public/r/<이름>.json` 경로)으로 한다. 이 명령이 Avara가 정한 경로(`components/custom`, `lib`)를 `src/shared/ui/avara/`, `src/shared/lib/avara/`로 옮기고, 같은 이름의 파일은 덮어쓰고, import를 고치고, `@radix-ui/react-*`를 `radix-ui`로 고쳐 쓴다. `--dry-run`으로 먼저 무엇이 들어오는지 본다. 설치한 파일에서 고른 변형만 남기고 고쳐서 `shared/ui`의 컴포넌트로 삼는다. 감싸기만 하는 파일을 따로 두지 않는다.
-- 동작 primitive는 Radix(`radix-ui`, 루트 `catalog`의 한 패키지)다. 겹쳐 뜨는 요소(시트, 확인 창, 전체 화면 층)는 Avara의 생김새를 Radix Dialog·AlertDialog 위에 올려 포커스 가둠과 복귀를 지킨다. 화면 파일은 Radix를 직접 import하지 않고 `shared/ui`만 한다(`headless-base`). `@base-ui/react`는 아직 바꾸지 않은 `shared/ui` 스무 파일에만 남아 있고(`.dependency-cruiser.cjs`의 목록), 새 파일은 쓰지 못하며 단계 1이 끝나면 걷어 낸다.
+- 동작 primitive는 Radix(`radix-ui`, 루트 `catalog`의 한 패키지)다. 겹쳐 뜨는 요소(시트, 확인 창, 전체 화면 층)는 Avara의 생김새를 Radix Dialog·AlertDialog 위에 올려 포커스 가둠과 복귀를 지킨다. 화면 파일은 Radix를 직접 import하지 않고 `shared/ui`만 한다(`headless-base`). `@base-ui/react`는 어느 파일도 쓰지 않는다(`headless-base`).
 - 애니메이션 라이브러리는 `motion` 하나다. Motion 빌드(`<이름>-motion`)가 있으면 그것을 설치하고, GSAP만 있는 항목은 들이지 않는다. `gsap`은 어디서도 import하지 못한다(`one-animation-library`, D97). 가져온 항목의 CSS 전환·keyframes와 Radix의 `data-state` 여닫기 애니메이션은 쓴다.
 - 색, 모서리, 글꼴, 길이와 곡선은 `tokens.css`의 토큰이다. Avara 테마 프리셋과 `*-theme.ts`의 색 이름은 쓰지 않고, 박힌 색은 토큰으로 바꾼다. 우리가 정한 동작(D40 밀림 금지, 고른 표시 `selected-mark`(D60), 날짜 고르기는 `DayCalendar`(D63), 적는 줄(D70·D79), 하루 시작, 오프라인 상태, 움직임 줄이기, 44px 누름 대상)은 가져온 컴포넌트에 커스텀으로 입힌다.
 - 같은 일은 같은 컴포넌트 하나다. 그 하나를 Avara 것으로 바꾸는 것은 좋고, 같은 일에 둘을 두지 않는다. Avara 항목으로 바꿀 때는 옛 컴포넌트를 같은 PR에서 지운다.

@@ -11,7 +11,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 - `prefers-reduced-motion`이면 이동, 회전, 크기 변화, 선 그리기를 뺀다. 상태 변화는 남는다: 스티커는 붙은 모습으로, 화살표는 다 그려진 모습으로 바로 나타난다. CSS는 `index.css`의 전역 규칙이, `motion`은 `MotionConfig reducedMotion="user"`와 `useReducedMotion`(선 그리기)이 맡는다.
 - 제품 고유의 움직임(스티커 붙기, 펜 화살표, 줄의 자리 바뀜과 접힘, 손가락을 따라가는 것)은 `motion`이 한다. 나가는 것은 `AnimatePresence`의 exit, 연속 동작은 `animate` 시퀀스다. 이름 있는 것은 `shared/ui/motion`에 있고 스프링은 `motion/tokens.ts`다. 움직이지 않는 스티커는 `motion` 없이 기울어진 `<span>`이다. 한 화면에 수십 개이기 때문이다.
 - 애니메이션 라이브러리는 `motion` 하나다. `gsap`은 어디서도 쓰지 않는다(`one-animation-library`). 가져온 Avara 항목의 CSS 전환과 keyframes, Radix가 다는 `data-state`에 붙이는 `tw-animate-css`의 `animate-in`·`animate-out`은 쓴다(D97이 D26의 'CSS keyframes 금지'를 풀었다). 움직임 줄이기는 그대로 지킨다.
-- **부품의 열림과 닫힘은 CSS transition이다**(D38으로 D26의 범위를 이렇게 고쳤다). 아직 Base UI 위에 있는 부품은 Base UI가 `data-starting-style`·`data-ending-style`을 달아 주므로, 바닥 시트·확인 창·토스트·전체 화면 층은 `transform`과 `opacity`의 transition으로 들어오고 나간다. 열리다 닫혀도 중간에서 매끄럽게 되돌아간다. 길이(200ms 들어옴, 150ms 나감)·ease·`motion-reduce`는 위 규칙 그대로다. 바닥 시트의 손가락 끌기는 Base UI가 CSS 변수(`--drawer-swipe-movement-y`, `--drawer-swipe-strength`)로 내보낸다.
+- **겹쳐 뜨는 부품의 열림과 닫힘은 Radix의 `data-state`와 `tw-animate-css`, 바닥 시트와 토스트는 `motion`이다**(D97). 확인 창과 전체 화면 층은 `data-state="open"`·`"closed"`에 `animate-in`·`animate-out`을 달고, Radix는 나가는 애니메이션이 끝난 뒤에 지운다. 바닥 시트는 손가락으로 끌리므로 들어옴·나감·끌기를 한 `motion` 값(`y`)으로 움직이고, 토스트는 `AnimatePresence`로 들어오고 나간다. 길이(200ms 들어옴, 150ms 나감)·ease·움직임 줄이기는 위 규칙 그대로다.
 
 ## 이름 있는 움직임
 
@@ -109,7 +109,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 | 올라옴 | `translateY` 100% → 0, `opacity` 0 → 1, 200ms ease-out (CSS transition) |
 | 배경 | `scrim`의 `opacity`, 들어올 때 150ms ease-out, 나갈 때 100ms ease-in. 끄는 동안은 끈 만큼 옅어진다 |
 | 내려감 | 150ms ease-in. 손가락으로 던져 닫을 때는 놓은 속도가 빠를수록 짧아진다(최소 75ms) |
-| 끌어 닫기 | 시트 어디서든 손가락을 1:1로 따라온다. 본문이 스크롤돼 있으면 본문이 스크롤되고, 맨 위에서 아래로 끌면 시트가 내려간다. 높이의 **50%**를 넘게 끌거나 500px/s를 넘게 튕기면 닫히고, 아니면 200ms ease-out으로 돌아온다. 50%와 돌아오는 곡선은 Base UI의 값이라 바꿀 수 없다(30%와 spring이 아니다) |
+| 끌어 닫기 | 손잡이에서, 또는 본문이 맨 위일 때 본문에서 아래로 끌면 손가락을 1:1로 따라온다(`motion` drag). 본문이 스크롤돼 있으면 본문이 스크롤되고, 본문 위의 첫 움직임이 위쪽이면 본문이 스크롤된다. 높이의 **50%**를 넘게 끌거나 500px/s를 넘게 튕기면 닫히고, 아니면 튀지 않는 spring(`press`)으로 돌아온다. 시간 칸 위의 끌기는 시트를 끌지 않는다 |
 | 키보드 | 소프트 키보드가 올라오면 시트가 키보드 위로 올라붙고(`translate`, 전환 없음) 높이는 남은 보이는 영역의 90%까지다. 입력은 본문 안에서 보이게 스크롤된다 |
 | 높이 변화 | 내용 높이가 바뀌면 본문 높이가 200ms ease-out으로 미끄러진다(`useSheetFit`. 높이를 움직이는 유일한 곳) |
 | 접근성 | focus는 시트로 들어가고(자동 focus 입력이 있으면 그 입력) 닫으면 연 줄로 돌아온다. 배경 탭과 Esc로 닫힌다. 움직임 줄이기에서는 전환 없이 나타나고 사라진다 |
@@ -126,7 +126,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 
 하루 페이지는 종이 바탕과 머리줄(뒤로 + 날짜)이 제자리에 서고 그 아래 본문만 오른쪽에서 밀려 들어오고(200ms ease-out) 닫을 때 150ms ease-in으로 나간다. 머리줄은 움직이지 않는다. 탭 본문은 움직이지 않고 고른 표시(탭 알약, `selected-mark`)만 누른 곳으로 200ms 이어서 움직인다(D86, 위의 '고른 표시가 움직일 때').
 
-글을 쓰거나 여러 칸을 고치는 화면(`PageShell`, D32)도 같은 문법이다: 종이 바탕과 머리줄(`AppBar`)은 제자리에 있고 본문만 오른쪽에서 200ms ease-out로 들어오고 150ms ease-in으로 나간다(본문은 화면 오른쪽 끝 밖에서 시작하고 끝나며 `overflow-x-clip`이 거기서 자른다). 하루 페이지 층은 달력이 뒤에 남지만 이 화면들은 라우트가 바뀌어 이전 화면이 먼저 사라진다; 둘 다 종이가 뒤를 바로 덮는다(`FullLayer`의 `still`, 움직이는 것은 `FullLayerBody`). 층은 Base UI 모달이라 `data-starting-style`로 들어오고 `data-ending-style`로 나간다. 처음부터 열려 그려진 층(새로고침, 돌아오기)은 들어오는 움직임 없이 그냥 있고, 층의 스크롤과 열었던 요소의 포커스가 돌아온다. 브라우저 뒤로 가기나 가장자리 스와이프로 나갈 때는 나가는 움직임이 없다.
+글을 쓰거나 여러 칸을 고치는 화면(`PageShell`, D32)도 같은 문법이다: 종이 바탕과 머리줄(`AppBar`)은 제자리에 있고 본문만 오른쪽에서 200ms ease-out로 들어오고 150ms ease-in으로 나간다(본문은 화면 오른쪽 끝 밖에서 시작하고 끝나며 `overflow-x-clip`이 거기서 자른다). 하루 페이지 층은 달력이 뒤에 남지만 이 화면들은 라우트가 바뀌어 이전 화면이 먼저 사라진다; 이 화면들은 종이가 뒤를 바로 덮는다. 층(`FullLayer`)은 Radix 모달이라 `data-state`의 `animate-in`으로 들어오고 `animate-out`으로 나간다. 처음부터 열려 그려진 층(새로고침, 돌아오기)은 들어오는 움직임 없이 그냥 있고, 층의 스크롤과 열었던 요소의 포커스가 돌아온다. 브라우저 뒤로 가기나 가장자리 스와이프로 나갈 때는 나가는 움직임이 없다.
 
 ## 손동작
 

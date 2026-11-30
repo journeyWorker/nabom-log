@@ -20,7 +20,7 @@ import userEvent from "@testing-library/user-event";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { useState } from "react";
-import { expect } from "vite-plus/test";
+import { expect, test } from "vite-plus/test";
 import { queryClient } from "~/app/query-client.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
@@ -306,3 +306,20 @@ scenario(
     expect(Object.keys(pack.dependencies)).not.toContain("react-day-picker");
   },
 );
+
+test("a calendar that is chosen from says the month in its head once: that month's own line keeps its room and says nothing", async () => {
+  serverIs({ empty: true });
+  device.viewport(390, 844);
+  await openApp("/someday/write/schedule");
+  const head = await waitFor(() => {
+    const found = document.querySelector("p[aria-live=polite]");
+    expect(found).not.toBeNull();
+    return found as HTMLElement;
+  });
+  const lines = [...document.querySelectorAll("p[aria-hidden]")].filter(
+    (line) => line.textContent === head.textContent,
+  );
+  // the line of the month in the window is there for the strip's height, and cannot be seen
+  expect(lines.length).toBeGreaterThan(0);
+  for (const line of lines) expect(line.className).toContain("invisible");
+});

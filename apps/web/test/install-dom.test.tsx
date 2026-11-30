@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import { act } from "@testing-library/react";
 import { device, openApp, screen, settle, theDay, useApp, waitFor } from "./support/dom.tsx";
 
 useApp();
@@ -45,5 +46,27 @@ describe("app.pwa.04: the app from the home screen and in a browser tab", () => 
         expect(screen.getByRole("button", { name: m.install_ios_open() })).toBeTruthy(),
       );
     });
+  });
+});
+
+describe("the line that offers the home screen on Android", () => {
+  test("is not drawn over a day that is already open when Chrome says the app can be installed, and is there the next time the day opens", async () => {
+    const { user } = await openApp("/");
+    await theDay();
+    await settle(600);
+    // Chrome says so some moments after the page: the person is already reading
+    const offer = Object.assign(new Event("beforeinstallprompt"), {
+      prompt: () => Promise.resolve(),
+      userChoice: Promise.resolve({ outcome: "dismissed" }),
+    });
+    act(() => void window.dispatchEvent(offer));
+    await settle(600);
+    expect(screen.queryByText(m.install_title())).toBeNull();
+    expect(screen.queryByRole("button", { name: m.install_button() })).toBeNull();
+
+    await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
+    await user.click(await screen.findByRole("link", { name: m.common_tab_day() }));
+    await theDay();
+    expect(await screen.findByRole("button", { name: m.install_button() })).toBeTruthy();
   });
 });

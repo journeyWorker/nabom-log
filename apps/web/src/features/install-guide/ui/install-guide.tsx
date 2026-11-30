@@ -9,7 +9,10 @@ import { InstallSteps } from "./install-steps.tsx";
 
 /**
  * A line that offers the home screen: `앱 설치` where the browser can install (Android), `설치 방법` with the steps
- * where it cannot say so (iOS Safari). Nothing in an installed app or after it was closed on this device. It opens and
+ * where it cannot say so (iOS Safari). Nothing in an installed app or after it was closed on this device. It is there
+ * when the screen opens, or not at all until the screen opens again: a browser that says only later that the app can be
+ * installed (Android's `beforeinstallprompt` comes some moments after the page) does not make a line come in over what
+ * the person is already reading, and push it down (D40). The person's own press (`앱 설치`, close) takes it away and it
  * closes where it is, so what is below slides.
  */
 export function InstallGuide({ className }: { readonly className?: string }) {
@@ -17,7 +20,8 @@ export function InstallGuide({ className }: { readonly className?: string }) {
   const dismissed = usePrefs((prefs) => prefs.installDismissed);
   const dismiss = usePrefs((prefs) => prefs.dismissInstall);
   const [stepsOpen, setStepsOpen] = useState(false);
-  const shown = !dismissed && mode !== "none";
+  const [offered] = useState(mode !== "none");
+  const shown = offered && !dismissed && mode !== "none";
   return (
     <>
       <Collapse show={shown}>

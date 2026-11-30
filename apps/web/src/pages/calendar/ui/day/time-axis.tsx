@@ -163,11 +163,12 @@ export function TimeAxis({
             <IconPlus size={20} />
             {hour === hintHour && m.day_slot_hint()}
           </span>
+          {/* the name of the next day stands at the left, on the midnight line, over the line of now (`z-10`) and never under the pill of now, which is at the right end */}
           {hour >= 24 && hour % 24 === 0 && (
             <span
               aria-hidden
               data-slot="day-turn"
-              className="pointer-events-none absolute top-0 right-page tabular-nums -translate-y-1/2 rounded-chip bg-background px-2 text-caption font-medium text-muted-foreground"
+              className="pointer-events-none absolute top-0 left-14 z-10 tabular-nums -translate-y-1/2 rounded-chip bg-background px-2 text-caption font-medium text-muted-foreground"
             >
               {formatShortWeekday(addDays(date, 1))}
             </span>

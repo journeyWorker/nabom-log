@@ -2,9 +2,9 @@
 
 이 문서를 읽으면 화면을 만들 때 쓸 부품과 그 상태를 찾고, 받은 shadcn 파일을 갱신할 때 다시 입힐 편집과 부품 사이의 약속, 검사가 막는 것을 안다. 설계의 근거는 `docs/design/ds-v2/`에 있다.
 
-**부품의 바탕은 Base UI 하나다**(D38). shadcn/ui의 Base UI base(`base-maia`, `apps/web/components.json`)로 `shadcn add`한 파일을 `apps/web/src/shared/ui/`에 두고, 그 위에 제품 부품을 만든다. 동작과 접근성(포커스 가둠, 오버레이 밖 숨김, 키보드)은 `@base-ui/react`가 준다. 날짜 격자는 `react-day-picker`(shadcn `calendar`)가 준다. React Aria와 `@internationalized/date`는 쓰지 않는다(`headless-base`).
+**부품의 바탕은 Avara UI이고 동작은 Radix 하나다**(D92). shadcn/ui의 Radix 계열(`radix-maia`, `apps/web/components.json`)과 Avara UI(`@avara-ui`)에서 `bun run ui:add`한 파일을 `apps/web/src/shared/ui/`에 두고, 그 위에 제품 부품을 만든다. 동작과 접근성(포커스 가둠, 오버레이 밖 숨김, 키보드)은 `radix-ui`가 준다. 아직 Avara 항목으로 바꾸지 않은 스무 파일은 `@base-ui/react` 위에 있고, `headless-base`가 그 스무 파일 밖의 사용을 막는다. 날짜 격자는 `react-day-picker`(shadcn `calendar`)가 준다. React Aria와 `@internationalized/date`는 쓰지 않는다(`headless-base`). 애니메이션 라이브러리는 `motion` 하나다(`one-animation-library`, D97).
 
-- 화면(pages, widgets, features, entities, app, routes)은 `@base-ui/react`와 `react-day-picker`를 직접 import하지 않는다. `shared/ui`의 부품을 쓴다. 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 DOM 요소의 `onClick`도 쓰지 않는다(`interaction-via-shared-ui`). 부품의 `onClick`은 된다. `ui/*.tsx`는 파일당 400줄 이하다.
+- 화면(pages, widgets, features, entities, app, routes)은 `radix-ui`와 `react-day-picker`를 직접 import하지 않는다. `shared/ui`의 부품을 쓴다. 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 DOM 요소의 `onClick`도 쓰지 않는다(`interaction-via-shared-ui`). 부품의 `onClick`은 된다. `ui/*.tsx`는 파일당 400줄 이하다.
 - 부품의 props는 DOM과 Base UI의 이름이다: `onClick`, `disabled`, `open`, `onOpenChange`, `checked`, `onCheckedChange`, `onValueChange`, `pending`. 옛 이름(`onPress`, `isDisabled`, `isOpen`)을 받아 주는 어댑터는 없다.
 - 크기와 색 이름은 [tokens.md](tokens.md)에서만 고른다. 새 부품을 더할 때는 아래 "직접 만든 것"에 이유를 먼저 적는다.
 - 모든 부품과 상태를 한 화면에서 본다: 개발 서버의 `/dev/gallery`([README](README.md#갤러리)).
@@ -270,19 +270,19 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 
 | 규칙 | 어디서 | 막는 것 |
 |---|---|---|
-| `headless-base` | `.dependency-cruiser.cjs` | `react-aria*`, `react-stately`, `@react-aria/*`, `@react-stately/*`, `@react-types/*`, `@internationalized/*`는 어디서든. `@base-ui/react`와 `react-day-picker`는 `apps/web/src/shared/ui` 밖에서. `@ncdai/react-wheel-picker`는 `apps/web/src/shared/ui/wheel-picker.tsx` 밖에서 |
+| `headless-base` | `.dependency-cruiser.cjs` | `react-aria*`, `react-stately`, `@react-aria/*`, `@react-stately/*`, `@react-types/*`, `@internationalized/*`는 어디서든. `radix-ui`, `@radix-ui/*`, `react-day-picker`는 `apps/web/src/shared/ui` 밖에서. `@base-ui/react`는 목록에 든 스무 `shared/ui` 파일 밖에서(Avara 항목으로 바꾸면 목록이 줄고 끝에 없어진다). `@ncdai/react-wheel-picker`는 `apps/web/src/shared/ui/wheel-picker.tsx` 밖에서 |
+| `one-animation-library` | `.dependency-cruiser.cjs` | `gsap`과 `@gsap/*`는 어디서든(D97). 애니메이션 라이브러리는 `motion` 하나다 |
 | `interaction-via-shared-ui` | `tools/arch-check/rules-web.ts` | 화면의 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 소문자 DOM 요소(`<div onClick>`)의 `onClick`. 부품의 `onClick`은 허용 |
 | `max-component-size` | `rules-web.ts` | `ui/*.tsx` 400줄 초과 |
 | `no-raw-korean`, `copy-denylist` | `rules-web.ts` | 코드의 한글, 금지어(연체, 실패, 놓쳤, 깨졌) |
 | `token-parity`, `token-contrast`, `token-scale`, `no-raw-color` | `rules-tokens.ts` | [tokens.md](tokens.md)의 "검사" |
 | `no-primitive-color` | `rules-style.ts` | `shared/ui`와 화면의 팔레트 단계와 Tailwind 색 이름 |
 | `radius-roles` | `rules-style.ts` | 화면의 `rounded-*`가 `none`·`full`·역할 넷 밖일 때 |
-| `no-decorative-rotate` | `rules-style.ts` | 화면의 90도 단위가 아닌 `rotate-*` |
 | 대비 쌍 | `token-contrast` | 두 테마의 글자 쌍 4.5:1, 표시 쌍 3:1([tokens.md](tokens.md)의 "대비") |
 
-`bun run check:seeded`가 일부러 어긴 입력(`headless-base` 넷, `token-*`, `no-primitive-color`, `radius-roles`, `no-decorative-rotate`, `interaction-via-shared-ui`의 `<div onClick>`)을 써서 각 규칙이 실제로 실패하는지 본다.
+`bun run check:seeded`가 일부러 어긴 입력(`headless-base` 일곱, `one-animation-library`, `token-*`, `no-primitive-color`, `radius-roles`, `interaction-via-shared-ui`의 `<div onClick>`)을 써서 각 규칙이 실제로 실패하는지 본다. 화면의 기울임은 장식으로 쓸 수 있어 막는 검사가 없다(D93).
 
-흐름 F1–F6의 시나리오는 `.canon/specs/kind=feature/area=app/design.feature`(`app.design.01`–`13`)다. 디자인 리뷰 2라운드(`2-critic.json`, C-417~C-423)가 더한 확인은 `app.design.31`–`38`이다(`design-review2-dom.test.tsx`, `save-slot-dom.test.tsx`; 성장 묶음 이름 C-424는 시각 값이라 D41로 미뤘다). 디자인 리뷰 1라운드(비공개 자료의 `1-judge.json`, `1-critic.json`)가 더한 확인은 `app.design.14`–`28`이다(`routines-once-dom.test.tsx`, `design-review1-dom.test.tsx`). 상태 슬롯은 `app.design.29`(밀림 0: `design-appbar-browser.test.ts`, 실제 Chrome)와 `30`(상세·접근성: `status-slot-dom.test.tsx`)이다. 테스트가 그 id로 시작하는 이름을 가진다.
+흐름 F1–F6의 시나리오는 `.canon/specs/kind=feature/area=app/design.feature`(`app.design.01`–`13`)다. 개편(avara-redesign)의 단계 0이 더한 확인은 `app.design.55`–`59`다(`tools/test/design-base.test.ts`, `tools/test/ui-add.test.ts`). 디자인 리뷰 2라운드(`2-critic.json`, C-417~C-423)가 더한 확인은 `app.design.31`–`38`이다(`design-review2-dom.test.tsx`, `save-slot-dom.test.tsx`; 성장 묶음 이름 C-424는 시각 값이라 D41로 미뤘다). 디자인 리뷰 1라운드(비공개 자료의 `1-judge.json`, `1-critic.json`)가 더한 확인은 `app.design.14`–`28`이다(`routines-once-dom.test.tsx`, `design-review1-dom.test.tsx`). 상태 슬롯은 `app.design.29`(밀림 0: `design-appbar-browser.test.ts`, 실제 Chrome)와 `30`(상세·접근성: `status-slot-dom.test.tsx`)이다. 테스트가 그 id로 시작하는 이름을 가진다.
 
 | 흐름 | 테스트 |
 |---|---|

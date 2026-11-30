@@ -35,7 +35,7 @@ Source: `docs/design/decisions.md`(D1–D16, D38), `docs/design/ds-v2/`(설계 �
 | 역할과 `@theme` | `apps/web/src/app/styles/tokens.css`(색 역할 `:root`·`.dark`, 모서리·크기·그림자·모션) |
 | 제품 토큰 | `apps/web/src/app/styles/product.css`(스티커, 일정 블록, 도토리) |
 | 전역 규칙 | `apps/web/src/app/styles/index.css`(글꼴, `body`, 포커스, 모션 줄이기) |
-| 부품 | `apps/web/src/shared/ui/`(shadcn `base-maia`로 받은 것과 만든 것, Base UI 위), `shared/ui/art/`(SVG), `shared/ui/motion/`(이름 있는 움직임) |
+| 부품 | `apps/web/src/shared/ui/`(shadcn `radix-maia`와 Avara UI로 받은 것과 만든 것. 동작은 Radix 위이고 아직 바꾸지 않은 스무 파일은 Base UI 위), `shared/ui/art/`(SVG), `shared/ui/motion/`(이름 있는 움직임) |
 | 갤러리 | `/dev/gallery`(`apps/web/src/pages/gallery`, 개발 서버에만 있다) |
 | 캐릭터 | `apps/web/src/shared/brand/characters/` |
 | 문구 | `apps/web/messages/ko/<group>.json`을 Paraglide JS가 메시지 함수(`m.<key>()`)로 컴파일한다. 코드에 한글을 쓰지 않는다(`tools/arch-check`의 `no-raw-korean`). `copy.md` |

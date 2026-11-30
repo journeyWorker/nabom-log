@@ -9,8 +9,9 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 - 뜻 없는 반복과 내용의 등장 애니메이션을 두지 않는다. 여러 개가 이어질 때 간격은 항목당 40ms 이하(달력의 스티커는 30ms).
 - **예외 셋**: 스티커 붙기(spring 약 220ms), 펜 화살표 그리기(화살대 420ms), 캐릭터 기뻐 뛰기(400ms, 보너스 스티커가 붙을 때와 이 달의 한 장이 열릴 때. 이번 증분에는 없다). 앞의 둘은 누른 것과 결과를 잇고 셋째는 보상이다.
 - `prefers-reduced-motion`이면 이동, 회전, 크기 변화, 선 그리기를 뺀다. 상태 변화는 남는다: 스티커는 붙은 모습으로, 화살표는 다 그려진 모습으로 바로 나타난다. CSS는 `index.css`의 전역 규칙이, `motion`은 `MotionConfig reducedMotion="user"`와 `useReducedMotion`(선 그리기)이 맡는다.
-- 제품 고유의 움직임(스티커 붙기, 펜 화살표, 줄의 자리 바뀜과 접힘, 손가락을 따라가는 것)은 CSS keyframes가 아니라 `motion`이 한다(D26). 나가는 것은 `AnimatePresence`의 exit, 연속 동작은 `animate` 시퀀스다. 이름 있는 것은 `shared/ui/motion`에 있고 스프링은 `motion/tokens.ts`다. 움직이지 않는 스티커는 `motion` 없이 기울어진 `<span>`이다. 한 화면에 수십 개이기 때문이다.
-- **부품의 열림과 닫힘은 CSS transition이다**(D38으로 D26의 범위를 이렇게 고쳤다). Base UI가 부품에 `data-starting-style`·`data-ending-style`을 달아 주므로, 바닥 시트·확인 창·토스트·전체 화면 층은 `transform`과 `opacity`의 transition으로 들어오고 나간다. 열리다 닫혀도 중간에서 매끄럽게 되돌아간다. 길이(200ms 들어옴, 150ms 나감)·ease·`motion-reduce`는 위 규칙 그대로다. 바닥 시트의 손가락 끌기는 Base UI가 CSS 변수(`--drawer-swipe-movement-y`, `--drawer-swipe-strength`)로 내보낸다.
+- 제품 고유의 움직임(스티커 붙기, 펜 화살표, 줄의 자리 바뀜과 접힘, 손가락을 따라가는 것)은 `motion`이 한다. 나가는 것은 `AnimatePresence`의 exit, 연속 동작은 `animate` 시퀀스다. 이름 있는 것은 `shared/ui/motion`에 있고 스프링은 `motion/tokens.ts`다. 움직이지 않는 스티커는 `motion` 없이 기울어진 `<span>`이다. 한 화면에 수십 개이기 때문이다.
+- 애니메이션 라이브러리는 `motion` 하나다. `gsap`은 어디서도 쓰지 않는다(`one-animation-library`). 가져온 Avara 항목의 CSS 전환과 keyframes, Radix가 다는 `data-state`에 붙이는 `tw-animate-css`의 `animate-in`·`animate-out`은 쓴다(D97이 D26의 'CSS keyframes 금지'를 풀었다). 움직임 줄이기는 그대로 지킨다.
+- **부품의 열림과 닫힘은 CSS transition이다**(D38으로 D26의 범위를 이렇게 고쳤다). 아직 Base UI 위에 있는 부품은 Base UI가 `data-starting-style`·`data-ending-style`을 달아 주므로, 바닥 시트·확인 창·토스트·전체 화면 층은 `transform`과 `opacity`의 transition으로 들어오고 나간다. 열리다 닫혀도 중간에서 매끄럽게 되돌아간다. 길이(200ms 들어옴, 150ms 나감)·ease·`motion-reduce`는 위 규칙 그대로다. 바닥 시트의 손가락 끌기는 Base UI가 CSS 변수(`--drawer-swipe-movement-y`, `--drawer-swipe-strength`)로 내보낸다.
 
 ## 이름 있는 움직임
 

@@ -227,7 +227,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 - 역할 이름 다섯은 `@theme static`의 `--radius-chip`, `-control`, `-surface`, `-group`, `-sheet`이고 유틸리티는 `rounded-chip`, `rounded-control`, `rounded-surface`, `rounded-group`, `rounded-sheet`다.
 - **화면 코드(pages, widgets, features, entities, app, routes)는 `rounded-none`, `rounded-full`, 역할 이름 다섯만 쓴다.** `rounded-md`, `rounded-[6px]`, 이름 없는 `rounded`는 `radius-roles`가 막는다. 변형 접두사(`md:`, `data-open:`)가 붙어도 같다.
 - shadcn의 `--radius`(1rem)와 파생 스케일(`rounded-md`=12.8px, `-lg`=16px, `-2xl`≈28.8px, `-4xl`≈41.6px)은 받은 부품이 읽으므로 그대로 둔다. **`shared/ui`의 만든 부품은 이 눈금을 쓰는 곳이 남아 있다**(입력 `rounded-md`, 확인 창과 알림 띠 `rounded-lg`, 바텀시트 `rounded-t-2xl`, 버튼 `rounded-4xl`). 역할 값과 비슷하지만 같지 않다. 검사는 화면 코드만 본다([components.md](components.md)의 "알려진 남은 것").
-- 기울이지 않는다. 화면 코드의 `rotate-*`는 90도 단위(아이콘의 방향)만 쓴다. 스티커가 붙을 때의 기울기는 `shared/ui/motion`과 `art`에만 있다. `no-decorative-rotate`가 막는다.
+- 기울임은 장식으로 쓸 수 있다(D93). 검사가 막지 않는다. 스티커가 붙을 때의 기울기는 `shared/ui/motion`과 `art`에 있다.
 
 ## 눈을 끄는 층
 
@@ -299,6 +299,5 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `no-raw-color` | 세 token 파일 밖의 색 값 금지. 주석은 값이 아니다 |
 | `no-primitive-color` | `shared/ui`와 화면의 클래스·`var()`에서 팔레트 단계와 Tailwind 색 이름 금지 |
 | `radius-roles` | 화면 코드의 모서리는 `none`, `full`, 역할 이름 넷 |
-| `no-decorative-rotate` | 화면 코드의 `rotate-*`는 90도 단위만 |
 
 주석은 코드가 아니다. 블록 주석은 지우고 `//` 뒤는 버린 줄을 읽는다.

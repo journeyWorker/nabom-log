@@ -116,7 +116,7 @@ export const maxComponentSize: ArchRule = {
       }),
 };
 
-/** The DOM elements that take a press or text: a screen gets them only through `shared/ui` (Base UI). */
+/** The DOM elements that take a press or text: a screen gets them only through `shared/ui`. */
 export const RAW_INTERACTIVE = ["button", "input", "select", "textarea", "a"];
 const SCREEN_LAYERS = /^apps\/web\/src\/(pages|widgets|features|entities|app)\//;
 
@@ -145,7 +145,7 @@ const hasOnClick = (opening: AstNode): boolean => {
 };
 
 /**
- * Behaviour comes from Base UI (`@base-ui/react`) and the look from `tokens.css`, and both live in `shared/ui`. A page,
+ * Behaviour comes from Radix (`radix-ui`) and Avara items (D92) and the look from `tokens.css`, and both live in `shared/ui`. A page,
  * widget, feature or entity does not write a raw `<button>`, `<input>`, `<select>`, `<textarea>` or `<a>`, nor an
  * `onClick` on a DOM element: it uses the component, so every press has one pressed state, one focus ring and one hit
  * area. An `onClick` on a component (`<Button onClick>`) is how a component takes its press, and is allowed.
@@ -167,7 +167,7 @@ export const interactionViaSharedUi: ArchRule = {
                 "interaction-via-shared-ui",
                 file,
                 node,
-                `a raw <${tag}> in a screen: use the shared/ui component (Base UI)`,
+                `a raw <${tag}> in a screen: use the shared/ui component`,
               ),
             );
           if (isDomTag(tag) && hasOnClick(node))

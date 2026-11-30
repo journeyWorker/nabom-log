@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /**
- * The parts are Base UI's now (brief ds-base F6): three operations that go through its parts, done by a person's
- * presses on the opened app: the check of a plan's row, a sheet that opens and closes, and a question that is
- * answered. What they do is what they did on the parts before.
+ * What a person does on the parts does not change when the library under them does (briefs ds-base F6 and
+ * avara-redesign F12): three operations done by presses on the opened app: the check of a plan's row, a sheet that
+ * opens and closes, and a question that is answered.
  */
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";

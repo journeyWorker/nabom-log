@@ -125,6 +125,22 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
   seed(
     "headless-base",
     {
+      "apps/web/src/shared/ui/__seeded_base.ts":
+        'import { Drawer } from "@base-ui/react/drawer";\nexport const drawer = Drawer;\n',
+    },
+    "Base UI in a new shared/ui file, outside the list of the 20",
+  ),
+  seed(
+    "headless-base",
+    {
+      "apps/web/src/pages/__seeded_radix.ts":
+        'import { Dialog } from "radix-ui";\nexport const dialog = Dialog;\n',
+    },
+    "Radix in a screen",
+  ),
+  seed(
+    "headless-base",
+    {
       "apps/web/src/pages/__seeded_picker.ts":
         'import { DayPicker } from "react-day-picker";\nexport const picker = DayPicker;\n',
     },
@@ -138,6 +154,10 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     },
     "the wheel picker outside its adapter",
   ),
+  seed("one-animation-library", {
+    "apps/web/src/shared/ui/__seeded_gsap.ts":
+      'import { gsap } from "gsap";\nexport const tween = gsap;\n',
+  }),
   seed("qa-only-at-qa-entry", {
     "apps/api/src/edge-http/__seeded_qa.ts": use("../app-layer-qa.ts"),
   }),

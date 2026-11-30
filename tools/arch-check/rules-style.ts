@@ -3,7 +3,6 @@
  *   - no-primitive-color: `shared/ui` and the screens read a role (`bg-primary`), never a palette step (`bg-green-500`,
  *     `var(--green-500)`); a step is written only where a role is defined (the token files);
  *   - radius-roles: a screen's corner is `none`, `full` or a role (`chip`, `control`, `surface`, `group`, `sheet`), not a scale step;
- *   - no-decorative-rotate: a screen turns something only in quarter turns (an icon's direction), never a tilt.
  * A comment is not code: block comments are blanked and `//` tails dropped before a line is read.
  */
 import { readFileSync } from "node:fs";
@@ -91,26 +90,6 @@ export const radiusRoles: ArchRule = scan(
       if (size === undefined || !ROLE_SIZES.includes(size))
         return `corner ${size === undefined ? "rounded" : `rounded-${size}`}: a screen uses rounded-none, rounded-full or a role (chip, control, surface, group, sheet)`;
     }
-    return undefined;
-  },
-);
-
-const ROTATE = /(?<![\w-])(?:[a-z0-9-]+:)*-?rotate-(\[[^\]\s]*\]|[a-z0-9]+)(?![\w[-])/g;
-
-/** A quarter turn: `rotate-90`, `-rotate-90`, `rotate-180`, `rotate-270`, `rotate-0`, `rotate-[90deg]`. */
-const isQuarterTurn = (amount: string): boolean => {
-  const degrees = /^(?:\[(-?\d+(?:\.\d+)?)deg\]|(\d+))$/.exec(amount);
-  const value = Number(degrees?.[1] ?? degrees?.[2]);
-  return Number.isFinite(value) && value % 90 === 0;
-};
-
-export const noDecorativeRotate: ArchRule = scan(
-  "no-decorative-rotate",
-  (path) => SCREEN.test(path),
-  (text) => {
-    for (const match of text.matchAll(ROTATE))
-      if (!isQuarterTurn(match[1] ?? ""))
-        return `${match[0]}: a screen turns only in quarter turns (an icon's direction), it does not tilt`;
     return undefined;
   },
 );

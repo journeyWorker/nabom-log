@@ -1,15 +1,17 @@
 /**
- * Shape and colour have roles (brief ds-base F4): a corner is `none`, `full` or one of four role names, a screen tilts
- * nothing and writes no palette step, red is the colour of a calendar's Sunday and of an error or a deletion and of
- * nothing else. The arch rules read the source for the first three; the last is read here, as a source check, from the
- * classes the screens write. Each is asked of the real tree (it passes) and of a scratch tree written wrong (it does not).
+ * Shape and colour have roles (brief ds-base F4): a corner is `none`, `full` or one of four role names, a screen writes no
+ * palette step, red is the colour of a calendar's Sunday and of an error or a deletion and of nothing else. A tilt is a
+ * decoration and nothing checks it (D93). The arch rules read the source for the first two; the last is read here, as a
+ * source check, from the classes the screens write. Each is asked of the real tree (it passes) and of a scratch tree
+ * written wrong (it does not).
  */
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, test } from "vite-plus/test";
 import type { ArchRule, Violation } from "../arch-check/rule.ts";
-import { noDecorativeRotate, noPrimitiveColor, radiusRoles } from "../arch-check/rules-style.ts";
+import { RULES } from "../arch-check/rules.ts";
+import { noPrimitiveColor, radiusRoles } from "../arch-check/rules-style.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const scratchRoot = mkdtempSync(join(tmpdir(), "nabom-design-"));
@@ -107,9 +109,8 @@ const filledRed = (root: string): ReadonlyArray<string> =>
   );
 
 describe("app.design.08: shape and colour follow their roles on the real tree", () => {
-  test("app.design.08: no screen has a corner outside the roles, a tilt or a palette step", () => {
+  test("app.design.08: no screen has a corner outside the roles or a palette step", () => {
     expect(found(radiusRoles, ROOT)).toEqual([]);
-    expect(found(noDecorativeRotate, ROOT)).toEqual([]);
     expect(found(noPrimitiveColor, ROOT)).toEqual([]);
   });
 
@@ -132,12 +133,12 @@ describe("app.design.08: shape and colour follow their roles on the real tree", 
 });
 
 describe("app.design.09: a shape or a colour outside its role is reported", () => {
-  test("app.design.09: a corner of the scale, a bare corner and a tilt in a screen are reported with their file and line; the roles and a quarter turn are not", () => {
+  test("app.design.09: a corner of the scale and a bare corner in a screen are reported with their file and line; the roles are not", () => {
     const wrong = tree({
       "apps/web/src/pages/seeded/ui/card.tsx":
-        'export const A = () => <div className="rounded-md" />;\nexport const B = () => <div className="rounded" />;\nexport const C = () => <h1 className="-rotate-1" />;\n',
+        'export const A = () => <div className="rounded-md" />;\nexport const B = () => <div className="rounded" />;\n',
       "apps/web/src/pages/seeded/ui/right.tsx":
-        'export const D = () => <div className="rounded-chip rounded-control rounded-surface rounded-sheet rounded-full rounded-none rotate-90 -rotate-90 rotate-180" />;\n',
+        'export const D = () => <div className="rounded-chip rounded-control rounded-surface rounded-sheet rounded-full rounded-none" />;\n',
     });
     expect(
       found(radiusRoles, wrong).map(({ rule, path, line }) => `${rule} ${path}:${line}`),
@@ -145,9 +146,6 @@ describe("app.design.09: a shape or a colour outside its role is reported", () =
       "radius-roles apps/web/src/pages/seeded/ui/card.tsx:1",
       "radius-roles apps/web/src/pages/seeded/ui/card.tsx:2",
     ]);
-    expect(
-      found(noDecorativeRotate, wrong).map(({ rule, path, line }) => `${rule} ${path}:${line}`),
-    ).toEqual(["no-decorative-rotate apps/web/src/pages/seeded/ui/card.tsx:3"]);
   });
 
   test("app.design.09: a palette step, a Tailwind colour and a variable of the palette in a screen are reported; a role is not", () => {
@@ -156,6 +154,25 @@ describe("app.design.09: a shape or a colour outside its role is reported", () =
         'export const A = () => <i className="bg-green-500" />;\nexport const B = () => <i className="text-red-600" />;\nexport const C = () => <i style={{ color: "var(--stone-100)" }} />;\nexport const D = () => <i className="bg-primary text-destructive text-muted-foreground" />;\n',
     });
     expect(found(noPrimitiveColor, wrong).map(({ line }) => line)).toEqual([1, 2, 3]);
+  });
+
+  test("app.design.57: a tilted element in a screen is reported by no rule of the check", () => {
+    const tilted = tree({
+      "apps/web/src/pages/seeded/ui/tilt.tsx":
+        'export const A = () => <h1 className="-rotate-1 rotate-3 md:-rotate-[7deg]" />;\n',
+    });
+    expect(RULES.map((rule) => rule.id)).not.toContain("no-decorative-rotate");
+    for (const rule of [radiusRoles, noPrimitiveColor]) expect(found(rule, tilted)).toEqual([]);
+  });
+
+  test("app.design.58: a palette step left in a file that was brought in (shared/ui/avara) is reported with its file and line", () => {
+    const brought = tree({
+      "apps/web/src/shared/ui/avara/card.tsx":
+        'export const A = () => <div className="bg-card" />;\nexport const B = () => <div className="bg-indigo-500 text-emerald-600" />;\n',
+    });
+    expect(
+      found(noPrimitiveColor, brought).map(({ rule, path, line }) => `${rule} ${path}:${line}`),
+    ).toEqual(["no-primitive-color apps/web/src/shared/ui/avara/card.tsx:2"]);
   });
 
   test("app.design.09: Sunday's colour in a plan's row, an error's red on a plain line and a filled red button on a screen are reported", () => {

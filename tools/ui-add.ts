@@ -10,12 +10,14 @@
  * `shadcn add` this moves:
  *
  * - `src/components/custom/**` to `src/shared/ui/avara/**`;
- * - `src/components/ui/<f>` to `src/shared/ui/<f>`, unless the app has that file (its own Base UI one stays);
+ * - `src/components/ui/<f>` to `src/shared/ui/<f>`;
  * - `src/lib/**` to `src/shared/lib/avara/**`;
  *
- * and rewrites the `~/components/custom/`, `~/components/ui/` and `~/lib/` imports of the moved files to match. A
+ * a file with the name of one already there replaces it (the shared component is swapped for the item's, D92), and
+ * rewrites the `~/components/custom/`, `~/components/ui/` and `~/lib/` imports of the moved files to match, and the
+ * `@radix-ui/react-<name>` imports to `radix-ui` (the one package of the web, in the root `catalog`). A
  * `src/shared/lib/utils.ts` that shadcn made is removed: `cn` comes from the `cn` package (`components.json`
- * `aliases.utils`). Exit codes: shadcn's own; 1 when a moved file would replace one already there.
+ * `aliases.utils`). Exit codes: shadcn's own.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -34,10 +36,50 @@ const SRC = join(WEB, "src");
 
 /** Where an item's own target directories go, and the import prefix each becomes. */
 const MOVES = [
-  { from: "components/custom", to: "shared/ui/avara", keepExisting: false },
-  { from: "components/ui", to: "shared/ui", keepExisting: true },
-  { from: "lib", to: "shared/lib/avara", keepExisting: false },
+  { from: "components/custom", to: "shared/ui/avara" },
+  { from: "components/ui", to: "shared/ui" },
+  { from: "lib", to: "shared/lib/avara" },
 ] as const;
+
+const pascal = (name: string): string =>
+  name
+    .split("-")
+    .map((word) => `${word.slice(0, 1).toUpperCase()}${word.slice(1)}`)
+    .join("");
+
+const RADIX_IMPORT =
+  /^import (\*\s+as\s+(\w+)|\{([^}]+)\}) from ["']@radix-ui\/react-([a-z-]+)["'];?\n/gm;
+
+/**
+ * The `@radix-ui/react-<name>` imports of an item as the one `radix-ui` package writes them (each part is a namespace
+ * of it): `import * as P from "@radix-ui/react-dialog"` is `import { Dialog as P } from "radix-ui"`, and `import { Slot }
+ * from "@radix-ui/react-slot"` is `import { Slot as SlotPrimitive } from "radix-ui"` with the uses `SlotPrimitive.Slot`.
+ * The imports of a file are one line, at the place of its first.
+ */
+export const radixImports = (text: string): string => {
+  const names: Array<string> = [];
+  const parts: Array<[string, string]> = [];
+  let first = -1;
+  const rest = text.replace(RADIX_IMPORT, (_line, _form, star, named, pkg, offset: number) => {
+    if (first < 0) first = offset;
+    const group = pascal(pkg);
+    if (star !== undefined) {
+      names.push(`${group} as ${star}`);
+    } else {
+      names.push(`${group} as ${group}Primitive`);
+      for (const part of named.split(",").map((each: string) => each.trim()))
+        if (part !== "") parts.push([part, `${group}Primitive`]);
+    }
+    return "";
+  });
+  if (first < 0) return text;
+  const body = parts.reduce(
+    (out, [part, group]) =>
+      out.replace(new RegExp(`(?<![\\w.])${part}(?![\\w])`, "g"), `${group}.${part}`),
+    `${rest.slice(first)}`,
+  );
+  return `${rest.slice(0, first)}import { ${names.join(", ")} } from "radix-ui";\n${body}`;
+};
 
 const filesUnder = (dir: string): ReadonlyArray<string> =>
   existsSync(dir)
@@ -52,17 +94,7 @@ function place(): ReadonlyArray<string> {
     const fromDir = join(SRC, move.from);
     for (const file of filesUnder(fromDir)) {
       const target = join(SRC, move.to, relative(fromDir, file));
-      if (existsSync(target)) {
-        if (move.keepExisting) {
-          console.log(`kept the app's own ${relative(WEB, target)}`);
-          rmSync(file);
-          continue;
-        }
-        console.error(
-          `${relative(WEB, target)} is already there: move ${relative(WEB, file)} by hand`,
-        );
-        process.exit(1);
-      }
+      if (existsSync(target)) console.log(`replaced ${relative(WEB, target)}`);
       mkdirSync(dirname(target), { recursive: true });
       renameSync(file, target);
       placed.push(target);
@@ -71,7 +103,7 @@ function place(): ReadonlyArray<string> {
   for (const file of placed) {
     const text = MOVES.reduce(
       (out, move) => out.replaceAll(`"~/${move.from}/`, `"~/${move.to}/`),
-      readFileSync(file, "utf8"),
+      radixImports(readFileSync(file, "utf8")),
     );
     writeFileSync(file, text);
   }

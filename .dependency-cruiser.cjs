@@ -213,7 +213,7 @@ module.exports = {
     {
       name: "headless-base",
       comment:
-        "the web's headless library is Base UI (shadcn's base-ui base, decision D38), and it stays inside apps/web/src/shared/ui: a screen gets behaviour through a shared/ui component, so the library can change without the screens. React Aria and the internationalized date package are gone and stay gone, anywhere.",
+        "the web's behaviour library is Radix (`radix-ui`, decision D92; Avara UI stands on it) and it stays inside apps/web/src/shared/ui: a screen gets behaviour through a shared/ui component, so the library can change without the screens. React Aria and the internationalized date package are gone and stay gone, anywhere.",
       severity: "error",
       from: { path: SRC },
       to: {
@@ -225,10 +225,30 @@ module.exports = {
     {
       name: "headless-base",
       comment:
-        "Base UI and react-day-picker (shadcn's `calendar`) are imported by apps/web/src/shared/ui only: a screen does not import the headless library.",
+        "Radix (`radix-ui`, `@radix-ui/*`) and react-day-picker (shadcn's `calendar`) are imported by apps/web/src/shared/ui only: a screen does not import the headless library.",
       severity: "error",
       from: { path: SRC, pathNot: "^apps/web/src/shared/ui/" },
-      to: { path: npm("@base-ui/react|react-day-picker") },
+      to: { path: npm("radix-ui|@radix-ui/[a-z0-9-]+|react-day-picker") },
+    },
+    {
+      name: "headless-base",
+      comment:
+        "Base UI (`@base-ui/react`) is on its way out (D92): only the 20 files of apps/web/src/shared/ui listed here still import it, until the shared components are replaced by Avara items on Radix; no other file, new or old, imports it. The list shrinks to nothing and then this rule forbids the package everywhere.",
+      severity: "error",
+      from: {
+        path: SRC,
+        pathNot:
+          "^apps/web/src/shared/ui/(alert-dialog|bottom-sheet|button|checkbox|choice-group|confirm-dialog|drawer|file-pick|full-layer|input|item|pressable|progress|segmented|separator|switch|text-field|toast|toggle-group|toggle)\\.tsx$",
+      },
+      to: { path: npm("@base-ui/react") },
+    },
+    {
+      name: "one-animation-library",
+      comment:
+        "`motion` is the web's one animation library (D97): `gsap` is imported by no file, so an Avara item that has only a GSAP build is not installed.",
+      severity: "error",
+      from: { path: "^(packages|apps)/" },
+      to: { path: npm("gsap|@gsap/[a-z0-9-]+") },
     },
     {
       name: "headless-base",

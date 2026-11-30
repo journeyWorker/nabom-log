@@ -168,10 +168,6 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
     "apps/web/src/pages/seeded/ui/__seeded_radius.tsx":
       'export const Card = () => <div className="rounded-md" />;\n',
   }),
-  seed("no-decorative-rotate", {
-    "apps/web/src/pages/seeded/ui/__seeded_rotate.tsx":
-      'export const Title = () => <h1 className="-rotate-1" />;\n',
-  }),
   routes("a colon in the path", [{ name: "items.list", method: "GET", path: "/v1/items:list" }]),
   routes("a write that is a GET", [
     { name: "items.create", method: "GET", path: "/v1/items", effect: "write" },

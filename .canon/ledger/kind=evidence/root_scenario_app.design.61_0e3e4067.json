@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "Redesign2",
+    "role": "implementer",
+    "session_id": "Redesign2"
+  },
+  "at": "2026-11-30T14:46:19.789860Z",
+  "attachments": [
+    {
+      "case": "app.design.61: the question stays until it is answered, and under 600px a sheet is a sheet > app.design.61: a press on the scrim of 지우기's question leaves the question open",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage2-browser-junit.xml",
+      "sha256": "750592fec4836772b1fea1a192533d293eafc92549bf672ea86f968230a64582"
+    },
+    {
+      "case": "app.design.61: the question stays until it is answered, and under 600px a sheet is a sheet > app.design.61: at 412px the sheet stands on the foot of the window from edge to edge, not as a small window",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage2-browser-junit.xml",
+      "sha256": "750592fec4836772b1fea1a192533d293eafc92549bf672ea86f968230a64582"
+    }
+  ],
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test/{shell,motion,overlays,day-layout,calendar-layout,motion-day,design-appbar,drag-edge,windows}-browser.test.ts --no-file-parallelism"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed scope of avara-redesign stage 2 (F6, the shell's remaining parts, cn's token scales, the reduced-motion sheet)"
+  },
+  "evidence_sha": "634ea4353d725aac951f574b9c8da5531624aa34",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 346,
+  "scenario_id": "app.design.61",
+  "schema": 1,
+  "staging_id": "cc49ca0a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

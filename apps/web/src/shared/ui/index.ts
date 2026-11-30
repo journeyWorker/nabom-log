@@ -1,4 +1,4 @@
-/* shadcn components (base-ui base): the source of each is its own file here, written by `shadcn add` */
+/* shadcn components: the source of each is its own file here, written by `shadcn add` or `bun run ui:add` */
 export { Button } from "./waiting-button.tsx";
 export { Checkbox } from "./checkbox.tsx";
 export { Choice, ChoiceGroup } from "./choice-group.tsx";

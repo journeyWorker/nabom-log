@@ -30,6 +30,7 @@
     "lucide-react": "catalog:",
     "motion": "catalog:",
     "posthog-js": "catalog:",
+    "radix-ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "workbox-window": "catalog:",

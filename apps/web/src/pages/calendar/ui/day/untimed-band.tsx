@@ -3,18 +3,20 @@ import { useBandOpen } from "../../model/use-band-open.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { Pressable } from "~/shared/ui/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/shared/ui/index.ts";
 import { PlanRow } from "../plan-row.tsx";
 
 /** How many plans with no time the band shows before the rest is `2개 더`. */
 export const BAND_ROWS = 3;
 
+/** The one fold of the band: the plans past the third. */
+const REST = "rest";
+
 /**
  * What has no time, over the axis, at its own height and cut by nothing: the routines, the plans over several days at the
  * head of the rows, the day's plans that have no time (three, and `N개 더` for the rest), and at the end the line to write a
  * new one. It is the head of the day's one scroll (`use-day-scroll.ts`), so what does not fit the screen is reached by
- * scrolling the day, and `N개 더` opens the rest in 200ms with what is below giving room (D40): a change the person made.
+ * scrolling the day, and `N개 더` is the head of an `Accordion` that opens the rest under it in 200ms with what is below giving room (D40): a change the person made.
  */
 export function UntimedBand({
   ref,
@@ -73,19 +75,24 @@ export function UntimedBand({
         {spans.map(row)}
         {first.map(row)}
       </ul>
-      <Collapse show={all && rest.length > 0} opens={0.2} closes={0.2}>
-        <ul data-slot="band-rows" className="flex flex-col">
-          {rest.map(row)}
-        </ul>
-      </Collapse>
       {rest.length > 0 && (
-        <Pressable
-          aria-expanded={all}
-          onClick={() => setAll(!all)}
-          className="flex h-row items-center rounded-chip text-label text-muted-foreground"
+        <Accordion
+          type="single"
+          collapsible
+          value={all ? REST : ""}
+          onValueChange={(value) => setAll(value === REST)}
         >
-          {all ? m.common_fold() : m.day_more_rows({ count: rest.length })}
-        </Pressable>
+          <AccordionItem value={REST}>
+            <AccordionTrigger>
+              {all ? m.common_fold() : m.day_more_rows({ count: rest.length })}
+            </AccordionTrigger>
+            <AccordionContent>
+              <ul data-slot="band-rows" className="flex flex-col">
+                {rest.map(row)}
+              </ul>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       )}
       {foot}
     </div>

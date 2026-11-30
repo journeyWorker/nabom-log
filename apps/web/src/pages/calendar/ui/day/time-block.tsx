@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import type { Category } from "~/shared/api/index.ts";
 import {
   blockBox,
+  KIND_CHIP,
+  KIND_INK,
   SEAM,
   toTime,
   useBlockGesture,
@@ -21,16 +23,7 @@ import { useJustChanged } from "../../model/use-just-changed.ts";
 import { TITLE_MAX } from "../../model/schedule-fields.ts";
 import { ToggleMark } from "../row-mark.tsx";
 
-/** The pale face of each kind (visual v4: the colour says the kind, and the words say it too in the plan's page). */
-const FACE: Record<Category, string> = {
-  todo: "bg-kind-todo-soft",
-  appointment: "bg-kind-appointment-soft",
-  anniversary: "bg-kind-anniversary-soft",
-  important: "bg-kind-important-soft",
-  fixed: "bg-kind-fixed-soft",
-};
-
-/** The same faces one step paler, for a block that is done: the green sticker says 함 and the face stands back. */
+/** The kind's pale face one step paler, for a block that is done: the green sticker says 함 and the face stands back (its ink stays). */
 const FACE_DONE: Record<Category, string> = {
   todo: "bg-[color-mix(in_oklab,var(--kind-todo-soft)_50%,var(--background))]",
   appointment: "bg-[color-mix(in_oklab,var(--kind-appointment-soft)_50%,var(--background))]",
@@ -141,7 +134,7 @@ export function TimeBlock({
           aria-hidden
           data-slot="planned-place"
           style={blockBox(planned.start, planned.end, col, cols)}
-          className="pointer-events-none absolute z-0 rounded-surface border-2 border-dashed border-border"
+          className="pointer-events-none absolute z-0 rounded-control border-2 border-dashed border-border"
         />
       )}
       <li
@@ -150,8 +143,10 @@ export function TimeBlock({
         style={place}
         {...gesture.body}
         className={cx(
-          "pointer-events-auto absolute z-10 flex items-center rounded-surface",
-          (entry.state === "done" ? FACE_DONE : FACE)[entry.category],
+          "pointer-events-auto absolute z-10 flex items-center rounded-control",
+          entry.state === "done"
+            ? cx(FACE_DONE[entry.category], KIND_INK[entry.category])
+            : KIND_CHIP[entry.category],
           selected && "z-20 touch-none ring-2 ring-selected-outline",
           preview !== undefined && "shadow-raised",
         )}
@@ -289,7 +284,7 @@ export function NewBlock({
         settled.current = true;
         onCancel();
       }}
-      className="pointer-events-auto absolute z-20 flex scroll-mb-tabbar flex-col justify-center rounded-surface bg-card px-4 ring-2 ring-selected-outline animate-in fade-in-0 zoom-in-96 duration-fast motion-reduce:animate-none"
+      className="pointer-events-auto absolute z-20 flex scroll-mb-tabbar flex-col justify-center rounded-control bg-card px-4 ring-2 ring-selected-outline animate-in fade-in-0 zoom-in-96 duration-fast motion-reduce:animate-none"
     >
       <InlineField
         label={m.day_new_block()}

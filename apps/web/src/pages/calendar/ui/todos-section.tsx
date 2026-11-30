@@ -122,8 +122,13 @@ export function TodosSection({
               >
                 <KindCircle category={item.category} done={checked} />
               </Pressable>
-              <div className="flex min-w-0 flex-1 flex-col py-1">
-                <span className={cx("break-words text-body", checked && "text-muted-foreground")}>
+              <div className="flex min-w-0 flex-1 flex-col py-2">
+                <span
+                  className={cx(
+                    "line-clamp-2 break-words text-body",
+                    checked ? "text-muted-foreground" : "text-foreground",
+                  )}
+                >
                   {item.title}
                 </span>
                 {at !== undefined && (

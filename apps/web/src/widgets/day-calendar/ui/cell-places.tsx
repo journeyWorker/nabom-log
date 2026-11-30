@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RoutineColor } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/cx.ts";
-import { KindCircle } from "~/entities/plan-item/index.ts";
+import { KIND_CHIP, KindCircle } from "~/entities/plan-item/index.ts";
 import { AcornSticker } from "~/shared/ui/art/index.ts";
 import { StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";
 import type { Dot, Slot, TitleLine } from "../model/slots.ts";
@@ -124,7 +124,10 @@ export function CellPlaces({
           {titles.map((line) => (
             <span
               key={line.key}
-              className="flex min-w-0 items-center gap-1 rounded-chip bg-card px-1 text-label"
+              className={cx(
+                "flex h-5 min-w-0 items-center gap-1 rounded-chip px-1.5 text-caption",
+                KIND_CHIP[line.category],
+              )}
             >
               <KindCircle
                 category={line.category}

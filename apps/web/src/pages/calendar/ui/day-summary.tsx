@@ -186,17 +186,21 @@ function Line({
   readonly done: (name: string) => void;
 }) {
   const root = useRef<HTMLSpanElement>(null);
+  const parts = partsOf(summary);
   /* where each part stands, for the one that goes to be drawn there while it thins out */
   useLayoutEffect(() => {
     for (const element of root.current?.querySelectorAll<HTMLElement>("[data-part]") ?? [])
       lefts.set(element.dataset["part"] ?? "", element.offsetLeft);
   });
   return (
-    <p className="tabular truncate text-label text-muted-foreground">
+    /* a quiet pill, 20px tall as the line it stands in: it has no width while there is nothing to say */
+    <p
+      className={`tabular block w-fit max-w-full truncate rounded-full bg-tile px-2 py-0.5 text-caption text-muted-foreground ${parts.length === 0 && leaving.length === 0 ? "hidden" : ""}`}
+    >
       {/* a reader is told the one sentence, in the same words as before: what is drawn below is the same in pieces */}
       <span className="sr-only">{sentence}</span>
       <span ref={root} aria-hidden className="relative">
-        {partsOf(summary).map((part, index) => (
+        {parts.map((part, index) => (
           <PartView
             key={part.key}
             part={part}

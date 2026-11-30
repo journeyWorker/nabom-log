@@ -21,7 +21,7 @@ export function WeekdayRow({ className }: { readonly className?: string }) {
       {WEEKDAYS.map((weekday) => (
         <span
           key={weekday}
-          className={`flex h-7 items-center justify-center text-label ${WEEKDAY_COLOUR[weekday] ?? "text-muted-foreground"}`}
+          className={`flex h-7 items-center justify-center text-caption font-medium ${WEEKDAY_COLOUR[weekday] ?? "text-muted-foreground"}`}
         >
           {weekdayShortLabel(weekday)}
         </span>

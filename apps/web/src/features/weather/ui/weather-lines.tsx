@@ -6,7 +6,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { dayStartHour } from "~/shared/lib/day/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
-import { Button, IconButton } from "~/shared/ui/index.ts";
+import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { forecastDayOf, outdoorCaution, outdoorSaid } from "../model/day-view.ts";
@@ -21,12 +21,7 @@ import { useMoveNotice } from "../model/use-move-notice.ts";
 function LineCard({ children }: { readonly children: ReactNode }) {
   return (
     <div className="relative z-20 h-0 shrink-0">
-      <div
-        role="status"
-        className="absolute inset-x-page top-1 flex flex-col gap-2 rounded-surface border border-border bg-card px-4 py-3 shadow-overlay"
-      >
-        {children}
-      </div>
+      <div className="absolute inset-x-page top-1">{children}</div>
     </div>
   );
 }
@@ -89,38 +84,45 @@ function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }
   const several = notices.length > 1;
   return (
     <LineCard>
-      <p className="text-label">
-        {text.title}
-        {text.body === undefined ? "" : ` ${text.body}`}
-      </p>
-      {failed && (
-        <p role="alert" className="text-caption text-destructive">
-          {m.weather_notice_error()}
+      <Alert
+        role="status"
+        action={
+          <>
+            {several ? (
+              <Button size="touch" aria-expanded={open} onClick={() => setOpen((now) => !now)}>
+                {m.weather_notice_view()}
+              </Button>
+            ) : (
+              <Button size="touch" onClick={() => move(nearest)}>
+                {m.weather_notice_move()}
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              size="touch"
+              disabled={pending}
+              onClick={() => void dismiss(notices.map((notice) => notice.id))}
+            >
+              {m.weather_notice_keep()}
+            </Button>
+          </>
+        }
+      >
+        <p>
+          {text.title}
+          {text.body === undefined ? "" : ` ${text.body}`}
         </p>
-      )}
-      <div className="flex items-center justify-between gap-2">
-        {several ? (
-          <Button size="touch" aria-expanded={open} onClick={() => setOpen((now) => !now)}>
-            {m.weather_notice_view()}
-          </Button>
-        ) : (
-          <Button size="touch" onClick={() => move(nearest)}>
-            {m.weather_notice_move()}
-          </Button>
+        {failed && (
+          <p role="alert" className="text-caption font-normal text-destructive">
+            {m.weather_notice_error()}
+          </p>
         )}
-        <Button
-          variant="ghost"
-          size="touch"
-          disabled={pending}
-          onClick={() => void dismiss(notices.map((notice) => notice.id))}
-        >
-          {m.weather_notice_keep()}
-        </Button>
-      </div>
+      </Alert>
+      {/* the list is a card of its own under the line, drawn in the line's place of no height: it opens over the day and moves nothing */}
       <Collapse show={several && open} opens={0.2} closes={0.2}>
         <ul
           aria-label={m.weather_notice_list({ count: notices.length })}
-          className="flex flex-col gap-2"
+          className="mt-2 flex flex-col gap-2 rounded-surface border border-border bg-card px-4 py-3"
         >
           {notices.map((notice) => (
             <NoticeRow
@@ -172,17 +174,20 @@ function OutdoorLine({
   if (found === undefined) return null;
   return (
     <LineCard>
-      <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 text-label">{outdoorSaid(found.entry.title, found.line)}</p>
-        <IconButton
-          variant="ghost"
-          label={m.weather_outdoor_close()}
-          className="-my-2 -mr-3 shrink-0"
-          onClick={() => close(found.entry.key)}
-        >
-          <IconClose />
-        </IconButton>
-      </div>
+      {/* compact: the sentence and its `×` in one row, so a thin hint does not take the row of buttons an `Alert` gives a question */}
+      <Alert role="status">
+        <div className="flex items-center gap-2">
+          <p className="min-w-0 flex-1">{outdoorSaid(found.entry.title, found.line)}</p>
+          <IconButton
+            variant="ghost"
+            label={m.weather_outdoor_close()}
+            className="-my-2 -mr-2 shrink-0"
+            onClick={() => close(found.entry.key)}
+          >
+            <IconClose />
+          </IconButton>
+        </div>
+      </Alert>
     </LineCard>
   );
 }

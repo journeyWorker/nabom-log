@@ -4,6 +4,7 @@ import { cx } from "~/shared/lib/cx.ts";
 import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { BottomSheet, DrawerTitle, IconButton, Pressable } from "~/shared/ui/index.ts";
+import { WELL_PRESS } from "~/widgets/day-calendar/index.ts";
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
@@ -33,18 +34,20 @@ export function MonthPicker({
     <BottomSheet open={open} onOpenChange={(next) => !next && onClose()}>
       <div className="flex flex-col gap-3">
         <DrawerTitle className="text-title font-bold">{m.calendar_pick_title()}</DrawerTitle>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between rounded-full bg-tile p-1">
           <IconButton
             variant="ghost"
             label={m.calendar_pick_year_prev()}
+            className={WELL_PRESS}
             onClick={() => setYear(year - 1)}
           >
             <IconChevronLeft size={24} />
           </IconButton>
-          <span className="tabular text-title font-bold">{year}</span>
+          <span className="tabular text-label font-bold">{year}</span>
           <IconButton
             variant="ghost"
             label={m.calendar_pick_year_next()}
+            className={WELL_PRESS}
             onClick={() => setYear(year + 1)}
           >
             <IconChevronRight size={24} />
@@ -61,7 +64,7 @@ export function MonthPicker({
                 onClick={() => onPick(value)}
                 className={cx(
                   "tabular flex h-target items-center justify-center rounded-control text-body",
-                  here ? "bg-primary font-bold text-primary-foreground" : "bg-tile",
+                  here ? "selected-mark font-bold" : "bg-tile",
                 )}
               >
                 {m.calendar_pick_month_option({ month: each })}

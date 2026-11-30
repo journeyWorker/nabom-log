@@ -19,8 +19,8 @@ import { turnOfDrag, weekOf } from "../../model/week.ts";
 /**
  * The seven days of the week the open day is in, from Sunday. A day is pressed to open it; the strip is dragged sideways
  * to the week before or after (let go short of 48px, or more up and down than sideways, and it springs back to the week it was), and the head's `‹ ›` do the
- * same without dragging. The open day has a 2px outline (`selected-outline`), today a green disc, and a red day (a
- * Sunday or a public holiday) a red number.
+ * same without dragging. Each day is a header: the weekday over its date's round. The open day is the tile's chosen face
+ * (`selected-mark`), today's date a green round, and a red day (a Sunday or a public holiday) a red number.
  */
 export function WeekStrip({
   date,
@@ -54,7 +54,7 @@ export function WeekStrip({
         const by = turnOfDrag(info.offset);
         if (by !== 0) onStep(by);
       }}
-      className="grid shrink-0 touch-pan-y grid-cols-7 overflow-x-auto px-0 [scrollbar-width:none]"
+      className="grid shrink-0 touch-pan-y grid-cols-7 gap-[3px] overflow-x-auto px-0.5 [scrollbar-width:none]"
     >
       {days.map((day) => {
         const weekday = weekdayOf(day);
@@ -72,14 +72,22 @@ export function WeekStrip({
             }
             aria-current={chosen ? "date" : undefined}
             onClick={() => onPick(day)}
-            className="group flex min-h-20 min-w-target flex-col items-center justify-center gap-1 rounded-chip"
+            className={cx(
+              "group flex min-h-20 min-w-target flex-col items-center justify-center gap-1 rounded-control",
+              chosen && "selected-mark",
+            )}
           >
-            <span className="text-caption text-muted-foreground">{weekdayShortLabel(weekday)}</span>
+            <span className="text-caption font-medium text-muted-foreground">
+              {weekdayShortLabel(weekday)}
+            </span>
             <span
               className={cx(
                 "tabular flex size-9 items-center justify-center rounded-full text-body font-medium transition-colors duration-100 ease-out motion-reduce:transition-none",
-                day === today ? "bg-primary text-primary-foreground" : red ? "text-holiday" : "",
-                chosen && "ring-2 ring-selected-outline ring-inset",
+                day === today
+                  ? "bg-primary text-primary-foreground"
+                  : red
+                    ? "text-holiday"
+                    : weekday === 6 && "text-saturday",
               )}
             >
               {partsOf(day).day}

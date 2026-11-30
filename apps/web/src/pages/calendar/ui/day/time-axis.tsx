@@ -145,18 +145,23 @@ export function TimeAxis({
           key={hour}
           aria-label={m.day_slot({ hour: hourName(hour) })}
           onClick={(event) => press(hour, event)}
-          className="group relative flex h-hour w-full items-start rounded-none border-t border-dashed border-border text-left"
+          className="group relative flex h-hour w-full items-start rounded-none text-left"
         >
+          {/* the hour's soft band, drawn inside the hour (2px off its top and bottom): the hour keeps its 56px, so no place and no px of the axis moves */}
           <span
             aria-hidden
-            className="tabular -mt-2.5 w-12 shrink-0 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground"
+            className="pointer-events-none absolute inset-y-0.5 right-page left-14 rounded-control bg-tile transition-colors duration-instant group-active:bg-tile-pressed motion-reduce:transition-none"
+          />
+          <span
+            aria-hidden
+            className="tabular mt-1 w-12 shrink-0 pl-1 text-caption font-medium whitespace-nowrap text-muted-foreground"
           >
             {hourName(hour)}
           </span>
           <span
             aria-hidden
             className={cx(
-              "pointer-events-none absolute inset-y-px right-page left-14 flex items-center justify-center gap-1 rounded-surface text-label text-muted-foreground transition-opacity duration-75 group-active:bg-tile group-active:opacity-100 motion-reduce:transition-none",
+              "pointer-events-none absolute inset-y-0.5 right-page left-14 flex items-center justify-center gap-1 rounded-control text-label text-muted-foreground transition-opacity duration-75 motion-reduce:transition-none",
               hour === hintHour ? "opacity-100" : "opacity-0",
             )}
           >
@@ -231,13 +236,9 @@ export function TimeAxis({
             />
           </div>
         )}
-        {/* the end of the day: the line and the name of midnight, where the next day begins */}
-        <div
-          aria-hidden
-          data-slot="axis-end"
-          className="absolute inset-x-0 top-full border-t border-dashed border-border"
-        >
-          <span className="tabular -mt-2.5 block w-12 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground">
+        {/* the end of the day: the name of midnight at the foot of the last band, where the next day begins */}
+        <div aria-hidden data-slot="axis-end" className="absolute inset-x-0 top-full">
+          <span className="tabular -mt-5 block w-12 pl-1 text-caption font-medium whitespace-nowrap text-muted-foreground">
             {hourName(axisEnd() / 60)}
           </span>
         </div>

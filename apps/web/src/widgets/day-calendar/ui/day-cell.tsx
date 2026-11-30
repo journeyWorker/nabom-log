@@ -181,8 +181,8 @@ export const DayCell = memo(function DayCell({
         <span
           aria-hidden
           className={cx(
-            "tabular flex size-6 shrink-0 items-center justify-center rounded-full text-label",
-            isToday && "bg-primary font-bold text-primary-foreground",
+            "tabular flex size-6 shrink-0 items-center justify-center rounded-full text-caption font-medium",
+            isToday && "bg-primary text-primary-foreground",
             !isToday && red && "text-holiday group-active/cell:text-foreground",
             !isToday && !red && weekday === 6 && "text-saturday group-active/cell:text-foreground",
           )}

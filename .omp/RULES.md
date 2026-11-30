@@ -10,6 +10,19 @@
 - 리뷰 JSON, QA 보고서, 승상 지적 원문, 페르소나, 시안 이미지는 저장소에 두지 않는다. 팀 저장소 forca-storage의 `projects/nabom-log/private-docs/`에 있고, 앞으로의 리뷰·QA 보고서도 거기에 쓴다. 문서에서는 "비공개 자료"로 가리킨다.
 - 웹 브라우저 지원 기준은 Baseline Widely available이다.
 
+## UI 컴포넌트 출처: Avara UI
+
+높은 품질의 컴포넌트, 모션, 반응형 패턴은 Avara UI(`@avara-ui`, shadcn 레지스트리, MIT)에서 가져와 응용한다. 찾고 읽을 때는 `avara-ui` 스킬(`.claude/skills/avara-ui/`)과 shadcn MCP(`.mcp.json`)를 쓴다.
+
+- 설치는 `bun run ui:add @avara-ui/<이름>`으로만 한다. 이 명령이 Avara가 정한 경로(`components/custom`, `lib`)를 `src/shared/ui/avara/`, `src/shared/lib/avara/`로 옮기고 import를 고친다. `--dry-run`으로 먼저 무엇이 들어오는지 본다.
+- 애니메이션은 `motion` 하나다. Motion 빌드(`<이름>-motion`)가 있으면 그것을 설치하고, GSAP만 있는 항목은 설치하지 않고 `motion`으로 다시 만든다.
+- 동작 primitive는 Base UI(`@base-ui/react`)다. `@radix-ui/*`, `next-themes`를 끌어오는 항목은 그 부분을 `shared/ui`의 Base UI 컴포넌트로 바꾼다.
+- 색, 모서리, 글꼴은 `tokens.css`의 토큰이다. Avara 테마 프리셋을 붙이지 않고, 가져온 파일의 하드코딩된 색은 토큰으로 바꾼다.
+- 앱에 같은 일을 하는 컴포넌트(토스트, 시트, 다이얼로그, `DayCalendar`)가 이미 있으면 두 번째를 들이지 않는다. 모션과 생김새만 기존 컴포넌트에 옮긴다.
+- Avara 스킬은 변형(variant)을 사용자에게 고르라고 하지만, 이 저장소에서는 brief와 결정 문서를 보고 오케스트레이터가 고른다. 서브에이전트는 승상에게 묻지 않는다.
+- 설치로 `apps/web/package.json`에 버전이 직접 적힌 의존성은 루트 `catalog`로 옮겨 `catalog:`로 바꾼다.
+- 가져온 파일도 다른 화면 요소와 같다. `bun run check`(컴포넌트 400줄, `shared/ui` 규칙)를 통과해야 하고, 보고에 목적, 심미, 당위를 한 줄씩 적는다.
+
 ## 구조와 검사
 
 package는 layer이고 의존은 안쪽으로만 간다: `packages/{kernel,domain,contract,application,adapters}`, `apps/{api,cli,web}`. 규칙과 검사의 짝은 `docs/agents/architecture-backend.md`에 있다.

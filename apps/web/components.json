@@ -14,12 +14,14 @@
   "rtl": false,
   "aliases": {
     "components": "~/shared",
-    "utils": "~/shared/lib/utils",
+    "utils": "cn",
     "ui": "~/shared/ui",
     "lib": "~/shared/lib",
     "hooks": "~/shared/lib"
   },
   "menuColor": "default",
   "menuAccent": "subtle",
-  "registries": {}
+  "registries": {
+    "@avara-ui": "https://avaraui.com/r/{name}.json"
+  }
 }

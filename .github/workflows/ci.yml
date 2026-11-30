@@ -1,6 +1,8 @@
-# nabom-log checks, on GitHub-hosted runners (ubuntu-latest). Every pull request: `bun run check`
-# (typecheck + Effect diagnostics, oxlint, oxfmt, check:arch, check:workerd, gen:check), then `bun run test` (every test but
-# the ones that start a real Chrome: those are the job `e2e` below, nightly, by hand, and when what they open changed).
+# nabom-log checks, on GitHub-hosted runners (ubuntu-latest). Every pull request: `bun run check` (typecheck + Effect
+# diagnostics, oxlint, oxfmt, check:arch, check:workerd, gen:check), the web build, and only the tests related to what the
+# pull request changed (`--changed`: the test files that import a changed file). The whole suite, the real-Chrome tests
+# (`e2e`) and the web tests on the dawn clocks (`web-dawn`) run only for a release: a pull request whose title starts with
+# `release ` (tools/pr/land.sh), the nightly on main, and a manual run (D95).
 # `bun run check:seeded` (the proof that each check fails on a seeded violation) runs when the checks' own tooling
 # changed (tools/**, .dependency-cruiser.cjs, tsconfig*.json, vite.config.ts) and every night on main.
 #
@@ -46,7 +48,18 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run check
-      - run: bun run test --exclude tools/test/real-tree.test.ts
+      # a release, the nightly and a manual run: every test; any other pull request: the tests related to its changes
+      - name: Test
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          FULL: ${{ github.event_name != 'pull_request' || startsWith(github.event.pull_request.title, 'release ') }}
+        run: |
+          set -euo pipefail
+          if [ "$FULL" = true ]; then
+            bun run test --exclude tools/test/real-tree.test.ts
+          else
+            bun run test --exclude tools/test/real-tree.test.ts --changed "origin/$BASE_REF" --passWithNoTests
+          fi
       # the production web build (vite-plugin-pwa included) that `deploy:prod` serves; the checks above do not bundle
       - run: bun run --cwd apps/web build
       # check:seeded when the tooling that makes the checks changed in this pull request or push, and always at night
@@ -92,6 +105,7 @@ jobs:
   # yesterday's, and 05:59, the minute before the day starts. What breaks only then breaks here. Jobs of their own, beside
   # `check`, so the time of a run is the longest of them. The tests that start a real Chrome are the `e2e` job.
   web-dawn:
+    if: github.event_name != 'pull_request' || startsWith(github.event.pull_request.title, 'release ')
     name: web-dawn (${{ matrix.now }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -114,55 +128,27 @@ jobs:
 
   # The tests that start a real Chrome (`*-browser.test.ts`: several windows of one device, the service worker offline, the
   # app bar and the save slot as a browser lays them out). `bun run test` leaves them out: they are the longest files of
-  # the suite and a Chrome and a `vp build` each. They run every night on main's tip, on a manual run, and in a pull request
-  # or push that changed what they open (the app's shell, its stores, its build, the labs under apps/web/test/support).
+  # the suite and a Chrome and a `vp build` each. They run for a release, every night on main's tip and on a manual run.
   # What they prove is the same scenarios, recorded the same way: `bun run evidence:refresh` runs `vp test run` whole, the
   # browser files included, and the junit report of this job is kept as an artifact.
   e2e:
+    if: github.event_name != 'pull_request' || startsWith(github.event.pull_request.title, 'release ')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Which
-        id: which
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          BEFORE: ${{ github.event.before }}
-        run: |
-          set -euo pipefail
-          opens='^apps/web/(vite\.config\.ts|index\.html|package\.json)$|^apps/web/public/|^apps/web/test/(support/|[^/]*-browser\.test\.ts$)|^apps/web/src/(main\.tsx|app/|routes/|widgets/app-shell/|shared/(outbox|pwa|auth|sync|ui)/)|^(package\.json|bun\.lock|vite\.config\.ts)$|^\.github/workflows/ci\.yml$'
-          case "$GITHUB_EVENT_NAME" in
-            schedule | workflow_dispatch) run=true ;;
-            pull_request) base="origin/$BASE_REF" ;;
-            *) base="$BEFORE" ;;
-          esac
-          if [ -z "${run:-}" ]; then
-            if git rev-parse --verify --quiet "$base^{commit}" > /dev/null; then
-              if git diff --name-only "$base" HEAD | grep -Eq "$opens"; then run=true; else run=false; fi
-            else
-              run=true
-            fi
-          fi
-          echo "e2e: $run"
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-      - if: steps.which.outputs.run == 'true'
-        uses: actions/setup-node@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 26
-      - if: steps.which.outputs.run == 'true'
-        uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
-      - if: steps.which.outputs.run == 'true'
-        run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile
       # the runner's own Google Chrome (/usr/bin/google-chrome, found by apps/web/test/support/browser.ts); one file at a
       # time: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the first (the
       # tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)
-      - if: steps.which.outputs.run == 'true'
-        run: bun run test:e2e --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
-      - if: steps.which.outputs.run == 'true' && !cancelled()
+      - run: bun run test:e2e --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
+      - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
         with:
           name: e2e-junit

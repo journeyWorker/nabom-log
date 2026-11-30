@@ -14,13 +14,14 @@
 
 ## UI 컴포넌트 출처: Avara UI
 
-높은 품질의 컴포넌트, 모션, 반응형 패턴은 Avara UI(`@avara-ui`, shadcn 레지스트리, MIT)에서 가져와 응용한다. 찾고 읽을 때는 `avara-ui` 스킬(`.claude/skills/avara-ui/`)과 shadcn MCP(`.mcp.json`)를 쓴다.
+화면은 Avara UI(`@avara-ui`, shadcn 레지스트리, MIT)를 바탕으로 만든다(D92). 직접 만든 것보다 Avara의 잘 만든 컴포넌트를 먼저 찾는다. 찾고 읽을 때는 `avara-ui` 스킬(`.claude/skills/avara-ui/`)과 shadcn MCP(`.mcp.json`)를 쓰고, 원본은 로컬 클론 `/Volumes/External/repos/AlgorizeTech/Avara-UI`에 있다(소스 `src/components/`, 설치용 항목 `public/r/<이름>.json`, 스킬 원본 `registry-skill/claude/`).
 
-- 설치는 `bun run ui:add @avara-ui/<이름>`으로만 한다. 이 명령이 Avara가 정한 경로(`components/custom`, `lib`)를 `src/shared/ui/avara/`, `src/shared/lib/avara/`로 옮기고 import를 고친다. `--dry-run`으로 먼저 무엇이 들어오는지 본다.
-- 애니메이션은 `motion` 하나다. Motion 빌드(`<이름>-motion`)가 있으면 그것을 설치하고, GSAP만 있는 항목은 설치하지 않고 `motion`으로 다시 만든다.
-- 동작 primitive는 Base UI(`@base-ui/react`)다. `@radix-ui/*`, `next-themes`를 끌어오는 항목은 그 부분을 `shared/ui`의 Base UI 컴포넌트로 바꾼다.
-- 색, 모서리, 글꼴은 `tokens.css`의 토큰이다. Avara 테마 프리셋을 붙이지 않고, 가져온 파일의 하드코딩된 색은 토큰으로 바꾼다.
-- 앱에 같은 일을 하는 컴포넌트(토스트, 시트, 다이얼로그, `DayCalendar`)가 이미 있으면 두 번째를 들이지 않는다. 모션과 생김새만 기존 컴포넌트에 옮긴다.
+- 설치는 `bun run ui:add @avara-ui/<이름>`(또는 클론의 `public/r/<이름>.json` 경로)으로 한다. 이 명령이 Avara가 정한 경로(`components/custom`, `lib`)를 `src/shared/ui/avara/`, `src/shared/lib/avara/`로 옮기고 import를 고친다. `--dry-run`으로 먼저 무엇이 들어오는지 본다.
+- 애니메이션은 `motion` 하나다. Motion 빌드(`<이름>-motion`)가 있으면 그것을 설치하고, GSAP만 있는 항목은 `motion`으로 옮겨 쓴다.
+- 동작 primitive는 Avara와 같은 Radix(`@radix-ui/*`)다. Base UI(`@base-ui/react`)는 걷어 낸다.
+- 색, 모서리, 글꼴은 우리 테마(`tokens.css`의 초록)다. 가져온 파일의 하드코딩된 색은 토큰으로 바꾼다. 우리가 정한 동작(D40 밀림 금지, 고른 표시, 적는 줄, 하루 시작, 오프라인 상태)은 가져온 컴포넌트에 커스텀으로 입힌다.
+- 같은 일은 같은 컴포넌트 하나다. 그 하나를 Avara 것으로 바꾸는 것은 좋고, 같은 일에 둘을 두지 않는다.
+- 장식(기울기, 회전, 겹침)은 자유다(D93).
 - Avara 스킬은 변형(variant)을 사용자에게 고르라고 하지만, 이 저장소에서는 brief와 결정 문서를 보고 오케스트레이터가 고른다. 서브에이전트는 승상에게 묻지 않는다.
 - 설치로 `apps/web/package.json`에 버전이 직접 적힌 의존성은 루트 `catalog`로 옮겨 `catalog:`로 바꾼다.
 - 가져온 파일도 다른 화면 요소와 같다. `bun run check`(컴포넌트 400줄, `shared/ui` 규칙)를 통과해야 하고, 보고에 목적, 심미, 당위를 한 줄씩 적는다.
@@ -32,7 +33,7 @@ package는 layer이고 의존은 안쪽으로만 간다: `packages/{kernel,domai
 - 옮김 체인, 사건 기록, 완료율 계산 같은 무결성 규칙은 클라이언트가 아닌 서버 유스케이스에서 보장한다.
 - 처음부터 그 분야의 표준·공식 권장 방식으로 구현한다. 단순한 길로 먼저 만들고 나중에 고치는 순서를 택하지 않는다.
 - 리뷰는 아키텍처·기획·디자인 세 갈래이고, 등급과 판정 항목은 `docs/agents/review.md`를 따른다. 리뷰를 맡으면 그 표의 항목 이름으로 지적한다.
-- 전체 검사(타입, lint, 포맷, 줄 수, 구조, 의존 방향, 생성물)는 `bun run check`(CI와 같다), 전체 테스트는 `bun run test`(실제 Chrome을 띄우는 `*-browser.test.ts`는 뺀다), 그 Chrome 테스트는 `bun run test:e2e`(CI는 밤·수동·앱 껍데기가 바뀐 PR에서만 돌린다), 단일 파일 테스트는 `bun run test -- <파일경로>`다. `evidence:refresh`는 둘 다 돈다.
+- 전체 검사(타입, lint, 포맷, 줄 수, 구조, 의존 방향, 생성물)는 `bun run check`(CI와 같다), 전체 테스트는 `bun run test`(실제 Chrome을 띄우는 `*-browser.test.ts`는 뺀다), 그 Chrome 테스트는 `bun run test:e2e`(CI는 릴리스 PR·밤·수동에서만 돌린다. 다른 PR은 바뀐 것과 관련된 테스트만 돈다, D95), 단일 파일 테스트는 `bun run test -- <파일경로>`다. `evidence:refresh`는 둘 다 돈다.
 - 시각에 기대는 깨짐을 찾으려면 웹 테스트 전체를 시계를 고정해 돈다: `NABOM_TEST_NOW=2026-11-30T01:30:00+09:00 bun run test -- apps/web/test`(`apps/web/test/support/test-clock.ts`, 실제 Chrome 페이지에도 같은 시계가 든다). 하루가 달력 날짜와 어긋나는 0~6시(01:30)와 하루 시작 직전(05:59)에 한 번씩 돌린다. 하루는 `dayOf`(하루 시작 시각에 바뀜) 하나로 정하고, 보낸 시각처럼 '때'의 날짜 표시만 달력 날짜(`dateOf`)다(D85).
 - 생성물(`docs/api/*.json`, `docs/cli/nabom.cli.json`)은 `bun run gen`으로만 갱신한다.
 - `canon gate check`가 evidence stale을 보고할 때만 `bun run evidence:refresh --actor <이름> --session <세션>`을 돌려 `.canon/`을 커밋한다.

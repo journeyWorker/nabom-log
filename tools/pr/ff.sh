@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ff.sh <land-branch> [sha]: wait for every check of the PR land/<land-branch> on journeyWorker/nabom-log, and fast-forward
-# main to the commit only when every check's state is `pass`. The state column of `gh pr checks` decides, not its exit
-# code; `no checks` and an HTTP 5xx mean wait.
+# main to the commit only when every check's state is `pass` or `skipping` (a job only a release runs), with at least one
+# `pass`. The state column of `gh pr checks` decides, not its exit code; `no checks` and an HTTP 5xx mean wait.
 set -u
 b="land/${1#land/}"
 repo=journeyWorker/nabom-log
@@ -17,7 +17,7 @@ while :; do
   break
 done
 awk -F'\t' 'NF>=2{print $1" "$2}' <<<"$out"
-if awk -F'\t' 'NF>=2{n++; if($2!="pass")bad=1} END{exit !(n>0 && !bad)}' <<<"$out"; then
+if awk -F'\t' 'NF>=2{n++; if($2=="pass")p++; else if($2!="skipping")bad=1} END{exit !(p>0 && !bad)}' <<<"$out"; then
   git fetch -q public
   git push -q public "$sha":refs/heads/main && echo FF-PUSHED
 else

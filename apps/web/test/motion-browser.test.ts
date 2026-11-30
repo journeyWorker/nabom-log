@@ -314,9 +314,9 @@ const LINE_BOX = `[document.querySelector("[data-line]").getBoundingClientRect()
 /** A change that is not a person's is drawn again whole: two frames are all it needs to be on the page. */
 const SETTLE = `new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))`;
 
-/** How many numbers a roll holds (the one that is going and the one that came), and the translate of the first of them. */
+/** How many numbers a roll holds (the one that is going and the one that came), and the translate and the opacity of the one that came. */
 const ROLL_STATE = (index: number): string =>
-  `(() => { const cell = ${ROLLS}[${index}]; const kids = [...cell.children]; return [kids.length, kids.length === 0 ? 0 : new DOMMatrixReadOnly(getComputedStyle(kids[kids.length - 1]).transform).m42, Number(getComputedStyle(kids[kids.length - 1]).opacity)]; })()`;
+  `(() => { const cell = ${ROLLS}[${index}]; const now = cell.querySelector("[data-slot=roll-now]"); return [cell.children.length, new DOMMatrixReadOnly(getComputedStyle(now).transform).m42, Number(getComputedStyle(now).opacity)]; })()`;
 
 describe("app.motion.07: the number that changed rolls, and only that one", () => {
   test("app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still", async () => {
@@ -362,6 +362,11 @@ describe("app.motion.07: the number that changed rolls, and only that one", () =
     );
     expect(((down[0] as Frame).v[1] as number) < -3).toBe(true);
     expect(await tab.evaluate<string>(SENTENCE)).toBe("계획한 일 4개 중 3개 해냄");
+    // the roll is a Web Animation of transform and opacity (the compositor plays it), not a script that sets styles each frame
+    const planned = await tab.evaluate<number>(
+      `(async () => { window.setSummary({ total: 4, done: 4, postponed: 0, bonus: 0 }, true); await Promise.resolve(); return document.getAnimations().filter((a) => a.effect?.target?.closest?.("[data-slot=roll]") != null && a.effect.getKeyframes().some((k) => "transform" in k && "opacity" in k)).length; })()`,
+    );
+    expect(planned).toBe(2);
   }, 60_000);
 });
 

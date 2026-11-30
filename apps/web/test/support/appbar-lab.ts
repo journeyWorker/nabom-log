@@ -75,6 +75,9 @@ export const openAppBarLab = async (): Promise<AppBarLab> => {
       tabs.push(tab);
       await tab.viewport(width, 360);
       if (reduced) await tab.reduceMotion();
+      // `MOTION_CPU=4`: the page runs on a main thread four times slower, as on a loaded runner
+      if (process.env["MOTION_CPU"] !== undefined)
+        await tab.throttleCpu(Number(process.env["MOTION_CPU"]));
       await tab.goto(`${serving.origin}/?screen=${screen}`);
       await untilTrue(
         tab,

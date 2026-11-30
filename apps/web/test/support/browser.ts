@@ -53,6 +53,8 @@ export interface Tab {
   readonly viewport: (width: number, height: number) => Promise<void>;
   /** The page is asked for reduced motion (`prefers-reduced-motion: reduce`), as a device with the setting on does. */
   readonly reduceMotion: () => Promise<void>;
+  /** The page's main thread runs `rate` times slower, as on a loaded machine or a weak phone (1: as it is). */
+  readonly throttleCpu: (rate: number) => Promise<void>;
   /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. */
   readonly touch: (
     type: "touchStart" | "touchMove" | "touchEnd",
@@ -200,6 +202,9 @@ export const launchBrowser = async (): Promise<Browser> => {
             { features: [{ name: "prefers-reduced-motion", value: "reduce" }] },
             sessionId,
           );
+        },
+        throttleCpu: async (rate) => {
+          await send("Emulation.setCPUThrottlingRate", { rate }, sessionId);
         },
         touch: async (type, x, y) => {
           await send("Emulation.setTouchEmulationEnabled", { enabled: true }, sessionId);

@@ -9,4 +9,5 @@ export { SHEET_MAX_SHARE, useSheetFit } from "./sheet-fit.ts";
 export { GlideMark } from "./glide.tsx";
 export { Roll } from "./roll.tsx";
 export { lastPersonMove, takePersonMove, tellPersonMove } from "./person-move.ts";
-export { DURATIONS, EASES } from "./tokens.ts";
+export { DURATIONS, EASES, EASING } from "./tokens.ts";
+export { useCarry } from "./carry.ts";

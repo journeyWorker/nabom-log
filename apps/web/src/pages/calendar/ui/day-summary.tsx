@@ -1,13 +1,14 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useReducedMotion } from "motion/react";
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DaySummary } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
   DURATIONS,
-  EASES,
+  EASING,
   lastPersonMove,
   Roll,
   takePersonMove,
+  useCarry,
 } from "~/shared/ui/motion/index.ts";
 
 /** What stands in a message where a number goes, so the words around the numbers are known whatever order a language puts them in. */
@@ -50,16 +51,20 @@ const partsOf = (summary: DaySummary): ReadonlyArray<Part> => [
     : []),
 ];
 
+/** The message of a part with its numbers in it. */
+const sayPart = (part: Part): string =>
+  part.text.replace(new RegExp(`[${SLOTS.join("")}]`, "g"), (slot) =>
+    String(part.numbers[SLOTS.indexOf(slot as (typeof SLOTS)[number])]),
+  );
+
 /** A piece of the line that is carried to its new place over `shift` when what is before it changes its length. */
 function Piece({ shift, children }: { readonly shift: number; readonly children: ReactNode }) {
+  const piece = useRef<HTMLSpanElement>(null);
+  useCarry(piece, shift);
   return (
-    <motion.span
-      layout="position"
-      transition={{ layout: { duration: shift, ease: EASES.enter } }}
-      className="inline-block whitespace-pre"
-    >
+    <span ref={piece} className="inline-block whitespace-pre">
       {children}
-    </motion.span>
+    </span>
   );
 }
 
@@ -84,39 +89,125 @@ function PartText({ part, shift }: { readonly part: Part; readonly shift: number
   );
 }
 
+/** A part of the line: it comes clear over 200ms when it came with the person's write (`appear`), and is there at once otherwise. */
+function PartView({
+  part,
+  index,
+  shift,
+  appear,
+}: {
+  readonly part: Part;
+  readonly index: number;
+  readonly shift: number;
+  readonly appear: boolean;
+}) {
+  const view = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (!appear) return;
+    view.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], {
+      duration: DURATIONS.base * 1000,
+      easing: EASING.enter,
+    });
+  }, [appear]);
+  return (
+    <span ref={view} data-part={part.key} className="inline-block whitespace-pre">
+      {index > 0 && <Piece shift={shift}>{" · "}</Piece>}
+      <PartText part={part} shift={shift} />
+    </span>
+  );
+}
+
+/** A part that went with the person's write: it stays where it was for 150ms, thinning out, over the room that the parts after it take back. */
+function LeavingPart({
+  name,
+  text,
+  left,
+  done,
+}: {
+  readonly name: string;
+  readonly text: string;
+  readonly left: number;
+  readonly done: (name: string) => void;
+}) {
+  const part = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const element = part.current;
+    if (element === null || typeof element.animate !== "function") {
+      done(name);
+      return;
+    }
+    const thinning = element.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: DURATIONS.fast * 1000,
+      easing: EASING.exit,
+      fill: "forwards",
+    });
+    const gone = (): void => done(name);
+    thinning.finished.then(gone, gone);
+  }, [name, done]);
+  return (
+    <span
+      ref={part}
+      style={{ left }}
+      className="pointer-events-none absolute top-0 inline-block whitespace-pre"
+    >
+      {text}
+    </span>
+  );
+}
+
+interface Leaving {
+  readonly name: string;
+  readonly text: string;
+  readonly left: number;
+}
+
 /**
- * The line as it is drawn: each number is a `Roll`, each part is a span that comes clear in 200ms and goes in 150ms
- * (the ones after it are carried over the same length as it comes or goes), and the words after a number that grew a
- * digit are carried over 200ms. It is drawn once per `key` of its owner, so a change that does not move is a new line.
+ * The line as it is drawn: each number is a `Roll`, each part is a span that comes clear in 200ms (and one that goes
+ * thins out in 150ms where it was), the parts after it are carried over the same length, and the words after a number
+ * that grew a digit are carried over 200ms. All of it is `transform` and `opacity` in Web Animations (the compositor's),
+ * so a main thread that is busy does not make it longer. It is drawn once per `key` of its owner, so a change that does
+ * not move is a new line.
  */
 function Line({
   summary,
   shift,
   sentence,
+  appear,
+  leaving,
+  lefts,
+  done,
 }: {
   readonly summary: DaySummary;
   readonly shift: number;
   readonly sentence: string;
+  readonly appear: ReadonlyArray<string>;
+  readonly leaving: ReadonlyArray<Leaving>;
+  readonly lefts: Map<string, number>;
+  readonly done: (name: string) => void;
 }) {
+  const root = useRef<HTMLSpanElement>(null);
+  /* where each part stands, for the one that goes to be drawn there while it thins out */
+  useLayoutEffect(() => {
+    for (const element of root.current?.querySelectorAll<HTMLElement>("[data-part]") ?? [])
+      lefts.set(element.dataset["part"] ?? "", element.offsetLeft);
+  });
   return (
     <p className="tabular truncate text-label text-muted-foreground">
       {/* a reader is told the one sentence, in the same words as before: what is drawn below is the same in pieces */}
       <span className="sr-only">{sentence}</span>
-      <span aria-hidden className="relative">
-        <AnimatePresence initial={false} mode="popLayout">
-          {partsOf(summary).map((part, index) => (
-            <motion.span
-              key={part.key}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: DURATIONS.base, ease: EASES.enter } }}
-              exit={{ opacity: 0, transition: { duration: DURATIONS.fast, ease: EASES.exit } }}
-              className="inline-block whitespace-pre"
-            >
-              {index > 0 && <Piece shift={shift}>{" · "}</Piece>}
-              <PartText part={part} shift={shift} />
-            </motion.span>
-          ))}
-        </AnimatePresence>
+      <span ref={root} aria-hidden className="relative">
+        {partsOf(summary).map((part, index) => (
+          <PartView
+            key={part.key}
+            part={part}
+            index={index}
+            shift={shift}
+            appear={appear.includes(part.key)}
+          />
+        ))}
+        {leaving.map((each) => (
+          <LeavingPart key={each.name} {...each} done={done} />
+        ))}
       </span>
     </p>
   );
@@ -131,13 +222,21 @@ function Line({
  */
 export function DaySummaryLine({ summary }: { readonly summary: DaySummary }) {
   const reduce = useReducedMotion() === true;
+  const lefts = useRef(new Map<string, number>()).current;
   const [seen, setSeen] = useState({
     summary,
     /* a line that does not move is drawn again whole, so nothing of an earlier roll is left on it */
     epoch: 0,
     used: lastPersonMove(),
     shift: DURATIONS.base as number,
+    appear: [] as ReadonlyArray<string>,
+    leaving: [] as ReadonlyArray<Leaving>,
   });
+  const done = useCallback(
+    (name: string) =>
+      setSeen((now) => ({ ...now, leaving: now.leaving.filter((each) => each.name !== name) })),
+    [],
+  );
   if (
     seen.summary.total !== summary.total ||
     seen.summary.done !== summary.done ||
@@ -146,20 +245,43 @@ export function DaySummaryLine({ summary }: { readonly summary: DaySummary }) {
   ) {
     const took = takePersonMove(seen.used);
     const moves = took.moves && !reduce;
+    const before = partsOf(seen.summary);
+    const after = partsOf(summary);
     setSeen({
       summary,
       epoch: moves ? seen.epoch : seen.epoch + 1,
       used: took.used,
-      shift:
-        partsOf(summary).length < partsOf(seen.summary).length ? DURATIONS.fast : DURATIONS.base,
+      shift: after.length < before.length ? DURATIONS.fast : DURATIONS.base,
+      appear: moves
+        ? after
+            .filter((part) => !before.some((had) => had.key === part.key))
+            .map((part) => part.key)
+        : [],
+      leaving: moves
+        ? [
+            ...seen.leaving,
+            ...before
+              .filter((had) => !after.some((part) => part.key === had.key))
+              .map((had) => ({
+                name: `${had.key}-${seen.epoch}-${took.used}`,
+                text: sayPart(had),
+                left: lefts.get(had.key) ?? 0,
+              })),
+          ]
+        : [],
     });
   }
-  const sentence = partsOf(summary)
-    .map((part) =>
-      part.text.replace(new RegExp(`[${SLOTS.join("")}]`, "g"), (slot) =>
-        String(part.numbers[SLOTS.indexOf(slot as (typeof SLOTS)[number])]),
-      ),
-    )
-    .join(" · ");
-  return <Line key={seen.epoch} summary={summary} shift={seen.shift} sentence={sentence} />;
+  const sentence = partsOf(summary).map(sayPart).join(" · ");
+  return (
+    <Line
+      key={seen.epoch}
+      summary={summary}
+      shift={seen.shift}
+      sentence={sentence}
+      appear={seen.appear}
+      leaving={seen.leaving}
+      lefts={lefts}
+      done={done}
+    />
+  );
 }

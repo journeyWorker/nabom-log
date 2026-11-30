@@ -26,9 +26,9 @@ const OPEN_CIRCLE = `[...document.querySelectorAll("[data-slot=band-rows] button
 const READ = `(() => {
   const cell = ${SUMMARY}.querySelectorAll("[data-slot=roll]")[1];
   const kids = [...cell.children];
-  const last = kids[kids.length - 1];
+  const last = cell.querySelector("[data-slot=roll-now]");
   const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-  return [kids.length, new DOMMatrixReadOnly(getComputedStyle(last).transform).m42, Number(getComputedStyle(last).opacity), ${SUMMARY}.getBoundingClientRect().height, box("[data-slot=weather]").top, [...document.querySelectorAll("h2")].find((h) => /요일/.test(h.textContent)).getBoundingClientRect().top];
+  return [kids.length, new DOMMatrixReadOnly(getComputedStyle(last).transform).m42, Number(getComputedStyle(last).opacity), ${SUMMARY}.getBoundingClientRect().height, box("[data-slot=weather]").top, [...document.querySelectorAll("h2")].find((h) => /요일/.test(h.textContent)).getBoundingClientRect().top, document.getAnimations().filter((a) => a.startTime !== null && a.effect?.target?.closest?.("[data-slot=roll]") != null).length];
 })()`;
 
 const FOLLOW = (change: string): string => `(async () => {
@@ -41,7 +41,7 @@ const FOLLOW = (change: string): string => `(async () => {
     const frame = () => {
       const at = performance.now() - started;
       frames.push({ at, v: ${READ} });
-      if (at < 450) requestAnimationFrame(frame); else done();
+      if (at < 1000) requestAnimationFrame(frame); else done();
     };
     requestAnimationFrame(frame);
   });
@@ -57,6 +57,8 @@ describe("app.motion.12: a press on a circle of the day tab rolls the number it 
       "[...document.querySelectorAll('button')].find((each) => /^\\d+개 더$/.test(each.textContent.trim()))?.click()",
     );
     await untilTrue(tab, `${OPEN_CIRCLE} !== undefined`);
+    // a main thread that is four times slower, which a loaded runner is: the roll is not the main thread's to finish
+    await tab.throttleCpu(Number(process.env["MOTION_CPU"] ?? 4));
     const before = await tab.evaluate<string>(SENTENCE);
     const press = await tab.evaluate<ReadonlyArray<Frame>>(FOLLOW(`${OPEN_CIRCLE}.click()`));
     const after = await tab.evaluate<string>(SENTENCE);
@@ -68,7 +70,10 @@ describe("app.motion.12: a press on a circle of the day tab rolls the number it 
     const end = press[press.length - 1] as Frame;
     expect(end.v[0]).toBe(1);
     expect(end.v[1]).toBeCloseTo(0, 2);
-    const at250 = press.find((frame) => frame.at >= 250) as Frame;
+    // 250ms after the roll's own start (the write is shown when the device has kept it, and the first frame of a slow main thread comes late: the length is the roll's, not those): it is over
+    const started = press.find((frame) => (frame.v[6] as number) > 0) as Frame;
+    expect(started, "the roll's animation started").toBeDefined();
+    const at250 = press.find((frame) => frame.at >= started.at + 250) as Frame;
     expect(at250.v[0]).toBe(1);
     // the line, the weather and the date do not move at any frame
     for (const frame of press)

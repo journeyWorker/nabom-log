@@ -80,3 +80,13 @@ export const useUploadFailed = (ids: ReadonlyArray<string>): ReadonlyArray<strin
   );
   return ids.filter((id) => failures.get(id) === "failed");
 };
+
+/** Of `ids`, the photos whose upload failed and has not gone up since, whether the person closed the words or not. */
+export const useUploadsFailing = (ids: ReadonlyArray<string>): ReadonlyArray<string> => {
+  useSyncExternalStore(
+    subscribe,
+    () => failureVersion,
+    () => 0,
+  );
+  return ids.filter((id) => failures.has(id));
+};

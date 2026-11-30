@@ -16,9 +16,12 @@ import {
   serverIs,
   serverTakesTime,
   serverUses,
+  settle,
   useApp,
   waitFor,
+  within,
 } from "./support/dom.tsx";
+import { slotButton, slotIsEmpty } from "./support/status.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
 
@@ -39,6 +42,10 @@ vi.mock("~/shared/api/files.ts", async (original) => ({
 }));
 
 useApp();
+
+/** The strip that says a photo did not get on (the status line of the head, which is also an alert to a reader, is another thing). */
+const stripGone = (): Promise<void> =>
+  waitFor(() => expect(document.querySelector("[data-slot=alert]")).toBeNull(), { timeout: 5000 });
 
 const picture = (name: string): File =>
   new File([new Uint8Array(1000)], name, { type: "image/jpeg" });
@@ -61,24 +68,35 @@ const pickOnDiary = async (
 
 beforeEach(() => reduce.next.mockReset());
 
-test("app.photo.03: a photo that cannot be made small says why, in words, and 다시 해보기 makes it again", async () => {
+test("app.photo.03: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again", async () => {
   reduce.next
-    .mockRejectedValueOnce(new PhotoUnreadable("cannot open", "format"))
+    .mockRejectedValueOnce(new PhotoUnreadable("the worker failed", "other"))
     .mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });
   await pickOnDiary([picture("a.jpg")]);
   const alert = await screen.findByRole("alert");
   expect(alert.textContent).toContain(m.record_photo_reduce_failed({ count: 1 }));
-  expect(alert.textContent).toContain(m.record_photo_why_format());
+  expect(alert.textContent).toContain(m.record_photo_why_other());
   // nothing is left turning: the place of the photo is gone with the failure
   expect(screen.queryByRole("status", { name: m.record_photo_reducing() })).toBeNull();
 
   fireEvent.click(screen.getByRole("button", { name: m.record_photo_retry() }));
-  await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+  await stripGone();
   expect(reduce.next).toHaveBeenCalledTimes(2);
   // the photo was put on the day
 });
 
-test("app.photo.03: a photo that takes too long says so, and the photos that are fine go on", async () => {
+test("a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same", async () => {
+  reduce.next.mockRejectedValueOnce(new PhotoUnreadable("cannot open", "format"));
+  await pickOnDiary([picture("a.heic")]);
+  const alert = await screen.findByRole("alert");
+  expect(alert.textContent).toContain(m.record_photo_why_format());
+  expect(within(alert).queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
+  fireEvent.click(within(alert).getByRole("button", { name: m.common_close() }));
+  await stripGone();
+  expect(reduce.next).toHaveBeenCalledTimes(1);
+});
+
+test("a photo that takes too long says so with 닫기 alone, and the photos that are fine go on", async () => {
   reduce.next
     .mockRejectedValueOnce(new PhotoUnreadable("too slow", "size"))
     .mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });
@@ -86,6 +104,7 @@ test("app.photo.03: a photo that takes too long says so, and the photos that are
   const alert = await screen.findByRole("alert");
   expect(alert.textContent).toContain(m.record_photo_reduce_failed({ count: 1 }));
   expect(alert.textContent).toContain(m.record_photo_why_size());
+  expect(within(alert).queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
   expect(reduce.next).toHaveBeenCalledTimes(2);
 });
 
@@ -101,7 +120,7 @@ test("app.photo.03: a photo that the server could not take says so, with 다시 
   // the server can take it now: the words are gone and the photo is on the day, not waiting
   serverUses(http.post("*/v1/photos", () => ok({})));
   fireEvent.click(screen.getByRole("button", { name: m.record_photo_retry() }));
-  await waitFor(() => expect(screen.queryByRole("alert")).toBeNull(), { timeout: 5000 });
+  await stripGone();
   await waitFor(
     () => expect(screen.queryByRole("status", { name: m.record_photo_uploading() })).toBeNull(),
     { timeout: 5000 },
@@ -116,4 +135,26 @@ test("app.photo.03: while a photo is made small and while it goes up, the words 
 
   reduced.resolve({ image: jpeg(), thumbnail: jpeg() });
   expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+});
+
+test("with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  await pickOnDiary([picture("a.jpg")], () => serverTakesTime(3000));
+  expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+  // the two seconds a write may wait before the head says it is not up pass with the photo still on its way
+  await settle(2600);
+  expect(screen.queryByText(new RegExp(m.record_photo_uploading()))).not.toBeNull();
+  slotIsEmpty();
+}, 30_000);
+
+test("the head counts a photo once its upload has failed", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  serverUses(http.post("*/v1/photos", () => new HttpResponse("bad gateway", { status: 500 })));
+  await pickOnDiary([picture("a.jpg")]);
+  await screen.findByText(
+    m.record_photo_upload_failed({ count: 1 }),
+    { exact: false },
+    { timeout: 5000 },
+  );
+  await slotButton(m.sync_pending({ count: 1 }));
 });

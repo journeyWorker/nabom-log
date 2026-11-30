@@ -20,6 +20,7 @@ export {
   compact,
   enqueue,
   flush,
+  photoIdOf,
   sendDirect,
   type FlushHooks,
   type FlushStop,
@@ -52,6 +53,7 @@ export {
   dismissUploadFailed,
   usePhotoProgress,
   useUploadFailed,
+  useUploadsFailing,
 } from "./photo-progress.ts";
 export type { OutboxRow, PhotoMeta, PhotoRow, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";

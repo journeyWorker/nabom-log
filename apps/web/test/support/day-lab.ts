@@ -28,6 +28,15 @@ export interface DayLab {
   /** Any page of the app at `width` by `height`, once the calendar in it has drawn and come to rest. */
   readonly openPage: (path: string, width: number, height: number) => Promise<Tab>;
   readonly openCalendar: (width: number, height: number, month?: string) => Promise<Tab>;
+  /** Any address of the app at `width` by `height`, once `ready` (a JavaScript expression of the page) is true. */
+  readonly openWhen: (
+    path: string,
+    width: number,
+    height: number,
+    ready: string,
+    /** A script that runs in the page before the app's own (a clock, `clockShim`). */
+    before?: string,
+  ) => Promise<Tab>;
   /** The 할 일 tab at `width` by `height` (600px or more: the place column is beside the list), once the list's handles and the hours are drawn. */
   readonly openSomeday: (width: number, height: number) => Promise<Tab>;
   readonly quit: () => Promise<void>;
@@ -97,6 +106,15 @@ export const openDayLab = async (): Promise<DayLab> => {
       await tab.evaluate(
         `new Promise((done) => { const scroller = [...document.querySelectorAll("[class*='touch-pan-y'][class*='overflow-y-auto']")].find((each) => each.clientHeight > 0); let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
       );
+      return tab;
+    },
+    openWhen: async (path, width, height, ready, before) => {
+      const tab = await browser.newTab();
+      tabs.push(tab);
+      await tab.viewport(width, height);
+      if (before !== undefined) await tab.beforeLoad(before);
+      await tab.goto(`${origin}${path}`);
+      await untilTrue(tab, ready, 90_000);
       return tab;
     },
     openCalendar: async (width, height, month) => {

@@ -19,18 +19,23 @@ export interface AddPhotos {
   readonly total: number;
   /** Photos of the last pick that could not be made smaller (the others went on). */
   readonly failed: number;
-  /** Why the failed ones could not be: the reason they have in common, else `other`. */
+  /** Why the failed ones could not be: the reason they have in common, else the one a second try would not change (`whyOf`). */
   readonly why: UnreadableWhy | undefined;
   readonly dismissFailed: () => void;
-  /** The photos that failed are made smaller again, as they were picked. */
-  readonly retry: () => void;
+  /**
+   * The photos that failed are made smaller again, as they were picked. There is none when a second try would end the same
+   * (a photo this device cannot open, one too large for it): it is only for what went wrong on the way (`other`).
+   */
+  readonly retry: (() => void) | undefined;
   readonly pick: (files: ReadonlyArray<File>) => void;
 }
 
+/** The reason the failed ones have in common; for different ones, the one that no second try changes (`other` is only for photos that all failed on the way). */
 const whyOf = (failed: ReadonlyArray<Failed>): UnreadableWhy | undefined => {
   const [first] = failed;
   if (first === undefined) return undefined;
-  return failed.every((each) => each.why === first.why) ? first.why : "other";
+  if (failed.every((each) => each.why === first.why)) return first.why;
+  return failed.some((each) => each.why === "format") ? "format" : "size";
 };
 
 /** What the picks on one day have come to. It belongs to that day: another day starts with none. */
@@ -48,7 +53,7 @@ const noWork = (date: LocalDate): Work => ({ date, reducing: 0, done: 0, total: 
  * The photos a person picks, one after another in the order picked: each is made smaller on the device (two JPEGs, no
  * metadata), kept there under the person's name and queued onto the day; the outbox uploads it and attaches it. A
  * photo that cannot be made smaller is kept with its reason and the rest go on; the person can try them again
- * (`retry`). A day that has not come has no place to pick from.
+ * (`retry`) when the reason is one a second try may change. A day that has not come has no place to pick from.
  *
  * What is picked belongs to the day it was picked on. When the day changes, or the screen is closed, the photos that are
  * still being made smaller are given up (the worker is ended), the places and the failures of that day are gone, and a
@@ -117,14 +122,15 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     );
   };
 
+  const why = whyOf(work.failed);
   return {
     reducing: work.reducing,
     done: work.done,
     total: work.total,
     failed: work.failed.length,
-    why: whyOf(work.failed),
+    why,
     dismissFailed: () => change(date, (now) => ({ ...now, failed: [] })),
-    retry: () => pick(work.failed.map((each) => each.file)),
+    retry: why === "other" ? () => pick(work.failed.map((each) => each.file)) : undefined,
     pick,
   };
 };

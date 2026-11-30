@@ -2,9 +2,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { settleLogout, useLogoutWaiting, useViewer } from "~/shared/auth/index.ts";
 import {
+  photoIdOf,
   recordsOf,
   usePendingRows,
   useRejectedRows,
+  useUploadsFailing,
   type OutboxRow,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -133,7 +135,8 @@ function Say({
  * The count of the writes not yet sent and of the refused ones leads to the list of them (`pages/rejected`), which says
  * what each was and why; the list itself shows neither. With a connection the count of the writes not yet sent is
  * drawn only once a write has waited more than two seconds, so a write that goes up as it is pressed does not show a
- * status for an instant; with no connection it is drawn at once.
+ * status for an instant; with no connection it is drawn at once. A photo that is going up with a connection is not
+ * counted: its tile says how far it is, and the head has nothing to add until its upload fails.
  */
 export function DeviceStatus({ children }: { readonly children: ReactNode }) {
   return (
@@ -148,8 +151,16 @@ function Serving({ children }: { readonly children: ReactNode }) {
   const owner = viewer.data?.id;
   const online = useOnline();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const pending = usePendingRows(owner);
+  const queued = usePendingRows(owner);
   const rejected = useRejectedRows(owner);
+  /* with a connection a photo that is on its way shows its own progress (the ring on its tile) and is no record that waits: it counts once its upload has failed */
+  const failing = useUploadsFailing(queued.flatMap((row) => photoIdOf(row) ?? []));
+  const pending = online
+    ? queued.filter((row) => {
+        const photo = photoIdOf(row);
+        return photo === undefined || failing.includes(photo);
+      })
+    : queued;
   const waitedLong = useWaitedLong(pending);
   const logoutWaiting = useLogoutWaiting();
   const stale = useStaleSeen();

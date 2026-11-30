@@ -15,6 +15,7 @@ import {
 } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
+import { Collapse } from "~/shared/ui/motion/index.ts";
 import type { UnreadableWhy } from "~/shared/lib/image/index.ts";
 import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
@@ -29,6 +30,9 @@ const whyLine = (why: UnreadableWhy | undefined): string =>
     : why === "size"
       ? m.record_photo_why_size()
       : m.record_photo_why_other();
+
+/** How long a strip of what went wrong takes to open and to close: the diary under it gives room and takes it back in this (D40). */
+const STRIP_S = 0.2;
 
 /** The places of the photos and of the diary while they are read, the height they will have. */
 function Skeletons() {
@@ -100,34 +104,41 @@ export function PhotoDiary({
       {!ahead && status === "pending" && !unread && <Skeletons />}
       {!ahead && status === "success" && (
         <>
-          <PhotoGrid
-            photos={photos.photos}
-            reducing={add.reducing}
-            done={add.done}
-            total={add.total}
-            onOpen={(photo) => setOpenId(photo.id)}
-            onPick={add.pick}
-          />
+          {/* the strips that tell a photo did not get on are in the photos' own place, in the height they open: what is under them gives room in 200ms and takes it back (D40) */}
+          <div>
+            <PhotoGrid
+              photos={photos.photos}
+              reducing={add.reducing}
+              done={add.done}
+              total={add.total}
+              onOpen={(photo) => setOpenId(photo.id)}
+              onPick={add.pick}
+            />
+            <Collapse show={add.failed > 0} opens={STRIP_S} closes={STRIP_S}>
+              <div className="pt-3">
+                <PhotoFailure
+                  message={m.record_photo_reduce_failed({ count: add.failed })}
+                  why={whyLine(add.why)}
+                  onRetry={add.retry}
+                  onClose={add.dismissFailed}
+                />
+              </div>
+            </Collapse>
+            <Collapse show={notUp.length > 0} opens={STRIP_S} closes={STRIP_S}>
+              <div className="pt-3">
+                <PhotoFailure
+                  message={m.record_photo_upload_failed({ count: notUp.length })}
+                  why={m.record_photo_why_upload()}
+                  onRetry={() => {
+                    for (const id of notUp) clearUploadFailed(id);
+                    sync.sendNow();
+                  }}
+                  onClose={() => dismissUploadFailed(notUp)}
+                />
+              </div>
+            </Collapse>
+          </div>
           <RefusalLines messages={reasons} />
-          {add.failed > 0 && (
-            <PhotoFailure
-              message={m.record_photo_reduce_failed({ count: add.failed })}
-              why={whyLine(add.why)}
-              onRetry={add.retry}
-              onClose={add.dismissFailed}
-            />
-          )}
-          {notUp.length > 0 && (
-            <PhotoFailure
-              message={m.record_photo_upload_failed({ count: notUp.length })}
-              why={m.record_photo_why_upload()}
-              onRetry={() => {
-                for (const id of notUp) clearUploadFailed(id);
-                sync.sendNow();
-              }}
-              onClose={() => dismissUploadFailed(notUp)}
-            />
-          )}
           <DiaryField key={date} date={date} held={day.record.diary} online={online} />
         </>
       )}

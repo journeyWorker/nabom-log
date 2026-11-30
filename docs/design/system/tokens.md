@@ -60,7 +60,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | 900 | `0.32 0.072 145` | 11.82 | 1.50 | 12.34 |
 | 950 | `0.235 0.05 146` | 15.75 | 1.12 | 16.44 |
 
-500은 바탕 위 3.02:1이라 표시에는 쓰지만 본문 글자와 흰 글자의 바탕에는 쓰지 못한다. 시각 방향 v4부터 채운 버튼과 끝냄 스티커의 면은 두 테마에서 400이고(`primary`, 바탕 위 2.01:1이라 면 하나로는 알아볼 수 없다), 글자는 `stone-900`(`primary-foreground`, 7.62:1)이고 아래 가장자리는 600(`press-edge`, 바탕 위 4.78:1)이다. 초록 글자는 `primary-text`(light 700, dark 400)이고 얇은 표시는 `primary-mark`(light 600, dark 400)다. 다른 여섯 색의 단계 값은 `palette.css`가 원본이다.
+500은 바탕 위 3.02:1이라 표시에는 쓰지만 본문 글자와 흰 글자의 바탕에는 쓰지 못한다. 시각 방향 v4부터 채운 버튼과 끝냄 스티커의 면은 두 테마에서 400이고(`primary`, 바탕 위 2.01:1이라 면 하나로는 알아볼 수 없다), 글자는 `stone-900`(`primary-foreground`, 7.62:1)이다(D96부터 아래 가장자리는 없다). 초록 글자는 `primary-text`(light 700, dark 400)이고 얇은 표시는 `primary-mark`(light 600, dark 400)다. 다른 여섯 색의 단계 값은 `palette.css`가 원본이다.
 
 `token-scale`이 팔레트를 지킨다: 색마다 11단계(`stone`은 0 포함 12)가 다 있고, 밝기(L)가 단계 순서로 내려가고, 모든 값이 sRGB 안에 있다.
 
@@ -99,7 +99,6 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `saturday` | `blue-700` | `blue-400` | 토요일의 날짜 숫자, 월 격자의 `토` 요일 글자 |
 | `pen` | `acorn-900` | `acorn-200` | 캐릭터 외곽선, 손으로 쓴 표시(펜 화살표, 꼬리표), 토스트 면, 아이콘 버튼 테두리 |
 | `scrim` | `oklch(0.19 0.011 60 / 0.4)` | `oklch(0.1 0.01 60 / 0.55)` | 시트·대화상자 뒤 |
-| `press-edge` | `green-600` | `green-600` | 주 동작 버튼과 끝냄 스티커의 아래 가장자리(`shadow-press`) |
 | `tile`, `tile-pressed` | `oklch(0.95 0.009 85)`, `stone-200` | `stone-800`, `stone-700` | 색에 뜻이 없는 타일, 알약 버튼, 옆 단의 면과 그것을 누르고 있는 모습. `tile`은 팔레트 단계가 아니라 `tokens.css`에 값이 있다. dark는 어두운 화면을 그릴 때까지 정한 값이 아니다 |
 | `selected-outline` | `stone-900` | `stone-100` | 고른 것의 안쪽 2px 선: 고른 날짜, 고른 블록, 적고 있는 줄 |
 | `control-outline` | `stone-500` | `stone-500` | 빈 체크 고리와 꺼진 전환의 가장자리(3:1). 글자색으로 쓰지 않는다 |
@@ -148,10 +147,9 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `control-outline` / `tile`, `card` | 3 | 3.42, 3.90 | 3.21, 4.05 |
 | `ring` / `background`, `tile` | 3 | 4.78, 4.31 | 8.79, 6.04 |
 | `primary-mark` / `background` | 3 | 4.78 | 8.79 |
-| `press-edge` / `background` | 3 | 4.78 | 3.71 |
 | `warning-mark` / `warning` | 3 | 4.63 | 6.06 |
 
-`primary` / `background`은 2.01이라 3:1에 못 미친다. 주 동작 버튼의 면은 이것으로 알아보지 않고 글자(7.62)와 아래 가장자리(`press-edge`, 4.78)로 알아본다. 가장 빠듯한 쌍은 `control-outline` / `tile`(3.42)과 dark의 `press-edge` / `background`(3.71)다. 값을 손댈 때는 검사부터 돌린다.
+`primary` / `background`은 2.01이라 3:1에 못 미친다. 주 동작 버튼의 면은 이것으로 알아보지 않고 글자(7.62)와 알약의 모양으로 알아본다. 가장 빠듯한 쌍은 `control-outline` / `tile`(3.42)이다. 값을 손댈 때는 검사부터 돌린다.
 
 쓰지 않는 조합:
 
@@ -195,7 +193,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `sticker` | 26px | 체크의 원(끝냄 스티커). 누르는 영역은 44×44px 그대로 |
 | `mark` | 28px | 하루 페이지의 점선 자리, 도토리, 줄의 상태 표시 |
 | `sticker-cell`, `face-cell` | 20px | 달력 칸의 스티커, 점선 자리, 도토리, 감정 얼굴 |
-| `row` | 48px | 하루 페이지·목록의 한 줄(`ListRow`의 최소 높이) |
+| `row` | 48px | 하루 페이지·목록의 한 줄(`Item`의 최소 높이) |
 | `hour` | 56px | 시간 격자의 한 시간. 아직 쓰는 화면이 없다 |
 | `page` | 16px | 화면 좌우 여백 |
 | `appbar` | 56px | 머리줄. 위쪽 safe area가 더해진다 |
@@ -238,7 +236,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | 1 구조 | 바탕, 격자, 구분선, 머리줄 | `background`, `border` | 각짐 | 제한 없음 |
 | 2 내용 | 글, 목록 줄, 스티커 | `foreground`, 카테고리 색 | `none`·`chip`, 스티커만 원 | 제한 없음 |
 | 3 상태 | 오늘, 선택됨, 상태 슬롯의 원 | `selected`, `brand`, 의미색 면 | 내용의 모양을 따른다 | 필요한 만큼 |
-| 4 주 동작 | 그 화면에서 가장 할 법한 일 | `primary` 채움 | 알약, 높이 52, `shadow-press` | **하나** |
+| 4 주 동작 | 그 화면에서 가장 할 법한 일 | `primary` 채움 | 알약, 높이 54(턱 없음, D96) | **하나** |
 | 5 순간 | 스티커가 붙음, 보너스 | `highlight`, `honey`, 캐릭터 | 원, 도토리 | 일어난 때에만 |
 
 버튼의 세기는 네 단이다.
@@ -266,7 +264,6 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `shadow-raised` | `0 1px 2px ink/10%` | 붙은 스티커(줄의 표시) |
 | `shadow-overlay` | `0 4px 16px ink/14%` | 토스트 |
 | `shadow-modal` | `0 12px 32px ink/20%` | 정의만 있다. 쓰는 곳이 없다 |
-| `shadow-press` | `0 3px 0 press-edge` | 주 동작 버튼의 아래 가장자리. 누르면 3px 내려가며 사라지고 비활성·기다림에서도 없다 |
 
 ## 모션 길이
 
@@ -279,7 +276,6 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `duration-moment` | 600ms | 순간 한 동작 |
 | `ease-enter` | `cubic-bezier(0.2, 0, 0, 1)` | 들어옴 |
 | `ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | 나감 |
-| `ease-sheet` | `cubic-bezier(0.32, 0.72, 0, 1)` | 시트 |
 
 스프링은 `motion`이 숫자로 받으므로 `shared/ui/motion/tokens.ts`의 `SPRINGS`(`press`, `settle`, `pop`)에 있다. 값은 기기에서 맞출 시작값이다. 넘치는 `pop`은 스티커 붙기 같은 순간만 쓴다. 규칙과 이름 있는 움직임은 [motion.md](motion.md)에 있다.
 

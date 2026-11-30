@@ -83,10 +83,10 @@ scenario(
     );
     // the list of the settings' place, with its search: the district is found by typing, and pressed
     await user.type(
-      await screen.findByRole("textbox", { name: m.weather_region_search() }),
+      await screen.findByRole("combobox", { name: m.weather_region_search() }),
       "제주시",
     );
-    await user.click(await screen.findByRole("button", { name: "제주시" }));
+    await user.click(await screen.findByRole("option", { name: "제주시" }));
     // the sheet goes down in 150ms, and the page is there to press again
     await user.click(await screen.findByRole("button", { name: m.common_save() }));
     await untilSettled();

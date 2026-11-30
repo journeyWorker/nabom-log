@@ -51,10 +51,9 @@ describe("the design tokens", () => {
 
   test("a role that points at a palette step is read through it", () => {
     const [palette = "", tokens = ""] = real();
-    expect(contrastOf([palette, tokens, ""], "light", "--press-edge", "--background")).toBeCloseTo(
-      4.78,
-      1,
-    );
+    expect(
+      contrastOf([palette, tokens, ""], "light", "--primary-text", "--background"),
+    ).toBeCloseTo(6.21, 1);
   });
 
   test("a step whose lightness is not below the step before it is caught", () => {

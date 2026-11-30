@@ -44,13 +44,15 @@ const slotNames = (day: HTMLElement): ReadonlyArray<string | null> =>
 const hoursFrom = (first: number): ReadonlyArray<string> =>
   Array.from({ length: 24 }, (_, at) => m.day_slot({ hour: name(first + at) }));
 
-const rowOf = (hour: number) => screen.findByRole("button", { name: name(hour) });
+const optionOf = (hour: number) => screen.findByRole("option", { name: name(hour) });
 
-test("app.daystart.01: choosing 오전 5시 in the settings moves the row of the settings and the first hour of the axis", async () => {
+test("app.daystart.01: choosing 오전 5시 on the time column and 저장 moves the row of the settings and the first hour of the axis", async () => {
   at(12);
   serverIs({ empty: true });
   const { user } = await openApp("/settings/day-start");
-  await user.click(await rowOf(5));
+  await user.click(await optionOf(5));
+  await waitFor(async () => expect((await optionOf(5)).getAttribute("aria-selected")).toBe("true"));
+  await user.click(screen.getByRole("button", { name: m.common_save() }));
   await waitFor(() => expect(mockState().weather.dayStart).toBe(5));
   // back at the settings, the row says so
   await screen.findByRole("heading", { name: m.settings_title() });
@@ -60,21 +62,24 @@ test("app.daystart.01: choosing 오전 5시 in the settings moves the row of the
   expect(slotNames(day)[0]).toBe(m.day_slot({ hour: name(5) }));
 });
 
-test("app.daystart.02: an hour the server did not take leaves the old one chosen, says so, and the rows are not pressed while it is written", async () => {
+test("app.daystart.02: an hour the server did not take puts the old one back, says so, and nothing is pressed while it is written", async () => {
   at(12);
   serverIs({ empty: true });
   const { user } = await openApp("/settings/day-start");
-  const six = await rowOf(6);
-  expect(six.hasAttribute("data-selected")).toBe(true);
+  expect((await optionOf(6)).getAttribute("aria-selected")).toBe("true");
   serverCannotTakeWrites();
   serverTakesTime(250);
-  await user.click(await rowOf(5));
-  // while the write is on its way nothing of the list is pressed
-  await waitFor(() => expect((six as HTMLButtonElement).disabled).toBe(true));
+  await user.click(await optionOf(5));
+  const save = screen.getByRole("button", { name: m.common_save() });
+  await user.click(save);
+  // while the write is on its way the column takes nothing and 저장 waits
+  await waitFor(() => expect(save.getAttribute("aria-busy")).toBe("true"));
+  expect(
+    screen.getByRole("listbox", { name: m.settings_day_start() }).closest("[inert]"),
+  ).not.toBeNull();
   expect(await screen.findByRole("alert")).toBeTruthy();
-  expect((await rowOf(6)).hasAttribute("data-selected")).toBe(true);
-  expect((await rowOf(5)).hasAttribute("data-selected")).toBe(false);
-  expect(((await rowOf(5)) as HTMLButtonElement).disabled).toBe(false);
+  await waitFor(async () => expect((await optionOf(6)).getAttribute("aria-selected")).toBe("true"));
+  expect(save.hasAttribute("aria-busy")).toBe(false);
 });
 
 test("app.daystart.03: at half past one in the morning the day that is open is yesterday's", async () => {

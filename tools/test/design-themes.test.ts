@@ -53,7 +53,6 @@ const BODY: ReadonlyArray<readonly [string, string]> = [
 const MARKS: ReadonlyArray<readonly [string, string]> = [
   ["--input", "--background"],
   ["--ring", "--background"],
-  ["--press-edge", "--background"],
   ["--brand", "--background"],
 ];
 
@@ -77,10 +76,9 @@ describe("app.design.10: both themes read", () => {
     }
   });
 
-  test("app.design.10: the same role is a different step in the dark theme: the filled green is 400 in both themes, its edge 600, and the green text is 700 in the light and 400 in the dark", () => {
+  test("app.design.10: the same role is a different step in the dark theme: the filled green is 400 in both themes and the green text is 700 in the light and 400 in the dark", () => {
     const [, tokens = ""] = real();
     expect(/:root \{[\s\S]*?--primary: var\(--green-400\)/.test(tokens)).toBe(true);
-    expect(/:root \{[\s\S]*?--press-edge: var\(--green-600\)/.test(tokens)).toBe(true);
     expect(/\.dark \{[\s\S]*?--primary: var\(--green-400\)/.test(tokens)).toBe(true);
     expect(/:root \{[\s\S]*?--primary-text: var\(--green-700\)/.test(tokens)).toBe(true);
     expect(/\.dark \{[\s\S]*?--primary-text: var\(--green-400\)/.test(tokens)).toBe(true);

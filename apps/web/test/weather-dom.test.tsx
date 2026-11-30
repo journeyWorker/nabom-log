@@ -55,7 +55,7 @@ describe("the weather of the day", () => {
     serverIs();
     const { user } = await openApp("/");
     await user.click(await screen.findByRole("link", { name: m.weather_pick_region() }));
-    await user.click(await screen.findByRole("button", { name: "마포구" }));
+    await user.click(await screen.findByRole("option", { name: "마포구" }));
     // the choice goes back to the day, where the place of the weather now says the weather
     await waitFor(() => expect(slot().textContent).toMatch(/\d+°/), { timeout: 5_000 });
     expect(screen.queryByRole("link", { name: m.weather_pick_region() })).toBeNull();
@@ -100,7 +100,7 @@ describe("the weather of the day", () => {
     await screen.findByRole("link", { name: m.weather_pick_region() });
     await goTo("/settings/weather");
     await user.click(await screen.findByRole("link", { name: new RegExp(m.weather_region()) }));
-    await user.click(await screen.findByRole("button", { name: "마포구" }));
+    await user.click(await screen.findByRole("option", { name: "마포구" }));
     await screen.findByText(m.weather_source());
     await goTo("/day");
     await waitFor(() => expect(slot().textContent).toMatch(/\d+°/), { timeout: 3_000 });

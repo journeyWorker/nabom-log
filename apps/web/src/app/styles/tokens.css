@@ -14,6 +14,11 @@
  * screen reads a role, never a palette step (arch rule `no-primitive-color`).
  */
 :root {
+  /* Google's own colours, for its "G" beside the sign-in (its guidelines ask for the mark as it is, in both themes) */
+  --google-blue: #4285f4;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc05;
+  --google-green: #34a853;
   --background: var(--stone-50);
   --foreground: var(--stone-900);
   --card: var(--stone-0);
@@ -65,8 +70,6 @@
   /* the pen of the characters' outline and of hand-written marks (arrows, tags) */
   --pen: var(--acorn-900);
   --scrim: oklch(0.19 0.011 60 / 0.4);
-  /* the lower edge of the one main-act button and of the done sticker (`shadow-press`) */
-  --press-edge: var(--green-600);
   /* a tile that means nothing by its colour: a day of the calendar, a pill, a side column; and the one that is pressed */
   --tile: oklch(0.95 0.009 85);
   --tile-pressed: var(--stone-200);
@@ -83,6 +86,10 @@
 }
 
 .dark {
+  --google-blue: #4285f4;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc05;
+  --google-green: #34a853;
   --background: var(--stone-950);
   --foreground: var(--stone-100);
   --card: var(--stone-900);
@@ -125,7 +132,6 @@
   --saturday: var(--blue-400);
   --pen: var(--acorn-200);
   --scrim: oklch(0.1 0.01 60 / 0.55);
-  --press-edge: var(--green-600);
   /* provisional: a dark screen is not drawn yet (docs/design/visual-v4/01-tokens-delta.md 6) */
   --tile: var(--stone-800);
   --tile-pressed: var(--stone-700);
@@ -193,7 +199,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
@@ -251,7 +256,6 @@
   --shadow-raised: 0 1px 2px color-mix(in oklch, var(--stone-950) 10%, transparent);
   --shadow-overlay: 0 4px 16px color-mix(in oklch, var(--stone-950) 14%, transparent);
   --shadow-modal: 0 12px 32px color-mix(in oklch, var(--stone-950) 20%, transparent);
-  --shadow-press: 0 3px 0 var(--press-edge);
   /* motion: one length for a press, a change of state, an entrance, a change of height, one act of a moment */
   --transition-duration-instant: 100ms;
   --transition-duration-fast: 150ms;
@@ -260,7 +264,6 @@
   --transition-duration-moment: 600ms;
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
   /* what loops while something is waited for (Avara's `skeleton` and `live-pulse-pill`): the light that crosses a skeleton, and the ring that spreads from the status while writes go up. Reduced motion draws neither (the callers hide them) */
   --animate-shimmer: shimmer 1.5s linear infinite;
   --animate-ripple: ripple 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;

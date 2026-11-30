@@ -4,7 +4,15 @@ import type { AccessToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
-import { AddLine, ConfirmDialog, ErrorState, AppBar, Skeleton } from "~/shared/ui/index.ts";
+import {
+  AddLine,
+  Alert,
+  Card,
+  ConfirmDialog,
+  ErrorState,
+  AppBar,
+  Skeleton,
+} from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { TokenFailure, useTokens } from "../model/use-tokens.ts";
 import { TokenRow } from "./token-row.tsx";
@@ -15,8 +23,6 @@ const LIMIT = 5;
 
 /** A key's name is 20 letters at most. */
 const NAME_MAX = 20;
-
-const LIST = "overflow-hidden rounded-surface border border-border bg-card";
 
 /**
  * 접근 키: the tokens of the person (what the CLI and MCP clients are given): a list, `만들기` and `폐기`. A read shows
@@ -77,21 +83,9 @@ export function TokensPage() {
       />
       <div className="flex flex-col gap-4 px-page pt-4">
         <p className="text-label text-muted-foreground">{m.tokens_intro()}</p>
-        {!online && (
-          <p role="status" className="text-center text-label text-muted-foreground">
-            {m.tokens_offline()}
-          </p>
-        )}
-        {online && full && (
-          <p role="status" className="text-center text-label text-muted-foreground">
-            {m.tokens_limit()}
-          </p>
-        )}
-        {revokeError !== undefined && (
-          <p role="alert" className="text-label text-muted-foreground">
-            {revokeError}
-          </p>
-        )}
+        {!online && <Alert role="status" tone="info" title={m.tokens_offline()} />}
+        {online && full && <Alert role="status" tone="info" title={m.tokens_limit()} />}
+        {revokeError !== undefined && <Alert tone="error" title={revokeError} />}
         {tokens === undefined && !isError && (
           <Skeleton aria-label={m.common_loading()} className="h-24" />
         )}
@@ -103,40 +97,10 @@ export function TokensPage() {
           />
         )}
         {tokens !== undefined && (
-          <ul className={LIST}>
-            <MotionRows>
-              {live.map((token) => (
-                <TokenRow
-                  key={token.id}
-                  token={token}
-                  online={online}
-                  revoking={revokingIds.has(token.id)}
-                  onRevoke={() => setRevoking(token)}
-                />
-              ))}
-            </MotionRows>
-            {online && !full && (
-              <AddLine
-                label={m.tokens_create()}
-                rows={live.length}
-                maxLength={NAME_MAX}
-                onAdd={(name) => {
-                  remember("create");
-                  void navigate({ to: "/settings/tokens/new", search: { name } });
-                  return true;
-                }}
-              />
-            )}
-          </ul>
-        )}
-        {expired.length > 0 && (
-          <section className="flex flex-col gap-2">
-            <h2 className="text-label font-medium text-muted-foreground">
-              {m.tokens_expired_title()}
-            </h2>
-            <ul className={LIST}>
+          <Card className="overflow-hidden">
+            <ul>
               <MotionRows>
-                {expired.map((token) => (
+                {live.map((token) => (
                   <TokenRow
                     key={token.id}
                     token={token}
@@ -146,7 +110,41 @@ export function TokensPage() {
                   />
                 ))}
               </MotionRows>
+              {online && !full && (
+                <AddLine
+                  label={m.tokens_create()}
+                  rows={live.length}
+                  maxLength={NAME_MAX}
+                  onAdd={(name) => {
+                    remember("create");
+                    void navigate({ to: "/settings/tokens/new", search: { name } });
+                    return true;
+                  }}
+                />
+              )}
             </ul>
+          </Card>
+        )}
+        {expired.length > 0 && (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-label font-medium text-muted-foreground">
+              {m.tokens_expired_title()}
+            </h2>
+            <Card className="overflow-hidden">
+              <ul>
+                <MotionRows>
+                  {expired.map((token) => (
+                    <TokenRow
+                      key={token.id}
+                      token={token}
+                      online={online}
+                      revoking={revokingIds.has(token.id)}
+                      onRevoke={() => setRevoking(token)}
+                    />
+                  ))}
+                </MotionRows>
+              </ul>
+            </Card>
           </section>
         )}
       </div>

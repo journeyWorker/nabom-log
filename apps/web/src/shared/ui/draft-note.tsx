@@ -1,5 +1,4 @@
 import { m } from "../i18n/index.ts";
-import { cx } from "../lib/classes/index.ts";
 import { Button } from "./waiting-button.tsx";
 
 /**
@@ -29,33 +28,5 @@ export function DraftNote({
         {m.common_undo()}
       </Button>
     </span>
-  );
-}
-
-/**
- * The same words as a line of their own, for the add line of a list (`someday`), whose field has no label to end: its
- * place is held while there is nothing to say, so it going when the person types moves nothing under it.
- */
-export function DraftLine({
-  restored,
-  onRevert,
-}: {
-  readonly restored: boolean;
-  readonly onRevert: () => void;
-}) {
-  return (
-    <div
-      inert={!restored}
-      aria-hidden={restored ? undefined : true}
-      className={cx(
-        "-my-1.5 flex h-5 items-center justify-between gap-2 text-caption text-muted-foreground",
-        !restored && "invisible",
-      )}
-    >
-      <p>{m.common_draft_restored()}</p>
-      <Button variant="link" size="touch" className="-my-3 h-target px-2" onClick={onRevert}>
-        {m.common_undo()}
-      </Button>
-    </div>
   );
 }

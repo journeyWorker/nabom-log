@@ -1,5 +1,5 @@
 import { m, type Say } from "~/shared/i18n/index.ts";
-import { Button, FilePick } from "~/shared/ui/index.ts";
+import { Alert, Button, FilePick } from "~/shared/ui/index.ts";
 import type { Notice } from "../model/use-import.ts";
 import { OfflineLine } from "./start-button.tsx";
 
@@ -35,12 +35,9 @@ export function PickBlock({
         <p className="text-body text-muted-foreground">{m.backup_import_pick_help()}</p>
       )}
       {notice !== undefined && (
-        <div role="alert" className="flex flex-col gap-1 text-body">
-          <p>{NOTICES[notice]()}</p>
-          {notice !== "uploadError" && notice !== "gone" && (
-            <p className="text-label text-muted-foreground">{m.backup_import_unchanged()}</p>
-          )}
-        </div>
+        <Alert tone="error" title={NOTICES[notice]()}>
+          {notice !== "uploadError" && notice !== "gone" ? m.backup_import_unchanged() : undefined}
+        </Alert>
       )}
       <FilePick
         accept={BUNDLE_TYPES}

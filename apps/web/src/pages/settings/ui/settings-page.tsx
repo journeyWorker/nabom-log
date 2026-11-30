@@ -8,16 +8,15 @@ import { m } from "~/shared/i18n/index.ts";
 import { useRememberFocusedOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useRejectedRows } from "~/shared/outbox/index.ts";
 import { useLitRoot } from "~/widgets/app-shell/index.ts";
-import { AppBar } from "~/shared/ui/index.ts";
+import { AppBar, Avatar, Card } from "~/shared/ui/index.ts";
 import { InstallRow } from "./install-row.tsx";
 import { LogoutRow } from "./logout-row.tsx";
+import { SettingsGroup } from "./settings-group.tsx";
 import { SettingsRow } from "./settings-row.tsx";
 import { WeatherRow } from "./weather-row.tsx";
 
-const LIST = "divide-y divide-border overflow-hidden rounded-surface border border-border bg-card";
-
 /**
- * The settings, one screen, in groups: what is kept (the routines and the emotions), what is said to the makers (a
+ * The settings, one screen: the person's card on top, then the groups, each a card of rows: what is kept (the routines and the emotions), what is said to the makers (a
  * report, the reports sent, the records the server refused while there are some), the records' way out and in and the
  * keys, the home screen, and the sign-out. The gear of the growth tab and of the side navigation opens it. A group of
  * the list is a screen of its own.
@@ -42,19 +41,24 @@ export function SettingsPage() {
         }
       />
       <div className="flex flex-col gap-4 px-page pt-4">
-        <ul className={LIST}>
+        {/* the person the settings are of, on top (Avara's profile-page, solid): the name holds its line before it is read, so nothing under it moves when it comes */}
+        <Card className="flex-row items-center gap-4 p-5">
+          <Avatar name={viewer?.name ?? ""} />
+          <p className="min-h-7 min-w-0 flex-1 truncate text-title font-bold">{viewer?.name}</p>
+        </Card>
+        <SettingsGroup>
           <SettingsRow to="/routines" label={m.routine_manage()} />
           <SettingsRow to="/moods" label={m.record_manage()} />
-        </ul>
-        <ul className={LIST}>
+        </SettingsGroup>
+        <SettingsGroup>
           <SettingsRow
             to="/settings/day-start"
             label={m.settings_day_start()}
             detail={hourName(dayStart)}
           />
           <WeatherRow />
-        </ul>
-        <ul className={LIST}>
+        </SettingsGroup>
+        <SettingsGroup>
           <SettingsRow to="/feedback" label={m.feedback_entry()} />
           <SettingsRow to="/feedback-sent" label={m.feedback_sent_list()} />
           {rejected > 0 && (
@@ -64,14 +68,14 @@ export function SettingsPage() {
               detail={m.rejected_menu_count({ count: rejected })}
             />
           )}
-        </ul>
-        <ul className={LIST}>
+        </SettingsGroup>
+        <SettingsGroup>
           <SettingsRow to="/settings/export" label={m.settings_export()} />
           <SettingsRow to="/settings/import" label={m.settings_import()} />
           <SettingsRow to="/settings/tokens" label={m.settings_tokens()} />
           {viewer?.operator === true && <SettingsRow to="/invites" label={m.auth_invites()} />}
           <InstallRow />
-        </ul>
+        </SettingsGroup>
         <LogoutRow />
       </div>
     </main>

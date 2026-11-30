@@ -119,6 +119,10 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
   seed("copy-denylist", {
     "apps/web/messages/ko/__seeded.json": '{ "seeded_note": "일정이 연체되었어요" }\n',
   }),
+  seed("shared-ui-used", {
+    "apps/web/src/shared/ui/seeded/index.ts": 'export { SeededPart } from "./__seeded_part.tsx";\n',
+    "apps/web/src/shared/ui/seeded/__seeded_part.tsx": "export const SeededPart = () => null;\n",
+  }),
   seed("max-component-size", {
     "apps/web/src/features/seeded/ui/__seeded_big.tsx": longComponent(),
   }),

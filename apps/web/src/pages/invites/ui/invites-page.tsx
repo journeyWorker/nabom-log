@@ -2,7 +2,7 @@ import { Navigate, useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { AddLine, Button, ErrorState, AppBar, Skeleton } from "~/shared/ui/index.ts";
+import { AddLine, AppBar, Button, Card, ErrorState, Item, Skeleton } from "~/shared/ui/index.ts";
 import { useInvites } from "../model/use-invites.ts";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,23 +52,30 @@ export function InvitesPage() {
           />
         )}
         {invites !== undefined && (
-          <ul className="divide-y divide-border overflow-hidden rounded-surface border border-border bg-card">
-            {invites.map((invite) => (
-              <li key={invite.id} className="flex min-h-row items-center gap-2 py-1 pl-4 pr-2">
-                <span className="min-w-0 flex-1 break-all text-body">{invite.email}</span>
-                <Button variant="ghost" size="touch" onClick={() => void revoke(invite.id)}>
-                  {m.auth_invite_revoke()}
-                </Button>
-              </li>
-            ))}
-            <AddLine
-              label={m.auth_invite_email()}
-              rows={invites.length}
-              error={error}
-              onType={() => setError(undefined)}
-              onAdd={submit}
-            />
-          </ul>
+          <Card className="p-1.5">
+            <ul className="flex flex-col gap-0.5">
+              {invites.map((invite) => (
+                <li key={invite.id}>
+                  <Item
+                    title={invite.email}
+                    className="pr-1"
+                    actions={
+                      <Button variant="ghost" size="touch" onClick={() => void revoke(invite.id)}>
+                        {m.auth_invite_revoke()}
+                      </Button>
+                    }
+                  />
+                </li>
+              ))}
+              <AddLine
+                label={m.auth_invite_email()}
+                rows={invites.length}
+                error={error}
+                onType={() => setError(undefined)}
+                onAdd={submit}
+              />
+            </ul>
+          </Card>
         )}
       </div>
     </main>

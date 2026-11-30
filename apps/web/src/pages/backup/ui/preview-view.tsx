@@ -2,7 +2,15 @@ import { useId, useState } from "react";
 import type { Import } from "~/shared/api/index.ts";
 import { m, type Say, type SayCount } from "~/shared/i18n/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
-import { Button, ConfirmDialog, Field, FieldLabel, RoundCheck } from "~/shared/ui/index.ts";
+import {
+  Button,
+  Card,
+  ConfirmDialog,
+  Field,
+  FieldLabel,
+  Item,
+  RoundCheck,
+} from "~/shared/ui/index.ts";
 import { whenOf } from "../model/format.ts";
 import type { Problem } from "../model/use-import.ts";
 import { NotEntered } from "./not-entered.tsx";
@@ -112,13 +120,15 @@ export function PreviewView({
         {nothing ? (
           <p className="text-body">{m.backup_import_nothing_to_add()}</p>
         ) : (
-          <ul className="divide-y divide-border overflow-hidden rounded-surface border border-border bg-card">
-            {KINDS.filter(([key]) => preview.adds[key] > 0).map(([key, label]) => (
-              <li key={key} className="tabular flex min-h-row items-center px-4 text-body">
-                {label({ count: preview.adds[key] })}
-              </li>
-            ))}
-          </ul>
+          <Card className="p-1.5">
+            <ul className="flex flex-col gap-0.5">
+              {KINDS.filter(([key]) => preview.adds[key] > 0).map(([key, label]) => (
+                <li key={key}>
+                  <Item title={label({ count: preview.adds[key] })} className="tabular" />
+                </li>
+              ))}
+            </ul>
+          </Card>
         )}
       </section>
       {preview.alreadyThere > 0 && (

@@ -8,7 +8,7 @@ import { createCn } from "cn/config";
  * then removes. `test/cn-tokens.test.ts` holds these lists to the style sheet.
  */
 export const TOKEN_SCALES = {
-  shadow: ["raised", "overlay", "modal", "press", "float"],
+  shadow: ["raised", "overlay", "modal", "float"],
   radius: ["chip", "control", "surface", "group", "sheet"],
   text: ["caption", "label", "body", "subtitle", "title", "display"],
   spacing: [
@@ -32,7 +32,7 @@ export const TOKEN_SCALES = {
     "formtop",
     "footbar",
   ],
-  ease: ["enter", "exit", "sheet"],
+  ease: ["enter", "exit"],
   animate: ["shimmer", "ripple"],
   duration: ["instant", "fast", "base", "slow", "moment"],
 } as const;

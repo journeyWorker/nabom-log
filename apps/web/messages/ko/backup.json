@@ -96,5 +96,6 @@
   "backup_import_photo_reason_count_unreadable": "사진 묶음에서 읽을 수 없는 사진 {count}장",
   "backup_import_photo_reason_count_refused": "서버가 받지 않은 사진 {count}장",
   "backup_import_photo_reason_count_network": "연결이 끊겨 올리지 못한 사진 {count}장",
-  "backup_import_photos_retry": "사진 다시 올리기"
+  "backup_import_photos_retry": "사진 다시 올리기",
+  "backup_import_step": "{at}/{total} 단계"
 }

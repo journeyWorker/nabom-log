@@ -11,10 +11,7 @@ import {
   Button,
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
-  CardHeader,
-  CardTitle,
   EmptyStart,
   ErrorState,
   IconButton,
@@ -148,11 +145,9 @@ export function ShellSections() {
         cells={{
           default: (
             <Card>
-              <CardHeader>
-                <CardTitle>All done today</CardTitle>
-                <CardDescription>Three of three.</CardDescription>
-              </CardHeader>
-              <CardContent>
+              <CardContent className="flex flex-col gap-1 pt-5">
+                <p className="text-title font-bold">All done today</p>
+                <p className="text-label text-muted-foreground">Three of three.</p>
                 <img src={characters.ttottungi.jump} alt="" className="h-20 w-auto" />
               </CardContent>
               <CardFooter>

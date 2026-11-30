@@ -3,7 +3,8 @@ import { useLogoutWaiting } from "~/shared/auth/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { Alert, Button } from "~/shared/ui/index.ts";
+import { GoogleMark } from "~/shared/ui/art/index.ts";
+import { Alert, Button, Card } from "~/shared/ui/index.ts";
 import { useSignIn } from "../model/use-sign-in.ts";
 
 /**
@@ -24,7 +25,7 @@ const MESSAGE = {
 } as const;
 
 /**
- * Where a signed-out person lands. One sticker, the product's name, one button. A refused or withdrawn invite says
+ * Where a signed-out person lands: one card in the middle with the sticker, the product's name and the Google button. A refused or withdrawn invite says
  * why in the place the sign-in failure would; the button then offers another account instead.
  */
 export function LoginPage({
@@ -54,20 +55,27 @@ export function LoginPage({
           </Alert>
         </div>
       )}
-      {/* the file's own size: the picture's place is held before it is loaded, so the title does not move when it comes */}
-      <img src={characters.ttottungi.sit} width={250} height={256} alt="" className="h-44 w-auto" />
-      <h1 className="font-sans text-display font-bold text-foreground">{m.common_app_name()}</h1>
-      <div className="flex w-full flex-col gap-4">
+      {/* Avara's login-form (minimal), the Google button alone: the two people come in with Google only (no address, no password) */}
+      <Card className="w-full items-center gap-6 px-6 py-8">
+        {/* the file's own size: the picture's place is held before it is loaded, so the title does not move when it comes */}
+        <img
+          src={characters.ttottungi.sit}
+          width={250}
+          height={256}
+          alt=""
+          className="h-40 w-auto"
+        />
+        <h1 className="font-sans text-display font-bold text-foreground">{m.common_app_name()}</h1>
         {message !== undefined && (
-          <div role="alert" className="flex flex-col gap-1 text-center">
-            <h2 className="text-title font-bold">{message.title()}</h2>
-            <p className="text-label text-muted-foreground">{message.detail()}</p>
-          </div>
+          <Alert tone="error" title={message.title()} className="w-full">
+            {message.detail()}
+          </Alert>
         )}
         <Button size="primary" className="w-full" pending={pending} onClick={signIn}>
+          <GoogleMark />
           {(reason === "signed-out" ? m.auth_google : m.auth_denied_action)()}
         </Button>
-      </div>
+      </Card>
       {/* the dev build's test accounts hang from the foot of the screen on a room kept for them (`pb-72`) and take no height of the centered column, so the title, the picture and the button keep their place while they load */}
       {QaLogin !== undefined && (
         <div className="absolute inset-x-page bottom-0 pb-10">

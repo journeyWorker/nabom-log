@@ -1,5 +1,12 @@
 import { cn } from "../lib/classes/index.ts";
-import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { m } from "../i18n/index.ts";
 import { MINUTE_STEP, partsOfTime, timeOfParts, type ClockTime } from "../lib/clock.ts";
 import { SHEET_NO_DRAG } from "./motion/index.ts";
@@ -15,7 +22,7 @@ const TYPED = 700;
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
-interface Option<Value extends string> {
+export interface TimeOption<Value extends string> {
   readonly value: Value;
   readonly label: string;
 }
@@ -28,14 +35,14 @@ interface Option<Value extends string> {
  * line is the active one a reader reads (`aria-activedescendant`). A press on a line chooses it. A drag on a column rolls
  * it and does not drag the sheet it is in.
  */
-function Column<Value extends string>({
+export function TimeColumn<Value extends string>({
   label,
   options,
   value,
   onChange,
 }: {
   readonly label: string;
-  readonly options: ReadonlyArray<Option<Value>>;
+  readonly options: ReadonlyArray<TimeOption<Value>>;
   readonly value: Value;
   readonly onChange: (value: Value) => void;
 }) {
@@ -126,6 +133,29 @@ function Column<Value extends string>({
   );
 }
 
+/**
+ * The frame of the columns: a group side by side, with the line in the middle across them all drawn as the app's mark of
+ * a choice (`selected-mark`, D60). The start of the day chooses its hour on one column in it.
+ */
+export function TimeColumns({
+  label,
+  children,
+}: {
+  readonly label: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <div role="group" aria-label={label} className="relative flex justify-center gap-2">
+      <span
+        aria-hidden
+        style={{ top: ((SEEN - 1) / 2) * LINE, height: LINE }}
+        className="selected-mark pointer-events-none absolute inset-x-0 rounded-control"
+      />
+      {children}
+    </div>
+  );
+}
+
 const MERIDIEMS = [
   { value: "am", label: m.time_am() },
   { value: "pm", label: m.time_pm() },
@@ -136,7 +166,7 @@ const HOURS = Array.from({ length: 12 }, (_, index) => ({
 }));
 
 /** The steps of the minute column, with the minute the time already has when it is between two (a time written elsewhere). */
-const minutesOf = (minute: number): ReadonlyArray<Option<string>> => {
+const minutesOf = (minute: number): ReadonlyArray<TimeOption<string>> => {
   const steps = Array.from({ length: 60 / MINUTE_STEP }, (_, index) => index * MINUTE_STEP);
   return [...new Set([...steps, minute])]
     .toSorted((a, b) => a - b)
@@ -159,35 +189,25 @@ export function TimePicker({
   const set = (next: Partial<{ pm: boolean; hour: number; minute: number }>): void =>
     onChange(timeOfParts({ pm, hour, minute, ...next }));
   return (
-    <div
-      role="group"
-      aria-label={m.time_picker_label()}
-      className="relative flex justify-center gap-2"
-    >
-      {/* the mark of the chosen line, behind the three columns */}
-      <span
-        aria-hidden
-        style={{ top: ((SEEN - 1) / 2) * LINE, height: LINE }}
-        className="selected-mark pointer-events-none absolute inset-x-0 rounded-control"
-      />
-      <Column
+    <TimeColumns label={m.time_picker_label()}>
+      <TimeColumn
         label={m.time_meridiem()}
         options={MERIDIEMS}
         value={pm ? "pm" : "am"}
         onChange={(next) => set({ pm: next === "pm" })}
       />
-      <Column
+      <TimeColumn
         label={m.time_hour()}
         options={HOURS}
         value={String(hour)}
         onChange={(next) => set({ hour: Number(next) })}
       />
-      <Column
+      <TimeColumn
         label={m.time_minute()}
         options={minutesOf(minute)}
         value={String(minute)}
         onChange={(next) => set({ minute: Number(next) })}
       />
-    </div>
+    </TimeColumns>
   );
 }

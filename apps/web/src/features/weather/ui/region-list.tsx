@@ -1,9 +1,7 @@
 import { REGIONS } from "@nabom/domain";
 import { useMemo, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
-import { Item, SectionTitle, TextField } from "~/shared/ui/index.ts";
-
-const LIST = "divide-y divide-border overflow-hidden rounded-surface border border-border bg-card";
+import { Command, CommandGroup, CommandItem } from "~/shared/ui/index.ts";
 
 const squeeze = (text: string): string => text.replaceAll(" ", "");
 
@@ -21,7 +19,8 @@ const grouped = (
 };
 
 /**
- * The cities, counties and districts to choose a place from, with a search over them. The device's position is not
+ * The cities, counties and districts to choose a place from, as Avara's `command` in the page: the words typed narrow
+ * the list (`마포` leaves 마포구), the arrow keys move along what is left and Enter chooses. The device's position is not
  * asked: the list is the 시·군·구 of the forecast's table. `selected` is the code now chosen; a press calls `onChoose`
  * and, while `disabled`, nothing is pressed.
  */
@@ -37,34 +36,25 @@ export function RegionList({
   const [query, setQuery] = useState("");
   const groups = useMemo(() => grouped(query), [query]);
   return (
-    <div className="flex flex-col gap-4">
-      <TextField
-        label={m.weather_region_search()}
-        hideLabel
-        placeholder={m.weather_region_search()}
-        value={query}
-        onValueChange={setQuery}
-      />
-      {groups.length === 0 && (
-        <p className="text-label text-muted-foreground">{m.weather_region_none()}</p>
-      )}
+    <Command
+      label={m.weather_region_search()}
+      query={query}
+      onQueryChange={setQuery}
+      {...(groups.length === 0 ? { empty: m.weather_region_none() } : {})}
+    >
       {groups.map(([sido, regions]) => (
-        <section key={sido} className="flex flex-col gap-2">
-          <SectionTitle>{sido}</SectionTitle>
-          <ul className={LIST}>
-            {regions.map((region) => (
-              <li key={region.code}>
-                <Item
-                  title={region.name}
-                  selected={region.code === selected}
-                  disabled={disabled}
-                  onClick={() => onChoose(region.code)}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <CommandGroup key={sido} heading={sido}>
+          {regions.map((region) => (
+            <CommandItem
+              key={region.code}
+              title={region.name}
+              selected={region.code === selected}
+              disabled={disabled}
+              onSelect={() => onChoose(region.code)}
+            />
+          ))}
+        </CommandGroup>
       ))}
-    </div>
+    </Command>
   );
 }

@@ -175,16 +175,6 @@ export function IconSprout(props: ArtProps) {
   );
 }
 
-export function IconMore(props: ArtProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="5" cy="12" r="1" />
-      <circle cx="12" cy="12" r="1" />
-      <circle cx="19" cy="12" r="1" />
-    </Icon>
-  );
-}
-
 export function IconRepeat(props: ArtProps) {
   return (
     <Icon {...props}>
@@ -334,6 +324,32 @@ export function IconKindFixed(props: ArtProps) {
       <path d="M9 4H15" />
       <path d="M10 4V10L7 14H17L14 10V4" />
       <path d="M12 14V20" />
+    </Icon>
+  );
+}
+
+export function IconSearch(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20L16 16" />
+    </Icon>
+  );
+}
+
+export function IconCopy(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M4 16A1 1 0 0 1 3 15V4A1 1 0 0 1 4 3H15A1 1 0 0 1 16 4" />
+    </Icon>
+  );
+}
+
+export function IconCheck(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M20 6L9 17L4 12" />
     </Icon>
   );
 }

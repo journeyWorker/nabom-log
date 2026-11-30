@@ -98,17 +98,8 @@
   .bottom-above-bar {
     bottom: calc(max(0px, var(--bar-room, 0px) - 16px) + env(safe-area-inset-bottom));
   }
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
   .pt-safe {
     padding-top: env(safe-area-inset-top);
-  }
-  .scrollbar-none {
-    scrollbar-width: none;
-  }
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
   }
 }
 

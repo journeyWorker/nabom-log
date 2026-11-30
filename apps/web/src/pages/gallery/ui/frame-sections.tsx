@@ -18,7 +18,12 @@ import {
   TimePickerSheet,
   showToast,
 } from "~/shared/ui/index.ts";
-import { IconChevronLeft, IconChevronRight, IconMore, IconWifiOff } from "~/shared/ui/art/index.ts";
+import {
+  IconChevronLeft,
+  IconChevronRight,
+  IconSettings,
+  IconWifiOff,
+} from "~/shared/ui/art/index.ts";
 import { Burst } from "~/shared/ui/motion/index.ts";
 import { Specimen } from "./specimen.tsx";
 
@@ -177,7 +182,7 @@ export function FrameSections() {
                   title="Large title"
                   actions={
                     <IconButton variant="ghost" label="menu" onClick={noop}>
-                      <IconMore size={24} />
+                      <IconSettings size={24} />
                     </IconButton>
                   }
                 />

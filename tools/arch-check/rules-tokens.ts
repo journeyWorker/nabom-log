@@ -142,7 +142,6 @@ const MARK_PAIRS: ReadonlyArray<Pair> = [
   ["--ring", "--background", 3],
   ["--ring", "--tile", 3],
   ["--primary-mark", "--background", 3],
-  ["--press-edge", "--background", 3],
   ["--warning-mark", "--warning", 3],
 ];
 

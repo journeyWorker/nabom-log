@@ -22,6 +22,14 @@ const PAGE_TITLES: Readonly<Record<string, Say>> = {
   "/feedback-sent": m.feedback_sent_list,
 };
 
+/**
+ * The cards a page will draw, by their heights, where its frame is not one card: the settings' person and its groups of
+ * rows (two, two, two to three, four and the sign-out), so nothing moves when they come.
+ */
+const SHAPES: Readonly<Record<string, ReadonlyArray<string>>> = {
+  "/settings": ["h-24", "h-28", "h-28", "h-40", "h-52", "h-15"],
+};
+
 /** How long the paper waits for the server's answer before it shows that it is waiting. */
 const SPINNER_AFTER_MS = 800;
 
@@ -86,8 +94,10 @@ export function AppPending() {
             backLabel={m.common_back()}
             onBack={() => router.history.back()}
           />
-          <div className="flex flex-col gap-4 px-page pt-4">
-            <Skeleton aria-hidden className="h-24 w-full" />
+          <div aria-hidden className="flex flex-col gap-4 px-page pt-4">
+            {(SHAPES[pathname.replace(/\/$/, "")] ?? ["h-24"]).map((shape, place) => (
+              <Skeleton key={place} className={`${shape} w-full rounded-group`} />
+            ))}
           </div>
         </main>
       </PendingFrame>
@@ -99,7 +109,7 @@ export function AppPending() {
           <AppBar title={m.common_tab_todo()} />
           <div aria-hidden className="flex flex-col gap-3 px-page pt-4">
             {[0, 1, 2, 3].map((row) => (
-              <div key={row} className="h-row w-full rounded-control bg-muted" />
+              <Skeleton key={row} className="h-row w-full" />
             ))}
           </div>
         </main>

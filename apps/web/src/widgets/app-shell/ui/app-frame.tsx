@@ -1,5 +1,12 @@
 import type { ReactNode } from "react";
-import { AppBar, CELL_FACE, CELL_FRAME, MonthTiles, WeekdayRow } from "~/shared/ui/index.ts";
+import {
+  AppBar,
+  CELL_FACE,
+  CELL_FRAME,
+  MonthTiles,
+  Skeleton,
+  WeekdayRow,
+} from "~/shared/ui/index.ts";
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -43,7 +50,7 @@ export function DayFrame({ date = todayOf() }: { readonly date?: string }) {
         <AppBar title={formatFullDate(date)} />
         <div aria-hidden className="flex flex-col gap-3 px-page pt-4">
           {[0, 1, 2, 3].map((row) => (
-            <div key={row} className="h-row w-full rounded-control bg-muted" />
+            <Skeleton key={row} className="h-row w-full" />
           ))}
         </div>
       </main>

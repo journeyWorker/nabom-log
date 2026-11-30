@@ -1,5 +1,6 @@
 import { m } from "~/shared/i18n/index.ts";
-import { ConfirmDialog, Item } from "~/shared/ui/index.ts";
+import { Alert, ConfirmDialog, Item } from "~/shared/ui/index.ts";
+import { SettingsGroup } from "./settings-group.tsx";
 import { useLogout } from "../model/use-logout.ts";
 
 /**
@@ -7,23 +8,21 @@ import { useLogout } from "../model/use-logout.ts";
  * nothing left it signs out. With records left it asks first, in the same dialog as every act that cannot be taken back
  * (the list of the settings is not where a question goes): how many there are, that they go from this device with the
  * sign-out, and 지우고 로그아웃 or 취소. Once the sign-out is made and the server has not heard it (no connection), the
- * row says so instead and has nothing to press: it is 로그아웃 대기 until the server has signed out.
+ * row is an `Alert` that says so instead and has nothing to press: it is 로그아웃 대기 until the server has signed out.
  */
 export function LogoutRow() {
   const logout = useLogout();
   if (logout.waitingForServer)
     return (
-      <div
-        role="status"
-        className="flex min-h-row flex-col justify-center gap-1 rounded-surface border border-border bg-card px-4 py-3"
-      >
-        <p className="text-body">{m.sync_logout_waiting()}</p>
-        <p className="text-caption text-muted-foreground">{m.sync_logout_waiting_detail()}</p>
-      </div>
+      <Alert role="status" tone="info" title={m.sync_logout_waiting()}>
+        {m.sync_logout_waiting_detail()}
+      </Alert>
     );
   return (
-    <div className="overflow-hidden rounded-surface border border-border bg-card">
-      <Item pending={logout.signingOut} onClick={logout.press} title={m.auth_logout()} />
+    <SettingsGroup>
+      <li>
+        <Item pending={logout.signingOut} onClick={logout.press} title={m.auth_logout()} />
+      </li>
       <ConfirmDialog
         open={logout.question?.open === true}
         onOpenChange={(open) => {
@@ -34,6 +33,6 @@ export function LogoutRow() {
         cancelLabel={m.common_cancel()}
         actions={[{ label: m.auth_logout_clear(), onClick: logout.confirm }]}
       />
-    </div>
+    </SettingsGroup>
   );
 }

@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  NativeSelect,
-  NativeSelectOption,
-  RoundCheck,
-  Segmented,
-  TextArea,
-  TextField,
-} from "~/shared/ui/index.ts";
+import { RoundCheck, Segmented, TextArea, TextField } from "~/shared/ui/index.ts";
 import { Specimen } from "./specimen.tsx";
 
 const OPTIONS = [
@@ -54,27 +47,6 @@ export function FieldSections() {
           disabled: <RoundCheck aria-label="disabled" disabled />,
           selected: <RoundCheck aria-label="checked" defaultChecked />,
           error: <RoundCheck aria-label="invalid" aria-invalid />,
-        }}
-      />
-      <Specimen
-        name="NativeSelect"
-        cells={{
-          default: (
-            <NativeSelect aria-label="day" defaultValue="1">
-              <NativeSelectOption value="1">1</NativeSelectOption>
-              <NativeSelectOption value="2">2</NativeSelectOption>
-            </NativeSelect>
-          ),
-          disabled: (
-            <NativeSelect aria-label="day" disabled>
-              <NativeSelectOption value="1">1</NativeSelectOption>
-            </NativeSelect>
-          ),
-          error: (
-            <NativeSelect aria-label="day" aria-invalid>
-              <NativeSelectOption value="1">1</NativeSelectOption>
-            </NativeSelect>
-          ),
         }}
       />
     </>

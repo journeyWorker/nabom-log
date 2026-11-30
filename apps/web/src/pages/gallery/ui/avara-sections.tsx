@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   Button,
   Checkbox,
-  Choice,
+  ChoiceCard,
   ChoiceGroup,
   ConfirmDialog,
   FullLayer,
@@ -59,14 +59,7 @@ function ChoiceCell() {
   return (
     <ChoiceGroup aria-label="faces" value={value} onValueChange={setValue} className="flex gap-2">
       {["a", "b", "c"].map((each) => (
-        <Choice
-          key={each}
-          value={each}
-          aria-label={each}
-          className="flex size-target items-center justify-center rounded-full bg-tile data-[state=checked]:selected-mark"
-        >
-          {each}
-        </Choice>
+        <ChoiceCard key={each} value={each} icon={each} label={each} className="w-20" />
       ))}
     </ChoiceGroup>
   );

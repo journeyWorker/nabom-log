@@ -1,4 +1,5 @@
 import { m, type Say } from "~/shared/i18n/index.ts";
+import { Card, Item } from "~/shared/ui/index.ts";
 
 const REASONS = {
   "plugin-off": m.backup_import_reason_plugin_off,
@@ -30,13 +31,20 @@ export function NotEntered({
       <h2 className="text-label font-medium text-muted-foreground">
         {m.backup_import_not_entered({ count: total })}
       </h2>
-      <ul className="divide-y divide-border overflow-hidden rounded-surface border border-border bg-card">
-        {counts.map((each) => (
-          <li key={each.reason} className="flex min-h-row items-center px-4 text-body">
-            {m.backup_import_reason_line({ reason: reasonLabel(each.reason), count: each.count })}
-          </li>
-        ))}
-      </ul>
+      <Card className="p-1.5">
+        <ul className="flex flex-col gap-0.5">
+          {counts.map((each) => (
+            <li key={each.reason}>
+              <Item
+                title={m.backup_import_reason_line({
+                  reason: reasonLabel(each.reason),
+                  count: each.count,
+                })}
+              />
+            </li>
+          ))}
+        </ul>
+      </Card>
     </section>
   );
 }

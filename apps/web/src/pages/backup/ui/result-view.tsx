@@ -1,6 +1,6 @@
 import { m, type Say, type SayCount } from "~/shared/i18n/index.ts";
 import type { Import } from "~/shared/api/index.ts";
-import { Button } from "~/shared/ui/index.ts";
+import { Button, Card, Item } from "~/shared/ui/index.ts";
 import type { PhotoTally } from "../model/restore-photos.ts";
 import { NotEntered } from "./not-entered.tsx";
 import { PhotoPick } from "./photo-pick.tsx";
@@ -58,14 +58,16 @@ export function ResultView({
           ? m.backup_import_done_photos_left_title({ count: left })
           : m.backup_import_done_title()}
       </h2>
-      <ul className="tabular divide-y divide-border overflow-hidden rounded-surface border border-border bg-card">
-        <li className="flex min-h-row items-center px-4 text-body">
-          {m.backup_import_added({ count: result.added })}
-        </li>
-        <li className="flex min-h-row items-center px-4 text-body">
-          {m.backup_import_already_there({ count: result.alreadyThere })}
-        </li>
-      </ul>
+      <Card className="p-1.5">
+        <ul className="tabular flex flex-col gap-0.5">
+          <li>
+            <Item title={m.backup_import_added({ count: result.added })} />
+          </li>
+          <li>
+            <Item title={m.backup_import_already_there({ count: result.alreadyThere })} />
+          </li>
+        </ul>
+      </Card>
       <NotEntered counts={result.notEntered} />
       {hasPhotos && tally === undefined && (
         <PhotoPick chosen={pack} error={packError} disabled={sending} onPick={onPickPack} />

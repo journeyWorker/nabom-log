@@ -15,6 +15,8 @@ export {
   IconArrowRight,
   IconArrowUp,
   IconCalendar,
+  IconCheck,
+  IconCopy,
   IconChevronLeft,
   IconChevronRight,
   IconChevronUp,
@@ -29,11 +31,11 @@ export {
   IconKindFixed,
   IconKindImportant,
   IconKindTodo,
-  IconMore,
   IconPhoto,
   IconPlus,
   IconPlusSquare,
   IconRepeat,
+  IconSearch,
   IconSettings,
   IconShare,
   IconSnow,
@@ -44,3 +46,4 @@ export {
   IconWifiOff,
 } from "./icons.tsx";
 export { ArtSvg } from "./art-svg.tsx";
+export { GoogleMark } from "./google-mark.tsx";

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:16:55.979757Z",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "kind": "review",
+  "pin": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.84: a place is found by typing and chosen from the keyboard > app.design.84: words that name no place say so and leave no option",
+          "junit:app.design.84: a place is found by typing and chosen from the keyboard > app.design.84: 마포 leaves 마포구 alone, the focus stays in the field, and Enter makes it the place of the weather"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "6d72b0794c91eed96802c183da9e9fa82ac9a304bcc542d26129e6fdbb77fc6d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PKXF5BMT035N4HGZDASG1R",
+  "reviewer": "Review4",
+  "scenario_id": "app.design.84",
+  "schema": 2,
+  "worktree_dirty": false
+}

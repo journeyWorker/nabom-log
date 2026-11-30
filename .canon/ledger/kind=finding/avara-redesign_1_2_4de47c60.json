@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:17:12.052085Z",
+  "change_id": "avara-redesign",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "disposition": "open",
+  "file_ref": ".canon/specs/kind=feature/area=app/design.feature:922-981",
+  "introduced_by": "51d296fdecb30bd87329bbe55a0e23ee4f00c162",
+  "kind": "finding",
+  "reviewed_sha": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "reviewer": "Review4",
+  "round": 1,
+  "scenario_ids": [
+    "app.design.84"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "blocker",
+  "summary": "Stage 4 adds app.design.84 which collides with stage 3 app.design.84; renumber stage 4 scenarios to app.design.85-90",
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:16:55.979757Z",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "kind": "review",
+  "pin": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.86: the settings are cards, and the day's start is chosen on the time column > app.design.86: the person's card is on top, the rows stand in cards, and ArrowUp then 저장 makes the day begin at 오전 5시"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5983e5680e8022e48da84f374917080e338bcfc3609e05a4fb5a20042f0e21b0",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PKXF5BMT035N4HGZDASG1R",
+  "reviewer": "Review4",
+  "scenario_id": "app.design.86",
+  "schema": 2,
+  "worktree_dirty": false
+}

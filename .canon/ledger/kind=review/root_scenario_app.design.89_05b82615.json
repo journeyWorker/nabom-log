@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:16:55.979757Z",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "kind": "review",
+  "pin": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.89: a part nothing uses is caught > app.design.89: a part used only by its own file and the gallery fails; one a screen or another part uses passes"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "7ab78762e0c57e575a93bde184b246a3e69774486c42a01c2810597cff18891a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PKXF5BMT035N4HGZDASG1R",
+  "reviewer": "Review4",
+  "scenario_id": "app.design.89",
+  "schema": 2,
+  "worktree_dirty": false
+}

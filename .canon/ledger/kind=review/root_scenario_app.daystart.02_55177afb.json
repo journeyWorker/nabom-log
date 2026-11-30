@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:16:55.979757Z",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "kind": "review",
+  "pin": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.daystart.02: an hour the server did not take puts the old one back, says so, and nothing is pressed while it is written"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "fbe27558c9c435880f10ae81ce89a22f1c8b5c1be0ed88b566c25fe220a28fb8",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PKXF5BMT035N4HGZDASG1R",
+  "reviewer": "Review4",
+  "scenario_id": "app.daystart.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

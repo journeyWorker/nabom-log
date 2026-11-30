@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:16:55.979757Z",
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "kind": "review",
+  "pin": "dea3d15b0887bd19c96087a7fbdd1441455be388",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.85: the login screen is the Google button alone > app.design.85: a signed-out person sees the name and the Google button on one card, and no field for an address or a password",
+          "junit:app.design.85: the login screen is the Google button alone > app.design.85: an account that was not invited is told why on an alert card, with another account as the way on"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "84796e55507b1ea336e7c58086515509515d43e15c5aa5895752be1f2c975e39",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PKXF5BMT035N4HGZDASG1R",
+  "reviewer": "Review4",
+  "scenario_id": "app.design.85",
+  "schema": 2,
+  "worktree_dirty": false
+}

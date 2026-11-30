@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:48:55.538437Z",
+  "code_tree": "12e7a03b1f294ab29367670e2480fce192e448c2",
+  "kind": "review",
+  "pin": "66c4ec61e5ac38ff7c662a856a6be8b70f87dfcb",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.84: a day of five photos is counted five from the first frame, before its photos are read > app.design.84: the pile of three and +2 opens at 1 of 5 with five places, the ones not read yet wait in their size, and the read changes no number"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "330177f606472434b157b5288c6ca17eb1b7393cf2fa5dfa34ed1a2fd77f7406",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PJA63JVV20WSSTNB9G4Y3P",
+  "reviewer": "Review3",
+  "scenario_id": "app.design.84",
+  "schema": 2,
+  "worktree_dirty": false
+}

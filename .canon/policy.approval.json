@@ -1,8 +1,8 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "승상",
-  "approved_at": "2026-11-30T12:35:53Z",
-  "note": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: \"그럼 radix 로 가서 하면되잖아\", \"Avara 를 가져오는데 테마랑 우리가 하고했던 그.. 작동이나 그런건 커스텀하면되지\", \"너가 손수 못생기게 구현한 것보다 훨씬 잘 만든 컴포넌트들이 많다니까\" (brief 리뷰 docs/reviews/briefs/avara-redesign-brief-review-round-2.json, pass)",
+  "approved_at": "2026-11-30T14:53:13Z",
+  "note": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 승인 뒤 수정: 언젠가 순서는 서버·계약에 없어 범위 밖, F7은 루틴·감정 관리로 (brief 리뷰 docs/reviews/briefs/avara-redesign-brief-review-round-3.json, pass)",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-log-OCO",

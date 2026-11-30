@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "Redesign3",
+    "role": "implementer",
+    "session_id": "Redesign3"
+  },
+  "at": "2026-11-30T15:28:54.504176Z",
+  "attachments": [
+    {
+      "case": "app.design.82: the album's wall reads its days along the rows, the latest first, and a photo going up shows how far it has gone > app.design.82: the bricks are in the order of the days in a grid placed along its rows, not columns that run down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage3-dom-junit.xml",
+      "sha256": "d56a75d8d7e67b7c5e86e92387d858dfbca2317c5f0bb2211329865c20adee81"
+    },
+    {
+      "case": "app.design.82: a photo going up shows how far it has gone > app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, and the ring is the same value",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage3-dom-junit.xml",
+      "sha256": "d56a75d8d7e67b7c5e86e92387d858dfbca2317c5f0bb2211329865c20adee81"
+    }
+  ],
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run --exclude '**/*-browser.test.ts' apps/web/test tools/test/design-shape-color.test.ts tools/test/design-base.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed scope of avara-redesign stage 3 (F7-F9)"
+  },
+  "evidence_sha": "1cbac1c02b03e3fb5c92fdea39d997c648c86441",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 353,
+  "scenario_id": "app.design.82",
+  "schema": 1,
+  "staging_id": "ea96bee4",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

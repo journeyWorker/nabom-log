@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="3.786353583">
+    <testsuite name="apps/web/test/stage3-browser.test.ts" timestamp="2026-11-30T15:27:07.639Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="3.786353583">
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.78: a row of a list the person orders is carried by its handle and let go two rows down &gt; app.design.78: it lifts, the rows it passes make room, and the order is given once, where it was let go" time="1.194087916">
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.80: 다음 brings the next step in from the right and 뒤로 the one before from the left &gt; app.design.80: in 200ms by 24px at most, while the dots and the buttons under it stand still" time="0.736038833">
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.83: with reduced motion a step is in its place at once and the pile never turns through an angle &gt; app.design.83: no frame of the step is off its place, and the cards behind the front one stand at ±6° from the first frame" time="0.423339667">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Redesign3",
+    "role": "implementer",
+    "session_id": "Redesign3"
+  },
+  "at": "2026-11-30T15:29:48.301330Z",
+  "attachments": [
+    {
+      "case": "app.design.80: 다음 brings the next step in from the right and 뒤로 the one before from the left > app.design.80: in 200ms by 24px at most, while the dots and the buttons under it stand still",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage3-browser-stage3-junit.xml",
+      "sha256": "52803c98d00dcd366b0370a13203174cd8234418da7088745f69136a83f3cd9d"
+    }
+  ],
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test/stage3-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in real Chrome (avara-redesign stage 3)"
+  },
+  "evidence_sha": "1cbac1c02b03e3fb5c92fdea39d997c648c86441",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 358,
+  "scenario_id": "app.design.80",
+  "schema": 1,
+  "staging_id": "0dc341f7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

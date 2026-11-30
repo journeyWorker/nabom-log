@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { EmotionState } from "@nabom/domain";
 import { emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -27,14 +27,9 @@ export function EmotionForm({
     page: `moods:${emotion?.id ?? "new"}`,
     schema: EmotionFields,
     initial: { name: emotion?.name ?? "", emoji: emotion?.emoji ?? "" },
+    handed: given === undefined ? undefined : { name: given },
   });
   const { name, emoji } = draft.value;
-  const handed = useRef(false);
-  useEffect(() => {
-    if (!draft.ready || handed.current || given === undefined) return;
-    handed.current = true;
-    draft.patch({ name: given });
-  }, [draft, given]);
   const [tried, setTried] = useState(false);
   /* a built-in face is drawn, not typed: its emoji is not on any screen, so only its name is changed */
   const ownEmoji = emotion?.face !== "builtin";

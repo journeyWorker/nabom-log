@@ -47,20 +47,27 @@ export const usePageDraft = <T extends DraftFields>({
   page,
   schema,
   initial,
+  handed,
 }: {
   /** Names the page, and what it is for when it takes an id: `routine:<id>`, `schedule-new:2026-11-26`. */
   readonly page: string;
   /** A constant, not made at each render. */
   readonly schema: Schema.Codec<T, unknown>;
   readonly initial: NoInfer<T>;
+  /**
+   * Fields the page was opened with (a name typed on a list's last line): they are typed over the draft of an earlier
+   * visit as the fields are first drawn, so the first frame of the form already holds them (handed in an effect after
+   * that frame, a field was drawn empty and then filled).
+   */
+  readonly handed?: Partial<NoInfer<T>> | undefined;
 }): PageDraft<T> => {
   const viewer = useViewer();
   const owner = viewer.data?.id;
   const viewerKnown = viewer.status !== "pending";
   const id = `${owner ?? ""}\u0000${pageDraftKey(page)}`;
   const [held, setHeld] = useState<Held<T> | undefined>(undefined);
-  const latest = useRef({ initial, held });
-  latest.current = { initial, held: latest.current.held };
+  const latest = useRef({ initial, handed, held });
+  latest.current = { initial, handed, held: latest.current.held };
 
   const keeper = useMemo(
     () =>
@@ -75,22 +82,26 @@ export const usePageDraft = <T extends DraftFields>({
     [owner, page, schema],
   );
 
-  /* the draft of this person on this page, or `initial`: the page draws its fields after this, not before */
+  /* the draft of this person on this page, or `initial`, with what the page was handed typed over it: the page draws its fields after this, not before */
   useEffect(() => {
+    const open = (found: T | undefined): void => {
+      const given = latest.current.handed;
+      const base = found ?? latest.current.initial;
+      const opened =
+        given === undefined
+          ? { id, value: base, restored: found !== undefined }
+          : { id, value: { ...base, ...given }, restored: false };
+      latest.current.held = opened;
+      setHeld(opened);
+      if (given !== undefined) keeper?.keep(opened.value, latest.current.initial);
+    };
     if (keeper === undefined) {
-      if (viewerKnown) {
-        const blank = { id, value: latest.current.initial, restored: false };
-        latest.current.held = blank;
-        setHeld(blank);
-      }
+      if (viewerKnown) open(undefined);
       return;
     }
     let current = true;
     void keeper.load(latest.current.initial).then((found) => {
-      if (!current) return;
-      const opened = { id, value: found ?? latest.current.initial, restored: found !== undefined };
-      latest.current.held = opened;
-      setHeld(opened);
+      if (current) open(found);
     });
     return () => {
       current = false;

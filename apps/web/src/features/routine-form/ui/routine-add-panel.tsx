@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { useRoutineActions } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
@@ -19,19 +18,13 @@ export function RoutineAddPanel({
 }) {
   const actions = useRoutineActions();
   const leave = usePageBack();
-  /* what is typed is kept on the device until the routine is added: back, a reload or a closed app does not take it */
+  /* what is typed is kept on the device until the routine is added: back, a reload or a closed app does not take it; a name typed in the group's line is the name, over a draft of an earlier visit */
   const draft = usePageDraft({
     page: "routine-new",
     schema: RoutineFields,
     initial: { name: "", color: "green", days: [], anyday: false },
+    handed: name === undefined ? undefined : { name },
   });
-  /* a name that was typed in the group's line is the name, over a draft of an earlier visit: once, when the form is there */
-  const given = useRef(false);
-  useEffect(() => {
-    if (!draft.ready || given.current || name === undefined) return;
-    given.current = true;
-    draft.patch({ name });
-  }, [draft, name]);
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
   return (
     <RoutineForm

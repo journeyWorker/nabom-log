@@ -1,5 +1,5 @@
 import { useSearch } from "@tanstack/react-router";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { anHourAfter, formatClock, type ClockTime } from "~/shared/lib/clock.ts";
@@ -70,21 +70,15 @@ function EventForm() {
   const formId = useId();
   const leave = usePageBack();
   const { title: given } = useSearch({ strict: false }) as { title?: string };
-  /* what is typed is kept on the device until the event is made: back, a reload or a fold does not take it */
+  /* what is typed is kept on the device until the event is made: back, a reload or a fold does not take it; a title typed in the group's line is the title, over a draft of an earlier visit */
   const draft = usePageDraft({
     page: "write-event",
     schema: WriteEventFields,
     initial: { title: "", from: "", to: "", repeat: "none", start: "", end: "" },
+    handed: given === undefined ? undefined : { title: given },
   });
   const [waiting, setWaiting] = useState(false);
   const [picking, setPicking] = useState<"start" | "end" | undefined>(undefined);
-  /* a title typed in the group's line is the title, over a draft of an earlier visit: once, when the form is there */
-  const handed = useRef(false);
-  useEffect(() => {
-    if (!draft.ready || handed.current || given === undefined) return;
-    handed.current = true;
-    draft.patch({ title: given });
-  }, [draft, given]);
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
   const { title, from, to, start, end } = draft.value;

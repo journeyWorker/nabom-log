@@ -1,5 +1,5 @@
 import { useBlocker, useSearch } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { IssuedToken, TokenMode } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
@@ -120,15 +120,14 @@ function Issued({
 function NewForm({ onIssued }: { readonly onIssued: (issued: IssuedToken) => void }) {
   const { create } = useTokens();
   const online = useOnline();
-  const draft = usePageDraft({ page: "token-new", schema: TokenFields, initial: { name: "" } });
-  /* a name typed on the list's last line is the name, over a draft of an earlier visit: once, when the form is there */
+  /* a name typed on the list's last line is the name, over a draft of an earlier visit */
   const { name: given } = useSearch({ strict: false }) as { name?: string };
-  const handed = useRef(false);
-  useEffect(() => {
-    if (!draft.ready || handed.current || given === undefined) return;
-    handed.current = true;
-    draft.patch({ name: given });
-  }, [draft, given]);
+  const draft = usePageDraft({
+    page: "token-new",
+    schema: TokenFields,
+    initial: { name: "" },
+    handed: given === undefined ? undefined : { name: given },
+  });
   const [mode, setMode] = useState<TokenMode>("read");
   const [error, setError] = useState<string | undefined>(undefined);
   const [pending, setPending] = useState(false);

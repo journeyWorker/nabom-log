@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Redesign0",
+    "role": "implementer",
+    "session_id": "Redesign0"
+  },
+  "at": "2026-11-30T12:49:02.882526Z",
+  "attachments": [
+    {
+      "case": "app.design.57: a tilt is a decoration and no check reports it > app.design.57: a tilted element in a screen is reported by no rule of the check",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage0-junit.xml",
+      "sha256": "3ff343de38a7b4c5000906bb47269d2f4ff36496f283126a5132573bab83dde0"
+    }
+  ],
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run tools/test/design-base.test.ts tools/test/design-shape-color.test.ts tools/test/ui-add.test.ts apps/web/test/design-base-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed scope of avara-redesign stage 0"
+  },
+  "evidence_sha": "7b64184bb565e15fc48c67bdbee6b83262bc1a0c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 320,
+  "scenario_id": "app.design.57",
+  "schema": 1,
+  "staging_id": "da7cdaaf",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

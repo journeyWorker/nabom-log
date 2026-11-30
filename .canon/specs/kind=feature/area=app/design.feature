@@ -95,10 +95,10 @@ Feature: app design
   @case:failure
   @flow:ds-base.F4
   @app.design.09
-  Scenario: 척도의 모서리와 기울기와 팔레트 단계와 일정 줄의 빨강은 검사가 파일과 줄로 알려 준다
-    Given 화면 파일에 척도의 모서리와 기울기와 팔레트 단계가 있고 일정 줄에 일요일 색과 오류 빨강이 있고 알림이 아닌 줄에 오류 빨강과 채운 빨강 버튼이 있다
-    When 모서리 역할과 기울기와 팔레트 색과 빨강 검사를 돌린다
-    Then 어긴 파일과 줄을 하나하나 알려 주고 역할 모서리와 직각 회전과 달력 날짜 파일의 일요일 색과 알림 줄의 오류 빨강은 알리지 않는다
+  Scenario: 척도의 모서리와 팔레트 단계와 일정 줄의 빨강은 검사가 파일과 줄로 알려 준다
+    Given 화면 파일에 척도의 모서리와 팔레트 단계가 있고 일정 줄에 일요일 색과 오류 빨강이 있고 알림이 아닌 줄에 오류 빨강과 채운 빨강 버튼이 있다
+    When 모서리 역할과 팔레트 색과 빨강 검사를 돌린다
+    Then 어긴 파일과 줄을 하나하나 알려 주고 역할 모서리와 달력 날짜 파일의 일요일 색과 알림 줄의 오류 빨강은 알리지 않는다
 
   # canon: {"schema":1,"at":"2026-11-27T04:10:10Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
   @subject:app
@@ -128,10 +128,10 @@ Feature: app design
   @case:happy
   @flow:ds-base.F6
   @app.design.12
-  Scenario: 웹 파일에 React Aria가 하나도 없고 일정 줄 체크와 시트와 확인 창이 새 부품으로 그대로 된다
+  Scenario: 웹 파일과 패키지 목록에 React Aria와 gsap이 없고 radix-ui가 있으며 일정 줄 체크와 시트와 확인 창이 그대로 된다
     Given 앱 소스와 패키지 목록과 열린 앱이다
-    When React Aria 이름을 찾고 일정 줄을 체크하고 미루기 시트를 열었다 닫고 삭제 확인에서 취소하고 삭제한다
-    Then 웹 파일에도 패키지 목록에도 React Aria 이름이 없고 headless-base 규칙이 알리는 것이 없으며 일정은 해낸 것이 되고 시트는 Esc로 닫혀 일정이 그대로이고 내일로 미루면 옮겨지며 취소하면 일정이 남고 삭제하면 사라진다
+    When React Aria와 gsap 이름을 찾고 일정 줄을 체크하고 미루기 시트를 열었다 닫고 삭제 확인에서 취소하고 삭제한다
+    Then 웹 파일에도 패키지 목록에도 React Aria와 gsap 이름이 없고 패키지 목록에 radix-ui가 있고 headless-base 규칙이 알리는 것이 없으며 일정은 해낸 것이 되고 시트는 Esc로 닫혀 일정이 그대로이고 내일로 미루면 옮겨지며 취소하면 일정이 남고 삭제하면 사라진다
 
   # canon: {"schema":1,"at":"2026-11-27T04:10:13Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
   @subject:app
@@ -139,10 +139,10 @@ Feature: app design
   @case:failure
   @flow:ds-base.F6
   @app.design.13
-  Scenario: React Aria나 국제화 날짜 패키지를 다시 쓰거나 화면에서 Base UI를 쓰면 검사가 그 파일을 알려 준다
-    Given 부품 폴더 안의 React Aria와 국제화 날짜 패키지와 화면의 Base UI와 화면의 날짜 선택 패키지를 쓰는 파일이다
+  Scenario: React Aria나 국제화 날짜 패키지를 다시 쓰거나 화면에서 Radix나 Base UI를 쓰면 검사가 그 파일을 알려 준다
+    Given 부품 폴더 안의 React Aria와 국제화 날짜 패키지와 화면의 Radix와 화면의 Base UI와 화면의 날짜 선택 패키지를 쓰는 파일이다
     When 구조 검사를 돌린다
-    Then 헤드리스 기반 규칙이 그 파일을 알리고 실패로 끝나며 부품 폴더 안의 Base UI는 알리지 않는다
+    Then 헤드리스 기반 규칙이 그 파일을 알리고 실패로 끝나며 부품 폴더 안의 Radix는 알리지 않는다
 
   # canon: {"schema":1,"at":"2026-11-27T05:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -594,3 +594,58 @@ Feature: app design
     Given 요약이 있는 하루 보기의 날짜 줄에 공휴일 이름이 아직 없다
     When 공휴일 이름이 읽힌다
     Then 요약의 요소와 자리는 그대로이고 이름은 요약 뒤 오른쪽 끝에 생긴다
+
+  # canon: {"schema":1,"at":"2026-11-30T12:41:16Z","actor":{"agent_id":"Redesign0","role":"implementer","session_id":"Redesign0"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F12
+  @app.design.55
+  Scenario: gsap을 어느 파일에서든 불러오면 검사가 그 파일을 알려 준다
+    Given 부품 폴더의 파일과 화면의 파일이 gsap을 불러온다
+    When 구조 검사를 돌린다
+    Then 한 애니메이션 라이브러리 규칙이 그 파일을 알리고 실패로 끝난다
+
+  # canon: {"schema":1,"at":"2026-11-30T12:41:22Z","actor":{"agent_id":"Redesign0","role":"implementer","session_id":"Redesign0"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F12
+  @app.design.56
+  Scenario: 새 부품 파일이 Base UI를 불러오면 검사가 그 파일을 알려 주고 아직 바꾸지 않은 스무 파일은 알리지 않는다
+    Given 목록에 없는 새 부품 파일이 Base UI를 불러오고 목록에 있는 부품 파일도 Base UI를 불러온다
+    When 구조 검사를 돌린다
+    Then 헤드리스 기반 규칙이 새 파일만 알리고 실패로 끝나며 목록의 파일은 알리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-30T12:41:26Z","actor":{"agent_id":"Redesign0","role":"implementer","session_id":"Redesign0"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F12
+  @app.design.57
+  Scenario: 화면 파일에 기울인 요소를 넣어도 검사가 통과한다
+    Given 화면 파일에 기울인 요소가 있다
+    When 구조 검사를 돌린다
+    Then 기울임을 알리는 규칙은 없고 검사는 그 파일을 알리지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-30T12:41:30Z","actor":{"agent_id":"Redesign0","role":"implementer","session_id":"Redesign0"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F12
+  @app.design.58
+  Scenario: 가져온 부품 파일에 팔레트 색이 남아 있으면 검사가 그 파일과 줄을 알려 준다
+    Given 가져온 부품 폴더의 파일에 팔레트 색이 있다
+    When 팔레트 색 검사를 돌린다
+    Then 그 파일과 줄을 알리고 실패로 끝난다
+
+  # canon: {"schema":1,"at":"2026-11-30T12:41:34Z","actor":{"agent_id":"Redesign0","role":"implementer","session_id":"Redesign0"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F12
+  @app.design.59
+  Scenario: 항목을 들일 때 @radix-ui/react-* import는 radix-ui 하나로 고쳐 쓰인다
+    Given 항목의 파일이 @radix-ui/react-dialog와 @radix-ui/react-slot을 불러온다
+    When 항목을 들일 때의 import 고쳐 쓰기를 돌린다
+    Then radix-ui의 한 줄이 두 부품을 불러오고 Slot은 radix-ui의 Slot 부품으로 쓰인다

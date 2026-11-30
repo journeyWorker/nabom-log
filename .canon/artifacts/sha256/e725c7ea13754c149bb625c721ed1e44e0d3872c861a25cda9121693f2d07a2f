@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="36" failures="0" errors="0" time="13.772781207">
+    <testsuite name="apps/web/test/design-base-dom.test.tsx" timestamp="2026-11-30T12:47:39.613Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="5.034334708">
+        <testcase classname="apps/web/test/design-base-dom.test.tsx" name="app.design.12: what a person did before the new parts is done with them &gt; app.design.12: the row of a plan is checked from the day and the server has it done" time="2.499934208">
+        </testcase>
+        <testcase classname="apps/web/test/design-base-dom.test.tsx" name="app.design.12: what a person did before the new parts is done with them &gt; app.design.12: the sheet of 미루기 opens from a plan&apos;s detail and closes with Esc without moving the plan, and 내일 moves it" time="1.701241791">
+        </testcase>
+        <testcase classname="apps/web/test/design-base-dom.test.tsx" name="app.design.12: what a person did before the new parts is done with them &gt; app.design.12: the question before a deletion is answered with 취소 (nothing is deleted) and then with 삭제 (the plan is gone)" time="0.828823166">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/design-base.test.ts" timestamp="2026-11-30T12:47:39.614Z" hostname="journeyMac16.local" tests="21" failures="0" errors="0" skipped="0" time="8.504199458">
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.12: the web stands on Radix and nothing of React Aria or gsap is left &gt; app.design.12: no file of apps/web names react-aria, react-stately, @internationalized or gsap, and its package lists radix-ui and none of them" time="0.123723875">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.12: the web stands on Radix and nothing of React Aria or gsap is left &gt; app.design.12: the question finds what is left when something is left" time="0.001481">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.12: the web stands on Radix and nothing of React Aria or gsap is left &gt; app.design.12: the real tree has no finding of the headless-base or the one-animation-library rule" time="3.148405375">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: the seeds of headless-base are the inputs of React Aria in shared/ui, @internationalized, Base UI in a screen, Radix in a screen, react-day-picker in a screen and the wheel picker outside its adapter" time="0.000163208">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (React Aria, even in shared/ui): the check fails and names the file that imports it" time="0.3500475">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (@internationalized, even in shared/ui): the check fails and names the file that imports it" time="0.374765958">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (Base UI in a screen): the check fails and names the file that imports it" time="0.407769417">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (Radix in a screen): the check fails and names the file that imports it" time="0.395531666">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (react-day-picker in a screen): the check fails and names the file that imports it" time="0.335648333">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (the wheel picker outside its adapter): the check fails and names the file that imports it" time="0.343480958">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: Radix imported from shared/ui, where it belongs, is not reported" time="0.321483958">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: the seed of one-animation-library is gsap in shared/ui" time="0.000157083">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: apps/web/src/shared/ui/__gsap_part.ts imports gsap: the check fails and names it" time="0.309428083">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: apps/web/src/pages/__gsap_screen.ts imports gsap: the check fails and names it" time="0.324470042">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: apps/api/src/__gsap_api.ts imports gsap: the check fails and names it" time="0.324208875">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.56: Base UI is imported only by the shared/ui files not yet replaced &gt; app.design.56: a new part file that imports Base UI is reported by name" time="0.312661584">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.56: Base UI is imported only by the shared/ui files not yet replaced &gt; app.design.56: a file of the list of the 20 (bottom-sheet.tsx) that imports Base UI is not reported, and its twin of another name is" time="0.324256459">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.56: Base UI is imported only by the shared/ui files not yet replaced &gt; app.design.56: the real tree imports Base UI from the list alone" time="0.019286625">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else &gt; schedule.time-web.23: a part that is not the adapter and a screen that import it are reported by name" time="0.642206708">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else &gt; schedule.time-web.23: the adapter file itself, wheel-picker.tsx of shared/ui, is not reported" time="0.3238785">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else &gt; schedule.time-web.23: the real tree imports the package from the adapter alone" time="0.104625375">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/design-shape-color.test.ts" timestamp="2026-11-30T12:47:39.615Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.231999208">
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: no screen has a corner outside the roles or a palette step" time="0.097602334">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: Sunday&apos;s and Saturday&apos;s colours are written only in the calendar&apos;s date files" time="0.033053417">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: no row of a plan or a routine is drawn in red" time="0.025174875">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.08: shape and colour follow their roles on the real tree &gt; app.design.08: a screen writes the error colour only on an alert or a status line, and the filled red is the question&apos;s alone" time="0.055942334">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: a corner of the scale and a bare corner in a screen are reported with their file and line; the roles are not" time="0.001751875">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: a palette step, a Tailwind colour and a variable of the palette in a screen are reported; a role is not" time="0.001074375">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.57: a tilted element in a screen is reported by no rule of the check" time="0.00283175">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.58: a palette step left in a file that was brought in (shared/ui/avara) is reported with its file and line" time="0.000991042">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: Sunday&apos;s colour in a plan&apos;s row, an error&apos;s red on a plain line and a filled red button on a screen are reported" time="0.002356375">
+        </testcase>
+        <testcase classname="tools/test/design-shape-color.test.ts" name="app.design.09: a shape or a colour outside its role is reported &gt; app.design.09: the same colour in a calendar date file and on an alert line is not reported" time="0.002488916">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/ui-add.test.ts" timestamp="2026-11-30T12:47:39.616Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.002247833">
+        <testcase classname="tools/test/ui-add.test.ts" name="app.design.59: the Radix imports of an item are radix-ui&apos;s &gt; app.design.59: a namespace import and a named one become one radix-ui line, and the named part is used through its namespace" time="0.00129875">
+        </testcase>
+        <testcase classname="tools/test/ui-add.test.ts" name="app.design.59: the Radix imports of an item are radix-ui&apos;s &gt; app.design.59: a file with no Radix import is left as it is" time="0.000118917">
+        </testcase>
+    </testsuite>
+</testsuites>

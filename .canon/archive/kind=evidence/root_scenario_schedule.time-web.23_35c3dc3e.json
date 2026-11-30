@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Redesign0",
+    "role": "implementer",
+    "session_id": "Redesign0"
+  },
+  "at": "2026-11-30T12:47:57.254092Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else > schedule.time-web.23: a part that is not the adapter and a screen that import it are reported by name",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage0-junit.xml",
+      "sha256": "e725c7ea13754c149bb625c721ed1e44e0d3872c861a25cda9121693f2d07a2f"
+    },
+    {
+      "case": "schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else > schedule.time-web.23: the adapter file itself, wheel-picker.tsx of shared/ui, is not reported",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage0-junit.xml",
+      "sha256": "e725c7ea13754c149bb625c721ed1e44e0d3872c861a25cda9121693f2d07a2f"
+    },
+    {
+      "case": "schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else > schedule.time-web.23: the real tree imports the package from the adapter alone",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage0-junit.xml",
+      "sha256": "e725c7ea13754c149bb625c721ed1e44e0d3872c861a25cda9121693f2d07a2f"
+    }
+  ],
+  "code_tree": "dfc1a8a4b7db87d468d0f1df116fecc7863a6961",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run tools/test/design-base.test.ts tools/test/design-shape-color.test.ts tools/test/ui-add.test.ts apps/web/test/design-base-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed scope of avara-redesign stage 0"
+  },
+  "evidence_sha": "7b64184bb565e15fc48c67bdbee6b83262bc1a0c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 122,
+  "scenario_id": "schedule.time-web.23",
+  "schema": 1,
+  "staging_id": "387aa53e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

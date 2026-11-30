@@ -1,15 +1,15 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterAll, beforeAll, describe, test } from "vite-plus/test";
+import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { launchBrowser } from "./support/browser.ts";
 import { serveBuild } from "./support/static-server.ts";
 
 /**
- * The scenario of `app-pwa.test.ts` that needs a real Chrome. It is a file of its own, so that `bun run test` (every pull
+ * The scenarios of `app-pwa.test.ts` (app.pwa.10 and app.pwa.15) that need a real Chrome. It is a file of its own, so that `bun run test` (every pull
  * request) leaves it out and `bun run test:e2e` (the nightly, a manual run, a change of the app's shell) runs it: the build
  * it opens is made here, in a folder of the temporary directory.
  */
@@ -31,6 +31,7 @@ const built = (): Promise<void> => {
   })();
   return building;
 };
+const builtFile = (name: string): Buffer => readFileSync(join(dist, name));
 afterAll(() => {
   if (dist !== "") rmSync(dist, { recursive: true, force: true });
 });
@@ -105,4 +106,67 @@ describe("app.pwa.10: a real browser installs the build and opens it with no con
       if (!stopped) await server.stop();
     }
   }, 90_000);
+});
+
+describe("app.pwa.15: the built app is drawn again from a newer build by itself", () => {
+  beforeAll(built, BUILD_MS);
+
+  test("app.pwa.15: the build's own worker is replaced by a newer one when the app is seen again, with nobody pressing anything", async () => {
+    // the server's next build: the same app with a worker file that differs, which is what a new build's worker is to the browser
+    let newer = false;
+    const worker = (): string =>
+      `${builtFile("sw.js").toString("utf8")}${newer ? "\n// a newer build\n" : ""}`;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      if ((request.url ?? "").split("?")[0] !== "/sw.js") return false;
+      response.writeHead(200, {
+        "Content-Type": "text/javascript; charset=utf-8",
+        "Cache-Control": "no-cache",
+      });
+      response.end(worker());
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      // the app is in front of the person
+      await tab.show();
+      await tab.goto(`${server.origin}/`);
+      const started = (): Promise<boolean> =>
+        tab.evaluate<boolean>(
+          "navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null)",
+        );
+      // a real browser's clock, on purpose: the worker installs in the browser's own time, and what is waited for is the condition
+      const until = async (condition: () => Promise<boolean>, what: string): Promise<void> => {
+        const deadline = Date.now() + 30_000;
+        while (Date.now() < deadline) {
+          if (await condition().catch(() => false)) return;
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        throw new Error(`the page never showed: ${what}`);
+      };
+      await until(started, "the first build's worker active");
+      // the first install does not draw the page again
+      const opened = await tab.evaluate<number>("performance.timeOrigin");
+      newer = true;
+      await tab.evaluate("document.dispatchEvent(new Event('visibilitychange'))");
+      await until(
+        async () => (await tab.evaluate<number>("performance.timeOrigin")) !== opened,
+        "the page drawn again",
+      );
+      // and the worker of the newer build is the one that is active, with none waiting
+      await until(
+        () =>
+          tab.evaluate<boolean>(
+            "navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null && registration.waiting === null && registration.installing === null)",
+          ),
+        "the newer build's worker active",
+      );
+      expect(await tab.evaluate<string>("performance.getEntriesByType('navigation')[0].type")).toBe(
+        "reload",
+      );
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 120_000);
 });

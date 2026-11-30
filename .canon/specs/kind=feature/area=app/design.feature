@@ -847,3 +847,69 @@ Feature: app design
     Given 웹의 클래스 합치기와 tokens.css의 그림자·모서리·글자 크기·간격·곡선·움직임·길이 토큰이다
     When 토큰 클래스 뒤에 같은 축의 클래스를 주고 글자 크기 토큰 뒤에 글자 색을 준다
     Then 뒤의 클래스만 남아 적는 줄에 칸의 그림자가 남지 않고 글자 크기와 글자 색은 둘 다 남으며 합치기가 아는 이름은 tokens.css의 이름과 같다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:14:27Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F7
+  @app.design.78
+  Scenario: 루틴 관리의 줄을 손잡이로 두 칸 아래에 놓으면 줄이 들리고 지나간 줄이 자리를 내주며 놓은 곳의 순서가 한 번 간다
+    Given 412px 화면에 운동, 독서, 물 마시기, 일기 네 줄의 순서를 바꾸는 목록이 있다
+    When 운동 줄의 손잡이를 손가락으로 눌러 물 마시기 줄의 가운데까지 끌고 뗀다
+    Then 끄는 동안 운동 줄은 카드 면으로 들리고 지나간 독서 줄이 위로 자리를 내주며 뗀 뒤에 순서 독서, 물 마시기, 운동, 일기가 한 번만 간다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:14:33Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F7
+  @app.design.79
+  Scenario: 루틴 관리와 감정 관리의 순서는 키보드만으로도 바뀌고 다시 열어도 남으며 맨 위로 간 줄의 포커스는 남은 단추에 있다
+    Given 루틴 관리와 감정 관리에 줄이 셋 이상 있다
+    When 키보드만으로 첫 루틴의 아래로를 두 번 누르고 둘째 루틴의 위로를 누르며 감정 관리에서도 첫 감정의 아래로를 두 번 누른다
+    Then 첫 루틴은 셋째에 서고 서버의 순서도 그렇고 다시 열어도 그 자리이며 맨 위로 간 줄에는 위로가 없고 포커스는 그 줄의 아래로에 있으며 감정도 다시 열어도 바꾼 순서다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:14:40Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F8
+  @app.design.80
+  Scenario: 회고의 다음은 오른쪽에서 뒤로는 왼쪽에서 24px 안쪽으로 들어오고 점과 아래 단추는 움직이지 않는다
+    Given 412px 화면의 회고 걸음과 그 위의 점, 그 아래의 뒤로와 다음 단추다
+    When 다음을 누르고 뒤로를 누른다
+    Then 다음 걸음은 오른쪽 8px에서 24px 사이에서 들어와 240ms 뒤에는 제자리이고 뒤로는 왼쪽에서 들어오며 어느 프레임에도 아래 단추는 처음 자리다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:14:45Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F9
+  @app.design.81
+  Scenario: 사진 셋인 날의 더미를 눌러 다음 사진을 두 번 누르면 셋째 사진이 보이고 사진 한 장인 날에는 넘김 단추가 없다
+    Given 지난달 17일에 사진 셋, 10일에 사진 하나, 20일에 일기만 있다
+    When 사진첩에서 17일의 사진 더미를 눌러 다음 사진을 두 번 누르고 왼쪽 화살표 키를 누른 뒤 닫고 10일의 더미를 누른다
+    Then 3장 중 1번째에서 3장 중 3번째가 되고 마지막 사진에는 다음 사진이 없으며 화살표 키로 2번째로 돌아오고 사진 한 장인 날에는 이전 사진과 다음 사진도 몇 번째인지도 없다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:14:51Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F9
+  @app.design.82
+  Scenario: 순간들의 날은 가로로 흐르는 격자에 최근 날부터 서고 올리는 중인 사진은 실제로 간 만큼의 값을 고리와 글로 말한다
+    Given 지난달 20일, 17일, 10일에 사진이나 일기가 있고 오늘 올리는 사진 하나는 40% 갔고 하나는 차례를 기다린다
+    When 사진첩의 그 달을 열고 오늘의 사진 칸을 본다
+    Then 벽돌은 20일, 17일, 10일 순서로 행을 따라 놓이는 격자이고 세로로 흐르는 단이 아니며 보내는 사진의 고리 값과 글은 40%이고 75%가 되면 75%이며 기다리는 사진은 올리는 중이라고만 말한다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:14:56Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F11
+  @app.design.83
+  Scenario: 움직임 줄이기에서는 회고의 걸음이 첫 프레임부터 제자리에 있고 사진 더미는 중간 각도를 거치지 않는다
+    Given 움직임 줄이기를 켠 기기의 412px 화면에 회고 걸음과 사진 셋의 더미가 있다
+    When 다음을 누르고 더미를 본다
+    Then 걸음은 누른 뒤 어느 프레임에도 제자리이고 더미의 뒤 사진 둘은 첫 프레임부터 6도와 -6도로 서 있다

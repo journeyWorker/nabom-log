@@ -161,10 +161,10 @@ Feature: app todo
   @case:edge
   @flow:todo-tab.F2
   @app.todo.15
-  Scenario: 언젠가의 적는 칸은 자기 고리 없이 타일의 선 하나만 쓰고 날짜에 놓기는 카드 면의 알약이다
+  Scenario: 언젠가의 적는 칸은 자기 고리 없이 타일의 선 하나만 쓰고 날짜에 놓기는 묶음 카드 위의 타일 면 알약이다
     Given 언젠가에 줄이 있다
     When 적는 칸과 날짜에 놓기를 본다
-    Then 적는 칸에 테두리와 포커스 고리가 없고 날짜에 놓기는 카드 면의 알약이며 초록 글자가 아니다
+    Then 적는 칸에 테두리와 포커스 고리가 없고 날짜에 놓기는 묶음 카드 위에서 타일 면의 알약이며 초록 글자가 아니다
 
   # canon: {"schema":1,"at":"2026-11-29T02:15:39Z","actor":{"agent_id":"TodoPolishUI","role":"implementer"}}
   @subject:app

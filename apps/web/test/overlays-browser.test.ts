@@ -50,11 +50,11 @@ const press = async (tab: Tab, name: string): Promise<void> => {
   await tab.click(box.x + box.width / 2, box.y + box.height / 2);
 };
 
-/** The sheet is open and has come all the way up. */
+/** The sheet is open and has come all the way up: its foot within the half pixel the tests measure to, not 1px short of it on its last frames. */
 const sheetIsUp = (tab: Tab): Promise<boolean> =>
   untilTrue(
     tab,
-    `${SHEET} !== null && Math.abs(${SHEET}.getBoundingClientRect().bottom - innerHeight) < 1`,
+    `${SHEET} !== null && Math.abs(${SHEET}.getBoundingClientRect().bottom - innerHeight) < 0.5`,
   );
 
 const sheetIsGone = (tab: Tab): Promise<boolean> => untilTrue(tab, `${SHEET} === null`);

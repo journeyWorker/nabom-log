@@ -1,7 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { hasPlanCounts, PlanCountLine, type MomentsResult } from "~/entities/insight/index.ts";
 import { EmotionFaceById } from "~/entities/day-record/index.ts";
-import { RoutineDot } from "~/entities/routine/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort, monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
@@ -9,10 +8,7 @@ import { EmptyStart, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import type { Cards } from "../model/use-growth.ts";
 import { Card } from "./card.tsx";
-
-/** The share of a routine's occurrences that have a sticker, as the length of its bar: no minimum, nothing added. A routine with no weekday has none. */
-const barWidth = (stuck: number, occurrences: number): string =>
-  `${occurrences === 0 ? 0 : (stuck / occurrences) * 100}%`;
+import { RoutineBars, useStepFrom } from "./routine-bars.tsx";
 
 /**
  * The cards of one month: the plans, the routines, the moods and the plans taken up again, all in counts. A card whose
@@ -48,6 +44,7 @@ export function MonthCards({
   const unread = status === "error" && insight === undefined;
   const lastSeen = stale || moments.stale || (status === "success" && !online);
   useStaleMark(lastSeen && !unread);
+  const before = useStepFrom(month, insightStatus === "pending" ? undefined : insight?.routines);
 
   if (unread)
     return (
@@ -106,37 +103,7 @@ export function MonthCards({
           placeholder="h-66"
           onOpen={() => void navigate({ to: "/routines" })}
         >
-          <ul className="flex flex-col gap-3">
-            {routineRows.map((row) => {
-              const routine = routines.byId.get(row.routineId);
-              if (routine === undefined) return null;
-              return (
-                <li key={row.routineId} className="flex flex-col gap-1">
-                  <div className="flex items-center gap-2">
-                    <RoutineDot color={routine.color} />
-                    <span className="tabular text-body">
-                      {row.occurrences === 0
-                        ? m.growth_routine_done({ name: routine.name, days: row.done })
-                        : m.growth_routine_row({
-                            name: routine.name,
-                            stuck: row.stuck,
-                            occurrences: row.occurrences,
-                          })}
-                    </span>
-                  </div>
-                  {/* a routine with no weekday has no days to fill: only the number of days it was done */}
-                  {row.occurrences > 0 && (
-                    <div aria-hidden className="h-2 overflow-hidden rounded-full bg-card">
-                      <div
-                        className="h-full rounded-full bg-brand"
-                        style={{ width: barWidth(row.stuck, row.occurrences) }}
-                      />
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <RoutineBars month={month} rows={routineRows} before={before} routines={routines.byId} />
         </Card>
       )}
       {(!loaded || moodsNaming || moodRows.length > 0) && (

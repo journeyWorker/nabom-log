@@ -1,14 +1,21 @@
 /* shadcn components: the source of each is its own file here, written by `shadcn add` or `bun run ui:add` */
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion.tsx";
 export { Alert, ErrorState, type AlertTone } from "./alert.tsx";
+export { Badge } from "./badge.tsx";
 export { Button } from "./waiting-button.tsx";
 export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card.tsx";
 export { Checkbox } from "./checkbox.tsx";
-export { Choice, ChoiceGroup } from "./choice-group.tsx";
+export { Choice, ChoiceCard, ChoiceGroup } from "./choice-group.tsx";
+export { Folder } from "./folder.tsx";
+export { ImageViewer, type ImageViewerLabels } from "./image-viewer.tsx";
+export { MasonryGrid } from "./masonry-grid.tsx";
+export { MemoriesStack } from "./memories-stack.tsx";
 export { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from "./field.tsx";
 export { LocalWait } from "./local-wait.tsx";
 export { DraftLine, DraftNote } from "./draft-note.tsx";
-export { Progress } from "./progress.tsx";
+export { Progress, ProgressRing } from "./progress.tsx";
+export { GripMark, ReorderList } from "./reorder-list.tsx";
+export { StepperContent, StepperDots } from "./stepper.tsx";
 export { Item } from "./item.tsx";
 export { SaveSlot } from "./save-slot.tsx";
 export { Skeleton } from "./skeleton.tsx";
@@ -26,7 +33,6 @@ export { ExternalLink } from "./external-link.tsx";
 export { FilePick } from "./file-pick.tsx";
 export { FullLayer } from "./full-layer.tsx";
 export { IconButton } from "./icon-button.tsx";
-export { MoveButtons } from "./move-buttons.tsx";
 export { CELL_FACE, CELL_FRAME, MonthTiles, TILE_GAP, WeekdayRow } from "./month-tiles.tsx";
 export { AppBar } from "./app-bar.tsx";
 export {

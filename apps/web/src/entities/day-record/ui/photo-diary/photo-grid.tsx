@@ -3,25 +3,38 @@ import { PhotoThumb } from "../photo-thumb.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { usePhotoProgress } from "~/shared/outbox/index.ts";
-import { FilePick, Pressable, Spinner } from "~/shared/ui/index.ts";
-import { UploadRing } from "./upload-ring.tsx";
+import { FilePick, Pressable, ProgressRing, Spinner } from "~/shared/ui/index.ts";
 
 const TILE = "relative aspect-square w-full overflow-hidden rounded-chip";
 
-/** The mark over a photo that has not gone up: it waits (turning), then fills as its files go. */
+/**
+ * The mark over a photo that has not gone up, Avara's `upload` item on the photo's own tile: it waits its turn (a turning
+ * mark), then a ring of Avara's `progress` (circular) fills as its files go, with the percent under it; the value is the
+ * one the sending has (D83), not one made up to look busy.
+ */
 function Sending({ id }: { readonly id: string }) {
   const progress = usePhotoProgress(id);
+  const percent = progress === undefined ? undefined : Math.round(progress * 100);
   return (
-    <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/40">
-      <UploadRing progress={progress} />
+    <span
+      data-slot="photo-sending"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/40"
+    >
+      {percent === undefined ? (
+        <Spinner aria-label={m.record_photo_uploading()} className="size-6 text-foreground" />
+      ) : (
+        <ProgressRing
+          value={percent}
+          aria-label={m.record_photo_percent({ percent })}
+          className="rounded-full bg-background/85 p-0.5"
+        />
+      )}
       {/* the words of the ring, on a plate of their own so any photo under them can be read past; the ring tells a reader the same */}
       <span
         aria-hidden
         className="tabular rounded-full bg-background/85 px-2 py-0.5 text-caption text-foreground"
       >
-        {progress === undefined
-          ? m.record_photo_uploading()
-          : m.record_photo_percent({ percent: Math.round(progress * 100) })}
+        {percent === undefined ? m.record_photo_uploading() : m.record_photo_percent({ percent })}
       </span>
     </span>
   );

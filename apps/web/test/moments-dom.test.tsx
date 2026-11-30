@@ -67,21 +67,25 @@ describe("insight.moments.06: a photo that cannot be read", () => {
   test("insight.moments.06: the place of that photo says why and the card stays, and the card still opens its day", async () => {
     withRecordOfFourDays();
     const { user } = await openApp(`/album?m=${month}`);
-    const card = await screen.findByRole("button", { name: cardOf(PHOTOS_AND_DIARY) });
-    const thumbnails = [...card.querySelectorAll("img")].filter((img) =>
+    /* the photos are the day's pile, the words under it the press that opens the day */
+    const pile = await screen.findByRole("button", {
+      name: m.growth_moments_photos({ date: formatShortWeekday(PHOTOS_AND_DIARY) }),
+    });
+    const thumbnails = [...pile.querySelectorAll("img")].filter((img) =>
       (img.getAttribute("src") ?? "").includes("/thumbnail"),
     );
     expect(thumbnails.length).toBeGreaterThan(0);
-    // the browser could not open the first one
-    fireEvent.error(thumbnails[0] as HTMLImageElement);
-    expect(within(card).getAllByRole("img", { name: m.record_photo_load_failed() }).length).toBe(1);
+    // the browser could not open the front one (the last drawn: the ones behind come first)
+    fireEvent.error(thumbnails.at(-1) as HTMLImageElement);
+    expect(within(pile).getAllByRole("img", { name: m.record_photo_load_failed() }).length).toBe(1);
     expect(
-      [...card.querySelectorAll("img")].filter((img) =>
+      [...pile.querySelectorAll("img")].filter((img) =>
         (img.getAttribute("src") ?? "").includes("/thumbnail"),
       ).length,
     ).toBe(thumbnails.length - 1);
+    const card = screen.getByRole("button", { name: cardOf(PHOTOS_AND_DIARY) });
     expect(card.textContent).toContain(formatShortWeekday(PHOTOS_AND_DIARY));
-    // the card is still one press that opens the day
+    // the card still opens the day
     await user.click(card);
     expect(await theDay(PHOTOS_AND_DIARY)).toBeTruthy();
   });

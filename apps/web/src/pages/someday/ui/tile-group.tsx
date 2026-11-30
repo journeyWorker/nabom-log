@@ -1,22 +1,20 @@
 import { useId, type ReactNode } from "react";
-import { SectionTitle } from "~/shared/ui/index.ts";
+import { Card, SectionTitle } from "~/shared/ui/index.ts";
+
+/** A line of a group's card: the corner of a control, on the card's own face (a press or the chosen one gives it another). */
+export const TILE = "overflow-hidden rounded-control";
 
 /**
- * The corners of a tile of a group: the first tile's top and the last one's bottom are the group's (22px), the corners
- * that meet a seam are 8px, so tiles 4px apart read as one block (visual v4, 3.1). A tile that stands alone has all four.
- */
-export const TILE = "overflow-hidden rounded-chip first:rounded-t-group last:rounded-b-group";
-
-/**
- * One group of the 할 일 tab: its name, then its tiles 4px apart. The tiles
- * are the `li`s of the list it is given; the groups are 24px apart by the page.
+ * One group of the 할 일 tab: its name, then its lines in one card (Avara's `ui-card` holding `item`s, D47: what is alike
+ * stands together on one surface, apart from the other groups). The lines are the `li`s of the list it is given; the
+ * groups are 24px apart by the page.
  */
 export function TileGroup({
   title,
   children,
 }: {
   readonly title: string;
-  /** The tiles: `li`s, in the order they stand. */
+  /** The lines: `li`s, in the order they stand. */
   readonly children: ReactNode;
 }) {
   const heading = useId();
@@ -25,7 +23,9 @@ export function TileGroup({
       <div className="flex min-h-target items-center">
         <SectionTitle id={heading}>{title}</SectionTitle>
       </div>
-      <ul className="flex flex-col gap-seam">{children}</ul>
+      <Card className="p-1.5">
+        <ul className="flex flex-col gap-0.5">{children}</ul>
+      </Card>
     </section>
   );
 }

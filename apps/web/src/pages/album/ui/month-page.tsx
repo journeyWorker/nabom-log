@@ -13,7 +13,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { AcornSticker, StickerDisc } from "~/shared/ui/art/index.ts";
-import { ErrorState, FullLayer, AppBar, Skeleton } from "~/shared/ui/index.ts";
+import { AppBar, Card, ErrorState, FullLayer, MemoriesStack, Skeleton } from "~/shared/ui/index.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import type { RoutineColor } from "@nabom/domain";
@@ -101,17 +101,13 @@ function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
         onRetry={refetch}
       />
     );
-  if (insight === undefined)
-    return (
-      <div aria-hidden className="flex justify-center gap-3 px-page">
-        <Skeleton className="size-target-large rounded-full" />
-        <Skeleton className="size-target-large rounded-surface" />
-      </div>
-    );
+  if (insight === undefined) return <Skeleton aria-hidden className="mx-page h-48 rounded-group" />;
   const top = insight.topMood;
   const photos = insight.photos ?? [];
+  if (top === undefined && photos.length === 0) return null;
+  /* the month's face and its latest photos on one card: the face at the left, the photos as a pile at the right */
   return (
-    <>
+    <Card variant="flat" className="mx-page flex-row items-center justify-center gap-6 p-4">
       {top !== undefined && (
         <div className="flex flex-col items-center gap-1">
           <EmotionFaceById emotionId={top} size={64} />
@@ -119,15 +115,15 @@ function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
         </div>
       )}
       {photos.length > 0 && (
-        <ul className="flex justify-center gap-2 px-page">
-          {photos.map((photo) => (
-            <li key={photo.id} className="size-24">
-              <PhotoThumb photoId={photo.id} size="fill" />
-            </li>
+        <MemoriesStack
+          label={m.growth_month_page_photos({ count: photos.length })}
+          className="w-36"
+          pictures={photos.map((photo) => (
+            <PhotoThumb key={photo.id} photoId={photo.id} size="fill" className="h-full" />
           ))}
-        </ul>
+        />
       )}
-    </>
+    </Card>
   );
 }
 

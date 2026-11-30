@@ -1,17 +1,19 @@
 import { useNavigate } from "@tanstack/react-router";
+import type { MomentCard as Moment } from "@nabom/domain";
 import { useState } from "react";
 import type { MomentsResult } from "~/entities/insight/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
-import { Button, EmptyStart, ErrorState, Skeleton } from "~/shared/ui/index.ts";
+import { Button, EmptyStart, ErrorState, MasonryGrid, Skeleton } from "~/shared/ui/index.ts";
+import { DayViewer } from "./day-viewer.tsx";
 import { MomentCard } from "./moment-card.tsx";
 
-/** The frames of the cards while they are read: two days of a card's height. */
+/** The frames of the cards while they are read: two bricks of a card's height, side by side as the wall stands. */
 export function MomentsPending() {
   return (
-    <div aria-hidden className="flex flex-col gap-3 px-page">
-      <Skeleton className="h-28 w-full" />
-      <Skeleton className="h-28 w-full" />
+    <div aria-hidden className="grid grid-cols-2 gap-3 px-page sm:grid-cols-3">
+      <Skeleton className="h-64 w-full rounded-group" />
+      <Skeleton className="h-64 w-full rounded-group" />
     </div>
   );
 }
@@ -30,6 +32,8 @@ export function MomentsSection({
 }) {
   /* how many months before the head's the person has asked for */
   const [before, setBefore] = useState(0);
+  /* the day whose photos are open large; it stays after they close, so the layer leaves with its photo drawn */
+  const [viewing, setViewing] = useState<{ card: Moment; openId: string | undefined }>();
   const navigate = useNavigate();
   if (moments.status === "error")
     return (
@@ -73,11 +77,14 @@ export function MomentsSection({
                 {m.growth_moments_month_heading({ year, month: number })}
               </h3>
             )}
-            <ul className="flex flex-col gap-2">
-              {cards.map((card) => (
-                <MomentCard key={card.day} card={card} />
-              ))}
-            </ul>
+            <MasonryGrid items={cards} keyOf={(card) => card.day}>
+              {(card) => (
+                <MomentCard
+                  card={card}
+                  onView={() => setViewing({ card, openId: card.photos[0] })}
+                />
+              )}
+            </MasonryGrid>
           </div>
         );
       })}
@@ -101,6 +108,13 @@ export function MomentsSection({
         >
           {(shown.length === 0 ? m.growth_moments_previous : m.growth_moments_more)()}
         </Button>
+      )}
+      {viewing !== undefined && (
+        <DayViewer
+          card={viewing.card}
+          openId={viewing.openId}
+          onOpenId={(openId) => setViewing({ card: viewing.card, openId })}
+        />
       )}
     </section>
   );

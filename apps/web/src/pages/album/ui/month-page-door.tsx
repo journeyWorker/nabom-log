@@ -1,29 +1,55 @@
 import { useState } from "react";
-import { hasPlanCounts, useMonthInsight, type PlanCounts } from "~/entities/insight/index.ts";
+import { PhotoThumb } from "~/entities/day-record/index.ts";
+import {
+  hasPlanCounts,
+  useMonthInsight,
+  type MomentsResult,
+  type PlanCounts,
+} from "~/entities/insight/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
-import { Button } from "~/shared/ui/index.ts";
+import { Folder } from "~/shared/ui/index.ts";
 import { useMonthNumbers } from "../model/month-summary.ts";
 import { MonthPageLayer } from "./month-page.tsx";
 
 type Done = ReturnType<typeof useMonthNumbers>["doneStickers"];
 
-/** The button and the page it opens. */
+/** The month's photos the album has already read: the first three peek out of the folder, and how many there are. */
+const photosOf = (
+  moments: MomentsResult,
+  month: YearMonth,
+): { readonly first: ReadonlyArray<string>; readonly count: number } => {
+  const cards = moments.months.find((each) => each.month === month)?.cards ?? [];
+  return {
+    first: cards.flatMap((card) => card.photos).slice(0, 3),
+    count: cards.reduce((sum, card) => sum + card.photos.length + card.morePhotos, 0),
+  };
+};
+
+/** The folder and the page it opens. */
 function PageEntry({
   month,
+  moments,
   counts,
   doneStickers,
 }: {
   readonly month: YearMonth;
+  readonly moments: MomentsResult;
   readonly counts: PlanCounts;
   readonly doneStickers: Done;
 }) {
   const [open, setOpen] = useState(false);
+  const { first, count } = photosOf(moments, month);
   return (
     <>
-      <Button variant="outline" size="touch" onClick={() => setOpen(true)}>
-        {m.growth_month_page_open()}
-      </Button>
+      <Folder
+        label={m.growth_month_page_open()}
+        count={count > 0 ? m.growth_month_page_photos({ count }) : undefined}
+        papers={first.map((photo) => (
+          <PhotoThumb key={photo} photoId={photo} size="fill" className="h-full rounded-none" />
+        ))}
+        onOpen={() => setOpen(true)}
+      />
       <MonthPageLayer
         month={month}
         open={open}
@@ -38,10 +64,12 @@ function PageEntry({
 /** A month with no plan to count has a page when it kept something else: an emotion, a photo or a diary. */
 function RecordsOnly({
   month,
+  moments,
   counts,
   doneStickers,
 }: {
   readonly month: YearMonth;
+  readonly moments: MomentsResult;
   readonly counts: PlanCounts;
   readonly doneStickers: Done;
 }) {
@@ -52,22 +80,29 @@ function RecordsOnly({
       (insight.photos ?? []).length > 0 ||
       (insight.moments ?? []).length > 0);
   if (!kept) return null;
-  return <PageEntry month={month} counts={counts} doneStickers={doneStickers} />;
+  return <PageEntry month={month} moments={moments} counts={counts} doneStickers={doneStickers} />;
 }
 
 /**
- * `이 달의 한 장` is the head of the album's month (it was a line under the calendar): the way into the page of a month that
- * is over, one place at the left under the head. This month has none, and a month that has nothing to show has none.
+ * `이 달의 한 장` is the head of the album's month: the way into the page of a month that is over, Avara's `folder` at the
+ * left under the head, with the month's photos peeking out and how many there are. This month has none, and a month
+ * that has nothing to show has none.
  */
-export function MonthPageDoor({ month }: { readonly month: YearMonth }) {
+export function MonthPageDoor({
+  month,
+  moments,
+}: {
+  readonly month: YearMonth;
+  readonly moments: MomentsResult;
+}) {
   const { numbers, doneStickers } = useMonthNumbers(month);
   if (numbers === undefined || month >= monthOf(todayOf())) return null;
   return (
     <div className="flex justify-start px-page">
       {hasPlanCounts(numbers) ? (
-        <PageEntry month={month} counts={numbers} doneStickers={doneStickers} />
+        <PageEntry month={month} moments={moments} counts={numbers} doneStickers={doneStickers} />
       ) : (
-        <RecordsOnly month={month} counts={numbers} doneStickers={doneStickers} />
+        <RecordsOnly month={month} moments={moments} counts={numbers} doneStickers={doneStickers} />
       )}
     </div>
   );

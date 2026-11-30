@@ -6,7 +6,7 @@ import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 
-import { Item, Pressable } from "~/shared/ui/index.ts";
+import { GripMark, Item, Pressable } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
 import { TILE } from "./tile-group.tsx";
 
@@ -27,7 +27,7 @@ const noteOf = (item: SomedayItem): string | undefined => {
 };
 
 /**
- * One to-do with no day, a grey tile: the dotted circle (a press does it: the line stays where it is as a done line, with
+ * One to-do with no day, a line of the group's card: the dotted circle (a press does it: the line stays where it is as a done line, with
  * its sticker, and the circle takes it back: D69), the title (opens the to-do's page; two lines at most, and the day it
  * was put off from in quiet letters under it), and `날짜에 놓기` at the end. A done line has no page, no handle and no
  * `날짜에 놓기`, and keeps the open line's height: the same title and the same quiet line.
@@ -67,7 +67,7 @@ export function SomedayRow({
     void (done ? uncheckSomeday(item) : checkSomeday(item)).finally(() => setChecking(false));
   };
   return (
-    <MotionRow className={`${TILE} ${selected ? "selected-mark" : "bg-tile"}`}>
+    <MotionRow className={`${TILE} ${selected ? "selected-mark" : ""}`}>
       <div className={`flex items-center ${carried ? "opacity-40" : ""}`}>
         {/* the handle is there only where the place column is beside the list: from 600px */}
         {drag !== undefined && beside && !done && (
@@ -76,11 +76,7 @@ export function SomedayRow({
             {...drag.grip}
             className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-muted-foreground focus-visible:ring-inset"
           >
-            <span aria-hidden className="grid grid-cols-2 gap-0.5">
-              {Array.from({ length: 6 }, (_, at) => (
-                <span key={at} className="size-1 rounded-full bg-current" />
-              ))}
-            </span>
+            <GripMark />
           </Pressable>
         )}
         <Pressable
@@ -114,12 +110,15 @@ export function SomedayRow({
               title={item.title}
               description={noteOf(item)}
             />
+            {/* a 44px target holding a smaller pill: the tile face on the card, so it reads as a button and not as a second line */}
             <Pressable
               aria-label={m.someday_place({ title: item.title })}
               onClick={onPlace}
-              className="mr-2 shrink-0 rounded-full bg-card px-3 text-label font-medium text-foreground transition-transform duration-75 ease-out active:scale-95 focus-visible:ring-inset motion-reduce:transition-none"
+              className="group mr-1 flex shrink-0 items-center rounded-full px-1 focus-visible:ring-inset"
             >
-              {m.someday_promote()}
+              <span className="rounded-full bg-tile px-3 py-1.5 text-label font-medium text-foreground transition-transform duration-75 ease-out group-active:scale-95 motion-reduce:transition-none">
+                {m.someday_promote()}
+              </span>
             </Pressable>
           </>
         )}

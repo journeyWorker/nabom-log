@@ -3,14 +3,15 @@ import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { EmotionFace, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { Button, Choice, ChoiceGroup } from "~/shared/ui/index.ts";
+import { Button, ChoiceCard, ChoiceGroup } from "~/shared/ui/index.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
 
 /** How far the big face is dragged sideways, in px, before the next or the one before comes. */
 const DRAG_TURN = 48;
 
 /**
- * The emotion's step: one big face in its colour with its name, and under it the small faces, wrapped onto as many lines as they need so that every one of them and `감정 관리` are in view. The big face is
+ * The emotion's step: one big face in its colour with its name, and under it every emotion as a card with its face and
+ * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row, then `감정 관리`. The big face is
  * swiped (or the small one pressed, or an arrow key pressed on the row) and the one in the middle changes: it springs in
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
  * rests it breathes (4s). The row reads `설렘, 9개 중 3번째`. `pressed` counts the presses of `이 감정으로` (the page's
@@ -85,7 +86,7 @@ export function MoodStep({
         <div
           data-slot="mood-tile"
           style={{ backgroundColor: emotionTint(current) }}
-          className="flex size-60 items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
+          className="flex size-52 items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
         >
           <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
             <span ref={scope} className="block">
@@ -126,9 +127,9 @@ export function MoodStep({
         }}
         className="w-full"
       >
-        <div className="flex w-full flex-wrap items-center justify-center gap-2 px-1 py-2">
+        <div className="grid w-full grid-cols-4 gap-2 px-1 py-2 sm:grid-cols-5">
           {choices.map((emotion, place) => (
-            <Choice
+            <ChoiceCard
               key={emotion.id}
               value={emotion.id}
               aria-label={m.record_face_option({
@@ -136,21 +137,20 @@ export function MoodStep({
                 total: choices.length,
                 n: place + 1,
               })}
-              className="flex shrink-0 items-center justify-center rounded-full p-0.5 data-[state=checked]:selected-mark"
-            >
-              <EmotionFace emotion={emotion} size={52} decorative />
-            </Choice>
+              icon={<EmotionFace emotion={emotion} size={44} decorative />}
+              label={emotion.name}
+            />
           ))}
-          <Button
-            variant="ghost"
-            size="touch"
-            className="shrink-0 px-3 text-label text-muted-foreground"
-            onClick={onManage}
-          >
-            {m.record_manage()}
-          </Button>
         </div>
       </ChoiceGroup>
+      <Button
+        variant="ghost"
+        size="touch"
+        className="px-3 text-label text-muted-foreground"
+        onClick={onManage}
+      >
+        {m.record_manage()}
+      </Button>
       {onClear !== undefined && (
         <Button
           variant="ghost"

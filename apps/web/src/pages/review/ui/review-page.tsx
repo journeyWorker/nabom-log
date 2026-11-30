@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
   useDayPhotos,
@@ -17,6 +17,8 @@ import {
   IconButton,
   PageFoot,
   PageShell,
+  StepperContent,
+  StepperDots,
   usePageBack,
 } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
@@ -85,13 +87,14 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   }, [fresh]);
   return (
     <>
-      <div className="relative flex flex-1 flex-col">
-        <motion.div
-          key={step}
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: reduce ? 0 : 0.15, ease: "easeOut" } }}
-          className="flex flex-1 flex-col"
-        >
+      <div className="relative flex flex-1 flex-col gap-3">
+        {/* the head of the steps: where the person is, in dots; it stands still while a step comes in under it */}
+        <StepperDots
+          at={flow.position.of - 1}
+          total={flow.position.total}
+          className="mx-auto w-full max-w-40"
+        />
+        <StepperContent step={step} at={flow.position.of} className="flex-1">
           {step === "today" && <TodayStep stickers={flow.stickers} />}
           {step === "mood" &&
             (selectedId !== undefined && choices.length > 0 ? (
@@ -132,7 +135,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
               onGo={flow.go}
             />
           )}
-        </motion.div>
+        </StepperContent>
       </div>
       <PageFoot>
         {step === "card" ? (

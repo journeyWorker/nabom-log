@@ -28,7 +28,8 @@
   "growth_moments_load_title": "사진첩을 불러오지 못했어요",
   "growth_moments_load_detail": "연결을 확인하고 다시 시도해 주세요.",
   "growth_moments_open": "{date} 열기",
-  "growth_moments_more_photos": "+{count}",
+  "growth_moments_photos": "{date} 사진 보기",
+  "growth_month_page_photos": "사진 {count}장",
   "growth_moments_month_heading": "{year}년 {month}월",
   "growth_album_empty": "남긴 사진과 일기가 날마다 여기 모여요",
   "growth_album_start": "오늘 기록 남기기"

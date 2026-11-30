@@ -21,13 +21,14 @@ import {
   ErrorState,
   PageShell,
   Pressable,
+  ReorderList,
   SectionTitle,
   Skeleton,
   showToast,
 } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { ArchivedList } from "./archived-list.tsx";
-import { Collapse, MotionRows } from "~/shared/ui/motion/index.ts";
+import { Collapse } from "~/shared/ui/motion/index.ts";
 import { RestList } from "./rest-list.tsx";
 import { RoutineListRow, type WeekMark } from "./routine-list-row.tsx";
 
@@ -102,13 +103,6 @@ export function RoutinesPage() {
     [listed, data, weekStart],
   );
 
-  const move = (index: number, by: -1 | 1): void => {
-    const order = listed.map((routine) => routine.id);
-    const [moved] = order.splice(index, 1);
-    if (moved !== undefined) order.splice(index + by, 0, moved);
-    void actions.reorder(order);
-  };
-
   const endRest = (group: RestGroup): void => {
     const names = group.routines.map((routine) => routine.name).join(", ");
     const coming = group.phase === "coming";
@@ -175,24 +169,26 @@ export function RoutinesPage() {
       {status === "success" && (
         <>
           {listed.length > 0 && (
-            <ul className="flex flex-col">
-              <MotionRows>
-                {listed.map((routine, index) => (
-                  <RoutineListRow
-                    key={routine.id}
-                    routine={routine}
-                    week={week.get(routine.id) ?? []}
-                    first={index === 0}
-                    last={index === listed.length - 1}
-                    onOpen={() =>
-                      open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
-                    }
-                    onUp={() => move(index, -1)}
-                    onDown={() => move(index, 1)}
-                  />
-                ))}
-              </MotionRows>
-            </ul>
+            <ReorderList
+              items={listed}
+              keyOf={(routine) => routine.id}
+              labels={{
+                up: (routine) => m.routine_up({ name: routine.name }),
+                down: (routine) => m.routine_down({ name: routine.name }),
+              }}
+              onReorder={(order) => actions.reorder(order)}
+              rowClassName="border-b border-border"
+            >
+              {(routine) => (
+                <RoutineListRow
+                  routine={routine}
+                  week={week.get(routine.id) ?? []}
+                  onOpen={() =>
+                    open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
+                  }
+                />
+              )}
+            </ReorderList>
           )}
           {/* the last rest folds shut with its title: a list that is unmounted with its last row has no fold */}
           <Collapse show={groups.length > 0}>

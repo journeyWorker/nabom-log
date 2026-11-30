@@ -9,13 +9,13 @@ import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
-import { Pressable } from "~/shared/ui/index.ts";
+import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
 import type { DaySticker } from "../model/use-day-stickers.ts";
 import type { Step } from "../model/use-review-flow.ts";
 import { StickerLine } from "./sticker-line.tsx";
 
-/** How many photos the card shows (the rest are in the diary's step). */
-const PHOTOS_SHOWN = 8;
+/** How many photos the card's pile shows (the rest are a count, and all of them are in the diary's step). */
+const STACK = 3;
 
 /**
  * The day's one card: the date, the face, the line, the stickers of the day and the photos on one tile, and the diary's
@@ -52,7 +52,7 @@ export function CardStep({
           <p className="text-body font-medium">{m.record_card_done()}</p>
         </div>
       )}
-      <div data-slot="day-card" className="flex w-full flex-col gap-4 rounded-group bg-tile p-5">
+      <Card data-slot="day-card" className="w-full gap-4 p-5">
         <div className="flex items-center gap-3">
           <Pressable
             aria-label={
@@ -93,20 +93,21 @@ export function CardStep({
         )}
         {stickers.length > 0 && <StickerLine stickers={stickers} size={28} />}
         {photos.length > 0 && (
-          <Pressable
-            aria-label={m.record_card_edit_photos()}
-            onClick={() => onGo("diary")}
-            className="grid grid-cols-4 gap-2 rounded-chip"
-          >
-            {photos.slice(0, PHOTOS_SHOWN).map((photo) => (
+          <MemoriesStack
+            label={m.record_card_edit_photos()}
+            onOpen={() => onGo("diary")}
+            more={Math.max(0, photos.length - STACK)}
+            className="w-40 self-center"
+            pictures={photos.slice(0, STACK).map((photo) => (
               <PhotoThumb
                 key={photo.id}
                 photoId={photo.id}
                 size="fill"
+                className="h-full rounded-none"
                 waiting={photo.waiting === true}
               />
             ))}
-          </Pressable>
+          />
         )}
         {diary !== undefined && diary.trim() !== "" && (
           <Pressable
@@ -117,7 +118,7 @@ export function CardStep({
             <span className="line-clamp-3 whitespace-pre-line">{diary}</span>
           </Pressable>
         )}
-      </div>
+      </Card>
     </section>
   );
 }

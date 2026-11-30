@@ -74,7 +74,6 @@ export function PhotoDiary({
   const notUp = useUploadFailed(
     photos.photos.filter((photo) => photo.waiting === true).map((photo) => photo.id),
   );
-  const opened = photos.photos.find((photo) => photo.id === openId);
   const reads = [photos.status, day.status];
   const status = reads.every((each) => each === "success")
     ? "success"
@@ -143,8 +142,9 @@ export function PhotoDiary({
         </>
       )}
       <PhotoViewer
-        photo={opened}
-        onClose={() => setOpenId(undefined)}
+        photos={photos.photos}
+        openId={openId}
+        onOpenId={setOpenId}
         onDetach={(photo) => detach(photo.id)}
       />
     </section>

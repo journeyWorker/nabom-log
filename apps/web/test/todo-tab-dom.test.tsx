@@ -208,7 +208,7 @@ describe("the 할 일 tab's two columns", () => {
     expect(page === undefined || page.isConnected).toBe(true);
   });
 
-  test("app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the card's face", async () => {
+  test("app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the tile's face on the card", async () => {
     await openApp("/someday");
     const field = await screen.findByRole("textbox", { name: m.someday_add() });
     expect(field.className).toContain("focus-visible:ring-0");
@@ -216,8 +216,11 @@ describe("the 할 일 tab's two columns", () => {
     const pill = (
       await screen.findAllByRole("button", { name: new RegExp(m.someday_promote()) })
     )[0];
-    expect(pill?.className).toContain("bg-card");
-    expect(pill?.className).not.toContain("text-primary-text");
+    const face = pill?.querySelector("span");
+    expect(face?.className).toContain("bg-tile");
+    expect(face?.className).not.toContain("text-primary-text");
+    // the line it is on stands on the group's card
+    expect(pill?.closest("[data-slot=card]")).not.toBeNull();
   });
 });
 

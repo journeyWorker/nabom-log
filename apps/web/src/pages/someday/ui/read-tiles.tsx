@@ -17,13 +17,13 @@ export function WaitingTiles({
         <li
           key={row}
           aria-label={m.common_loading()}
-          className={`${TILE} flex min-h-row items-center gap-3 bg-tile px-4`}
+          className={`${TILE} flex min-h-row items-center gap-3 px-4`}
         >
           <Skeleton className="size-mark rounded-full" />
           <Skeleton className="h-4 w-40" />
         </li>
       ))}
-      {withAddLine && <li aria-hidden className={`${TILE} min-h-row bg-tile`} />}
+      {withAddLine && <li aria-hidden className={`${TILE} min-h-row`} />}
     </>
   );
 }
@@ -37,7 +37,7 @@ export function ReadFailedTile({
   readonly onRetry: () => void;
 }) {
   return (
-    <li role="alert" className={`${TILE} flex min-h-row items-center gap-2 bg-tile pl-4 pr-1`}>
+    <li role="alert" className={`${TILE} flex min-h-row items-center gap-2 pl-4 pr-1`}>
       <span className="min-w-0 flex-1 text-label text-muted-foreground">{message}</span>
       <Button variant="ghost" size="touch" className="shrink-0 px-3" onClick={onRetry}>
         {m.day_reload()}

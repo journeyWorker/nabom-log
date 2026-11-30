@@ -32,7 +32,7 @@ export function RoutineGroup({
       {listed.map((routine) => (
         <li
           key={routine.id}
-          className={`${TILE} ${selected === routine.id ? "selected-mark" : "bg-tile"}`}
+          className={`${TILE} ${selected === routine.id ? "selected-mark" : ""}`}
         >
           <Item
             {...openerProps(routine.id)}
@@ -46,7 +46,7 @@ export function RoutineGroup({
       ))}
       {status === "success" && (
         <AddLine
-          className={`${TILE} bg-tile`}
+          className={TILE}
           label={m.someday_routine_line()}
           rows={listed.length}
           maxLength={NAME_MAX}

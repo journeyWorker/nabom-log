@@ -62,7 +62,7 @@ export function AlbumPage() {
           </div>
         }
       />
-      <MonthPageDoor month={month} />
+      <MonthPageDoor month={month} moments={moments} />
       <MomentsSection key={month} month={month} moments={moments} />
     </main>
   );

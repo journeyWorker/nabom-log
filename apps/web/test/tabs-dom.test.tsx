@@ -7,7 +7,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { Card } from "~/pages/growth/ui/card.tsx";
 import { MomentsSection } from "~/pages/album/ui/moments-section.tsx";
 import { m } from "~/shared/i18n/index.ts";
-import { MoveButtons, Segmented } from "~/shared/ui/index.ts";
+import { ReorderList, Segmented } from "~/shared/ui/index.ts";
 import { addDays, formatMonthTitle, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import {
   device,
@@ -468,21 +468,21 @@ scenario(
   "the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end",
   async () => {
     render(
-      <MoveButtons
-        first={false}
-        last={false}
-        upLabel="up"
-        downLabel="down"
-        onUp={() => undefined}
-        onDown={() => undefined}
-      />,
+      <ReorderList
+        items={["a", "b", "c"]}
+        keyOf={(id) => id}
+        labels={{ up: (id) => `${id} up`, down: (id) => `${id} down` }}
+        onReorder={() => undefined}
+      >
+        {(id) => <span>{id}</span>}
+      </ReorderList>,
     );
-    const up = document.querySelector("[aria-label=up] path")?.getAttribute("d") ?? "";
-    const down = document.querySelector("[aria-label=down] path")?.getAttribute("d") ?? "";
+    const up = document.querySelector("[aria-label='b up'] path")?.getAttribute("d") ?? "";
+    const down = document.querySelector("[aria-label='b down'] path")?.getAttribute("d") ?? "";
     expect(up).toContain("M12 19V5");
     expect(down).toContain("M12 5V19");
     expect(
-      document.querySelector("[aria-label=up] svg")?.getAttribute("class") ?? "",
+      document.querySelector("[aria-label='b up'] svg")?.getAttribute("class") ?? "",
     ).not.toContain("rotate");
   },
 );
@@ -521,8 +521,9 @@ scenario(
   "the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab's icon is a sun",
   async () => {
     const card = render(<Card title="t" pending={false} placeholder="h-7" />);
-    expect(card.container.firstElementChild?.className).toContain("bg-tile");
-    expect(card.container.firstElementChild?.className).not.toContain("bg-card");
+    const face = card.container.querySelector("[data-slot=card]");
+    expect(face?.className).toContain("bg-tile");
+    expect(face?.className).not.toContain("bg-card");
     card.unmount();
     const segmented = render(
       <Segmented

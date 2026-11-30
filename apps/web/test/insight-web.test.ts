@@ -1,5 +1,5 @@
 import type * as Router from "@tanstack/react-router";
-import { createElement, type ReactElement } from "react";
+import { createElement, isValidElement, type ReactElement } from "react";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
 import { MonthCards } from "~/pages/growth/ui/month-cards.tsx";
@@ -151,10 +151,14 @@ describe("insight.growth.11: an empty month of an account that has records", () 
 describe("insight.moments.05: a card opens its day", () => {
   test("insight.moments.05: pressing it goes to the day's month and date, marked as coming from the growth tab", () => {
     const card = { day: `${lastMonth}-12`, photos: [], morePhotos: 0, diaryLines: ["글"] };
-    const element = MomentCard({ card: card as never }) as ReactElement<{
-      children: ReactElement<{ onClick: () => void; "aria-label": string }>;
+    const element = MomentCard({ card: card as never, onView: () => undefined }) as ReactElement<{
+      children: ReadonlyArray<unknown>;
     }>;
-    const button = element.props.children;
+    /* the words of the card are the press that opens the day (a card with no photo has no pile before them) */
+    const button = element.props.children.find(isValidElement) as ReactElement<{
+      onClick: () => void;
+      "aria-label": string;
+    }>;
     expect(button.props["aria-label"]).toContain(m.growth_moments_open({ date: "" }).trim());
     button.props.onClick();
     expect(navigate).toHaveBeenCalledWith({

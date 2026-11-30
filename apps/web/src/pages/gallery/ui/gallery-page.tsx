@@ -4,6 +4,8 @@ import { AvaraSections } from "./avara-sections.tsx";
 import { FieldSections } from "./field-sections.tsx";
 import { FrameSections } from "./frame-sections.tsx";
 import { PressSections } from "./press-sections.tsx";
+import { OrderSections } from "./order-sections.tsx";
+import { PhotoSections } from "./photo-sections.tsx";
 import { ShellSections } from "./shell-sections.tsx";
 import { V4Sections } from "./v4-sections.tsx";
 
@@ -40,6 +42,8 @@ export function GalleryPage() {
       <V4Sections />
       <AvaraSections />
       <ShellSections />
+      <OrderSections />
+      <PhotoSections />
     </main>
   );
 }

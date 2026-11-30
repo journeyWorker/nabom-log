@@ -544,8 +544,12 @@ describe("app.design.26: C-413: the routine bars of the growth tab are the brand
     const card = (await screen.findByRole("heading", { name: m.growth_card_routines() })).closest(
       "section",
     ) as HTMLElement;
-    const bars = [...card.querySelectorAll("[aria-hidden] > div")];
-    expect(bars.length).toBeGreaterThan(0);
+    /* the bars of the card are the shared Progress */
+    const bars = await waitFor(() => {
+      const found = [...card.querySelectorAll("[data-slot=progress-indicator]")];
+      expect(found.length).toBeGreaterThan(0);
+      return found;
+    });
     for (const bar of bars) {
       expect(classesOf(bar)).toContain("bg-brand");
       expect(classesOf(bar)).not.toContain("bg-primary");

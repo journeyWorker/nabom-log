@@ -49,10 +49,13 @@ const withFourPhotos = (): void => {
   });
 };
 
+/** The card's pile draws three of the day's four photos (`+1` for the rest). */
+const SHOWN = 3;
+
 const cardOf = (): Promise<HTMLElement> =>
   waitFor(() => {
     const found = document.querySelector<HTMLElement>("[data-slot=day-card]");
-    if (found === null || pictures(found).length !== 4)
+    if (found === null || pictures(found).length !== SHOWN)
       throw new Error("the card has not drawn its photos");
     return found;
   });
@@ -69,17 +72,18 @@ test("a card opened with no connection says its photos show when the connection 
   for (const img of pictures(card)) fireEvent.error(img);
   expect(pictures(card)).toHaveLength(0);
   // the places are not blank: each says the photo shows once the connection is back
-  expect(within(card).getAllByRole("img", { name: m.record_photo_offline() })).toHaveLength(4);
-  expect(within(card).getAllByText(m.record_photo_offline())).toHaveLength(4);
+  // the front photo of the pile is what a reader is told; the two behind it are drawn the same
+  expect(within(card).getAllByRole("img", { name: m.record_photo_offline() })).toHaveLength(1);
+  expect(within(card).getAllByText(m.record_photo_offline())).toHaveLength(SHOWN);
   expect(mockState().record.photos).toHaveLength(4);
   restoreConnection();
-  await waitFor(() => expect(pictures(card)).toHaveLength(4), { timeout: 3000 });
+  await waitFor(() => expect(pictures(card)).toHaveLength(SHOWN), { timeout: 3000 });
   expect(within(card).queryAllByRole("img", { name: m.record_photo_offline() })).toHaveLength(0);
   // they opened: a connection lost again does not take back the pictures that are there
   for (const img of pictures(card)) fireEvent.load(img);
   cutConnection();
   await settle(200);
-  expect(pictures(card)).toHaveLength(4);
+  expect(pictures(card)).toHaveLength(SHOWN);
 }, 30_000);
 
 test("a picture that could not be opened while the browser still said it was online is asked for again when the connection comes back", async () => {
@@ -88,10 +92,10 @@ test("a picture that could not be opened while the browser still said it was onl
   const card = await cardOf();
   for (const img of pictures(card)) fireEvent.error(img);
   // no word of a connection that was not lost: the picture could not be opened
-  expect(within(card).getAllByRole("img", { name: m.record_photo_load_failed() })).toHaveLength(4);
+  expect(within(card).getAllByText(m.record_photo_load_failed())).toHaveLength(SHOWN);
   goOffline();
   await settle(200);
   expect(pictures(card)).toHaveLength(0);
   goOnline();
-  await waitFor(() => expect(pictures(card)).toHaveLength(4), { timeout: 3000 });
+  await waitFor(() => expect(pictures(card)).toHaveLength(SHOWN), { timeout: 3000 });
 }, 30_000);

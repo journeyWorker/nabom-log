@@ -15,9 +15,6 @@ import { ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
 import { SomedayRow } from "./someday-row.tsx";
 import { TILE, TileGroup } from "./tile-group.tsx";
 
-/** The face of the last line of a group of the tab: a grey tile. */
-export const ADD_TILE = `${TILE} bg-tile`;
-
 /** What names the button that writes a plan with a day, for the focus to come back to. */
 export const WRITE_SCHEDULE_OPENER = "write-schedule";
 
@@ -112,7 +109,7 @@ export function TodoList({
           />
         ))}
         {events.cards !== undefined && events.cards.length > UPCOMING_ROWS && (
-          <li className={`${TILE} bg-tile`}>
+          <li className={TILE}>
             <Item
               title={m.someday_events_all()}
               aria-haspopup="dialog"
@@ -122,7 +119,7 @@ export function TodoList({
         )}
         {events.cards !== undefined && (
           <AddLine
-            className={ADD_TILE}
+            className={TILE}
             label={m.someday_event_line()}
             rows={Math.min(events.cards.length, UPCOMING_ROWS)}
             onAdd={(title) => {
@@ -148,13 +145,14 @@ export function TodoList({
                 key="fold"
                 count={earlier.length}
                 open={!folded}
-                onToggle={() => setFolded((now) => !now)}
-              />
+                onOpenChange={(open) => setFolded(!open)}
+              >
+                {earlier.map(row)}
+              </DoneFold>
             )}
-            {!folded && earlier.map(row)}
             <AddLine
               key="add"
-              className={ADD_TILE}
+              className={TILE}
               label={m.someday_add()}
               rows={lines.length + earlier.length}
               onAdd={(title) => addToSomeday({ title, category: "todo" })}

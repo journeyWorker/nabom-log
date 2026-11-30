@@ -1,10 +1,12 @@
 import type { EmotionState } from "@nabom/domain";
 import { EmotionFace, useEmotions, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { AddLine, MoveButtons, Pressable } from "~/shared/ui/index.ts";
-import { MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
+import { AddLine, Badge, Item, ReorderList } from "~/shared/ui/index.ts";
 
-/** The emotions in the person's order, each to open (to change) and to move, and at the end the line to write the next one on. */
+/**
+ * The emotions in the person's order, each to open (to change) and to carry to another place by its handle (or 위로 and
+ * 아래로 from the keyboard), and at the end the line to write the next one on.
+ */
 export function EmotionList({
   onAdd,
   onEdit,
@@ -15,44 +17,32 @@ export function EmotionList({
 }) {
   const { emotions } = useEmotions();
   const actions = useRecordActions();
-  const move = (index: number, by: -1 | 1): void => {
-    const order = emotions.map((emotion) => emotion.id);
-    const [moved] = order.splice(index, 1);
-    if (moved !== undefined) order.splice(index + by, 0, moved);
-    void actions.reorderEmotions(order);
-  };
   return (
-    <div className="flex flex-col gap-2">
-      <ul className="flex flex-col">
-        <MotionRows>
-          {emotions.map((emotion, index) => (
-            <MotionRow key={emotion.id} className="flex items-center border-b border-border">
-              <Pressable
-                aria-label={m.record_emotion_edit({ name: emotion.name })}
-                onClick={() => onEdit(emotion)}
-                className="flex h-row min-w-0 flex-1 items-center gap-3 rounded-none text-left"
-              >
-                <EmotionFace emotion={emotion} size={28} decorative />
-                <span
-                  className={`truncate text-body ${emotion.hidden ? "text-muted-foreground" : ""}`}
-                >
-                  {emotion.name}
-                </span>
-                {emotion.hidden && (
-                  <span className="text-caption text-muted-foreground">{m.record_hidden()}</span>
-                )}
-              </Pressable>
-              <MoveButtons
-                first={index === 0}
-                last={index === emotions.length - 1}
-                upLabel={m.record_up({ name: emotion.name })}
-                downLabel={m.record_down({ name: emotion.name })}
-                onUp={() => move(index, -1)}
-                onDown={() => move(index, 1)}
-              />
-            </MotionRow>
-          ))}
-        </MotionRows>
+    <div className="flex flex-col">
+      <ReorderList
+        items={emotions}
+        keyOf={(emotion) => emotion.id}
+        labels={{
+          up: (emotion) => m.record_up({ name: emotion.name }),
+          down: (emotion) => m.record_down({ name: emotion.name }),
+        }}
+        onReorder={(order) => actions.reorderEmotions(order)}
+        rowClassName="border-b border-border"
+      >
+        {(emotion) => (
+          <Item
+            aria-label={m.record_emotion_edit({ name: emotion.name })}
+            onClick={() => onEdit(emotion)}
+            className="min-w-0 flex-1"
+            media={<EmotionFace emotion={emotion} size={28} decorative />}
+            title={emotion.name}
+            actions={
+              emotion.hidden ? <Badge variant="secondary">{m.record_hidden()}</Badge> : undefined
+            }
+          />
+        )}
+      </ReorderList>
+      <ul>
         <AddLine
           className="border-b border-border"
           label={m.record_emotion_add()}

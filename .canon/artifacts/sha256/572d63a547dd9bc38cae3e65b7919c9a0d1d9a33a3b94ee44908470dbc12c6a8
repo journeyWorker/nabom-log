@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="141" failures="0" errors="0" time="250.27138796">
+    <testsuite name="apps/web/test/avara-stage3-dom.test.tsx" timestamp="2026-11-30T15:46:53.236Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="11.206098083">
+        <testcase classname="apps/web/test/avara-stage3-dom.test.tsx" name="app.design.79: the order of 루틴 관리 and 감정 관리 is changed with the keyboard alone and kept &gt; app.design.79: 아래로 pressed twice from the keyboard puts the first routine third, and the screen opened again has it there; the same for an emotion" time="6.431530583">
+            <system-err>
+The current testing environment is not configured to support act(...)
+
+The current testing environment is not configured to support act(...)
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage3-dom.test.tsx" name="app.design.79: the order of 루틴 관리 and 감정 관리 is changed with the keyboard alone and kept &gt; app.design.79: a row carried to the top by the keyboard keeps the focus on its 아래로, its 위로 gone" time="0.864605125">
+            <system-err>
+The current testing environment is not configured to support act(...)
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage3-dom.test.tsx" name="app.design.81: a day&apos;s pile opens its photos large, and a slide or ‹ › goes to the next &gt; app.design.81: the day of three photos shows the third after 다음 사진 twice, and the day of one photo has no way to another" time="0.98138825">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage3-dom.test.tsx" name="app.design.84: a day of five photos is counted five from the first frame, before its photos are read &gt; app.design.84: the pile of three and +2 opens at 1 of 5 with five places, the ones not read yet wait in their size, and the read changes no number" time="2.320065083">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage3-dom.test.tsx" name="app.design.82: the album&apos;s wall reads its days along the rows, the latest first, and a photo going up shows how far it has gone &gt; app.design.82: the bricks are in the order of the days in a grid placed along its rows, not columns that run down" time="0.603943417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-review-dom.test.tsx" timestamp="2026-11-30T15:46:53.258Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="16.132694125">
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done &gt; app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done" time="3.296421708">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.02: a day with a plan that was done begins at what was done, and the next step is the emotion &gt; app.review.02: a day with a plan that was done begins at what was done, and the next step is the emotion" time="1.205406125">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.03: the face in the middle is chosen with the row&apos;s radios, `이 감정으로` saves it and the line&apos;s step comes with its face &gt; app.review.03: the face in the middle is chosen with the row&apos;s radios, `이 감정으로` saves it and the line&apos;s step comes with its face" time="1.17959025">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.04: the head&apos;s back goes to the step before and from the first step leaves the look back &gt; app.review.04: the head&apos;s back goes to the step before and from the first step leaves the look back" time="1.705607542">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.05: the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made &gt; app.review.05: the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made" time="1.182426875">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.06: a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off &gt; app.review.06: a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off" time="1.373176333">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.07: the line takes 100 characters and no more, and its count is said only past nine tenths of that &gt; app.review.07: the line takes 100 characters and no more, and its count is said only past nine tenths of that" time="1.304434208">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer &gt; app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer" time="1.115193208">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder &gt; app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder" time="1.111926334">
+        </testcase>
+        <testcase classname="apps/web/test/day-review-dom.test.tsx" name="app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept &gt; app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept" time="2.653490208">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-entry-dom.test.tsx" timestamp="2026-11-30T15:46:53.262Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="10.727214042">
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.06: the feeling is taken off a day that has more &gt; record.empty.06: the day keeps its photo, so its cell still shows a recorded day, with the feeling gone from it" time="2.878762834">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.07: the server does not take the feeling off &gt; record.empty.07: the feeling comes back on the day and its cell, and the refused write is kept" time="1.463237458">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.08: the diary is emptied on a day that has a photo &gt; record.empty.08: the day is still a recorded day: its cell shows the photo and the day still has its card among the photos and diaries" time="2.48055225">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.09: the plan is turned back on a day that has a sticker &gt; record.empty.09: the day is still a recorded day by its routine sticker, though no plan of it is done" time="2.419693333">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.10: the server does not turn the plan back &gt; record.empty.10: the plan is done again on the day and its cell is a recorded day, and the refused write is kept" time="1.480660459">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-start-dom.test.tsx" timestamp="2026-11-30T15:46:53.265Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="4.1346595">
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.01: the album of an account that has begun nothing &gt; app.empty.01: it says what gathers there in one line and gives the first thing to do, which opens today&apos;s look back" time="1.972465834">
+        </testcase>
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.02: the growth tab of an account that has begun nothing &gt; app.empty.02: this month says what gathers there and gives one way to begin; another month has none of it" time="2.157847083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/flicker-writes-dom.test.tsx" timestamp="2026-11-30T15:46:53.266Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="27.743139791">
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan turned into 함 on the day&apos;s page &gt; the row is 함 at the press and is not 안함 again while the server and the reads catch up" time="4.686401584">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan turned into 함 on the day&apos;s page &gt; a second press while the reads after the first are on the way does not take the first back" time="2.258376625">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the mark of a plan at the press &gt; is never empty and never a sticker not yet seen: the kind&apos;s circle is there from the first frame and the sticker is on it when it is there to be seen" time="1.470546375">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan postponed on its own page &gt; the day it returns to draws the row as postponed at its first frame and keeps it" time="2.214207708">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a routine stuck on the day&apos;s page &gt; the sticker is there at the press and is not taken off while the reads catch up" time="1.771984667">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a day&apos;s emotion chosen in the look back &gt; the chosen face is saved once at the press and the line&apos;s step comes with it" time="1.839652792">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the diary typed in the look back &gt; the field holds what was typed from the first key to the end, through the save and the reads after it" time="3.615115833">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan put in 언젠가 &gt; the row is there at the press and is not gone while the server and the reads catch up" time="2.125910042">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan put in 언젠가 &gt; a plan sent to a day is gone from the list at the press and does not come back" time="2.163281917">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a plan&apos;s title changed on its own page &gt; the row has the new title at its first frame on the day and keeps it" time="2.271583167">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a screen opened &gt; the day&apos;s page, back from a page of its own, draws no skeleton for the routines and the face, which the device answers in a moment" time="1.898881084">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="a write that waited on the device while the app was closed &gt; goes up as the app opens and never makes the status that says writes are not up" time="1.37631275">
+        </testcase>
+        <testcase classname="apps/web/test/flicker-writes-dom.test.tsx" name="the small picture of a photo that has not gone up &gt; is not drawn, in the frame before the device has made its address, as a photo that cannot be opened" time="0.043744916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/insight-web.test.ts" timestamp="2026-11-30T15:46:53.270Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.024465958">
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.banner.10: a month has its own numbers &gt; insight.banner.10: the plans of last month are not counted in this month" time="0.0018175">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.08: the numbers of a month &gt; insight.growth.08: each month shows the line of its own counts" time="0.016256667">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: the reason and 다시 시도 take the place of the cards" time="0.001615792">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: a month whose counts were read earlier shows them, not the reason, when only another read fails" time="0.000602667">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.10: the first month of an account &gt; insight.growth.10: one start, 오늘 일정 추가, and no card" time="0.001615833">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.11: an empty month of an account that has records &gt; insight.growth.11: no card, no sentence and no start" time="0.000530583">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.moments.05: a card opens its day &gt; insight.moments.05: pressing it goes to the day&apos;s month and date, marked as coming from the growth tab" time="0.000973916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/legacy-store-dom.test.tsx" timestamp="2026-11-30T15:46:53.277Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="2.867057125">
+        <testcase classname="apps/web/test/legacy-store-dom.test.tsx" name="app.logout.06: the old single database &gt; app.logout.06: each person&apos;s rows go to their own store, the old one is gone, and the first person&apos;s write goes up when they sign in" time="2.055753416">
+        </testcase>
+        <testcase classname="apps/web/test/legacy-store-dom.test.tsx" name="app.logout.06: the old single database &gt; app.logout.06: a move that was cut short and begun again puts the same rows over themselves, and each is there once" time="0.576690125">
+        </testcase>
+        <testcase classname="apps/web/test/legacy-store-dom.test.tsx" name="app.logout.08: a tab of the old build holds the old database &gt; app.logout.08: the screen is drawn at once, the old rows stay where they are, and they are moved on the next open" time="0.187397167">
+        </testcase>
+        <testcase classname="apps/web/test/legacy-store-dom.test.tsx" name="app.logout.10: a move the app has stopped waiting for &gt; app.logout.10: moves nothing and deletes nothing, however far it had come" time="0.017215792">
+        </testcase>
+        <testcase classname="apps/web/test/legacy-store-dom.test.tsx" name="app.logout.10: a move the app has stopped waiting for &gt; app.logout.10: a move made after the app wrote in the person&apos;s store puts the old rows before the new ones and over none" time="0.023430417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-11-30T15:46:53.279Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="41.035513917">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="6.592209166">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.842830958">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="8.612015417">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="2.923726333">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="5.034191">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="3.712307875">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="3.041414417">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.105436">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="2.013299292">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="1.915845041">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="0.780949958">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.593598125">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.862573916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/moments-dom.test.tsx" timestamp="2026-11-30T15:46:53.282Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="14.058614125">
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.06: a photo that cannot be read &gt; insight.moments.06: the place of that photo says why and the card stays, and the card still opens its day" time="3.232926459">
+        </testcase>
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.07: what is taken away from a day &gt; insight.moments.07: a day whose only photo was taken off and a day whose diary was emptied have no card any more" time="6.121356833">
+        </testcase>
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.08: a day that kept only a feeling &gt; insight.moments.08: it has a place in the calendar and none among the cards" time="1.540874042">
+        </testcase>
+        <testcase classname="apps/web/test/moments-dom.test.tsx" name="insight.moments.09: what the server did not let be taken away &gt; insight.moments.09: a diary that was emptied but whose emptying the server refused still has its card" time="3.157513833">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/month-reads-dom.test.tsx" timestamp="2026-11-30T15:46:53.283Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="5.468918167">
+        <testcase classname="apps/web/test/month-reads-dom.test.tsx" name="app.reads.21: 달력을 빠르게 넘기는 동안에는 지나가는 달을 읽지 않고, 멈춘 뒤 창에 있는 달만 읽는다 &gt; app.reads.21: 달력을 빠르게 넘기는 동안에는 지나가는 달을 읽지 않고, 멈춘 뒤 창에 있는 달만 읽는다" time="3.641890583">
+        </testcase>
+        <testcase classname="apps/web/test/month-reads-dom.test.tsx" name="app.reads.22: 공휴일은 달마다 읽지 않고 한 번에 모두 읽는다 &gt; app.reads.22: 공휴일은 달마다 읽지 않고 한 번에 모두 읽는다" time="1.82139325">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/outbox-audit-dom.test.tsx" timestamp="2026-11-30T15:46:53.285Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.356375542">
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.38: a row of an operation this build does not know &gt; app.offline.38: it is kept, nothing is told as applied, and the flush stops as unsupported so a newer build sends it" time="0.0694565">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.39: the files of a photo wait for the attach &gt; app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go" time="0.122365791">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.40: a refused attach keeps the files of the photo with the refused record &gt; app.offline.40: the refused record has its files; sending it again attaches them, and clearing it lets them go" time="0.090544167">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.41: a row the device cannot read does not stop the rows behind it &gt; app.offline.41: it is set apart as a refused record the person can clear, and the next write goes" time="0.044683166">
+        </testcase>
+        <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.41: a row the device cannot read does not stop the rows behind it &gt; app.offline.41: a device that fails as a whole ends the flush as a stop to try again, is told to PostHog, and does not reject" time="0.024701">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-offline-dom.test.tsx" timestamp="2026-11-30T15:46:53.290Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="4.458323083">
+        <testcase classname="apps/web/test/photo-offline-dom.test.tsx" name="a card opened with no connection says its photos show when the connection is back, and asks for them again then" time="2.693058917">
+        </testcase>
+        <testcase classname="apps/web/test/photo-offline-dom.test.tsx" name="a picture that could not be opened while the browser still said it was online is asked for again when the connection comes back" time="1.754241917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-pick-dom.test.tsx" timestamp="2026-11-30T15:46:53.291Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="16.155632583">
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again" time="4.189813459">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same" time="1.317254375">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on" time="1.591779583">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can" time="1.204458667">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader" time="1.300893292">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does" time="3.540925041">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="the head counts a photo once its upload has failed" time="3.000577375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-sending-dom.test.tsx" timestamp="2026-11-30T15:46:53.298Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.074175167">
+        <testcase classname="apps/web/test/photo-sending-dom.test.tsx" name="app.design.82: a photo going up shows how far it has gone &gt; app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, and the ring is the same value" time="0.0733705">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-tiles-dom.test.tsx" timestamp="2026-11-30T15:46:53.300Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="3.517286042">
+        <testcase classname="apps/web/test/photo-tiles-dom.test.tsx" name="app.perf.03: 기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다 &gt; app.perf.03: 기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다" time="2.112936625">
+        </testcase>
+        <testcase classname="apps/web/test/photo-tiles-dom.test.tsx" name="app.perf.04: 기기에서 이미 사라진 사진의 파일은 주소를 만들지 않고 타일은 자리를 지킨다 &gt; app.perf.04: 기기에서 이미 사라진 사진의 파일은 주소를 만들지 않고 타일은 자리를 지킨다" time="1.312261458">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rejected-flow-dom.test.tsx" timestamp="2026-11-30T15:46:53.303Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="29.960942292">
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.01: the records the server refused &gt; app.rejected.01: two refused plans are counted, and the list says the kind, the day, the words and a reason with no code" time="5.767290625">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.02: sending a refused record again &gt; app.rejected.02: a report over the day&apos;s limit goes up with 다시 보내기 and leaves the list" time="2.34998775">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.04: the records that wait to go &gt; app.rejected.04: three writes made with no connection are listed in the order they go, and a line leaves when it has gone up" time="2.748725792">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.05: a record kept too long &gt; app.rejected.05: a write made 90 days ago is refused with a reason and 다시 보내기, and pressing it sends a new write" time="3.248812875">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.06: another account &gt; app.rejected.06: signing out asks, then the first account&apos;s records are off the device, so the second never sees them and the first does not get them back" time="2.440672625">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.06: another account &gt; app.rejected.06: when the login lapses the first account&apos;s records stay in its own store, the second never sees them, and they are back when the first signs in again" time="2.123078375">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.07: a record the server will not take again &gt; app.rejected.07: a plan that is gone has only 지우기, and a record sent again and refused returns with its new reason" time="0.735521125">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.08: 취소 in the question about deleting &gt; app.rejected.08: the record and the count stay" time="0.653313625">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.09: a write the server refuses as it goes up &gt; app.rejected.09: the waiting section is gone and the refused ones show with their reason" time="3.609377083">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.10: the app does not send a refused record by itself &gt; app.rejected.10: opened again, and the connection gone and back, the record stays and nothing is sent" time="5.020615917">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.11: another account tries to delete &gt; app.rejected.11: the record is not deleted and stays on the device" time="0.62666075">
+        </testcase>
+        <testcase classname="apps/web/test/rejected-flow-dom.test.tsx" name="app.rejected.12: a device that cannot read its records &gt; app.rejected.12: the reason and 다시 시도 show, and the list opens when the device answers" time="0.632099834">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/request-timeout-dom.test.tsx" timestamp="2026-11-30T15:46:53.329Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.030515083">
+        <testcase classname="apps/web/test/request-timeout-dom.test.tsx" name="app.offline.21: a request that is never answered &gt; app.offline.21: the flush ends as unreachable at the limit, keeps the row, and the next try sends a new request with the same key" time="0.024021417">
+        </testcase>
+        <testcase classname="apps/web/test/request-timeout-dom.test.tsx" name="app.offline.21: a request that is never answered &gt; app.offline.21: a read ends as a NetworkError at the limit, or at once when the caller stops it" time="0.002894416">
+        </testcase>
+        <testcase classname="apps/web/test/request-timeout-dom.test.tsx" name="app.offline.21: a request that is never answered &gt; app.offline.21: a photo&apos;s files have longer than any other request" time="0.001634917">
+        </testcase>
+        <testcase classname="apps/web/test/request-timeout-dom.test.tsx" name="app.offline.21: a request that is never answered &gt; app.offline.21: a sign-out the server does not answer is still waiting after the limit and does not hold the next try" time="0.001051416">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/scroll-restoration.test.ts" timestamp="2026-11-30T15:46:53.331Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.005078375">
+        <testcase classname="apps/web/test/scroll-restoration.test.ts" name="app.calendar.34: the router leaves the calendar&apos;s scroll alone &gt; app.calendar.34: no scroll is put back on the calendar tab and every other screen has its scroll put back" time="0.00227225">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-restoration.test.ts" name="app.calendar.34: the router leaves the calendar&apos;s scroll alone &gt; app.calendar.34: the router is told so by its option, not by a listener on its inside that rewrites an attribute of the scroller" time="0.001713708">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabs-back-dom.test.tsx" timestamp="2026-11-30T15:46:53.331Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="10.998776125">
+        <testcase classname="apps/web/test/tabs-back-dom.test.tsx" name="app.tabs.28: day, the routines, another tab, the day: the day is the tab that stands, pressing it goes to today, and back goes to the day, not to the tab visited between &gt; app.tabs.28: day, the routines, another tab, the day: the day is the tab that stands, pressing it goes to today, and back goes to the day, not to the tab visited between" time="4.524905458">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-back-dom.test.tsx" name="app.tabs.29: growth, the settings, the routines, another tab, growth: the growth tab stands and its way back is its first screen &gt; app.tabs.29: growth, the settings, the routines, another tab, growth: the growth tab stands and its way back is its first screen" time="1.612488417">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-back-dom.test.tsx" name="app.tabs.30: the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from &gt; app.tabs.30: the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from" time="2.171539">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-back-dom.test.tsx" name="app.tabs.31: from 840px the side navigation beside a form can be pressed, and a screen that holds what was written is asked first &gt; app.tabs.31: from 840px the side navigation beside a form can be pressed, and a screen that holds what was written is asked first" time="1.981669792">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-back-dom.test.tsx" name="app.tabs.32: the bar&apos;s slide moves the translate property it is drawn with, the progress line of the growth is on the card&apos;s face, and what shuts an open group says 접기 (the group&apos;s own mark is the turning chevron of the Accordion) &gt; app.tabs.32: the bar&apos;s slide moves the translate property it is drawn with, the progress line of the growth is on the card&apos;s face, and what shuts an open group says 접기 (the group&apos;s own mark is the turning chevron of the Accordion)" time="0.7036685">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabs-dom.test.tsx" timestamp="2026-11-30T15:46:53.339Z" hostname="journeyMac16.local" tests="27" failures="0" errors="0" skipped="0" time="32.786037917">
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit &gt; app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit" time="1.916392833">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.02: a tab&apos;s name is never cut: the bar grows with the text and a name breaks at its space &gt; app.tabs.02: a tab&apos;s name is never cut: the bar grows with the text and a name breaks at its space" time="1.131994625">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.03: the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen &gt; app.tabs.03: the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen" time="4.424422875">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.04: on a screen where a person writes the bar goes 90px down and out, cannot be reached and takes no room, and comes back 100ms after it is gone &gt; app.tabs.04: on a screen where a person writes the bar goes 90px down and out, cannot be reached and takes no room, and comes back 100ms after it is gone" time="3.101338042">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab &gt; app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab" time="1.131203375">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.06: what a tab kept is not kept for the next launch: the app closed and opened again opens the day tab at today &gt; app.tabs.06: what a tab kept is not kept for the next launch: the app closed and opened again opens the day tab at today" time="1.417530208">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.07: a tab keeps how far it was scrolled and goes back to it &gt; app.tabs.07: a tab keeps how far it was scrolled and goes back to it" time="0.79109925">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month &gt; app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month" time="1.058114542">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.09: the tab that stands pressed at its first screen moves nothing: no new place in the history, no new address &gt; app.tabs.09: the tab that stands pressed at its first screen moves nothing: no new place in the history, no new address" time="1.434622791">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.10: the day tab pressed on another day goes back to today, and a screen that was scrolled goes to its top &gt; app.tabs.10: the day tab pressed on another day goes back to today, and a screen that was scrolled goes to its top" time="0.774319375">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.11: the growth tab has the month&apos;s numbers and no photos, the album has the days kept and no numbers &gt; app.tabs.11: the growth tab has the month&apos;s numbers and no photos, the album has the days kept and no numbers" time="0.661925834">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.12: a month of the album with nothing kept has one line and nothing else &gt; app.tabs.12: a month of the album with nothing kept has one line and nothing else" time="0.613071959">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.13: an entered screen has the way back as an arrow at its left, never a chevron &gt; app.tabs.13: an entered screen has the way back as an arrow at its left, never a chevron" time="3.493017084">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.14: a screen opened by its address has its way back to the place above it &gt; app.tabs.14: a screen opened by its address has its way back to the place above it" time="1.00413675">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.15: the back key goes to the tab that was before: calendar, growth, album and back twice &gt; app.tabs.15: the back key goes to the tab that was before: calendar, growth, album and back twice" time="1.895994917">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.16: the last line of a screen keeps the bar&apos;s height, its distance from the foot and 16px clear &gt; app.tabs.16: the last line of a screen keeps the bar&apos;s height, its distance from the foot and 16px clear" time="0.8631205">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.17: the room under the last line and the bar itself both stand on the phone&apos;s safe area &gt; app.tabs.17: the room under the last line and the bar itself both stand on the phone&apos;s safe area" time="1.177210125">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.18: from 840px the tabs stand beside the screen in a column and there is no bar under it &gt; app.tabs.18: from 840px the tabs stand beside the screen in a column and there is no bar under it" time="0.969235166">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.19: folding and unfolding changes where the tabs stand and not which one is lit &gt; app.tabs.19: folding and unfolding changes where the tabs stand and not which one is lit" time="1.072810667">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.20: a screen entered from a tab keeps that tab lit, and the tab keeps it as what it last showed &gt; app.tabs.20: a screen entered from a tab keeps that tab lit, and the tab keeps it as what it last showed" time="1.074105667">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.21: the gear opens the settings, and the settings are one screen with what the menu held: the routines, the emotions, the reports, the way out and in, the sign-out &gt; app.tabs.21: the gear opens the settings, and the settings are one screen with what the menu held: the routines, the emotions, the reports, the way out and in, the sign-out" time="0.638757417">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.22: from 840px the gear is at the foot of the side navigation 16px under the top, the head does not draw it twice, and the side navigation comes first in the Tab order &gt; app.tabs.22: from 840px the gear is at the foot of the side navigation 16px under the top, the head does not draw it twice, and the side navigation comes first in the Tab order" time="0.589934083">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.23: from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes &gt; app.tabs.23: from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes" time="0.814664584">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.24: the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end &gt; app.tabs.24: the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end" time="0.0192625">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.25: a month of the album is named once, in the head: another month that follows is named &gt; app.tabs.25: a month of the album is named once, in the head: another month that follows is named" time="0.016295666">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.26: the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab&apos;s icon is a sun &gt; app.tabs.26: the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab&apos;s icon is a sun" time="0.68250375">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.27: in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen &gt; app.tabs.27: in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen" time="0.01307225">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/unsent-place-dom.test.tsx" timestamp="2026-11-30T15:46:53.348Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="6.526086417">
+        <testcase classname="apps/web/test/unsent-place-dom.test.tsx" name="app.offline.25: where the sections say their writes have not gone &gt; app.offline.25: the schedule and the emotion say it in places the page had, which are still there, empty, when the writes have gone" time="3.382561333">
+        </testcase>
+        <testcase classname="apps/web/test/unsent-place-dom.test.tsx" name="app.offline.25: where the sections say their writes have not gone &gt; app.offline.25: the head of 사진 &amp; 일기 says it in the place it has, which is still there, empty, when the photo that was taken off has gone" time="3.130768375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/update-guard-dom.test.tsx" timestamp="2026-11-30T15:46:53.349Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="7.147554209">
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a newer build that is ready while photos are being made small waits for them, then takes over" time="2.51400575">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.14: the server turns the build away while photos are being made small: they are kept first, then the page is drawn again" time="1.386364834">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a diary that was just typed and left is put on the device before the newer build takes over" time="1.180411416">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it" time="1.450406083">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.design.30: the server turns a build away on a read, and the page was drawn again a moment ago: the line says the app is out of date" time="0.612394083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/write-reads-dom.test.tsx" timestamp="2026-11-30T15:46:53.351Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="4.856230292">
+        <testcase classname="apps/web/test/write-reads-dom.test.tsx" name="app.reads.01: 스티커 하나를 붙이면 쓰기 한 번과 그것이 바꾸는 읽기만 다시 하고 나머지는 다시 읽지 않는다 &gt; app.reads.01: 스티커 하나를 붙이면 쓰기 한 번과 그것이 바꾸는 읽기만 다시 하고 나머지는 다시 읽지 않는다" time="4.849921125">
+        </testcase>
+    </testsuite>
+</testsuites>

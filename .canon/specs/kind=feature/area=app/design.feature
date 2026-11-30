@@ -913,3 +913,14 @@ Feature: app design
     Given 움직임 줄이기를 켠 기기의 412px 화면에 회고 걸음과 사진 셋의 더미가 있다
     When 다음을 누르고 더미를 본다
     Then 걸음은 누른 뒤 어느 프레임에도 제자리이고 더미의 뒤 사진 둘은 첫 프레임부터 6도와 -6도로 서 있다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:45:33Z","actor":{"agent_id":"Redesign3","role":"implementer","session_id":"Redesign3"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F9
+  @app.design.84
+  Scenario: 사진 다섯 장인 날의 더미를 열면 사진이 읽히기 전부터 다섯 장으로 세고 읽기가 와도 장 수와 보던 자리가 바뀌지 않는다
+    Given 지난달 24일에 사진이 다섯 장 있어 사진첩 카드는 세 장의 더미와 +2이고 그날의 사진 목록은 늦게 온다
+    When 더미를 눌러 크게 열고 다음 사진을 세 번 누른 뒤 목록이 온다
+    Then 연 첫 프레임부터 5장 중 1번째와 썸네일 다섯이고 아직 안 온 사진의 자리는 기다리는 자리이며 4번째로 간 뒤 목록이 와도 5장 중 4번째이고 썸네일은 다섯이다

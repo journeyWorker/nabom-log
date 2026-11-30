@@ -16,6 +16,7 @@ import {
   openApp,
   screen,
   serverIs,
+  settle,
   theDayAsDrawn,
   useApp,
   waitFor,
@@ -151,15 +152,35 @@ scenario(
 
 scenario(
   "app.design.47",
-  "시간 없이 이 날에는 도토리색이 아니라 card 면의 알약이고 날짜에 놓기 화면의 닫기가 머리 오른쪽에 있다",
+  "일정 적기의 시간 없이 이 날에는 아래 막대의 주 단추이고, 제목이 없으면 옅고 눌리지 않으며 그 위 한 줄이 빠진 것을 말한다",
   async () => {
     serverIs({ empty: true });
     device.viewport(390, 844);
-    await openApp("/someday/write/schedule");
-    const pill = await screen.findByRole("button", { name: m.someday_write_untimed() });
-    expect(pill.className).toContain("bg-card");
-    expect(pill.className).not.toContain("bg-secondary");
-    expect(pill.className).toContain("rounded-full");
+    const { user } = await openApp("/someday/write/schedule");
+    const button = await screen.findByRole("button", { name: m.someday_write_untimed() });
+    // in the bar at the foot of the page, not a pill under the calendar
+    expect(button.closest("[data-form-scope]")).toBeNull();
+    expect((button as HTMLButtonElement).disabled).toBe(true);
+    const reason = button.parentElement?.querySelector("p[role=status]") as HTMLElement;
+    expect(reason.textContent).toBe(m.errors_title_required());
+    // the hours of the day take no press either, and say nothing: the line over the button says it
+    const hours = screen.getAllByRole("button", { name: /비어 있음, 일정 넣기$/ });
+    expect(hours.length).toBeGreaterThan(0);
+    for (const hour of hours) expect((hour as HTMLButtonElement).disabled).toBe(true);
+
+    const field = screen.getByRole("textbox", { name: m.someday_title_label() });
+    await user.type(field, "치과{Enter}");
+    // the Enter of the keyboard makes nothing: the day and the hour are still to be chosen
+    await settle(300);
+    expect(mockState().items.some((each) => each.title === "치과")).toBe(false);
+    expect(button.parentElement?.querySelector("p[role=status]")).toBe(reason);
+    expect(reason.textContent).toBe("");
+    expect((button as HTMLButtonElement).disabled).toBe(false);
+    for (const hour of hours) expect((hour as HTMLButtonElement).disabled).toBe(false);
+
+    await user.click(button);
+    await waitFor(() => expect(mockState().items.some((each) => each.title === "치과")).toBe(true));
+    expect(mockState().items.find((each) => each.title === "치과")?.when).toBeUndefined();
   },
 );
 

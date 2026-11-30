@@ -22,9 +22,12 @@ const HOUR_PX = 44;
  */
 export function DayHours({
   date,
+  disabled = false,
   onPick,
 }: {
   readonly date: LocalDate;
+  /** The hours take no press (the plan has no title yet): they are faded. */
+  readonly disabled?: boolean;
   readonly onPick: (start: ClockTime) => void;
 }) {
   const { snapshot } = usePlanSnapshot(date, date);
@@ -43,9 +46,10 @@ export function DayHours({
         <Pressable
           key={hour}
           aria-label={m.day_slot({ hour: hourName(hour) })}
+          disabled={disabled}
           onClick={() => onPick(makeTime(hour % 24, 0))}
           style={{ height: HOUR_PX }}
-          className="flex w-full items-start rounded-none border-t border-dashed border-border text-left focus-visible:ring-inset"
+          className="flex w-full items-start rounded-none border-t border-dashed border-border text-left focus-visible:ring-inset disabled:opacity-50"
         >
           <span
             aria-hidden

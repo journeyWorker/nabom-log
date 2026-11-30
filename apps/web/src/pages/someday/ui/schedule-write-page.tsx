@@ -8,6 +8,8 @@ import {
   Button,
   DraftNote,
   LocalWait,
+  MissingLine,
+  PageFoot,
   PageShell,
   showToast,
   TextField,
@@ -19,11 +21,14 @@ import { DayHours } from "./day-hours.tsx";
 
 /**
  * `일정 적기` (`/someday/write/schedule`): a title, the month open to press a day in, and under it the hours of that day
- * (today at first): a free hour pressed makes the plan there, an hour long, and `시간 없이 이 날에` makes it with no time.
+ * (today at first): a free hour pressed makes the plan there, an hour long, and `시간 없이 이 날에`, in the bar fixed at
+ * the foot, makes it with no time. While the title is missing the button and the hours are faded and take no press, and
+ * the line over the button says what is missing (D78). The button is in the bar and not under the calendar, which is a
+ * window that scrolls its months: the way to make the plan is in the first screen, not past the calendar.
  */
 export function ScheduleWritePage() {
   return (
-    <PageShell title={m.someday_write_schedule()} fallback={{ to: "/someday" }}>
+    <PageShell title={m.someday_write_schedule()} fallback={{ to: "/someday" }} foot>
       <ScheduleForm />
     </PageShell>
   );
@@ -38,15 +43,13 @@ function ScheduleForm() {
     schema: WriteFields,
     initial: { title: "" },
   });
-  const [error, setError] = useState<string | undefined>(undefined);
   const [day, setDay] = useState<LocalDate>(todayOf());
   const [waiting, setWaiting] = useState(false);
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
+  const title = draft.value.title.trim();
   const make = async (start?: ClockTime): Promise<void> => {
-    const title = draft.value.title.trim();
-    if (title === "") return setError(m.errors_title_required());
-    if (waiting) return;
+    if (title === "" || waiting) return;
     setWaiting(true);
     const kept = await add({
       title,
@@ -74,28 +77,29 @@ function ScheduleForm() {
         label={m.someday_title_label()}
         note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
         value={draft.value.title}
-        onValueChange={(next) => {
-          draft.patch({ title: next });
-          setError(undefined);
-        }}
-        error={error}
+        onValueChange={(next) => draft.patch({ title: next })}
         maxLength={100}
         autoFocus
       />
       <DayCalendar mode="day" selected={day} min={todayOf()} onSelect={setDay} />
       <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
         <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
-        <Button
-          variant="outline"
-          size="touch"
-          className="self-start rounded-full"
-          pending={waiting}
-          onClick={() => void make()}
-        >
-          {m.someday_write_untimed()}
-        </Button>
-        <DayHours date={day} onPick={(start) => void make(start)} />
+        <DayHours date={day} disabled={title === ""} onPick={(start) => void make(start)} />
       </section>
+      <PageFoot>
+        <div className="flex flex-col gap-1">
+          <MissingLine>{title === "" ? m.errors_title_required() : ""}</MissingLine>
+          {/* the title's Enter makes nothing: the day and the hour are still to be chosen, and today is only where the calendar begins */}
+          <Button
+            size="primary"
+            pending={waiting}
+            disabled={title === ""}
+            onClick={() => void make()}
+          >
+            {m.someday_write_untimed()}
+          </Button>
+        </div>
+      </PageFoot>
     </>
   );
 }

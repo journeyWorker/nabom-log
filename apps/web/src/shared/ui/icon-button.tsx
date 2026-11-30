@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Button } from "./waiting-button.tsx";
 
 export interface IconButtonProps extends Omit<

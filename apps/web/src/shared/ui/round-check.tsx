@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Checkbox } from "./checkbox.tsx";
 
 const SIZES = {

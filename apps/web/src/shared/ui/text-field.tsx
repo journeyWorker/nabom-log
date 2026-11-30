@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { useId, type ReactNode, type Ref } from "react";
 import { Field, FieldError } from "./field.tsx";
 import { Input } from "./input.tsx";

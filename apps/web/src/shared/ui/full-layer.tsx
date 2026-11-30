@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { useVisibleArea } from "../lib/window/index.ts";

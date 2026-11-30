@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 import { Skeleton } from "./skeleton.tsx";
 
 /** How long the place waits before it is drawn: what is read from this device answers in a few milliseconds, and a skeleton that came and went in them is a blink. */

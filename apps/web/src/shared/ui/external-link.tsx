@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import type { ReactNode } from "react";
 import { IconExternal } from "./art/index.ts";
 

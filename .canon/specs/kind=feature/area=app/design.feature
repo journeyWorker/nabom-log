@@ -836,3 +836,14 @@ Feature: app design
     Given 오늘 저녁 7시이고 오늘에 새벽 4시 일정과 시간 없는 할 일이 있으며 감정은 하루를 연 뒤에 읽힌다
     When 하루를 연다
     Then 저녁 물음은 화면 아래 위에 떠 있는 카드 하나로만 오고 흐름 안에 자리를 만들지 않으며 새벽 통화는 오전 6시 줄에서 22시간 아래의 축에 있다
+
+  # canon: {"schema":1,"at":"2026-11-30T14:34:01Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F4
+  @app.design.77
+  Scenario: 부품에 준 토큰 클래스는 같은 축의 기본 클래스를 대신하고 글자 크기 토큰은 글자 색에 지워지지 않는다
+    Given 웹의 클래스 합치기와 tokens.css의 그림자·모서리·글자 크기·간격·곡선·움직임·길이 토큰이다
+    When 토큰 클래스 뒤에 같은 축의 클래스를 주고 글자 크기 토큰 뒤에 글자 색을 준다
+    Then 뒤의 클래스만 남아 적는 줄에 칸의 그림자가 남지 않고 글자 크기와 글자 색은 둘 다 남으며 합치기가 아는 이름은 tokens.css의 이름과 같다

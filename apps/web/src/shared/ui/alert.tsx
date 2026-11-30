@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import type { CSSProperties, ReactNode } from "react";
 import { m } from "../i18n/index.ts";
 import { IconAlert, IconInfo } from "./art/index.ts";

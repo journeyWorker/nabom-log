@@ -2,7 +2,7 @@ import { Outlet, useCanGoBack, useRouter, useRouterState } from "@tanstack/react
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef } from "react";
 import { useDayStartSync } from "~/features/weather/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { useDayStart } from "~/shared/lib/day/index.ts";
 import { useRememberFocusedOpener, useRestoreOpenerOnReturn } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";

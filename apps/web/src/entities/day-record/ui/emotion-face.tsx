@@ -1,6 +1,6 @@
 import { DEFAULT_EMOTIONS, type EmotionState } from "@nabom/domain";
 import { emotionCellFaces, emotionFaces } from "~/shared/brand/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { useEmotionList } from "../model/use-reads.ts";
 
 /**

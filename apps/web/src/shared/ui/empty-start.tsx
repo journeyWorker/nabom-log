@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Item } from "./item.tsx";
 import { Button } from "./waiting-button.tsx";
 

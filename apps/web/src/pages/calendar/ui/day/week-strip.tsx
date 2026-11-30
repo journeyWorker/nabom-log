@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useMemo } from "react";
 import { EmotionFace, useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import {
   formatFullDate,
   monthOf,

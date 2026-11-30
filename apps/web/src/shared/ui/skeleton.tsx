@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 
 /**
  * Avara's `skeleton` (rect, shimmer) in the product's tokens: the room of what is being read, a quiet `muted` block at

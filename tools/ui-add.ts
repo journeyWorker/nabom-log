@@ -17,8 +17,8 @@
  * rewrites the `~/components/custom/`, `~/components/ui/` and `~/lib/` imports of the moved files to match, and the
  * `@radix-ui/react-<name>` imports to `radix-ui` (the one package of the web, in the root `catalog`); the
  * `@radix-ui/react-<name>` packages shadcn put in the web's `package.json` for them are taken out again. A
- * `src/shared/lib/utils.ts` that shadcn made is removed: `cn` comes from the `cn` package (`components.json`
- * `aliases.utils`). Exit codes: shadcn's own.
+ * `src/shared/lib/utils.ts` that shadcn made is removed: `cn` is `src/shared/lib/classes/cn.ts` (`components.json`
+ * `aliases.utils`), the `cn` package configured with the scales of tokens.css. Exit codes: shadcn's own.
  */
 import { spawnSync } from "node:child_process";
 import {

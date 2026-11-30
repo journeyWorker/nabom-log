@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FeedbackState } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort, dateOf } from "~/shared/lib/dates.ts";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/shared/ui/index.ts";
 import type { ShownReport } from "../model/use-sent-reports.ts";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Category } from "~/shared/api/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import {
   IconKindAnniversary,
   IconKindAppointment,

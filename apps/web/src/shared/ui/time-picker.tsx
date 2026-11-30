@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import { m } from "../i18n/index.ts";
 import { MINUTE_STEP, partsOfTime, timeOfParts, type ClockTime } from "../lib/clock.ts";

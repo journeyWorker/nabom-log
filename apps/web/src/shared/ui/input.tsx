@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 
 /**
  * A one-line field: Avara's `input` (default) in the product's tokens. A sheet of paper (`card`) with the 1px `border`

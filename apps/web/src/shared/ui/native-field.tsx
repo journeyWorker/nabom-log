@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { NativeSelect as BaseNativeSelect } from "./native-select.tsx";
 
 export { NativeSelectOption } from "./native-select.tsx";

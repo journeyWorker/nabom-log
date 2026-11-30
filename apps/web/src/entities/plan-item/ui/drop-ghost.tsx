@@ -1,6 +1,6 @@
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { lengthPx, toPx, toTime } from "../model/day-axis.ts";
 
 /**

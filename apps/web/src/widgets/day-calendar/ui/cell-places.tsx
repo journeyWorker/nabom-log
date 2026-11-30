@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RoutineColor } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { KIND_CHIP, KindCircle } from "~/entities/plan-item/index.ts";
 import { AcornSticker } from "~/shared/ui/art/index.ts";
 import { StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";

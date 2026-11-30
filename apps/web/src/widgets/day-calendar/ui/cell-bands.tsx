@@ -1,5 +1,5 @@
 import type { Category } from "~/shared/api/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import type { Band } from "../model/bands.ts";
 

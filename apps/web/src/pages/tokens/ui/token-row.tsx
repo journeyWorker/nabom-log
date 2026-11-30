@@ -1,6 +1,6 @@
 import type { AccessToken, TokenMode } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort, partsOf, todayOf } from "~/shared/lib/dates.ts";
 import { Button } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";

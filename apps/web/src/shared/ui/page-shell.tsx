@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 import { registerLeaveGuard } from "../lib/leave-guards.ts";
 import { useWindowClass } from "../lib/window/index.ts";
 import { useBackTo } from "../lib/use-back-to.ts";

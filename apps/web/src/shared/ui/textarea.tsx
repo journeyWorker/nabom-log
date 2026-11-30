@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 
 /** A field of several lines, with the face and the edge of `Input` (Avara has no field of several lines of its own). */
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {

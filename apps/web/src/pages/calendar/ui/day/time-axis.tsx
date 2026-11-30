@@ -16,7 +16,7 @@ import {
   type TimeBlock as Block,
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { addDays, formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";

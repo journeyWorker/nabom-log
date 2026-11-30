@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { useLogoutWaiting } from "~/shared/auth/index.ts";
 import { characters } from "~/shared/brand/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { Alert, Button } from "~/shared/ui/index.ts";
 import { useSignIn } from "../model/use-sign-in.ts";

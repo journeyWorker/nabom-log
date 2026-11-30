@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 
 /**
  * A tile of a plan's page (visual v4, 3.1): a quiet grey face, the corners of the group's ends 22px and the ones that meet a

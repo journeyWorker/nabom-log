@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 
 /**
  * The name of a section of a screen (the day's schedule, the routines, the mood): `text-subtitle` (17px), bold, and nothing

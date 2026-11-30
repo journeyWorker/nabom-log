@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Separator as SeparatorPrimitive } from "radix-ui";
 
 /** A 1px rule (shadcn's `radix-maia` separator on Radix `Separator`; Avara has none). It is decoration unless told not. */

@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 import { useCallback, useRef, type ComponentProps } from "react";
 import { IconChevronUp } from "./art/index.ts";

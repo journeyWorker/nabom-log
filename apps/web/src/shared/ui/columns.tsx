@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 
 /**
  * The frame of a screen that has more than one column (docs/design/service-v3/07-responsive.md 2.2). It is the same

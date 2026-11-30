@@ -4,7 +4,7 @@ import { Item } from "~/shared/ui/index.ts";
 import { useChildren, type Entry } from "~/entities/plan-item/index.ts";
 import { BonusMoment, useBonusMoment } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconRepeat, PenArrow } from "~/shared/ui/art/index.ts";

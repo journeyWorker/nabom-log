@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { AppBar, CELL_FACE, CELL_FRAME, MonthTiles, WeekdayRow } from "~/shared/ui/index.ts";
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import {
   formatFullDate,
   formatMonthHead,

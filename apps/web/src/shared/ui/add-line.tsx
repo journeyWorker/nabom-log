@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 import { IconPlus } from "./art/index.ts";
 import { InlineField } from "./inline-field.tsx";
 import { MotionRow } from "./motion/index.ts";

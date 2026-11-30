@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Label as LabelPrimitive } from "radix-ui";
 
 /** The name of a control (Radix `Label`: a double press on it selects no text). */

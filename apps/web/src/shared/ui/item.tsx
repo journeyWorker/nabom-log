@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { cloneElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { Pressable } from "./button.tsx";
 import { Spinner } from "./spinner.tsx";

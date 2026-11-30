@@ -150,6 +150,9 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     "apps/web/src/shared/ui/__seeded_gsap.ts":
       'import { gsap } from "gsap";\nexport const tween = gsap;\n',
   }),
+  seed("one-class-merge", {
+    "apps/web/src/shared/ui/__seeded_cn.ts": 'import { cn } from "cn";\nexport const merge = cn;\n',
+  }),
   seed("qa-only-at-qa-entry", {
     "apps/api/src/edge-http/__seeded_qa.ts": use("../app-layer-qa.ts"),
   }),

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 
 /** What the mark was last put at (in the root's own pixels), so a render that changed nothing leaves a glide that is under way alone. */
 interface Placed {

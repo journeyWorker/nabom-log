@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 
 import { Label } from "~/shared/ui/label";
 import { Separator } from "~/shared/ui/separator";

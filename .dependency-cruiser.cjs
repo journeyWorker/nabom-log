@@ -247,6 +247,14 @@ module.exports = {
       to: { path: npm("gsap|@gsap/[a-z0-9-]+") },
     },
     {
+      name: "one-class-merge",
+      comment:
+        "classes are merged by apps/web/src/shared/lib/classes/cn.ts, the `cn` package configured with the scales of tokens.css (shadow-raised, rounded-control, text-caption, ...); the package itself, which knows Tailwind's own steps only, is imported there and nowhere else (components.json `aliases.utils` points shadcn there too).",
+      severity: "error",
+      from: { path: "^apps/web/", pathNot: "^apps/web/src/shared/lib/classes/cn\\.ts$" },
+      to: { path: npm("cn") },
+    },
+    {
       name: "qa-only-at-qa-entry",
       comment:
         "the test sign-in and the request clock exist on the DEV Worker only: the code of them (apps/api/src/app-layer-qa.ts, packages/adapters/src/account-better-auth/qa.ts, apps/web/src/pages/login/ui/qa-login.tsx) is imported by the dev entry (apps/api/src/main-qa.ts) and by the login page's build-time switch, and by nothing else, so the production entry cannot reach it.",

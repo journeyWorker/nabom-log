@@ -14,7 +14,7 @@
   "rtl": false,
   "aliases": {
     "components": "~/shared",
-    "utils": "cn",
+    "utils": "~/shared/lib/classes",
     "ui": "~/shared/ui",
     "lib": "~/shared/lib",
     "hooks": "~/shared/lib"

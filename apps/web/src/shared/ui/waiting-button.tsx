@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import type * as React from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { lockForm, scopeOf } from "../lib/form-lock.ts";
 import { Button as BaseButton } from "./button.tsx";
 import { Spinner } from "./spinner.tsx";

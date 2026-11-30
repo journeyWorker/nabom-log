@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 
 /** The length of the room a form gives to what the person made: 200ms. */
 const SLOT_SECONDS = 0.2;

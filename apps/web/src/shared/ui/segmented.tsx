@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { RadioGroup } from "radix-ui";
 import { useEffect, useRef } from "react";
 import { GlideMark } from "./motion/glide.tsx";

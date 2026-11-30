@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 import { Switch as SwitchPrimitive } from "radix-ui";
 
 /**

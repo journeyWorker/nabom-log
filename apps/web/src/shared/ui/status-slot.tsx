@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { m } from "../i18n/index.ts";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 import { IconAlert, IconInfo, IconWifiOff } from "./art/index.ts";
 import { BottomSheet } from "./bottom-sheet.tsx";
 import { DrawerTitle } from "./bottom-sheet.tsx";

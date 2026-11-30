@@ -2,7 +2,7 @@ import { useState } from "react";
 import { photoFileUrl } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { useConnectionReturns } from "~/shared/lib/window/index.ts";
 import { usePendingPhotoUrl } from "~/shared/outbox/index.ts";
 import { IconPhoto, IconWifiOff } from "~/shared/ui/art/index.ts";

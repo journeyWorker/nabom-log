@@ -1,5 +1,5 @@
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShortWeekday } from "~/shared/lib/dates.ts";
 import { BottomSheet, DrawerTitle, Pressable } from "~/shared/ui/index.ts";
 import { awayText, type UpcomingDay } from "../model/upcoming.ts";

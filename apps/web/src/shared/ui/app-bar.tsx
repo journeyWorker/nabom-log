@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cx } from "../lib/cx.ts";
+import { cx } from "../lib/classes/index.ts";
 import { IconArrowLeft, IconClose } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
 import { Pressable } from "./button.tsx";

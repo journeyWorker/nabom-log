@@ -1,5 +1,5 @@
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 
 /** The counts of a month the line is made of: the plans of its days that have come, and what was done. */
 export interface PlanCounts {

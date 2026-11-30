@@ -5,7 +5,7 @@ import { EmotionFace } from "~/entities/day-record/index.ts";
 import { summarize, type Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/cx.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { partsOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { IconPhoto, PenArrow } from "~/shared/ui/art/index.ts";
 import { CellWeather, newsWords } from "~/features/weather/index.ts";

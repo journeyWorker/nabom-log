@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "../lib/classes/index.ts";
 
 import { Button } from "~/shared/ui/button";
 import { Input } from "~/shared/ui/input";

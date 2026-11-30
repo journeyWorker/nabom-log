@@ -92,7 +92,10 @@ describe("app.calendar.05: a month that cannot be read", () => {
     serverFailsReadsOf('"endOn"');
     await openApp("/calendar");
     // the months are one scroll and each month that is drawn says it could not be read (how many are drawn is the window's size and when it was measured): the first of them is what is looked at
-    expect((await screen.findAllByText(m.calendar_load_title())).length).toBeGreaterThan(0);
+    // a read the server refuses is asked once more a second later (the one retry of the app's reads, TanStack's first delay of 1000ms) and only then is the month said not to be read: 975 to 1013ms after the launch returned, over findBy's second
+    expect(
+      (await screen.findAllByText(m.calendar_load_title(), {}, { timeout: 8000 })).length,
+    ).toBeGreaterThan(0);
     expect(screen.getAllByRole("button", { name: m.common_retry() }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: m.common_next_month() })).toBeTruthy();
   });

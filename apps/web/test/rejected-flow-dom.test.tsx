@@ -8,6 +8,7 @@ import {
   goOnline,
   requestsSent,
   mockState,
+  keptReadsAreOld,
   openApp,
   refusedWrites,
   restoreConnection,
@@ -235,6 +236,8 @@ describe("app.rejected.06: another account", () => {
     await refusedOfFirst();
     await openApp("/rejected");
     await screen.findByText("앞 계정의 일정");
+    // the login lapsed while the app was closed: what the device kept is old, so the server is asked who is signed in
+    await keptReadsAreOld();
     mockState().session = "none";
     await openApp("/rejected");
     await screen.findByRole("button", { name: m.auth_google() });
@@ -251,6 +254,8 @@ describe("app.rejected.06: another account", () => {
     expect(await rowsIn(storeNameOf(OWNER), "rejected")).toHaveLength(1);
     expect(await rowsIn(storeNameOf("usr_other"), "rejected")).toEqual([]);
 
+    // the first account signs in again later: what the device kept of the second is old, so the server is asked who is signed in
+    await keptReadsAreOld();
     serverBackToMock();
     await openApp("/rejected");
     expect(await screen.findByText("앞 계정의 일정")).toBeTruthy();

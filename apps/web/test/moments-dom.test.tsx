@@ -6,6 +6,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import {
+  keptReadsAreOld,
   mockState,
   openApp,
   refusedWrites,
@@ -118,11 +119,15 @@ describe("insight.moments.07: what is taken away from a day", () => {
       { timeout: 6000 },
     );
     await sent();
+    // the person comes back later: what the device kept of the album is old, so it is read again
+    await keptReadsAreOld();
     await openApp(`/album?m=${month}`);
-    // the card that stayed is there, so the list was read
+    // the card that stayed is there, and the cards the server no longer has go once the list is read again
     await screen.findByRole("button", { name: cardOf(PHOTOS_AND_DIARY) });
-    expect(screen.queryByRole("button", { name: cardOf(PHOTO_ONLY) })).toBeNull();
-    expect(screen.queryByRole("button", { name: cardOf(DIARY_ONLY) })).toBeNull();
+    await waitFor(() => {
+      expect(screen.queryByRole("button", { name: cardOf(PHOTO_ONLY) })).toBeNull();
+      expect(screen.queryByRole("button", { name: cardOf(DIARY_ONLY) })).toBeNull();
+    });
   });
 });
 

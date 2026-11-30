@@ -12,6 +12,8 @@ import {
   mockState,
   openApp,
   screen,
+  leaveApp,
+  untilReadsHaveLanded,
   useApp,
   waitFor,
   waitingWrites,
@@ -202,4 +204,19 @@ describe("app.offline.33: the app goes to the back or away", () => {
       await waitFor(async () => expect(await savedText()).toContain("two"), { timeout: 500 });
     },
   );
+
+  test("app.offline.33: a calendar seen and left at once is on the device: the next open with no connection draws the month, not the reason it could not", async () => {
+    await openApp("/calendar");
+    // the month is drawn with its plans: the reads landed (a day with plans says how many)
+    await untilReadsHaveLanded();
+    await waitFor(async () =>
+      expect((await todayCell()).getAttribute("aria-label")).toMatch(/일정 \d+개/),
+    );
+    // the app is left at once: the reads landed a moment ago, and the app's own second before a save has not run out
+    await leaveApp();
+    cutConnection();
+    await openApp("/calendar");
+    expect((await todayCell()).getAttribute("aria-label")).toMatch(/일정 \d+개/);
+    expect(screen.queryByText(m.calendar_load_title())).toBeNull();
+  });
 });

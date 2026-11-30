@@ -38,6 +38,8 @@ export { device, screen, waitFor, within };
 const SCENARIO_KEY = "nabom.mock.scenario";
 const server = setupServer(...handlers);
 let closeLaunch: (() => void) | undefined;
+/** Resolves once the open launch's own connection to the device's store has done what was asked of it before: none while no launch is open. */
+let storeIsQuiet: (() => Promise<unknown>) | undefined;
 
 /** The mock server's memory as the test sees it. */
 export const mockState = (): MockState => getState(todayOf());
@@ -316,9 +318,26 @@ const savedRows = async (): Promise<ReadonlyArray<CacheRowOnDevice>> =>
 const savedReads = async (): Promise<string> =>
   (await savedRows()).map((row) => row.value).join("\n");
 
-/** Waits until the device's copy of the reads holds `text` (the app saves a moment after it reads). */
-export const waitUntilSaved = (text: string): Promise<void> =>
-  waitFor(async () => expect(await savedReads()).toContain(text), { timeout: 4000 });
+/**
+ * The reads the screens of the open launch asked for have landed (none is on its way): what a person has seen is what
+ * was read, and a read still on its way is not one that a closed app can show.
+ */
+export const untilReadsHaveLanded = async (): Promise<void> => {
+  // dynamic on purpose, as `openApp`'s are: the query client is the open launch's own
+  const { queryClient } = await import("~/app/query-client.ts");
+  await waitFor(() => expect(queryClient.isFetching()).toBe(0), { timeout: 4000, interval: 5 });
+};
+
+/**
+ * Waits until the device's copy of the reads holds `text`, as a person leaves the app (`leaveApp`) once the reads the
+ * screens asked for have landed: the calendar's month comes after the day's, and a copy that holds the day is not yet
+ * the copy of what the person saw.
+ */
+export const waitUntilSaved = async (text: string): Promise<void> => {
+  await untilReadsHaveLanded();
+  await leaveApp();
+  await waitFor(async () => expect(await savedReads()).toContain(text), { timeout: 4000 });
+};
 
 /** Whether the device's copy of the reads holds `text` now. */
 export const deviceHolds = async (text: string): Promise<boolean> =>
@@ -329,6 +348,8 @@ export const deviceHolds = async (text: string): Promise<boolean> =>
  * 30 seconds, and a test that opens the app twice in a moment would otherwise never ask).
  */
 export const keptReadsAreOld = async (): Promise<void> => {
+  // the app is left first: what it had read and not yet saved is saved before the rows are aged, not over them
+  await leaveApp();
   const rows = (await rowsInTable("queryCache")) as ReadonlyArray<CacheRowOnDevice>;
   const meta = rows.find((each) => each.key === CACHE_META);
   const reads = rows.filter((row) => row.key.startsWith("q:"));
@@ -345,6 +366,8 @@ export const keptReadsAreOld = async (): Promise<void> => {
 
 /** The app was last opened `days` ago, as far as the device's copy of the reads knows. */
 export const lastOpenedDaysAgo = async (days: number): Promise<void> => {
+  // the app is left first, as above: its save stamps the copy as opened now, which must not come after this
+  await leaveApp();
   const row = (
     (await rowsInTable("queryCache")) as ReadonlyArray<{ key: string; value: string }>
   ).find((each) => each.key === CACHE_META);
@@ -380,6 +403,7 @@ export const useApp = (): void => {
     // the screens are unmounted first: what they write as they close (a draft, a text still being typed) goes to a store still open
     cleanup();
     closeLaunch?.();
+    storeIsQuiet = undefined;
     deviceReadsAgain();
     server.resetHandlers();
     device.reduceMotion(false);
@@ -396,16 +420,38 @@ export interface Opened {
 }
 
 /**
- * One launch of the app at `path`: what was open is closed first. It returns when the first screen is the screen: the
- * router has done its first load, so the frame drawn while the app opens (it stays at least `pendingMinMs`, half a
- * second, on purpose) is gone. A test's own clocks (the second a `findBy…` waits) start here, not half a second in, and
- * a test that clicks a cell is not clicking a place the screen is about to replace. A test of that frame itself says
- * `{ frame: true }` and gets the launch as it begins.
+ * A person leaves the app (swipes it away, goes to another one): the page is hidden and then left (`visibilitychange`,
+ * `pagehide`, the two things a device says of it). The app answers by saving the reads that landed since its last save
+ * at once and not a second later (`restoreQueryCache`), because a closed app shows the last copy that was saved. A test
+ * that says the device keeps what was seen, and then opens the app again, leaves it so: the copy of the closed app is
+ * not whatever the timer had reached.
+ */
+export const leaveApp = async (): Promise<void> => {
+  act(() => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+    Reflect.deleteProperty(document, "visibilityState");
+    window.dispatchEvent(new Event("pagehide"));
+  });
+  // the save is a transaction of the app's own connection: a read through it is asked after it, so it answers after it (a store that does not answer is not waited for)
+  await Promise.race([storeIsQuiet?.(), delay(2000)]);
+};
+
+/**
+ * One launch of the app at `path`: what was open is left as a person leaves it (`leaveApp`: what it read is saved, as a
+ * closed app shows the last copy that was saved) and closed first. A test that means time passed between two launches
+ * says so (`keptReadsAreOld`): a read the device kept from a moment ago is fresh, and is not asked again. It returns
+ * when the first screen is the screen: the router has done its first load, so the frame drawn while the app opens (it
+ * stays at least `pendingMinMs`, half a second, on purpose) is gone. A test's own clocks (the second a `findBy…`
+ * waits) start here, not half a second in, and a test that clicks a cell is not clicking a place the screen is about
+ * to replace. A test of that frame itself says `{ frame: true }` and gets the launch as it begins.
  */
 export const openApp = async (
   path = "/",
   options: { readonly frame?: boolean } = {},
 ): Promise<Opened> => {
+  if (storeIsQuiet !== undefined) await leaveApp();
+  storeIsQuiet = undefined;
   cleanup();
   closeLaunch?.();
   window.history.replaceState(null, "", path);
@@ -423,6 +469,7 @@ export const openApp = async (
     // a closed app saves nothing more: its store is closed, so its late writes of the kept reads go nowhere
     launched.closeDeviceStore();
   };
+  storeIsQuiet = () => launched.openStore()?.store.queryCache.count() ?? Promise.resolve();
   const user = userEvent.setup();
   render(<Providers start={start} />);
   if (options.frame !== true) {

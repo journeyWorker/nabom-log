@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:38:34.783968Z",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "kind": "review",
+  "pin": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.83: with reduced motion a step is in its place at once and the pile never turns through an angle > app.design.83: no frame of the step is off its place, and the cards behind the front one stand at ±6° from the first frame"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "44349265e4c494b99b4e5d5b892d2824c6a78d9ad07ceb345608dcfc24004974",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PHQ7WZ662VNK06S3YNZD5R",
+  "reviewer": "Review3",
+  "scenario_id": "app.design.83",
+  "schema": 2,
+  "worktree_dirty": false
+}

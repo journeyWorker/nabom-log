@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:38:24.179739Z",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "kind": "review",
+  "pin": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.81: a day's pile opens its photos large, and a slide or ‹ › goes to the next > app.design.81: the day of three photos shows the third after 다음 사진 twice, and the day of one photo has no way to another"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "4584de415e49c4b1fd3d4469d5f730b5c3039f599dfe6c367c3d011aa3bd60b2",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PHPXHKEEJ6X51MJGRRFSKE",
+  "reviewer": "Review3",
+  "scenario_id": "app.design.81",
+  "schema": 2,
+  "worktree_dirty": false
+}

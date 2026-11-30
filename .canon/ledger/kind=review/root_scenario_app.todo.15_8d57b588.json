@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:38:39.996619Z",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "kind": "review",
+  "pin": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the 할 일 tab's two columns > app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the tile's face on the card"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "18615931aa49f4523e3332c76840aca116464c1157b1bab63bf35622d2dda1cf",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PHQCZWMYR93FGRQYR4ZB8T",
+  "reviewer": "Review3",
+  "scenario_id": "app.todo.15",
+  "schema": 2,
+  "worktree_dirty": false
+}

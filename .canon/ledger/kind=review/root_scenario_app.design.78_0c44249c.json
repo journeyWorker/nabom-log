@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:38:09.429572Z",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "kind": "review",
+  "pin": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.78: a row of a list the person orders is carried by its handle and let go two rows down > app.design.78: it lifts, the rows it passes make room, and the order is given once, where it was let go"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "75e80aa8a6150f01a93213d0ae8c232cd92d77fcfcc65ffcb6c39df4ad1465b3",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PHPF4NHFN1F1B6G73Y9J7C",
+  "reviewer": "Review3",
+  "scenario_id": "app.design.78",
+  "schema": 2,
+  "worktree_dirty": false
+}

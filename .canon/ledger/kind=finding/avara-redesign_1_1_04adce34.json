@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:42:37.228991Z",
+  "change_id": "avara-redesign",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "disposition": "open",
+  "file_ref": "apps/web/src/pages/album/ui/day-viewer.tsx:18-23",
+  "introduced_by": "aeb65de8cf90e02e8265f438e53ec335cddd3565",
+  "kind": "finding",
+  "review_id": "01M8PHPXHKEEJ6X51MJGRRFSKE",
+  "reviewed_sha": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "reviewer": "Review3",
+  "round": 1,
+  "scenario_ids": [
+    "app.design.81"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "DayViewer shows 1/3 then jumps to 1/5 on async useDayPhotos load even though MomentCard already knows total count (card.photos.length + card.morePhotos); violates D40 and data meaning",
+  "worktree_dirty": false
+}

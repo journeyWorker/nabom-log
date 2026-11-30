@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:38:29.356956Z",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "kind": "review",
+  "pin": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.82: a photo going up shows how far it has gone > app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, and the ring is the same value",
+          "junit:app.design.82: the album's wall reads its days along the rows, the latest first, and a photo going up shows how far it has gone > app.design.82: the bricks are in the order of the days in a grid placed along its rows, not columns that run down"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "ece463f5cb38d08ba3e76a41b763bf6967f7c9d8dc7fd7f9c2e4ba317055ee62",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PHQ2KCSPZBYT6QG7R6SBDK",
+  "reviewer": "Review3",
+  "scenario_id": "app.design.82",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -109,7 +109,7 @@ Feature: app design
   Scenario: 두 테마 모두 글자 쌍은 4.5:1 이상이고 표시는 3:1 이상이며 누르는 부품과 화면의 누를 곳은 44px 이상이다
     Given 토큰 파일의 두 테마와 누르는 부품과 모든 화면이다
     When 대비 검사를 돌리고 누를 곳의 높이를 본다
-    Then 모든 쌍이 밝은 테마와 어두운 테마에서 통과하고 채운 초록은 두 테마 모두 400이고 그 가장자리는 600이며 초록 글자는 밝은 테마 700이고 어두운 테마 400이며 버튼과 아이콘 버튼과 눌림 칸과 줄과 화면의 누를 곳은 44px 이상이다
+    Then 모든 쌍이 밝은 테마와 어두운 테마에서 통과하고 채운 초록은 두 테마 모두 400이며 초록 글자는 밝은 테마 700이고 어두운 테마 400이며 버튼과 아이콘 버튼과 눌림 칸과 줄과 화면의 누를 곳은 44px 이상이다
 
   # canon: {"schema":1,"at":"2026-11-27T04:10:11Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
   @subject:app
@@ -924,3 +924,69 @@ Feature: app design
     Given 지난달 24일에 사진이 다섯 장 있어 사진첩 카드는 세 장의 더미와 +2이고 그날의 사진 목록은 늦게 온다
     When 더미를 눌러 크게 열고 다음 사진을 세 번 누른 뒤 목록이 온다
     Then 연 첫 프레임부터 5장 중 1번째와 썸네일 다섯이고 아직 안 온 사진의 자리는 기다리는 자리이며 4번째로 간 뒤 목록이 와도 5장 중 4번째이고 썸네일은 다섯이다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:44:13Z","actor":{"agent_id":"Redesign4","session_id":"Redesign4"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F10
+  @app.design.85
+  Scenario: 동네 찾기에 마포를 적으면 마포구만 남고 화살표와 Enter로 고르면 날씨의 동네가 마포구가 된다
+    Given 412px 화면의 설정에서 날씨의 동네를 고르는 화면이 열려 있다
+    When 동네 찾기 칸에 마포를 적고 아래 화살표와 Enter를 누른다
+    Then 목록에는 서울특별시의 마포구 한 줄만 남고 칸의 포커스는 그대로이며 Enter 뒤 날씨 설정의 동네가 마포구이고 다시 열면 마포구 줄이 고른 모양이다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:44:24Z","actor":{"agent_id":"Redesign4","session_id":"Redesign4"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F10
+  @app.design.86
+  Scenario: 로그인 화면은 가운데 카드에 Google 단추 하나만 있고 이메일과 비밀번호 칸이 없으며 초대받지 않은 계정은 원인을 말하는 알림 카드를 본다
+    Given 로그아웃한 사람과 초대받지 않은 Google 계정으로 돌아온 사람이다
+    When 로그인 화면을 연다
+    Then 가운데 카드에 앱 이름과 Google 단추 하나만 있고 이메일과 비밀번호 칸과 가입 줄이 없으며 초대받지 않은 사람에게는 원인을 말하는 알림 카드와 다른 계정으로 로그인 단추가 있다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:44:34Z","actor":{"agent_id":"Redesign4","session_id":"Redesign4"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F10
+  @app.design.87
+  Scenario: 설정은 이름 카드 아래 줄 묶음 카드이고 하루 시작 시각은 시간 칸에서 화살표 키만으로 오전 5시로 바꿔 저장하면 설정 줄과 하루의 축이 오전 5시가 된다
+    Given 설정이 열려 있고 하루 시작 시각이 오전 6시이다
+    When 이름 카드와 줄 묶음 카드를 보고 하루 시작 시각을 열어 시간 칸에서 위 화살표를 한 번 누르고 저장을 누른다
+    Then 설정 맨 위는 이름이 든 카드이고 줄은 묶음마다 카드이며 시간 칸은 오전 5시를 고른 줄로 읽히고 설정의 줄과 하루 보기의 첫 시각이 오전 5시가 된다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:44:42Z","actor":{"agent_id":"Redesign4","session_id":"Redesign4"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F10
+  @app.design.88
+  Scenario: 만든 접근 키의 복사가 막히면 직접 복사하는 길을 말하고 복사되면 단추가 복사했어요라고 말한 뒤 2초 뒤 돌아온다
+    Given 접근 키를 막 만들어 값이 보이고 한 번은 기기가 복사를 막는다
+    When 복사를 누른다
+    Then 막히면 값을 눌러 직접 복사하라는 안내가 보이고 복사되면 단추가 복사했어요로 바뀌었다가 2초 뒤 복사로 돌아오며 복사한 뒤 닫으면 묻지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:44:51Z","actor":{"agent_id":"Redesign4","session_id":"Redesign4"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F10
+  @app.design.89
+  Scenario: 설정을 주소로 여는 동안 이름 카드와 줄 묶음 자리의 틀이 서고 가져오기는 걸음마다 한 화면이며 머리의 점이 몇째 걸음인지 말한다
+    Given 서버의 답이 늦고 가져오기에 고를 파일이 있다
+    When 설정을 주소로 열고 가져오기에서 파일을 고른다
+    Then 설정의 틀은 이름 카드와 줄 묶음 자리의 스켈레톤이고 가져오기의 머리 점은 4단계 중 1단계에서 미리보기의 2단계로 바뀌며 걸음마다 한 화면만 보인다
+
+  # canon: {"schema":1,"at":"2026-11-30T15:45:06Z","actor":{"agent_id":"Redesign4","session_id":"Redesign4"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F12
+  @app.design.90
+  Scenario: 공용 부품 폴더가 내보내는 부품 가운데 화면이 쓰지 않는 것이 생기면 검사가 실패한다
+    Given 공용 부품 폴더의 내보내는 이름들과 화면 코드다
+    When 화면이 하나도 쓰지 않는 부품을 내보내는 목록에 넣는다
+    Then 검사가 그 이름을 쓰는 곳이 없는 부품으로 알린다

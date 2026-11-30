@@ -8,7 +8,7 @@ Feature: app daystart
   @app.daystart.01
   Scenario: 하루 시작 시각을 오전 5시로 고르면 설정 줄이 오전 5시가 되고 하루 보기의 축이 오전 5시에서 시작한다
     Given 설정이 열려 있고 하루 시작 시각이 오전 6시이다
-    When 하루 시작 시각에서 오전 5시를 고른다
+    When 하루 시작 시각의 시간 칸에서 오전 5시를 고르고 저장을 누른다
     Then 설정의 줄이 오전 5시가 되고 하루 보기의 시각 이름이 오전 5시부터 시작한다
 
   # canon: {"schema":1,"at":"2026-11-29T07:31:04Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
@@ -16,10 +16,10 @@ Feature: app daystart
   @case:failure
   @flow:day-start.F1
   @app.daystart.02
-  Scenario: 하루 시작 시각을 정하지 못하면 앞의 값이 남고 안내가 있으며 정하는 동안 고르는 줄은 눌리지 않는다
+  Scenario: 하루 시작 시각을 정하지 못하면 앞의 값이 남고 안내가 있으며 정하는 동안 시간 칸과 저장은 눌리지 않는다
     Given 설정의 하루 시작 시각이 열려 있고 서버가 쓰기를 받지 못한다
-    When 오전 5시를 누른다
-    Then 안내가 나오고 선택은 앞의 오전 6시에 남으며 쓰는 동안 줄들은 눌리지 않는다
+    When 시간 칸에서 오전 5시를 고르고 저장을 누른다
+    Then 안내가 나오고 선택은 앞의 오전 6시에 돌아오며 쓰는 동안 시간 칸은 비활성이고 저장은 기다린다
 
   # canon: {"schema":1,"at":"2026-11-29T07:31:25Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
   @subject:day-start

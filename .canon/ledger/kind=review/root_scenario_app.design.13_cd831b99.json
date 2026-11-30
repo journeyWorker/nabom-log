@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:38.175254Z",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "kind": "review",
+  "pin": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: Radix imported from shared/ui, where it belongs, is not reported",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: headless-base (@internationalized, even in shared/ui): the check fails and names the file that imports it",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: headless-base (Base UI in a screen): the check fails and names the file that imports it",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: headless-base (Radix in a screen): the check fails and names the file that imports it",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: headless-base (React Aria, even in shared/ui): the check fails and names the file that imports it",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: headless-base (react-day-picker in a screen): the check fails and names the file that imports it",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: headless-base (the wheel picker outside its adapter): the check fails and names the file that imports it",
+          "junit:app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported > app.design.13: the seeds of headless-base are the inputs of React Aria in shared/ui, @internationalized, Base UI in a screen, Radix in a screen, react-day-picker in a screen and the wheel picker outside its adapter"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "f678944ef6f98f7944592a9f45ed369c8aa50d19ea82cdfe59de3b0b76f1e467",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8P8977ZKQGNX0MP3QJ9Z3D5",
+  "reviewer": "Review0-2",
+  "scenario_id": "app.design.13",
+  "schema": 2,
+  "worktree_dirty": false
+}

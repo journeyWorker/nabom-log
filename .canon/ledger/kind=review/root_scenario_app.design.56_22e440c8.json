@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:38.175254Z",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "kind": "review",
+  "pin": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.56: Base UI is imported only by the shared/ui files not yet replaced > app.design.56: a file of the list of the 20 (bottom-sheet.tsx) that imports Base UI is not reported, and its twin of another name is",
+          "junit:app.design.56: Base UI is imported only by the shared/ui files not yet replaced > app.design.56: a new part file that imports Base UI is reported by name",
+          "junit:app.design.56: Base UI is imported only by the shared/ui files not yet replaced > app.design.56: the real tree imports Base UI from the list alone"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "4e608c07fe99f2929e9df99effb883e6d818216d16b775e319e1d1e33c0d4c10",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8P8977ZKQGNX0MP3QJ9Z3D5",
+  "reviewer": "Review0-2",
+  "scenario_id": "app.design.56",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:38.175254Z",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "kind": "review",
+  "pin": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.57: a tilt is a decoration and no check reports it > app.design.57: a tilted element in a screen is reported by no rule of the check"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "657a2418834aff0bc2bf58c5c03a13b47e6f48e2e5bc172774b0866a1115f7f3",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8P8977ZKQGNX0MP3QJ9Z3D5",
+  "reviewer": "Review0-2",
+  "scenario_id": "app.design.57",
+  "schema": 2,
+  "worktree_dirty": false
+}

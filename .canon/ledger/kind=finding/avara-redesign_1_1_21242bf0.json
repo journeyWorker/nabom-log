@@ -1,0 +1,29 @@
+{
+  "actor": {
+    "agent_id": "Redesign0",
+    "role": "implementer",
+    "session_id": "Redesign0"
+  },
+  "at": "2026-11-30T12:54:48.965694Z",
+  "change_id": "avara-redesign",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "disposition": "fixed",
+  "file_ref": ".canon/specs/kind=feature/area=app/design.feature:86-90",
+  "introduced_by": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "kind": "finding",
+  "reason": "app.design.08 text no longer asks for no tilt (D93); evidence re-recorded",
+  "resolution_code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "resolution_sha": "258d2617500376cc0d8b7a75350bb43b90768fd2",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "reviewer": "Review0-2",
+  "round": 1,
+  "scenario_ids": [
+    "app.design.08"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "Spec fidelity: app.design.08 When/Then still requires no tilt (기울기), contradicting D93, app.design.57, and its updated test in tools/test/design-shape-color.test.ts. Blast radius: scenario text only; no screen files changed.",
+  "worktree_dirty": false
+}

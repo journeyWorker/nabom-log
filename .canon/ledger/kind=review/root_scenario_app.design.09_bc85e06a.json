@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:38.175254Z",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "kind": "review",
+  "pin": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.09: a shape or a colour outside its role is reported > app.design.09: Sunday's colour in a plan's row, an error's red on a plain line and a filled red button on a screen are reported",
+          "junit:app.design.09: a shape or a colour outside its role is reported > app.design.09: a corner of the scale and a bare corner in a screen are reported with their file and line; the roles are not",
+          "junit:app.design.09: a shape or a colour outside its role is reported > app.design.09: a palette step, a Tailwind colour and a variable of the palette in a screen are reported; a role is not",
+          "junit:app.design.09: a shape or a colour outside its role is reported > app.design.09: the same colour in a calendar date file and on an alert line is not reported"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "09561d85a3921c76e396d761c72b85847c5c382b5b5304c7cfdbfa22833bfd44",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8P8977ZKQGNX0MP3QJ9Z3D5",
+  "reviewer": "Review0-2",
+  "scenario_id": "app.design.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

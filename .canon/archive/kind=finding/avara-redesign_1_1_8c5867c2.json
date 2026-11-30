@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:33.512170Z",
+  "change_id": "avara-redesign",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "disposition": "open",
+  "file_ref": ".canon/specs/kind=feature/area=app/design.feature:86-90",
+  "introduced_by": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "kind": "finding",
+  "reviewed_sha": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "reviewer": "Review0-2",
+  "round": 1,
+  "scenario_ids": [
+    "app.design.08"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "Spec fidelity: app.design.08 When/Then still requires no tilt (기울기), contradicting D93, app.design.57, and its updated test in tools/test/design-shape-color.test.ts. Blast radius: scenario text only; no screen files changed.",
+  "worktree_dirty": false
+}

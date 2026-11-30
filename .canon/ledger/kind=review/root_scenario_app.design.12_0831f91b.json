@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:38.175254Z",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "kind": "review",
+  "pin": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.12: the web stands on Radix and nothing of React Aria or gsap is left > app.design.12: no file of apps/web names react-aria, react-stately, @internationalized or gsap, and its package lists radix-ui and none of them",
+          "junit:app.design.12: the web stands on Radix and nothing of React Aria or gsap is left > app.design.12: the question finds what is left when something is left",
+          "junit:app.design.12: the web stands on Radix and nothing of React Aria or gsap is left > app.design.12: the real tree has no finding of the headless-base or the one-animation-library rule",
+          "junit:app.design.12: what a person did before the new parts is done with them > app.design.12: the question before a deletion is answered with 취소 (nothing is deleted) and then with 삭제 (the plan is gone)",
+          "junit:app.design.12: what a person did before the new parts is done with them > app.design.12: the row of a plan is checked from the day and the server has it done",
+          "junit:app.design.12: what a person did before the new parts is done with them > app.design.12: the sheet of 미루기 opens from a plan's detail and closes with Esc without moving the plan, and 내일 moves it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "84fa1a9b008a8f80c219658a06f1d68c1aca9c89b8f637b2ad50e908c233adc8",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8P8977ZKQGNX0MP3QJ9Z3D5",
+  "reviewer": "Review0-2",
+  "scenario_id": "app.design.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review0-2",
+    "role": "reviewer",
+    "session_id": "Review0-2"
+  },
+  "at": "2026-11-30T12:53:38.175254Z",
+  "code_tree": "95620bd84d25a9a2db88cc359db124aad3daca7e",
+  "kind": "review",
+  "pin": "dd5052b612234e844c5c7be2e198aa4b8d7586e6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.59: the Radix imports of an item are radix-ui's > app.design.59: a file with no Radix import is left as it is",
+          "junit:app.design.59: the Radix imports of an item are radix-ui's > app.design.59: a namespace import and a named one become one radix-ui line, and the named part is used through its namespace"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "38976ac636940c0178927b5f62db82b2a78d614145beab1cfc182dbb3b4a8f09",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8P8977ZKQGNX0MP3QJ9Z3D5",
+  "reviewer": "Review0-2",
+  "scenario_id": "app.design.59",
+  "schema": 2,
+  "worktree_dirty": false
+}

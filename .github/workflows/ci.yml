@@ -88,14 +88,19 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun tools/check-atip.ts
 
-  # The web tests again on the clock of 01:30 KST (apps/web/test/support/test-clock.ts): from midnight to the day's start the
-  # person's day is yesterday's, and what breaks only then breaks here. A job of its own, beside `check`, so the time of a run
-  # is the longer of the two. The tests that start a real Chrome are the `e2e` job.
+  # The web tests again on fixed clocks (apps/web/test/support/test-clock.ts): 01:30 KST, when the person's day is still
+  # yesterday's, and 05:59, the minute before the day starts. What breaks only then breaks here. Jobs of their own, beside
+  # `check`, so the time of a run is the longest of them. The tests that start a real Chrome are the `e2e` job.
   web-dawn:
+    name: web-dawn (${{ matrix.now }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        now: ["2026-11-30T01:30:00+09:00", "2026-11-30T05:59:00+09:00"]
     env:
-      NABOM_TEST_NOW: "2026-11-30T01:30:00+09:00"
+      NABOM_TEST_NOW: ${{ matrix.now }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

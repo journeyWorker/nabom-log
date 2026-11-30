@@ -49,12 +49,14 @@ function Column<Value extends string>({
     options.findIndex((option) => option.value === value),
   );
 
-  /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press */
+  /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press (a first line that is already in the middle, index 0, is drawn too) */
   useLayoutEffect(() => {
     const element = list.current;
-    if (element === null || Math.abs(element.scrollTop - at * LINE) < 1) return;
-    element.style.scrollBehavior = drawn.current ? "" : "auto";
-    element.scrollTop = at * LINE;
+    if (element === null) return;
+    if (Math.abs(element.scrollTop - at * LINE) >= 1) {
+      element.style.scrollBehavior = drawn.current ? "" : "auto";
+      element.scrollTop = at * LINE;
+    }
     drawn.current = true;
   }, [at]);
   useEffect(() => () => clearTimeout(settle.current), []);

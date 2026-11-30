@@ -156,25 +156,6 @@ describe("app.design.09: a shape or a colour outside its role is reported", () =
     expect(found(noPrimitiveColor, wrong).map(({ line }) => line)).toEqual([1, 2, 3]);
   });
 
-  test("app.design.57: a tilted element in a screen is reported by no rule of the check", () => {
-    const tilted = tree({
-      "apps/web/src/pages/seeded/ui/tilt.tsx":
-        'export const A = () => <h1 className="-rotate-1 rotate-3 md:-rotate-[7deg]" />;\n',
-    });
-    expect(RULES.map((rule) => rule.id)).not.toContain("no-decorative-rotate");
-    for (const rule of [radiusRoles, noPrimitiveColor]) expect(found(rule, tilted)).toEqual([]);
-  });
-
-  test("app.design.58: a palette step left in a file that was brought in (shared/ui/avara) is reported with its file and line", () => {
-    const brought = tree({
-      "apps/web/src/shared/ui/avara/card.tsx":
-        'export const A = () => <div className="bg-card" />;\nexport const B = () => <div className="bg-indigo-500 text-emerald-600" />;\n',
-    });
-    expect(
-      found(noPrimitiveColor, brought).map(({ rule, path, line }) => `${rule} ${path}:${line}`),
-    ).toEqual(["no-primitive-color apps/web/src/shared/ui/avara/card.tsx:2"]);
-  });
-
   test("app.design.09: Sunday's colour in a plan's row, an error's red on a plain line and a filled red button on a screen are reported", () => {
     const wrong = tree({
       "apps/web/src/entities/plan-item/ui/plan-title.tsx":
@@ -209,5 +190,28 @@ describe("app.design.09: a shape or a colour outside its role is reported", () =
     });
     expect(dayColourOutsideDates(right)).toEqual([]);
     expect(errorColourInScreens(right).filter(({ near }) => !FOR_AN_ERROR.test(near))).toEqual([]);
+  });
+});
+
+describe("app.design.57: a tilt is a decoration and no check reports it", () => {
+  test("app.design.57: a tilted element in a screen is reported by no rule of the check", () => {
+    const tilted = tree({
+      "apps/web/src/pages/seeded/ui/tilt.tsx":
+        'export const A = () => <h1 className="-rotate-1 rotate-3 md:-rotate-[7deg]" />;\n',
+    });
+    expect(RULES.map((rule) => rule.id)).not.toContain("no-decorative-rotate");
+    for (const rule of [radiusRoles, noPrimitiveColor]) expect(found(rule, tilted)).toEqual([]);
+  });
+});
+
+describe("app.design.58: a palette step left in a file that was brought in is reported", () => {
+  test("app.design.58: a palette step left in a file of shared/ui/avara is reported with its file and line", () => {
+    const brought = tree({
+      "apps/web/src/shared/ui/avara/card.tsx":
+        'export const A = () => <div className="bg-card" />;\nexport const B = () => <div className="bg-indigo-500 text-emerald-600" />;\n',
+    });
+    expect(
+      found(noPrimitiveColor, brought).map(({ rule, path, line }) => `${rule} ${path}:${line}`),
+    ).toEqual(["no-primitive-color apps/web/src/shared/ui/avara/card.tsx:2"]);
   });
 });

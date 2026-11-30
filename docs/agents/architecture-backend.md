@@ -94,4 +94,4 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 
 ### test
 
-`bun run test`(`vp test run`)가 돈다. 검사 장치의 test는 `tools/**/test/*.test.ts`에 있고 이름은 canon scenario id로 시작한다(`app.checks.01`부터 `app.seeded.02`까지). `tools/test/real-tree.test.ts`는 이 checkout에서 `bun run check`와 `bun run check:seeded`를 돌린다. CI는 이 둘을 각자의 step으로 돌리므로 `bun run test --exclude tools/test/real-tree.test.ts`로 돈다.
+`bun run test`(`vp test run --exclude '**/*-browser.test.ts'`)가 돈다. 실제 Chrome을 띄우는 test는 이름이 `-browser.test.ts`로 끝나고(`app-pwa-browser.test.ts`처럼) `bun run test:e2e`로만 돈다. 검사 장치의 test는 `tools/**/test/*.test.ts`에 있고 이름은 canon scenario id로 시작한다(`app.checks.01`부터 `app.seeded.02`까지). `tools/test/real-tree.test.ts`는 이 checkout에서 `bun run check`와 `bun run check:seeded`를 돌린다. CI는 이 둘을 각자의 step으로 돌리므로 `bun run test --exclude tools/test/real-tree.test.ts`로 돈다.

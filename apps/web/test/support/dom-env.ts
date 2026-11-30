@@ -4,6 +4,14 @@
  * a screen makes. A test of a screen is `// @vitest-environment jsdom`; no other test runs in one.
  */
 import "fake-indexeddb/auto";
+import { configure } from "@testing-library/react";
+
+/**
+ * `findBy` and `waitFor` wait up to 5 s, not the 1 s they are given: a test file runs beside as many others as the machine has
+ * cores (two on the CI's runner), and a screen that a starved process draws late is the same screen. A wait ends as soon as
+ * what it waits for is there, so only a test that fails waits longer.
+ */
+configure({ asyncUtilTimeout: 5000 });
 
 /** What the device says about itself, by media query: a test turns one on to make the device a phone that is set to reduce motion, or an installed app. */
 const asked = new Set<string>();

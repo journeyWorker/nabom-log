@@ -28,7 +28,7 @@
 package는 layer이고 의존은 안쪽으로만 간다: `packages/{kernel,domain,contract,application,adapters}`, `apps/{api,cli,web}`. 규칙과 검사의 짝은 `docs/agents/architecture-backend.md`에 있다.
 
 - 옮김 체인, 사건 기록, 완료율 계산 같은 무결성 규칙은 클라이언트가 아닌 서버 유스케이스에서 보장한다.
-- 전체 검사(타입, lint, 포맷, 줄 수, 구조, 의존 방향, 생성물)는 `bun run check`(CI와 같다), 전체 테스트는 `bun run test`, 단일 파일 테스트는 `bun run test -- <파일경로>`다.
+- 전체 검사(타입, lint, 포맷, 줄 수, 구조, 의존 방향, 생성물)는 `bun run check`(CI와 같다), 전체 테스트는 `bun run test`(실제 Chrome을 띄우는 `*-browser.test.ts`는 뺀다), 그 Chrome 테스트는 `bun run test:e2e`(CI는 밤·수동·앱 껍데기가 바뀐 PR에서만 돌린다), 단일 파일 테스트는 `bun run test -- <파일경로>`다. `evidence:refresh`는 둘 다 돈다.
 - 시각에 기대는 깨짐을 찾으려면 웹 테스트 전체를 시계를 고정해 돈다: `NABOM_TEST_NOW=2026-11-30T01:30:00+09:00 bun run test -- apps/web/test`(`apps/web/test/support/test-clock.ts`, 실제 Chrome 페이지에도 같은 시계가 든다). 하루가 달력 날짜와 어긋나는 0~6시(01:30)와 하루 시작 직전(05:59)에 한 번씩 돌린다. 하루는 `dayOf`(하루 시작 시각에 바뀜) 하나로 정하고, 보낸 시각처럼 '때'의 날짜 표시만 달력 날짜(`dateOf`)다(D85).
 - 생성물(`docs/api/*.json`, `docs/cli/nabom.cli.json`)은 `bun run gen`으로만 갱신한다.
 - `canon gate check`가 evidence stale을 보고할 때만 `bun run evidence:refresh --actor <이름> --session <세션>`을 돌려 `.canon/`을 커밋한다.

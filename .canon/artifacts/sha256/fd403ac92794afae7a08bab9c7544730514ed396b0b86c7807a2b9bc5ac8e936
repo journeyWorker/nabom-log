@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="168" failures="0" errors="0" time="551.680616999">
+    <testsuite name="apps/web/test/avara-stage4-dom.test.tsx" timestamp="2026-11-30T16:11:05.253Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="15.201140625">
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.84: a place is found by typing and chosen from the keyboard &gt; app.design.84: 마포 leaves 마포구 alone, the focus stays in the field, and Enter makes it the place of the weather" time="4.97794925">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.84: a place is found by typing and chosen from the keyboard &gt; app.design.84: words that name no place say so and leave no option" time="1.015175292">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.85: the login screen is the Google button alone &gt; app.design.85: a signed-out person sees the name and the Google button on one card, and no field for an address or a password" time="0.298246375">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.85: the login screen is the Google button alone &gt; app.design.85: an account that was not invited is told why on an alert card, with another account as the way on" time="0.299988125">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.86: the settings are cards, and the day&apos;s start is chosen on the time column &gt; app.design.86: the person&apos;s card is on top, the rows stand in cards, and ArrowUp then 저장 makes the day begin at 오전 5시" time="1.214209958">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.87: the copy button of a new key &gt; app.design.87: a copy the device refused says how to copy by hand, and leaving then asks" time="1.476242375">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.87: the copy button of a new key &gt; app.design.87: a copy says 복사했어요 on the button and is 복사 again two seconds later" time="2.854213666">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.88: the settings&apos; frame while the app opens, and the steps of 가져오기 &gt; app.design.88: a slow answer opens the settings on the frame of its cards" time="2.422927">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.88: the settings&apos; frame while the app opens, and the steps of 가져오기 &gt; app.design.88: 가져오기 opens on its first step of four, said by the dots over it" time="0.633005584">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/cn-tokens.test.ts" timestamp="2026-11-30T16:11:05.256Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.031705542">
+        <testcase classname="apps/web/test/cn-tokens.test.ts" name="app.design.77: the web&apos;s class merge knows the scales of tokens.css &gt; app.design.77: its lists are the names tokens.css gives, no more and no fewer" time="0.002013334">
+        </testcase>
+        <testcase classname="apps/web/test/cn-tokens.test.ts" name="app.design.77: the web&apos;s class merge knows the scales of tokens.css &gt; app.design.77: a later class of a scale replaces the token before it, and a text size stays beside a text colour" time="0.028774916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/daystart-dom.test.tsx" timestamp="2026-11-30T16:11:05.256Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="17.389643">
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.01: choosing 오전 5시 on the time column and 저장 moves the row of the settings and the first hour of the axis" time="5.117269167">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.02: an hour the server did not take puts the old one back, says so, and nothing is pressed while it is written" time="1.160464625">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.03: at half past one in the morning the day that is open is yesterday&apos;s" time="0.985447083">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.03: at six o&apos;clock sharp the day that is open is today&apos;s" time="0.956723625">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.04: a routine checked at half past one in the morning is stuck on yesterday, not on the calendar&apos;s today" time="1.548196167">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.05: the axis names 24 hours from the hour the day begins at, and ends on the line and name of the next day&apos;s first" time="0.996331583">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.06: a day that begins at 오전 11시 still has 24 names and none of them is hidden" time="1.070106583">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.07: the axis is the only one on the day, and nothing of another day follows its last line" time="0.772208458">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.08: another day of the week begins at the same hour, and the plans of today do not run on into it" time="0.809113375">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.11: at one in the morning the question of yesterday&apos;s evening is asked, and at five in the afternoon it is not" time="1.130347375">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.11: at five in the afternoon the evening question is not asked" time="0.842336792">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.12: yesterday&apos;s emotion that is already left keeps the question away in the small hours" time="0.802052042">
+        </testcase>
+        <testcase classname="apps/web/test/daystart-dom.test.tsx" name="app.daystart.13: a plan at four in the morning of a day that begins at six stands below the evening and is written on that day" time="1.18507675">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-screens-dom.test.tsx" timestamp="2026-11-30T16:11:05.257Z" hostname="journeyMac16.local" tests="51" failures="0" errors="0" skipped="0" time="95.550375375">
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: month: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="4.232328875">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: day: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="1.758340084">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: a plan&apos;s detail: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="1.790774958">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: someday: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="2.132858667">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: a someday plan: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.853604208">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: growth: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.751357792">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: album: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.729838042">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: routines: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.65141525">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: a new routine: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="1.033187667">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: a routine: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.911030125">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: rests: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.700966833">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: moods: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.685121375">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: settings: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.650374583">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: access keys: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.696945792">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: a new access key: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.591881458">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: export: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.614669958">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: import: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.600679375">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: invites: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.720267708">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: rejected: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.738383125">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: feedback: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.713120333">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: feedback sent: its head is sticky at the top, has square corners, no tilt, tape, grain or underline, and a title of level one in the device&apos;s face" time="0.744024333">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: a screen that opens from a tab has the large title and no way back, and the tab bar stays at the foot; an entered screen has the way back" time="15.364299416">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.01: the head of every screen is a fixed, square bar with a title and nothing drawn on it &gt; app.design.01: the door of a signed-out device is the one screen with no head of the app, and nothing on it is tilted" time="0.085346791">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.03: a head that is tilted, taped or drawn over is reported &gt; app.design.03: the question names every way a head is wrong: not fixed, not at the top, round, tilted, taped, underlined, in the hand font" time="0.012601">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.03: a head that is tilted, taped or drawn over is reported &gt; app.design.03: the app&apos;s own head given a tilt and a round corner by its screen is reported, and one given none is not" time="0.013056458">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.03: a head that is tilted, taped or drawn over is reported &gt; app.design.03: no screen is left with a head that is wrong (the screens of app.design.01 are all of them)" time="15.260714375">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: month: at most one button a person can press is filled with the green" time="1.053329583">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: day: at most one button a person can press is filled with the green" time="1.074965084">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: a plan&apos;s detail: at most one button a person can press is filled with the green" time="1.116590875">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: someday: at most one button a person can press is filled with the green" time="1.50422775">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: a someday plan: at most one button a person can press is filled with the green" time="0.669080917">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: growth: at most one button a person can press is filled with the green" time="0.667752083">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: album: at most one button a person can press is filled with the green" time="0.696762667">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: routines: at most one button a person can press is filled with the green" time="0.801310834">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: a new routine: at most one button a person can press is filled with the green" time="1.684995166">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: a routine: at most one button a person can press is filled with the green" time="1.513497416">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: rests: at most one button a person can press is filled with the green" time="0.639415417">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: moods: at most one button a person can press is filled with the green" time="0.623235458">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: settings: at most one button a person can press is filled with the green" time="0.652934583">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: access keys: at most one button a person can press is filled with the green" time="0.596760833">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: a new access key: at most one button a person can press is filled with the green" time="0.6022925">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: export: at most one button a person can press is filled with the green" time="0.734753667">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: import: at most one button a person can press is filled with the green" time="0.631211916">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: invites: at most one button a person can press is filled with the green" time="0.788764459">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: rejected: at most one button a person can press is filled with the green" time="0.591553083">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: feedback: at most one button a person can press is filled with the green" time="0.611892833">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: feedback sent: at most one button a person can press is filled with the green" time="0.691435709">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: the door of a signed-out device has one" time="0.389666666">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.06: one filled green button at most on a screen &gt; app.design.06: the question is not empty: the screens that have a main act have it, as the one filled button" time="22.847">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.07: a screen with two filled green buttons is reported &gt; app.design.07: two buttons of the default look are two, a quiet one and a soft one are not, and a button that is hidden behind a layer is not counted" time="0.021916959">
+        </testcase>
+        <testcase classname="apps/web/test/design-screens-dom.test.tsx" name="app.design.08: the shapes of the screens follow their roles &gt; app.design.08: the month&apos;s days are tiles of the tile face with 12px corners and no line between them (D60), the tab bar and the head are square; the pill and the circle are for what is pressed and what a person puts on" time="1.299643375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-targets-dom.test.tsx" timestamp="2026-11-30T16:11:05.261Z" hostname="journeyMac16.local" tests="25" failures="0" errors="0" skipped="0" time="24.678300541">
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: Button in the sizes a screen uses (touch, primary), IconButton, Pressable and a pressed Item are written 44px or taller" time="0.129919416">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: a button of the smaller sizes is not 44px, so the question can tell" time="0.030032875">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: month: every button, link and radio a person can press is written 44px or taller" time="3.792284333">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: day: every button, link and radio a person can press is written 44px or taller" time="1.781498375">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: a plan&apos;s detail: every button, link and radio a person can press is written 44px or taller" time="1.862522708">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: someday: every button, link and radio a person can press is written 44px or taller" time="2.098094792">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: a someday plan: every button, link and radio a person can press is written 44px or taller" time="0.74697875">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: growth: every button, link and radio a person can press is written 44px or taller" time="0.698361791">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: album: every button, link and radio a person can press is written 44px or taller" time="0.662515584">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: routines: every button, link and radio a person can press is written 44px or taller" time="0.800426417">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: a new routine: every button, link and radio a person can press is written 44px or taller" time="0.977303083">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: a routine: every button, link and radio a person can press is written 44px or taller" time="0.877452125">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: rests: every button, link and radio a person can press is written 44px or taller" time="0.643251834">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: moods: every button, link and radio a person can press is written 44px or taller" time="0.6214465">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: settings: every button, link and radio a person can press is written 44px or taller" time="0.637656667">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: access keys: every button, link and radio a person can press is written 44px or taller" time="0.638657625">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: a new access key: every button, link and radio a person can press is written 44px or taller" time="0.647341292">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: export: every button, link and radio a person can press is written 44px or taller" time="0.600064125">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: import: every button, link and radio a person can press is written 44px or taller" time="0.606414542">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: invites: every button, link and radio a person can press is written 44px or taller" time="0.672125042">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: rejected: every button, link and radio a person can press is written 44px or taller" time="0.629123">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: feedback: every button, link and radio a person can press is written 44px or taller" time="0.766451708">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: what takes a press is 44px or more in both themes &gt; app.design.10: feedback sent: every button, link and radio a person can press is written 44px or taller" time="0.70079975">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414) &gt; app.design.10: every weekday chip of a new routine is 44 wide and 44 high" time="1.212999292">
+        </testcase>
+        <testcase classname="apps/web/test/design-targets-dom.test.tsx" name="app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414) &gt; app.design.10: 오늘 in the head of another month, on the calendar and on the growth tab, is at least 44 wide" time="1.83208975">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/login-dom.test.tsx" timestamp="2026-11-30T16:11:05.263Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="5.93838625">
+        <testcase classname="apps/web/test/login-dom.test.tsx" name="account.login.09: Google sends the person back and the account is not invited &gt; account.login.09: the login screen says why and offers another account, and no calendar opens" time="1.938131041">
+        </testcase>
+        <testcase classname="apps/web/test/login-dom.test.tsx" name="account.login.10: the app closed and opened again &gt; account.login.10: a signed-in person&apos;s next open is the day, with no login screen and no sign-in sent" time="2.181451333">
+        </testcase>
+        <testcase classname="apps/web/test/login-dom.test.tsx" name="account.login.11: the login did not stay &gt; account.login.11: when the server no longer knows the person, the next open is the login screen and not the calendar that was seen" time="1.813109584">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-11-30T16:11:05.264Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="50.676451833">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="10.998655667">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="4.576109334">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="10.073814791">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="3.835743667">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.855410417">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="2.952936917">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="3.3192965">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.936186458">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="2.813089333">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="2.967768125">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="0.786189917">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.651852625">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.904197333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/plan-page-dom.test.tsx" timestamp="2026-11-30T16:11:05.265Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="23.363102917">
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다 &gt; app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다" time="6.259858792">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다 &gt; app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다" time="3.956493708">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다 &gt; app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다" time="2.772869958">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다 &gt; app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다" time="2.325870875">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다 &gt; app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다" time="1.57305925">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다 &gt; app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다" time="1.569806542">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.08: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다 &gt; app.plan.08: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다" time="2.065635459">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다 &gt; app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다" time="2.833263875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/token-new-dom.test.tsx" timestamp="2026-11-30T16:11:05.265Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="10.278888834">
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="접근 키 만들기 is a page, /settings/tokens/new &gt; the list&apos;s 만들기 opens it with the cursor in the name, and Enter in the name makes the key" time="3.765836334">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="접근 키 만들기 is a page, /settings/tokens/new &gt; leaving the value uncopied asks once (닫기 / 돌아가기); copying first asks nothing" time="1.439481084">
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="접근 키 만들기 is a page, /settings/tokens/new &gt; the name is a draft until the key is made; the value of the key is not kept anywhere" time="3.482281792">
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="the list of 접근 키 &gt; five keys in their days turn 만들기 off with the limit said under it; the key past its day sits under 만료된 키, and the newest is on top" time="0.856439333">
+        </testcase>
+        <testcase classname="apps/web/test/token-new-dom.test.tsx" name="the list of 접근 키 &gt; a made key shows its days as the product writes them (11/26), not as 2026.11.26" time="0.706770042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/weather-dom.test.tsx" timestamp="2026-11-30T16:11:05.266Z" hostname="journeyMac16.local" tests="19" failures="0" errors="0" skipped="0" time="29.538601833">
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.01: before a place is chosen the date line offers 날씨 볼 동네 고르기; choosing 마포구 puts the temperature there" time="6.424531958">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.02: a rain notice for an outdoor plan is said at the top of today, and 그대로 둘게요 takes it away for good" time="1.502742584">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.03: 옮기기 opens the place screen holding the plan, on the day of the rain" time="3.171727416">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.19: today says the temperature that was measured, not the forecast&apos;s for the hour" time="1.104322375">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.21: a place chosen in the settings fills the weather of the day when it is opened again, with no wait and no reload" time="1.84921225">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.22: a server that has no days for the place yet shows a mark in the place of the weather, and what it gives later fills it when the app is come back to" time="1.428986292">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.23: `날씨 볼 동네 고르기` stands in the weather&apos;s own line, on one line, apart from the door to the look back" time="0.822067417">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather of the day &gt; weather.web.04: a weather the server cannot give leaves the date line as it was, with no word of it" time="1.210879333">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.05: a browser that cannot take them has no row in the settings&apos; weather, and says nothing of it" time="0.829676542">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.06: the place row shows what is chosen or `정하지 않음`, and the switch waits for a place" time="0.736209833">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.07: allowing them subscribes this device, and the switch can turn them off again" time="0.644073291">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.08: a device that refuses is told so, with the way to turn them on, and has no switch to press" time="0.687793208">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.09: turning `야외` on asks once: 알림 받기 subscribes this device; the question is not asked again" time="1.56279575">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the notifications of rain and snow &gt; weather.web.10: `괜찮아요` closes the question for this device: turning `야외` on again does not ask" time="1.912708542">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.11: the block of an outdoor plan with rain says 비 소식 in its time line; the axis has the strip of the wet hours" time="0.99630275">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.12: a day with rain is named so in the calendar cell" time="1.405991209">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.13: with several notices the line says 외 1개; 보기 lists them; 그대로 둘게요 leaves them all" time="1.002220875">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.14: a row of the open list leaves only its own plan" time="1.094511208">
+        </testcase>
+        <testcase classname="apps/web/test/weather-dom.test.tsx" name="the weather on the blocks, the axis and the calendar &gt; weather.web.15: coming back to the app reads the weather again" time="1.139197333">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/design-themes.test.ts" timestamp="2026-11-30T16:11:05.268Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.029014333">
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.10: both themes read &gt; app.design.10: every pair of the token files passes in the light theme and in the dark" time="0.005774625">
+        </testcase>
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.10: both themes read &gt; app.design.10: a body of text is 4.5:1 or more and a mark is 3:1 or more, in each theme" time="0.003808625">
+        </testcase>
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.10: both themes read &gt; app.design.10: the same role is a different step in the dark theme: the filled green is 400 in both themes and the green text is 700 in the light and 400 in the dark" time="0.000573583">
+        </testcase>
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.11: a pair under its ratio fails in the theme it fails in &gt; app.design.11: a muted text made too faint on the dark page fails the dark theme only, naming the pair and its ratio" time="0.00224525">
+        </testcase>
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.11: a pair under its ratio fails in the theme it fails in &gt; app.design.11: a muted text made too faint on the light page fails the light theme only" time="0.003795875">
+        </testcase>
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.11: a pair under its ratio fails in the theme it fails in &gt; app.design.11: the label on the filled green made too faint fails in the theme that has it, and a mark under 3:1 is a failure as well" time="0.003646417">
+        </testcase>
+        <testcase classname="tools/test/design-themes.test.ts" name="app.design.11: a pair under its ratio fails in the theme it fails in &gt; app.design.11: a role that has a light colour and no dark one fails as parity" time="0.00221625">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/real-tree.test.ts" timestamp="2026-11-30T16:11:05.268Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="278.981118708">
+        <testcase classname="tools/test/real-tree.test.ts" name="app.checks.01: a clean checkout passes bun run check with every check run" time="54.793805916">
+        </testcase>
+        <testcase classname="tools/test/real-tree.test.ts" name="app.seeded.01: every seeded violation makes its check fail and name the rule" time="224.185362958">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/shared-ui-used.test.ts" timestamp="2026-11-30T16:11:05.269Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.003331333">
+        <testcase classname="tools/test/shared-ui-used.test.ts" name="app.design.89: a part nothing uses is caught &gt; app.design.89: a part used only by its own file and the gallery fails; one a screen or another part uses passes" time="0.002088959">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/tokens.test.ts" timestamp="2026-11-30T16:11:05.269Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.020555875">
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; the real palette, roles and product tokens pass every rule" time="0.003390125">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a name missing from .dark is caught" time="0.004442625">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a text pair under 4.5:1 is caught in the theme it fails in" time="0.004301209">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a role that points at a palette step is read through it" time="0.0009405">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a step whose lightness is not below the step before it is caught" time="0.000859167">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a colour outside sRGB is caught" time="0.001523584">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a step that is missing is caught" time="0.001272625">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; a holiday number on a selected surface is under 4.5:1" time="0.000665167">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; the pairs of tokens.md 5 read the printed numbers" time="0.001492">
+        </testcase>
+        <testcase classname="tools/test/tokens.test.ts" name="the design tokens &gt; black on white is 21:1 and a block reads back" time="0.000394417">
+        </testcase>
+    </testsuite>
+</testsuites>

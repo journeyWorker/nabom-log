@@ -1,0 +1,223 @@
+{
+  "actor": {
+    "agent_id": "Redesign4",
+    "role": "implementer",
+    "session_id": "Redesign4"
+  },
+  "at": "2026-11-30T16:11:12.192977Z",
+  "attachments": [
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: Button in the sizes a screen uses (touch, primary), IconButton, Pressable and a pressed Item are written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: a button of the smaller sizes is not 44px, so the question can tell",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: month: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: day: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: a plan's detail: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: someday: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: a someday plan: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: growth: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: album: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: routines: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: a new routine: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: a routine: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: rests: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: moods: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: settings: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: access keys: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: a new access key: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: export: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: import: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: invites: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: rejected: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: feedback: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: what takes a press is 44px or more in both themes > app.design.10: feedback sent: every button, link and radio a person can press is written 44px or taller",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414) > app.design.10: every weekday chip of a new routine is 44 wide and 44 high",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414) > app.design.10: 오늘 in the head of another month, on the calendar and on the growth tab, is at least 44 wide",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: both themes read > app.design.10: every pair of the token files passes in the light theme and in the dark",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: both themes read > app.design.10: a body of text is 4.5:1 or more and a mark is 3:1 or more, in each theme",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.design.10: both themes read > app.design.10: the same role is a different step in the dark theme: the filled green is 400 in both themes and the green text is 700 in the light and 400 in the dark",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    }
+  ],
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (stage 4 changed scope: avara-stage4, daystart, weather, plan-page, design-screens, login, logout, token-new, cn-tokens, design-targets, design-themes, tokens, shared-ui-used, real-tree)"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed-scope run (D95); full DOM and tools suite also passed but for app.todo.31 under load, which passed alone"
+  },
+  "evidence_sha": "51d296fdecb30bd87329bbe55a0e23ee4f00c162",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 365,
+  "scenario_id": "app.design.10",
+  "schema": 1,
+  "staging_id": "ad34c5c4",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

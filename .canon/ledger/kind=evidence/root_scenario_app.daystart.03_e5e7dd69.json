@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "Redesign4",
+    "role": "implementer",
+    "session_id": "Redesign4"
+  },
+  "at": "2026-11-30T16:11:12.192977Z",
+  "attachments": [
+    {
+      "case": "app.daystart.03: at half past one in the morning the day that is open is yesterday's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    },
+    {
+      "case": "app.daystart.03: at six o'clock sharp the day that is open is today's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage4-junit.xml",
+      "sha256": "fd403ac92794afae7a08bab9c7544730514ed396b0b86c7807a2b9bc5ac8e936"
+    }
+  ],
+  "code_tree": "3aa31bc2c4b2d6f6d0348130cf6ffef89fc9ab05",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (stage 4 changed scope: avara-stage4, daystart, weather, plan-page, design-screens, login, logout, token-new, cn-tokens, design-targets, design-themes, tokens, shared-ui-used, real-tree)"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed-scope run (D95); full DOM and tools suite also passed but for app.todo.31 under load, which passed alone"
+  },
+  "evidence_sha": "51d296fdecb30bd87329bbe55a0e23ee4f00c162",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 17,
+  "scenario_id": "app.daystart.03",
+  "schema": 1,
+  "staging_id": "1c5c02e2",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

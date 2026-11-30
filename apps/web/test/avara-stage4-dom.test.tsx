@@ -26,8 +26,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("app.design.84: a place is found by typing and chosen from the keyboard", () => {
-  test("app.design.84: 마포 leaves 마포구 alone, the focus stays in the field, and Enter makes it the place of the weather", async () => {
+describe("app.design.85: a place is found by typing and chosen from the keyboard", () => {
+  test("app.design.85: 마포 leaves 마포구 alone, the focus stays in the field, and Enter makes it the place of the weather", async () => {
     serverIs();
     const { user } = await openApp("/settings/weather/region");
     const field = await screen.findByRole("combobox", { name: m.weather_region_search() });
@@ -51,7 +51,7 @@ describe("app.design.84: a place is found by typing and chosen from the keyboard
     expect(chosen.hasAttribute("data-selected")).toBe(true);
   });
 
-  test("app.design.84: words that name no place say so and leave no option", async () => {
+  test("app.design.85: words that name no place say so and leave no option", async () => {
     serverIs();
     const { user } = await openApp("/settings/weather/region");
     await user.type(
@@ -63,8 +63,8 @@ describe("app.design.84: a place is found by typing and chosen from the keyboard
   });
 });
 
-describe("app.design.85: the login screen is the Google button alone", () => {
-  test("app.design.85: a signed-out person sees the name and the Google button on one card, and no field for an address or a password", async () => {
+describe("app.design.86: the login screen is the Google button alone", () => {
+  test("app.design.86: a signed-out person sees the name and the Google button on one card, and no field for an address or a password", async () => {
     serverIs({ scenario: "signed-out" });
     await openApp("/login");
     const google = await screen.findByRole("button", { name: m.auth_google() });
@@ -78,7 +78,7 @@ describe("app.design.85: the login screen is the Google button alone", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  test("app.design.85: an account that was not invited is told why on an alert card, with another account as the way on", async () => {
+  test("app.design.86: an account that was not invited is told why on an alert card, with another account as the way on", async () => {
     serverIs({ scenario: "signed-out" });
     await openApp("/login/denied");
     const alert = await screen.findByRole("alert");
@@ -89,8 +89,8 @@ describe("app.design.85: the login screen is the Google button alone", () => {
   });
 });
 
-describe("app.design.86: the settings are cards, and the day's start is chosen on the time column", () => {
-  test("app.design.86: the person's card is on top, the rows stand in cards, and ArrowUp then 저장 makes the day begin at 오전 5시", async () => {
+describe("app.design.87: the settings are cards, and the day's start is chosen on the time column", () => {
+  test("app.design.87: the person's card is on top, the rows stand in cards, and ArrowUp then 저장 makes the day begin at 오전 5시", async () => {
     serverIs({ empty: true });
     const { user } = await openApp("/settings");
     await screen.findByRole("heading", { name: m.settings_title() });
@@ -115,7 +115,7 @@ describe("app.design.86: the settings are cards, and the day's start is chosen o
   });
 });
 
-describe("app.design.87: the copy button of a new key", () => {
+describe("app.design.88: the copy button of a new key", () => {
   const makeKey = async () => {
     serverIs();
     const opened = await openApp("/settings/tokens");
@@ -131,7 +131,7 @@ describe("app.design.87: the copy button of a new key", () => {
     return opened;
   };
 
-  test("app.design.87: a copy the device refused says how to copy by hand, and leaving then asks", async () => {
+  test("app.design.88: a copy the device refused says how to copy by hand, and leaving then asks", async () => {
     const { user } = await makeKey();
     vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("refused"));
     await user.click(screen.getByRole("button", { name: m.tokens_issued_copy() }));
@@ -141,7 +141,14 @@ describe("app.design.87: the copy button of a new key", () => {
     await screen.findByRole("alertdialog", { name: m.tokens_leave_title() });
   });
 
-  test("app.design.87: a copy says 복사했어요 on the button and is 복사 again two seconds later", async () => {
+  test("app.design.88: a page with no clipboard at all says how to copy by hand", async () => {
+    const { user } = await makeKey();
+    vi.spyOn(navigator, "clipboard", "get").mockReturnValue(undefined as unknown as Clipboard);
+    await user.click(screen.getByRole("button", { name: m.tokens_issued_copy() }));
+    await screen.findByText(m.tokens_issued_copy_failed());
+  });
+
+  test("app.design.88: a copy says 복사했어요 on the button and is 복사 again two seconds later", async () => {
     const { user } = await makeKey();
     await user.click(screen.getByRole("button", { name: m.tokens_issued_copy() }));
     await screen.findByRole("button", { name: m.tokens_issued_copied() });
@@ -152,8 +159,8 @@ describe("app.design.87: the copy button of a new key", () => {
   });
 });
 
-describe("app.design.88: the settings' frame while the app opens, and the steps of 가져오기", () => {
-  test("app.design.88: a slow answer opens the settings on the frame of its cards", async () => {
+describe("app.design.89: the settings' frame while the app opens, and the steps of 가져오기", () => {
+  test("app.design.89: a slow answer opens the settings on the frame of its cards", async () => {
     serverIs();
     await openApp("/settings");
     await screen.findByRole("heading", { name: m.settings_title() });
@@ -165,7 +172,7 @@ describe("app.design.88: the settings' frame while the app opens, and the steps 
     await settle(1_600);
   });
 
-  test("app.design.88: 가져오기 opens on its first step of four, said by the dots over it", async () => {
+  test("app.design.89: 가져오기 opens on its first step of four, said by the dots over it", async () => {
     serverIs();
     await openApp("/settings/import");
     expect(

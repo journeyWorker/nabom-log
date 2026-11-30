@@ -6,7 +6,8 @@ export function GoogleMark() {
   return (
     <span
       aria-hidden
-      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white"
+      style={{ backgroundColor: "var(--google-disc)" }}
+      className="flex size-7 shrink-0 items-center justify-center rounded-full"
     >
       <svg viewBox="0 0 48 48" className="size-4.5">
         <path

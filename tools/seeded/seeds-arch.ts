@@ -168,6 +168,13 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
     "apps/web/src/pages/seeded/ui/__seeded_primitive.tsx":
       'export const Dot = () => <i className="bg-green-500" />;\n',
   }),
+  {
+    ...seed("no-primitive-color", {
+      "apps/web/src/pages/seeded/ui/__seeded_white.tsx":
+        'export const Disc = () => <i className="bg-white" />;\n',
+    }),
+    check: "check:arch: no-primitive-color (Tailwind's white, which the theme does not generate)",
+  },
   seed("radius-roles", {
     "apps/web/src/pages/seeded/ui/__seeded_radius.tsx":
       'export const Card = () => <div className="rounded-md" />;\n',

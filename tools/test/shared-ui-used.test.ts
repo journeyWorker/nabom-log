@@ -17,8 +17,8 @@ const BARREL = file(
   'export { Used } from "./used.tsx";\nexport { Built } from "./built.tsx";\nexport { Left } from "./left.tsx";\n',
 );
 
-describe("app.design.89: a part nothing uses is caught", () => {
-  test("app.design.89: a part used only by its own file and the gallery fails; one a screen or another part uses passes", () => {
+describe("app.design.90: a part nothing uses is caught", () => {
+  test("app.design.90: a part used only by its own file and the gallery fails; one a screen or another part uses passes", () => {
     const found = sharedUiUsed.run(
       [
         BARREL,

@@ -1,7 +1,8 @@
 /**
  * The look of the web's code (docs/design/ds-v2/tokens.md 5, 6 and 11), read as class names in `apps/web/src`:
  *   - no-primitive-color: `shared/ui` and the screens read a role (`bg-primary`), never a palette step (`bg-green-500`,
- *     `var(--green-500)`); a step is written only where a role is defined (the token files);
+ *     `var(--green-500)`), nor Tailwind's `white`/`black`, which the theme does not generate; a step is written only
+ *     where a role is defined (the token files);
  *   - radius-roles: a screen's corner is `none`, `full` or a role (`chip`, `control`, `surface`, `group`, `sheet`), not a scale step;
  * A comment is not code: block comments are blanked and `//` tails dropped before a line is read.
  */
@@ -55,6 +56,12 @@ const TAILWIND =
 const PRIMITIVE_CLASS = new RegExp(
   `(?<![\\w-])(?:[a-z-]+:)*-?[a-z]+(?:-[a-z]+)?-(?:${PALETTE}|${TAILWIND})-(?:0|[1-9]\\d{1,2})(?![\\w-])`,
 );
+/**
+ * Tailwind's `white` and `black` are not colours of this app: `tokens.css` starts the theme's colours from nothing
+ * (`--color-*: initial`), so `bg-white` makes no rule at all and the element is silently left without its face.
+ */
+const UNGENERATED_CLASS =
+  /(?<![\w-])(?:[a-z-]+:)*(?:bg|text|border|ring|fill|stroke|from|via|to|outline|divide|decoration|caret|accent|placeholder)-(?:white|black)(?:\/\d+)?(?![\w-])/;
 const PRIMITIVE_VAR = new RegExp(`var\\(--(?:${PALETTE}|white)(?:-\\d+)?\\)`);
 
 export const noPrimitiveColor: ArchRule = scan(
@@ -63,9 +70,11 @@ export const noPrimitiveColor: ArchRule = scan(
     (SCREEN.test(path) || SHARED_UI.test(path)) &&
     !(TOKEN_FILES as ReadonlyArray<string>).includes(path),
   (text) =>
-    PRIMITIVE_CLASS.test(text) || PRIMITIVE_VAR.test(text)
-      ? "a palette step (green-500, var(--stone-0)): read a role such as bg-primary or text-muted-foreground"
-      : undefined,
+    UNGENERATED_CLASS.test(text)
+      ? "Tailwind's white or black (bg-white) is not in the theme (--color-*: initial) and draws nothing: read a role of tokens.css"
+      : PRIMITIVE_CLASS.test(text) || PRIMITIVE_VAR.test(text)
+        ? "a palette step (green-500, var(--stone-0)): read a role such as bg-primary or text-muted-foreground"
+        : undefined,
 );
 
 const ROLE_SIZES: ReadonlyArray<string> = [

@@ -30,6 +30,11 @@ export function CopyButton({
       {...button}
       data-copied={copied ? "" : undefined}
       onClick={() => {
+        // failure-policy: no clipboard (an insecure page, a closed web view) is a refused copy
+        if (navigator.clipboard?.writeText === undefined) {
+          onCopy?.(false);
+          return;
+        }
         void navigator.clipboard.writeText(value).then(
           () => {
             setCopied(true);

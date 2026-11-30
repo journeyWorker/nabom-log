@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:54:46.683565Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.74: with reduced motion the shell's loops are not drawn and a group opens at once > app.design.74: reduced motion: no ring on the pill of writes going up, no light on the skeleton, and the line under a group is at its new place from the first frame",
+          "junit:app.design.74: with reduced motion the shell's loops are not drawn and a group opens at once > app.design.74: without it, the skeleton's light crosses it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "529b4ebab4b75ebf9265ae4f90405e8ff29b0a15afb661a00dfb68d5ff5f9353",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF71CVNFB713P7T06MD11M",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.74",
+  "schema": 2,
+  "worktree_dirty": false
+}

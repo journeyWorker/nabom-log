@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:54:32.757239Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.71: a tab pressed again on the pill's way leaves one pill, and with reduced motion the pill stands at once > app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between",
+          "junit:app.design.71: a tab pressed again on the pill's way leaves one pill, and with reduced motion the pill stands at once > app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "19aa956a6c592e1d0a5ff6ec6d24788d53f4c9b3612bc12fa913619054b53b3a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF6KSND7R6ZWRHBGSS0AXH",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.71",
+  "schema": 2,
+  "worktree_dirty": false
+}

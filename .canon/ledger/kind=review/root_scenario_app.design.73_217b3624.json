@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:54:41.993245Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection",
+          "junit:app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "be3c632713b951a67c1d6435abe581df425290a7934a936ed1f5d600acbec054",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF6WT9PMFW23KRN8GBCEHZ",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.73",
+  "schema": 2,
+  "worktree_dirty": false
+}

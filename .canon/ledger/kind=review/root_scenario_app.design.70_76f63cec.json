@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:54:28.173500Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.70: with reduced motion a sheet is in its place at once > app.design.70: set to reduce motion, Esc takes the sheet away with no way down",
+          "junit:app.design.70: with reduced motion a sheet is in its place at once > app.design.70: set to reduce motion, the sheet's foot is on the window's foot in the first frame after the press and every one after it, on a main thread four times slower too; without it the sheet is still coming up"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "7bf08c4afab2b9ebaea62de42b51082cbee2a936fe3c1f5bb61a0334903bbfa1",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF6FAD3PRH0C5AMV5YSX49",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.70",
+  "schema": 2,
+  "worktree_dirty": false
+}

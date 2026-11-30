@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:54:37.418840Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.72: a group that folds opens in 200ms and what is below gives room as it opens > app.design.72: 2개 더 pressed: the line under it goes down through the places between and stands by 260ms; 접기 brings it back the same way"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b1966292952c8b98a5de7a6dbf0d79c809eb2bcd4ce92acee8fb365f39c3eb12",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF6RBAC8EABD296GTCJNCA",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.72",
+  "schema": 2,
+  "worktree_dirty": false
+}

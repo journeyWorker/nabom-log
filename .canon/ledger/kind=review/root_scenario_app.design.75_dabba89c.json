@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:54:51.281186Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.75: the days to come open from the calendar's head as a line of days: each day's title over its chip with the weekday and D-n > app.design.75: the days to come open from the calendar's head as a line of days: each day's title over its chip with the weekday and D-n",
+          "junit:app.design.75: the evening word is Ttottungi's card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n > app.design.75: the evening word is Ttottungi's card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "b5e4827e7abd881593755c92a3a7027a73b7868aaf6acd70e95bdc7fe4dd4b83",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF75WHHKQ7CCYVZN8GZD00",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.75",
+  "schema": 2,
+  "worktree_dirty": false
+}

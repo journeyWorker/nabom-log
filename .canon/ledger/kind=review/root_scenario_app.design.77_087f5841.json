@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review2",
+    "role": "reviewer",
+    "session_id": "Review2"
+  },
+  "at": "2026-11-30T14:55:00.491675Z",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "kind": "review",
+  "pin": "57c7afe23bd5eb0693d6f4c3b2263e20c41dc029",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.77: the web's class merge knows the scales of tokens.css > app.design.77: a later class of a scale replaces the token before it, and a text size stays beside a text colour",
+          "junit:app.design.77: the web's class merge knows the scales of tokens.css > app.design.77: its lists are the names tokens.css gives, no more and no fewer"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "52c1cd90a1aba9db74b15f3140277995d42db5a9b10ee128bb75c30d2f4c6a50",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PF7EWB76786HHJ46551V76",
+  "reviewer": "Review2",
+  "scenario_id": "app.design.77",
+  "schema": 2,
+  "worktree_dirty": false
+}

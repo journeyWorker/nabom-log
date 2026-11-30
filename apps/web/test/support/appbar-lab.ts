@@ -28,7 +28,8 @@ export interface AppBarLab {
       | "segmented"
       | "summary"
       | "overlays"
-      | "shell",
+      | "shell"
+      | "stage3",
     width?: number,
     /** The page is asked for reduced motion from its first script (a device has the setting on when the app opens). */
     reduced?: boolean,
@@ -51,6 +52,7 @@ const READY: Readonly<Record<string, string>> = {
   summary: "[data-line]",
   overlays: "[data-overlays]",
   shell: "[data-shell]",
+  stage3: "[data-stage3]",
 };
 
 export const openAppBarLab = async (): Promise<AppBarLab> => {

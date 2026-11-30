@@ -4,15 +4,18 @@
  *
  *   NABOM_TEST_NOW=2026-11-30T01:30:00+09:00 bun run test -- apps/web/test
  *
- * Every test file starts at that moment and the clock goes on from there at the pace of the real one, so a file that runs
- * for a minute is a minute after it. It is a setup file of the tests (`vite.config.ts`): with no `NABOM_TEST_NOW` it does
- * nothing at all. What a test makes of time itself (`vi.setSystemTime`, `vi.useFakeTimers` with a `now`) is its own and
- * stays; a `vi.useFakeTimers` with none starts from this clock, not the machine's.
+ * Every test starts at that moment, and the clock goes on from there at the pace of the real one until the test ends:
+ * the next test starts at that moment again. A clock that went on from the start of the file would be a minute later in
+ * the file's thirteenth test, and the day the person is in changes at six (a file that runs a minute from 05:59 has its
+ * later tests in another day than the one its seeds and its constants were made for). It is a setup file of the tests
+ * (`vite.config.ts`): with no `NABOM_TEST_NOW` it does nothing at all. What a test makes of time itself
+ * (`vi.setSystemTime`, `vi.useFakeTimers` with a `now`) is its own and stays; a `vi.useFakeTimers` with none starts from
+ * this clock, not the machine's.
  *
  * The real browser of a test has the same clock (`browser.ts` puts `clockShim` in every page it opens), as the page and the
  * test must agree on what day it is.
  */
-import { vi } from "vite-plus/test";
+import { beforeEach, vi } from "vite-plus/test";
 
 /** The milliseconds this clock is ahead of (or behind) the machine's, for the processes this run starts. */
 export const OFFSET_ENV = "NABOM_TEST_OFFSET_MS";
@@ -34,7 +37,8 @@ if (fixed !== undefined && fixed !== "" && Reflect.get(globalThis, INSTALLED) !=
   const target = Date.parse(fixed);
   if (Number.isNaN(target))
     throw new Error(`NABOM_TEST_NOW is a moment like 2026-11-30T01:30:00+09:00, not ${fixed}`);
-  const offset = target - Date.now();
+  // how far this clock is ahead of the machine's: set again as each test starts
+  let offset = target - Date.now();
   process.env[OFFSET_ENV] = String(offset);
   const Real = Date;
   Reflect.set(
@@ -48,8 +52,15 @@ if (fixed !== undefined && fixed !== "" && Reflect.get(globalThis, INSTALLED) !=
     }),
   );
   // the moment the process began is on this clock too (what is read at a moment is asked whether it is after the start)
-  const origin = performance.timeOrigin + offset;
-  Object.defineProperty(performance, "timeOrigin", { get: () => origin, configurable: true });
+  Object.defineProperty(performance, "timeOrigin", {
+    get: () => MACHINE_ORIGIN + offset,
+    configurable: true,
+  });
+  // each test starts at the moment: the pages the test opens (`browser.ts`) are put on the same clock by the variable
+  beforeEach(() => {
+    offset = target - Real.now();
+    process.env[OFFSET_ENV] = String(offset);
+  });
   Reflect.set(globalThis, INSTALLED, true);
   // fake timers that name no moment begin at this clock's, as they would at the machine's
   const fake = vi.useFakeTimers.bind(vi);

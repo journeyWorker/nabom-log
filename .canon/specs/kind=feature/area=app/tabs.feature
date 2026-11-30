@@ -348,10 +348,10 @@ Feature: app tabs
   @case:failure
   @flow:tabs-five.F1
   @app.tabs.32
-  Scenario: 탭 막대는 양식 앞에서 내려가며 옅어지고 글자 크기를 따르며 펼침 표시는 보기와 접기이다
+  Scenario: 탭 막대는 양식 앞에서 내려가며 옅어지고 글자 크기를 따르며 열린 묶음을 닫는 말은 접기이다
     Given 양식을 열고 첫 화면의 머리를 읽는다
-    When 막대의 전환과 머리의 메타와 펼침 단추를 본다
-    Then 막대는 translate를 전환하고 text-scale 메타가 있으며 펼침은 글자로 보기와 접기이다
+    When 막대의 전환과 머리의 메타와 묶음을 닫는 말을 본다
+    Then 막대는 translate를 전환하고 text-scale 메타가 있으며 열린 묶음을 닫는 말은 접기이고 펼침의 표시는 접히는 묶음의 도는 꺾쇠다
 
   # canon: {"schema":1,"at":"2026-11-28T09:00:06Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app

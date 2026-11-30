@@ -781,3 +781,58 @@ Feature: app design
     Given 412px 화면의 하루 탭이 골라진 탭 막대이고 한 번은 움직임 줄이기를 켠 기기다
     When 성장 탭을 누르고 알약이 가는 중인 80ms 뒤 사진첩 탭을 누르고 움직임 줄이기를 켠 기기에서는 성장 탭을 누른다
     Then 어느 프레임에도 알약은 하나이고 사진첩 탭에 서며 탭의 글자와 막대는 움직이지 않고 움직임 줄이기에서는 누른 뒤 첫 프레임부터 알약이 성장 탭에 있어 가는 중의 프레임이 없다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:56:08Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F6
+  @app.design.72
+  Scenario: 접히는 묶음은 누르면 200ms에 열리고 아래 줄이 이어서 자리를 내주며 접기로 같은 길을 돌아온다
+    Given 412px 화면에 두 줄을 품은 접힌 묶음 '2개 더'와 그 아래 줄이 있다
+    When '2개 더'를 누르고 열린 뒤 '접기'를 누른다
+    Then 아래 줄은 사이의 자리를 거쳐 두 줄만큼 내려가 260ms 안에 서고 접기를 누르면 같은 길로 처음 자리에 돌아온다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:56:12Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F6
+  @app.design.73
+  Scenario: 상태 알약은 기록이 올라가는 동안만 퍼지는 고리를 그리고 어느 상태로도 머리줄의 이름과 자리가 밀리지 않는다
+    Given 412px 화면의 머리줄에 상태가 없다
+    When 상태가 기록이 올라가는 중, 연결 없음, 반영하지 못한 기록으로 차례로 바뀐다
+    Then 올라가는 중에만 원에서 고리가 퍼지고 연결 없음과 반영하지 못한 기록은 멈춘 원이며 머리줄의 이름과 상태 자리는 상태가 없을 때와 같은 자리와 크기다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:56:15Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F11
+  @app.design.74
+  Scenario: 움직임 줄이기에서는 상태 알약의 고리와 스켈레톤의 빛이 그려지지 않고 접히는 묶음은 바로 열린다
+    Given 움직임 줄이기를 켠 기기의 412px 화면에 기록이 올라가는 중인 상태와 스켈레톤과 접힌 묶음이 있다
+    When 화면을 보고 '2개 더'를 누른다
+    Then 상태 알약에 고리가 없고 스켈레톤에 지나가는 빛이 없으며 아래 줄은 누른 뒤 둘째 프레임부터 새 자리에 있고 움직임 줄이기가 꺼진 기기에서는 스켈레톤에 빛이 지나간다
+
+  # canon: {"schema":1,"at":"2026-11-30T14:07:49Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F6
+  @app.design.75
+  Scenario: 하루의 저녁 물음은 또뚱이 그림과 적기·닫기가 있는 알림 카드이고 셋을 넘는 시간 없는 일은 접히는 묶음으로 열고 접으며 다가오는 날은 D-n이 붙은 날의 선이다
+    Given 오늘 저녁 7시이고 오늘에 시간 없는 할 일이 다섯 개 있으며 이틀 뒤에 엄마 생신이 있다
+    When 하루를 열어 저녁 물음을 보고 '2개 더'를 눌렀다가 '접기'를 누르고 달력 머리의 다가오는 날을 연다
+    Then 저녁 물음은 또뚱이 그림과 적기와 닫기가 든 카드 하나이고 줄은 셋에서 다섯으로 열렸다가 셋으로 접히며 다가오는 날의 엄마 생신 줄에 D-2가 붙어 있다
+
+  # canon: {"schema":1,"at":"2026-11-30T14:07:54Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F6
+  @app.design.76
+  Scenario: 하루를 연 뒤 늦게 온 읽기로 줄이 밀리지 않고 하루 시작 전 새벽 일정은 축에서 빠지지 않는다
+    Given 오늘 저녁 7시이고 오늘에 새벽 4시 일정과 시간 없는 할 일이 있으며 감정은 하루를 연 뒤에 읽힌다
+    When 하루를 연다
+    Then 저녁 물음은 화면 아래 위에 떠 있는 카드 하나로만 오고 흐름 안에 자리를 만들지 않으며 새벽 통화는 오전 6시 줄에서 22시간 아래의 축에 있다

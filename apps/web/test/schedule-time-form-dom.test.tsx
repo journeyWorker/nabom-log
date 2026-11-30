@@ -69,22 +69,36 @@ const rowOf = (label: string, value: RegExp | string) =>
     name: new RegExp(`^${label} ${typeof value === "string" ? value : value.source}`),
   });
 
-/** Chooses a time on the open sheet as the wheels say it (오전·오후, the hour 1 to 12, the minute), then 완료. */
+/** A column of the open time sheet: 오전·오후, 시 or 분. */
+const column = (name: string): HTMLElement => screen.getByRole("listbox", { name });
+/** What a column has chosen: the line it reads as selected, which is also the line a reader is on. */
+const chosenIn = (name: string): string | null => {
+  const list = column(name);
+  const chosen = within(list).getByRole("option", { selected: true });
+  expect(list.getAttribute("aria-activedescendant")).toBe(chosen.id);
+  return chosen.textContent;
+};
+
+/** Chooses a time on the open sheet as its columns say it (오전·오후, the hour 1 to 12, the minute), then 완료. */
 const chooseTime = async (
   user: Opened["user"],
   half: "am" | "pm",
   hour: string,
   minute: string,
 ): Promise<void> => {
-  const hours = await screen.findByRole("textbox", { name: m.time_hour() });
-  await user.click(screen.getByRole("radio", { name: (half === "am" ? m.time_am : m.time_pm)() }));
-  await user.clear(hours);
-  await user.type(hours, hour);
-  const minutes = screen.getByRole("textbox", { name: m.time_minute() });
-  await user.clear(minutes);
-  await user.type(minutes, minute);
+  await screen.findByRole("listbox", { name: m.time_hour() });
+  await user.click(
+    within(column(m.time_meridiem())).getByRole("option", {
+      name: (half === "am" ? m.time_am : m.time_pm)(),
+    }),
+  );
+  // the digits typed on a column go to the line of that number
+  column(m.time_hour()).focus();
+  await user.keyboard(hour);
+  column(m.time_minute()).focus();
+  await user.keyboard(minute);
   await user.click(screen.getByRole("button", { name: m.time_done() }));
-  await waitFor(() => expect(screen.queryByRole("textbox", { name: m.time_hour() })).toBeNull());
+  await waitFor(() => expect(screen.queryByRole("listbox", { name: m.time_hour() })).toBeNull());
 };
 
 describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day", () => {
@@ -101,9 +115,8 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
     await rowOf(m.day_time_start(), "오후 7:30");
     // the end is empty; turning it on puts an hour after the start on the sheet first
     await user.click(await rowOf(m.day_time_end(), m.time_none()));
-    expect(
-      (await screen.findByRole("textbox", { name: m.time_hour() })).getAttribute("value"),
-    ).toBe("8");
+    await screen.findByRole("listbox", { name: m.time_hour() });
+    expect(chosenIn(m.time_hour())).toBe("8");
     await chooseTime(user, "pm", "9", "30");
     await rowOf(m.day_time_end(), "오후 9:30");
     await user.click(await SAVE());
@@ -114,28 +127,17 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
     expect(written?.when).toEqual({ kind: "timed", start: "19:30", end: "21:30" });
   });
 
-  test("schedule.time-web.06: a 7 typed in the hour field is the 7 the wheel shows: 오후 is chosen next to it, and 오후 7 is saved as 19:00, not 7:00", async () => {
+  test("schedule.time-web.06: a 7 typed on the hour column is 오전 7 until 오후 is chosen, and 오후 7 is saved as 19:00, not 7:00", async () => {
     const { user } = await openPlan("저녁 약속");
     await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
-    const hours = (await screen.findByRole("textbox", {
-      name: m.time_hour(),
-    })) as HTMLInputElement;
-    const half = (name: string): string | null =>
-      screen.getByRole("radio", { name }).getAttribute("aria-checked");
-    expect([half(m.time_am()), half(m.time_pm())]).toEqual(["true", "false"]);
-    // the field is the wheel's hour: a 7 with 오전 chosen is 오전 7, and says so; 오후 makes it 19:00 and the 7 stays
-    await user.clear(hours);
-    await user.type(hours, "7");
-    expect(half(m.time_am())).toBe("true");
-    await user.click(screen.getByRole("radio", { name: m.time_pm() }));
-    expect(hours.value).toBe("7");
-    // there is no 19 on a clock of 1 to 12: the second digit is not written
-    await user.clear(hours);
-    await user.type(hours, "19");
-    expect(hours.value).toBe("1");
-    await user.clear(hours);
-    await user.type(hours, "7");
+    await screen.findByRole("listbox", { name: m.time_hour() });
+    expect([chosenIn(m.time_meridiem()), chosenIn(m.time_hour())]).toEqual([m.time_am(), "9"]);
+    column(m.time_hour()).focus();
+    await user.keyboard("7");
+    expect([chosenIn(m.time_meridiem()), chosenIn(m.time_hour())]).toEqual([m.time_am(), "7"]);
+    await user.click(within(column(m.time_meridiem())).getByRole("option", { name: m.time_pm() }));
+    expect([chosenIn(m.time_meridiem()), chosenIn(m.time_hour())]).toEqual([m.time_pm(), "7"]);
     await user.click(screen.getByRole("button", { name: m.time_done() }));
     await rowOf(m.day_time_start(), "오후 7:00");
     await user.click(await SAVE());
@@ -185,28 +187,45 @@ describe("schedule.time-web.05: an end that is not after the start is not saved"
   });
 });
 
-describe("schedule.time-web.18: the sheet is readable without the wheels", () => {
-  test("schedule.time-web.18: the wheels say nothing to a reader (hidden, not read as bare boxes) and the same time is in two named fields", async () => {
+describe("schedule.time-web.18: the sheet's columns are chosen with the keyboard and read by a screen reader", () => {
+  test("schedule.time-web.18: three named columns say the time; the arrow keys alone make 오전 9:00 10:00, which is saved", async () => {
     const { user } = await openPlan("일정");
     await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
     await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
-    const hours = (await screen.findByRole("textbox", {
-      name: m.time_hour(),
-    })) as HTMLInputElement;
-    const minutes = screen.getByRole("textbox", { name: m.time_minute() }) as HTMLInputElement;
-    expect([hours.value, minutes.value]).toEqual(["9", "00"]);
+    await screen.findByRole("listbox", { name: m.time_hour() });
     expect(screen.getByRole("group", { name: m.time_picker_label() })).toBeTruthy();
-    // what the library draws has no role, no name and no value of its own: it is hidden from a reader as a whole
-    const wheels = document.querySelector("[data-slot=wheels]") as HTMLElement;
-    expect(wheels.getAttribute("aria-hidden")).toBe("true");
-    expect(wheels.querySelectorAll("[role], [aria-label], [aria-valuenow]")).toHaveLength(0);
-    expect(wheels.querySelectorAll("[data-rwp]")).toHaveLength(3);
-    // a number past the end of the clock is not taken: the second digit is not written
-    await user.clear(hours);
-    await user.type(hours, "27");
-    expect(hours.value).toBe("2");
+    expect([
+      chosenIn(m.time_meridiem()),
+      chosenIn(m.time_hour()),
+      chosenIn(m.time_minute()),
+    ]).toEqual([m.time_am(), "9", "00"]);
+    // Tab reaches the columns one by one; the arrow keys move the choice of the column that has the focus
+    column(m.time_hour()).focus();
+    await user.keyboard("{ArrowDown}");
+    expect(chosenIn(m.time_hour())).toBe("10");
+    await user.keyboard("{ArrowUp}{ArrowUp}{ArrowDown}");
+    expect(chosenIn(m.time_hour())).toBe("9");
+    await user.keyboard("{ArrowDown}");
     await user.click(screen.getByRole("button", { name: m.time_done() }));
-    await rowOf(m.day_time_start(), "오전 2:00");
+    await rowOf(m.day_time_start(), "오전 10:00");
+    await user.click(await SAVE());
+    await untilSettled();
+    expect(mockState().items.find((each) => each.title === "일정")?.when).toEqual({
+      kind: "timed",
+      start: "10:00",
+    });
+  });
+
+  test("schedule.time-web.18: a number past the end of the clock is not taken: 19 typed on the hour column stays at 1", async () => {
+    const { user } = await openPlan("일정");
+    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
+    await user.click(await rowOf(m.day_time_start(), "오전 9:00"));
+    await screen.findByRole("listbox", { name: m.time_hour() });
+    column(m.time_hour()).focus();
+    await user.keyboard("19");
+    expect(chosenIn(m.time_hour())).toBe("1");
+    await user.click(screen.getByRole("button", { name: m.time_done() }));
+    await rowOf(m.day_time_start(), "오전 1:00");
   });
 });
 
@@ -550,7 +569,9 @@ describe("schedule.time-web.24: while 저장 is waited for the whole form is loc
     locked(screen.getByRole("radio", { name: m.day_timed(), hidden: true }));
     locked(screen.getByRole("button", { name: new RegExp(`^${m.day_end_date()} `), hidden: true }));
     locked(screen.getByRole("button", { name: new RegExp(`^${m.repeat_label()} `), hidden: true }));
-    const categories = form.querySelectorAll("[aria-pressed]");
+    const categories = within(
+      screen.getByRole("radiogroup", { name: m.day_category_label(), hidden: true }),
+    ).getAllByRole("radio", { hidden: true });
     expect(categories).toHaveLength(5);
     for (const each of categories) locked(each);
     // every control of the form is locked, but the button that is waited for, which is in the bar and keeps its place and its focus

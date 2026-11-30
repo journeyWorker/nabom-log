@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AppBar, Segmented } from "~/shared/ui/index.ts";
+import { AvaraSections } from "./avara-sections.tsx";
 import { FieldSections } from "./field-sections.tsx";
 import { FrameSections } from "./frame-sections.tsx";
 import { PressSections } from "./press-sections.tsx";
@@ -36,6 +37,7 @@ export function GalleryPage() {
       <FieldSections />
       <FrameSections />
       <V4Sections />
+      <AvaraSections />
     </main>
   );
 }

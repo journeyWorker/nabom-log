@@ -2,3 +2,4 @@ export { useWindowClass, type WindowClass, type WindowSize } from "./window-clas
 export { placeBeside, type Box, type Placement } from "./place-beside.ts";
 export { lastPressedBox, watchPresses } from "./last-pressed.ts";
 export { useConnectionReturns, useOnline } from "./online.ts";
+export { useVisibleArea, type VisibleArea } from "./visible-area.ts";

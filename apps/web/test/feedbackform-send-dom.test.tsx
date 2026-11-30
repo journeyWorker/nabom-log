@@ -498,11 +498,16 @@ describe("app.feedbackform.18: the arrow keys choose the kind", () => {
     expect(chosen(m.feedback_kind_idea)).toBe(false);
     expect(chosen(m.feedback_kind_bug)).toBe(false);
     kind(m.feedback_kind_idea).focus();
-    await user.keyboard("{ArrowRight}");
+    // a key is let go after the focus has moved, as on a real keyboard (the radio group chooses on the move)
+    const arrow = async (key: string): Promise<void> => {
+      await user.keyboard(`{${key}>}`);
+      await user.keyboard(`{/${key}}`);
+    };
+    await arrow("ArrowRight");
     expect(document.activeElement).toBe(kind(m.feedback_kind_bug));
     expect(chosen(m.feedback_kind_bug)).toBe(true);
     expect(chosen(m.feedback_kind_idea)).toBe(false);
-    await user.keyboard("{ArrowLeft}");
+    await arrow("ArrowLeft");
     expect(document.activeElement).toBe(kind(m.feedback_kind_idea));
     expect(chosen(m.feedback_kind_idea)).toBe(true);
     expect(chosen(m.feedback_kind_bug)).toBe(false);

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pressable } from "./pressable.tsx";
+import { Pressable } from "./button.tsx";
 
 /** The 64px round button of a sheet, on a tile face (green is where a person is and what was done, not a place to send), with its label under it: 내일, 날짜 고르기, 언젠가. */
 export function RoundAction({

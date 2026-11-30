@@ -1,11 +1,17 @@
-import { useRender } from "@base-ui/react/use-render";
-import { useRef, type ComponentProps, type ReactElement } from "react";
+import { Slot as SlotPrimitive } from "radix-ui";
+import {
+  cloneElement,
+  useRef,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactElement,
+} from "react";
 
 /**
  * What opens the device's file chooser: the element given to `render` (a `Button`, a `Pressable`) is the trigger, and
  * a click on it opens the chooser; the choice is `onFilesChange`. The chooser's input is kept off the screen and out
  * of the tab order, so the trigger is the one control a reader and the keyboard find. A trigger that is `disabled`
- * takes no click and so opens nothing.
+ * takes no click and so opens nothing. The trigger takes the click through Radix `Slot`, which keeps a click of its own.
  */
 export function FilePick({
   accept,
@@ -24,19 +30,16 @@ export function FilePick({
   readonly children: ComponentProps<"button">["children"];
 }) {
   const input = useRef<HTMLInputElement>(null);
-  const trigger = useRender({
-    defaultTagName: "button",
-    render,
-    props: {
-      children,
-      onClick: () => {
-        input.current?.click();
-      },
-    },
-  });
   return (
     <>
-      {trigger}
+      <SlotPrimitive.Slot
+        onClick={(event: MouseEvent) => {
+          // a trigger that waits (`pending`) cancels its click, and opens nothing
+          if (!event.defaultPrevented) input.current?.click();
+        }}
+      >
+        {cloneElement(render, undefined, children)}
+      </SlotPrimitive.Slot>
       <input
         ref={input}
         type="file"

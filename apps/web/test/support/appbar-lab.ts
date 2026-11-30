@@ -14,7 +14,7 @@ const web = new URL("../../", import.meta.url);
 const BUILT_PAGE = "test/support/appbar-probe/index.html";
 
 export interface AppBarLab {
-  /** `tab`: the head of a screen that opens from a tab (the month, with the tab bar); `page`: an entered screen (`PageShell`); `tight`: the calendar's head of another year, with all its controls; `month`: the same head in this year (the name is short); `day`: the day's page, the way back and a whole date; `tabs`: the shell's tab bar or side navigation (`Navigation`) with the lit tab chosen by the test; `segmented`: a `Segmented` of three; `summary`: the day's line of numbers. `form` and `form5`: a form with a `SaveSlot` (a flex column of `gap-4` and `gap-5`) and a line under it, no head. `width`: the phone's width (390 by default). Returns when the head is drawn (a form: its form). */
+  /** `tab`: the head of a screen that opens from a tab (the month, with the tab bar); `page`: an entered screen (`PageShell`); `tight`: the calendar's head of another year, with all its controls; `month`: the same head in this year (the name is short); `day`: the day's page, the way back and a whole date; `tabs`: the shell's tab bar or side navigation (`Navigation`) with the lit tab chosen by the test; `segmented`: a `Segmented` of three; `summary`: the day's line of numbers. `overlays`: a sheet, a long sheet, a question and the toasts over a few rows (`appbar-probe/overlays.tsx`). `form` and `form5`: a form with a `SaveSlot` (a flex column of `gap-4` and `gap-5`) and a line under it, no head. `width`: the phone's width (390 by default). Returns when the head is drawn (a form: its form). */
   readonly open: (
     screen:
       | "tab"
@@ -26,7 +26,8 @@ export interface AppBarLab {
       | "form5"
       | "tabs"
       | "segmented"
-      | "summary",
+      | "summary"
+      | "overlays",
     width?: number,
     /** The page is asked for reduced motion from its first script (a device has the setting on when the app opens). */
     reduced?: boolean,
@@ -47,6 +48,7 @@ const READY: Readonly<Record<string, string>> = {
   tabs: "nav",
   segmented: "[role=radiogroup]",
   summary: "[data-line]",
+  overlays: "[data-overlays]",
 };
 
 export const openAppBarLab = async (): Promise<AppBarLab> => {

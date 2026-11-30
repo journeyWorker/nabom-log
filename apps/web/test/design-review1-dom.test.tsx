@@ -573,7 +573,7 @@ describe("app.design.27: C-416: a screen starts with its title in focus and no r
 describe("app.design.28: C-414: the places under 44px found by the sweep", () => {
   test("app.design.28: the weekday chips and 오늘 are written 44px (the sweep of the real app found no other)", async () => {
     await openScreen("/routines/new");
-    const group = await screen.findByRole("group", { name: m.routine_days_label() });
+    const group = await screen.findByRole("toolbar", { name: m.routine_days_label() });
     for (const chip of group.querySelectorAll("button")) {
       expect(classesOf(chip)).toContain("h-target");
       expect(classesOf(chip)).toContain("w-target");

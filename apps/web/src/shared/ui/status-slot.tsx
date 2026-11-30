@@ -12,7 +12,7 @@ import { m } from "../i18n/index.ts";
 import { cx } from "../lib/cx.ts";
 import { IconAlert, IconInfo, IconWifiOff } from "./art/index.ts";
 import { BottomSheet } from "./bottom-sheet.tsx";
-import { DrawerTitle } from "./drawer.tsx";
+import { DrawerTitle } from "./bottom-sheet.tsx";
 import { Button } from "./waiting-button.tsx";
 
 /**

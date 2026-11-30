@@ -14,16 +14,20 @@ const SIZES = {
 export function RoundCheck({
   size = "mark",
   className,
+  onCheckedChange,
   ...rest
-}: Omit<ComponentProps<typeof Checkbox>, "className"> & {
+}: Omit<ComponentProps<typeof Checkbox>, "className" | "onCheckedChange"> & {
   readonly size?: keyof typeof SIZES;
   readonly className?: string;
+  /** Chosen or not: a round check has no third state. */
+  readonly onCheckedChange?: (checked: boolean) => void;
 }) {
   return (
     <Checkbox
       {...rest}
+      onCheckedChange={(checked) => onCheckedChange?.(checked === true)}
       className={cn(
-        "rounded-full border-2 dark:bg-transparent data-checked:border-primary",
+        "rounded-full border-2 dark:bg-transparent data-[state=checked]:border-primary",
         SIZES[size],
         className,
       )}

@@ -61,6 +61,12 @@ export interface Tab {
     x: number,
     y: number,
   ) => Promise<void>;
+  /** A key pressed and let go, as the keyboard sends it (`Tab`, `Escape`): the browser does what the key does (Tab moves the focus). */
+  readonly key: (key: "Tab" | "Escape") => Promise<void>;
+  /** A press of the mouse's main button at `x`, `y` (CSS pixels of the window): down, then up. */
+  readonly click: (x: number, y: number) => Promise<void>;
+  /** What the tab shows now, as a PNG of its window (`full`: the whole page, scrolled parts too). */
+  readonly screenshot: (full?: boolean) => Promise<Buffer>;
   /** The tab is brought to the front of its window: the tabs it was beside are hidden, as when a person switches tabs. */
   readonly show: () => Promise<void>;
   readonly close: () => Promise<void>;
@@ -213,6 +219,38 @@ export const launchBrowser = async (): Promise<Browser> => {
             { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] },
             sessionId,
           );
+        },
+        key: async (key) => {
+          const code = { Tab: 9, Escape: 27 }[key];
+          for (const type of ["rawKeyDown", "keyUp"] as const)
+            await send(
+              "Input.dispatchKeyEvent",
+              { type, key, code: key, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code },
+              sessionId,
+            );
+        },
+        click: async (x, y) => {
+          for (const type of ["mousePressed", "mouseReleased"] as const)
+            await send(
+              "Input.dispatchMouseEvent",
+              {
+                type,
+                x,
+                y,
+                button: "left",
+                buttons: type === "mousePressed" ? 1 : 0,
+                clickCount: 1,
+              },
+              sessionId,
+            );
+        },
+        screenshot: async (full = false) => {
+          const shot = await send(
+            "Page.captureScreenshot",
+            { format: "png", captureBeyondViewport: full },
+            sessionId,
+          );
+          return Buffer.from(String(shot["data"]), "base64");
         },
         freeze: async () => {
           await send("Page.enable", {}, sessionId);

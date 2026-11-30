@@ -56,9 +56,10 @@ function ColorPicker({
       <FieldLabel id={label}>{m.routine_color_label()}</FieldLabel>
       <ToggleGroup
         aria-labelledby={label}
-        value={[value]}
-        onValueChange={(keys) => {
-          const next = ROUTINE_COLORS.find((color) => keys.includes(color));
+        type="single"
+        value={value}
+        onValueChange={(chosen) => {
+          const next = ROUTINE_COLORS.find((color) => color === chosen);
           if (next !== undefined) onChange(next);
         }}
         className="w-full justify-between"
@@ -67,12 +68,12 @@ function ColorPicker({
           <ToggleGroupItem
             key={color}
             value={color}
-            className="h-auto w-16 flex-col gap-1 px-0 hover:bg-transparent aria-pressed:bg-transparent"
+            className="h-auto w-16 flex-col gap-1 px-0 hover:bg-transparent data-[state=on]:bg-transparent"
           >
-            <span className="flex size-target items-center justify-center rounded-full group-hover/toggle:bg-accent group-data-pressed/toggle:selected-mark">
+            <span className="flex size-target items-center justify-center rounded-full group-hover/toggle:bg-accent group-data-[state=on]/toggle:selected-mark">
               <RoutineDot color={color} className="size-sticker" />
             </span>
-            <span className="text-caption text-muted-foreground group-data-pressed/toggle:font-bold group-data-pressed/toggle:text-foreground">
+            <span className="text-caption text-muted-foreground group-data-[state=on]/toggle:font-bold group-data-[state=on]/toggle:text-foreground">
               {COLOR_NAMES[color]()}
             </span>
           </ToggleGroupItem>
@@ -96,7 +97,7 @@ function WeekdayPicker({
     <Field className="gap-2">
       <FieldLabel id={label}>{m.routine_days_label()}</FieldLabel>
       <ToggleGroup
-        multiple
+        type="multiple"
         aria-labelledby={label}
         value={value.map(String)}
         onValueChange={(keys) =>
@@ -108,8 +109,7 @@ function WeekdayPicker({
           <ToggleGroupItem
             key={day}
             value={String(day)}
-            size="touch"
-            className="w-target rounded-full border border-input bg-card px-0 text-body hover:bg-accent aria-pressed:selected-mark aria-pressed:font-bold"
+            className="w-target rounded-full border border-input bg-card px-0 text-body hover:bg-accent data-[state=on]:selected-mark data-[state=on]:font-bold"
           >
             {weekdayShortLabel(day)}
           </ToggleGroupItem>
@@ -118,14 +118,14 @@ function WeekdayPicker({
       {/* `요일 없이` is the other answer of the same question: choosing it clears the weekdays, choosing a weekday clears it */}
       <ToggleGroup
         aria-label={m.routine_no_weekday_chip()}
+        type="multiple"
         value={anyday ? [NO_WEEKDAY] : []}
         onValueChange={(keys) => onChange([], keys.includes(NO_WEEKDAY))}
         className="w-full"
       >
         <ToggleGroupItem
           value={NO_WEEKDAY}
-          size="touch"
-          className="rounded-full border border-input bg-card px-4 text-body hover:bg-accent aria-pressed:selected-mark aria-pressed:font-bold"
+          className="rounded-full border border-input bg-card px-4 text-body hover:bg-accent data-[state=on]:selected-mark data-[state=on]:font-bold"
         >
           {m.routine_no_weekday_chip()}
         </ToggleGroupItem>

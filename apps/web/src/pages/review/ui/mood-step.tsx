@@ -136,7 +136,7 @@ export function MoodStep({
                 total: choices.length,
                 n: place + 1,
               })}
-              className="flex shrink-0 items-center justify-center rounded-full p-0.5 data-checked:selected-mark"
+              className="flex shrink-0 items-center justify-center rounded-full p-0.5 data-[state=checked]:selected-mark"
             >
               <EmotionFace emotion={emotion} size={52} decorative />
             </Choice>

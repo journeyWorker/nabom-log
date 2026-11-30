@@ -10,11 +10,9 @@
     "preview": "vp preview --port 5173 --strictPort"
   },
   "dependencies": {
-    "@base-ui/react": "catalog:",
     "@date-fns/tz": "catalog:",
     "@nabom/contract": "workspace:*",
     "@nabom/domain": "workspace:*",
-    "@ncdai/react-wheel-picker": "catalog:",
     "@tanstack/query-async-storage-persister": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-query-persist-client": "catalog:",

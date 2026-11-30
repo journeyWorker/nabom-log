@@ -38,6 +38,7 @@ import { tellPersonMove } from "~/shared/ui/motion/index.ts";
 import type { TabId } from "~/widgets/app-shell/model/tabs.ts";
 import type { TabState } from "~/widgets/app-shell/model/use-tabs.ts";
 import { Navigation } from "~/widgets/app-shell/ui/tab-bar.tsx";
+import { OverlaysScreen } from "./overlays.tsx";
 import { AppFrame, SettingsLink } from "~/widgets/app-shell/index.ts";
 
 const STATUSES: Readonly<Record<string, StatusSummary | undefined>> = {
@@ -301,6 +302,7 @@ const own = [
   createRoute({ getParentRoute: () => root, path: "/tabs", component: Tabs }),
   createRoute({ getParentRoute: () => root, path: "/segmented", component: SegmentedScreen }),
   createRoute({ getParentRoute: () => root, path: "/summary", component: SummaryScreen }),
+  createRoute({ getParentRoute: () => root, path: "/overlays", component: OverlaysScreen }),
 ];
 
 const asked = new URLSearchParams(location.search).get("screen") ?? "";
@@ -314,6 +316,7 @@ const screen = [
   "tabs",
   "segmented",
   "summary",
+  "overlays",
 ].includes(asked)
   ? `/${asked}`
   : "/";

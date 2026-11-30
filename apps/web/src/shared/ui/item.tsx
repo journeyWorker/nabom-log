@@ -1,188 +1,113 @@
-import * as React from "react";
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { Slot as SlotPrimitive } from "radix-ui";
+import { cloneElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 
-import { Separator } from "~/shared/ui/separator";
-
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      role="list"
-      data-slot="item-group"
-      className={cn(
-        "group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
-  return (
-    <Separator
-      data-slot="item-separator"
-      orientation="horizontal"
-      className={cn("my-2", className)}
-      {...props}
-    />
-  );
-}
-
+/**
+ * Avara's `item` in the product's tokens: a picture in front, a title with a quiet line under it, and what stands at the
+ * end. `default` is a line of a list, `compact` a short one, `card` a card that stands on its own (`tile` face,
+ * `surface` corner). One that is pressed (`onClick`) is a button all over, or the element given to `render` (a link, through Radix `Slot`):
+ * it takes the `accent` face while pressed, sinks to 0.98 (at once when motion is reduced) and has the focus ring.
+ */
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-2xl border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
+  "relative flex w-full text-left transition-[transform,background-color] duration-instant ease-out motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        default: "border-transparent",
-        outline: "border-border",
-        muted: "border-transparent bg-muted/50",
+        default: "min-h-row flex-row items-center gap-4 rounded-control px-4 py-3",
+        compact: "min-h-target flex-row items-center gap-3 rounded-chip px-3 py-2",
+        card: "flex-col gap-4 rounded-surface border border-border bg-tile p-5",
       },
-      size: {
-        default: "gap-3.5 px-4 py-3.5",
-        sm: "gap-3.5 px-3.5 py-3",
-        xs: "gap-2.5 px-3 py-2.5 in-data-[slot=dropdown-menu-content]:p-0",
+      pressed: {
+        true: "cursor-pointer outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] active:bg-accent motion-reduce:active:scale-100",
+        false: "",
       },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "default", pressed: false },
   },
 );
 
 function Item({
-  className,
+  title,
+  description,
+  media,
+  actions,
   variant = "default",
-  size = "default",
   render,
-  ...props
-}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
-  return useRender({
-    defaultTagName: "div",
-    props: mergeProps<"div">(
-      {
-        className: cn(itemVariants({ variant, size, className })),
-      },
-      props,
-    ),
-    render,
-    state: {
-      slot: "item",
-      variant,
-      size,
-    },
-  });
-}
-
-const itemMediaVariants = cva(
-  "flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none",
-  {
-    variants: {
-      variant: {
-        default: "bg-transparent",
-        icon: "[&_svg:not([class*='size-'])]:size-4",
-        image:
-          "size-10 overflow-hidden rounded-lg group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 group-data-[size=xs]/item:rounded-md [&_img]:size-full [&_img]:object-cover",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
-
-function ItemMedia({
+  onClick,
   className,
-  variant = "default",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) {
-  return (
-    <div
-      data-slot="item-media"
-      data-variant={variant}
-      className={cn(itemMediaVariants({ variant, className }))}
-      {...props}
-    />
-  );
-}
-
-function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="item-content"
-      className={cn(
-        "flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0.5 [&+[data-slot=item-content]]:flex-none",
-        className,
+}: Omit<ComponentProps<"button">, "title"> &
+  Omit<VariantProps<typeof itemVariants>, "pressed"> & {
+    readonly title: ReactNode;
+    readonly description?: ReactNode;
+    /** A picture, a mark or a sticker, in front (above, on a card). */
+    readonly media?: ReactNode;
+    /** At the end (under a rule, on a card): a count, a state, a button of its own. */
+    readonly actions?: ReactNode;
+    /** The element the item is drawn as (a link), in place of a button. */
+    readonly render?: ReactElement<{ readonly children?: ReactNode }>;
+  }) {
+  const pressed = render !== undefined || onClick !== undefined;
+  const card = variant === "card";
+  const body = (
+    <>
+      {media !== undefined && (
+        <span aria-hidden className="flex shrink-0 items-center justify-center">
+          {media}
+        </span>
       )}
-      {...props}
-    />
-  );
-}
-
-function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="item-title"
-      className={cn(
-        "line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
-        className,
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span
+          className={cn(
+            "font-bold text-foreground",
+            variant === "compact" ? "text-label" : "text-body",
+            card ? "text-title" : "truncate",
+          )}
+        >
+          {title}
+        </span>
+        {description !== undefined && (
+          <span
+            className={cn(
+              "text-muted-foreground",
+              variant === "compact" ? "line-clamp-1 text-caption" : "text-label",
+              card && "line-clamp-3",
+            )}
+          >
+            {description}
+          </span>
+        )}
+      </span>
+      {actions !== undefined && (
+        <span
+          className={cn(
+            "flex shrink-0 items-center gap-2",
+            card && "w-full border-t border-border pt-4",
+          )}
+        >
+          {actions}
+        </span>
       )}
-      {...props}
-    />
+    </>
+  );
+  const classes = cn(itemVariants({ variant, pressed }), className);
+  if (render !== undefined) {
+    return (
+      <SlotPrimitive.Slot data-slot="item" className={classes} onClick={onClick} {...props}>
+        {cloneElement(render, undefined, body)}
+      </SlotPrimitive.Slot>
+    );
+  }
+  return pressed ? (
+    <button type="button" data-slot="item" className={classes} onClick={onClick} {...props}>
+      {body}
+    </button>
+  ) : (
+    <div data-slot="item" className={classes}>
+      {body}
+    </div>
   );
 }
 
-function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="item-description"
-      className={cn(
-        "line-clamp-2 text-left text-sm font-normal text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary-text",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div data-slot="item-actions" className={cn("flex items-center gap-2", className)} {...props} />
-  );
-}
-
-function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="item-header"
-      className={cn("flex basis-full items-center justify-between gap-2", className)}
-      {...props}
-    />
-  );
-}
-
-function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="item-footer"
-      className={cn("flex basis-full items-center justify-between gap-2", className)}
-      {...props}
-    />
-  );
-}
-
-export {
-  Item,
-  ItemMedia,
-  ItemContent,
-  ItemActions,
-  ItemGroup,
-  ItemSeparator,
-  ItemTitle,
-  ItemDescription,
-  ItemHeader,
-  ItemFooter,
-};
+export { Item };

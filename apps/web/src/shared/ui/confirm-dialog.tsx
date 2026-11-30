@@ -1,15 +1,8 @@
-import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
+import { CircleAlertIcon } from "lucide-react";
+import { AlertDialog } from "radix-ui";
 import { useRef } from "react";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogPortal,
-  AlertDialogTitle,
-} from "./alert-dialog.tsx";
+import { useFocusReturn } from "./focus-return.ts";
+import { Button } from "./waiting-button.tsx";
 
 export interface ConfirmAction {
   readonly label: string;
@@ -29,16 +22,19 @@ export interface ConfirmDialogProps {
   readonly cancelLabel: string;
 }
 
+/** Comes in from 0.96 in 150ms ease-out, leaves to 0.98 in 100ms ease-in; none when motion is reduced. */
+const MOVE =
+  "duration-fast ease-out data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-instant data-[state=closed]:ease-in motion-reduce:animate-none";
+
 /**
- * Asks before what cannot be undone. The title names the act and the object, each button repeats its verb, and the
- * way out is one button that changes nothing. It is shadcn's `AlertDialog` (its header, footer and buttons) with the
- * footer stacked, so that a question with two acts (this day only, all of them) reads as two full-width buttons each
- * with its line. The shell is ours: it grows from 0.96 in 150ms and leaves in 100ms (CSS transitions on Base UI's
- * `data-starting-style` and `data-ending-style`; none when motion is reduced), where shadcn's has its own animation
- * classes. The `group` and `data-size` on the panel are what the shadcn parts look for.
+ * Asks before what cannot be undone: Avara's `modal` (confirmation) on Radix `AlertDialog`. A small card in the middle
+ * with the mark of a warning on a `destructive` tint, the title that names the act and the object, the line of what is
+ * lost, and the buttons: each act repeats its verb, and the way out is one button that changes nothing. One act stands
+ * beside the way out, as Avara has it; two acts (this day only, all of them) are stacked full width, each with its line.
  *
- * It is an alert dialog: the focus goes to the panel (not to a button that does the act), stays inside and goes back
- * to what had it, Esc and `취소` close it, and a tap outside the panel does not (a question that is asked is answered).
+ * It is an alert dialog: the focus goes to the card (not to a button that does the act), stays inside and goes back to
+ * what had it, Esc and the way out close it, and a press outside the card does not (a question that is asked is
+ * answered). The scrim is `scrim`, with no blur.
  */
 export function ConfirmDialog({
   open,
@@ -49,46 +45,65 @@ export function ConfirmDialog({
   cancelLabel,
 }: ConfirmDialogProps) {
   const panel = useRef<HTMLDivElement>(null);
+  const giveBack = useFocusReturn(open);
+  const side = actions.length === 1 && actions[0]?.detail === undefined;
+  const cancel = (
+    <AlertDialog.Cancel asChild>
+      <Button variant={side ? "outline" : "ghost"} size="touch" className="w-full flex-1">
+        {cancelLabel}
+      </Button>
+    </AlertDialog.Cancel>
+  );
   return (
-    <AlertDialog open={open} onOpenChange={(next) => onOpenChange(next)}>
-      <AlertDialogPortal>
-        <AlertDialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-scrim transition-opacity duration-150 ease-out data-ending-style:opacity-0 data-ending-style:duration-100 data-ending-style:ease-in data-starting-style:opacity-0 motion-reduce:transition-none" />
-        <AlertDialogPrimitive.Viewport className="fixed top-0 left-0 z-50 flex h-dvh w-full items-center justify-center p-page">
-          <AlertDialogPrimitive.Popup
-            ref={panel}
-            initialFocus={panel}
-            data-size="default"
-            className="group/alert-dialog-content relative grid w-full max-w-sm gap-6 rounded-lg bg-popover p-6 text-popover-foreground ring-1 ring-foreground/5 transition-[scale,opacity] duration-150 ease-out outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-100 data-ending-style:ease-in data-starting-style:scale-96 data-starting-style:opacity-0 motion-reduce:transition-none"
+    <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
+      <AlertDialog.Portal>
+        <AlertDialog.Overlay className={`fixed inset-0 z-50 bg-scrim ${MOVE}`} />
+        <AlertDialog.Content
+          ref={panel}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            panel.current?.focus();
+          }}
+          onCloseAutoFocus={giveBack}
+          {...(detail === undefined ? { "aria-describedby": undefined } : {})}
+          className={`fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2*var(--spacing-page))] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-surface border border-border bg-popover p-6 text-center text-popover-foreground shadow-modal outline-none data-[state=open]:zoom-in-96 data-[state=closed]:zoom-out-98 ${MOVE}`}
+        >
+          <span
+            aria-hidden
+            className="flex size-14 items-center justify-center rounded-surface border border-destructive/20 bg-destructive/10 text-destructive"
           >
-            <AlertDialogHeader className="place-items-start text-left">
-              <AlertDialogTitle className="text-title font-bold">{title}</AlertDialogTitle>
-              {detail !== undefined && <AlertDialogDescription>{detail}</AlertDialogDescription>}
-            </AlertDialogHeader>
-            <AlertDialogFooter className="flex-col gap-3 sm:flex-col sm:justify-start">
-              {actions.map((action) => (
-                <div key={action.label} className="flex flex-col gap-1">
-                  <AlertDialogAction
-                    variant="destructive"
-                    size="touch"
-                    className="w-full"
-                    onClick={action.onClick}
-                  >
-                    {action.label}
-                  </AlertDialogAction>
-                  {action.detail !== undefined && (
-                    <p className="px-2 text-center text-caption text-muted-foreground">
-                      {action.detail}
-                    </p>
-                  )}
-                </div>
-              ))}
-              <AlertDialogCancel variant="ghost" size="touch" className="w-full">
-                {cancelLabel}
-              </AlertDialogCancel>
-            </AlertDialogFooter>
-          </AlertDialogPrimitive.Popup>
-        </AlertDialogPrimitive.Viewport>
-      </AlertDialogPortal>
-    </AlertDialog>
+            <CircleAlertIcon className="size-7" />
+          </span>
+          <div className="flex flex-col gap-2">
+            <AlertDialog.Title className="text-title font-bold">{title}</AlertDialog.Title>
+            {detail !== undefined && (
+              <AlertDialog.Description className="text-label text-muted-foreground">
+                {detail}
+              </AlertDialog.Description>
+            )}
+          </div>
+          <div className={side ? "flex w-full gap-3" : "flex w-full flex-col gap-3"}>
+            {side && cancel}
+            {actions.map((action) => (
+              <div key={action.label} className="flex flex-1 flex-col gap-1">
+                {/* the act is the caller's to finish: it closes the dialog when it is done, or keeps it while it waits */}
+                <Button
+                  variant="destructive"
+                  size="touch"
+                  className="w-full"
+                  onClick={action.onClick}
+                >
+                  {action.label}
+                </Button>
+                {action.detail !== undefined && (
+                  <p className="px-2 text-caption text-muted-foreground">{action.detail}</p>
+                )}
+              </div>
+            ))}
+            {!side && cancel}
+          </div>
+        </AlertDialog.Content>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
   );
 }

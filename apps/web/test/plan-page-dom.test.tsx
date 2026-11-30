@@ -87,7 +87,8 @@ scenario(
       "제주시",
     );
     await user.click(await screen.findByRole("button", { name: "제주시" }));
-    await user.click(screen.getByRole("button", { name: m.common_save() }));
+    // the sheet goes down in 150ms, and the page is there to press again
+    await user.click(await screen.findByRole("button", { name: m.common_save() }));
     await untilSettled();
     expect(mockState().items[0]?.outdoor).toBe(true);
     expect(mockState().items[0]?.place?.region).toBe(region?.code);

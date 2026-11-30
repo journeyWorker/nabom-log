@@ -151,7 +151,7 @@ test("app.day.37: a day that begins at midnight has no turn to name: its first l
   expect(within(day).getByRole("button", { name: new RegExp(m.day_next_day()) })).toBeTruthy();
 });
 
-test("app.day.38: the time sheet's chosen line is the mark of a choice, and the fields of a reader are not drawn beside the wheels", () => {
+test("app.day.38: the time sheet's chosen line is the mark of a choice across its columns, and the columns are the one control (no second fields beside them)", () => {
   render(
     <TimePickerSheet
       open
@@ -161,14 +161,11 @@ test("app.day.38: the time sheet's chosen line is the mark of a choice, and the 
       onDone={() => undefined}
     />,
   );
-  const wheels = document.querySelector("[data-slot=wheels]") as HTMLElement;
-  expect(wheels.innerHTML).toContain("selected-mark");
-  expect(wheels.innerHTML).not.toContain("bg-selected");
   const group = screen.getByRole("group", { name: m.time_picker_label() });
-  // for a reader and the keyboard: drawn when one of its fields has the focus
-  expect(group.className).toContain("sr-only");
-  expect(group.className).toContain("focus-within:not-sr-only");
-  expect(screen.getByRole("textbox", { name: m.time_hour() })).toBeTruthy();
+  expect(group.querySelector(".selected-mark")).not.toBeNull();
+  expect(group.innerHTML).not.toContain("bg-selected");
+  expect(within(group).getAllByRole("listbox")).toHaveLength(3);
+  expect(screen.queryByRole("textbox")).toBeNull();
 });
 
 test("app.day.39: the hint of a free place on an empty day is the quiet text colour at full strength", async () => {

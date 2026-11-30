@@ -71,8 +71,8 @@ export function PressSections() {
   return (
     <>
       <Specimen
-        name="Button / primary (the one main act, 54px, press edge)"
-        note="Pressed: the edge goes and the button drops 3px. Pending: 40%, the edge is gone, a mark beside the label."
+        name="Button / primary (the one main act, 54px, a green pill, D96)"
+        note="Avara's ui-button. Pressed: it sinks to 0.98. Pending: 40%, keeps its focus, a mark beside the label, takes no press."
         cells={{
           default: (
             <Button size="primary" onClick={noop}>

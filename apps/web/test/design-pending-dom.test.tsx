@@ -113,7 +113,8 @@ describe("app.design.04: a button that is waited for goes faint, turns a mark an
       expect(locked.hasAttribute("inert")).toBe(true);
     }
     expect((field() as HTMLTextAreaElement).readOnly).toBe(true);
-    expect(kind(m.feedback_kind_bug).getAttribute("aria-disabled")).toBe("true");
+    const bug = kind(m.feedback_kind_bug) as HTMLButtonElement;
+    expect(bug.disabled || bug.getAttribute("aria-disabled") === "true").toBe(true);
     expect(send().hasAttribute("data-locked")).toBe(false);
     expect(send().hasAttribute("inert")).toBe(false);
     await user.type(field(), "더");

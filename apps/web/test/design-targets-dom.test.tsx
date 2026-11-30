@@ -23,10 +23,21 @@ const classesOf = (element: Element): ReadonlyArray<string> =>
 
 /**
  * A press target is 44px or taller by its own height, or it is as tall as what is inside it (`h-auto`) and holds a part
- * that is (the picker's round marks: a 44px disc over its name, the whole being the press).
+ * that is (the picker's round marks: a 44px disc over its name, the whole being the press), or a label that is 44px
+ * presses it (a switch, a check: the line of its name is the target).
  */
+/** A 28px part (a switch, `h-7`) whose press area reaches 8px past it above and below (`after:-inset-2`): 44px. */
+const HALOED = (names: ReadonlyArray<string>): boolean =>
+  names.includes("h-7") && (names.includes("after:-inset-2") || names.includes("after:-inset-y-2"));
+
 const tall = (element: Element): boolean =>
   classesOf(element).some((name) => TALL.test(name)) ||
+  HALOED(classesOf(element)) ||
+  /* a switch or a check is pressed through its label too: the label is the target that is 44px */
+  (element.id !== "" &&
+    [...document.querySelectorAll(`label[for="${CSS.escape(element.id)}"]`)].some((label) =>
+      classesOf(label).some((name) => TALL.test(name)),
+    )) ||
   (classesOf(element).includes("h-auto") &&
     [...element.querySelectorAll("*")].some((inner) =>
       classesOf(inner).some((name) => TALL.test(name)),
@@ -90,7 +101,7 @@ const WIDE = /^(?:min-w|w|size)-(?:target|target-large|target-primary)$/;
 describe("app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414)", () => {
   test("app.design.10: every weekday chip of a new routine is 44 wide and 44 high", async () => {
     await openScreen("/routines/new");
-    const group = await screen.findByRole("group", { name: m.routine_days_label() });
+    const group = await screen.findByRole("toolbar", { name: m.routine_days_label() });
     const chips = [...group.querySelectorAll("button")];
     expect(chips).toHaveLength(7);
     for (const chip of chips) {

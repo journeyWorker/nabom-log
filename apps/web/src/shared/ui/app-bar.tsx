@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { IconArrowLeft, IconClose } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
-import { Pressable } from "./pressable.tsx";
+import { Pressable } from "./button.tsx";
 import { StatusBubble, StatusSlot } from "./status-slot.tsx";
 
 /** The element that scrolls what `element` stands in: the nearest ancestor that scrolls up and down, else the window. */

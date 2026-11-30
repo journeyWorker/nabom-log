@@ -19,9 +19,10 @@ export function CategoryPicker({
       <FieldLabel id={label}>{m.day_category_label()}</FieldLabel>
       <ToggleGroup
         aria-labelledby={label}
-        value={[value]}
-        onValueChange={(values) => {
-          const next = CATEGORIES.find((category) => values.includes(category));
+        type="single"
+        value={value}
+        onValueChange={(chosen) => {
+          const next = CATEGORIES.find((category) => category === chosen);
           if (next !== undefined) onChange(next);
         }}
         className="grid w-full grid-cols-5 gap-0"
@@ -30,12 +31,12 @@ export function CategoryPicker({
           <ToggleGroupItem
             key={category}
             value={category}
-            className="h-auto w-full min-w-0 flex-col gap-1 px-0 hover:bg-transparent aria-pressed:bg-transparent"
+            className="h-auto w-full min-w-0 flex-col gap-1 px-0 hover:bg-transparent data-[state=on]:bg-transparent"
           >
-            <span className="flex size-target items-center justify-center rounded-full group-hover/toggle:bg-accent group-data-pressed/toggle:selected-mark">
+            <span className="flex size-target items-center justify-center rounded-full group-hover/toggle:bg-accent group-data-[state=on]/toggle:selected-mark">
               <StickerDisc category={category} className="size-sticker" />
             </span>
-            <span className="text-caption text-muted-foreground group-data-pressed/toggle:font-bold group-data-pressed/toggle:text-foreground">
+            <span className="text-caption text-muted-foreground group-data-[state=on]/toggle:font-bold group-data-[state=on]/toggle:text-foreground">
               {categoryName(category)}
             </span>
           </ToggleGroupItem>

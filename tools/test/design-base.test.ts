@@ -1,7 +1,7 @@
 /**
  * The web's behaviour library is Radix and its one animation library is `motion` (briefs ds-base F6 and avara-redesign
- * F12): no file of the web uses React Aria, its date package or gsap, a screen imports no headless library, and only the
- * `shared/ui` files not yet replaced by Avara items import Base UI. The `headless-base` and `one-animation-library` rules
+ * F12): no file of the web uses React Aria, its date package, Base UI, the wheel picker or gsap, and a screen imports no
+ * headless library. The `headless-base` and `one-animation-library` rules
  * of `.dependency-cruiser.cjs` keep it so, here asked of the real tree and of the inputs `bun run check:seeded` writes
  * (the seeds are read from `tools/seeded/seeds-depcruise.ts`, not copied). What a person does on the parts is
  * `apps/web/test/design-base-dom.test.tsx`.
@@ -17,9 +17,10 @@ const ROOT = resolve(import.meta.dirname, "../..");
 const scratchRoot = mkdtempSync(join(tmpdir(), "nabom-base-"));
 afterAll(() => rmSync(scratchRoot, { recursive: true, force: true }));
 
-const GONE = /react-aria|react-stately|@react-aria|@react-stately|@internationalized|gsap/;
+const GONE =
+  /react-aria|react-stately|@react-aria|@react-stately|@internationalized|@base-ui\/react|react-wheel-picker|gsap/;
 
-/** The lines of the web (`apps/web`, but for what is installed or built) that name a library that is gone: `rg "react-aria|@internationalized|gsap" apps/web`. */
+/** The lines of the web (`apps/web`, but for what is installed or built) that name a library that is gone: `rg "react-aria|@internationalized|@base-ui/react|react-wheel-picker|gsap" apps/web`. */
 const goneIn = (root: string): ReadonlyArray<string> =>
   readdirSync(join(root, "apps/web"), { recursive: true, encoding: "utf8" })
     .filter((path) => !/(^|\/)(node_modules|dist|\.[^/]+)(\/|$)/.test(path))
@@ -45,7 +46,6 @@ const archCheck = (root: string) => {
   return { status: run.status, output: `${run.stdout}${run.stderr}` };
 };
 
-const OUTSIDE_THE_LIST = "outside the list of the 20";
 const HEADLESS = DEPCRUISE_SEEDS.filter((seed) => seed.check.includes("headless-base"));
 const GSAP = DEPCRUISE_SEEDS.filter((seed) => seed.check.includes("one-animation-library"));
 
@@ -75,7 +75,7 @@ describe("app.design.12: the web stands on Radix and nothing of React Aria or gs
   test("app.design.12: the question finds what is left when something is left", () => {
     const root = tree({
       "apps/web/package.json":
-        '{ "dependencies": { "react-aria-components": "1", "gsap": "3" } }\n',
+        '{ "dependencies": { "react-aria-components": "1", "@base-ui/react": "1", "gsap": "3" } }\n',
       "apps/web/src/a.ts": 'import { parseDate } from "@internationalized/date";\n',
     });
     expect(goneIn(root)).toEqual(["apps/web/package.json:1", "apps/web/src/a.ts:1"]);
@@ -90,16 +90,15 @@ describe("app.design.12: the web stands on Radix and nothing of React Aria or gs
 });
 
 describe("app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported", () => {
-  const OF_13 = HEADLESS.filter((seed) => !seed.check.includes(OUTSIDE_THE_LIST));
+  const OF_13 = HEADLESS.filter((seed) => !seed.check.includes("Base UI in shared/ui"));
 
-  test("app.design.13: the seeds of headless-base are the inputs of React Aria in shared/ui, @internationalized, Base UI in a screen, Radix in a screen, react-day-picker in a screen and the wheel picker outside its adapter", () => {
+  test("app.design.13: the seeds of headless-base are the inputs of React Aria in shared/ui, @internationalized, Base UI in a screen, Radix in a screen and react-day-picker in a screen", () => {
     expect(OF_13.map((seed) => seed.check)).toEqual([
       "check:arch: dependency-cruiser headless-base (React Aria, even in shared/ui)",
       "check:arch: dependency-cruiser headless-base (@internationalized, even in shared/ui)",
       "check:arch: dependency-cruiser headless-base (Base UI in a screen)",
       "check:arch: dependency-cruiser headless-base (Radix in a screen)",
       "check:arch: dependency-cruiser headless-base (react-day-picker in a screen)",
-      "check:arch: dependency-cruiser headless-base (the wheel picker outside its adapter)",
     ]);
   });
 
@@ -135,64 +134,20 @@ describe("app.design.55: gsap is imported by no file", () => {
     }, 120_000);
 });
 
-describe("app.design.56: Base UI is imported only by the shared/ui files not yet replaced", () => {
-  test("app.design.56: a new part file that imports Base UI is reported by name", () => {
-    const seed = HEADLESS.find((each) => each.check.includes(OUTSIDE_THE_LIST));
+describe("app.design.56: Base UI is imported by no file, the shared components too", () => {
+  test("app.design.56: a part file of shared/ui that imports Base UI is reported by name", () => {
+    const seed = HEADLESS.find((each) => each.check.includes("Base UI in shared/ui"));
     expect(seed).toBeDefined();
     const { status, output } = archCheck(tree(seed?.files ?? {}));
     expect(output).toContain(seed?.expect ?? "");
     expect(status).toBe(1);
   }, 120_000);
 
-  test("app.design.56: a file of the list of the 20 (bottom-sheet.tsx) that imports Base UI is not reported, and its twin of another name is", () => {
+  test("app.design.56: bottom-sheet.tsx, once on the list of the 20, is reported when it imports Base UI", () => {
     const { status, output } = archCheck(
-      tree({
-        "apps/web/src/shared/ui/bottom-sheet.tsx": BASE_UI,
-        "apps/web/src/shared/ui/bottom-sheets.tsx": BASE_UI,
-      }),
+      tree({ "apps/web/src/shared/ui/bottom-sheet.tsx": BASE_UI }),
     );
-    expect(output).not.toContain("headless-base: apps/web/src/shared/ui/bottom-sheet.tsx");
-    expect(output).toContain("headless-base: apps/web/src/shared/ui/bottom-sheets.tsx");
+    expect(output).toContain("headless-base: apps/web/src/shared/ui/bottom-sheet.tsx");
     expect(status).toBe(1);
   }, 120_000);
-
-  test("app.design.56: the real tree imports Base UI from the list alone", () => {
-    const importers = readdirSync(join(ROOT, "apps/web/src"), {
-      recursive: true,
-      encoding: "utf8",
-    }).filter(
-      (path) =>
-        /\.tsx?$/.test(path) &&
-        readFileSync(join(ROOT, "apps/web/src", path), "utf8").includes('"@base-ui/react'),
-    );
-    expect(importers.length).toBeLessThanOrEqual(20);
-    expect(importers.every((path) => path.startsWith("shared/ui/"))).toBe(true);
-  });
-});
-
-describe("schedule.time-web.23: the wheel library is imported by its adapter file and by nothing else", () => {
-  const WHEEL =
-    'import { WheelPicker } from "@ncdai/react-wheel-picker";\nexport const wheel = WheelPicker;\n';
-
-  test("schedule.time-web.23: a part that is not the adapter and a screen that import it are reported by name", () => {
-    for (const file of [
-      "apps/web/src/shared/ui/__wheel_part.ts",
-      "apps/web/src/pages/__wheel_screen.ts",
-    ]) {
-      const { status, output } = archCheck(tree({ [file]: WHEEL }));
-      expect(output).toContain(`headless-base: ${file}`);
-      expect(status).toBe(1);
-    }
-  }, 120_000);
-
-  test("schedule.time-web.23: the adapter file itself, wheel-picker.tsx of shared/ui, is not reported", () => {
-    const { output } = archCheck(tree({ "apps/web/src/shared/ui/wheel-picker.tsx": WHEEL }));
-    expect(output).not.toContain("headless-base:");
-  }, 120_000);
-
-  test("schedule.time-web.23: the real tree imports the package from the adapter alone", () => {
-    const importers = readFileSync(join(ROOT, "apps/web/src/shared/ui/wheel-picker.tsx"), "utf8");
-    expect(importers).toContain('"@ncdai/react-wheel-picker"');
-    expect(goneIn(ROOT)).toEqual([]);
-  });
 });

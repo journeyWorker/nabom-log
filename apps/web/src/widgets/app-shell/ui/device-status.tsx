@@ -89,7 +89,6 @@ function Say({
       return (
         <ListRow
           render={<Link to="/rejected" role="link" onClick={close} />}
-          nativeButton={false}
           title={line.label}
           trailing={m.sync_open_list()}
           className="px-0"

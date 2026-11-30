@@ -233,13 +233,9 @@ module.exports = {
     {
       name: "headless-base",
       comment:
-        "Base UI (`@base-ui/react`) is on its way out (D92): only the 20 files of apps/web/src/shared/ui listed here still import it, until the shared components are replaced by Avara items on Radix; no other file, new or old, imports it. The list shrinks to nothing and then this rule forbids the package everywhere.",
+        "Base UI (`@base-ui/react`) is gone (D92): the shared components are Avara items on Radix, and no file imports it again.",
       severity: "error",
-      from: {
-        path: SRC,
-        pathNot:
-          "^apps/web/src/shared/ui/(alert-dialog|bottom-sheet|button|checkbox|choice-group|confirm-dialog|drawer|file-pick|full-layer|input|item|pressable|progress|segmented|separator|switch|text-field|toast|toggle-group|toggle)\\.tsx$",
-      },
+      from: { path: SRC },
       to: { path: npm("@base-ui/react") },
     },
     {
@@ -249,14 +245,6 @@ module.exports = {
       severity: "error",
       from: { path: "^(packages|apps)/" },
       to: { path: npm("gsap|@gsap/[a-z0-9-]+") },
-    },
-    {
-      name: "headless-base",
-      comment:
-        "the wheels of the time sheet (`@ncdai/react-wheel-picker`) are imported by one adapter file, apps/web/src/shared/ui/wheel-picker.tsx: the sheet and the screens get wheels through it, so the library can change without them.",
-      severity: "error",
-      from: { path: SRC, pathNot: "^apps/web/src/shared/ui/wheel-picker\\.tsx$" },
-      to: { path: npm("@ncdai/react-wheel-picker") },
     },
     {
       name: "qa-only-at-qa-entry",

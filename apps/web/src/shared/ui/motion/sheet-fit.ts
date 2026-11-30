@@ -20,8 +20,8 @@ export const SHEET_MAX_SHARE = 0.9;
  * on every frame; and the space the soft keyboard has lifted the sheet by. `active` is false from the moment the
  * sheet starts to close, which takes the height back.
  *
- * `panel` is the sheet itself, bottom-anchored in a fixed viewport element that carries `--drawer-keyboard-inset`
- * (Base UI's `Drawer.Viewport`), and `null` until it is in the page. Give `body` the returned value as its `height`
+ * `panel` is the sheet itself, bottom-anchored in a fixed viewport element that carries `--sheet-keyboard-inset`
+ * (the frame `BottomSheet` puts it in), and `null` until it is in the page. Give `body` the returned value as its `height`
  * (`style={{ height }}`) with `overflow-y: auto` and `min-h-0`, so a sheet taller than its `max-height` still
  * scrolls. `content` is the one child of `body` that holds everything, with the padding on it.
  */
@@ -55,7 +55,7 @@ export function useSheetFit(
       /* what is not body (the handle, the edge, the safe area) is the same whatever the body is doing now */
       const chrome = panel.offsetHeight - bodyElement.offsetHeight;
       const lift =
-        Number.parseFloat(viewport.style.getPropertyValue("--drawer-keyboard-inset")) || 0;
+        Number.parseFloat(viewport.style.getPropertyValue("--sheet-keyboard-inset")) || 0;
       const limit = (viewport.clientHeight - lift) * SHEET_MAX_SHARE;
       setSheetHeight(owner, lift + Math.min(chrome + target, limit));
       if (target === goal) return;

@@ -1,6 +1,8 @@
-import { Toast as ToastPrimitive } from "@base-ui/react/toast";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
-import { useSheetHeight } from "./motion/index.ts";
+import { DURATIONS, EASES, useSheetHeight } from "./motion/index.ts";
 
 export interface ToastMessage {
   readonly message: string;
@@ -12,68 +14,176 @@ export interface ToastMessage {
 
 const DEFAULT_TIMEOUT = 5000;
 const ACTION_TIMEOUT = 6000;
+/** How many are seen at once; the next waits for one of them to go. */
+const SHOWN = 2;
 
-const manager = ToastPrimitive.createToastManager();
+/** What marks the region, so a layer over the screen (a sheet, a dialog) does not take a press on a toast for one outside it. */
+const REGION = "data-toast-region";
 
-export const showToast = (content: ToastMessage): void => {
-  const { action } = content;
-  const id: string = manager.add({
-    title: content.message,
-    timeout: content.timeout ?? (action === undefined ? DEFAULT_TIMEOUT : ACTION_TIMEOUT),
-    ...(action === undefined
-      ? {}
-      : {
-          actionProps: {
-            children: action.label,
-            onClick: () => {
-              action.onClick();
-              manager.close(id);
-            },
-          },
-        }),
-  });
-};
-
-function ToastList() {
-  const { toasts } = ToastPrimitive.useToastManager();
-  return toasts.map((toast) => (
-    <ToastPrimitive.Root
-      key={toast.id}
-      toast={toast}
-      // a toast goes by itself or by its button; a swipe does not take it away
-      swipeDirection={[]}
-      // a toast is a word and at most one button, not a dialog to answer (and a query for a dialog finds only dialogs)
-      role="status"
-      className="pointer-events-auto flex min-h-target items-center gap-3 rounded-surface bg-pen py-2 pl-4 pr-2 text-label text-background shadow-overlay transition-[translate,opacity] duration-150 ease-out data-ending-style:opacity-0 data-ending-style:duration-100 data-ending-style:ease-in data-limited:hidden data-starting-style:translate-y-3 data-starting-style:opacity-0 motion-reduce:transition-none"
-    >
-      <ToastPrimitive.Title className="flex-1" />
-      {toast.actionProps !== undefined && (
-        <ToastPrimitive.Action className="inline-flex h-target items-center rounded-full px-4 text-label font-bold text-background underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-background active:bg-background/20" />
-      )}
-    </ToastPrimitive.Root>
-  ));
+interface Toast extends ToastMessage {
+  readonly id: number;
+  /** ms left to stay; the clock stands while the finger or the focus is on the region. */
+  left: number;
+  since: number;
+  timer: ReturnType<typeof setTimeout> | undefined;
 }
 
+/*
+ * The store of Avara's `sonner` (`sonner-store`): the toasts live in the module, so `showToast` is a function any code
+ * calls (a model, a sync), and the one region subscribes to it.
+ */
+let toasts: ReadonlyArray<Toast> = [];
+let held = false;
+let next = 0;
+const listeners = new Set<() => void>();
+
+const publish = (list: ReadonlyArray<Toast>): void => {
+  toasts = list;
+  for (const listener of listeners) listener();
+};
+
+const dismiss = (id: number): void => {
+  const toast = toasts.find((each) => each.id === id);
+  if (toast !== undefined) clearTimeout(toast.timer);
+  publish(toasts.filter((each) => each.id !== id));
+};
+
+const run = (toast: Toast): void => {
+  toast.since = Date.now();
+  toast.timer = setTimeout(() => dismiss(toast.id), toast.left);
+};
+
+/** The clocks stand while the region is held (a finger, a pointer or the focus on it) and go on from where they were. */
+const hold = (on: boolean): void => {
+  if (on === held) return;
+  held = on;
+  for (const toast of toasts) {
+    if (on) {
+      clearTimeout(toast.timer);
+      toast.timer = undefined;
+      toast.left = Math.max(0, toast.left - (Date.now() - toast.since));
+    } else run(toast);
+  }
+};
+
+export const showToast = (content: ToastMessage): void => {
+  next += 1;
+  const toast: Toast = {
+    ...content,
+    id: next,
+    left: content.timeout ?? (content.action === undefined ? DEFAULT_TIMEOUT : ACTION_TIMEOUT),
+    since: Date.now(),
+    timer: undefined,
+  };
+  if (!held) run(toast);
+  publish([toast, ...toasts]);
+};
+
+const subscribe = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+
 /**
- * One region for the whole app, on the tab bar's upper edge (so the head and the way back stay free). While a bottom
- * sheet is open it sits on the sheet's upper edge instead, so the undo button is never behind the sheet. A toast
- * comes in from 12px below in 150ms ease-out and leaves in 100ms ease-in. At most two are shown. F6 moves the focus
- * to the region.
+ * For the overlays (`onInteractOutside` of a Radix dialog): a press or a focus on a toast is not one outside the layer,
+ * so the undo of a toast that stands over an open sheet does not close the sheet.
+ */
+export const keepToasts = (event: {
+  readonly target: EventTarget | null;
+  preventDefault: () => void;
+}): void => {
+  if (event.target instanceof Element && event.target.closest(`[${REGION}]`) !== null)
+    event.preventDefault();
+};
+
+/**
+ * One region for the whole app, on the tab bar's upper edge (so the head and the way back stay free): Avara's `sonner`
+ * as an ink pill of one line and at most one button. While a bottom sheet is open it sits on the sheet's upper edge
+ * instead, so the undo is never behind the sheet. A toast comes in from 12px below in 150ms ease-out and leaves in
+ * 100ms ease-in (at once when motion is reduced). At most two are seen, one above the other and not stacked. The region
+ * is a polite live region, which a modal layer does not hide from a reader (Radix leaves `aria-live` alone), and a toast
+ * is read as a status; F6 moves the focus to it.
  */
 export function Toasts() {
+  const list = useSyncExternalStore(
+    subscribe,
+    () => toasts,
+    () => toasts,
+  );
   const sheetHeight = useSheetHeight();
-  return (
-    <ToastPrimitive.Provider toastManager={manager} limit={2}>
-      {/* a page (`PageShell`) makes all behind it inert; a toast over it, with its button, is not behind */}
-      <ToastPrimitive.Portal data-top-layer="">
-        <ToastPrimitive.Viewport
-          aria-label={m.common_app_name()}
-          style={sheetHeight > 0 ? { bottom: sheetHeight } : undefined}
-          className={`pointer-events-none fixed inset-x-page z-60 mx-auto mb-2 flex max-w-md flex-col gap-2 outline-none ${sheetHeight > 0 ? "" : "bottom-above-bar"}`}
-        >
-          <ToastList />
-        </ToastPrimitive.Viewport>
-      </ToastPrimitive.Portal>
-    </ToastPrimitive.Provider>
+  const reduce = useReducedMotion() === true;
+  const region = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const key = (event: KeyboardEvent): void => {
+      if (event.key !== "F6" || toasts.length === 0) return;
+      event.preventDefault();
+      region.current?.focus();
+    };
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("keydown", key);
+      /* a toast lives in the region: with the region gone (the app is gone) so are they */
+      for (const toast of toasts) clearTimeout(toast.timer);
+      held = false;
+      publish([]);
+    };
+  }, []);
+  /* on `<body>`: a page (`PageShell`) makes all behind it inert, and a toast over it, with its button, is not behind */
+  return createPortal(
+    <section
+      ref={region}
+      tabIndex={-1}
+      aria-label={m.common_app_name()}
+      aria-live="polite"
+      data-top-layer=""
+      {...{ [REGION]: "" }}
+      onPointerEnter={() => hold(true)}
+      onPointerLeave={() => hold(false)}
+      onFocus={() => hold(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) hold(false);
+      }}
+      style={sheetHeight > 0 ? { bottom: sheetHeight } : undefined}
+      className={`pointer-events-none fixed inset-x-page z-60 mx-auto mb-2 max-w-md outline-none ${sheetHeight > 0 ? "" : "bottom-above-bar"}`}
+    >
+      <ol className="flex flex-col gap-2">
+        <AnimatePresence initial={false}>
+          {list.slice(0, SHOWN).map((toast) => (
+            <motion.li
+              key={toast.id}
+              role="status"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: reduce ? 0 : DURATIONS.fast, ease: EASES.enter },
+              }}
+              exit={{
+                opacity: 0,
+                transition: { duration: reduce ? 0 : 0.1, ease: EASES.exit },
+              }}
+              className="pointer-events-auto flex min-h-target items-center gap-3 rounded-surface bg-pen py-2 pr-2 pl-4 text-label text-background shadow-overlay"
+            >
+              <span className="flex-1">{toast.message}</span>
+              {toast.action !== undefined && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    toast.action?.onClick();
+                    dismiss(toast.id);
+                  }}
+                  className="inline-flex h-target items-center rounded-full px-4 text-label font-bold text-background underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-background active:bg-background/20"
+                >
+                  {toast.action.label}
+                </button>
+              )}
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ol>
+    </section>,
+    document.body,
   );
 }

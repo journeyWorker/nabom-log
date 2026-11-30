@@ -1,16 +1,25 @@
-import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
-import { motion } from "motion/react";
+import { cn } from "cn";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
+  type ComponentProps,
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { lastPressedBox, placeBeside, watchPresses } from "../lib/window/index.ts";
-import { Drawer, DrawerOverlay, DrawerPortal } from "./drawer.tsx";
-import { SHEET_MAX_SHARE, useSheetFit } from "./motion/index.ts";
+import {
+  lastPressedBox,
+  placeBeside,
+  useVisibleArea,
+  useWindowClass,
+  watchPresses,
+} from "../lib/window/index.ts";
+import { DURATIONS, EASES, SHEET_MAX_SHARE, useSheetDrag, useSheetFit } from "./motion/index.ts";
+import { useFocusReturn } from "./focus-return.ts";
+import { keepToasts } from "./toast.tsx";
 
 /** The width of the small window a sheet is from 600px. */
 const WINDOW_WIDTH = 360;
@@ -50,27 +59,38 @@ function useWindowPlace(open: boolean): CSSProperties {
 }
 
 /**
- * The sheet of this app on the bottom edge: the width of the phone column, round at the top, with the handle, the
- * safe area and the page's side padding. Six places open one, so the shape is written once. The body names itself
- * with a `DrawerTitle` (shown, or `sr-only` when the sheet has no heading of its own): Base UI names the sheet by it.
+ * The title of a sheet (Avara `drawer`'s head): what the sheet is for, which names it for a reader (Radix
+ * `Dialog.Title`). Every sheet's body has one, shown or `sr-only` when the sheet has no heading of its own.
+ */
+export function DrawerTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>) {
+  return (
+    <DialogPrimitive.Title
+      data-slot="drawer-title"
+      className={cn("text-base font-medium text-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+/**
+ * The sheet of this app on the bottom edge: Avara's `ui-sheet` (side bottom) on Radix `Dialog`, with the head and the
+ * room of Avara's `drawer` bottom sheet. It is the width of the phone column, round at the top (`sheet`, 28px), with the
+ * handle, the safe area and the page's side padding; the scrim is `scrim` with no blur. Many places open one, so the
+ * shape is written once.
  *
- * It stands on Base UI's `Drawer` (shadcn's `drawer.tsx` has the root, the portal and the scrim): focus goes in and
- * comes back to what had it, Esc and a tap on the scrim close it, the page behind is locked, and a drag down
- * anywhere on it closes it. A body that scrolls and a sheet that is swiped do not fight: a drag that starts on a
- * body that is scrolled down scrolls it, and one that starts at its top swipes the sheet. `VirtualKeyboardProvider`
- * scrolls the focused field into view in the body and gives `--drawer-keyboard-inset`; the sheet is lifted by that
- * much (the `translate` property, which does not transition, so the keyboard's own measuring sees it at once), so its
- * bottom edge is on top of the keyboard and it is at most 90% of what is left above it.
+ * Radix gives what a modal layer is: the focus goes in and comes back to what had it, it stays inside, Esc and a press on
+ * the scrim close it, the page behind is locked and hidden from a reader. The focus goes to the sheet itself, not to its
+ * first field, unless a field of it takes it (`autoFocus`). The sheet and its scrim are in portals on `<body>` marked
+ * `data-top-layer`: a page (`PageShell`) makes all that is outside it inert, and this is the way to say a layer is to
+ * be left alone. A toast over it is not outside it (`keepToasts`): its undo is pressed without the sheet closing.
  *
- * The sheet is in a portal on `<body>` marked `data-top-layer`: a page (`PageShell`) makes all that is outside it
- * inert, and this is the way to say a layer is to be left alone. Base UI's
- * thresholds are its own: a release closes past 50% of the sheet's height (not 30%) or faster than 500px/s.
- *
- * The movement is CSS transitions on `transform` and `opacity` (Base UI moves the sheet by its own swipe variables,
- * so this is the one place the movement is not `motion`; docs/design/system/motion.md): 200ms ease-out in, 150ms
- * ease-in out, and the finger's release speed shortens the way out. From 600px it is not a sheet but a small window,
- * 360px wide, beside what was pressed (`placeBeside`): the same element, its style changed, so what is in it stays. What is not Base UI's: the body's height slides
- * when its content changes (`useSheetFit`, which also tells the toast where the sheet's upper edge is).
+ * What is not Radix's, here: the drag down that closes it (`useSheetDrag`, motion's drag); the soft keyboard, which the
+ * sheet stands on (VisualViewport: the sheet is lifted by what the keyboard covers, with the `translate` property, which
+ * does not transition, and is at most 90% of what is left above it; the field that has the focus is scrolled into view
+ * in the body); the body's height, which slides when its content changes (`useSheetFit`, which also tells the toast
+ * where the sheet's upper edge is). It comes up in 200ms ease-out and goes down in 150ms ease-in, from where a drag has
+ * left it; with reduced motion it is there and gone at once. From 600px it is not a sheet but a small window, 360px
+ * wide, beside what was pressed (`placeBeside`), that fades in and out and is not dragged.
  */
 export function BottomSheet({
   open,
@@ -81,77 +101,117 @@ export function BottomSheet({
   readonly onOpenChange: (open: boolean) => void;
   readonly children: ReactNode;
 }) {
-  const popup = useRef<HTMLDivElement | null>(null);
+  const reduce = useReducedMotion() === true;
+  const wide = useWindowClass().columns > 1;
   const window_ = useWindowPlace(open);
+  const { keyboard } = useVisibleArea();
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
-  const take = useCallback((element: HTMLDivElement | null) => {
-    popup.current = element;
-    setPanel(element);
-  }, []);
+  const body = useRef<HTMLDivElement>(null);
+  const handle = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => onOpenChange(false), [onOpenChange]);
+  const giveBack = useFocusReturn(open);
+  const drag = useSheetDrag({ panel, body, handle, enabled: !wide, onClose: close });
+
+  /* the keyboard came up over a field of the sheet: the field is scrolled into view in the body once the sheet has risen */
+  useEffect(() => {
+    if (!open || keyboard === 0) return undefined;
+    const frame = requestAnimationFrame(() => {
+      const focused = document.activeElement;
+      if (focused instanceof HTMLElement && body.current?.contains(focused) === true)
+        focused.scrollIntoView({ block: "nearest" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, keyboard]);
+
+  const enter = { duration: reduce ? 0 : DURATIONS.base, ease: EASES.enter };
+  const leave = { duration: reduce ? 0 : DURATIONS.fast, ease: EASES.exit };
+  const away = wide ? { opacity: 0, transition: leave } : { y: "100%", transition: leave };
   return (
-    <Drawer open={open} onOpenChange={(next) => onOpenChange(next)}>
-      <DrawerPrimitive.VirtualKeyboardProvider>
-        {/* a page (`PageShell`) makes all that is outside it inert; this is a top layer it leaves alone */}
-        <DrawerPortal data-top-layer="">
-          <DrawerOverlay className="bg-scrim duration-150 ease-out supports-backdrop-filter:backdrop-blur-none motion-reduce:transition-none data-ending-style:duration-[max(75ms,calc(var(--drawer-swipe-strength)*100ms))] data-ending-style:ease-in" />
-          <DrawerPrimitive.Viewport
-            style={window_}
-            className="fixed inset-0 z-50 flex touch-none items-end justify-center two:block"
-          >
-            <DrawerPrimitive.Popup
-              ref={take}
-              /* a field that has autofocus keeps it; otherwise the sheet itself takes the focus, not its first field */
-              initialFocus={() => {
-                const sheet = popup.current;
-                if (sheet === null) return true;
-                return sheet.contains(sheet.ownerDocument.activeElement) ? false : sheet;
-              }}
-              style={{
-                maxHeight: `calc((100% - var(--drawer-keyboard-inset, 0px)) * ${SHEET_MAX_SHARE})`,
-              }}
-              className="two:absolute two:top-(--sheet-top) two:bottom-(--sheet-bottom) two:left-(--sheet-left) two:w-90 two:max-w-90 two:max-h-(--sheet-max)! two:rounded-sheet two:data-starting-style:transform-none two:data-ending-style:transform-none pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--drawer-keyboard-inset,0px)))] relative flex w-full max-w-md touch-none flex-col rounded-t-2xl bg-popover bg-clip-padding text-sm text-popover-foreground shadow-float transition-[transform,opacity] duration-200 ease-out outline-none translate-y-[calc(var(--drawer-keyboard-inset,0px)*-1)] transform-[translate3d(0,var(--drawer-swipe-movement-y),0)] will-change-transform data-ending-style:transform-[translate3d(0,100%,0)] data-ending-style:opacity-0 data-ending-style:duration-[max(75ms,calc(var(--drawer-swipe-strength)*150ms))] data-ending-style:ease-in data-starting-style:transform-[translate3d(0,100%,0)] data-starting-style:opacity-0 data-swiping:duration-0 motion-reduce:transition-none"
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+      <AnimatePresence>
+        {open && (
+          /* each part is put on `<body>` by itself: a page (`PageShell`) makes all that is outside it inert, and
+             `data-top-layer` marks a layer it leaves alone */
+          <DialogPrimitive.Portal forceMount>
+            <DialogPrimitive.Overlay forceMount asChild>
+              <motion.div
+                data-top-layer=""
+                className="fixed inset-0 z-50 bg-scrim"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: enter }}
+                exit={{ opacity: 0, transition: leave }}
+              />
+            </DialogPrimitive.Overlay>
+            <div
+              data-top-layer=""
+              style={{ ...window_, "--sheet-keyboard-inset": `${keyboard}px` } as CSSProperties}
+              className="pointer-events-none fixed inset-0 z-50 flex items-end justify-center two:block"
             >
-              <div
-                aria-hidden
-                className="flex h-target shrink-0 cursor-grab select-none items-center justify-center two:hidden"
+              <DialogPrimitive.Content
+                forceMount
+                asChild
+                aria-describedby={undefined}
+                onOpenAutoFocus={(event) => {
+                  /* a field that has autofocus keeps it; otherwise the sheet itself takes the focus, not its first field */
+                  event.preventDefault();
+                  if (panel !== null && !panel.contains(document.activeElement)) panel.focus();
+                }}
+                onCloseAutoFocus={giveBack}
+                onInteractOutside={keepToasts}
               >
-                <span className="h-1 w-9 rounded-full bg-input" />
-              </div>
-              <SheetBody panel={panel} active={open}>
-                {children}
-              </SheetBody>
-            </DrawerPrimitive.Popup>
-          </DrawerPrimitive.Viewport>
-        </DrawerPortal>
-      </DrawerPrimitive.VirtualKeyboardProvider>
-    </Drawer>
+                <motion.div
+                  ref={setPanel}
+                  {...drag}
+                  initial={wide ? { opacity: 0 } : { y: "100%" }}
+                  animate={wide ? { opacity: 1, transition: enter } : { y: 0, transition: enter }}
+                  exit={away}
+                  style={{
+                    maxHeight: `calc((100% - var(--sheet-keyboard-inset)) * ${SHEET_MAX_SHARE})`,
+                  }}
+                  className="pointer-events-auto relative flex w-full max-w-md touch-none flex-col overflow-hidden rounded-t-sheet border border-b-0 border-border bg-popover bg-clip-padding pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--sheet-keyboard-inset)))] text-sm text-popover-foreground shadow-float outline-none translate-y-[calc(var(--sheet-keyboard-inset)*-1)] two:absolute two:top-(--sheet-top) two:bottom-(--sheet-bottom) two:left-(--sheet-left) two:w-90 two:max-w-90 two:max-h-(--sheet-max)! two:translate-y-0 two:rounded-sheet two:border-b two:pb-0"
+                >
+                  <div
+                    ref={handle}
+                    aria-hidden
+                    className="flex h-target shrink-0 cursor-grab items-center justify-center select-none active:cursor-grabbing two:hidden"
+                  >
+                    <span className="h-1 w-9 rounded-full bg-input" />
+                  </div>
+                  <SheetBody panel={panel} body={body}>
+                    {children}
+                  </SheetBody>
+                </motion.div>
+              </DialogPrimitive.Content>
+            </div>
+          </DialogPrimitive.Portal>
+        )}
+      </AnimatePresence>
+    </DialogPrimitive.Root>
   );
 }
 
 function SheetBody({
   panel,
-  active,
+  body,
   children,
 }: {
   readonly panel: HTMLDivElement | null;
-  readonly active: boolean;
+  readonly body: React.RefObject<HTMLDivElement | null>;
   readonly children: ReactNode;
 }) {
-  const body = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  /* the body follows its content's height, sliding when it changes; the toast is told where the sheet will end */
-  const height = useSheetFit(panel, body, content, active);
+  /* the body follows its content's height, sliding when it changes; the toast is told where the sheet will end.
+     A sheet on its way out has given its height back from the moment it started to go. */
+  const height = useSheetFit(panel, body, content, useIsPresent());
   return (
-    <DrawerPrimitive.Content className="flex min-h-0 flex-col">
-      <motion.div
-        ref={body}
-        style={{ height }}
-        className="min-h-0 touch-auto overflow-y-auto overscroll-contain"
-      >
-        <div ref={content} className="px-page pb-6">
-          {children}
-        </div>
-      </motion.div>
-    </DrawerPrimitive.Content>
+    <motion.div
+      ref={body}
+      style={{ height }}
+      className="min-h-0 touch-auto overflow-y-auto overscroll-contain"
+    >
+      <div ref={content} className="px-page pb-6 two:pt-4">
+        {children}
+      </div>
+    </motion.div>
   );
 }

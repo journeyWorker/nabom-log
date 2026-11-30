@@ -29,7 +29,6 @@ export function SettingsRow({
     <li>
       <ListRow
         render={<Link to={to} {...openerProps(to)} role="link" />}
-        nativeButton={false}
         title={label}
         trailing={
           <>

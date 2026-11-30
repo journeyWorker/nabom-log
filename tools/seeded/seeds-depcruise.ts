@@ -128,7 +128,7 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
       "apps/web/src/shared/ui/__seeded_base.ts":
         'import { Drawer } from "@base-ui/react/drawer";\nexport const drawer = Drawer;\n',
     },
-    "Base UI in a new shared/ui file, outside the list of the 20",
+    "Base UI in shared/ui",
   ),
   seed(
     "headless-base",
@@ -145,14 +145,6 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
         'import { DayPicker } from "react-day-picker";\nexport const picker = DayPicker;\n',
     },
     "react-day-picker in a screen",
-  ),
-  seed(
-    "headless-base",
-    {
-      "apps/web/src/shared/ui/__seeded_wheel.ts":
-        'import { WheelPicker } from "@ncdai/react-wheel-picker";\nexport const wheel = WheelPicker;\n',
-    },
-    "the wheel picker outside its adapter",
   ),
   seed("one-animation-library", {
     "apps/web/src/shared/ui/__seeded_gsap.ts":

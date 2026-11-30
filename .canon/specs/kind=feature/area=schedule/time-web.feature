@@ -194,10 +194,10 @@ Feature: schedule time web
   @case:edge
   @flow:plan-time.F3
   @schedule.time-web.18
-  Scenario: 시각 시트의 휠은 화면 낭독기에 읽히지 않으므로 같은 시각을 시와 분 두 칸이 이름을 가지고 함께 읽힌다
+  Scenario: 시각 시트의 칸은 키보드로 고르고 화면 낭독기가 고른 줄을 읽으며 시계 끝을 넘는 숫자는 받지 않는다
     Given 시작 시각 시트를 연다
-    When 접근성 이름과 역할을 본다
-    Then 휠은 통째로 가려지고 이름이나 역할이 없으며 시와 분 두 칸이 이름을 갖고 같은 시각을 가지며 시계 끝을 넘는 숫자는 받지 않는다
+    When 시 칸에서 화살표 키로 시각을 바꿔 저장하고 다시 열어 19를 적는다
+    Then 세 칸이 이름을 갖고 고른 줄을 읽으며 화살표만으로 바꾼 시각이 저장되고 19는 1로 남는다
 
   # canon: {"schema":1,"at":"2026-11-27T05:30:20Z","actor":{"agent_id":"WebUI.PlanTimeWeb","role":"implementer"}}
   @subject:schedule
@@ -242,17 +242,6 @@ Feature: schedule time web
     Given 월 보기를 연다
     When 보낸 요청의 머리를 본다
     Then 모든 요청의 Nabom-Contract가 빌드의 계약 버전이고 그 버전은 시간과 여러 날의 버전 이상이다
-
-  # canon: {"schema":1,"at":"2026-11-27T05:30:24Z","actor":{"agent_id":"WebUI.PlanTimeWeb","role":"implementer"}}
-  @subject:schedule
-  @lane:behavior
-  @case:failure
-  @flow:plan-time.F3
-  @schedule.time-web.23
-  Scenario: 휠 라이브러리를 어댑터 파일 밖에서 쓰면 구조 검사가 그 파일을 알려 준다
-    Given 어댑터가 아닌 부품 파일이 휠 라이브러리를 쓴다
-    When 구조 검사를 돌린다
-    Then 헤드리스 기반 규칙이 그 파일을 알리고 실패로 끝나며 어댑터 파일은 알리지 않는다
 
   # canon: {"schema":1,"at":"2026-11-27T06:10:00Z","actor":{"agent_id":"WebUI.PlanTimeWeb","role":"implementer"}}
   @subject:schedule

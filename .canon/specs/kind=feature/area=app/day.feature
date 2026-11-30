@@ -404,10 +404,10 @@ Feature: app day timeline
   @subject:app
   @case:happy
   @app.day.38
-  Scenario: 시간 고르는 시트는 고른 줄이 선택 표시이고 돌리는 칸 하나만 보이며 읽는 칸은 포커스를 받을 때만 그려진다
+  Scenario: 시간 고르는 시트는 세 칸에 걸친 고른 줄이 선택 표시이고 칸 옆에 따로 읽는 칸이 없다
     Given 시간을 고르는 시트가 열려 있다
-    When 돌리는 칸과 읽는 칸을 본다
-    Then 고른 줄은 카드 면에 잉크 선의 선택 표시이고 읽는 칸은 포커스를 받을 때만 그려진다
+    When 시간 고르기를 본다
+    Then 고른 줄은 카드 면에 잉크 선의 선택 표시이고 칸은 셋이며 적는 칸은 없다
 
   # canon: {"schema":1,"at":"2026-11-29T10:09:11Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
   @subject:app

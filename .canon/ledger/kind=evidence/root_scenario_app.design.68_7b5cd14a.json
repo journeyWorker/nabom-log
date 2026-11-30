@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Redesign1",
+    "role": "implementer",
+    "session_id": "Redesign1"
+  },
+  "at": "2026-11-30T13:36:03.900544Z",
+  "attachments": [
+    {
+      "case": "app.design.68: a button that waits keeps its focus and takes no second press > app.design.68: 저장 pressed from the keyboard goes faint and busy, keeps the focus, and Enter again sends nothing more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage1-junit.xml",
+      "sha256": "2daaacee4fd80859f7c40e8a90cfc5044665010402641030d83381c4efc7dc92"
+    }
+  ],
+  "code_tree": "b0cc16fa5ef9fd87dc652edfb1aba74694a8eaef",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test tools/test/design-base.test.ts tools/test/ui-add.test.ts tools/test/design-shape-color.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed scope of avara-redesign stage 1"
+  },
+  "evidence_sha": "cefed3f6cd8bf92367df293ab4d7a28c7ab77549",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 331,
+  "scenario_id": "app.design.68",
+  "schema": 1,
+  "staging_id": "8f124c94",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

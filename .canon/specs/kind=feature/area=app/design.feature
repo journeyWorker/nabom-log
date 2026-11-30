@@ -128,10 +128,10 @@ Feature: app design
   @case:happy
   @flow:ds-base.F6
   @app.design.12
-  Scenario: 웹 파일과 패키지 목록에 React Aria와 gsap이 없고 radix-ui가 있으며 일정 줄 체크와 시트와 확인 창이 그대로 된다
+  Scenario: 웹 파일과 패키지 목록에 React Aria와 Base UI와 휠 패키지와 gsap이 없고 radix-ui가 있으며 일정 줄 체크와 시트와 확인 창이 그대로 된다
     Given 앱 소스와 패키지 목록과 열린 앱이다
-    When React Aria와 gsap 이름을 찾고 일정 줄을 체크하고 미루기 시트를 열었다 닫고 삭제 확인에서 취소하고 삭제한다
-    Then 웹 파일에도 패키지 목록에도 React Aria와 gsap 이름이 없고 패키지 목록에 radix-ui가 있고 headless-base 규칙이 알리는 것이 없으며 일정은 해낸 것이 되고 시트는 Esc로 닫혀 일정이 그대로이고 내일로 미루면 옮겨지며 취소하면 일정이 남고 삭제하면 사라진다
+    When React Aria와 Base UI와 휠 패키지와 gsap 이름을 찾고 일정 줄을 체크하고 미루기 시트를 열었다 닫고 삭제 확인에서 취소하고 삭제한다
+    Then 웹 파일에도 패키지 목록에도 React Aria와 Base UI와 휠 패키지와 gsap 이름이 없고 패키지 목록에 radix-ui가 있고 headless-base 규칙이 알리는 것이 없으며 일정은 해낸 것이 되고 시트는 Esc로 닫혀 일정이 그대로이고 내일로 미루면 옮겨지며 취소하면 일정이 남고 삭제하면 사라진다
 
   # canon: {"schema":1,"at":"2026-11-27T04:10:13Z","actor":{"agent_id":"WebUI.DsBase4","role":"implementer"}}
   @subject:app
@@ -612,10 +612,10 @@ Feature: app design
   @case:failure
   @flow:avara-redesign.F12
   @app.design.56
-  Scenario: 새 부품 파일이 Base UI를 불러오면 검사가 그 파일을 알려 주고 아직 바꾸지 않은 스무 파일은 알리지 않는다
-    Given 목록에 없는 새 부품 파일이 Base UI를 불러오고 목록에 있는 부품 파일도 Base UI를 불러온다
+  Scenario: 부품 폴더의 어느 파일이든 Base UI를 불러오면 검사가 그 파일을 알려 준다
+    Given 부품 폴더의 새 파일과 예전 스무 파일의 하나인 바닥 시트 파일이 Base UI를 불러온다
     When 구조 검사를 돌린다
-    Then 헤드리스 기반 규칙이 새 파일만 알리고 실패로 끝나며 목록의 파일은 알리지 않는다
+    Then 헤드리스 기반 규칙이 두 파일을 알리고 실패로 끝난다
 
   # canon: {"schema":1,"at":"2026-11-30T12:41:26Z","actor":{"agent_id":"Redesign0","role":"implementer","session_id":"Redesign0"}}
   @subject:app
@@ -649,3 +649,124 @@ Feature: app design
     Given 항목의 파일이 @radix-ui/react-dialog와 @radix-ui/react-slot을 불러온다
     When 항목을 들일 때의 import 고쳐 쓰기를 돌린다
     Then radix-ui의 한 줄이 두 부품을 불러오고 Slot은 radix-ui의 Slot 부품으로 쓰인다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:11Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F1
+  @app.design.60
+  Scenario: 미루기 시트를 열고 Tab을 이어 누르면 포커스가 시트 안에서 돌고 Esc로 닫으면 미루기로 돌아온다
+    Given 공용 시트가 닫힌 화면에서 미루기 단추를 눌렀다
+    When Tab을 여러 번 누르고 Esc를 누른다
+    Then 포커스는 늘 시트 안에 있고 뒤 화면의 줄로 나가지 않으며 시트가 닫히면 포커스가 미루기에 있다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:15Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F1
+  @app.design.61
+  Scenario: 확인 창은 가림막을 눌러도 남고 600px 미만에서 시트는 작은 창이 아니라 바닥에 붙은 시트다
+    Given 412px 화면에서 지우기 확인 창과 미루기 시트를 연다
+    When 확인 창의 가림막을 누르고 시트의 자리를 본다
+    Then 확인 창은 남아 있다가 취소로 닫히고 시트는 화면 폭 그대로 화면 아래 끝에 붙어 있으며 작은 창이 아니다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:18Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F2
+  @app.design.62
+  Scenario: 시트를 손잡이로 절반 넘게 끌어 놓으면 닫히고 조금 끌다 놓으면 제자리로 온다
+    Given 미루기 시트가 다 올라와 있다
+    When 손잡이를 조금 끌다 놓고 다시 높이의 절반 넘게 끌어 놓는다
+    Then 조금 끌면 손가락을 따라 내려왔다가 제자리로 돌아오고 절반을 넘기면 닫힌다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:22Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F2
+  @app.design.63
+  Scenario: 스크롤된 본문에서 아래로 끌면 본문이 스크롤되고 시트는 내려가지 않는다
+    Given 본문이 화면보다 긴 시트가 열려 있고 본문이 200px 스크롤되어 있다
+    When 본문 가운데에서 손가락을 아래로 끈다
+    Then 본문이 위로 스크롤되고 시트의 아래 끝은 화면 아래 끝에 그대로 있으며 시트는 닫히지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:25Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F2
+  @app.design.64
+  Scenario: 키보드가 올라오면 시트의 아래 끝이 키보드 위에 붙고 키보드에 덮이지 않는다
+    Given 적는 칸이 있는 시트가 열려 있다
+    When 키보드가 화면 아래 300px을 덮었다가 내려간다
+    Then 시트는 300px만큼 올라가 아래 끝이 키보드 위에 붙고 높이는 남은 곳의 90%까지이며 키보드가 내려가면 화면 아래 끝으로 돌아온다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:29Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F3
+  @app.design.65
+  Scenario: 시트가 열린 채로 뜬 토스트의 되돌리기를 누르면 되돌려지고 시트는 열려 있다
+    Given 미루기 시트가 열려 있다
+    When 시트의 내일을 누르고 뜬 토스트의 되돌리기를 누른다
+    Then 토스트는 시트의 위 끝에 뜨고 되돌리기가 눌려 되돌려지며 시트는 열린 채로 남는다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:32Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F3
+  @app.design.66
+  Scenario: 토스트 셋이 이어 떠도 둘만 보이고 겹쳐 쌓이지 않는다
+    Given 토스트 자리가 비어 있다
+    When 토스트 셋이 이어 뜬다
+    Then 새 것부터 둘만 위아래로 보이고 겹쳐 쌓이지 않으며 각 토스트는 상태로 읽히고 자리는 화면 낭독기에 열려 있다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:36Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F4
+  @app.design.67
+  Scenario: 시간 고르기는 화살표 키만으로 오전 9시를 10시로 바꾸고 화면 낭독기가 고른 줄을 읽는다
+    Given 오전 9:00을 보이는 시간 고르기가 있다
+    When Tab으로 시 칸에 가서 아래 화살표를 누르고 End와 분 칸의 아래 화살표를 누르고 오후 줄을 누른다
+    Then 시각이 10:00이 되고 칸마다 고른 줄이 화면 낭독기가 읽는 줄이며 End는 마지막 줄로 가고 줄을 누르면 그 줄이 골라진다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:39Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:avara-redesign.F4
+  @app.design.68
+  Scenario: 기다리는 단추는 옅어지고 다시 눌러도 요청이 한 번만 가며 포커스를 잃지 않는다
+    Given 기다리는 단추인 저장이 있다
+    When 키보드로 저장을 누르고 기다리는 동안 다시 누른다
+    Then 저장은 옅어지고 바쁘다고 읽히며 포커스를 그대로 가지고 두 번째 누름은 요청을 보내지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:43Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F5
+  @app.design.69
+  Scenario: 탭을 누르면 고른 표시가 두 탭 사이를 거쳐 200ms 뒤 새 탭에 서고 글자와 막대는 밀리지 않는다
+    Given 하루 탭이 골라진 탭 막대이다
+    When 성장 탭을 누른다
+    Then 초록 알약이 사이의 탭을 거쳐 200ms 뒤 성장 탭에 서고 탭의 글자와 막대는 어느 프레임에도 움직이지 않는다
+
+  # canon: {"schema":1,"at":"2026-11-30T13:25:46Z","actor":{"agent_id":"Redesign1","role":"implementer","session_id":"Redesign1"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:avara-redesign.F11
+  @app.design.70
+  Scenario: 움직임 줄이기에서 시트는 다음 프레임에 제자리에 있고 닫으면 내려가는 움직임 없이 사라진다
+    Given 움직임 줄이기를 켠 기기의 화면이다
+    When 미루기 시트를 열고 Esc로 닫는다
+    Then 시트는 누른 뒤 두 번째 프레임에 제자리에 있고 닫으면 내려가는 프레임 없이 사라지며 움직임 줄이기가 꺼진 기기에서는 같은 프레임에 아직 올라오는 중이다

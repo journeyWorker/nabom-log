@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Redesign1",
+    "role": "implementer",
+    "session_id": "Redesign1"
+  },
+  "at": "2026-11-30T13:36:34.805866Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: the page has 종일 first; 시간 지정 opens 시작 and 끝, the end is empty until it is chosen, and the day shows the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage1-junit.xml",
+      "sha256": "2daaacee4fd80859f7c40e8a90cfc5044665010402641030d83381c4efc7dc92"
+    },
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: a 7 typed on the hour column is 오전 7 until 오후 is chosen, and 오후 7 is saved as 19:00, not 7:00",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage1-junit.xml",
+      "sha256": "2daaacee4fd80859f7c40e8a90cfc5044665010402641030d83381c4efc7dc92"
+    },
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: a start with no end is saved with no end",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/stage1-junit.xml",
+      "sha256": "2daaacee4fd80859f7c40e8a90cfc5044665010402641030d83381c4efc7dc92"
+    }
+  ],
+  "code_tree": "b0cc16fa5ef9fd87dc652edfb1aba74694a8eaef",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test tools/test/design-base.test.ts tools/test/ui-add.test.ts tools/test/design-shape-color.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in the changed scope of avara-redesign stage 1"
+  },
+  "evidence_sha": "cefed3f6cd8bf92367df293ab4d7a28c7ab77549",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 124,
+  "scenario_id": "schedule.time-web.06",
+  "schema": 1,
+  "staging_id": "e777efa9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

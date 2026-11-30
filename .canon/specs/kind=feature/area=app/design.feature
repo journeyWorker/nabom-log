@@ -767,9 +767,9 @@ Feature: app design
   @flow:avara-redesign.F11
   @app.design.70
   Scenario: 움직임 줄이기에서 시트는 다음 프레임에 제자리에 있고 닫으면 내려가는 움직임 없이 사라진다
-    Given 움직임 줄이기를 켠 기기의 화면이다
+    Given 움직임 줄이기를 켠 기기의 화면이고 한 번은 주 스레드가 네 배 느린 바쁜 기기다
     When 미루기 시트를 열고 Esc로 닫는다
-    Then 시트는 누른 뒤 두 번째 프레임에 제자리에 있고 닫으면 내려가는 프레임 없이 사라지며 움직임 줄이기가 꺼진 기기에서는 같은 프레임에 아직 올라오는 중이다
+    Then 시트는 누른 뒤 첫 프레임부터 제자리에 있고 바쁜 기기에서도 화면 아래로 비켜 그려지는 프레임이 없으며 닫으면 내려가는 프레임 없이 사라지고 움직임 줄이기가 꺼진 기기에서는 같은 프레임에 아직 올라오는 중이다
 
   # canon: {"schema":1,"at":"2026-11-30T13:44:20Z","actor":{"agent_id":"Redesign2","role":"implementer","session_id":"Redesign2"}}
   @subject:app

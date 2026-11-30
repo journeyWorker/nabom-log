@@ -137,7 +137,7 @@ export function BottomSheet({
               <motion.div
                 data-top-layer=""
                 className="fixed inset-0 z-50 bg-scrim"
-                initial={{ opacity: 0 }}
+                initial={reduce ? false : { opacity: 0 }}
                 animate={{ opacity: 1, transition: enter }}
                 exit={{ opacity: 0, transition: leave }}
               />
@@ -162,7 +162,9 @@ export function BottomSheet({
                 <motion.div
                   ref={setPanel}
                   {...drag}
-                  initial={wide ? { opacity: 0 } : { y: "100%" }}
+                  /* with reduced motion the sheet is drawn in its place in its first frame: a start below that a 0s
+                     animation moves later is a frame (or more, on a busy phone) of the sheet off the screen */
+                  initial={reduce ? false : wide ? { opacity: 0 } : { y: "100%" }}
                   animate={wide ? { opacity: 1, transition: enter } : { y: 0, transition: enter }}
                   exit={away}
                   style={{

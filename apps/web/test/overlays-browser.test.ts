@@ -190,10 +190,15 @@ const FEET = (name: string, frames: number): string => `(async () => {
 })()`;
 
 describe("app.design.70: with reduced motion a sheet is in its place at once", () => {
-  test("app.design.70: set to reduce motion, the sheet's foot is on the window's foot in the second frame after the press; without it the sheet is still coming up", async () => {
+  test("app.design.70: set to reduce motion, the sheet's foot is on the window's foot in the first frame after the press and every one after it, on a main thread four times slower too; without it the sheet is still coming up", async () => {
     const still = await needLab().open("overlays", WIDTH, true);
     const reduced = await still.evaluate<ReadonlyArray<number>>(FEET("미루기", 3));
-    expect(reduced[1]).toBeCloseTo(HEIGHT, 0);
+    for (const foot of reduced) expect(foot).toBeCloseTo(HEIGHT, 0);
+    /* a busy phone: the sheet was drawn a frame below the window when its 0s animation came late (app.design.70 failed 20 of 20 so) */
+    const slow = await needLab().open("overlays", WIDTH, true);
+    await slow.throttleCpu(4);
+    const busy = await slow.evaluate<ReadonlyArray<number>>(FEET("미루기", 3));
+    for (const foot of busy) expect(foot).toBeCloseTo(HEIGHT, 0);
     const moving = await needLab().open("overlays", WIDTH);
     const usual = await moving.evaluate<ReadonlyArray<number>>(FEET("미루기", 3));
     expect(usual[1]).toBeGreaterThan(HEIGHT + 1);

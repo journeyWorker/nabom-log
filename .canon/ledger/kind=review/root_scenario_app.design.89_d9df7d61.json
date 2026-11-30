@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:26:32.665087Z",
+  "code_tree": "51763e43b0f82fb8d6c6a06c7517445370c449e1",
+  "kind": "review",
+  "pin": "0a7902480a36f4fea78e9547f0d97b22c8c2f4b0",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.89: the settings' frame while the app opens, and the steps of 가져오기 > app.design.89: a slow answer opens the settings on the frame of its cards",
+          "junit:app.design.89: the settings' frame while the app opens, and the steps of 가져오기 > app.design.89: 가져오기 opens on its first step of four, said by the dots over it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2b3721ff645f9658b50f760b867479ff232b1d9b8ba482dfcc74ca2122f75092",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PMF2AS18YVZPB190W2N0RW",
+  "reviewer": "Review4",
+  "scenario_id": "app.design.89",
+  "schema": 2,
+  "worktree_dirty": false
+}

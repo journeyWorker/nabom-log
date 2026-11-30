@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "agent_id": "Review4",
+    "role": "reviewer",
+    "session_id": "Review4"
+  },
+  "at": "2026-11-30T16:26:32.665087Z",
+  "code_tree": "51763e43b0f82fb8d6c6a06c7517445370c449e1",
+  "kind": "review",
+  "pin": "0a7902480a36f4fea78e9547f0d97b22c8c2f4b0",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.10: both themes read > app.design.10: a body of text is 4.5:1 or more and a mark is 3:1 or more, in each theme",
+          "junit:app.design.10: both themes read > app.design.10: every pair of the token files passes in the light theme and in the dark",
+          "junit:app.design.10: both themes read > app.design.10: the same role is a different step in the dark theme: the filled green is 400 in both themes and the green text is 700 in the light and 400 in the dark",
+          "junit:app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414) > app.design.10: every weekday chip of a new routine is 44 wide and 44 high",
+          "junit:app.design.10: the places the review found under 44px are 44px (review ds-base round 1, C-414) > app.design.10: 오늘 in the head of another month, on the calendar and on the growth tab, is at least 44 wide",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: Button in the sizes a screen uses (touch, primary), IconButton, Pressable and a pressed Item are written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: a button of the smaller sizes is not 44px, so the question can tell",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: a new access key: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: a new routine: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: a plan's detail: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: a routine: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: a someday plan: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: access keys: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: album: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: day: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: export: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: feedback sent: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: feedback: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: growth: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: import: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: invites: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: month: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: moods: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: rejected: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: rests: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: routines: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: settings: every button, link and radio a person can press is written 44px or taller",
+          "junit:app.design.10: what takes a press is 44px or more in both themes > app.design.10: someday: every button, link and radio a person can press is written 44px or taller"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "f0841c466ee68ae6dc345288ce054edbc2cd453057615542f48a9a7db3c0a9b2",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PMF2AS18YVZPB190W2N0RW",
+  "reviewer": "Review4",
+  "scenario_id": "app.design.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type RefObject } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { clearDraft, loadDraft, saveDraft } from "~/shared/outbox/index.ts";
+import { holdWhile } from "~/shared/pwa/index.ts";
 
 /** How long the typing rests before the text is saved. */
 export const SAVE_AFTER_MS = 1500;
@@ -81,13 +82,13 @@ export const useAutosavedText = ({
     setTyping(false);
     const { text: next, held: now, save: write } = latest.current;
     const forget = (): void => {
-      if (owner !== undefined) void clearDraft(owner, draftKey);
+      if (owner !== undefined) void holdWhile(clearDraft(owner, draftKey));
     };
     if (!wouldChange(now, next)) {
       forget();
       return;
     }
-    void write(next).then((saved) => {
+    void holdWhile(write(next)).then((saved) => {
       // a text typed while this one was being kept is the person's now and has its draft: this one's is not the draft to clear
       if (saved) {
         if (!dirty.current && latest.current.text === next) forget();
@@ -95,7 +96,7 @@ export const useAutosavedText = ({
       }
       // not kept on the device: the text is a draft at once (the flush cleared the timer that would have written it, and a
       // screen that is left now has nothing else), and the next change saves again
-      if (owner !== undefined && !dirty.current) void saveDraft(owner, draftKey, next);
+      if (owner !== undefined && !dirty.current) void holdWhile(saveDraft(owner, draftKey, next));
       dirty.current = true;
       setTyping(true);
     });
@@ -110,7 +111,7 @@ export const useAutosavedText = ({
       saveTimer.current = window.setTimeout(flush, SAVE_AFTER_MS);
       if (owner !== undefined)
         draftTimer.current = window.setTimeout(
-          () => void saveDraft(owner, draftKey, next),
+          () => void holdWhile(saveDraft(owner, draftKey, next)),
           DRAFT_AFTER_MS,
         );
     },
@@ -136,7 +137,7 @@ export const useAutosavedText = ({
     void loadDraft(owner, draftKey).then((draft) => {
       if (!current) return;
       if (draft !== undefined && !own.current) {
-        if (draft.text === latest.current.held) void clearDraft(owner, draftKey);
+        if (draft.text === latest.current.held) void holdWhile(clearDraft(owner, draftKey));
         else {
           own.current = true;
           setText(draft.text);

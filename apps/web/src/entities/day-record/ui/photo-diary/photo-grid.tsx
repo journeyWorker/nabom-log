@@ -10,9 +10,19 @@ const TILE = "relative aspect-square w-full overflow-hidden rounded-chip";
 
 /** The mark over a photo that has not gone up: it waits (turning), then fills as its files go. */
 function Sending({ id }: { readonly id: string }) {
+  const progress = usePhotoProgress(id);
   return (
-    <span className="absolute inset-0 flex items-center justify-center bg-background/40">
-      <UploadRing progress={usePhotoProgress(id)} />
+    <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background/40">
+      <UploadRing progress={progress} />
+      {/* the words of the ring, on a plate of their own so any photo under them can be read past; the ring tells a reader the same */}
+      <span
+        aria-hidden
+        className="tabular rounded-full bg-background/85 px-2 py-0.5 text-caption text-foreground"
+      >
+        {progress === undefined
+          ? m.record_photo_uploading()
+          : m.record_photo_percent({ percent: Math.round(progress * 100) })}
+      </span>
     </span>
   );
 }
@@ -55,6 +65,9 @@ export function PhotoGrid({
         <li key={`reducing-${index}`}>
           <span className={`${TILE} flex flex-col items-center justify-center gap-1 bg-muted`}>
             <Spinner aria-label={m.record_photo_reducing()} className="size-6" />
+            <span aria-hidden className="text-caption text-muted-foreground">
+              {m.record_photo_reducing()}
+            </span>
             {index === 0 && total > 1 && (
               <span aria-hidden className="tabular-nums text-caption text-muted-foreground">
                 {m.record_photo_progress({ done: Math.min(done + 1, total), total })}

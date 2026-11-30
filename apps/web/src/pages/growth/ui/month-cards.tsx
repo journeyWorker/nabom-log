@@ -103,7 +103,7 @@ export function MonthCards({
         <Card
           title={m.growth_card_routines()}
           pending={insightStatus === "pending" || routines.status === "pending" || routinesNaming}
-          placeholder="h-57"
+          placeholder="h-66"
           onOpen={() => void navigate({ to: "/routines" })}
         >
           <ul className="flex flex-col gap-3">
@@ -143,7 +143,7 @@ export function MonthCards({
         <Card
           title={m.growth_card_moods()}
           pending={insightStatus === "pending" || emotions.status === "pending" || moodsNaming}
-          placeholder="h-37"
+          placeholder="h-75"
         >
           <ul className="flex flex-wrap gap-x-3 gap-y-3">
             {moodRows.map((row) => (

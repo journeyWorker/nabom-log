@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "AvaraMotion1",
+    "role": "implementer"
+  },
+  "at": "2026-11-30T10:15:40.987091Z",
+  "attachments": [
+    {
+      "case": "app.motion.03: the pill of the side navigation glides down and up the same way > app.motion.03: the pill's top goes from the day to the growth tab through the places between, and its left stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "motion-junit.xml",
+      "sha256": "0de59b3d954b96b0fcc0ea8ab097db6fec97dbbcb8b1b0d5ccb60f1da7c50c6e"
+    }
+  ],
+  "code_tree": "51f7dd1e05ba145fa25bdace64b0fdbfad06a193",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "motion-junit.xml"
+  },
+  "evidence_sha": "2d572b8995cf8fde471b4f5191b38bae84f4f3d6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.motion.03",
+  "schema": 1,
+  "staging_id": "f30d34e7",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

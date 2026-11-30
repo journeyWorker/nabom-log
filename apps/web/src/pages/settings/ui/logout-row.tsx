@@ -1,5 +1,5 @@
 import { m } from "~/shared/i18n/index.ts";
-import { Button, ConfirmDialog } from "~/shared/ui/index.ts";
+import { ConfirmDialog, ListRow } from "~/shared/ui/index.ts";
 import { useLogout } from "../model/use-logout.ts";
 
 /**
@@ -23,15 +23,7 @@ export function LogoutRow() {
     );
   return (
     <div className="overflow-hidden rounded-surface border border-border bg-card">
-      <Button
-        variant="ghost"
-        size="touch"
-        pending={logout.signingOut}
-        onClick={logout.press}
-        className="h-row w-full justify-start rounded-none px-4 text-body font-normal"
-      >
-        {m.auth_logout()}
-      </Button>
+      <ListRow pending={logout.signingOut} onClick={logout.press} title={m.auth_logout()} />
       <ConfirmDialog
         open={logout.question?.open === true}
         onOpenChange={(open) => {

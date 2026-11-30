@@ -9,6 +9,9 @@ export type Step = "today" | "mood" | "line" | "diary" | "card";
 export interface ReviewFlow {
   /** The reads that say where the flow begins have an answer: nothing is drawn of a step before. */
   readonly ready: boolean;
+  /** The day could not be read at all (online, nothing held for it): the page says so, with a way to read again. */
+  readonly failed: boolean;
+  readonly reload: () => void;
   readonly step: Step;
   /** Where the step stands among the steps this look back has (1 for the first) and how many it has: the head says `1/4`. */
   readonly position: { readonly of: number; readonly total: number };
@@ -30,7 +33,7 @@ export interface ReviewFlow {
  * back is the card, not the step before the jump in the order.
  */
 export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
-  const record = useDayRecord(date);
+  const record = useDayRecord(date, { fresh: true });
   const { pending, stickers } = useDayStickers(date);
   /* online, what an earlier visit left on the device is not what the day holds (an emotion taken back elsewhere would still start the flow at the card): nothing begins before the server has answered. With no connection the answer does not come, and the flow begins with what the device holds (the day is written there and goes up later) */
   const waiting = online && (!record.heard || pending);
@@ -51,6 +54,8 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const move = (to: Step): void => setAt({ step: to, trail: [...(at?.trail ?? []), step] });
   return {
     ready: began !== undefined,
+    failed: online && record.status === "error",
+    reload: record.refetch,
     step,
     position: { of: Math.max(1, order.indexOf(step) + 1), total: order.length },
     stickers,

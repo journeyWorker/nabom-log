@@ -1,0 +1,85 @@
+/**
+ * The day tab's line of numbers in the app itself (`support/day-lab.ts`: the dev server with its mock account, a real
+ * Chrome): a press on a plan's circle is a write of the person, and the number it changes rolls (D86).
+ */
+import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+
+let lab: DayLab | undefined;
+beforeAll(async () => {
+  lab = await openDayLab();
+}, 120_000);
+afterAll(async () => {
+  await lab?.quit();
+});
+
+interface Frame {
+  readonly at: number;
+  readonly v: ReadonlyArray<number>;
+}
+
+const SUMMARY = `[...document.querySelectorAll("p")].find((p) => p.querySelector(".sr-only") !== null && /해냄/.test(p.textContent))`;
+const SENTENCE = `${SUMMARY}.querySelector(".sr-only").textContent`;
+/** The first open plan's circle of the band. */
+const OPEN_CIRCLE = `[...document.querySelectorAll("[data-slot=band-rows] button[data-slot=pressable]")].find((b) => /, 안 ?함$/.test(b.getAttribute("aria-label")))`;
+/** The done number's cell: how many numbers it holds, the translate of the newest and its opacity; and the line's, the weather's and the date's places. */
+const READ = `(() => {
+  const cell = ${SUMMARY}.querySelectorAll("[data-slot=roll]")[1];
+  const kids = [...cell.children];
+  const last = kids[kids.length - 1];
+  const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+  return [kids.length, new DOMMatrixReadOnly(getComputedStyle(last).transform).m42, Number(getComputedStyle(last).opacity), ${SUMMARY}.getBoundingClientRect().height, box("[data-slot=weather]").top, [...document.querySelectorAll("h2")].find((h) => /요일/.test(h.textContent)).getBoundingClientRect().top];
+})()`;
+
+const FOLLOW = (change: string): string => `(async () => {
+  const frames = [];
+  const started = performance.now();
+  ${change};
+  await Promise.resolve();
+  frames.push({ at: 0, v: ${READ} });
+  await new Promise((done) => {
+    const frame = () => {
+      const at = performance.now() - started;
+      frames.push({ at, v: ${READ} });
+      if (at < 450) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
+  });
+  return frames;
+})()`;
+
+describe("app.motion.12: a press on a circle of the day tab rolls the number it changes", () => {
+  test("app.motion.12: the done number comes up from below, rests by 250ms, goes back down when pressed again, and the date line holds", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.open(412, 915);
+    await tab.evaluate("document.querySelector('[data-slot=passed-line] button')?.click()");
+    await tab.evaluate(
+      "[...document.querySelectorAll('button')].find((each) => /^\\d+개 더$/.test(each.textContent.trim()))?.click()",
+    );
+    await untilTrue(tab, `${OPEN_CIRCLE} !== undefined`);
+    const before = await tab.evaluate<string>(SENTENCE);
+    const press = await tab.evaluate<ReadonlyArray<Frame>>(FOLLOW(`${OPEN_CIRCLE}.click()`));
+    const after = await tab.evaluate<string>(SENTENCE);
+    expect(after).not.toBe(before);
+    // the write is shown, and the number rolls from there: one more than before, up from below
+    const rolling = press.find((frame) => frame.v[0] === 2);
+    expect(rolling, "the number rolled").toBeDefined();
+    expect((rolling as Frame).v[1]).toBeGreaterThan(0);
+    const end = press[press.length - 1] as Frame;
+    expect(end.v[0]).toBe(1);
+    expect(end.v[1]).toBeCloseTo(0, 2);
+    const at250 = press.find((frame) => frame.at >= 250) as Frame;
+    expect(at250.v[0]).toBe(1);
+    // the line, the weather and the date do not move at any frame
+    for (const frame of press)
+      for (const index of [3, 4, 5])
+        expect(frame.v[index]).toBeCloseTo((press[0] as Frame).v[index] as number, 2);
+    // pressed again: the other way
+    const back = await tab.evaluate<ReadonlyArray<Frame>>(
+      FOLLOW(
+        `[...document.querySelectorAll("[data-slot=band-rows] button[data-slot=pressable]")].find((b) => /, 함$/.test(b.getAttribute("aria-label"))).click()`,
+      ),
+    );
+    expect(back.some((frame) => frame.v[0] === 2)).toBe(true);
+  }, 120_000);
+});

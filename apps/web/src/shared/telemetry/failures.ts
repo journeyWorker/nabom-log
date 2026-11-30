@@ -5,6 +5,7 @@
  * a stack are one click apart.
  */
 import { ApiError, NetworkError } from "../api/errors.ts";
+import { PhotoUnreadable } from "../lib/image/jpeg.ts";
 import { Event } from "./events.ts";
 import { telemetry } from "./telemetry.ts";
 
@@ -28,6 +29,8 @@ export const reportPhotoFailure = (error: unknown): void => {
   } else
     telemetry.track(Event.PhotoReduceFailed, {
       error_name: error instanceof Error ? error.name : "unknown",
+      // the same three the banner tells the person: a format the device cannot open, a size or a time, what else
+      failure_reason: error instanceof PhotoUnreadable ? error.why : "other",
     });
   telemetry.exception(error, { failure: "photo" });
 };

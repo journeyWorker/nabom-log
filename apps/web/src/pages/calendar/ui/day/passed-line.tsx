@@ -4,7 +4,7 @@ import { Pressable } from "~/shared/ui/index.ts";
 
 /**
  * What the band says once it has gone by over the top of the day's scroll: one line that stays there (`sticky`) with how
- * much is done in it, drawn as the button it is (the ink of the text, a surface, and the word `펼치기` at its end: a
+ * much is done in it, drawn as the button it is (the ink of the text, a surface, and the word `보기` at its end (it takes the person to the band: it expands nothing): a
  * chevron is for the month and the week only, D44), and takes the scroll back to the band when it is pressed. It stands
  * over the axis and takes no room of its own, so the day does not move when it comes or goes.
  */

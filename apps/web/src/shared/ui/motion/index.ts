@@ -6,3 +6,7 @@ export { Follow } from "./follow.tsx";
 export { MotionRow, MotionRows } from "./row.tsx";
 export { useSheetHeight } from "./sheet-height.ts";
 export { SHEET_MAX_SHARE, useSheetFit } from "./sheet-fit.ts";
+export { GlideMark } from "./glide.tsx";
+export { Roll } from "./roll.tsx";
+export { lastPersonMove, takePersonMove, tellPersonMove } from "./person-move.ts";
+export { DURATIONS, EASES } from "./tokens.ts";

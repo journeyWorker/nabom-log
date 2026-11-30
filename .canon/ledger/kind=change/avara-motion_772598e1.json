@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-30T09:45:32.867215Z",
+  "change_id": "avara-motion",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "Avara 모션 1단계: 고른 것과 센 것이 이어서 움직인다",
+  "title": "avara-motion"
+}

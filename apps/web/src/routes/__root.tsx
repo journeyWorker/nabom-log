@@ -15,10 +15,10 @@ export const Route = createRootRouteWithContext<{ readonly queryClient: QueryCli
       <p className="text-title font-bold">{m.errors_not_found_title()}</p>
       <p className="text-label text-muted-foreground">{m.errors_not_found_detail()}</p>
       <Link
-        to="/"
+        to="/day"
         className="inline-flex h-target items-center rounded-full bg-selected px-5 text-label font-medium"
       >
-        {m.common_tab_calendar()}
+        {m.common_tab_day()}
       </Link>
     </main>
   ),

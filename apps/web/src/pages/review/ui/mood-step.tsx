@@ -10,7 +10,7 @@ import { FACE_LAYOUT } from "./face-layout.ts";
 const DRAG_TURN = 48;
 
 /**
- * The emotion's step: one big face in its colour with its name, and under it a row of the small faces. The big face is
+ * The emotion's step: one big face in its colour with its name, and under it the small faces, wrapped onto as many lines as they need so that every one of them and `감정 관리` are in view. The big face is
  * swiped (or the small one pressed, or an arrow key pressed on the row) and the one in the middle changes: it springs in
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
  * rests it breathes (4s). The row reads `설렘, 9개 중 3번째`. `pressed` counts the presses of `이 감정으로` (the page's
@@ -39,15 +39,7 @@ export function MoodStep({
     choices.findIndex((emotion) => emotion.id === selectedId),
   );
   const current = choices[index];
-  const row = useRef<HTMLDivElement>(null);
   const [scope, animate] = useAnimate<HTMLSpanElement>();
-
-  /* the small face in the middle is brought into the row's view when the choice changes (never the page) */
-  useEffect(() => {
-    row.current
-      ?.querySelector<HTMLElement>("[data-checked]")
-      ?.scrollIntoView?.({ inline: "center", block: "nearest" });
-  }, [selectedId]);
 
   const first = useRef(true);
   useEffect(() => {
@@ -134,10 +126,7 @@ export function MoodStep({
         }}
         className="w-full"
       >
-        <div
-          ref={row}
-          className="flex w-full items-center gap-2 overflow-x-auto px-1 py-2 [scrollbar-width:none]"
-        >
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 px-1 py-2">
           {choices.map((emotion, place) => (
             <Choice
               key={emotion.id}

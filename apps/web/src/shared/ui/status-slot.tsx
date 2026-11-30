@@ -49,6 +49,11 @@ export interface StatusView {
   readonly summary: StatusSummary | undefined;
   /** The lines of the sheet; `close` shuts the sheet (a line that leads to another screen calls it). */
   readonly detail: (close: () => void) => ReactNode;
+  /**
+   * A status that asks the person for one press and does not pass by itself (an app out of date that could not be drawn
+   * again): the head says it in its free place (`StatusBubble`), not only in the sheet, with the press beside the words.
+   */
+  readonly prompt?: { readonly say: string; readonly press: string; readonly run: () => void };
 }
 
 const StatusContext = createContext<StatusView | undefined>(undefined);
@@ -137,19 +142,37 @@ const BubbleContext = createContext<BubbleSeat | undefined>(undefined);
  * and draws the words at the right end of its place.
  * A place under 6.5rem (104px) (the head is full: a long name, all the controls) draws nothing, a sliver says nothing; from 17rem the whole sentence, between the first words only; the words stay
  * for a reader, as the slot's own words do. It takes no press and holds no room: the words are over empty room of the head,
- * never over the name or a control.
+ * never over the name or a control. A status that asks for a press (`StatusView.prompt`) is drawn in the same place and
+ * stays until it is answered: the sentence where there is room, and the press, a 44px button, always.
  */
 export function StatusBubble() {
+  const view = useContext(StatusContext);
   const seat = useContext(BubbleContext);
   const id = useId();
   const claim = seat?.claim;
   useEffect(() => claim?.(id), [claim, id]);
+  const prompt = view?.prompt;
+  const mine = seat?.top === id;
   return (
     <span
       data-slot="status-bubble-place"
       className="@container relative min-w-0 flex-1 self-stretch"
     >
-      {seat?.shown === true && seat.top === id && (
+      {mine && prompt !== undefined && (
+        <button
+          type="button"
+          data-slot="status-prompt"
+          onClick={prompt.run}
+          className="absolute top-1/2 right-0 flex h-11 w-max max-w-full -translate-y-1/2 items-center gap-2 overflow-hidden rounded-full bg-foreground px-4 text-label text-background outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-80 @max-[6.5rem]:hidden"
+        >
+          {/* the sentence where the head has room, the press always (a place under 6.5rem draws nothing: the slot and its sheet say it) */}
+          <span className="hidden @min-[17rem]:inline">{prompt.say}</span>
+          <span className="font-bold whitespace-nowrap underline underline-offset-2">
+            {prompt.press}
+          </span>
+        </button>
+      )}
+      {mine && prompt === undefined && seat?.shown === true && (
         <span
           role="status"
           data-slot="status-bubble"

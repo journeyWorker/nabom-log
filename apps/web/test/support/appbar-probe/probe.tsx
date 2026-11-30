@@ -18,6 +18,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "~/app/styles/index.css";
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
@@ -30,6 +31,13 @@ import {
   StatusProvider,
   type StatusSummary,
 } from "~/shared/ui/index.ts";
+import { DaySummaryLine } from "~/pages/calendar/ui/day-summary.tsx";
+import type { DaySummary } from "~/entities/plan-item/index.ts";
+import { Segmented } from "~/shared/ui/segmented.tsx";
+import { tellPersonMove } from "~/shared/ui/motion/index.ts";
+import type { TabId } from "~/widgets/app-shell/model/tabs.ts";
+import type { TabState } from "~/widgets/app-shell/model/use-tabs.ts";
+import { Navigation } from "~/widgets/app-shell/ui/tab-bar.tsx";
 import { AppFrame, SettingsLink } from "~/widgets/app-shell/index.ts";
 
 const STATUSES: Readonly<Record<string, StatusSummary | undefined>> = {
@@ -150,6 +158,103 @@ function SaveForm({ gap }: { readonly gap: 4 | 5 }) {
   );
 }
 
+/** The tabs as the shell draws them (`Navigation`), the lit one and the width chosen by the test (`window.setLit`, `window.setWide`, `window.setGear`). */
+function Tabs() {
+  const [lit, setLit] = useState<TabId>("day");
+  const [wide, setWide] = useState(false);
+  const [gear, setGear] = useState(false);
+  useEffect(() => {
+    /* drawn in the same turn, as a press is: the test reads the first frame after it */
+    Object.assign(window, {
+      setLit: (id: TabId) => flushSync(() => setLit(id)),
+      setWide: (on: boolean) => flushSync(() => setWide(on)),
+      setGear: (on: boolean) => flushSync(() => setGear(on)),
+    });
+  }, []);
+  const tabs: TabState = {
+    lit,
+    gear,
+    shown: true,
+    fills: false,
+    dialog: false,
+    press: (tab) => setLit(tab.id),
+  };
+  return (
+    <>
+      <Navigation tabs={tabs} wide={wide} where="side" />
+      <main className="h-[600px]" />
+      <Navigation tabs={tabs} wide={wide} where="under" />
+    </>
+  );
+}
+
+/** A `Segmented` of three, with the chosen one, the disabled mark and the options chosen by the test (`window.setSegment`, `window.setDisabled`, `window.setLong`). */
+function SegmentedScreen() {
+  const [value, setValue] = useState<string | null>("a");
+  const [disabled, setDisabled] = useState(false);
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    Object.assign(window, {
+      setSegment: (next: string | null) => flushSync(() => setValue(next)),
+      setDisabled: (on: boolean) => flushSync(() => setDisabled(on)),
+      setLong: (on: boolean) => flushSync(() => setLong(on)),
+    });
+  }, []);
+  return (
+    <main className="flex flex-col gap-4 p-4">
+      <div data-above className="h-6">
+        위 줄
+      </div>
+      <Segmented
+        aria-label="고르기"
+        value={value}
+        onValueChange={setValue}
+        disabled={disabled}
+        options={[
+          { value: "a", label: "하나" },
+          { value: "b", label: long ? "Supercalifragilisticexpialidocious" : "둘" },
+          { value: "c", label: "셋" },
+        ]}
+      />
+      <div data-below className="h-11 border-b border-border">
+        아래 줄
+      </div>
+    </main>
+  );
+}
+
+/** The day's line of numbers over a date line's other lines: `window.setSummary(summary, byPerson)` (`byPerson`: a write of the person comes first). */
+function SummaryScreen() {
+  const [summary, setSummary] = useState<DaySummary>({ total: 4, done: 3, postponed: 0, bonus: 0 });
+  const [date, setDate] = useState("2026-11-30");
+  useEffect(() => {
+    Object.assign(window, {
+      setSummary: (next: DaySummary, byPerson: boolean) => {
+        if (byPerson) tellPersonMove();
+        flushSync(() => setSummary(next));
+      },
+      setDate: (next: string) => flushSync(() => setDate(next)),
+    });
+  }, []);
+  return (
+    <main className="px-page pt-4">
+      <h2 className="text-title font-bold">11월 30일 월요일</h2>
+      <div data-line className="flex h-5 min-w-0 items-baseline">
+        <span className="min-w-0">
+          <DaySummaryLine key={date} summary={summary} />
+        </span>
+        <p className="ml-auto pl-3 text-label">공휴일</p>
+      </div>
+      <div data-weather className="flex h-6 items-center">
+        날씨
+      </div>
+      <div data-below className="h-11 border-b border-border">
+        아래 줄
+      </div>
+    </main>
+  );
+}
+
 const root = createRootRoute({ component: Outlet });
 const nothing = (path: string) =>
   createRoute({ getParentRoute: () => root, path, component: () => null });
@@ -192,12 +297,28 @@ const routes = [
   }),
 ];
 
+const own = [
+  createRoute({ getParentRoute: () => root, path: "/tabs", component: Tabs }),
+  createRoute({ getParentRoute: () => root, path: "/segmented", component: SegmentedScreen }),
+  createRoute({ getParentRoute: () => root, path: "/summary", component: SummaryScreen }),
+];
+
 const asked = new URLSearchParams(location.search).get("screen") ?? "";
-const screen = ["page", "tight", "month", "day", "form", "form5"].includes(asked)
+const screen = [
+  "page",
+  "tight",
+  "month",
+  "day",
+  "form",
+  "form5",
+  "tabs",
+  "segmented",
+  "summary",
+].includes(asked)
   ? `/${asked}`
   : "/";
 const router = createRouter({
-  routeTree: root.addChildren(routes),
+  routeTree: root.addChildren([...routes, ...own]),
   history: createMemoryHistory({ initialEntries: [screen] }),
 });
 createRoot(document.getElementById("root") as HTMLElement).render(

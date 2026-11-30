@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "AvaraMotion1",
+    "role": "implementer"
+  },
+  "at": "2026-11-30T10:15:40.987091Z",
+  "attachments": [
+    {
+      "case": "app.motion.02: a tab pressed while the pill is on its way takes it on from where it is > app.motion.02: the pill does not go back to where it began, and there is one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "motion-junit.xml",
+      "sha256": "0de59b3d954b96b0fcc0ea8ab097db6fec97dbbcb8b1b0d5ccb60f1da7c50c6e"
+    }
+  ],
+  "code_tree": "51f7dd1e05ba145fa25bdace64b0fdbfad06a193",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "motion-junit.xml"
+  },
+  "evidence_sha": "2d572b8995cf8fde471b4f5191b38bae84f4f3d6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.motion.02",
+  "schema": 1,
+  "staging_id": "cdfd428a",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

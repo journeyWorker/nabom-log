@@ -16,6 +16,7 @@ import { dateOf } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { saveFile } from "~/shared/lib/save-file.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
+import { holdWhile } from "~/shared/pwa/index.ts";
 import { usePendingPhotos } from "~/shared/outbox/index.ts";
 import { useStoredId } from "./stored-id.ts";
 import { usePhotoPack } from "./use-photo-pack.ts";
@@ -53,7 +54,9 @@ export const useExport = () => {
   const [received, setReceived] = useState<ReadonlySet<ExportFile>>(new Set());
   const pendingPhotos = usePendingPhotos(owner).length;
   /* every press that is waited for is held here too: a second one can come before the first is drawn as waiting */
-  const once = useSingleFlight();
+  const flight = useSingleFlight();
+  /* the work of a press is not cut by the app being drawn again for an update (`holdWhile`): half of a restore, an export or a zip is worse than none */
+  const once: typeof flight = (name, work) => flight(name, () => holdWhile(work()));
 
   const query = useQuery({
     queryKey: ["exports.get", id],

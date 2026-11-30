@@ -25,11 +25,13 @@ function useVisibleHeight(): CSSProperties {
 
 function Layer({
   still,
+  above,
   className,
   children,
   ...props
 }: Omit<DialogPrimitive.Popup.Props, "className" | "children" | "render"> & {
   readonly still: boolean;
+  readonly above: boolean;
   readonly className: string | undefined;
   readonly children: ReactNode;
 }) {
@@ -38,9 +40,12 @@ function Layer({
   return (
     <DialogPrimitive.Viewport
       style={style}
-      /* above the tab bar (`z-30`), under a page (`z-40`, `PageShell`): the bar is hidden from a reader while the
+      /* above the tab bar (`z-30`), under a page (`z-40`, `PageShell`) unless it is `above` (opened from a page: a photo large over the look back): the bar is hidden from a reader while the
          layer is open, and a bar that is seen and cannot be pressed is not left showing, so the layer covers it */
-      className="fixed top-0 left-0 z-35 h-(--visual-viewport-height) w-full"
+      className={cn(
+        "fixed top-0 left-0 h-(--visual-viewport-height) w-full",
+        above ? "z-45" : "z-35",
+      )}
     >
       <DialogPrimitive.Popup
         {...props}
@@ -81,6 +86,7 @@ export function FullLayer({
   open,
   onOpenChange,
   still = false,
+  above = false,
   className,
   children,
   ...props
@@ -88,6 +94,8 @@ export function FullLayer({
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly still?: boolean;
+  /** Over the pages too (`z-45`): the layer a page opens. */
+  readonly above?: boolean;
   readonly className?: string;
   readonly children: ReactNode;
 }) {
@@ -98,8 +106,9 @@ export function FullLayer({
       // there is nothing outside it to press
       disablePointerDismissal
     >
-      <DialogPrimitive.Portal>
-        <Layer {...props} still={still} className={className}>
+      {/* a page makes all that is outside it inert; a layer that is `above` was opened by a page and is not left so */}
+      <DialogPrimitive.Portal {...(above ? { "data-top-layer": "" } : {})}>
+        <Layer {...props} still={still} above={above} className={className}>
           {children}
         </Layer>
       </DialogPrimitive.Portal>

@@ -1,5 +1,5 @@
 {
-  "day_summary_done": "{total}개 중 {done}개 해냄",
+  "day_summary_done": "계획한 일 {total}개 중 {done}개 해냄",
   "day_summary_postponed": "미룸 {count}",
   "day_summary_bonus": "보너스 스티커 {count}",
   "day_add": "일정 추가",
@@ -62,7 +62,7 @@
   "day_fold_routines_extra_only": "루틴 +{extra}",
   "day_fold_untimed": "시간 없는 일 {done}/{total}",
   "day_fold_empty": "루틴 0 · 시간 없는 일 0",
-  "day_fold_expand": "펼치기",
+  "day_fold_expand": "보기",
   "day_next_day": "다음 날 보기",
   "day_slot_hint": "일정 넣기",
   "day_weather_slot": "날씨",

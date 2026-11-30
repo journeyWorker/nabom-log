@@ -208,6 +208,16 @@ function Serving({ children }: { readonly children: ReactNode }) {
         };
   const view: StatusView = {
     summary,
+    // an app out of date asks for one press: it is said in the head, beside the name, and not only in the sheet
+    ...(unsupported
+      ? {
+          prompt: {
+            say: m.errors_unsupported_title(),
+            press: m.errors_reload(),
+            run: () => window.location.reload(),
+          },
+        }
+      : {}),
     detail: (close) => (
       <ul className="flex flex-col">
         {lines.map((line) => (

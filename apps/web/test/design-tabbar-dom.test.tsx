@@ -22,11 +22,15 @@ describe("app.design.20: C-405: the chosen tab is the selected face, not the fil
     ]);
     const lit = links.filter((link) => link.getAttribute("aria-current") === "page");
     expect(lit.map((link) => link.textContent)).toEqual([m.common_tab_todo()]);
-    expect(classesOf(lit[0] as HTMLElement)).toContain("bg-selected");
+    // the pill is the one mark of the bar that glides to the lit tab (D86), drawn under the five names
+    const pills = [...bar.querySelectorAll("span[aria-hidden]")].filter((each) =>
+      classesOf(each).includes("bg-selected"),
+    );
+    expect(pills).toHaveLength(1);
+    expect(classesOf(pills[0] as Element)).toContain("rounded-full");
+    expect((pills[0] as HTMLElement).hidden).toBe(false);
     expect(classesOf(lit[0] as HTMLElement)).toContain("font-extrabold");
-    expect(classesOf(lit[0] as HTMLElement)).toContain("rounded-full");
-    for (const other of links.filter((link) => link !== lit[0]))
-      expect(classesOf(other)).not.toContain("bg-selected");
+    for (const other of links) expect(classesOf(other)).not.toContain("bg-selected");
     expect(bar.innerHTML).not.toContain("bg-primary");
   });
 });

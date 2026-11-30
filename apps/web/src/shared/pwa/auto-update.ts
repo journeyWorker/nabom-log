@@ -6,10 +6,13 @@
  * - It looks for a new build whenever the app is seen (the page comes to the front) and every ten minutes while it
  *   stays there.
  * - A worker that waits takes over at once and the page is drawn again from it, unless the person is in the middle of
- *   something: a field with the focus, a finger down (a drag, a press). Then it waits for the field to be left, the
- *   finger to be lifted, or the app to go to the back, and takes over then.
- * - The server turning the app away as too old (`CLIENT_UNSUPPORTED`) does not wait for any of that: the new build is
- *   fetched and the page is drawn again at once (`updateNow`).
+ *   something: a field with the focus, a finger down (a drag, a press), a photo being made smaller or a text being put
+ *   on the device (`in-flight.ts`). Then it waits for the field to be left, the finger to be lifted, or the app to
+ *   go to the back, and takes over then; what is being kept on the device is waited for even at the back: a write is
+ *   never cut.
+ * - The server turning the app away as too old (`CLIENT_UNSUPPORTED`) does not wait for a field to be left or a finger to
+ *   be lifted: the new build is fetched and the page is drawn again at once (`updateNow`), but not while something is being
+ *   kept on the device: a write is never cut.
  * - A window that heard nothing of it (at the back, frozen) finds its worker changed (`controllerchange`) or a chunk of its
  *   own build gone (`vite:preloadError`): the first draws the page again like any update, once nothing of the person's
  *   is under it; the second at once, like the server turning the build away.
@@ -17,10 +20,11 @@
  *   from then on.
  *
  * What is written is not lost by drawing the page again: the writes that wait to be sent are in the device's store
- * (IndexedDB) and the drafts are kept with them. The worker does not claim the open pages (`clients.claim`): a new
+ * (IndexedDB) and the drafts are kept with them, and the page is not drawn again while one is being put there. The worker does not claim the open pages (`clients.claim`): a new
  * worker serving files to a page that was drawn from the old build would be asked for names that changed, so the page
  * is drawn again by `reload` after the new worker is active, and it is the new worker's files it loads.
  */
+import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 
 /** How often the app looks for a new build while it is in front of the person. */
 export const CHECK_EVERY_MS = 10 * 60_000;
@@ -56,8 +60,12 @@ const listenForFingers = (): void => {
     document.addEventListener(type, up, true);
 };
 
-/** The person is doing something that drawing the page again would cut: writing, or a finger down. */
-export const isBusy = (): boolean => pressed || isWriting();
+/**
+ * The person is doing something that drawing the page again would cut: writing, a finger down (neither counts while the
+ * app is at the back), or something being kept on the device (which counts wherever the app is).
+ */
+export const isBusy = (): boolean =>
+  isInFlight() || (document.visibilityState !== "hidden" && (pressed || isWriting()));
 
 const reloadedRecently = (): boolean => {
   try {
@@ -102,13 +110,16 @@ const installed = (registration: ServiceWorkerRegistration): Promise<ServiceWork
     });
   });
 
-/**
- * The server says this build is too old for it: the new build is fetched and the page is drawn again, at once and with
- * no question, whatever is in the page (what waits to be sent is on the device). A page that was drawn again for this a
- * moment ago is left as it is.
- */
-export const updateNow = async (): Promise<void> => {
-  if (!import.meta.env.PROD || reloadedRecently()) return;
+const heldListeners = new Set<() => void>();
+
+/** `listener` is told when the server turned the build away and the page was not drawn again for it (it was drawn again for this a moment ago): the person is the one to open the app anew. */
+export const onUpdateHeld = (listener: () => void): (() => void) => {
+  heldListeners.add(listener);
+  return () => void heldListeners.delete(listener);
+};
+
+const update = async (): Promise<void> => {
+  await whenIdle();
   if (!("serviceWorker" in navigator)) return reload();
   const registration = await navigator.serviceWorker.getRegistration();
   if (registration === undefined) return reload();
@@ -120,6 +131,29 @@ export const updateNow = async (): Promise<void> => {
   const waiting = await installed(registration);
   if (waiting === undefined) return reload();
   takeOver(waiting);
+};
+
+/** The update that was asked for and is on its way: a server that turns every request away asks again and again, and it is one update. */
+let updating: Promise<void> | undefined;
+
+/**
+ * The server says this build is too old for it: the new build is fetched and the page is drawn again, with no question
+ * and without waiting for the person to leave a field or lift a finger. What is being kept on the device is not cut
+ * (a photo being made smaller, a text or a restore being put there: `in-flight.ts`, D82): the page is drawn again when
+ * it is kept, and what the server turned away in the meantime waits in the outbox and goes up from the new build. A page
+ * that was drawn again for this a moment ago is left as it is, and says so (`onUpdateHeld`): a build that is turned away
+ * again and again must not loop.
+ */
+export const updateNow = (): Promise<void> => {
+  if (!import.meta.env.PROD) return Promise.resolve();
+  if (reloadedRecently()) {
+    for (const listener of heldListeners) listener();
+    return Promise.resolve();
+  }
+  updating ??= update().finally(() => {
+    updating = undefined;
+  });
+  return updating;
 };
 
 /** The registration the page keeps up to date: a sign-out clears the worker and the page asks for a new one, which is another registration. */
@@ -135,7 +169,7 @@ const look = (): void => {
 
 /* a build that waits takes over when nothing of the person's is under the page; otherwise it is asked again when the busy thing ends */
 const settle = (): void => {
-  const quiet = document.visibilityState === "hidden" || !isBusy();
+  const quiet = !isBusy();
   if (drawnFromOlder && quiet) return reload();
   const waiting = watching?.waiting;
   // a worker that waits for a worker that is active is a newer build; the first install is installed and not yet active, and takes over by itself
@@ -153,8 +187,9 @@ const listenOnPage = (): void => {
     if (document.visibilityState === "visible") look();
     settle();
   });
-  // the field is left or the finger is lifted: what held the update back has ended
+  // the field is left or the finger is lifted, or the last thing being kept on the device is kept: what held the update back has ended
   document.addEventListener("focusout", settleSoon, true);
+  onAllEnded(settleSoon);
   for (const type of ["pointerup", "pointercancel", "touchend", "touchcancel"])
     document.addEventListener(type, settleSoon, true);
   // another window of the app told the worker to take over while this one was at the back or frozen and heard nothing of it: this page is of the older build

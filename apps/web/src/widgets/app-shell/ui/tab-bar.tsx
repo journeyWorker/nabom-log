@@ -10,6 +10,7 @@ import {
   IconTodo,
   type ArtProps,
 } from "~/shared/ui/art/index.ts";
+import { GlideMark } from "~/shared/ui/motion/index.ts";
 import { TABS, type Tab, type TabId } from "../model/tabs.ts";
 import { type TabState } from "../model/use-tabs.ts";
 import { SettingsLink } from "./settings-link.tsx";
@@ -27,8 +28,9 @@ const BAR_CLEARANCE = 12 + 16;
 
 /**
  * One destination, in the bar and in the side navigation. The name is always there next to its icon; the tab that
- * stands is told by its face (the pill that is green) and by its name in the heaviest weight, and a reader is told
- * `aria-current`. Its target is the whole pill: 44px at least in both directions.
+ * stands is told by its face (the pill, which is green, and glides to the tab that is pressed: `GlideMark`) and by its
+ * name in the heaviest weight, and a reader is told `aria-current`. Its target is the whole pill: 44px at least in both
+ * directions. The pill is under the tabs, so a tab is positioned (`relative`) to draw over it.
  */
 function TabLink({
   tab,
@@ -50,11 +52,10 @@ function TabLink({
         event.preventDefault();
         onPress(tab);
       }}
+      data-glide={lit ? "" : undefined}
       className={cx(
-        "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none",
-        lit
-          ? "bg-selected font-extrabold text-foreground"
-          : "font-bold text-muted-foreground hover:bg-tile",
+        "relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none",
+        lit ? "font-extrabold text-foreground" : "font-bold text-muted-foreground hover:bg-tile",
         className,
       )}
     >
@@ -129,8 +130,9 @@ function Bar({
     >
       <div
         ref={bar}
-        className="pointer-events-auto flex min-h-tabbar w-full max-w-tabbar-max items-stretch rounded-full bg-card p-1.5 shadow-float"
+        className="pointer-events-auto relative flex min-h-tabbar w-full max-w-tabbar-max items-stretch rounded-full bg-card p-1.5 shadow-float"
       >
+        <GlideMark target="[data-glide]" className="bg-selected rounded-full" />
         {TABS.map((tab) => (
           <TabLink
             key={tab.id}
@@ -171,6 +173,7 @@ function Rail({
         "flex w-rail flex-col items-center gap-2 bg-card pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] shadow-float",
       )}
     >
+      <GlideMark target="[data-glide]" className="bg-selected rounded-full" />
       {TABS.map((tab) => (
         <TabLink
           key={tab.id}

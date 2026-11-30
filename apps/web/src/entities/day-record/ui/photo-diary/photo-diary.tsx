@@ -4,11 +4,21 @@ import { useRecordActions } from "../../model/use-record-actions.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
-import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
-import { Banner, Button, SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
+import {
+  clearUploadFailed,
+  dismissUploadFailed,
+  RefusalLines,
+  UnsentMark,
+  useRefusalsAt,
+  useUnsentAt,
+  useUploadFailed,
+} from "~/shared/outbox/index.ts";
+import { useSync } from "~/shared/sync/index.ts";
+import { SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
 import type { UnreadableWhy } from "~/shared/lib/image/index.ts";
 import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
+import { PhotoFailure } from "./photo-failure.tsx";
 import { PhotoGrid } from "./photo-grid.tsx";
 import { PhotoViewer } from "./photo-viewer.tsx";
 
@@ -56,6 +66,10 @@ export function PhotoDiary({
   const [openId, setOpenId] = useState<string | undefined>(undefined);
   const ahead = date > todayOf();
   const add = useAddPhotos(date);
+  const sync = useSync();
+  const notUp = useUploadFailed(
+    photos.photos.filter((photo) => photo.waiting === true).map((photo) => photo.id),
+  );
   const opened = photos.photos.find((photo) => photo.id === openId);
   const reads = [photos.status, day.status];
   const status = reads.every((each) => each === "success")
@@ -96,23 +110,23 @@ export function PhotoDiary({
           />
           <RefusalLines messages={reasons} />
           {add.failed > 0 && (
-            <Banner
-              role="alert"
-              tone="error"
-              action={
-                <div className="flex shrink-0 gap-1">
-                  <Button variant="outline" size="touch" onClick={add.retry}>
-                    {m.record_photo_retry()}
-                  </Button>
-                  <Button variant="ghost" size="touch" onClick={add.dismissFailed}>
-                    {m.common_close()}
-                  </Button>
-                </div>
-              }
-            >
-              <span className="block">{m.record_photo_reduce_failed({ count: add.failed })}</span>
-              <span className="block text-caption">{whyLine(add.why)}</span>
-            </Banner>
+            <PhotoFailure
+              message={m.record_photo_reduce_failed({ count: add.failed })}
+              why={whyLine(add.why)}
+              onRetry={add.retry}
+              onClose={add.dismissFailed}
+            />
+          )}
+          {notUp.length > 0 && (
+            <PhotoFailure
+              message={m.record_photo_upload_failed({ count: notUp.length })}
+              why={m.record_photo_why_upload()}
+              onRetry={() => {
+                for (const id of notUp) clearUploadFailed(id);
+                sync.sendNow();
+              }}
+              onClose={() => dismissUploadFailed(notUp)}
+            />
           )}
           <DiaryField key={date} date={date} held={day.record.diary} online={online} />
         </>

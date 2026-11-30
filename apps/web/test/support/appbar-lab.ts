@@ -14,10 +14,22 @@ const web = new URL("../../", import.meta.url);
 const BUILT_PAGE = "test/support/appbar-probe/index.html";
 
 export interface AppBarLab {
-  /** `tab`: the head of a screen that opens from a tab (the month, with the tab bar); `page`: an entered screen (`PageShell`); `tight`: the calendar's head of another year, with all its controls; `month`: the same head in this year (the name is short); `day`: the day's page, the way back and a whole date; `form` and `form5`: a form with a `SaveSlot` (a flex column of `gap-4` and `gap-5`) and a line under it, no head. `width`: the phone's width (390 by default). Returns when the head is drawn (a form: its form). */
+  /** `tab`: the head of a screen that opens from a tab (the month, with the tab bar); `page`: an entered screen (`PageShell`); `tight`: the calendar's head of another year, with all its controls; `month`: the same head in this year (the name is short); `day`: the day's page, the way back and a whole date; `tabs`: the shell's tab bar or side navigation (`Navigation`) with the lit tab chosen by the test; `segmented`: a `Segmented` of three; `summary`: the day's line of numbers. `form` and `form5`: a form with a `SaveSlot` (a flex column of `gap-4` and `gap-5`) and a line under it, no head. `width`: the phone's width (390 by default). Returns when the head is drawn (a form: its form). */
   readonly open: (
-    screen: "tab" | "page" | "tight" | "month" | "day" | "form" | "form5",
+    screen:
+      | "tab"
+      | "page"
+      | "tight"
+      | "month"
+      | "day"
+      | "form"
+      | "form5"
+      | "tabs"
+      | "segmented"
+      | "summary",
     width?: number,
+    /** The page is asked for reduced motion from its first script (a device has the setting on when the app opens). */
+    reduced?: boolean,
   ) => Promise<Tab>;
   readonly quit: () => Promise<void>;
 }
@@ -27,6 +39,15 @@ export const untilTrue = (tab: Tab, condition: string): Promise<boolean> =>
   tab.evaluate<boolean>(
     `new Promise((resolve) => { const ask = () => (${condition}) ? resolve(true) : requestAnimationFrame(ask); ask(); })`,
   );
+
+/** What stands on the page when a screen is drawn (the app bar's slot when it is not named). */
+const READY: Readonly<Record<string, string>> = {
+  form: "[data-form]",
+  form5: "[data-form]",
+  tabs: "nav",
+  segmented: "[role=radiogroup]",
+  summary: "[data-line]",
+};
 
 export const openAppBarLab = async (): Promise<AppBarLab> => {
   const dist = mkdtempSync(join(tmpdir(), "nabom-appbar-"));
@@ -49,14 +70,15 @@ export const openAppBarLab = async (): Promise<AppBarLab> => {
   const browser = await launchBrowser();
   const tabs: Array<Tab> = [];
   return {
-    open: async (screen, width = 390) => {
+    open: async (screen, width = 390, reduced = false) => {
       const tab = await browser.newTab();
       tabs.push(tab);
       await tab.viewport(width, 360);
+      if (reduced) await tab.reduceMotion();
       await tab.goto(`${serving.origin}/?screen=${screen}`);
       await untilTrue(
         tab,
-        `document.querySelector('${screen.startsWith("form") ? "[data-form]" : "[data-slot=app-bar]"}') !== null`,
+        `document.querySelector('${READY[screen] ?? "[data-slot=app-bar]"}') !== null`,
       );
       return tab;
     },

@@ -4,7 +4,7 @@
  * day's one card; the head's `←` is the step before and `×` closes it.
  */
 import { DEFAULT_EMOTIONS, LINE_MAX } from "@nabom/domain";
-import { expect } from "vite-plus/test";
+import { expect, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import {
@@ -31,6 +31,19 @@ const first = DEFAULT_EMOTIONS[0];
 const second = DEFAULT_EMOTIONS[1];
 if (first === undefined || second === undefined)
   throw new Error("the first emotions are not there");
+
+/** The events the app tells while the test runs; the app's modules are read anew at each launch, so the telemetry is caught as it is read. */
+const listenToEvents = (): { readonly told: Array<string>; readonly stop: () => void } => {
+  const told: Array<string> = [];
+  vi.doMock("~/shared/telemetry/telemetry.ts", async (original) => {
+    const loaded = await original<typeof import("~/shared/telemetry/telemetry.ts")>();
+    vi.spyOn(loaded.telemetry, "track").mockImplementation((name) => void told.push(name));
+    return loaded;
+  });
+  return { told, stop: () => vi.doUnmock("~/shared/telemetry/telemetry.ts") };
+};
+const completions = (told: ReadonlyArray<string>) =>
+  told.filter((name) => name === "Day Review Completed");
 
 const region = (name: string) => screen.findByRole("region", { name });
 const back = () => screen.getByRole("button", { name: m.common_back() });
@@ -108,11 +121,15 @@ scenario(
   "the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made",
   async () => {
     serverIs({ empty: true });
+    const events = listenToEvents();
     const { user } = await openApp(review);
     await toReviewStep(user, "diary");
+    expect(completions(events.told)).toHaveLength(0);
     await user.click(screen.getByRole("button", { name: m.record_next() }));
     await region(m.record_step_card());
     expect(screen.getByText(m.record_card_done())).toBeTruthy();
+    await waitFor(() => expect(completions(events.told)).toHaveLength(1));
+    events.stop();
     // closing it leaves the look back
     await user.click(
       screen.getAllByRole("button", { name: m.common_close() }).at(-1) as HTMLElement,
@@ -133,10 +150,15 @@ scenario(
         state.record.days.push({ day: today, mood: first.id, line: "산책을 했다." });
       },
     });
+    const events = listenToEvents();
     const { user } = await openApp(review);
     const card = await region(m.record_step_card());
     expect(within(card).getByText("산책을 했다.")).toBeTruthy();
     expect(screen.queryByText(m.record_card_done())).toBeNull();
+    // only looking at a card that was already made is no look back that was finished
+    await settle();
+    expect(completions(events.told)).toHaveLength(0);
+    events.stop();
     await user.click(
       within(card).getByRole("button", { name: m.record_card_edit_mood({ name: first.name }) }),
     );

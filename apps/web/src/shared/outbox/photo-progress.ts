@@ -33,3 +33,50 @@ export const usePhotoProgress = (id: string): number | undefined =>
     () => sent.get(id),
     () => undefined,
   );
+
+/**
+ * Photos whose upload failed (the server answered with a failure that is worth another try, or the connection broke
+ * while the browser says it is online) and that wait to be tried again: the day says so in words, once, with `다시 해보기`.
+ * A photo is told of once per wait: the tries that follow on their own do not bring the words back after they were
+ * closed (`dismissed`), and a try the person asked for (`retryUpload`) starts over. It is for what the person sees and
+ * decides nothing.
+ */
+const failures = new Map<string, "failed" | "dismissed">();
+let failureVersion = 0;
+
+const failureChanged = (): void => {
+  failureVersion += 1;
+  changed();
+};
+
+export const noteUploadFailed = (id: string): void => {
+  if (failures.has(id)) return;
+  failures.set(id, "failed");
+  failureChanged();
+};
+
+/** The upload went up, or the person asked for it again: the photo has no failure to tell of. */
+export const clearUploadFailed = (id: string): void => {
+  if (failures.delete(id)) failureChanged();
+};
+
+/** The person closed the words: they are not said again for these photos until they go up or are tried again. */
+export const dismissUploadFailed = (ids: ReadonlyArray<string>): void => {
+  let touched = false;
+  for (const id of ids)
+    if (failures.get(id) === "failed") {
+      failures.set(id, "dismissed");
+      touched = true;
+    }
+  if (touched) failureChanged();
+};
+
+/** Of `ids`, the photos whose upload failed and that the person has not closed the words of. */
+export const useUploadFailed = (ids: ReadonlyArray<string>): ReadonlyArray<string> => {
+  useSyncExternalStore(
+    subscribe,
+    () => failureVersion,
+    () => 0,
+  );
+  return ids.filter((id) => failures.get(id) === "failed");
+};

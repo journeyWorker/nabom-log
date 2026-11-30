@@ -27,32 +27,53 @@ const LAYER_SIDE = "100vw";
 /**
  * Makes all that is behind `page` inert (the screen it covers and the tab bar): every sibling of it and of each of its
  * ancestors up to `<body>`, so Tab goes round inside the page and a reader does not walk on behind it. Returns the
- * way to undo it. What is added behind later is not covered; the page is opened over what is already there.
+ * way to undo it. A screen that is drawn behind after the page (the page was opened by its address, and the day under
+ * it is still being read) is held as soon as it is there: one `<main>` is all that a reader finds.
  */
 function holdBehind(page: HTMLElement): () => void {
-  const mine: Element[] = [];
-  for (let node: HTMLElement = page; node !== document.body;) {
-    const parent = node.parentElement;
-    if (parent === null) break;
-    for (const sibling of parent.children) {
-      if (sibling === node || sibling.matches(LEFT_ALONE)) continue;
-      const was = held.get(sibling);
-      if (was === undefined)
-        held.set(sibling, {
-          count: 1,
-          own: !sibling.hasAttribute("inert"),
-          hidden: sibling.getAttribute("aria-hidden"),
-        });
-      else was.count += 1;
-      // inert takes it out of Tab and of what a reader walks; what holds a main (the day behind) says it to a reader that looks at the tree too: the window has the one main, the page's
-      sibling.setAttribute("inert", "");
-      if (sibling.matches("main") || sibling.querySelector("main") !== null)
-        sibling.setAttribute("aria-hidden", "true");
-      mine.push(sibling);
+  const mine = new Set<Element>();
+  const sweep = (late: boolean): void => {
+    for (let node: HTMLElement = page; node !== document.body;) {
+      const parent = node.parentElement;
+      if (parent === null) break;
+      for (const sibling of parent.children) {
+        if (sibling === node || sibling.matches(LEFT_ALONE)) continue;
+        const screen = sibling.matches("main") || sibling.querySelector("main") !== null;
+        /* what comes later is held only when it is a screen (it has a main): a dialog or a menu that the page opens is not */
+        if (late && !screen && !mine.has(sibling)) continue;
+        if (!mine.has(sibling)) {
+          const was = held.get(sibling);
+          if (was === undefined)
+            held.set(sibling, {
+              count: 1,
+              own: !sibling.hasAttribute("inert"),
+              hidden: sibling.getAttribute("aria-hidden"),
+            });
+          else was.count += 1;
+          // inert takes it out of Tab and of what a reader walks
+          sibling.setAttribute("inert", "");
+          mine.add(sibling);
+        }
+        // what holds a main (the day behind) says it to a reader that looks at the tree too: the window has the one main, the page's
+        if (sibling.getAttribute("aria-hidden") !== "true" && screen)
+          sibling.setAttribute("aria-hidden", "true");
+      }
+      node = parent;
     }
-    node = parent;
-  }
+  };
+  sweep(false);
+  let frame = 0;
+  const observer = new MutationObserver(() => {
+    if (frame === 0)
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        sweep(true);
+      });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
   return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
     for (const sibling of mine) {
       const was = held.get(sibling);
       if (was === undefined) continue;

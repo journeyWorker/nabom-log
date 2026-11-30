@@ -536,8 +536,13 @@ scenario(
       />,
     );
     const chosen = within(segmented.container).getByRole("radio", { name: "A" });
-    expect(chosen.className).toContain("data-checked:selected-mark");
-    expect(chosen.className).not.toContain("data-checked:bg-selected");
+    expect(chosen.className).not.toContain("selected-mark");
+    // the chosen segment's face is the group's one mark (D86), which glides to the chosen one
+    const marks = [...segmented.container.querySelectorAll("span[aria-hidden]")].filter((each) =>
+      each.className.includes("selected-mark"),
+    );
+    expect(marks).toHaveLength(1);
+    expect((marks[0] as HTMLElement).hidden).toBe(false);
     segmented.unmount();
     await openApp("/day");
     await theDay(today);

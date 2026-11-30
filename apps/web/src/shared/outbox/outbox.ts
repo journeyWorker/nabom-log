@@ -14,7 +14,12 @@ import type { Transaction } from "dexie";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { send, upload } from "../api/call.ts";
 import { photoForm } from "../api/files.ts";
-import { clearProgress, noteProgress } from "./photo-progress.ts";
+import {
+  clearProgress,
+  clearUploadFailed,
+  noteProgress,
+  noteUploadFailed,
+} from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
 import { PHOTO_UPLOAD_PATH } from "../api/operations-record.ts";
 import { uuidv7 } from "../lib/ids.ts";
@@ -308,9 +313,15 @@ const sendRow = async (
         await upload(PHOTO_UPLOAD_PATH, await photoForm(photo.id, photo), (fraction) =>
           noteProgress(photo.id, fraction),
         );
+        clearUploadFailed(photo.id);
       } catch (error) {
-        // told to PostHog, then handled by the caller as any failure of this row is
+        // told to PostHog and to the person (the day says it and offers another try), then handled by the caller as any failure of this row is
         reportPhotoFailure(error);
+        if (
+          (error instanceof ApiError && error.retryable) ||
+          (error instanceof NetworkError && navigator.onLine)
+        )
+          noteUploadFailed(photo.id);
         throw error;
       } finally {
         clearProgress(photo.id);

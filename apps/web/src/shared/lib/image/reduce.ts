@@ -15,8 +15,12 @@ export interface ReducedPhoto {
 /** The longest a photo is given to be made small: past it the worker is ended, the person is told, and the rest of the photos go on. */
 export const REDUCE_TIMEOUT_MS = 40_000;
 
-/** The two JPEGs of a picked file. A file that is not a picture, that is too large, or that cannot be made small enough, is `PhotoUnreadable` (with its `why`). */
-export const reducePhoto = (file: Blob): Promise<ReducedPhoto> => {
+/**
+ * The two JPEGs of a picked file. A file that is not a picture, that is too large, or that cannot be made small enough, is `PhotoUnreadable` (with its `why`).
+ * When `signal` is aborted the worker is ended at once and the promise is rejected with the signal's reason: the person has gone on, and the photo is not wanted.
+ */
+export const reducePhoto = (file: Blob, signal?: AbortSignal): Promise<ReducedPhoto> => {
+  if (signal?.aborted === true) return Promise.reject(signal.reason);
   const { promise, resolve, reject } = Promise.withResolvers<ReducedPhoto>();
   const worker = new Worker(new URL("./reduce.worker.ts", import.meta.url), { type: "module" });
   const timer = setTimeout(
@@ -32,9 +36,12 @@ export const reducePhoto = (file: Blob): Promise<ReducedPhoto> => {
     event.preventDefault();
     reject(new PhotoUnreadable(`the worker failed: ${event.message}`, "other"));
   };
+  const stop = (): void => reject(signal?.reason);
+  signal?.addEventListener("abort", stop, { once: true });
   worker.postMessage({ file } satisfies ReduceRequest);
   return promise.finally(() => {
     clearTimeout(timer);
+    signal?.removeEventListener("abort", stop);
     worker.terminate();
   });
 };

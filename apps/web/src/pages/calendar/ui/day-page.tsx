@@ -149,7 +149,8 @@ export function DayPage({
   const now = useMinutesNow(isToday);
   /* the day opens on the hour that holds its first sight: that hour's line, with its label whole, is what is put at the top */
   const first = toPx(Math.floor(firstSight(isToday, now, blocks) / 60) * 60);
-  const scroll = useDayScroll(date, result.status === "success" || unreachable, first);
+  const dayRead = result.status === "success" || unreachable;
+  const scroll = useDayScroll(date, dayRead, first, blocks.length === 0);
 
   /* what Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed */
   const sceneText = (): string => {

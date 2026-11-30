@@ -78,10 +78,11 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   };
 
   const { step } = flow;
-  /* the look back is done when its last step, the day's card, is reached */
+  /* the look back is done when its last step is passed to the card; a day already written opens at its card, and looking at it is no look back */
+  const { fresh } = flow;
   useEffect(() => {
-    if (step === "card") telemetry.track(Event.DayReviewCompleted, {});
-  }, [step]);
+    if (fresh) telemetry.track(Event.DayReviewCompleted, {});
+  }, [fresh]);
   return (
     <>
       <div className="relative flex flex-1 flex-col">
@@ -159,20 +160,31 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
  * page is left from the first step) and `×` closes it; the day's face spot, the evening question, the scene of the last
  * check and the album's day all open it. A day whose emotion is already left opens at its card. Everything that is
  * written is kept as it is written, on the device first, so closing at any step leaves it; what the screen needs to
- * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced.
+ * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced: until then the head
+ * says the date only, the step number comes with the first step.
  */
 export function ReviewPage({ date }: { readonly date: LocalDate }) {
   const flow = useReviewFlow(date, useOnline());
   return (
     <PageShell
-      title={`${formatFullDate(date)} · ${m.record_step_position({ of: flow.position.of, total: flow.position.total })}`}
+      title={
+        flow.ready
+          ? `${formatFullDate(date)} · ${m.record_step_position({ of: flow.position.of, total: flow.position.total })}`
+          : formatFullDate(date)
+      }
       fallback={{ to: "/day/$date", params: { date } }}
       placement="window"
       foot
       stepBack={flow.back}
       actions={<CloseButton />}
     >
-      {flow.ready ? <Body date={date} flow={flow} /> : <ReviewPending />}
+      {flow.failed ? (
+        <ErrorState title={m.record_day_unread()} onRetry={flow.reload} />
+      ) : flow.ready ? (
+        <Body date={date} flow={flow} />
+      ) : (
+        <ReviewPending />
+      )}
     </PageShell>
   );
 }

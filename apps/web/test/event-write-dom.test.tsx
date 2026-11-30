@@ -3,7 +3,8 @@
  * 이벤트 적기 as a person uses it: the title, the days pressed in the calendar and written over it, the repeat and the
  * time, 적기 in the bar at the foot, and the line after it with 되돌리기.
  */
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test, vi } from "vite-plus/test";
+import { Event } from "~/shared/telemetry/events.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, formatShortWeekday, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import {
@@ -209,6 +210,28 @@ describe("이벤트 적기", () => {
     expect(field.value).toBe("못 적음");
     expect(disabled(await screen.findByRole("button", { name: m.someday_write_make() }))).toBe(
       false,
+    );
+  });
+
+  test("app.todo.30: a device that cannot keep the write is told to PostHog, with the write and why", async () => {
+    const { user } = await openApp("/someday/write/event");
+    // the launch's own module: a closed app keeps nothing in memory, and the test reads the one that is open
+    const { telemetry } = await import("~/shared/telemetry/index.ts");
+    const heard = vi.spyOn(telemetry, "exception").mockImplementation(() => undefined);
+    const tracked = vi.spyOn(telemetry, "track").mockImplementation(() => undefined);
+    await title(user, "못 적음");
+    await user.click(await dayButton(today));
+    deviceIsFull();
+    await make(user);
+    await waitFor(() =>
+      expect(tracked).toHaveBeenCalledWith(
+        Event.DeviceWriteFailed,
+        expect.objectContaining({ error_name: "QuotaExceededError" }),
+      ),
+    );
+    expect(heard).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "QuotaExceededError" }),
+      expect.objectContaining({ failure: "device-write" }),
     );
   });
 

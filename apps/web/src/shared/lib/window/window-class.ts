@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { EXPANDED_FROM, MEDIUM_FROM } from "./breakpoints.ts";
 
 /**
  * What the window is, by its width (Material 3's window size classes, docs/design/service-v3/07-responsive.md 1): compact
@@ -18,11 +19,11 @@ export interface WindowClass {
 const SHORT = 480;
 
 const QUERIES = {
-  medium: "(min-width: 600px)",
-  expanded: "(min-width: 840px)",
-  two: `(min-width: 600px) and (min-height: ${SHORT}px)`,
+  medium: `(min-width: ${MEDIUM_FROM}px)`,
+  expanded: `(min-width: ${EXPANDED_FROM}px)`,
+  two: `(min-width: ${MEDIUM_FROM}px) and (min-height: ${SHORT}px)`,
   three: `(min-width: 1200px) and (min-height: ${SHORT}px)`,
-  rail: `(min-width: 840px), (max-height: ${SHORT - 1}px)`,
+  rail: `(min-width: ${EXPANDED_FROM}px), (max-height: ${SHORT - 1}px)`,
 } as const;
 
 const subscribe = (notify: () => void): (() => void) => {

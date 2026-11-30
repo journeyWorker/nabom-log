@@ -3,7 +3,14 @@ import { Button, Skeleton } from "~/shared/ui/index.ts";
 import { TILE } from "./tile-group.tsx";
 
 /** The places of a group's tiles while it is read, the height the tiles will have. */
-export function WaitingTiles({ rows = 2 }: { readonly rows?: number }) {
+export function WaitingTiles({
+  rows = 2,
+  withAddLine = false,
+}: {
+  readonly rows?: number;
+  /** The group's last line (the line that writes a new one) is there too, so that it does not come in after the read. */
+  readonly withAddLine?: boolean;
+}) {
   return (
     <>
       {Array.from({ length: rows }, (_, row) => (
@@ -16,6 +23,7 @@ export function WaitingTiles({ rows = 2 }: { readonly rows?: number }) {
           <Skeleton className="h-4 w-40" />
         </li>
       ))}
+      {withAddLine && <li aria-hidden className={`${TILE} min-h-row bg-tile`} />}
     </>
   );
 }

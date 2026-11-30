@@ -16,7 +16,7 @@ type PressProps = Omit<
 
 /**
  * A line that can be pressed: a place in front (a mark, a sticker), the title, a quiet line under it, what stands at
- * the end (a count, a state). A line that opens a screen has no mark at its end: it is told by being a line (visual v4). It is one 44px-or-taller press target, square and
+ * the end (a count, a state). It is one 44px-or-taller press target, square and
  * flat (a list runs to the edge of the screen: the rule between lines is the caller's `border-b`), and has the states
  * of every press target: the `accent` face while pressed, the focus ring inside the line, `disabled`, `selected`,
  * `invalid` (the title in the error colour) and `pending` (faded, a turning mark at the end, takes no press).

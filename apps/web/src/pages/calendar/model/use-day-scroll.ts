@@ -25,16 +25,24 @@ export interface DayScroll {
  * cut: what it grows by is its own room). The day opens on the axis, past the band: the hour that holds `first` (an hour
  * before now, before the first plan, or 8 in the morning) is put under the top, with its label whole (`LABEL_LEAD`) and
  * under the line that stands over the axis once the band is gone by (`PASSED_LINE_PX`); the band is above, one scroll
- * back, and its line says what is done in it. It begins once the day is read (`ready`), and at where it was left when the
+ * back, and its line says what is done in it. A day with no plan at a time opens at the head instead, the band open and
+ * the axis under it (D87). It begins once the day is read (`ready`), and at where it was left when the
  * day was seen before; another day of the strip begins again. While the person has not touched it, what the band grows
  * by when it is read (the routines come after the plans) is taken off the scroll, so the hour does not move down.
  */
-export function useDayScroll(date: LocalDate, ready: boolean, first: number): DayScroll {
+export function useDayScroll(
+  date: LocalDate,
+  ready: boolean,
+  first: number,
+  /** The day has no plan at a time: it opens at the head, on the band, and the axis is under it (D87). */
+  atBand: boolean,
+): DayScroll {
   const ref = useRef<HTMLDivElement>(null);
   const band = useRef<HTMLDivElement>(null);
   const placed = useRef<LocalDate | undefined>(undefined);
   const touched = useRef(false);
   const bandEnd = useRef(0);
+  const opensAtBand = useRef(atBand);
   const [passed, setPassed] = useState(false);
   const reduce = useReducedMotion() === true;
 
@@ -45,15 +53,16 @@ export function useDayScroll(date: LocalDate, ready: boolean, first: number): Da
     const element = ref.current;
     if (element === null || !ready || placed.current === date) return;
     placed.current = date;
+    opensAtBand.current = atBand;
     touched.current = false;
     const axis = element.querySelector<HTMLElement>("[data-slot=time-axis]");
     bandEnd.current = endOfBand();
     const at = (axis?.offsetTop ?? 0) + AXIS_TOP_ROOM + first - PASSED_LINE_PX - LABEL_LEAD;
-    element.scrollTop = Math.max(0, at);
+    element.scrollTop = atBand ? 0 : Math.max(0, at);
     const saved = left.get(date);
     if (saved !== undefined) element.scrollTop = saved;
     setPassed(element.scrollTop >= bandEnd.current);
-  }, [date, ready, first]);
+  }, [date, ready, first, atBand]);
 
   /* the band grows or shrinks as what it holds is read: before the person has touched the scroll the hour stays where it was put */
   useEffect(() => {
@@ -65,7 +74,7 @@ export function useDayScroll(date: LocalDate, ready: boolean, first: number): Da
       const end = endOfBand();
       const by = end - bandEnd.current;
       bandEnd.current = end;
-      if (by !== 0 && !touched.current && placed.current === date) {
+      if (by !== 0 && !touched.current && placed.current === date && !opensAtBand.current) {
         element.scrollTop += by;
         setPassed(element.scrollTop >= end);
       }

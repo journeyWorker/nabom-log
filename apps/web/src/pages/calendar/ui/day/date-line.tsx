@@ -40,7 +40,7 @@ export function DateLine({
         {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
         {summary !== undefined && (
           <span className="min-w-0">
-            <DaySummaryLine summary={summary} />
+            <DaySummaryLine key={date} summary={summary} />
           </span>
         )}
         <p

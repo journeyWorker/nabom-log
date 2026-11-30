@@ -93,6 +93,7 @@ export function MonthGrid({
               holiday={holidayByDay.get(date)}
               weather={weatherByDay.get(date)}
               height={height}
+              loading={loading}
               bands={bands}
               lanes={lanes}
               onSelect={onSelectDay}

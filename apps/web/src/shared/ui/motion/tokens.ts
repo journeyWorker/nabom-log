@@ -12,3 +12,10 @@ export const SPRINGS = {
   /** a sticker lands, a check, a celebration: it overshoots and comes back */
   pop: { type: "spring", stiffness: 420, damping: 16 },
 } as const;
+
+/**
+ * The lengths (seconds) and curves that `motion` takes as numbers, which are `--transition-duration-*` and `--ease-*` of
+ * `app/styles/tokens.css` (a test holds the two together).
+ */
+export const DURATIONS = { fast: 0.15, base: 0.2 } as const;
+export const EASES = { enter: [0.2, 0, 0, 1], exit: [0.4, 0, 1, 1] } as const;

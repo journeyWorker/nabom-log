@@ -291,6 +291,7 @@ scenario(
     dayHolds(past, [
       plan(past, "빨래", { category: "todo", outcome: "done" }),
       plan(past, "청소", { category: "todo" }),
+      plan(past, "회의", { when: { kind: "timed", start: "09:00", end: "10:00" } }),
     ]);
     const { user } = await openApp(dayAt(past));
     const day = await theDayAsDrawn(past);

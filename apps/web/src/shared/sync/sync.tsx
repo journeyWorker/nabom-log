@@ -35,8 +35,10 @@ import {
   type FlushStop,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { onUpdateHeld } from "~/shared/pwa/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
-import { trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
+import { tellPersonMove } from "~/shared/ui/motion/index.ts";
+import { reportDeviceWriteFailure, trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
 import { createRetrySchedule } from "./retry-schedule.ts";
 import { rereadFailed } from "./reread.ts";
 import { sendAllWithin } from "./send-all.ts";
@@ -113,6 +115,9 @@ export function SyncProvider({
     releaseApplied((row) => row.owner !== owner);
     return () => releaseApplied(() => true);
   }, [owner]);
+
+  /* the server turned this build away and the page could not be drawn again for it (it was a moment ago): the line that says the app is out of date is there, with its way to open it anew, as for a write that was stopped */
+  useEffect(() => onUpdateHeld(() => setUnsupported(true)), []);
 
   /* what was put on the device one by one while a text was typed (by an app of before, or while there was no connection) is one record per field when the app opens, before anything is counted or sent */
   useEffect(() => {
@@ -253,6 +258,7 @@ export function SyncProvider({
       key?: string,
     ): Promise<boolean> => {
       if (owner === undefined) return false;
+      tellPersonMove();
       try {
         // not awaited: a read paused by no connection never settles, and the press must show at once
         void onWrite(operation);
@@ -260,13 +266,14 @@ export function SyncProvider({
         trackWrite(operation, input);
       } catch (error) {
         // the person has gone (a sign-out in this or another window, or the server's 403, let their store go and took the mark of who was here; another account signed in): nobody is left to tell, but this window still draws them, so it asks the server who is signed in and hears the login is over. Whoever is still here, with a store that fails or one that is not open yet, is told why this was not kept
-        if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner)
+        if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner) {
           showToast({
             message: (error instanceof StoreSilent || error instanceof StoreClosed
               ? m.errors_store_silent
               : m.errors_device_full)(),
           });
-        else void client.invalidateQueries({ queryKey: ["whoami"] });
+          reportDeviceWriteFailure(operation, error);
+        } else void client.invalidateQueries({ queryKey: ["whoami"] });
         return false;
       }
       void run();

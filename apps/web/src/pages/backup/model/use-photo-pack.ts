@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ApiError, download, exportFilePath, photoFileUrl } from "~/shared/api/index.ts";
 import { saveFile } from "~/shared/lib/save-file.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
+import { holdWhile } from "~/shared/pwa/index.ts";
 import { zipOf, type PackEntry } from "~/shared/lib/zip.ts";
 import { makePack, photosOfBundle, type BundlePhoto, type Carried } from "./photo-pack.ts";
 
@@ -59,7 +60,9 @@ export const usePhotoPack = (input: {
 }) => {
   const [status, setStatus] = useState<PackStatus>({ kind: "idle" });
   const where = useRef<Where | undefined>(undefined);
-  const once = useSingleFlight();
+  const flight = useSingleFlight();
+  /* the work of a press is not cut by the app being drawn again for an update (`holdWhile`): half of a restore, an export or a zip is worse than none */
+  const once: typeof flight = (name, work) => flight(name, () => holdWhile(work()));
   const stop = useRef(new AbortController());
   /** The person stopped the press: its abort is theirs, and says so on the screen (nothing is left running). */
   const cancelled = useRef(false);

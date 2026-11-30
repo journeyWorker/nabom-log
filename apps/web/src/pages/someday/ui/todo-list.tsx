@@ -102,7 +102,7 @@ export function TodoList({
           (events.isError ? (
             <ReadFailedTile message={m.someday_load_title()} onRetry={events.retry} />
           ) : (
-            <WaitingTiles rows={1} />
+            <WaitingTiles rows={UPCOMING_ROWS} withAddLine />
           ))}
         {events.cards?.slice(0, UPCOMING_ROWS).map((card) => (
           <EventCard
@@ -138,7 +138,7 @@ export function TodoList({
           waiting.isError ? (
             <ReadFailedTile message={m.someday_load_title()} onRetry={waiting.retry} />
           ) : (
-            <WaitingTiles rows={3} />
+            <WaitingTiles rows={3} withAddLine />
           )
         ) : (
           <MotionRows>

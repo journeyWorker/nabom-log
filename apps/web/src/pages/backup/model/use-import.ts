@@ -14,6 +14,7 @@ import { todayOf } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { openPack } from "~/shared/lib/zip.ts";
+import { holdWhile } from "~/shared/pwa/index.ts";
 import { checkBundleFile, type Refusal } from "./check-file.ts";
 import { EMPTY_TALLY, uploadPack, type PhotoTally } from "./restore-photos.ts";
 import { useStoredId } from "./stored-id.ts";
@@ -61,7 +62,9 @@ export const useImport = () => {
   const [sending, setSending] = useState(false);
   const stop = useRef(new AbortController());
   /* every press that is waited for is held here too: a second one can come before the first is drawn as waiting */
-  const once = useSingleFlight();
+  const flight = useSingleFlight();
+  /* the work of a press is not cut by the app being drawn again for an update (`holdWhile`): half of a restore, an export or a zip is worse than none */
+  const once: typeof flight = (name, work) => flight(name, () => holdWhile(work()));
   useEffect(() => {
     const controller = new AbortController();
     stop.current = controller;

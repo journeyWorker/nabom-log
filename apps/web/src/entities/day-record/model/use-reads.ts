@@ -153,11 +153,16 @@ export interface DayRecordRead extends ReadState {
 }
 
 /** One day whole, with its diary, and the writes waiting on the device applied. */
-export const useDayRecord = (day: LocalDate): DayRecordRead => {
+export const useDayRecord = (
+  day: LocalDate,
+  options: { readonly fresh?: boolean } = {},
+): DayRecordRead => {
   const read = useQuery({
     queryKey: [daysGet.name, day],
     queryFn: ({ signal }) => call(daysGet, { id: day }, signal),
     placeholderData: (previous) => (previous?.day === day ? previous : undefined),
+    /* a screen that begins from the day (the look back) asks the server whatever was restored with the app a moment ago: a copy inside the stale time is not read again by itself, and `heard` would never come */
+    refetchOnMount: options.fresh === true ? "always" : true,
   });
   const emotions = useEmotionList();
   const writes = useWrites(Math.min(read.dataUpdatedAt, emotions.dataUpdatedAt));

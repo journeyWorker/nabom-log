@@ -23,6 +23,13 @@ const [year, month] = [Number(today.slice(0, 4)), Number(today.slice(5, 7))];
 const row = (count: number) => new RegExp(`^${m.suggest_row({ count })}`);
 const card = () => screen.queryByRole("button", { name: row(4) });
 const calendar = () => screen.findByRole("group", { name: m.calendar_grid_label({ year, month }) });
+/* the card is drawn with the calendar, never slid in by a read that lands after it (D40): it is there when the plans were already read, as a device that has opened the calendar before has them */
+const openWithPlansKept = async (): Promise<Awaited<ReturnType<typeof openApp>>> => {
+  await openApp("/calendar");
+  await calendar();
+  await settle();
+  return openApp("/calendar");
+};
 const shownPeriods = (): ReadonlyArray<string> =>
   (
     JSON.parse(localStorage.getItem("nabom.prefs.v1") ?? "{}") as {
@@ -32,7 +39,7 @@ const shownPeriods = (): ReadonlyArray<string> =>
 
 describe("schedule.suggest.03: the card of what waits in 언젠가", () => {
   test("schedule.suggest.03: the first open of a new week shows the card with the plans that wait, and each can be chosen", async () => {
-    const { user } = await openApp("/calendar");
+    const { user } = await openWithPlansKept();
     const open = await screen.findByRole("button", { name: row(4) });
     expect(open.getAttribute("aria-expanded")).toBe("false");
     await user.click(open);
@@ -59,7 +66,7 @@ describe("schedule.suggest.03: the card of what waits in 언젠가", () => {
 
 describe("schedule.suggest.04: the same week opened again", () => {
   test("schedule.suggest.04: a card that was shown and closed does not come back on the next open of the same week, and comes back where nothing was kept", async () => {
-    const first = await openApp("/calendar");
+    const first = await openWithPlansKept();
     await first.user.click(await screen.findByRole("button", { name: row(4) }));
     await first.user.click(await screen.findByRole("button", { name: m.suggest_close() }));
     await waitFor(() => expect(card()).toBeNull());
@@ -77,7 +84,7 @@ describe("schedule.suggest.04: the same week opened again", () => {
 describe("schedule.suggest.05: closing the card", () => {
   test("schedule.suggest.05: 닫기 takes the card away and nothing changes: no write waits on the device, the server has none, 언젠가 is as it was", async () => {
     const before = mockState().items.length;
-    const { user } = await openApp("/calendar");
+    const { user } = await openWithPlansKept();
     await user.click(await screen.findByRole("button", { name: row(4) }));
     await user.click(await screen.findByRole("button", { name: m.suggest_close() }));
     await waitFor(() => expect(card()).toBeNull());
@@ -91,7 +98,7 @@ describe("schedule.suggest.05: closing the card", () => {
 
 describe("schedule.suggest.06: a card that was only looked at", () => {
   test("schedule.suggest.06: seeing the card and closing the app, the same week's next open has no card and nothing was written", async () => {
-    await openApp("/calendar");
+    await openWithPlansKept();
     await screen.findByRole("button", { name: row(4) });
     expect(shownPeriods()).toContain(`w:${weekStartOf(today)}`);
     await openApp("/calendar");
@@ -128,7 +135,7 @@ describe("schedule.suggest.08: a plan moved out of a day", () => {
         );
       },
     });
-    const { user } = await openApp("/calendar");
+    const { user } = await openWithPlansKept();
     await user.click(await screen.findByRole("button", { name: row(1) }));
     const group = await screen.findByRole("group", { name: m.suggest_title() });
     expect(group.textContent).toContain("옷장 정리");
@@ -153,7 +160,17 @@ describe("schedule.suggest.09: the plans that wait cannot be read", () => {
     expect(mockState().head).toBe(0);
     // the week was not marked as shown: with the read answering again the card is there
     serverBackToMock();
-    await openApp("/calendar");
+    await openWithPlansKept();
     expect(await screen.findByRole("button", { name: row(4) })).toBeTruthy();
+  });
+});
+
+describe("schedule.suggest.10: the calendar is not moved by a read that lands late", () => {
+  test("schedule.suggest.10: a calendar opened before the plans that wait were read gets no card when they land, and the week is not used up", async () => {
+    await openApp("/calendar");
+    await calendar();
+    await settle(1200);
+    expect(card()).toBeNull();
+    expect(shownPeriods()).toEqual([]);
   });
 });

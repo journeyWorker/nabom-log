@@ -92,6 +92,19 @@ export function AppPending() {
         </main>
       </PendingFrame>
     );
+  if (pathname.replace(/\/$/, "") === "/someday")
+    return (
+      <PendingFrame>
+        <main aria-busy className="flex flex-1 flex-col">
+          <AppBar title={m.common_tab_todo()} />
+          <div aria-hidden className="flex flex-col gap-3 px-page pt-4">
+            {[0, 1, 2, 3].map((row) => (
+              <div key={row} className="h-row w-full rounded-control bg-muted" />
+            ))}
+          </div>
+        </main>
+      </PendingFrame>
+    );
   if (pathname === "/calendar") return <AppFrame month={month} />;
   if (pathname === "/album")
     return (

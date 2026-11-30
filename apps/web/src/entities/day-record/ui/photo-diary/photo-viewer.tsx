@@ -28,6 +28,7 @@ export function PhotoViewer({
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
+      above
       aria-label={m.record_photo_viewer()}
       className="h-dvh w-full bg-background outline-none"
     >

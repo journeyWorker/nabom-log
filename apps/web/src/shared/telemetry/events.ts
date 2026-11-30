@@ -70,6 +70,7 @@ export const Event = {
   PhotoReduceFailed: "Photo Reduce Failed",
   PhotoUploadFailed: "Photo Upload Failed",
   ReadRefreshFailed: "Read Refresh Failed",
+  DeviceWriteFailed: "Device Write Failed",
 } as const;
 
 export type EventName = (typeof Event)[keyof typeof Event];
@@ -156,9 +157,13 @@ export interface EventProps {
   [Event.InviteDeleted]: Record<string, never>;
 
   [Event.SyncWriteRejected]: FailureProps & { readonly write_operation: string };
-  [Event.PhotoReduceFailed]: { readonly error_name: string };
+  [Event.PhotoReduceFailed]: {
+    readonly error_name: string;
+    readonly failure_reason: "format" | "size" | "other";
+  };
   [Event.PhotoUploadFailed]: FailureProps;
   [Event.ReadRefreshFailed]: FailureProps & { readonly query_name: string };
+  [Event.DeviceWriteFailed]: { readonly write_operation: string; readonly error_name: string };
 }
 
 /**

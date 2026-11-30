@@ -2,9 +2,11 @@
 import type { PostHog } from "posthog-js";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { upload } from "~/shared/api/call.ts";
-import { clientHeaders, noteSession } from "~/shared/telemetry/client-tag.ts";
+import { PhotoUnreadable } from "~/shared/lib/image/jpeg.ts";
+import { clientHeaders, noteSession, screenClass } from "~/shared/telemetry/client-tag.ts";
 import { Event, type EventName } from "~/shared/telemetry/events.ts";
-import { createTelemetry } from "~/shared/telemetry/telemetry.ts";
+import { reportPhotoFailure } from "~/shared/telemetry/failures.ts";
+import { createTelemetry, telemetry } from "~/shared/telemetry/telemetry.ts";
 import { handlersOf } from "~/shared/telemetry/write-events.ts";
 
 /** A PostHog that keeps the calls made to it, loaded when `release` is called. */
@@ -144,5 +146,47 @@ describe("what the app tells PostHog", () => {
     expect(sent.get("nabom-contract")).toMatch(/^\d+$/);
     expect(sent.get("x-nabom-client")).toMatch(/;(standalone|browser)$/);
     expect(sent.get("x-request-id")).toBeTruthy();
+  });
+
+  test("a photo that could not be made small says why, in the three words the banner uses", () => {
+    const track = vi.spyOn(telemetry, "track").mockImplementation(() => undefined);
+    vi.spyOn(telemetry, "exception").mockImplementation(() => undefined);
+    try {
+      reportPhotoFailure(new PhotoUnreadable("no decoder", "format"));
+      reportPhotoFailure(new PhotoUnreadable("too slow", "size"));
+      reportPhotoFailure(new PhotoUnreadable("not a jpeg"));
+      reportPhotoFailure(new Error("worker died"));
+      expect(
+        track.mock.calls.map(([name, props]) => [
+          name,
+          (props as Record<string, unknown>).failure_reason,
+        ]),
+      ).toEqual([
+        ["Photo Reduce Failed", "format"],
+        ["Photo Reduce Failed", "size"],
+        ["Photo Reduce Failed", "other"],
+        ["Photo Reduce Failed", "other"],
+      ]);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  test("a screen from 840px is counted expanded, as the layout draws it", () => {
+    const sizeAt = (width: number) => {
+      vi.stubGlobal("innerWidth", width);
+      return screenClass();
+    };
+    try {
+      expect([599, 600, 839, 840, 1023].map(sizeAt)).toEqual([
+        "compact",
+        "medium",
+        "medium",
+        "expanded",
+        "expanded",
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

@@ -10,6 +10,7 @@ import {
   REQUEST_ID_HEADER,
   SESSION_HEADER,
 } from "@nabom/contract";
+import { EXPANDED_FROM, MEDIUM_FROM } from "../lib/window/breakpoints.ts";
 import type { SuperProps } from "./events.ts";
 
 /**
@@ -41,8 +42,8 @@ export const displayMode = (): SuperProps["display_mode"] =>
     : "browser";
 
 export const screenClass = (): SuperProps["screen_class"] => {
-  const width = globalThis.innerWidth ?? 1024;
-  return width < 600 ? "compact" : width < 1024 ? "medium" : "expanded";
+  const width = globalThis.innerWidth ?? EXPANDED_FROM;
+  return width < MEDIUM_FROM ? "compact" : width < EXPANDED_FROM ? "medium" : "expanded";
 };
 
 let sessionId: string | undefined;

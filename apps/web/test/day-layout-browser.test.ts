@@ -73,17 +73,25 @@ const READ_ROWS = `(() => {
 describe("app.day.27: the day is one scroll in which the band is as high as it is, and nothing of it is cut", () => {
   test("app.day.27: it opens past the band on an hour whose label is whole, the line over the axis brings the scroll back to the band, and after N개 더 every plan is there to be reached whole", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
-    // the day opens on the line of now: in the afternoon, whatever hour the tests are run at (in the first hour of the day the band is still in view, in the last the axis ends under it)
+    // the day is opened in the afternoon, whatever hour the tests are run at (in the first hour of the day the band is still in view, in the last the axis ends under it)
     const release = holdPagesAt("2026-11-30T14:00:00+09:00");
     const tab = await lab.open(390, 844).finally(release);
-    // the day opens on the axis: the band is above, one scroll away, and its line stands over the axis
+    // a day with no plan at a time opens at its head: the band open, the axis under it (D87)
     const opening = await tab.evaluate<Opening>(READ_OPENING);
     expect(opening.clippers).toEqual([]);
     expect(opening.bandEnd).toBeGreaterThan(0);
-    expect(opening.scrollTop).toBeGreaterThanOrEqual(opening.bandEnd);
-    expect(opening.line).toBe(true);
-    expect(opening.seenLabels).toBeGreaterThan(2);
-    expect(opening.cutLabels).toEqual([]);
+    expect(opening.scrollTop).toBe(0);
+    expect(opening.line).toBe(false);
+
+    // the person scrolls past the band: the axis's hours are whole and the line over the axis says what is in the band
+    await tab.evaluate(
+      "(() => { const scroller = document.querySelector('[data-slot=day-scroll]'); scroller.scrollTop = document.querySelector('[data-slot=untimed-band]').offsetTop + document.querySelector('[data-slot=untimed-band]').offsetHeight; scroller.dispatchEvent(new Event('scroll')); })()",
+    );
+    await untilTrue(tab, "document.querySelector('[data-slot=passed-line]') !== null");
+    const past = await tab.evaluate<Opening>(READ_OPENING);
+    expect(past.line).toBe(true);
+    expect(past.seenLabels).toBeGreaterThan(2);
+    expect(past.cutLabels).toEqual([]);
 
     // the line takes the scroll back to the band, whole
     await tab.evaluate("document.querySelector('[data-slot=passed-line] button').click()");

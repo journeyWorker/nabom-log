@@ -17,7 +17,7 @@ import { AppBar, Button, Columns } from "~/shared/ui/index.ts";
 import { DayCalendar, MonthSteps } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
-import { UpcomingSheet, useUpcomingDays } from "~/features/upcoming-days/index.ts";
+import { awayText, UpcomingSheet, useUpcomingDays } from "~/features/upcoming-days/index.ts";
 import { DayPage } from "./day-page.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { entryIdOf } from "../model/address.ts";
@@ -145,7 +145,7 @@ export function CalendarPage() {
                 aria-label={
                   nearest === undefined
                     ? m.calendar_upcoming_title()
-                    : m.calendar_upcoming_count({ count: upcoming.length })
+                    : m.calendar_upcoming_nearest({ away: awayText(nearest.away) })
                 }
                 className="gap-1 px-2"
                 onClick={() => setComing(true)}
@@ -159,7 +159,7 @@ export function CalendarPage() {
                 </span>
                 {nearest !== undefined && (
                   <span aria-hidden className="tabular text-caption font-bold text-primary-text">
-                    {upcoming.length}
+                    {awayText(nearest.away)}
                   </span>
                 )}
               </Button>

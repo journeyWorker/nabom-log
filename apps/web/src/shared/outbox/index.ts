@@ -47,7 +47,12 @@ export { UnsentMark, useUnsentAt } from "./unsent.tsx";
 export { RefusalLines } from "./refusal-lines.tsx";
 export { dropPhoto, keepPhoto } from "./photos.ts";
 export { usePendingPhotoUrl } from "./photo-files.ts";
-export { usePhotoProgress } from "./photo-progress.ts";
+export {
+  clearUploadFailed,
+  dismissUploadFailed,
+  usePhotoProgress,
+  useUploadFailed,
+} from "./photo-progress.ts";
 export type { OutboxRow, PhotoMeta, PhotoRow, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";
 export { moveLegacyStore } from "./legacy-store.ts";

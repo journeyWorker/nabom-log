@@ -13,7 +13,7 @@
   "calendar_cell_holiday": "공휴일 {name}",
   "calendar_cell_span": "여러 날 일정 {count}개",
   "calendar_upcoming_title": "다가오는 날",
-  "calendar_upcoming_count": "다가오는 날 {count}개",
+  "calendar_upcoming_nearest": "다가오는 날, 가장 가까운 날 {away}",
   "calendar_upcoming_today": "오늘",
   "calendar_upcoming_tomorrow": "내일",
   "calendar_upcoming_away": "D-{count}",

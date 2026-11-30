@@ -28,7 +28,6 @@ export function WeatherPage() {
             to="/settings/weather/region"
             label={m.weather_region()}
             detail={region === undefined ? m.weather_region_unset() : region.name}
-            chevron
           />
           <NotifyRow regionChosen={region !== undefined} />
         </ul>

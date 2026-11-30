@@ -51,6 +51,8 @@ export interface Tab {
   readonly beforeLoad: (source: string) => Promise<void>;
   /** The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. */
   readonly viewport: (width: number, height: number) => Promise<void>;
+  /** The page is asked for reduced motion (`prefers-reduced-motion: reduce`), as a device with the setting on does. */
+  readonly reduceMotion: () => Promise<void>;
   /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. */
   readonly touch: (
     type: "touchStart" | "touchMove" | "touchEnd",
@@ -189,6 +191,13 @@ export const launchBrowser = async (): Promise<Browser> => {
           await send(
             "Emulation.setDeviceMetricsOverride",
             { width, height, deviceScaleFactor: 1, mobile: false },
+            sessionId,
+          );
+        },
+        reduceMotion: async () => {
+          await send(
+            "Emulation.setEmulatedMedia",
+            { features: [{ name: "prefers-reduced-motion", value: "reduce" }] },
             sessionId,
           );
         },

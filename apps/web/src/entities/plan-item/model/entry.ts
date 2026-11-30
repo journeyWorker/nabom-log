@@ -197,7 +197,7 @@ export interface DaySummary {
   readonly bonus: number;
 }
 
-/** "4개 중 3개 해냄 · 미룸 1 · 보너스 스티커 1": a postponed plan and a bonus sticker are not in the 4. */
+/** "계획한 일 4개 중 3개 해냄 · 미룸 1 · 보너스 스티커 1": a postponed plan and a bonus sticker are not in the 4. */
 export const summarize = (
   dayEntries: ReadonlyArray<Entry>,
   bonus: ReadonlyArray<Entry>,

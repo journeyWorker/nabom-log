@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from "react";
-import { CELL_FACE, CELL_FRAME, Pressable } from "~/shared/ui/index.ts";
+import { CELL_FACE, CELL_FRAME, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import type { EmotionState, RainKind } from "@nabom/domain";
 import { EmotionFace } from "~/entities/day-record/index.ts";
 import { summarize, type Entry } from "~/entities/plan-item/index.ts";
@@ -91,6 +91,7 @@ export const DayCell = memo(function DayCell({
   overlay,
   weather,
   height = 0,
+  loading = false,
   dayEntries,
   bonus,
   held,
@@ -123,6 +124,8 @@ export const DayCell = memo(function DayCell({
   readonly weather?: RainKind | undefined;
   /** The height of the tile in px (0 while it is not measured): the places that fit under the number. */
   readonly height?: number;
+  /** The month is being read: a pulsing mark stands where its places will, so an empty tile is not mistaken for a day with nothing. */
+  readonly loading?: boolean;
   readonly dayEntries: ReadonlyArray<Entry>;
   /** The plans done on this day that were planned for a later one: acorns of the day. */
   readonly bonus: ReadonlyArray<Entry>;
@@ -188,6 +191,7 @@ export const DayCell = memo(function DayCell({
         </span>
         {mood !== undefined && <EmotionFace emotion={mood} size={20} decorative />}
       </span>
+      {loading && <Skeleton aria-hidden className="mt-0.5 h-2.5 w-4/5 rounded-chip" />}
       {lanes > 0 && <CellBands day={date} bands={crossing} lanes={lanes} />}
       <CellPlaces
         shown={shown}

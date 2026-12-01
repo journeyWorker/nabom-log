@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:45:27.511490Z",
+  "attachments": [
+    {
+      "case": "D100: the day's list > schedule.list-order.11: Tab reaches the first row's 아래로 and Enter moves it one down, the focus staying on it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/browser.xml",
+      "sha256": "6857b86b1a8db7f92dc07494d40d08f0bb1e2c3d992b6608579b8ae7639f4154"
+    }
+  ],
+  "code_tree": "89f413afb112446c6a81e502a91c46572c6143cc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "4849cf377cf73be653000d4ecbaba98fbf54de0c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 73,
+  "scenario_id": "schedule.list-order.11",
+  "schema": 1,
+  "staging_id": "e92dc8fe",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:43:40.779838Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.19: a read that lands while a row is carried > schedule.list-order.19: let go out of the list or where it was, no order is given; moved in the list, one is",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/reports/list-order/race-red.xml",
+      "sha256": "6b6ef9313cdcb81421fc8d9d76055b963d8969a699e5d057ddaacbb12ae13078"
+    }
+  ],
+  "code_tree": "5ef3dba329be2f0e24de0f3fd17daa1bcc1ae9a3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/race-red.xml"
+  },
+  "evidence_sha": "c538f9b871fb5beccb5cec64f06458ab4bbe62e6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 62,
+  "scenario_id": "schedule.list-order.19",
+  "schema": 1,
+  "staging_id": "f1bae66b",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

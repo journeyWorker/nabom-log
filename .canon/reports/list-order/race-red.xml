@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="1" errors="0" time="2.223906292">
+    <testsuite name="apps/web/test/stage3-browser.test.ts" timestamp="2026-12-01T08:43:38.542Z" hostname="journeyMac16.local" tests="4" failures="1" errors="0" skipped="3" time="2.223906292">
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.78: a row of a list the person orders is carried by its handle and let go two rows down &gt; app.design.78: it lifts, the rows it passes make room, and the order is given once, where it was let go" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.80: 다음 brings the next step in from the right and 뒤로 the one before from the left &gt; app.design.80: in 200ms by 24px at most, while the dots and the buttons under it stand still" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.83: with reduced motion a step is in its place at once and the pile never turns through an angle &gt; app.design.83: no frame of the step is off its place, and the cards behind the front one stand at ±6° from the first frame" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="schedule.list-order.19: a read that lands while a row is carried &gt; schedule.list-order.19: let go out of the list or where it was, no order is given; moved in the list, one is" time="0.922313875">
+            <failure message="expected [ [ &apos;가&apos;, &apos;나&apos;, &apos;다&apos; ] ] to be null" type="AssertionError">
+AssertionError: expected [ [ &apos;가&apos;, &apos;나&apos;, &apos;다&apos; ] ] to be null
+
+- Expected:
+null
+
++ Received:
+[
+  [
+    &quot;가&quot;,
+    &quot;나&quot;,
+    &quot;다&quot;,
+  ],
+]
+
+ ❯ apps/web/test/stage3-browser.test.ts:181:61
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

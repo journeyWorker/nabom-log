@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:45:27.511490Z",
+  "attachments": [
+    {
+      "case": "D100: the days that are coming > schedule.list-order.12: a red day has no handle and no buttons in the sheet; the events and plans have both",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/browser.xml",
+      "sha256": "6857b86b1a8db7f92dc07494d40d08f0bb1e2c3d992b6608579b8ae7639f4154"
+    }
+  ],
+  "code_tree": "89f413afb112446c6a81e502a91c46572c6143cc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "4849cf377cf73be653000d4ecbaba98fbf54de0c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 74,
+  "scenario_id": "schedule.list-order.12",
+  "schema": 1,
+  "staging_id": "4e2cd81c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

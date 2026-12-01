@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:45:27.511490Z",
+  "attachments": [
+    {
+      "case": "app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit > app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/unit.xml",
+      "sha256": "75084f835baef91964a149696d1cf16e828d4082f400f2a9fd30c16aacb14ace"
+    }
+  ],
+  "code_tree": "89f413afb112446c6a81e502a91c46572c6143cc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "4849cf377cf73be653000d4ecbaba98fbf54de0c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 168,
+  "scenario_id": "app.tabs.01",
+  "schema": 1,
+  "staging_id": "99f0414a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

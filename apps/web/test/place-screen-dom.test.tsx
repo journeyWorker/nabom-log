@@ -47,7 +47,7 @@ const seed = (...items: ReadonlyArray<unknown>) =>
   });
 
 const slot = (at: number) =>
-  screen.findByRole("button", { name: m.plan_place_slot({ hour: hourName(at) }) });
+  screen.findByRole("button", { name: m.day_slot_place({ hour: hourName(at) }) });
 
 scenario(
   "app.place.01",
@@ -196,7 +196,7 @@ scenario(
     expect(
       (
         within(pane).getByRole("button", {
-          name: m.plan_place_slot({ hour: hourName(14) }),
+          name: m.day_slot_place({ hour: hourName(14) }),
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
@@ -355,7 +355,7 @@ scenario(
 
 scenario(
   "app.place.12",
-  "시각 이름 위쪽이나 아래쪽을 누르면 이름이 가리키는 줄의 시각에 놓이고 하루 보기와 같다",
+  "든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다",
   async () => {
     seed(waiting(SHOES));
     device.viewport(390, 844);
@@ -363,24 +363,39 @@ scenario(
     await user.click(
       await screen.findByRole("button", { name: m.someday_place({ title: SHOES }) }),
     );
-    const button = await slot(10);
-    // jsdom has no layout: the hour's box is told (56px from y=100)
-    button.getBoundingClientRect = () =>
+    // the place says what a press does (`오전 10시에 놓기`), as the day tab's hour does with a to-do in hand
+    const ten = await slot(10);
+    // the pointer over the hour outlines where it would be put: at the hour
+    fireEvent.pointerEnter(ten);
+    const ghost = await waitFor(() => {
+      const found = document.querySelector("[data-slot=drop-ghost]");
+      expect(found).not.toBeNull();
+      return found as HTMLElement;
+    });
+    expect(ghost.textContent).toBe(m.plan_drop_at({ time: formatClock("10:00") }));
+    fireEvent.pointerLeave(ten);
+    await waitFor(() => expect(document.querySelector("[data-slot=drop-ghost]")).toBeNull());
+    // the focus says it as the pointer does
+    fireEvent.focus(ten);
+    await waitFor(() => expect(document.querySelector("[data-slot=drop-ghost]")).not.toBeNull());
+    fireEvent.blur(ten);
+    // jsdom has no layout: the hours' boxes are told (56px each, 10시 from y=100)
+    const eleven = await slot(11);
+    ten.getBoundingClientRect = () =>
       ({ top: 100, height: 56, bottom: 156, left: 0, right: 300, width: 300 }) as DOMRect;
-    const startAfter = async (clientY: number): Promise<string | undefined> => {
-      fireEvent.click(button, { clientY, detail: 1 });
-      await untilSettled();
-      const put = mockState().items.find(
-        (each) => each.title === SHOES && each.placement.kind === "date",
-      );
-      return put?.when?.kind === "timed" ? put.when.start : undefined;
-    };
-    // the label of 10시 stands half over its line: a press on it (above the box, or in its upper quarter) is 10:00
-    expect(await startAfter(95)).toBe("10:00");
-    // the middle of the hour is the half hour
-    expect(await startAfter(128)).toBe("10:30");
-    // the lowest part of the hour is the next line
-    expect(await startAfter(154)).toBe("11:00");
+    eleven.getBoundingClientRect = () =>
+      ({ top: 156, height: 56, bottom: 212, left: 0, right: 300, width: 300 }) as DOMRect;
+    const put = () =>
+      mockState().items.find((each) => each.title === SHOES && each.placement.kind === "date")
+        ?.when;
+    // the middle of the hour (its half hour) puts it where the outline said: at the hour
+    fireEvent.click(ten, { clientY: 128, detail: 1 });
+    await untilSettled();
+    expect(put()).toEqual({ kind: "timed", start: "10:00", end: "11:00" });
+    // the lowest part of the next hour is that hour, not the line under it
+    fireEvent.click(eleven, { clientY: 210, detail: 1 });
+    await untilSettled();
+    expect(put()).toEqual({ kind: "timed", start: "11:00", end: "12:00" });
   },
 );
 

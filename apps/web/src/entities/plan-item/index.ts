@@ -47,6 +47,7 @@ export { CategoryPicker } from "./ui/category-picker.tsx";
 export { DONE_STICKER, DoneSticker } from "./ui/done-sticker.tsx";
 export { KindCircle } from "./ui/kind-circle.tsx";
 export { KIND_CHIP, KIND_INK } from "./ui/kind-chip.ts";
+export { useHeldPlace } from "./model/use-held-place.ts";
 export {
   useScheduleActions,
   type PlanDetails,

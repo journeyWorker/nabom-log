@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   blockBox,
   blockOf,
@@ -6,14 +6,11 @@ import {
   firstSight,
   HourAxis,
   KIND_CHIP,
-  lastEndFor,
   layoutDay,
-  minuteOfPress,
-  NEW_MINUTES,
-  SNAP_MINUTES,
   toPx,
   toTime,
   useBlockGesture,
+  useHeldPlace,
   type Entry,
   type Span,
   type TimeBlock,
@@ -25,13 +22,6 @@ import { m } from "~/shared/i18n/index.ts";
 import { formatClockRange } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-
-/** Where a press at the half hour of `hour` puts a plan: an hour long, or what is left of the day (a plan does not pass midnight). */
-const slotOf = (hour: number, minute: number): Span => {
-  const last = lastEndFor(hour * 60 + minute);
-  const start = Math.min(hour * 60 + minute, last - SNAP_MINUTES);
-  return { start, end: Math.min(start + NEW_MINUTES, lastEndFor(start)) };
-};
 
 /** The block of the plan that was put: its title, its time and the handles at its ends, which are dragged to a quarter of an hour. */
 function PlacedBlock({
@@ -92,10 +82,11 @@ function PlacedBlock({
 
 /**
  * The hours of the chosen day for putting a to-do, on the day's own axis (`HourAxis`: from the hour the day begins at,
- * with the line of now on today): the plans that are there stand in their kinds' faces as on the day tab, a press on a
- * free place of the hours puts what is held there (30 minutes down from the press, an hour long; where a plan is too:
- * they share the width), and the plan that was put stands out with its handles. While a row is carried over it the hour
- * it would stand in is outlined. `holding` is false when nothing is held: the places are there and are not pressed.
+ * with the line of now on today): the plans that are there stand in their kinds' faces as on the day tab, and what is held
+ * is put as the day tab puts a to-do in hand (`useHeldPlace`): the hour pointed at or focused is outlined, and a press
+ * puts it at that hour (after the plan that is there), and the plan that was put stands out with its handles. While a row
+ * is carried over it the hour it would stand in is outlined. `holding` is false when nothing is held: the places are there
+ * and are not pressed.
  */
 export function PlaceAxis({
   day,
@@ -150,8 +141,13 @@ export function PlaceAxis({
       }, undefined),
     [entries, placed],
   );
-  /* the place a carried row would stand in has a plan over it already */
-  const busy = useMemo(() => ghost !== undefined && overlapsBlock(blocks, ghost), [blocks, ghost]);
+  /* what is held is put where the outline says, past the plans of the day: not past itself, once it is on the day */
+  const others = useMemo(
+    () => blocks.filter((block) => block.entry.key !== placed),
+    [blocks, placed],
+  );
+  const place = useHeldPlace(holding, others);
+  const outline = ghost ?? place.aimed;
 
   /* the day opens as the day tab opens (`firstSight`): on the line of the hour an hour before the plan that was put, else
      an hour before now (today), before the first plan, or at 8, so that hour's name is whole at the top */
@@ -165,9 +161,6 @@ export function PlaceAxis({
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [day]);
 
-  const press = (hour: number, event: MouseEvent<HTMLElement>): void =>
-    onPress(slotOf(hour, minuteOfPress(event)));
-
   return (
     <div
       ref={scroller}
@@ -177,12 +170,13 @@ export function PlaceAxis({
       <HourAxis
         date={day}
         label={m.plan_place_axis()}
-        slotLabel={(hour) => m.plan_place_slot({ hour })}
+        slotLabel={place.slotLabel}
         now={today ? now : undefined}
-        outline={ghost}
+        outline={outline}
         disabled={!holding}
         rain={<RainBands date={day} />}
-        onPress={press}
+        onOver={place.onOver}
+        onPress={(hour) => onPress(place.slotAt(hour))}
       >
         <ul className="absolute inset-y-0 right-page left-14">
           {clusters.flatMap((cluster) =>
@@ -214,9 +208,14 @@ export function PlaceAxis({
             ),
           )}
         </ul>
-        {ghost !== undefined && (
+        {outline !== undefined && (
           <div className="absolute inset-y-0 right-page left-14">
-            <DropGhost start={ghost.start} end={ghost.end} busy={busy} z="z-30" />
+            <DropGhost
+              start={outline.start}
+              end={outline.end}
+              busy={overlapsBlock(others, outline)}
+              z="z-30"
+            />
           </div>
         )}
       </HourAxis>

@@ -132,11 +132,15 @@ const STARTUP_MS = 20_000;
  */
 const BACK_BUTTON = fileURLToPath(new URL("./back-button/", import.meta.url));
 
-/** One message of the DevTools pipe (`--remote-debugging-pipe`): JSON ended by a NUL. */
-const askPipe = async (
+/**
+ * One message of the DevTools pipe (`--remote-debugging-pipe`): JSON ended by a NUL. A browser that ends, or does not
+ * answer in `within` ms, fails it with what happened, rather than leaving the test to wait for the run's time limit.
+ */
+export const askPipe = async (
   child: ChildProcess,
   method: string,
   params: Record<string, unknown>,
+  within = STARTUP_MS,
 ): Promise<Record<string, unknown>> => {
   const into = child.stdio[3] as Writable | null | undefined;
   const out = child.stdio[4] as Readable | null | undefined;
@@ -147,14 +151,30 @@ const askPipe = async (
     seen += chunk.toString();
     const end = seen.indexOf("\0");
     if (end < 0) return;
-    out.off("data", read);
     const reply = JSON.parse(seen.slice(0, end)) as Reply;
     if (reply.error !== undefined) reject(new Error(`${method}: ${reply.error.message}`));
     else resolve(reply.result ?? {});
   };
+  const exited = (code: number | null, signal: NodeJS.Signals | null): void =>
+    reject(new Error(`${method}: the browser exited (${code ?? signal})`));
+  /* a browser that is gone has closed its end of the pipe, and the write fails (EPIPE): its exit says why, and the time
+     limit holds for a pipe that broke with the browser still running */
+  const broken = (): void => undefined;
+  const timer = setTimeout(() => reject(new Error(`${method}: no answer in ${within} ms`)), within);
   out.on("data", read);
-  into.write(`${JSON.stringify({ id: 1, method, params })}\0`);
-  return promise;
+  into.on("error", broken);
+  child.once("exit", exited);
+  if (child.exitCode !== null || child.signalCode !== null)
+    exited(child.exitCode, child.signalCode);
+  else into.write(`${JSON.stringify({ id: 1, method, params })}\0`);
+  try {
+    return await promise;
+  } finally {
+    clearTimeout(timer);
+    out.off("data", read);
+    into.off("error", broken);
+    child.off("exit", exited);
+  }
 };
 
 /** Starts the browser with a profile of its own (empty: no service worker, no storage) that is removed when it quits. */

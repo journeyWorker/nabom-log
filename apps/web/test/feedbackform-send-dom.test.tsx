@@ -207,7 +207,6 @@ describe("app.feedbackform.04: what goes along is made only of what the contract
       expect(shown).not.toContain("규격");
       expect(shown).not.toContain("형식");
       expect(shown).toContain(m.feedback_attached_language({ language: "ko_KR" }));
-      expect(shown).toContain(m.feedback_attached_never());
       const failures = shown.match(/STORE_UNAVAILABLE · req_[0-9a-f-]+/g) ?? [];
       expect(failures.length).toBeGreaterThan(0);
       expect(failures.length).toBeLessThanOrEqual(5);
@@ -303,6 +302,9 @@ describe("app.feedbackform.05: what is typed stays on the device", () => {
     await user.click(kind(m.feedback_kind_bug));
     await user.type(field(), "쓰다가 만 글");
     await user.click(screen.getByRole("button", { name: m.common_back() }));
+    // going back with words not sent asks first; 나가기 leaves them as the page's draft
+    await screen.findByRole("alertdialog", { name: m.common_leave_title() });
+    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
     await user.click(await screen.findByRole("link", { name: m.feedback_entry() }));
     await screen.findByRole("textbox", { name: m.feedback_text_label() });
     await waitFor(() => expect(words()).toBe("쓰다가 만 글"));
@@ -425,7 +427,7 @@ describe("app.feedbackform.07: the device cannot keep the write", () => {
 });
 
 describe("app.feedbackform.14: the send is under the words and what goes along is under the send", () => {
-  test("app.feedbackform.14: the words, the send, then what goes along, unfolded, in a person's words, with what is never sent said first under the title", async () => {
+  test("app.feedbackform.14: the words, the send, then what goes along, unfolded, in a person's words, with no line about what is not sent", async () => {
     const { user } = await openApp("/growth");
     await openReportPage(user);
     const after = (first: Element, second: Element): boolean =>
@@ -442,7 +444,6 @@ describe("app.feedbackform.14: the send is under the words and what goes along i
       m.feedback_attached_pending(),
       m.feedback_attached_errors(),
       m.feedback_attached_device(),
-      m.feedback_attached_never(),
     ])
       expect(shown, label).toContain(label);
     // the words of a person, not the codes of the app: no contract number, no address, a plain 없음
@@ -451,13 +452,10 @@ describe("app.feedbackform.14: the send is under the words and what goes along i
     expect(shown).toContain(`${m.feedback_attached_screen()}${m.common_tab_growth()}`);
     expect(shown).toContain(m.feedback_attached_none());
     expect(shown).toContain(m.feedback_device_not_persisted());
-    // what is never sent is said first, right under the title and above what goes along: it reads before the send
-    expect(shown.startsWith(`${m.feedback_attached_title()}${m.feedback_attached_never()}`)).toBe(
-      true,
-    );
-    const never = screen.getByText(m.feedback_attached_never());
-    expect(never.className).toContain("text-label");
-    expect(after(never, contextList().querySelector("dl") as Element)).toBe(true);
+    // the title is followed by what goes along at once: no line reassures about what is not sent (issue #33)
+    const title = screen.getByRole("heading", { name: m.feedback_attached_title() });
+    expect(title.nextElementSibling?.tagName).toBe("DL");
+    expect(shown).not.toContain("보내지 않아요");
     // the send is the first thing under the words, with the line that says a kind is needed beside it
     expect(
       within(send().parentElement as HTMLElement).getByText(m.feedback_need_kind()),

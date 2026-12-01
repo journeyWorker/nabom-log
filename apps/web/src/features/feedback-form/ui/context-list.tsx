@@ -74,7 +74,6 @@ export function ContextList({ context }: { readonly context: FeedbackContext }) 
       <h2 id="feedback-attached" className="text-label font-medium">
         {m.feedback_attached_title()}
       </h2>
-      <p className="text-label text-muted-foreground">{m.feedback_attached_never()}</p>
       <dl className="flex flex-col gap-3 rounded-surface bg-muted p-4">
         {rowsOf(context).map((row) => (
           <div key={row.label} className="flex flex-col">

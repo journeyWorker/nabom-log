@@ -41,7 +41,6 @@
   "feedback_attached_size": "화면 {width}×{height}",
   "feedback_attached_language": "언어 {language}",
   "feedback_attached_zone": "시간대 {zone}",
-  "feedback_attached_never": "일정 제목, 일기, 감정, 사진, 이메일은 보내지 않아요.",
   "feedback_too_many_kept": "글은 반영하지 못한 기록에 남겨 뒀어요.",
   "feedback_not_taken": "받지 못했어요. 글은 반영하지 못한 기록에 남겨 뒀어요.",
   "feedback_offline_note": "연결이 없어요. 보내면 이 기기에 두었다가 연결되면 올려요.",

@@ -69,15 +69,17 @@ export function SomedayRow({
   return (
     <MotionRow className={`${TILE} ${selected ? "selected-mark" : ""}`}>
       <div className={`flex items-center ${carried ? "opacity-40" : ""}`}>
-        {/* the handle is there only where the place column is beside the list: from 600px */}
+        {/* the handle a finger or a mouse carries the row by onto the place column, there only where the column is beside
+            the list (from 600px); it is no button: the keyboard and a reader put the row with `날짜에 놓기` */}
         {drag !== undefined && beside && !done && (
-          <Pressable
-            aria-label={m.plan_side_grip({ title: item.title })}
+          <span
+            aria-hidden
+            data-slot="row-grip"
             {...drag.grip}
-            className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-muted-foreground focus-visible:ring-inset"
+            className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground"
           >
             <GripMark />
-          </Pressable>
+          </span>
         )}
         <Pressable
           aria-label={(done ? m.day_row_done : m.day_row_open)({ title: item.title })}

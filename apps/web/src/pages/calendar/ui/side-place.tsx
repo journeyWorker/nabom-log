@@ -13,7 +13,7 @@ import {
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
-import { AddLine, Button, Pressable, SectionTitle } from "~/shared/ui/index.ts";
+import { AddLine, Button, GripMark, Pressable, SectionTitle } from "~/shared/ui/index.ts";
 
 /**
  * What is beside the day from 600px when no plan is open there: the to-dos not put on a day yet, the ones of an event under
@@ -77,17 +77,16 @@ export function SidePlace({
           floating?.item.id === item.id && "opacity-40",
         )}
       >
-        <Pressable
-          aria-label={m.plan_side_grip({ title: item.title })}
+        {/* the handle a finger or a mouse carries the row by, onto the hours (it is no button: a press does nothing, and the
+            keyboard and a reader hold the row by its title, then press an hour) */}
+        <span
+          aria-hidden
+          data-slot="row-grip"
           {...drag.grip(item)}
-          className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-muted-foreground"
+          className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground"
         >
-          <span aria-hidden className="grid grid-cols-2 gap-0.5">
-            {Array.from({ length: 6 }, (_, at) => (
-              <span key={at} className="size-1 rounded-full bg-current" />
-            ))}
-          </span>
-        </Pressable>
+          <GripMark />
+        </span>
         <Pressable
           aria-label={m.plan_todo_open({ title: item.title })}
           onClick={() => void actions.checkSomeday(item)}

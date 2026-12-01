@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="31.156290833">
+    <testsuite name="apps/web/test/list-order-browser.test.ts" timestamp="2026-12-01T08:23:52.129Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="31.156290833">
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again" time="9.243963583">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.11: Tab reaches the first row&apos;s 아래로 and Enter moves it one down, the focus staying on it" time="1.233784916">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the days that are coming &gt; schedule.list-order.12: a red day has no handle and no buttons in the sheet; the events and plans have both" time="1.425854333">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, carried out it widens nothing that scrolls, and let go on an hour is put at that hour" time="7.697423792">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.14: a row let go where nothing is goes back and nothing changes" time="4.867924667">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.15: at 384px a row of 언젠가 has its handle, and carried it changes the order" time="5.072530458">
+        </testcase>
+    </testsuite>
+</testsuites>

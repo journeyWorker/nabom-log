@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:24:06.277568Z",
+  "attachments": [
+    {
+      "case": "the order of a list (D100) > schedule.list-order.05: the routines and the emotions take an order that leaves some out: the rest stand after them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/unit.xml",
+      "sha256": "c24bd21db60609536c78508a5d80c5700da6b985cde82e6cb16d58cc24a6661d"
+    }
+  ],
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "8d5fb61917c0db2de0df0d34b75719fb0f7f2983",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 47,
+  "scenario_id": "schedule.list-order.05",
+  "schema": 1,
+  "staging_id": "bf39ed13",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

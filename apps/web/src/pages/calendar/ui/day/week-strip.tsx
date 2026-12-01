@@ -72,8 +72,9 @@ export function WeekStrip({
             }
             aria-current={chosen ? "date" : undefined}
             onClick={() => onPick(day)}
+            /* 8px inside the edge above and below: the chosen day's 2px ink line runs clear of the weekday and of the face */
             className={cx(
-              "group flex min-h-20 min-w-target flex-col items-center justify-center gap-1 rounded-control",
+              "group flex min-w-target flex-col items-center justify-center gap-0.5 rounded-control py-2",
               chosen && "selected-mark",
             )}
           >

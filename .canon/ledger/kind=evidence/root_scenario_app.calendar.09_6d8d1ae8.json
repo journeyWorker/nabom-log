@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "FinalFixes",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T04:25:03.184335Z",
+  "attachments": [
+    {
+      "case": "app.calendar.09: what a day tile holds fits in it > app.calendar.09: at 390×740 no tile has more in it than its height holds, and the places and +N do not touch",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/cal-junit-2.xml",
+      "sha256": "b27b7fefe1e66ecd83b0f5a8812ef39b6a8071b62e17f5128a16423b08dd013c"
+    },
+    {
+      "case": "app.calendar.09: what a day tile holds fits in it > app.calendar.09: at 690×740 no tile has more in it than its height holds, and the places and +N do not touch",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/cal-junit-2.xml",
+      "sha256": "b27b7fefe1e66ecd83b0f5a8812ef39b6a8071b62e17f5128a16423b08dd013c"
+    },
+    {
+      "case": "app.calendar.09: what a day tile holds fits in it > app.calendar.09: at 390×844 no tile has more in it than its height holds, and the places and +N do not touch",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/cal-junit-2.xml",
+      "sha256": "b27b7fefe1e66ecd83b0f5a8812ef39b6a8071b62e17f5128a16423b08dd013c"
+    }
+  ],
+  "code_tree": "f90df1c192b583c433400183139a139fc74a2892",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test/calendar-layout-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed alone (27/27, twice); one case failed only when run beside overlays-browser"
+  },
+  "evidence_sha": "0ce624f8e32a4d6305637b7842f1712f7935f419",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 174,
+  "scenario_id": "app.calendar.09",
+  "schema": 1,
+  "staging_id": "0c102b9d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

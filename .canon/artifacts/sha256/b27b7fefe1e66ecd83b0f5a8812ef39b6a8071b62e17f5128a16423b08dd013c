@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="27" failures="0" errors="0" time="81.7495195">
+    <testsuite name="apps/web/test/calendar-layout-browser.test.ts" timestamp="2026-12-01T04:24:54.697Z" hostname="journeyMac16.local" tests="27" failures="0" errors="0" skipped="0" time="81.7495195">
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the months fill the window between the head and the tab bar &gt; app.calendar.01: at 390×844 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll" time="3.324089292">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the months fill the window between the head and the tab bar &gt; app.calendar.01: at 390×740 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll" time="2.021502">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: a month is as high as its weeks &gt; app.calendar.07: a month of five weeks and one of six have the same tile, and the six is one row higher" time="3.882691084">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: a month is as high as its weeks &gt; app.calendar.07: five weeks of the month are in the window and the next month begins under them" time="1.853803666">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×740 no tile has more in it than its height holds, and the places and +N do not touch" time="1.96351025">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 690×740 no tile has more in it than its height holds, and the places and +N do not touch" time="1.776559459">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×844 no tile has more in it than its height holds, and the places and +N do not touch" time="1.988941125">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.10: a day tile is never lower than 96px &gt; app.calendar.10: in a window too short for five weeks of 96px a month is higher than the window and the calendar scrolls" time="1.749956333">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.11: the face of a day&apos;s emotion stays in its cell &gt; app.calendar.11: at 840px, where the calendar column is 328px and a cell 44px wide, no cell has its number or its emotion face going out at its right" time="1.952260083">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.24: no empty row between two months &gt; app.calendar.24: one month ends where the next begins, with its name and the room under it and no empty row between" time="2.030383542">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.12: the months are one scroll &gt; app.calendar.12: scrolling down to the next month names it in the head and in the address, and nothing is empty on the way" time="2.166624083">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.13: a swipe across turns one month &gt; app.calendar.13: a move of 180px to the left puts the next month&apos;s name and then its first week under the weekday names" time="2.3015225">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.25: a move that is more down than across does not turn the month &gt; app.calendar.25: a move that is more down than across does not turn the month" time="2.597767125">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.14: a day is chosen from the same calendar &gt; app.calendar.14: the calendar in the page that writes a plan has the tile of the calendar tab and a window of its own" time="2.10224875">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 390×844 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="2.000363458">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 360×740 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="2.081028208">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 840×900 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="1.984555042">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 360×740 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="2.266002833">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 390×844 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="1.898823417">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: › puts the next month&apos;s name under the weekday names, and ‹ puts this one back" time="3.432762208">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: 오늘 from months away brings the calendar back to this month" time="2.365053167">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.30: a refresh stands on the month of the address &gt; app.calendar.30: after the calendar was scrolled from 2027-01 to 2027-02, four refreshes in a row leave the month and the address as they were" time="10.566431208">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.30: a refresh stands on the month of the address &gt; app.calendar.30: after the calendar was scrolled from 2027-01 to 2026-12, four refreshes in a row leave the month and the address as they were" time="10.835586333">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.33: a navigation does not put the calendar back &gt; app.calendar.33: a day pressed (the address changes) the moment the calendar was scrolled to the next month leaves the calendar on that month" time="3.019724042">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.31: a calendar that is chosen from has the head of the tab &gt; app.calendar.31: the month, ‹ › and 오늘 are over it, and › moves the window to the next month" time="2.725155667">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.32: the name of another year is one line &gt; app.calendar.32: at 390px the head of 2027년 7월 is one line and everything in it is inside the window" time="1.868159125">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.32: the name of another year is one line &gt; app.calendar.32: at 360px the head of 2027년 7월 is one line and everything in it is inside the window" time="1.917745208">
+        </testcase>
+    </testsuite>
+</testsuites>

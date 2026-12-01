@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "FinalFixes",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T04:25:03.184335Z",
+  "attachments": [
+    {
+      "case": "app.calendar.30: a refresh stands on the month of the address > app.calendar.30: after the calendar was scrolled from 2027-01 to 2027-02, four refreshes in a row leave the month and the address as they were",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/cal-junit-2.xml",
+      "sha256": "b27b7fefe1e66ecd83b0f5a8812ef39b6a8071b62e17f5128a16423b08dd013c"
+    },
+    {
+      "case": "app.calendar.30: a refresh stands on the month of the address > app.calendar.30: after the calendar was scrolled from 2027-01 to 2026-12, four refreshes in a row leave the month and the address as they were",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/cal-junit-2.xml",
+      "sha256": "b27b7fefe1e66ecd83b0f5a8812ef39b6a8071b62e17f5128a16423b08dd013c"
+    }
+  ],
+  "code_tree": "f90df1c192b583c433400183139a139fc74a2892",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test/calendar-layout-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed alone (27/27, twice); one case failed only when run beside overlays-browser"
+  },
+  "evidence_sha": "0ce624f8e32a4d6305637b7842f1712f7935f419",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 184,
+  "scenario_id": "app.calendar.30",
+  "schema": 1,
+  "staging_id": "06bf8df9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

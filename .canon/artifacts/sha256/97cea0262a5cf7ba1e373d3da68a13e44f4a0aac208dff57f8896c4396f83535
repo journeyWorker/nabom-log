@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="101" failures="0" errors="0" time="86.462977585">
+    <testsuite name="apps/web/test/avara-shell-dom.test.tsx" timestamp="2026-12-01T04:20:03.956Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.304918125">
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.design.64: a sheet stands on the soft keyboard &gt; app.design.64: with the keyboard up over 300px the sheet is lifted by 300px and is at most 90% of what is left; down again, it is on the foot" time="0.114714125">
+        </testcase>
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.design.66: toasts do not pile up &gt; app.design.66: three toasts in a row show two, one above the other, each read as a status" time="0.005835833">
+        </testcase>
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.design.67: the time picker is chosen with the keyboard alone and read by a reader &gt; app.design.67: Tab reaches 오전·오후, 시 and 분; ArrowDown on 시 makes 9:00 10:00, and each column reads its chosen line" time="0.09754475">
+        </testcase>
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.design.67: the time picker is chosen with the keyboard alone and read by a reader &gt; app.design.67: a press on a line chooses it, as the finger does" time="0.006216084">
+        </testcase>
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.design.67: the time picker is chosen with the keyboard alone and read by a reader &gt; app.design.67: the time sheet opens on 시 and is read as its title and the time it holds (시작, 오전 10시), and the lines are read only inside their columns" time="0.042575833">
+        </testcase>
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.day.38: while 시 is rolled the line passing the middle is bold at the next frame, before the roll stops; the time is taken when it stops" time="0.012066334">
+        </testcase>
+        <testcase classname="apps/web/test/avara-shell-dom.test.tsx" name="app.design.68: a button that waits keeps its focus and takes no second press &gt; app.design.68: 저장 pressed from the keyboard goes faint and busy, keeps the focus, and Enter again sends nothing more" time="0.02457">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/data-onboarding.test.ts" timestamp="2026-12-01T04:20:03.959Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.109296917">
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.03: the start of an empty month &gt; data.onboarding.03: an empty month is the grid and nothing else: no line under it, no sentence" time="0.051788125">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.04: the past has no start &gt; data.onboarding.04: last month, empty as it is, has no 오늘 일정 추가" time="0.0068485">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가" time="0.007916125">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.06: a plan put off from a day is in the list, with the day it was put off from" time="0.003426833">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.07: no routine line, and 루틴 만들기 once" time="0.002745292">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.08: a routine of today makes its line appear" time="0.003556542">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.09: a day with nothing in an account that has plans &gt; data.onboarding.09: the empty day&apos;s cell reads as its date alone and draws no place" time="0.006271542">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.10: the quiet of an empty month &gt; data.onboarding.10: a past month with no plan says nothing in the calendar or on the growth tab" time="0.006990292">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.11: the way into the restore &gt; data.onboarding.11: the calendar of a first month has no way into the restore: it is in the settings" time="0.011370625">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.12: a month that could not be read &gt; data.onboarding.12: the reason and 다시 시도 are there, the starts are not" time="0.0069305">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-dom.test.tsx" timestamp="2026-12-01T04:20:03.962Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="15.5131465">
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다 &gt; app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다" time="1.667132125">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다 &gt; app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다" time="1.101342666">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다 &gt; app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다" time="1.020409917">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다 &gt; app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다" time="1.561143667">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다 &gt; app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다" time="0.865724625">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다 &gt; app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다" time="0.838245625">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다 &gt; app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다" time="0.940258709">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="일정 적기: the title&apos;s 완료 and a finger put on the calendar take the focus from the title, so the keyboard leaves the whole month in sight; nothing is made (QA P3-4 of 2026.12.01-1)" time="1.327251416">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.22: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다 &gt; app.calendar.22: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다" time="0.871378083">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다 &gt; app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다" time="0.857616708">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="0.889919916">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="0.971844833">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="0.797632083">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다 &gt; app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다" time="0.03363475">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="a calendar that is chosen from says the month in its head once: that month&apos;s own line keeps its room and says nothing" time="0.888885375">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="the calendar tab says the month in its head once: the month in the window has its line&apos;s room and no name in it (C-17)" time="0.875432208">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-quiet-dom.test.tsx" timestamp="2026-12-01T04:20:03.964Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="3.035194">
+        <testcase classname="apps/web/test/day-quiet-dom.test.tsx" name="a day that has not come &gt; its routines are dotted places that cannot be pressed, nothing says the day has not come, and there is no door to the look back" time="2.131634792">
+        </testcase>
+        <testcase classname="apps/web/test/day-quiet-dom.test.tsx" name="the routines&apos; line while a write waits with no connection &gt; the words come under the line when the press is made, and the circles stay" time="0.898783042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/growth-last-seen-dom.test.tsx" timestamp="2026-12-01T04:20:03.964Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="5.268743291">
+        <testcase classname="apps/web/test/growth-last-seen-dom.test.tsx" name="성장 &amp; 사진첩 opened with no connection &gt; a read that was never made does not turn the month&apos;s counts into an error: they show as last seen, said by the status slot as the other tabs say it" time="5.260097417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/growth-moods-dom.test.tsx" timestamp="2026-12-01T04:20:03.965Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="2.353044084">
+        <testcase classname="apps/web/test/growth-moods-dom.test.tsx" name="insight.growth.12: the moods of a month name the emotions the person added &gt; insight.growth.12: with the list read before 산책 was added, the card is held, the list is read again, and 산책 has its emoji and its name" time="2.344427333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/image-viewer-reading-dom.test.tsx" timestamp="2026-12-01T04:20:03.965Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.202481459">
+        <testcase classname="apps/web/test/image-viewer-reading-dom.test.tsx" name="the large view of three photos as a reader hears it &gt; the layer is named 사진 alone, and the place of the photo is one sentence in the live region, changed as it moves" time="0.2016065">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/insight-web.test.ts" timestamp="2026-12-01T04:20:03.965Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.027770917">
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.banner.10: a month has its own numbers &gt; insight.banner.10: the plans of last month are not counted in this month" time="0.001917709">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.08: the numbers of a month &gt; insight.growth.08: each month shows the line of its own counts" time="0.019022291">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: the reason and 다시 시도 take the place of the cards" time="0.001982667">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.09: the growth tab that could not be read &gt; insight.growth.09: a month whose counts were read earlier shows them, not the reason, when only another read fails" time="0.000506708">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.10: the first month of an account &gt; insight.growth.10: one start, 오늘 일정 추가, and no card" time="0.001655375">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.growth.11: an empty month of an account that has records &gt; insight.growth.11: no card, no sentence and no start" time="0.000599042">
+        </testcase>
+        <testcase classname="apps/web/test/insight-web.test.ts" name="insight.moments.05: a card opens its day &gt; insight.moments.05: pressing it goes to the day&apos;s month and date, marked as coming from the growth tab" time="0.000992083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/last-seen-cause-dom.test.tsx" timestamp="2026-12-01T04:20:03.966Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="7.0706545">
+        <testcase classname="apps/web/test/last-seen-cause-dom.test.tsx" name="the calendar last seen says why it could not be read again &gt; the server answers the reads with a 5xx: 불러오지 못했어요, and nothing of a connection" time="5.060432584">
+        </testcase>
+        <testcase classname="apps/web/test/last-seen-cause-dom.test.tsx" name="the calendar last seen says why it could not be read again &gt; no answer comes to the reads while the browser says it is online: 연결이 없어요" time="2.006061834">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layout-dom.test.tsx" timestamp="2026-12-01T04:20:03.966Z" hostname="journeyMac16.local" tests="23" failures="0" errors="0" skipped="0" time="16.401133708">
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.01: a window 412px wide is one column with the tabs under it &gt; app.layout.01: a window 412px wide is one column with the tabs under it" time="1.783548292">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.02: a phone on its side is one column and the tabs stand beside the screen &gt; app.layout.02: a phone on its side is one column and the tabs stand beside the screen" time="0.971489458">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under &gt; app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under" time="0.016626834">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="from 600px a 560px main column stands against the one beside it, the pair in the middle of the window, within the room the shell keeps over the heads (C-16)" time="0.011394417">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="from 600px every tab&apos;s head has the same room over it, so changing tabs does not move the head (C-16)" time="3.731293291">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="a main column that is a month grid is not held to 560px" time="0.011566417">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.04: a window under 480px tall is one column whatever its width &gt; app.layout.04: a window under 480px tall is one column whatever its width" time="0.012277417">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="the soft keyboard over a phone held upright leaves the tabs under the screen: a window made low by it is not short (D81, QA P2-3 of 2026.12.01-1)" time="0.728701209">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.05: from 840px the side column is 360 to 400px and from 1200px there are three columns, the first 320px &gt; app.layout.05: from 840px the side column is 360 to 400px and from 1200px there are three columns, the first 320px" time="0.013123875">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge &gt; app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge" time="0.594711208">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played &gt; app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played" time="0.8795445">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.08: the gear stands at the foot of the side navigation, and the growth head does not draw it a second time &gt; app.layout.08: the gear stands at the foot of the side navigation, and the growth head does not draw it a second time" time="0.590584042">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle &gt; app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle" time="0.771485917">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.10: where a small window stands &gt; app.layout.10: beside what was pressed, to its right when there is room, else to its left, else in the middle, and never nearer the edge than 24px" time="0.0113855">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.10: where a small window stands &gt; app.layout.10: from the pressed thing&apos;s top down in the upper half, from its bottom up in the lower, and in the middle on the foot when nothing was pressed" time="0.010587125">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable &gt; app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable" time="0.617670917">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.12: Esc closes the dialog and the focus goes back to the gear &gt; app.layout.12: Esc closes the dialog and the focus goes back to the gear" time="0.629419458">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.13: under 600px the same screen is a page, and Esc does not close it &gt; app.layout.13: under 600px the same screen is a page, and Esc does not close it" time="0.576709542">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.14: a form that was a whole screen is a dialog from 600px: the same page element with a style for it &gt; app.layout.14: a form that was a whole screen is a dialog from 600px: the same page element with a style for it" time="0.806857084">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element &gt; app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element" time="0.992086458">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open &gt; app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open" time="0.013770625">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.17: folding and unfolding keeps the chosen day: the day&apos;s screen is the same element and the tab the same &gt; app.layout.17: folding and unfolding keeps the chosen day: the day&apos;s screen is the same element and the tab the same" time="0.74256575">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar &gt; app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar" time="1.875194916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/region-found-dom.test.tsx" timestamp="2026-12-01T04:20:03.968Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="2.1072345">
+        <testcase classname="apps/web/test/region-found-dom.test.tsx" name="동네 찾기 as a reader hears it &gt; 마포 is said as 동네 1개를 찾았어요 without being drawn, and words that name nothing as 찾는 동네가 없어요" time="2.101850667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabs-dom.test.tsx" timestamp="2026-12-01T04:20:03.968Z" hostname="journeyMac16.local" tests="27" failures="0" errors="0" skipped="0" time="26.950096042">
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit &gt; app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit" time="1.610320375">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.02: a tab&apos;s name is never cut: the bar grows with the text and a name breaks at its space &gt; app.tabs.02: a tab&apos;s name is never cut: the bar grows with the text and a name breaks at its space" time="0.748743542">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.03: the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen &gt; app.tabs.03: the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen" time="3.745239917">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.04: on a screen where a person writes the bar goes 90px down and out, cannot be reached and takes no room, and comes back 100ms after it is gone &gt; app.tabs.04: on a screen where a person writes the bar goes 90px down and out, cannot be reached and takes no room, and comes back 100ms after it is gone" time="2.7633175">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab &gt; app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab" time="0.757185917">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.06: what a tab kept is not kept for the next launch: the app closed and opened again opens the day tab at today &gt; app.tabs.06: what a tab kept is not kept for the next launch: the app closed and opened again opens the day tab at today" time="1.337283667">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.07: a tab keeps how far it was scrolled and goes back to it &gt; app.tabs.07: a tab keeps how far it was scrolled and goes back to it" time="0.76163975">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month &gt; app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month" time="0.89942425">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.09: the tab that stands pressed at its first screen moves nothing: no new place in the history, no new address &gt; app.tabs.09: the tab that stands pressed at its first screen moves nothing: no new place in the history, no new address" time="1.014420041">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.10: the day tab pressed on another day goes back to today, and a screen that was scrolled goes to its top &gt; app.tabs.10: the day tab pressed on another day goes back to today, and a screen that was scrolled goes to its top" time="0.788358125">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.11: the growth tab has the month&apos;s numbers and no photos, the album has the days kept and no numbers &gt; app.tabs.11: the growth tab has the month&apos;s numbers and no photos, the album has the days kept and no numbers" time="0.624653292">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.12: a month of the album with nothing kept has one line and nothing else &gt; app.tabs.12: a month of the album with nothing kept has one line and nothing else" time="0.580876334">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.13: an entered screen has the way back as an arrow at its left, never a chevron &gt; app.tabs.13: an entered screen has the way back as an arrow at its left, never a chevron" time="2.904959041">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.14: a screen opened by its address has its way back to the place above it &gt; app.tabs.14: a screen opened by its address has its way back to the place above it" time="0.919126916">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.15: the back key goes to the tab that was before: calendar, growth, album and back twice &gt; app.tabs.15: the back key goes to the tab that was before: calendar, growth, album and back twice" time="0.929966625">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.16: the last line of a screen keeps the bar&apos;s height, its distance from the foot and 16px clear &gt; app.tabs.16: the last line of a screen keeps the bar&apos;s height, its distance from the foot and 16px clear" time="0.6605565">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.17: the room under the last line and the bar itself both stand on the phone&apos;s safe area &gt; app.tabs.17: the room under the last line and the bar itself both stand on the phone&apos;s safe area" time="0.670843917">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.18: from 840px the tabs stand beside the screen in a column and there is no bar under it &gt; app.tabs.18: from 840px the tabs stand beside the screen in a column and there is no bar under it" time="0.8908105">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.19: folding and unfolding changes where the tabs stand and not which one is lit &gt; app.tabs.19: folding and unfolding changes where the tabs stand and not which one is lit" time="0.879948791">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.20: a screen entered from a tab keeps that tab lit, and the tab keeps it as what it last showed &gt; app.tabs.20: a screen entered from a tab keeps that tab lit, and the tab keeps it as what it last showed" time="0.768706833">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.21: the gear opens the settings, and the settings are one screen with what the menu held: the routines, the emotions, the reports, the way out and in, the sign-out &gt; app.tabs.21: the gear opens the settings, and the settings are one screen with what the menu held: the routines, the emotions, the reports, the way out and in, the sign-out" time="0.642430125">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.22: from 840px the gear is at the foot of the side navigation 16px under the top, the head does not draw it twice, and the side navigation comes first in the Tab order &gt; app.tabs.22: from 840px the gear is at the foot of the side navigation 16px under the top, the head does not draw it twice, and the side navigation comes first in the Tab order" time="0.583417916">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.23: from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes &gt; app.tabs.23: from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes" time="0.708247041">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.24: the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end &gt; app.tabs.24: the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end" time="0.025920458">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.25: a month of the album is named once, in the head: another month that follows is named &gt; app.tabs.25: a month of the album is named once, in the head: another month that follows is named" time="0.017913875">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.26: the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab&apos;s icon is a sun &gt; app.tabs.26: the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab&apos;s icon is a sun" time="0.699139542">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.27: in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen &gt; app.tabs.27: in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen" time="0.011045">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/unsent-place-dom.test.tsx" timestamp="2026-12-01T04:20:03.970Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="7.119263542">
+        <testcase classname="apps/web/test/unsent-place-dom.test.tsx" name="app.offline.25: where the sections say their writes have not gone &gt; app.offline.25: the schedule and the emotion say it in places the page had, which are still there, empty, when the writes have gone" time="4.262590584">
+        </testcase>
+        <testcase classname="apps/web/test/unsent-place-dom.test.tsx" name="app.offline.25: where the sections say their writes have not gone &gt; app.offline.25: the head of 사진 &amp; 일기 says it in the place it has, which is still there, empty, when the photo that was taken off has gone" time="2.085060125">
+        </testcase>
+        <testcase classname="apps/web/test/unsent-place-dom.test.tsx" name="app.offline.25: where the sections say their writes have not gone &gt; app.offline.25: a routine stuck with no connection is said in the place the band holds under its line to write one, and the band is the same when the words go (QA P1-1 of 2026.12.01-1)" time="0.767454458">
+        </testcase>
+    </testsuite>
+</testsuites>

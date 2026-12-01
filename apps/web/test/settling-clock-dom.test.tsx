@@ -45,9 +45,12 @@ scenario(
     await user.click(
       await screen.findByRole("button", { name: m.someday_place({ title: SHOES }) }),
     );
-    // the reads on the screen were made at the clock as it was; now it is an hour behind them
-    const real = Date.now.bind(Date);
-    vi.spyOn(Date, "now").mockImplementation(() => real() - 3_600_000);
+    // the reads on the screen were made at the clock as it was; now it is an hour behind them and goes on from there. The
+    // clock goes on by `performance.now()`, not by `Date.now()`: under a run's clock (`NABOM_TEST_NOW`) `Date` is a proxy
+    // whose `now` reads the very function this replaces, and the two would call each other for ever
+    const back = Date.now() - 3_600_000;
+    const from = performance.now();
+    vi.spyOn(Date, "now").mockImplementation(() => back + Math.round(performance.now() - from));
     await user.click(
       await screen.findByRole("button", {
         name: m.plan_place_slot({ hour: `${m.time_pm()} 2시` }),

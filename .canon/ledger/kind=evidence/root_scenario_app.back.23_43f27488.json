@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T14:35:18.074461Z",
+  "attachments": [
+    {
+      "case": "app.back.23: 나가기는 한 번만 막기를 지난다 > app.back.23: 같은 쓰기 화면이 남는 옆 줄로 나가기를 한 뒤 다시 적던 것이 있으면 다음 옆 줄도 나가기 확인 창을 연다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back-review/red-23.xml",
+      "sha256": "f6f0e56b4ee1d6e553841d17cd6c5c81b55b0e5ed21d75d926f112fc24c2f15c"
+    }
+  ],
+  "code_tree": "40a6ecb741fc37d7d7e19239ec66b7a4dc2be755",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/red-23.xml"
+  },
+  "evidence_sha": "b417110bbc4d82a966296f2cd583c310df078f8d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 54,
+  "scenario_id": "app.back.23",
+  "schema": 1,
+  "staging_id": "e5259428",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

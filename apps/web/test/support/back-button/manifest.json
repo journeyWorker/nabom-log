@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "nabom test back button",
+  "version": "1",
+  "description": "Presses the browser's own back and forward for a tab of a browser test (support/browser.ts).",
+  "permissions": ["tabs", "debugger"],
+  "background": { "service_worker": "worker.js" }
+}

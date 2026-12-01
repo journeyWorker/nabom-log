@@ -209,3 +209,102 @@ Feature: 열린 층과 뒤로가기
     Given 1024px에서 이벤트 적기 화면을 주소로 바로 열어 제목에 길을 더 적었고 그 앞은 탭의 빈 페이지뿐이다
     When 캘린더 탭을 눌러 확인 창이 뜨면 뒤로를 누르고, 다시 캘린더 탭을 눌러 나가기를 누른다
     Then 확인 창은 항목 하나를 올리고 뒤로는 창만 닫아 쓰기 화면과 글이 남으며 나가기 뒤 캘린더는 쓰기 화면 바로 다음의 마지막 항목이다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:12Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F5
+  @app.back.20
+  Scenario: 층이 열린 채 앱이 같은 기록 위에 다시 그려지면 남은 층의 항목을 지나 원래 화면에 서고 그 뒤에 연 층도 항목이 있으며 뒤로가기에 닫힌다
+    Given /layers에서 시트를 열어 항목이 한 칸 올랐다
+    When 시트의 다시 그리기로 앱이 같은 기록 위에 다시 그려진 뒤 시트를 다시 열고 뒤로를 누른다
+    Then 다시 그린 앱은 층 없이 기록 위치가 처음과 같고 다시 연 시트는 항목을 하나 올리며 뒤로가 시트만 닫아 기록 위치가 처음과 같다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:18Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F4
+  @app.back.21
+  Scenario: 확인 창을 닫지 않고 그 단추로 다른 화면을 열면 그 화면이 확인 창의 항목을 이어받고 뒤로가기 한 번이 확인 창 없는 앞 화면이다
+    Given /layers에서 떠나는 확인 창을 열어 항목이 한 칸 올랐다
+    When 확인 창을 닫지 않는 보내기로 /page를 연 뒤 뒤로를 누른다
+    Then /page는 확인 창의 항목 자리에 있어 그 뒤 항목이 없고 뒤로 한 번이 확인 창 없는 /layers의 처음 기록 위치다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:23Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F1
+  @app.back.22
+  Scenario: 해냄 장면이 사라지는 동안의 두 번째 누름, Esc 뒤의 누름, 단추 뒤의 뒤로가기는 장면을 한 번만 닫고 고른 길 하나만 간다
+    Given /layers에서 해냄 장면을 열 수 있다
+    When 돌아보기 바로 뒤 나중에를, Esc 바로 뒤 돌아보기를, 나중에 바로 뒤 뒤로를 누른다
+    Then 돌아보기만 한 번, 닫기는 두 번 불리고 장면은 매번 닫히며 기록 위치는 처음과 같다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:28Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F6
+  @app.back.23
+  Scenario: 같은 쓰기 화면이 남는 옆 줄로 나가기를 한 뒤 다시 적던 것이 있으면 다음 옆 줄도 나가기 확인 창을 연다
+    Given /rows/1에서 제목에 산책을 적었다
+    When 옆 줄을 눌러 확인 창이 뜨면 나가기를 누르고 남은 쓰기 화면에서 옆 줄을 다시 누른다
+    Then 나가기 뒤 /rows/2에 같은 글이 남아 있고 다시 누른 옆 줄은 나가기 확인 창을 연다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:33Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F3
+  @app.back.24
+  Scenario: 시트 위의 확인 창이 시트만 닫으면 확인 창은 열려 있고 항목이 하나이며 뒤로가기 한 번이 확인 창을 닫고 원래 기록 위치다
+    Given /layers에서 시트와 그 위의 확인 창을 열어 항목이 두 칸 올랐다
+    When 확인 창의 시트 닫기를 누르고 뒤로를 누른다
+    Then 시트만 닫히고 확인 창은 열린 채 항목이 한 칸이며 뒤로가 확인 창을 닫아 기록 위치가 처음과 같다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:38Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:sheet-back.F1
+  @app.back.25
+  Scenario: 보내는 동안 닫히지 않는 확인 창에서 뒤로가기를 누르면 확인 창과 그 항목이 그대로이고 확인 창이 끝난 뒤 기록 위치는 처음과 같다
+    Given /layers에서 기다리는 확인 창을 열어 보내기를 눌렀다
+    When 뒤로를 누르고 끝내기를 누른다
+    Then 뒤로 뒤에도 확인 창과 그 항목이 그대로이고 끝내기 뒤 확인 창이 닫혀 기록 위치가 처음과 같다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:43Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:sheet-back.F2
+  @app.back.26
+  Scenario: 엄격 모드로 두 번 그려지는 앱의 첫 프레임에 열린 층은 규칙이 자식보다 늦게 서도 항목을 하나 올리고 뒤로가기에 닫힌다
+    Given 라우터가 화면을 미리 읽어 층이 앱의 첫 프레임에 열리고 앱은 엄격 모드로 그려진다
+    When 앱을 그리고 뒤로를 누른다
+    Then 층의 항목이 하나 올라 기록이 한 칸 늘고 뒤로가 층만 닫아 주소가 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:49Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F5
+  @app.back.27
+  Scenario: 기록에 앞 항목이 없는 층의 항목에서 앱이 열리면 물러서지 못하는 걸음을 기다리지 않고 그 항목에서 층을 지우며 앱의 이동이 그대로 간다
+    Given 창의 기록이 층의 항목 하나뿐이다
+    When 앱을 그리고 다른 주소로 간다
+    Then 앱은 그 항목에서 층을 지우고 다른 주소로 간다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:29:54Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:sheet-back.F7
+  @app.back.28
+  Scenario: 누름 없이 항목을 올린 화면에서 브라우저의 뒤로는 그 문서의 항목을 모두 건너뛰고 앞 페이지로 간다
+    Given 앱의 첫 화면이 누름 없이 같은 문서의 항목을 하나 올렸다
+    When 브라우저의 뒤로를 누른다
+    Then Chrome의 뒤로 단추처럼 그 문서의 항목을 모두 건너뛰어 탭의 빈 페이지로 간다

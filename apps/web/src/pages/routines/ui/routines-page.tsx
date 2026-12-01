@@ -1,5 +1,5 @@
 import { useCanGoBack, useNavigate, useRouter, type NavigateOptions } from "@tanstack/react-router";
-import { isPlannedDay, NAME_MAX, stickerOn } from "@nabom/domain";
+import { NAME_MAX } from "@nabom/domain";
 import { useMemo, useState } from "react";
 import {
   archivedRoutines,
@@ -11,16 +11,16 @@ import {
 } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { euro } from "~/shared/lib/josa.ts";
-import { addDays, formatShort, monthOf, todayOf, weekStartOf } from "~/shared/lib/dates.ts";
+import { formatShort, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { openerProps, useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import { IconPlus } from "~/shared/ui/art/index.ts";
+import { IconArrowRight } from "~/shared/ui/art/index.ts";
 import {
   AddLine,
   AppBar,
   BottomSheet,
   DrawerTitle,
   ErrorState,
-  Pressable,
+  Item,
   ReorderList,
   SectionTitle,
   Skeleton,
@@ -30,37 +30,11 @@ import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { ArchivedList } from "./archived-list.tsx";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { RestList } from "./rest-list.tsx";
-import { RoutineListRow, type WeekMark } from "./routine-list-row.tsx";
-
-function PlusRow({
-  label,
-  opener,
-  onClick,
-}: {
-  readonly label: string;
-  /** What names the row for the focus to come back to when the page it opens is left. */
-  readonly opener: string;
-  readonly onClick: () => void;
-}) {
-  return (
-    <Pressable
-      {...openerProps(opener)}
-      onClick={onClick}
-      className="group flex h-row items-center gap-3 self-start rounded-full pr-4 text-body text-primary-text"
-    >
-      <span className="flex size-target items-center justify-center">
-        <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-75 ease-out group-active:scale-92 motion-reduce:transition-none">
-          <IconPlus size={20} />
-        </span>
-      </span>
-      {label}
-    </Pressable>
-  );
-}
+import { RoutineListRow } from "./routine-list-row.tsx";
 
 /**
- * 루틴: the routines in the person's order, each with this week's stickers (open one to change its name, color and
- * weekdays, rest it or archive it; move it up or down), the line to write the next one on at the list's end (D70), the
+ * 루틴: the routines in the person's order (open one to change its name, color and weekdays, rest it or archive it;
+ * move it up or down), the line to write the next one on at the list's end (D70), the
  * rests that are not over, the way to rest, and the archived ones to read. It is a list to look at, as the emotions are,
  * so the tab bar is under it (from 600px a dialog in the middle of the window); it is opened from the day's line of
  * routines and the settings, and its way back goes there. Ending, cancelling or lengthening a rest says so in a toast;
@@ -72,9 +46,7 @@ export function RoutinesPage() {
   const router = useRouter();
   const canGoBack = useCanGoBack();
   const today = todayOf();
-  const weekStart = weekStartOf(today);
-  /* the data of the month of the week's first day holds this month's too: a week that is over two months is read whole */
-  const { data, status, refetch } = useRoutineData(monthOf(weekStart));
+  const { data, status, refetch } = useRoutineData(monthOf(today));
   const actions = useRoutineActions();
   const remember = useRememberOpener();
   useRestoreOpener();
@@ -88,23 +60,6 @@ export function RoutinesPage() {
   const listed = useMemo(() => listedRoutines(data), [data]);
   const archived = useMemo(() => archivedRoutines(data), [data]);
   const groups = useMemo(() => restGroups(data, today), [data, today]);
-  const week = useMemo(
-    () =>
-      new Map(
-        listed.map((routine) => [
-          routine.id,
-          Array.from({ length: 7 }, (_, index): WeekMark => {
-            const day = addDays(weekStart, index);
-            return {
-              day,
-              planned: isPlannedDay(routine, data.rests, day),
-              stuck: stickerOn(data.stickers, routine.id, day) !== undefined,
-            };
-          }),
-        ]),
-      ),
-    [listed, data, weekStart],
-  );
 
   const endRest = (group: RestGroup): void => {
     const names = group.routines.map((routine) => routine.name).join(", ");
@@ -179,7 +134,6 @@ export function RoutinesPage() {
                 {(routine) => (
                   <RoutineListRow
                     routine={routine}
-                    week={week.get(routine.id) ?? []}
                     onOpen={() =>
                       open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
                     }
@@ -207,13 +161,16 @@ export function RoutinesPage() {
                 <RestList groups={groups} today={today} onEnd={endRest} onMore={setAsking} />
               </div>
             </Collapse>
+            {/* the way to the form that rests routines: a line that opens a screen, with the arrow of the settings' lines (D44), not a `+` (it adds to no list here) */}
             {listed.length > 0 && (
-              <PlusRow
-                label={m.routine_rest()}
-                opener="rest"
+              <Item
+                {...openerProps("rest")}
                 onClick={() =>
                   open({ to: "/routines/rest", search: { routine: undefined } }, "rest")
                 }
+                title={m.routine_rest()}
+                actions={<IconArrowRight size={20} className="shrink-0" />}
+                className="mt-2"
               />
             )}
             {archived.length > 0 && <ArchivedList routines={archived} />}

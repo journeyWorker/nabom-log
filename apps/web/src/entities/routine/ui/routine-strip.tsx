@@ -14,6 +14,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { openerProps, useRememberOpener } from "~/shared/lib/opener-focus.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
+import { IconArrowRight } from "~/shared/ui/art/index.ts";
 import { Button, ConfirmDialog, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import { RoutineMark } from "./routine-mark.tsx";
 
@@ -25,10 +26,19 @@ const REST_OPENER = "routine-rest";
 /** The height of the line, whatever it holds (a circle of 44px and the name under it): what is read comes into a place that is there. */
 const LINE = "h-19";
 
-/** The places of the circles while the routines are read. */
-function Placeholders() {
+/** The line under the circles of a day that has not come, which says why they take no press. */
+const NOTE = "h-5";
+
+/** The width of `루틴 →`, the door to the routines at the head of the line: the circles start after it, read or not (`pl-14`), so nothing moves when they come. */
+const DOOR = "w-14";
+
+/** The places of the circles while the routines are read; on a day that has not come, with the room of its note (`h-19` and `h-5`), so the note comes into a place that is there. */
+function Placeholders({ ahead }: { readonly ahead: boolean }) {
   return (
-    <div aria-label={m.common_loading()} className={`flex ${LINE} items-start gap-1 pl-16`}>
+    <div
+      aria-label={m.common_loading()}
+      className={`flex ${ahead ? "h-24" : LINE} items-start gap-1 pl-14`}
+    >
       {[0, 1, 2].map((place) => (
         <div key={place} className="flex w-16 flex-col items-center gap-1">
           <Skeleton className="mt-2 size-mark rounded-full" />
@@ -91,7 +101,7 @@ function Line({
         </Button>
       </div>
     );
-  if (status === "pending") return <Placeholders />;
+  if (status === "pending") return <Placeholders ahead={ahead} />;
   if (listedRoutines(data).length === 0)
     return (
       <div className={`flex ${LINE} items-center`}>
@@ -114,9 +124,11 @@ function Line({
         <Pressable
           {...openerProps(MANAGE_OPENER)}
           onClick={() => leaveFor(MANAGE_OPENER, onManage)}
-          className="flex h-target shrink-0 items-center rounded-chip pr-1 text-label font-bold"
+          className={`flex h-target ${DOOR} shrink-0 items-center gap-0.5 rounded-chip text-label font-bold`}
         >
           {m.routine_section()}
+          {/* it opens a screen: the arrow of the lines that do (the settings' rows, D44) */}
+          <IconArrowRight size={16} className="shrink-0 text-muted-foreground" />
         </Pressable>
         <ul
           ref={edges.ref}
@@ -140,6 +152,9 @@ function Line({
           </Button>
         )}
       </div>
+      {ahead && (
+        <p className={`${NOTE} text-caption text-muted-foreground`}>{m.routine_ahead_note()}</p>
+      )}
       <UnsentMark show={unsent} />
       <RefusalLines messages={reasons} />
       <ConfirmDialog
@@ -170,7 +185,8 @@ function Line({
  * end that has more behind it fades, so the list of routines is never a column that takes the screen from the axis. With
  * no routine at all it is `루틴 만들기` alone; a read that cannot be answered is one sentence and `다시 불러오기` in the
  * same place. A day none of the routines can be stuck on has no line of circles and no sentence. A routine that rests on
- * the day is its mark and takes no press; a day that has not come has its circles dim and unpressed.
+ * the day is its mark and takes no press; a day that has not come has its circles dashed and unpressed, and a line
+ * under them says they can be stuck when the day comes.
  */
 export function RoutineStrip({
   date,

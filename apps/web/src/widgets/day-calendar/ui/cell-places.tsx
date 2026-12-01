@@ -117,9 +117,11 @@ export function CellPlaces({
   return (
     <>
       {titles.length > 0 && (
+        /* 2px in from both sides of the cell's inside (`mx-0.5`, not a full width pushed 2px right): a chip ends 4px in
+           from the cell's edge, clear of the 2px ink line of a chosen cell (`selected-mark`) */
         <span
           aria-hidden
-          className="ml-0.5 hidden w-full min-w-0 flex-col gap-0.5 @[96px]/cell:flex"
+          className="mx-0.5 hidden min-w-0 flex-col gap-0.5 self-stretch @[96px]/cell:flex"
         >
           {titles.map((line) => (
             <span

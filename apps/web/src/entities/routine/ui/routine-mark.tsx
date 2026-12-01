@@ -57,7 +57,9 @@ export function RoutineCircle({
  * One routine of the line over the axis: its circle (44px to press) with its name under it. The circle is the pale face and ring of the
  * routine's color, or its sticker in the same color, darker; a press sticks it or takes it off and asks nothing (but for a sticker that
  * cannot be stuck again, which the strip asks about). A routine that rests on the day is a still mark that takes no press. On a day that has not come the
- * circle is the pale one and does not take a press.
+ * circle is the dashed place of its color and takes no press, and says why (its name for a reader, the strip's line under
+ * the circles for the eye). Nothing is faded: the name stays in the quiet ink. The focus ring is drawn inside the press
+ * area, so the line that scrolls sideways does not cut it.
  */
 export function RoutineMark({
   line,
@@ -74,14 +76,16 @@ export function RoutineMark({
   const landed = useJustChanged(stuck) && stuck;
   const label = resting
     ? m.routine_row_resting({ name: routine.name })
-    : (stuck ? m.routine_row_done : m.routine_row_open)({ name: routine.name });
+    : locked
+      ? m.routine_row_ahead({ name: routine.name })
+      : (stuck ? m.routine_row_done : m.routine_row_open)({ name: routine.name });
   return (
     <li className="shrink-0">
       <Pressable
         aria-label={label}
         disabled={locked || resting}
         onClick={() => onToggle(line)}
-        className="group flex w-16 flex-col items-center rounded-chip disabled:opacity-40"
+        className="group flex w-16 flex-col items-center rounded-chip focus-visible:ring-inset"
       >
         <span className="flex size-target items-center justify-center">
           <span className="grid size-mark place-items-center transition-transform duration-75 ease-out group-active:scale-92 motion-reduce:transition-none *:col-start-1 *:row-start-1">
@@ -94,14 +98,7 @@ export function RoutineMark({
               </span>
             ) : (
               <>
-                {!stuck && (
-                  <span
-                    aria-hidden
-                    data-slot="routine-circle"
-                    style={{ width: MARK, height: MARK }}
-                    className={`rounded-full ring-2 ring-inset ${PALE[routine.color]}`}
-                  />
-                )}
+                {!stuck && <RoutineCircle color={routine.color} ahead={locked} />}
                 <StickerPresence show={stuck}>
                   <StickerStick tilt={tiltOf(sticker?.id ?? routine.id)} play={landed}>
                     <RoutineDot

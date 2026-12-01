@@ -45,7 +45,9 @@ describe("the circle of a routine with no weekday", () => {
   test("routine.anyday.12: a day that has not come shows it dim and a press does nothing", async () => {
     const { user } = await openApp(dayPage(addDays(today, 1)));
     await theDay();
-    const circle = await screen.findByRole("button", { name: m.routine_row_open({ name: WALK }) });
+    // it says why it takes no press: the day has not come
+    const circle = await screen.findByRole("button", { name: m.routine_row_ahead({ name: WALK }) });
+    expect(screen.getByText(m.routine_ahead_note())).toBeTruthy();
     expect((circle as HTMLButtonElement).disabled).toBe(true);
     await user.click(circle);
     await settle(300);

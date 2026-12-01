@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
- * Two things a day's page does not say in words. A day that has not come has the date above it to say so: its line of
- * routines keeps its name and has no sentence about it, and the look back is not behind a door there. And a write that
+ * What a day's page says and does not say in words. A day that has not come has the date above it to say so: its line of
+ * routines keeps its name, its circles say only when they can be stuck, and the look back is not behind a door there. And a write that
  * waits with no connection is said under the routines' line, once the press that made it has been made.
  */
 import { describe, expect, test } from "vite-plus/test";
@@ -20,10 +20,13 @@ describe("a day that has not come", () => {
     await openApp(dayPage(ahead));
     const day = await theDay();
     expect(await within(day).findByRole("button", { name: m.routine_section() })).toBeTruthy();
+    // a circle that takes no press says why, to a reader and in one line under the circles (C-9 of the 2026.12.01-1
+    // review); nothing scolds or says the day cannot be written
     const row = await within(day).findByRole("button", {
-      name: m.routine_row_open({ name: "책 읽기" }),
+      name: m.routine_row_ahead({ name: "책 읽기" }),
     });
     expect(row.hasAttribute("disabled")).toBe(true);
+    expect(within(day).getByText(m.routine_ahead_note())).toBeTruthy();
     expect(day.textContent).not.toMatch(/아직 오지 않은/);
     expect(day.textContent).not.toMatch(/남길 수 없/);
     expect(within(day).queryByRole("button", { name: m.day_face_add() })).toBeNull();

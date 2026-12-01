@@ -5,6 +5,8 @@
   "routine_row_done": "{name}, 함",
   "routine_row_open": "{name}, 안함",
   "routine_row_resting": "{name}, 쉬는 중",
+  "routine_row_ahead": "{name}, 그날이 되면 붙일 수 있어요",
+  "routine_ahead_note": "그날이 되면 붙일 수 있어요",
   "routine_rest_mark": "쉼",
   "routine_make": "루틴 만들기",
   "routine_unread": "루틴을 못 불러왔어요.",

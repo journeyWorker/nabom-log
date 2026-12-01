@@ -30,7 +30,8 @@ const MOVE =
  * Asks before what cannot be undone: Avara's `modal` (confirmation) on Radix `AlertDialog`. A small card in the middle
  * with the mark of a warning on a `destructive` tint, the title that names the act and the object, the line of what is
  * lost, and the buttons: each act repeats its verb, and the way out is one button that changes nothing. One act stands
- * beside the way out, as Avara has it; two acts (this day only, all of them) are stacked full width, each with its line.
+ * beside the way out, as Avara has it, in two columns of one width (the two answers weigh the same); two acts (this day
+ * only, all of them) are stacked full width, each with its line.
  *
  * It is an alert dialog: the focus goes to the card (not to a button that does the act), stays inside and goes back to
  * what had it, Esc and the way out close it, and a press outside the card does not (a question that is asked is
@@ -49,7 +50,7 @@ export function ConfirmDialog({
   const side = actions.length === 1 && actions[0]?.detail === undefined;
   const cancel = (
     <AlertDialog.Cancel asChild>
-      <Button variant={side ? "outline" : "ghost"} size="touch" className="w-full flex-1">
+      <Button variant={side ? "outline" : "ghost"} size="touch" className="w-full">
         {cancelLabel}
       </Button>
     </AlertDialog.Cancel>
@@ -82,10 +83,10 @@ export function ConfirmDialog({
               </AlertDialog.Description>
             )}
           </div>
-          <div className={side ? "flex w-full gap-3" : "flex w-full flex-col gap-3"}>
+          <div className={side ? "grid w-full grid-cols-2 gap-3" : "flex w-full flex-col gap-3"}>
             {side && cancel}
             {actions.map((action) => (
-              <div key={action.label} className="flex flex-1 flex-col gap-1">
+              <div key={action.label} className="flex min-w-0 flex-col gap-1">
                 {/* the act is the caller's to finish: it closes the dialog when it is done, or keeps it while it waits */}
                 <Button
                   variant="destructive"

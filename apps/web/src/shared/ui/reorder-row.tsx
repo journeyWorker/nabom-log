@@ -1,4 +1,10 @@
-import { Reorder, useDragControls, useReducedMotion } from "motion/react";
+import {
+  Reorder,
+  useDragControls,
+  useIsPresent,
+  usePresenceData,
+  useReducedMotion,
+} from "motion/react";
 import {
   useLayoutEffect,
   useRef,
@@ -99,6 +105,9 @@ export function Row<T>({
   const [out, setOut] = useState(false);
   const row = useRef<HTMLLIElement>(null);
   const grab = useRef(0);
+  /* traded with a row the list does not draw (the `rest` of `ReorderList`, which names it to `AnimatePresence`): it leaves
+     the flow in the frame it is taken away, and the row that comes in stands in its place, so nothing under the list moves */
+  const traded = !useIsPresent() && usePresenceData() === id;
   /* the button pressed goes away with the move (the row becomes first or last): the focus goes to the one that stays */
   const stays = useRef<"up" | "down" | undefined>(undefined);
   useLayoutEffect(() => {
@@ -168,7 +177,7 @@ export function Row<T>({
         height: 0,
         opacity: 0,
         overflow: "hidden",
-        transition: { duration: reduce ? 0 : 0.1, ease: "easeIn" },
+        transition: { duration: reduce || traded ? 0 : 0.1, ease: "easeIn" },
       }}
       data-slot="reorder-row"
       data-name={name}
@@ -181,6 +190,7 @@ export function Row<T>({
         lifted && "z-10 rounded-control bg-card shadow-overlay",
         /* out of the list the screen draws the row under the finger: here it is not seen */
         out && "opacity-0",
+        traded && "absolute inset-x-0 opacity-0",
       )}
     >
       {fixed ? (

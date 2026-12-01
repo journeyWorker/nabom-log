@@ -123,21 +123,15 @@ export function TodoList({
           ))}
         {cards !== undefined && shownCards !== undefined && (
           <>
-            {/* the first three of the days that are coming, in their order: a line moved among them leaves the others where they stand in the sheet */}
+            {/* the first three of the days that are coming, in their order: the third trades with the fourth, which comes into the card as it goes out (`rest`) */}
             <ReorderList
               items={shownCards}
+              rest={cards.slice(UPCOMING_ROWS).map((card) => card.key)}
               keyOf={(card) => card.key}
               nameOf={(card) => card.title}
               fixed={isRedDay}
               slot="upcoming-rows"
-              onReorder={(keys) =>
-                events.order.reorder(
-                  reorderPart(
-                    cards.map((card) => card.key),
-                    keys,
-                  ),
-                )
-              }
+              onReorder={events.order.reorder}
               className={TILE_ROWS}
               rowClassName={`bg-card ${TILE}`}
             >

@@ -4,7 +4,7 @@
 @import "./tokens.css";
 @import "./product.css";
 @custom-variant dark (&:is(.dark *));
-/* a short window (under 480px tall: a phone on its side) is `data-short` on the root. It is not a media query on the height: the soft keyboard lowers the window on Android (`interactive-widget=resizes-content`), and a phone held upright is not short while it is typed in (D81, `shared/lib/window/window-height.ts`). `useWindowClass` reads the same numbers. */
+/* a short window (under 480px tall and wider than tall: a phone on its side) is `data-short` on the root. It is not a media query on the height: the soft keyboard lowers the window on Android (`interactive-widget=resizes-content`), and a phone held upright is not short while it is typed in, nor when its page is zoomed (D81, `shared/lib/window/window-height.ts`). `useWindowClass` reads the same numbers. */
 /* from 840px, and in a short window, the tabs are a column beside the screen: a screen that covers the window starts at its edge */
 @custom-variant rail {
   @media (min-width: 840px) {

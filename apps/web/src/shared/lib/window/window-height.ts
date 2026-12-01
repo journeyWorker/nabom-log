@@ -1,6 +1,7 @@
 /**
- * Whether the window is short: under 480px tall, where it is one column with the tabs beside it (a phone on its side,
- * D54). The height is the window's own, not what the soft keyboard leaves of it (D81): the app asks Android Chrome to
+ * Whether the window is short: under 480px tall and wider than tall, where it is one column with the tabs beside it (a
+ * phone on its side, D54). A window that is under 480px tall and upright (a phone's page zoomed to 200%, 205 by 360) is
+ * a narrow phone, not one on its side: its tabs stay under it. The height is the window's own, not what the soft keyboard leaves of it (D81): the app asks Android Chrome to
  * shrink the layout over the keyboard (`interactive-widget=resizes-content` in `index.html`, so a field and the button
  * under it stay in sight), and a media query on the height then answers for the keyboard too, which would put the tabs
  * beside a phone held upright for as long as it is typed in. So the height is kept here and the CSS reads it from the
@@ -13,6 +14,9 @@
  * the window's new height.
  */
 const SHORT = 480;
+
+/** Under 480px tall and wider than tall: a phone on its side. */
+const isShort = (): boolean => height < SHORT && (width ?? 0) > height;
 
 /** The inputs that take no typing: the focus on one brings up no keyboard. */
 const UNTYPED: Readonly<Record<string, true>> = {
@@ -46,7 +50,7 @@ const measure = (): void => {
     width = window.innerWidth;
     height = window.innerHeight;
   }
-  const short = height < SHORT;
+  const short = isShort();
   const root = document.documentElement;
   if (root.hasAttribute("data-short") === short) return;
   root.toggleAttribute("data-short", short);
@@ -63,7 +67,7 @@ export const watchWindowHeight = (): void => {
 /** Whether the window is short (it is read first if it has not been). */
 export const isShortWindow = (): boolean => {
   watchWindowHeight();
-  return height < SHORT;
+  return isShort();
 };
 
 /** `tell` is called each time the window becomes short or stops being short. */

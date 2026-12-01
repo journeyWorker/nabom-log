@@ -53,7 +53,8 @@ type Held =
  * press (the head's back, `usePageBack()`, a tab, another row) has its entry as every layer has, so the back closes it
  * even on a page opened by its address with nothing before it. `나가기` sends the move the question held once more, past
  * the block: the back by as many entries as it went, the tab or the row by the router's own move (it takes the question's
- * entry), the page's own by its way out.
+ * entry), the page's own by its way out. Each passes the block once: the next way out asks again (a page whose part stays
+ * drawn, as a plan's page beside the calendar is for the next row, or whose way out was taken by `beforeLeave`).
  *
  * What no draft keeps is lost by leaving: such a page says what (`copy`), and a reload or a closed tab asks too
  * (`unload`, the browser's own question).
@@ -73,7 +74,8 @@ export function useLeaveAsk({
   const back = usePageBack();
   const slot = useContext(AskContext);
   const [asking, setAsking] = useState<Held | undefined>(undefined);
-  /* set when the person chose to go, or the change was dealt with: the way out that follows is let through */
+  /* the page's own way out, once the person chose to go or the change was dealt with: the move it makes is let through,
+     that one move only */
   const letGo = useRef(false);
   const latest = useRef({ changed, stays, asking });
   latest.current = { changed, stays, asking };
@@ -83,8 +85,11 @@ export function useLeaveAsk({
     const place = (location: HistoryLocation): LeavePlace => router.parseLocation(location);
     return router.history.block({
       blockerFn: ({ currentLocation, nextLocation, action }) => {
-        if (letGo.current || latest.current.stays(place(currentLocation), place(nextLocation)))
+        if (letGo.current) {
+          letGo.current = false;
           return false;
+        }
+        if (latest.current.stays(place(currentLocation), place(nextLocation))) return false;
         if (latest.current.asking !== undefined) {
           /* a way out while the question is open: the question goes, the page stays */
           setAsking(undefined);
@@ -123,10 +128,15 @@ export function useLeaveAsk({
     };
   }, [slot]);
 
-  const go = (held: Held): void => {
+  /* the page's own way out, past the block once; when the page stays (`beforeLeave` took the way out) nothing is let go */
+  const leave = (): void => {
     letGo.current = true;
+    if (!back()) letGo.current = false;
+  };
+
+  const go = (held: Held): void => {
     setAsking(undefined);
-    if (held.kind === "page") back();
+    if (held.kind === "page") leave();
     else if (held.kind === "go") router.history.go(held.delta, { ignoreBlocker: true });
     else router.history[held.kind](held.href, held.state, { ignoreBlocker: true });
   };
@@ -152,11 +162,5 @@ export function useLeaveAsk({
     />
   );
 
-  return {
-    leave: () => {
-      letGo.current = true;
-      back();
-    },
-    ask,
-  };
+  return { leave, ask };
 }

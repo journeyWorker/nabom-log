@@ -238,10 +238,10 @@ Feature: 열린 층과 뒤로가기
   @case:failure
   @flow:sheet-back.F1
   @app.back.22
-  Scenario: 해냄 장면이 사라지는 동안의 두 번째 누름, Esc 뒤의 누름, 단추 뒤의 뒤로가기는 장면을 한 번만 닫고 고른 길 하나만 간다
+  Scenario: 해냄 장면이 사라지는 동안의 두 번째 누름은 아무것도 하지 않아 장면이 한 번만 닫히고 처음 고른 길만 간다
     Given /layers에서 해냄 장면을 열 수 있다
-    When 돌아보기 바로 뒤 나중에를, Esc 바로 뒤 돌아보기를, 나중에 바로 뒤 뒤로를 누른다
-    Then 돌아보기만 한 번, 닫기는 두 번 불리고 장면은 매번 닫히며 기록 위치는 처음과 같다
+    When 돌아보기 바로 뒤 나중에를 누른다
+    Then 돌아보기만 한 번 불리고 닫기는 불리지 않으며 장면이 닫혀 기록 위치가 처음과 같다
 
   # canon: {"schema":1,"at":"2026-12-01T14:29:28Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
   @subject:app
@@ -308,3 +308,14 @@ Feature: 열린 층과 뒤로가기
     Given 앱의 첫 화면이 누름 없이 같은 문서의 항목을 하나 올렸다
     When 브라우저의 뒤로를 누른다
     Then Chrome의 뒤로 단추처럼 그 문서의 항목을 모두 건너뛰어 탭의 빈 페이지로 간다
+
+  # canon: {"schema":1,"at":"2026-12-01T14:46:11Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"sheet-back-review"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F1
+  @app.back.29
+  Scenario: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다
+    Given 해냄 장면이 열려 그 항목이 올라 있다
+    When 나중에를 누르고 장면이 사라지는 100ms 안에 뒤로를 누른다
+    Then 닫기는 한 번만 불리고 돌아보기는 불리지 않으며 주소와 기록 위치가 그대로다

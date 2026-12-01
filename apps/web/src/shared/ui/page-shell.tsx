@@ -95,7 +95,7 @@ function holdBehind(page: HTMLElement): () => void {
   };
 }
 
-const LeaveContext = createContext<(() => void) | undefined>(undefined);
+const LeaveContext = createContext<(() => boolean) | undefined>(undefined);
 
 /**
  * What the body of the page asks before the page's own ways out (the head's back, `usePageBack()`) leave it: set by
@@ -120,9 +120,10 @@ export function PageFoot({ children }: { readonly children: ReactNode }) {
 
 /**
  * The way out of the page the component is in (it is in a `PageShell`): what Cancel, a saved write and a deleted row
- * call. It plays the page's exit, then goes back to where the page was opened from (`useBackTo`).
+ * call. It plays the page's exit, then goes back to where the page was opened from (`useBackTo`). It says whether the
+ * page goes: it stays when its body asked first (`useLeaveAsk`) or `beforeLeave` took the way out.
  */
-export function usePageBack(): () => void {
+export function usePageBack(): () => boolean {
   const leave = useContext(LeaveContext);
   if (leave === undefined) throw new Error("usePageBack is used inside a PageShell");
   return leave;
@@ -202,10 +203,11 @@ export function PageShell({
   const [bar, setBar] = useState<HTMLElement | null>(null);
   const ask = useRef<(() => boolean) | undefined>(undefined);
 
-  const leave = (): void => {
-    if (ask.current?.() === true || beforeLeave?.() === true) return;
+  const leave = (): boolean => {
+    if (ask.current?.() === true || beforeLeave?.() === true) return false;
     if (reduce) back();
     else setLeaving(true);
+    return true;
   };
 
   /* the page is where the person is now: a reader starts at its name (a heading takes the focus with no ring drawn), the way back is the first stop of Tab, and a field that asked for the focus keeps it */

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="0.034561917">
+    <testsuite name="apps/web/test/keyboard-up-dom.test.tsx" timestamp="2026-12-01T15:32:07.008Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="0.034561917">
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="schedule.list-order.38: the soft keyboard on an iPhone &gt; schedule.list-order.38: with a field in focus, the keyboard that covers the foot of what is seen and leaves the window&apos;s height is up, and down again when it goes; on Android, where the window is lowered, the same; a pinch is no keyboard" time="0.033485292">
+            <failure message="expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/test/keyboard-up-dom.test.tsx:66:32
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

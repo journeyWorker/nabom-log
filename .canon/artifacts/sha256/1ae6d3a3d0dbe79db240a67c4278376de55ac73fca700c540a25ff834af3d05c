@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="2" errors="0" time="78.42267025">
+    <testsuite name="apps/web/test/list-order-qa-browser.test.ts" timestamp="2026-12-01T15:32:18.314Z" hostname="journeyMac16.local" tests="2" failures="2" errors="0" skipped="0" time="78.42267025">
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.28: a row carried to the edge of a long day &gt; schedule.list-order.28: at 384px a day of 34 rows follows a finger held still at its foot, and the row is let go where it was seen, its last, in sight; held still at its head, it is let go first, in sight" time="64.5831925">
+            <failure message="Error: never true: document.querySelectorAll(&quot;[data-slot=list-rows] &gt; [data-slot=reorder-row] [data-slot=row-grip]&quot;).length &gt;= 28
+    at ask (&lt;anonymous&gt;:1:287)" type="Error">
+Error: Error: never true: document.querySelectorAll(&quot;[data-slot=list-rows] &gt; [data-slot=reorder-row] [data-slot=row-grip]&quot;).length &gt;= 28
+    at ask (&lt;anonymous&gt;:1:287)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:298:17
+ ❯ lengthen apps/web/test/list-order-qa-browser.test.ts:45:3
+ ❯ longDay apps/web/test/list-order-qa-browser.test.ts:55:3
+ ❯ apps/web/test/list-order-qa-browser.test.ts:68:17
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.30: a row held still while its list scrolls &gt; schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen" time="10.328230208">
+            <failure message="Inspected target navigated or closed" type="Error">
+Error: Inspected target navigated or closed
+ ❯ WebSocket.&lt;anonymous&gt; apps/web/test/support/browser.ts:211:50
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

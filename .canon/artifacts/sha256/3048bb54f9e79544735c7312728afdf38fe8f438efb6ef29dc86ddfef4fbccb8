@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="3.319407166">
+    <testsuite name="apps/web/test/day-held-escape-dom.test.tsx" timestamp="2026-12-01T15:33:28.948Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="3.319407166">
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다 &gt; schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다" time="3.311571625">
+            <failure message="expected &apos;true&apos; to be &apos;false&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;true&apos; to be &apos;false&apos; // Object.is equality
+
+Expected: &quot;false&quot;
+Received: &quot;true&quot;
+
+ ❯ apps/web/test/day-held-escape-dom.test.tsx:41:46
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

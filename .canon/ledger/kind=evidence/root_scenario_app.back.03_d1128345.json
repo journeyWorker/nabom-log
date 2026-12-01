@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-impl"
+  },
+  "at": "2026-12-01T11:59:15.997873Z",
+  "attachments": [
+    {
+      "case": "app.back.03: 확인 창의 뒤로가기는 취소다 > app.back.03: 할 일의 버리기 확인 창에서 뒤로가기는 취소와 같아서 일이 버려지지 않고 그 일의 화면이 남는다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back/back-red.xml",
+      "sha256": "c60f74087fb4431b3e0e72ad7361e48874b85726fe842fca5c1e5f19e2011bcd"
+    }
+  ],
+  "code_tree": "b46813eb8a8f4aef526f4faf256341d65cc93766",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-red.xml"
+  },
+  "evidence_sha": "632a38107708b4f0fde92dde58db8e0204e8ffcd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.back.03",
+  "schema": 1,
+  "staging_id": "473bfbdc",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

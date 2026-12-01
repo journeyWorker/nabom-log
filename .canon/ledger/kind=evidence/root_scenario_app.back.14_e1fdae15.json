@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-impl"
+  },
+  "at": "2026-12-01T11:59:56.175526Z",
+  "attachments": [
+    {
+      "case": "app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화면에 남는다 > app.back.14: 적던 일정 쓰기 화면의 뒤로가기는 나가기 확인 창을 열고 기록 위치와 주소가 그대로이며 한 번 더 누르면 창만 닫히고 글이 남는다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back/back-red.xml",
+      "sha256": "c60f74087fb4431b3e0e72ad7361e48874b85726fe842fca5c1e5f19e2011bcd"
+    }
+  ],
+  "code_tree": "b46813eb8a8f4aef526f4faf256341d65cc93766",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-red.xml"
+  },
+  "evidence_sha": "632a38107708b4f0fde92dde58db8e0204e8ffcd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.back.14",
+  "schema": 1,
+  "staging_id": "dadf7a22",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

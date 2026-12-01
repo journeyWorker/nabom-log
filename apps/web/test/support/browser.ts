@@ -75,6 +75,19 @@ export interface Tab {
   readonly screenshot: (full?: boolean) => Promise<Buffer>;
   /** The tab is brought to the front of its window: the tabs it was beside are hidden, as when a person switches tabs. */
   readonly show: () => Promise<void>;
+  /** The tab's own list of entries, as the long press of the back button shows it: which one it is on and their addresses. */
+  readonly entries: () => Promise<{
+    readonly index: number;
+    readonly urls: ReadonlyArray<string>;
+  }>;
+  /** The browser's back (its button, the phone's back key): the browser goes to the entry before, not a script of the page. */
+  readonly back: () => Promise<void>;
+  /** The browser's forward: the entry after this one. */
+  readonly forward: () => Promise<void>;
+  /** The browser's reload, as a person pulls it or as an installed app that is opened again: the same entry, a new page. */
+  readonly reload: () => Promise<void>;
+  /** Text typed into what has the focus, as a keyboard's composed text arrives (`input` events, no key presses). */
+  readonly type: (text: string) => Promise<void>;
   readonly close: () => Promise<void>;
 }
 
@@ -294,6 +307,37 @@ export const launchBrowser = async (): Promise<Browser> => {
         },
         show: async () => {
           await send("Target.activateTarget", { targetId });
+        },
+        entries: async () => {
+          const list = (await send("Page.getNavigationHistory", {}, sessionId)) as {
+            currentIndex: number;
+            entries: ReadonlyArray<{ url: string }>;
+          };
+          return { index: list.currentIndex, urls: list.entries.map((entry) => entry.url) };
+        },
+        back: async () => {
+          const list = (await send("Page.getNavigationHistory", {}, sessionId)) as {
+            currentIndex: number;
+            entries: ReadonlyArray<{ id: number }>;
+          };
+          const before = list.entries[list.currentIndex - 1];
+          if (before === undefined) throw new Error("the tab has no entry before this one");
+          await send("Page.navigateToHistoryEntry", { entryId: before.id }, sessionId);
+        },
+        forward: async () => {
+          const list = (await send("Page.getNavigationHistory", {}, sessionId)) as {
+            currentIndex: number;
+            entries: ReadonlyArray<{ id: number }>;
+          };
+          const after = list.entries[list.currentIndex + 1];
+          if (after === undefined) throw new Error("the tab has no entry after this one");
+          await send("Page.navigateToHistoryEntry", { entryId: after.id }, sessionId);
+        },
+        reload: async () => {
+          await send("Page.reload", {}, sessionId);
+        },
+        type: async (text) => {
+          await send("Input.insertText", { text }, sessionId);
         },
         close: async () => {
           await send("Target.closeTarget", { targetId });

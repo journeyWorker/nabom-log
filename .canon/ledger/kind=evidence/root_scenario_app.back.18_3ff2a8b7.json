@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-impl"
+  },
+  "at": "2026-12-01T12:00:15.342798Z",
+  "attachments": [
+    {
+      "case": "app.back.18: 작은 창의 시트도 뒤로가기에 닫힌다 > app.back.18: 600px 이상에서 작은 창으로 선 시트도 브라우저의 뒤로가 시트만 닫는다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back/back-red.xml",
+      "sha256": "c60f74087fb4431b3e0e72ad7361e48874b85726fe842fca5c1e5f19e2011bcd"
+    }
+  ],
+  "code_tree": "b46813eb8a8f4aef526f4faf256341d65cc93766",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-red.xml"
+  },
+  "evidence_sha": "632a38107708b4f0fde92dde58db8e0204e8ffcd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "app.back.18",
+  "schema": 1,
+  "staging_id": "e53bca3c",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

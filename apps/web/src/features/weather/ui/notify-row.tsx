@@ -29,8 +29,8 @@ export function NotifyRow({ regionChosen }: { readonly regionChosen: boolean }) 
   return (
     <li className="relative flex min-h-row items-center justify-between gap-3 px-4 py-2">
       <div className="flex min-w-0 flex-col">
-        {/* the label reaches over the whole row: a press anywhere on the named row turns the switch (48px tall), the switch is above it */}
-        <label htmlFor={id} className="text-body after:absolute after:inset-0">
+        {/* the label reaches over the whole row: a press anywhere on the named row turns the switch (48px tall), the switch is above it; its words are the switch's name */}
+        <label id={`${id}-name`} htmlFor={id} className="text-body after:absolute after:inset-0">
           {m.weather_notify()}
         </label>
         {note !== undefined &&
@@ -44,6 +44,7 @@ export function NotifyRow({ regionChosen }: { readonly regionChosen: boolean }) 
       </div>
       <Switch
         id={id}
+        labelledBy={`${id}-name`}
         checked={state === "on"}
         disabled={(!regionChosen && state !== "on") || pending}
         onCheckedChange={() => void toggle()}

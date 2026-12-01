@@ -69,12 +69,17 @@ export function PlaceFields({
       )}
       <Tile className="px-4">
         <div className="relative flex min-h-row items-center justify-between gap-3">
-          {/* the label reaches over the whole row (48px tall): a press anywhere on it turns the switch, which is above it */}
-          <label htmlFor={outdoorId} className="text-body after:absolute after:inset-0">
+          {/* the label reaches over the whole row (48px tall): a press anywhere on it turns the switch, which is above it; its words are the switch's name */}
+          <label
+            id={`${outdoorId}-name`}
+            htmlFor={outdoorId}
+            className="text-body after:absolute after:inset-0"
+          >
             {m.plan_outdoor_label()}
           </label>
           <Switch
             id={outdoorId}
+            labelledBy={`${outdoorId}-name`}
             checked={fields.outdoor}
             onCheckedChange={(outdoor) => onPatch({ outdoor })}
           />

@@ -69,8 +69,12 @@ function SwitchCell({ disabled = false }: { readonly disabled?: boolean }) {
   const [on, setOn] = useState(true);
   return (
     <div className="flex items-center gap-3">
+      <span id={`switch-${String(disabled)}-name`} className="text-label">
+        switch
+      </span>
       <Switch
         id={`switch-${String(disabled)}`}
+        labelledBy={`switch-${String(disabled)}-name`}
         checked={on}
         onCheckedChange={setOn}
         disabled={disabled}

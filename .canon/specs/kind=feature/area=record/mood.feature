@@ -73,9 +73,9 @@ Feature: record mood
   @case:failure
   @flow:day-mood.F4
   @record.mood.07
-  Scenario: 이름이 비었거나 8자를 넘거나 이모지가 둘이면 저장되지 않고 순서가 모자라도 거절된다
+  Scenario: 이름이 비었거나 8자를 넘거나 이모지가 둘이면 저장되지 않고 같은 감정을 두 번 적은 순서도 거절된다
     Given 기본 8종이 있다
-    When 빈 이름과 9자 이름과 이모지 둘과 모자란 순서를 보낸다
+    When 빈 이름과 9자 이름과 이모지 둘과 같은 감정을 두 번 적은 순서를 보낸다
     Then 모두 400이고 목록은 그대로다
 
   # canon: {"schema":1,"at":"2026-11-25T16:09:31Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}

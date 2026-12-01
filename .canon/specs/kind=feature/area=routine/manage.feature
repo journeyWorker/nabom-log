@@ -95,10 +95,10 @@ Feature: routine manage
   @case:failure
   @flow:routine-manage.F4
   @routine.manage.09
-  Scenario: 루틴 전부가 아닌 순서는 거절된다
+  Scenario: 같은 루틴을 두 번 적은 순서는 거절되고 루틴을 뺀 순서는 받아 빠진 루틴이 끝에 선다
     Given 루틴이 셋 있다
-    When 하나를 빼고 순서를 보낸다
-    Then 400 INPUT_INVALID이고 error.field가 /order이며 순서가 그대로다
+    When 같은 루틴을 두 번 적은 순서와 하나만 적고 없는 루틴을 더한 순서를 보낸다
+    Then 앞의 것은 400 INPUT_INVALID이고 error.field가 /order이며 뒤의 것은 받아 적은 루틴 다음에 나머지가 있던 차례로 선다
 
   # canon: {"schema":1,"at":"2026-11-25T15:42:10Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:routine

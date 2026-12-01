@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-1"
+  },
+  "at": "2026-12-01T08:31:26.898162Z",
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "kind": "review",
+  "pin": "dd55e5513419f546bf6fe7b01dda78ce8d66a847",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.list-order.18: the keyboard's way where it has no way > schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "4bfd6edf4bdc872daf2347d4c94dd3525baba2b949d3c8536ddcc696f98382e6",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8RBNVNJ20QDQBRXCFTQ9Z4A",
+  "reviewer": "ReviewListOrder",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.list-order.18",
+  "schema": 2,
+  "worktree_dirty": false
+}

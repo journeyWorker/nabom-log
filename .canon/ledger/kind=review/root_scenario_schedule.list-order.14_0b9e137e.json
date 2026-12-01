@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-1"
+  },
+  "at": "2026-12-01T08:31:26.898162Z",
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "kind": "review",
+  "pin": "dd55e5513419f546bf6fe7b01dda78ce8d66a847",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D100 F6: one handle, the order or the day > schedule.list-order.14: a row let go where nothing is goes back and nothing changes"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c33c14312f30c67effaaf9dd60f7e9a48f89c44924125898a30cece28d35f3e6",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8RBNVNJ20QDQBRXCFTQ9Z4A",
+  "reviewer": "ReviewListOrder",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.list-order.14",
+  "schema": 2,
+  "worktree_dirty": false
+}

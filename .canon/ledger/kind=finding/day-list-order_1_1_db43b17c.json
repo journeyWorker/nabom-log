@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-1"
+  },
+  "at": "2026-12-01T08:31:43.133827Z",
+  "change_id": "day-list-order",
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/ui/reorder-list.tsx:296-299",
+  "introduced_by": "829f3530c6269c20652a9cd0a527158b8db4049a",
+  "kind": "finding",
+  "review_id": "01M8RBNVNJ20QDQBRXCFTQ9Z4A",
+  "reviewed_sha": "dd55e5513419f546bf6fe7b01dda78ce8d66a847",
+  "reviewer": "ReviewListOrder",
+  "round": 1,
+  "scenario_ids": [
+    "schedule.list-order.13"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "ReorderList.drop compares order against live props ids instead of carry.current.from and does not guard against wasOut, so a concurrent server read during drag causes dropping outside or in-place to fire a stale list-orders.reorder write",
+  "worktree_dirty": false
+}

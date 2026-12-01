@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-1"
+  },
+  "at": "2026-12-01T08:31:26.898162Z",
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "kind": "review",
+  "pin": "dd55e5513419f546bf6fe7b01dda78ce8d66a847",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the order of a list (D100) > schedule.list-order.03: an order that names a row twice or more than 500 rows is refused and nothing is kept"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "27a2bd098964cfd52b7cfffeb8dbea97562e09731c769b4841955ab3b19bcb5c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8RBNVNJ20QDQBRXCFTQ9Z4A",
+  "reviewer": "ReviewListOrder",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.list-order.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

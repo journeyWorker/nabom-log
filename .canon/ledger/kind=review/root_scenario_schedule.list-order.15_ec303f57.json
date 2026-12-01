@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-1"
+  },
+  "at": "2026-12-01T08:31:26.898162Z",
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "kind": "review",
+  "pin": "dd55e5513419f546bf6fe7b01dda78ce8d66a847",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D100 F6: one handle, the order or the day > schedule.list-order.15: at 384px a row of 언젠가 has its handle, and carried it changes the order"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "62a90109b770a43cd088a99d0671cf42b0e451d15d7208d58865b115b9c1381d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8RBNVNJ20QDQBRXCFTQ9Z4A",
+  "reviewer": "ReviewListOrder",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.list-order.15",
+  "schema": 2,
+  "worktree_dirty": false
+}

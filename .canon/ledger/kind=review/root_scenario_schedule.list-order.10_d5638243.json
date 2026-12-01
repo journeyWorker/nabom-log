@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-1"
+  },
+  "at": "2026-12-01T08:31:26.898162Z",
+  "code_tree": "2759562726d79444de0a0ca64e88970ff4fe853b",
+  "kind": "review",
+  "pin": "dd55e5513419f546bf6fe7b01dda78ce8d66a847",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D100: the day's list > schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "011f2b81cd753dcf89d0e1f5d4973f44b797d5fc72fd6e8c82b2c360fbb0ec28",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8RBNVNJ20QDQBRXCFTQ9Z4A",
+  "reviewer": "ReviewListOrder",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.list-order.10",
+  "schema": 2,
+  "worktree_dirty": false
+}

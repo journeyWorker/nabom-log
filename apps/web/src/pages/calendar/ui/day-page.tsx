@@ -130,13 +130,13 @@ export function DayPage({
   const now = useMinutesNow(isToday);
   /* the day opens on the hour that holds its first sight: that hour's line, with its label whole, is what is put at the top */
   const first = toPx(Math.floor(firstSight(isToday, now, blocks) / 60) * 60);
-  const dayRead = result.status === "success" || unreachable;
-  /* the band and the axis are seen together once the day's plans and routines are read (or cannot be): until then their place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page keeps what is seen while it is read */
+  const dayRead = (result.status === "success" && (!result.placeholder || !online)) || unreachable;
+  /* each day is drawn once its own plans, its order and the routines are read (or cannot be): until then its place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page is drawn the same way: not from the day before's rows, nor in the written order before its own order comes */
   const settled = dayRead && order.settled && (routines.status !== "pending" || !online);
-  const [drawn, setDrawn] = useState(settled);
-  if (settled && !drawn) setDrawn(true);
-  const read = settled && result.status === "success" && !result.placeholder;
-  const slide = useSlideLength(lines, date, read);
+  const [drawnDay, setDrawnDay] = useState(settled ? date : undefined);
+  if (settled && drawnDay !== date) setDrawnDay(date);
+  const drawn = drawnDay === date;
+  const slide = useSlideLength(lines, date, drawn && result.status === "success");
   const view = usePrefs((prefs) => prefs.dayView);
   const setView = usePrefs((prefs) => prefs.setDayView);
   const scroll = useDayScroll(date, view, dayRead && drawn, first, blocks.length === 0);

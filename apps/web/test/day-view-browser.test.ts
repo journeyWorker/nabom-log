@@ -94,3 +94,48 @@ describe("schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날
         );
   }, 180_000);
 });
+
+/** The pill of what was done of the day: its whole sentence, whether its text is cut, and the boxes of the date line around it. */
+const DATE_LINE = `(() => {
+  const pill = [...document.querySelectorAll("p")].find((p) => p.querySelector(".sr-only") !== null && /해냄/.test(p.textContent));
+  const choice = document.querySelector("[role=radiogroup]").getBoundingClientRect();
+  const weather = document.querySelector("[data-slot=weather]").parentElement.getBoundingClientRect();
+  return {
+    sentence: pill.querySelector(".sr-only").textContent,
+    cut: pill.scrollWidth > pill.clientWidth + 0.5,
+    pillBottom: pill.getBoundingClientRect().bottom,
+    choice: { top: choice.top, bottom: choice.bottom, right: choice.right },
+    weatherMiddle: weather.top + weather.height / 2,
+    width: window.innerWidth,
+  };
+})()`;
+
+describe("schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다", () => {
+  test("schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    // the seeded today has plans done, one postponed and a bonus sticker: the longest the line says
+    const tab = await lab.openWhen(
+      "/day",
+      384,
+      854,
+      "document.querySelectorAll('[data-slot=list-rows] > *').length >= 3 && document.querySelector('[role=radiogroup]') !== null",
+    );
+    await tab.evaluate(STILL);
+    const line = await tab.evaluate<{
+      sentence: string;
+      cut: boolean;
+      pillBottom: number;
+      choice: { top: number; bottom: number; right: number };
+      weatherMiddle: number;
+      width: number;
+    }>(DATE_LINE);
+    expect(line.sentence).toMatch(/미룸 \d+ · 보너스 스티커 \d+$/);
+    expect(line.cut, JSON.stringify(line)).toBe(false);
+    // the choice is under the summary, beside the weather's line, inside the screen's margin
+    expect(line.choice.top).toBeGreaterThanOrEqual(line.pillBottom);
+    expect(line.choice.top < line.weatherMiddle && line.weatherMiddle < line.choice.bottom).toBe(
+      true,
+    );
+    expect(line.choice.right).toBeLessThanOrEqual(line.width - 16 + 0.5);
+  }, 180_000);
+});

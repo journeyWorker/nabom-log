@@ -16,12 +16,12 @@ const VIEW_PLACE = "h-13 w-34 shrink-0";
 
 /**
  * The date line under the week, the same at every width: the date on one line with the door to the look back
- * (`FaceSpot`: the day's face and `돌아보기`) at the right end; under it, at the left, what was done of the day with its
- * holiday and the weather's own line (with the way to choose the place of the weather when none is chosen), and at the
- * right end the choice of how the day is shown (`목록`, `시간표`, D100), which is about the whole day as the date is. The
- * weather is not beside the door, so nothing there reads as the door's own. The places are held whether or not there is
- * anything in them, so what is read later moves nothing; the choice is held too while the day is being opened (`view`
- * not given), so it comes where its place was.
+ * (`FaceSpot`: the day's face and `돌아보기`) at the right end; under it what was done of the day with its holiday, the
+ * whole width of the line, so none of it is cut; and under that the weather's own line (with the way to choose the place
+ * of the weather when none is chosen) with the choice of how the day is shown (`목록`, `시간표`, D100) at its right end,
+ * which is about the whole day as the date is. The weather is not beside the door, so nothing there reads as the door's
+ * own. The places are held whether or not there is anything in them, so what is read later moves nothing; the choice is
+ * held too while the day is being opened (`view` not given), so it comes where its place was.
  */
 export function DateLine({
   date,
@@ -53,33 +53,31 @@ export function DateLine({
         <h2 className="min-w-0 truncate text-title font-bold">{formatFullDate(date)}</h2>
         {face}
       </div>
-      <div className="flex items-center gap-3">
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex h-5 min-w-0 items-baseline">
-            {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
-            {summary !== undefined && (
-              <span className="min-w-0">
-                <DaySummaryLine key={date} summary={summary} />
-              </span>
-            )}
-            <p
-              data-slot="holiday-name"
-              className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
-            >
-              {holiday}
-            </p>
+      <div className="flex h-5 min-w-0 items-baseline">
+        {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
+        {summary !== undefined && (
+          <span className="min-w-0">
+            <DaySummaryLine key={date} summary={summary} />
+          </span>
+        )}
+        <p
+          data-slot="holiday-name"
+          className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
+        >
+          {holiday}
+        </p>
+      </div>
+      <div className="mt-1 flex items-center gap-3">
+        {/* the weather's line holds its own height beside the choice; the weather has no width of its own while it is nothing, so the way to choose the place of it begins where the summary and the date do (C-656) */}
+        <div className="flex h-6 min-w-0 flex-1 items-center">
+          <div
+            data-slot="weather"
+            aria-label={m.day_weather_slot()}
+            className="flex h-6 min-w-0 items-center empty:hidden"
+          >
+            {weather}
           </div>
-          <div className="flex h-6 items-center">
-            {/* the line's own height is held; the weather has no width of its own while it is nothing, so the way to choose the place of it begins where the summary and the date do (C-656) */}
-            <div
-              data-slot="weather"
-              aria-label={m.day_weather_slot()}
-              className="flex h-6 min-w-0 items-center empty:hidden"
-            >
-              {weather}
-            </div>
-            {pick}
-          </div>
+          {pick}
         </div>
         {view === undefined || onView === undefined ? (
           <Skeleton aria-hidden className={`${VIEW_PLACE} rounded-full`} />

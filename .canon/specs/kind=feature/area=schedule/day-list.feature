@@ -99,3 +99,14 @@ Feature: schedule day list
     Given 빨래가 있는 날을 시간표로 보는 기기가 있다
     When 오후 2시 빈 자리를 눌러 산책을 적고 목록을 누른다
     Then 산책은 축의 블록이 되고 목록에서는 빨래 다음 끝 줄에 오후 2:00 – 3:00과 함께 있다
+
+  # canon: {"schema":1,"at":"2026-12-01T06:12:01Z","actor":{"agent_id":"DayList1","role":"implementer"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F3
+  @schedule.day-list.10
+  Scenario: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다
+    Given 실제 Chrome의 384px 화면에 해낸 일과 미룸과 보너스 스티커가 다 있는 오늘이 목록으로 열려 있다
+    When 날짜 줄을 읽는다
+    Then 해낸 수의 글자는 하나도 잘리지 않고 보기 고르기는 날씨 줄과 같은 높이의 오른쪽 끝에서 화면 안에 있다

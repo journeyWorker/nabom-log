@@ -398,7 +398,6 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
       "a someday plan",
       () => `/someday/${mockState().items.find((i) => i.placement.kind === "someday")?.id}`,
     ],
-    ["the routines", () => "/routines"],
     ["a new routine", () => "/routines/new"],
     ["a routine", () => `/routines/${mockState().routine.routines[0]?.id}`],
     ["a rest", () => "/routines/rest"],
@@ -410,6 +409,7 @@ describe("app.design.24: C-410: a form that is written is over the tabs; a list 
   const VIEWS: ReadonlyArray<readonly [string, string]> = [
     ["the settings", "/settings"],
     ["the emotions", "/moods"],
+    ["the routines", "/routines"],
     ["the access keys", "/settings/tokens"],
     ["the sent reports", "/feedback-sent"],
     ["the invites", "/invites"],

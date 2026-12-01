@@ -1,5 +1,5 @@
-import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
-import { isPlannedDay, stickerOn } from "@nabom/domain";
+import { useCanGoBack, useNavigate, useRouter, type NavigateOptions } from "@tanstack/react-router";
+import { isPlannedDay, NAME_MAX, stickerOn } from "@nabom/domain";
 import { useMemo, useState } from "react";
 import {
   archivedRoutines,
@@ -15,11 +15,11 @@ import { addDays, formatShort, monthOf, todayOf, weekStartOf } from "~/shared/li
 import { openerProps, useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import {
+  AddLine,
+  AppBar,
   BottomSheet,
-  Button,
   DrawerTitle,
   ErrorState,
-  PageShell,
   Pressable,
   ReorderList,
   SectionTitle,
@@ -60,14 +60,17 @@ function PlusRow({
 
 /**
  * 루틴: the routines in the person's order, each with this week's stickers (open one to change its name, color and
- * weekdays, rest it or archive it; move it up or down), the rests that are not over, the way to rest, and the archived
- * ones to read; `루틴 추가` is at the head. It is a page of its own (`PageShell`: no tab bar under it, and from 600px a
- * dialog in the middle of the window), opened from the day's line of routines, and its way back goes there. Ending,
- * cancelling or lengthening a rest says so in a toast; only a rest that had not begun can be put back (the contract has
- * no way to reopen one that has begun or to undo a new day to look again), so only that one offers 되돌리기.
+ * weekdays, rest it or archive it; move it up or down), the line to write the next one on at the list's end (D70), the
+ * rests that are not over, the way to rest, and the archived ones to read. It is a list to look at, as the emotions are,
+ * so the tab bar is under it (from 600px a dialog in the middle of the window); it is opened from the day's line of
+ * routines and the settings, and its way back goes there. Ending, cancelling or lengthening a rest says so in a toast;
+ * only a rest that had not begun can be put back (the contract has no way to reopen one that has begun or to undo a new
+ * day to look again), so only that one offers 되돌리기.
  */
 export function RoutinesPage() {
   const navigate = useNavigate();
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
   const today = todayOf();
   const weekStart = weekStartOf(today);
   /* the data of the month of the week's first day holds this month's too: a week that is over two months is read whole */
@@ -143,70 +146,80 @@ export function RoutinesPage() {
   };
 
   return (
-    <PageShell
-      title={m.routine_section()}
-      fallback={{ to: "/day" }}
-      actions={
-        <Button
-          {...openerProps("add")}
-          variant="ghost"
-          size="touch"
-          className="px-3 text-label font-bold text-primary-text"
-          onClick={() => open({ to: "/routines/new" }, "add")}
-        >
-          {m.routine_add()}
-        </Button>
-      }
-    >
-      {status === "pending" && <Skeleton className="h-24 w-full" />}
-      {status === "error" && (
-        <ErrorState
-          title={m.errors_load_title()}
-          detail={m.errors_load_detail()}
-          onRetry={refetch}
-        />
-      )}
-      {status === "success" && (
-        <>
-          {listed.length > 0 && (
-            <ReorderList
-              items={listed}
-              keyOf={(routine) => routine.id}
-              labels={{
-                up: (routine) => m.routine_up({ name: routine.name }),
-                down: (routine) => m.routine_down({ name: routine.name }),
-              }}
-              onReorder={(order) => actions.reorder(order)}
-              rowClassName="border-b border-border"
-            >
-              {(routine) => (
-                <RoutineListRow
-                  routine={routine}
-                  week={week.get(routine.id) ?? []}
-                  onOpen={() =>
-                    open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
-                  }
-                />
-              )}
-            </ReorderList>
-          )}
-          {/* the last rest folds shut with its title: a list that is unmounted with its last row has no fold */}
-          <Collapse show={groups.length > 0}>
-            <div className="flex flex-col gap-2 pt-4">
-              <SectionTitle>{m.routine_rest()}</SectionTitle>
-              <RestList groups={groups} today={today} onEnd={endRest} onMore={setAsking} />
-            </div>
-          </Collapse>
-          {listed.length > 0 && (
-            <PlusRow
-              label={m.routine_rest()}
-              opener="rest"
-              onClick={() => open({ to: "/routines/rest", search: { routine: undefined } }, "rest")}
-            />
-          )}
-          {archived.length > 0 && <ArchivedList routines={archived} />}
-        </>
-      )}
+    <main className="w-full pb-6">
+      <AppBar
+        title={m.routine_section()}
+        backLabel={m.common_back()}
+        onBack={() =>
+          canGoBack ? router.history.back() : void router.navigate({ to: "/day", replace: true })
+        }
+      />
+      <div className="flex flex-col px-page pt-4">
+        {status === "pending" && <Skeleton className="h-24 w-full" />}
+        {status === "error" && (
+          <ErrorState
+            title={m.errors_load_title()}
+            detail={m.errors_load_detail()}
+            onRetry={refetch}
+          />
+        )}
+        {status === "success" && (
+          <>
+            {listed.length > 0 && (
+              <ReorderList
+                items={listed}
+                keyOf={(routine) => routine.id}
+                labels={{
+                  up: (routine) => m.routine_up({ name: routine.name }),
+                  down: (routine) => m.routine_down({ name: routine.name }),
+                }}
+                onReorder={(order) => actions.reorder(order)}
+                rowClassName="border-b border-border"
+              >
+                {(routine) => (
+                  <RoutineListRow
+                    routine={routine}
+                    week={week.get(routine.id) ?? []}
+                    onOpen={() =>
+                      open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
+                    }
+                  />
+                )}
+              </ReorderList>
+            )}
+            {/* the list's last line: a name typed there opens the form that adds the routine with it (D70) */}
+            <ul>
+              <AddLine
+                className="border-b border-border"
+                label={m.someday_routine_line()}
+                rows={listed.length}
+                maxLength={NAME_MAX}
+                onAdd={(name) => {
+                  open({ to: "/routines/new", search: { name } }, "add");
+                  return true;
+                }}
+              />
+            </ul>
+            {/* the last rest folds shut with its title: a list that is unmounted with its last row has no fold */}
+            <Collapse show={groups.length > 0}>
+              <div className="flex flex-col gap-2 pt-4">
+                <SectionTitle>{m.routine_rest()}</SectionTitle>
+                <RestList groups={groups} today={today} onEnd={endRest} onMore={setAsking} />
+              </div>
+            </Collapse>
+            {listed.length > 0 && (
+              <PlusRow
+                label={m.routine_rest()}
+                opener="rest"
+                onClick={() =>
+                  open({ to: "/routines/rest", search: { routine: undefined } }, "rest")
+                }
+              />
+            )}
+            {archived.length > 0 && <ArchivedList routines={archived} />}
+          </>
+        )}
+      </div>
 
       <BottomSheet
         open={asking !== undefined}
@@ -224,6 +237,6 @@ export function RoutinesPage() {
           />
         </div>
       </BottomSheet>
-    </PageShell>
+    </main>
   );
 }

@@ -62,7 +62,7 @@ const useWaitedLong = (rows: ReadonlyArray<OutboxRow>): boolean => {
 };
 
 /** One status of the device, with its place in the order of importance (the order of `LINES`). */
-type LineId = "rejected" | "offline" | "pending" | "logout" | "unsupported";
+type LineId = "rejected" | "offline" | "unread" | "pending" | "logout" | "unsupported";
 
 interface Line {
   readonly id: LineId;
@@ -96,6 +96,8 @@ function Say({
       );
     case "offline":
       return <p className="min-h-row py-3 text-body">{stale ? m.sync_last_seen() : line.label}</p>;
+    case "unread":
+      return <p className="min-h-row py-3 text-body">{m.sync_unread_last_seen()}</p>;
     case "logout":
       return (
         <div className="flex min-h-row items-center justify-between gap-3 py-2">
@@ -126,8 +128,10 @@ function Say({
 /**
  * What is true about the device's writes, in the status slot of every head and nowhere else (`StatusSlot`: it moves
  * nothing, and says it to a reader once when it changes). The statuses in the order of their importance:
- * the writes the server refused (`error`), no connection or a screen that says it draws what was last seen (`warning`,
- * the mark of no connection), the writes not yet sent (`info`), a sign-out the server has not heard (`info`), an app out
+ * the writes the server refused (`error`), no connection (`warning`, the mark of no connection; with a screen that draws
+ * what was last seen it says so in the sheet), a screen that draws what was last seen while there is a connection (the
+ * server did not answer: `warning`, `불러오지 못했어요`, no mark of a connection), the writes not yet sent (`info`), a
+ * sign-out the server has not heard (`info`), an app out
  * of date (`warning`). The slot shows the colour and the mark of the first of them, and the number of records of the
  * first of them that has one (the refused ones, the ones not yet sent: so no connection with 3 writes waiting is the
  * mark of no connection with a 3), and a small dot when there is more than one status; the sheet it opens has a line for each.
@@ -182,8 +186,10 @@ function Serving({ children }: { readonly children: ReactNode }) {
       count: rejected.length,
       label: m.sync_rejected({ count: rejected.length }),
     });
-  if (!online || stale)
+  if (!online)
     lines.push({ id: "offline", tone: "warning", mark: "offline", label: m.sync_offline() });
+  else if (stale)
+    lines.push({ id: "unread", tone: "warning", mark: "info", label: m.sync_unread() });
   if (!onList && pending.length > 0 && (!online || waitedLong))
     lines.push({
       id: "pending",

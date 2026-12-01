@@ -4,6 +4,8 @@
   "sync_offline": "연결이 없어요",
   "sync_offline_moment": "연결이 없어요. 마지막으로 본 모습이에요",
   "sync_last_seen": "연결이 없어 마지막으로 본 모습이에요",
+  "sync_unread": "불러오지 못했어요",
+  "sync_unread_last_seen": "불러오지 못해 마지막으로 본 모습이에요",
   "sync_logout_waiting": "로그아웃 대기",
   "sync_logout_waiting_detail": "연결이 돌아오면 서버에서도 로그아웃해요.",
   "sync_status_title": "지금 상태",

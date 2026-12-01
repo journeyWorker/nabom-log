@@ -333,12 +333,13 @@ export function StaleMarkProvider({ children }: { readonly children: ReactNode }
   );
 }
 
-/** Whether a screen now says that what it draws was last seen (no connection). */
+/** Whether a screen now says that what it draws was last seen (no connection, or a server that did not answer). */
 export const useStaleSeen = (): boolean => useContext(StaleSeenContext);
 
 /**
- * A screen says, for as long as `stale`, that what it draws is what was last seen (no connection): the status slot
- * carries it (a warning, and the line in its sheet), and the screen draws nothing of its own.
+ * A screen says, for as long as `stale`, that what it draws is what was last seen (no connection, or a read the server
+ * did not answer): the status slot carries it (a warning that names which of the two, and the line in its sheet), and
+ * the screen draws nothing of its own.
  */
 export function useStaleMark(stale: boolean): void {
   const marks = useContext(StaleContext);

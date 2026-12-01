@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-01T11:06:11.676874Z",
+  "change_id": "sheet-back",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "열린 시트와 대화상자는 뒤로가기가 닫는다",
+  "title": "sheet-back"
+}

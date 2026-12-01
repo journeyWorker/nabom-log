@@ -14,7 +14,7 @@ import { IconButton } from "./icon-button.tsx";
 import { SPRINGS } from "./motion/tokens.ts";
 
 /** The handle's six dots: what says a row can be carried. Drawn in the ink of quiet words. */
-export function GripMark() {
+function GripMark() {
   return (
     <span aria-hidden className="grid grid-cols-2 gap-0.5">
       {Array.from({ length: 6 }, (_, at) => (
@@ -62,6 +62,7 @@ function Row<T>({
   className,
   carry,
   outside,
+  bounds,
   onMove,
   onLift,
   onDrop,
@@ -78,6 +79,8 @@ function Row<T>({
   readonly className: string | undefined;
   readonly carry: RefObject<Carry>;
   readonly outside: Outside<T> | undefined;
+  /** The list: a row that can leave it is held inside it, and only the finger goes out. */
+  readonly bounds: RefObject<HTMLUListElement | null>;
   readonly onMove: (by: -1 | 1) => void;
   readonly onLift: () => void;
   readonly onDrop: () => void;
@@ -116,8 +119,10 @@ function Row<T>({
       value={id}
       dragListener={false}
       dragControls={controls}
-      /* a row that can be let go outside the list follows the finger anywhere; the list reads only its height */
-      drag={outside === undefined ? "y" : true}
+      /* the row moves up and down its list only: out of it the screen draws it under the finger (fixed, `Outside.float`),
+         so a carry never widens or lengthens what scrolls under it */
+      drag="y"
+      {...(outside === undefined ? {} : { dragConstraints: bounds, dragElastic: 0 })}
       onDragStart={() => {
         setLifted(true);
         onLift();
@@ -338,6 +343,7 @@ export function ReorderList<T>({
               className={typeof rowClassName === "function" ? rowClassName(item) : rowClassName}
               carry={carry}
               outside={outside}
+              bounds={group}
               onMove={(by) => move(index, by)}
               onLift={lift}
               onDrop={drop}

@@ -1,13 +1,12 @@
 import { useNavigate, useSearch, type NavigateOptions } from "@tanstack/react-router";
 import { useState } from "react";
-import { placeAddress } from "~/entities/plan-item/index.ts";
+import { CarriedRow, placeAddress } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { AppBar, Columns } from "~/shared/ui/index.ts";
 import type { Pane } from "../model/pane.ts";
 import { useCarry } from "../model/use-carry.ts";
-import { CarriedRow } from "./carried-row.tsx";
 import { PlacePane } from "./place-pane.tsx";
 import { RoutineGroup } from "./routine-group.tsx";
 import { TodoList, WRITE_SCHEDULE_OPENER } from "./todo-list.tsx";
@@ -105,6 +104,7 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
           onWriteSchedule={() => open({ to: "/someday/write/schedule" }, WRITE_SCHEDULE_OPENER)}
           onWriteEvent={(title) => open({ to: "/someday/write/event", search: { title } })}
           onPlace={place}
+          outside={carry.outside}
         />
       </main>
       {carry.floating !== undefined && (

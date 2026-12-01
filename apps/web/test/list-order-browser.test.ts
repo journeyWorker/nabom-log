@@ -163,7 +163,7 @@ describe("D100: the days that are coming", () => {
 });
 
 describe("D100 F6: one handle, the order or the day", () => {
-  test("schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, and let go on an hour is put at that hour", async () => {
+  test("schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, carried out it widens nothing that scrolls, and let go on an hour is put at that hour", async () => {
     const tab = await lab!.openSomeday(1280, 800);
     await keep(tab, "todo-tab-1280");
     const before = await titles(tab, "someday-rows");
@@ -189,6 +189,9 @@ describe("D100 F6: one handle, the order or the day", () => {
       `(() => { const box = document.querySelector("[data-slot=day-scroll]").getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()`,
     );
     const from = await grip(0);
+    /* what scrolls sideways before the carry: the carry adds nothing to it (no bar comes while a row is out) */
+    const wide = `[...document.querySelectorAll("*")].filter((each) => each.scrollWidth > each.clientWidth + 1 && getComputedStyle(each).overflowX !== "visible").length`;
+    const wideBefore = await tab.evaluate<number>(wide);
     await tab.touch("touchStart", from.x, from.y);
     await wait(60);
     for (let step = 1; step <= 20; step += 1) {
@@ -203,6 +206,7 @@ describe("D100 F6: one handle, the order or the day", () => {
     expect(
       await tab.evaluate<boolean>(`document.querySelector("[data-slot=carried-row]") !== null`),
     ).toBe(true);
+    expect(await tab.evaluate<number>(wide)).toBe(wideBefore);
     await keep(tab, "todo-tab-1280-carried-out");
     await tab.touch("touchEnd", hour.x, hour.y);
     await untilTrue(

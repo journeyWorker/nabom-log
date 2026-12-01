@@ -375,6 +375,7 @@ export function DayPage({
             {...placing.side}
             groups={unplaced.groups}
             loose={unplaced.loose}
+            someday={unplaced.someday}
             failed={unplaced.isError}
             onRetry={unplaced.retry}
           />

@@ -78,6 +78,13 @@ export const useUnplaced = () => {
         titles.set(key, item.title);
         if (item.placement.kind === "date") eventDays.set(key, item.placement.on);
       }
+    /* the someday list as it is ordered (D100): the to-dos with no day that hang on nothing, done ones too */
+    const someday = items.filter(
+      (item) =>
+        item.placement.kind === "someday" &&
+        item.movedTo === undefined &&
+        item.parent === undefined,
+    );
     const waiting = items.filter(
       (item) =>
         item.placement.kind === "someday" && item.outcome === "open" && item.movedTo === undefined,
@@ -93,6 +100,7 @@ export const useUnplaced = () => {
       titles,
       eventDays,
       waiting,
+      someday,
       loose: unparented,
       groups: [...groups].map(([key, rows]): UnplacedGroup => ({
         key,
@@ -110,6 +118,8 @@ export const useUnplaced = () => {
     eventDays: shown?.eventDays,
     /** Every to-do waiting with no day, the ones of an event too. */
     waiting: shown?.waiting,
+    /** The whole someday list (done ones too): what a part of it shown beside the day is ordered within. */
+    someday: shown?.someday,
     loose: shown?.loose,
     groups: shown?.groups,
     isError: loose.isError || hanging.isError || events.isError,

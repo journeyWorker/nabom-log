@@ -17,7 +17,7 @@ export { Field, FieldError, FieldLabel, FieldSet } from "./field.tsx";
 export { LocalWait } from "./local-wait.tsx";
 export { DraftNote } from "./draft-note.tsx";
 export { Progress, ProgressRing } from "./progress.tsx";
-export { GripMark, ReorderList, type Outside, type ScreenPoint } from "./reorder-list.tsx";
+export { ReorderList, type Outside, type ScreenPoint } from "./reorder-list.tsx";
 export { StepperContent, StepperDots } from "./stepper.tsx";
 export { Item } from "./item.tsx";
 export { SaveSlot } from "./save-slot.tsx";

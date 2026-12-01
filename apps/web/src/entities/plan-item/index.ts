@@ -40,7 +40,7 @@ export * from "./model/time-steps.ts";
 export * from "./model/axis-point.ts";
 export { placedAt, usePutOnDay, type PutAt } from "./model/put-on-day.ts";
 export { useBlockGesture } from "./model/use-block-gesture.ts";
-export { useRowDrag } from "./model/use-row-drag.ts";
+export { useCarryOut } from "./model/use-carry-out.ts";
 export { chainEndOf, endDay, type ChainEnd } from "./model/chain.ts";
 export { MemoField } from "./ui/memo-field.tsx";
 export { CategoryPicker } from "./ui/category-picker.tsx";
@@ -53,5 +53,6 @@ export {
   type ScheduleActions,
   type SomedayCheck,
 } from "./model/use-schedule-actions.ts";
+export { CarriedRow } from "./ui/carried-row.tsx";
 export { DropGhost } from "./ui/drop-ghost.tsx";
 export { HourAxis } from "./ui/hour-axis.tsx";

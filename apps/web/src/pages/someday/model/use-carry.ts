@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   landingAt,
   toTime,
-  useRowDrag,
+  useCarryOut,
   usePutOnDay,
   useUnplaced,
   type Point,
@@ -20,10 +20,11 @@ export interface Carried {
 }
 
 /**
- * Carrying a row of the list onto the place column beside it (07-responsive 5.1): the hour it would stand in is outlined
- * as it goes over the hours, a day it is held over for 600ms becomes the day the hours show, and let go over a free hour it is
- * put there (a quarter of an hour down, an hour long), over a day of the month it is put on that day with no time, and
- * anywhere else it goes back and nothing changes. `grip` and `body` are the props of a row's handle and body.
+ * Carrying a row of the someday list out of it onto the place column beside it (07-responsive 5.1, D100 F6): the list's
+ * handle carries it (`ReorderList` with `outside`), the hour it would stand in is outlined as it goes over the hours, a day
+ * it is held over for 600ms becomes the day the hours show, and let go over a free hour it is put there (a quarter of an
+ * hour down, an hour long), over a day of the month it is put on that day with no time, and anywhere else it goes back and
+ * nothing changes. A line that is done is not put on a day.
  */
 export function useCarry({
   day,
@@ -43,7 +44,7 @@ export function useCarry({
   });
   useEffect(() => () => window.clearTimeout(dwell.current?.timer), []);
 
-  const drag = useRowDrag<Carried>({
+  const outside = useCarryOut<Carried>({
     onFloat: (next) => {
       setFloating(next);
       const landing = next === undefined ? undefined : landingAt(next.point);
@@ -73,5 +74,5 @@ export function useCarry({
       void put.put(item, landing.kind === "day" ? landing.day : latest.current.day, at);
     },
   });
-  return { ...drag, floating, ghost };
+  return { outside, floating, ghost };
 }

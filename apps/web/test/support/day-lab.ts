@@ -154,7 +154,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       // the list's handles and the place column's hours are drawn
       await untilTrue(
         tab,
-        'document.querySelector("[data-slot=day-scroll]") !== null && document.querySelectorAll("[data-slot=row-grip]").length > 0',
+        'document.querySelector("[data-slot=day-scroll]") !== null && document.querySelectorAll("[data-slot=someday-rows] [data-slot=row-grip]").length > 0',
         90_000,
       );
       // the scroll that opens the hours has come to rest

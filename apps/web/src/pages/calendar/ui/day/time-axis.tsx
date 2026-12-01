@@ -70,13 +70,16 @@ export function TimeAxis({
   const [dragging, setDragging] = useState<{ key: string; span: Span } | undefined>(undefined);
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const clusters = useMemo(() => layoutDay(blocks, opened), [blocks, opened]);
+  /* the hour the pointer or the focus is on: with a to-do in hand its place is outlined, as it is where a carried row would stand */
+  const [over, setOver] = useState<number | undefined>(undefined);
+  const aimed = held && over !== undefined ? newSlot(over * 60, blocks) : undefined;
+  const outline = ghost ?? aimed;
 
   const press = (hour: number, event: MouseEvent<HTMLElement>): void => {
-    const slot = newSlot(hour * 60 + minuteOfPress(event), blocks);
-    /* a to-do in hand is put on the free place that is pressed; a block that was chosen is let go by a press elsewhere */
-    if (held) onPlace(slot);
+    /* a to-do in hand is put at the hour that is pressed, where its outline said (a plan that is there moves it to that plan's end) */
+    if (held) onPlace(newSlot(hour * 60, blocks));
     else if (selected !== undefined) setSelected(undefined);
-    else setDraft({ ...slot, title: "" });
+    else setDraft({ ...newSlot(hour * 60 + minuteOfPress(event), blocks), title: "" });
   };
   const toggleOpened = (key: string): void =>
     setOpened((now) => {
@@ -98,9 +101,11 @@ export function TimeAxis({
     <HourAxis
       date={date}
       label={m.day_axis()}
-      slotLabel={(hour) => m.day_slot({ hour })}
+      slotLabel={(hour) => (held ? m.day_slot_place({ hour }) : m.day_slot({ hour }))}
       now={now}
+      outline={outline}
       hint={hintHour}
+      onOver={setOver}
       rain={rain}
       onPress={press}
       onKeyDown={(event) => {
@@ -147,12 +152,12 @@ export function TimeAxis({
             {opened.has(cluster.key) ? m.common_fold() : `+${cluster.hidden.length}`}
           </Pressable>
         ))}
-      {ghost !== undefined && (
+      {outline !== undefined && (
         <div className="absolute inset-y-0 right-page left-14">
           <DropGhost
-            start={ghost.start}
-            end={ghost.end}
-            busy={overlapsBlock(blocks, ghost)}
+            start={outline.start}
+            end={outline.end}
+            busy={overlapsBlock(blocks, outline)}
             z="z-20"
           />
         </div>

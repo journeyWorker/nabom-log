@@ -115,6 +115,17 @@
   box-shadow: inset 0 0 0 2px var(--selected-outline);
 }
 
+/* where a row that is carried (or in hand) would be put: the 2px dashed line of the same ink (D104), inside the edge of the day, the hour or the end; on a chosen day it stands inside its solid line (D60), not on it. One rule for every place a row is let go on. `:not([hidden])` lifts it over the `outline-none` that every press target has. */
+@utility drop-over {
+  &:not([hidden]) {
+    outline: 2px dashed var(--selected-outline);
+    outline-offset: -2px;
+    &.selected-mark {
+      outline-offset: -4px;
+    }
+  }
+}
+
 @layer utilities {
   /* the room a screen keeps at its foot for the tab bar: `--bar-room` is what the bar measures (its height, its 12px from the foot and 16px) and is not set where there is no bar */
   .pb-above-bar {

@@ -179,6 +179,7 @@ export function PlaceAxis({
         label={m.plan_place_axis()}
         slotLabel={(hour) => m.plan_place_slot({ hour })}
         now={today ? now : undefined}
+        outline={ghost}
         disabled={!holding}
         rain={<RainBands date={day} />}
         onPress={press}

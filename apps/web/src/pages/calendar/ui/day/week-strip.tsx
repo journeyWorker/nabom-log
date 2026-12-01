@@ -14,7 +14,7 @@ import {
 } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
-import { turnOfDrag, weekOf } from "../../model/week.ts";
+import { stepWeek, turnOfDrag, weekOf } from "../../model/week.ts";
 
 /** One day of the strip: 8px inside the edge above and below, so the chosen day's 2px ink line runs clear of the weekday and of the face. */
 export const WEEK_DAY =
@@ -68,15 +68,23 @@ export function WeekDayFace({
  * to the week before or after (let go short of 48px, or more up and down than sideways, and it springs back to the week it was), and the head's `‹ ›` do the
  * same without dragging. Each day is a header: the weekday over its date's round. The open day is the tile's chosen face
  * (`selected-mark`), today's date a green round, and a red day (a Sunday or a public holiday) a red number.
+ *
+ * The days from today on are places a row is put on, as the days of the small month are (`data-place-day`, the dashed
+ * line of `drop-over`, the row on the day with no time): a row of 언젠가 carried over one outlines it (`over`), and with a
+ * to-do in hand (`onPlace`) the day is `12월 3일 목요일에 놓기` and a press puts it there instead of opening the day.
  */
 export function WeekStrip({
   date,
+  over,
   onPick,
-  onStep,
+  onPlace,
 }: {
   readonly date: LocalDate;
+  /** The day a carried row is over. */
+  readonly over?: LocalDate | undefined;
   readonly onPick: (date: LocalDate) => void;
-  readonly onStep: (by: -1 | 1) => void;
+  /** A to-do is in hand: a press on a day puts it there with no time. */
+  readonly onPlace?: ((date: LocalDate) => void) | undefined;
 }) {
   const reduce = useReducedMotion() === true;
   const days = useMemo(() => weekOf(date), [date]);
@@ -99,7 +107,7 @@ export function WeekStrip({
       dragSnapToOrigin
       onDragEnd={(_event, info) => {
         const by = turnOfDrag(info.offset);
-        if (by !== 0) onStep(by);
+        if (by !== 0) onPick(stepWeek(date, by));
       }}
       className="grid shrink-0 touch-pan-y grid-cols-7 gap-[3px] overflow-x-auto px-0.5 [scrollbar-width:none]"
     >
@@ -109,17 +117,29 @@ export function WeekStrip({
         const chosen = day === date;
         const moodId = (moods.get(day) ?? laterMoods.get(day))?.mood;
         const emotion = moodId === undefined ? undefined : emotions.byId.get(moodId);
+        /* a day gone by is no place for a to-do, as it is not in the small month (`min` is today) */
+        const place = day >= today;
+        const putting = place && onPlace !== undefined;
         return (
           <Pressable
             key={day}
             aria-label={
-              emotion === undefined
-                ? formatFullDate(day)
-                : m.day_week_mood({ date: formatFullDate(day), name: emotion.name })
+              putting
+                ? m.plan_place_day({ date: formatFullDate(day) })
+                : emotion === undefined
+                  ? formatFullDate(day)
+                  : m.day_week_mood({ date: formatFullDate(day), name: emotion.name })
             }
             aria-current={chosen ? "date" : undefined}
-            onClick={() => onPick(day)}
-            className={cx(WEEK_DAY, chosen && "selected-mark")}
+            data-place-day={place ? day : undefined}
+            data-drop-over={place && over === day ? "" : undefined}
+            onClick={() => (putting ? onPlace(day) : onPick(day))}
+            className={cx(
+              WEEK_DAY,
+              chosen && "selected-mark",
+              place && over === day && "drop-over",
+              putting && "hover:drop-over focus-visible:drop-over",
+            )}
           >
             <WeekDayFace day={day} today={today} red={red}>
               {emotion !== undefined && <EmotionFace emotion={emotion} size={20} decorative />}

@@ -5,13 +5,18 @@ import { addDays, formatShortWeekday, type LocalDate } from "~/shared/lib/dates.
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { AXIS_TOP_ROOM, axisEnd, axisHours, hourName, toPx } from "../model/day-axis.ts";
+import type { Span } from "../model/time-steps.ts";
+
+/** Half the height of the label of now (`h-5`, 20px): how far it covers above and below the line. */
+const PILL_HALF_PX = 10;
 
 /**
  * The line of now across today's axis, behind the blocks, from the hours' column on: the names of the hours are never
  * under it. Its label, `지금`, is at the right end of the line and over the blocks, so it is seen when a plan is going on;
- * it takes no press. Both stand on the same centre: the minute of now.
+ * it takes no press. Both stand on the same centre: the minute of now. Where an outline of a place stands over the label
+ * (`under`), the label is taken down for as long: it is not seen through the outline, and the line stays.
  */
-function NowLine({ at }: { readonly at: number }) {
+function NowLine({ at, under }: { readonly at: number; readonly under: boolean }) {
   return (
     <>
       <div
@@ -26,7 +31,10 @@ function NowLine({ at }: { readonly at: number }) {
         aria-hidden
         data-slot="now-pill"
         style={{ top: toPx(at) }}
-        className="pointer-events-none absolute inset-x-0 z-20 flex h-0 items-center justify-end pr-1"
+        className={cx(
+          "pointer-events-none absolute inset-x-0 z-20 flex h-0 items-center justify-end pr-1 transition-opacity duration-75 motion-reduce:transition-none",
+          under && "opacity-0",
+        )}
       >
         <span className="tabular flex h-5 shrink-0 items-center justify-center rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground">
           {m.day_now()}
@@ -48,12 +56,14 @@ export function HourAxis({
   label,
   slotLabel,
   now,
+  outline,
   hint,
   disabled = false,
   faded = false,
   rain,
   onPress,
   onKeyDown,
+  onOver,
   children,
 }: {
   /** The day the axis is of: the name of the next day on its midnight line follows it. */
@@ -64,6 +74,8 @@ export function HourAxis({
   readonly slotLabel: (hour: string) => string;
   /** Minutes since midnight when the day is today: the line of now is drawn. */
   readonly now?: number | undefined;
+  /** Where an outline stands on the hours (a place a row would be put): the label of now is taken down while it is under that outline. */
+  readonly outline?: Span | undefined;
   /** The hour whose place says, faintly, what a press does (`+ 일정 넣기`); none says it. */
   readonly hint?: number | undefined;
   /** The places take no press. */
@@ -74,6 +86,8 @@ export function HourAxis({
   readonly rain?: ReactNode;
   readonly onPress: (hour: number, event: MouseEvent<HTMLElement>) => void;
   readonly onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
+  /** The hour the pointer or the focus is on (`undefined`: none): the screen outlines where a press there would put what is in hand. */
+  readonly onOver?: ((hour: number | undefined) => void) | undefined;
   /** What stands on the hours: placed from the first hour's line (`toPx`). */
   readonly children?: ReactNode;
 }) {
@@ -92,6 +106,10 @@ export function HourAxis({
           aria-label={slotLabel(hourName(hour))}
           disabled={disabled}
           onClick={(event) => onPress(hour, event)}
+          onPointerEnter={() => onOver?.(hour)}
+          onPointerLeave={() => onOver?.(undefined)}
+          onFocus={() => onOver?.(hour)}
+          onBlur={() => onOver?.(undefined)}
           className={cx(
             "group relative flex h-hour w-full items-start rounded-none text-left",
             disabled && faded && "opacity-50",
@@ -136,7 +154,16 @@ export function HourAxis({
         style={{ top: AXIS_TOP_ROOM }}
       >
         {rain}
-        {now !== undefined && <NowLine at={now} />}
+        {now !== undefined && (
+          <NowLine
+            at={now}
+            under={
+              outline !== undefined &&
+              toPx(outline.start) + 2 < toPx(now) + PILL_HALF_PX &&
+              toPx(now) - PILL_HALF_PX < toPx(outline.end) - 2
+            }
+          />
+        )}
         {children}
         {/* the end of the day: the name of the hour the next day begins at, at the foot of the last band */}
         <div aria-hidden data-slot="axis-end" className="absolute inset-x-0 top-full">

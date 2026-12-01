@@ -59,7 +59,7 @@ function PartList({
         order.reorder(reorderPart(order.arrange(whole ?? rows, keyOf).map(keyOf), ids))
       }
       rowClassName={(item) =>
-        cx("min-h-row rounded-surface", ctx.heldId === item.id && "ring-2 ring-selected-outline")
+        cx("min-h-row rounded-surface", ctx.heldId === item.id && "selected-mark")
       }
     >
       {(item) => {
@@ -106,7 +106,8 @@ function EventGroup({ group, ctx }: { readonly group: UnplacedGroup; readonly ct
  * event's name. Each is in its list's order (D100), a part of it: the someday list's, or the event's to-dos'. One handle
  * does both (F6): carried in the column, a row takes another place in its list; carried out of it over the day, the rows
  * go back to their places and the hour it would stand in is outlined, and let go there it is put on the day at that time
- * (over the band above the axis, or over the day shown as its list: on the day with no time). Let go anywhere else it goes
+ * (over the band above the axis, or over the day shown as its list: on the day with no time; over a day of the week strip: on
+ * that day with no time, its outline the dashed line of the days of the small month). Let go anywhere else it goes
  * back and nothing changes. Or a row is pressed (`날짜에 놓기`: the row is in hand and outlined) and a free place of the axis
  * is pressed. The check of a row is its own (it is done today, in no day's plan).
  */
@@ -120,6 +121,7 @@ export function SidePlace({
   onHold,
   onGhost,
   onUntimed,
+  onOverDay,
   onDrop,
 }: {
   readonly groups: ReadonlyArray<UnplacedGroup> | undefined;
@@ -136,6 +138,8 @@ export function SidePlace({
   readonly onGhost: (span: Span | undefined) => void;
   /** The carried row is over the day with no time (the day as its list, or the band over the axis): its place at the end is outlined. */
   readonly onUntimed: (over: boolean) => void;
+  /** The carried row is over a day of the week strip: that day is outlined, and the row is put on it with no time. */
+  readonly onOverDay: (day: string | undefined) => void;
   readonly onDrop: (item: PlanItem, landing: Landing) => void;
 }) {
   const actions = useScheduleActions();
@@ -148,6 +152,7 @@ export function SidePlace({
       const landing = next === undefined ? undefined : landingAt(next.point);
       const span = landing?.kind === "time" ? landing.span : undefined;
       onUntimed(landing?.kind === "untimed");
+      onOverDay(landing?.kind === "day" ? landing.day : undefined);
       if (span?.start === ghost.current?.start && span?.end === ghost.current?.end) return;
       ghost.current = span;
       onGhost(span);

@@ -32,7 +32,6 @@ import { doneSceneText, useDoneScene } from "../model/use-done-scene.ts";
 import { useEveningAsk } from "../model/use-evening-ask.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { useMinutesNow } from "../model/use-now.ts";
-import { stepWeek } from "../model/week.ts";
 import { DeferSheet } from "./defer-sheet.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { DayAddLine } from "./day-add-line.tsx";
@@ -280,13 +279,11 @@ export function DayPage({
       aria-label={formatFullDate(date)}
       className={embedded ? "relative flex h-full min-h-0 flex-1 flex-col" : DAY_FRAME}
     >
-      <div inert={scene.text !== undefined} className="flex min-h-0 flex-1 flex-col">
+      <div inert={scene.text !== undefined} className="relative flex min-h-0 flex-1 flex-col">
         {!embedded && week}
         {/* the first screen of the app offers the home screen, where it is closed with one press */}
         {!embedded && <InstallGuide className="shrink-0 px-page pt-2" />}
-        {!embedded && (
-          <WeekStrip date={date} onPick={goTo} onStep={(by) => goTo(stepWeek(date, by))} />
-        )}
+        {!embedded && <WeekStrip date={date} onPick={goTo} {...placing.days} />}
         <DateLine
           date={date}
           holiday={holiday}
@@ -298,7 +295,6 @@ export function DayPage({
           onView={setView}
         />
         <WeatherLines date={date} entries={rows} />
-        <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
         <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
         <motion.div
           ref={scroll.ref}
@@ -348,6 +344,8 @@ export function DayPage({
           )}
         </motion.div>
       </div>
+      {/* at the foot of the day, outside what the evening question floats over: opening it moves no row of the day (D40) */}
+      <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
       {scene.text !== undefined && (
         <DoneScene
           text={scene.text}

@@ -27,21 +27,26 @@ export function useDayPlacing(
   const [held, setHeld] = useState<ReadonlyArray<PlanItem>>([]);
   const [ghost, setGhost] = useState<Span | undefined>(undefined);
   const [untimedOver, setUntimedOver] = useState(false);
+  /* the day of the week strip a carried row is over: outlined, as a day of the small month is */
+  const [overDay, setOverDay] = useState<LocalDate | undefined>(undefined);
   /* a row let go on the day with no time is the last of it: the day follows it there once it is drawn (`followEnd`) */
   const [followEnd, setFollowEnd] = useState(false);
 
   useFollowPlaced(followEnd, () => setFollowEnd(false), lines);
   const timeOf = (span: Span) => ({ start: toTime(span.start), end: toTime(span.end) });
-  /* the first to-do in hand is put on the day (at a time, or with none: the last of it, where the day follows it) and the next is in hand */
-  const putHeld = (time: { start: string; end: string } | undefined): void => {
+  /* the first to-do in hand is put on a day (this one at a time, or with none: the last of it, where the day follows it; another day with none) and the next is in hand */
+  const putHeld = (
+    time: { start: string; end: string } | undefined,
+    day: LocalDate = date,
+  ): void => {
     const [item, ...rest] = held;
     if (item === undefined) return;
     setHeld(rest);
-    if (time === undefined) {
+    if (time === undefined && day === date) {
       setFollowEnd(true);
       onUntimedPut();
     }
-    void put(item, date, time).then((kept) => {
+    void put(item, day, time).then((kept) => {
       if (!kept) setHeld((now) => [item, ...now]);
     });
   };
@@ -69,21 +74,32 @@ export function useDayPlacing(
       show: untimedOver || held.length > 0,
       onPlace: held.length > 0 ? (): void => putHeld(undefined) : undefined,
     },
+    /** The days of the week strip: outlined while a row is carried over one, and pressable with a to-do in hand (it is put on that day with no time). */
+    days: {
+      over: overDay,
+      onPlace: held.length > 0 ? (day: LocalDate): void => putHeld(undefined, day) : undefined,
+    },
     /** The props of the column beside the day, and of a plan's page there, that are about putting. */
     side: {
       heldId: held[0]?.id,
       onHold: setHeld,
       onGhost: setGhost,
       onUntimed: setUntimedOver,
-      /** A row carried from the column was let go over the axis (a time) or over the band above it (none). */
+      onOverDay: setOverDay,
+      /** A row carried from the column was let go over the axis (a time), over the band above it (none), or over a day of the week strip (that day, none). */
       onDrop: (item: PlanItem, landing: Landing): void => {
         setHeld((now) => now.filter((each) => each.id !== item.id));
         setUntimedOver(false);
-        if (landing.kind !== "time") {
+        setOverDay(undefined);
+        if (landing.kind === "untimed" || (landing.kind === "day" && landing.day === date)) {
           setFollowEnd(true);
           onUntimedPut();
         }
-        void put(item, date, landing.kind === "time" ? timeOf(landing.span) : undefined);
+        void put(
+          item,
+          landing.kind === "day" ? landing.day : date,
+          landing.kind === "time" ? timeOf(landing.span) : undefined,
+        );
       },
     },
   };

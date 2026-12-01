@@ -20,7 +20,6 @@ import {
   blocks,
   dayAt,
   dayHolds,
-  hourButton,
   past,
   plan,
   scenario,
@@ -220,7 +219,10 @@ scenario(
     // the one in hand is said over the axis
     expect(await screen.findByText(m.plan_held({ title: "새 운동화 알아보기" }))).toBeTruthy();
     await settle(50);
-    await user.click(hourButton(day, `${m.time_pm()} 2시`));
+    // the hours say what a press does: they are named `에 놓기` while a to-do is in hand
+    await user.click(
+      within(day).getByRole("button", { name: m.day_slot_place({ hour: `${m.time_pm()} 2시` }) }),
+    );
     await untilSettled();
     await waitFor(() => expect(blocks(day)).toHaveLength(1));
     expect(within(day).getByText(formatClockRange("14:00", "15:00"))).toBeTruthy();

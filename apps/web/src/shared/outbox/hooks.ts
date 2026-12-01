@@ -149,7 +149,8 @@ export const useRecordLists = (owner: string | undefined, attempt: number): Reco
       if (owner === undefined) return { status: "loading" };
       try {
         const [pending, rejected, photos] = await readLists(owner);
-        rejected.sort((a, b) => b.createdAt - a.createdAt || (b.id ?? 0) - (a.id ?? 0));
+        /* newest first in the order the device put them, not by its clock (which can be put back) */
+        rejected.sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
         drawn.current = {
           status: "ready",
           pending,

@@ -10,6 +10,7 @@
  */
 import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useMemo, useSyncExternalStore } from "react";
+import { heardHead } from "../api/journal-head.ts";
 import type { OutboxRow } from "./db.ts";
 
 /** A write the server applied, and its place in the order of this page's reads and writes. */
@@ -20,6 +21,9 @@ let last = 0;
 /* where the try of each read that is going on was asked, and where the read whose answer each holds was asked */
 const asked = new WeakMap<object, number>();
 const held = new WeakMap<object, number>();
+/* the end of the journal the page had heard when each try was asked, and the one of the read each holds */
+const askedAt = new WeakMap<object, number>();
+const heldAt = new WeakMap<object, number>();
 let rows: ReadonlyArray<AppliedRow> = [];
 const listeners = new Set<() => void>();
 const notify = (): void => {
@@ -37,16 +41,29 @@ export const holdApplied = (row: OutboxRow): void => {
 export const readAsked = (read: object): void => {
   last += 1;
   asked.set(read, last);
+  askedAt.set(read, heardHead());
 };
 
 /** The server's answer to `read` is what it holds now: the answer to its latest try. */
 export const readLanded = (read: object): void => {
   held.set(read, asked.get(read) ?? 0);
+  heldAt.set(read, askedAt.get(read) ?? 0);
   notify();
+};
+
+/** `read` holds what the device's copy kept of it, a read that was asked when the journal had reached `head`. */
+export const readBroughtBack = (read: object, head: number): void => {
+  heldAt.set(read, head);
 };
 
 /** Where the read whose answer `read` holds was asked: 0 for none this page asked (one brought back from the device). */
 export const readOrder = (read: object): number => held.get(read) ?? 0;
+
+/**
+ * How far the person's journal had reached when the read `read` holds was asked: it has every write up to there. The
+ * order of the reads of the device's windows, whatever their clocks say; 0 for a read with nothing known of it.
+ */
+export const readHead = (read: object): number => heldAt.get(read) ?? 0;
 
 /** The writes kept, in the order the server applied them. */
 export const appliedRows = (): ReadonlyArray<AppliedRow> => rows;

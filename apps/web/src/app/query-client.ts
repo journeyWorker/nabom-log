@@ -85,7 +85,7 @@ const isKept = (query: Query): boolean =>
  * Brings the last reads back from the device before the first screen asks for them, then keeps saving: each read that
  * lands is put in its row, the reads that did not change are not written again (`persist.ts`). What the copy may be used
  * for is decided first (`prepareCache`: the version of the contract, whose it is, how long since it was opened).
- * Several windows of the device save into the same rows and each read keeps the latest made.
+ * Several windows of the device save into the same rows and each row keeps the read asked last, by the server's order.
  */
 export const restoreQueryCache = async (): Promise<void> => {
   if ((await prepareCache()) === "restore") {

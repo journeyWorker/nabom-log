@@ -9,6 +9,7 @@ import type { ErrorBody, HttpMeta } from "@nabom/contract";
 import { Schema } from "effect";
 import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
+import { hearHead } from "./journal-head.ts";
 import { beforeRequest, reportFailure } from "./session-end.ts";
 import type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
 
@@ -89,7 +90,11 @@ const readJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown))
 
 const answerOf = (status: number, body: unknown): unknown => {
   if (!isEnvelope(body)) throw new NetworkError();
-  if (body.ok) return body.data;
+  if (body.ok) {
+    /* a write's answer says where the person's journal ends now: every read asked after it has the write */
+    hearHead(body.meta.head);
+    return body.data;
+  }
   const error = new ApiError(body.error, status, body.meta.requestId);
   rememberError(error);
   reportFailure(error);

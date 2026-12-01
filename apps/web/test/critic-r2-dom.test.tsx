@@ -244,7 +244,7 @@ scenario(
     await openApp(dayAt(sunday));
     await theDayAsDrawn(sunday);
     expect(screen.queryByRole("button", { name: m.routine_section() })).toBeNull();
-    expect(screen.queryByRole("button", { name: m.routine_rest() })).toBeNull();
+    expect(screen.queryByRole("button", { name: m.routine_rest_strip() })).toBeNull();
   },
 );
 

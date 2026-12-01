@@ -147,7 +147,7 @@ function Line({
             className="-mr-3 shrink-0 px-3 text-label text-muted-foreground"
             onClick={() => leaveFor(REST_OPENER, onRest)}
           >
-            {m.routine_rest()}
+            {m.routine_rest_strip()}
           </Button>
         )}
       </div>

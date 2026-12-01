@@ -139,9 +139,9 @@ export function RoutinesPage() {
               </ReorderList>
             )}
             {/* the list's last line: a name typed there opens the form that adds the routine with it (D70) */}
-            <ul>
+            {/* the line under the list's last line is the list's, straight to its ends (the line's own face is rounded for its focus) */}
+            <ul className="border-b border-border">
               <AddLine
-                className="border-b border-border"
                 label={m.someday_routine_line()}
                 rows={listed.length}
                 maxLength={NAME_MAX}

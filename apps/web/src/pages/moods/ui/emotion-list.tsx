@@ -39,9 +39,9 @@ export function EmotionList({
           />
         )}
       </ReorderList>
-      <ul>
+      {/* the line under the list's last line is the list's, straight to its ends (the line's own face is rounded for its focus) */}
+      <ul className="border-b border-border">
         <AddLine
-          className="border-b border-border"
           label={m.record_emotion_add()}
           rows={emotions.length}
           onAdd={(name) => {

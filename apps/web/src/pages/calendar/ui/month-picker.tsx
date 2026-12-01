@@ -3,8 +3,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
-import { BottomSheet, DrawerTitle, IconButton, Pressable } from "~/shared/ui/index.ts";
-import { WELL_PRESS } from "~/widgets/day-calendar/index.ts";
+import { BottomSheet, DrawerTitle, IconButton, Pressable, WELL_PRESS } from "~/shared/ui/index.ts";
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 

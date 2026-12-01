@@ -5,8 +5,8 @@ import {
   type YearMonth,
 } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { IconChevronLeft, IconChevronRight, IconSettings } from "~/shared/ui/art/index.ts";
-import { AppBar } from "~/shared/ui/index.ts";
+import { IconSettings } from "~/shared/ui/art/index.ts";
+import { AppBar, MonthStepsFrame } from "~/shared/ui/index.ts";
 import { Card } from "./card.tsx";
 
 /**
@@ -21,13 +21,8 @@ export function GrowthPending({ month }: { readonly month: YearMonth }) {
         titleLabel={formatMonthTitle(month)}
         compact={isOtherYear(month)}
         actions={
-          <div aria-hidden className="flex shrink-0 items-center">
-            <span className="flex size-target items-center justify-center">
-              <IconChevronLeft size={24} />
-            </span>
-            <span className="flex size-target items-center justify-center">
-              <IconChevronRight size={24} />
-            </span>
+          <div aria-hidden className="flex shrink-0 items-center gap-1">
+            <MonthStepsFrame />
             <span className="flex size-target items-center justify-center">
               <IconSettings size={24} />
             </span>

@@ -1,6 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useMoments } from "~/entities/insight/index.ts";
-import { m } from "~/shared/i18n/index.ts";
 import {
   formatMonthHead,
   formatMonthTitle,
@@ -10,8 +9,7 @@ import {
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
-import { AppBar, Button, IconButton } from "~/shared/ui/index.ts";
+import { AppBar, MonthSteps } from "~/shared/ui/index.ts";
 import { MomentsSection } from "./moments-section.tsx";
 import { MonthPageDoor } from "./month-page-door.tsx";
 
@@ -34,32 +32,11 @@ export function AlbumPage() {
         titleLabel={formatMonthTitle(month)}
         compact={isOtherYear(month)}
         actions={
-          <div className="flex shrink-0 items-center">
-            {month !== thisMonth && (
-              <Button
-                variant="ghost"
-                size="touch"
-                className="min-w-target px-2"
-                onClick={() => goMonth(thisMonth)}
-              >
-                {m.common_today()}
-              </Button>
-            )}
-            <IconButton
-              variant="ghost"
-              label={m.common_prev_month()}
-              onClick={() => goMonth(shiftMonth(month, -1))}
-            >
-              <IconChevronLeft size={24} />
-            </IconButton>
-            <IconButton
-              variant="ghost"
-              label={m.common_next_month()}
-              onClick={() => goMonth(shiftMonth(month, 1))}
-            >
-              <IconChevronRight size={24} />
-            </IconButton>
-          </div>
+          <MonthSteps
+            away={month !== thisMonth}
+            onStep={(by) => goMonth(shiftMonth(month, by))}
+            onToday={() => goMonth(thisMonth)}
+          />
         }
       />
       <MonthPageDoor month={month} moments={moments} />

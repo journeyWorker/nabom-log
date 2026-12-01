@@ -22,8 +22,7 @@ import {
   type LocalDate,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { WeekdayRow } from "~/shared/ui/index.ts";
-import { MonthSteps } from "./month-steps.tsx";
+import { MonthSteps, WeekdayRow } from "~/shared/ui/index.ts";
 import { monthAt, LABEL_PX } from "../model/months.ts";
 import { nextPicked, standingIn, type Picked, type PickView } from "../model/selection.ts";
 import { PICK_WINDOW, useMonthScroll } from "../model/use-month-scroll.ts";

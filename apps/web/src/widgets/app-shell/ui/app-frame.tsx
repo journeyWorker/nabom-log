@@ -3,11 +3,11 @@ import {
   AppBar,
   CELL_FACE,
   CELL_FRAME,
+  MonthStepsFrame,
   MonthTiles,
   Skeleton,
   WeekdayRow,
 } from "~/shared/ui/index.ts";
-import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import {
@@ -80,16 +80,7 @@ export function AppFrame({
           titleLabel={formatMonthTitle(month)}
           compact={isOtherYear(month)}
           oneLine
-          actions={
-            <div aria-hidden className="flex">
-              <span className="flex size-target items-center justify-center">
-                <IconChevronLeft size={24} />
-              </span>
-              <span className="flex size-target items-center justify-center">
-                <IconChevronRight size={24} />
-              </span>
-            </div>
-          }
+          actions={<MonthStepsFrame />}
         />
         {/* the calendar's first frame: the same weekday row, month name and tiles as the calendar (the tile is the height that puts five weeks in the window, 96px at the least), so what is read comes into places that are there */}
         <WeekdayRow />

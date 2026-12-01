@@ -13,8 +13,8 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { AppBar, Button, Columns } from "~/shared/ui/index.ts";
-import { DayCalendar, MonthSteps } from "~/widgets/day-calendar/index.ts";
+import { AppBar, Button, Columns, MonthSteps } from "~/shared/ui/index.ts";
+import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
 import { awayText, UpcomingSheet, useUpcomingDays } from "~/features/upcoming-days/index.ts";

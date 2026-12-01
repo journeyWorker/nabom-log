@@ -9,9 +9,7 @@ import {
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { m } from "~/shared/i18n/index.ts";
-import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
-import { Button, IconButton, AppBar } from "~/shared/ui/index.ts";
+import { AppBar, MonthSteps } from "~/shared/ui/index.ts";
 import { SettingsLink } from "~/widgets/app-shell/index.ts";
 import { useGrowth } from "../model/use-growth.ts";
 import { MonthCards } from "./month-cards.tsx";
@@ -42,31 +40,12 @@ export function GrowthPage() {
         titleLabel={formatMonthTitle(month)}
         compact={isOtherYear(month)}
         actions={
-          <div className="flex shrink-0 items-center">
-            {month !== thisMonth && (
-              <Button
-                variant="ghost"
-                size="touch"
-                className="min-w-target px-2"
-                onClick={() => goMonth(thisMonth)}
-              >
-                {m.common_today()}
-              </Button>
-            )}
-            <IconButton
-              variant="ghost"
-              label={m.common_prev_month()}
-              onClick={() => goMonth(shiftMonth(month, -1))}
-            >
-              <IconChevronLeft size={24} />
-            </IconButton>
-            <IconButton
-              variant="ghost"
-              label={m.common_next_month()}
-              onClick={() => goMonth(shiftMonth(month, 1))}
-            >
-              <IconChevronRight size={24} />
-            </IconButton>
+          <div className="flex shrink-0 items-center gap-1">
+            <MonthSteps
+              away={month !== thisMonth}
+              onStep={(by) => goMonth(shiftMonth(month, by))}
+              onToday={() => goMonth(thisMonth)}
+            />
             <SettingsLink />
           </div>
         }

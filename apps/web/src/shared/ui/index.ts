@@ -37,6 +37,7 @@ export { FilePick } from "./file-pick.tsx";
 export { FullLayer } from "./full-layer.tsx";
 export { IconButton } from "./icon-button.tsx";
 export { CELL_FACE, CELL_FRAME, MonthTiles, TILE_GAP, WeekdayRow } from "./month-tiles.tsx";
+export { MonthSteps, MonthStepsFrame, WELL_PRESS } from "./month-steps.tsx";
 export { AppBar } from "./app-bar.tsx";
 export {
   StaleMarkProvider,

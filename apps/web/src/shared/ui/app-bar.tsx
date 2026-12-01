@@ -108,7 +108,8 @@ export function AppBar({
         className,
       )}
     >
-      <div className={cx("flex min-h-appbar items-center gap-1 pr-1", back ? "pl-2" : "pl-page")}>
+      {/* 8px at both ends where a control stands at the edge (the way back, the month's well, the gear): the same inset on every screen */}
+      <div className={cx("flex min-h-appbar items-center gap-1 pr-2", back ? "pl-2" : "pl-page")}>
         {back && (
           <IconButton variant="ghost" label={backLabel} onClick={onBack}>
             {backIcon === "close" ? <IconClose size={24} /> : <IconArrowLeft size={24} />}

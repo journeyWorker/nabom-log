@@ -4,8 +4,7 @@ import {
   isOtherYear,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { IconChevronLeft, IconChevronRight } from "~/shared/ui/art/index.ts";
-import { AppBar } from "~/shared/ui/index.ts";
+import { AppBar, MonthStepsFrame } from "~/shared/ui/index.ts";
 import { MomentsPending } from "./moments-section.tsx";
 
 /** The album's own paper while the app opens on it: its head and the places of two days. */
@@ -16,16 +15,7 @@ export function AlbumPending({ month }: { readonly month: YearMonth }) {
         title={formatMonthHead(month)}
         titleLabel={formatMonthTitle(month)}
         compact={isOtherYear(month)}
-        actions={
-          <div aria-hidden className="flex shrink-0 items-center">
-            <span className="flex size-target items-center justify-center">
-              <IconChevronLeft size={24} />
-            </span>
-            <span className="flex size-target items-center justify-center">
-              <IconChevronRight size={24} />
-            </span>
-          </div>
-        }
+        actions={<MonthStepsFrame />}
       />
       <MomentsPending />
     </main>

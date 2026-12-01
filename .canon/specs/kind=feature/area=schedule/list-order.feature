@@ -396,3 +396,36 @@ Feature: schedule list-order
     Given 넓은 화면의 하루 화면에서 언젠가 줄을 하루에 놓는다
     When 움직임 줄이기가 꺼져 있거나 켜져 있다
     Then 꺼져 있으면 놓인 줄이 밝혀졌다가 서서히 돌아가고, 켜져 있으면 바래는 움직임 없이 바로 밝혀졌다가 정해진 시간 뒤 바로 돌아간다
+
+  # canon: {"schema":1,"at":"2026-12-01T15:34:09Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"review-7"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.37
+  Scenario: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다
+    Given 390px에서 언젠가의 할 일을 놓기 화면에 들고 화면의 읽기가 끝났다
+    When 기기 시계를 한 시간 뒤로 돌린 뒤 오후 2시 자리를 누른다
+    Then 서버는 그날 오후 2시에 놓았고 놓은 줄이 그날에 한 번 서 있으며 사라지지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-01T15:34:17Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"review-7"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F2
+  @schedule.list-order.38
+  Scenario: 입력 칸에 포커스가 있을 때 창 높이는 그대로이고 보이는 영역만 낮아지는 iPhone의 키보드도 올라온 것으로 알고 내려가면 내려간 것으로 알며 안드로이드처럼 창이 낮아지는 키보드도 같고 확대는 키보드가 아니다
+    Given 390×844 창에서 글을 적는 칸에 포커스가 있다
+    When 보이는 영역만 300px 낮아졌다가 돌아오고, 두 배로 확대되고, 창 자체가 300px 낮아졌다가 돌아온다
+    Then 보이는 영역이나 창이 낮아진 동안만 키보드가 올라온 것이고 확대는 키보드가 아니다
+
+  # canon: {"schema":1,"at":"2026-12-01T15:34:22Z","actor":{"agent_id":"SheetBack2","role":"implementer","session_id":"review-7"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F6
+  @schedule.list-order.39
+  Scenario: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다
+    Given 1440px 하루 옆의 언젠가 줄을 눌러 손에 들었고 놓기 줄이 보인다
+    When Esc를 누른다
+    Then 줄은 손에서 놓이고 놓기 줄이 닫힌다

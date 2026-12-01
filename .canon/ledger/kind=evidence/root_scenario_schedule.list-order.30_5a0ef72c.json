@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T15:35:04.584760Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.30: a row held still while its list scrolls > schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review7/red-qa-0020.xml",
+      "sha256": "1ae6d3a3d0dbe79db240a67c4278376de55ac73fca700c540a25ff834af3d05c"
+    }
+  ],
+  "code_tree": "ed59aa2c692e5996721c5befb061f6b356d06a53",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/red-qa-0020.xml"
+  },
+  "evidence_sha": "efed7f29b88721ff724ff0cd5a159293b7365dce",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 141,
+  "scenario_id": "schedule.list-order.30",
+  "schema": 1,
+  "staging_id": "d38f611e",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

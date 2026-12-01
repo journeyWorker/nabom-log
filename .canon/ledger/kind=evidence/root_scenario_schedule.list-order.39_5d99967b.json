@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T15:34:51.346803Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다 > schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review7/red-39.xml",
+      "sha256": "3048bb54f9e79544735c7312728afdf38fe8f438efb6ef29dc86ddfef4fbccb8"
+    }
+  ],
+  "code_tree": "ed59aa2c692e5996721c5befb061f6b356d06a53",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/red-39.xml"
+  },
+  "evidence_sha": "efed7f29b88721ff724ff0cd5a159293b7365dce",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 139,
+  "scenario_id": "schedule.list-order.39",
+  "schema": 1,
+  "staging_id": "eccee69b",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

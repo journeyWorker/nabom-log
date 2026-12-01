@@ -429,3 +429,39 @@ describe("schedule.list-order.27: the small month of the place column has no mon
     await tab.close();
   }, 120_000);
 });
+
+describe("schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it", () => {
+  test("schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it", async () => {
+    /* 1440px with the column of 언젠가 beside the day, and a window low enough that the day's list is longer than it */
+    const tab = await openEvening(lab!, 1440, 600, "float");
+    const side = `document.querySelector("[data-slot=side-rows] [data-slot=side-row]")`;
+    await untilTrue(tab, `${side} !== null`);
+    await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 0`);
+    const at = await centre(tab, side, false);
+    await tab.click(at.x, at.y);
+    const end = `document.querySelector("[data-slot=drop-end]")`;
+    await untilTrue(
+      tab,
+      `${end}?.tagName === "BUTTON" && ${end}.getBoundingClientRect().height >= 48`,
+    );
+    await rest(tab);
+    await keep(tab, "day-list-1440-evening-held-end");
+    /* the end of the list is out of sight: the place is the one held at the foot of what is seen */
+    expect(
+      await tab.evaluate<boolean>(
+        `(() => { const scroller = document.querySelector("[data-slot=day-scroll]"); return scroller.scrollTop === 0 && scroller.scrollHeight > scroller.clientHeight + 100; })()`,
+      ),
+    ).toBe(true);
+    const place = await boxOf(tab, end);
+    const card = await boxOf(tab, `document.querySelector("[data-slot=evening-ask]")`);
+    if (place === null || card === null) throw new Error("the place and the question");
+    expect(place.bottom).toBeLessThanOrEqual(card.top);
+    /* and a press at its middle is a press of it */
+    expect(
+      await tab.evaluate<boolean>(
+        `(() => { const box = ${end}.getBoundingClientRect(); return ${end}.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)); })()`,
+      ),
+    ).toBe(true);
+    await tab.close();
+  }, 120_000);
+});

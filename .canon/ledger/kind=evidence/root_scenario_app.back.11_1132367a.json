@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "app.back.11: 시트에서 페이지를 떠나면 시트의 항목이 남지 않는다 > app.back.11: 시트 안의 단추가 시트를 닫으며 페이지를 떠나면 한 번의 이동으로 앞 화면에 가고 시트의 항목이 남지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/browser-3.xml",
+      "sha256": "b225ce4adaf494c514673a5fb2ef608dfc93ec4685084830935da248d07886b0"
+    }
+  ],
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 95,
+  "scenario_id": "app.back.11",
+  "schema": 1,
+  "staging_id": "0acc0267",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

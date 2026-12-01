@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "app.back.27: 앞 항목이 없는 층 항목에서 열린 앱도 움직인다 > app.back.27: 기록에 앞 항목이 없는 층의 항목에서 앱이 열리면 물러서지 못하는 걸음을 기다리지 않고 그 항목에서 층을 지우며 앱의 이동이 그대로 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/dom-3.xml",
+      "sha256": "8fc408a14dd6948bb68915ab910ac53fd4aa83ba2a93c0f2ae505174fb574e55"
+    }
+  ],
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 111,
+  "scenario_id": "app.back.27",
+  "schema": 1,
+  "staging_id": "47006106",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

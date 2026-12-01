@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "app.back.21: 층에서 바로 간 화면 뒤에 층의 항목이 남지 않는다 > app.back.21: 확인 창을 닫지 않고 그 단추로 다른 화면을 열면 그 화면이 확인 창의 항목을 이어받고 뒤로가기 한 번이 확인 창 없는 앞 화면이다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/browser-3.xml",
+      "sha256": "b225ce4adaf494c514673a5fb2ef608dfc93ec4685084830935da248d07886b0"
+    }
+  ],
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 105,
+  "scenario_id": "app.back.21",
+  "schema": 1,
+  "staging_id": "5dfe22ca",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

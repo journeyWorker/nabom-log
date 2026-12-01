@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.38: the soft keyboard on an iPhone > schedule.list-order.38: with a field in focus, the keyboard that covers the foot of what is seen and leaves the window's height is up, and down again when it goes; on Android, where the window is lowered, the same; a pinch is no keyboard",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/dom-3.xml",
+      "sha256": "8fc408a14dd6948bb68915ab910ac53fd4aa83ba2a93c0f2ae505174fb574e55"
+    }
+  ],
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 162,
+  "scenario_id": "schedule.list-order.38",
+  "schema": 1,
+  "staging_id": "85604e54",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

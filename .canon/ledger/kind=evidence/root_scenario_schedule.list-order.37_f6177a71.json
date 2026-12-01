@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "dawn"
+  },
+  "at": "2026-12-01T17:08:20.281243Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다 > schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/dawn/s37-default-3.xml",
+      "sha256": "7d42d8781e9f57b97cd5beef6a27c1590d2a87ccb3f7ebe3ad670251f062177a"
+    },
+    {
+      "case": "schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다 > schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/dawn/s37-2026-11-30T01:30:00+09:00-3.xml",
+      "sha256": "9f8d7173c2be1453ee5f9a17f5bf3a6549d1b336b611784924484a860903dca7"
+    },
+    {
+      "case": "schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다 > schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/dawn/s37-2026-11-30T05:59:00+09:00-3.xml",
+      "sha256": "8d76da1202d9e4bfcf13ae9b9501241f3328a79ff5a02e7e1345a53dea58ca0f"
+    }
+  ],
+  "code_tree": "262ada168a1d29ec85aff7093f5ee794d8b5bf68",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/dawn/s37-default-3.xml,.evidence/dawn/s37-2026-11-30T01:30:00+09:00-3.xml,.evidence/dawn/s37-2026-11-30T05:59:00+09:00-3.xml"
+  },
+  "evidence_sha": "a00ac1cb7348e6263345568f250c073680d0c86b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 164,
+  "scenario_id": "schedule.list-order.37",
+  "schema": 1,
+  "staging_id": "46b0667b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

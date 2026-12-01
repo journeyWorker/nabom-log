@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="3.512528375">
+    <testsuite name="apps/web/test/settling-clock-dom.test.tsx" timestamp="2026-12-01T17:04:00.889Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.512528375">
+        <testcase classname="apps/web/test/settling-clock-dom.test.tsx" name="schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다 &gt; schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다" time="3.508766">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+    </testsuite>
+</testsuites>

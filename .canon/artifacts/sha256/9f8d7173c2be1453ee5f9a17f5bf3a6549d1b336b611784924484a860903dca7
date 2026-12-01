@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="3.573252458">
+    <testsuite name="apps/web/test/settling-clock-dom.test.tsx" timestamp="2026-12-01T17:04:16.455Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.573252458">
+        <testcase classname="apps/web/test/settling-clock-dom.test.tsx" name="schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다 &gt; schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다" time="3.568994959">
+        </testcase>
+    </testsuite>
+</testsuites>

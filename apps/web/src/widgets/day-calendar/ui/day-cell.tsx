@@ -163,13 +163,14 @@ export const DayCell = memo(function DayCell({
     selected,
     weather,
   });
+  /* a day that cannot be chosen is not a tile: no face of its own (it lies on the paper), no hover, and its number in the
+     quiet ink, which reads on the paper in both themes; what is written on it is still shown, at full strength */
   const className = cx(
     "group/cell @container/cell relative flex flex-col items-start gap-0.5 px-0.5 text-left transition-colors duration-100 ease-out motion-reduce:transition-none",
-    interactive && "hover:bg-accent active:bg-tile-pressed focus-visible:ring-inset",
-    selected ? "selected-mark" : between ? "bg-card" : CELL_FACE,
+    interactive && !disabled && "hover:bg-accent active:bg-tile-pressed focus-visible:ring-inset",
+    selected ? "selected-mark" : between ? "bg-card" : disabled ? undefined : CELL_FACE,
     CELL_FRAME,
     hasPhoto && "pb-5",
-    disabled && "opacity-40",
   );
   const inside = (
     <>
@@ -183,8 +184,13 @@ export const DayCell = memo(function DayCell({
           className={cx(
             "tabular flex size-6 shrink-0 items-center justify-center rounded-full text-caption font-medium",
             isToday && "bg-primary text-primary-foreground",
-            !isToday && red && "text-holiday group-active/cell:text-foreground",
-            !isToday && !red && weekday === 6 && "text-saturday group-active/cell:text-foreground",
+            !isToday && disabled && "text-muted-foreground",
+            !isToday && !disabled && red && "text-holiday group-active/cell:text-foreground",
+            !isToday &&
+              !disabled &&
+              !red &&
+              weekday === 6 &&
+              "text-saturday group-active/cell:text-foreground",
           )}
         >
           {partsOf(date).day}

@@ -81,7 +81,11 @@ scenario("app.calendar.16", "일정 적기의 달력에서 지난 날은 흐리�
   expect((cell as HTMLButtonElement).disabled).toBe(true);
   await user.click(cell);
   expect(cell.className).not.toContain("selected-mark");
-  expect(cell.className).toContain("opacity-40");
+  // a past day is quiet, not faded: no tile face of its own and its number in the quiet ink, whole (judge J-5: a faded
+  // number fell under 4.5:1 on the dark paper)
+  expect(cell.className).not.toContain("opacity-");
+  expect(cell.className).not.toContain("bg-tile");
+  expect(cell.querySelector(".text-muted-foreground")?.textContent).toBe(String(Number(yesterday.slice(8))));
 });
 
 scenario(

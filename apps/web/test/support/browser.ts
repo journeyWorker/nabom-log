@@ -96,7 +96,10 @@ export interface Tab {
   readonly backTwice: () => Promise<void>;
   /** The browser's forward, as its button goes: the entry after this one, past those Chrome skips. */
   readonly forward: () => Promise<void>;
-  /** The browser's reload, as a person pulls it or as an installed app that is opened again: the same entry, a new page. */
+  /**
+   * The browser's reload, as a person pulls it or as an installed app that is opened again: the same entry, a new page.
+   * It ends once the new document answers (until the reload is committed the old one does, with the screen it had).
+   */
   readonly reload: () => Promise<void>;
   /** Text typed into what has the focus, as a keyboard's composed text arrives (`input` events, no key presses). */
   readonly type: (text: string) => Promise<void>;
@@ -124,6 +127,8 @@ interface Reply {
 const STARTUP_MS = 20_000;
 /** How long a browser whose DevTools pipe broke has to end before the break is a failure of its own. */
 const PIPE_END_MS = 2000;
+/** The longest a reload takes to bring its new document. */
+const RELOAD_MS = 30_000;
 
 const watched = new WeakSet<ChildProcess>();
 
@@ -464,7 +469,21 @@ export const launchBrowser = async (): Promise<Browser> => {
         backTwice: () => press(targetId, "back-twice"),
         forward: () => press(targetId, "forward"),
         reload: async () => {
+          /* the document that goes answers every ask until the reload is committed: it is marked, and the reload ends once a document without the mark answers */
+          await evaluate("window.__goesOnReload = true");
           await send("Page.reload", {}, sessionId);
+          const until = Date.now() + RELOAD_MS;
+          for (;;) {
+            const fresh = await evaluate<boolean>("window.__goesOnReload !== true").catch(
+              () => false,
+            );
+            if (fresh) return;
+            if (Date.now() > until)
+              throw new Error(`the reload did not bring a new document in ${RELOAD_MS} ms`);
+            const { promise: rest, resolve } = Promise.withResolvers<void>();
+            setTimeout(resolve, 50);
+            await rest;
+          }
         },
         type: async (text) => {
           await send("Input.insertText", { text }, sessionId);

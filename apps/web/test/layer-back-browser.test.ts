@@ -242,17 +242,26 @@ describe("app.back.12: 새로 고치면 층은 닫혀 있다", () => {
   test("app.back.12: 시트를 연 채 새로 고치면 시트가 없고 뒤로가기 한 번이 앞 화면으로 간다", async () => {
     const tab = await someday();
     await openUpcoming(tab);
-    await tab.reload();
-    await untilTrue(
-      tab,
-      `location.pathname === "/someday" && ${PRESSABLE("다가오는 날 모두 보기")} !== undefined`,
-    );
-    await pause(1000);
-    expect(await tab.evaluate<number>(LAYERS)).toBe(0);
-    await tab.back();
-    await untilTrue(tab, `location.pathname === "/day" && document.querySelector('main') !== null`);
-    await pause(600);
-    expect(await placeOf(tab)).toEqual({ path: "/day", layers: 0 });
+    // a slow phone (and CI's runner): the screen that is still there until the reload is committed is not the new one
+    await tab.throttleCpu(4);
+    try {
+      await tab.reload();
+      await untilTrue(
+        tab,
+        `location.pathname === "/someday" && ${PRESSABLE("다가오는 날 모두 보기")} !== undefined`,
+      );
+      await pause(1000);
+      expect(await tab.evaluate<number>(LAYERS)).toBe(0);
+      await tab.back();
+      await untilTrue(
+        tab,
+        `location.pathname === "/day" && document.querySelector('main') !== null`,
+      );
+      await pause(600);
+      expect(await placeOf(tab)).toEqual({ path: "/day", layers: 0 });
+    } finally {
+      await tab.throttleCpu(1);
+    }
   }, 90_000);
 });
 

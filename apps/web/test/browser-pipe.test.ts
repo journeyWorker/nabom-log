@@ -4,6 +4,7 @@
  * of leaving it to wait for the whole run's time limit.
  */
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { describe, expect, test } from "vite-plus/test";
 import { askPipe } from "./support/browser.ts";
 
@@ -24,7 +25,9 @@ describe("app.back.30: 파이프에 답하지 않는 시험 브라우저는 시�
         /Extensions\.loadUnpacked: no answer in 300 ms/,
       );
     } finally {
+      // killed with what it was sent still unread: its pipe breaks as it ends (on Linux), which is its end, not a failure
       silent.kill();
+      await once(silent, "exit");
     }
   }, 10_000);
 });

@@ -120,6 +120,31 @@ interface Reply {
 }
 
 const STARTUP_MS = 20_000;
+/** How long a browser whose DevTools pipe broke has to end before the break is a failure of its own. */
+const PIPE_END_MS = 2000;
+
+const watched = new WeakSet<ChildProcess>();
+
+/**
+ * The DevTools pipe of `child`, for as long as the child lives. A browser that ends with something it was sent still
+ * unread resets the pipe (Linux: `read ECONNRESET`, before its exit is heard; macOS sends no such error), and that is
+ * its end: its exit says how it went. A break with the browser still running `PIPE_END_MS` later is a failure, thrown
+ * as it came. Once per child: the pipe can break after every ask is over (a browser killed, or one that quit).
+ */
+const watchPipe = (child: ChildProcess): void => {
+  if (watched.has(child)) return;
+  watched.add(child);
+  const ended = (): boolean => child.exitCode !== null || child.signalCode !== null;
+  const broke = (error: Error): void => {
+    if (ended()) return;
+    const timer = setTimeout(() => {
+      if (!ended()) throw error;
+    }, PIPE_END_MS);
+    child.once("exit", () => clearTimeout(timer));
+  };
+  (child.stdio[3] as Writable | null | undefined)?.on("error", broke);
+  (child.stdio[4] as Readable | null | undefined)?.on("error", broke);
+};
 
 /**
  * An extension of the test's own (`back-button/`): its worker presses the browser's back and forward for a tab
@@ -157,12 +182,9 @@ export const askPipe = async (
   };
   const exited = (code: number | null, signal: NodeJS.Signals | null): void =>
     reject(new Error(`${method}: the browser exited (${code ?? signal})`));
-  /* a browser that is gone has closed its end of the pipe, and the write fails (EPIPE): its exit says why, and the time
-     limit holds for a pipe that broke with the browser still running */
-  const broken = (): void => undefined;
   const timer = setTimeout(() => reject(new Error(`${method}: no answer in ${within} ms`)), within);
+  watchPipe(child);
   out.on("data", read);
-  into.on("error", broken);
   child.once("exit", exited);
   if (child.exitCode !== null || child.signalCode !== null)
     exited(child.exitCode, child.signalCode);
@@ -172,7 +194,6 @@ export const askPipe = async (
   } finally {
     clearTimeout(timer);
     out.off("data", read);
-    into.off("error", broken);
     child.off("exit", exited);
   }
 };

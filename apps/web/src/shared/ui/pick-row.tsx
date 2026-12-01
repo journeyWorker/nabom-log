@@ -1,4 +1,4 @@
-import { Item } from "~/shared/ui/index.ts";
+import { Item } from "./item.tsx";
 
 /**
  * A field that is chosen in a sheet, as an `Item` (a line in a tile): its name at the left, what it holds at the right,

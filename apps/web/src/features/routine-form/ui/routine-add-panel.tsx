@@ -1,7 +1,7 @@
 import { useRoutineActions } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
-import { LocalWait, usePageBack } from "~/shared/ui/index.ts";
+import { LocalWait, useLeaveAsk } from "~/shared/ui/index.ts";
 import { RoutineFields } from "../model/drafts.ts";
 import { RoutineForm, type RoutineMonthSlot } from "./routine-form.tsx";
 
@@ -17,26 +17,37 @@ export function RoutineAddPanel({
   readonly renderMonth: RoutineMonthSlot;
 }) {
   const actions = useRoutineActions();
-  const leave = usePageBack();
-  /* what is typed is kept on the device until the routine is added: back, a reload or a closed app does not take it; a name typed in the group's line is the name, over a draft of an earlier visit */
+  /* what is typed is kept on the device until the routine is added: back, a reload or a closed app does not take it, and leaving with it asks first; a name typed in the group's line is the name, over a draft of an earlier visit */
   const draft = usePageDraft({
     page: "routine-new",
     schema: RoutineFields,
     initial: { name: "", color: "green", days: [], anyday: false },
     handed: name === undefined ? undefined : { name },
   });
+  const typed = draft.value;
+  const { leave, ask } = useLeaveAsk({
+    changed:
+      draft.ready &&
+      (typed.name !== (name ?? "") ||
+        typed.color !== "green" ||
+        typed.days.length > 0 ||
+        typed.anyday),
+  });
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
   return (
-    <RoutineForm
-      draft={draft}
-      renderMonth={renderMonth}
-      submitLabel={m.common_add()}
-      onSubmit={async (fields) => {
-        /* a write the device could not keep says so and leaves what was typed where it is */
-        if (!(await actions.add(fields))) return;
-        draft.discard();
-        leave();
-      }}
-    />
+    <>
+      <RoutineForm
+        draft={draft}
+        renderMonth={renderMonth}
+        submitLabel={m.common_add()}
+        onSubmit={async (fields) => {
+          /* a write the device could not keep says so and leaves what was typed where it is */
+          if (!(await actions.add(fields))) return;
+          draft.discard();
+          leave();
+        }}
+      />
+      {ask}
+    </>
   );
 }

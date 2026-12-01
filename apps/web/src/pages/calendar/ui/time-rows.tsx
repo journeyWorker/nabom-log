@@ -7,14 +7,14 @@ import {
   Button,
   DrawerTitle,
   FieldError,
+  PickRow,
   Segmented,
+  Tile,
   TimePickerSheet,
 } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { withTimed, type Problems, type ScheduleFields } from "../model/schedule-fields.ts";
-import { PickRow } from "./pick-row.tsx";
-import { Tile } from "./tile.tsx";
 
 /** What a person opens (the rows of a time, the last day) gives its surroundings room in 200ms, and gives it back in the same (D40). */
 const SPAN = 0.2;
@@ -141,7 +141,6 @@ export function TimeRows({
             mode="day"
             selected={endOn === "" ? undefined : endOn}
             min={addDays(on, 1)}
-            initialMonth={(endOn === "" ? addDays(on, 1) : endOn).slice(0, 7)}
             onSelect={(date) => {
               onPatch({ endOn: date });
               close();

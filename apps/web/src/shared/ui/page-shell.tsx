@@ -1,11 +1,19 @@
 import type { NavigateOptions } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
 import { registerLeaveGuard } from "../lib/leave-guards.ts";
-import { useWindowClass } from "../lib/window/index.ts";
+import { useVisibleArea, useWindowClass } from "../lib/window/index.ts";
 import { useBackTo } from "../lib/use-back-to.ts";
 import { AppBar } from "./app-bar.tsx";
 
@@ -89,6 +97,14 @@ function holdBehind(page: HTMLElement): () => void {
 
 const LeaveContext = createContext<(() => void) | undefined>(undefined);
 
+/**
+ * What the body of the page asks before the page's own ways out (the head's back, `usePageBack()`) leave it: set by
+ * `useLeaveAsk`, it returns true when it has put its question to the person and the page stays.
+ */
+export const AskContext = createContext<{ current: (() => boolean) | undefined } | undefined>(
+  undefined,
+);
+
 /** Where `PageFoot` puts what it is given: the foot bar of the page it is in (none when the page has no foot). */
 const FootContext = createContext<HTMLElement | null>(null);
 
@@ -142,8 +158,8 @@ export function usePageBack(): () => void {
  * what is in it is put there by a `PageFoot`, and the bar is not drawn while it holds nothing.
  *
  * `fallback` is where the way back goes when the page was opened by its address and nothing is behind it.
- * `beforeLeave` is asked first by the head's back and by `usePageBack()`: when it returns true it has put a question to
- * the person (what would be lost) and the page stays; it is for a page whose leaving cannot be undone.
+ * The head's back and `usePageBack()` first let the body ask what would be lost (`useLeaveAsk`), then `beforeLeave`: when
+ * it returns true it took the way out its own way (a form over a list goes back to the list) and the page stays.
  */
 export function PageShell({
   title,
@@ -176,6 +192,7 @@ export function PageShell({
   const reduce = useReducedMotion() === true;
   const back = useBackTo(fallback);
   const { columns } = useWindowClass();
+  const { height } = useVisibleArea();
   const inline = placement === "side" && columns >= 2;
   /* a page beside the screen's own is not the window's main one: it is what that is about. The element stays the same when the window folds or unfolds, so what was typed in it is kept: only its role changes */
   const Page = placement === "side" ? "div" : "main";
@@ -183,9 +200,10 @@ export function PageShell({
   const page = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState<HTMLElement | null>(null);
+  const ask = useRef<(() => boolean) | undefined>(undefined);
 
   const leave = (): void => {
-    if (beforeLeave?.() === true) return;
+    if (ask.current?.() === true || beforeLeave?.() === true) return;
     if (reduce) back();
     else setLeaving(true);
   };
@@ -215,79 +233,92 @@ export function PageShell({
 
   return (
     <LeaveContext value={leave}>
-      <FootContext value={bar}>
-        <div
-          ref={layer}
-          data-scroll-restoration-id="page"
-          className={cx(
-            "fixed inset-0 rail:left-rail z-40 overflow-x-clip overflow-y-auto overscroll-contain bg-background",
-            placement === "side"
-              ? "two:static two:z-auto two:flex two:flex-1 two:flex-col two:overflow-x-clip two:overflow-y-visible two:bg-transparent"
-              : placement === "window"
-                ? ""
-                : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-scrim",
-            foot === true
-              ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--spacing-page)+env(safe-area-inset-bottom))]"
-              : "[scroll-padding-bottom:calc(var(--spacing-page)+env(safe-area-inset-bottom))]",
-            leaving && "pointer-events-none",
-          )}
-        >
-          <Page
-            ref={(element: HTMLElement | null) => {
-              page.current = element;
-            }}
-            tabIndex={-1}
-            {...(placement === "side"
-              ? {
-                  role: inline ? "complementary" : "main",
-                  "aria-label": inline ? sideLabel : undefined,
-                }
-              : {})}
+      <AskContext value={ask}>
+        <FootContext value={bar}>
+          {/* as tall as what the person sees (VisualViewport), as a bottom sheet and a full layer are: iOS Safari does not
+              shrink the window for the soft keyboard, so a page as tall as the window would be pushed up under it, head
+              and all, to show the field; this one ends where the keyboard begins and scrolls inside itself */}
+          <div
+            ref={layer}
+            data-scroll-restoration-id="page"
+            style={
+              {
+                "--visible-height": height === undefined ? "100dvh" : `${height}px`,
+              } as CSSProperties
+            }
             className={cx(
-              "mx-auto w-full max-w-md outline-none two:max-w-[560px]",
+              "fixed inset-x-0 top-0 rail:left-rail z-40 h-(--visible-height) overflow-x-clip overflow-y-auto overscroll-contain bg-background",
               placement === "side"
-                ? "two:flex-1"
+                ? "two:static two:z-auto two:flex two:h-auto two:flex-1 two:flex-col two:overflow-x-clip two:overflow-y-visible two:bg-transparent"
                 : placement === "window"
                   ? ""
-                  : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal",
+                  : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-scrim",
               foot === true
-                ? cx("flex min-h-dvh flex-col", placement !== "window" && "two:min-h-0")
-                : "pb-[calc(var(--spacing-page)*2+env(safe-area-inset-bottom))]",
+                ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--spacing-page)+env(safe-area-inset-bottom))]"
+                : "[scroll-padding-bottom:calc(var(--spacing-page)+env(safe-area-inset-bottom))]",
+              leaving && "pointer-events-none",
             )}
           >
-            <AppBar
-              title={title}
-              backLabel={inline ? m.common_close() : m.common_back()}
-              backIcon={inline ? "close" : "arrow"}
-              onBack={() => {
-                if (stepBack?.() !== true) leave();
+            <Page
+              ref={(element: HTMLElement | null) => {
+                page.current = element;
               }}
-              actions={actions}
-            />
-            <motion.div
-              data-form-scope=""
-              {...slide}
-              onAnimationComplete={() => {
-                if (leaving) back();
-              }}
+              tabIndex={-1}
+              {...(placement === "side"
+                ? {
+                    role: inline ? "complementary" : "main",
+                    "aria-label": inline ? sideLabel : undefined,
+                  }
+                : {})}
               className={cx(
-                "flex flex-col gap-4 px-page pt-formtop",
-                foot === true && "flex-1 pb-6",
-                className,
+                "mx-auto w-full max-w-md outline-none two:max-w-[560px]",
+                placement === "side"
+                  ? "two:flex-1"
+                  : placement === "window"
+                    ? ""
+                    : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal",
+                foot === true
+                  ? cx(
+                      "flex min-h-(--visible-height) flex-col",
+                      placement !== "window" && "two:min-h-0",
+                    )
+                  : "pb-[calc(var(--spacing-page)*2+env(safe-area-inset-bottom))]",
               )}
             >
-              {children}
-            </motion.div>
-            {foot === true && (
-              <motion.div
-                {...slide}
-                ref={setBar}
-                className="sticky bottom-0 z-10 border-t border-border bg-background px-page pt-2 pb-[calc(var(--spacing-page)+env(safe-area-inset-bottom))] empty:hidden"
+              <AppBar
+                title={title}
+                backLabel={inline ? m.common_close() : m.common_back()}
+                backIcon={inline ? "close" : "arrow"}
+                onBack={() => {
+                  if (stepBack?.() !== true) leave();
+                }}
+                actions={actions}
               />
-            )}
-          </Page>
-        </div>
-      </FootContext>
+              <motion.div
+                data-form-scope=""
+                {...slide}
+                onAnimationComplete={() => {
+                  if (leaving) back();
+                }}
+                className={cx(
+                  "flex flex-col gap-4 px-page pt-formtop",
+                  foot === true && "flex-1 pb-6",
+                  className,
+                )}
+              >
+                {children}
+              </motion.div>
+              {foot === true && (
+                <motion.div
+                  {...slide}
+                  ref={setBar}
+                  className="sticky bottom-0 z-10 border-t border-border bg-background px-page pt-2 pb-[calc(var(--spacing-page)+env(safe-area-inset-bottom))] empty:hidden"
+                />
+              )}
+            </Page>
+          </div>
+        </FootContext>
+      </AskContext>
     </LeaveContext>
   );
 }

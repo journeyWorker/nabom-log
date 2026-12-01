@@ -31,7 +31,13 @@ interface FieldProps {
   readonly className?: string;
   /** At the right end of the label's line, as tall as the label: what a page says of the field's words (`DraftNote`). */
   readonly note?: ReactNode;
+  /** The field stands in a `Tile`: its label is the tile's quiet caption and the control has no edge or face of its own. */
+  readonly inTile?: boolean;
 }
+
+/** The control of a field in a tile: the tile is its face, so it draws none, and the text starts where the caption does. */
+const IN_TILE =
+  "rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:border-0 focus-visible:ring-0 aria-invalid:ring-0";
 
 /** The ids that tie a label and an error to their control. */
 interface FieldIds {
@@ -50,14 +56,21 @@ function FieldFrame({
   error,
   className,
   note,
+  inTile,
   ids,
   children,
-}: Pick<FieldProps, "label" | "hideLabel" | "error" | "className" | "note"> & {
+}: Pick<FieldProps, "label" | "hideLabel" | "error" | "className" | "note" | "inTile"> & {
   readonly ids: FieldIds;
   readonly children: ReactNode;
 }) {
   const name = (
-    <Label htmlFor={ids.control} className={hideLabel === true ? "sr-only" : undefined}>
+    <Label
+      htmlFor={ids.control}
+      className={cn(
+        hideLabel === true && "sr-only",
+        inTile === true && "text-caption font-normal text-muted-foreground",
+      )}
+    >
       {label}
     </Label>
   );
@@ -105,6 +118,7 @@ export function TextField(props: FieldProps) {
         placeholder={props.placeholder}
         enterKeyHint={props.enterKeyHint}
         maxLength={props.maxLength}
+        className={props.inTile === true ? cn("h-9 font-bold", IN_TILE) : undefined}
       />
     </FieldFrame>
   );
@@ -126,6 +140,7 @@ export function TextArea(props: FieldProps) {
         className={cn(
           props.compact === true ? "min-h-24" : "min-h-36",
           props.large === true && "text-subtitle",
+          props.inTile === true && IN_TILE,
         )}
         // the lines of the field's own line height, and its 12px of padding above and below
         style={

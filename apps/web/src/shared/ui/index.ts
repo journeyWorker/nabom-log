@@ -49,6 +49,9 @@ export {
   type StatusView,
 } from "./status-slot.tsx";
 export { PageFoot, PageShell, usePageBack } from "./page-shell.tsx";
+export { useLeaveAsk } from "./leave-ask.tsx";
+export { PickRow } from "./pick-row.tsx";
+export { Tile, Tiles, TitleTile } from "./tile.tsx";
 export { Pressable } from "./button.tsx";
 export { InlineField } from "./inline-field.tsx";
 export { Input } from "./input.tsx";

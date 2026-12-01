@@ -3,14 +3,22 @@ import type { EmotionState } from "@nabom/domain";
 import { emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
-import { Button, DraftNote, LocalWait, SaveSlot, TextField } from "~/shared/ui/index.ts";
+import {
+  Button,
+  DraftNote,
+  LocalWait,
+  SaveSlot,
+  TextField,
+  useLeaveAsk,
+} from "~/shared/ui/index.ts";
 import { EmotionFields } from "../model/drafts.ts";
 
 /**
  * One emotion to add or to change: a name and an emoji, and for one that exists, to hide it or bring it back. 저장 is
  * there once the name or the emoji was changed (a new emotion has it from the start). `onBack` returns to the list.
  * What is typed is kept on the device (a draft of this emotion, or of the new one) until it is saved, or dropped on
- * purpose with 취소 or by hiding or showing the emotion; the head's way back and a reload keep it.
+ * purpose with 취소 or by hiding or showing the emotion; the head's way back and a reload keep it, and leaving with
+ * something typed since the form opened asks first (`useLeaveAsk`).
  */
 export function EmotionForm({
   emotion,
@@ -42,6 +50,10 @@ export function EmotionForm({
     emotion === undefined ||
     name.trim() !== emotion.name ||
     (ownEmoji && emoji.trim() !== emotion.emoji);
+  const { ask } = useLeaveAsk({
+    changed:
+      draft.ready && (name !== (given ?? emotion?.name ?? "") || emoji !== (emotion?.emoji ?? "")),
+  });
 
   /* a write the device could not keep says so and leaves what was typed where it is */
   const save = async (): Promise<void> => {
@@ -126,6 +138,7 @@ export function EmotionForm({
       >
         {m.common_cancel()}
       </Button>
+      {ask}
     </form>
   );
 }

@@ -9,7 +9,7 @@ import {
 } from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { addDays, formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { addDays, formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { minutesNow } from "~/shared/lib/day/index.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
@@ -18,11 +18,14 @@ import {
   Button,
   DraftNote,
   DrawerTitle,
-  Input,
   LocalWait,
   MissingLine,
   PageFoot,
-  usePageBack,
+  PickRow,
+  Tile,
+  Tiles,
+  TitleTile,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { entryIdOf } from "../model/address.ts";
@@ -36,12 +39,10 @@ import {
 } from "../model/schedule-fields.ts";
 import { DeferSheet } from "./defer-sheet.tsx";
 import { DeleteDialogs } from "./delete-dialogs.tsx";
-import { PickRow } from "./pick-row.tsx";
 import { canRepeat, RepeatRow } from "./repeat-row.tsx";
 import { ToggleMark } from "./row-mark.tsx";
 import { ScheduleActions } from "./schedule-actions.tsx";
 import { PlaceFields } from "./place-fields.tsx";
-import { Tile, Tiles } from "./tile.tsx";
 import { TimeAdjustSheet } from "./time-adjust-sheet.tsx";
 import { TimeRows } from "./time-rows.tsx";
 import { TodosSection } from "./todos-section.tsx";
@@ -53,8 +54,9 @@ const NO_PREVIEW = (): void => undefined;
  * The page of a plan, to change it: a title, the day, when (all day, a time, or several days), a repeat (a row that
  * opens its sheet: every month on a day), a category and a note; under them `미루기` and `삭제`, and in the bar fixed at
  * the foot `저장`. The three buttons are in the same places whatever is typed: they are enabled or not. What is typed is
- * kept on the device while it is typed (`usePageDraft`). A plan is made on the day's axis or in its line with a title and
- * nothing else (D47); what else it has is put in here (D57).
+ * kept on the device while it is typed (`usePageDraft`), and leaving with a change that was not saved asks first
+ * (`useLeaveAsk`). A plan is made on the day's axis or in its line with a title and nothing else (D47); what else it has
+ * is put in here (D57).
  */
 export function ScheduleEditor({
   entry,
@@ -68,7 +70,6 @@ export function ScheduleEditor({
 }) {
   const kids = useChildren(entry.childKey);
   const actions = useScheduleActions();
-  const leave = usePageBack();
   const first = useMemo(() => fieldsOf(entry), [entry]);
   const draft = usePageDraft({
     page: `schedule:${entry.on}:${entryIdOf(entry)}`,
@@ -95,6 +96,13 @@ export function ScheduleEditor({
       ? { actual: entry.state === "done" ? entry.actual : undefined }
       : undefined;
   const savable = changed && !problems.title && !problems.end && !problems.endOn;
+  const { leave, ask } = useLeaveAsk({
+    changed,
+    /* beside the calendar the plan is the address's `e`: the month following the window keeps the page */
+    stays: (current, next) =>
+      current.pathname === next.pathname &&
+      Reflect.get(current.search, "e") === Reflect.get(next.search, "e"),
+  });
 
   const setOn = (next: LocalDate): void => {
     /* a plan over several days keeps its length when it is put on another day */
@@ -134,22 +142,20 @@ export function ScheduleEditor({
       >
         <div className="flex flex-col gap-1">
           <Tiles>
-            <Tile className="flex items-center">
-              <ToggleMark
-                entry={entry}
-                tilt={tiltOf(entry.key)}
-                stick={false}
-                onToggle={() => void actions.toggle(entry)}
-              />
-              <Input
-                aria-label={m.day_title_label()}
-                autoComplete="off"
-                value={fields.title}
-                maxLength={TITLE_MAX}
-                onChange={(event) => draft.patch({ title: event.target.value })}
-                className="h-14 min-h-0 min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 pr-4 text-title font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-xl"
-              />
-            </Tile>
+            <TitleTile
+              label={m.day_title_label()}
+              value={fields.title}
+              maxLength={TITLE_MAX}
+              onValueChange={(title) => draft.patch({ title })}
+              mark={
+                <ToggleMark
+                  entry={entry}
+                  tilt={tiltOf(entry.key)}
+                  stick={false}
+                  onToggle={() => void actions.toggle(entry)}
+                />
+              }
+            />
           </Tiles>
           <div className="flex justify-end">
             <DraftNote restored={draft.restored} onRevert={draft.revert} />
@@ -181,7 +187,7 @@ export function ScheduleEditor({
         <PlaceFields fields={fields} onPatch={draft.patch} />
         <TodosSection entry={entry} heldId={heldId} onHold={onHold} />
         <Tiles>
-          <Tile className="p-3">
+          <Tile className="px-4 py-3">
             <MemoField value={fields.memo} onChange={(next) => draft.patch({ memo: next })} />
           </Tile>
           <Tile className="px-4 py-3">
@@ -228,7 +234,6 @@ export function ScheduleEditor({
             mode="day"
             selected={fields.on}
             min={first.on < today ? first.on : today}
-            initialMonth={monthOf(fields.on)}
             onSelect={(next) => {
               setOn(next);
               setDateOpen(false);
@@ -257,6 +262,7 @@ export function ScheduleEditor({
           leave();
         }}
       />
+      {ask}
     </>
   );
 }

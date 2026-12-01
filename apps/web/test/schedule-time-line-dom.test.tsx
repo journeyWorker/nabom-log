@@ -103,8 +103,10 @@ describe("schedule.time-web.11: there is no 자세히, and the page of a plan ke
     await user.type(title, " 다시");
     // nothing was written by typing it
     expect(await waitingWrites()).toEqual([]);
-    // leaving without saving: the day is back and its line is empty; the title is on the page when it is opened again
+    // leaving without saving (the page asks first, and 나가기 is chosen): the day is back and its line is empty; the title is on the page when it is opened again
     await user.click(screen.getByRole("button", { name: m.common_back() }));
+    await screen.findByRole("alertdialog", { name: m.common_leave_title() });
+    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
     await waitFor(() => expect(window.location.pathname).toBe(`/day/${today}`));
     const again = (await within(await theDay()).findByRole("textbox", {
       name: m.day_add(),

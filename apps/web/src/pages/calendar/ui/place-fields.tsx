@@ -7,13 +7,14 @@ import {
   Button,
   DrawerTitle,
   ExternalLink,
-  Input,
+  PickRow,
   Switch,
+  TextField,
+  Tile,
+  Tiles,
 } from "~/shared/ui/index.ts";
 import { OutdoorAsk } from "./outdoor-ask.tsx";
 import { PLACE_MAX, type ScheduleFields } from "../model/schedule-fields.ts";
-import { PickRow } from "./pick-row.tsx";
-import { Tile, Tiles } from "./tile.tsx";
 
 /** The address the device's map app finds the written place by: the app is not given a map, the device is given the search. */
 export const mapAddressOf = (place: string): string =>
@@ -33,27 +34,21 @@ export function PlaceFields({
   readonly onPatch: (fields: Partial<ScheduleFields>) => void;
 }) {
   const outdoorId = useId();
-  const placeId = useId();
   const [choosing, setChoosing] = useState(false);
   const written = fields.place.trim() !== "";
   const region = fields.region === "" ? undefined : regionOf(fields.region);
   return (
     <Tiles>
-      <Tile className="flex flex-col gap-1 px-4 py-2">
-        <label htmlFor={placeId} className="text-caption text-muted-foreground">
-          {m.plan_place_label()}
-        </label>
-        <Input
-          id={placeId}
-          autoComplete="off"
+      <Tile className="px-4 py-3">
+        <TextField
+          inTile
+          label={m.plan_place_label()}
           enterKeyHint="done"
           value={fields.place}
           maxLength={PLACE_MAX}
-          onChange={(event) => {
-            const place = event.target.value;
-            onPatch(place.trim() === "" ? { place, region: "" } : { place });
-          }}
-          className="h-9 min-h-0 rounded-none border-0 bg-transparent p-0 text-body font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-base"
+          onValueChange={(place) =>
+            onPatch(place.trim() === "" ? { place, region: "" } : { place })
+          }
         />
       </Tile>
       {written && (

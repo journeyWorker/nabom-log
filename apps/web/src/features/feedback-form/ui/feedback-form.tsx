@@ -10,6 +10,7 @@ import {
   Segmented,
   LocalWait,
   TextArea,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { useFeedbackForm, type KeptReport } from "../model/use-feedback-form.ts";
 import { ContextList } from "./context-list.tsx";
@@ -58,19 +59,20 @@ const WORDS_LINES = 8;
 const COUNT_FROM = FEEDBACK_TEXT_MAX * 0.9;
 
 /**
- * Kind, words, send, and what goes along under them. The send is the first thing under the words (with the reason it
- * cannot go, and what is true of the connection), so it is on the screen with the keyboard up; what goes along is
- * all there to read, below. `onSent` runs once the server has the report, or the device holds it, and the draft is
- * let go. `online` is the connection as the browser says it.
+ * Kind, words, send, and what goes along under them, in the `PageShell` of the report's page. The send is the first
+ * thing under the words (with the reason it cannot go, and what is true of the connection), so it is on the screen with
+ * the keyboard up; what goes along is all there to read, below. The page is left once the server has the report, or the
+ * device holds it, and the draft is let go; leaving it with a kind or words not sent asks first (`useLeaveAsk`).
+ * `online` is the connection as the browser says it.
  */
-export function FeedbackForm({
-  onSent,
-  online,
-}: {
-  readonly onSent: () => void;
-  readonly online: boolean;
-}) {
-  const form = useFeedbackForm(onSent, online);
+export function FeedbackForm({ online }: { readonly online: boolean }) {
+  /* the way out after the report is sent is the question's own, which asks nothing: it is set below, once the question is made */
+  const sent = useRef<() => void>(() => undefined);
+  const form = useFeedbackForm(() => sent.current(), online);
+  const { leave, ask } = useLeaveAsk({
+    changed: form.ready && (form.kind !== "" || form.text !== ""),
+  });
+  sent.current = leave;
   const kindLabel = useId();
   const limitId = useId();
   const words = useRef<HTMLTextAreaElement>(null);
@@ -165,6 +167,7 @@ export function FeedbackForm({
         )}
       </div>
       <ContextList context={form.context} />
+      {ask}
     </form>
   );
 }

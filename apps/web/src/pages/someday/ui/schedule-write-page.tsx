@@ -13,7 +13,7 @@ import {
   PageShell,
   showToast,
   TextField,
-  usePageBack,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { WriteFields } from "../model/drafts.ts";
@@ -36,8 +36,7 @@ export function ScheduleWritePage() {
 
 function ScheduleForm() {
   const { add } = useScheduleActions();
-  const leave = usePageBack();
-  /* what is typed is kept on the device until the plan is made: back, a reload or a fold does not take it */
+  /* what is typed is kept on the device until the plan is made: back, a reload or a fold does not take it, and leaving with it asks first */
   const draft = usePageDraft({
     page: "write-schedule",
     schema: WriteFields,
@@ -45,6 +44,7 @@ function ScheduleForm() {
   });
   const [day, setDay] = useState<LocalDate>(todayOf());
   const [waiting, setWaiting] = useState(false);
+  const { leave, ask } = useLeaveAsk({ changed: draft.ready && draft.value.title !== "" });
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
   const title = draft.value.title.trim();
@@ -100,6 +100,7 @@ function ScheduleForm() {
           </Button>
         </div>
       </PageFoot>
+      {ask}
     </>
   );
 }

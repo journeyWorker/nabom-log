@@ -51,11 +51,19 @@ const comesWithTheChange = async (user: Opened["user"], field: HTMLElement): Pro
 
 describe("app.design.38: 저장 comes with the change on the pages that change what is there", () => {
   test("app.design.38: a plan in 언젠가 shows it when something is changed", async () => {
+    // a to-do's page is the form of a plan's page (C-4): 저장 stands in the bar at the foot from the first look, off, and comes on with the change
     const waiting = mockState().items.find((each) => each.title === "새 운동화 알아보기");
     if (waiting === undefined) throw new Error("the plan the test changes is not in the seed");
     const { user } = await openApp(`/someday/${waiting.id}`);
-    const field = await screen.findByRole("textbox", { name: m.day_title_label() });
-    await comesWithTheChange(user, field);
+    const field = await screen.findByRole("textbox", { name: m.someday_title_label() });
+    const save = screen.getByRole("button", { name: m.common_save() }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    expect(document.querySelector("[data-slot=save-slot]")).toBeNull();
+    await user.type(field, "x");
+    expect(screen.getByRole("button", { name: m.common_save() })).toBe(save);
+    expect(save.disabled).toBe(false);
+    await user.type(field, "{Backspace}");
+    expect(save.disabled).toBe(true);
   });
 
   test("app.design.38: an emotion shows it when something is changed", async () => {
@@ -70,10 +78,11 @@ describe("app.design.38: 저장 comes with the change on the pages that change w
 
 describe("app.design.38: 저장 is in view above the soft keyboard when it comes", () => {
   test("typing the first letter brings the button into view (the keyboard covers the foot of the form), and nothing moves before", async () => {
-    const waiting = mockState().items.find((each) => each.title === "새 운동화 알아보기");
-    if (waiting === undefined) throw new Error("the plan the test changes is not in the seed");
-    const { user } = await openApp(`/someday/${waiting.id}`);
-    const field = await screen.findByRole("textbox", { name: m.day_title_label() });
+    const { user } = await openApp("/moods");
+    await user.click(
+      await screen.findByRole("button", { name: m.record_emotion_edit({ name: "여유로움" }) }),
+    );
+    const field = await screen.findByRole("textbox", { name: m.record_name_label() });
     const scrolled: Array<Element> = [];
     const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
       this: Element,
@@ -89,19 +98,10 @@ describe("app.design.38: 저장 is in view above the soft keyboard when it comes
   });
 });
 
-/** The forms that have the room (a plan's own page has a bar fixed at its foot instead: `schedule.time-web.13`), each opened on its first field. */
+/** The forms that have the room (a plan's and a to-do's own pages have a bar fixed at their foot instead: `schedule.time-web.13`), each opened on its first field. */
 const FORMS: ReadonlyArray<
   readonly [string, () => Promise<{ user: Opened["user"]; field: HTMLElement }>]
 > = [
-  [
-    "a plan in 언젠가",
-    async () => {
-      const waiting = mockState().items.find((each) => each.title === "새 운동화 알아보기");
-      if (waiting === undefined) throw new Error("the plan the test changes is not in the seed");
-      const { user } = await openApp(`/someday/${waiting.id}`);
-      return { user, field: await screen.findByRole("textbox", { name: m.day_title_label() }) };
-    },
-  ],
   [
     "an emotion",
     async () => {
@@ -133,9 +133,9 @@ describe("app.design.41: the gap before 저장 opens with the button, inside the
   }
 
   test("app.design.41: the button is scrolled into view once, when the room has opened, and not again 350ms later", async () => {
-    const plan = FORMS.find(([name]) => name === "a plan in 언젠가");
-    if (plan === undefined) throw new Error("the forms have no plan of 언젠가");
-    const { user, field } = await plan[1]();
+    const emotion = FORMS.find(([name]) => name === "an emotion");
+    if (emotion === undefined) throw new Error("the forms have no emotion");
+    const { user, field } = await emotion[1]();
     const scrolled: Array<Element> = [];
     const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
       this: Element,

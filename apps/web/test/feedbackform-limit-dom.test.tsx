@@ -94,8 +94,10 @@ describe("app.feedbackform.11: the day's reports are over", () => {
     expect(mine("백한 번째 제안")).toBeUndefined();
     expect(posts().length).toBe(1);
 
-    // the status slot leads to the record: the cause, what to do, and the words
+    // the status slot leads to the record: the cause, what to do, and the words (the form, its words not sent, asks first; they are kept as its draft)
     await goToList(user, m.sync_rejected({ count: 1 }));
+    await screen.findByRole("alertdialog", { name: m.common_leave_title() });
+    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
     await screen.findByText("백한 번째 제안");
     expect(within(recordOf("백한 번째 제안")).getByText(m.rejected_daily_limit())).toBeTruthy();
     expect(m.rejected_daily_limit()).toBe("오늘은 더 보낼 수 없어요. 내일 다시 보내 주세요.");
@@ -237,6 +239,8 @@ describe("app.feedbackform.13: sending a refused report again is the person's ch
     await user.click(send());
     await waitFor(async () => expect((await refusedWrites()).length).toBe(1), { timeout: 4000 });
     await goToList(user, m.sync_rejected({ count: 1 }));
+    await screen.findByRole("alertdialog", { name: m.common_leave_title() });
+    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
     await screen.findByText("다시 보내 볼 제안");
     const resend = (): HTMLElement =>
       within(recordOf("다시 보내 볼 제안")).getByRole("button", { name: m.rejected_resend() });

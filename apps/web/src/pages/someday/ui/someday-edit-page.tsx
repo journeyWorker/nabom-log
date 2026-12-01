@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { TITLE_MAX } from "@nabom/domain";
+import { useId, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { MemoField, placeAddress, useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -10,25 +11,31 @@ import {
   DraftNote,
   ErrorState,
   LocalWait,
+  MissingLine,
+  PageFoot,
   PageShell,
-  SaveSlot,
   Skeleton,
-  TextField,
-  usePageBack,
+  Tile,
+  Tiles,
+  TitleTile,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { SomedayEditFields } from "../model/drafts.ts";
 import { useSomedayItems, type SomedayItem } from "../model/use-someday-items.ts";
 
 /**
- * A to-do with no day, at the address of its id (`/someday/$id`): its title and its note, and under them `날짜에 놓기`
- * (the day is chosen in a sheet) and `버리기` (after one question). It stands in the column at the right of the 할 일 tab
- * from 600px and is the whole screen under it. Each of the three leaves the page, back to where it was opened from.
+ * A to-do with no day, at the address of its id (`/someday/$id`): the page of a plan's form (its tiles, `저장` in the bar
+ * at the foot, enabled once something is changed), with its title and its note, and under them `날짜에 놓기` (the day is
+ * chosen on the place screen) and `삭제` (after one question). It stands in the column at the right of the 할 일 tab
+ * from 600px and is the whole screen under it. Each of the three leaves the page, back to where it was opened from;
+ * leaving with a change that was not saved asks first.
  */
 export function SomedayEditPage({ id }: { readonly id: string }) {
   return (
     <PageShell
       title={m.common_tab_todo()}
       fallback={{ to: "/someday" }}
+      foot
       placement="side"
       sideLabel={m.common_tab_todo()}
     >
@@ -68,28 +75,33 @@ function ItemLoader({ id }: { readonly id: string }) {
 
 function Detail({ item }: { readonly item: SomedayItem }) {
   const { update, remove } = useScheduleActions();
-  const leave = usePageBack();
-  /* what is changed is kept on the device until it is saved: back, a reload or a closed app does not take it */
+  /* what is changed is kept on the device until it is saved: a reload or a closed app does not take it */
   const draft = usePageDraft({
     page: `someday:${item.id}`,
     schema: SomedayEditFields,
     initial: { title: item.title, memo: item.memo ?? "" },
   });
   const { title, memo } = draft.value;
-  const [error, setError] = useState<string | undefined>(undefined);
   const navigate = useNavigate();
   const [discarding, setDiscarding] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const formId = useId();
 
-  /* 저장 is there only once the title or the note was changed */
-  const changed = title.trim() !== item.title || memo !== (item.memo ?? "");
+  const trimmed = title.trim();
+  const changed = trimmed !== item.title || memo !== (item.memo ?? "");
+  const savable = changed && trimmed !== "";
+  const { leave, ask } = useLeaveAsk({ changed });
 
   const save = async (): Promise<void> => {
-    const trimmed = title.trim();
-    if (trimmed === "") return setError(m.errors_title_required());
-    if (!changed || (await update(item.id, { title: trimmed, memo }))) {
-      draft.discard();
-      leave();
+    if (!savable || saving) return;
+    setSaving(true);
+    /* a write the device could not keep says so and leaves what was typed where it is */
+    if (!(await update(item.id, { title: trimmed, memo }))) {
+      setSaving(false);
+      return;
     }
+    draft.discard();
+    leave();
   };
 
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
@@ -97,47 +109,63 @@ function Detail({ item }: { readonly item: SomedayItem }) {
   return (
     <>
       <form
+        id={formId}
         noValidate
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-group"
         onSubmit={(event) => {
           event.preventDefault();
           void save();
         }}
       >
-        <div className="flex flex-col gap-4">
-          <TextField
-            label={m.someday_title_label()}
-            note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-            value={title}
-            onValueChange={(next) => {
-              draft.patch({ title: next });
-              setError(undefined);
-            }}
-            error={error}
-          />
-          <MemoField value={memo} onChange={(next) => draft.patch({ memo: next })} />
+        <div className="flex flex-col gap-1">
+          <Tiles>
+            <TitleTile
+              label={m.someday_title_label()}
+              value={title}
+              maxLength={TITLE_MAX}
+              onValueChange={(next) => draft.patch({ title: next })}
+            />
+          </Tiles>
+          <div className="flex justify-end">
+            <DraftNote restored={draft.restored} onRevert={draft.revert} />
+          </div>
         </div>
-        {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
-        <SaveSlot show={changed} gap={5}>
-          <Button type="submit" size="primary" className="w-full">
+        <Tiles>
+          <Tile className="px-4 py-3">
+            <MemoField value={memo} onChange={(next) => draft.patch({ memo: next })} />
+          </Tile>
+        </Tiles>
+        <div className="flex flex-col gap-2 border-t border-border pt-4">
+          <Button
+            variant="outline"
+            size="touch"
+            className="w-full"
+            onClick={() => void navigate({ ...placeAddress([item.id]), replace: true })}
+          >
+            {m.someday_promote()}
+          </Button>
+          <Button
+            variant="destructive-text"
+            size="touch"
+            className="w-full"
+            onClick={() => setDiscarding(true)}
+          >
+            <IconTrash size={20} />
+            {m.someday_discard()}
+          </Button>
+        </div>
+      </form>
+
+      <PageFoot>
+        <div className="flex flex-col gap-1">
+          {/* the place of the reason is held: the bar is the same height whether it says one or not */}
+          <MissingLine>{trimmed === "" ? m.errors_title_required() : ""}</MissingLine>
+          <Button type="submit" form={formId} size="primary" disabled={!savable} pending={saving}>
             {m.common_save()}
           </Button>
-        </SaveSlot>
-      </form>
-      <div className="flex flex-col gap-2 border-t border-border pt-4">
-        <Button
-          variant="outline"
-          size="touch"
-          className="w-full"
-          onClick={() => void navigate({ ...placeAddress([item.id]), replace: true })}
-        >
-          {m.someday_promote()}
-        </Button>
-        <Button variant="ghost" size="touch" className="w-full" onClick={() => setDiscarding(true)}>
-          <IconTrash size={20} />
-          {m.someday_discard()}
-        </Button>
-      </div>
+        </div>
+      </PageFoot>
+
       <ConfirmDialog
         open={discarding}
         onOpenChange={setDiscarding}
@@ -156,6 +184,7 @@ function Detail({ item }: { readonly item: SomedayItem }) {
           },
         ]}
       />
+      {ask}
     </>
   );
 }

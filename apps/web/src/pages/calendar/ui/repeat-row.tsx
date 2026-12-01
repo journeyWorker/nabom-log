@@ -2,9 +2,7 @@ import { useState } from "react";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { partsOf } from "~/shared/lib/dates.ts";
-import { BottomSheet, Button, DrawerTitle, usePageBack } from "~/shared/ui/index.ts";
-import { PickRow } from "./pick-row.tsx";
-import { Tile } from "./tile.tsx";
+import { BottomSheet, Button, DrawerTitle, PickRow, Tile, usePageBack } from "~/shared/ui/index.ts";
 
 /**
  * Whether a plan can become a repeat: one on a day (its own, not a repeat's day), at a time or all day, that was not put

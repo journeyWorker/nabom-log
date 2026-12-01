@@ -18,7 +18,7 @@ import {
   showToast,
   TextField,
   TimePickerSheet,
-  usePageBack,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
@@ -68,9 +68,8 @@ export function EventWritePage() {
 function EventForm() {
   const { add, addSeries, remove, removeSeries } = useScheduleActions();
   const formId = useId();
-  const leave = usePageBack();
   const { title: given } = useSearch({ strict: false }) as { title?: string };
-  /* what is typed is kept on the device until the event is made: back, a reload or a fold does not take it; a title typed in the group's line is the title, over a draft of an earlier visit */
+  /* what is typed is kept on the device until the event is made: back, a reload or a fold does not take it, and leaving with it asks first; a title typed in the group's line is the title, over a draft of an earlier visit */
   const draft = usePageDraft({
     page: "write-event",
     schema: WriteEventFields,
@@ -79,6 +78,15 @@ function EventForm() {
   });
   const [waiting, setWaiting] = useState(false);
   const [picking, setPicking] = useState<"start" | "end" | undefined>(undefined);
+  const typed = draft.value;
+  const { leave, ask } = useLeaveAsk({
+    changed:
+      draft.ready &&
+      (typed.title !== (given ?? "") ||
+        typed.from !== "" ||
+        typed.repeat !== "none" ||
+        typed.start !== ""),
+  });
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
   const { title, from, to, start, end } = draft.value;
@@ -246,6 +254,7 @@ function EventForm() {
           setPicking(undefined);
         }}
       />
+      {ask}
     </form>
   );
 }

@@ -17,7 +17,7 @@ import {
   LocalWait,
   showToast,
   Skeleton,
-  usePageBack,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { RoutineFields } from "../model/drafts.ts";
 import { RoutineForm, type RoutineMonthSlot } from "./routine-form.tsx";
@@ -84,7 +84,6 @@ function RoutineEditor({
 }) {
   const actions = useRoutineActions();
   const navigate = useNavigate();
-  const leave = usePageBack();
   const [archiving, setArchiving] = useState(false);
   const stuckToday = stickerOn(data.world.stickers.values(), routine.id, todayOf()) !== undefined;
   const initial = {
@@ -93,11 +92,19 @@ function RoutineEditor({
     days: plannedDays(routine),
     anyday: plannedDays(routine).length === 0,
   };
-  /* what is changed is kept on the device until it is saved: back, a reload or a closed app does not take it */
+  /* what is changed is kept on the device until it is saved: back, a reload or a closed app does not take it; leaving with it asks first */
   const draft = usePageDraft({
     page: `routine:${routine.id}`,
     schema: RoutineFields,
     initial,
+  });
+  const { name, color, days, anyday } = draft.value;
+  const { leave, ask } = useLeaveAsk({
+    changed:
+      name !== initial.name ||
+      color !== initial.color ||
+      anyday !== initial.anyday ||
+      !sameDays(days, initial.days),
   });
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
@@ -177,6 +184,7 @@ function RoutineEditor({
         ]}
         cancelLabel={m.common_cancel()}
       />
+      {ask}
     </>
   );
 }

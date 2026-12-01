@@ -20,17 +20,24 @@ import {
   FieldError,
   FieldLabel,
   FieldSet,
+  MissingLine,
+  PageFoot,
   PageShell,
   RoundCheck,
   Segmented,
   showToast,
   Skeleton,
-  usePageBack,
+  Tile,
+  Tiles,
+  useLeaveAsk,
 } from "~/shared/ui/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { DateField } from "./date-field.tsx";
 
 type Span = "today" | "range";
+
+/** What a person opens (the days of a stretch, what is wrong) gives its surroundings room in 200ms, and gives it back in the same (D40). */
+const SPAN = 0.2;
 
 const REFUSALS: Readonly<Partial<Record<RoutineRefusal, Say>>> = {
   "rest-open-end": m.routine_rest_end_required,
@@ -129,12 +136,18 @@ function RestForm() {
   const keep = (patch: Partial<RestSearch>): void =>
     void navigate({ to: ".", search: (previous) => ({ ...previous, ...patch }), replace: true });
   const [problem, setProblem] = useState<Problem | undefined>(undefined);
+  const [sending, setSending] = useState(false);
   const base = useId();
   const problemId = useId();
+  const formId = useId();
 
-  const leave = usePageBack();
+  /* what was chosen since the page opened: the address keeps the choices, and leaving with them asks first */
+  const choices = JSON.stringify([chosen, span, from, to, reviewOn]);
+  const [opened] = useState(choices);
+  const { leave, ask } = useLeaveAsk({ changed: choices !== opened });
 
   const submit = async (): Promise<void> => {
+    if (sending) return;
     const plan: Plan =
       span === "today"
         ? { routines: chosen, from: today, to: today }
@@ -151,9 +164,13 @@ function RestForm() {
         .filter((each) => chosen.includes(each.id))
         .map((each) => each.name)
         .join(", ");
+      setSending(true);
       const id = await actions.rest(plan);
       /* a write the device could not keep says so and leaves the choices where they are */
-      if (id === undefined) return;
+      if (id === undefined) {
+        setSending(false);
+        return;
+      }
       showToast({
         message:
           span === "today"
@@ -187,111 +204,146 @@ function RestForm() {
       )}
       {status === "success" && (
         <form
+          id={formId}
           noValidate
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-group"
           onSubmit={(event) => {
             event.preventDefault();
             void submit();
           }}
         >
-          <FieldSet className="gap-1">
-            <FieldLabel>{m.routine_rest_routines()}</FieldLabel>
-            <div className="flex flex-col">
-              {listed.map((each) => (
-                <RoutineChoice
-                  key={each.id}
-                  id={`${base}-${each.id}`}
-                  name={each.name}
-                  color={each.color}
-                  selected={chosen.includes(each.id)}
-                  onChange={(selected) => {
-                    keep({
-                      chosen: selected
-                        ? [...chosen, each.id]
-                        : chosen.filter((id) => id !== each.id),
-                    });
-                    setProblem(undefined);
-                  }}
+          <Tiles>
+            <Tile className="px-4 py-3">
+              <FieldSet className="gap-1">
+                <FieldLabel className="text-caption font-normal text-muted-foreground">
+                  {m.routine_rest_routines()}
+                </FieldLabel>
+                <div className="flex flex-col">
+                  {listed.map((each) => (
+                    <RoutineChoice
+                      key={each.id}
+                      id={`${base}-${each.id}`}
+                      name={each.name}
+                      color={each.color}
+                      selected={chosen.includes(each.id)}
+                      onChange={(selected) => {
+                        keep({
+                          chosen: selected
+                            ? [...chosen, each.id]
+                            : chosen.filter((id) => id !== each.id),
+                        });
+                        setProblem(undefined);
+                      }}
+                    />
+                  ))}
+                </div>
+              </FieldSet>
+            </Tile>
+          </Tiles>
+          {/* the days, as a plan's time is: the choice at the top of the tile, and the days of a stretch as its lines under it */}
+          <Tiles>
+            <Tile>
+              <div className="px-4 pt-3 pb-2">
+                <Segmented
+                  aria-label={m.routine_rest_title()}
+                  value={span}
+                  onValueChange={change(setSpan)}
+                  options={[
+                    { value: "today", label: m.routine_rest_today() },
+                    { value: "range", label: m.routine_rest_range() },
+                  ]}
                 />
-              ))}
-            </div>
-          </FieldSet>
-          <Field className="gap-2">
-            <Segmented
-              aria-label={m.routine_rest_title()}
-              value={span}
-              onValueChange={change(setSpan)}
-              options={[
-                { value: "today", label: m.routine_rest_today() },
-                { value: "range", label: m.routine_rest_range() },
-              ]}
-            />
-          </Field>
-          <Collapse show={span === "range"}>
-            <div className="flex flex-col gap-4">
-              <DateField
-                label={m.routine_rest_start()}
-                value={from}
-                min={today}
-                onChange={change((day: LocalDate) =>
-                  keep({ from: day, ...(to !== undefined && to < day ? { to: undefined } : {}) }),
-                )}
-              />
-              <DateField
-                label={m.routine_rest_last()}
-                value={to}
-                min={from}
-                onChange={change(setTo)}
-                onClear={() => change(setTo)(undefined)}
-              />
-              <Collapse show={to === undefined}>
-                <DateField
-                  label={m.routine_rest_review()}
-                  value={reviewOn}
-                  min={from}
-                  onChange={change(setReviewOn)}
-                />
+              </div>
+              <Collapse show={span === "range"} opens={SPAN} closes={SPAN}>
+                <div className="flex flex-col">
+                  <DateField
+                    label={m.routine_rest_start()}
+                    value={from}
+                    min={today}
+                    onChange={change((day: LocalDate) =>
+                      keep({
+                        from: day,
+                        ...(to !== undefined && to < day ? { to: undefined } : {}),
+                      }),
+                    )}
+                  />
+                  <DateField
+                    label={m.routine_rest_last()}
+                    value={to}
+                    min={from}
+                    onChange={change(setTo)}
+                    onClear={() => change(setTo)(undefined)}
+                  />
+                  <Collapse show={to === undefined} opens={SPAN} closes={SPAN}>
+                    <DateField
+                      label={m.routine_rest_review()}
+                      value={reviewOn}
+                      min={from}
+                      onChange={change(setReviewOn)}
+                    />
+                  </Collapse>
+                </div>
               </Collapse>
-            </div>
-          </Collapse>
-          <Field data-invalid={problem !== undefined} className="gap-2">
+            </Tile>
+          </Tiles>
+        </form>
+      )}
+      {status === "success" && (
+        <PageFoot>
+          <Field data-invalid={problem !== undefined} className="gap-1">
+            {/* what is wrong comes when 쉬기 is pressed: the bar gives it room in 200ms (D40) */}
+            <Collapse show={problem !== undefined} opens={SPAN} closes={SPAN}>
+              <FieldError id={problemId} className="pb-1 text-center">
+                {problem?.message}
+                {problem?.day !== undefined && (
+                  <>
+                    {" "}
+                    <Button
+                      variant="link"
+                      className="inline h-auto p-0 align-baseline text-sm whitespace-normal underline"
+                      onClick={() => {
+                        const day = problem.day;
+                        /* the choices stay in this page's place in the history: the way back from the day finds them */
+                        if (day !== undefined)
+                          void router.navigate({
+                            to: "/day/$date",
+                            params: { date: day },
+                            ignoreBlocker: true,
+                          });
+                      }}
+                    >
+                      {m.day_view_date({ date: formatShort(problem.day) })}
+                    </Button>
+                  </>
+                )}
+              </FieldError>
+            </Collapse>
+            {/* the place of the reason is held: the bar is the same height whether it says one or not */}
+            <MissingLine>
+              {chosen.length === 0 ? m.routine_rest_routines_required() : ""}
+            </MissingLine>
             <Button
               type="submit"
+              form={formId}
               size="primary"
+              disabled={chosen.length === 0}
+              pending={sending}
               aria-describedby={problem === undefined ? undefined : problemId}
             >
               {m.routine_rest()}
             </Button>
-            <FieldError id={problemId}>
-              {problem?.message}
-              {problem?.day !== undefined && (
-                <>
-                  {" "}
-                  <Button
-                    variant="link"
-                    className="inline h-auto p-0 align-baseline text-sm whitespace-normal underline"
-                    onClick={() => {
-                      const day = problem.day;
-                      if (day !== undefined)
-                        void router.navigate({ to: "/day/$date", params: { date: day } });
-                    }}
-                  >
-                    {m.day_view_date({ date: formatShort(problem.day) })}
-                  </Button>
-                </>
-              )}
-            </FieldError>
           </Field>
-        </form>
+        </PageFoot>
       )}
+      {ask}
     </>
   );
 }
 
-/** 쉬기 is a form: it is a page of its own over the tabs (`PageShell`), and the way back goes to where it was opened from. */
+/** 쉬기 is a form: it is a page of its own over the tabs (`PageShell`) with its button in the bar at the foot, and the way back goes to where it was opened from. */
 export function RestPage() {
   return (
-    <PageShell title={m.routine_rest_title()} fallback={{ to: "/routines" }}>
+    <PageShell title={m.routine_rest_title()} fallback={{ to: "/routines" }} foot>
       <RestForm />
     </PageShell>
   );

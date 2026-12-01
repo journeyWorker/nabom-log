@@ -75,7 +75,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `primary` | `green-400` | `green-400` | 주 동작 버튼과 끝냄 스티커의 면. 글자로 쓰지 않는다 |
 | `primary-foreground` | `stone-900` | `green-950` | `primary` 위의 글자 |
 | `secondary`(+`-foreground`) | `acorn-100`, `acorn-900` | `acorn-800`, `acorn-100` | 보너스·보상이 걸린 동작의 면(지금 쓰는 단추 없음) |
-| `muted`, `muted-foreground` | `tile`, `stone-600` | `stone-800`, `stone-400` | 비활성 면, 로딩 자리, 보조 글자, placeholder |
+| `muted`, `muted-foreground` | `oklch(0.905 0.009 80)`, `stone-600` | `stone-800`, `stone-400` | 우물 면(진행 막대의 남은 길, 로딩 자리), 보조 글자, placeholder. `tile`보다 한 단계 깊어 타일 위에서도 보인다 |
 | `accent`(+`-foreground`) | `stone-200`, `stone-900` | `stone-800`, `stone-100` | 누름·호버 면 |
 | `destructive` | `red-700` | `red-400` | 삭제 버튼의 채움(글자는 `background`), 오류 글자 |
 | `border` | `stone-200` | `stone-800` | 구분선, 시간 선, 격자 선 |
@@ -99,7 +99,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `saturday` | `blue-700` | `blue-400` | 토요일의 날짜 숫자, 월 격자의 `토` 요일 글자 |
 | `pen` | `acorn-900` | `acorn-200` | 캐릭터 외곽선, 손으로 쓴 표시(펜 화살표, 꼬리표), 토스트 면, 아이콘 버튼 테두리 |
 | `scrim` | `oklch(0.19 0.011 60 / 0.4)` | `oklch(0.1 0.01 60 / 0.55)` | 시트·대화상자 뒤 |
-| `tile`, `tile-pressed` | `oklch(0.95 0.009 85)`, `stone-200` | `stone-800`, `stone-700` | 색에 뜻이 없는 타일, 알약 버튼, 옆 단의 면과 그것을 누르고 있는 모습. `tile`은 팔레트 단계가 아니라 `tokens.css`에 값이 있다. dark는 어두운 화면을 그릴 때까지 정한 값이 아니다 |
+| `tile`, `tile-pressed` | `oklch(0.95 0.009 85)`, `stone-200` | `oklch(0.285 0.0125 63)`, `stone-700` | 색에 뜻이 없는 타일, 알약 버튼, 옆 단의 면과 그것을 누르고 있는 모습. `tile`은 두 테마 모두 팔레트 단계가 아니라 `tokens.css`에 값이 있다(바탕과 우물 `muted` 사이의 회색) |
 | `selected-outline` | `stone-900` | `stone-100` | 고른 것의 안쪽 2px 선: 고른 날짜, 고른 블록, 적고 있는 줄 |
 | `control-outline` | `stone-500` | `stone-500` | 빈 체크 고리와 꺼진 전환의 가장자리(3:1). 글자색으로 쓰지 않는다 |
 | `primary-text`, `primary-mark` | `green-700`, `green-600` | `green-400`, `green-400` | 초록 글자(더하는 줄), 초록의 얇은 표시(오늘 날짜의 테두리, 켠 칸의 링) |
@@ -120,12 +120,13 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 |---|---|---|---|
 | `foreground` / `background` | 4.5 | 15.35 | 16.70 |
 | `foreground` / `card` | 4.5 | 15.80 | 14.48 |
-| `foreground` / `tile` | 4.5 | 13.85 | 11.48 |
+| `foreground` / `tile` | 4.5 | 13.85 | 12.99 |
 | `muted-foreground` / `background` | 4.5 | 5.76 | 7.44 |
-| `muted-foreground` / `muted`(`tile`) | 4.5 | 5.20 | 5.12 |
+| `muted-foreground` / `tile` | 4.5 | 5.20 | 5.79 |
+| `muted-foreground` / `muted` | 4.5 | 4.53 | 5.12 |
 | `muted-foreground` / `accent` | 4.5 | 4.82 | 5.12 |
 | `primary-foreground` / `primary` | 4.5 | 7.62 | 7.81 |
-| `primary-text` / `background`, `card`, `muted` | 4.5 | 6.21, 6.39, 5.61 | 8.79, 7.62, 6.04 |
+| `primary-text` / `background`, `card`, `muted` | 4.5 | 6.21, 6.39, 4.89 | 8.79, 7.62, 6.04 |
 | `foreground` / `selected` | 4.5 | 9.90 | 11.15 |
 | `selected-foreground` / `selected` | 4.5 | 9.90 | 9.26 |
 | `secondary-foreground` / `secondary` | 4.5 | 10.96 | 8.37 |
@@ -136,20 +137,20 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `highlight-foreground` / `highlight` | 4.5 | 11.93 | 12.06 |
 | `destructive` / `background` | 4.5 | 6.58 | 6.95 |
 | `background` / `destructive`(삭제 버튼의 글자) | 4.5 | 6.58 | 6.95 |
-| `holiday` / `background`, `card`, `muted` | 4.5 | 6.58, 6.77, 5.94 | 6.95, 6.03, 4.78 |
-| `saturday` / `background`, `muted` | 4.5 | 6.62, 5.98 | 7.78, 5.35 |
+| `holiday` / `background`, `card`, `muted` | 4.5 | 6.58, 6.77, 5.18 | 6.95, 6.03, 4.78 |
+| `saturday` / `background`, `muted` | 4.5 | 6.62, 5.21 | 7.78, 5.35 |
 | `pen` / `background` | 4.5 | 12.36 | 13.40 |
 | `foreground` / `kind-<종류>-soft` 다섯 | 4.5 | 13.0 이상 | 읽지 않는다(어두운 값을 정하지 않았다) |
 | `muted-foreground` / `kind-<종류>-soft` 다섯 | 4.5 | 4.89 이상 | 읽지 않는다 |
 | `kind-<종류>-ink` / `kind-<종류>-soft` | 4.5 | 5.01 이상 | 읽지 않는다 |
 | `brand` / `background` | 3 | 3.02 | 5.85 |
 | `input` / `background`, `card` | 3 | 3.79, 3.90 | 4.67, 4.05 |
-| `control-outline` / `tile`, `card` | 3 | 3.42, 3.90 | 3.21, 4.05 |
-| `ring` / `background`, `tile` | 3 | 4.78, 4.31 | 8.79, 6.04 |
+| `control-outline` / `tile`, `card` | 3 | 3.42, 3.90 | 3.64, 4.05 |
+| `ring` / `background`, `tile` | 3 | 4.78, 4.31 | 8.79, 6.84 |
 | `primary-mark` / `background` | 3 | 4.78 | 8.79 |
 | `warning-mark` / `warning` | 3 | 4.63 | 6.06 |
 
-`primary` / `background`은 2.01이라 3:1에 못 미친다. 주 동작 버튼의 면은 이것으로 알아보지 않고 글자(7.62)와 알약의 모양으로 알아본다. 가장 빠듯한 쌍은 `control-outline` / `tile`(3.42)이다. 값을 손댈 때는 검사부터 돌린다.
+`primary` / `background`은 2.01이라 3:1에 못 미친다. 주 동작 버튼의 면은 이것으로 알아보지 않고 글자(7.62)와 알약의 모양으로 알아본다. 가장 빠듯한 쌍은 글자에서 `muted-foreground` / `muted`(4.53), 글자가 아닌 표시에서 `control-outline` / `tile`(3.42)이다. 값을 손댈 때는 검사부터 돌린다.
 
 쓰지 않는 조합:
 

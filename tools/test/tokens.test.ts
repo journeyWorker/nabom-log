@@ -97,7 +97,7 @@ describe("the design tokens", () => {
       ["dark", "--foreground", "--background", 16.7],
       ["light", "--primary-foreground", "--primary", 7.62],
       ["dark", "--primary-foreground", "--primary", 7.81],
-      ["light", "--primary-text", "--muted", 5.61],
+      ["light", "--primary-text", "--muted", 4.89],
       ["light", "--selected-foreground", "--selected", 9.9],
       ["dark", "--secondary-foreground", "--secondary", 8.37],
       ["light", "--warning-foreground", "--warning", 9.79],

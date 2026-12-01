@@ -10,16 +10,17 @@ import {
 
 /**
  * What floats over a screen, as the app draws it (`overlays`): a few rows behind, `미루기` (a short sheet whose `내일`
- * shows a toast with `되돌리기`), `긴 시트` (a sheet whose body is longer than the window and scrolls) and `지우기` (a
- * question). `[data-undone]` counts the presses of `되돌리기`.
+ * shows a toast with `되돌리기`), `긴 시트` (a sheet whose body is longer than the window and scrolls), `달력 시트` (a
+ * sheet whose body is at its top with a scroller of its own inside, `[data-inner]`, as the calendar of 날짜 고르기) and
+ * `지우기` (a question). `[data-undone]` counts the presses of `되돌리기`.
  */
 export function OverlaysScreen() {
-  const [sheet, setSheet] = useState<"short" | "long" | undefined>(undefined);
+  const [sheet, setSheet] = useState<"short" | "long" | "inner" | undefined>(undefined);
   const [asking, setAsking] = useState(false);
   const [undone, setUndone] = useState(0);
   return (
     <main className="flex flex-col gap-3 p-page" data-overlays="">
-      {["첫 줄", "둘째 줄", "셋째 줄"].map((name) => (
+      {["첫 줄", "둘째 줄"].map((name) => (
         <Button key={name} variant="outline" size="touch" data-behind="">
           {name}
         </Button>
@@ -29,6 +30,9 @@ export function OverlaysScreen() {
       </Button>
       <Button size="touch" onClick={() => setSheet("long")}>
         긴 시트
+      </Button>
+      <Button size="touch" onClick={() => setSheet("inner")}>
+        달력 시트
       </Button>
       <Button variant="destructive" size="touch" onClick={() => setAsking(true)}>
         지우기
@@ -62,6 +66,15 @@ export function OverlaysScreen() {
                 {index + 1}
               </p>
             ))}
+          {sheet === "inner" && (
+            <div data-inner="" className="h-30 overflow-y-auto overscroll-contain">
+              {Array.from({ length: 30 }, (_, index) => (
+                <p key={index} className="h-11 border-b border-border">
+                  {index + 1}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       </BottomSheet>
       <ConfirmDialog

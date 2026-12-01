@@ -5,10 +5,10 @@
  * finger, the focus held in a layer and reduced motion are asked of a real browser (`overlays-browser.test.ts`).
  */
 import "./support/dom-env.ts";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { afterEach, describe, expect, test } from "vite-plus/test";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import {
   BottomSheet,
@@ -17,6 +17,7 @@ import {
   showToast,
   TextField,
   TimePicker,
+  TimePickerSheet,
   Toasts,
 } from "~/shared/ui/index.ts";
 
@@ -118,6 +119,60 @@ describe("app.design.67: the time picker is chosen with the keyboard alone and r
     fireEvent.click(within(half).getByRole("option", { name: m.time_pm() }));
     expect(screen.getByTestId("time").textContent).toBe("21:00");
   });
+
+  test("app.design.67: the time sheet opens on 시 and is read as its title and the time it holds (시작, 오전 10시), and the lines are read only inside their columns", async () => {
+    const user = userEvent.setup();
+    render(
+      <TimePickerSheet
+        open
+        onOpenChange={() => undefined}
+        title="시작"
+        value="10:00"
+        onDone={() => undefined}
+      />,
+    );
+    const said = (hour: number, minute: number): string =>
+      minute === 0
+        ? m.time_spoken_hour({ meridiem: m.time_am(), hour })
+        : m.time_spoken({ meridiem: m.time_am(), hour, minute });
+    // the sheet's name is its title alone, and what it says after it is the time, not the numbers of the columns
+    const sheet = screen.getByRole("dialog", { name: "시작", description: said(10, 0) });
+    const hours = within(sheet).getByRole("listbox", { name: m.time_hour() });
+    await waitFor(() => expect(document.activeElement).toBe(hours));
+    const chosen = within(hours).getByRole("option", { selected: true });
+    expect(chosen.textContent).toBe("10");
+    expect(hours.getAttribute("aria-activedescendant")).toBe(chosen.id);
+    for (const option of within(sheet).getAllByRole("option"))
+      expect(option.parentElement?.getAttribute("role")).toBe("listbox");
+    // the time it says is the time being chosen
+    await user.keyboard("{ArrowDown}{Tab}{ArrowDown}");
+    expect(screen.getByRole("dialog", { name: "시작", description: said(11, 5) })).toBe(sheet);
+  });
+});
+
+test("app.day.38: while 시 is rolled the line passing the middle is bold at the next frame, before the roll stops; the time is taken when it stops", () => {
+  vi.useFakeTimers();
+  try {
+    render(<Clock />);
+    const hours = screen.getByRole("listbox", { name: m.time_hour() });
+    const line = (label: string): HTMLElement => within(hours).getByRole("option", { name: label });
+    // the line of 11 is in the middle, two lines under 9 (a line is 44px)
+    hours.scrollTop = 10 * 44;
+    fireEvent.scroll(hours);
+    act(() => {
+      vi.advanceTimersByTime(16);
+    });
+    expect(line("11").className).toContain("font-bold");
+    expect(line("9").className).not.toContain("font-bold");
+    expect(screen.getByTestId("time").textContent).toBe("09:00");
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    expect(screen.getByTestId("time").textContent).toBe("11:00");
+    expect(line("11").getAttribute("aria-selected")).toBe("true");
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 function Waiting({ onSend }: { readonly onSend: () => void }) {

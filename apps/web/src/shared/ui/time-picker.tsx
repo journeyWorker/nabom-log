@@ -4,6 +4,7 @@ import {
   useId,
   useLayoutEffect,
   useRef,
+  useState,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -29,32 +30,43 @@ export interface TimeOption<Value extends string> {
 
 /**
  * One column of the picker: Avara's `time-picker` column (a `listbox` of `option`s), rolled by the finger. The lines
- * snap to the middle (`scroll-snap`), and the line that stands in the middle when the scroll stops is the choice. The
- * keyboard and a screen reader choose on it too (D80, D99): the column takes the focus once, the arrow keys go to the
- * line before and after, Home and End to the first and the last, the digits to the line of that number, and the chosen
- * line is the active one a reader reads (`aria-activedescendant`). A press on a line chooses it. A drag on a column rolls
- * it and does not drag the sheet it is in.
+ * snap to the middle (`scroll-snap`), and the line that stands in the middle when the scroll stops is the choice. While
+ * the column rolls, the line that passes the middle is drawn bold at each frame (read from the scroll), so the finger
+ * sees what it is on; the choice is taken only when the roll stops, because a chosen line is rolled to the middle (and
+ * the minute column drops a minute between two steps once another is chosen), which would pull the column under the
+ * finger. The keyboard and a screen reader choose on it too (D80, D99): the column takes the focus once, the arrow keys
+ * go to the line before and after, Home and End to the first and the last, the digits to the line of that number, and
+ * the chosen line is the active one a reader reads (`aria-activedescendant`, the WAI-ARIA listbox). A press on a line
+ * chooses it. A drag on a column rolls it and does not drag the sheet it is in. `autoFocus`: the column takes the focus
+ * when it is drawn (the hour of the time sheet).
  */
 export function TimeColumn<Value extends string>({
   label,
   options,
   value,
   onChange,
+  autoFocus = false,
 }: {
   readonly label: string;
   readonly options: ReadonlyArray<TimeOption<Value>>;
   readonly value: Value;
   readonly onChange: (value: Value) => void;
+  readonly autoFocus?: boolean;
 }) {
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const drawn = useRef(false);
   const settle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const frame = useRef(0);
   const typed = useRef({ text: "", at: 0 });
   const at = Math.max(
     0,
     options.findIndex((option) => option.value === value),
   );
+  /* the line in the middle as the column last stood at a frame; none before it is first scrolled */
+  const [middle, setMiddle] = useState<number | undefined>(undefined);
+  const lineInMiddle = (element: HTMLElement): number =>
+    Math.min(Math.max(Math.round(element.scrollTop / LINE), 0), options.length - 1);
 
   /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press (a first line that is already in the middle, index 0, is drawn too) */
   useLayoutEffect(() => {
@@ -66,7 +78,16 @@ export function TimeColumn<Value extends string>({
     }
     drawn.current = true;
   }, [at]);
-  useEffect(() => () => clearTimeout(settle.current), []);
+  useEffect(() => {
+    if (autoFocus) list.current?.focus({ preventScroll: true });
+  }, [autoFocus]);
+  useEffect(
+    () => () => {
+      clearTimeout(settle.current);
+      cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
 
   const choose = (index: number): void => {
     const option = options[Math.min(Math.max(index, 0), options.length - 1)];
@@ -105,10 +126,15 @@ export function TimeColumn<Value extends string>({
       {...{ [SHEET_NO_DRAG]: "" }}
       onKeyDown={key}
       onScroll={() => {
+        if (frame.current === 0)
+          frame.current = requestAnimationFrame(() => {
+            frame.current = 0;
+            if (list.current !== null) setMiddle(lineInMiddle(list.current));
+          });
         clearTimeout(settle.current);
         settle.current = setTimeout(() => {
           const element = list.current;
-          if (element !== null) choose(Math.round(element.scrollTop / LINE));
+          if (element !== null) choose(lineInMiddle(element));
         }, SETTLE);
       }}
       style={{ height: SEEN * LINE, paddingBlock: ((SEEN - 1) / 2) * LINE }}
@@ -123,7 +149,7 @@ export function TimeColumn<Value extends string>({
           onClick={() => choose(index)}
           className={cn(
             "tabular flex h-target cursor-pointer snap-center items-center justify-center text-body transition-colors duration-instant motion-reduce:transition-none",
-            index === at ? "font-bold text-foreground" : "text-muted-foreground",
+            index === (middle ?? at) ? "font-bold text-foreground" : "text-muted-foreground",
           )}
         >
           {option.label}
@@ -176,14 +202,17 @@ const minutesOf = (minute: number): ReadonlyArray<TimeOption<string>> => {
 /**
  * A time of day as three columns side by side: 오전·오후, the hour 1 to 12 and the minute (in steps of five). It is
  * Avara's `time-picker` in the product's tokens: the line in the middle, across the three, is the app's mark of a
- * choice (`selected-mark`, D60). The time sheet and the start of the day choose a time with it.
+ * choice (`selected-mark`, D60). The time sheet and the start of the day choose a time with it. `autoFocus`: the hour
+ * column takes the focus when it is drawn.
  */
 export function TimePicker({
   value,
   onChange,
+  autoFocus = false,
 }: {
   readonly value: ClockTime;
   readonly onChange: (time: ClockTime) => void;
+  readonly autoFocus?: boolean;
 }) {
   const { pm, hour, minute } = partsOfTime(value);
   const set = (next: Partial<{ pm: boolean; hour: number; minute: number }>): void =>
@@ -200,6 +229,7 @@ export function TimePicker({
         label={m.time_hour()}
         options={HOURS}
         value={String(hour)}
+        autoFocus={autoFocus}
         onChange={(next) => set({ hour: Number(next) })}
       />
       <TimeColumn

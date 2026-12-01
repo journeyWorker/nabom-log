@@ -157,6 +157,32 @@ describe("app.design.63: a drag on a body that is scrolled down scrolls the body
     expect(after.bottom).toBeCloseTo(HEIGHT, 0);
     expect(await tab.evaluate<boolean>(`${SHEET} !== null`)).toBe(true);
   }, 30_000);
+
+  test("app.design.63: on a sheet whose body is at its top, a finger drawn down on a scroller inside it (the calendar of 날짜 고르기) that is scrolled down scrolls that scroller back and the sheet stays; with the scroller at its top the same finger takes the sheet down", async () => {
+    const tab = await needLab().open("overlays", WIDTH);
+    await press(tab, "달력 시트");
+    await sheetIsUp(tab);
+    const INNER = `${SHEET}.querySelector("[data-inner]")`;
+    await tab.evaluate(`${INNER}.scrollTop = 200`);
+    expect(await tab.evaluate<number>(`${BODY}.scrollTop`)).toBe(0);
+    const inner = await boxOf(tab, INNER);
+    const top = Math.max(inner.y, 0) + 8;
+    await swipe(tab, WIDTH / 2, top, top + 100);
+    expect(await untilTrue(tab, `${INNER}.scrollTop < 200`)).toBe(true);
+    expect((await boxOf(tab, SHEET)).bottom).toBeCloseTo(HEIGHT, 0);
+    expect(await tab.evaluate<boolean>(`${SHEET} !== null`)).toBe(true);
+    // at its top (the earliest month), the finger drawn down is the sheet's: the sheet follows it
+    await tab.evaluate(`${INNER}.scrollTop = 0`);
+    const before = await boxOf(tab, SHEET);
+    await tab.touch("touchStart", WIDTH / 2, top);
+    for (let step = 1; step <= 4; step += 1) {
+      await tab.touch("touchMove", WIDTH / 2, top + step * 10);
+      await pause(16);
+    }
+    expect((await boxOf(tab, SHEET)).y - before.y).toBeGreaterThan(20);
+    expect(await tab.evaluate<number>(`${INNER}.scrollTop`)).toBe(0);
+    await tab.touch("touchEnd", WIDTH / 2, top + 40);
+  }, 30_000);
 });
 
 describe("app.design.65: the undo of a toast is pressed over an open sheet", () => {

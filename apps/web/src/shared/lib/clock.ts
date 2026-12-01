@@ -57,6 +57,15 @@ export const formatClock = (time: ClockTime): string => {
   });
 };
 
+/** `오후 7시 30분`, `오전 10시`: a time as it is said, what a reader says of the time sheet. */
+export const speakClock = (time: ClockTime): string => {
+  const { pm, hour, minute } = partsOfTime(time);
+  const meridiem = (pm ? m.time_pm : m.time_am)();
+  return minute === 0
+    ? m.time_spoken_hour({ meridiem, hour })
+    : m.time_spoken({ meridiem, hour, minute });
+};
+
 /** `7:30`: a time that stands after another of the same half of the day. */
 const formatPlain = (time: ClockTime): string => {
   const { hour, minute } = partsOfTime(time);

@@ -7,6 +7,8 @@
   "time_minute": "분",
   "time_picker_label": "시각 고르기",
   "time_clock": "{meridiem} {hour}:{minute}",
+  "time_spoken": "{meridiem} {hour}시 {minute}분",
+  "time_spoken_hour": "{meridiem} {hour}시",
   "time_plain": "{hour}:{minute}",
   "time_range": "{from} – {to}",
   "time_none": "없음"

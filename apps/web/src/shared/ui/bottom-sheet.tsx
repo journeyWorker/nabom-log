@@ -80,9 +80,11 @@ export function DrawerTitle({ className, ...props }: ComponentProps<typeof Dialo
  *
  * Radix gives what a modal layer is: the focus goes in and comes back to what had it, it stays inside, Esc and a press on
  * the scrim close it, the page behind is locked and hidden from a reader. The focus goes to the sheet itself, not to its
- * first field, unless a field of it takes it (`autoFocus`). The sheet and its scrim are in portals on `<body>` marked
- * `data-top-layer`: a page (`PageShell`) makes all that is outside it inert, and this is the way to say a layer is to
- * be left alone. A toast over it is not outside it (`keepToasts`): its undo is pressed without the sheet closing.
+ * first field, unless a field of it takes it (`autoFocus`). A reader names the sheet by its title (`DrawerTitle`) and,
+ * when it has one, says its `description` after it: what the sheet holds now, which is not drawn. The sheet and its
+ * scrim are in portals on `<body>` marked `data-top-layer`: a page (`PageShell`) makes all that is outside it inert,
+ * and this is the way to say a layer is to be left alone. A toast over it is not outside it (`keepToasts`): its undo is
+ * pressed without the sheet closing.
  *
  * What is not Radix's, here: the drag down that closes it (`useSheetDrag`, motion's drag); the soft keyboard, which the
  * sheet stands on (VisualViewport: the sheet is lifted by what the keyboard covers, with the `translate` property, which
@@ -95,10 +97,13 @@ export function DrawerTitle({ className, ...props }: ComponentProps<typeof Dialo
 export function BottomSheet({
   open,
   onOpenChange,
+  description,
   children,
 }: {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
+  /** What the sheet holds now (the time of the time sheet), said by a reader after the title (Radix `Dialog.Description`). */
+  readonly description?: string | undefined;
   readonly children: ReactNode;
 }) {
   const reduce = useReducedMotion() === true;
@@ -110,7 +115,7 @@ export function BottomSheet({
   const handle = useRef<HTMLDivElement>(null);
   const close = useCallback(() => onOpenChange(false), [onOpenChange]);
   const giveBack = useFocusReturn(open);
-  const drag = useSheetDrag({ panel, body, handle, enabled: !wide, onClose: close });
+  const drag = useSheetDrag({ panel, handle, enabled: !wide, onClose: close });
 
   /* the keyboard came up over a field of the sheet: the field is scrolled into view in the body once the sheet has risen */
   useEffect(() => {
@@ -150,7 +155,8 @@ export function BottomSheet({
               <DialogPrimitive.Content
                 forceMount
                 asChild
-                aria-describedby={undefined}
+                /* Radix points `aria-describedby` at its `Dialog.Description`, which only a sheet with a description has */
+                {...(description === undefined ? { "aria-describedby": undefined } : {})}
                 onOpenAutoFocus={(event) => {
                   /* a field that has autofocus keeps it; otherwise the sheet itself takes the focus, not its first field */
                   event.preventDefault();
@@ -179,6 +185,10 @@ export function BottomSheet({
                   >
                     <span className="h-1 w-9 rounded-full bg-input" />
                   </div>
+                  {/* said, not drawn: a hidden element still describes what points at it */}
+                  {description !== undefined && (
+                    <DialogPrimitive.Description hidden>{description}</DialogPrimitive.Description>
+                  )}
                   <SheetBody panel={panel} body={body}>
                     {children}
                   </SheetBody>

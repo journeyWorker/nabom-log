@@ -9,6 +9,21 @@ export const SHEET_NO_DRAG = "data-sheet-no-drag";
 const CLOSE_SHARE = 0.5;
 const CLOSE_SPEED = 500;
 
+/**
+ * Whether a scroller between `target` and the sheet, the sheet's body or one inside it (the calendar of 날짜 고르기), is
+ * scrolled down from its top: a finger drawn down there scrolls it back, not the sheet. It is vaul's `shouldDrag`, which
+ * climbs from the target to the drawer and starts no drag under a scroller that is not at its top.
+ */
+const scrolledUnder = (target: EventTarget | null, sheet: Element): boolean => {
+  for (
+    let element = target instanceof Element ? target : null;
+    element !== null && element !== sheet;
+    element = element.parentElement
+  )
+    if (element.scrollTop > 0) return true;
+  return false;
+};
+
 export interface SheetDrag {
   readonly drag: "y" | false;
   readonly dragListener: false;
@@ -27,22 +42,21 @@ export interface SheetDrag {
  * sheet follows the finger down one to one and does not go up; let go past half its height or faster than 500px/s it
  * closes (`onClose`, and the sheet's way out goes on from where it is), otherwise it springs back.
  *
- * A drag starts on the handle, or on the body while the body is scrolled to its top; on a body that is scrolled down
- * the finger scrolls it, and an element marked `data-sheet-no-drag` keeps its drags. A finger on the body at its top
- * is not decided at once, because the same touch may be a scroll of the body: its first move decides. Down, the move is
- * taken from the browser (`preventDefault` on a `touchmove` that is not passive, the one way that works in iOS Safari
- * and Android Chrome alike) and the sheet is dragged from where the finger came down; up, the body scrolls. A press
- * that ends a drag is not a click on what is under the finger.
+ * A drag starts on the handle, or on the body while every scroller under the finger (the body, and one inside it such
+ * as a calendar) is at its top: one that is scrolled down is scrolled by the finger, and an element marked
+ * `data-sheet-no-drag` keeps its drags. A finger on the body at its top is not decided at once, because the same touch
+ * may be a scroll of the body: its first move decides. Down, the move is taken from the browser (`preventDefault` on a
+ * `touchmove` that is not passive, the one way that works in iOS Safari and Android Chrome alike) and the sheet is
+ * dragged from where the finger came down; up, the body scrolls. A press that ends a drag is not a click on what is
+ * under the finger.
  */
 export function useSheetDrag({
   panel,
-  body,
   handle,
   enabled,
   onClose,
 }: {
   readonly panel: HTMLElement | null;
-  readonly body: RefObject<HTMLElement | null>;
   readonly handle: RefObject<HTMLElement | null>;
   readonly enabled: boolean;
   readonly onClose: () => void;
@@ -66,7 +80,7 @@ export function useSheetDrag({
       const down = touch.clientY - first.clientY;
       if (down === 0) return;
       waiting.current = undefined;
-      if (down > 0 && (body.current?.scrollTop ?? 0) <= 0) {
+      if (down > 0 && !scrolledUnder(first.target, panel)) {
         event.preventDefault();
         controls.start(first);
       }
@@ -91,7 +105,7 @@ export function useSheetDrag({
       panel.removeEventListener("touchcancel", end);
       panel.removeEventListener("click", click, { capture: true });
     };
-  }, [panel, body, enabled, controls]);
+  }, [panel, enabled, controls]);
 
   return {
     drag: enabled ? "y" : false,
@@ -108,12 +122,10 @@ export function useSheetDrag({
     onPointerDown: (event) => {
       dragged.current = false;
       if (!enabled || event.button !== 0) return;
-      const target = event.target as Element;
-      if (target.closest(`[${SHEET_NO_DRAG}]`) !== null) return;
-      const scroller = body.current;
-      const inBody = scroller?.contains(target) === true;
-      const onHandle = handle.current?.contains(target) === true;
-      if (!onHandle && inBody && (scroller?.scrollTop ?? 0) > 0) return;
+      if (event.target instanceof Element && event.target.closest(`[${SHEET_NO_DRAG}]`) !== null)
+        return;
+      if (scrolledUnder(event.target, event.currentTarget)) return;
+      const onHandle = handle.current?.contains(event.target as Node) === true;
       if (event.pointerType === "touch" && !onHandle) {
         waiting.current = event.nativeEvent;
         return;

@@ -1,16 +1,10 @@
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
-import {
-  formatFullDate,
-  partsOf,
-  todayOf,
-  weekdayOf,
-  weekdayShortLabel,
-  type LocalDate,
-} from "~/shared/lib/dates.ts";
+import { formatFullDate, todayOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { AppBar, Columns, MonthStepsFrame, Skeleton } from "~/shared/ui/index.ts";
 import { formatWeekTitle, weekOf } from "../model/week.ts";
 import { DateLine } from "./day/date-line.tsx";
+import { WEEK_DAY, WeekDayFace } from "./day/week-strip.tsx";
 
 /** The day tab's frame: the window between the top and the tab bar under 600px, the main column's height from 600px. */
 export const DAY_FRAME =
@@ -30,35 +24,11 @@ export function DayPending({ date }: { readonly date: LocalDate }) {
       <main aria-busy aria-label={formatFullDate(date)} className={DAY_FRAME}>
         <AppBar title={formatWeekTitle(date)} compact actions={<MonthStepsFrame />} />
         <div aria-hidden className="grid shrink-0 grid-cols-7 gap-[3px] px-0.5">
-          {weekOf(date).map((day) => {
-            const weekday = weekdayOf(day);
-            return (
-              <div
-                key={day}
-                className={cx(
-                  "flex min-w-target flex-col items-center justify-center gap-0.5 rounded-control py-2",
-                  day === date && "selected-mark",
-                )}
-              >
-                <span className="text-caption font-medium text-muted-foreground">
-                  {weekdayShortLabel(weekday)}
-                </span>
-                <span
-                  className={cx(
-                    "tabular flex size-9 items-center justify-center rounded-full text-body font-medium",
-                    day === today
-                      ? "bg-primary text-primary-foreground"
-                      : weekday === 0
-                        ? "text-holiday"
-                        : weekday === 6 && "text-saturday",
-                  )}
-                >
-                  {partsOf(day).day}
-                </span>
-                <span className="size-face-cell" />
-              </div>
-            );
-          })}
+          {weekOf(date).map((day) => (
+            <div key={day} className={cx(WEEK_DAY, day === date && "selected-mark")}>
+              <WeekDayFace day={day} today={today} red={weekdayOf(day) === 0} />
+            </div>
+          ))}
         </div>
         <DateLine
           date={date}

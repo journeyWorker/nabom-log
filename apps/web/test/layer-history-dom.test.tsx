@@ -133,9 +133,19 @@ describe("app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 �
     await waitFor(() => expect(layersOfEntry()).toHaveLength(1));
     const entries = window.history.length;
     fireEvent.click(screen.getByRole("button", { name: m.day_done_later() }));
-    // the back lands while the scene fades (100ms)
-    act(() => window.history.back());
+    // the scene's fade (100ms) ends and its close is asked, and the back lands before React has taken the scene away: what
+    // a loaded phone does when the back comes a moment late. `act` holds React's work until it ends, so that order is the
+    // test's, not the machine's
+    await act(async () => {
+      // the scene's own fade is a real timer (jsdom's history steps on real timers too, so the clock cannot be faked)
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      const landed = Promise.withResolvers<void>();
+      window.addEventListener("popstate", () => landed.resolve(), { once: true });
+      window.history.back();
+      await landed.promise;
+    });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(layersOfEntry()).toBeUndefined());
     await new Promise((resolve) => setTimeout(resolve, 300));
     expect(container.querySelector("[data-counts]")?.textContent).toBe("0 1");
     expect(window.location.pathname).toBe("/scene");

@@ -77,9 +77,11 @@ function Line({
   const unread = status === "error" || (status === "pending" && !online);
 
   const lines = useMemo(() => stripLines(data, date), [data, date]);
-  const edges = useScrollEdges<HTMLUListElement>(lines);
-  /* a routine with weekdays is the only one that can rest: a line of routines with none has no `쉬기` */
+  /* a routine with weekdays is the only one that can rest: a line of routines with none has no `루틴 쉬기` */
   const restable = useMemo(() => restableRoutines(data).length > 0, [data]);
+  /* what the line holds: the circles and, after them, `루틴 쉬기` (the fade at its end is asked again when either comes or goes) */
+  const held = useMemo(() => ({ lines, restable }), [lines, restable]);
+  const edges = useScrollEdges<HTMLUListElement>(held);
 
   /**
    * The circle sticks the routine or takes its sticker off, and asks nothing; a day that has not come has no press. The
@@ -138,18 +140,21 @@ function Line({
           {lines.map((line) => (
             <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
           ))}
+          {/* the last of the line, after the last circle: the circles have all the width, and the end that has more is faded */}
+          {restable && (
+            <li className="shrink-0">
+              <Button
+                {...openerProps(REST_OPENER)}
+                variant="ghost"
+                size="touch"
+                className="px-3 text-label text-muted-foreground"
+                onClick={() => leaveFor(REST_OPENER, onRest)}
+              >
+                {m.routine_rest_strip()}
+              </Button>
+            </li>
+          )}
         </ul>
-        {restable && (
-          <Button
-            {...openerProps(REST_OPENER)}
-            variant="ghost"
-            size="touch"
-            className="-mr-3 shrink-0 px-3 text-label text-muted-foreground"
-            onClick={() => leaveFor(REST_OPENER, onRest)}
-          >
-            {m.routine_rest_strip()}
-          </Button>
-        )}
       </div>
       {ahead && (
         <p className={`${NOTE} text-caption text-muted-foreground`}>{m.routine_ahead_note()}</p>
@@ -178,7 +183,7 @@ function Line({
 /**
  * The routines of the day, one line at the head of the band of what has no time: `루틴` (it opens the routines), a
  * circle with its name for each routine that can be stuck on the day (a press sticks it or takes it off; a routine with
- * no weekday is on every day, D68), and `쉬기` at the end when a routine has weekdays to rest. The line is one line
+ * no weekday is on every day, D68), and `루틴 쉬기` after the last circle when a routine has weekdays to rest. The line is one line
  * as tall as a circle and its name whatever it holds: with more circles than the width has, it scrolls sideways and the
  * end that has more behind it fades, so the list of routines is never a column that takes the screen from the axis. With
  * no routine at all it is `루틴 만들기` alone; a read that cannot be answered is one sentence and `다시 불러오기` in the

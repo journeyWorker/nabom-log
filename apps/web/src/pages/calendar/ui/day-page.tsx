@@ -87,7 +87,9 @@ export function DayPage({
   const online = useOnline();
   const owner = useViewer().data?.id;
   const reasons = useRefusalsAt(owner, "schedule", date);
-  const unsent = useUnsentAt(owner, "schedule", date, online);
+  /* the band's routines and its plans are written in the same place of the day: what is said of their writes waiting is said once, in the place the band holds for it */
+  const scheduleUnsent = useUnsentAt(owner, "schedule", date, online);
+  const routineUnsent = useUnsentAt(owner, "routine", date, online);
   const routines = useRoutineData(monthOf(date));
   const holiday = useHolidays(monthOf(date)).byDay.get(date);
   const { result, lastSeen, unreachable, refetch } = useDayPlan(date, online);
@@ -267,9 +269,9 @@ export function DayPage({
                         rows={lines.length}
                         onAdded={() => setAdded((count) => count + 1)}
                       />
-                      {/* the place of what is said of the writes waiting is held under the line: saying it moves nothing */}
+                      {/* the place of what is said of the writes waiting (the plans' and the routines') is held under the line: saying it moves nothing */}
                       <div className="flex h-5">
-                        <UnsentMark show={unsent} />
+                        <UnsentMark show={scheduleUnsent || routineUnsent} />
                       </div>
                       <RefusalLines messages={reasons} />
                     </>

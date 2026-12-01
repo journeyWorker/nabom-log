@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { anHourAfter, formatClock, type ClockTime } from "~/shared/lib/clock.ts";
@@ -25,6 +25,11 @@ import { DayHours } from "./day-hours.tsx";
  * the foot, makes it with no time. While the title is missing the button and the hours are faded and take no press, and
  * the line over the button says what is missing (D78). The button is in the bar and not under the calendar, which is a
  * window that scrolls its months: the way to make the plan is in the first screen, not past the calendar.
+ *
+ * While the title is typed the soft keyboard leaves room for a week of the calendar at most, and a swipe on it would turn
+ * months under the keyboard. So the keyboard goes when the title is done: at the keyboard's `완료` (the title's Enter,
+ * which makes nothing), and when a finger is put on the calendar, as a list that is scrolled puts the keyboard away on a
+ * phone. The whole month is then in sight under the finger.
  */
 export function ScheduleWritePage() {
   return (
@@ -44,6 +49,7 @@ function ScheduleForm() {
   });
   const [day, setDay] = useState<LocalDate>(todayOf());
   const [waiting, setWaiting] = useState(false);
+  const titleForm = useRef<HTMLFormElement>(null);
   const { leave, ask } = useLeaveAsk({ changed: draft.ready && draft.value.title !== "" });
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
 
@@ -71,17 +77,36 @@ function ScheduleForm() {
     leave();
   };
 
+  /** The title is done: its field lets the focus go, and the soft keyboard goes with it. */
+  const doneTyping = (): void => {
+    const typing = document.activeElement;
+    if (typing instanceof HTMLElement && titleForm.current?.contains(typing) === true)
+      typing.blur();
+  };
+
   return (
     <>
-      <TextField
-        label={m.someday_title_label()}
-        note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-        value={draft.value.title}
-        onValueChange={(next) => draft.patch({ title: next })}
-        maxLength={100}
-        autoFocus
-      />
-      <DayCalendar mode="day" selected={day} min={todayOf()} onSelect={setDay} />
+      <form
+        ref={titleForm}
+        className="contents"
+        onSubmit={(event) => {
+          event.preventDefault();
+          doneTyping();
+        }}
+      >
+        <TextField
+          label={m.someday_title_label()}
+          note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+          value={draft.value.title}
+          onValueChange={(next) => draft.patch({ title: next })}
+          maxLength={100}
+          enterKeyHint="done"
+          autoFocus
+        />
+      </form>
+      <div className="contents" onPointerDownCapture={doneTyping}>
+        <DayCalendar mode="day" selected={day} min={todayOf()} onSelect={setDay} />
+      </div>
       <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
         <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
         <DayHours date={day} disabled={title === ""} onPick={(start) => void make(start)} />

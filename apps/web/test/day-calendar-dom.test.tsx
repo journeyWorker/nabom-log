@@ -6,6 +6,7 @@
  */
 import {
   device,
+  mockState,
   openApp,
   screen,
   serverIs,
@@ -15,7 +16,7 @@ import {
   within,
 } from "./support/dom.tsx";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -208,6 +209,27 @@ scenario(
     expect(stops()).toHaveLength(1);
   },
 );
+
+test("일정 적기: the title's 완료 and a finger put on the calendar take the focus from the title, so the keyboard leaves the whole month in sight; nothing is made (QA P3-4 of 2026.12.01-1)", async () => {
+  serverIs({ empty: true });
+  device.viewport(390, 844);
+  const { user } = await openApp("/someday/write/schedule");
+  const field = await screen.findByRole("textbox", { name: m.someday_title_label() });
+  await waitFor(() => expect(cellOf(today)).not.toBeNull());
+  expect(field.getAttribute("enterkeyhint")).toBe("done");
+  await user.click(field);
+  await user.keyboard("치과{Enter}");
+  expect(document.activeElement).not.toBe(field);
+  expect((field as HTMLInputElement).value).toBe("치과");
+  await user.click(field);
+  expect(document.activeElement).toBe(field);
+  const page = document.querySelector("[data-form-scope]") as HTMLElement;
+  fireEvent.pointerDown(cellIn(page, addDays(today, 1)));
+  expect(document.activeElement).not.toBe(field);
+  await settle();
+  expect(mockState().items).toHaveLength(0);
+  expect(window.location.pathname).toBe("/someday/write/schedule");
+});
 
 scenario(
   "app.calendar.22",

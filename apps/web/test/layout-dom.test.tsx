@@ -15,6 +15,7 @@ import {
   theDay,
   useApp,
   waitFor,
+  within,
 } from "./support/dom.tsx";
 
 useApp();
@@ -140,6 +141,27 @@ scenario(
     expect(windowOf(1300, 470)).toEqual({ size: "expanded", columns: 1, nav: "rail" });
   },
 );
+
+test("the soft keyboard over a phone held upright leaves the tabs under the screen: a window made low by it is not short (D81, QA P2-3 of 2026.12.01-1)", async () => {
+  // a 1080x1920 phone at 420dpi: 411 by 731, and 311 high over the keyboard
+  device.viewport(411, 731);
+  const { user } = await openApp(`/day/${today}`);
+  const day = await theDay();
+  const field = within(day).getByRole("textbox", { name: m.day_add() });
+  await user.click(field);
+  await act(async () => device.viewport(411, 311));
+  expect(document.activeElement).toBe(field);
+  expect(nav().hasAttribute("data-side-nav")).toBe(false);
+  expect(document.querySelector(".pl-rail")).toBeNull();
+  // the keyboard goes with the field, and a window that is made low with nothing typed in (a split screen) is short
+  await act(async () => {
+    field.blur();
+    device.viewport(411, 731);
+  });
+  await act(async () => device.viewport(411, 400));
+  expect(nav().hasAttribute("data-side-nav")).toBe(true);
+  expect(document.querySelector(".pl-rail")).not.toBeNull();
+});
 
 scenario(
   "app.layout.05",

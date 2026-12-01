@@ -13,7 +13,7 @@ import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { openerProps, useRememberOpener } from "~/shared/lib/opener-focus.ts";
-import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
+import { RefusalLines, useRefusalsAt } from "~/shared/outbox/index.ts";
 import { IconArrowRight } from "~/shared/ui/art/index.ts";
 import { Button, ConfirmDialog, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import { RoutineMark } from "./routine-mark.tsx";
@@ -67,7 +67,6 @@ function Line({
   const actions = useRoutineActions();
   const remember = useRememberOpener();
   const reasons = useRefusalsAt(owner, "routine", date);
-  const unsent = useUnsentAt(owner, "routine", date, online);
   const [erasing, setErasing] = useState<string | undefined>(undefined);
   /* a page is a screen of its own: what opened it is named first, so the focus is back on it when the day is */
   const leaveFor = (opener: string, go: () => void): void => {
@@ -155,7 +154,6 @@ function Line({
       {ahead && (
         <p className={`${NOTE} text-caption text-muted-foreground`}>{m.routine_ahead_note()}</p>
       )}
-      <UnsentMark show={unsent} />
       <RefusalLines messages={reasons} />
       <ConfirmDialog
         open={erasing !== undefined}

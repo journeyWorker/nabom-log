@@ -12,6 +12,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import {
   cutConnection,
+  goOffline,
   openApp,
   restoreConnection,
   screen,
@@ -84,5 +85,37 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
     });
     expect(said?.isConnected).toBe(true);
     expect(said?.textContent).toBe("");
+  }, 25_000);
+
+  test("app.offline.25: a routine stuck with no connection is said in the place the band holds under its line to write one, and the band is the same when the words go (QA P1-1 of 2026.12.01-1)", async () => {
+    goOffline();
+    const { user } = await openApp(`/day/${today}`);
+    const day = await theDay();
+    const band = day.querySelector<HTMLElement>("[data-slot=untimed-band]");
+    if (band === null) throw new Error("no band");
+    // the places the band has for it before anything is pressed: one, in a box of its own height
+    const places = within(band).getAllByRole("status");
+    expect(places).toHaveLength(1);
+    expect(places[0]?.parentElement?.className).toMatch(/\bh-5\b/);
+    await user.click(
+      await within(band).findByRole("button", { name: m.routine_row_open({ name: "책 읽기" }) }),
+    );
+    const [said, ...more] = await within(band).findAllByText(m.record_unsent());
+    expect(more).toHaveLength(0);
+    expect(said).toBe(places[0]);
+    // every box of the band, but for the circles (a sticker's own play is theirs), with its classes
+    const boxes = (): ReadonlyArray<string> =>
+      [...band.querySelectorAll("*")]
+        .filter((element) => element.closest("li") === null)
+        .map((element) => `${element.tagName}.${element.getAttribute("class") ?? ""}`);
+    const offline = boxes();
+
+    restoreConnection();
+    await waitFor(() => expect(within(band).queryAllByText(m.record_unsent())).toHaveLength(0), {
+      timeout: 8000,
+    });
+    expect(said?.isConnected).toBe(true);
+    expect(said?.textContent).toBe("");
+    expect(boxes()).toEqual(offline);
   }, 25_000);
 });

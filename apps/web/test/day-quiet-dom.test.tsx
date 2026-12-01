@@ -2,7 +2,7 @@
 /**
  * What a day's page says and does not say in words. A day that has not come has the date above it to say so: its line of
  * routines keeps its name, its circles say only when they can be stuck, and the look back is not behind a door there. And a write that
- * waits with no connection is said under the routines' line, once the press that made it has been made.
+ * waits with no connection is said in the place the band holds for it, once the press that made it has been made.
  */
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";

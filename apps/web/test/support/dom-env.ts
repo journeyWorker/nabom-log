@@ -57,13 +57,14 @@ const turn = (name: string, on: boolean): void => {
 export const device = {
   /** The device is set to reduce motion (`prefers-reduced-motion: reduce`). */
   reduceMotion: (on: boolean): void => turn("reduce", on),
-  /** The window is this many px wide and tall (a fold, an unfold, a turn): every media query on width and height answers for it. */
+  /** The window is this many px wide and tall (a fold, an unfold, a turn, the soft keyboard): every media query on width and height answers for it, and the window says it was resized. */
   viewport: (width: number, height: number): void => {
     if (window_.width === width && window_.height === height) return;
     window_.width = width;
     window_.height = height;
     Object.defineProperty(window, "innerWidth", { value: width, configurable: true });
     Object.defineProperty(window, "innerHeight", { value: height, configurable: true });
+    window.dispatchEvent(new Event("resize"));
     for (const { listener } of listening) listener(new Event("change"));
   },
   /** An unfolded tablet or a landscape one (1024 x 768) when on, a phone upright when off. */

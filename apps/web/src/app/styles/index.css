@@ -4,12 +4,38 @@
 @import "./tokens.css";
 @import "./product.css";
 @custom-variant dark (&:is(.dark *));
-/* from 840px, and in a window under 480px tall, the tabs are a column beside the screen (`useWindowClass` reads the same numbers): a screen that covers the window starts at its edge */
-@custom-variant rail (@media (min-width: 840px), (max-height: 479px));
-/* the columns of a window (docs/design/service-v3/07-responsive.md 2.2): two from 600px, three from 1200px, and only when the window is 480px tall or more (a phone on its side is one column). `useWindowClass` reads the same numbers. */
-@custom-variant two (@media (min-width: 600px) and (min-height: 480px));
-@custom-variant expanded (@media (min-width: 840px) and (min-height: 480px));
-@custom-variant three (@media (min-width: 1200px) and (min-height: 480px));
+/* a short window (under 480px tall: a phone on its side) is `data-short` on the root. It is not a media query on the height: the soft keyboard lowers the window on Android (`interactive-widget=resizes-content`), and a phone held upright is not short while it is typed in (D81, `shared/lib/window/window-height.ts`). `useWindowClass` reads the same numbers. */
+/* from 840px, and in a short window, the tabs are a column beside the screen: a screen that covers the window starts at its edge */
+@custom-variant rail {
+  @media (min-width: 840px) {
+    @slot;
+  }
+  &:where(:root[data-short] *) {
+    @slot;
+  }
+}
+/* the columns of a window (docs/design/service-v3/07-responsive.md 2.2): two from 600px, three from 1200px, and only when the window is not short (a phone on its side is one column) */
+@custom-variant two {
+  @media (min-width: 600px) {
+    &:where(:root:not([data-short]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant expanded {
+  @media (min-width: 840px) {
+    &:where(:root:not([data-short]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant three {
+  @media (min-width: 1200px) {
+    &:where(:root:not([data-short]) *) {
+      @slot;
+    }
+  }
+}
 
 @font-face {
   font-family: "Nabom Hand";

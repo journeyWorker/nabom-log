@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { EXPANDED_FROM, MEDIUM_FROM } from "./breakpoints.ts";
+import { isShortWindow, onShortChange } from "./window-height.ts";
 
 /**
  * What the window is, by its width (Material 3's window size classes, docs/design/service-v3/07-responsive.md 1): compact
@@ -9,37 +10,36 @@ export type WindowSize = "compact" | "medium" | "expanded";
 
 export interface WindowClass {
   readonly size: WindowSize;
-  /** How many columns a screen has: one under 600px or under 480px tall (a phone turned on its side), two from 600px, three from 1200px. */
+  /** How many columns a screen has: one under 600px or in a window under 480px tall (a phone turned on its side; the soft keyboard does not make it so, `window-height.ts`), two from 600px, three from 1200px. */
   readonly columns: 1 | 2 | 3;
   /** Where the tabs stand: under the screen (`bar`), or beside it (`rail`) from 840px and in a window under 480px tall. */
   readonly nav: "bar" | "rail";
 }
 
-/** A window under this tall is one column whatever its width: the bar would cover what little there is. */
-const SHORT = 480;
-
 const QUERIES = {
   medium: `(min-width: ${MEDIUM_FROM}px)`,
   expanded: `(min-width: ${EXPANDED_FROM}px)`,
-  two: `(min-width: ${MEDIUM_FROM}px) and (min-height: ${SHORT}px)`,
-  three: `(min-width: 1200px) and (min-height: ${SHORT}px)`,
-  rail: `(min-width: ${EXPANDED_FROM}px), (max-height: ${SHORT - 1}px)`,
+  three: "(min-width: 1200px)",
 } as const;
 
 const subscribe = (notify: () => void): (() => void) => {
   const lists = Object.values(QUERIES).map((query) => window.matchMedia(query));
   for (const list of lists) list.addEventListener("change", notify);
+  const stop = onShortChange(notify);
   return () => {
     for (const list of lists) list.removeEventListener("change", notify);
+    stop();
   };
 };
 
 /** The state as one string, so a read that changes nothing is the same value and draws nothing again. */
 const read = (): string => {
   const holds = (key: keyof typeof QUERIES): boolean => window.matchMedia(QUERIES[key]).matches;
+  /* a short window is one column whatever its width: the bar would cover what little there is, so the tabs stand beside it */
+  const short = isShortWindow();
   const size = holds("expanded") ? "expanded" : holds("medium") ? "medium" : "compact";
-  const columns = holds("three") ? 3 : holds("two") ? 2 : 1;
-  return `${size}/${columns}/${holds("rail") ? "rail" : "bar"}`;
+  const columns = short ? 1 : holds("three") ? 3 : holds("medium") ? 2 : 1;
+  return `${size}/${columns}/${short || holds("expanded") ? "rail" : "bar"}`;
 };
 
 const parse = (state: string): WindowClass => {

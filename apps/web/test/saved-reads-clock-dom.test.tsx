@@ -66,7 +66,7 @@ const seenOnSomeday = async () => {
 };
 
 scenario(
-  "app.offline.48",
+  "schedule.list-order.42",
   "기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다",
   async () => {
     await seenOnSomeday();
@@ -94,7 +94,7 @@ scenario(
 );
 
 scenario(
-  "app.offline.49",
+  "schedule.list-order.43",
   "기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다",
   async () => {
     await seenOnSomeday();

@@ -217,7 +217,7 @@ scenario(
     });
     await user.click(row);
     // the one in hand is said over the axis
-    expect(await screen.findByText(m.plan_held({ title: "새 운동화 알아보기" }))).toBeTruthy();
+    expect(await screen.findByText(m.plan_held())).toBeTruthy();
     await settle(50);
     // the hours say what a press does: they are named `에 놓기` while a to-do is in hand
     await user.click(

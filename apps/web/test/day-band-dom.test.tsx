@@ -53,9 +53,13 @@ scenario(
     });
     await openApp("/day");
     const day = await theDayAsDrawn(today);
+    /* the seed does not fix which of the two open plans was written first: either may be the last in the line */
     const line = await within(day).findByRole("button", {
-      name: new RegExp(`책 반납 연장 ${m.day_fold_expand()}$`),
+      name: new RegExp(`(편지지 사기|책 반납 연장) ${m.day_fold_expand()}$`),
     });
+    expect(line.textContent).toContain("편지지 사기");
+    expect(line.textContent).toContain("책 반납 연장");
+    expect(line.textContent).not.toContain("원고 퇴고");
     const circles = line.querySelectorAll("[data-slot=routine-circle]").length;
     expect(line.textContent?.startsWith(`${m.day_fold_left({ count: circles + 2 })} · `)).toBe(
       true,

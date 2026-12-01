@@ -55,7 +55,7 @@ const carryOverBand = async (tab: Tab) => {
 };
 
 describe("a row of 언젠가 let go on the band", () => {
-  test("a row let go on the folded band opens it out, stands last in it, and the day is scrolled to it and marks it (plan_1)", async () => {
+  test("schedule.list-order.35: a row let go on the folded band opens it out, stands last in it, and the day is scrolled to it and marks it (plan_1)", async () => {
     const tab = await openHours();
     const [carried] = await titles(tab, "side-rows");
     if (carried === undefined) throw new Error("a row of 언젠가");
@@ -84,7 +84,7 @@ describe("a row of 언젠가 let go on the band", () => {
     await tab.close();
   }, 120_000);
 
-  test("the outline of the place comes and goes by growing, and the axis under it is moved a little at each frame, not by its whole height at one (plan_2)", async () => {
+  test("schedule.list-order.35: the outline of the place comes and goes by growing, and the axis under it is moved a little at each frame, not by its whole height at one (plan_2)", async () => {
     const tab = await openHours();
     await tab.evaluate(
       `(() => { const scroller = document.querySelector("[data-slot=day-scroll]"); const axis = document.querySelector("[data-slot=time-axis]"); window.__axis = []; window.__look = true; const look = () => { window.__axis.push(axis.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop); if (window.__look) requestAnimationFrame(look); }; look(); })()`,
@@ -112,7 +112,7 @@ describe("a row of 언젠가 let go on the band", () => {
     await tab.close();
   }, 120_000);
 
-  test("the row let go is lit with a fade that ends, and with a reduced motion it is lit at once without one (plan_5)", async () => {
+  test("schedule.list-order.36: the row let go is lit with a fade that ends, and with a reduced motion it is lit at once without one (plan_5)", async () => {
     const lit = async (reduce: boolean) => {
       const tab = await openHours(reduce);
       const over = await carryOverBand(tab);
@@ -153,7 +153,7 @@ const LIST = `localStorage.setItem("nabom.prefs.v1", JSON.stringify({ state: { d
 
 describe("a to-do in hand on the day's list (the hold of 날짜에 놓기)", () => {
   for (const how of ["click", "Enter"] as const) {
-    test(`with a row of 언젠가 in hand the end of the list is a place to press, and ${how} puts it there, scrolled to and marked (J-5)`, async () => {
+    test(`schedule.list-order.35: with a row of 언젠가 in hand the end of the list is a place to press, and ${how} puts it there, scrolled to and marked (J-5)`, async () => {
       const tab = await lab!.openWhen(
         "/day",
         1440,
@@ -235,7 +235,7 @@ const openLongList = async (): Promise<Tab> => {
 };
 
 describe("the end of a day's list longer than the screen", () => {
-  test("a row of 언젠가 carried over it has the outline of its place in sight (QA5 P2-2)", async () => {
+  test("schedule.list-order.35: a row of 언젠가 carried over it has the outline of its place in sight (QA5 P2-2)", async () => {
     const tab = await openLongList();
     const from = await centre(
       tab,
@@ -257,7 +257,7 @@ describe("the end of a day's list longer than the screen", () => {
     await tab.close();
   }, 120_000);
 
-  test("a row of 언젠가 in hand has the place to press in sight, and pressing it puts the row last (QA5 P2-2)", async () => {
+  test("schedule.list-order.35: a row of 언젠가 in hand has the place to press in sight, and pressing it puts the row last (QA5 P2-2)", async () => {
     const tab = await openLongList();
     const [carried] = await titles(tab, "side-rows");
     if (carried === undefined) throw new Error("a row of 언젠가");

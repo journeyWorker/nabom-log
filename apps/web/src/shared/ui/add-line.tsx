@@ -78,19 +78,19 @@ export function AddLine({
             <IconPlus size={20} />
           </span>
         </span>
-        <label className="flex min-h-row min-w-0 flex-1 items-center">
-          <InlineField
-            label={label}
-            placeholder={label}
-            enterKeyHint="done"
-            value={title}
-            onValueChange={(next) => {
-              setTitle(next);
-              onType?.();
-            }}
-            maxLength={maxLength}
-          />
-        </label>
+        {/* the field is the whole rest of the row, 48px tall: a press anywhere on the line writes on it */}
+        <InlineField
+          label={label}
+          placeholder={label}
+          enterKeyHint="done"
+          height="row"
+          value={title}
+          onValueChange={(next) => {
+            setTitle(next);
+            onType?.();
+          }}
+          maxLength={maxLength}
+        />
       </div>
       {error !== undefined && (
         <p role="alert" className="px-4 pb-2 text-caption text-muted-foreground">

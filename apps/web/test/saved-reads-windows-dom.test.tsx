@@ -124,16 +124,21 @@ describe("app.offline.32: windows of one device saving the reads", () => {
   });
 
   describe("the rows a save keeps", () => {
-    const NOW = Date.UTC(2026, 10, 27);
-    const row = (at: number | undefined, value: string) => ({ key: "q:day", value, at });
+    /* how far the journal had reached when the read was asked; `at` (the device's clock) is the other way round on purpose: it says nothing of the order */
+    const row = (head: number | undefined, value: string) => ({
+      key: "q:day",
+      value,
+      head,
+      at: Date.UTC(2026, 10, 27) - (head ?? 0),
+    });
 
-    test("app.offline.32: of a read the one made last is kept whichever window saved it, the one being saved when they were made at the same moment, and a row with no moment is replaced", () => {
-      // another window read the day after this one did: this one's older read does not go over it
-      expect(keeps(row(NOW - 10, "after"), row(NOW - 90, "before"))).toBe(false);
-      expect(keeps(row(NOW - 90, "before"), row(NOW - 10, "after"))).toBe(true);
-      expect(keeps(row(NOW, "held"), row(NOW, "mine"))).toBe(true);
-      expect(keeps(undefined, row(NOW, "mine"))).toBe(true);
-      expect(keeps(row(undefined, "held"), row(NOW, "mine"))).toBe(true);
+    test("app.offline.32: of a read the one asked last is kept whichever window saved it, the one being saved when they were asked at the same point of the journal, and a row with no point is replaced", () => {
+      // another window read the day after the write this one has not heard of: this one's older read does not go over it
+      expect(keeps(row(7, "after"), row(5, "before"))).toBe(false);
+      expect(keeps(row(5, "before"), row(7, "after"))).toBe(true);
+      expect(keeps(row(7, "held"), row(7, "mine"))).toBe(true);
+      expect(keeps(undefined, row(7, "mine"))).toBe(true);
+      expect(keeps(row(undefined, "held"), row(0, "mine"))).toBe(true);
     });
 
     test("app.offline.32: a row older than the time reads are kept for is let go at the next open, and the copy of before (one row) is split into rows", async () => {

@@ -15,16 +15,20 @@
  * nothing to read, keep or drop.
  *
  * The installed app and every tab each hold their own cache in memory and all save into these rows. A row keeps the
- * read made last, whichever window made it (`keeps`, inside the transaction that writes): a window that holds an older
- * read of a day (a tab left behind, an app that was not told of a write another window sent) saves it only when it
- * reads it again, and must not put it over what another window read after the write. The rows are the app's own: they
- * are written as the reads are held and read back as they were written, never checked against a schema (what comes from
- * the server was checked when it came).
+ * read asked last, whichever window made it (`keeps`, inside the transaction that writes): a window that holds an older
+ * read of a day (a tab left behind, an app that was not told of a write another window sent) must not put it over what
+ * another window read after the write. Which read was asked last is told by the server's order, never by a clock: how
+ * far the person's journal had reached when it was asked (`readHead`), which every write's answer says. A device's clock
+ * can be put back, and a read made after a write would then look older than the copy and never be saved. The rows are
+ * the app's own: they are written as the reads are held and read back as they were written, never checked against a
+ * schema (what comes from the server was checked when it came).
  */
 import { CONTRACT_VERSION } from "@nabom/contract";
 import { hydrate, type DehydratedState, type Query, type QueryClient } from "@tanstack/react-query";
 import { Result, Schema } from "effect";
+import { hearHead } from "../api/journal-head.ts";
 import { openStore, openStoreOf, type CacheRow, type NabomDb } from "../outbox/db.ts";
+import { readBroughtBack, readHead } from "../outbox/settling.ts";
 import { lastViewer } from "./device.ts";
 
 export const CACHE_VERSION = String(CONTRACT_VERSION);
@@ -66,10 +70,14 @@ const writeMeta = (store: NabomDb, meta: Meta): Promise<unknown> =>
 
 const readRowKey = (queryHash: string): string => `${READ_ROW}${queryHash}`;
 
-/** The row a read is kept as: what it holds and when it was read (`at`, the one thing the rows are compared by). */
+/**
+ * The row a read is kept as: what it holds, how far the journal had reached when it was asked (`head`, the one thing
+ * the rows are compared by) and when this device read it (`at`, only to let go of a row nobody read for `KEEP_FOR`).
+ */
 export const rowOf = (query: Query): CacheRow => ({
   key: readRowKey(query.queryHash),
   at: query.state.dataUpdatedAt,
+  head: readHead(query),
   value: JSON.stringify({
     queryKey: query.queryKey,
     queryHash: query.queryHash,
@@ -81,9 +89,13 @@ export const rowOf = (query: Query): CacheRow => ({
   }),
 });
 
-/** Whether `mine` is to replace the row `held` (the one another window, or this one before, saved): the read made last stays, `mine` when they were made at the same moment. Pure. */
+/**
+ * Whether `mine` is to replace the row `held` (the one another window, or this one before, saved): the read asked last
+ * stays, `mine` when they were asked at the same point of the journal. A row of before this order (no `head`) is
+ * replaced. Pure.
+ */
 export const keeps = (held: CacheRow | undefined, mine: CacheRow): boolean =>
-  held?.at === undefined || held.at <= (mine.at ?? 0);
+  (held?.head ?? 0) <= (mine.head ?? 0);
 
 /** One read as its row holds it: the data is kept as it was written and never looked into (it was checked when it came from the server). */
 const SavedRead = Schema.Struct({
@@ -97,7 +109,11 @@ const SavedRead = Schema.Struct({
 });
 const decodeRow = Schema.decodeUnknownResult(Schema.fromJsonString(SavedRead));
 
-/** What `hydrate` takes of a row: a read that was made, as it was. A row that cannot be read is no read. */
+/**
+ * What `hydrate` takes of a row: a read that was made, as it was, and stale at once: it was not read by this page, so
+ * the screen that uses it asks the server again whatever the device's clock says of its age. A row that cannot be read
+ * is no read.
+ */
 const readOf = (value: string): DehydratedState["queries"][number] | undefined => {
   const decoded = decodeRow(value);
   if (!Result.isSuccess(decoded)) return undefined;
@@ -114,7 +130,7 @@ const readOf = (value: string): DehydratedState["queries"][number] | undefined =
       fetchFailureCount: 0,
       fetchFailureReason: null,
       fetchMeta: null,
-      isInvalidated: false,
+      isInvalidated: true,
       status: "success",
       fetchStatus: "idle",
     },
@@ -189,7 +205,11 @@ const decodeOldCopy = Schema.decodeUnknownResult(
   ),
 );
 
-/** The app of before kept every read in one row: it is split into rows, once, and that row goes. A copy that cannot be read is let go, as a copy of another version is. */
+/**
+ * The app of before kept every read in one row: it is split into rows, once, and that row goes. Its reads fill only the
+ * rows there are not (nothing says how far the journal had reached when they were asked). A copy that cannot be read is
+ * let go, as a copy of another version is.
+ */
 const splitOldCopy = async (store: NabomDb): Promise<void> => {
   const old = await store.queryCache.get(OLD_COPY_KEY);
   if (old === undefined) return;
@@ -215,7 +235,7 @@ const splitOldCopy = async (store: NabomDb): Promise<void> => {
   }
   await store.transaction("rw", store.queryCache, async () => {
     const held = await store.queryCache.bulkGet(rows.map((row) => row.key));
-    await store.queryCache.bulkPut(rows.filter((row, index) => keeps(held[index], row)));
+    await store.queryCache.bulkPut(rows.filter((_row, index) => held[index] === undefined));
     await store.queryCache.delete(OLD_COPY_KEY);
   });
 };
@@ -224,7 +244,9 @@ const slice = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 
 
 /**
  * Brings the reads back from their rows into `client`, a slice of a few milliseconds at a time so the screen is drawn
- * between them. A row older than `KEEP_FOR` is let go instead. A read the client already holds newer stays (`hydrate`).
+ * between them. A row older than `KEEP_FOR` is let go instead. A read this page has already made or written stays as it
+ * is: whatever the clocks say, it is not older than a copy kept before the page opened. The rows say how far the
+ * journal had reached when they were asked: every read asked from now on has at least that.
  */
 export const bringReadsBack = async (client: QueryClient): Promise<void> => {
   const store = openStore()?.store;
@@ -234,11 +256,17 @@ export const bringReadsBack = async (client: QueryClient): Promise<void> => {
   const now = Date.now();
   const gone = new Set(rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key));
   if (gone.size > 0) await store.queryCache.bulkDelete([...gone]);
+  const cache = client.getQueryCache();
   let from = performance.now();
   for (const row of rows) {
     if (gone.has(row.key)) continue;
+    hearHead(row.head);
     const read = readOf(row.value);
-    if (read !== undefined) hydrate(client, { mutations: [], queries: [read] });
+    if (read !== undefined && cache.get(read.queryHash)?.state.data === undefined) {
+      hydrate(client, { mutations: [], queries: [read] });
+      const query = cache.get(read.queryHash);
+      if (query !== undefined) readBroughtBack(query, row.head ?? 0);
+    }
     if (performance.now() - from > SLICE_MS) {
       await slice();
       from = performance.now();

@@ -41,8 +41,10 @@ export interface RejectedRow {
 export interface CacheRow {
   readonly key: string;
   readonly value: string;
-  /** For a saved read: when it was read (`dataUpdatedAt`), the one thing the rows are compared by. */
+  /** For a saved read: when this device read it (`dataUpdatedAt`), only to let go of a row nobody read for a long time. */
   readonly at?: number;
+  /** For a saved read: how far the person's journal had reached when it was asked, the one thing the rows are compared by. */
+  readonly head?: number;
 }
 
 /**

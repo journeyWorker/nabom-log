@@ -35,7 +35,7 @@ const takeInHand = async (tab: Tab): Promise<void> => {
 };
 
 describe("the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7)", () => {
-  test("at 1280×744 the list's page is the window's height with the to-do in hand, and the line is inside the window (P2-1)", async () => {
+  test("schedule.list-order.49: at 1280×744 the list's page is the window's height with the to-do in hand, and the line is inside the window (P2-1)", async () => {
     const tab = await lab!.openWhen(
       "/day",
       1280,
@@ -52,7 +52,7 @@ describe("the line of a to-do in hand is seen on the tablet and the fold (P2-1, 
     await tab.close();
   }, 120_000);
 
-  test("at 347px wide the line keeps how to put the to-do and 그만두기 with a title that is long (P3-7)", async () => {
+  test("schedule.list-order.48: at 347px wide the line keeps how to put the to-do and 그만두기 with a title that is long (P3-7)", async () => {
     const tab = await lab!.openWhen(
       "/day",
       859,

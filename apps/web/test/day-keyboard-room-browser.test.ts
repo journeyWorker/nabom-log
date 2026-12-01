@@ -35,7 +35,7 @@ const seen = (tab: Tab) =>
   );
 
 describe("the writing line and the keyboard", () => {
-  test("schedule.evening-ask.keyboard.small.411: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it", async () => {
+  test("schedule.list-order.45: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it", async () => {
     const tab = await openEvening(lab!, 411, 683, "inline");
     await pressWrite(tab);
     await raiseKeyboard(tab, 411, 683, 343);
@@ -48,7 +48,7 @@ describe("the writing line and the keyboard", () => {
     await tab.close();
   }, 120_000);
 
-  test("schedule.evening-ask.keyboard.back: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list's sight", async () => {
+  test("schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list's sight", async () => {
     const tab = await openEvening(lab!, 411, 866, "inline");
     await pressWrite(tab);
     await raiseKeyboard(tab, 411, 866, 343);

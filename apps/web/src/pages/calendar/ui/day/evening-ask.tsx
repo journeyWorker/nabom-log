@@ -94,6 +94,9 @@ function Floating({
   );
 }
 
+/** How long the field in focus is kept in sight after the keyboard goes: the question and the head coming back (200ms each), with room to spare. */
+const COMING_BACK_MS = 600;
+
 /**
  * While the keyboard is up the day's window is as low as the keyboard leaves it, and the question steps aside for it
  * (`EveningAsk`): the room it kept under the rows goes (`cover`, 0) and the window of the day gets higher by the place it
@@ -103,15 +106,13 @@ function Floating({
  * head come back over the rows (200ms) and the window of the day gets lower again: the field that has the focus is kept
  * in sight the same way for the length of that coming back.
  */
-const COMING_BACK_MS = 600;
-
 function useFieldInView(keyboard: boolean, cover: number): void {
   const until = useRef(0);
   const was = useRef(false);
   useEffect(() => {
-    if (was.current && !keyboard) until.current = Date.now() + COMING_BACK_MS;
+    if (was.current && !keyboard) until.current = performance.now() + COMING_BACK_MS;
     was.current = keyboard;
-    const watching = (): boolean => keyboard || Date.now() < until.current;
+    const watching = (): boolean => keyboard || performance.now() < until.current;
     const scroller = watching() ? document.activeElement?.closest("[data-slot=day-scroll]") : null;
     if (scroller === null || scroller === undefined) return undefined;
     const observer = new ResizeObserver(() => {
@@ -120,7 +121,7 @@ function useFieldInView(keyboard: boolean, cover: number): void {
     observer.observe(scroller);
     const stop = keyboard
       ? undefined
-      : setTimeout(() => observer.disconnect(), Math.max(0, until.current - Date.now()));
+      : setTimeout(() => observer.disconnect(), Math.max(0, until.current - performance.now()));
     return () => {
       clearTimeout(stop);
       observer.disconnect();

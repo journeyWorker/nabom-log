@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T14:34:51.870675Z",
+  "attachments": [
+    {
+      "case": "app.back.25: 닫히지 않는 층은 뒤로가기 뒤에도 항목이 있다 > app.back.25: 보내는 동안 닫히지 않는 확인 창에서 뒤로가기를 누르면 확인 창과 그 항목이 그대로이고 확인 창이 끝난 뒤 기록 위치는 처음과 같다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back-review/red.xml",
+      "sha256": "65e3495a0248ceb26164ba35373e2b5d415f4e47457838d161d97d1e96ca5c84"
+    }
+  ],
+  "code_tree": "40a6ecb741fc37d7d7e19239ec66b7a4dc2be755",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/red.xml"
+  },
+  "evidence_sha": "b417110bbc4d82a966296f2cd583c310df078f8d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 51,
+  "scenario_id": "app.back.25",
+  "schema": 1,
+  "staging_id": "9ebd3b58",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

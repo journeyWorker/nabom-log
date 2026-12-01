@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T14:31:37.148299Z",
+  "attachments": [
+    {
+      "case": "app.back.28: 시험의 뒤로가기는 Chrome의 뒤로 단추다 > app.back.28: 누름 없이 항목을 올린 화면에서 브라우저의 뒤로는 그 문서의 항목을 모두 건너뛰고 앞 페이지로 간다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back-review/harness-red.xml",
+      "sha256": "f5653349a8adfb9b0b3eeb8776abe6ce730c7b5d7af7e80f8b9404e8e7d5391d"
+    }
+  ],
+  "code_tree": "bc4b79bfb35653389786b995aaceddc3a1fb70b7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/harness-red.xml"
+  },
+  "evidence_sha": "b417110bbc4d82a966296f2cd583c310df078f8d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 46,
+  "scenario_id": "app.back.28",
+  "schema": 1,
+  "staging_id": "5387f84b",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

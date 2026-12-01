@@ -7,6 +7,8 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
+import type { Readable, Writable } from "node:stream";
+import { fileURLToPath } from "node:url";
 import { clockShim, OFFSET_ENV } from "./test-clock.ts";
 
 /** Where a Chrome (or the Chromium that Playwright keeps) lives on a developer's Mac and on the CI's Linux runner. */
@@ -80,9 +82,12 @@ export interface Tab {
     readonly index: number;
     readonly urls: ReadonlyArray<string>;
   }>;
-  /** The browser's back (its button, the phone's back key): the browser goes to the entry before, not a script of the page. */
+  /**
+   * The browser's back, as its button, Alt+← and the phone's back key and gesture go (`BACK_BUTTON`): the entry before,
+   * past those Chrome skips. It throws when the browser has none to go to. A tab of the profile's own context only.
+   */
   readonly back: () => Promise<void>;
-  /** The browser's forward: the entry after this one. */
+  /** The browser's forward, as its button goes: the entry after this one, past those Chrome skips. */
   readonly forward: () => Promise<void>;
   /** The browser's reload, as a person pulls it or as an installed app that is opened again: the same entry, a new page. */
   readonly reload: () => Promise<void>;
@@ -111,6 +116,42 @@ interface Reply {
 
 const STARTUP_MS = 20_000;
 
+/**
+ * An extension of the test's own (`back-button/`, nothing in it but its manifest): its worker presses the browser's back
+ * and forward for a tab (`chrome.tabs.goBack`, `goForward`). That is the browser's own `NavigationController::GoBack`, as
+ * the toolbar's button, Alt+← and Android's back key and gesture go, so Chrome skips the entries its history manipulation
+ * intervention marks (an entry added with no user activation, or after a back with no press since). A script's
+ * `history.back()`, the mouse's back button and DevTools' `Page.navigateToHistoryEntry` go to the entry before whatever
+ * it is, and a headless Chrome sends no key to its accelerators: none of them proves what a person's back does.
+ * https://chromium.googlesource.com/chromium/src/+/main/docs/history_manipulation_intervention.md
+ */
+const BACK_BUTTON = fileURLToPath(new URL("./back-button/", import.meta.url));
+
+/** One message of the DevTools pipe (`--remote-debugging-pipe`): JSON ended by a NUL. */
+const askPipe = async (
+  child: ChildProcess,
+  method: string,
+  params: Record<string, unknown>,
+): Promise<Record<string, unknown>> => {
+  const into = child.stdio[3] as Writable | null | undefined;
+  const out = child.stdio[4] as Readable | null | undefined;
+  if (into == null || out == null) throw new Error("the browser has no DevTools pipe");
+  const { promise, resolve, reject } = Promise.withResolvers<Record<string, unknown>>();
+  let seen = "";
+  const read = (chunk: Buffer): void => {
+    seen += chunk.toString();
+    const end = seen.indexOf("\0");
+    if (end < 0) return;
+    out.off("data", read);
+    const reply = JSON.parse(seen.slice(0, end)) as Reply;
+    if (reply.error !== undefined) reject(new Error(`${method}: ${reply.error.message}`));
+    else resolve(reply.result ?? {});
+  };
+  out.on("data", read);
+  into.write(`${JSON.stringify({ id: 1, method, params })}\0`);
+  return promise;
+};
+
 /** Starts the browser with a profile of its own (empty: no service worker, no storage) that is removed when it quits. */
 export const launchBrowser = async (): Promise<Browser> => {
   const [binary] = candidates();
@@ -129,9 +170,12 @@ export const launchBrowser = async (): Promise<Browser> => {
       "--no-default-browser-check",
       "--disable-gpu",
       "--no-sandbox",
+      /* the DevTools pipe loads the extension of the back button (`Extensions.loadUnpacked` is asked only there) */
+      "--remote-debugging-pipe",
+      "--enable-unsafe-extension-debugging",
       "about:blank",
     ],
-    { stdio: ["ignore", "ignore", "pipe"] },
+    { stdio: ["ignore", "ignore", "pipe", "pipe", "pipe"] },
   );
   const endpoint = await new Promise<string>((resolve, reject) => {
     let seen = "";
@@ -177,6 +221,46 @@ export const launchBrowser = async (): Promise<Browser> => {
     waiting.set(last, asked);
     socket.send(JSON.stringify({ id: last, method, params, sessionId }));
     return asked.promise;
+  };
+  const { id: extension } = (await askPipe(child, "Extensions.loadUnpacked", {
+    path: BACK_BUTTON,
+  })) as { id: string };
+  /* the extension's worker, held by the DevTools session (a worker DevTools is attached to is not stopped when idle) */
+  const worker = await (async (): Promise<string> => {
+    const until = Date.now() + STARTUP_MS;
+    while (Date.now() < until) {
+      const { targetInfos } = (await send("Target.getTargets")) as {
+        targetInfos: ReadonlyArray<{ targetId: string; type: string; url: string }>;
+      };
+      const found = targetInfos.find(
+        (each) =>
+          each.type === "service_worker" && each.url.startsWith(`chrome-extension://${extension}/`),
+      );
+      if (found !== undefined) {
+        const { sessionId } = (await send("Target.attachToTarget", {
+          targetId: found.targetId,
+          flatten: true,
+        })) as { sessionId: string };
+        return sessionId;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    throw new Error(`the back button's worker did not start in ${STARTUP_MS} ms`);
+  })();
+  /** The browser's own back or forward for the tab `targetId` is (`BACK_BUTTON`); it throws when the browser has none to go to. */
+  const press = async (targetId: string, way: "goBack" | "goForward"): Promise<void> => {
+    const answer = (await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => { const tab = (await chrome.debugger.getTargets()).find((each) => each.id === ${JSON.stringify(targetId)}); if (tab?.tabId === undefined) throw new Error("the extension does not see the tab"); await chrome.tabs.${way}(tab.tabId); })()`,
+        awaitPromise: true,
+      },
+      worker,
+    )) as { exceptionDetails?: { text: string; exception?: { description?: string } } };
+    if (answer.exceptionDetails !== undefined)
+      throw new Error(
+        `the browser's ${way}: ${answer.exceptionDetails.exception?.description ?? answer.exceptionDetails.text}`,
+      );
   };
   /* the browser context new tabs open in: the profile's own until `renew` makes one */
   let context: string | undefined;
@@ -325,24 +409,8 @@ export const launchBrowser = async (): Promise<Browser> => {
           };
           return { index: list.currentIndex, urls: list.entries.map((entry) => entry.url) };
         },
-        back: async () => {
-          const list = (await send("Page.getNavigationHistory", {}, sessionId)) as {
-            currentIndex: number;
-            entries: ReadonlyArray<{ id: number }>;
-          };
-          const before = list.entries[list.currentIndex - 1];
-          if (before === undefined) throw new Error("the tab has no entry before this one");
-          await send("Page.navigateToHistoryEntry", { entryId: before.id }, sessionId);
-        },
-        forward: async () => {
-          const list = (await send("Page.getNavigationHistory", {}, sessionId)) as {
-            currentIndex: number;
-            entries: ReadonlyArray<{ id: number }>;
-          };
-          const after = list.entries[list.currentIndex + 1];
-          if (after === undefined) throw new Error("the tab has no entry after this one");
-          await send("Page.navigateToHistoryEntry", { entryId: after.id }, sessionId);
-        },
+        back: () => press(targetId, "goBack"),
+        forward: () => press(targetId, "goForward"),
         reload: async () => {
           await send("Page.reload", {}, sessionId);
         },

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T14:34:43.352336Z",
+  "attachments": [
+    {
+      "case": "app.back.24: 아래 층만 닫히면 위 층은 열린 채 항목 하나를 지킨다 > app.back.24: 시트 위의 확인 창이 시트만 닫으면 확인 창은 열려 있고 항목이 하나이며 뒤로가기 한 번이 확인 창을 닫고 원래 기록 위치다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back-review/red.xml",
+      "sha256": "65e3495a0248ceb26164ba35373e2b5d415f4e47457838d161d97d1e96ca5c84"
+    }
+  ],
+  "code_tree": "40a6ecb741fc37d7d7e19239ec66b7a4dc2be755",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/red.xml"
+  },
+  "evidence_sha": "b417110bbc4d82a966296f2cd583c310df078f8d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 50,
+  "scenario_id": "app.back.24",
+  "schema": 1,
+  "staging_id": "79691bd2",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

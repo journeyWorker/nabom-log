@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T14:34:19.379760Z",
+  "attachments": [
+    {
+      "case": "app.back.20: 다시 그린 앱은 남은 층의 항목을 지나고 층을 막지 않는다 > app.back.20: 층이 열린 채 앱이 같은 기록 위에 다시 그려지면 남은 층의 항목을 지나 원래 화면에 서고 그 뒤에 연 층도 항목이 있으며 뒤로가기에 닫힌다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back-review/red.xml",
+      "sha256": "65e3495a0248ceb26164ba35373e2b5d415f4e47457838d161d97d1e96ca5c84"
+    }
+  ],
+  "code_tree": "40a6ecb741fc37d7d7e19239ec66b7a4dc2be755",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/red.xml"
+  },
+  "evidence_sha": "b417110bbc4d82a966296f2cd583c310df078f8d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 47,
+  "scenario_id": "app.back.20",
+  "schema": 1,
+  "staging_id": "65d13465",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

@@ -1,6 +1,7 @@
 import { useRouter, type HistoryLocation } from "@tanstack/react-router";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { m } from "../i18n/index.ts";
+import { onLayerEntry } from "../lib/history/index.ts";
 import { ConfirmDialog } from "./confirm-dialog.tsx";
 import { AskContext, usePageBack } from "./page-shell.tsx";
 
@@ -47,10 +48,12 @@ type Held =
  *
  * The router's block answers at once: the history is put back on the page by the router's own history, so the page's
  * entry is where the person is while the question is open (a second back from the first screen after it does not close
- * the app), and the question is the page's state with no entry of its own (Chrome's back skips an entry added with no
- * press). A back while it is open is `돌아가기`. The question the page's own way out puts was pressed for, and has its
- * entry as every layer has. `나가기` sends the move the question held once more, past the block: the back by as many
- * entries as it went, the tab or the row by the router's own move, the page's own by its way out.
+ * the app). A question put by the browser's or the phone's back is the page's state with no entry of its own (no press
+ * put it, and Chrome's back skips an entry added with no press): a back while it is open is `돌아가기`. A question put by a
+ * press (the head's back, `usePageBack()`, a tab, another row) has its entry as every layer has, so the back closes it
+ * even on a page opened by its address with nothing before it. `나가기` sends the move the question held once more, past
+ * the block: the back by as many entries as it went, the tab or the row by the router's own move (it takes the question's
+ * entry), the page's own by its way out.
  *
  * What no draft keeps is lost by leaving: such a page says what (`copy`), and a reload or a closed tab asks too
  * (`unload`, the browser's own question).
@@ -90,7 +93,8 @@ export function useLeaveAsk({
         setAsking(
           action === "PUSH" || action === "REPLACE"
             ? {
-                kind: action === "PUSH" ? "push" : "replace",
+                /* a screen opened from a layer that closed with it comes as a replace of the layer's entry */
+                kind: action === "PUSH" || onLayerEntry(currentLocation) ? "push" : "replace",
                 href: nextLocation.href,
                 state: nextLocation.state,
               }
@@ -130,7 +134,7 @@ export function useLeaveAsk({
   const ask = (
     <ConfirmDialog
       open={asking !== undefined}
-      entry={asking?.kind === "page"}
+      entry={asking !== undefined && asking.kind !== "go"}
       onOpenChange={(open) => {
         if (!open) setAsking(undefined);
       }}

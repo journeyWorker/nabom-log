@@ -82,6 +82,14 @@ export function screenBefore(history: RouterHistory): boolean {
   return location.state.__TSR_index - layersAt(location).length > 0;
 }
 
+/**
+ * Whether `location` is the entry of a layer. A move the app asked for there is the screen's: a screen opened from a layer
+ * that closes with it comes as a replace of the layer's entry, and is a push of the screen all the same.
+ */
+export function onLayerEntry(location: HistoryLocation): boolean {
+  return layersAt(location).length > 0;
+}
+
 const schedule = (): void => {
   if (installed !== undefined && timer === undefined) timer = window.setTimeout(settle, 0);
 };
@@ -169,6 +177,12 @@ function settle(): void {
         step(-dropped);
       }
     }
+    /* what the move opened (a question its block put) is drawn before the layers are settled: it takes a closed
+       layer's entry rather than writing one after a step */
+    if (!moving) {
+      schedule();
+      return;
+    }
   }
 }
 
@@ -192,21 +206,23 @@ const request = (move: Move): void => {
   schedule();
 };
 
+/** The histories whose leftover layer entries were already stepped back over as the page opened. */
+const rewound = new WeakSet<RouterHistory>();
+
 /**
- * Puts the layers' rule on the router's history, once, as the app starts: the entries of layers a reload left are
- * stepped back over before the first screen is drawn.
+ * Puts the layers' rule on the router's history for as long as the app is drawn (from its first frame): the entries of
+ * layers a reload left are stepped back over at once. Returns the way to take it off: a router whose app is gone (a test
+ * that opens the app again) writes and steps no more, whatever its layers did as they were taken away.
  */
-export function installLayerHistory(router: AnyRouter): void {
+export function installLayerHistory(router: AnyRouter): () => void {
   const history: RouterHistory = router.history;
-  installed = {
-    router,
-    base: { push: history.push, replace: history.replace, go: history.go },
-  };
+  const own = { push: history.push, replace: history.replace, go: history.go, back: history.back };
+  installed = { router, base: own };
   history.push = (path, state, options) => request({ kind: "push", path, state, options });
   history.replace = (path, state, options) => request({ kind: "replace", path, state, options });
   history.go = (delta, options) => request({ kind: "go", delta, options });
   history.back = (options) => request({ kind: "go", delta: -1, options });
-  history.subscribe(({ location, action }) => {
+  const unsubscribe = history.subscribe(({ location, action }) => {
     const before = shown;
     shown = layersAt(location);
     if (action.type === "PUSH" || action.type === "REPLACE") return;
@@ -223,7 +239,23 @@ export function installLayerHistory(router: AnyRouter): void {
     schedule();
   });
   shown = layersAt(history.location);
-  step(-shown.length);
+  /* once per page: the app drawn again over the same history (React's strict mode) waits for the step already taken */
+  if (shown.length > 0 && rewound.has(history)) moving = true;
+  else {
+    rewound.add(history);
+    step(-shown.length);
+  }
+  return () => {
+    unsubscribe();
+    Object.assign(history, own);
+    window.clearTimeout(timer);
+    installed = undefined;
+    timer = undefined;
+    moving = false;
+    held.length = 0;
+    open.clear();
+    shown = [];
+  };
 }
 
 /**

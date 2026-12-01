@@ -23,8 +23,8 @@ export interface ConfirmDialogProps {
   readonly cancelLabel: string;
   /**
    * Whether the open question has an entry of its own in the history, as every layer has (the browser's back is the way
-   * out). Off for a question put while a move the router was asked for is held (`useLeaveAsk`): that back is the router's,
-   * and an entry added with no press would be skipped by Chrome's back.
+   * out). Off for a question the browser's back put (`useLeaveAsk`): no press put it, that back is the router's, and an
+   * entry added with no press would be skipped by Chrome's back.
    */
   readonly entry?: boolean;
 }

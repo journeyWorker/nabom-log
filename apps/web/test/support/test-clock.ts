@@ -77,8 +77,10 @@ if (fixed !== undefined && fixed !== "" && Reflect.get(globalThis, INSTALLED) !=
  */
 export const holdPagesAt = (moment: string): (() => void) => {
   const before = process.env[OFFSET_ENV];
-  // the machine's own clock (`Date` is this run's, which is not what a page adds its offset to)
-  process.env[OFFSET_ENV] = String(Date.parse(moment) - (MACHINE_ORIGIN + performance.now()));
+  // the machine's own clock (`Date` is this run's, which is not what a page adds its offset to); whole milliseconds, for the page's `Date.now()` is an integer (a row's id is made from it)
+  process.env[OFFSET_ENV] = String(
+    Math.round(Date.parse(moment) - (MACHINE_ORIGIN + performance.now())),
+  );
   return () => {
     if (before === undefined) delete process.env[OFFSET_ENV];
     else process.env[OFFSET_ENV] = before;

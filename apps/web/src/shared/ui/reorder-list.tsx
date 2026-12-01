@@ -83,7 +83,8 @@ function Row<T>({
   readonly bounds: RefObject<HTMLUListElement | null>;
   readonly onMove: (by: -1 | 1) => void;
   readonly onLift: () => void;
-  readonly onDrop: () => void;
+  /** The row was let go: `out` when out of the list (put elsewhere or nowhere, never an order). */
+  readonly onDrop: (out: boolean) => void;
   readonly onOut: (out: boolean) => void;
   readonly children: ReactNode;
 }) {
@@ -150,7 +151,7 @@ function Row<T>({
           outside.float(item, undefined);
           if (at !== undefined) outside.drop(item, at);
         }
-        onDrop();
+        onDrop(wasOut);
       }}
       whileDrag={{ scale: 1.02 }}
       transition={SPRINGS.settle}
@@ -293,9 +294,13 @@ export function ReorderList<T>({
     carry.current = { box: group.current?.getBoundingClientRect(), out: false, from: order };
     setCarrying(true);
   };
-  const drop = (): void => {
+  /* the order is given only when the row was let go in the list somewhere else than it was lifted: a read that landed while it
+     was carried (`ids` changed under it) is no move of the person's, and a row let go out of the list is put elsewhere or nowhere */
+  const drop = (out: boolean): void => {
     setCarrying(false);
-    if (!sameOrder(order, ids)) give(order);
+    if (out || sameOrder(order, carry.current.from)) return;
+    /* the rows a read brought or took while it was carried: the new ones after the rest, the gone ones out */
+    give([...order.filter((id) => ids.includes(id)), ...ids.filter((id) => !order.includes(id))]);
   };
   /* a row moved by a button trades places with the next row that is carried: the fixed rows between them stay where they are */
   const stepOf = (index: number, by: -1 | 1): number | undefined => {

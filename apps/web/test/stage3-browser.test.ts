@@ -129,3 +129,82 @@ describe("app.design.83: with reduced motion a step is in its place at once and 
     expect([...angles].toSorted((a, b) => a - b)).toEqual([-6, 6]);
   }, 60_000);
 });
+
+/** The middle of the handle of the race list's row named `name`, and the top of the row; `scroll`: the row is first put in the middle of the screen. */
+const raceRowOf = (tab: Tab, name: string, scroll = true): Promise<Box> =>
+  tab.evaluate<Box>(`(() => {
+    const row = document.querySelector("[data-slot=race-rows] > [data-name='${name}']");
+    if (${scroll}) row.scrollIntoView({ block: "center" });
+    const grip = row.firstElementChild.getBoundingClientRect();
+    return { x: grip.left + grip.width / 2, y: grip.top + grip.height / 2, top: row.getBoundingClientRect().top };
+  })()`);
+
+/** A finger on `from` goes to each point in turn, a frame a step, and a read lands at `readAt` (the index of a point). */
+const carryWithRead = async (
+  tab: Tab,
+  from: Box,
+  points: ReadonlyArray<{ readonly x: number; readonly y: number }>,
+  readAt: number,
+): Promise<void> => {
+  await tab.touch("touchStart", from.x, from.y);
+  for (const [at, point] of points.entries()) {
+    await tab.touch("touchMove", point.x, point.y);
+    await frame(tab);
+    if (at === readAt) {
+      await tab.evaluate("window.raceRead()");
+      await frame(tab);
+    }
+  }
+  const last = points.at(-1) ?? from;
+  await tab.touch("touchEnd", last.x, last.y);
+  await frame(tab);
+  await frame(tab);
+};
+
+/** `n` points from `a` to `b`, evenly. */
+const line = (a: Box, b: { x: number; y: number }, n: number) =>
+  Array.from({ length: n }, (_, at) => ({
+    x: a.x + ((b.x - a.x) * (at + 1)) / n,
+    y: a.y + ((b.y - a.y) * (at + 1)) / n,
+  }));
+
+describe("schedule.list-order.19: a read that lands while a row is carried", () => {
+  test("schedule.list-order.19: let go out of the list or where it was, no order is given; moved in the list, one is", async () => {
+    // out of the list: the row is let go elsewhere, and the list's order is not written
+    const out = await needLab().open("stage3", 412);
+    const take = await raceRowOf(out, "가");
+    const below = await out.evaluate<number>(
+      `document.querySelector("[data-slot=race-rows]").getBoundingClientRect().bottom + 80`,
+    );
+    await carryWithRead(out, take, line(take, { x: take.x + 40, y: below }, 12), 8);
+    await untilTrue(out, "window.raceOut === 1");
+    expect(await out.evaluate("window.raceOrders ?? null")).toBeNull();
+    await out.close();
+
+    // let go where it was: nothing moved, nothing is written
+    const still = await needLab().open("stage3", 412);
+    const here = await raceRowOf(still, "가");
+    await carryWithRead(
+      still,
+      here,
+      [...line(here, { x: here.x, y: here.y + 12 }, 4), ...line(here, here, 2)],
+      2,
+    );
+    await untilTrue(
+      still,
+      "document.querySelector('[data-slot=race-rows] [data-lifted]') === null",
+    );
+    expect(await still.evaluate("window.raceOrders ?? null")).toBeNull();
+    await still.close();
+
+    // moved below the next row in the list: one order, the new row of the read at its end
+    const moved = await needLab().open("stage3", 412);
+    const first = await raceRowOf(moved, "가");
+    const second = await raceRowOf(moved, "나", false);
+    const step = second.top - first.top;
+    await carryWithRead(moved, first, line(first, { x: first.x, y: second.y + step / 3 }, 10), 5);
+    await untilTrue(moved, "(window.raceOrders ?? []).length === 1");
+    expect(await moved.evaluate("window.raceOrders")).toEqual([["나", "가", "다", "라3"]]);
+    await moved.close();
+  }, 120_000);
+});

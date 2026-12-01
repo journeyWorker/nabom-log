@@ -198,3 +198,14 @@ Feature: schedule list-order
     Given 이벤트 둘 사이에 빨간 날이 든 목록이 있다
     When 줄마다 Tab이 닿는 단추를 읽고 첫 이벤트의 아래로를 누른다
     Then 첫 줄에 위로가 없고 끝 줄에 아래로가 없으며 빨간 날에는 손잡이도 단추도 없고 첫 이벤트와 둘째 이벤트가 자리를 바꾸고 빨간 날은 제자리다
+
+  # canon: {"schema":1,"at":"2026-12-01T08:34:08Z","actor":{"agent_id":"ListOrder2","role":"implementer"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.19
+  Scenario: 줄을 끄는 동안 읽기가 들어와도 목록 밖이나 제자리에 놓으면 순서 쓰기가 나가지 않고 목록 안에서 옮기면 한 번 나간다
+    Given 줄을 목록 밖에 놓을 수 있는 목록이 실제 Chrome에 열려 있다
+    When 줄을 끄는 동안 읽기가 들어와 목록에 줄이 하나 더해지고, 줄을 목록 밖에 놓거나 제자리에 놓거나 다음 줄 아래에 놓는다
+    Then 밖에 놓으면 그 놓기만 일어나고 순서 쓰기는 없으며 제자리에 놓아도 없고 다음 줄 아래에 놓으면 읽기로 더해진 줄까지 든 순서가 한 번 나간다

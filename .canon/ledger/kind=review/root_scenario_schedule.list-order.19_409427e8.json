@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewListOrder",
+    "role": "reviewer",
+    "session_id": "list-order-2-round-2"
+  },
+  "at": "2026-12-01T08:48:58.112141Z",
+  "code_tree": "89f413afb112446c6a81e502a91c46572c6143cc",
+  "kind": "review",
+  "pin": "c567bfbc977faf23bd995a16cd7c917b87efda60",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.list-order.19: a read that lands while a row is carried > schedule.list-order.19: let go out of the list or where it was, no order is given; moved in the list, one is"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c71e766be2c37057026db33ffa3cf524150d213120ef187220d0ea5c84bd4d02",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8RCNY80SE2NK28WCX83255E",
+  "reviewer": "ReviewListOrder",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.list-order.19",
+  "schema": 2,
+  "worktree_dirty": false
+}

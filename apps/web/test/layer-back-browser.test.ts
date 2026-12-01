@@ -1,8 +1,8 @@
 /**
  * The back of the browser and of the phone over an open layer, in a real Chrome over the app with its mock server
- * (`day-lab.ts`): a sheet, a question or a page that asks before it is left. The back is the browser's own (the entry
- * before, as its button and the phone's back key go), not a script of the page, and the tab's own list of entries is
- * read to say where the person is. jsdom has no history of its own to ask.
+ * (`day-lab.ts`): a sheet, a question or a page that asks before it is left. The back is the browser's own, as its
+ * button and the phone's back key go (past the entries Chrome skips), not a script of the page, and the tab's own list
+ * of entries is read to say where the person is. jsdom has no history of its own to ask.
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
@@ -289,7 +289,7 @@ describe("app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히
     await tab.back();
     await untilTrue(tab, `${QUESTION} !== null`);
     await pause(600);
-    await tab.back().catch(() => undefined);
+    await tab.back();
     await pause(1200);
     expect(await tab.evaluate<string>(`location.href`)).toContain("/someday/write/event");
     expect((await tab.entries()).index).toBe(before.index);

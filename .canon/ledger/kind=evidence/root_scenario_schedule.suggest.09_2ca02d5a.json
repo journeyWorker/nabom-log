@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "FinalFixes",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-11-30T18:51:41.152544Z",
+  "attachments": [
+    {
+      "case": "schedule.suggest.09: the plans that wait cannot be read > schedule.suggest.09: the calendar opens without a card, nothing is written, and the period is not used up: the next open with the server back shows the card",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/final-fixes-junit.xml",
+      "sha256": "04bbb5c3c13567810573041d671c849bd1d1261a40dea9b32c0bcd7f4dc425c8"
+    }
+  ],
+  "code_tree": "edf196b363ff5ec755f75a4581c5df7a5a74bef3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run (changed test files of fix/final-review)"
+  },
+  "evidence_note": {
+    "summary": "passed: the changed test files of the final review fixes"
+  },
+  "evidence_sha": "41f4a32fdf81557a752f755ae530819195c96599",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 42,
+  "scenario_id": "schedule.suggest.09",
+  "schema": 1,
+  "staging_id": "3686cd21",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

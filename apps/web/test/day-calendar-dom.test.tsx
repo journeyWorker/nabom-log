@@ -85,7 +85,9 @@ scenario("app.calendar.16", "일정 적기의 달력에서 지난 날은 흐리�
   // number fell under 4.5:1 on the dark paper)
   expect(cell.className).not.toContain("opacity-");
   expect(cell.className).not.toContain("bg-tile");
-  expect(cell.querySelector(".text-muted-foreground")?.textContent).toBe(String(Number(yesterday.slice(8))));
+  expect(cell.querySelector(".text-muted-foreground")?.textContent).toBe(
+    String(Number(yesterday.slice(8))),
+  );
 });
 
 scenario(
@@ -325,5 +327,20 @@ test("a calendar that is chosen from says the month in its head once: that month
   );
   // the line of the month in the window is there for the strip's height, and cannot be seen
   expect(lines.length).toBeGreaterThan(0);
+  for (const line of lines) expect(line.className).toContain("invisible");
+});
+
+test("the calendar tab says the month in its head once: the month in the window has its line's room and no name in it (C-17)", async () => {
+  serverIs({ empty: true });
+  device.viewport(390, 844);
+  await openApp("/calendar");
+  const head = await screen.findByRole("heading", { level: 1 });
+  const lines = await waitFor(() => {
+    const found = [...document.querySelectorAll("p[aria-hidden]")].filter(
+      (line) => line.textContent === head.textContent,
+    );
+    expect(found.length).toBeGreaterThan(0);
+    return found;
+  });
   for (const line of lines) expect(line.className).toContain("invisible");
 });

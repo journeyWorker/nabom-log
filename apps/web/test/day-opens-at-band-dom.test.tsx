@@ -16,6 +16,8 @@ scenario(
     const scroller = day.querySelector("[data-slot=day-scroll]") as HTMLElement;
     await within(day).findByRole("textbox", { name: m.day_add() });
     expect(scroller.scrollTop).toBe(0);
-    expect(within(day).getByText("청소")).toBeTruthy();
+    // the row is in the band, open at the head (the line over the axis, which a window with no layout counts as gone by, names it too)
+    const band = day.querySelector("[data-slot=untimed-band]") as HTMLElement;
+    expect(within(band).getByText("청소")).toBeTruthy();
   },
 );

@@ -2,12 +2,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AlbumPending } from "~/pages/album/index.ts";
+import { DayPending } from "~/pages/calendar/index.ts";
 import { GrowthPending } from "~/pages/growth/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { isLocalDate, isYearMonth, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { knownViewer } from "~/shared/auth/index.ts";
 import { AppBar, Skeleton, Spinner } from "~/shared/ui/index.ts";
-import { AppFrame, DayFrame, PendingFrame } from "~/widgets/app-shell/index.ts";
+import { TodoPending } from "~/pages/someday/index.ts";
+import { AppFrame, PendingFrame } from "~/widgets/app-shell/index.ts";
 
 /** The screens that open as a page under a header of their own: what the header says while the app opens. */
 const PAGE_TITLES: Readonly<Record<string, Say>> = {
@@ -104,15 +106,8 @@ export function AppPending() {
     );
   if (pathname.replace(/\/$/, "") === "/someday")
     return (
-      <PendingFrame>
-        <main aria-busy className="flex flex-1 flex-col">
-          <AppBar title={m.common_tab_todo()} />
-          <div aria-hidden className="flex flex-col gap-3 px-page pt-4">
-            {[0, 1, 2, 3].map((row) => (
-              <Skeleton key={row} className="h-row w-full" />
-            ))}
-          </div>
-        </main>
+      <PendingFrame fills>
+        <TodoPending />
       </PendingFrame>
     );
   if (pathname === "/calendar") return <AppFrame month={month} />;
@@ -123,5 +118,9 @@ export function AppPending() {
       </PendingFrame>
     );
   const asked = /^\/day\/([^/]+)\/?$/.exec(pathname)?.[1];
-  return <DayFrame date={asked !== undefined && isLocalDate(asked) ? asked : todayOf()} />;
+  return (
+    <PendingFrame fills>
+      <DayPending date={asked !== undefined && isLocalDate(asked) ? asked : todayOf()} />
+    </PendingFrame>
+  );
 }

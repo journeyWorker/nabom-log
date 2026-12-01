@@ -15,6 +15,7 @@ import {
   settle,
   goTo,
   serverIs,
+  serverTakesTime,
   theDay,
   untilSettled,
   isDisabled,
@@ -458,5 +459,19 @@ describe("다가오는 날 group, 이벤트 적기 and the lines that write", ()
     ).closest("li") as HTMLElement;
     expect(within(done).getByText("메모의 첫 줄")).toBeDefined();
     expect(within(done).getByText("메모 있는 일").parentElement?.className).toContain("flex-col");
+  });
+});
+
+describe("the tab's first read", () => {
+  test("a group under one that is still read waits for it: the lines that come move nothing that is seen (C-1, D40)", async () => {
+    serverTakesTime(600);
+    await openApp("/someday");
+    await screen.findByRole("heading", { name: m.someday_events_title() });
+    // the first group holds its lines' places; nothing stands under them yet to be pushed down
+    expect(screen.getAllByLabelText(m.common_loading()).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("heading", { name: m.someday_title() })).toBeNull();
+    expect(screen.queryByRole("heading", { name: m.someday_routines_title() })).toBeNull();
+    await screen.findByRole("heading", { name: m.someday_routines_title() }, { timeout: 5000 });
+    expect(screen.getByRole("heading", { name: m.someday_title() })).toBeDefined();
   });
 });

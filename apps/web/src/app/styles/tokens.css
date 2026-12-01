@@ -246,6 +246,8 @@
   --spacing-page: 16px;
   --spacing-appbar: 56px;
   --spacing-tabbar: 64px;
+  /* from 600px a tab's head stands this far under the window's top, on every tab (the shell keeps it; a screen of columns counts it out of its height) */
+  --spacing-head-room: 16px;
   /* the floating tab bar stands this far from the screen's edges (and from its foot, over the safe area) */
   --spacing-tabbar-inset: 12px;
   --spacing-tabbar-max: 400px;

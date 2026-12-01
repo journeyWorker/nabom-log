@@ -24,6 +24,7 @@ export const TOKEN_SCALES = {
     "page",
     "appbar",
     "tabbar",
+    "head-room",
     "tabbar-inset",
     "tabbar-max",
     "rail",

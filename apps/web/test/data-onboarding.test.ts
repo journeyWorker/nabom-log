@@ -18,7 +18,7 @@ import {
 import { RESTS_INPUT, ROUTINES_INPUT, stickersInput } from "~/entities/routine/model/queries.ts";
 import { formatShort, monthOf, shiftMonth, todayOf, weekdayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf, type Held } from "./support/screen.ts";
-import { monthWorld, VIEWER } from "./support/world.ts";
+import { monthWorld, nothingComing, VIEWER } from "./support/world.ts";
 
 vi.mock("@tanstack/react-router", async (original) => ({
   ...(await original<typeof Router>()),
@@ -82,6 +82,7 @@ describe("the someday tab", () => {
     });
   const held = (items: ReadonlyArray<unknown>): ReadonlyArray<Held> => [
     { key: ["whoami"], data: VIEWER },
+    ...nothingComing(),
     { key: queryKeyOf(planItemsList, WAITING_INPUT), data: { items } },
   ];
   test("data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가", () => {

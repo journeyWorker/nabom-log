@@ -1,26 +1,39 @@
 import { m } from "~/shared/i18n/index.ts";
-import { Button, Skeleton } from "~/shared/ui/index.ts";
+import { Button, Item, Skeleton } from "~/shared/ui/index.ts";
 import { TILE } from "./tile-group.tsx";
 
-/** The places of a group's tiles while it is read, the height the tiles will have. */
+/**
+ * The places of a group's lines while it is read, made of the line itself (`Item`), so a place is as tall as the line
+ * that comes: 48px for a title, 56px with the quiet line under it (`described`), and the group's last line (the line that
+ * writes a new one) at its own 48px. How many lines come is not known before the read: the list draws the groups under
+ * a group only once it is read (`TodoList`), so a count that differs moves nothing on the screen.
+ */
 export function WaitingTiles({
-  rows = 2,
+  rows,
+  described = false,
   withAddLine = false,
 }: {
-  readonly rows?: number;
+  readonly rows: number;
+  /** The lines that come have a quiet line under their title (an event's day, a routine's weekdays). */
+  readonly described?: boolean;
   /** The group's last line (the line that writes a new one) is there too, so that it does not come in after the read. */
   readonly withAddLine?: boolean;
 }) {
   return (
     <>
       {Array.from({ length: rows }, (_, row) => (
-        <li
-          key={row}
-          aria-label={m.common_loading()}
-          className={`${TILE} flex min-h-row items-center gap-3 px-4`}
-        >
-          <Skeleton className="size-mark rounded-full" />
-          <Skeleton className="h-4 w-40" />
+        <li key={row} aria-label={m.common_loading()} className={TILE}>
+          <Item
+            media={<Skeleton className="size-mark rounded-full" />}
+            title={
+              <span>
+                <Skeleton className="inline-block h-4 w-40 max-w-full align-middle" />
+              </span>
+            }
+            description={
+              described ? <Skeleton className="inline-block h-3 w-24 align-middle" /> : undefined
+            }
+          />
         </li>
       ))}
       {withAddLine && <li aria-hidden className={`${TILE} min-h-row`} />}

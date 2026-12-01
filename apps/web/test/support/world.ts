@@ -9,7 +9,10 @@ import { EMOTIONS_INPUT, monthInput } from "~/entities/day-record/model/queries.
 import { monthInput as insightInput } from "~/entities/insight/model/queries.ts";
 import { RESTS_INPUT, ROUTINES_INPUT, stickersInput } from "~/entities/routine/model/queries.ts";
 import { numbersRangeOf } from "~/pages/album/model/month-summary.ts";
+import { HOLIDAYS_INPUT } from "~/entities/holiday/index.ts";
+import { PREPARING_INPUT, upcomingInput } from "~/pages/someday/model/use-events.ts";
 import {
+  holidaysList,
   daysList,
   emotionsList,
   insightsList,
@@ -21,7 +24,14 @@ import {
   routinesList,
   stickersList,
 } from "~/shared/api/index.ts";
-import { firstDayOf, lastDayOf, monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
+import {
+  addDays,
+  firstDayOf,
+  lastDayOf,
+  monthOf,
+  todayOf,
+  type YearMonth,
+} from "~/shared/lib/dates.ts";
 import type { Held } from "./screen.ts";
 
 export interface MonthWorld {
@@ -40,6 +50,23 @@ export interface MonthWorld {
 }
 
 export const VIEWER = { id: "usr_a", name: "또뚱이", operator: false };
+
+/**
+ * The reads of the 할 일 tab's 다가오는 날 group answered with nothing coming (the plans of the next 30 days, the series'
+ * days of them, the events past them, what is prepared for them, the red days): the list draws a group under it only
+ * once it is read, as a person sees the tab once its reads have come.
+ */
+export const nothingComing = (): ReadonlyArray<Held> => {
+  const today = todayOf();
+  const last = addDays(today, 30);
+  return [
+    { key: queryKeyOf(planItemsList, stretchInput(today, last)), data: { items: [] } },
+    { key: queryKeyOf(planSeriesExpand, {}).concat([today, last]), data: { items: [] } },
+    { key: queryKeyOf(planItemsList, upcomingInput(today)), data: { items: [] } },
+    { key: queryKeyOf(planItemsList, PREPARING_INPUT), data: { items: [] } },
+    { key: queryKeyOf(holidaysList, HOLIDAYS_INPUT), data: { items: [] } },
+  ];
+};
 
 const page = (items: ReadonlyArray<unknown> | undefined) => ({ items: items ?? [] });
 

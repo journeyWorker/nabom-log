@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDayRecord } from "~/entities/day-record/index.ts";
+import { useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { useDayStickers, type DaySticker } from "./use-day-stickers.ts";
 
@@ -35,9 +35,10 @@ export interface ReviewFlow {
 export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const record = useDayRecord(date, { fresh: true });
   const { pending, stickers } = useDayStickers(date);
-  /* online, what an earlier visit left on the device is not what the day holds (an emotion taken back elsewhere would still start the flow at the card): nothing begins before the server has answered. With no connection the answer does not come, and the flow begins with what the device holds (the day is written there and goes up later) */
-  const waiting = online && (!record.heard || pending);
+  const photos = useDayPhotos(date);
   const written = record.record.mood !== undefined;
+  /* online, what an earlier visit left on the device is not what the day holds (an emotion taken back elsewhere would still start the flow at the card): nothing begins before the server has answered. A day that opens at its card waits for its photos too: the card is drawn once with its pile, so a pile that comes later does not push the diary's lines down (D40). With no connection the answer does not come, and the flow begins with what the device holds (the day is written there and goes up later) */
+  const waiting = online && (!record.heard || pending || (written && photos.status === "pending"));
   const [began, setBegan] = useState<{ first: Step; today: boolean } | undefined>(undefined);
   /* where the flow begins is decided once, when what it stands on is read: choosing the emotion must not move the start to the card, and a read going again must not take the screen away */
   if (began === undefined && !waiting)

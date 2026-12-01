@@ -11,7 +11,7 @@ import { planItemsList, queryKeyOf } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 import { screenOf, wordsOf } from "./support/screen.ts";
-import { VIEWER } from "./support/world.ts";
+import { nothingComing, VIEWER } from "./support/world.ts";
 
 vi.mock("@tanstack/react-router", async (original) => ({
   ...(await original<typeof Router>()),
@@ -37,6 +37,7 @@ describe("schedule.someday.09: a someday list that could not be read", () => {
   test("schedule.someday.09: the reason and 다시 불러오기 are there, and no row is", () => {
     const html = screenOf(list(), [
       { key: ["whoami"], data: VIEWER },
+      ...nothingComing(),
       {
         key: queryKeyOf(planItemsList, WAITING_INPUT),
         failed: new Error("the read did not go through"),

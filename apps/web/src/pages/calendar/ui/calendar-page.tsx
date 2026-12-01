@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   monthOf,
   shiftMonth,
@@ -23,22 +23,6 @@ import { EntryDetailPage } from "./entry-detail.tsx";
 import { entryIdOf } from "../model/address.ts";
 import { MonthPicker } from "./month-picker.tsx";
 
-/** How tall the head is now (56px and the top safe area; two lines for the month of another year): the weeks of the month take the rest of the window. */
-const useHeadHeight = (page: RefObject<HTMLElement | null>): number => {
-  const [height, setHeight] = useState(56);
-  useLayoutEffect(() => {
-    const bar = page.current?.querySelector("[data-slot=app-bar]");
-    if (bar === null || bar === undefined || typeof ResizeObserver === "undefined")
-      return undefined;
-    const read = (): void => setHeight(bar.getBoundingClientRect().height);
-    read();
-    const watch = new ResizeObserver(read);
-    watch.observe(bar);
-    return () => watch.disconnect();
-  }, [page]);
-  return height;
-};
-
 /**
  * The calendar: the months one under the other with no end that matters, in the window between the head and the tabs;
  * the head names the month that has most of the window, and a swipe across turns one. A press on a day opens it in the
@@ -56,8 +40,6 @@ export function CalendarPage() {
   const beside = useWindowClass().size === "expanded";
   const [picking, setPicking] = useState(false);
   const [coming, setComing] = useState(false);
-  const main = useRef<HTMLElement>(null);
-  const head = useHeadHeight(main);
   const { days: upcoming, status: upcomingStatus } = useUpcomingDays();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
@@ -129,7 +111,8 @@ export function CalendarPage() {
         )
       }
     >
-      <main ref={main} className="relative flex flex-col">
+      {/* the calendar takes the window between the head and the tabs by its frame, not by a height measured after it is drawn: the weeks have their tile at the first frame, and nothing is put again a frame later */}
+      <main className="relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1">
         <AppBar
           title={formatMonthHead(shown)}
           titleLabel={formatMonthTitle(shown)}
@@ -157,11 +140,13 @@ export function CalendarPage() {
                 >
                   {m.calendar_upcoming_title()}
                 </span>
-                {nearest !== undefined && (
-                  <span aria-hidden className="tabular text-caption font-bold text-primary-text">
-                    {awayText(nearest.away)}
-                  </span>
-                )}
+                {/* the count's place is held from the first frame (`D-30` at the most, `오늘` as wide): the count that is read later fills it and pushes nothing over (D40) */}
+                <span
+                  aria-hidden
+                  className="tabular min-w-[4ch] text-left text-caption font-bold text-primary-text"
+                >
+                  {nearest === undefined ? null : awayText(nearest.away)}
+                </span>
               </Button>
               <MonthSteps
                 away={shown !== thisMonth}
@@ -171,13 +156,8 @@ export function CalendarPage() {
             </div>
           }
         />
-        {/* the calendar takes the window between the head and the tabs: its months scroll inside it, so the head stays */}
-        <div
-          style={{
-            height: `calc(100dvh - var(--bar-room, 0px) - env(safe-area-inset-bottom) - ${head}px)`,
-          }}
-          className="flex min-h-0 flex-col"
-        >
+        {/* its months scroll inside it, so the head stays */}
+        <div className="flex min-h-0 flex-1 flex-col">
           <SuggestCard onPromote={actions.promoteMany} />
           <DayCalendar
             mode="day"

@@ -74,6 +74,14 @@ function TabLink({
 /** One drawn for the other: the one that comes is clear to see in 200ms (no time at all when motion is reduced). */
 const SWAP = "animate-in fade-in-0 duration-200 motion-reduce:animate-none";
 
+/**
+ * How many bars tell the page their room now. The app's first frame and the shell each draw a bar, and the one gives way
+ * to the other in one commit: the room is taken away only once that commit is over and no bar tells it, so a screen that
+ * measures its height in between (the calendar's weeks) sees the room the bar keeps, not none, and is not put again a
+ * frame later (D40).
+ */
+let telling = 0;
+
 function Bar({
   tabs,
   still = false,
@@ -100,12 +108,16 @@ function Bar({
         "--bar-room",
         `${Math.max(element.offsetHeight, 64) + BAR_CLEARANCE}px`,
       );
+    telling += 1;
     tell();
     const watch = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(tell);
     watch?.observe(element);
     return () => {
       watch?.disconnect();
-      root.style.removeProperty("--bar-room");
+      telling -= 1;
+      queueMicrotask(() => {
+        if (telling === 0) root.style.removeProperty("--bar-room");
+      });
     };
   }, [hidden, still]);
   return (

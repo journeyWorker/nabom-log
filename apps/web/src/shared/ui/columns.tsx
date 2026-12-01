@@ -11,16 +11,19 @@ import { cx } from "../lib/classes/index.ts";
  * - from 600px (`from="expanded"`: 840px): two columns of one half each; from 840px the side one is 360 to 400px and the main one has what is left;
  * - from 1200px: three, the `lead` one 320px, the main one what is left, the side one 360 to 400px.
  *
- * The columns are as tall as the window less the room the tab bar keeps (the shell adds that room back under them, so
- * the window itself does not scroll). `flex-none` is what lets the height count: a flex item that grows takes its content's height.
+ * The columns are as tall as the window less the room the tab bar keeps and the room the shell keeps over the heads
+ * (`--spacing-head-room`, the same over every tab's head; the shell adds both back around them, so the window itself
+ * does not scroll). `flex-none` is what lets the height count: a flex item that grows takes its content's height.
  * The window's edge and the columns are 24px apart. Each column has its own head and scrolls on its own (a column
- * is a scroller from two columns on), and a line of text, a field or a button in one stops at 560px. The side column is
+ * is a scroller from two columns on), and a line of text, a field or a button in one stops at 560px. The main column
+ * stops there too, and the columns stand together in the middle of the window: no empty band between a 560px column
+ * and the one beside it. The side column is
  * there whatever is open when `sideAlways` (the day's list of things not yet put on a day); when it is not, it is only
  * there while `sideOpen`, and the others share the room it leaves (a calendar with no day opened beside it).
  */
 const TWO = {
   frame:
-    "two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] two:flex-none two:flex-row two:gap-6 two:overflow-hidden two:px-6",
+    "two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6",
   main: "two:h-full two:overflow-y-auto",
   mainShut: "hidden two:flex",
   inner: "two:min-h-0",
@@ -35,7 +38,7 @@ const TWO = {
 /** The same frame that begins at 840px: from 600 to 839px the screen is one column, as under 600px. */
 const EXPANDED = {
   frame:
-    "expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] expanded:flex-none expanded:flex-row expanded:gap-6 expanded:overflow-hidden expanded:px-6",
+    "expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6",
   main: "expanded:h-full expanded:overflow-y-auto",
   mainShut: "hidden expanded:flex",
   inner: "expanded:min-h-0",
@@ -89,7 +92,12 @@ export function Columns({
       )}
       <div
         data-slot="column-main"
-        className={cx("flex min-w-0 flex-1 flex-col", at.main, sideOpen && at.mainShut)}
+        className={cx(
+          "flex min-w-0 flex-1 flex-col",
+          at.main,
+          !wide && at.narrow,
+          sideOpen && at.mainShut,
+        )}
       >
         <div
           className={cx(

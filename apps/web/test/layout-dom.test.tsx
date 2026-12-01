@@ -96,6 +96,42 @@ scenario(
   },
 );
 
+test("from 600px a 560px main column stands against the one beside it, the pair in the middle of the window, within the room the shell keeps over the heads (C-16)", () => {
+  render(
+    <Columns side="side">
+      <p>main</p>
+    </Columns>,
+  );
+  const frame = slot("columns");
+  expect(frame.className).toContain("two:justify-center");
+  // the columns take the window less the room over the heads, so the window does not scroll
+  expect(frame.className).toContain("-var(--spacing-head-room))");
+  // the main column itself stops at 560px: no empty band between its lines and the side column
+  expect(slot("column-main").className).toContain("two:max-w-[560px]");
+});
+
+test("from 600px every tab's head has the same room over it, so changing tabs does not move the head (C-16)", async () => {
+  device.viewport(1440, 900);
+  for (const path of ["/day", "/calendar", "/someday", "/growth", "/album"]) {
+    await openApp(path);
+    const head = await waitFor(() => {
+      const found = document.querySelector<HTMLElement>("main [data-slot=app-bar]");
+      expect(found, path).not.toBeNull();
+      return found as HTMLElement;
+    });
+    expect(head.closest("[class*=pb-above-bar]")?.className, path).toContain("two:pt-head-room");
+  }
+});
+
+test("a main column that is a month grid is not held to 560px", () => {
+  render(
+    <Columns wide side="side">
+      <p>main</p>
+    </Columns>,
+  );
+  expect(slot("column-main").className).not.toContain("max-w-[560px]");
+});
+
 scenario(
   "app.layout.04",
   "a window under 480px tall is one column whatever its width",

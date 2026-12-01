@@ -25,7 +25,8 @@ export function RoutineGroup({
   const listed = routines.filter((routine) => routine.archivedFrom === undefined);
   return (
     <TileGroup title={m.someday_routines_title()}>
-      {status === "pending" && <WaitingTiles />}
+      {/* the group is the last of the list: the number of its places moves nothing under it */}
+      {status === "pending" && <WaitingTiles rows={2} described withAddLine />}
       {status === "error" && (
         <ReadFailedTile message={m.someday_routines_load()} onRetry={refetch} />
       )}

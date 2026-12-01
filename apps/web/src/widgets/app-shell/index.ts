@@ -1,5 +1,5 @@
 export { AppShell } from "./ui/app-shell.tsx";
-export { AppFrame, DayFrame, PendingFrame } from "./ui/app-frame.tsx";
+export { AppFrame, PendingFrame } from "./ui/app-frame.tsx";
 export { SettingsLink } from "./ui/settings-link.tsx";
 export { DeviceStatus } from "./ui/device-status.tsx";
 export { useOnline } from "~/shared/lib/window/index.ts";

@@ -11,6 +11,7 @@ import { TABS } from "../model/tabs.ts";
 import { useTabs } from "../model/use-tabs.ts";
 import { DeviceStatus } from "./device-status.tsx";
 import { Navigation } from "./tab-bar.tsx";
+import { panelClass } from "./panel.ts";
 
 /**
  * The window of a dialog: from 600px a screen the person entered from a tab (`opensAsDialog`) stands in the middle of
@@ -100,11 +101,7 @@ export function AppShell() {
         <div className={cx(wide && "pl-rail", tabs.dialog && DIALOG_BACKDROP)}>
           <div
             ref={panel}
-            className={cx(
-              "mx-auto flex min-h-dvh flex-col pb-above-bar",
-              tabs.fills ? "w-full" : "max-w-md two:max-w-[560px]",
-              tabs.dialog && DIALOG_PANEL,
-            )}
+            className={cx(panelClass(tabs.fills, tabs.dialog), tabs.dialog && DIALOG_PANEL)}
           >
             {/* the hour the day begins at changed (chosen here or on another device): every screen is drawn for the new today */}
             <Outlet key={dayStart} />

@@ -203,13 +203,13 @@ export function DayCalendar(props: DayCalendarProps) {
         }}
         className="overflow-hidden"
       >
-        {/* a calendar that is chosen from names the month in the window in its head: that month's own line keeps its room and says nothing, so the name is not said twice */}
+        {/* the head names the month in the window (the calendar's own head, or the tab's head that follows it): that month's own line keeps its room and says nothing, so the name is not said twice; the month a scroll brings in under it is named on its line */}
         <p
           aria-hidden
           style={{ height: LABEL_PX }}
           className={cx(
             "flex items-center px-1 text-label font-bold",
-            !fill && month === scroll.visible && "invisible",
+            month === scroll.visible && "invisible",
           )}
         >
           {formatMonthHead(month)}

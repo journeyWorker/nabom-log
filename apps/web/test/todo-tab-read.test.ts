@@ -22,7 +22,7 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf, type Held } from "./support/screen.ts";
-import { VIEWER } from "./support/world.ts";
+import { nothingComing, VIEWER } from "./support/world.ts";
 
 vi.mock("@tanstack/react-router", async (original) => ({
   ...(await original<typeof Router>()),
@@ -71,7 +71,11 @@ describe("app.todo.04: a group of the 할 일 tab that could not be read", () =>
 
 describe("app.todo.08: the 루틴 group when the routines could not be read", () => {
   test("app.todo.08: it is one line and 다시 불러오기, with no routine line", () => {
-    const words = list([waiting, { key: queryKeyOf(routinesList, ROUTINES_INPUT), failed }]);
+    const words = list([
+      waiting,
+      ...nothingComing(),
+      { key: queryKeyOf(routinesList, ROUTINES_INPUT), failed },
+    ]);
     expect(words).toContain(m.someday_routines_load());
     expect(words).toContain(m.day_reload());
   });

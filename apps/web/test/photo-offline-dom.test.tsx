@@ -6,6 +6,7 @@
  */
 import { DEFAULT_EMOTIONS, type PhotoState } from "@nabom/domain";
 import { fireEvent, within } from "@testing-library/react";
+import { delay, http } from "msw";
 import { expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
@@ -19,6 +20,7 @@ import {
   restoreConnection,
   settle,
   serverIs,
+  serverUses,
   useApp,
   waitFor,
 } from "./support/dom.tsx";
@@ -98,4 +100,25 @@ test("a picture that could not be opened while the browser still said it was onl
   expect(pictures(card)).toHaveLength(0);
   goOnline();
   await waitFor(() => expect(pictures(card)).toHaveLength(SHOWN), { timeout: 3000 });
+}, 30_000);
+
+test("a written day opens at its card with its pile, though its photos are read later than the day: the diary's lines are not pushed down when they come (C-1)", async () => {
+  withFourPhotos();
+  serverUses(
+    http.all("*/v1/photos", async ({ request }) => {
+      if (request.method === "QUERY") await delay(600);
+      return undefined;
+    }),
+  );
+  await openApp(`/day/${DAY}/review`);
+  // the first time the card is there, the pile is in it
+  const card = await waitFor(
+    () => {
+      const found = document.querySelector<HTMLElement>("[data-slot=day-card]");
+      if (found === null) throw new Error("no card yet");
+      return found;
+    },
+    { timeout: 5000, interval: 5 },
+  );
+  expect(within(card).getByRole("button", { name: m.record_card_edit_photos() })).toBeDefined();
 }, 30_000);

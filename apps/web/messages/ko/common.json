@@ -4,6 +4,7 @@
   "common_cancel": "취소",
   "common_order_up": "{name} 위로",
   "common_order_down": "{name} 아래로",
+  "common_order_moved": "{name}, {count}개 중 {at}번째",
   "common_save": "저장",
   "common_delete": "삭제",
   "common_add": "추가",

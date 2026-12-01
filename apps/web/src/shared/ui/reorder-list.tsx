@@ -9,6 +9,7 @@ import {
 } from "react";
 import { m } from "../i18n/index.ts";
 import { cn } from "../lib/classes/index.ts";
+import { holdSelection } from "../lib/window/index.ts";
 import { IconArrowDown, IconArrowUp } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
 import { SPRINGS } from "./motion/tokens.ts";
@@ -120,10 +121,11 @@ function Row<T>({
       value={id}
       dragListener={false}
       dragControls={controls}
-      /* the row moves up and down its list only: out of it the screen draws it under the finger (fixed, `Outside.float`),
-         so a carry never widens or lengthens what scrolls under it */
+      /* the row moves up and down its list only and stays inside it (it never covers what is over or under the list): out of
+         it the screen draws it under the finger (fixed, `Outside.float`), so a carry never widens or lengthens what scrolls */
       drag="y"
-      {...(outside === undefined ? {} : { dragConstraints: bounds, dragElastic: 0 })}
+      dragConstraints={bounds}
+      dragElastic={0}
       onDragStart={() => {
         setLifted(true);
         onLift();
@@ -184,6 +186,7 @@ function Row<T>({
           data-vaul-no-drag=""
           onPointerDown={(event: ReactPointerEvent) => {
             event.stopPropagation();
+            holdSelection();
             controls.start(event);
           }}
           className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing"
@@ -302,12 +305,26 @@ export function ReorderList<T>({
     /* the rows a read brought or took while it was carried: the new ones after the rest, the gone ones out */
     give([...order.filter((id) => ids.includes(id)), ...ids.filter((id) => !order.includes(id))]);
   };
-  /* a row moved by a button trades places with the next row that is carried: the fixed rows between them stay where they are */
+  /* a row moved by a button trades places with the next row that is carried, the fixed rows between them staying where they
+     are; with no carried row that way it trades with the fixed row next to it, which gives way as it does to a finger */
   const stepOf = (index: number, by: -1 | 1): number | undefined => {
+    if (isFixed(order[index] ?? "")) return undefined;
     for (let at = index + by; at >= 0 && at < order.length; at += by)
       if (!isFixed(order[at] ?? "")) return at;
-    return undefined;
+    const next = index + by;
+    return next >= 0 && next < order.length ? next : undefined;
   };
+  /* what a reader is told after a move by a button (`물 마시기, 12개 중 4번째`), and the row moved, to keep it in sight */
+  const [said, setSaid] = useState("");
+  const followed = useRef<string | undefined>(undefined);
+  useLayoutEffect(() => {
+    const id = followed.current;
+    followed.current = undefined;
+    if (id === undefined) return;
+    group.current
+      ?.querySelector<HTMLElement>(`[data-key="${CSS.escape(id)}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [order]);
   const move = (index: number, by: -1 | 1): void => {
     const to = stepOf(index, by);
     if (to === undefined) return;
@@ -317,50 +334,60 @@ export function ReorderList<T>({
     const next = [...order];
     next[index] = other;
     next[to] = moved;
+    const item = byId.get(moved);
+    if (item !== undefined)
+      setSaid(m.common_order_moved({ name: nameOf(item), at: to + 1, count: next.length }));
+    followed.current = moved;
     give(next);
   };
   return (
-    <Reorder.Group
-      ref={group}
-      as="ul"
-      axis="y"
-      values={order as Array<string>}
-      onReorder={(next: Array<string>) => {
-        /* out of the list the row is no row of it: the others stay where they were */
-        if (!carry.current.out) setOrder(next);
-      }}
-      data-slot={slot}
-      className={cn("flex flex-col", className)}
-    >
-      <AnimatePresence initial={false}>
-        {order.map((id, index) => {
-          const item = byId.get(id);
-          if (item === undefined) return null;
-          return (
-            <Row
-              key={id}
-              id={id}
-              item={item}
-              name={nameOf(item)}
-              fixed={isFixed(id)}
-              canUp={stepOf(index, -1) !== undefined}
-              canDown={stepOf(index, 1) !== undefined}
-              className={typeof rowClassName === "function" ? rowClassName(item) : rowClassName}
-              carry={carry}
-              outside={outside}
-              bounds={group}
-              onMove={(by) => move(index, by)}
-              onLift={lift}
-              onDrop={drop}
-              onOut={(away) => {
-                if (away) setOrder(carry.current.from);
-              }}
-            >
-              {children(item)}
-            </Row>
-          );
-        })}
-      </AnimatePresence>
-    </Reorder.Group>
+    <>
+      <Reorder.Group
+        ref={group}
+        as="ul"
+        axis="y"
+        values={order as Array<string>}
+        onReorder={(next: Array<string>) => {
+          /* out of the list the row is no row of it: the others stay where they were */
+          if (!carry.current.out) setOrder(next);
+        }}
+        data-slot={slot}
+        className={cn("flex flex-col", className)}
+      >
+        <AnimatePresence initial={false}>
+          {order.map((id, index) => {
+            const item = byId.get(id);
+            if (item === undefined) return null;
+            return (
+              <Row
+                key={id}
+                id={id}
+                item={item}
+                name={nameOf(item)}
+                /* a row alone has nowhere to go in its list: no handle, unless it can be carried out of the list */
+                fixed={isFixed(id) || (order.length < 2 && outside === undefined)}
+                canUp={stepOf(index, -1) !== undefined}
+                canDown={stepOf(index, 1) !== undefined}
+                className={typeof rowClassName === "function" ? rowClassName(item) : rowClassName}
+                carry={carry}
+                outside={outside}
+                bounds={group}
+                onMove={(by) => move(index, by)}
+                onLift={lift}
+                onDrop={drop}
+                onOut={(away) => {
+                  if (away) setOrder(carry.current.from);
+                }}
+              >
+                {children(item)}
+              </Row>
+            );
+          })}
+        </AnimatePresence>
+      </Reorder.Group>
+      <div aria-live="polite" className="sr-only">
+        {said}
+      </div>
+    </>
   );
 }

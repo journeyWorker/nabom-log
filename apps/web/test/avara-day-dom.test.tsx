@@ -78,8 +78,11 @@ scenario(
       await screen.findByRole("button", { name: new RegExp(m.calendar_upcoming_title()) }),
     );
     const sheet = await screen.findByRole("dialog", { name: m.calendar_upcoming_title() });
-    const row = within(sheet).getByRole("button", { name: /엄마 생신/ });
-    expect(row.textContent).toContain("D-2");
+    /* the row, not its 위로 and 아래로 (it can be moved past the red days of the sheet) */
+    const row = within(sheet)
+      .getAllByRole("button", { name: /엄마 생신/ })
+      .find((button) => !button.hasAttribute("data-move"));
+    expect(row?.textContent).toContain("D-2");
   },
 );
 

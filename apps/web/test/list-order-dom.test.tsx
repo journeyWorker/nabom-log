@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "./support/dom-env.ts";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 import { pendingOrder } from "~/entities/plan-item/index.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
@@ -78,5 +78,96 @@ describe("schedule.list-order.18: the keyboard's way where it has no way", () =>
       fireEvent.click(screen.getByRole("button", { name: m.common_order_down({ name: "생일" }) }));
     });
     expect(names(container)).toEqual(["여행", "holiday:2026-12-25", "생일"]);
+  });
+});
+
+describe("schedule.list-order.20: a red day next to the one row that can move", () => {
+  test("schedule.list-order.20: with one event and one red day, the event has 아래로 and it puts the red day first, then 위로 brings it back", async () => {
+    const { container } = render(
+      <ReorderList
+        items={["케이크 예약", "holiday:2026-12-25"]}
+        keyOf={(id) => id}
+        nameOf={(id) => id}
+        fixed={(id) => id.startsWith("holiday:")}
+        onReorder={() => undefined}
+      >
+        {(id) => <span>{id}</span>}
+      </ReorderList>,
+    );
+    const button = (name: string) => screen.queryByRole("button", { name });
+    expect(button(m.common_order_up({ name: "케이크 예약" }))).toBeNull();
+    expect(button(m.common_order_up({ name: "holiday:2026-12-25" }))).toBeNull();
+    expect(button(m.common_order_down({ name: "holiday:2026-12-25" }))).toBeNull();
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole("button", { name: m.common_order_down({ name: "케이크 예약" }) }),
+      );
+    });
+    expect(names(container)).toEqual(["holiday:2026-12-25", "케이크 예약"]);
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole("button", { name: m.common_order_up({ name: "케이크 예약" }) }),
+      );
+    });
+    expect(names(container)).toEqual(["케이크 예약", "holiday:2026-12-25"]);
+  });
+});
+
+describe("schedule.list-order.21: a move by a button is said and seen", () => {
+  test("schedule.list-order.21: after 아래로 a reader hears the row's new place among all and the row is scrolled into sight", async () => {
+    const seen: Array<string | undefined> = [];
+    const scroll = Object.getOwnPropertyDescriptor(Element.prototype, "scrollIntoView");
+    Object.defineProperty(Element.prototype, "scrollIntoView", {
+      configurable: true,
+      value(this: HTMLElement) {
+        seen.push(this.dataset["key"]);
+      },
+    });
+    try {
+      const { container } = render(
+        <ReorderList
+          items={["물 마시기", "장보기", "빨래 개기", "책 반납하기"]}
+          keyOf={(id) => id}
+          nameOf={(id) => id}
+          onReorder={() => undefined}
+        >
+          {(id) => <span>{id}</span>}
+        </ReorderList>,
+      );
+      const view = within(container);
+      const said = container.querySelector("[aria-live]");
+      expect(said?.textContent).toBe("");
+      await act(async () => {
+        fireEvent.click(
+          view.getByRole("button", { name: m.common_order_down({ name: "장보기" }) }),
+        );
+      });
+      expect(said?.textContent).toBe(m.common_order_moved({ name: "장보기", at: 3, count: 4 }));
+      expect(seen).toEqual(["장보기"]);
+    } finally {
+      if (scroll !== undefined) Object.defineProperty(Element.prototype, "scrollIntoView", scroll);
+    }
+  });
+});
+
+describe("schedule.list-order.29: a list of one row", () => {
+  test("schedule.list-order.29: a row alone has no handle and no buttons, unless it can be carried out of its list", () => {
+    const one = (outside?: { float: () => void; drop: () => void }) =>
+      render(
+        <ReorderList
+          items={["혼자인 줄"]}
+          keyOf={(id) => id}
+          nameOf={(id) => id}
+          onReorder={() => undefined}
+          {...(outside === undefined ? {} : { outside })}
+        >
+          {(id) => <span>{id}</span>}
+        </ReorderList>,
+      ).container;
+    const alone = one();
+    expect(alone.querySelector("[data-slot=row-grip]")).toBeNull();
+    expect(alone.querySelector("[data-move]")).toBeNull();
+    const carried = one({ float: () => undefined, drop: () => undefined });
+    expect(carried.querySelector("[data-slot=row-grip]")).not.toBeNull();
   });
 });

@@ -99,6 +99,26 @@ describe("app.calendar.05: a month that cannot be read", () => {
     expect(screen.getAllByRole("button", { name: m.common_retry() }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: m.common_next_month() })).toBeTruthy();
   });
+
+  test("app.calendar.05: a month whose day records (the moods, the photos) cannot be read is not waited for: the reason and 다시 불러오기 take its grid's place, and the grid is not left busy", async () => {
+    device.viewport(390, 844);
+    // the records and the photos of a month are asked by their day; the plans by `endOn`, and they are answered
+    const refused = serverFailsReadsOf('"day":{"$gte"');
+    await openApp("/calendar");
+    expect(
+      (await screen.findAllByText(m.calendar_load_title(), {}, { timeout: 8000 })).length,
+    ).toBeGreaterThan(0);
+    expect(refused.failed()).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: m.common_retry() }).length).toBeGreaterThan(0);
+    // this month's grid is not left waiting: once its own read is refused again (the app's one retry, a second later) the reason stands in its place
+    const grid = m.calendar_grid_label({
+      year: Number(month.slice(0, 4)),
+      month: Number(month.slice(5)),
+    });
+    await waitFor(() => expect(screen.queryByRole("group", { name: grid })).toBeNull(), {
+      timeout: 8000,
+    });
+  });
 });
 
 describe("app.calendar.06: the way back from a day", () => {

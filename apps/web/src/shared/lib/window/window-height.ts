@@ -35,6 +35,12 @@ const UNTYPED: Readonly<Record<string, true>> = {
   submit: true,
 };
 
+/** Whether `element` takes typing: the focus on it brings up the soft keyboard. */
+export const takesTyping = (element: Element | null): boolean =>
+  element instanceof HTMLTextAreaElement ||
+  (element instanceof HTMLInputElement && UNTYPED[element.type] !== true) ||
+  (element instanceof HTMLElement && element.isContentEditable);
+
 /** The width the height was read at; `undefined` until the window is first read. */
 let width: number | undefined;
 /** The window's own height. */
@@ -51,12 +57,7 @@ const measure = (): void => {
   /* a pinch makes what is seen smaller too, every way: that is no keyboard */
   const zoomed = seen !== undefined && Math.abs(seen.scale - 1) > 0.01;
   const keyboard =
-    window.innerWidth === width &&
-    !zoomed &&
-    seenHeight < height &&
-    (focused instanceof HTMLTextAreaElement ||
-      (focused instanceof HTMLInputElement && UNTYPED[focused.type] !== true) ||
-      (focused instanceof HTMLElement && focused.isContentEditable));
+    window.innerWidth === width && !zoomed && seenHeight < height && takesTyping(focused);
   if (!keyboard) {
     width = window.innerWidth;
     height = window.innerHeight;

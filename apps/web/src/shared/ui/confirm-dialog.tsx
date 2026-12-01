@@ -1,6 +1,7 @@
 import { CircleAlertIcon } from "lucide-react";
 import { AlertDialog } from "radix-ui";
 import { useRef } from "react";
+import { useLayerEntry } from "../lib/history/index.ts";
 import { useFocusReturn } from "./focus-return.ts";
 import { Button } from "./waiting-button.tsx";
 
@@ -20,6 +21,12 @@ export interface ConfirmDialogProps {
   readonly actions: ReadonlyArray<ConfirmAction>;
   /** The button that drops the choice and keeps things as they are. */
   readonly cancelLabel: string;
+  /**
+   * Whether the open question has an entry of its own in the history, as every layer has (the browser's back is the way
+   * out). Off for a question put while a move the router was asked for is held (`useLeaveAsk`): that back is the router's,
+   * and an entry added with no press would be skipped by Chrome's back.
+   */
+  readonly entry?: boolean;
 }
 
 /** Comes in from 0.96 in 150ms ease-out, leaves to 0.98 in 100ms ease-in; none when motion is reduced. */
@@ -34,8 +41,8 @@ const MOVE =
  * only, all of them) are stacked full width, each with its line.
  *
  * It is an alert dialog: the focus goes to the card (not to a button that does the act), stays inside and goes back to
- * what had it, Esc and the way out close it, and a press outside the card does not (a question that is asked is
- * answered). The scrim is `scrim`, with no blur.
+ * what had it, Esc, the browser's and the phone's back and the way out close it, and a press outside the card does not
+ * (a question that is asked is answered). The scrim is `scrim`, with no blur.
  */
 export function ConfirmDialog({
   open,
@@ -44,9 +51,11 @@ export function ConfirmDialog({
   detail,
   actions,
   cancelLabel,
+  entry = true,
 }: ConfirmDialogProps) {
   const panel = useRef<HTMLDivElement>(null);
   const giveBack = useFocusReturn(open);
+  useLayerEntry(open && entry, () => onOpenChange(false));
   const side = actions.length === 1 && actions[0]?.detail === undefined;
   const cancel = (
     <AlertDialog.Cancel asChild>

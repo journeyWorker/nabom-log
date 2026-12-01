@@ -1,4 +1,5 @@
 import { cn } from "../lib/classes/index.ts";
+import { useLayerEntry } from "../lib/history/index.ts";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import {
@@ -116,6 +117,8 @@ export function BottomSheet({
   const close = useCallback(() => onOpenChange(false), [onOpenChange]);
   const giveBack = useFocusReturn(open);
   const drag = useSheetDrag({ panel, handle, enabled: !wide, onClose: close });
+  /* the browser's and the phone's back close it as Esc does (`useLayerEntry`) */
+  useLayerEntry(open, close);
 
   /* the keyboard came up over a field of the sheet: the field is scrolled into view in the body once the sheet has risen */
   useEffect(() => {

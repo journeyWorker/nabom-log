@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { useLayerEntry } from "~/shared/lib/history/index.ts";
 import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
 
 /**
@@ -9,7 +10,7 @@ import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
  * line, and the way into the look back in its foot. Under 600px the scene covers the whole page; from 600px it covers the
  * day's column and the card is 480px at most. On a day whose emotion is already left there is one button, `닫기`; otherwise
  * `돌아보기` (the door's one name, as the date line's) and `나중에`. What is behind it is inert (the page puts that on it),
- * and Esc closes it. It is drawn once the checked row's sticker has stuck and burst (`useDoneScene`), so it fades in
+ * and Esc and the browser's and the phone's back close it (it is a layer: `useLayerEntry`). It is drawn once the checked row's sticker has stuck and burst (`useDoneScene`), so it fades in
  * over 150ms from its first frame and fades out over 100ms.
  */
 export function DoneScene({
@@ -34,6 +35,7 @@ export function DoneScene({
     setLeaving(true);
     window.setTimeout(then, 100);
   };
+  useLayerEntry(true, () => leave(onClose));
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0 }}

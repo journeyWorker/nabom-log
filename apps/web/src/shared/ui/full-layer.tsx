@@ -1,4 +1,5 @@
 import { cn } from "../lib/classes/index.ts";
+import { useLayerEntry } from "../lib/history/index.ts";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { useVisibleArea } from "../lib/window/index.ts";
@@ -9,7 +10,7 @@ import { useFocusReturn } from "./focus-return.ts";
  * a photo large, the page of a month. It is Avara's `dialog` at its `full` size (the whole window, no corner, no edge)
  * on Radix `Dialog`: what is behind it is hidden from Tab and from a reader, the focus stays inside (on the screen's
  * title, an `h1` with `tabIndex` -1 and no ring, or on its first control when it has none) and goes back to what had it
- * when the layer closes, and Esc closes it (`onOpenChange(false)`). There is nothing outside it to press. It is named by
+ * when the layer closes, and Esc and the browser's and the phone's back close it (`onOpenChange(false)`). There is nothing outside it to press. It is named by
  * `aria-label`. `className` is the paper: its colour and scroll.
  *
  * It is as tall as what the person sees (VisualViewport: iOS Safari leaves a layer fixed to the foot behind the soft
@@ -37,6 +38,7 @@ export function FullLayer({
 }) {
   const { height } = useVisibleArea();
   const giveBack = useFocusReturn(open);
+  useLayerEntry(open, () => onOpenChange(false));
   /* a page makes all that is outside it inert; a layer that is `above` was opened by a page and is not left so */
   const top = above ? { "data-top-layer": "" } : {};
   /* open from the first draw: no way in is played until it has closed once */

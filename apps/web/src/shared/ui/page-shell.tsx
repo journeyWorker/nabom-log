@@ -14,7 +14,7 @@ import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
 import { registerLeaveGuard } from "../lib/leave-guards.ts";
 import { useVisibleArea, useWindowClass } from "../lib/window/index.ts";
-import { useBackTo } from "../lib/use-back-to.ts";
+import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 
 /**

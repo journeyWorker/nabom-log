@@ -1,5 +1,5 @@
-import { useBlocker, type ShouldBlockFn } from "@tanstack/react-router";
-import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter, type HistoryLocation } from "@tanstack/react-router";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { m } from "../i18n/index.ts";
 import { ConfirmDialog } from "./confirm-dialog.tsx";
 import { AskContext, usePageBack } from "./page-shell.tsx";
@@ -27,6 +27,16 @@ export interface LeaveCopy {
 }
 
 /**
+ * The way out the question holds, which `나가기` takes: the page's own (`page`: the head's back, `usePageBack()`), the
+ * browser's or the phone's back or forward by `delta` entries (`go`: the history was already put back), or the move the
+ * router was asked for (`push`, `replace`: a tab, another row).
+ */
+type Held =
+  | { readonly kind: "page" }
+  | { readonly kind: "go"; readonly delta: number }
+  | { readonly kind: "push" | "replace"; readonly href: string; readonly state: object };
+
+/**
  * A page that changes or makes something (a plan, a to-do, a rest, a routine, an emotion, a key) asks before it is left
  * with what was not saved: `저장하지 않고 나갈까요?`. Every way out asks: the head's back (`×` beside a screen),
  * `usePageBack()`, the browser's and the phone's back, a tab, another row opened in its place. `나가기` goes where the
@@ -34,6 +44,13 @@ export interface LeaveCopy {
  * it again (`DraftNote`); `돌아가기` keeps the page and what was changed on it as it is. A move of the router that keeps
  * the page (its own address following what is chosen on it) is not a way out: `stays` says which (the same path). The
  * page's own way out after its change was dealt with (saved, deleted, postponed) is `leave`.
+ *
+ * The router's block answers at once: the history is put back on the page by the router's own history, so the page's
+ * entry is where the person is while the question is open (a second back from the first screen after it does not close
+ * the app), and the question is the page's state with no entry of its own (Chrome's back skips an entry added with no
+ * press). A back while it is open is `돌아가기`. The question the page's own way out puts was pressed for, and has its
+ * entry as every layer has. `나가기` sends the move the question held once more, past the block: the back by as many
+ * entries as it went, the tab or the row by the router's own move, the page's own by its way out.
  *
  * What no draft keeps is lost by leaving: such a page says what (`copy`), and a reload or a closed tab asks too
  * (`unload`, the browser's own question).
@@ -49,34 +66,52 @@ export function useLeaveAsk({
   readonly copy?: LeaveCopy | undefined;
   readonly unload?: boolean | undefined;
 }): LeaveAsk {
+  const router = useRouter();
   const back = usePageBack();
   const slot = useContext(AskContext);
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState<Held | undefined>(undefined);
   /* set when the person chose to go, or the change was dealt with: the way out that follows is let through */
   const letGo = useRef(false);
-  const latest = useRef({ changed, stays });
-  latest.current = { changed, stays };
+  const latest = useRef({ changed, stays, asking });
+  latest.current = { changed, stays, asking };
 
-  /* one function for the life of the page: the router's block is not taken off and put back at every render */
-  const shouldBlockFn = useCallback<ShouldBlockFn>(
-    ({ current, next }) =>
-      latest.current.changed && !letGo.current && !latest.current.stays(current, next),
-    [],
-  );
-  const blocker = useBlocker({
-    shouldBlockFn,
-    disabled: !changed,
-    /* what was typed is kept on the device through a reload: the browser's own question is put only for what is not */
-    enableBeforeUnload: unload && changed,
-    withResolver: true,
-  });
+  useEffect(() => {
+    if (!changed) return undefined;
+    const place = (location: HistoryLocation): LeavePlace => router.parseLocation(location);
+    return router.history.block({
+      blockerFn: ({ currentLocation, nextLocation, action }) => {
+        if (letGo.current || latest.current.stays(place(currentLocation), place(nextLocation)))
+          return false;
+        if (latest.current.asking !== undefined) {
+          /* a way out while the question is open: the question goes, the page stays */
+          setAsking(undefined);
+          return true;
+        }
+        setAsking(
+          action === "PUSH" || action === "REPLACE"
+            ? {
+                kind: action === "PUSH" ? "push" : "replace",
+                href: nextLocation.href,
+                state: nextLocation.state,
+              }
+            : {
+                kind: "go",
+                delta: nextLocation.state.__TSR_index - currentLocation.state.__TSR_index,
+              },
+        );
+        return true;
+      },
+      /* what was typed is kept on the device through a reload: the browser's own question is put only for what is not */
+      enableBeforeUnload: unload,
+    });
+  }, [changed, unload, router]);
 
   /* the page's own ways out ask before the page plays its exit, so the page is never half gone while it asks */
   useEffect(() => {
     if (slot === undefined) return undefined;
     slot.current = () => {
       if (!latest.current.changed || letGo.current) return false;
-      setAsking(true);
+      setAsking({ kind: "page" });
       return true;
     };
     return () => {
@@ -84,14 +119,20 @@ export function useLeaveAsk({
     };
   }, [slot]);
 
-  const blocked = blocker.status === "blocked";
+  const go = (held: Held): void => {
+    letGo.current = true;
+    setAsking(undefined);
+    if (held.kind === "page") back();
+    else if (held.kind === "go") router.history.go(held.delta, { ignoreBlocker: true });
+    else router.history[held.kind](held.href, held.state, { ignoreBlocker: true });
+  };
+
   const ask = (
     <ConfirmDialog
-      open={asking || blocked}
+      open={asking !== undefined}
+      entry={asking?.kind === "page"}
       onOpenChange={(open) => {
-        if (open) return;
-        setAsking(false);
-        blocker.reset?.();
+        if (!open) setAsking(undefined);
       }}
       title={copy?.title ?? m.common_leave_title()}
       detail={copy?.detail}
@@ -100,10 +141,7 @@ export function useLeaveAsk({
         {
           label: copy?.go ?? m.common_leave_go(),
           onClick: () => {
-            letGo.current = true;
-            setAsking(false);
-            if (blocked) blocker.proceed();
-            else back();
+            if (asking !== undefined) go(asking);
           },
         },
       ]}

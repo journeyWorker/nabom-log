@@ -1,4 +1,5 @@
 import { createRouter } from "@tanstack/react-router";
+import { installLayerHistory } from "~/shared/lib/history/index.ts";
 import { telemetry } from "~/shared/telemetry/index.ts";
 import { queryClient } from "./query-client.ts";
 import { RouteError } from "./route-error.tsx";
@@ -15,6 +16,9 @@ export const router = createRouter({
   defaultErrorComponent: RouteError,
   defaultOnCatch: (error) => telemetry.exception(error, { failure: "render" }),
 });
+
+// a sheet, a question or a layer over a screen has an entry of its own: the browser's and the phone's back close it first
+installLayerHistory(router);
 
 declare module "@tanstack/react-router" {
   interface Register {

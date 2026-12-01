@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps, useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import { useBackTo } from "~/shared/lib/use-back-to.ts";
+import { useBackTo } from "~/shared/lib/history/index.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { Alert, Button, Item, ErrorState, AppBar, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import { useSentReports } from "../model/use-sent-reports.ts";

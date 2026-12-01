@@ -150,7 +150,7 @@ export const DayCell = memo(function DayCell({
   const trace = traceOf(dayEntries);
   const { shown, more } = layoutOf(
     slotsOf(dayEntries, bonus, held),
-    placesThatFit(height, dots.length > 0, trace !== undefined, lanes),
+    placesThatFit(height, dots.length > 0, trace !== undefined, lanes, hasPhoto),
   );
   const { shown: titles, more: titlesMore } = titlesOf(dayEntries);
   const weekday = weekdayOf(date);

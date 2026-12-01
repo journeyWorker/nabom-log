@@ -61,11 +61,15 @@ export const layoutOf = (
     ? { shown: slots.slice(0, max - 1), more: slots.length - (max - 1) }
     : { shown: slots, more: 0 };
 
-/** The room a tile keeps for what is not the places: the number's line, the routine dots' line (12px), the pen arrow's line, and a lane of a band each. */
+/**
+ * The room a tile keeps for what is not the places: the number's line, the routine dots' line (12px), the pen arrow's
+ * line, a lane of a band each, and the room at its foot for the photo's mark (`pb-5` of a tile with a photo).
+ */
 const NUMBER_LINE = 28;
 const DOTS_LINE = 14;
 const TRACE_LINE = 24;
 const LANE_LINE = 8;
+const PHOTO_ROOM = 20;
 /** A line of places is the place (20px) and the gap (2px); a line holds two. */
 const PLACES_LINE = 22;
 
@@ -79,6 +83,7 @@ export const placesThatFit = (
   hasDots: boolean,
   hasTrace: boolean,
   lanes: number,
+  hasPhoto: boolean,
 ): number => {
   if (height <= 0) return MAX_PLACES;
   const room =
@@ -86,7 +91,8 @@ export const placesThatFit = (
     NUMBER_LINE -
     (hasDots ? DOTS_LINE : 0) -
     (hasTrace ? TRACE_LINE : 0) -
-    lanes * LANE_LINE;
+    lanes * LANE_LINE -
+    (hasPhoto ? PHOTO_ROOM : 0);
   return Math.min(MAX_PLACES, Math.max(1, Math.floor(room / PLACES_LINE)) * 2);
 };
 

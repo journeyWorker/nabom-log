@@ -140,12 +140,14 @@ describe("app.calendar.06: the way back from a day", () => {
 
 describe("app.calendar.09: the places a tile holds", () => {
   test("app.calendar.09: the places that fit a tile are two to a line with the last line giving its place to +N개, and an unmeasured tile holds all six", () => {
-    expect(placesThatFit(0, false, false, 0)).toBe(6);
-    expect(placesThatFit(134, true, false, 0)).toBe(6);
+    expect(placesThatFit(0, false, false, 0, false)).toBe(6);
+    expect(placesThatFit(134, true, false, 0, false)).toBe(6);
     // 94px: the number and the routine dots leave two lines of places; with the pen arrow too, one
-    expect(placesThatFit(94, true, false, 0)).toBe(4);
-    expect(placesThatFit(94, true, true, 0)).toBe(2);
-    expect(placesThatFit(40, true, true, 2)).toBe(2);
+    expect(placesThatFit(94, true, false, 0, false)).toBe(4);
+    expect(placesThatFit(94, true, true, 0, false)).toBe(2);
+    expect(placesThatFit(40, true, true, 2, false)).toBe(2);
+    // 98px (690×740) with a photo: its mark keeps 20px at the foot, so the dots and two lines of places do not fit; one
+    expect(placesThatFit(98, true, false, 0, true)).toBe(2);
     const slots = ["a", "b", "c"].map((key) => ({ kind: "open", key, category: "todo" }) as const);
     expect(layoutOf(slots, 2)).toEqual({ shown: [slots[0]], more: 2 });
     expect(layoutOf(slots).more).toBe(0);

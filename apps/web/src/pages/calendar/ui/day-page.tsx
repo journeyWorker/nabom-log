@@ -122,7 +122,6 @@ export function DayPage({
   const lines = useMemo(() => order.arrange(asWritten, (entry) => entry.key), [order, asWritten]);
   const bandRows = useMemo(() => order.arrange(untimed, (entry) => entry.key), [order, untimed]);
   const summary = summarize(countedOn(rows, date), bonus);
-  const slides = useSlideLength(lines);
   const deferred = lines.find((entry) => entry.key === deferKey);
   const scene = useDoneScene(date, lines);
 
@@ -136,6 +135,8 @@ export function DayPage({
   const settled = dayRead && order.settled && (routines.status !== "pending" || !online);
   const [drawn, setDrawn] = useState(settled);
   if (settled && !drawn) setDrawn(true);
+  const read = settled && result.status === "success" && !result.placeholder;
+  const slide = useSlideLength(lines, date, read);
   const view = usePrefs((prefs) => prefs.dayView);
   const setView = usePrefs((prefs) => prefs.setDayView);
   const scroll = useDayScroll(date, view, dayRead && drawn, first, blocks.length === 0);
@@ -188,7 +189,7 @@ export function DayPage({
     />
   );
   const foot = (
-    <Follow slides={slides}>
+    <Follow slides={slide.slides} turn={slide.turn}>
       {result.status === "success" && (
         <>
           <DayAddLine

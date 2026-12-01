@@ -20,6 +20,8 @@ export interface SnapshotResult {
   readonly status: "pending" | "error" | "success";
   /** The last try of a read failed, and why (`readFailureOf`); with `status` success what is drawn was read earlier and cannot be refreshed now. */
   readonly failure: ReadFailure | undefined;
+  /** What is given is the read of the range asked before, kept while this one is read (another day or month was opened). */
+  readonly placeholder: boolean;
   readonly refetch: () => void;
 }
 
@@ -77,6 +79,7 @@ export const usePlanSnapshot = (
     snapshot,
     status,
     failure: firstFailure(readFailureOf(items), readFailureOf(occurrences)),
+    placeholder: items.isPlaceholderData || occurrences.isPlaceholderData,
     refetch: () => {
       void items.refetch();
       void occurrences.refetch();

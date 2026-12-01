@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, type ReactElement } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
+import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import {
   IconCalendar,
   IconDay,
@@ -95,7 +96,8 @@ function Bar({
   readonly covered?: boolean;
 }) {
   const bar = useRef<HTMLDivElement>(null);
-  const hidden = !tabs.shown;
+  const typing = useKeyboardUp();
+  const hidden = !tabs.shown || typing;
   useLayoutEffect(() => {
     const element = bar.current;
     const root = document.documentElement;
@@ -207,7 +209,8 @@ let drawnLast: "bar" | "rail" | undefined;
 
 /**
  * The way between the five tabs: under the screen on a phone, beside it from 840px and in a window under 480px tall.
- * The bar goes away from the screens a person writes on (`hidesBar`); the side navigation stays where it is (the column
+ * The bar goes away from the screens a person writes on (`hidesBar`) and for as long as the soft keyboard is up (it
+ * would stand over the keyboard and take a sixth of the window the field has left); the side navigation stays where it is (the column
  * and the screen do not move when a form opens). `where` is which of the two places this is drawn for: the side
  * navigation comes before the screen in the page (so Tab reaches it first), the bar after it. A fold or a turn that
  * changes which of them stands plays 200ms of the new one coming clear. `covered` while a dialog stands over the screen.

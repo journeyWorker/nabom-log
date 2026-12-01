@@ -38,6 +38,9 @@ const SOFT =
  * (`children`), and what can be done (`action`: one or two 44px buttons), which stands beside the words from 640px and
  * under them on a phone. Every band, question, notice and failed read of the app is this card: the same grammar.
  *
+ * `action` stays beside the words on a phone too when it is `compact` (one row of 64px or so: a picture, one sentence and
+ * its buttons, for a question that stands over a screen and should take as little of it as it can).
+ *
  * It has no entrance of its own: a card that comes because the person did something opens in its place (the caller's
  * `Collapse`); one that comes on its own (a late read, the connection) is not drawn in the flow at all (D40). `role`:
  * an error is an `alert`; a band that says a state that changes is a `status`; a question is neither.
@@ -50,6 +53,7 @@ export function Alert({
   action,
   role = tone === "error" ? "alert" : undefined,
   className,
+  compact = false,
 }: {
   readonly tone?: AlertTone;
   readonly media?: ReactNode;
@@ -58,6 +62,7 @@ export function Alert({
   readonly action?: ReactNode;
   readonly role?: "alert" | "status";
   readonly className?: string;
+  readonly compact?: boolean;
 }) {
   const mark = media === undefined ? MARK[tone].icon : media;
   return (
@@ -67,7 +72,8 @@ export function Alert({
       data-tone={tone}
       style={{ "--alert-tone": TINT[tone] } as CSSProperties}
       className={cn(
-        "flex w-full flex-wrap items-start gap-3 rounded-surface bg-card p-4 text-card-foreground shadow-raised ring-1 ring-border sm:flex-nowrap",
+        "flex w-full gap-3 rounded-surface bg-card text-card-foreground shadow-raised ring-1 ring-border",
+        compact ? "items-center p-3" : "flex-wrap items-start p-4 sm:flex-nowrap",
         SOFT,
         className,
       )}
@@ -102,7 +108,10 @@ export function Alert({
       {action !== undefined && (
         <div
           data-slot="alert-action"
-          className="flex shrink-0 items-center gap-2 max-sm:order-last max-sm:w-full max-sm:justify-end sm:self-center"
+          className={cn(
+            "flex shrink-0 items-center gap-2",
+            compact ? "" : "max-sm:order-last max-sm:w-full max-sm:justify-end sm:self-center",
+          )}
         >
           {action}
         </div>

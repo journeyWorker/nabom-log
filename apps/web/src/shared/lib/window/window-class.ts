@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { EXPANDED_FROM, MEDIUM_FROM } from "./breakpoints.ts";
-import { isShortWindow, onShortChange } from "./window-height.ts";
+import { isShortWindow, onWindowChange } from "./window-height.ts";
 
 /**
  * What the window is, by its width (Material 3's window size classes, docs/design/service-v3/07-responsive.md 1): compact
@@ -25,7 +25,7 @@ const QUERIES = {
 const subscribe = (notify: () => void): (() => void) => {
   const lists = Object.values(QUERIES).map((query) => window.matchMedia(query));
   for (const list of lists) list.addEventListener("change", notify);
-  const stop = onShortChange(notify);
+  const stop = onWindowChange(notify);
   return () => {
     for (const list of lists) list.removeEventListener("change", notify);
     stop();

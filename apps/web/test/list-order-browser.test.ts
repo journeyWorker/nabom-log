@@ -6,6 +6,7 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
 import { openDayLab, SHOWS_TIMETABLE, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { openEvening } from "./support/evening.ts";
 import {
   boxOf,
   carry,
@@ -18,7 +19,6 @@ import {
   wait,
   type Box,
 } from "./support/list-order.ts";
-import { clockShim } from "./support/test-clock.ts";
 
 let lab: DayLab | undefined;
 beforeAll(async () => {
@@ -398,34 +398,7 @@ describe("schedule.list-order.25: the folded line over the hours names the open 
 
 describe("schedule.list-order.26: at 390px with the evening question floating, the day's last row and its writing line are scrolled clear of it", () => {
   test("schedule.list-order.26: at 390px with the evening question floating, the day's last row and its writing line are scrolled clear of it", async () => {
-    /* half past seven in the evening in Seoul, today */
-    const seoul = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
-    const offset = Date.parse(`${seoul}T19:30:00+09:00`) - Date.now();
-    /* the day as its list, whatever an earlier tab of this browser chose (the choice is the device's) */
-    const list = `localStorage.setItem("nabom.prefs.v1", JSON.stringify({ state: { dayView: "list" }, version: 1 }));`;
-    const tab = await lab!.openWhen("/day", 390, 844, LIST_READY, `${list}${clockShim(offset)}`);
-    /* today has no emotion left yet: the read that says so lands after the day is opened, so the question floats. The
-       mock keeps its memory once something is written: a row is put one down, and today's emotion taken out of it */
-    await tab.evaluate(
-      `document.querySelector("[data-slot=list-rows] > [data-slot=reorder-row] [data-move=down]").click()`,
-    );
-    await untilTrue(tab, `localStorage.getItem("nabom.mock.db.v3") !== null`);
-    /* the write and the reads after it are done (the mock keeps its memory at each): nothing writes it again over the change */
-    await wait(2500);
-    await tab.evaluate(
-      `(() => { const db = JSON.parse(localStorage.getItem("nabom.mock.db.v3")); db.record.days = db.record.days.filter((day) => day.day !== ${JSON.stringify(seoul)}); localStorage.setItem("nabom.mock.db.v3", JSON.stringify(db)); })()`,
-    );
-    /* and the device forgets the reads it kept, so the day is opened before its emotion is read */
-    await tab.evaluate(
-      `(async () => { for (const { name } of await indexedDB.databases()) { const db = await new Promise((done, fail) => { const open = indexedDB.open(name); open.onsuccess = () => done(open.result); open.onerror = fail; }); if (db.objectStoreNames.contains("queryCache")) await new Promise((done) => { const tx = db.transaction("queryCache", "readwrite"); tx.objectStore("queryCache").clear(); tx.oncomplete = done; }); db.close(); } })()`,
-    );
-    await tab.goto(await tab.evaluate<string>("location.href"));
-    await untilTrue(
-      tab,
-      `${LIST_READY} && document.querySelector("[data-slot=evening-ask]") !== null`,
-      60_000,
-    );
-    await wait(400);
+    const tab = await openEvening(lab!, 390, 844, "float");
     const floats = await tab.evaluate<boolean>(
       `getComputedStyle(document.querySelector("[data-slot=evening-ask]").parentElement).position === "absolute"`,
     );

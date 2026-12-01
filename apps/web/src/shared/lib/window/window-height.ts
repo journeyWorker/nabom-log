@@ -11,7 +11,9 @@
  * The keyboard is told from a window that was made lower by what it does: it comes only for a field that takes typing,
  * and it takes height and leaves the width. A window that loses height at the same width while such a field has the
  * focus keeps the height it had; anything else (a turn, a fold, a window made lower or higher, the keyboard going) is
- * the window's new height.
+ * the window's new height. The keyboard going or coming is told to those who ask (`onWindowChange`, `isKeyboardUp`), as
+ * the window becoming short or not is: a layer that the keyboard would leave no room (the evening question over the
+ * day's foot) steps aside for as long as it is up.
  */
 const SHORT = 480;
 
@@ -36,6 +38,8 @@ const UNTYPED: Readonly<Record<string, true>> = {
 let width: number | undefined;
 /** The window's own height. */
 let height = 0;
+/** Whether the soft keyboard is up, as far as the window can tell. */
+let keyboardUp = false;
 const told = new Set<() => void>();
 
 const measure = (): void => {
@@ -52,8 +56,10 @@ const measure = (): void => {
   }
   const short = isShort();
   const root = document.documentElement;
-  if (root.hasAttribute("data-short") === short) return;
-  root.toggleAttribute("data-short", short);
+  const shortChanged = root.hasAttribute("data-short") !== short;
+  if (!shortChanged && keyboard === keyboardUp) return;
+  if (shortChanged) root.toggleAttribute("data-short", short);
+  keyboardUp = keyboard;
   for (const tell of told) tell();
 };
 
@@ -70,8 +76,11 @@ export const isShortWindow = (): boolean => {
   return isShort();
 };
 
-/** `tell` is called each time the window becomes short or stops being short. */
-export const onShortChange = (tell: () => void): (() => void) => {
+/** Whether the soft keyboard is up. */
+export const isKeyboardUp = (): boolean => keyboardUp;
+
+/** `tell` is called each time the window becomes short or stops being short, and each time the soft keyboard comes up or goes. */
+export const onWindowChange = (tell: () => void): (() => void) => {
   told.add(tell);
   return () => {
     told.delete(tell);

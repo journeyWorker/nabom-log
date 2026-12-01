@@ -1,10 +1,11 @@
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
 import { Collapse, setFootCover } from "~/shared/ui/motion/index.ts";
+import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
 
 function Line({
@@ -21,6 +22,7 @@ function Line({
     <div data-slot="evening-ask" className={floating ? "mx-auto max-w-md" : "px-page pt-1 pb-3"}>
       <Alert
         tone="brand"
+        compact
         media={
           <img src={characters.ttottungi.wave} alt="" draggable={false} className="h-10 w-auto" />
         }
@@ -93,12 +95,32 @@ function Floating({
 }
 
 /**
+ * While the keyboard is up the day's window is as low as the keyboard leaves it, and the question steps aside for it
+ * (`EveningAsk`): the room it kept under the rows goes (`cover`, 0) and the window of the day gets higher by the place it
+ * stood in (200ms, when it was above the rows). A day that was scrolled to its end is scrolled to the new end, which can
+ * leave the field that has the focus (the writing line) half out of it: it is brought in where it is not whole, as far as
+ * it takes, now and for as long as the window of the day changes size.
+ */
+function useFieldInView(keyboard: boolean, cover: number): void {
+  useEffect(() => {
+    const scroller = keyboard ? document.activeElement?.closest("[data-slot=day-scroll]") : null;
+    if (scroller === null || scroller === undefined) return undefined;
+    const observer = new ResizeObserver(() => {
+      document.activeElement?.scrollIntoView({ block: "nearest" });
+    });
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [keyboard, cover]);
+}
+
+/**
  * The room the day keeps under its rows for the question floating over its foot (`onCover` of `EveningAsk`): bottom padding
  * and `scroll-padding-bottom` as high as the question, so the day scrolls on past it and a row moved or a field focused
  * is scrolled clear of it. Only while it floats; the padding moves no row that is seen when it comes.
  */
 export function useAskRoom(): readonly [CSSProperties | undefined, (px: number) => void] {
   const [cover, setCover] = useState(0);
+  useFieldInView(useKeyboardUp(), cover);
   return [cover > 0 ? { paddingBottom: cover, scrollPaddingBottom: cover } : undefined, setCover];
 }
 
@@ -109,7 +131,10 @@ export function useAskRoom(): readonly [CSSProperties | undefined, (px: number) 
  * the day's from the moment it was opened (`useEveningAsk`): `inline` under the date line, a place the page has from its
  * first frame, which gives the room back in 200ms when the person closes it (D40); or `float` over the foot of the day,
  * in no place of the page's own (the emotion was read after the day was opened, and a line pushed in by a read would
- * move the day, D40), which fades in and out, moves nothing under it, and lifts the toasts onto its upper edge.
+ * move the day, D40), which fades in and out, moves nothing under it, and lifts the toasts onto its upper edge. While the
+ * soft keyboard is up it is neither: the window the keyboard leaves is too low for the question and the writing line
+ * both (the question over the line, or no room left for the list), and the keyboard was the person's doing (D40), so
+ * it folds away in the way it came (200ms) and is there again when the keyboard goes.
  */
 export function EveningAsk({
   state,
@@ -123,13 +148,14 @@ export function EveningAsk({
   /** How much of the foot of the page the floating question covers in px, 0 when it does not float (or is going). */
   readonly onCover: (px: number) => void;
 }) {
+  const keyboard = useKeyboardUp();
   return (
     <>
-      <Collapse show={state === "inline"} opens={0.2} closes={0.2}>
+      <Collapse show={state === "inline" && !keyboard} opens={0.2} closes={0.2}>
         <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
       </Collapse>
       <AnimatePresence>
-        {state === "float" && (
+        {state === "float" && !keyboard && (
           <Floating key="float" onWrite={onWrite} onSkip={onSkip} onCover={onCover} />
         )}
       </AnimatePresence>

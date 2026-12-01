@@ -31,26 +31,30 @@ export function DoneScene({
   const primary = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion() === true;
   const [leaving, setLeaving] = useState(false);
-  /* the way out that was taken: the timer of its fade, which the back and the scene's end cancel */
-  const going = useRef<{ readonly timer: number | undefined } | undefined>(undefined);
+  /* the way out that was taken: the timer of its fade, which the back and the scene's end cancel, and whether its end has
+     run. The scene is taken away by the page after that end, not in it: a back that lands in between finds it still
+     there, and closes nothing more */
+  const going = useRef<{ timer: number | undefined; ended: boolean } | undefined>(undefined);
   useEffect(() => primary.current?.focus(), []);
   useEffect(() => () => window.clearTimeout(going.current?.timer), []);
+  /* the one end of the scene, whichever way out asks for it first */
+  const end = (then: () => void): void => {
+    if (going.current?.ended === true) return;
+    window.clearTimeout(going.current?.timer);
+    going.current = { timer: undefined, ended: true };
+    then();
+  };
   /* the sticker was seen to stick before it is drawn (`useDoneScene`): it fades in over 150ms, and out over 100ms */
   const leave = (then: () => void): void => {
     if (going.current !== undefined) return;
     if (reduce) {
-      going.current = { timer: undefined };
-      then();
+      end(then);
       return;
     }
-    going.current = { timer: window.setTimeout(then, 100) };
+    going.current = { timer: window.setTimeout(() => end(then), 100), ended: false };
     setLeaving(true);
   };
-  useLayerEntry(true, () => {
-    window.clearTimeout(going.current?.timer);
-    going.current = { timer: undefined };
-    onClose();
-  });
+  useLayerEntry(true, () => end(onClose));
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0 }}

@@ -1,5 +1,5 @@
 export { useWindowClass, type WindowClass, type WindowSize } from "./window-class.ts";
-export { watchWindowHeight } from "./window-height.ts";
+export { takesTyping, watchWindowHeight } from "./window-height.ts";
 export { useKeyboardUp } from "./keyboard-up.ts";
 export { placeBeside, type Box, type Placement } from "./place-beside.ts";
 export { lastPressedBox, watchPresses } from "./last-pressed.ts";

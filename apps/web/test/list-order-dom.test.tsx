@@ -54,7 +54,7 @@ describe("schedule.list-order.16: an order made with no connection", () => {
 });
 
 describe("schedule.list-order.18: the keyboard's way where it has no way", () => {
-  test("schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it", async () => {
+  test("schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it moves one place, the red day giving way as to a finger; 위로 brings it back", async () => {
     const { container } = render(
       <ReorderList
         items={["생일", "holiday:2026-12-25", "여행"]}
@@ -74,10 +74,18 @@ describe("schedule.list-order.18: the keyboard's way where it has no way", () =>
     expect(
       document.querySelector("[data-key='holiday:2026-12-25'] [data-slot=row-grip]"),
     ).toBeNull();
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: m.common_order_down({ name: "생일" }) }));
-    });
-    expect(names(container)).toEqual(["여행", "holiday:2026-12-25", "생일"]);
+    const press = async (name: string): Promise<void> => {
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name }));
+      });
+    };
+    await press(m.common_order_down({ name: "생일" }));
+    expect(names(container)).toEqual(["holiday:2026-12-25", "생일", "여행"]);
+    await press(m.common_order_up({ name: "생일" }));
+    expect(names(container)).toEqual(["생일", "holiday:2026-12-25", "여행"]);
+    await press(m.common_order_down({ name: "생일" }));
+    await press(m.common_order_down({ name: "생일" }));
+    expect(names(container)).toEqual(["holiday:2026-12-25", "여행", "생일"]);
   });
 });
 

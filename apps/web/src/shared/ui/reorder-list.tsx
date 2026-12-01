@@ -123,14 +123,11 @@ export function ReorderList<T>({
     /* the rows a read brought or took while it was carried: the new ones after the rest, the gone ones out */
     give([...order.filter((id) => ids.includes(id)), ...ids.filter((id) => !order.includes(id))]);
   };
-  /* a row moved by a button trades places with the next row that is carried, the fixed rows between them staying where they
-     are; with no carried row that way it trades with the fixed row next to it, which gives way as it does to a finger */
+  /* a row moved by a button goes one place, trading with the row next to it, a fixed one too, which gives way to it as it
+     does to a finger; a fixed row has no buttons */
   const stepOf = (index: number, by: -1 | 1): number | undefined => {
-    if (isFixed(order[index] ?? "")) return undefined;
-    for (let at = index + by; at >= 0 && at < order.length; at += by)
-      if (!isFixed(order[at] ?? "")) return at;
     const next = index + by;
-    return next >= 0 && next < order.length ? next : undefined;
+    return isFixed(order[index] ?? "") || next < 0 || next >= order.length ? undefined : next;
   };
   /* what a reader is told after a move by a button (`물 마시기, 12개 중 4번째`), and the row moved, to keep it in sight */
   const [said, setSaid] = useState("");

@@ -7,6 +7,7 @@ import { DEFAULT_EMOTIONS } from "@nabom/domain";
 import { vi } from "vite-plus/test";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import { showToast } from "~/shared/ui/index.ts";
 import {
   openApp,
   screen,
@@ -63,8 +64,11 @@ scenario(
     serverIs({ empty: true });
     const { user } = await openApp("/day");
     await theDayAsDrawn();
-    await screen.findByText(m.day_evening_ask());
-    await user.click(screen.getByRole("button", { name: m.day_evening_write() }));
+    const ask = (await screen.findByText(m.day_evening_ask())).closest(
+      "[data-slot=evening-ask]",
+    ) as HTMLElement;
+    // the door has one name wherever it is (the face spot's is `돌아보기` too): this is the question's
+    await user.click(within(ask).getByRole("button", { name: m.day_evening_write() }));
     expect(await lookBack()).toBeTruthy();
   },
 );
@@ -114,6 +118,12 @@ scenario(
     const line = (await screen.findByText(m.day_evening_ask())).closest("[data-slot=evening-ask]");
     // its box is out of the flow: nothing of the page is pushed when it comes or goes
     expect(line?.parentElement?.className).toContain("absolute");
+    // a toast that comes while it floats stands on its upper edge, not over its buttons (C-6 of the 2026.12.01-1 review):
+    // the region leaves the place above the tab bar for the height the question covers
+    showToast({ message: m.day_postponed_someday_toast() });
+    const region = document.querySelector("[data-toast-region]") as HTMLElement;
+    await waitFor(() => expect(region.style.bottom).not.toBe(""));
+    expect(region.className).not.toContain("bottom-above-bar");
   },
 );
 

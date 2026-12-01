@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
-import { DURATIONS, EASES, useSheetHeight } from "./motion/index.ts";
+import { DURATIONS, EASES, useFootCover } from "./motion/index.ts";
 
 export interface ToastMessage {
   readonly message: string;
@@ -100,8 +100,9 @@ export const keepToasts = (event: {
 
 /**
  * One region for the whole app, on the tab bar's upper edge (so the head and the way back stay free): Avara's `sonner`
- * as an ink pill of one line and at most one button. While a bottom sheet is open it sits on the sheet's upper edge
- * instead, so the undo is never behind the sheet. A toast comes in from 12px below in 150ms ease-out and leaves in
+ * as an ink pill of one line and at most one button. While something stands over the foot (an open bottom sheet, the
+ * evening question that floats over the foot of the day: `useFootCover`) it sits on that thing's upper edge instead, so
+ * the undo is never behind it and never over its buttons. A toast comes in from 12px below in 150ms ease-out and leaves in
  * 100ms ease-in (at once when motion is reduced). At most two are seen, one above the other and not stacked. The region
  * is a polite live region, which a modal layer does not hide from a reader (Radix leaves `aria-live` alone), and a toast
  * is read as a status; F6 moves the focus to it.
@@ -112,7 +113,7 @@ export function Toasts() {
     () => toasts,
     () => toasts,
   );
-  const sheetHeight = useSheetHeight();
+  const cover = useFootCover();
   const reduce = useReducedMotion() === true;
   const region = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -145,8 +146,8 @@ export function Toasts() {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) hold(false);
       }}
-      style={sheetHeight > 0 ? { bottom: sheetHeight } : undefined}
-      className={`pointer-events-none fixed inset-x-page z-60 mx-auto mb-2 max-w-md outline-none ${sheetHeight > 0 ? "" : "bottom-above-bar"}`}
+      style={cover > 0 ? { bottom: cover } : undefined}
+      className={`pointer-events-none fixed inset-x-page z-60 mx-auto mb-2 max-w-md outline-none ${cover > 0 ? "" : "bottom-above-bar"}`}
     >
       <ol className="flex flex-col gap-2">
         <AnimatePresence initial={false}>

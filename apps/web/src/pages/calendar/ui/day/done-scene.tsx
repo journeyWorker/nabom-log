@@ -8,7 +8,9 @@ import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
  * The scene that covers the day when its last plan is checked (once a day): a `Card` with Ttottungi and what he saw, in a
  * line, and the way into the look back in its foot. Under 600px the scene covers the whole page; from 600px it covers the
  * day's column and the card is 480px at most. On a day whose emotion is already left there is one button, `닫기`; otherwise
- * `오늘 어땠는지 적기` and `나중에`. What is behind it is inert (the page puts that on it), and Esc closes it.
+ * `돌아보기` (the door's one name, as the date line's) and `나중에`. What is behind it is inert (the page puts that on it),
+ * and Esc closes it. It is drawn once the checked row's sticker has stuck and burst (`useDoneScene`), so it fades in
+ * over 150ms from its first frame and fades out over 100ms.
  */
 export function DoneScene({
   text,
@@ -26,7 +28,7 @@ export function DoneScene({
   const reduce = useReducedMotion() === true;
   const [leaving, setLeaving] = useState(false);
   useEffect(() => primary.current?.focus(), []);
-  /* it does not cover the check at once: the sticker is seen to stick and burst (about 300ms), then the scene fades in over 150ms, and fades out over 100ms */
+  /* the sticker was seen to stick before it is drawn (`useDoneScene`): it fades in over 150ms, and out over 100ms */
   const leave = (then: () => void): void => {
     if (reduce) return then();
     setLeaving(true);
@@ -40,7 +42,7 @@ export function DoneScene({
           ? { opacity: 0, transition: { duration: 0.1, ease: "easeIn" } }
           : {
               opacity: 1,
-              transition: { duration: reduce ? 0 : 0.15, delay: reduce ? 0 : 0.3, ease: "easeOut" },
+              transition: { duration: reduce ? 0 : 0.15, ease: "easeOut" },
             }
       }
       data-slot="done-scene"

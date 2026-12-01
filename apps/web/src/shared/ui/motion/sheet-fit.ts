@@ -1,6 +1,6 @@
 import { animate, useMotionValue, useReducedMotion, type MotionValue } from "motion/react";
 import { useLayoutEffect, type RefObject } from "react";
-import { setSheetHeight } from "./sheet-height.ts";
+import { setFootCover } from "./foot-cover.ts";
 
 /** Seconds a sheet takes to reach its new height (docs/design/system/motion.md "바닥 시트"). */
 const FIT = 0.2;
@@ -15,7 +15,7 @@ export const SHEET_MAX_SHARE = 0.9;
  * height is what changes; the sheet's width, position and the page behind do not move. The first measure is taken
  * without a slide (the sheet is already coming up), and with reduced motion every change is immediate.
  *
- * The same pass tells the toast where the sheet's upper edge is going to be (`setSheetHeight`): the height the sheet
+ * The same pass tells the toast where the sheet's upper edge is going to be (`setFootCover`): the height the sheet
  * will have, not the one it has on the way, so the toast moves once, in step with the sheet, instead of being re-laid
  * on every frame; and the space the soft keyboard has lifted the sheet by. `active` is false from the moment the
  * sheet starts to close, which takes the height back.
@@ -57,7 +57,7 @@ export function useSheetFit(
       const lift =
         Number.parseFloat(viewport.style.getPropertyValue("--sheet-keyboard-inset")) || 0;
       const limit = (viewport.clientHeight - lift) * SHEET_MAX_SHARE;
-      setSheetHeight(owner, lift + Math.min(chrome + target, limit));
+      setFootCover(owner, lift + Math.min(chrome + target, limit));
       if (target === goal) return;
       const first = goal === undefined;
       goal = target;
@@ -89,7 +89,7 @@ export function useSheetFit(
       lifted.disconnect();
       height.stop();
       bodyElement.style.overflowY = "";
-      setSheetHeight(owner, 0);
+      setFootCover(owner, 0);
     };
   }, [panel, body, content, active, reduce, height]);
 

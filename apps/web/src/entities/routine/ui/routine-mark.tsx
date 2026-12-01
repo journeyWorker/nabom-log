@@ -15,8 +15,43 @@ const PALE: Readonly<Record<RoutineColor, string>> = {
   purple: "bg-kind-fixed-soft ring-kind-fixed-mark",
 };
 
+/** A day that has not come: the place of the routine, drawn in the line of its color, dashed (no face: nothing can be stuck there yet). */
+const AHEAD: Readonly<Record<RoutineColor, string>> = {
+  green: "border-kind-todo-mark",
+  coral: "border-kind-appointment-mark",
+  yellow: "border-kind-anniversary-mark",
+  blue: "border-kind-important-mark",
+  purple: "border-kind-fixed-mark",
+};
+
 /** The one diameter of a routine's mark, as the schedule's rows have it; the press area around it is the 44px `size-target`. */
 const MARK = 28;
+
+/**
+ * The circle of a routine that is not stuck: the pale face and ring of its color, or on a day that has not come the
+ * dashed line of its color. The line over the axis draws it at 28px, and the line that stands over the day once the
+ * band has gone by draws it small, beside the name, for what is still to do.
+ */
+export function RoutineCircle({
+  color,
+  size = MARK,
+  ahead = false,
+  className,
+}: {
+  readonly color: RoutineColor;
+  readonly size?: number;
+  readonly ahead?: boolean;
+  readonly className?: string;
+}) {
+  return (
+    <span
+      aria-hidden
+      data-slot="routine-circle"
+      style={{ width: size, height: size }}
+      className={`shrink-0 rounded-full ${ahead ? `border-2 border-dashed ${AHEAD[color]}` : `ring-2 ring-inset ${PALE[color]}`} ${className ?? ""}`}
+    />
+  );
+}
 
 /**
  * One routine of the line over the axis: its circle (44px to press) with its name under it. The circle is the pale face and ring of the

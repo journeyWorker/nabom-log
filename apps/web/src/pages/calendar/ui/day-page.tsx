@@ -26,6 +26,7 @@ import { Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
+import { useDoneScene } from "../model/use-done-scene.ts";
 import { useEveningAsk } from "../model/use-evening-ask.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { useMinutesNow } from "../model/use-now.ts";
@@ -45,23 +46,16 @@ import { WeekHead } from "./day/week-head.tsx";
 import { WeekStrip } from "./day/week-strip.tsx";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
-import {
-  foldCounts,
-  routineFoldText,
-  RoutineStrip,
-  useRoutineData,
-} from "~/entities/routine/index.ts";
+import { RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
 import { useSlideLength } from "../model/use-slide-length.ts";
 import { useDayPlacing } from "../model/use-day-placing.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
 import { HeldLine } from "./held-line.tsx";
 import { SidePlace } from "./side-place.tsx";
+import { DAY_FRAME } from "./day-pending.tsx";
 
 /** What names the door to the look back, for the focus to come back to when the day is. */
 const FACE_OPENER = "face-spot";
-
-/** The days whose last plan was checked and the scene was drawn, while the app is open: the scene covers a day once. */
-const scened = new Set<LocalDate>();
 
 /**
  * The day tab: the day as its hours. The head names the week and steps it, the week's seven days are pressed to open one
@@ -106,7 +100,6 @@ export function DayPage({
   const remember = useRememberOpener();
   useRestoreOpener();
   const [deferKey, setDeferKey] = useState<string | undefined>(undefined);
-  const [scene, setScene] = useState<string | undefined>(undefined);
   const [added, setAdded] = useState(0);
   const dayRecord = useDayRecord(date);
   const written = dayRecord.record.mood !== undefined;
@@ -143,6 +136,7 @@ export function DayPage({
   );
   const slides = useSlideLength(lines);
   const deferred = lines.find((entry) => entry.key === deferKey);
+  const scene = useDoneScene(date, lines);
 
   const today = todayOf();
   const isToday = date === today;
@@ -150,7 +144,11 @@ export function DayPage({
   /* the day opens on the hour that holds its first sight: that hour's line, with its label whole, is what is put at the top */
   const first = toPx(Math.floor(firstSight(isToday, now, blocks) / 60) * 60);
   const dayRead = result.status === "success" || unreachable;
-  const scroll = useDayScroll(date, dayRead, first, blocks.length === 0);
+  /* the band and the axis are seen together once the day's plans and routines are read (or cannot be): until then their place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page keeps what is seen while it is read */
+  const settled = dayRead && (routines.status !== "pending" || !online);
+  const [drawn, setDrawn] = useState(settled);
+  if (settled && !drawn) setDrawn(true);
+  const scroll = useDayScroll(date, dayRead && drawn, first, blocks.length === 0);
 
   /* what Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed */
   const sceneText = (): string => {
@@ -161,18 +159,10 @@ export function DayPage({
   };
   const toggle = (entry: Entry): void => {
     void actions.toggle(entry);
-    /* the last open plan of today was checked, by a press: the day is covered once */
+    /* the last open plan of today was checked, by a press: the day is covered once, after its sticker is seen to stick */
     const open = countedOn(rows, date).filter((each) => each.state === "open");
-    if (
-      isToday &&
-      entry.state === "open" &&
-      open.length === 1 &&
-      open[0] === entry &&
-      !scened.has(date)
-    ) {
-      scened.add(date);
-      setScene(sceneText());
-    }
+    if (isToday && entry.state === "open" && open.length === 1 && open[0] === entry)
+      scene.cover(entry.key, sceneText());
   };
 
   const placing = useDayPlacing(date);
@@ -200,31 +190,15 @@ export function DayPage({
         : { to: "/day/$date", params: { date: target }, replace: true },
     );
 
-  /* the line over the axis counts as the date line does (D9): the same function, and a bonus sticker is in neither the total nor the done */
-  const untimedDay = summarize(
-    untimed.filter((entry) => !bonus.includes(entry)),
-    [],
-  );
-  const foldedParts = [
-    routines.status === "success" ? routineFoldText(foldCounts(routines.data, date)) : undefined,
-    untimedDay.total > 0
-      ? m.day_fold_untimed({ done: untimedDay.done, total: untimedDay.total })
-      : undefined,
-  ].filter((part) => part !== undefined);
-
   const week = <WeekHead date={date} today={today} onGo={goTo} />;
 
   const Frame = embedded ? "section" : "main";
   const body = (
     <Frame
       aria-label={formatFullDate(date)}
-      className={
-        embedded
-          ? "relative flex h-full min-h-0 flex-1 flex-col"
-          : "relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1"
-      }
+      className={embedded ? "relative flex h-full min-h-0 flex-1 flex-col" : DAY_FRAME}
     >
-      <div inert={scene !== undefined} className="flex min-h-0 flex-1 flex-col">
+      <div inert={scene.text !== undefined} className="flex min-h-0 flex-1 flex-col">
         {!embedded && week}
         {/* the first screen of the app offers the home screen, where it is closed with one press */}
         {!embedded && <InstallGuide className="shrink-0 px-page pt-2" />}
@@ -245,16 +219,19 @@ export function DayPage({
         <div
           ref={scroll.ref}
           data-slot="day-scroll"
+          aria-busy={!drawn}
           onScroll={scroll.onScroll}
           onPointerDown={scroll.gesture}
           onTouchMove={scroll.gesture}
           onWheel={scroll.gesture}
           onKeyDown={scroll.gesture}
-          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]"
+          className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
         >
           {scroll.passed && (
             <PassedLine
-              text={foldedParts.length > 0 ? foldedParts.join(" · ") : m.day_fold_empty()}
+              date={date}
+              routines={routines}
+              rows={untimed.filter((entry) => !bonus.includes(entry))}
               onPress={scroll.toBand}
             />
           )}
@@ -348,15 +325,15 @@ export function DayPage({
           )}
         </div>
       </div>
-      {scene !== undefined && (
+      {scene.text !== undefined && (
         <DoneScene
-          text={scene}
+          text={scene.text}
           written={written}
           onWrite={() => {
-            setScene(undefined);
+            scene.close();
             openReview();
           }}
-          onClose={() => setScene(undefined)}
+          onClose={scene.close}
         />
       )}
       <DeferSheet

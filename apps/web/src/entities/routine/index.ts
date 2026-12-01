@@ -29,6 +29,7 @@ export { useBonusMoment } from "./model/use-bonus-moment.ts";
 export { useMonthRoutineStickers } from "./model/use-month-routine-stickers.ts";
 export { useRoutineActions, type RoutineActions } from "./model/use-routine-actions.ts";
 export { RoutineDot } from "./ui/routine-sticker.tsx";
+export { RoutineCircle } from "./ui/routine-mark.tsx";
 export { routineFoldText } from "./model/fold-text.ts";
 export { RoutineStrip } from "./ui/routine-strip.tsx";
 export { BonusMoment, MOMENT_MS } from "./ui/bonus-moment.tsx";

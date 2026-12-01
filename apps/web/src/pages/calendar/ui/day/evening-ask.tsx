@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Collapse, setFootCover } from "~/shared/ui/motion/index.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
 
 function Line({
@@ -41,12 +42,57 @@ function Line({
 }
 
 /**
- * The evening question: an `Alert` of Ttottungi's (`brand`) with his waving picture, `오늘 하루 어땠어요?`, `적기` (it opens
- * the look back) and `×` (it is not asked again that day). It is Ttottungi's one word on the page. It is drawn one of two
- * ways, and the way is the day's from the moment it was opened (`useEveningAsk`): `inline` under the date line, a place
- * the page has from its first frame, which gives the room back in 200ms when the person closes it (D40); or `float` over
- * the foot of the day, in no place of the page's own (the emotion was read after the day was opened), which fades in and
- * out and moves nothing under it.
+ * The floating line over the foot of the day: it fades in and out, and while it is there (and not on its way out) it
+ * says how much of the foot of the window it covers (`setFootCover`), so a toast (`12/1로 미뤘어요 · 되돌리기`) stands
+ * on its upper edge and never over its `돌아보기` and `×`.
+ */
+function Floating({
+  onWrite,
+  onSkip,
+}: {
+  readonly onWrite: () => void;
+  readonly onSkip: () => void;
+}) {
+  const reduce = useReducedMotion() === true;
+  const box = useRef<HTMLDivElement>(null);
+  const present = useIsPresent();
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (element === null || !present) return;
+    const owner = Symbol("evening-ask");
+    const report = (): void =>
+      setFootCover(owner, window.innerHeight - element.getBoundingClientRect().top);
+    report();
+    const observer = new ResizeObserver(report);
+    observer.observe(element);
+    window.addEventListener("resize", report);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", report);
+      setFootCover(owner, 0);
+    };
+  }, [present]);
+  return (
+    <motion.div
+      ref={box}
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1, transition: { duration: reduce ? 0 : 0.2, ease: "easeOut" } }}
+      exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15, ease: "easeIn" } }}
+      className="absolute inset-x-page bottom-2 z-20"
+    >
+      <Line floating onWrite={onWrite} onSkip={onSkip} />
+    </motion.div>
+  );
+}
+
+/**
+ * The evening question: an `Alert` of Ttottungi's (`brand`) with his waving picture, `오늘 하루 어땠어요?`, `돌아보기`
+ * (it opens the look back, the same name as the door of the date line and of the scene of the day's last check) and `×`
+ * (it is not asked again that day). It is Ttottungi's one word on the page. It is drawn one of two ways, and the way is
+ * the day's from the moment it was opened (`useEveningAsk`): `inline` under the date line, a place the page has from its
+ * first frame, which gives the room back in 200ms when the person closes it (D40); or `float` over the foot of the day,
+ * in no place of the page's own (the emotion was read after the day was opened, and a line pushed in by a read would
+ * move the day, D40), which fades in and out, moves nothing under it, and lifts the toasts onto its upper edge.
  */
 export function EveningAsk({
   state,
@@ -57,24 +103,13 @@ export function EveningAsk({
   readonly onWrite: () => void;
   readonly onSkip: () => void;
 }) {
-  const reduce = useReducedMotion() === true;
   return (
     <>
       <Collapse show={state === "inline"} opens={0.2} closes={0.2}>
         <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
       </Collapse>
       <AnimatePresence>
-        {state === "float" && (
-          <motion.div
-            key="float"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: reduce ? 0 : 0.2, ease: "easeOut" } }}
-            exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15, ease: "easeIn" } }}
-            className="absolute inset-x-page bottom-2 z-20"
-          >
-            <Line floating onWrite={onWrite} onSkip={onSkip} />
-          </motion.div>
-        )}
+        {state === "float" && <Floating key="float" onWrite={onWrite} onSkip={onSkip} />}
       </AnimatePresence>
     </>
   );

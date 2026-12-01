@@ -11,7 +11,6 @@ import {
   openApp,
   screen,
   serverFailsReadsOf,
-  serverIs,
   restoreConnection,
   settle,
   theDayAsDrawn,
@@ -40,6 +39,10 @@ import {
 const bandRows = (day: HTMLElement): ReadonlyArray<Element> => [
   ...day.querySelectorAll("[data-slot=band-rows] > *"),
 ];
+
+/** The band of what has no time: the line over the axis names what is left of it too, so its rows are looked for here. */
+const bandOf = (day: HTMLElement): HTMLElement =>
+  day.querySelector("[data-slot=untimed-band]") as HTMLElement;
 
 /** A press on the lower or the upper half of an hour's place (jsdom has no layout: the box is told). */
 const pressAt = (button: HTMLElement, half: "upper" | "lower"): void => {
@@ -222,7 +225,7 @@ scenario(
     expect(await waitingWrites()).toEqual([]);
     for (const title of ["하나", "둘", "셋"]) {
       await user.type(field, `${title}{Enter}`);
-      expect(await within(day).findByText(title)).toBeTruthy();
+      expect(await within(bandOf(day)).findByText(title)).toBeTruthy();
     }
     expect(bandRows(day).map((row) => row.textContent)).toEqual([
       expect.stringContaining("하나"),
@@ -232,7 +235,7 @@ scenario(
     expect(within(day).queryByRole("button", { name: /개 더$/ })).toBeNull();
     // a fourth is seen where it was put: the band opens out what it folded
     await user.type(field, "넷{Enter}");
-    expect(await within(day).findByText("넷")).toBeTruthy();
+    expect(await within(bandOf(day)).findByText("넷")).toBeTruthy();
     expect(bandRows(day)).toHaveLength(4);
   },
 );
@@ -281,41 +284,6 @@ scenario(
     await waitFor(() => expect(blocks(day)).toHaveLength(3));
     await user.click(within(day).getByRole("button", { name: m.common_fold() }));
     await waitFor(() => expect(blocks(day)).toHaveLength(2));
-  },
-);
-
-scenario(
-  "app.day.09",
-  "the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays",
-  async () => {
-    dayHolds(past, [
-      plan(past, "빨래", { category: "todo", outcome: "done" }),
-      plan(past, "청소", { category: "todo" }),
-      plan(past, "회의", { when: { kind: "timed", start: "09:00", end: "10:00" } }),
-    ]);
-    const { user } = await openApp(dayAt(past));
-    const day = await theDayAsDrawn(past);
-    const scroller = day.querySelector("[data-slot=day-scroll]") as HTMLElement;
-    const line = await within(day).findByRole("textbox", { name: m.day_add() });
-    await user.type(line, "쓰는 중");
-    // one scroll holds both: the band and the axis are in it, the band first
-    const band = scroller.querySelector("[data-slot=untimed-band]") as HTMLElement;
-    const axis = scroller.querySelector("[data-slot=time-axis]") as HTMLElement;
-    expect(band.compareDocumentPosition(axis) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // the day opens on the axis, not at the head of the band
-    expect(scroller.scrollTop).toBeGreaterThan(0);
-    const passed = await within(scroller).findByRole("button", {
-      name: `${m.day_fold_untimed({ done: 1, total: 2 })} ${m.day_fold_expand()}`,
-    });
-    expect(passed.closest("[data-slot=passed-line]")).not.toBeNull();
-    // the band is not hidden or shut by it: nothing in it is inert, and it is the same line with what was typed
-    expect(band.closest("[inert]")).toBeNull();
-    expect(line.isConnected).toBe(true);
-    expect((line as HTMLInputElement).value).toBe("쓰는 중");
-    await user.click(passed);
-    expect(
-      (within(day).getByRole("textbox", { name: m.day_add() }) as HTMLInputElement).value,
-    ).toBe("쓰는 중");
   },
 );
 
@@ -458,29 +426,6 @@ scenario(
 );
 
 scenario(
-  "app.day.22",
-  "a day with routines and nothing without a time folds to a line of the routines alone",
-  async () => {
-    serverIs({
-      seed: (state) => {
-        state.items = [];
-        state.series = [];
-      },
-    });
-    const { user } = await openApp("/day");
-    const day = await theDayAsDrawn(today);
-    await within(day).findByRole("button", { name: m.routine_row_open({ name: "책 읽기" }) });
-    const scroller = day.querySelector("[data-slot=day-scroll]") as HTMLElement;
-    const folded = await within(scroller).findByRole("button", {
-      name: new RegExp(`^루틴 \\d+/\\d+ ${m.day_fold_expand()}$`),
-    });
-    expect(folded.textContent).not.toContain(m.day_fold_untimed({ done: 0, total: 0 }));
-    expect(folded.textContent).not.toContain("시간 없는 일");
-    await user.click(folded);
-  },
-);
-
-scenario(
   "app.day.25",
   "the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts",
   async () => {
@@ -503,46 +448,10 @@ scenario(
     expect(bandRows(day)).toHaveLength(3);
     await user.click(more);
     for (const title of ["방 정리", "엄마랑 통화", "스트레칭", "필라테스", "책 30쪽"])
-      expect(await within(day).findByText(title)).toBeTruthy();
+      expect(await within(band).findByText(title)).toBeTruthy();
     const fold = within(day).getByRole("button", { name: m.common_fold() });
     expect(fold.getAttribute("aria-expanded")).toBe("true");
     expect(band.contains(fold)).toBe(true);
-  },
-);
-
-scenario(
-  "app.day.28",
-  "the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with the word 펼치기",
-  async () => {
-    // a plan of a later day done today is the bonus sticker (`dayHolds` puts every plan on the day: this one is put on its own)
-    serverIs({
-      empty: true,
-      seed: (state) => {
-        state.items = [
-          plan(today, "방 정리", { category: "todo" }),
-          plan(today, "빨래", { category: "todo", outcome: "done", doneOn: today }),
-          plan(addDays(today, 5), "책 30쪽", { category: "todo", outcome: "done", doneOn: today }),
-        ] as never;
-      },
-    });
-    await openApp("/day");
-    const day = await theDayAsDrawn(today);
-    // (a day with routines says them first: 루틴 0/1 · 시간 없는 일 1/2)
-    const line = await within(day).findByRole("button", {
-      name: new RegExp(`${m.day_fold_untimed({ done: 1, total: 2 })} ${m.day_fold_expand()}$`),
-    });
-    // the date line says the same two numbers, and the bonus apart
-    expect(
-      await within(day).findByText(
-        `${m.day_summary_done({ total: 2, done: 1 })} · ${m.day_summary_bonus({ count: 1 })}`,
-      ),
-    ).toBeTruthy();
-    // drawn as what it is: a surface and the ink of the text, with the word that says what it does (a chevron is for the month and the week)
-    expect(line.className).toContain("bg-tile");
-    expect(line.className).toContain("text-foreground");
-    expect(line.className).not.toContain("text-muted-foreground");
-    expect(line.textContent).toContain(m.day_fold_expand());
-    expect(line.querySelector("svg")).toBeNull();
   },
 );
 

@@ -4,7 +4,7 @@ export { StickerPresence, StickerStick, tiltOf } from "./stick.tsx";
 export { Collapse } from "./collapse.tsx";
 export { Follow } from "./follow.tsx";
 export { MotionRow, MotionRows } from "./row.tsx";
-export { useSheetHeight } from "./sheet-height.ts";
+export { setFootCover, useFootCover } from "./foot-cover.ts";
 export { SHEET_MAX_SHARE, useSheetFit } from "./sheet-fit.ts";
 export { GlideMark } from "./glide.tsx";
 export { Roll } from "./roll.tsx";

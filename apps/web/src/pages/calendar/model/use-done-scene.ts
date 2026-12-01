@@ -1,0 +1,54 @@
+import { useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import type { Entry } from "~/entities/plan-item/index.ts";
+import type { LocalDate } from "~/shared/lib/dates.ts";
+
+/** How long the sticker of the last check is seen to drop and burst on its row before the scene comes over it. */
+const STICK_MS = 300;
+
+/** The days whose last plan was checked and the scene was drawn, while the app is open: the scene covers a day once. */
+const scened = new Set<LocalDate>();
+
+/**
+ * The scene that covers the day when its last open plan is checked (`DoneScene`): `cover` is called with the press, and
+ * the scene waits until the row is drawn done (the write is on the device and the row has its sticker), then for the
+ * sticker to stick and burst (300ms), and only then comes, so the check is seen first. A check the device could not
+ * keep never shows the row done, and no scene comes. Reduced motion has no drop to wait for. A day is covered once while
+ * the app is open.
+ */
+export function useDoneScene(
+  date: LocalDate,
+  lines: ReadonlyArray<Entry>,
+): {
+  /** What Ttottungi says over the day, while the scene is there. */
+  readonly text: string | undefined;
+  readonly cover: (key: string, text: string) => void;
+  readonly close: () => void;
+} {
+  const reduce = useReducedMotion() === true;
+  const [waiting, setWaiting] = useState<{ key: string; text: string } | undefined>(undefined);
+  const [text, setText] = useState<string | undefined>(undefined);
+  const stuck =
+    waiting !== undefined &&
+    lines.some((entry) => entry.key === waiting.key && entry.state === "done");
+  useEffect(() => {
+    if (!stuck || waiting === undefined) return;
+    const timer = window.setTimeout(
+      () => {
+        setWaiting(undefined);
+        setText(waiting.text);
+      },
+      reduce ? 0 : STICK_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [stuck, waiting, reduce]);
+  return {
+    text,
+    cover: (key, said) => {
+      if (scened.has(date)) return;
+      scened.add(date);
+      setWaiting({ key, text: said });
+    },
+    close: () => setText(undefined),
+  };
+}

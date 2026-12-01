@@ -77,6 +77,11 @@ export interface Tab {
   readonly screenshot: (full?: boolean) => Promise<Buffer>;
   /** The tab is brought to the front of its window: the tabs it was beside are hidden, as when a person switches tabs. */
   readonly show: () => Promise<void>;
+  /**
+   * The address the tab shows, asked of the browser and not of the page: a page the tab is leaving for another (the
+   * tab's empty page after a back) cannot answer while it goes.
+   */
+  readonly address: () => Promise<string>;
   /** The tab's own list of entries, as the long press of the back button shows it: which one it is on and their addresses. */
   readonly entries: () => Promise<{
     readonly index: number;
@@ -398,6 +403,12 @@ export const launchBrowser = async (): Promise<Browser> => {
         },
         show: async () => {
           await send("Target.activateTarget", { targetId });
+        },
+        address: async () => {
+          const { targetInfo } = (await send("Target.getTargetInfo", { targetId })) as {
+            targetInfo: { url: string };
+          };
+          return targetInfo.url;
         },
         entries: async () => {
           const list = (await send("Page.getNavigationHistory", {}, sessionId)) as {

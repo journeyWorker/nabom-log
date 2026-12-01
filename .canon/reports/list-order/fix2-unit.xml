@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="41" failures="0" errors="0" time="72.889272207">
+    <testsuite name="apps/web/test/day-list-dom.test.tsx" timestamp="2026-12-01T09:10:44.414Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="13.7750045">
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다 &gt; schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다" time="2.113963334">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다 &gt; schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다" time="0.676770833">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.03: 목록의 줄은 동그라미로 해내고 누르면 상세가 열리며 왼쪽으로 밀면 미루기 시트가 열리고 일이 없는 날은 루틴 줄과 적는 줄만 있다 &gt; schedule.day-list.03: 목록의 줄은 동그라미로 해내고 누르면 상세가 열리며 왼쪽으로 밀면 미루기 시트가 열리고 일이 없는 날은 루틴 줄과 적는 줄만 있다" time="2.42035825">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.04: 달력 옆의 하루도 같은 목록이다 &gt; schedule.day-list.04: 달력 옆의 하루도 같은 목록이다" time="1.4576605">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다 &gt; schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다" time="1.457069541">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다 &gt; schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다" time="1.500756875">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다 &gt; schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다" time="2.441973542">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다 &gt; schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다" time="1.697598458">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-timeline-dom.test.tsx" timestamp="2026-12-01T09:10:44.415Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="20.629904625">
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day &gt; app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day" time="2.159508167">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today &gt; app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today" time="0.901178875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00 &gt; app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00" time="1.443891833">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing &gt; app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing" time="1.67157175">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page &gt; app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page" time="0.9821995">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더 &gt; app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더" time="1.17437725">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again &gt; app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again" time="0.859774958">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out &gt; app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out" time="0.686883458">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was &gt; app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was" time="0.905728875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there &gt; app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there" time="1.121602459">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own &gt; app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own" time="0.95230275">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day &gt; app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day" time="1.71385525">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing &gt; app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing" time="0.990050959">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once &gt; app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once" time="0.76780625">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts &gt; app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts" time="0.73101125">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.29: a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan &gt; app.day.29: a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan" time="2.172175416">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there &gt; app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there" time="0.689813291">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.31: a day that has a plan has no `일정 넣기` on its axis &gt; app.day.31: a day that has a plan has no `일정 넣기` on its axis" time="0.700573">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-dom.test.tsx" timestamp="2026-12-01T09:10:44.417Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.114462916">
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.16: an order made with no connection &gt; schedule.list-order.16: the last order waiting on the device is the list&apos;s, one the rule refuses is not drawn, and one the device did not keep puts the rows back" time="0.0967855">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.18: the keyboard&apos;s way where it has no way &gt; schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it" time="0.016360167">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-12-01T09:10:44.417Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="38.369900166">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="4.568473042">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="3.662980209">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="8.268632167">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="3.412676875">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.175024125">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="3.364686791">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="2.529">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.522457333">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="1.852248375">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="1.813931333">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="1.7181935">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.607918708">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.868570958">
+        </testcase>
+    </testsuite>
+</testsuites>

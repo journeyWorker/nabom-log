@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T09:11:32.023858Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다 > schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/fix2-unit.xml",
+      "sha256": "e41901c21f8e944747837089bc67bb7c06aab449cf10264414549f1870baa220"
+    }
+  ],
+  "code_tree": "5a15d838324799c569fc11bf02fc771b9296ffb3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/fix2-unit.xml,.canon/reports/list-order/fix2-browser.xml"
+  },
+  "evidence_sha": "787f0f9f2ae39ad489674e24afd77f2d7ff97356",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 29,
+  "scenario_id": "schedule.day-list.09",
+  "schema": 1,
+  "staging_id": "c00481e6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

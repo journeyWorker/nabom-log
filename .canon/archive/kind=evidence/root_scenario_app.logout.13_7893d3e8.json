@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T09:09:37.953275Z",
+  "attachments": [
+    {
+      "case": "app.logout.13: another window of the device signed the person out > app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/reports/list-order/logout-red.xml",
+      "sha256": "23a4ad8c4c5670ebd2eeaba4ae2c9b86abce421f9e211e4535750a994f00c303"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed the person out > app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/logout-red.xml",
+      "sha256": "23a4ad8c4c5670ebd2eeaba4ae2c9b86abce421f9e211e4535750a994f00c303"
+    }
+  ],
+  "code_tree": "89f413afb112446c6a81e502a91c46572c6143cc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/logout-red.xml"
+  },
+  "evidence_sha": "5585bf07012072f0c37f043b084fcceba03f6079",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 83,
+  "scenario_id": "app.logout.13",
+  "schema": 1,
+  "staging_id": "a9d1afaa",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

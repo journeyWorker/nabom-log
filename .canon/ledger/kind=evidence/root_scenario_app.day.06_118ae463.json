@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T09:11:32.023858Z",
+  "attachments": [
+    {
+      "case": "app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더 > app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/fix2-unit.xml",
+      "sha256": "e41901c21f8e944747837089bc67bb7c06aab449cf10264414549f1870baa220"
+    }
+  ],
+  "code_tree": "5a15d838324799c569fc11bf02fc771b9296ffb3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/fix2-unit.xml,.canon/reports/list-order/fix2-browser.xml"
+  },
+  "evidence_sha": "787f0f9f2ae39ad489674e24afd77f2d7ff97356",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 253,
+  "scenario_id": "app.day.06",
+  "schema": 1,
+  "staging_id": "ea811b81",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

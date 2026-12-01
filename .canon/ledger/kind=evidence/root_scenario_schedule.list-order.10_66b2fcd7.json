@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T09:11:32.023858Z",
+  "attachments": [
+    {
+      "case": "D100: the day's list > schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/fix2-browser.xml",
+      "sha256": "249040b76df655b53b1fa3c608637a8ead023ad0a2ddc3b6b120d6ef0c784f11"
+    }
+  ],
+  "code_tree": "5a15d838324799c569fc11bf02fc771b9296ffb3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/fix2-unit.xml,.canon/reports/list-order/fix2-browser.xml"
+  },
+  "evidence_sha": "787f0f9f2ae39ad489674e24afd77f2d7ff97356",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 82,
+  "scenario_id": "schedule.list-order.10",
+  "schema": 1,
+  "staging_id": "850b35b0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

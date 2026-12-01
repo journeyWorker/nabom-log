@@ -6,9 +6,6 @@ import { Spinner } from "./spinner.tsx";
 
 /** What a press on a line shows: the `accent` face. The same for the pointer and for a finger. */
 const FACE = "hover:bg-accent active:bg-accent";
-/** The same face drawn on the positioned parent of the line (`spread`), under the mark that stands beside it. */
-const FACE_SPREAD =
-  "before:absolute before:inset-0 before:-z-10 before:transition-colors before:duration-instant before:ease-out hover:before:bg-accent active:before:bg-accent motion-reduce:before:transition-none";
 
 const itemVariants = cva(
   "flex w-full text-left transition-[transform,background-color] duration-instant ease-out motion-reduce:transition-none",
@@ -43,8 +40,7 @@ type PressProps = Omit<
  * Pressed (`onClick`, or `render`: the element it is drawn as, a link), the whole line is one target with the states of
  * every press target: the `accent` face while pressed, the focus ring inside it, `disabled`, `selected`
  * (`selected-mark`, D60), `invalid` (the title in the error colour) and `pending` (faded, a turning mark at the end, no
- * press, its focus kept). It sinks to 0.98 as a card. `spread` is for a line with a control beside it in one row (a
- * sticker to tick, then this): the face of a press covers the positioned parent, the whole row.
+ * press, its focus kept). It sinks to 0.98 as a card.
  */
 function Item({
   title,
@@ -55,7 +51,6 @@ function Item({
   selected = false,
   invalid = false,
   pending = false,
-  spread = false,
   render,
   onClick,
   className,
@@ -72,7 +67,6 @@ function Item({
   readonly invalid?: boolean;
   /** Something begun by pressing it is being waited for. */
   readonly pending?: boolean;
-  readonly spread?: boolean;
   /** The element the item is drawn as (a link), in place of a button. */
   readonly render?: ReactElement<{ readonly children?: ReactNode }>;
   readonly className?: string;
@@ -135,8 +129,7 @@ function Item({
   const classes = cn(
     itemVariants({ variant, pressed }),
     !card && (media === undefined ? "px-4" : "pr-4"),
-    pressed &&
-      (spread ? FACE_SPREAD : cn(FACE, "data-selected:selected-mark data-selected:font-bold")),
+    pressed && cn(FACE, "data-selected:selected-mark data-selected:font-bold"),
     pressed && card && "active:scale-[0.98] motion-reduce:active:scale-100",
     className,
   );

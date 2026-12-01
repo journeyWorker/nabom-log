@@ -52,7 +52,7 @@ const ANYDAY = {
 test("app.day.34: the line that writes a plan is the one line of every list, in the band's list, and not a form with its own edge", async () => {
   noon();
   serverIs({ empty: true });
-  await openApp("/day");
+  const { user } = await openApp("/day");
   const day = await theDayAsDrawn();
   const field = await within(day).findByRole("textbox", { name: m.day_add() });
   const line = field.closest("li");
@@ -62,6 +62,9 @@ test("app.day.34: the line that writes a plan is the one line of every list, in 
   expect(line?.parentElement?.tagName).toBe("UL");
   expect(field.closest("form")).toBeNull();
   expect(line?.querySelector("span.bg-primary")).not.toBeNull();
+  // the whole line is the field's label: a press on the `+` writes on it, as a press on the words does
+  await user.click(line?.querySelector("span.bg-primary") as HTMLElement);
+  expect(document.activeElement).toBe(field);
 });
 
 test("app.day.35: a routine not stuck is the pale face and ring of its color, not the grey dotted place, and stuck it is its sticker", async () => {

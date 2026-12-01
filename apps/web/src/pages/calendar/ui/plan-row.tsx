@@ -109,13 +109,12 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
             onToggle={gestures.guard(() => onToggle(entry))}
           />
         )}
-        {/* the title, its tags and the way on are one button: a tap, a keyboard and a reader all open the detail */}
+        {/* the title, its tags and the way on are one button: a tap, a keyboard and a reader all open the detail; its press face is behind it alone, as every line of a list has it (the to-do tab's too) */}
         <Item
           ref={detailButton}
           {...openerProps(entry.key)}
           aria-label={m.day_detail({ title: entry.title })}
           onClick={open}
-          spread
           className="min-w-0 flex-1 px-1"
           title={
             <span className="flex min-w-0 items-center gap-2">

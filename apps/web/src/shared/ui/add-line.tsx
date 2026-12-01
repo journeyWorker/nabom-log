@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { cx } from "../lib/classes/index.ts";
+import { cn } from "../lib/classes/index.ts";
 import { IconPlus } from "./art/index.ts";
 import { InlineField } from "./inline-field.tsx";
 import { MotionRow } from "./motion/index.ts";
@@ -13,8 +13,9 @@ const TITLE_MAX = 100;
  * `onAdd` and the line is empty again with the focus where it was, for the next (three titles, three Enters, three lines).
  * An empty title and Enter do nothing and say nothing. `onAdd` resolves whether it was kept: when it was not, what was
  * typed is put back unless something else was typed since. `error` is what a refused title says, in the line, and goes
- * when something is typed (`onType`). The field has no ring or edge of its own: the line's one ink outline (the chosen
- * mark) is the only sign of the focus.
+ * when something is typed (`onType`). The whole line is the field's `label`: a press on the `+` writes on it as a press
+ * on the words does. The field has no ring or edge of its own: the line's one ink outline (the chosen mark), on the
+ * line's corner (`rounded-control`, or the corner of the tile it is), is the only sign of the focus.
  *
  * It is a `li` for the list it ends, with the faces of that list in `className` (a tile of a group, a ruled row), and is
  * not a form: it may stand inside one (the to-dos of a plan), and Enter here writes the line, not the form. It keeps a
@@ -40,7 +41,7 @@ export function AddLine({
   readonly className?: string;
 }) {
   const [title, setTitle] = useState("");
-  const line = useRef<HTMLDivElement>(null);
+  const line = useRef<HTMLLabelElement>(null);
 
   useEffect(() => {
     if (line.current?.contains(document.activeElement) === true)
@@ -59,26 +60,26 @@ export function AddLine({
 
   return (
     <MotionRow
-      className={cx(
-        "focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline",
+      className={cn(
+        "rounded-control focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline",
         className,
       )}
     >
-      <div
+      <label
         ref={line}
         onKeyDown={(press) => {
           if (press.key !== "Enter" || press.nativeEvent.isComposing) return;
           press.preventDefault();
           add();
         }}
-        className="flex min-h-row scroll-mb-tabbar items-center gap-1 pr-2"
+        className="flex min-h-row scroll-mb-tabbar cursor-text items-center gap-1 pr-2"
       >
         <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
           <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
             <IconPlus size={20} />
           </span>
         </span>
-        {/* the field is the whole rest of the row, 48px tall: a press anywhere on the line writes on it */}
+        {/* the field is the whole rest of the row, 48px tall, and the `+` is its label too: a press anywhere on the line writes on it */}
         <InlineField
           label={label}
           placeholder={label}
@@ -91,7 +92,7 @@ export function AddLine({
           }}
           maxLength={maxLength}
         />
-      </div>
+      </label>
       {error !== undefined && (
         <p role="alert" className="px-4 pb-2 text-caption text-muted-foreground">
           {error}

@@ -7,13 +7,15 @@ import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { emotionsList, queryKeyOf } from "~/shared/api/index.ts";
 import { EMOTIONS_INPUT } from "~/entities/day-record/model/queries.ts";
+import { addDays, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { openApp, screen, settle, useApp, waitFor, within } from "./support/dom.tsx";
 
 useApp();
 
 describe("insight.growth.12: the moods of a month name the emotions the person added", () => {
   test("insight.growth.12: with the list read before 산책 was added, the card is held, the list is read again, and 산책 has its emoji and its name", async () => {
-    await openApp("/growth");
+    // the seed's 산책 is five days back: the month that holds it, which is not this month in the first days of one
+    await openApp(`/growth?m=${monthOf(addDays(todayOf(), -5))}`);
     const card = async (): Promise<HTMLElement> =>
       (await screen.findByRole("heading", { name: m.growth_card_moods() })).closest(
         "section",

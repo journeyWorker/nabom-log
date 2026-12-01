@@ -143,7 +143,8 @@ describe("schedule.list-order.32: what the person does still slides", () => {
     await tab.key("Enter");
     await untilTrue(tab, `${LINES} === ${String(lines + 1)}`);
     await wait(800);
-    const written = onTheWay(await framesOf(tab));
+    /* the slide is the line's own `translateY`: the scroll that keeps it in sight is smooth too and runs against it, so where it is seen on the screen is the two together */
+    const written = (await framesOf(tab)).filter(([, slide]) => Math.abs(slide) > 0.5);
     // it is seen on its way for about 200ms (the frames between its first and last step)
     expect(written.length).toBeGreaterThan(3);
     expect((written.at(-1)?.[0] ?? 0) - (written[0]?.[0] ?? 0)).toBeGreaterThan(100);

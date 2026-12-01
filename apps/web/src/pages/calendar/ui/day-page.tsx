@@ -22,8 +22,9 @@ import { m } from "~/shared/i18n/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
+import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
-import { Follow } from "~/shared/ui/motion/index.ts";
+import { Collapse, Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayLines } from "../model/use-day-lines.ts";
@@ -58,6 +59,9 @@ import { DAY_FRAME } from "./day-pending.tsx";
 
 /** What names the door to the look back, for the focus to come back to when the day is. */
 const FACE_OPENER = "face-spot";
+
+/** A window the soft keyboard leaves lower than this has no room for the head of the day and a line: the head folds while it is up. */
+const TOO_LOW_TO_TYPE = 480;
 
 /**
  * The day tab. The head names the week and steps it, the week's seven days are pressed to open one (a face under a day
@@ -152,6 +156,8 @@ export function DayPage({
 
   const placing = useDayPlacing(date, lines, () => setAdded((count) => count + 1));
   const [askRoom, setAskRoom] = useAskRoom();
+  /* the keyboard was the person's doing: the week and its strip fold away in 200ms for the line that is written in a low window, and come back with it */
+  const headFolded = useKeyboardUp() && window.innerHeight < TOO_LOW_TO_TYPE;
   /* the page is a screen of its own: the opener is named first, so the focus is back on it when the day is */
   const open = (to: NavigateOptions, opener: string): void => {
     remember(opener);
@@ -280,10 +286,14 @@ export function DayPage({
       className={embedded ? "relative flex h-full min-h-0 flex-1 flex-col" : DAY_FRAME}
     >
       <div inert={scene.text !== undefined} className="relative flex min-h-0 flex-1 flex-col">
-        {!embedded && week}
-        {/* the first screen of the app offers the home screen, where it is closed with one press */}
-        {!embedded && <InstallGuide className="shrink-0 px-page pt-2" />}
-        {!embedded && <WeekStrip date={date} onPick={goTo} {...placing.days} />}
+        {!embedded && (
+          <Collapse show={!headFolded} opens={0.2} closes={0.2}>
+            {week}
+            {/* the first screen of the app offers the home screen, where it is closed with one press */}
+            <InstallGuide className="shrink-0 px-page pt-2" />
+            <WeekStrip date={date} onPick={goTo} {...placing.days} />
+          </Collapse>
+        )}
         <DateLine
           date={date}
           holiday={holiday}

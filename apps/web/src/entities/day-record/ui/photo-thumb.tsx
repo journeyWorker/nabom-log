@@ -22,8 +22,8 @@ interface Unread {
  * where the tile has the room, the words of why: no connection (the photo is on the server and shows when the
  * connection is back) or it could not be opened. Each time the connection comes back the picture is asked for again, as
  * a new element: the browser does not ask again for one that failed. `size` is a circle-sized
- * square from the list of sizes, `fill` for the width of what holds it, or `natural` for the picture as it is, as large
- * as what holds it lets it be.
+ * square from the list of sizes, `fill` for the width of what holds it, or `natural` for the big picture as large as
+ * what holds it lets it be, with the small one under it until the big one has come (the way a picture comes in steps).
  */
 export function PhotoThumb({
   photoId,
@@ -41,15 +41,20 @@ export function PhotoThumb({
   readonly alt?: string;
   readonly className?: string;
 }) {
+  const viewer = useViewer().data?.id;
   const local = usePendingPhotoUrl(
-    useViewer().data?.id,
+    viewer,
     photoId,
     variant === "image" ? "image" : "thumbnail",
     waiting,
   );
+  /* the small picture of a waiting photo, under its big one while that is read (`natural`) */
+  const small = usePendingPhotoUrl(viewer, photoId, "thumbnail", waiting && size === "natural");
   const returns = useConnectionReturns();
   const src = waiting ? local : photoFileUrl(photoId, variant);
   const [unread, setUnread] = useState<Unread | undefined>(undefined);
+  /* the address of the big picture that has come (`natural`): it is shown over the small one from then */
+  const [loaded, setLoaded] = useState<string | undefined>(undefined);
   const square =
     size === "natural"
       ? "w-40 aspect-square"
@@ -81,20 +86,53 @@ export function PhotoThumb({
       </span>
     );
   }
+  /* the big picture over the small one, which the album and the day have shown already (the browser keeps it): the small
+     one is there at once, as large as the big one will be, and the big one comes over it in 150ms when it has come, in
+     the same box, so nothing moves */
+  if (size === "natural") {
+    const under = waiting ? small : photoFileUrl(photoId, "thumbnail");
+    const sharp = loaded === src;
+    return (
+      <span data-slot="photo-large" className={cx("relative block size-full", className)}>
+        {under !== undefined && (
+          <img
+            src={under}
+            alt=""
+            aria-hidden
+            decoding="async"
+            draggable={false}
+            className="absolute inset-0 size-full object-contain"
+          />
+        )}
+        <img
+          src={src}
+          alt={alt ?? ""}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          onLoad={() => {
+            setUnread(undefined);
+            setLoaded(src);
+          }}
+          onError={() => setUnread({ src, offline: !navigator.onLine, returns })}
+          className={cx(
+            "absolute inset-0 size-full object-contain transition-opacity duration-fast ease-out motion-reduce:transition-none",
+            sharp ? "opacity-100" : "opacity-0",
+          )}
+        />
+      </span>
+    );
+  }
   return (
     <img
       src={src}
       alt={alt ?? ""}
-      loading={size === "natural" ? "eager" : "lazy"}
+      loading="lazy"
       decoding="async"
       draggable={false}
       onLoad={() => setUnread(undefined)}
       onError={() => setUnread({ src, offline: !navigator.onLine, returns })}
-      className={
-        size === "natural"
-          ? cx("max-h-full max-w-full rounded-chip object-contain", className)
-          : cx(box, "object-cover")
-      }
+      className={cx(box, "object-cover")}
     />
   );
 }

@@ -1,15 +1,18 @@
 import { reorderPart, SOMEDAY_LIST } from "@nabom/domain";
 import { useState, type ReactNode } from "react";
 import { m } from "~/shared/i18n/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { useOnline, useWindowClass } from "~/shared/lib/window/index.ts";
 import { IconPlus } from "~/shared/ui/art/index.ts";
 import { AddLine, Button, Item, ReorderList, type Outside } from "~/shared/ui/index.ts";
-import { isRedDay, UPCOMING_ROWS, UpcomingSheet } from "~/features/upcoming-days/index.ts";
-import { daysUntil, useEvents } from "../model/use-events.ts";
+import {
+  isRedDay,
+  UPCOMING_ROWS,
+  UpcomingLine,
+  UpcomingSheet,
+} from "~/features/upcoming-days/index.ts";
+import { useEvents } from "../model/use-events.ts";
 import { useSomedayItems, type SomedayItem } from "../model/use-someday-items.ts";
-import { EventCard } from "./event-card.tsx";
 import { useListOrder, useScheduleActions } from "~/entities/plan-item/index.ts";
 import type { Carried } from "../model/use-carry.ts";
 import { DoneFold } from "./done-fold.tsx";
@@ -136,8 +139,8 @@ export function TodoList({
               rowClassName={`bg-card ${TILE}`}
             >
               {(card) => (
-                <EventCard
-                  card={card}
+                <UpcomingLine
+                  line={card}
                   onOpen={() => onOpenEvent(card.page?.id, card.page?.on ?? card.day)}
                 />
               )}
@@ -229,16 +232,9 @@ export function TodoList({
       <UpcomingSheet
         open={allOpen}
         onOpenChange={setAllOpen}
-        nearestKey={events.nearestKey}
         onReorder={events.order.reorder}
-        days={(cards ?? []).map((card) => ({
-          key: card.key,
-          date: card.day,
-          title: card.title,
-          away: Math.max(0, daysUntil(card, todayOf())),
-          card,
-        }))}
-        onOpen={({ card }) => {
+        days={cards ?? []}
+        onOpen={(card) => {
           setAllOpen(false);
           onOpenEvent(card.page?.id, card.page?.on ?? card.day);
         }}

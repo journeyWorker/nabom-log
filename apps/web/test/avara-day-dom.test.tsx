@@ -69,7 +69,7 @@ scenario(
 
 scenario(
   "app.design.75",
-  "the days to come open from the calendar's head as a line of days: each day's title over its chip with the weekday and D-n",
+  "the days to come open from the calendar's head as the lines of the 할 일 tab's card: each day's title over its weekday, and D-n at the end (C-7)",
   async () => {
     at(12);
     dayHolds("2026-12-12", [plan("2026-12-12", "엄마 생신", { category: "anniversary" })]);

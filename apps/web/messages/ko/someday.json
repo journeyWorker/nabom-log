@@ -22,8 +22,6 @@
   "someday_events_title": "다가오는 날",
   "someday_event_line": "이벤트 추가",
   "someday_event_open": "{title}, 이벤트 열기",
-  "someday_event_dday": "D-{days}",
-  "someday_event_today": "오늘",
   "someday_event_going": "진행 중",
   "someday_event_span": "{from} – {to}",
   "someday_event_prep": "준비 {done}/{total}",

@@ -17,7 +17,12 @@ import { AppBar, Button, Columns, MonthSteps } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
-import { awayText, UpcomingSheet, useUpcomingDays } from "~/features/upcoming-days/index.ts";
+import {
+  awayText,
+  lineOf,
+  UpcomingSheet,
+  useUpcomingDays,
+} from "~/features/upcoming-days/index.ts";
 import { DayPage } from "./day-page.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { entryIdOf } from "../model/address.ts";
@@ -171,10 +176,9 @@ export function CalendarPage() {
         <UpcomingSheet
           open={coming}
           onOpenChange={setComing}
-          days={ordered}
-          nearestKey={upcoming[0]?.key}
+          days={ordered.map(lineOf)}
           onReorder={order.reorder}
-          onOpen={(day) => openDay(day.date)}
+          onOpen={(line) => openDay(line.day)}
         />
         <MonthPicker
           open={picking}

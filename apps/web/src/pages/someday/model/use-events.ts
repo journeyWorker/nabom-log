@@ -49,13 +49,6 @@ export interface EventCard {
   readonly unplaced: number;
 }
 
-const daysBetween = (from: LocalDate, to: LocalDate): number =>
-  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
-
-/** How many days from `today` the card's day is: negative once a stretch of days has begun. */
-export const daysUntil = (card: EventCard, today: LocalDate): number =>
-  daysBetween(today, card.day);
-
 /** What names a row in the address `/day/$date/items/$id`: an item's own id, or the series of an occurrence. */
 const pageOf = (entry: Entry): NonNullable<EventCard["page"]> => ({
   id: entry.ref.kind === "item" ? entry.ref.id : entry.ref.seriesId,
@@ -156,8 +149,6 @@ export const useEvents = () => {
   const failed = coming.status === "error" || beyond.isError || preparing.isError;
   return {
     cards,
-    /** The nearest card by date, wherever it stands. */
-    nearestKey: coming.days[0]?.key,
     order: coming.order,
     isError: cards === undefined && failed,
     retry: () => {

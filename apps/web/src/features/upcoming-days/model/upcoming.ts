@@ -1,5 +1,6 @@
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import type { Category } from "~/shared/api/index.ts";
 import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
 
 /** How far ahead the days that are coming are looked for. */
@@ -20,8 +21,38 @@ export interface UpcomingDay {
   readonly entry: Entry | undefined;
 }
 
-const daysBetween = (from: LocalDate, to: LocalDate): number =>
+/** How many days from `from` to `to` (negative when `to` is before). */
+export const daysBetween = (from: LocalDate, to: LocalDate): number =>
   Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+
+/** What a line of the days that are coming needs of one (the card's and the sheet's line, `UpcomingLine`): the calendar gives {@link lineOf} its days, the 할 일 tab gives its cards. */
+export interface UpcomingLineData {
+  readonly key: string;
+  readonly title: string;
+  /** The kind that gives the line its face; none for a red day. */
+  readonly category: Category | undefined;
+  /** The first day: it is before today for a plan over several days that has begun. */
+  readonly day: LocalDate;
+  /** The last day: `day` for one day. */
+  readonly lastDay: LocalDate;
+  /** The to-dos hanging on it, and how many are done. */
+  readonly total: number;
+  readonly done: number;
+  /** Not done and on no day yet: the ones that wait to be put on a day. */
+  readonly unplaced: number;
+}
+
+/** The line of a day the calendar knows: what hangs on it is read by the 할 일 tab only. */
+export const lineOf = (day: UpcomingDay): UpcomingLineData => ({
+  key: day.key,
+  title: day.title,
+  category: day.entry?.category,
+  day: day.date,
+  lastDay: day.lastDate,
+  total: 0,
+  done: 0,
+  unplaced: 0,
+});
 
 /**
  * The days to look forward to, in date order, from today for 30 days: an event (category 이벤트), an important plan

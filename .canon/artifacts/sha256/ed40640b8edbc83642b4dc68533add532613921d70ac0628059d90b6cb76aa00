@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="5" failures="1" errors="0" time="0.042457">
+    <testsuite name="apps/web/test/list-order-dom.test.tsx" timestamp="2026-12-01T10:40:58.296Z" hostname="journeyMac16.local" tests="5" failures="1" errors="0" skipped="4" time="0.042457">
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.16: an order made with no connection &gt; schedule.list-order.16: the last order waiting on the device is the list&apos;s, one the rule refuses is not drawn, and one the device did not keep puts the rows back" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.18: the keyboard&apos;s way where it has no way &gt; schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.20: a red day next to the one row that can move &gt; schedule.list-order.20: with one event and one red day, the event has 아래로 and it puts the red day first, then 위로 brings it back" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.21: a move by a button is said and seen &gt; schedule.list-order.21: after 아래로 a reader hears the row&apos;s new place among all and the row is scrolled into sight" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.29: a list of one row &gt; schedule.list-order.29: a row alone has no handle and no buttons, unless it can be carried out of its list" time="0.041684167">
+            <failure message="expected &lt;span aria-hidden=&quot;true&quot; …(3)&gt;…(1)&lt;/span&gt; to be null" type="AssertionError">
+AssertionError: expected &lt;span aria-hidden=&quot;true&quot; …(3)&gt;…(1)&lt;/span&gt; to be null
+
+- Expected:
+null
+
++ Received:
+&lt;span
+  aria-hidden=&quot;true&quot;
+  class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+  data-slot=&quot;row-grip&quot;
+  data-vaul-no-drag=&quot;&quot;
+&gt;
+  &lt;span
+    aria-hidden=&quot;true&quot;
+    class=&quot;grid grid-cols-2 gap-0.5&quot;
+  &gt;
+    &lt;span
+      class=&quot;size-1 rounded-full bg-current&quot;
+    /&gt;
+    &lt;span
+      class=&quot;size-1 rounded-full bg-current&quot;
+    /&gt;
+    &lt;span
+      class=&quot;size-1 rounded-full bg-current&quot;
+    /&gt;
+    &lt;span
+      class=&quot;size-1 rounded-full bg-current&quot;
+    /&gt;
+    &lt;span
+      class=&quot;size-1 rounded-full bg-current&quot;
+    /&gt;
+    &lt;span
+      class=&quot;size-1 rounded-full bg-current&quot;
+    /&gt;
+  &lt;/span&gt;
+&lt;/span&gt;
+
+ ❯ apps/web/test/list-order-dom.test.tsx:165:57
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

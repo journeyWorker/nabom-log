@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.25: the folded line over the hours names the open plans in the day's order > schedule.list-order.25: the folded line over the hours names the open plans in the day's order",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-browser.xml",
+      "sha256": "4df414b31d418406c7f6b524c2cfc2a266c6e3a6e9bde8fce8501cc4cf1ef887"
+    }
+  ],
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 114,
+  "scenario_id": "schedule.list-order.25",
+  "schema": 1,
+  "staging_id": "653cc922",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

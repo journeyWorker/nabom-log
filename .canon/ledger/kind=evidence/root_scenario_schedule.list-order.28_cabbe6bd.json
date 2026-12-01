@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.28: a row carried to the edge of a long day > schedule.list-order.28: at 384px a day of 28 rows follows the finger held at its foot, and the row let go there is its last, in sight; held at its head, the row let go is among its first",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-browser.xml",
+      "sha256": "4df414b31d418406c7f6b524c2cfc2a266c6e3a6e9bde8fce8501cc4cf1ef887"
+    }
+  ],
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 117,
+  "scenario_id": "schedule.list-order.28",
+  "schema": 1,
+  "staging_id": "9c2e31dd",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

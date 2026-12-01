@@ -1,0 +1,101 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: with a connection a write that goes up as it is pressed never makes a status",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a screen that draws what was last seen says it in the sheet, once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: an app out of date is a line with 새로 열기",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the slot is a press target of 44px at least, a button that opens a dialog",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    },
+    {
+      "case": "app.design.30: a reader is told once when the status changes, and not again while it stays > app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    }
+  ],
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 452,
+  "scenario_id": "app.design.30",
+  "schema": 1,
+  "staging_id": "846df034",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

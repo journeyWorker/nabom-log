@@ -209,3 +209,113 @@ Feature: schedule list-order
     Given 줄을 목록 밖에 놓을 수 있는 목록이 실제 Chrome에 열려 있다
     When 줄을 끄는 동안 읽기가 들어와 목록에 줄이 하나 더해지고, 줄을 목록 밖에 놓거나 제자리에 놓거나 다음 줄 아래에 놓는다
     Then 밖에 놓으면 그 놓기만 일어나고 순서 쓰기는 없으며 제자리에 놓아도 없고 다음 줄 아래에 놓으면 읽기로 더해진 줄까지 든 순서가 한 번 나간다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:09:28Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F5
+  @schedule.list-order.20
+  Scenario: 다가오는 날에 이벤트 하나와 빨간 날 하나만 있어도 이벤트에 아래로가 있고 누르면 빨간 날 뒤로 간다
+    Given 다가오는 날 목록에 끌 수 있는 이벤트 하나와 빨간 날 하나만 이벤트, 빨간 날 순서로 있다
+    When 이벤트의 아래로를 누르고 이어서 위로를 누른다
+    Then 처음에는 이벤트에 아래로만 있고 빨간 날에는 단추가 없으며 아래로를 누르면 빨간 날이 첫째가 되고 위로를 누르면 처음 순서로 돌아온다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:09:37Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:happy
+  @flow:day-list-order.F5
+  @schedule.list-order.21
+  Scenario: 위로·아래로로 옮기면 그 줄의 새 자리를 몇 개 중 몇 번째로 읽어 주고 그 줄이 화면 안에 선다
+    Given 줄 넷이 있는 목록이 열려 있고 읽어 주는 자리는 비어 있다
+    When 둘째 줄의 아래로를 누른다
+    Then 읽어 주는 자리가 그 줄 이름과 4개 중 3번째를 말하고 그 줄이 화면 안으로 스크롤된다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:09:42Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.22
+  Scenario: 넓은 화면에서 언젠가 줄을 하루 목록 위로 들면 끝에 놓기 점선 자리가, 작은 달력의 날 위로 들면 그 칸에 점선 윤곽이 서고 들린 카드는 그 자리를 가리지 않는다
+    Given 1440px 하루 목록 보기와 1280px 할 일 탭이 실제 Chrome에 열려 있다
+    When 언젠가 줄을 손잡이로 들어 하루 목록 위에 머물고, 할 일 탭에서는 작은 달력의 날 위에 머문다
+    Then 하루 목록 끝에 끝에 놓기 점선 자리가 서고 들린 카드는 손가락 위에 있으며, 달력에서는 그 날 칸에 점선 윤곽이 서고 들린 카드는 그 칸 위쪽 바깥에 선다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:09:49Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F6
+  @schedule.list-order.23
+  Scenario: 하루 목록에 놓은 언젠가 줄은 목록 끝에 서고 그 줄까지 스크롤되어 표시되며 토스트가 가리지 않는다
+    Given 1440px 하루 목록 보기가 실제 Chrome에 열려 있다
+    When 언젠가 줄을 손잡이로 들어 하루 목록 위에서 놓는다
+    Then 그 줄이 목록 끝에 서고 하루가 그 줄까지 스크롤되어 줄이 표시되며 토스트는 그 줄을 덮지 않고 끝에 놓기 자리는 사라진다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:09:55Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F4
+  @schedule.list-order.24
+  Scenario: 마우스로 언젠가 줄의 손잡이를 잡아 하루 위로 끄는 동안과 놓은 뒤에 페이지 글자가 선택되지 않는다
+    Given 1440px 하루 목록 보기와 오른쪽 언젠가 단이 실제 Chrome에 열려 있다
+    When 언젠가 줄의 손잡이를 마우스로 잡아 하루 위를 지나 끌다가 앱 머리 위에서 놓는다
+    Then 끄는 동안과 놓은 뒤 모두 선택된 글자가 없고 페이지의 글자 선택 막음은 풀린다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:10:01Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F4
+  @schedule.list-order.25
+  Scenario: 시간표 위에 붙는 접힌 줄은 남은 일을 그날의 순서로 잇는다
+    Given 390px 하루 시간표 보기에 아직 하지 않은 시간 없는 일 둘이 적은 순서로 있다
+    When 뒤의 일을 위로로 앞의 일 위에 올리고 시간표를 스크롤해 접힌 줄을 띄운다
+    Then 접힌 줄이 두 일을 바꾼 순서로 잇는다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:10:07Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F4
+  @schedule.list-order.26
+  Scenario: 390px에서 저녁 물음 카드가 떠 있으면 목록 끝 줄과 적는 줄을 카드 위로 스크롤해 꺼낼 수 있다
+    Given 오늘 저녁 일곱 시 반이고 감정을 남기지 않은 오늘의 하루 목록이 390px로 열려 저녁 물음 카드가 떠 있다
+    When 하루를 끝까지 스크롤한다
+    Then 일정 추가 줄의 아래 끝이 물음 카드의 위 끝보다 위에 있다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:10:13Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F6
+  @schedule.list-order.27
+  Scenario: 날짜에 놓기의 작은 달력 아래 끝에 날 없이 다음 달 이름만 걸리지 않는다
+    Given 1280px 할 일 탭의 날짜에 놓기 단에 작은 달력이 열려 있다
+    When 달력 창을 본다
+    Then 창 안에 보이는 다음 달 이름 아래에는 그 달 첫 주가 절반 넘게 보이거나 이름이 창 밖에 있다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:40:29Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F4
+  @schedule.list-order.28
+  Scenario: 28줄인 하루에서 줄을 들고 아래 끝이나 위 끝에 머물면 하루가 따라 스크롤되고 놓은 줄은 그 끝 자리에 화면 안에 선다
+    Given 384px 하루 목록 보기에 줄이 28개 넘게 있고 맨 위가 보인다
+    When 첫 줄을 손잡이로 들어 하루의 아래 끝에 떨며 머물다 놓고, 이어서 끝 줄을 들어 위 끝에 머물다 놓는다
+    Then 하루가 끝까지 스크롤되고 놓은 줄은 끝에서 세 번째 안에 화면 안에 서며, 위 끝에서는 하루가 맨 위까지 스크롤되고 놓은 줄은 처음 세 줄 안에 선다
+
+  # canon: {"schema":1,"at":"2026-12-01T10:40:35Z","actor":{"agent_id":"ListOrder2","role":"implementer","session_id":"order-review"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F4
+  @schedule.list-order.29
+  Scenario: 줄이 하나뿐인 목록에는 손잡이도 위로·아래로도 없고 목록 밖으로 나를 수 있는 줄에는 손잡이가 있다
+    Given 줄이 하나뿐인 목록과, 줄이 하나뿐이지만 목록 밖으로 나를 수 있는 목록이 있다
+    When 두 목록을 본다
+    Then 앞 목록의 줄에는 손잡이도 위로·아래로도 없고 뒤 목록의 줄에는 손잡이가 있다

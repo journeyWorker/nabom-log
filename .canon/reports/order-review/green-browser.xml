@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="90.475819207">
+    <testsuite name="apps/web/test/list-order-browser.test.ts" timestamp="2026-12-01T10:51:30.701Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="61.020731916">
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again" time="13.02231625">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.11: Tab reaches the first row&apos;s 아래로 and Enter moves it one down, the focus staying on it" time="1.255303583">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the days that are coming &gt; schedule.list-order.12: a red day has no handle and no buttons in the sheet; the events and plans have both" time="1.552375">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, carried out it widens nothing that scrolls, and let go on an hour is put at that hour" time="7.753322875">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.14: a row let go where nothing is goes back and nothing changes" time="5.077034625">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.15: at 384px a row of 언젠가 has its handle, and carried it changes the order" time="5.046230375">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.22: at 1440px a row of 언젠가 over the day&apos;s list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither &gt; schedule.list-order.22: at 1440px a row of 언젠가 over the day&apos;s list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither" time="8.200702542">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.23: at 1440px a row of 언젠가 let go on the day&apos;s list is its last, scrolled to and marked, and the toast is not over it &gt; schedule.list-order.23: at 1440px a row of 언젠가 let go on the day&apos;s list is its last, scrolled to and marked, and the toast is not over it" time="4.251556958">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.24: a row of 언젠가 taken by its handle with the mouse selects no text of the page, carried over the day or let go &gt; schedule.list-order.24: a row of 언젠가 taken by its handle with the mouse selects no text of the page, carried over the day or let go" time="3.120715833">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.25: the folded line over the hours names the open plans in the day&apos;s order &gt; schedule.list-order.25: the folded line over the hours names the open plans in the day&apos;s order" time="1.7601385">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.26: at 390px with the evening question floating, the day&apos;s last row and its writing line are scrolled clear of it &gt; schedule.list-order.26: at 390px with the evening question floating, the day&apos;s last row and its writing line are scrolled clear of it" time="5.491622208">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.27: the small month of the place column has no month&apos;s name alone at its foot &gt; schedule.list-order.27: the small month of the place column has no month&apos;s name alone at its foot" time="2.090217">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-qa-browser.test.ts" timestamp="2026-12-01T10:51:30.704Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="29.455087291">
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.28: a row carried to the edge of a long day &gt; schedule.list-order.28: at 384px a day of 28 rows follows the finger held at its foot, and the row let go there is its last, in sight; held at its head, the row let go is among its first" time="27.087192458">
+        </testcase>
+    </testsuite>
+</testsuites>

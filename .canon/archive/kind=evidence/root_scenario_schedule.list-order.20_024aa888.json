@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:18:24.526234Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.20: a red day next to the one row that can move > schedule.list-order.20: with one event and one red day, the event has 아래로 and it puts the red day first, then 위로 brings it back",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/reports/order-review/red-unit.xml",
+      "sha256": "8c811d7623bd582e43ae467b943ac09f88d810c6140787de99ad454a83ab9836"
+    }
+  ],
+  "code_tree": "dbe8757b5a2072f42e50c24ffd508d2b3be9b026",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/red-unit.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 90,
+  "scenario_id": "schedule.list-order.20",
+  "schema": 1,
+  "staging_id": "07cc785f",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

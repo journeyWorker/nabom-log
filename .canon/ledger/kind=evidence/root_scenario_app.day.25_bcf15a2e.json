@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts > app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    }
+  ],
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 282,
+  "scenario_id": "app.day.25",
+  "schema": 1,
+  "staging_id": "676e3bc0",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

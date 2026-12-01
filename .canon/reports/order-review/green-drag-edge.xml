@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="8.716780084">
+    <testsuite name="apps/web/test/drag-edge-browser.test.ts" timestamp="2026-12-01T10:36:15.398Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="8.716780084">
+        <testcase classname="apps/web/test/drag-edge-browser.test.ts" name="app.place.11: a row carried to the bottom edge of the hours &gt; app.place.11: a stay of two seconds at the edge moves the hours one hour at most, and a lifted finger stops them" time="7.243924125">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="18.970601667">
+    <testsuite name="apps/web/test/list-order-qa-browser.test.ts" timestamp="2026-12-01T10:41:18.077Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="18.970601667">
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.28: a row carried to the edge of a long day &gt; schedule.list-order.28: at 384px a day of 28 rows follows the finger held at its foot, and the row let go there is its last, in sight; held at its head, the row let go is among its first" time="16.641429292">
+            <failure message="expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/test/list-order-qa-browser.test.ts:71:22
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,1127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="2" errors="0" time="0.305745208">
+    <testsuite name="apps/web/test/list-order-dom.test.tsx" timestamp="2026-12-01T10:11:21.125Z" hostname="journeyMac16.local" tests="4" failures="2" errors="0" skipped="0" time="0.305745208">
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.16: an order made with no connection &gt; schedule.list-order.16: the last order waiting on the device is the list&apos;s, one the rule refuses is not drawn, and one the device did not keep puts the rows back" time="0.141930375">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.18: the keyboard&apos;s way where it has no way &gt; schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it" time="0.044082">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.20: a red day next to the one row that can move &gt; schedule.list-order.20: with one event and one red day, the event has 아래로 and it puts the red day first, then 위로 brings it back" time="0.052169417">
+            <failure message="Unable to find an accessible element with the role &quot;button&quot; and name &quot;케이크 예약 아래로&quot;
+
+Here are the accessible roles:
+
+  list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;a&quot;
+    data-name=&quot;a&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;b&quot;
+    data-name=&quot;b&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;c&quot;
+    data-name=&quot;c&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;a 아래로&quot;:
+  &lt;button
+    aria-label=&quot;a 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;b 위로&quot;:
+  &lt;button
+    aria-label=&quot;b 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;b 아래로&quot;:
+  &lt;button
+    aria-label=&quot;b 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;c 위로&quot;:
+  &lt;button
+    aria-label=&quot;c 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  --------------------------------------------------list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;여행&quot;
+    data-name=&quot;여행&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;holiday:2026-12-25&quot;
+    data-name=&quot;holiday:2026-12-25&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;생일&quot;
+    data-name=&quot;생일&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;여행 아래로&quot;:
+  &lt;button
+    aria-label=&quot;여행 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;생일 위로&quot;:
+  &lt;button
+    aria-label=&quot;생일 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  --------------------------------------------------list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;케이크 예약&quot;
+    data-name=&quot;케이크 예약&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;holiday:2026-12-25&quot;
+    data-name=&quot;holiday:2026-12-25&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;ul
+      class=&quot;flex flex-col&quot;
+      style=&quot;overflow-anchor: none;&quot;
+    &gt;
+      &lt;li
+        class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+        data-key=&quot;a&quot;
+        data-name=&quot;a&quot;
+        data-slot=&quot;reorder-row&quot;
+        style=&quot;z-index: unset; transform: none;&quot;
+        tabindex=&quot;0&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+          data-slot=&quot;row-grip&quot;
+          data-vaul-no-drag=&quot;&quot;
+        &gt;
+          &lt;span
+            aria-hidden=&quot;true&quot;
+            class=&quot;grid grid-cols-2 gap-0.5&quot;
+          &gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span&gt;
+          a
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+        &gt;
+          &lt;button
+            aria-label=&quot;a 아래로&quot;
+            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+            data-move=&quot;down&quot;
+            data-slot=&quot;button&quot;
+            type=&quot;button&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              focusable=&quot;false&quot;
+              height=&quot;24&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;24&quot;
+              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+            &gt;
+              &lt;g
+                fill=&quot;none&quot;
+                stroke=&quot;currentColor&quot;
+                stroke-linecap=&quot;round&quot;
+                stroke-linejoin=&quot;round&quot;
+                stroke-width=&quot;2&quot;
+              &gt;
+                &lt;path
+                  d=&quot;M12 5V19M6 13L12 19L18 13&quot;
+                /&gt;
+              &lt;/g&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li
+        class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+        data-key=&quot;b&quot;
+        data-name=&quot;b&quot;
+        data-slot=&quot;reorder-row&quot;
+        style=&quot;z-index: unset; transform: none;&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+          data-slot=&quot;row-grip&quot;
+          data-vaul-no-drag=&quot;&quot;
+        &gt;
+          &lt;span
+            aria-hidden=&quot;true&quot;
+            class=&quot;grid grid-cols-2 gap-0.5&quot;
+          &gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span&gt;
+          b
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+        &gt;
+          &lt;button
+            aria-label=&quot;b 위로&quot;
+            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-mu..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;button&quot; and name &quot;케이크 예약 아래로&quot;
+
+Here are the accessible roles:
+
+  list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;a&quot;
+    data-name=&quot;a&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;b&quot;
+    data-name=&quot;b&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;c&quot;
+    data-name=&quot;c&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;a 아래로&quot;:
+  &lt;button
+    aria-label=&quot;a 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;b 위로&quot;:
+  &lt;button
+    aria-label=&quot;b 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;b 아래로&quot;:
+  &lt;button
+    aria-label=&quot;b 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;c 위로&quot;:
+  &lt;button
+    aria-label=&quot;c 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  --------------------------------------------------list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;여행&quot;
+    data-name=&quot;여행&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;holiday:2026-12-25&quot;
+    data-name=&quot;holiday:2026-12-25&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;생일&quot;
+    data-name=&quot;생일&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;여행 아래로&quot;:
+  &lt;button
+    aria-label=&quot;여행 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;생일 위로&quot;:
+  &lt;button
+    aria-label=&quot;생일 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  --------------------------------------------------list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;케이크 예약&quot;
+    data-name=&quot;케이크 예약&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;holiday:2026-12-25&quot;
+    data-name=&quot;holiday:2026-12-25&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;ul
+      class=&quot;flex flex-col&quot;
+      style=&quot;overflow-anchor: none;&quot;
+    &gt;
+      &lt;li
+        class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+        data-key=&quot;a&quot;
+        data-name=&quot;a&quot;
+        data-slot=&quot;reorder-row&quot;
+        style=&quot;z-index: unset; transform: none;&quot;
+        tabindex=&quot;0&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+          data-slot=&quot;row-grip&quot;
+          data-vaul-no-drag=&quot;&quot;
+        &gt;
+          &lt;span
+            aria-hidden=&quot;true&quot;
+            class=&quot;grid grid-cols-2 gap-0.5&quot;
+          &gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span&gt;
+          a
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+        &gt;
+          &lt;button
+            aria-label=&quot;a 아래로&quot;
+            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+            data-move=&quot;down&quot;
+            data-slot=&quot;button&quot;
+            type=&quot;button&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              focusable=&quot;false&quot;
+              height=&quot;24&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;24&quot;
+              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+            &gt;
+              &lt;g
+                fill=&quot;none&quot;
+                stroke=&quot;currentColor&quot;
+                stroke-linecap=&quot;round&quot;
+                stroke-linejoin=&quot;round&quot;
+                stroke-width=&quot;2&quot;
+              &gt;
+                &lt;path
+                  d=&quot;M12 5V19M6 13L12 19L18 13&quot;
+                /&gt;
+              &lt;/g&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li
+        class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+        data-key=&quot;b&quot;
+        data-name=&quot;b&quot;
+        data-slot=&quot;reorder-row&quot;
+        style=&quot;z-index: unset; transform: none;&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+          data-slot=&quot;row-grip&quot;
+          data-vaul-no-drag=&quot;&quot;
+        &gt;
+          &lt;span
+            aria-hidden=&quot;true&quot;
+            class=&quot;grid grid-cols-2 gap-0.5&quot;
+          &gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+            &lt;span
+              class=&quot;size-1 rounded-full bg-current&quot;
+            /&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span&gt;
+          b
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+        &gt;
+          &lt;button
+            aria-label=&quot;b 위로&quot;
+            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-mu...
+ ❯ Object.getElementError node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ apps/web/test/list-order-dom.test.tsx:103:16
+ ❯ node_modules/.bun/@testing-library+react@16.3.3+442c49556c7d9998/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.development.js:890:22
+ ❯ node_modules/.bun/@testing-library+react@16.3.3+442c49556c7d9998/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ apps/web/test/list-order-dom.test.tsx:101:11
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.21: a move by a button is said and seen &gt; schedule.list-order.21: after 아래로 a reader hears the row&apos;s new place among all and the row is scrolled into sight" time="0.065790584">
+            <failure message="Unable to find an accessible element with the role &quot;status&quot;
+
+Here are the accessible roles:
+
+  list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;물 마시기&quot;
+    data-name=&quot;물 마시기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;장보기&quot;
+    data-name=&quot;장보기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;빨래 개기&quot;
+    data-name=&quot;빨래 개기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;책 반납하기&quot;
+    data-name=&quot;책 반납하기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;물 마시기 아래로&quot;:
+  &lt;button
+    aria-label=&quot;물 마시기 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;장보기 위로&quot;:
+  &lt;button
+    aria-label=&quot;장보기 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;장보기 아래로&quot;:
+  &lt;button
+    aria-label=&quot;장보기 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;빨래 개기 위로&quot;:
+  &lt;button
+    aria-label=&quot;빨래 개기 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;빨래 개기 아래로&quot;:
+  &lt;button
+    aria-label=&quot;빨래 개기 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;책 반납하기 위로&quot;:
+  &lt;button
+    aria-label=&quot;책 반납하기 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;div&gt;
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  &gt;
+    &lt;li
+      class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+      data-key=&quot;물 마시기&quot;
+      data-name=&quot;물 마시기&quot;
+      data-slot=&quot;reorder-row&quot;
+      style=&quot;z-index: unset; transform: none;&quot;
+      tabindex=&quot;0&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+        data-slot=&quot;row-grip&quot;
+        data-vaul-no-drag=&quot;&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;grid grid-cols-2 gap-0.5&quot;
+        &gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;
+        물 마시기
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+      &gt;
+        &lt;button
+          aria-label=&quot;물 마시기 아래로&quot;
+          class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+          data-move=&quot;down&quot;
+          data-slot=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;24&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;24&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;path
+                d=&quot;M12 5V19M6 13L12 19L18 13&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li
+      class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+      data-key=&quot;장보기&quot;
+      data-name=&quot;장보기&quot;
+      data-slot=&quot;reorder-row&quot;
+      style=&quot;z-index: unset; transform: none;&quot;
+      tabindex=&quot;-1&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+        data-slot=&quot;row-grip&quot;
+        data-vaul-no-drag=&quot;&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;grid grid-cols-2 gap-0.5&quot;
+        &gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;
+        장보기
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+      &gt;
+        &lt;button
+          aria-label=&quot;장보기 위로&quot;
+          class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+          data-move=..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;status&quot;
+
+Here are the accessible roles:
+
+  list:
+
+  Name &quot;&quot;:
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  listitem:
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;물 마시기&quot;
+    data-name=&quot;물 마시기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;0&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;장보기&quot;
+    data-name=&quot;장보기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;빨래 개기&quot;
+    data-name=&quot;빨래 개기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;li
+    class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+    data-key=&quot;책 반납하기&quot;
+    data-name=&quot;책 반납하기&quot;
+    data-slot=&quot;reorder-row&quot;
+    style=&quot;z-index: unset; transform: none;&quot;
+    tabindex=&quot;-1&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;물 마시기 아래로&quot;:
+  &lt;button
+    aria-label=&quot;물 마시기 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;장보기 위로&quot;:
+  &lt;button
+    aria-label=&quot;장보기 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;장보기 아래로&quot;:
+  &lt;button
+    aria-label=&quot;장보기 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;빨래 개기 위로&quot;:
+  &lt;button
+    aria-label=&quot;빨래 개기 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;빨래 개기 아래로&quot;:
+  &lt;button
+    aria-label=&quot;빨래 개기 아래로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;down&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;책 반납하기 위로&quot;:
+  &lt;button
+    aria-label=&quot;책 반납하기 위로&quot;
+    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+    data-move=&quot;up&quot;
+    data-slot=&quot;button&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;div&gt;
+  &lt;ul
+    class=&quot;flex flex-col&quot;
+    style=&quot;overflow-anchor: none;&quot;
+  &gt;
+    &lt;li
+      class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+      data-key=&quot;물 마시기&quot;
+      data-name=&quot;물 마시기&quot;
+      data-slot=&quot;reorder-row&quot;
+      style=&quot;z-index: unset; transform: none;&quot;
+      tabindex=&quot;0&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+        data-slot=&quot;row-grip&quot;
+        data-vaul-no-drag=&quot;&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;grid grid-cols-2 gap-0.5&quot;
+        &gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;
+        물 마시기
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+      &gt;
+        &lt;button
+          aria-label=&quot;물 마시기 아래로&quot;
+          class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+          data-move=&quot;down&quot;
+          data-slot=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;24&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;24&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;path
+                d=&quot;M12 5V19M6 13L12 19L18 13&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li
+      class=&quot;relative flex items-center bg-background transition-shadow duration-instant&quot;
+      data-key=&quot;장보기&quot;
+      data-name=&quot;장보기&quot;
+      data-slot=&quot;reorder-row&quot;
+      style=&quot;z-index: unset; transform: none;&quot;
+      tabindex=&quot;-1&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+        data-slot=&quot;row-grip&quot;
+        data-vaul-no-drag=&quot;&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;grid grid-cols-2 gap-0.5&quot;
+        &gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+          &lt;span
+            class=&quot;size-1 rounded-full bg-current&quot;
+          /&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;
+        장보기
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay&quot;
+      &gt;
+        &lt;button
+          aria-label=&quot;장보기 위로&quot;
+          class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+          data-move=...
+ ❯ Object.getElementError node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ apps/web/test/list-order-dom.test.tsx:135:19
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

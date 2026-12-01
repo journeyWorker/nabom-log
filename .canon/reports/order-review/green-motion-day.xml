@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="6.936516833">
+    <testsuite name="apps/web/test/motion-day-browser.test.ts" timestamp="2026-12-01T10:36:23.258Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="6.936516833">
+        <testcase classname="apps/web/test/motion-day-browser.test.ts" name="app.motion.12: a press on a circle of the day tab rolls the number it changes &gt; app.motion.12: the done number comes up from below, rests by 250ms, goes back down when pressed again, and the date line holds" time="5.350335708">
+        </testcase>
+    </testsuite>
+</testsuites>

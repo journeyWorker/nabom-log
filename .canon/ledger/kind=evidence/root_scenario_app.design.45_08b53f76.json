@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "app.design.45: 끝낸 일정의 스티커는 종류와 상관없이 초록 하나이고 시간 없는 줄과 달력 칸과 회고에서 같다 > app.design.45: 끝낸 일정의 스티커는 종류와 상관없이 초록 하나이고 시간 없는 줄과 달력 칸과 회고에서 같다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    }
+  ],
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 465,
+  "scenario_id": "app.design.45",
+  "schema": 1,
+  "staging_id": "3ff54a91",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

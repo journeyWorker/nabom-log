@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:41:20.745981Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.29: a list of one row > schedule.list-order.29: a row alone has no handle and no buttons, unless it can be carried out of its list",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/reports/order-review/red-unit-29.xml",
+      "sha256": "ed40640b8edbc83642b4dc68533add532613921d70ac0628059d90b6cb76aa00"
+    }
+  ],
+  "code_tree": "335fe02b95a9f9aeb684280a7d2ffbf00f0677b2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/red-unit-29.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 99,
+  "scenario_id": "schedule.list-order.29",
+  "schema": 1,
+  "staging_id": "81ef0b9c",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="10.528454375">
+    <testsuite name="apps/web/test/day-layout-browser.test.ts" timestamp="2026-12-01T10:35:57.166Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="10.528454375">
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.27: the day is one scroll in which the band is as high as it is, and nothing of it is cut &gt; app.day.27: it opens past the band on an hour whose label is whole, the line over the axis brings the scroll back to the band, and after N개 더 every plan is there to be reached whole" time="3.012946917">
+        </testcase>
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.32: the line of now is at the time, and the date line holds at 390, 690 and 859 &gt; app.day.32: the pill and its line share one centre, the date is one line, the summary is not under the weather, and a day of the week is 44px or more" time="4.950533958">
+        </testcase>
+    </testsuite>
+</testsuites>

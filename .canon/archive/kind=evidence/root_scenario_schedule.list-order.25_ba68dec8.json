@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:21:56.596744Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.25: the folded line over the hours names the open plans in the day's order > schedule.list-order.25: the folded line over the hours names the open plans in the day's order",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/reports/order-review/red-browser.xml",
+      "sha256": "b70b2a5895cb7b98722115185a5c5cba9051001e8e447aa02c9fd305378b6213"
+    }
+  ],
+  "code_tree": "d6f2af66955ab55261f09ad56ea22e3ebf5168c8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/red-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 95,
+  "scenario_id": "schedule.list-order.25",
+  "schema": 1,
+  "staging_id": "1165d23a",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

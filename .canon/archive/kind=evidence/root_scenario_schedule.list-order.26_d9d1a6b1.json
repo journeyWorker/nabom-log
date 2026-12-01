@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:30:13.105978Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.26: at 390px with the evening question floating, the day's last row and its writing line are scrolled clear of it > schedule.list-order.26: at 390px with the evening question floating, the day's last row and its writing line are scrolled clear of it",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".canon/reports/order-review/red-browser-26.xml",
+      "sha256": "6944d705daabf776b5b8bfd1b64da317ccc694250ca521a7a6d33f7c7bb44fb3"
+    }
+  ],
+  "code_tree": "202081d74e40a0b23c8d346ecf6f319547545d08",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/red-browser-26.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 98,
+  "scenario_id": "schedule.list-order.26",
+  "schema": 1,
+  "staging_id": "51c6602f",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

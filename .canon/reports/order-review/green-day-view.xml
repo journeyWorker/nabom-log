@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="7.425827833">
+    <testsuite name="apps/web/test/day-view-browser.test.ts" timestamp="2026-12-01T10:36:05.776Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="7.425827833">
+        <testcase classname="apps/web/test/day-view-browser.test.ts" name="schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다 &gt; schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다" time="3.67992825">
+        </testcase>
+        <testcase classname="apps/web/test/day-view-browser.test.ts" name="schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다 &gt; schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다" time="1.916994042">
+        </testcase>
+    </testsuite>
+</testsuites>

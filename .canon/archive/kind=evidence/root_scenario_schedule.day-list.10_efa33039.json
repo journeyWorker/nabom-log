@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:14:26.050447Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다 > schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/day-list-10-red.xml",
+      "sha256": "ae3ed0dcd33421501d03cac66f57ccec84a4fabe45630a5229287baf944a6f63"
+    }
+  ],
+  "code_tree": "f904b5826586f61613b07548c3a7b71724fe2f54",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-10-red.xml"
+  },
+  "evidence_sha": "4cf46c00a9a95055a0fd024e26cbd763f4c2cd08",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "schedule.day-list.10",
+  "schema": 1,
+  "staging_id": "92baa4f2",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

@@ -16,7 +16,7 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
-import { blocks, dayHolds, plan, scenario } from "./support/day-world.ts";
+import { blocks, dayHolds, plan, scenario, daysOpenAsTimetable } from "./support/day-world.ts";
 
 const TITLES = ["하나", "둘", "셋", "넷", "다섯"];
 
@@ -29,6 +29,7 @@ const rowsOf = (day: HTMLElement): ReadonlyArray<HTMLElement> =>
 vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
 
 useApp();
+daysOpenAsTimetable();
 
 /** The 10th of December 2026 at the hour in Seoul (UTC+9). */
 const at = (hour: number): void => {

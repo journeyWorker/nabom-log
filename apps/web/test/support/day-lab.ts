@@ -22,7 +22,7 @@ const freePort = (): Promise<number> =>
   });
 
 export interface DayLab {
-  /** The day screen of today at `width` by `height`, once its band and axis are drawn and the scroll has come to rest. */
+  /** The day screen of today as its hours (`시간표`) at `width` by `height`, once its band and axis are drawn and the scroll has come to rest. */
   readonly open: (width?: number, height?: number) => Promise<Tab>;
   /** The calendar tab (this month) at `width` by `height`, once its six rows are drawn. */
   /** Any page of the app at `width` by `height`, once the calendar in it has drawn and come to rest. */
@@ -41,6 +41,13 @@ export interface DayLab {
   readonly openSomeday: (width: number, height: number) => Promise<Tab>;
   readonly quit: () => Promise<void>;
 }
+
+/**
+ * A script that runs before the app's own: a device that has not chosen how the day is shown has chosen its hours
+ * (`시간표`, D100), the view the tests of the axis are about. A choice made in the page stands across its reloads.
+ */
+export const SHOWS_TIMETABLE =
+  "if (localStorage.getItem('nabom.prefs.v1') === null) localStorage.setItem('nabom.prefs.v1', JSON.stringify({ state: { dayView: 'timetable' }, version: 1 }));";
 
 /** Resolves when `condition` (a JavaScript expression of the page) is true: it is asked again at each frame. */
 export const untilTrue = (tab: Tab, condition: string, within = 20_000): Promise<boolean> =>
@@ -77,6 +84,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       const tab = await browser.newTab();
       tabs.push(tab);
       await tab.viewport(width, height);
+      await tab.beforeLoad(SHOWS_TIMETABLE);
       await tab.goto(`${origin}/day`);
       // the day is drawn (its rows and its axis are there), and the scroll that places the day has come to rest
       await untilTrue(

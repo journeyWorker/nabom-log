@@ -1,7 +1,7 @@
 /**
- * Where on the day's axis a point of the screen is, for a row that is dragged over it: a free place of a time (the hour
- * long outline it would stand in, on a quarter of an hour), the band over the axis (the day, with no time), a day of the
- * small month of the place column (that day, with no time), or nowhere.
+ * Where on the day a point of the screen is, for a row that is dragged over it: a free place of a time on its axis (the
+ * hour long outline it would stand in, on a quarter of an hour), the band over the axis or the day shown as its list (the
+ * day, with no time), a day of the small month of the place column (that day, with no time), or nowhere.
  */
 import {
   AXIS_TOP_ROOM,
@@ -34,10 +34,12 @@ export const landingAt = ({ x, y }: Point): Landing | undefined => {
   const over = cell?.dataset["placeDay"];
   if (over !== undefined) return { kind: "day", day: over };
   const scroller = dayScroller();
-  const axis = document.querySelector<HTMLElement>("[data-slot=time-axis]");
-  if (scroller === null || axis === null) return undefined;
+  if (scroller === null) return undefined;
   const box = scroller.getBoundingClientRect();
   if (x < box.left || x > box.right || y < box.top || y > box.bottom) return undefined;
+  /* the day shown as its list has no hours: a row dropped on it is on the day with no time */
+  const axis = document.querySelector<HTMLElement>("[data-slot=time-axis]");
+  if (axis === null) return { kind: "untimed" };
   const top = axis.getBoundingClientRect().top + AXIS_TOP_ROOM;
   if (y < top) return { kind: "untimed" };
   const minutes = axisStart() + ((y - top) / HOUR_PX) * 60;

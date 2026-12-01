@@ -81,5 +81,8 @@
   "day_week_mood": "{date}, {name}",
   "day_axis": "하루의 시간",
   "day_reload": "다시 불러오기",
-  "day_side_label": "일정 상세"
+  "day_side_label": "일정 상세",
+  "day_view_label": "하루 보기",
+  "day_view_list": "목록",
+  "day_view_timetable": "시간표"
 }

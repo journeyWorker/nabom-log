@@ -8,9 +8,18 @@ import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays } from "~/shared/lib/dates.ts";
 import { openApp, serverIs, theDayAsDrawn, useApp, within } from "./support/dom.tsx";
-import { dayAt, dayHolds, past, plan, scenario, today } from "./support/day-world.ts";
+import {
+  dayAt,
+  dayHolds,
+  past,
+  plan,
+  scenario,
+  today,
+  daysOpenAsTimetable,
+} from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 scenario(
   "app.day.09",

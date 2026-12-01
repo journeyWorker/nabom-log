@@ -15,6 +15,14 @@ export const rowsOn = (entries: ReadonlyArray<Entry>, day: LocalDate): ReadonlyA
 export const countedOn = (rows: ReadonlyArray<Entry>, day: LocalDate): ReadonlyArray<Entry> =>
   rows.filter((entry) => entry.lastOn === day);
 
+/** The time a row of the list says, as its block on the axis says it: when it really was once it is done, else its plan; none for a plan with no time. */
+export const clockOf = (entry: Entry): string | undefined => {
+  if (entry.when?.kind !== "timed") return undefined;
+  return entry.state === "done" && entry.actual !== undefined
+    ? formatClockRange(entry.actual.start, entry.actual.end)
+    : formatClockRange(entry.when.start, entry.when.end);
+};
+
 /** One head and the rows under it; the first group, the plans with no time, has no head. */
 export interface TimeGroup {
   readonly head: string | undefined;

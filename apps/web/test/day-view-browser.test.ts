@@ -1,0 +1,96 @@
+/**
+ * The choice of how the day is shown (`목록`, `시간표`, D100) in a real browser: what jsdom cannot say, since it has no
+ * layout. A change of the view changes the body alone: the head, the week and the date line stay where they are in
+ * every frame, and the mark of the choice glides to the one pressed.
+ */
+import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+
+let lab: DayLab | undefined;
+beforeAll(async () => {
+  lab = await openDayLab();
+}, 120_000);
+afterAll(async () => {
+  await lab?.quit();
+});
+
+interface Frame {
+  readonly at: number;
+  /** The tops of the head, the week's strip, the date and the choice; the left of the mark; the two choices' lefts. */
+  readonly v: ReadonlyArray<number>;
+}
+
+const RADIO = (name: string): string =>
+  `[...document.querySelectorAll("[role=radiogroup] [role=radio]")].find((r) => r.textContent === "${name}")`;
+const MARK = `document.querySelector("[role=radiogroup] [data-slot=glide-mark]")`;
+const READ = `[
+  document.querySelector("main [data-slot=app-bar]").getBoundingClientRect().top,
+  document.querySelector("main [role=group]").getBoundingClientRect().top,
+  document.querySelector("main h2").getBoundingClientRect().top,
+  document.querySelector("[role=radiogroup]").getBoundingClientRect().top,
+  ${MARK}.getBoundingClientRect().left,
+  ${RADIO("목록")}.getBoundingClientRect().left,
+  ${RADIO("시간표")}.getBoundingClientRect().left,
+]`;
+/** Resolves once what `READ` reads has not changed for 20 frames: the page has come to rest (the weather, the routines, the install guide). */
+const STILL = `new Promise((done) => { let last = ""; let still = 0; const look = () => { const now = JSON.stringify(${READ}); still = now === last ? still + 1 : 0; last = now; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`;
+
+/** Presses the choice `name` and reads `READ` at each frame for 400ms after it. */
+const follow = (name: string): string =>
+  `new Promise((done) => { const frames = []; const start = performance.now(); ${RADIO(name)}.click(); const look = () => { const at = performance.now() - start; frames.push({ at, v: ${READ} }); if (at < 400) requestAnimationFrame(look); else done(frames); }; requestAnimationFrame(look); })`;
+
+const near = (a: number, b: number, by = 0.5): boolean => Math.abs(a - b) <= by;
+
+describe("schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다", () => {
+  test("schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    // a device that never chose: the day opens as its list
+    const tab = await lab.openWhen(
+      "/day",
+      412,
+      915,
+      "document.querySelectorAll('[data-slot=list-rows] > *').length >= 3 && document.querySelector('[role=radiogroup]') !== null",
+    );
+    await tab.evaluate(STILL);
+    const before = await tab.evaluate<ReadonlyArray<number>>(READ);
+    expect(
+      await tab.evaluate<boolean>("document.querySelector('[data-slot=time-axis]') === null"),
+    ).toBe(true);
+
+    const toTimetable = await tab.evaluate<ReadonlyArray<Frame>>(follow("시간표"));
+    await untilTrue(tab, "document.querySelector('[data-slot=time-axis]') !== null");
+    expect(
+      await tab.evaluate<boolean>("document.querySelector('[data-slot=day-list]') === null"),
+    ).toBe(true);
+    // the head, the week and the date line stand where they stood, in every frame
+    for (const frame of toTimetable)
+      for (const index of [0, 1, 2, 3])
+        expect(near(frame.v[index] as number, before[index] as number), JSON.stringify(frame)).toBe(
+          true,
+        );
+    // the mark goes from the first choice to the second through the places between, in about 200ms
+    const first = toTimetable[0] as Frame;
+    const last = toTimetable[toTimetable.length - 1] as Frame;
+    expect(near(last.v[4] as number, last.v[6] as number, 1)).toBe(true);
+    const between = toTimetable.filter(
+      (frame) =>
+        (frame.v[4] as number) > (first.v[5] as number) + 2 &&
+        (frame.v[4] as number) < (last.v[6] as number) - 2,
+    );
+    expect(between.length).toBeGreaterThan(2);
+    const settled = toTimetable.find((frame) =>
+      near(frame.v[4] as number, last.v[6] as number, 0.5),
+    );
+    expect(settled?.at ?? 0).toBeGreaterThan(100);
+    expect(settled?.at ?? 999).toBeLessThan(300);
+
+    // and back: the list again, the line still where it was
+    const toList = await tab.evaluate<ReadonlyArray<Frame>>(follow("목록"));
+    await untilTrue(tab, "document.querySelectorAll('[data-slot=list-rows] > *').length >= 3");
+    for (const frame of toList)
+      for (const index of [0, 1, 2, 3])
+        expect(near(frame.v[index] as number, before[index] as number), JSON.stringify(frame)).toBe(
+          true,
+        );
+  }, 180_000);
+});

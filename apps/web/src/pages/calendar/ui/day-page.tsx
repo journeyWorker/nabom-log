@@ -1,14 +1,11 @@
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useDayRecord } from "~/entities/day-record/index.ts";
 import {
-  blockOf,
-  bonusOn,
   countedOn,
   firstSight,
   LABEL_LEAD,
   PASSED_LINE_PX,
-  rowsOn,
   summarize,
   lengthPx,
   toPx,
@@ -19,12 +16,14 @@ import { InstallGuide } from "~/features/install-guide/index.ts";
 import { DayWeather, PickRegion, RainBands, WeatherLines } from "~/features/weather/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { usePrefs } from "~/shared/prefs/index.ts";
 import { formatFullDate, monthOf, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
+import { useDayLines } from "../model/use-day-lines.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
 import { useDoneScene } from "../model/use-done-scene.ts";
 import { useEveningAsk } from "../model/use-evening-ask.ts";
@@ -36,6 +35,7 @@ import { EntryDetailPage } from "./entry-detail.tsx";
 import { DayAddLine } from "./day-add-line.tsx";
 import { DateLine } from "./day/date-line.tsx";
 import { DoneScene } from "./day/done-scene.tsx";
+import { DayList } from "./day/day-list.tsx";
 import { EveningAsk } from "./day/evening-ask.tsx";
 import { NextDay } from "./day/next-day.tsx";
 import { FaceSpot } from "./day/face-spot.tsx";
@@ -58,17 +58,20 @@ import { DAY_FRAME } from "./day-pending.tsx";
 const FACE_OPENER = "face-spot";
 
 /**
- * The day tab: the day as its hours. The head names the week and steps it, the week's seven days are pressed to open one
- * (a face under a day that has its emotion), the date line holds the date, the place of the weather and the door to the
- * look back (the face spot; in the evening Ttottungi asks under it, once), the band of what has no time (the routines in
- * one line, the plans with no time, the line to write one) is over the axis, and the axis is the 24 hours with the day's
- * plans as blocks. A press on a free place of the axis puts a new block there and writes its title in it (D48). The emotion,
- * the line, the diary and the photos are not on this page: they are written in the look back (`/day/$date/review`), which
- * the face spot, the evening question and the scene of the day's last check open. The tab opens at today; a day chosen
- * on the calendar opens here too, so a day is the same screen from wherever it is reached.
+ * The day tab. The head names the week and steps it, the week's seven days are pressed to open one (a face under a day
+ * that has its emotion), and the date line holds the date, the place of the weather, the door to the look back (the face
+ * spot; in the evening Ttottungi asks under it, once) and the choice of the view (D100), which the device keeps. Under
+ * them is the day in that view, and a change of the view changes that alone. `목록`, the first: the routines in one line,
+ * every row of the day in the order it was written (a plan at a time with its time under its title), and the line to
+ * write one. `시간표`: the band of what has no time (the routines, the plans with no time, the line to write one) over
+ * the axis, the 24 hours with the day's plans as blocks, where a press on a free place puts a new block there and writes
+ * its title in it (D48). The emotion, the line, the diary and the photos are not on this page: they are written in the
+ * look back (`/day/$date/review`), which the face spot, the evening question and the scene of the day's last check open.
+ * The tab opens at today; a day chosen on the calendar opens here too, so a day is the same screen from wherever it is
+ * reached.
  *
  * It is the same elements at every width (`Columns`): from 600px the column at its right is the place of what is put on
- * the day next (it holds nothing yet), and the axis keeps where it was scrolled through a fold and an unfold.
+ * the day next, and the scroll keeps where it was through a fold and an unfold.
  */
 export function DayPage({
   date,
@@ -109,33 +112,8 @@ export function DayPage({
 
   /* the to-dos that hang on an event are named by it where they stand on a day (`생일 · 선물 고르기`) */
   const { entries: all, unplaced } = useNamedEntries(result.snapshot);
-  /* a plan over several days is a row on each of its days, and counts on its last */
-  const rows = useMemo(() => rowsOn(all, date), [all, date]);
-  const bonus = useMemo(() => bonusOn(all, date), [all, date]);
+  const { rows, bonus, lines, blocks, spans, untimed } = useDayLines(all, date);
   const summary = summarize(countedOn(rows, date), bonus);
-  const lines = useMemo(
-    () => [...rows, ...bonus.filter((entry) => !rows.includes(entry))],
-    [rows, bonus],
-  );
-  /* a plan at a time is a block of the axis; a postponed one is the trace it left (a row of the band), whatever its time */
-  const blocks = useMemo(
-    () =>
-      lines.flatMap((entry) => {
-        const block =
-          entry.state === "postponed" || bonus.includes(entry) ? undefined : blockOf(entry);
-        return block === undefined ? [] : [block];
-      }),
-    [lines, bonus],
-  );
-  const onBlocks = useMemo(() => new Set(blocks.map((block) => block.entry.key)), [blocks]);
-  const spans = useMemo(
-    () => lines.filter((entry) => entry.when?.kind === "span" && entry.state !== "postponed"),
-    [lines],
-  );
-  const untimed = useMemo(
-    () => lines.filter((entry) => !onBlocks.has(entry.key) && !spans.includes(entry)),
-    [lines, onBlocks, spans],
-  );
   const slides = useSlideLength(lines);
   const deferred = lines.find((entry) => entry.key === deferKey);
   const scene = useDoneScene(date, lines);
@@ -150,7 +128,11 @@ export function DayPage({
   const settled = dayRead && (routines.status !== "pending" || !online);
   const [drawn, setDrawn] = useState(settled);
   if (settled && !drawn) setDrawn(true);
-  const scroll = useDayScroll(date, dayRead && drawn, first, blocks.length === 0);
+  const view = usePrefs((prefs) => prefs.dayView);
+  const setView = usePrefs((prefs) => prefs.setDayView);
+  const scroll = useDayScroll(date, view, dayRead && drawn, first, blocks.length === 0);
+  const early = (entry: Entry): boolean => bonus.includes(entry) && entry.lastOn !== date;
+  const defer = (entry: Entry): void => setDeferKey(entry.key);
 
   /* what Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed */
   const sceneText = (): string => {
@@ -194,6 +176,92 @@ export function DayPage({
 
   const week = <WeekHead date={date} today={today} onGo={goTo} />;
 
+  const routineStrip = (
+    <RoutineStrip
+      date={date}
+      online={online}
+      onManage={() => void navigate({ to: "/routines" })}
+      onRest={() => void navigate({ to: "/routines/rest", search: { routine: undefined } })}
+      onMake={() => void navigate({ to: "/routines/new" })}
+    />
+  );
+  const foot = (
+    <Follow slides={slides}>
+      {result.status === "success" && (
+        <>
+          <DayAddLine
+            date={date}
+            rows={lines.length}
+            onAdded={() => setAdded((count) => count + 1)}
+          />
+          {/* the place of what is said of the writes waiting (the plans' and the routines') is held under the line: saying it moves nothing */}
+          <div className="flex h-5">
+            <UnsentMark show={scheduleUnsent || routineUnsent} />
+          </div>
+          <RefusalLines messages={reasons} />
+        </>
+      )}
+    </Follow>
+  );
+  /* `시간표`: the band of what has no time over the axis, and the line that stands over the axis once the band is gone by */
+  const timetable = (
+    <>
+      {scroll.passed && (
+        <PassedLine
+          date={date}
+          routines={routines}
+          rows={untimed.filter((entry) => !bonus.includes(entry))}
+          onPress={scroll.toBand}
+        />
+      )}
+      {!nothingRead && (
+        <UntimedBand
+          ref={scroll.band}
+          date={date}
+          spans={spans}
+          rows={untimed}
+          bonus={early}
+          slides={slides}
+          added={added}
+          onToggle={toggle}
+          onOpen={openEntry}
+          onDefer={defer}
+          routines={routineStrip}
+          foot={foot}
+        />
+      )}
+      {!unreachable && (
+        <>
+          <TimeAxis
+            date={date}
+            blocks={blocks}
+            now={isToday ? now : undefined}
+            empty={result.status === "success" && lines.length === 0}
+            {...placing.axis}
+            rain={<RainBands date={date} />}
+            onToggle={toggle}
+            onOpen={openEntry}
+            onCreate={({ title, start, end }) =>
+              actions.add({
+                title,
+                category: "appointment",
+                on: date,
+                when: { kind: "timed", start, end },
+              })
+            }
+          />
+          <NextDay date={date} onGo={goTo} />
+          {/* room under the last hour, so that every hour (the late ones too) can be scrolled to the top of the day, under the line over the axis */}
+          <div
+            aria-hidden
+            data-slot="axis-runway"
+            style={{ height: `calc(100% - ${PASSED_LINE_PX + LABEL_LEAD + lengthPx(60)}px)` }}
+          />
+        </>
+      )}
+    </>
+  );
+
   const Frame = embedded ? "section" : "main";
   const body = (
     <Frame
@@ -214,6 +282,8 @@ export function DayPage({
           face={<FaceSpot date={date} onPress={openReview} />}
           weather={<DayWeather date={date} />}
           pick={<PickRegion />}
+          view={view}
+          onView={setView}
         />
         <WeatherLines date={date} entries={rows} />
         <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
@@ -229,87 +299,21 @@ export function DayPage({
           onKeyDown={scroll.gesture}
           className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
         >
-          {scroll.passed && (
-            <PassedLine
-              date={date}
-              routines={routines}
-              rows={untimed.filter((entry) => !bonus.includes(entry))}
-              onPress={scroll.toBand}
-            />
-          )}
-          {!nothingRead && (
-            <UntimedBand
-              ref={scroll.band}
-              date={date}
-              spans={spans}
-              rows={untimed}
-              bonus={(entry) => bonus.includes(entry) && entry.lastOn !== date}
-              slides={slides}
-              added={added}
-              onToggle={toggle}
-              onOpen={openEntry}
-              onDefer={(entry) => setDeferKey(entry.key)}
-              routines={
-                <RoutineStrip
-                  date={date}
-                  online={online}
-                  onManage={() => void navigate({ to: "/routines" })}
-                  onRest={() =>
-                    void navigate({ to: "/routines/rest", search: { routine: undefined } })
-                  }
-                  onMake={() => void navigate({ to: "/routines/new" })}
+          {view === "list"
+            ? !nothingRead && (
+                <DayList
+                  ref={scroll.band}
+                  rows={lines}
+                  bonus={early}
+                  slides={slides}
+                  routines={routineStrip}
+                  foot={foot}
+                  onToggle={toggle}
+                  onOpen={openEntry}
+                  onDefer={defer}
                 />
-              }
-              foot={
-                <Follow slides={slides}>
-                  {result.status === "success" && (
-                    <>
-                      <DayAddLine
-                        date={date}
-                        rows={lines.length}
-                        onAdded={() => setAdded((count) => count + 1)}
-                      />
-                      {/* the place of what is said of the writes waiting (the plans' and the routines') is held under the line: saying it moves nothing */}
-                      <div className="flex h-5">
-                        <UnsentMark show={scheduleUnsent || routineUnsent} />
-                      </div>
-                      <RefusalLines messages={reasons} />
-                    </>
-                  )}
-                </Follow>
-              }
-            />
-          )}
-
-          {!unreachable && (
-            <TimeAxis
-              date={date}
-              blocks={blocks}
-              now={isToday ? now : undefined}
-              empty={result.status === "success" && lines.length === 0}
-              {...placing.axis}
-              rain={<RainBands date={date} />}
-              onToggle={toggle}
-              onOpen={openEntry}
-              onCreate={({ title, start, end }) =>
-                actions.add({
-                  title,
-                  category: "appointment",
-                  on: date,
-                  when: { kind: "timed", start, end },
-                })
-              }
-            />
-          )}
-          {!unreachable && <NextDay date={date} onGo={goTo} />}
-          {/* room under the last hour, so that every hour (the late ones too) can be scrolled to the top of the day, under the line over the axis */}
-          {!unreachable && (
-            <div
-              aria-hidden
-              data-slot="axis-runway"
-              style={{ height: `calc(100% - ${PASSED_LINE_PX + LABEL_LEAD + lengthPx(60)}px)` }}
-            />
-          )}
+              )
+            : timetable}
           {unreachable && (
             <div className="px-page">
               <ErrorState

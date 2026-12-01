@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Item } from "~/shared/ui/index.ts";
-import { useChildren, type Entry } from "~/entities/plan-item/index.ts";
+import { clockOf, useChildren, type Entry } from "~/entities/plan-item/index.ts";
 import { BonusMoment, useBonusMoment } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -22,6 +22,8 @@ export interface PlanRowProps {
   readonly onDefer: (entry: Entry) => void;
   /** The length in seconds of the slide when the rows around this one move: a row added, or a row gone to its new time. */
   readonly slides: number;
+  /** The row says its time under its title (the day's list, where a plan at a time is a row too). */
+  readonly withTime?: boolean;
 }
 
 const ARROW_DRAW_SECONDS = 0.42 + 0.15;
@@ -30,10 +32,19 @@ const ARROW_DRAW_SECONDS = 0.42 + 0.15;
 const variantOf = (key: string): 0 | 1 | 2 => (Math.abs(tiltOf(key)) % 3) as 0 | 1 | 2;
 
 /**
- * One line of the day: the mark (dotted place, sticker, pen arrow or acorn), the title with its tags, and the way
- * to the detail. A row that is 안함 also answers a left slide and a long hold with the postponement sheet.
+ * One line of the day: the mark (dotted place, sticker, pen arrow or acorn), the title with its tags (in the day's list,
+ * the time under it), and the way to the detail. A row that is 안함 also answers a left slide and a long hold with the
+ * postponement sheet.
  */
-export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: PlanRowProps) {
+export function PlanRow({
+  entry,
+  bonus,
+  onToggle,
+  onOpen,
+  onDefer,
+  slides,
+  withTime = false,
+}: PlanRowProps) {
   const reduce = useReducedMotion() === true;
   const detailButton = useRef<HTMLButtonElement>(null);
   /* done before its day: its acorn is stuck on today, and 똥구리 waves once at that moment (a row that comes already done does not) */
@@ -76,6 +87,9 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
   /* the to-dos that hang on this plan, counted as in the block of the axis (`0/1`): the plan with no time says it too */
   const kids = useChildren(entry.childKey);
   const hanging = kids.items ?? [];
+  /* the time under the title, read after it; the acorn row is another day's plan, and its time is that day's */
+  const clock = withTime && !bonus ? clockOf(entry) : undefined;
+  const clockId = `clock-${entry.key}`;
 
   return (
     <MotionRow slides={slides} className="relative border-b border-border">
@@ -116,6 +130,8 @@ export function PlanRow({ entry, bonus, onToggle, onOpen, onDefer, slides }: Pla
           aria-label={m.day_detail({ title: entry.title })}
           onClick={open}
           className="min-w-0 flex-1 px-1"
+          aria-describedby={clock === undefined ? undefined : clockId}
+          description={clock === undefined ? undefined : <span id={clockId}>{clock}</span>}
           title={
             <span className="flex min-w-0 items-center gap-2">
               <span title={entry.title} className="line-clamp-2 min-w-0 text-body">

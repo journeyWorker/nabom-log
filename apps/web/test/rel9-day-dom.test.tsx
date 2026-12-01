@@ -21,10 +21,12 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
+import { daysOpenAsTimetable } from "./support/day-world.ts";
 
 vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
 
 useApp();
+daysOpenAsTimetable();
 
 /** The 10th of December 2026 at noon in Seoul, with the day beginning at the hour. */
 const noon = (start = DEFAULT_DAY_START): void => {

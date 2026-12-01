@@ -25,8 +25,10 @@ import {
 } from "./support/dom.tsx";
 import { addPlan, seenThenCutOff } from "./support/flows.tsx";
 import { toReviewStep } from "./support/review.ts";
+import { daysOpenAsTimetable } from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 const today = todayOf();
 

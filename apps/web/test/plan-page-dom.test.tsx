@@ -25,11 +25,13 @@ import {
   plan,
   scenario,
   today,
+  daysOpenAsTimetable,
 } from "./support/day-world.ts";
 
 const todos = (): HTMLElement => screen.getByRole("region", { name: m.plan_todos_plan() });
 
 useApp();
+daysOpenAsTimetable();
 
 const evening = { kind: "timed", start: "19:30", end: "21:30" } as const;
 const BOOK = "독서 모임";

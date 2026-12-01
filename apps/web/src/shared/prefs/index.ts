@@ -2,6 +2,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+/** How the day tab shows a day on this device (D100): its plans as one list, or its hours (`시간표`). A device that never chose one opens the list. */
+export type DayView = "list" | "timetable";
+
 interface Prefs {
   /** The install guide was closed on this device. */
   readonly installDismissed: boolean;
@@ -13,11 +16,14 @@ interface Prefs {
   readonly notifyAsked: boolean;
   /** The newest refused record the person has seen on the list of them: the red warning in the head is for what is newer. */
   readonly rejectedSeen: number;
+  /** The view the day was last shown in here: the day opens in it again, another day and a reopened app too. */
+  readonly dayView: DayView;
   readonly dismissInstall: () => void;
   readonly askedNotify: () => void;
   readonly markSuggestShown: (period: string) => void;
   readonly closeOutdoor: (key: string) => void;
   readonly markRejectedSeen: (newest: number) => void;
+  readonly setDayView: (view: DayView) => void;
 }
 
 export const usePrefs = create<Prefs>()(
@@ -28,10 +34,12 @@ export const usePrefs = create<Prefs>()(
       outdoorClosed: [],
       notifyAsked: false,
       rejectedSeen: 0,
+      dayView: "list",
       markRejectedSeen: (newest) =>
         set((state) => (newest > state.rejectedSeen ? { rejectedSeen: newest } : state)),
       dismissInstall: () => set({ installDismissed: true }),
       askedNotify: () => set({ notifyAsked: true }),
+      setDayView: (dayView) => set({ dayView }),
       closeOutdoor: (key) =>
         set((state) =>
           state.outdoorClosed.includes(key)

@@ -22,9 +22,18 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
-import { blocks, dayAt, dayHolds, past, plan, scenario } from "./support/day-world.ts";
+import {
+  blocks,
+  dayAt,
+  dayHolds,
+  past,
+  plan,
+  scenario,
+  daysOpenAsTimetable,
+} from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 const thisGridLabel = (): string =>
   m.calendar_grid_label({

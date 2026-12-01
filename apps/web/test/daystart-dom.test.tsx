@@ -20,11 +20,12 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
-import { blocks, dayHolds, plan, slots } from "./support/day-world.ts";
+import { blocks, dayHolds, plan, slots, daysOpenAsTimetable } from "./support/day-world.ts";
 
 vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
 
 useApp();
+daysOpenAsTimetable();
 
 beforeEach(() => setDayStart(DEFAULT_DAY_START));
 

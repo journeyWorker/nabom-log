@@ -16,10 +16,11 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
-import { blocks, dayAt, plan, scenario, today } from "./support/day-world.ts";
+import { blocks, dayAt, plan, scenario, today, daysOpenAsTimetable } from "./support/day-world.ts";
 import { DropGhost, overlapsBlock } from "~/entities/plan-item/index.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 /** `오후 2시`, as the axis names an hour. */
 const hourName = (hour: number): string =>

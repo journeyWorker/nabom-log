@@ -19,9 +19,18 @@ import {
 } from "./support/dom.tsx";
 import { todayCell } from "./support/flows.tsx";
 import { todayOf } from "~/shared/lib/dates.ts";
-import { blocks, dayAt, dayHolds, past, plan, scenario } from "./support/day-world.ts";
+import {
+  blocks,
+  dayAt,
+  dayHolds,
+  past,
+  plan,
+  scenario,
+  daysOpenAsTimetable,
+} from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 const PLANS = [
   "하나",

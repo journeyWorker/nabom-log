@@ -23,9 +23,11 @@ import {
   plan,
   scenario,
   today,
+  daysOpenAsTimetable,
 } from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 scenario(
   "app.day.23",

@@ -4,7 +4,7 @@
  * the midnight line.
  */
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
-import { openDayLab, type DayLab } from "./support/day-lab.ts";
+import { openDayLab, SHOWS_TIMETABLE, type DayLab } from "./support/day-lab.ts";
 import { clockShim } from "./support/test-clock.ts";
 
 let lab: DayLab;
@@ -41,7 +41,7 @@ for (const clock of ["23:50", "23:59", "00:05"]) {
       412,
       731,
       "document.querySelector('[data-slot=now-pill]') !== null && document.querySelector('[data-slot=day-turn]') !== null",
-      clockShim(offset),
+      `${SHOWS_TIMETABLE}${clockShim(offset)}`,
     );
     // the scroll that opens the axis has come to rest before the boxes are read
     await new Promise((resolve) => setTimeout(resolve, 1200));

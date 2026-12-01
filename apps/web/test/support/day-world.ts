@@ -1,6 +1,6 @@
 /** What the day-timeline tests share: a day that is over, plans made with a title and a time, and the day as the tests read it. */
 import type { PlanItemState } from "@nabom/domain";
-import { describe, test } from "vite-plus/test";
+import { beforeEach, describe, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
@@ -43,6 +43,24 @@ export const dayHolds = (on: string, put: ReadonlyArray<PlanItemState> = []) =>
       state.items = put.map((item) => ({ ...item, placement: { kind: "date", on } })) as never;
     },
   });
+
+/**
+ * The device last showed the day as `view` (D100: a device that never chose opens the list): the day opens in it. It is
+ * what the device keeps, so it is said before the app is opened. The tests of the hours (`시간표`) say it first.
+ */
+export const deviceShowsDay = (view: "list" | "timetable"): void =>
+  localStorage.setItem("nabom.prefs.v1", JSON.stringify({ state: { dayView: view }, version: 1 }));
+
+/**
+ * Every test of the file opens the day as its hours (`시간표`): the tests of the axis, the band over it and the blocks.
+ * Called after `useApp()`, whose own `beforeEach` empties the device first.
+ */
+export const daysOpenAsTimetable = (): void => beforeEach(() => deviceShowsDay("timetable"));
+
+/** The rows of the day's list, in the order they stand. */
+export const listRows = (day: HTMLElement): ReadonlyArray<HTMLElement> => [
+  ...day.querySelectorAll<HTMLElement>("[data-slot=list-rows] > *"),
+];
 
 export const dayAt = (date: string) => `/day/${date}`;
 export const hourButton = (day: HTMLElement, name: string): HTMLElement =>

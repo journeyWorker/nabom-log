@@ -1,0 +1,57 @@
+import type { ReactNode, RefObject } from "react";
+import type { Entry } from "~/entities/plan-item/index.ts";
+import { PlanRow } from "../plan-row.tsx";
+
+/**
+ * The day as a list (`목록`, D100), the way the day opens: the routines' line, then every row of the day in the order
+ * they were written, a plan at a time among them with its time under its title (a plan over several days, the trace of
+ * one that was postponed and a plan of a later day done early are rows of it too), and at the end the line to write the
+ * next. Nothing is folded and nothing is sorted by time: what is to be done is read before when. A day with nothing on it
+ * is its routines and the line to write. It is the head of the day's one scroll, as the band is in the timetable.
+ */
+export function DayList({
+  ref,
+  rows,
+  bonus,
+  slides,
+  routines,
+  foot,
+  onToggle,
+  onOpen,
+  onDefer,
+}: {
+  readonly ref: RefObject<HTMLDivElement | null>;
+  /** The day's rows in the order they were written. */
+  readonly rows: ReadonlyArray<Entry>;
+  /** The rows among them that are a plan done early for a later day (the acorn). */
+  readonly bonus: (entry: Entry) => boolean;
+  readonly slides: number;
+  /** The routines' line. */
+  readonly routines: ReactNode;
+  /** The line that writes a new one and what is said of the writes waiting. */
+  readonly foot: ReactNode;
+  readonly onToggle: (entry: Entry) => void;
+  readonly onOpen: (entry: Entry) => void;
+  readonly onDefer: (entry: Entry) => void;
+}) {
+  return (
+    <div ref={ref} data-slot="day-list" className="px-page pb-6">
+      {routines}
+      <ul data-slot="list-rows" className="flex flex-col">
+        {rows.map((entry) => (
+          <PlanRow
+            key={entry.key}
+            entry={entry}
+            slides={slides}
+            bonus={bonus(entry)}
+            withTime
+            onToggle={onToggle}
+            onOpen={onOpen}
+            onDefer={onDefer}
+          />
+        ))}
+      </ul>
+      {foot}
+    </div>
+  );
+}

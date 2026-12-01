@@ -18,8 +18,10 @@ import {
   useApp,
   waitFor,
 } from "./support/dom.tsx";
+import { daysOpenAsTimetable } from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 let seen: "visible" | "hidden" = "visible";
 Object.defineProperty(document, "visibilityState", { configurable: true, get: () => seen });

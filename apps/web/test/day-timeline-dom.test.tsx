@@ -22,6 +22,7 @@ import {
 } from "./support/dom.tsx";
 
 useApp();
+daysOpenAsTimetable();
 
 import {
   blocks,
@@ -33,6 +34,7 @@ import {
   scenario,
   slots,
   today,
+  daysOpenAsTimetable,
 } from "./support/day-world.ts";
 
 /** The plans with no time that the band draws, those past the third (`N개 더`, once it is open) included. */

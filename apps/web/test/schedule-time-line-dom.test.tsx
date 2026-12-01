@@ -16,8 +16,10 @@ import {
   goTo,
   pageOfPlan,
 } from "./support/dom.tsx";
+import { daysOpenAsTimetable } from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 const today = todayOf();
 const TITLES = ["우유 사기", "세탁소 가기", "전화하기"] as const;

@@ -11,7 +11,7 @@ export {
   type EntryRef,
   type EntryState,
 } from "./model/entry.ts";
-export { countedOn, groupsOf, rowsOn, type TimeGroup } from "./model/day-rows.ts";
+export { clockOf, countedOn, groupsOf, rowsOn, type TimeGroup } from "./model/day-rows.ts";
 export {
   childKeyOf,
   childrenInput,

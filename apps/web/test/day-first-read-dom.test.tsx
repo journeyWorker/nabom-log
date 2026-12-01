@@ -7,8 +7,10 @@ import { http } from "msw";
 import { expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { openApp, screen, serverUses, useApp, waitFor } from "./support/dom.tsx";
+import { daysOpenAsTimetable } from "./support/day-world.ts";
 
 useApp();
+daysOpenAsTimetable();
 
 const dayScroll = (): HTMLElement | null =>
   document.querySelector<HTMLElement>("[data-slot=day-scroll]");

@@ -33,10 +33,11 @@ function Cell({ children }: { readonly children: ReactNode }) {
 
 /**
  * Avara's `masonry-grid` (motion) as a list whose cells of other heights fit into each other like a wall of photos,
- * two across on a phone and three from 640px. Avara's CSS columns flow down each column first, which would read the days
- * out of order: here the cells are placed along the rows, in the order they are given (a reader and Tab meet them in that
- * order too), each spanning the 4px rows its height needs, measured before it is painted and again when it changes. Avara's
- * way in on scroll is not taken: the cells are there when the read is (D40).
+ * two across, and three where the wall itself is 672px wide or more (a card under 200px cuts its words). Avara's CSS
+ * columns flow down each column first, which would read the days out of order: here the cells are placed along the
+ * rows, in the order they are given (a reader and Tab meet them in that order too), each spanning the 4px rows its
+ * height needs, measured before it is painted and again when it changes. Avara's way in on scroll is not taken: the
+ * cells are there when the read is (D40).
  */
 export function MasonryGrid<T>({
   items,
@@ -50,14 +51,17 @@ export function MasonryGrid<T>({
   readonly children: (item: T) => ReactNode;
 }) {
   return (
-    <ul
-      data-slot="masonry-grid"
-      className={cn("grid grid-cols-2 items-start gap-x-3 sm:grid-cols-3", className)}
-      style={{ gridAutoRows: `${ROW_PX}px`, rowGap: 0 }}
-    >
-      {items.map((item) => (
-        <Cell key={keyOf(item)}>{children(item)}</Cell>
-      ))}
-    </ul>
+    /* the columns follow the room the wall has, not the window: in the 560px column of a wide window it is two across */
+    <div className="@container">
+      <ul
+        data-slot="masonry-grid"
+        className={cn("grid grid-cols-2 items-start gap-x-3 @2xl:grid-cols-3", className)}
+        style={{ gridAutoRows: `${ROW_PX}px`, rowGap: 0 }}
+      >
+        {items.map((item) => (
+          <Cell key={keyOf(item)}>{children(item)}</Cell>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -47,7 +47,10 @@ const openApp = async (path: string, width = 412): Promise<Tab> => {
 const someday = async (width = 412): Promise<Tab> => {
   const tab = await openApp("/day", width);
   await press(tab, "할 일");
-  await untilTrue(tab, `location.pathname === "/someday" && ${PRESSABLE("다가오는 날 모두 보기")} !== undefined`);
+  await untilTrue(
+    tab,
+    `location.pathname === "/someday" && ${PRESSABLE("다가오는 날 모두 보기")} !== undefined`,
+  );
   await pause(400);
   return tab;
 };
@@ -66,7 +69,10 @@ const writing = async (width = 412): Promise<Tab> => {
   await tab.type("산책");
   await tab.key("Enter");
   await untilTrue(tab, `location.pathname === "/someday/write/event"`);
-  await untilTrue(tab, `document.querySelector("[data-scroll-restoration-id=page] input") !== null`);
+  await untilTrue(
+    tab,
+    `document.querySelector("[data-scroll-restoration-id=page] input") !== null`,
+  );
   await pause(400);
   await pressAt(tab, `document.querySelector("[data-scroll-restoration-id=page] input")`);
   await tab.type("길");
@@ -128,7 +134,10 @@ describe("app.back.03: 확인 창의 뒤로가기는 취소다", () => {
       tab,
       `[...document.querySelectorAll("a, button, [role=button]")].find((each) => each.getClientRects().length > 0 && (each.textContent ?? "").includes("옷장 정리"))`,
     );
-    await untilTrue(tab, `location.pathname !== "/someday" && ${PRESSABLE("버리기")} !== undefined`);
+    await untilTrue(
+      tab,
+      `location.pathname !== "/someday" && ${PRESSABLE("버리기")} !== undefined`,
+    );
     await pause(600);
     const page = await tab.evaluate<string>(`location.pathname`);
     const before = await tab.entries();
@@ -234,7 +243,10 @@ describe("app.back.12: 새로 고치면 층은 닫혀 있다", () => {
     const tab = await someday();
     await openUpcoming(tab);
     await tab.reload();
-    await untilTrue(tab, `location.pathname === "/someday" && ${PRESSABLE("다가오는 날 모두 보기")} !== undefined`);
+    await untilTrue(
+      tab,
+      `location.pathname === "/someday" && ${PRESSABLE("다가오는 날 모두 보기")} !== undefined`,
+    );
     await pause(1000);
     expect(await tab.evaluate<number>(LAYERS)).toBe(0);
     await tab.back();
@@ -252,7 +264,9 @@ describe("app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화
     await tab.back();
     await untilTrue(tab, `${QUESTION} !== null`);
     await pause(600);
-    expect(await tab.evaluate<string>(`${QUESTION}.textContent`)).toContain("저장하지 않고 나갈까요?");
+    expect(await tab.evaluate<string>(`${QUESTION}.textContent`)).toContain(
+      "저장하지 않고 나갈까요?",
+    );
     expect(await tab.evaluate<string>(`location.pathname`)).toBe("/someday/write/event");
     expect((await tab.entries()).index).toBe(before.index);
     expect(await tab.evaluate<number>(`history.state.__TSR_index`)).toBe(index);
@@ -261,7 +275,9 @@ describe("app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화
     await pause(600);
     expect(await tab.evaluate<string>(`location.pathname`)).toBe("/someday/write/event");
     expect(
-      await tab.evaluate<string>(`document.querySelector("[data-scroll-restoration-id=page] input").value`),
+      await tab.evaluate<string>(
+        `document.querySelector("[data-scroll-restoration-id=page] input").value`,
+      ),
     ).toBe("산책길");
   }, 90_000);
 });

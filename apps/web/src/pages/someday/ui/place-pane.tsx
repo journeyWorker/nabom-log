@@ -70,6 +70,11 @@ function PlaceBody({
   const event = item === undefined ? undefined : held.eventOf(item);
   const eventDay = event?.day;
   const here = placed?.day === day ? placed : undefined;
+  /* a day chosen where it is seen (pressed in the month, or held over by a carried row for 600ms) is in the window
+     already: the month is not scrolled to it, which would move another day under the finger that holds the row and
+     choose that one 600ms later. A day chosen any other way is scrolled to */
+  const [inView, setInView] = useState<LocalDate | undefined>(undefined);
+  if (overDay !== undefined && overDay === day && inView !== day) setInView(day);
 
   const advance = (): void => {
     setPlaced(undefined);
@@ -125,11 +130,14 @@ function PlaceBody({
         <DayCalendar
           mode="day"
           selected={day}
-          month={monthOf(day)}
+          month={day === inView ? undefined : monthOf(day)}
           min={todayOf()}
           drop
           dropOver={overDay}
-          onSelect={onDay}
+          onSelect={(pressed) => {
+            setInView(pressed);
+            onDay(pressed);
+          }}
         />
       </div>
       <div className="flex flex-col gap-2">

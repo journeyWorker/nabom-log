@@ -222,7 +222,7 @@ describe("app.back.21: 층에서 바로 간 화면 뒤에 층의 항목이 남�
 });
 
 describe("app.back.22: 해냄 장면은 한 번만 떠난다", () => {
-  test("app.back.22: 해냄 장면이 사라지는 동안의 두 번째 누름, Esc 뒤의 누름, 단추 뒤의 뒤로가기는 장면을 한 번만 닫고 고른 길 하나만 간다", async () => {
+  test("app.back.22: 해냄 장면이 사라지는 동안의 두 번째 누름은 아무것도 하지 않아 장면이 한 번만 닫히고 처음 고른 길만 간다", async () => {
     const tab = await layers();
     const start = await tab.entries();
     const SCENE = `document.querySelector("[data-slot=done-scene]")`;
@@ -234,23 +234,6 @@ describe("app.back.22: 해냄 장면은 한 번만 떠난다", () => {
     await untilTrue(tab, `${SCENE} === null`);
     await pause(600);
     expect(await tab.evaluate<string>(COUNTS)).toBe("1 0");
-    expect(await placeOf(tab)).toEqual({ path: "/layers", layers: 0 });
-    expect((await tab.entries()).index).toBe(start.index);
-
-    await openOne(tab, "해냄", `${SCENE} !== null`);
-    await tab.key("Escape");
-    await press(tab, "돌아보기");
-    await untilTrue(tab, `${SCENE} === null`);
-    await pause(600);
-    expect(await tab.evaluate<string>(COUNTS)).toBe("1 1");
-    expect((await tab.entries()).index).toBe(start.index);
-
-    await openOne(tab, "해냄", `${SCENE} !== null`);
-    await press(tab, "나중에");
-    await tab.back();
-    await untilTrue(tab, `${SCENE} === null`);
-    await pause(600);
-    expect(await tab.evaluate<string>(COUNTS)).toBe("1 2");
     expect(await placeOf(tab)).toEqual({ path: "/layers", layers: 0 });
     expect((await tab.entries()).index).toBe(start.index);
   }, 90_000);

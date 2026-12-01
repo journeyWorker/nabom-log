@@ -1,5 +1,6 @@
 import type { AnyRouter, HistoryLocation, RouterHistory } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 
 /**
  * What a layer over a screen (a sheet, a question, a screen-wide layer, the scene of a done day) is in the history: an
@@ -10,18 +11,22 @@ import { useLayoutEffect, useRef } from "react";
  * An entry says which layers stand over the screen at it (`layers`, their ids from the lowest): one entry per open layer,
  * and as many entries as layers at every moment.
  *
- * - A layer that opens adds its entry (it is opened by a press, so Chrome keeps the entry for its back).
- * - The browser's back passes the top entry: the layer whose entry is passed closes the way Esc closes it.
+ * - A layer that opens adds its entry (it is opened by a press, so Chrome keeps the entry for its back). One that is open
+ *   in the app's first frame has its entry as soon as the rule is on, whichever of the two is drawn first.
+ * - The browser's back passes the top entry: the layer whose entry is passed closes the way Esc closes it. A layer whose
+ *   owner keeps it open (it does not take the close) is stepped forward to again: the back changed nothing.
  * - A layer closed by the app (its button, the scrim, Esc, a drag, a choice, a save) steps the history back over its
  *   entry. One that closes as another opens in the same turn hands its entry over, with no step: Chrome skips, on its back,
- *   the entries a page adds after a back or forward and before the next press.
+ *   the entries a page adds after a back or forward and before the next press. A layer that closes under one that stays
+ *   open takes the open one's entry down with it: the open one keeps an entry, the closed one has none.
  * - Moves of the app while layers stand: leaving the screen (`back`, `go(-n)`) goes past the screen's layer entries in one
- *   move; a screen opened from a layer that closes with it takes the layer's entry (a replace), so the back from it is the
- *   screen without the layer; an address the screen replaces keeps its layers.
- * - An entry of a layer that is not open (a reload, the app opened again, the forward to a closed layer) is stepped back
- *   over at once, to the screen with the layers that are open.
+ *   move; a screen opened over its layers (another address, the layers open or closing with it) takes their entries, so
+ *   the back from it is the screen without them; an address the screen replaces keeps its layers.
+ * - An entry of a layer that is not open (a reload, the app drawn again, the forward to a closed layer) is stepped back
+ *   over, to the screen with the layers that are open.
  *
- * Every write and step of the layers is made here, one at a time: a step is waited for (its `popstate`) before the next.
+ * Every write and step of the layers is made here, one at a time: a step is waited for (its `popstate`) before the next,
+ * and a step that has no entry to land on (nothing before the first entry the history holds) is not taken.
  */
 
 /** The key of the entry's state that names its layers. */
@@ -52,10 +57,14 @@ interface Base {
 }
 
 let installed: { readonly router: AnyRouter; readonly base: Base } | undefined;
-/** The open layers, in the order they opened, and whether each has its entry. */
+/**
+ * The open layers, in the order they opened, and whether each has its entry. A layer is here from its first frame, the
+ * rule on or not: the rule writes the entries of those it finds when it is put on.
+ */
 const open = new Map<string, { readonly close: () => void; entered: boolean }>();
-/** The layers of the entry the history was last on. */
+/** The layers of the entry the history was last on, and that entry's index. */
 let shown: ReadonlyArray<string> = [];
+let shownAt = 0;
 /** A step of ours is on its way: nothing else is written until it lands. */
 let moving = false;
 let timer: number | undefined;
@@ -94,11 +103,23 @@ const schedule = (): void => {
   if (installed !== undefined && timer === undefined) timer = window.setTimeout(settle, 0);
 };
 
-/** A step of ours over entries we wrote: it lands with a `popstate`. */
-const step = (delta: number): void => {
-  if (installed === undefined || delta === 0) return;
+/** What a step over the layers' own entries passes: no page's block asks about it. */
+const OURS: Options = { ignoreBlocker: true };
+
+/**
+ * A step by `delta` entries: it lands with a `popstate`. A step back goes no further than the app's first entry
+ * and the first one the history holds; one that has nowhere to go is not taken (the browser would do nothing and send no
+ * `popstate`), and says so.
+ */
+const step = (delta: number, options: Options): boolean => {
+  if (installed === undefined) return false;
+  const { router, base } = installed;
+  const reach = Math.min(router.history.location.state.__TSR_index, router.history.length - 1);
+  const by = Math.max(delta, -reach);
+  if (by === 0) return false;
   moving = true;
-  installed.base.go(delta, { ignoreBlocker: true });
+  base.go(by, options);
+  return true;
 };
 
 /** An entry of the layers at the address the history is on, written through the router: its scroll stays where it is. */
@@ -117,31 +138,42 @@ const write = (layers: ReadonlyArray<string>, replace: boolean): void => {
   router.history.flush();
 };
 
+/** The path of an address the app moves to (`/day/2026-12-01?m=2026-12` is `/day/2026-12-01`). */
+const pathOf = (href: string): string => new URL(href, window.location.href).pathname;
+
 /** Brings the history to the open layers, or does the move of the app that waited. */
 function settle(): void {
   timer = undefined;
   if (installed === undefined) return;
   const { router, base } = installed;
   while (!moving) {
-    const here = layersAt(router.history.location);
+    const { location } = router.history;
+    const here = layersAt(location);
+    /* the layers of this entry from the lowest that are still open: the rest have their entries stepped over */
     let kept = 0;
     while (kept < here.length && open.has(here[kept] ?? "")) kept += 1;
-    const dropped = here.length - kept;
     const move = held.shift();
     if (move === undefined) {
+      /* an open layer over one that closed is written again, over those still open below it: its entry goes with the
+         closed one's, and the step over it is ours, not a back that closes it */
+      for (const id of here.slice(kept)) {
+        const layer = open.get(id);
+        if (layer !== undefined) layer.entered = false;
+      }
+      const dropped = here.length - kept;
       const fresh = [...open].filter(([, layer]) => !layer.entered);
       if (dropped > 0) {
         /* a layer that opened as one closed takes its entry: no step back, then no write after a step */
-        if (fresh.length === 0) step(-dropped);
-        else if (dropped > 1) step(-(dropped - 1));
-        else {
+        if (fresh.length > 0 && dropped === 1) {
           const layers = here.slice(0, kept);
           for (const [id, layer] of fresh) {
             layers.push(id);
             write(layers, layers.length === kept + 1);
             layer.entered = true;
           }
-        }
+        } else if (!step(-(fresh.length === 0 ? dropped : dropped - 1), OURS))
+          /* nothing before this entry to step to: it says the layers that are open */
+          write(here.slice(0, kept), true);
         continue;
       }
       const layers = [...here];
@@ -152,14 +184,18 @@ function settle(): void {
       }
       return;
     }
+    /* a move to another address is the screen's: the layers of this entry go with the screen it leaves */
+    const stays =
+      (move.kind === "push" || move.kind === "replace") && pathOf(move.path) !== location.pathname
+        ? 0
+        : kept;
+    const dropped = here.length - stays;
     if (move.kind === "write") base.replace(move.path, move.state, move.options);
     else if (move.kind === "go") {
       if (move.delta > 0 || here.length === 0) base.go(move.delta, move.options);
       else {
-        /* leaving the screen goes past its layers; never past the first entry of the app */
-        const index = router.history.location.state.__TSR_index;
-        moving = true;
-        base.go(Math.max(move.delta - here.length, -index), move.options);
+        /* leaving the screen goes past its layers, as the move asked (a page's block asks about it) */
+        step(move.delta - here.length, move.options);
       }
     } else if (move.kind === "push") {
       const state = withLayers(move.state ?? {}, []);
@@ -167,14 +203,14 @@ function settle(): void {
       else if (dropped === 1) base.replace(move.path, state, move.options);
       else {
         held.unshift({ kind: "write", path: move.path, state, options: move.options });
-        step(-(dropped - 1));
+        step(-(dropped - 1), OURS);
       }
     } else {
-      const state = withLayers(move.state ?? {}, here.slice(0, kept));
+      const state = withLayers(move.state ?? {}, here.slice(0, stays));
       if (dropped === 0) base.replace(move.path, state, move.options);
       else {
         held.unshift({ kind: "write", path: move.path, state, options: move.options });
-        step(-dropped);
+        step(-dropped, OURS);
       }
     }
     /* what the move opened (a question its block put) is drawn before the layers are settled: it takes a closed
@@ -206,13 +242,12 @@ const request = (move: Move): void => {
   schedule();
 };
 
-/** The histories whose leftover layer entries were already stepped back over as the page opened. */
-const rewound = new WeakSet<RouterHistory>();
-
 /**
- * Puts the layers' rule on the router's history for as long as the app is drawn (from its first frame): the entries of
- * layers a reload left are stepped back over at once. Returns the way to take it off: a router whose app is gone (a test
- * that opens the app again) writes and steps no more, whatever its layers did as they were taken away.
+ * Puts the layers' rule on the router's history for as long as the app is drawn (from its first frame): the layers open
+ * in that frame get their entries, and the entries of layers a reload left are stepped back over. Returns the way to take
+ * it off: a router whose app is gone (a test that opens the app again, React's strict mode drawing the app twice) writes
+ * and steps no more, whatever its layers did as they were taken away. The first settling waits for the frame to be
+ * drawn, so an app drawn twice in it steps once.
  */
 export function installLayerHistory(router: AnyRouter): () => void {
   const history: RouterHistory = router.history;
@@ -224,27 +259,25 @@ export function installLayerHistory(router: AnyRouter): () => void {
   history.back = (options) => request({ kind: "go", delta: -1, options });
   const unsubscribe = history.subscribe(({ location, action }) => {
     const before = shown;
+    const beforeAt = shownAt;
     shown = layersAt(location);
+    shownAt = location.state.__TSR_index;
     if (action.type === "PUSH" || action.type === "REPLACE") return;
     moving = false;
-    /* the person went back past these layers' entries: they close as Esc closes them, the top one first */
-    for (const id of before.toReversed())
-      if (!shown.includes(id)) {
-        const layer = open.get(id);
-        if (layer !== undefined) {
-          open.delete(id);
-          layer.close();
-        }
-      }
+    /* the person went back past these layers' entries: they close as Esc closes them, the top one first, each drawn
+       closed before the next is asked */
+    const passed = before.filter((id) => !shown.includes(id) && open.get(id)?.entered === true);
+    for (const id of passed.toReversed()) flushSync(() => open.get(id)?.close());
+    /* a layer its owner keeps open did not close: its entry, just passed, is stepped forward to again */
+    const top = passed.findLast((id) => open.has(id));
+    if (top !== undefined)
+      step(beforeAt - (before.length - 1 - before.indexOf(top)) - shownAt, OURS);
     schedule();
   });
   shown = layersAt(history.location);
-  /* once per page: the app drawn again over the same history (React's strict mode) waits for the step already taken */
-  if (shown.length > 0 && rewound.has(history)) moving = true;
-  else {
-    rewound.add(history);
-    step(-shown.length);
-  }
+  shownAt = history.location.state.__TSR_index;
+  /* only when there are layers to settle: until it has settled, every move of the app waits for it */
+  if (shown.length > 0 || open.size > 0) schedule();
   return () => {
     unsubscribe();
     Object.assign(history, own);
@@ -255,12 +288,14 @@ export function installLayerHistory(router: AnyRouter): () => void {
     held.length = 0;
     open.clear();
     shown = [];
+    shownAt = 0;
   };
 }
 
 /**
- * The entry of a layer while it is `open`: the browser's back closes it with `close` (what Esc does). Not installed (a
- * test of a part alone), it does nothing.
+ * The entry of a layer while it is `open`: the browser's back closes it with `close` (what Esc does), and once `close`
+ * has run the layer is closed or it was kept open on purpose (its entry comes back). Not installed (a test of a part
+ * alone), it writes nothing.
  */
 export function useLayerEntry(open_: boolean, close: () => void): void {
   const latest = useRef(close);
@@ -268,7 +303,7 @@ export function useLayerEntry(open_: boolean, close: () => void): void {
     latest.current = close;
   });
   useLayoutEffect(() => {
-    if (!open_ || installed === undefined) return undefined;
+    if (!open_) return undefined;
     const id = crypto.randomUUID().slice(0, 8);
     open.set(id, { close: () => latest.current(), entered: false });
     schedule();

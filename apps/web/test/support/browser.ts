@@ -117,8 +117,8 @@ interface Reply {
 const STARTUP_MS = 20_000;
 
 /**
- * An extension of the test's own (`back-button/`, nothing in it but its manifest): its worker presses the browser's back
- * and forward for a tab (`chrome.tabs.goBack`, `goForward`). That is the browser's own `NavigationController::GoBack`, as
+ * An extension of the test's own (`back-button/`): its worker presses the browser's back and forward for a tab
+ * (`chrome.tabs.goBack`, `goForward`). That is the browser's own `NavigationController::GoBack`, as
  * the toolbar's button, Alt+← and Android's back key and gesture go, so Chrome skips the entries its history manipulation
  * intervention marks (an entry added with no user activation, or after a back with no press since). A script's
  * `history.back()`, the mouse's back button and DevTools' `Page.navigateToHistoryEntry` go to the entry before whatever
@@ -248,13 +248,10 @@ export const launchBrowser = async (): Promise<Browser> => {
     throw new Error(`the back button's worker did not start in ${STARTUP_MS} ms`);
   })();
   /** The browser's own back or forward for the tab `targetId` is (`BACK_BUTTON`); it throws when the browser has none to go to. */
-  const press = async (targetId: string, way: "goBack" | "goForward"): Promise<void> => {
+  const press = async (targetId: string, way: "back" | "forward"): Promise<void> => {
     const answer = (await send(
       "Runtime.evaluate",
-      {
-        expression: `(async () => { const tab = (await chrome.debugger.getTargets()).find((each) => each.id === ${JSON.stringify(targetId)}); if (tab?.tabId === undefined) throw new Error("the extension does not see the tab"); await chrome.tabs.${way}(tab.tabId); })()`,
-        awaitPromise: true,
-      },
+      { expression: `travel(${JSON.stringify(targetId)}, "${way}")`, awaitPromise: true },
       worker,
     )) as { exceptionDetails?: { text: string; exception?: { description?: string } } };
     if (answer.exceptionDetails !== undefined)
@@ -409,8 +406,8 @@ export const launchBrowser = async (): Promise<Browser> => {
           };
           return { index: list.currentIndex, urls: list.entries.map((entry) => entry.url) };
         },
-        back: () => press(targetId, "goBack"),
-        forward: () => press(targetId, "goForward"),
+        back: () => press(targetId, "back"),
+        forward: () => press(targetId, "forward"),
         reload: async () => {
           await send("Page.reload", {}, sessionId);
         },

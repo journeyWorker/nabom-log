@@ -429,3 +429,25 @@ Feature: schedule list-order
     Given 1440px 하루 옆의 언젠가 줄을 눌러 손에 들었고 놓기 줄이 보인다
     When Esc를 누른다
     Then 줄은 손에서 놓이고 놓기 줄이 닫힌다
+
+  # canon: {"schema":1,"at":"2026-12-01T17:51:01Z","actor":{"agent_id":"Fix021","role":"implementer","session_id":"review-021"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.40
+  Scenario: 기기 시계가 한 시간 뒤로 간 동안 오후 2시에 놓은 할 일을 되돌리면 언젠가로 돌아간 그대로 보이고 읽기를 거듭하지 않는다
+    Given 390px에서 언젠가의 할 일을 놓기 화면에 들고 화면의 읽기가 끝났다
+    When 기기 시계를 한 시간 뒤로 돌린 뒤 오후 2시 자리를 누르고, 놓은 뒤 알림의 되돌리기를 누른다
+    Then 서버와 화면 모두 그 할 일이 언젠가에 있고 그날의 시간에는 서 있지 않으며, 앱을 다시 보여도 무엇도 다시 읽지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-01T17:51:17Z","actor":{"agent_id":"Fix021","role":"implementer","session_id":"review-021"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.41
+  Scenario: 화면보다 긴 하루에 저녁 질문이 떠 있을 때 할 일을 들면 목록 끝에 놓기 자리가 저녁 질문 위에 보이고 눌린다
+    Given 1440px의 낮은 창에서 저녁 질문이 하루의 아래에 떠 있고 하루 목록이 보이는 곳보다 길며 맨 위가 보인다
+    When 언젠가 줄을 눌러 든다
+    Then 목록 끝에 놓기 자리가 보이는 곳의 아래에 서되 저녁 질문 위에 서고, 그 가운데를 누르면 그 자리가 눌린다

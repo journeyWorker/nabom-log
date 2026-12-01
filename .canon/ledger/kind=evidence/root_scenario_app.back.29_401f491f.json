@@ -1,0 +1,62 @@
+{
+  "actor": {
+    "agent_id": "Fix021",
+    "role": "implementer",
+    "session_id": "review-021"
+  },
+  "at": "2026-12-01T18:13:54.406006Z",
+  "attachments": [
+    {
+      "case": "app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 > app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/green-dom-1.xml",
+      "sha256": "49f50e6e601238ba1b854e349dc8ee592e27917b5671e41bed624766a93a2cab"
+    },
+    {
+      "case": "app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 > app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/green-dom-2.xml",
+      "sha256": "bb5b9724f5e788db7b42023abe056ee8f8ae6d7b77d2e0a5568b1bd35790efef"
+    },
+    {
+      "case": "app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 > app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/green-dom-3.xml",
+      "sha256": "450220757e6535e79ff931000db717b97fcfed5d786e0243cd4605711fede5ec"
+    },
+    {
+      "case": "app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 > app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/full-default.xml",
+      "sha256": "076b051791992348e6cc7e2e78d0bea9203dc295e9c418f1a209f5500bf6757f"
+    },
+    {
+      "case": "app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 > app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/full-dawn.xml",
+      "sha256": "058e0a9a5e66f070614debbc84fac429e497795fb8b73db29d1e8c0f27acec53"
+    }
+  ],
+  "code_tree": "34915439b5524ff1a29e0a4805193ffaec54fd9a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-021/green-dom-1.xml,.evidence/review-021/green-dom-2.xml,.evidence/review-021/green-dom-3.xml,.evidence/review-021/full-default.xml,.evidence/review-021/full-dawn.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row on the affected files, and in the whole web DOM run at the default clock and at 2026-11-30T01:30:00+09:00"
+  },
+  "evidence_sha": "b8d656a33ea18dc899dffa8999ee48e26852fd6d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 116,
+  "scenario_id": "app.back.29",
+  "schema": 1,
+  "staging_id": "39994de6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="1" errors="0" time="13.351443209">
+    <testsuite name="apps/web/test/place-screen-dom.test.tsx" timestamp="2026-12-01T17:53:45.272Z" hostname="journeyMac16.local" tests="12" failures="1" errors="0" skipped="11" time="13.351443209">
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다 &gt; app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다 &gt; app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다 &gt; app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다 &gt; app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다 &gt; app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다 &gt; app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다 &gt; app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다 &gt; app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다 &gt; app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다 &gt; app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.12: 든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다 &gt; app.place.12: 든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다" time="13.345155833">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;오전 10시에 놓기&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6&quot;
+          data-side=&quot;open&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex min-w-0 flex-1 flex-col expanded:h-full expanded:overflow-y-auto expanded:max-w-[560px] hidden expanded:flex&quot;
+            data-slot=&quot;column-main&quot;
+            inert=&quot;&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col expanded:min-h-0 expanded:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;할 일&quot;
+                class=&quot;flex flex-1 flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      할 일
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                  &lt;/div&gt;
+                &lt;/header&gt;
+                &lt;div
+                  class=&quot;flex flex-col gap-group px-page pt-2 pb-6&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex flex-wrap gap-2&quot;
+                  &gt;
+                    &lt;button
+                      class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 border-border bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-11 gap-2 px-5 text-sm data-pending:pointer-events-none data-pending:opacity-40&quot;
+                      data-opener=&quot;write-schedule&quot;
+                      data-slot=&quot;button&quot;
+                      type=&quot;button&quot;
+                    &gt;
+                      &lt;svg
+                        aria-hidden=&quot;true&quot;
+                        focusable=&quot;false&quot;
+                        height=&quot;20&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        width=&quot;20&quot;
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                      &gt;
+                        &lt;g
+                          fill=&quot;none&quot;
+                          stroke=&quot;currentColor&quot;
+                          stroke-linecap=&quot;round&quot;
+                          stroke-linejoin=&quot;round&quot;
+                          stroke-width=&quot;2&quot;
+                        &gt;
+                          &lt;path
+                            d=&quot;M12 5V19M5 12H19&quot;
+                          /&gt;
+                        &lt;/g&gt;
+                      &lt;/svg&gt;
+                      일정 추가
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                  &lt;section
+                    aria-labelledby=&quot;_r_6_&quot;
+                    class=&quot;flex flex-col gap-2&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex min-h-target items-center&quot;
+                    &gt;
+                      &lt;h2
+                        class=&quot;text-subtitle font-bold text-foreground&quot;
+                        id=&quot;_r_6_&quot;
+                      &gt;
+                        다가오는 날
+                      &lt;/h2&gt;
+                    &lt;/div&gt;
+                    &lt;div
+                      class=&quot;flex flex-col rounded-group text-card-foreground bg-card shadow-raised p-1.5&quot;
+                      data-slot=&quot;card&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex flex-col gap-0.5&quot;
+                      &gt;
+                        &lt;ul
+                          class=&quot;relative flex flex-col gap-0.5&quot;
+                          data-slot=&quot;upcoming-rows&quot;
+                          style=&quot;overflow-anchor: none;&quot;
+                        &gt;
+                          &lt;li
+                            class=&quot;relative flex items-center transition-shadow duration-inst...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6&quot;
+          data-side=&quot;open&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex min-w-0 flex-1 flex-col expanded:h-full expanded:overflow-y-auto expanded:max-w-[560px] hidden expanded:flex&quot;
+            data-slot=&quot;column-main&quot;
+            inert=&quot;&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col expanded:min-h-0 expanded:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;할 일&quot;
+                class=&quot;flex flex-1 flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      할 일
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                  &lt;/div&gt;
+                &lt;/header&gt;
+                &lt;div
+                  class=&quot;flex flex-col gap-group px-page pt-2 pb-6&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex flex-wrap gap-2&quot;
+                  &gt;
+                    &lt;button
+                      class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 border-border bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-11 gap-2 px-5 text-sm data-pending:pointer-events-none data-pending:opacity-40&quot;
+                      data-opener=&quot;write-schedule&quot;
+                      data-slot=&quot;button&quot;
+                      type=&quot;button&quot;
+                    &gt;
+                      &lt;svg
+                        aria-hidden=&quot;true&quot;
+                        focusable=&quot;false&quot;
+                        height=&quot;20&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        width=&quot;20&quot;
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                      &gt;
+                        &lt;g
+                          fill=&quot;none&quot;
+                          stroke=&quot;currentColor&quot;
+                          stroke-linecap=&quot;round&quot;
+                          stroke-linejoin=&quot;round&quot;
+                          stroke-width=&quot;2&quot;
+                        &gt;
+                          &lt;path
+                            d=&quot;M12 5V19M5 12H19&quot;
+                          /&gt;
+                        &lt;/g&gt;
+                      &lt;/svg&gt;
+                      일정 추가
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                  &lt;section
+                    aria-labelledby=&quot;_r_6_&quot;
+                    class=&quot;flex flex-col gap-2&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex min-h-target items-center&quot;
+                    &gt;
+                      &lt;h2
+                        class=&quot;text-subtitle font-bold text-foreground&quot;
+                        id=&quot;_r_6_&quot;
+                      &gt;
+                        다가오는 날
+                      &lt;/h2&gt;
+                    &lt;/div&gt;
+                    &lt;div
+                      class=&quot;flex flex-col rounded-group text-card-foreground bg-card shadow-raised p-1.5&quot;
+                      data-slot=&quot;card&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex flex-col gap-0.5&quot;
+                      &gt;
+                        &lt;ul
+                          class=&quot;relative flex flex-col gap-0.5&quot;
+                          data-slot=&quot;upcoming-rows&quot;
+                          style=&quot;overflow-anchor: none;&quot;
+                        &gt;
+                          &lt;li
+                            class=&quot;relative flex items-center transition-shadow duration-inst..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;오전 10시에 놓기&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6&quot;
+          data-side=&quot;open&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex min-w-0 flex-1 flex-col expanded:h-full expanded:overflow-y-auto expanded:max-w-[560px] hidden expanded:flex&quot;
+            data-slot=&quot;column-main&quot;
+            inert=&quot;&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col expanded:min-h-0 expanded:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;할 일&quot;
+                class=&quot;flex flex-1 flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      할 일
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                  &lt;/div&gt;
+                &lt;/header&gt;
+                &lt;div
+                  class=&quot;flex flex-col gap-group px-page pt-2 pb-6&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex flex-wrap gap-2&quot;
+                  &gt;
+                    &lt;button
+                      class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 border-border bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-11 gap-2 px-5 text-sm data-pending:pointer-events-none data-pending:opacity-40&quot;
+                      data-opener=&quot;write-schedule&quot;
+                      data-slot=&quot;button&quot;
+                      type=&quot;button&quot;
+                    &gt;
+                      &lt;svg
+                        aria-hidden=&quot;true&quot;
+                        focusable=&quot;false&quot;
+                        height=&quot;20&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        width=&quot;20&quot;
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                      &gt;
+                        &lt;g
+                          fill=&quot;none&quot;
+                          stroke=&quot;currentColor&quot;
+                          stroke-linecap=&quot;round&quot;
+                          stroke-linejoin=&quot;round&quot;
+                          stroke-width=&quot;2&quot;
+                        &gt;
+                          &lt;path
+                            d=&quot;M12 5V19M5 12H19&quot;
+                          /&gt;
+                        &lt;/g&gt;
+                      &lt;/svg&gt;
+                      일정 추가
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                  &lt;section
+                    aria-labelledby=&quot;_r_6_&quot;
+                    class=&quot;flex flex-col gap-2&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex min-h-target items-center&quot;
+                    &gt;
+                      &lt;h2
+                        class=&quot;text-subtitle font-bold text-foreground&quot;
+                        id=&quot;_r_6_&quot;
+                      &gt;
+                        다가오는 날
+                      &lt;/h2&gt;
+                    &lt;/div&gt;
+                    &lt;div
+                      class=&quot;flex flex-col rounded-group text-card-foreground bg-card shadow-raised p-1.5&quot;
+                      data-slot=&quot;card&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex flex-col gap-0.5&quot;
+                      &gt;
+                        &lt;ul
+                          class=&quot;relative flex flex-col gap-0.5&quot;
+                          data-slot=&quot;upcoming-rows&quot;
+                          style=&quot;overflow-anchor: none;&quot;
+                        &gt;
+                          &lt;li
+                            class=&quot;relative flex items-center transition-shadow duration-inst...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room w-full&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex flex-1 flex-col expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6&quot;
+          data-side=&quot;open&quot;
+          data-slot=&quot;columns&quot;
+        &gt;
+          &lt;div
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex min-w-0 flex-1 flex-col expanded:h-full expanded:overflow-y-auto expanded:max-w-[560px] hidden expanded:flex&quot;
+            data-slot=&quot;column-main&quot;
+            inert=&quot;&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col expanded:min-h-0 expanded:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;할 일&quot;
+                class=&quot;flex flex-1 flex-col&quot;
+              &gt;
+                &lt;header
+                  class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                  data-slot=&quot;app-bar&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                  &gt;
+                    &lt;h1
+                      class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                      tabindex=&quot;-1&quot;
+                    &gt;
+                      할 일
+                    &lt;/h1&gt;
+                    &lt;span
+                      class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                      data-slot=&quot;status-bubble-place&quot;
+                    /&gt;
+                    &lt;div
+                      class=&quot;relative -mx-1 size-target shrink-0&quot;
+                      data-slot=&quot;status-slot&quot;
+                    /&gt;
+                  &lt;/div&gt;
+                &lt;/header&gt;
+                &lt;div
+                  class=&quot;flex flex-col gap-group px-page pt-2 pb-6&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;flex flex-wrap gap-2&quot;
+                  &gt;
+                    &lt;button
+                      class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 border-border bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-11 gap-2 px-5 text-sm data-pending:pointer-events-none data-pending:opacity-40&quot;
+                      data-opener=&quot;write-schedule&quot;
+                      data-slot=&quot;button&quot;
+                      type=&quot;button&quot;
+                    &gt;
+                      &lt;svg
+                        aria-hidden=&quot;true&quot;
+                        focusable=&quot;false&quot;
+                        height=&quot;20&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        width=&quot;20&quot;
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                      &gt;
+                        &lt;g
+                          fill=&quot;none&quot;
+                          stroke=&quot;currentColor&quot;
+                          stroke-linecap=&quot;round&quot;
+                          stroke-linejoin=&quot;round&quot;
+                          stroke-width=&quot;2&quot;
+                        &gt;
+                          &lt;path
+                            d=&quot;M12 5V19M5 12H19&quot;
+                          /&gt;
+                        &lt;/g&gt;
+                      &lt;/svg&gt;
+                      일정 추가
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                  &lt;section
+                    aria-labelledby=&quot;_r_6_&quot;
+                    class=&quot;flex flex-col gap-2&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex min-h-target items-center&quot;
+                    &gt;
+                      &lt;h2
+                        class=&quot;text-subtitle font-bold text-foreground&quot;
+                        id=&quot;_r_6_&quot;
+                      &gt;
+                        다가오는 날
+                      &lt;/h2&gt;
+                    &lt;/div&gt;
+                    &lt;div
+                      class=&quot;flex flex-col rounded-group text-card-foreground bg-card shadow-raised p-1.5&quot;
+                      data-slot=&quot;card&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex flex-col gap-0.5&quot;
+                      &gt;
+                        &lt;ul
+                          class=&quot;relative flex flex-col gap-0.5&quot;
+                          data-slot=&quot;upcoming-rows&quot;
+                          style=&quot;overflow-anchor: none;&quot;
+                        &gt;
+                          &lt;li
+                            class=&quot;relative flex items-center transition-shadow duration-inst...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ slot apps/web/test/place-screen-dom.test.tsx:50:10
+ ❯ apps/web/test/place-screen-dom.test.tsx:367:23
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다 &gt; app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

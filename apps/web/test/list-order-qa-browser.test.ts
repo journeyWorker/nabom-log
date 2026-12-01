@@ -5,7 +5,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import type { Tab } from "./support/browser.ts";
-import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
 import { boxOf, centre, keep, LIST_READY, titles, wait, type Box } from "./support/list-order.ts";
 
 let lab: DayLab | undefined;
@@ -20,9 +20,9 @@ afterAll(async () => {
 const ROWS = 28;
 
 /**
- * Writes `ROWS` rows like the list's first open one (`placement`: the test of an item's placement) into the mock's memory,
- * once (a test after another finds them written), forgets what was read, and opens the page again once the list holds
- * them all. The mock keeps its memory once something is written: the first row of the list is put one down first.
+ * Writes `ROWS` rows like the list's first open one (`placement`: the test of an item's placement, with `today` the day
+ * the app has as today, `todayIn`) into the mock's memory, once (a test after another finds them written), forgets what
+ * was read, and opens the page again once the list holds them all. The mock keeps its memory once something is written: the first row of the list is put one down first.
  */
 const lengthen = async (
   tab: Tab,
@@ -36,7 +36,7 @@ const lengthen = async (
   await untilTrue(tab, `localStorage.getItem("nabom.mock.db.v3") !== null`);
   await wait(2500);
   await tab.evaluate(
-    `(() => { const db = JSON.parse(localStorage.getItem("nabom.mock.db.v3")); const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()); const like = db.items.find((item) => ${placement} && item.outcome === "open"); for (let at = 1; at <= ${ROWS}; at += 1) { const id = like.id.slice(0, -4) + String(9000 + at); if (db.items.some((item) => item.id === id)) continue; db.items.push({ ...like, id, chainRoot: id, title: ${JSON.stringify(title)} + " " + String(at).padStart(2, "0") }); } localStorage.setItem("nabom.mock.db.v3", JSON.stringify(db)); })()`,
+    `(() => { const db = JSON.parse(localStorage.getItem("nabom.mock.db.v3")); const today = ${JSON.stringify(await todayIn(tab))}; const like = db.items.find((item) => ${placement} && item.outcome === "open"); for (let at = 1; at <= ${ROWS}; at += 1) { const id = like.id.slice(0, -4) + String(9000 + at); if (db.items.some((item) => item.id === id)) continue; db.items.push({ ...like, id, chainRoot: id, title: ${JSON.stringify(title)} + " " + String(at).padStart(2, "0") }); } localStorage.setItem("nabom.mock.db.v3", JSON.stringify(db)); })()`,
   );
   await tab.evaluate(
     `(async () => { for (const { name } of await indexedDB.databases()) { const db = await new Promise((done, fail) => { const open = indexedDB.open(name); open.onsuccess = () => done(open.result); open.onerror = fail; }); if (db.objectStoreNames.contains("queryCache")) await new Promise((done) => { const tx = db.transaction("queryCache", "readwrite"); tx.objectStore("queryCache").clear(); tx.oncomplete = done; }); db.close(); } })()`,

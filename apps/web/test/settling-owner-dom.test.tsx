@@ -42,8 +42,8 @@ const shownTo = (owner: string | undefined): ReadonlyArray<string> => {
 
 describe("whose applied writes a screen draws", () => {
   test("the person's own, and nobody's while it is not known whose screen it is", () => {
-    holdApplied(applied("usr_a", "A의 일정"));
-    holdApplied(applied("usr_b", "B의 일정"));
+    holdApplied(applied("usr_a", "A의 일정"), 0);
+    holdApplied(applied("usr_b", "B의 일정"), 0);
     expect(shownTo("usr_a")).toEqual(["A의 일정"]);
     expect(shownTo("usr_b")).toEqual(["B의 일정"]);
     expect(shownTo(undefined)).toEqual([]);
@@ -61,7 +61,7 @@ describe("whose applied writes a screen draws", () => {
     // a read of plans that nobody has open and that is old: the write it lacks is kept for the next time it is opened
     const { planItemsList, queryKeyOf } = await import("~/shared/api/index.ts");
     queryClient.setQueryData(queryKeyOf(planItemsList, {}), { items: [] }, { updatedAt: 1 });
-    kept.holdApplied(applied(first.id, "방금 올라간 일정"));
+    kept.holdApplied(applied(first.id, "방금 올라간 일정"), 0);
     expect(kept.appliedRows().some((row) => row.owner === first.id)).toBe(true);
     serverSaysViewerIs({ id: "usr_someone_else", name: "다른 사람" });
     await queryClient.invalidateQueries({ queryKey: ["whoami"] });
@@ -83,7 +83,7 @@ describe("how long an applied write is kept", () => {
     // the access keys were read once, and nobody has that page open
     queryClient.setQueryData(queryKeyOf(tokensList, {}), { items: [] });
     await settle(20);
-    kept.holdApplied(applied(owner, "방금 올라간 일정"));
+    kept.holdApplied(applied(owner, "방금 올라간 일정"), 0);
     expect(kept.appliedRows()).toHaveLength(1);
     // the screens on show read again, after the write: that is every read a write is drawn over
     await queryClient.invalidateQueries();

@@ -10,7 +10,10 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { OutboxRow } from "./db.ts";
 
-/** A write the server applied, and when its answer came (the device's clock, as a read's `dataUpdatedAt` is). */
+/**
+ * A write the server applied, and when its answer came, on the clock of the reads (`dataUpdatedAt`): the device's clock,
+ * and never before a read the device already had, for that read was made before the write whatever the clock says now.
+ */
 export type AppliedRow = OutboxRow & { readonly appliedAt: number };
 
 let rows: ReadonlyArray<AppliedRow> = [];
@@ -19,8 +22,13 @@ const notify = (): void => {
   for (const listener of listeners) listener();
 };
 
-export const holdApplied = (row: OutboxRow): void => {
-  rows = [...rows, { ...row, appliedAt: Date.now() }];
+/**
+ * Keeps `row` the server applied. `readBefore` is the time of the newest read the write changes that the device has (0
+ * when it has none): a clock put back since then (by hand, by the network's time, or reads kept from before it) would make
+ * the write look older than that read, which would then seem to have it, and what the write put would vanish.
+ */
+export const holdApplied = (row: OutboxRow, readBefore: number): void => {
+  rows = [...rows, { ...row, appliedAt: Math.max(Date.now(), readBefore + 1) }];
   notify();
 };
 

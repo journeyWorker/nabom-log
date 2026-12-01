@@ -42,7 +42,7 @@ import { reportDeviceWriteFailure, trackRejection, trackWrite } from "~/shared/t
 import { createRetrySchedule } from "./retry-schedule.ts";
 import { rereadFailed } from "./reread.ts";
 import { sendAllWithin } from "./send-all.ts";
-import { behind, reflected } from "./touched.ts";
+import { behind, newestTouched, reflected } from "./touched.ts";
 
 interface Sync {
   /**
@@ -141,7 +141,7 @@ export function SyncProvider({
         {
           applied: (row) => {
             changed = true;
-            holdApplied(row);
+            holdApplied(row, newestTouched(client, row.operation));
           },
           rejected: (row, refusal) => {
             changed = true;
@@ -246,7 +246,7 @@ export function SyncProvider({
     };
     return onAppliedElsewhere((row) => {
       if (row.owner !== owner) return;
-      holdApplied(row);
+      holdApplied(row, newestTouched(client, row.operation));
       refresh();
     });
   }, [owner, onChange, client]);

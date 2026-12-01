@@ -8,10 +8,11 @@
  * root (`data-short`, the `rail`, `two`, `expanded` and `three` variants of `app/styles/index.css`), as the layout's
  * hook does (`window-class.ts`).
  *
- * The keyboard is told from a window that was made lower by what it does: it comes only for a field that takes typing,
- * and it takes height and leaves the width. A window that loses height at the same width while such a field has the
- * focus keeps the height it had; anything else (a turn, a fold, a window made lower or higher, the keyboard going) is
- * the window's new height. The keyboard going or coming is told to those who ask (`onWindowChange`, `isKeyboardUp`), as
+ * The keyboard is told from what it does: it comes only for a field that takes typing, and it takes height and leaves the
+ * width. Android Chrome makes the window lower over it; iPhone Safari leaves the window's height and only what is seen of
+ * it (VisualViewport) is lower, so the height seen is the lower of the two. A window seen lower at the same width, not
+ * zoomed, while such a field has the focus keeps the height it had; anything else (a turn, a fold, a window made lower or
+ * higher, the keyboard going) is the window's new height. The keyboard going or coming is told to those who ask (`onWindowChange`, `isKeyboardUp`), as
  * the window becoming short or not is: a layer that the keyboard would leave no room (the evening question over the
  * day's foot) steps aside for as long as it is up.
  */
@@ -44,9 +45,15 @@ const told = new Set<() => void>();
 
 const measure = (): void => {
   const focused = document.activeElement;
+  // a browser without the API (and jsdom) answers undefined, an old one null
+  const seen = window.visualViewport ?? undefined;
+  const seenHeight = Math.min(window.innerHeight, seen?.height ?? Infinity);
+  /* a pinch makes what is seen smaller too, every way: that is no keyboard */
+  const zoomed = seen !== undefined && Math.abs(seen.scale - 1) > 0.01;
   const keyboard =
     window.innerWidth === width &&
-    window.innerHeight < height &&
+    !zoomed &&
+    seenHeight < height &&
     (focused instanceof HTMLTextAreaElement ||
       (focused instanceof HTMLInputElement && UNTYPED[focused.type] !== true) ||
       (focused instanceof HTMLElement && focused.isContentEditable));
@@ -68,6 +75,7 @@ export const watchWindowHeight = (): void => {
   if (width !== undefined) return;
   measure();
   window.addEventListener("resize", measure);
+  window.visualViewport?.addEventListener("resize", measure);
 };
 
 /** Whether the window is short (it is read first if it has not been). */

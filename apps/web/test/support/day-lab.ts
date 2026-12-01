@@ -6,6 +6,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
+import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { launchBrowser, type Tab } from "./browser.ts";
 
 const web = new URL("../../", import.meta.url);
@@ -59,6 +60,15 @@ export const untilTrue = (tab: Tab, condition: string, within = 20_000): Promise
   tab.evaluate<boolean>(
     `new Promise((resolve, reject) => { const end = Date.now() + ${within}; const ask = () => { try { if (${condition}) return resolve(true); } catch (error) {} if (Date.now() > end) return reject(new Error(${JSON.stringify(`never true: ${condition}`)})); requestAnimationFrame(ask); }; ask(); })`,
   );
+
+/**
+ * Today as the app in `tab` has it, for what a test writes on today: the app's own `todayOf` (the profile's zone, and
+ * the person's day that begins at six, D65: from midnight to six it is yesterday) at the page's clock, which a run's clock
+ * (`NABOM_TEST_NOW`) and `holdPagesAt` move. Not the calendar date of the machine or of Seoul, which is the next day from
+ * midnight to six.
+ */
+export const todayIn = async (tab: Tab): Promise<LocalDate> =>
+  todayOf(new Date(await tab.evaluate<number>("Date.now()")));
 
 export const openDayLab = async (): Promise<DayLab> => {
   const port = await freePort();

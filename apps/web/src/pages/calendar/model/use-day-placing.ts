@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   toTime,
   useScheduleActions,
@@ -13,8 +13,9 @@ import { useFollowPlaced } from "./use-follow-placed.ts";
 
 /**
  * What is done to the time of the day's blocks and what is put on the day: the to-dos in hand (from 600px a to-do is held
- * by `날짜에 놓기`, and a press on a free place of the axis puts it there, the next one after it), the outline of where a
- * carried row would land, and the writes of a dragged block, of a row dropped on the axis and of a press on it.
+ * by `날짜에 놓기`, and a press on a free place of the axis puts it there, the next one after it; Esc lets go of it as
+ * `그만두기` does), the outline of where a carried row would land, and the writes of a dragged block, of a row dropped on
+ * the axis and of a press on it.
  */
 export function useDayPlacing(
   date: LocalDate,
@@ -33,6 +34,22 @@ export function useDayPlacing(
   const [followEnd, setFollowEnd] = useState(false);
 
   useFollowPlaced(followEnd, () => setFollowEnd(false), lines);
+  /* Esc lets go of what is in hand, as `그만두기` does; an Esc in a layer over the day (a sheet, a question) is the layer's */
+  const holding = held.length > 0;
+  useEffect(() => {
+    if (!holding) return undefined;
+    const escape = (event: KeyboardEvent): void => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest("[role=dialog], [role=alertdialog]") !== null
+      )
+        return;
+      setHeld([]);
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [holding]);
   const timeOf = (span: Span) => ({ start: toTime(span.start), end: toTime(span.end) });
   /* the first to-do in hand is put on a day (this one at a time, or with none: the last of it, where the day follows it; another day with none) and the next is in hand */
   const putHeld = (

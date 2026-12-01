@@ -113,11 +113,12 @@ export interface ListOrdering {
 export const useListOrder = (list: string): ListOrdering => {
   const owner = useViewer().data?.id;
   const { write } = useSync();
+  const queryKey = orderQueryKey(list);
   const query = useQuery({
-    queryKey: orderQueryKey(list),
+    queryKey,
     queryFn: ({ signal }) => loadOrder(list, signal),
   });
-  const pending = useShownWrites(owner, query.dataUpdatedAt);
+  const pending = useShownWrites(owner, [queryKey]);
   /* a write of anything else (a check, a title) changes `pending`, not the order: the order stays the same array, so the
      lists drawn from it are not drawn again */
   const kept = useRef<ReadonlyArray<string> | undefined>(undefined);

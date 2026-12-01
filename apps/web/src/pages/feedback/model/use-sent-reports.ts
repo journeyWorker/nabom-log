@@ -39,15 +39,16 @@ const writtenReport = (row: OutboxRow, waiting: boolean): ShownReport | undefine
  */
 export const useSentReports = () => {
   const owner = useViewer().data?.id;
+  const queryKey = queryKeyOf(feedbackReportsList);
   const query = useQuery({
-    queryKey: queryKeyOf(feedbackReportsList),
+    queryKey,
     queryFn: ({ signal }) => call(feedbackReportsList, {}, signal),
     /* the server reads the issues' state when the list is asked for: opening the list asks, however recent the last answer is */
     staleTime: 0,
     refetchOnMount: "always",
   });
   const pending = usePendingRows(owner);
-  const settling = useSettlingRows(owner, query.dataUpdatedAt);
+  const settling = useSettlingRows(owner, [queryKey]);
   const waiting = useMemo(
     () =>
       [

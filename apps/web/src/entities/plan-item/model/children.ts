@@ -100,12 +100,13 @@ export const childrenOf = (snapshot: Snapshot, key: string): ReadonlyArray<PlanI
  */
 export const useChildren = (key: string | undefined) => {
   const owner = useViewer().data?.id;
+  const queryKey = childrenQueryKey(key ?? "");
   const query = useQuery({
-    queryKey: childrenQueryKey(key ?? ""),
+    queryKey,
     queryFn: () => loadChildren(key ?? ""),
     enabled: key !== undefined,
   });
-  const pending = useShownWrites(owner, query.dataUpdatedAt);
+  const pending = useShownWrites(owner, [queryKey]);
   const items = useMemo((): ReadonlyArray<PlanItem> | undefined => {
     if (key === undefined || query.data === undefined) return undefined;
     const today = todayOf();

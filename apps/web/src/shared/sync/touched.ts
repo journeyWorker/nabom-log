@@ -24,9 +24,9 @@ import {
   routinesList,
   stickersList,
 } from "~/shared/api/index.ts";
-import { appliedRows, type AppliedRow } from "~/shared/outbox/index.ts";
+import { appliedRows, readOrder, type AppliedRow } from "~/shared/outbox/index.ts";
 
-/** The reads a write is drawn over (the ones `useShownWrites` is given the time of). */
+/** The reads a write is drawn over (the ones `useShownWrites` is given the keys of). */
 const OVERLAID_READS: ReadonlySet<string> = new Set([
   daysList.name,
   photosList.name,
@@ -68,20 +68,10 @@ export const touches = (operation: string, query: Query): boolean => {
   return reads === undefined || reads.includes(String(query.queryKey[0]));
 };
 
-/** When the newest read `operation` touches was made (0 when the device has none): what a write of it is held after. */
-export const newestTouched = (client: QueryClient, operation: string): number =>
-  Math.max(
-    0,
-    ...client
-      .getQueryCache()
-      .findAll({ predicate: (query) => touches(operation, query) })
-      .map((query) => query.state.dataUpdatedAt),
-  );
-
-/** Whether a read is older than a write the server applied that touches it: it does not show what the server has. */
+/** Whether a read was asked before a write the server applied that touches it: it does not show what the server has. */
 export const lacks = (query: Query, row: AppliedRow): boolean =>
   query.state.data !== undefined &&
-  query.state.dataUpdatedAt < row.appliedAt &&
+  readOrder(query) < row.appliedIn &&
   touches(row.operation, query);
 
 /** Whether a read lacks any of the writes the app still draws. */
@@ -89,7 +79,7 @@ export const lacksAWrite = (query: Query): boolean =>
   appliedRows().some((row) => lacks(query, row));
 
 /**
- * Whether every read `row` touches (one open now, or one of the overlaid kinds a page left for) was made after the server
+ * Whether every read `row` touches (one open now, or one of the overlaid kinds a page left for) was asked after the server
  * applied it: nothing needs to draw it over a read any more. A read that was cancelled, that failed, or that nobody has
  * opened since is older than the write, and the write is drawn over it until it is not. A read the write does not touch
  * does not hold it.
@@ -104,7 +94,7 @@ export const reflected =
         (query) =>
           !touches(row.operation, query) ||
           query.state.data === undefined ||
-          query.state.dataUpdatedAt >= row.appliedAt ||
+          readOrder(query) > row.appliedIn ||
           (!query.isActive() && !isOverlaidRead(query)),
       );
 

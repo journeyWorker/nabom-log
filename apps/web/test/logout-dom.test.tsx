@@ -132,16 +132,13 @@ describe("app.logout.01: signing out with writes still to go and a connection", 
     const kept = await import("~/shared/outbox/index.ts");
     const { wipeDevice } = await import("~/shared/auth/index.ts");
     const { queryClient } = await import("~/app/query-client.ts");
-    kept.holdApplied(
-      {
-        key: "key-applied",
-        owner: "usr_seed001",
-        operation: "days.line",
-        input: { id: today, text: "올라간 줄", today },
-        createdAt: Date.now(),
-      },
-      0,
-    );
+    kept.holdApplied({
+      key: "key-applied",
+      owner: "usr_seed001",
+      operation: "days.line",
+      input: { id: today, text: "올라간 줄", today },
+      createdAt: Date.now(),
+    });
     expect(kept.appliedRows()).toHaveLength(1);
 
     const wiping = wipeDevice(queryClient);

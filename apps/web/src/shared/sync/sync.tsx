@@ -42,7 +42,7 @@ import { reportDeviceWriteFailure, trackRejection, trackWrite } from "~/shared/t
 import { createRetrySchedule } from "./retry-schedule.ts";
 import { rereadFailed } from "./reread.ts";
 import { sendAllWithin } from "./send-all.ts";
-import { behind, newestTouched, reflected } from "./touched.ts";
+import { behind, reflected } from "./touched.ts";
 
 interface Sync {
   /**
@@ -141,7 +141,7 @@ export function SyncProvider({
         {
           applied: (row) => {
             changed = true;
-            holdApplied(row, newestTouched(client, row.operation));
+            holdApplied(row);
           },
           rejected: (row, refusal) => {
             changed = true;
@@ -198,7 +198,8 @@ export function SyncProvider({
     };
     /* a screen that was not open when the writes went up reads again when it opens: the writes the reads it holds lack are let go once every read has them */
     const unsubscribe = client.getQueryCache().subscribe((event) => {
-      /* a read landed; one was dropped from the cache (a sign-out, or collected); a screen left a read: each can be the last that lacked a write */
+      /* a read landed (its place in the order is taken by then: `orderReads` listens from before the app is drawn); one
+         was dropped from the cache (a sign-out, or collected); a screen left a read: each can be the last that lacked a write */
       if (
         (event.type === "updated" && event.action.type === "success") ||
         event.type === "removed" ||
@@ -246,7 +247,7 @@ export function SyncProvider({
     };
     return onAppliedElsewhere((row) => {
       if (row.owner !== owner) return;
-      holdApplied(row, newestTouched(client, row.operation));
+      holdApplied(row);
       refresh();
     });
   }, [owner, onChange, client]);

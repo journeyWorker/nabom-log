@@ -1,36 +1,52 @@
 /**
- * Writes the server applied, kept for the screens to draw until the reads they draw on were made after it: a write
- * never shows as undone between "the server has it" and "the screen read it back" (a sticker that peeled off and
- * stuck again). A read shows a write iff it is older than the write (`appliedAt` is when the server's answer came;
- * a read that landed after it was asked after it too, for a read in flight is cancelled and asked again by the read
- * that follows the flush), so each read decides for itself: a screen that was not open when the writes went up (the
- * page a form left for) still has the old read in its cache and draws the writes on it, and the read that lands
- * later changes nothing it shows.
+ * Writes the server applied, kept for the screens to draw until the reads they draw on were asked after it: a write
+ * never shows as undone between "the server has it" and "the screen read it back" (a sticker that peeled off and stuck
+ * again). Reads and writes are put in one order, a count this page keeps: a read takes its place when it is asked (each
+ * try of it), a write when the server's answer to it comes. A read shows a write iff it was asked after that answer came,
+ * for the server applied the write before it answered. No clock is asked: the device's can be put back (by hand, by the
+ * network's time), and a read made after a write would then look older than it, or one made before it newer. Each read
+ * decides for itself: a screen that was not open when the writes went up (the page a form left for) still holds the old
+ * read and draws the writes on it, and the read that lands later changes nothing it shows.
  */
+import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useMemo, useSyncExternalStore } from "react";
 import type { OutboxRow } from "./db.ts";
 
-/**
- * A write the server applied, and when its answer came, on the clock of the reads (`dataUpdatedAt`): the device's clock,
- * and never before a read the device already had, for that read was made before the write whatever the clock says now.
- */
-export type AppliedRow = OutboxRow & { readonly appliedAt: number };
+/** A write the server applied, and its place in the order of this page's reads and writes. */
+export type AppliedRow = OutboxRow & { readonly appliedIn: number };
 
+/* the last place given: places only grow, whatever the clock does */
+let last = 0;
+/* where the try of each read that is going on was asked, and where the read whose answer each holds was asked */
+const asked = new WeakMap<object, number>();
+const held = new WeakMap<object, number>();
 let rows: ReadonlyArray<AppliedRow> = [];
 const listeners = new Set<() => void>();
 const notify = (): void => {
   for (const listener of listeners) listener();
 };
 
-/**
- * Keeps `row` the server applied. `readBefore` is the time of the newest read the write changes that the device has (0
- * when it has none): a clock put back since then (by hand, by the network's time, or reads kept from before it) would make
- * the write look older than that read, which would then seem to have it, and what the write put would vanish.
- */
-export const holdApplied = (row: OutboxRow, readBefore: number): void => {
-  rows = [...rows, { ...row, appliedAt: Math.max(Date.now(), readBefore + 1) }];
+/** Keeps `row`, which the server has just applied: every read asked from now on has it. */
+export const holdApplied = (row: OutboxRow): void => {
+  last += 1;
+  rows = [...rows, { ...row, appliedIn: last }];
   notify();
 };
+
+/** `read` (a query of the reads' cache) is asked of the server, once more or for the first time. */
+export const readAsked = (read: object): void => {
+  last += 1;
+  asked.set(read, last);
+};
+
+/** The server's answer to `read` is what it holds now: the answer to its latest try. */
+export const readLanded = (read: object): void => {
+  held.set(read, asked.get(read) ?? 0);
+  notify();
+};
+
+/** Where the read whose answer `read` holds was asked: 0 for none this page asked (one brought back from the device). */
+export const readOrder = (read: object): number => held.get(read) ?? 0;
 
 /** The writes kept, in the order the server applied them. */
 export const appliedRows = (): ReadonlyArray<AppliedRow> => rows;
@@ -49,21 +65,44 @@ const subscribe = (listener: () => void): (() => void) => {
 };
 
 /**
- * The writes of `owner` the server applied that a read made at `readAt` does not have (all of them when the read is
- * not given: what only says that a write went up). Nobody's, while it is not known whose screen this is: a write of
- * one person is never drawn for another.
+ * Where the oldest of the reads of `reads` (their query keys) was asked, in the order of this page's reads and writes:
+ * 0 when one of them was not asked by this page (none in the cache, or one brought back from the device). It changes as
+ * each of them lands.
+ */
+export const useReadOrder = (reads: ReadonlyArray<QueryKey>): number => {
+  const cache = useQueryClient().getQueryCache();
+  return useSyncExternalStore(
+    subscribe,
+    () =>
+      reads.length === 0
+        ? 0
+        : Math.min(
+            ...reads.map((queryKey) => {
+              const read = cache.find({ queryKey, exact: true });
+              return read === undefined ? 0 : readOrder(read);
+            }),
+          ),
+    () => 0,
+  );
+};
+
+/**
+ * The writes of `owner` the server applied that the reads of `reads` (their query keys) do not all have: those applied
+ * after the oldest of them was asked (`useReadOrder`). All of them when no read is given (what only says that a write went
+ * up). Nobody's, while it is not known whose screen this is: a write of one person is never drawn for another.
  */
 export const useSettlingRows = (
   owner: string | undefined,
-  readAt = 0,
+  reads: ReadonlyArray<QueryKey> = [],
 ): ReadonlyArray<AppliedRow> => {
   const all = useSyncExternalStore(
     subscribe,
     () => rows,
     () => rows,
   );
+  const oldest = useReadOrder(reads);
   return useMemo(
-    () => all.filter((row) => owner !== undefined && row.owner === owner && row.appliedAt > readAt),
-    [all, owner, readAt],
+    () => all.filter((row) => owner !== undefined && row.owner === owner && row.appliedIn > oldest),
+    [all, owner, oldest],
   );
 };

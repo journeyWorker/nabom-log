@@ -3,7 +3,7 @@
  * server cannot answer now shows what was last read (`stale`); the shell reads everything again after the server has
  * applied writes, and a write cancels a read in flight, so none of these needs a hook of its own for that.
  */
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useQuery, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
 import { useMemo } from "react";
 import type { DayState, EmotionState, PhotoState } from "@nabom/domain";
 import type { DaySummary } from "~/shared/api/index.ts";
@@ -23,7 +23,7 @@ import {
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import type { LocalDate, YearMonth } from "~/shared/lib/dates.ts";
-import { usePendingPhotos, useShownWrites } from "~/shared/outbox/index.ts";
+import { usePendingPhotos, useReadOrder, useShownWrites } from "~/shared/outbox/index.ts";
 import { applyPending, dayOfSummary, photosAfter, summariesAfter } from "./overlay.ts";
 import { dayPhotosInput, EMOTIONS_INPUT, monthInput } from "./queries.ts";
 
@@ -49,13 +49,15 @@ const combine = (...reads: ReadonlyArray<UseQueryResult<unknown>>): ReadState =>
   };
 };
 
-/** The writes the reads lack: those waiting to go, and those the server applied after the oldest of the reads was made. */
-const useWrites = (readAt: number) => useShownWrites(useViewer().data?.id, readAt);
+/** The writes the reads (their keys) lack: those waiting to go, and those the server applied after the oldest of the reads was asked. */
+const useWrites = (reads: ReadonlyArray<QueryKey>) => useShownWrites(useViewer().data?.id, reads);
+
+const EMOTIONS_KEY = queryKeyOf(emotionsList, EMOTIONS_INPUT);
 
 /** The person's emotions as the server read them, before any waiting write. */
 export const useEmotionList = () =>
   useQuery({
-    queryKey: queryKeyOf(emotionsList, EMOTIONS_INPUT),
+    queryKey: EMOTIONS_KEY,
     queryFn: ({ signal }) => callAll(emotionsList, EMOTIONS_INPUT, signal),
     placeholderData: (previous) => previous,
     select: (page) => page.items,
@@ -72,7 +74,7 @@ export interface Emotions extends ReadState {
 /** The emotion list with the writes waiting on the device applied. */
 export const useEmotions = (): Emotions => {
   const read = useEmotionList();
-  const writes = useWrites(read.dataUpdatedAt);
+  const writes = useWrites([EMOTIONS_KEY]);
   const emotions = useMemo(
     () =>
       read.data === undefined
@@ -100,8 +102,10 @@ export const useMonthDays = (
 ): MonthDays => {
   const input = monthInput(month);
   const enabled = options.enabled ?? true;
+  const daysKey = queryKeyOf(daysList, input);
+  const photosKey = queryKeyOf(photosList, input);
   const days = useQuery({
-    queryKey: queryKeyOf(daysList, input),
+    queryKey: daysKey,
     queryFn: ({ signal }) => callAll(daysList, input, signal),
     placeholderData: (previous) => previous,
     select: (page) => page.items,
@@ -110,7 +114,7 @@ export const useMonthDays = (
     staleTime: MONTH_FRESH_MS,
   });
   const photos = useQuery({
-    queryKey: queryKeyOf(photosList, input),
+    queryKey: photosKey,
     queryFn: ({ signal }) => callAll(photosList, input, signal),
     placeholderData: (previous) => previous,
     select: (page) => page.items,
@@ -119,9 +123,7 @@ export const useMonthDays = (
     staleTime: MONTH_FRESH_MS,
   });
   const emotions = useEmotionList();
-  const writes = useWrites(
-    Math.min(days.dataUpdatedAt, photos.dataUpdatedAt, emotions.dataUpdatedAt),
-  );
+  const writes = useWrites([daysKey, photosKey, EMOTIONS_KEY]);
   const shown = useMemo(() => {
     if (days.data === undefined || photos.data === undefined)
       return { days: new Map<LocalDate, never>(), photoDays: new Set<LocalDate>() };
@@ -159,23 +161,26 @@ export const useDayRecord = (
   day: LocalDate,
   options: { readonly fresh?: boolean } = {},
 ): DayRecordRead => {
+  const dayKey = [daysGet.name, day];
   const read = useQuery({
-    queryKey: [daysGet.name, day],
+    queryKey: dayKey,
     queryFn: ({ signal }) => call(daysGet, { id: day }, signal),
     placeholderData: (previous) => (previous?.day === day ? previous : undefined),
     /* a screen that begins from the day (the look back) asks the server whatever was restored with the app a moment ago: a copy inside the stale time is not read again by itself, and `heard` would never come */
     refetchOnMount: options.fresh === true ? "always" : true,
   });
   const emotions = useEmotionList();
-  const writes = useWrites(Math.min(read.dataUpdatedAt, emotions.dataUpdatedAt));
+  const writes = useWrites([dayKey, EMOTIONS_KEY]);
   const record = useMemo(() => {
     const held = read.data === undefined ? [] : [read.data];
     return applyPending({ emotions: emotions.data, days: held }, writes).days.get(day) ?? { day };
   }, [read.data, emotions.data, writes, day]);
-  /* what was restored with the app is older than this page: it is not an answer of the server for this visit (`heard`) */
+  /* what was restored with the app is older than this page: it is not an answer of the server for this visit (`heard`),
+     which is one this page asked for (the order of the reads, not a clock: the device's can be put back) */
+  const asked = useReadOrder([dayKey]);
   return {
     record,
-    heard: read.dataUpdatedAt >= performance.timeOrigin || read.isError,
+    heard: asked > 0 || read.isError,
     ...combine(read),
   };
 };
@@ -192,13 +197,14 @@ export interface DayPhotos extends ReadState {
 /** The photos on one day in the order they were put there, the ones still waiting to go included. */
 export const useDayPhotos = (day: LocalDate): DayPhotos => {
   const input = dayPhotosInput(day);
+  const photosKey = queryKeyOf(photosList, input);
   const read = useQuery({
-    queryKey: queryKeyOf(photosList, input),
+    queryKey: photosKey,
     queryFn: ({ signal }) => callAll(photosList, input, signal),
     placeholderData: (previous) => previous,
     select: (page) => page.items,
   });
-  const writes = useWrites(read.dataUpdatedAt);
+  const writes = useWrites([photosKey]);
   const waiting = usePendingPhotos(useViewer().data?.id);
   const photos = useMemo(() => {
     const files = new Set(waiting.map((photo) => photo.id));

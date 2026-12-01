@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "FixQAFinal",
+    "role": "implementer",
+    "session_id": "qa-final"
+  },
+  "at": "2026-12-01T22:03:22.715439Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.43: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다 > schedule.list-order.43: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa-final/red-clock-copy.xml",
+      "sha256": "5ec5231843157d58f11ab7d7d391e2c8ae5ad2e3e3afffcbd3ae066739297de4"
+    }
+  ],
+  "code_tree": "1012ba12d1f8ea71aedd2121d2d0c98aa7a5d41b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa-final/red-clock-copy.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: the read brought back with a moment in the future was not asked again, so what changed elsewhere did not show"
+  },
+  "evidence_sha": "7b01a5be0df7abdc678c8120165a27d9daa5a859",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 171,
+  "scenario_id": "schedule.list-order.43",
+  "schema": 1,
+  "staging_id": "ccfddffd",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

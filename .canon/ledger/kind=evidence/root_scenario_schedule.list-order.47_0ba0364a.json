@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "FixQAFinal",
+    "role": "implementer",
+    "session_id": "qa-final"
+  },
+  "at": "2026-12-01T22:04:15.746959Z",
+  "attachments": [
+    {
+      "case": "a line written at the end of a long day > schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa-final/green-browser-1.xml",
+      "sha256": "ecf6afbca4a82d88ad1bef5020369adca40d1fe54e7c6ccc7046a2f68c3beed1"
+    },
+    {
+      "case": "a line written at the end of a long day > schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa-final/green-browser-2.xml",
+      "sha256": "cd93c170258a7a386dbac5763547546b100d2c245161ee8d3feb721b8935e540"
+    },
+    {
+      "case": "a line written at the end of a long day > schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa-final/green-browser-3.xml",
+      "sha256": "5d16a29e8c81c3fbb0d8df0f09c178591e88d15be5fae1d9d88858ff5943c388"
+    }
+  ],
+  "code_tree": "726004f4e191ce4a55111718ce2d8bca20053816",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa-final/green-browser-1.xml,.evidence/qa-final/green-browser-2.xml,.evidence/qa-final/green-browser-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row in a real Chrome on the affected browser files"
+  },
+  "evidence_sha": "6e337570a98b65e814aa308e2124c340347fa96f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 180,
+  "scenario_id": "schedule.list-order.47",
+  "schema": 1,
+  "staging_id": "91182d35",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

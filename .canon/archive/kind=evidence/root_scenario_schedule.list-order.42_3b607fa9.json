@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "FixQAFinal",
+    "role": "implementer",
+    "session_id": "qa-final"
+  },
+  "at": "2026-12-01T22:02:58.873255Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.42: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다 > schedule.list-order.42: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa-final/red-clock-copy.xml",
+      "sha256": "5ec5231843157d58f11ab7d7d391e2c8ae5ad2e3e3afffcbd3ae066739297de4"
+    }
+  ],
+  "code_tree": "1012ba12d1f8ea71aedd2121d2d0c98aa7a5d41b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa-final/red-clock-copy.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: opened again online, the to-do thrown away an hour behind is back on 언젠가 (the row kept the read before the write; the copy looked fresh)"
+  },
+  "evidence_sha": "7b01a5be0df7abdc678c8120165a27d9daa5a859",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 169,
+  "scenario_id": "schedule.list-order.42",
+  "schema": 1,
+  "staging_id": "a30e9cd0",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

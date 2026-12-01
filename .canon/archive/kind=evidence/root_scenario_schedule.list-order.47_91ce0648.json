@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "FixQAFinal",
+    "role": "implementer",
+    "session_id": "qa-final"
+  },
+  "at": "2026-12-01T22:04:09.545602Z",
+  "attachments": [
+    {
+      "case": "a line written at the end of a long day > schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa-final/red-p2p3.xml",
+      "sha256": "287bd583f7a8f3a3444d26cf9ee1d6e41e21c35645fb306824b3e90ebfa900e6"
+    }
+  ],
+  "code_tree": "1012ba12d1f8ea71aedd2121d2d0c98aa7a5d41b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa-final/red-p2p3.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: one scroll step (a jump of a whole row) after a line was added"
+  },
+  "evidence_sha": "7b01a5be0df7abdc678c8120165a27d9daa5a859",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 179,
+  "scenario_id": "schedule.list-order.47",
+  "schema": 1,
+  "staging_id": "47fbf304",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

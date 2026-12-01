@@ -1,3 +1,4 @@
+import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../lib/classes/index.ts";
 import { IconPlus } from "./art/index.ts";
@@ -42,11 +43,12 @@ export function AddLine({
 }) {
   const [title, setTitle] = useState("");
   const line = useRef<HTMLLabelElement>(null);
+  const reduce = useReducedMotion() === true;
 
   useEffect(() => {
     if (line.current?.contains(document.activeElement) === true)
-      line.current.scrollIntoView({ block: "nearest" });
-  }, [rows]);
+      line.current.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [rows, reduce]);
 
   const add = (): void => {
     const trimmed = title.trim();

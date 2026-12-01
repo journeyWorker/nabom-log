@@ -4,11 +4,21 @@
  * onto the hours (F6). What jsdom cannot say: motion's drag needs layout and frames. Each screen is kept as a picture for
  * the review (`NABOM_CAPTURES`, a folder; none: nothing is kept).
  */
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
-import type { Tab } from "./support/browser.ts";
-import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { openDayLab, SHOWS_TIMETABLE, untilTrue, type DayLab } from "./support/day-lab.ts";
+import {
+  boxOf,
+  carry,
+  centre,
+  hold,
+  keep,
+  LIST_READY,
+  rest,
+  titles,
+  wait,
+  type Box,
+} from "./support/list-order.ts";
+import { clockShim } from "./support/test-clock.ts";
 
 let lab: DayLab | undefined;
 beforeAll(async () => {
@@ -17,65 +27,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await lab?.quit();
 });
-
-/** A real finger's pace: motion reads the drag from real pointer events and real frames, which fake timers cannot give. */
-const wait = (ms: number): Promise<void> => {
-  const { promise, resolve } = Promise.withResolvers<void>();
-  setTimeout(resolve, ms);
-  return promise;
-};
-
-const keep = async (tab: Tab, name: string): Promise<void> => {
-  const folder = process.env["NABOM_CAPTURES"];
-  if (folder === undefined || folder === "") return;
-  mkdirSync(folder, { recursive: true });
-  writeFileSync(join(folder, `${name}.png`), await tab.screenshot());
-};
-
-type Box = { readonly x: number; readonly y: number };
-
-/** The page has come to rest: the scroll that places the day (or the hours) moves nothing any more. */
-const rest = (tab: Tab): Promise<unknown> =>
-  tab.evaluate(
-    `new Promise((done) => { const scroller = document.querySelector('[data-slot=day-scroll]') ?? document.scrollingElement; let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
-  );
-
-/** The centre of the element the expression finds; `scroll`: it is first scrolled into the middle of the screen. */
-const centre = async (tab: Tab, find: string, scroll = true): Promise<Box> => {
-  await rest(tab);
-  if (scroll) await tab.evaluate(`${find}.scrollIntoView({ block: "center" })`);
-  await rest(tab);
-  return tab.evaluate<Box>(
-    `(() => { const box = ${find}.getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()`,
-  );
-};
-
-/** A finger takes the point `from`, goes to `to` in small steps, stays, and is lifted. */
-const carry = async (tab: Tab, from: Box, to: Box): Promise<void> => {
-  await tab.touch("touchStart", from.x, from.y);
-  await wait(80);
-  for (let step = 1; step <= 30; step += 1) {
-    await tab.touch(
-      "touchMove",
-      from.x + ((to.x - from.x) * step) / 30,
-      from.y + ((to.y - from.y) * step) / 30,
-    );
-    await wait(32);
-  }
-  await wait(250);
-  await tab.touch("touchEnd", to.x, to.y);
-  await wait(500);
-};
-
-/** The titles of the rows of a list, in the order they stand. */
-const titles = (tab: Tab, slot: string): Promise<ReadonlyArray<string>> =>
-  tab.evaluate<ReadonlyArray<string>>(
-    `[...document.querySelectorAll("[data-slot=${slot}] > [data-slot=reorder-row]")].map((row) => row.dataset.name)`,
-  );
-
-/** The day is drawn: its rows, in the day's order (the scroll is shown once the order is read). */
-const LIST_READY =
-  "document.querySelectorAll('[data-slot=list-rows] [data-slot=row-grip]').length >= 3 && document.querySelector('[data-slot=day-scroll]')?.getAttribute('aria-busy') === 'false'";
 
 describe("D100: the day's list", () => {
   test("schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again", async () => {
@@ -253,6 +204,251 @@ describe("D100 F6: one handle, the order or the day", () => {
       `document.querySelectorAll("[data-slot=someday-rows] > [data-slot=reorder-row]")[1]?.dataset.name === ${JSON.stringify(first)}`,
     );
     await keep(tab, "todo-tab-384-carried");
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.22: at 1440px a row of 언젠가 over the day's list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither", () => {
+  test("schedule.list-order.22: at 1440px a row of 언젠가 over the day's list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither", async () => {
+    const tab = await lab!.openWhen(
+      "/day",
+      1440,
+      900,
+      `${LIST_READY} && document.querySelectorAll('[data-slot=side-rows] [data-slot=row-grip]').length > 0`,
+    );
+    const from = await centre(
+      tab,
+      `document.querySelector("[data-slot=side-rows] [data-slot=row-grip]")`,
+    );
+    const over = await centre(
+      tab,
+      `document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")[1]`,
+      false,
+    );
+    await hold(tab, from, over);
+    expect(await boxOf(tab, `document.querySelector("[data-slot=drop-end]")`)).not.toBeNull();
+    const card = await boxOf(tab, `document.querySelector("[data-slot=carried-row]")`);
+    if (card === null) throw new Error("the carried card");
+    expect(card.bottom).toBeLessThan(over.y);
+    await keep(tab, "day-list-1440-carried-over");
+    await tab.touch("touchEnd", 300, 24);
+    await tab.close();
+
+    // the 할 일 tab: over a day of the small month, that day is outlined and the card stands over its upper edge
+    const todo = await lab!.openSomeday(1280, 800);
+    const grip = await centre(
+      todo,
+      `document.querySelector("[data-slot=someday-rows] [data-slot=row-grip]")`,
+    );
+    const day = await todo.evaluate<string>(
+      `[...document.querySelectorAll("[data-place-day]")].map((cell) => cell.dataset.placeDay).sort()[3]`,
+    );
+    const cell = await centre(todo, `document.querySelector('[data-place-day="${day}"]')`, false);
+    await hold(todo, grip, cell);
+    expect(
+      await todo.evaluate<string | null>(
+        `document.querySelector("[data-drop-over]")?.dataset.placeDay ?? null`,
+      ),
+    ).toBe(day);
+    const tile = await boxOf(todo, `document.querySelector('[data-place-day="${day}"]')`);
+    const pill = await boxOf(todo, `document.querySelector("[data-slot=carried-row]")`);
+    if (tile === null || pill === null) throw new Error("the day and the card");
+    expect(pill.bottom).toBeLessThanOrEqual(tile.top);
+    await keep(todo, "todo-tab-1280-over-day");
+    await todo.touch("touchEnd", 300, 24);
+    await todo.close();
+  }, 180_000);
+});
+
+describe("schedule.list-order.23: at 1440px a row of 언젠가 let go on the day's list is its last, scrolled to and marked, and the toast is not over it", () => {
+  test("schedule.list-order.23: at 1440px a row of 언젠가 let go on the day's list is its last, scrolled to and marked, and the toast is not over it", async () => {
+    const tab = await lab!.openWhen(
+      "/day",
+      1440,
+      900,
+      `${LIST_READY} && document.querySelectorAll('[data-slot=side-rows] [data-slot=row-grip]').length > 0`,
+    );
+    const before = await titles(tab, "list-rows");
+    const [carried] = await titles(tab, "side-rows");
+    if (carried === undefined) throw new Error("a row of 언젠가");
+    const from = await centre(
+      tab,
+      `document.querySelector("[data-slot=side-rows] [data-slot=row-grip]")`,
+    );
+    const over = await centre(
+      tab,
+      `document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")[1]`,
+      false,
+    );
+    await hold(tab, from, over);
+    await tab.touch("touchEnd", over.x, over.y);
+    await untilTrue(
+      tab,
+      `document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]").length === ${before.length + 1}`,
+    );
+    await untilTrue(tab, `document.querySelector("[data-slot=list-rows] [data-arrived]") !== null`);
+    await rest(tab);
+    await keep(tab, "day-list-1440-dropped");
+    const arrived = await boxOf(
+      tab,
+      `document.querySelector("[data-slot=list-rows] [data-arrived]")`,
+    );
+    const scroller = await boxOf(tab, `document.querySelector("[data-slot=day-scroll]")`);
+    const toast = await boxOf(tab, `document.querySelector("[data-toast-region] li")`);
+    if (arrived === null || scroller === null) throw new Error("the row and the day");
+    expect((await titles(tab, "list-rows")).at(-1)).toBe(carried);
+    expect(arrived.top).toBeGreaterThanOrEqual(scroller.top);
+    expect(arrived.bottom).toBeLessThanOrEqual(scroller.bottom);
+    if (toast !== null)
+      expect(
+        toast.top >= arrived.bottom || toast.bottom <= arrived.top || toast.left >= arrived.right,
+      ).toBe(true);
+    expect(await boxOf(tab, `document.querySelector("[data-slot=drop-end]")`)).toBeNull();
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.24: a row of 언젠가 taken by its handle with the mouse selects no text of the page, carried over the day or let go", () => {
+  test("schedule.list-order.24: a row of 언젠가 taken by its handle with the mouse selects no text of the page, carried over the day or let go", async () => {
+    const tab = await lab!.openWhen(
+      "/day",
+      1440,
+      900,
+      `${LIST_READY} && document.querySelectorAll('[data-slot=side-rows] [data-slot=row-grip]').length > 0`,
+    );
+    /* a row of 언젠가 carried over the day by the mouse, as on a computer, and let go over the app bar (nothing is put) */
+    const from = await centre(
+      tab,
+      `document.querySelector("[data-slot=side-rows] [data-slot=row-grip]")`,
+    );
+    await tab.mouse("mousePressed", from.x, from.y);
+    for (let step = 1; step <= 24; step += 1) {
+      await tab.mouse("mouseMoved", from.x - step * 25, from.y - step * 8);
+      await wait(24);
+    }
+    const during = await tab.evaluate<string>(`getSelection()?.toString() ?? ""`);
+    await keep(tab, "day-list-1440-mouse-carry");
+    await tab.mouse("mouseMoved", 300, 24);
+    await tab.mouse("mouseReleased", 300, 24);
+    await wait(400);
+    expect(during).toBe("");
+    expect(await tab.evaluate<string>(`getSelection()?.toString() ?? ""`)).toBe("");
+    expect(await tab.evaluate<string>(`document.documentElement.style.userSelect`)).toBe("");
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.25: the folded line over the hours names the open plans in the day's order", () => {
+  test("schedule.list-order.25: the folded line over the hours names the open plans in the day's order", async () => {
+    const tab = await lab!.openWhen(
+      "/day",
+      390,
+      844,
+      "document.querySelectorAll('[data-slot=band-rows] [data-slot=reorder-row]').length >= 2 && document.querySelector('[data-slot=time-axis]') !== null",
+      SHOWS_TIMETABLE,
+    );
+    /* the plans the line names are the open ones: two of them, past the band's fold, are put the other way round */
+    const said = (): Promise<string> =>
+      tab.evaluate<string>(`document.querySelector("[data-slot=passed-line]")?.textContent ?? ""`);
+    /* the hours scrolled under the band until the line folds over them (asked again at each frame: the day may still be settling) */
+    const fold = async (): Promise<void> => {
+      await untilTrue(
+        tab,
+        `((document.querySelector("[data-slot=day-scroll]").scrollTop = 4000), document.querySelector("[data-slot=passed-line]") !== null)`,
+      );
+    };
+    await tab.evaluate(
+      `document.querySelector("[data-slot=day-scroll]").scrollTop = 0; document.querySelector("[data-slot=band-more][aria-expanded=false]")?.click()`,
+    );
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-slot=band-more]")?.getAttribute("aria-expanded") !== "false"`,
+    );
+    await fold();
+    const before = await said();
+    const open = (await titles(tab, "band-rows")).filter(
+      (title): title is string => title !== undefined && before.includes(title),
+    );
+    const [a, b] = open;
+    if (a === undefined || b === undefined) throw new Error(`two open plans in ${before}`);
+    expect(before.indexOf(a)).toBeLessThan(before.indexOf(b));
+    // `b` 위로 until it stands over `a`
+    await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 0`);
+    for (let press = 0; press < 8; press += 1) {
+      const order = await titles(tab, "band-rows");
+      if (order.indexOf(b) < order.indexOf(a)) break;
+      await tab.evaluate(
+        `document.querySelector('[data-slot=band-rows] [aria-label=${JSON.stringify(`${b} 위로`)}]').click()`,
+      );
+      await wait(300);
+    }
+    const order = await titles(tab, "band-rows");
+    expect(order.indexOf(b)).toBeLessThan(order.indexOf(a));
+    await fold();
+    await keep(tab, "day-hours-390-folded");
+    const after = await said();
+    expect(after.indexOf(b)).toBeLessThan(after.indexOf(a));
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.26: at 390px with the evening question floating, the day's last row and its writing line are scrolled clear of it", () => {
+  test("schedule.list-order.26: at 390px with the evening question floating, the day's last row and its writing line are scrolled clear of it", async () => {
+    /* half past seven in the evening in Seoul, today */
+    const seoul = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+    const offset = Date.parse(`${seoul}T19:30:00+09:00`) - Date.now();
+    /* the day as its list, whatever an earlier tab of this browser chose (the choice is the device's) */
+    const list = `localStorage.setItem("nabom.prefs.v1", JSON.stringify({ state: { dayView: "list" }, version: 1 }));`;
+    const tab = await lab!.openWhen("/day", 390, 844, LIST_READY, `${list}${clockShim(offset)}`);
+    /* today has no emotion left yet: the read that says so lands after the day is opened, so the question floats. The
+       mock keeps its memory once something is written: a row is put one down, and today's emotion taken out of it */
+    await tab.evaluate(
+      `document.querySelector("[data-slot=list-rows] > [data-slot=reorder-row] [data-move=down]").click()`,
+    );
+    await untilTrue(tab, `localStorage.getItem("nabom.mock.db.v3") !== null`);
+    /* the write and the reads after it are done (the mock keeps its memory at each): nothing writes it again over the change */
+    await wait(2500);
+    await tab.evaluate(
+      `(() => { const db = JSON.parse(localStorage.getItem("nabom.mock.db.v3")); db.record.days = db.record.days.filter((day) => day.day !== ${JSON.stringify(seoul)}); localStorage.setItem("nabom.mock.db.v3", JSON.stringify(db)); })()`,
+    );
+    /* and the device forgets the reads it kept, so the day is opened before its emotion is read */
+    await tab.evaluate(
+      `(async () => { for (const { name } of await indexedDB.databases()) { const db = await new Promise((done, fail) => { const open = indexedDB.open(name); open.onsuccess = () => done(open.result); open.onerror = fail; }); if (db.objectStoreNames.contains("queryCache")) await new Promise((done) => { const tx = db.transaction("queryCache", "readwrite"); tx.objectStore("queryCache").clear(); tx.oncomplete = done; }); db.close(); } })()`,
+    );
+    await tab.goto(await tab.evaluate<string>("location.href"));
+    await untilTrue(
+      tab,
+      `${LIST_READY} && document.querySelector("[data-slot=evening-ask]") !== null`,
+      60_000,
+    );
+    await wait(400);
+    const floats = await tab.evaluate<boolean>(
+      `getComputedStyle(document.querySelector("[data-slot=evening-ask]").parentElement).position === "absolute"`,
+    );
+    expect(floats).toBe(true);
+    await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 100000`);
+    await rest(tab);
+    await keep(tab, "day-list-390-evening-end");
+    const card = await boxOf(tab, `document.querySelector("[data-slot=evening-ask]")`);
+    const write = await boxOf(
+      tab,
+      `document.querySelector("[data-slot=day-list] input")?.closest("label")`,
+    );
+    if (card === null || write === null) throw new Error("the question and the writing line");
+    expect(write.bottom).toBeLessThanOrEqual(card.top);
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.27: the small month of the place column has no month's name alone at its foot", () => {
+  test("schedule.list-order.27: the small month of the place column has no month's name alone at its foot", async () => {
+    const tab = await lab!.openSomeday(1280, 800);
+    await rest(tab);
+    await keep(tab, "todo-tab-1280-month");
+    const alone = await tab.evaluate<ReadonlyArray<number>>(
+      `(() => { const scroller = document.querySelector("[data-slot=place-month] .overflow-y-auto"); const box = scroller.getBoundingClientRect(); return [...scroller.querySelectorAll("p[aria-hidden]")].filter((name) => !name.classList.contains("invisible")).map((name) => name.getBoundingClientRect()).filter((name) => name.top < box.bottom && name.bottom > box.top).map((name) => box.bottom - name.bottom); })()`,
+    );
+    for (const under of alone) expect(under).toBeGreaterThanOrEqual(36);
     await tab.close();
   }, 120_000);
 });

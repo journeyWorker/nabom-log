@@ -65,6 +65,12 @@ export interface Tab {
   readonly key: (key: "Tab" | "Escape" | "Enter") => Promise<void>;
   /** A press of the mouse's main button at `x`, `y` (CSS pixels of the window): down, then up. */
   readonly click: (x: number, y: number) => Promise<void>;
+  /** One step of the mouse with its main button: pressed, moved while it is held, or let go. */
+  readonly mouse: (
+    type: "mousePressed" | "mouseMoved" | "mouseReleased",
+    x: number,
+    y: number,
+  ) => Promise<void>;
   /** What the tab shows now, as a PNG of its window (`full`: the whole page, scrolled parts too). */
   readonly screenshot: (full?: boolean) => Promise<Buffer>;
   /** The tab is brought to the front of its window: the tabs it was beside are hidden, as when a person switches tabs. */
@@ -252,6 +258,20 @@ export const launchBrowser = async (): Promise<Browser> => {
               },
               sessionId,
             );
+        },
+        mouse: async (type, x, y) => {
+          await send(
+            "Input.dispatchMouseEvent",
+            {
+              type,
+              x,
+              y,
+              button: "left",
+              buttons: type === "mouseReleased" ? 0 : 1,
+              clickCount: type === "mouseMoved" ? 0 : 1,
+            },
+            sessionId,
+          );
         },
         screenshot: async (full = false) => {
           const shot = await send(

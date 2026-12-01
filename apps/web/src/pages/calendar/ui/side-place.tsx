@@ -16,8 +16,9 @@ import { cx } from "~/shared/lib/classes/index.ts";
 import { AddLine, Button, GripMark, Pressable, SectionTitle } from "~/shared/ui/index.ts";
 
 /**
- * What is beside the day from 600px when no plan is open there: the to-dos not put on a day yet, the ones of an event under
- * the event's name and the rest under `언젠가`, and at the end the line to write the next. A row is put on the day's axis,
+ * What is beside the day from 600px when no plan is open there: the to-dos not put on a day yet, under `언젠가` as the
+ * to-do tab names them, with the line to write the next at the end of them, and then the ones of an event under the
+ * event's name. A row is put on the day's axis,
  * which is the column at its left: it is carried there by its handle (or held 300ms, or moved by a mouse) and dropped on a
  * free place, which shows the hour it would stand in; or it is pressed (`날짜에 놓기`: the row is in hand and outlined) and a free place of the axis
  * is pressed. Dropped over the band above the axis it is on the day with no time. Dropped anywhere else it goes back and
@@ -122,32 +123,25 @@ export function SidePlace({
           </Button>
         </div>
       )}
-      <div className="flex flex-col px-page">
-        {groups?.map((group) => (
-          <div key={group.key} className="flex flex-col">
-            <h3 className="pt-2 text-label font-bold text-muted-foreground">{group.title}</h3>
-            <ul>{group.items.map(row)}</ul>
-          </div>
-        ))}
-        {loose !== undefined && loose.length > 0 && (
-          <div className="flex flex-col">
-            {(groups?.length ?? 0) > 0 && (
-              <h3 className="pt-2 text-label font-bold text-muted-foreground">
-                {m.plan_side_someday()}
-              </h3>
-            )}
-            <ul>{loose.map(row)}</ul>
-          </div>
-        )}
-        <ul>
-          <AddLine
-            className="rounded-surface"
-            label={m.plan_side_add()}
-            rows={(loose?.length ?? 0) + (groups?.length ?? 0)}
-            onAdd={(title) => actions.addToSomeday({ title, category: "todo" })}
-          />
-        </ul>
-      </div>
+      {/* the rows and the line under them come together once the list is read: the line drawn first would be pushed down by the rows that come (D40) */}
+      {(loose !== undefined || failed) && (
+        <div className="flex flex-col px-page">
+          {loose !== undefined && loose.length > 0 && <ul>{loose.map(row)}</ul>}
+          <ul>
+            <AddLine
+              label={m.plan_side_add()}
+              rows={loose?.length ?? 0}
+              onAdd={(title) => actions.addToSomeday({ title, category: "todo" })}
+            />
+          </ul>
+          {groups?.map((group) => (
+            <div key={group.key} className="flex flex-col">
+              <h3 className="pt-2 text-label font-bold text-muted-foreground">{group.title}</h3>
+              <ul>{group.items.map(row)}</ul>
+            </div>
+          ))}
+        </div>
+      )}
       {floating !== undefined &&
         createPortal(
           <div

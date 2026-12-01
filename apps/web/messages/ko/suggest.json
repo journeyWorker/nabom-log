@@ -1,6 +1,6 @@
 {
-  "suggest_title": "언젠가에서 기다리는 일",
-  "suggest_row": "언젠가에서 기다리는 일 {count}개",
+  "suggest_title": "언젠가",
+  "suggest_row": "언젠가 {count}개",
   "suggest_more": "외 {count}개",
   "suggest_pick_date": "날짜 고르기",
   "suggest_pick_reason": "놓을 일을 골라 주세요",

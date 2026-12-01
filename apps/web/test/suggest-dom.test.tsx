@@ -22,6 +22,8 @@ const [year, month] = [Number(today.slice(0, 4)), Number(today.slice(5, 7))];
 /* the disclosure is named by its words and what pressing it does (보기, 접기) */
 const row = (count: number) => new RegExp(`^${m.suggest_row({ count })}`);
 const card = () => screen.queryByRole("button", { name: row(4) });
+/* the card's sentence with any count: the list's own name (`언젠가`) is also the mark a plan moved there leaves on its day */
+const sentence = new RegExp(m.suggest_row({ count: 0 }).replace("0", "\\d+"));
 const calendar = () => screen.findByRole("group", { name: m.calendar_grid_label({ year, month }) });
 /* the card is drawn with the calendar, never slid in by a read that lands after it (D40): it is there when the plans were already read, as a device that has opened the calendar before has them */
 const openWithPlansKept = async (): Promise<Awaited<ReturnType<typeof openApp>>> => {
@@ -121,7 +123,7 @@ describe("schedule.suggest.07: nothing waits in 언젠가", () => {
     await calendar();
     await settle();
     expect(screen.queryByRole("region", { name: m.suggest_title() })).toBeNull();
-    expect(document.body.textContent).not.toContain(m.suggest_title());
+    expect(document.body.textContent).not.toMatch(sentence);
     expect(shownPeriods()).toEqual([]);
   });
 });
@@ -154,7 +156,7 @@ describe("schedule.suggest.09: the plans that wait cannot be read", () => {
       await screen.findByRole("button", { name: new RegExp(`^${m.calendar_cell_today()}, `) }),
     ).toBeTruthy();
     expect(card()).toBeNull();
-    expect(document.body.textContent).not.toContain(m.suggest_title());
+    expect(document.body.textContent).not.toMatch(sentence);
     expect(shownPeriods()).toEqual([]);
     expect(await waitingWrites()).toEqual([]);
     expect(mockState().head).toBe(0);

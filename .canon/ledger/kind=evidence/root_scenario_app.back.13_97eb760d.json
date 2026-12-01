@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T15:01:43.715925Z",
+  "attachments": [
+    {
+      "case": "app.back.13: 겹친 층에서 새로 고쳐도 한 번에 원래 화면이다 > app.back.13: 시트 위 확인 창이 열린 채 새로 고쳐도 두 항목을 한 번에 지나 뒤로가기 한 번이 앞 화면으로 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back-review/green.xml",
+      "sha256": "ed743361967aea781dd59dfdea3c873e3455551b29eb473b865cd0b435a0a2d3"
+    }
+  ],
+  "code_tree": "6b43eac13a7dd635e639cffc5e9d3ae6ed727ba6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/green.xml"
+  },
+  "evidence_sha": "73aa8e2462c0db99b6997ec39550be68f3b6f0c6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 68,
+  "scenario_id": "app.back.13",
+  "schema": 1,
+  "staging_id": "65e7e6b0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

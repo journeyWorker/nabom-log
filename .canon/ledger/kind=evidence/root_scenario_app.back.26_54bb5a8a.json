@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T15:01:43.715925Z",
+  "attachments": [
+    {
+      "case": "app.back.26: 첫 프레임부터 열린 층은 엄격 모드에서도 항목이 하나다 > app.back.26: 엄격 모드로 두 번 그려지는 앱의 첫 프레임에 열린 층은 규칙이 자식보다 늦게 서도 항목을 하나 올리고 뒤로가기에 닫힌다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back-review/green.xml",
+      "sha256": "ed743361967aea781dd59dfdea3c873e3455551b29eb473b865cd0b435a0a2d3"
+    }
+  ],
+  "code_tree": "6b43eac13a7dd635e639cffc5e9d3ae6ed727ba6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/green.xml"
+  },
+  "evidence_sha": "73aa8e2462c0db99b6997ec39550be68f3b6f0c6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 81,
+  "scenario_id": "app.back.26",
+  "schema": 1,
+  "staging_id": "f138a6b7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

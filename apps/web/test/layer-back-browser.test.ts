@@ -296,6 +296,34 @@ describe("app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히
   }, 90_000);
 });
 
+describe("app.back.31: 두 번이 한꺼번에 닿아도 적던 글은 남는다", () => {
+  test("app.back.31: 앱 첫 화면 바로 다음의 쓰던 화면에 뒤로가 거의 한꺼번에 두 번 닿아도 적던 글은 기기에 남아 그 화면을 다시 열면 그대로다", async () => {
+    // QA 2026.12.02-2 P1-1: the second back comes before the page has put the history back after the first (the
+    // router's block answers a back by stepping forward again, a step the browser drops for the second back). On the
+    // phone, before the app's first entry there is nothing and the app closes; the words are the page's draft
+    const tab = await writing();
+    await tab.backTwice();
+    await pause(1500);
+    // the app closes, as it does on the phone
+    await tab.close();
+    const again = await needLab().openWhen(
+      "/someday/write/event",
+      412,
+      915,
+      `document.querySelector("[data-scroll-restoration-id=page] input") !== null`,
+    );
+    await pause(600);
+    expect(
+      await again.evaluate<string>(
+        `document.querySelector("[data-scroll-restoration-id=page] input").value`,
+      ),
+    ).toBe("산책길");
+    expect(await again.evaluate<string>(`document.body.textContent ?? ""`)).toContain(
+      "이전에 쓰던 내용이에요",
+    );
+  }, 90_000);
+});
+
 describe("app.back.16: 나가기는 앞 화면에 한 번에 간다", () => {
   test("app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다", async () => {
     const tab = await writing();

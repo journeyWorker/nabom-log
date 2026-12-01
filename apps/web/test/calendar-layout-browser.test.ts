@@ -23,6 +23,18 @@ const SCROLLER = `[...document.querySelectorAll("[class*='touch-pan-y'][class*='
 const group = (year: number, month: number): string =>
   `document.querySelector("[role=group][aria-label='${year}년 ${month}월 캘린더']")`;
 
+/** This month, the month after it and the month after that, whatever day the test runs on (the address leaves `?m=` out for this month). */
+const NOW = monthOf(todayOf());
+const PLUS_ONE = shiftMonth(NOW, 1);
+const PLUS_TWO = shiftMonth(NOW, 2);
+const yearOf = (month: string): number => Number(month.slice(0, 4));
+const numberOf = (month: string): number => Number(month.slice(5));
+/** The group of a month given as `2026-11`. */
+const groupOf = (month: string): string => group(yearOf(month), numberOf(month));
+/** The head's name of a month is today's: a month of another year carries its year. */
+const headIs = (month: string): string =>
+  `document.querySelector("[data-slot=app-bar] h1")?.textContent === ${JSON.stringify(formatMonthHead(month))}`;
+
 interface Frame {
   readonly scrollerTop: number;
   readonly scrollerBottom: number;
@@ -190,15 +202,13 @@ describe("app.calendar.24: no empty row between two months", () => {
 describe("app.calendar.12: the months are one scroll", () => {
   test("app.calendar.12: scrolling down to the next month names it in the head and in the address, and nothing is empty on the way", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
-    const tab = await lab.openCalendar(390, 844, "2026-11");
+    // two months that are not this one, so both are in the address (`?m=`)
+    const tab = await lab.openCalendar(390, 844, PLUS_ONE);
     await tab.evaluate(
-      `(() => { const scroller = ${SCROLLER}; scroller.scrollTop += ${group(2026, 12)}.getBoundingClientRect().top - scroller.getBoundingClientRect().top; })()`,
+      `(() => { const scroller = ${SCROLLER}; scroller.scrollTop += ${groupOf(PLUS_TWO)}.getBoundingClientRect().top - scroller.getBoundingClientRect().top; })()`,
     );
-    await untilTrue(
-      tab,
-      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "12월"`,
-    );
-    await untilTrue(tab, `location.search.includes("m=2026-12")`);
+    await untilTrue(tab, headIs(PLUS_TWO));
+    await untilTrue(tab, `location.search.includes("m=${PLUS_TWO}")`);
     const seen = await tab.evaluate<{ groups: number; empty: number }>(`(() => {
       const groups = [...document.querySelectorAll("[role=group][aria-label$='캘린더']")];
       return { groups: groups.length, empty: groups.filter((each) => each.querySelectorAll("button").length === 0).length };
@@ -220,10 +230,7 @@ describe("app.calendar.13: a swipe across turns one month", () => {
     if (lab === undefined) throw new Error("the lab did not start");
     const tab = await lab.openCalendar(390, 844, "2026-11");
     await tab.evaluate(swipeOf(-180, 10));
-    await untilTrue(
-      tab,
-      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "12월"`,
-    );
+    await untilTrue(tab, headIs("2026-12"));
     await untilTrue(
       tab,
       `Math.abs(${group(2026, 12)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
@@ -243,7 +250,7 @@ describe("app.calendar.25: a move that is more down than across does not turn th
     const title = await tab.evaluate<string | null>(
       `document.querySelector("[data-slot=app-bar] h1")?.textContent ?? null`,
     );
-    expect(title).toBe("11월");
+    expect(title).toBe(formatMonthHead("2026-11"));
   }, 120_000);
 });
 
@@ -331,47 +338,34 @@ describe("app.calendar.27: the routine dots stay inside the tile", () => {
 describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
   const settled = (): string =>
     `new Promise((done) => { const scroller = ${SCROLLER}; let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`;
-  const gap = (year: number, month: number): string =>
-    `${group(year, month)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top`;
+  const gap = (month: string): string =>
+    `${groupOf(month)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top`;
 
   test("app.calendar.29: › puts the next month's name under the weekday names, and ‹ puts this one back", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
-    const tab = await lab.openCalendar(390, 844, "2026-11");
+    const tab = await lab.openCalendar(390, 844, PLUS_ONE);
     await tab.evaluate(`document.querySelector("button[aria-label='다음 달']").click()`);
-    await untilTrue(
-      tab,
-      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "12월"`,
-    );
+    await untilTrue(tab, headIs(PLUS_TWO));
     await tab.evaluate(settled());
-    expect(Math.abs((await tab.evaluate<number>(gap(2026, 12))) - 32)).toBeLessThan(2);
+    expect(Math.abs((await tab.evaluate<number>(gap(PLUS_TWO))) - 32)).toBeLessThan(2);
     await tab.evaluate(`document.querySelector("button[aria-label='이전 달']").click()`);
-    await untilTrue(
-      tab,
-      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "11월"`,
-    );
+    await untilTrue(tab, headIs(PLUS_ONE));
     await tab.evaluate(settled());
-    expect(Math.abs((await tab.evaluate<number>(gap(2026, 11))) - 32)).toBeLessThan(2);
+    expect(Math.abs((await tab.evaluate<number>(gap(PLUS_ONE))) - 32)).toBeLessThan(2);
   }, 120_000);
 
   test("app.calendar.29: 오늘 from months away brings the calendar back to this month", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
-    const tab = await lab.openCalendar(390, 844, "2027-07");
+    const tab = await lab.openCalendar(390, 844, shiftMonth(NOW, 8));
     await tab.evaluate(
       `[...document.querySelectorAll("[data-slot=app-bar] button")].find((each) => each.textContent.trim() === "오늘").click()`,
     );
-    await untilTrue(
-      tab,
-      `document.querySelector("[data-slot=app-bar] h1")?.textContent === "11월"`,
-    );
+    await untilTrue(tab, headIs(NOW));
     await tab.evaluate(settled());
-    expect(Math.abs((await tab.evaluate<number>(gap(2026, 11))) - 32)).toBeLessThan(2);
+    expect(Math.abs((await tab.evaluate<number>(gap(NOW))) - 32)).toBeLessThan(2);
   }, 120_000);
 });
 
-/** This month, the month after it and the month after that, whatever day the test runs on (the address leaves `?m=` out for this month). */
-const NOW = monthOf(todayOf());
-const PLUS_ONE = shiftMonth(NOW, 1);
-const PLUS_TWO = shiftMonth(NOW, 2);
 /**
  * The page is a new document (not the one that began at `before`, which is what `location.reload()` leaves in place until the
  * reload is committed) and `condition` is true in it. A real browser's own clock: the reload takes as long as it takes, and what is waited
@@ -393,9 +387,6 @@ const untilReloaded = async (tab: Tab, before: number, condition: string): Promi
     .catch((error: unknown) => `the page did not answer: ${String(error)}`);
   throw new Error(`the reloaded page never showed: ${condition}; ${evidence}`);
 };
-
-const yearOf = (month: string): number => Number(month.slice(0, 4));
-const numberOf = (month: string): number => Number(month.slice(5));
 
 describe("app.calendar.30: a refresh stands on the month of the address", () => {
   for (const [from, to] of [
@@ -482,8 +473,8 @@ describe("app.calendar.33: a navigation does not put the calendar back", () => {
 });
 
 /** The month of the calendar that is seen (a page may hold another, folded away). */
-const seenGroup = (year: number, month: number): string =>
-  `${SCROLLER}.querySelector("[role=group][aria-label='${year}년 ${month}월 캘린더']")`;
+const seenGroup = (month: string): string =>
+  `${SCROLLER}.querySelector("[role=group][aria-label='${yearOf(month)}년 ${numberOf(month)}월 캘린더']")`;
 
 describe("app.calendar.31: a calendar that is chosen from has the head of the tab", () => {
   test("app.calendar.31: the month, ‹ › and 오늘 are over it, and › moves the window to the next month", async () => {
@@ -499,7 +490,7 @@ describe("app.calendar.31: a calendar that is chosen from has the head of the ta
     );
     await untilTrue(
       tab,
-      `Math.abs(${seenGroup(2026, 12)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+      `Math.abs(${seenGroup(PLUS_ONE)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
     );
     // another month is shown: 오늘 is there, and it takes the window back
     await untilTrue(
@@ -511,7 +502,7 @@ describe("app.calendar.31: a calendar that is chosen from has the head of the ta
     );
     await untilTrue(
       tab,
-      `Math.abs(${seenGroup(2026, 11)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+      `Math.abs(${seenGroup(NOW)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
     );
   }, 120_000);
 });

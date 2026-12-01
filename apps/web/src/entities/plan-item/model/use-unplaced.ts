@@ -43,21 +43,23 @@ export interface UnplacedGroup {
 
 export const useUnplaced = () => {
   const owner = useViewer().data?.id;
+  const looseKey = queryKeyOf(planItemsList, WAITING_INPUT);
+  const hangingKey = queryKeyOf(planItemsList, HANGING_INPUT);
+  const eventsKey = queryKeyOf(planItemsList, EVENTS_INPUT);
   const loose = useQuery({
-    queryKey: queryKeyOf(planItemsList, WAITING_INPUT),
+    queryKey: looseKey,
     queryFn: ({ signal }) => callAll(planItemsList, WAITING_INPUT, signal),
   });
   const hanging = useQuery({
-    queryKey: queryKeyOf(planItemsList, HANGING_INPUT),
+    queryKey: hangingKey,
     queryFn: ({ signal }) => callAll(planItemsList, HANGING_INPUT, signal),
   });
   const events = useQuery({
-    queryKey: queryKeyOf(planItemsList, EVENTS_INPUT),
+    queryKey: eventsKey,
     queryFn: ({ signal }) => callAll(planItemsList, EVENTS_INPUT, signal),
   });
-  /* the oldest of the reads: a write the server applied after it is one the oldest read lacks, as in every screen that draws on several reads */
-  const seen = Math.min(loose.dataUpdatedAt, hanging.dataUpdatedAt, events.dataUpdatedAt);
-  const pending = useShownWrites(owner, seen);
+  /* a write the server applied after the oldest of the reads was asked is one that read lacks, as in every screen that draws on several reads */
+  const pending = useShownWrites(owner, [looseKey, hangingKey, eventsKey]);
 
   const read = loose.data !== undefined && hanging.data !== undefined && events.data !== undefined;
   const shown = useMemo(() => {

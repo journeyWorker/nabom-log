@@ -1,3 +1,4 @@
+import type { QueryKey } from "@tanstack/react-query";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
 import {
@@ -77,16 +78,15 @@ export const useRejectedRows = (owner: string | undefined): ReadonlyArray<Reject
 
 /**
  * What the screen draws on top of the server's answer: writes waiting to go, and writes the server applied that the
- * answer it draws on does not have yet (`readAt` is when that answer was read: `dataUpdatedAt` of the reads, the oldest
- * of them when the screen draws on several; 0 for one not read). A write that is both (the device lets go of it a moment
- * before the settling holds it) is drawn once.
+ * answers it draws on (`reads`, their query keys) do not all have yet (`useSettlingRows`). A write that is both (the
+ * device lets go of it a moment before the settling holds it) is drawn once.
  */
 export const useShownWrites = (
   owner: string | undefined,
-  readAt: number,
+  reads: ReadonlyArray<QueryKey>,
 ): ReadonlyArray<OutboxRow> => {
   const pending = usePendingRows(owner);
-  const settling = useSettlingRows(owner, readAt);
+  const settling = useSettlingRows(owner, reads);
   return useMemo(() => {
     const waits = new Set(pending.map((row) => row.key));
     return [...settling.filter((row) => !waits.has(row.key)), ...pending];

@@ -65,15 +65,17 @@ export const useEvents = () => {
   const owner = useViewer().data?.id;
   const today = todayOf();
   const coming = useUpcomingDays();
+  const beyondKey = queryKeyOf(planItemsList, upcomingInput(today));
+  const preparingKey = queryKeyOf(planItemsList, PREPARING_INPUT);
   const beyond = useQuery({
-    queryKey: queryKeyOf(planItemsList, upcomingInput(today)),
+    queryKey: beyondKey,
     queryFn: ({ signal }) => callAll(planItemsList, upcomingInput(today), signal),
   });
   const preparing = useQuery({
-    queryKey: queryKeyOf(planItemsList, PREPARING_INPUT),
+    queryKey: preparingKey,
     queryFn: ({ signal }) => callAll(planItemsList, PREPARING_INPUT, signal),
   });
-  const pending = useShownWrites(owner, Math.min(beyond.dataUpdatedAt, preparing.dataUpdatedAt));
+  const pending = useShownWrites(owner, [beyondKey, preparingKey]);
 
   const cards = useMemo((): ReadonlyArray<EventCard> | undefined => {
     if (coming.status !== "success" || beyond.data === undefined || preparing.data === undefined)

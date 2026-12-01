@@ -47,11 +47,12 @@ export const useSuggestion = (): {
   readonly hide: () => void;
 } => {
   const viewer = useViewer();
+  const queryKey = queryKeyOf(planItemsList, WAITING_INPUT);
   const read = useQuery({
-    queryKey: queryKeyOf(planItemsList, WAITING_INPUT),
+    queryKey,
     queryFn: ({ signal }) => callAll(planItemsList, WAITING_INPUT, signal),
   });
-  const pending = useShownWrites(viewer.data?.id, read.dataUpdatedAt);
+  const pending = useShownWrites(viewer.data?.id, [queryKey]);
   const shown = usePrefs((prefs) => prefs.suggestShown);
   const markShown = usePrefs((prefs) => prefs.markSuggestShown);
   /* decided in the first render, so the line is there with the calendar and is not slid in after it */

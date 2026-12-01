@@ -83,16 +83,14 @@ export const useRoutineData = (
     gcTime: MONTH_GC_MS,
     staleTime: MONTH_FRESH_MS,
   });
-  /* the writes the reads lack: those waiting to go, and those the server applied after the oldest of the reads was made */
-  const pending = useShownWrites(
-    viewer.data?.id,
-    Math.min(
-      routines.dataUpdatedAt,
-      rests.dataUpdatedAt,
-      asked.dataUpdatedAt,
-      other ? now.dataUpdatedAt : Infinity,
-    ),
-  );
+  /* the writes the reads lack: those waiting to go, and those the server applied after the oldest of the reads was asked
+     (this month's stickers are one of them only when another month is shown) */
+  const pending = useShownWrites(viewer.data?.id, [
+    queryKeyOf(routinesList, ROUTINES_INPUT),
+    queryKeyOf(restPeriodsList, RESTS_INPUT),
+    queryKeyOf(stickersList, stickersInput(month)),
+    ...(other ? [queryKeyOf(stickersList, stickersInput(current))] : []),
+  ]);
 
   const data = useMemo((): RoutineData => {
     const stickers = [

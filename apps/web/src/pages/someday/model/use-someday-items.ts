@@ -30,12 +30,13 @@ export interface SomedayItem {
  */
 export const useSomedayItems = () => {
   const owner = useViewer().data?.id;
+  const queryKey = queryKeyOf(planItemsList, WAITING_INPUT);
   const query = useQuery({
-    queryKey: queryKeyOf(planItemsList, WAITING_INPUT),
+    queryKey,
     queryFn: ({ signal }) => callAll(planItemsList, WAITING_INPUT, signal),
   });
-  /* the writes the read lacks: those waiting to go, and those the server applied after it was read */
-  const pending = useShownWrites(owner, query.dataUpdatedAt);
+  /* the writes the read lacks: those waiting to go, and those the server applied after it was asked */
+  const pending = useShownWrites(owner, [queryKey]);
 
   const items = useMemo((): ReadonlyArray<SomedayItem> | undefined => {
     if (query.data === undefined) return undefined;

@@ -18,6 +18,7 @@ import {
 } from "~/shared/api/index.ts";
 import { rememberReadNames } from "~/shared/outbox/index.ts";
 import { bringReadsBack, keepReadsOnDevice, KEEP_FOR, prepareCache } from "~/shared/auth/index.ts";
+import { orderReads } from "~/shared/sync/index.ts";
 
 /**
  * How long a read with nobody looking at it stays in memory: the longest a timer can wait (2^31 - 1 ms, about 24.8
@@ -43,6 +44,9 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+/* which writes each read has is told by the order the reads were asked in, not by when they landed (`orderReads`) */
+orderReads(queryClient);
 
 /* the names of the plans and routines that are read are kept: a refused record is told with the name of what it was about, which may be gone from the reads by then */
 queryClient.getQueryCache().subscribe((event) => {

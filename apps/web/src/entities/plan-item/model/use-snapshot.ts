@@ -36,8 +36,10 @@ export const usePlanSnapshot = (
 ): SnapshotResult => {
   const enabled = options.enabled ?? true;
   const viewer = useViewer();
+  const itemsKey = queryKeyOf(planItemsList, stretchInput(from, to));
+  const occurrencesKey = queryKeyOf(planSeriesExpand, {}).concat([from, to]);
   const items = useQuery({
-    queryKey: queryKeyOf(planItemsList, stretchInput(from, to)),
+    queryKey: itemsKey,
     queryFn: ({ signal }) => callAll(planItemsList, stretchInput(from, to), signal),
     placeholderData: (previous) => previous,
     enabled,
@@ -45,18 +47,15 @@ export const usePlanSnapshot = (
     staleTime: MONTH_FRESH_MS,
   });
   const occurrences = useQuery({
-    queryKey: queryKeyOf(planSeriesExpand, {}).concat([from, to]),
+    queryKey: occurrencesKey,
     queryFn: ({ signal }) => call(planSeriesExpand, { from, to }, signal),
     placeholderData: (previous) => previous,
     enabled,
     gcTime: MONTH_GC_MS,
     staleTime: MONTH_FRESH_MS,
   });
-  /* the writes the reads lack: those waiting to go, and those the server applied after the older of the two was read */
-  const pending = useShownWrites(
-    viewer.data?.id,
-    Math.min(items.dataUpdatedAt, occurrences.dataUpdatedAt),
-  );
+  /* the writes the reads lack: those waiting to go, and those the server applied after the older of the two was asked */
+  const pending = useShownWrites(viewer.data?.id, [itemsKey, occurrencesKey]);
 
   const snapshot = useMemo(() => {
     if (items.data === undefined || occurrences.data === undefined) return EMPTY_SNAPSHOT;

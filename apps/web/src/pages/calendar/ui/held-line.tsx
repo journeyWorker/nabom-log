@@ -23,7 +23,9 @@ export function HeldLine({
     <Collapse show={item !== undefined} opens={0.2} closes={0.2}>
       <div role="status" data-slot="held-line" className="flex h-11 items-center gap-2 px-page">
         <span className="flex min-w-0 flex-1 gap-1 text-label font-medium">
-          <span className="min-w-0 truncate">{m.plan_held_title({ title: item?.title ?? "" })}</span>
+          <span className="min-w-0 truncate">
+            {m.plan_held_title({ title: item?.title ?? "" })}
+          </span>
           <span data-slot="held-how" className="shrink-0">
             {m.plan_held()}
           </span>

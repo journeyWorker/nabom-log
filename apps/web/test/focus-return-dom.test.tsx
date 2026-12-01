@@ -32,7 +32,9 @@ const askedFromTheField = async () => {
   const { user } = await openApp(`/day/${todayOf()}`);
   await theDay();
   await goTo(`/day/${todayOf()}/items/${item.id}`);
-  const field = (await screen.findByRole("textbox", { name: m.day_title_label() })) as HTMLInputElement;
+  const field = (await screen.findByRole("textbox", {
+    name: m.day_title_label(),
+  })) as HTMLInputElement;
   await user.type(field, "!");
   expect(document.activeElement).toBe(field);
   window.history.back();

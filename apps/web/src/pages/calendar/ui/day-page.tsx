@@ -15,16 +15,14 @@ import {
   type Entry,
 } from "~/entities/plan-item/index.ts";
 import { dayList, reorderPart } from "@nabom/domain";
-import { InstallGuide } from "~/features/install-guide/index.ts";
 import { DayWeather, PickRegion, RainBands, WeatherLines } from "~/features/weather/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
-import { Collapse, Follow } from "~/shared/ui/motion/index.ts";
+import { Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayLines } from "../model/use-day-lines.ts";
@@ -37,6 +35,7 @@ import { DeferSheet } from "./defer-sheet.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { DayAddLine } from "./day-add-line.tsx";
 import { DateLine } from "./day/date-line.tsx";
+import { DayHead } from "./day/day-head.tsx";
 import { DoneScene } from "./day/done-scene.tsx";
 import { DayList } from "./day/day-list.tsx";
 import { EveningAsk, useAskRoom } from "./day/evening-ask.tsx";
@@ -45,8 +44,6 @@ import { FaceSpot } from "./day/face-spot.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
 import { PassedLine } from "./day/passed-line.tsx";
 import { UntimedBand } from "./day/untimed-band.tsx";
-import { WeekHead } from "./day/week-head.tsx";
-import { WeekStrip } from "./day/week-strip.tsx";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
 import { RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
@@ -59,9 +56,6 @@ import { DAY_FRAME } from "./day-pending.tsx";
 
 /** What names the door to the look back, for the focus to come back to when the day is. */
 const FACE_OPENER = "face-spot";
-
-/** A window the soft keyboard leaves lower than this has no room for the head of the day and a line: the head folds while it is up. */
-const TOO_LOW_TO_TYPE = 480;
 
 /** What a list of the day is given while its plans or its order are not read: no row, so none is put there to be moved when the order comes. */
 const NO_ROWS: ReadonlyArray<Entry> = [];
@@ -161,8 +155,6 @@ export function DayPage({
 
   const placing = useDayPlacing(date, lines, () => setAdded((count) => count + 1));
   const [askRoom, setAskRoom] = useAskRoom();
-  /* the keyboard was the person's doing: the week and its strip fold away in 200ms for the line that is written in a low window, and come back with it */
-  const headFolded = useKeyboardUp() && window.innerHeight < TOO_LOW_TO_TYPE;
   /* the page is a screen of its own: the opener is named first, so the focus is back on it when the day is */
   const open = (to: NavigateOptions, opener: string): void => {
     remember(opener);
@@ -186,8 +178,6 @@ export function DayPage({
         ? { to: "/day", replace: true }
         : { to: "/day/$date", params: { date: target }, replace: true },
     );
-
-  const week = <WeekHead date={date} today={today} onGo={goTo} />;
 
   const routineStrip = (
     <RoutineStrip
@@ -291,14 +281,7 @@ export function DayPage({
       className={embedded ? "relative flex h-full min-h-0 flex-1 flex-col" : DAY_FRAME}
     >
       <div inert={scene.text !== undefined} className="relative flex min-h-0 flex-1 flex-col">
-        {!embedded && (
-          <Collapse show={!headFolded} opens={0.2} closes={0.2}>
-            {week}
-            {/* the first screen of the app offers the home screen, where it is closed with one press */}
-            <InstallGuide className="shrink-0 px-page pt-2" />
-            <WeekStrip date={date} onPick={goTo} {...placing.days} />
-          </Collapse>
-        )}
+        {!embedded && <DayHead date={date} today={today} onGo={goTo} {...placing.days} />}
         <DateLine
           date={date}
           holiday={holiday}

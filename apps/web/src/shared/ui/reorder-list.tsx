@@ -98,7 +98,7 @@ export function ReorderList<T>({
     carry.current = { box: group.current?.getBoundingClientRect(), out: false, from: order, grab };
     setCarrying(true);
   };
-  /* Reorder moves a carried row past the next one only while the pointer moves, which way its velocity says: a finger held
+  /* The one way a carried row changes places. Reorder moves a carried row past the next one only while the pointer moves, which way its velocity says: a finger held
      still at the edge of a list that scrolls under it (by itself at the edge, or by another finger) has none, and the rows
      under it would make no room, so the row would be let go where it was lifted, out of sight. At each frame of the carry
      (the finger moved, or the list scrolled under it) the row takes the place its box under the finger has reached, by
@@ -197,10 +197,9 @@ export function ReorderList<T>({
         as="ul"
         axis="y"
         values={order as Array<string>}
-        onReorder={(next: Array<string>) => {
-          /* out of the list the row is no row of it: the others stay where they were */
-          if (!carry.current.out) setOrder(next);
-        }}
+        /* where a carried row goes is `follow`'s alone (its own rule, at every frame of the carry): Reorder's own, which
+           moves it only while the pointer moves, is not a second say over the same order */
+        onReorder={() => undefined}
         data-slot={slot}
         /* `relative`: the rows' `offsetTop` is from the list's top, where `follow` reads them */
         className={cn("relative flex flex-col", className)}

@@ -3,9 +3,9 @@ import { isKeyboardUp, onWindowChange } from "./window-height.ts";
 
 /**
  * Whether the soft keyboard is up. The app asks Android Chrome to shrink the layout over the keyboard
- * (`interactive-widget=resizes-content`), so the window gets lower and `VisualViewport` has nothing left over to say
- * (`useVisibleArea` is 0 then): the keyboard is told from a window made lower at the same width with a field that takes
- * typing in focus (`window-height.ts`).
+ * (`interactive-widget=resizes-content`), so the window gets lower; iPhone Safari does not, and only what is seen of the
+ * window (`VisualViewport`) gets lower: the keyboard is told from either made lower at the same width with a field that
+ * takes typing in focus (`window-height.ts`).
  */
 export function useKeyboardUp(): boolean {
   return useSyncExternalStore(onWindowChange, isKeyboardUp, () => false);

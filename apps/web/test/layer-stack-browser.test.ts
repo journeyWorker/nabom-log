@@ -314,7 +314,14 @@ describe("app.back.28: 시험의 뒤로가기는 Chrome의 뒤로 단추다", ()
     await tab.evaluate(`history.pushState(history.state, "", "/elsewhere")`);
     expect((await tab.entries()).index).toBe(2);
     await tab.back();
-    await untilTrue(tab, `location.href === "about:blank"`);
-    expect((await tab.entries()).index).toBe(0);
+    // the tab leaves the page for its empty one: asked of the browser, not of a page that is going away as it is asked
+    const until = Date.now() + 20_000;
+    let left = await tab.entries();
+    while (left.index !== 0 && Date.now() < until) {
+      await pause(50);
+      left = await tab.entries();
+    }
+    expect(left.index).toBe(0);
+    expect(left.urls[0]).toBe("about:blank");
   }, 90_000);
 });

@@ -7,7 +7,7 @@ import {
   useEmotions,
   useRecordActions,
 } from "~/entities/day-record/index.ts";
-import { m } from "~/shared/i18n/index.ts";
+import { m, type Say } from "~/shared/i18n/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
@@ -22,7 +22,7 @@ import {
   usePageBack,
 } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
-import { useReviewFlow, type ReviewFlow } from "../model/use-review-flow.ts";
+import { useReviewFlow, type ReviewFlow, type Step } from "../model/use-review-flow.ts";
 import { CardStep } from "./card-step.tsx";
 import { DiaryStep } from "./diary-step.tsx";
 import { LineStep } from "./line-step.tsx";
@@ -33,7 +33,16 @@ import { TodayStep } from "./today-step.tsx";
 /** The way the face flies to the head of the line's step takes this long (the press that starts it is held for it): 160ms. */
 const PRESS_MS = 160;
 
-/** `×` at the head: the whole look back is closed, whatever step it is on. */
+/** The name of each step, said in the head beside where it stands (`감정 · 2/5`). */
+const STEP_NAMES: Readonly<Record<Step, Say>> = {
+  today: m.record_step_name_today,
+  mood: m.record_step_name_mood,
+  line: m.record_step_name_line,
+  diary: m.record_step_name_diary,
+  card: m.record_step_name_card,
+};
+
+/** `×` at the head: the whole look back is closed, from any step before the card (the card's way out is its foot's `닫기`). */
 function CloseButton() {
   const leave = usePageBack();
   return (
@@ -125,7 +134,6 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
           {step === "diary" && <DiaryStep date={date} online={online} />}
           {step === "card" && (
             <CardStep
-              date={date}
               emotion={chosen}
               line={day.record.line}
               diary={day.record.diary}
@@ -160,11 +168,12 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
  * The look back of a day (`/day/$date/review`), a place of its own over the whole window (`PageShell` `window`; the
  * content stands in the middle at 560px from 600px): what was stuck, the emotion, the line, the photos and the diary,
  * and the day's one card (docs/design/service-v3/02 §10, brief evening-review). The head's `←` is the step before (the
- * page is left from the first step) and `×` closes it; the day's face spot, the evening question, the scene of the last
+ * page is left from the first step) and `×` closes it; on the card, the last step, the foot's `닫기` is the one way out
+ * and the head has no `×` beside it. The day's face spot, the evening question, the scene of the last
  * check and the album's day all open it. A day whose emotion is already left opens at its card. Everything that is
  * written is kept as it is written, on the device first, so closing at any step leaves it; what the screen needs to
  * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced: until then the head
- * says the date only, the step number comes with the first step.
+ * says the date only, the step's name and number (`스티커 · 1/5`) come with the first step.
  */
 export function ReviewPage({ date }: { readonly date: LocalDate }) {
   const flow = useReviewFlow(date, useOnline());
@@ -172,14 +181,14 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
     <PageShell
       title={
         flow.ready
-          ? `${formatFullDate(date)} · ${m.record_step_position({ of: flow.position.of, total: flow.position.total })}`
+          ? `${formatFullDate(date)} · ${m.record_step_position({ step: STEP_NAMES[flow.step](), of: flow.position.of, total: flow.position.total })}`
           : formatFullDate(date)
       }
       fallback={{ to: "/day/$date", params: { date } }}
       placement="window"
       foot
       stepBack={flow.back}
-      actions={<CloseButton />}
+      actions={flow.ready && flow.step === "card" ? undefined : <CloseButton />}
     >
       {flow.failed ? (
         <ErrorState title={m.record_day_unread()} onRetry={flow.reload} />

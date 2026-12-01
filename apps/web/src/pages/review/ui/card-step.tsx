@@ -7,8 +7,7 @@ import {
 } from "~/entities/day-record/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
-import { IconPlus } from "~/shared/ui/art/index.ts";
+import { IconPen, IconPlus } from "~/shared/ui/art/index.ts";
 import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
 import type { DaySticker } from "../model/use-day-stickers.ts";
 import type { Step } from "../model/use-review-flow.ts";
@@ -17,13 +16,18 @@ import { StickerLine } from "./sticker-line.tsx";
 /** How many photos the card's pile shows (the rest are a count, and all of them are in the diary's step). */
 const STACK = 3;
 
+/** The pen on the corner of the face and of the photos: they are pressed to change, as the lines with a pen at their end are. */
+const PEN_BADGE =
+  "pointer-events-none absolute flex size-6 items-center justify-center rounded-full bg-card text-muted-foreground shadow-raised";
+
 /**
- * The day's one card: the date, the face, the line, the stickers of the day and the photos on one tile, and the diary's
- * first lines. The face, the line, the diary and the photos are each pressed to go to their step and change them (`go`);
+ * The day's one card: the face, the line, the stickers of the day and the photos on one tile, and the diary's
+ * first lines; the date is the head's and the card does not say it again. The face, the line, the diary and the photos
+ * are each pressed to go to their step and change them (`go`),
+ * and each says so with a pen (a badge on the corner of the face and of the photos, the end of the line and the diary);
  * a card that was just made says so in Ttottungi's one line.
  */
 export function CardStep({
-  date,
   emotion,
   line,
   diary,
@@ -32,7 +36,6 @@ export function CardStep({
   fresh,
   onGo,
 }: {
-  readonly date: LocalDate;
   readonly emotion: EmotionState | undefined;
   readonly line: string | undefined;
   readonly diary: string | undefined;
@@ -62,7 +65,7 @@ export function CardStep({
             }
             onClick={() => onGo("mood")}
             style={emotion === undefined ? undefined : { backgroundColor: emotionTint(emotion) }}
-            className="flex shrink-0 items-center justify-center rounded-full p-1"
+            className="relative flex shrink-0 items-center justify-center rounded-full p-1"
           >
             {emotion === undefined ? (
               <span
@@ -72,11 +75,15 @@ export function CardStep({
                 <IconPlus size={20} />
               </span>
             ) : (
-              <EmotionFace emotion={emotion} size={64} decorative />
+              <>
+                <EmotionFace emotion={emotion} size={64} decorative />
+                <span aria-hidden className={`${PEN_BADGE} -right-1 -bottom-1`}>
+                  <IconPen size={14} />
+                </span>
+              </>
             )}
           </Pressable>
           <div className="min-w-0 flex-1">
-            <p className="text-label text-muted-foreground">{formatFullDate(date)}</p>
             {emotion !== undefined && (
               <p className="truncate text-title font-bold">{emotion.name}</p>
             )}
@@ -86,36 +93,43 @@ export function CardStep({
           <Pressable
             aria-label={m.record_card_edit_line()}
             onClick={() => onGo("line")}
-            className="rounded-chip text-left text-body"
+            className="flex items-start gap-2 rounded-chip text-left text-body"
           >
-            {line}
+            <span className="min-w-0 flex-1">{line}</span>
+            <IconPen size={16} className="mt-1 shrink-0 text-muted-foreground" />
           </Pressable>
         )}
         {stickers.length > 0 && <StickerLine stickers={stickers} size={28} />}
         {photos.length > 0 && (
-          <MemoriesStack
-            label={m.record_card_edit_photos()}
-            onOpen={() => onGo("diary")}
-            more={Math.max(0, photos.length - STACK)}
-            className="w-40 self-center"
-            pictures={photos.slice(0, STACK).map((photo) => (
-              <PhotoThumb
-                key={photo.id}
-                photoId={photo.id}
-                size="fill"
-                className="h-full rounded-none"
-                waiting={photo.waiting === true}
-              />
-            ))}
-          />
+          <div className="relative w-40 self-center">
+            <MemoriesStack
+              label={m.record_card_edit_photos()}
+              onOpen={() => onGo("diary")}
+              more={Math.max(0, photos.length - STACK)}
+              className="w-full"
+              pictures={photos.slice(0, STACK).map((photo) => (
+                <PhotoThumb
+                  key={photo.id}
+                  photoId={photo.id}
+                  size="fill"
+                  className="h-full rounded-none"
+                  waiting={photo.waiting === true}
+                />
+              ))}
+            />
+            <span aria-hidden className={`${PEN_BADGE} top-0 right-0`}>
+              <IconPen size={14} />
+            </span>
+          </div>
         )}
         {diary !== undefined && diary.trim() !== "" && (
           <Pressable
             aria-label={m.record_card_edit_diary()}
             onClick={() => onGo("diary")}
-            className="rounded-chip text-left text-label"
+            className="flex items-start gap-2 rounded-chip text-left text-label"
           >
-            <span className="line-clamp-3 whitespace-pre-line">{diary}</span>
+            <span className="line-clamp-3 min-w-0 flex-1 whitespace-pre-line">{diary}</span>
+            <IconPen size={16} className="mt-0.5 shrink-0 text-muted-foreground" />
           </Pressable>
         )}
       </Card>

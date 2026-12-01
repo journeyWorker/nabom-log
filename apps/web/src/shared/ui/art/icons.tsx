@@ -267,6 +267,16 @@ export function IconPhoto(props: ArtProps) {
   );
 }
 
+/** A pen: what is written here is pressed to change (the look back's card). */
+export function IconPen(props: ArtProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 20L5 15.5L15.5 5A2.1 2.1 0 0 1 19 8.5L8.5 19Z" />
+      <path d="M13.5 7L17 10.5" />
+    </Icon>
+  );
+}
+
 export function IconExternal(props: ArtProps) {
   return (
     <Icon {...props}>

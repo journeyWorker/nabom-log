@@ -308,9 +308,9 @@ scenario(
     await openApp(`/day/${todayOf()}/review`);
     await screen.findByRole("region", { name: m.record_step_mood() });
     const titles = screen.getAllByRole("heading", { level: 1 }).map((each) => each.textContent);
-    expect(titles.some((text) => text?.includes(m.record_step_position({ of: 1, total: 4 })))).toBe(
-      true,
-    );
+    // the step is named beside its number (C-15 of the release 2026.12.01-1 review): `감정 · 1/4`
+    const position = m.record_step_position({ step: m.record_step_name_mood(), of: 1, total: 4 });
+    expect(titles.some((text) => text?.includes(position))).toBe(true);
     expect(m.record_today_count({ count: 2 })).toBe("오늘 붙인 스티커 2개");
   },
 );

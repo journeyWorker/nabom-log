@@ -31,6 +31,7 @@ export {
   IconKindFixed,
   IconKindImportant,
   IconKindTodo,
+  IconPen,
   IconPhoto,
   IconPlus,
   IconPlusSquare,

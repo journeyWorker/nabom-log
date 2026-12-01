@@ -10,7 +10,8 @@ const TILE = "relative aspect-square w-full overflow-hidden rounded-chip";
 /**
  * The mark over a photo that has not gone up, Avara's `upload` item on the photo's own tile: it waits its turn (a turning
  * mark), then a ring of Avara's `progress` (circular) fills as its files go, with the percent under it; the value is the
- * one the sending has (D83), not one made up to look busy.
+ * one the sending has (D83), not one made up to look busy. The bytes take it to 95% and the ring stands there while the
+ * server keeps the photo; the mark is gone at once when it has.
  */
 function Sending({ id }: { readonly id: string }) {
   const progress = usePhotoProgress(id);

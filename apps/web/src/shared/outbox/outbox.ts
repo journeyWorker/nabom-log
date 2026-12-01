@@ -298,9 +298,16 @@ const answered = async <Answer>(owner: string, asked: Promise<Answer>): Promise<
 };
 
 /**
+ * The share of a photo's progress its bytes are: the rest is the server keeping the files and the row, so the ring stands
+ * short of full while the server answers and the tile is done at once when it has (no `100%` left turning).
+ */
+const BYTES_SHARE = 0.95;
+
+/**
  * Uploads the files of a photo (when the row is the attach of one) and sends the row. What the device itself could not do
  * (a file it cannot read, a value it cannot write) is a `LocalFailure`: it is not the network's and not the server's, and
- * the same row would fail the same way every time, so it is told apart from them.
+ * the same row would fail the same way every time, so it is told apart from them. The photo's progress is the caller's
+ * to take back, once the row has left the device.
  */
 const sendRow = async (
   operation: (typeof WRITE_OPERATIONS)[WriteName],
@@ -311,7 +318,7 @@ const sendRow = async (
     if (photo !== undefined) {
       try {
         await upload(PHOTO_UPLOAD_PATH, await photoForm(photo.id, photo), (fraction) =>
-          noteProgress(photo.id, fraction),
+          noteProgress(photo.id, fraction * BYTES_SHARE),
         );
         clearUploadFailed(photo.id);
       } catch (error) {
@@ -323,8 +330,6 @@ const sendRow = async (
         )
           noteUploadFailed(photo.id);
         throw error;
-      } finally {
-        clearProgress(photo.id);
       }
     }
     await send(operation as never, row.input as never, row.key);
@@ -364,8 +369,11 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
     if (operation === undefined) return "unsupported";
     const seq = row.seq;
     if (seq !== undefined) sending.add(seq);
+    /* the photo of the row, whose progress stands on its tile until the row has left the device or has stopped */
+    let photoId: string | undefined;
     try {
       const photo = await answered(owner, waitingPhoto(store, row));
+      photoId = photo?.id;
       await sendRow(operation, row, photo);
       tellApplied(row);
       hooks.applied(row);
@@ -397,6 +405,7 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
       throw error;
     } finally {
       if (seq !== undefined) sending.delete(seq);
+      if (photoId !== undefined) clearProgress(photoId);
     }
   }
 };

@@ -2,8 +2,9 @@ import { Result } from "effect";
 import { monthOfDay, monthsBetween } from "../calendar.ts";
 import type { ScheduleEvent } from "./events.ts";
 import type { JournalFact } from "../journal-fact.ts";
+import { listOf } from "./list-order.ts";
 import { decodeEvent } from "./replay.ts";
-import { type ItemParent, type Placement, parentKey } from "./values.ts";
+import { type ItemParent, type Placement, parentKey, parentOfKey } from "./values.ts";
 
 /** The range of the calendar a month's plan items are read by: `schedule:month:2026-11`. */
 export const monthScope = (day: string): string => `schedule:month:${monthOfDay(day)}`;
@@ -14,6 +15,24 @@ export const SERIES_SCOPE = "schedule:series";
 /** The range of the to-dos that hang on one plan (`schedule:children:<parent key>`): what a list of them is read by. */
 export const childrenScope = (parent: ItemParent): string =>
   `schedule:children:${parentKey(parent)}`;
+/** The range of the days that are coming: their order (D100), which is no month's. */
+export const UPCOMING_SCOPE = "schedule:upcoming";
+
+/** The range a list's order is read by: its day's month, the someday list, the to-dos of its plan, or the days coming. */
+const listScopes = (name: string): ReadonlyArray<string> => {
+  const list = listOf(name);
+  if (list === undefined) return [];
+  switch (list.kind) {
+    case "day":
+      return [monthScope(list.day)];
+    case "someday":
+      return [SOMEDAY_SCOPE];
+    case "children":
+      return [childrenScope(parentOfKey(list.key))];
+    case "upcoming":
+      return [UPCOMING_SCOPE];
+  }
+};
 
 /** The ranges of every month a plan touches, from the day it is on through its last day. */
 const daysScopes = (on: string, to: string | undefined): ReadonlyArray<string> =>
@@ -115,6 +134,8 @@ const touched = (event: ScheduleEvent): ReadonlyArray<string> => {
       return [monthScope(event.data.originalDate)];
     case "schedule/OccurrenceMoved":
       return [monthScope(event.data.originalDate), ...placementScopes(event.data.to)];
+    case "schedule/ListReordered":
+      return listScopes(event.subject.id);
   }
 };
 

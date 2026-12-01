@@ -50,7 +50,10 @@ export type RoutineChange = typeof RoutineChange.Type;
 export const ArchiveRoutine = Schema.Struct({ id: RoutineId, today: Day });
 export type ArchiveRoutine = typeof ArchiveRoutine.Type;
 
-/** The whole order of the active routines, first to last. */
+/**
+ * The active routines first to last: the ones it leaves out stand after them as they were, a name of no active routine is
+ * passed over, and a name twice or more than 500 names are refused (`list-order.ts`).
+ */
 export const ReorderRoutines = Schema.Struct({ order: Schema.Array(RoutineId), today: Day });
 export type ReorderRoutines = typeof ReorderRoutines.Type;
 
@@ -176,7 +179,8 @@ export const RoutineSpec = definePort("routine/Routine", {
         },
         reorder: {
           ...write,
-          summary: "Put the active routines in this order",
+          summary:
+            "Put the active routines in this order; the ones it leaves out stand after them as they were",
           input: ReorderRoutines,
           output: Schema.Struct({ order: Schema.Array(RoutineId) }),
           errors: routineWrite,

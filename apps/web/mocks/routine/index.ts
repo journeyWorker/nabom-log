@@ -12,6 +12,7 @@ import {
   StickerConflict,
   StickerNotFound,
   failureParts,
+  ORDER_REFUSAL_MESSAGES,
   parseQuery,
   type ArchiveRoutine,
   type EndRestPeriod,
@@ -95,8 +96,9 @@ const refusalParts = (reason: RoutineRefusal, id: string): FailureParts => {
             "a sticker is on the day this would begin: take it off first, or check the clock of the device",
         }),
       );
-    case "order-mismatch":
-      return invalid("the order names the active routines, each once", "/order");
+    case "order-repeats":
+    case "order-too-long":
+      return invalid(ORDER_REFUSAL_MESSAGES[reason], "/order");
     case "rest-exists":
       return failureParts(
         new RestPeriodConflict({ message: `a rest period ${id} is already written` }),
@@ -237,10 +239,18 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
       input.id,
     ),
   ),
-  "routines.reorder": impl((state, input: ReorderRoutines) => ({
-    data: { order: input.order },
-    scopes: run(state, { kind: "reorder", order: input.order, today: input.today }, "order").scopes,
-  })),
+  "routines.reorder": impl((state, input: ReorderRoutines) => {
+    const written = run(
+      state,
+      { kind: "reorder", order: input.order, today: input.today },
+      "order",
+    );
+    const order = [...written.world.routines.values()]
+      .filter((each) => each.archivedFrom === undefined)
+      .toSorted((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
+      .map((each) => each.id);
+    return { data: { order }, scopes: written.scopes };
+  }),
 
   "stickers.list": impl((state, input: QueryRequest) => ({
     data: listOf(

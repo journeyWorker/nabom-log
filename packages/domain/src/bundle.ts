@@ -5,6 +5,7 @@ import { Day } from "./day.ts";
 import type { JournalFact } from "./journal-fact.ts";
 import { DayState, EmotionState, PhotoState } from "./record/state.ts";
 import { RestRow, RoutineState, StickerState } from "./routine/state.ts";
+import { ListOrderState } from "./schedule/list-order.ts";
 import { OverrideState, PlanItemState, SeriesState } from "./schedule/state.ts";
 
 /** The name and the version of the file an export makes. It is a contract: another version needs code that reads the old one. */
@@ -142,6 +143,8 @@ export const ExportSnapshot = Schema.Struct({
     items: Schema.Array(PlanItemState),
     series: Schema.Array(SeriesState),
     overrides: Schema.Array(OverrideState),
+    /** The orders a person gave the lists (D100), by the list's name. */
+    orders: Schema.Array(ListOrderState),
   }),
   routine: Schema.Struct({
     routines: Schema.Array(RoutineState),

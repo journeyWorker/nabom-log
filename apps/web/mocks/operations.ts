@@ -24,6 +24,7 @@ import {
   type MoveOccurrence,
   type MovePlanItem,
   type OccurrenceRef,
+  type ReorderList,
   InviteConflict,
   InviteNotFound,
   ScheduleSpec,
@@ -34,6 +35,7 @@ import {
 import {
   faceOf,
   lastDayOf,
+  listOf as listRefOf,
   occurrencesBetween,
   overrideKey,
   parentKey,
@@ -63,6 +65,7 @@ const parsed = (registry: Parameters<typeof parseQuery>[0], input: QueryRequest)
 
 const itemRegistry = ScheduleSpec.collections["plan-items"].query;
 const seriesRegistry = ScheduleSpec.collections["plan-series"].query;
+const orderRegistry = ScheduleSpec.collections["list-orders"].query;
 const inviteRegistry = AccountSpec.collections.invites.query;
 
 const itemAnswer = ({ world, scopes }: Written, id: string): Outcome => {
@@ -311,6 +314,22 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       },
     };
   }),
+
+  "list-orders.list": impl((state, input: QueryRequest) => {
+    const fieldsOf = (each: { readonly list: string }) => {
+      const ref = listRefOf(each.list);
+      return { id: each.list, list: each.list, ...(ref?.kind === "day" ? { on: ref.day } : {}) };
+    };
+    return { data: listOf(state.orders, fieldsOf, parsed(orderRegistry, input)) };
+  }),
+  "list-orders.reorder": impl((state, input: ReorderList) => ({
+    data: { list: input.list, order: input.order },
+    scopes: run(
+      state,
+      { kind: "reorder-list", list: input.list, order: input.order, today: input.today },
+      input.list,
+    ).scopes,
+  })),
 
   "occurrences.complete": impl((state, input: CompleteOccurrence) =>
     occurrenceAnswer(

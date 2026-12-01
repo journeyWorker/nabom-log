@@ -9,6 +9,7 @@ import {
   whenRefusal,
 } from "./decision.ts";
 import { decideSeries } from "./decide-series.ts";
+import { decideListOrder } from "./list-order.ts";
 import { hasOccurrence } from "./occurrence-rules.ts";
 import { outdoorChange, placeChange, writtenPlace } from "./place-rules.ts";
 import { detachAll, detached, findParent, hangRefusal, hangingOn } from "./parents.ts";
@@ -506,6 +507,8 @@ export const decide = (world: World, command: Command): Decision => {
     case "repeat-item":
     case "occurrence-revise":
       return decideSeries(world, command);
+    case "reorder-list":
+      return decideListOrder(world, command);
     default:
       return decideOccurrence(world, command);
   }

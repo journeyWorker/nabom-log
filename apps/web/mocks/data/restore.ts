@@ -101,6 +101,7 @@ const worldsOf = (
     overrides: new Map(
       state.overrides.map((each) => [overrideKey(each.seriesId, each.originalDate), each]),
     ),
+    orders: new Map(state.orders.map((each) => [each.list, each.order])),
   },
   routine: {
     routines: new Map(state.routine.routines.map((row) => [row.id, row])),
@@ -140,6 +141,7 @@ export const foldInto = (state: MockState, added: ReadonlyArray<RestoredFact>): 
   state.items = [...schedule.items.values()];
   state.series = [...schedule.series.values()];
   state.overrides = [...schedule.overrides.values()].filter((each) => !isBare(each));
+  state.orders = [...schedule.orders].map(([list, order]) => ({ list, order }));
   state.routine = {
     routines: [...routine.routines.values()],
     rests: [...routine.rests.values()],

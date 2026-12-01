@@ -31,13 +31,13 @@ import { dayOfRow, emotionOfRow, photoOfRow } from "./record-rows.ts";
 import { changesOf as recordChanges } from "./record-store.ts";
 import { restOfRow, routineOfRow, stickerOfRow } from "./routine-rows.ts";
 import { changesOf as routineChanges } from "./routine-store.ts";
-import { itemOfRow, overrideOfRow, seriesOfRow } from "./schedule-rows.ts";
+import { itemOfRow, orderOfRow, overrideOfRow, seriesOfRow } from "./schedule-rows.ts";
 import { changesOf as scheduleChanges } from "./schedule-store.ts";
 import { jobs } from "./schema/data.ts";
 import { idempotency, journal } from "./schema/journal.ts";
 import { dayEntries, moods, photos, uploads } from "./schema/record.ts";
 import { restPeriods, routines, stickers } from "./schema/routine.ts";
-import { occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
+import { listOrders, occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
 import { uuidV7 } from "./uuid.ts";
 
 type Drizzle = SQLiteD1Drizzle.EffectSQLiteD1Database;
@@ -70,20 +70,23 @@ const rowOfJob = (job: JobRow): typeof jobs.$inferInsert => ({
 /** The whole schedule of a person: what a restore folds events over. */
 const scheduleWorld = (drizzle: Drizzle, owner: string) =>
   Effect.gen(function* () {
-    const [itemRows, seriesRows, overrideRows] = yield* Effect.all([
+    const [itemRows, seriesRows, overrideRows, orderRows] = yield* Effect.all([
       drizzle.select().from(planItems).where(eq(planItems.owner, owner)),
       drizzle.select().from(planSeries).where(eq(planSeries.owner, owner)),
       drizzle.select().from(occurrenceOverrides).where(eq(occurrenceOverrides.owner, owner)),
+      drizzle.select().from(listOrders).where(eq(listOrders.owner, owner)),
     ]);
     const items = yield* Effect.forEach(itemRows, (row) => itemOfRow(row));
     const series = yield* Effect.forEach(seriesRows, (row) => seriesOfRow(row));
     const overrides = yield* Effect.forEach(overrideRows, (row) => overrideOfRow(row));
+    const orders = yield* Effect.forEach(orderRows, (row) => orderOfRow(row));
     return {
       items: new Map(items.map((each) => [each.id, each] as const)),
       series: new Map(series.map((each) => [each.id, each] as const)),
       overrides: new Map(
         overrides.map((each) => [overrideKey(each.seriesId, each.originalDate), each] as const),
       ),
+      orders: new Map(orders.map((each) => [each.list, each.order] as const)),
     } satisfies World;
   });
 
@@ -266,6 +269,10 @@ export const DataStoreD1 = (db: D1Database): Layer.Layer<DataStore> =>
               series: sortBy(schedule.series.values(), (each) => each.id),
               overrides: sortBy(schedule.overrides.values(), (each: OverrideState) =>
                 overrideKey(each.seriesId, each.originalDate),
+              ),
+              orders: sortBy(
+                [...schedule.orders].map(([list, order]) => ({ list, order })),
+                (each) => each.list,
               ),
             },
             routine: {

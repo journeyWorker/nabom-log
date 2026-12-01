@@ -7,6 +7,7 @@ import {
   EmotionConflict,
   EmotionNotFound,
   failureParts,
+  ORDER_REFUSAL_MESSAGES,
   parseQuery,
   PhotoConflict,
   PhotoNotFound,
@@ -68,12 +69,9 @@ const refusalParts = (reason: RecordRefusal, subject: string, field: string): Fa
       };
     case "nothing-to-change":
       return { code: "INPUT_INVALID", message: "give a new name or a new emoji", field: "/name" };
-    case "order-mismatch":
-      return {
-        code: "INPUT_INVALID",
-        message: "the order names all the emotions, hidden ones too, each once",
-        field: "/order",
-      };
+    case "order-repeats":
+    case "order-too-long":
+      return { code: "INPUT_INVALID", message: ORDER_REFUSAL_MESSAGES[reason], field: "/order" };
     case "photo-missing":
       return failureParts(new PhotoNotFound({ message: `you have uploaded no photo ${subject}` }));
     case "photo-elsewhere":
@@ -270,15 +268,18 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
     ),
   ),
   "emotions.reorder": impl(
-    (state, input: { readonly order: ReadonlyArray<string>; readonly today: string }) => ({
-      data: { order: input.order },
-      scopes: run(
+    (state, input: { readonly order: ReadonlyArray<string>; readonly today: string }) => {
+      const written = run(
         state,
         { kind: "reorder-emotions", order: input.order, today: input.today },
         "order",
         "/order",
-      ).scopes,
-    }),
+      );
+      const order = [...written.world.emotions.values()]
+        .toSorted((a, b) => a.order - b.order)
+        .map((each) => each.id);
+      return { data: { order }, scopes: written.scopes };
+    },
   ),
 
   "photos.list": impl((state, input: QueryRequest) => ({

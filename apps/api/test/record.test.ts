@@ -173,7 +173,7 @@ describe("the emotions", () => {
     await expectFoldIsProjection(api, p);
   });
 
-  test("record.mood.07: a blank name, a name of nine, two emojis and a short order are not saved", async () => {
+  test("record.mood.07: a blank name, a name of nine, two emojis and an order that names one twice are not saved", async () => {
     const p = await person(api, boss, "rd7");
     const create = (body: Record<string, unknown>) =>
       as(api, p.cookie).write("POST", "/v1/emotions", { id: emotionId(), today: TODAY, ...body });
@@ -183,11 +183,11 @@ describe("the emotions", () => {
     });
     expect((await create({ name: "아홉글자이름입니다만", emoji: "🙂" })).status).toBe(400);
     expect((await create({ name: "둘", emoji: "🙂🙂" })).status).toBe(400);
-    const short = await as(api, p.cookie).write("POST", "/v1/emotions/reorder", {
-      order: [PROUD],
+    const twice = await as(api, p.cookie).write("POST", "/v1/emotions/reorder", {
+      order: [PROUD, PROUD],
       today: TODAY,
     });
-    expect(short.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/order" });
+    expect(twice.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/order" });
     const missing = await as(api, p.cookie).write("PATCH", `/v1/emotions/${emotionId()}`, {
       name: "없음",
       today: TODAY,

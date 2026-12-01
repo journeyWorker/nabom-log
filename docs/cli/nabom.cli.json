@@ -338,7 +338,7 @@
       },
       {
         "command": "emotion reorder",
-        "summary": "Put the emotions in this order",
+        "summary": "Put the emotions in this order; the ones it leaves out stand after them as they were",
         "effect": "write"
       },
       {
@@ -368,7 +368,7 @@
       },
       {
         "command": "routine reorder",
-        "summary": "Put the active routines in this order",
+        "summary": "Put the active routines in this order; the ones it leaves out stand after them as they were",
         "effect": "write"
       },
       {
@@ -549,6 +549,21 @@
       {
         "command": "occurrence revert-move",
         "summary": "Give a postponed occurrence back whole; only while the chain's end is not done",
+        "effect": "write"
+      },
+      {
+        "command": "list-order",
+        "kind": "group",
+        "summary": "list-order: list, reorder"
+      },
+      {
+        "command": "list-order list",
+        "summary": "List the orders of your lists: a day's (day:<day>), someday, the to-dos of a plan (children:<key>), upcoming",
+        "effect": "read"
+      },
+      {
+        "command": "list-order reorder",
+        "summary": "Put a list in this order, whole; the rows it leaves out stand after them, a name of no row is passed over",
         "effect": "write"
       },
       {
@@ -780,7 +795,7 @@
         },
         {
           "command": "emotion reorder",
-          "summary": "Put the emotions in this order",
+          "summary": "Put the emotions in this order; the ones it leaves out stand after them as they were",
           "effect": "write"
         }
       ]
@@ -812,7 +827,7 @@
         },
         {
           "command": "routine reorder",
-          "summary": "Put the active routines in this order",
+          "summary": "Put the active routines in this order; the ones it leaves out stand after them as they were",
           "effect": "write"
         }
       ]
@@ -1003,6 +1018,23 @@
         {
           "command": "occurrence revert-move",
           "summary": "Give a postponed occurrence back whole; only while the chain's end is not done",
+          "effect": "write"
+        }
+      ]
+    },
+    {
+      "kind": "group",
+      "command": "list-order",
+      "summary": "list-order: list, reorder",
+      "commands": [
+        {
+          "command": "list-order list",
+          "summary": "List the orders of your lists: a day's (day:<day>), someday, the to-dos of a plan (children:<key>), upcoming",
+          "effect": "read"
+        },
+        {
+          "command": "list-order reorder",
+          "summary": "Put a list in this order, whole; the rows it leaves out stand after them, a name of no row is passed over",
           "effect": "write"
         }
       ]
@@ -3866,7 +3898,7 @@
       "document": {
         "kind": "command",
         "command": "emotion reorder",
-        "summary": "Put the emotions in this order",
+        "summary": "Put the emotions in this order; the ones it leaves out stand after them as they were",
         "effect": "write",
         "idempotency": "replay-safe",
         "options": [
@@ -4704,7 +4736,7 @@
       "document": {
         "kind": "command",
         "command": "routine reorder",
-        "summary": "Put the active routines in this order",
+        "summary": "Put the active routines in this order; the ones it leaves out stand after them as they were",
         "effect": "write",
         "idempotency": "replay-safe",
         "options": [
@@ -12683,6 +12715,223 @@
               },
               "correction": {
                 "type": "boolean"
+              },
+              "operation": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "list-order list",
+        "summary": "List the orders of your lists: a day's (day:<day>), someday, the to-dos of a plan (children:<key>), upcoming",
+        "effect": "read",
+        "options": [
+          "limit",
+          "cursor",
+          "filter",
+          "sort",
+          "include"
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "QUERY_INVALID",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/ListOrderList"
+          }
+        ],
+        "input": {
+          "maxBytes": 65536,
+          "example": {
+            "filter": {
+              "list": {
+                "$in": [
+                  "someday",
+                  "day:2026-12-01"
+                ]
+              }
+            }
+          }
+        },
+        "examples": [
+          "nabom list-order list --filter '{\"list\":{\"$in\":[\"someday\",\"day:2026-12-01\"]}}' --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "list-order list",
+        "schemas": {
+          "ListOrderList": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "list": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    }
+                  },
+                  "required": [
+                    "list",
+                    "order"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nextCursor": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "Input": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "sort": {
+                "not": {
+                  "type": "null"
+                }
+              },
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "document": {
+        "kind": "command",
+        "command": "list-order reorder",
+        "summary": "Put a list in this order, whole; the rows it leaves out stand after them, a name of no row is passed over",
+        "effect": "write",
+        "idempotency": "replay-safe",
+        "options": [
+          {
+            "name": "list",
+            "required": true,
+            "help": "The list"
+          },
+          {
+            "name": "order",
+            "required": true,
+            "repeatable": true,
+            "domain": {
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "help": "The order"
+          },
+          "today",
+          "operation"
+        ],
+        "errors": [
+          "AUTH_EXPIRED",
+          "AUTH_REQUIRED",
+          "MEMBER_DENIED",
+          "OPERATION_EXPIRED",
+          "PLAN_ITEM_CONFLICT",
+          "PLAN_ITEM_NOT_FOUND",
+          "PLAN_SERIES_CONFLICT",
+          "PLAN_SERIES_NOT_FOUND",
+          "ROUTE_NOT_FOUND",
+          "SERVER_UNAVAILABLE",
+          "STORE_FAILED",
+          "STORE_UNAVAILABLE",
+          "TODAY_REQUIRED"
+        ],
+        "outputs": [
+          {
+            "schemaRef": "#/schemas/ListOrderReorder"
+          }
+        ],
+        "input": {
+          "maxBytes": 65536,
+          "example": {
+            "list": "example",
+            "order": [
+              "example"
+            ]
+          }
+        },
+        "examples": [
+          "nabom list-order reorder --list example --order example --json"
+        ]
+      },
+      "schemas": {
+        "kind": "schemas",
+        "command": "list-order reorder",
+        "schemas": {
+          "ListOrderReorder": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "string"
+              },
+              "order": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "list",
+              "order"
+            ],
+            "additionalProperties": false
+          },
+          "Input": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "string"
+              },
+              "order": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "today": {
+                "type": "string"
               },
               "operation": {
                 "type": "string"

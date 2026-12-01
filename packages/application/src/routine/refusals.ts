@@ -8,6 +8,7 @@ import {
 } from "@nabom/contract";
 import type { RoutineRefusal } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
+import { orderFailureOf } from "../order-failure.ts";
 
 /** The failure of an operation for the reason its rule refused. One table. */
 export const routineFailureOf = (reason: RoutineRefusal, id: string) => {
@@ -47,11 +48,9 @@ export const routineFailureOf = (reason: RoutineRefusal, id: string) => {
         message:
           "a sticker is on the day this would begin: take it off first, or check the clock of the device",
       });
-    case "order-mismatch":
-      return new InputInvalid({
-        message: "the order names the active routines, each once",
-        field: "/order",
-      });
+    case "order-repeats":
+    case "order-too-long":
+      return orderFailureOf(reason);
     case "rest-exists":
       return new RestPeriodConflict({ message: `a rest period ${id} is already written` });
     case "rest-missing":

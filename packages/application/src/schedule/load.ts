@@ -89,5 +89,7 @@ export const loadFor = (
       case "occurrence-revert-move":
         yield* reader.series(command.seriesId);
         return yield* reader.chain(overrideKey(command.seriesId, command.date));
+      case "reorder-list":
+        return yield* reader.order(command.list);
     }
   });

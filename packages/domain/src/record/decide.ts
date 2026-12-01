@@ -1,4 +1,5 @@
 import { compareDays } from "../calendar.ts";
+import { arrange, orderRefusal } from "../list-order.ts";
 import type { RecordEvent } from "./events.ts";
 import type { RecordWorld } from "./state.ts";
 
@@ -10,7 +11,8 @@ export const RECORD_REFUSALS = [
   "emotion-exists",
   "blank-name",
   "nothing-to-change",
-  "order-mismatch",
+  "order-repeats",
+  "order-too-long",
   "photo-missing",
   "photo-elsewhere",
 ] as const;
@@ -201,19 +203,19 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
       });
     }
     case "reorder-emotions": {
-      const held = [...world.emotions.values()].toSorted((a, b) => a.order - b.order);
-      const wanted = new Set(command.order);
-      const matches =
-        command.order.length === held.length &&
-        wanted.size === held.length &&
-        held.every((each) => wanted.has(each.id));
-      if (!matches) return refuse("order-mismatch");
-      if (held.every((each, index) => command.order[index] === each.id)) return done();
+      const refusal = orderRefusal(command.order);
+      if (refusal !== undefined) return refuse(refusal);
+      const held = [...world.emotions.values()]
+        .toSorted((a, b) => a.order - b.order)
+        .map((each) => each.id);
+      // an emotion the order does not name (a hidden one too) stands after the ones it does; a name of none is passed over
+      const order = arrange(held, command.order, (id) => id);
+      if (order.every((id, index) => id === held[index])) return done();
       return done({
         type: "record/EmotionsReordered",
         subject: { kind: "emotion-order", id: "emotions" },
         occurredAt: command.today,
-        data: { order: command.order },
+        data: { order },
       });
     }
     case "attach-photo": {

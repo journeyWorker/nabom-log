@@ -21,6 +21,7 @@ import { itemView, occurrenceView, overrideOf, seriesView } from "./views.ts";
 
 const itemRegistry = ScheduleSpec.collections["plan-items"].query;
 const seriesRegistry = ScheduleSpec.collections["plan-series"].query;
+const orderRegistry = ScheduleSpec.collections["list-orders"].query;
 
 /** The most days one expansion covers: a month and its edges, with room; not a way to ask for the calendar's whole history. */
 const MAX_EXPAND_DAYS = 400;
@@ -353,6 +354,24 @@ export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore | DayStar
             return yield* occurrenceOf(written, input.seriesId, input.date);
           },
         ),
+        "list-orders.list": Effect.fn("Schedule.listOrders")(function* (call, input) {
+          const parsed = yield* Effect.fromResult(parseQuery(orderRegistry, input));
+          const rows = yield* store.listOrders(call.principal.id, parsed, parsed.limit + 1);
+          const items = rows.slice(0, parsed.limit);
+          const last = items.at(-1);
+          if (rows.length <= parsed.limit || last === undefined) return { items };
+          const values: ReadonlyArray<Scalar> = [...parsed.sort.map(() => last.list), last.list];
+          return { items, nextCursor: encodeCursor(parsed.digest, values) };
+        }),
+        "list-orders.reorder": Effect.fn("Schedule.reorderList")(function* (call, input) {
+          yield* run(call, "list-orders.reorder", input, input.list, {
+            kind: "reorder-list",
+            list: input.list,
+            order: input.order,
+            today: input.today,
+          });
+          return { list: input.list, order: input.order };
+        }),
       });
     }),
   ),

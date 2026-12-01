@@ -19,7 +19,12 @@ import type { MockState } from "../types.ts";
 import { journalOf, OWNER } from "./journal.ts";
 
 export const snapshotOf = (state: MockState): ExportSnapshot => ({
-  schedule: { items: state.items, series: state.series, overrides: state.overrides },
+  schedule: {
+    items: state.items,
+    series: state.series,
+    overrides: state.overrides,
+    orders: state.orders,
+  },
   routine: {
     routines: state.routine.routines,
     rests: state.routine.rests,

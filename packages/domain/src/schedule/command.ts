@@ -1,4 +1,5 @@
 import type { SeriesCommand } from "./decide-series.ts";
+import type { ReorderList } from "./list-order.ts";
 import type { ItemParent, PlaceChange, Placement, Timed, Category, When } from "./values.ts";
 
 /** What the schedule's rules are asked to decide: each names the plan, repeat or occurrence it is about. */
@@ -58,6 +59,7 @@ export type Command =
     }
   | { readonly kind: "revert-move"; readonly id: string; readonly correction: boolean }
   | SeriesCommand
+  | ReorderList
   | {
       readonly kind: "occurrence-complete";
       readonly seriesId: string;

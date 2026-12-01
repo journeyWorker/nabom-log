@@ -1,14 +1,16 @@
 import { Result, Schema } from "effect";
 import type { ScheduleEvent } from "./events.ts";
-import { SCHEDULE_DATA, type ScheduleEventType } from "./events.ts";
+import { SCHEDULE_DATA, type ScheduleEventType, type ScheduleSubjectKind } from "./events.ts";
 import { evolve } from "./evolve.ts";
 import type { JournalFact } from "../journal-fact.ts";
 import { EMPTY_WORLD, type World } from "./state.ts";
 
 const isType = (type: string): type is ScheduleEventType => Object.hasOwn(SCHEDULE_DATA, type);
 
-const subjectKindOf = (kind: string): "plan-item" | "plan-series" | "plan-chain" | undefined =>
-  kind === "plan-item" || kind === "plan-series" || kind === "plan-chain" ? kind : undefined;
+const subjectKindOf = (kind: string): ScheduleSubjectKind | undefined =>
+  kind === "plan-item" || kind === "plan-series" || kind === "plan-chain" || kind === "plan-list"
+    ? kind
+    : undefined;
 
 const decodeAs = <K extends ScheduleEventType>(
   type: K,
@@ -73,6 +75,8 @@ export const decodeEvent = (fact: JournalFact): Result.Result<ScheduleEvent, str
     case "schedule/OccurrenceExcluded":
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "schedule/OccurrenceMoved":
+      return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
+    case "schedule/ListReordered":
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
   }
 };

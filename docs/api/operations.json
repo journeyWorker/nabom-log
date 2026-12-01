@@ -1093,7 +1093,7 @@
     "plugin": "record",
     "port": "record/Record",
     "effect": "write",
-    "summary": "Put the emotions in this order",
+    "summary": "Put the emotions in this order; the ones it leaves out stand after them as they were",
     "audience": [
       "member"
     ],
@@ -1421,7 +1421,7 @@
     "plugin": "routine",
     "port": "routine/Routine",
     "effect": "write",
-    "summary": "Put the active routines in this order",
+    "summary": "Put the active routines in this order; the ones it leaves out stand after them as they were",
     "audience": [
       "member"
     ],
@@ -2657,6 +2657,100 @@
     "cli": [
       "occurrence",
       "revert-move"
+    ]
+  },
+  {
+    "name": "list-orders.list",
+    "method": "GET",
+    "path": "/v1/list-orders",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "List the orders of your lists: a day's (day:<day>), someday, the to-dos of a plan (children:<key>), upcoming",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "list-order",
+      "list"
+    ]
+  },
+  {
+    "name": "list-orders.list",
+    "method": "QUERY",
+    "path": "/v1/list-orders",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "read",
+    "summary": "List the orders of your lists: a day's (day:<day>), someday, the to-dos of a plan (children:<key>), upcoming",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "list-order",
+      "list"
+    ]
+  },
+  {
+    "name": "list-orders.reorder",
+    "method": "POST",
+    "path": "/v1/list-orders/reorder",
+    "plugin": "schedule",
+    "port": "schedule/Schedule",
+    "effect": "write",
+    "summary": "Put a list in this order, whole; the rows it leaves out stand after them, a name of no row is passed over",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "PLAN_ITEM_CONFLICT",
+      "PLAN_ITEM_NOT_FOUND",
+      "PLAN_SERIES_CONFLICT",
+      "PLAN_SERIES_NOT_FOUND",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "list-order",
+      "reorder"
     ]
   },
   {

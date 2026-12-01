@@ -112,12 +112,18 @@ export const routine = (): Plugin<"routine", Routine, RoutineStore | DayStarts> 
           return yield* routineOf(written, input.id);
         }),
         "routines.reorder": Effect.fn("Routine.reorder")(function* (call, input) {
-          yield* run(call, "routines.reorder", input, "order", {
+          const written = yield* run(call, "routines.reorder", input, "order", {
             kind: "reorder",
             order: input.order,
             today: input.today,
           });
-          return { order: input.order };
+          // the order kept: the one sent, with the routines it left out after them
+          return {
+            order: written.routines
+              .filter((each) => each.archivedFrom === undefined)
+              .toSorted((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
+              .map((each) => each.id),
+          };
         }),
         "stickers.list": Effect.fn("Routine.listStickers")(function* (call, input) {
           const parsed = yield* Effect.fromResult(

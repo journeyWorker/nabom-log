@@ -110,9 +110,16 @@ export interface World {
   readonly items: ReadonlyMap<string, PlanItemState>;
   readonly series: ReadonlyMap<string, SeriesState>;
   readonly overrides: ReadonlyMap<string, OverrideState>;
+  /** The orders of the lists (D100), by the list's name: its rows' names, first to last. */
+  readonly orders: ReadonlyMap<string, ReadonlyArray<string>>;
 }
 
-export const EMPTY_WORLD: World = { items: new Map(), series: new Map(), overrides: new Map() };
+export const EMPTY_WORLD: World = {
+  items: new Map(),
+  series: new Map(),
+  overrides: new Map(),
+  orders: new Map(),
+};
 
 /** The stretches of a repeat in order, each with the last day it covers (none for the last). */
 export const segmentsOf = (

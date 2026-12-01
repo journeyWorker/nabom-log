@@ -115,3 +115,22 @@ export const occurrenceOverrides = sqliteTable(
     index("occurrence_overrides_outdoor_date").on(table.outdoor, table.originalDate),
   ],
 );
+
+/**
+ * The order a person gave a list (D100): its rows' names, first to last, as JSON (`["itm_…","ser_…/2026-12-01"]`). `list` is
+ * the list's name (`day:<day>`, `someday`, `children:<key>`, `upcoming`); `on` is the day of a day's list, so a month's
+ * orders are read by their days. A list that was never put in order has no row.
+ */
+export const listOrders = sqliteTable(
+  "list_orders",
+  {
+    owner: text("owner").notNull(),
+    list: text("list").notNull(),
+    on: text("on"),
+    names: text("names").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.owner, table.list] }),
+    index("list_orders_owner_on").on(table.owner, table.on),
+  ],
+);

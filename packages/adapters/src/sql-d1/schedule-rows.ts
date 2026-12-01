@@ -1,6 +1,8 @@
 import {
   Category,
   Day,
+  listOf,
+  ListOrderState,
   Outcome,
   type OverrideState,
   Place,
@@ -21,7 +23,7 @@ import {
   Title,
 } from "@nabom/domain";
 import { Effect, Result, Schema } from "effect";
-import type { occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
+import type { listOrders, occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
 
 export type ItemRow = typeof planItems.$inferInsert;
 export type SeriesRow = typeof planSeries.$inferInsert;
@@ -332,3 +334,24 @@ export const isBare = (state: OverrideState): boolean =>
   state.memo === undefined &&
   state.place === undefined &&
   state.outdoor === undefined;
+
+export type ListOrderRow = typeof listOrders.$inferInsert;
+
+/** The names of a list's order, kept as JSON in one column. */
+const NamesJson = Schema.fromJsonString(ListOrderState.fields.order);
+const encodeNames = Schema.encodeSync(NamesJson);
+const decodeOrder = Schema.decodeUnknownEffect(
+  Schema.Struct({ list: ListOrderState.fields.list, names: NamesJson }),
+);
+
+export const orderOfRow = (row: unknown) =>
+  Effect.map(decodeOrder(row), (r): ListOrderState => ({ list: r.list, order: r.names }));
+
+export const rowOfOrder = (
+  owner: string,
+  list: string,
+  order: ReadonlyArray<string>,
+): ListOrderRow => {
+  const ref = listOf(list);
+  return { owner, list, on: ref?.kind === "day" ? ref.day : null, names: encodeNames(order) };
+};

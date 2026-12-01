@@ -57,6 +57,9 @@ export const parentOfKey = (key: string): ItemParent => {
     : { kind: "occurrence", seriesId: key.slice(0, at), originalDate: key.slice(at + 1) };
 };
 
+/** The name of a row in a list's order: a plan's id, `<seriesId>/<day>` of a day of a repeat, or `holiday:<day>` of a red day. */
+export const RowName = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(80));
+
 /** `-1` is the last day of every month; `31` is the 31st, which a short month gives its last day to. Never 0. */
 export const ByMonthDay = Schema.Int.check(
   Schema.makeFilter((n: number) => n === -1 || (n >= 1 && n <= 31) || "-1, or a day 1 to 31"),

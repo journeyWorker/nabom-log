@@ -14,6 +14,7 @@ import {
   PlanSeriesNotFound,
   failureParts,
   type FailureParts,
+  ORDER_REFUSAL_MESSAGES,
 } from "@nabom/contract";
 import {
   decide,
@@ -212,6 +213,9 @@ const refusalParts = (reason: Refusal, id: string): FailureParts => {
           reason: "chain-ended",
         }),
       );
+    case "order-repeats":
+    case "order-too-long":
+      return { code: "INPUT_INVALID", message: ORDER_REFUSAL_MESSAGES[reason], field: "/order" };
   }
 };
 
@@ -219,6 +223,7 @@ const worldOf = (state: MockState): World => ({
   items: new Map(state.items.map((item) => [item.id, item])),
   series: new Map(state.series.map((series) => [series.id, series])),
   overrides: new Map(state.overrides.map((o) => [overrideKey(o.seriesId, o.originalDate), o])),
+  orders: new Map(state.orders.map((each) => [each.list, each.order])),
 });
 
 /** An occurrence nothing was recorded on has no stored row. */
@@ -262,6 +267,7 @@ export const run = (state: MockState, command: Command, subject: string): Writte
   state.items = [...world.items.values()];
   state.series = [...world.series.values()];
   state.overrides = [...world.overrides.values()].filter((o) => !isBare(o));
+  state.orders = [...world.orders].map(([list, order]) => ({ list, order }));
   state.head += decision.events.length;
   return { world, scopes: [...scopes].sort() };
 };

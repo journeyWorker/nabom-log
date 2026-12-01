@@ -22,6 +22,7 @@ export const getState = (today: string): MockState => {
   state.data ??= emptyData();
   state.account ??= emptyAccount();
   state.weather ??= emptyWeather();
+  state.orders ??= [];
   return state;
 };
 
@@ -37,6 +38,7 @@ export const resetState = (today: string, empty = false): MockState => {
         items: [],
         series: [],
         overrides: [],
+        orders: [],
         routine: emptyRoutine(),
         record: emptyRecord(),
         data: emptyData(),

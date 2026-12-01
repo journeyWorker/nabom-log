@@ -1,4 +1,5 @@
 import { compareDays, previousDay } from "../calendar.ts";
+import { arrange, orderRefusal } from "../list-order.ts";
 import type { RoutineEvent } from "./events.ts";
 import { effectiveDay, isAnydayOn, isArchivedOn, isMarkableDay, stickerOn } from "./plan.ts";
 import { rulesAfter, sameRules } from "./evolve.ts";
@@ -17,7 +18,8 @@ export const ROUTINE_REFUSALS = [
   "sticker-exists",
   "sticker-missing",
   "boundary",
-  "order-mismatch",
+  "order-repeats",
+  "order-too-long",
   "rest-exists",
   "rest-missing",
   "rest-closed",
@@ -280,18 +282,20 @@ export const decideRoutine = (world: RoutineWorld, command: RoutineCommand): Rou
       });
     }
     case "reorder": {
+      const refusal = orderRefusal(command.order);
+      if (refusal !== undefined) return refused(refusal);
       const active = [...world.routines.values()]
         .filter((each) => each.archivedFrom === undefined)
-        .map((each) => each.id)
-        .sort();
-      const wanted = [...command.order].sort();
-      if (wanted.length !== active.length || wanted.some((id, index) => id !== active[index]))
-        return refused("order-mismatch");
+        .toSorted((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
+        .map((each) => each.id);
+      // a routine the order does not name stands after the ones it does; a name of no active routine is passed over
+      const order = arrange(active, command.order, (id) => id);
+      if (order.every((id, index) => id === active[index])) return accepted();
       return accepted({
         type: "routine/RoutinesReordered",
         subject: { kind: "routine-order", id: "list" },
         occurredAt: command.today,
-        data: { order: command.order },
+        data: { order },
       });
     }
     case "place-sticker":

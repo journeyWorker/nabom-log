@@ -19,13 +19,15 @@ import { orderBy, whereOf } from "./query-sql.ts";
 import {
   isBare,
   itemOfRow,
+  orderOfRow,
   overrideOfRow,
   rowOfItem,
+  rowOfOrder,
   rowOfOverride,
   rowOfSeries,
   seriesOfRow,
 } from "./schedule-rows.ts";
-import { occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
+import { listOrders, occurrenceOverrides, planItems, planSeries } from "./schema/schedule.ts";
 import { uuidV7 } from "./uuid.ts";
 
 /** The order and the cursor of the items: a plan on the someday list has no day, which is `''` there, so a page can end on it. */
@@ -47,6 +49,7 @@ const ITEM_COLUMNS = {
   parent: planItems.parentRoot,
 };
 const SERIES_COLUMNS = { id: planSeries.id, start: planSeries.start };
+const ORDER_COLUMNS = { id: listOrders.list, list: listOrders.list, on: listOrders.on };
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const PORT = "schedule/Schedule";
@@ -58,6 +61,7 @@ const loaderOf = (drizzle: Drizzle, owner: string) => {
   let items: ReadonlyMap<string, PlanItemState> = new Map();
   let series: ReadonlyMap<string, SeriesState> = new Map();
   let overrides: ReadonlyMap<string, OverrideState> = new Map();
+  let orders: ReadonlyMap<string, ReadonlyArray<string>> = new Map();
   const failed = (what: string) => (error: unknown) => storeFailed(`read ${what}`, error);
   const reader: ScheduleReader = {
     item: Effect.fn("ScheduleStoreD1.loadItem")((id: string) =>
@@ -141,7 +145,21 @@ const loaderOf = (drizzle: Drizzle, owner: string) => {
         ]);
       }).pipe(Effect.mapError(failed("the repeat"))),
     ),
-    snapshot: (): World => ({ items, series, overrides }),
+    order: Effect.fn("ScheduleStoreD1.loadOrder")((list: string) =>
+      drizzle
+        .select()
+        .from(listOrders)
+        .where(and(eq(listOrders.owner, owner), eq(listOrders.list, list)))
+        .limit(1)
+        .pipe(
+          Effect.flatMap((rows) => Effect.forEach(rows, (row) => orderOfRow(row))),
+          Effect.mapError(failed("the order of a list")),
+          Effect.map((found) => {
+            orders = new Map([...orders, ...found.map((each) => [each.list, each.order] as const)]);
+          }),
+        ),
+    ),
+    snapshot: (): World => ({ items, series, overrides, orders }),
   };
   return reader;
 };
@@ -222,6 +240,22 @@ export const changesOf = (drizzle: Drizzle, owner: string, before: World, after:
         .toSQL(),
     );
   }
+  for (const [list, order] of after.orders) {
+    const old = before.orders.get(list);
+    if (old !== undefined && old.length === order.length && old.every((n, at) => n === order[at]))
+      continue;
+    const row = rowOfOrder(owner, list, order);
+    statements.push(
+      drizzle
+        .insert(listOrders)
+        .values(row)
+        .onConflictDoUpdate({
+          target: [listOrders.owner, listOrders.list],
+          set: { on: row.on, names: row.names },
+        })
+        .toSQL(),
+    );
+  }
   return statements;
 };
 
@@ -259,6 +293,20 @@ export const ScheduleStoreD1 = (db: D1Database): Layer.Layer<ScheduleStore> =>
             .pipe(Effect.mapError((error) => storeFailed("list repeats", error)));
           return yield* Effect.forEach(rows, (row) =>
             seriesOfRow(row).pipe(Effect.mapError((error) => storeFailed("read a repeat", error))),
+          );
+        }),
+        listOrders: Effect.fn("ScheduleStoreD1.listOrders")(function* (owner, query, count) {
+          const rows = yield* drizzle
+            .select()
+            .from(listOrders)
+            .where(and(eq(listOrders.owner, owner), whereOf(ORDER_COLUMNS, query)))
+            .orderBy(...orderBy(ORDER_COLUMNS, query))
+            .limit(count)
+            .pipe(Effect.mapError((error) => storeFailed("list the orders of lists", error)));
+          return yield* Effect.forEach(rows, (row) =>
+            orderOfRow(row).pipe(
+              Effect.mapError((error) => storeFailed("read the order of a list", error)),
+            ),
           );
         }),
         repeatsBetween: Effect.fn("ScheduleStoreD1.repeatsBetween")(function* (owner, from, to) {

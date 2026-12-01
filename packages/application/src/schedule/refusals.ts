@@ -6,6 +6,7 @@ import {
 } from "@nabom/contract";
 import type { Refusal } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
+import { orderFailureOf } from "../order-failure.ts";
 
 /** The failure of an operation for the reason its rule refused. One table: the words are the same for items and repeats. */
 export const failureOf = (reason: Refusal, id: string) => {
@@ -150,5 +151,8 @@ export const failureOf = (reason: Refusal, id: string) => {
         message: "the repeat no longer makes that day, so the postponement cannot be given back",
         reason: "chain-ended",
       });
+    case "order-repeats":
+    case "order-too-long":
+      return orderFailureOf(reason);
   }
 };

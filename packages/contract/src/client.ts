@@ -19,7 +19,7 @@ export const REQUEST_ID_HEADER = "X-Request-Id";
 export const SESSION_HEADER = "X-Nabom-Session";
 
 /** The contract version this build of the API and of its clients speaks. */
-export const CONTRACT_VERSION = 11;
+export const CONTRACT_VERSION = 12;
 
 /**
  * The versions that broke the apps before them: an old app would write what the server now refuses or reads as another
@@ -85,4 +85,12 @@ export const MIN_CLIENT_CONTRACT: number = BREAKING_CONTRACTS[BREAKING_CONTRACTS
  * 11: a to-do of the someday list is done where it is (D69): `plan-items.complete` no longer takes `newId` and no longer puts the
  * to-do on today, and the numbers of a month have `todos` (the to-dos ticked in it). An app of version 10 sends `newId` and expects
  * the plan made on today in the answer, which would be the same item still on the list, so it is asked to open again.
+ */
+/*
+ * 12: every list a person writes rows into is put in an order (D100): `list-orders` (`list-orders.list`, `list-orders.reorder`)
+ * holds the order of a day's rows, of the someday list, of the to-dos of a plan and of the days that are coming. The orders of
+ * the routines and of the emotions take the same rule as these: a name twice or more than 500 is refused, a name of no row is
+ * passed over and a row the order leaves out stands after the others (until now a left-out or unknown name was refused). Only
+ * added and widened: an app of version 11 draws every list in the order it was written and its writes are taken as they were,
+ * so it is not asked to open again.
  */

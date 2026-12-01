@@ -54,7 +54,10 @@ export const EmotionChange = Schema.Struct({
   today: Day,
 });
 export const EmotionRef = Schema.Struct({ id: EmotionId, today: Day });
-/** All the emotions of the list, hidden ones too, first to last. */
+/**
+ * The emotions first to last, hidden ones too: the ones it leaves out stand after them as they were, a name of no emotion is
+ * passed over, and a name twice or more than 500 names are refused (`list-order.ts`).
+ */
 export const ReorderEmotions = Schema.Struct({ order: Schema.Array(EmotionId), today: Day });
 
 export const PhotoAttach = Schema.Struct({ id: PhotoId, day: Day, today: Day });
@@ -229,7 +232,8 @@ export const RecordSpec = definePort("record/Record", {
         },
         reorder: {
           ...write,
-          summary: "Put the emotions in this order",
+          summary:
+            "Put the emotions in this order; the ones it leaves out stand after them as they were",
           input: ReorderEmotions,
           output: Schema.Struct({ order: Schema.Array(EmotionId) }),
           errors: [...emotionErrors, InputInvalid],

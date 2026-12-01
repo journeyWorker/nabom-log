@@ -35,6 +35,8 @@ export const REFUSALS = [
   "bad-until",
   "bad-scope",
   "repeat-span",
+  "order-repeats",
+  "order-too-long",
 ] as const;
 export type Refusal = (typeof REFUSALS)[number];
 

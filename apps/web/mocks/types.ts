@@ -1,6 +1,6 @@
 /** The mock server's state: the rows the schedule's rules (`@nabom/domain`) decide on, and what the other plugins hold. */
 import type { Invite } from "@nabom/contract";
-import type { OverrideState, PlanItemState, SeriesState } from "@nabom/domain";
+import type { ListOrderState, OverrideState, PlanItemState, SeriesState } from "@nabom/domain";
 import type { DataMock } from "./data/state.ts";
 import type { FeedbackMockRow } from "./feedback/state.ts";
 import type { AccountMock } from "./account/state.ts";
@@ -21,6 +21,8 @@ export interface MockState {
   items: PlanItemState[];
   series: SeriesState[];
   overrides: OverrideState[];
+  /** The orders of the lists (D100). */
+  orders: ListOrderState[];
   invites: Invite[];
   routine: RoutineMock;
   record: RecordMock;

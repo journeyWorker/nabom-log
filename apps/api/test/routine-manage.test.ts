@@ -210,24 +210,26 @@ describe("managing", () => {
     await expectFoldIsProjection(p);
   });
 
-  test("routine.manage.09: an order that does not name every active routine once is refused", async () => {
+  test("routine.manage.09: an order that names a routine twice is refused; one that leaves a routine out puts it after them", async () => {
     const p = await person(api, boss, "rm9");
     const a = await make(p, "가", MON_WED_FRI);
     const b = await make(p, "나", MON_WED_FRI);
-    await make(p, "다", MON_WED_FRI);
-    for (const order of [
-      [a, b],
-      [a, b, b],
-      [a, b, routineId()],
-    ]) {
-      const refused = await as(api, p.cookie).write("POST", "/v1/routines/reorder", {
-        order,
-        today: TODAY,
-      });
-      expect(refused.status).toBe(400);
-      expect(refused.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/order" });
-    }
+    const c = await make(p, "다", MON_WED_FRI);
+    const refused = await as(api, p.cookie).write("POST", "/v1/routines/reorder", {
+      order: [a, b, b],
+      today: TODAY,
+    });
+    expect(refused.status).toBe(400);
+    expect(refused.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/order" });
     expect((await routinesOf(p)).map((each) => each.name)).toEqual(["가", "나", "다"]);
+    const taken = await as(api, p.cookie).write("POST", "/v1/routines/reorder", {
+      order: [b, routineId()],
+      today: TODAY,
+    });
+    expect(taken.status).toBe(200);
+    expect(taken.body.data.order).toEqual([b, a, c]);
+    expect((await routinesOf(p)).map((each) => each.name)).toEqual(["나", "가", "다"]);
+    await expectFoldIsProjection(p);
   });
 });
 

@@ -125,6 +125,7 @@ export const seedState = (today: LocalDate): MockState => {
       },
     ],
     overrides: [],
+    orders: [],
     invites: [{ id: seedId("inv"), email: "ttottungi@example.com" }],
     routine: seedRoutine(today),
     record: seedRecord(today),

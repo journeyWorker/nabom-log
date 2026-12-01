@@ -1,6 +1,7 @@
 import { EmotionConflict, EmotionNotFound, PhotoConflict, PhotoNotFound } from "@nabom/contract";
 import type { RecordRefusal } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
+import { orderFailureOf } from "../order-failure.ts";
 
 const future = (field: string) =>
   new InputInvalid({
@@ -39,11 +40,9 @@ export const emotionFailureOf = (reason: RecordRefusal, id: string) => {
       });
     case "nothing-to-change":
       return new InputInvalid({ message: "give a new name or a new emoji", field: "/name" });
-    case "order-mismatch":
-      return new InputInvalid({
-        message: "the order names all the emotions, hidden ones too, each once",
-        field: "/order",
-      });
+    case "order-repeats":
+    case "order-too-long":
+      return orderFailureOf(reason);
     default:
       return unexpected(reason);
   }

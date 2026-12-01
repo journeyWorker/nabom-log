@@ -378,5 +378,7 @@ export const evolve = (world: World, event: ScheduleEvent): World => {
       });
       return { ...moved, items: setIn(moved.items, made.id, made) };
     }
+    case "schedule/ListReordered":
+      return { ...world, orders: setIn(world.orders, id, event.data.order) };
   }
 };

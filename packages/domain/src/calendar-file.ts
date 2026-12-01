@@ -242,9 +242,9 @@ const wrap = (lines: ReadonlyArray<string>): string =>
     .map(fold)
     .join(CRLF) + CRLF;
 
-/** The two calendar files of a snapshot: the plans with a day and the repeats, and the someday plans. */
+/** The two calendar files of a snapshot: the plans with a day and the repeats, and the someday plans (no order: iCalendar has none). */
 export const calendarFiles = (
-  schedule: ExportSnapshot["schedule"],
+  schedule: Omit<ExportSnapshot["schedule"], "orders">,
   exportedAt: number,
 ): { readonly calendar: string; readonly someday: string } => {
   const next = new Map<string, string>();

@@ -72,6 +72,9 @@ export const roleOf = (restored: RestoredFact): Result.Result<Role, string> => {
         return Result.succeed({
           removes: event.data.removed.map((gone) => key(module, "plan-item", gone.id)),
         });
+      case "schedule/ListReordered":
+        // an order names rows and needs none of them: a name of no row is passed over where the list is drawn
+        return Result.succeed({});
       default:
         return Result.succeed({ requires: [self] });
     }

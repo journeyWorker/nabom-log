@@ -1,6 +1,7 @@
 import type { ParsedQuery } from "@nabom/contract";
 import {
   type Decision,
+  type ListOrderState,
   OverrideState,
   PlanItemState,
   REFUSALS,
@@ -40,6 +41,8 @@ export interface ScheduleReader {
   readonly children: (key: string) => Effect.Effect<void, StoreFailed>;
   /** Every plan that hangs on a day of a repeat. */
   readonly seriesChildren: (seriesId: string) => Effect.Effect<void, StoreFailed>;
+  /** The order of one list (D100), when one was given. */
+  readonly order: (list: string) => Effect.Effect<void, StoreFailed>;
   /** The rows loaded so far. */
   readonly snapshot: () => World;
 }
@@ -56,6 +59,12 @@ export interface ScheduleStoreShape {
     query: ParsedQuery,
     count: number,
   ) => Effect.Effect<ReadonlyArray<SeriesState>, StoreFailed>;
+  /** The orders of the person's lists that match the query, by the list's name, after its position, at most `count`. */
+  readonly listOrders: (
+    owner: string,
+    query: ParsedQuery,
+    count: number,
+  ) => Effect.Effect<ReadonlyArray<ListOrderState>, StoreFailed>;
   /**
    * The repeats that started by `to` (an ended one can still hold a kept occurrence), and the overrides recorded on days
    * between `from` and `to`.

@@ -13,6 +13,7 @@ import {
   Place,
   PlaceChange,
   Placement,
+  RowName,
   Timed,
   Title,
   When,
@@ -187,6 +188,8 @@ export const OccurrenceMovedData = Schema.Struct({
   newId: Schema.String,
   to: Placement,
 });
+/** A list put in an order (D100), named by the subject (`day:<day>`, `someday`, `children:<key>`, `upcoming`): its rows, first to last. */
+export const ListReorderedData = Schema.Struct({ order: Schema.Array(RowName) });
 
 export const ItemAdded = EventEnvelope("schedule/ItemAdded", ItemAddedData);
 export const SomedayAdded = EventEnvelope("schedule/SomedayAdded", SomedayAddedData);
@@ -217,6 +220,7 @@ export const OccurrenceExcluded = EventEnvelope(
   OccurrenceExcludedData,
 );
 export const OccurrenceMoved = EventEnvelope("schedule/OccurrenceMoved", OccurrenceMovedData);
+export const ListReordered = EventEnvelope("schedule/ListReordered", ListReorderedData);
 
 /** The payload Schema of each event type of the schedule. */
 export const SCHEDULE_DATA = {
@@ -240,18 +244,20 @@ export const SCHEDULE_DATA = {
   "schedule/OccurrenceReopened": OccurrenceReopenedData,
   "schedule/OccurrenceExcluded": OccurrenceExcludedData,
   "schedule/OccurrenceMoved": OccurrenceMovedData,
+  "schedule/ListReordered": ListReorderedData,
 } as const;
 
 export type ScheduleEventType = keyof typeof SCHEDULE_DATA;
 type DataOf = { readonly [K in ScheduleEventType]: (typeof SCHEDULE_DATA)[K]["Type"] };
+export type ScheduleSubjectKind = "plan-item" | "plan-series" | "plan-chain" | "plan-list";
 
 /** An event a decision makes, before the journal gives it an id, a `seq` and a time. */
 export type ScheduleEvent = {
   readonly [K in ScheduleEventType]: {
     readonly type: K;
-    /** What the event is about: a plan item, a series, or a chain (its root). */
+    /** What the event is about: a plan item, a series, a chain (its root), or a list put in an order (its name). */
     readonly subject: {
-      readonly kind: "plan-item" | "plan-series" | "plan-chain";
+      readonly kind: ScheduleSubjectKind;
       readonly id: string;
     };
     /** The calendar day the fact belongs to. */

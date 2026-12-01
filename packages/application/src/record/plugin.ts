@@ -237,7 +237,7 @@ export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => (
           return yield* emotionOf(written, input.id);
         }),
         "emotions.reorder": Effect.fn("Record.reorderEmotions")(function* (call, input) {
-          yield* run(call, "emotions.reorder", input, {
+          const written = yield* run(call, "emotions.reorder", input, {
             kind: "reorder-emotions",
             order: input.order,
             today: input.today,
@@ -246,7 +246,10 @@ export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => (
               Effect.fail(emotionFailureOf(refused.reason, "order")),
             ),
           );
-          return { order: input.order };
+          // the order kept: the one sent, with the emotions it left out after them
+          return {
+            order: written.emotions.toSorted((a, b) => a.order - b.order).map((each) => each.id),
+          };
         }),
         "photos.list": Effect.fn("Record.listPhotos")(function* (call, input) {
           const parsed = yield* Effect.fromResult(

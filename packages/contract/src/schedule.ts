@@ -3,6 +3,7 @@ import {
   Category,
   Day,
   DayTime,
+  ListName,
   Memo,
   Outcome,
   Place,
@@ -24,6 +25,7 @@ import {
   PlanSeriesNotFound,
 } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
+import { ListOrder, ReorderList } from "./list-order.ts";
 import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
 
 import {
@@ -481,6 +483,40 @@ export const ScheduleSpec = definePort("schedule/Schedule", {
           summary: "Give a postponed occurrence back whole; only while the chain's end is not done",
           input: RevertOccurrenceMove,
           output: Occurrence,
+          errors: scheduleWrite,
+          examples: [],
+        },
+      },
+    },
+    "list-orders": {
+      id: ListName,
+      item: ListOrder,
+      query: {
+        where: {
+          list: { type: "string", operators: ["$eq", "$in"] },
+          // the day of a day's list (`day:<day>`): a month's orders are the ones `on` its days; other lists have none
+          on: { type: "date", operators: ["$eq", "$lt", "$lte", "$gt", "$gte", "$in"] },
+        },
+        sort: ["list"],
+        include: [],
+        maxLimit: 200,
+      },
+      operations: {
+        list: {
+          ...read,
+          summary:
+            "List the orders of your lists: a day's (day:<day>), someday, the to-dos of a plan (children:<key>), upcoming",
+          errors: [...AUTH_ERRORS, QueryInvalid, StoreFailed],
+          examples: [
+            'nabom list-order list --filter \'{"list":{"$in":["someday","day:2026-12-01"]}}\' --json',
+          ],
+        },
+        reorder: {
+          ...write,
+          summary:
+            "Put a list in this order, whole; the rows it leaves out stand after them, a name of no row is passed over",
+          input: ReorderList,
+          output: ListOrder,
           errors: scheduleWrite,
           examples: [],
         },

@@ -153,14 +153,14 @@ export function PlaceAxis({
   /* the place a carried row would stand in has a plan over it already */
   const busy = useMemo(() => ghost !== undefined && overlapsBlock(blocks, ghost), [blocks, ghost]);
 
-  /* the day opens as the day tab opens (`firstSight`): an hour before the plan that was put, else an hour before now
-     (today), before the first plan, or at 8 */
+  /* the day opens as the day tab opens (`firstSight`): on the line of the hour an hour before the plan that was put, else
+     an hour before now (today), before the first plan, or at 8, so that hour's name is whole at the top */
   useEffect(() => {
     const element = scroller.current;
     if (element === null) return;
-    element.scrollTop = toPx(
-      first === undefined ? firstSight(today, now, blocks) : Math.max(axisStart(), first - 60),
-    );
+    const sight =
+      first === undefined ? firstSight(today, now, blocks) : Math.max(axisStart(), first - 60);
+    element.scrollTop = toPx(Math.floor(sight / 60) * 60);
     // the scroll is set when the day is chosen, not as the plan or the clock moves
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [day]);

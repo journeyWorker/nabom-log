@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { ReadFailure } from "../api/index.ts";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
 import { IconAlert, IconInfo, IconWifiOff } from "./art/index.ts";
@@ -312,37 +313,41 @@ export function StatusSlot() {
 }
 
 interface StaleMarks {
-  readonly add: () => () => void;
+  readonly add: (failure: ReadFailure) => () => void;
 }
 
 const StaleContext = createContext<StaleMarks | undefined>(undefined);
-const StaleSeenContext = createContext(false);
+const StaleSeenContext = createContext<ReadFailure | undefined>(undefined);
 
-/** Keeps the count of the screens that say they are showing what was last seen; `useStaleSeen` is whether there is one. */
+const NO_MARKS: Readonly<Record<ReadFailure, number>> = { unreachable: 0, refused: 0 };
+
+/** Keeps the count of the screens that say they are showing what was last seen, by why; `useStaleSeen` is the why of them. */
 export function StaleMarkProvider({ children }: { readonly children: ReactNode }) {
-  const [marks, setMarks] = useState(0);
-  const add = useCallback(() => {
-    setMarks((count) => count + 1);
-    return () => setMarks((count) => count - 1);
+  const [marks, setMarks] = useState(NO_MARKS);
+  const add = useCallback((failure: ReadFailure) => {
+    setMarks((count) => ({ ...count, [failure]: count[failure] + 1 }));
+    return () => setMarks((count) => ({ ...count, [failure]: count[failure] - 1 }));
   }, []);
   const value = useMemo(() => ({ add }), [add]);
+  /* no answer at all is said first: a screen the server refused beside it is read again with the connection */
+  const seen = marks.unreachable > 0 ? "unreachable" : marks.refused > 0 ? "refused" : undefined;
   return (
     <StaleContext value={value}>
-      <StaleSeenContext value={marks > 0}>{children}</StaleSeenContext>
+      <StaleSeenContext value={seen}>{children}</StaleSeenContext>
     </StaleContext>
   );
 }
 
-/** Whether a screen now says that what it draws was last seen (no connection, or a server that did not answer). */
-export const useStaleSeen = (): boolean => useContext(StaleSeenContext);
+/** Why a screen now says that what it draws was last seen (no answer came, or the server answered with a failure); nothing when none says so. */
+export const useStaleSeen = (): ReadFailure | undefined => useContext(StaleSeenContext);
 
 /**
- * A screen says, for as long as `stale`, that what it draws is what was last seen (no connection, or a read the server
- * did not answer): the status slot carries it (a warning that names which of the two, and the line in its sheet), and
- * the screen draws nothing of its own.
+ * A screen says, for as long as `stale` names why, that what it draws is what was last seen: no answer came
+ * (`unreachable`: no connection) or the server answered with a failure (`refused`). The status slot carries it (a
+ * warning that names which of the two, and the line in its sheet), and the screen draws nothing of its own.
  */
-export function useStaleMark(stale: boolean): void {
+export function useStaleMark(stale: ReadFailure | undefined): void {
   const marks = useContext(StaleContext);
   const add = marks?.add;
-  useEffect(() => (stale ? add?.() : undefined), [stale, add]);
+  useEffect(() => (stale === undefined ? undefined : add?.(stale)), [stale, add]);
 }

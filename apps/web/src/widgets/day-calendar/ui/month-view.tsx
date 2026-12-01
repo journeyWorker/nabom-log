@@ -1,6 +1,7 @@
 import type { EmotionState } from "@nabom/domain";
 import { memo, useMemo } from "react";
 import { failedIndexes, monthReadFailed } from "../model/read-failed.ts";
+import { firstFailure } from "~/shared/api/index.ts";
 import { useCellWeather } from "~/features/weather/index.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
@@ -51,14 +52,17 @@ export const MonthView = memo(function MonthView({
   readonly onSelectDay: (date: LocalDate) => void;
 }) {
   const online = useOnline();
-  const { snapshot, status, stale, refetch } = usePlanSnapshot(
+  const { snapshot, status, failure, refetch } = usePlanSnapshot(
     firstDayOf(month),
     lastDayOf(month),
     {
       enabled: reading,
     },
   );
-  useStaleMark(stale || (status === "success" && !online));
+  /* what is drawn was last seen when its read failed (said by why) or when there is no connection to read it with */
+  useStaleMark(
+    status === "success" ? firstFailure(failure, online ? undefined : "unreachable") : undefined,
+  );
   const entries = useMemo(() => datedEntries(snapshot), [snapshot]);
   const byDay = useMemo(() => entriesByDay(entries), [entries]);
   const bands = useMemo(() => bandsOf(entries), [entries]);

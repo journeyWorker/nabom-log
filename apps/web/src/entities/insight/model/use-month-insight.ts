@@ -3,7 +3,8 @@ import {
   call,
   insightsList,
   queryKeyOf,
-  readCouldNotBeMade,
+  readFailureOf,
+  type ReadFailure,
   type Insight,
 } from "~/shared/api/index.ts";
 import { todayOf, type YearMonth } from "~/shared/lib/dates.ts";
@@ -13,8 +14,8 @@ export interface MonthInsightResult {
   /** The month as the server counts it; absent while it is read or when it cannot be. Never another month's. */
   readonly insight: Insight | undefined;
   readonly status: "pending" | "error" | "success";
-  /** The answer on screen was read earlier and cannot be refreshed now. */
-  readonly stale: boolean;
+  /** The answer on screen was read earlier and cannot be refreshed now, and why (`readFailureOf`). */
+  readonly stale: ReadFailure | undefined;
   /** A read of the month is on its way (also when one is shown). */
   readonly fetching: boolean;
   readonly refetch: () => void;
@@ -38,7 +39,7 @@ export const useMonthInsight = (
   return {
     insight: query.data?.items[0],
     status,
-    stale: status === "success" && readCouldNotBeMade(query),
+    stale: status === "success" ? readFailureOf(query) : undefined,
     fetching: query.isFetching,
     refetch: () => void query.refetch(),
   };

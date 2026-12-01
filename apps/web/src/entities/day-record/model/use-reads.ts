@@ -17,7 +17,9 @@ import {
   MONTH_GC_MS,
   photosList,
   queryKeyOf,
-  readCouldNotBeMade,
+  firstFailure,
+  readFailureOf,
+  type ReadFailure,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import type { LocalDate, YearMonth } from "~/shared/lib/dates.ts";
@@ -29,8 +31,8 @@ export type ReadStatus = "pending" | "error" | "success";
 
 export interface ReadState {
   readonly status: ReadStatus;
-  /** A read could not be made for want of a connection (`readCouldNotBeMade`); what was read before is what is shown, if anything. */
-  readonly stale: boolean;
+  /** Why a read failed (`readFailureOf`: no answer came, or the server answered with a failure); what was read before is what is shown, if anything. */
+  readonly stale: ReadFailure | undefined;
   readonly refetch: () => void;
 }
 
@@ -40,7 +42,7 @@ const combine = (...reads: ReadonlyArray<UseQueryResult<unknown>>): ReadState =>
   const failed = reads.some((read) => read.isError);
   return {
     status: answered ? "success" : failed ? "error" : "pending",
-    stale: reads.some(readCouldNotBeMade),
+    stale: firstFailure(...reads.map(readFailureOf)),
     refetch: () => {
       for (const read of reads) void read.refetch();
     },

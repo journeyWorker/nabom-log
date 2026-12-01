@@ -355,11 +355,13 @@ export const keptReadsAreOld = async (): Promise<void> => {
   const reads = rows.filter((row) => row.key.startsWith("q:"));
   if (reads.length === 0 || meta === undefined) throw new Error("the device keeps no reads to age");
   const { owner } = JSON.parse(meta.value) as { owner: string };
+  // a day ago: past the 30 seconds a read is fresh, well inside the 30 days a kept read is shown for (`KEEP_FOR`)
+  const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
   await deviceOf(owner).queryCache.bulkPut(
     reads.map((row) => ({
       ...row,
-      at: 1000,
-      value: row.value.replace(/"dataUpdatedAt":\d+/g, '"dataUpdatedAt":1000'),
+      at: dayAgo,
+      value: row.value.replace(/"dataUpdatedAt":\d+/g, `"dataUpdatedAt":${dayAgo}`),
     })),
   );
 };

@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { hasPlanCounts, PlanCountLine, type MomentsResult } from "~/entities/insight/index.ts";
 import { EmotionFaceById } from "~/entities/day-record/index.ts";
 import { characters } from "~/shared/brand/index.ts";
+import { firstFailure } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort, monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { EmptyStart, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
@@ -42,8 +43,12 @@ export function MonthCards({
   } = cards;
   const online = useOnline();
   const unread = status === "error" && insight === undefined;
-  const lastSeen = stale || moments.stale || (status === "success" && !online);
-  useStaleMark(lastSeen && !unread);
+  const lastSeen = firstFailure(
+    stale,
+    moments.stale,
+    status === "success" && !online ? "unreachable" : undefined,
+  );
+  useStaleMark(unread ? undefined : lastSeen);
   const before = useStepFrom(month, insightStatus === "pending" ? undefined : insight?.routines);
 
   if (unread)

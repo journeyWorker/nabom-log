@@ -1,7 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { call, callAll, MONTH_FRESH_MS, MONTH_GC_MS, queryKeyOf } from "~/shared/api/index.ts";
-import { planItemsList, planSeriesExpand, readCouldNotBeMade } from "~/shared/api/index.ts";
+import {
+  firstFailure,
+  planItemsList,
+  planSeriesExpand,
+  readFailureOf,
+  type ReadFailure,
+} from "~/shared/api/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useShownWrites } from "~/shared/outbox/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
@@ -12,8 +18,8 @@ import { EMPTY_SNAPSHOT, type Snapshot } from "./snapshot.ts";
 export interface SnapshotResult {
   readonly snapshot: Snapshot;
   readonly status: "pending" | "error" | "success";
-  /** The answer on screen was read earlier and cannot be refreshed now. */
-  readonly stale: boolean;
+  /** The last try of a read failed, and why (`readFailureOf`); with `status` success what is drawn was read earlier and cannot be refreshed now. */
+  readonly failure: ReadFailure | undefined;
   readonly refetch: () => void;
 }
 
@@ -70,7 +76,7 @@ export const usePlanSnapshot = (
   return {
     snapshot,
     status,
-    stale: status === "success" && (readCouldNotBeMade(items) || readCouldNotBeMade(occurrences)),
+    failure: firstFailure(readFailureOf(items), readFailureOf(occurrences)),
     refetch: () => {
       void items.refetch();
       void occurrences.refetch();

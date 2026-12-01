@@ -22,15 +22,19 @@ const OPTION = "[role=option]:not(:disabled)";
 /**
  * Avara's `command` laid in the page, not in a dialog: a card with the search on top (a magnifier and the field) and the
  * list under it, in groups with a heading each. What the words name is the caller's to say (`query`, and the groups and
- * items it draws for it); `empty` is said when nothing is left. The field keeps the focus while the arrow keys move along
- * the items (the one they are on has the `accent` face and is the one a reader reads: `aria-activedescendant`) and Enter
- * chooses it; a press chooses one too. The first item is the one the keys start on whenever the words change.
+ * items it draws for it); `empty` is said under the field when nothing is left, and `found` (how many are left) is said
+ * to a reader only, as the combobox pattern says a list's results: both are the one live region of the search, there
+ * before its words change, so a reader hears each new count and nothing on the screen moves for it. The field keeps the
+ * focus while the arrow keys move along the items (the one they are on has the `accent` face and is the one a reader
+ * reads: `aria-activedescendant`) and Enter chooses it; a press chooses one too. The first item is the one the keys
+ * start on whenever the words change.
  */
 export function Command({
   label,
   query,
   onQueryChange,
   empty,
+  found,
   children,
   className,
 }: {
@@ -40,6 +44,8 @@ export function Command({
   readonly onQueryChange: (query: string) => void;
   /** Said under the field when nothing is found. */
   readonly empty?: string;
+  /** What the words found, in a sentence (`동네 1개를 찾았어요`): said to a reader when it changes, not drawn. */
+  readonly found?: string;
   readonly children: ReactNode;
   readonly className?: string;
 }) {
@@ -102,11 +108,17 @@ export function Command({
         >
           {children}
         </div>
-        {empty !== undefined && (
-          <p role="status" className="px-4 pb-6 pt-4 text-center text-label text-muted-foreground">
-            {empty}
-          </p>
-        )}
+        <p
+          role="status"
+          data-slot="command-status"
+          className={
+            empty === undefined
+              ? "sr-only"
+              : "px-4 pb-6 pt-4 text-center text-label text-muted-foreground"
+          }
+        >
+          {empty ?? found}
+        </p>
       </div>
     </Active.Provider>
   );

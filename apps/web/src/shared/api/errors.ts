@@ -35,14 +35,34 @@ export class NetworkError extends Error {
 export const isApiError = (value: unknown): value is ApiError => value instanceof ApiError;
 
 /**
- * Whether a read could not be made for want of a connection: it waits for one (`paused`) or it ended as a
- * `NetworkError` (no answer at all). A read the server answered with a refusal (`ApiError`: a 4xx, a 5xx) is not that: the
- * server was there, and what it said is the read's error, not the device's connection.
+ * Why the last try of a read brought no answer to draw: none came (`unreachable`: it waits for a connection, `paused`,
+ * or it ended as a `NetworkError`: no connection, a request that failed, no answer in time) or the server answered
+ * with a failure of its own (`refused`: an `ApiError` of a 5xx: the server was there). A screen that shows what was
+ * read before says which of the two (`useStaleMark`): no connection, or a read that could not be made. A refusal of the
+ * request (a 4xx: a login that ended, a question the server does not take) is neither: it is said where it is decided
+ * on, and the slot says nothing of it.
  */
-export const readCouldNotBeMade = (query: {
+export type ReadFailure = "unreachable" | "refused";
+
+export const readFailureOf = (query: {
   readonly fetchStatus: string;
   readonly error: unknown;
-}): boolean => query.fetchStatus === "paused" || query.error instanceof NetworkError;
+}): ReadFailure | undefined =>
+  query.fetchStatus === "paused" || query.error instanceof NetworkError
+    ? "unreachable"
+    : query.error instanceof ApiError && query.error.status >= 500
+      ? "refused"
+      : undefined;
+
+/** The failure of several reads as one: no answer at all is said first (a connection is what the person can see to). */
+export const firstFailure = (
+  ...failures: ReadonlyArray<ReadFailure | undefined>
+): ReadFailure | undefined =>
+  failures.includes("unreachable")
+    ? "unreachable"
+    : failures.includes("refused")
+      ? "refused"
+      : undefined;
 
 export const REVOKED_CODE = "MEMBER_DENIED";
 export const UNSUPPORTED_CODE = "CLIENT_UNSUPPORTED";

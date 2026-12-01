@@ -1,6 +1,12 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import type { MomentCard } from "@nabom/domain";
-import { call, insightsList, queryKeyOf, readCouldNotBeMade } from "~/shared/api/index.ts";
+import {
+  call,
+  insightsList,
+  queryKeyOf,
+  readFailureOf,
+  type ReadFailure,
+} from "~/shared/api/index.ts";
 import { todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { momentsInput } from "./queries.ts";
 
@@ -20,7 +26,8 @@ export interface MomentsResult {
   readonly loadingMore: boolean;
   /** Reading the next month failed; the months already read stay. */
   readonly moreFailed: boolean;
-  readonly stale: boolean;
+  /** The months on screen were read earlier and cannot be read again now, and why (`readFailureOf`). */
+  readonly stale: ReadFailure | undefined;
   readonly loadMore: () => void;
   readonly refetch: () => void;
 }
@@ -50,7 +57,7 @@ export const useMoments = (upTo: YearMonth): MomentsResult => {
     hasMore: query.hasNextPage,
     loadingMore: query.isFetchingNextPage,
     moreFailed: query.isFetchNextPageError,
-    stale: status === "success" && readCouldNotBeMade(query),
+    stale: status === "success" ? readFailureOf(query) : undefined,
     /* a press while the next month is being read joins that read: it is not asked again */
     loadMore: () => void query.fetchNextPage({ cancelRefetch: false }),
     refetch: () => void query.refetch(),

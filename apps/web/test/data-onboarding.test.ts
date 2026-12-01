@@ -174,11 +174,17 @@ describe("data.onboarding.10: the quiet of an empty month", () => {
         moods: [],
       },
       routines: { routines: [], byId: new Map(), status: "success", refetch: noop },
-      emotions: { emotions: [], byId: new Map(), status: "success", stale: false, refetch: noop },
+      emotions: {
+        emotions: [],
+        byId: new Map(),
+        status: "success",
+        stale: undefined,
+        refetch: noop,
+      },
       recovered: [],
       status: "success",
       insightStatus: "success",
-      stale: false,
+      stale: undefined,
       retry: noop,
     };
     const moments = {
@@ -187,7 +193,7 @@ describe("data.onboarding.10: the quiet of an empty month", () => {
       hasMore: false,
       loadingMore: false,
       moreFailed: false,
-      stale: false,
+      stale: undefined,
       loadMore: noop,
       refetch: noop,
     };

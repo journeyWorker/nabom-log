@@ -23,6 +23,7 @@
   "weather_region": "동네",
   "weather_region_search": "동네 찾기",
   "weather_region_none": "찾는 동네가 없어요",
+  "weather_region_found": "동네 {count}개를 찾았어요",
   "weather_region_error": "동네를 정하지 못했어요. 다시 눌러 주세요.",
   "weather_source": "날씨: 기상청",
   "weather_notify": "알림",

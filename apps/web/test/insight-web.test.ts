@@ -41,11 +41,11 @@ const cardsOf = (counts: { planned: number; done: number }, month: string) =>
   ({
     insight: { month, ...counts, recovered: 0, bonus: 0, routines: [], moods: [] },
     routines: { routines: [], byId: new Map(), status: "success", refetch: noop },
-    emotions: { emotions: [], byId: new Map(), status: "success", stale: false, refetch: noop },
+    emotions: { emotions: [], byId: new Map(), status: "success", stale: undefined, refetch: noop },
     recovered: [],
     status: "success",
     insightStatus: "success",
-    stale: false,
+    stale: undefined,
     retry: noop,
   }) as never;
 const momentsOf = (months: ReadonlyArray<{ month: string; cards: ReadonlyArray<unknown> }>) =>
@@ -55,7 +55,7 @@ const momentsOf = (months: ReadonlyArray<{ month: string; cards: ReadonlyArray<u
     hasMore: false,
     loadingMore: false,
     moreFailed: false,
-    stale: false,
+    stale: undefined,
     loadMore: noop,
     refetch: noop,
   }) as never;

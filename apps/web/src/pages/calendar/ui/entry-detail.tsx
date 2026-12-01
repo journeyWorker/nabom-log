@@ -77,7 +77,7 @@ function EntryLoader({
   const navigate = useNavigate();
   const plan = useDayPlan(date, online);
   const { result } = plan;
-  useStaleMark((plan.lastSeen || !online) && result.status === "success");
+  useStaleMark(plan.lastSeen);
   const entry = useMemo(
     () => entryAt(datedEntries(result.snapshot), date, id),
     [result.snapshot, date, id],

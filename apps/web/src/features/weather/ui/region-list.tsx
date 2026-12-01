@@ -35,12 +35,19 @@ export function RegionList({
 }) {
   const [query, setQuery] = useState("");
   const groups = useMemo(() => grouped(query), [query]);
+  const count = groups.reduce((sum, [, regions]) => sum + regions.length, 0);
+  /* a reader hears how many places the words leave (the whole table, before anything is typed, is no finding) */
+  const found = query.trim() === "" ? undefined : m.weather_region_found({ count });
   return (
     <Command
       label={m.weather_region_search()}
       query={query}
       onQueryChange={setQuery}
-      {...(groups.length === 0 ? { empty: m.weather_region_none() } : {})}
+      {...(groups.length === 0
+        ? { empty: m.weather_region_none() }
+        : found === undefined
+          ? {}
+          : { found })}
     >
       {groups.map(([sido, regions]) => (
         <CommandGroup key={sido} heading={sido}>

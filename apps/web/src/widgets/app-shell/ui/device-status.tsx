@@ -128,9 +128,10 @@ function Say({
 /**
  * What is true about the device's writes, in the status slot of every head and nowhere else (`StatusSlot`: it moves
  * nothing, and says it to a reader once when it changes). The statuses in the order of their importance:
- * the writes the server refused (`error`), no connection (`warning`, the mark of no connection; with a screen that draws
- * what was last seen it says so in the sheet), a screen that draws what was last seen while there is a connection (the
- * server did not answer: `warning`, `불러오지 못했어요`, no mark of a connection), the writes not yet sent (`info`), a
+ * the writes the server refused (`error`), no connection (`warning`, the mark of no connection: the browser says there is
+ * none, or a screen draws what was last seen because no answer came to its read; with such a screen it says so in the
+ * sheet), a screen that draws what was last seen because the server answered its read with a failure (a 5xx:
+ * `warning`, `불러오지 못했어요`, no mark of a connection), the writes not yet sent (`info`), a
  * sign-out the server has not heard (`info`), an app out
  * of date (`warning`). The slot shows the colour and the mark of the first of them, and the number of records of the
  * first of them that has one (the refused ones, the ones not yet sent: so no connection with 3 writes waiting is the
@@ -186,9 +187,10 @@ function Serving({ children }: { readonly children: ReactNode }) {
       count: rejected.length,
       label: m.sync_rejected({ count: rejected.length }),
     });
-  if (!online)
+  /* a screen that draws what was last seen says why: no answer came is no connection (whatever the browser says of one), an answer that was a failure is a read that could not be made */
+  if (!online || stale === "unreachable")
     lines.push({ id: "offline", tone: "warning", mark: "offline", label: m.sync_offline() });
-  else if (stale)
+  else if (stale === "refused")
     lines.push({ id: "unread", tone: "warning", mark: "info", label: m.sync_unread() });
   if (!onList && pending.length > 0 && (!online || waitedLong))
     lines.push({
@@ -240,7 +242,7 @@ function Serving({ children }: { readonly children: ReactNode }) {
       <ul className="flex flex-col">
         {lines.map((line) => (
           <li key={line.id} className="border-b border-border last:border-b-0">
-            <Say line={line} stale={stale} close={close} />
+            <Say line={line} stale={stale !== undefined} close={close} />
           </li>
         ))}
       </ul>

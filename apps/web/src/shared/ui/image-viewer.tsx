@@ -82,12 +82,15 @@ export function ImageViewer({
             <IconClose />
           </IconButton>
           {many && (
-            <span aria-live="polite" className="tabular text-label text-muted-foreground">
-              <span aria-hidden>
+            <>
+              {/* what is seen and what is heard are side by side, not one inside the other: the live region holds the sentence alone, and says it without leaning on a reader leaving out the hidden counter inside it */}
+              <span aria-hidden className="tabular text-label text-muted-foreground">
                 {index + 1} / {count}
               </span>
-              <span className="sr-only">{labels.position(index + 1, count)}</span>
-            </span>
+              <span aria-live="polite" className="sr-only">
+                {labels.position(index + 1, count)}
+              </span>
+            </>
           )}
           <span className="flex min-w-target justify-end">{actions}</span>
         </div>

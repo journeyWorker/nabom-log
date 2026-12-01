@@ -12,7 +12,9 @@ import {
   type ListInput,
   type Page,
   type ReadOperation,
-  readCouldNotBeMade,
+  firstFailure,
+  readFailureOf,
+  type ReadFailure,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
@@ -36,8 +38,8 @@ export type ReadStatus = "pending" | "error" | "success";
 export interface RoutineDataResult {
   readonly data: RoutineData;
   readonly status: ReadStatus;
-  /** A read could not be made for want of a connection (`readCouldNotBeMade`); what was read before is what is shown, if anything. */
-  readonly stale: boolean;
+  /** Why a read failed (`readFailureOf`: no answer came, or the server answered with a failure); what was read before is what is shown, if anything. */
+  readonly stale: ReadFailure | undefined;
   /** A read of the rows is on its way. */
   readonly fetching: boolean;
   readonly refetch: () => void;
@@ -117,7 +119,7 @@ export const useRoutineData = (
   return {
     data,
     status: ready ? "success" : failed ? "error" : "pending",
-    stale: queries.some(readCouldNotBeMade),
+    stale: firstFailure(...queries.map(readFailureOf)),
     fetching: queries.some((query) => query.isFetching),
     refetch: () => {
       for (const query of other ? [...queries, now] : queries) void query.refetch();
@@ -130,7 +132,7 @@ export const useRoutines = (): {
   readonly routines: ReadonlyArray<RoutineState>;
   readonly byId: ReadonlyMap<string, RoutineState>;
   readonly status: ReadStatus;
-  readonly stale: boolean;
+  readonly stale: ReadFailure | undefined;
   readonly fetching: boolean;
   readonly refetch: () => void;
 } => {

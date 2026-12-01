@@ -3,7 +3,7 @@ import { useMonthInsight, useMoments, type MomentsResult } from "~/entities/insi
 import { useEmotions } from "~/entities/day-record/index.ts";
 import { useRoutines } from "~/entities/routine/index.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
-import type { Insight } from "~/shared/api/index.ts";
+import { firstFailure, type Insight, type ReadFailure } from "~/shared/api/index.ts";
 import type { YearMonth } from "~/shared/lib/dates.ts";
 import { useRecovered } from "./use-recovered.ts";
 
@@ -18,8 +18,8 @@ export interface Cards {
   /** The worst of the three reads a card may be made of: one that failed fails the screen, one still going keeps the frames. */
   readonly status: Reads;
   readonly insightStatus: Reads;
-  /** A read of the three could not be made for want of a connection (`readCouldNotBeMade`). */
-  readonly stale: boolean;
+  /** A read of the three failed, and why (`readFailureOf`). */
+  readonly stale: ReadFailure | undefined;
   /** The month names emotions the list read on this device does not hold (added elsewhere, or after it was read): the list is read again, and the card waits for it. */
   readonly moodsNaming: boolean;
   /** A read of the month or of the routines is on its way. */
@@ -65,7 +65,7 @@ export const useGrowth = (
       status,
       insightStatus: read.status,
       moodsNaming,
-      stale: read.stale || routines.stale || emotions.stale,
+      stale: firstFailure(read.stale, routines.stale, emotions.stale),
       fetching: read.fetching || routines.fetching,
       retry: () => {
         read.refetch();

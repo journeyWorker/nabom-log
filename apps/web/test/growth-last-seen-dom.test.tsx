@@ -45,9 +45,9 @@ describe("성장 & 사진첩 opened with no connection", () => {
     await screen.findByText(m.growth_card_plans());
     await settle(800);
     expect(screen.queryByText(m.growth_card_load_title())).toBeNull();
-    // the browser says it is online and the reads do not come back: the slot says they could not be read, not that
-    // there is no connection (C-14 of the 2026.12.01-1 review: a server that fails is no lost connection)
-    const sheet = await openStatus(user, m.sync_unread());
-    expect(within(sheet).getAllByText(m.sync_unread_last_seen())).toHaveLength(1);
+    // the browser says it is online and no answer comes to the reads: that is no connection, whatever the browser says
+    // (a read the server answers with a failure is 불러오지 못했어요: last-seen-cause-dom)
+    const sheet = await openStatus(user, m.sync_offline());
+    expect(within(sheet).getAllByText(m.sync_last_seen())).toHaveLength(1);
   });
 });

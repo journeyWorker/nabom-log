@@ -93,7 +93,7 @@ export function DayPage({
   const routines = useRoutineData(monthOf(date));
   const holiday = useHolidays(monthOf(date)).byDay.get(date);
   const { result, lastSeen, unreachable, refetch } = useDayPlan(date, online);
-  useStaleMark((lastSeen || !online) && result.status === "success");
+  useStaleMark(lastSeen);
   /* the routines say their own failure in their line; when nothing of the day can be read the date and the week are all there is, and the one error */
   const routinesUnread = routines.status === "error" || (routines.status === "pending" && !online);
   const nothingRead = unreachable && routinesUnread;

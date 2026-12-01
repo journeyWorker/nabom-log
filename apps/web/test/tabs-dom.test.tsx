@@ -500,7 +500,7 @@ scenario(
         loadingMore: false,
         loadMore: () => undefined,
         refetch: () => undefined,
-        stale: false,
+        stale: undefined,
       }) as never;
     const first = render(<MomentsSection month="2026-10" moments={moments(["2026-10"])} />);
     expect(first.container.querySelector("h3")).toBeNull();

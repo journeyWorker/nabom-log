@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-01T05:37:21.870391Z",
+  "change_id": "day-list-order",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "하루 목록 보기와 모든 목록의 순서",
+  "title": "day-list-order"
+}

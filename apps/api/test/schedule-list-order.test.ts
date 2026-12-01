@@ -65,7 +65,7 @@ const expectFoldIsProjection = async (p: Who) => {
   const folded = replay(facts);
   if (Result.isFailure(folded)) throw new Error(folded.failure);
   const kept = await ordersOf(p);
-  expect(Object.fromEntries([...folded.success.orders])).toEqual(
+  expect(Object.fromEntries(folded.success.orders)).toEqual(
     Object.fromEntries(kept.map((each) => [each.list, each.order])),
   );
 };

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
 import { as, itemId, actorsOf, MONTH, person, TODAY, uuid7 } from "./support.ts";
@@ -373,5 +374,40 @@ describe("revoking", () => {
     const after = await rpc(token.secret, "tools/list");
     expect(after.status).toBe(401);
     expect(after.body.error.message).toContain("settings of the app");
+  });
+});
+
+describe("the order of a list from an agent (D100)", () => {
+  test("schedule.list-order.17: the schedule tool reads and puts a list in order, and the CLI has the same two commands", async () => {
+    const p = await person(api, boss, "mclo");
+    const token = await issued(p.cookie, "write");
+    const [a, b] = [
+      (await create(token.secret, "가", "2026-11-26")).document.data.id as string,
+      (await create(token.secret, "나", "2026-11-26")).document.data.id as string,
+    ];
+    const put = await tool(token.secret, "schedule", "list-orders.reorder", {
+      list: "day:2026-11-26",
+      order: [b, a],
+      today: TODAY,
+      operation: uuid7(),
+    });
+    expect(put.document.data).toEqual({ list: "day:2026-11-26", order: [b, a] });
+    const read = await tool(token.secret, "schedule", "list-orders.list", {
+      where: { list: "day:2026-11-26" },
+    });
+    expect(read.document.data.items).toEqual([{ list: "day:2026-11-26", order: [b, a] }]);
+    const twice = await tool(token.secret, "schedule", "list-orders.reorder", {
+      list: "day:2026-11-26",
+      order: [a, a],
+      today: TODAY,
+      operation: uuid7(),
+    });
+    expect(twice.document.error.code).toBe("INPUT_INVALID");
+    const cli = readFileSync(
+      new URL("../../../docs/cli/nabom.cli.json", import.meta.url).pathname,
+      "utf8",
+    );
+    expect(cli).toContain('"list-order list"');
+    expect(cli).toContain('"list-order reorder"');
   });
 });

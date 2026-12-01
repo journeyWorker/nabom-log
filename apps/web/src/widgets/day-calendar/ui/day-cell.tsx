@@ -174,7 +174,12 @@ export const DayCell = memo(function DayCell({
     selected ? "selected-mark" : between ? "bg-card" : disabled ? undefined : CELL_FACE,
     CELL_FRAME,
     hasPhoto && "pb-5",
-    dropOver && "outline-2 -outline-offset-2 outline-dashed outline-selected-outline",
+    /* the place a row would be put is a dashed line (D104); on the chosen day it stands inside its solid one (D60) and not on it */
+    dropOver &&
+      cx(
+        "outline-2 outline-dashed outline-selected-outline",
+        selected ? "-outline-offset-4" : "-outline-offset-2",
+      ),
   );
   const inside = (
     <>

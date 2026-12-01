@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:08:11.225290Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다 > schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/day-list-dom.xml",
+      "sha256": "01b8ab377d4dca0cd21e21d7ab086f79a5edfccca0f8781a3c7b2e921223b60b"
+    }
+  ],
+  "code_tree": "abfa008ef7c3f369352b7e40810f6d50f07b83b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-dom.xml,test-results/day-view-browser.xml"
+  },
+  "evidence_sha": "19d830ae1ef72b372fba28b66a4b7e05cdb3c40c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "schedule.day-list.02",
+  "schema": 1,
+  "staging_id": "5993831d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

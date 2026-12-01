@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:08:11.225290Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다 > schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/day-list-dom.xml",
+      "sha256": "01b8ab377d4dca0cd21e21d7ab086f79a5edfccca0f8781a3c7b2e921223b60b"
+    }
+  ],
+  "code_tree": "abfa008ef7c3f369352b7e40810f6d50f07b83b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-dom.xml,test-results/day-view-browser.xml"
+  },
+  "evidence_sha": "19d830ae1ef72b372fba28b66a4b7e05cdb3c40c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "schedule.day-list.06",
+  "schema": 1,
+  "staging_id": "c54f1dc9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

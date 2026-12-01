@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:08:11.225290Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다 > schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/day-list-dom.xml",
+      "sha256": "01b8ab377d4dca0cd21e21d7ab086f79a5edfccca0f8781a3c7b2e921223b60b"
+    }
+  ],
+  "code_tree": "abfa008ef7c3f369352b7e40810f6d50f07b83b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-dom.xml,test-results/day-view-browser.xml"
+  },
+  "evidence_sha": "19d830ae1ef72b372fba28b66a4b7e05cdb3c40c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "schedule.day-list.01",
+  "schema": 1,
+  "staging_id": "b8a7a375",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

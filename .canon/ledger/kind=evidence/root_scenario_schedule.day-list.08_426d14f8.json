@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:08:11.225290Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다 > schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/day-view-browser.xml",
+      "sha256": "3f4b536228cfd1d894fca2bd5dec02079e57aa3f8e6fc37f38aedb036e5bfc60"
+    }
+  ],
+  "code_tree": "abfa008ef7c3f369352b7e40810f6d50f07b83b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-dom.xml,test-results/day-view-browser.xml"
+  },
+  "evidence_sha": "19d830ae1ef72b372fba28b66a4b7e05cdb3c40c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "schedule.day-list.08",
+  "schema": 1,
+  "staging_id": "d321ec61",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

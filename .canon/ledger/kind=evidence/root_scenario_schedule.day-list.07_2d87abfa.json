@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:08:11.225290Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다 > schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/day-list-dom.xml",
+      "sha256": "01b8ab377d4dca0cd21e21d7ab086f79a5edfccca0f8781a3c7b2e921223b60b"
+    }
+  ],
+  "code_tree": "abfa008ef7c3f369352b7e40810f6d50f07b83b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-dom.xml,test-results/day-view-browser.xml"
+  },
+  "evidence_sha": "19d830ae1ef72b372fba28b66a4b7e05cdb3c40c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "schedule.day-list.07",
+  "schema": 1,
+  "staging_id": "cae3fd85",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

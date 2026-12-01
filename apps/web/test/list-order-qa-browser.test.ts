@@ -109,6 +109,35 @@ describe("schedule.list-order.28: a row carried to the edge of a long day", () =
     expect(Math.abs(up.placed.centre - up.held.centre)).toBeLessThan(up.placed.height / 2);
     expect(up.placed.top).toBeGreaterThanOrEqual(day.top);
     expect(up.placed.bottom).toBeLessThanOrEqual(day.bottom);
+
+    // the finger goes to the foot, the day scrolls under it for 2s, then the finger comes back to the middle and stays
+    // there still: the row is let go where it was seen, in the middle of what the day shows (QA5 P1-1)
+    const top = await centre(
+      tab,
+      `document.querySelector("[data-slot=list-rows] [data-slot=row-grip]")`,
+      false,
+    );
+    const middle = (day.top + day.bottom) / 2;
+    const midway = await holdStill(tab, "list-rows", top, day.bottom - 12, async () => {
+      await wait(2000);
+      for (let step = 1; step <= 12; step += 1) {
+        await tab.touch(
+          "touchMove",
+          top.x,
+          day.bottom - 12 + ((middle - day.bottom + 12) * step) / 12,
+        );
+        await wait(28);
+      }
+      await wait(3000);
+      return middle;
+    });
+    await keep(tab, "day-list-384-edge-then-middle-dropped");
+    expect(midway.held.index).toBeGreaterThan(0);
+    expect(midway.placed.index).toBe(midway.held.index);
+    expect(Math.abs(midway.placed.centre - midway.held.centre)).toBeLessThan(
+      midway.placed.height / 2,
+    );
+    expect(Math.abs(midway.placed.centre - middle)).toBeLessThan(midway.placed.height);
     await tab.close();
   }, 180_000);
 });
@@ -184,8 +213,9 @@ const placeOf = (tab: Tab, slot: string, which: string): Promise<Place> =>
 
 /**
  * A finger takes the handle at `from`, goes to `y` and stays there without moving at all (no touch event) while
- * `meanwhile` happens (the list scrolls under it) and a little longer; then it is lifted. Where the carried row was seen
- * and the room the others made for it just before, and where it stands once let go and settled.
+ * `meanwhile` happens (the list scrolls under it, or the finger moves on and says where it stopped) and a little longer;
+ * then it is lifted. Where the carried row was seen and the room the others made for it just before, and where it stands
+ * once let go and settled.
  */
 const holdStill = async (
   tab: Tab,
@@ -200,11 +230,12 @@ const holdStill = async (
     await tab.touch("touchMove", from.x, from.y + ((y - from.y) * step) / 18);
     await wait(28);
   }
-  await meanwhile();
+  const moved = await meanwhile();
+  const end = typeof moved === "number" ? moved : y;
   await wait(800);
   const held = await placeOf(tab, slot, `row.hasAttribute("data-lifted")`);
   await keep(tab, `${slot}-384-held-${String(held.index)}`);
-  await tab.touch("touchEnd", from.x, y);
+  await tab.touch("touchEnd", from.x, end);
   await wait(900);
   const placed = await placeOf(tab, slot, `row.dataset.name === ${JSON.stringify(held.title)}`);
   return { held, placed };

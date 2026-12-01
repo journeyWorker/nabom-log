@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewDayList1",
+    "role": "reviewer",
+    "session_id": "ReviewDayList1"
+  },
+  "at": "2026-12-01T07:00:58.553340Z",
+  "code_tree": "3275dc4ad977bdbb84ace808fbb08e4c96fae4ec",
+  "kind": "review",
+  "pin": "02806934619af00fee6a8f5e89e442b671e93fd6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다 > schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "a86e7f31acc4ee8170abbdf3c70408d145b7a0a598c7437af1c44916f3255173",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8R6G6HS2Z0EX7E32G0ZEE52",
+  "reviewer": "ReviewDayList1",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.day-list.06",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewDayList1",
+    "role": "reviewer",
+    "session_id": "ReviewDayList1"
+  },
+  "at": "2026-12-01T07:00:58.553340Z",
+  "code_tree": "3275dc4ad977bdbb84ace808fbb08e4c96fae4ec",
+  "kind": "review",
+  "pin": "02806934619af00fee6a8f5e89e442b671e93fd6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다 > schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "23831f694607033d0fbe9d1b2a383fedc28ddf1495e001050d795aceecfe314b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8R6G6HS2Z0EX7E32G0ZEE52",
+  "reviewer": "ReviewDayList1",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.day-list.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

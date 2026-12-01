@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewDayList1",
+    "role": "reviewer",
+    "session_id": "ReviewDayList1"
+  },
+  "at": "2026-12-01T07:00:58.553340Z",
+  "code_tree": "3275dc4ad977bdbb84ace808fbb08e4c96fae4ec",
+  "kind": "review",
+  "pin": "02806934619af00fee6a8f5e89e442b671e93fd6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다 > schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c2247cce4d9f5b13b83bc46708812fad522e62ed15be3ae86e614cde879bed1e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8R6G6HS2Z0EX7E32G0ZEE52",
+  "reviewer": "ReviewDayList1",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.day-list.05",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ReviewDayList1",
+    "role": "reviewer",
+    "session_id": "ReviewDayList1"
+  },
+  "at": "2026-12-01T07:00:58.553340Z",
+  "code_tree": "3275dc4ad977bdbb84ace808fbb08e4c96fae4ec",
+  "kind": "review",
+  "pin": "02806934619af00fee6a8f5e89e442b671e93fd6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다 > schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "ee35ab63d7794d76bb6656071a89a109b3cd0d9d97bd3b10e34f950728b30b3d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-list-order/brief.md"
+  },
+  "review_id": "01M8R6G6HS2Z0EX7E32G0ZEE52",
+  "reviewer": "ReviewDayList1",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "schedule.day-list.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

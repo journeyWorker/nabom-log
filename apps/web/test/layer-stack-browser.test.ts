@@ -158,11 +158,23 @@ describe("app.back.17: 다른 줄로 가는 나가기는 그 줄에 도착한다
     await untilTrue(tab, `${QUESTION} !== null`);
     await pause(400);
     expect(await placeOf(tab)).toEqual({ path: "/write", layers: 1 });
+    // the row was pressed: the question has its entry, as a layer has
+    expect((await tab.entries()).index).toBe(page.index + 1);
+    await tab.back();
+    await untilTrue(tab, `${QUESTION} === null`);
+    await pause(600);
+    expect(await placeOf(tab)).toEqual({ path: "/write", layers: 0 });
     expect((await tab.entries()).index).toBe(page.index);
+    await press(tab, "다른 줄");
+    await untilTrue(tab, `${QUESTION} !== null`);
+    await pause(400);
     await press(tab, "나가기");
     await untilTrue(tab, `location.pathname === "/page"`);
     await pause(600);
     expect(await placeOf(tab)).toEqual({ path: "/page", layers: 0 });
-    expect((await tab.entries()).index).toBe(page.index + 1);
+    // the row's page took the question's entry: it is the one entry after the page, with none after it
+    const after = await tab.entries();
+    expect(after.index).toBe(page.index + 1);
+    expect(after.urls.length).toBe(after.index + 1);
   }, 90_000);
 });

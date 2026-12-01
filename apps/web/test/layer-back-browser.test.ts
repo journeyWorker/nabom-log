@@ -333,6 +333,7 @@ describe("app.back.17: 나가기는 사람이 가던 곳으로 간다", () => {
   test("app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다", async () => {
     // from 600px the side navigation stands beside the page and is pressed while it is there
     const tab = await writing(1024);
+    const page = await tab.entries();
     await press(tab, "캘린더");
     await untilTrue(tab, `${QUESTION} !== null`);
     await pause(400);
@@ -341,6 +342,50 @@ describe("app.back.17: 나가기는 사람이 가던 곳으로 간다", () => {
     await untilTrue(tab, `location.pathname === "/calendar"`);
     await pause(600);
     expect(await tab.evaluate<number>(LAYERS)).toBe(0);
+    // the tab is the one entry after the page, with none left after it
+    const after = await tab.entries();
+    expect(after.index).toBe(page.index + 1);
+    expect(after.urls.length).toBe(after.index + 1);
+  }, 90_000);
+});
+
+describe("app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다", () => {
+  test("app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다", async () => {
+    // the page is the first screen of the tab: before it is only the tab's empty page, where a back that leaves goes
+    const tab = await openApp("/someday/write/event?title=%EC%82%B0%EC%B1%85", 1024);
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-scroll-restoration-id=page] input") !== null`,
+    );
+    await pause(400);
+    await pressAt(tab, `document.querySelector("[data-scroll-restoration-id=page] input")`);
+    await tab.type("길");
+    await pause(400);
+    const page = await tab.entries();
+    await press(tab, "캘린더");
+    await untilTrue(tab, `${QUESTION} !== null`);
+    await pause(400);
+    expect((await tab.entries()).index).toBe(page.index + 1);
+    await tab.back();
+    await untilTrue(tab, `${LAYERS} === 0`);
+    await pause(600);
+    expect(await tab.evaluate<string>(`location.href`)).toContain("/someday/write/event");
+    expect((await tab.entries()).index).toBe(page.index);
+    expect(
+      await tab.evaluate<string>(
+        `document.querySelector("[data-scroll-restoration-id=page] input").value`,
+      ),
+    ).toBe("산책길");
+    await press(tab, "캘린더");
+    await untilTrue(tab, `${QUESTION} !== null`);
+    await pause(400);
+    await press(tab, "나가기");
+    await untilTrue(tab, `location.pathname === "/calendar"`);
+    await pause(600);
+    expect(await tab.evaluate<number>(LAYERS)).toBe(0);
+    const after = await tab.entries();
+    expect(after.index).toBe(page.index + 1);
+    expect(after.urls.length).toBe(after.index + 1);
   }, 90_000);
 });
 

@@ -186,7 +186,7 @@ Feature: 열린 층과 뒤로가기
   Scenario: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다
     Given 1024px에서 적던 이벤트 적기 화면 옆에 내비게이션이 있다
     When 캘린더 탭을 눌러 확인 창이 뜨면 나가기를 누른다
-    Then 확인 창이 뜨는 동안 주소는 그대로이고 나가기 뒤 캘린더에 도착한다
+    Then 확인 창이 뜨는 동안 주소는 그대로이고 나가기 뒤 캘린더에 도착하며 캘린더는 쓰기 화면 바로 다음의 마지막 항목이다
 
   # canon: {"schema":1,"at":"2026-12-01T11:39:52Z","actor":{"agent_id":"SheetBack","role":"implementer","session_id":"sheet-back-impl"}}
   @subject:app
@@ -198,3 +198,14 @@ Feature: 열린 층과 뒤로가기
     Given 1024px에서 할 일 탭에 있다
     When 다가오는 날 모두 보기를 눌러 작은 창의 시트를 열고 뒤로를 누른다
     Then 시트만 닫히고 할 일 탭과 기록 위치가 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-01T12:29:06Z","actor":{"agent_id":"SheetBack","role":"implementer","session_id":"sheet-back-tab"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F6
+  @app.back.19
+  Scenario: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다
+    Given 1024px에서 이벤트 적기 화면을 주소로 바로 열어 제목에 길을 더 적었고 그 앞은 탭의 빈 페이지뿐이다
+    When 캘린더 탭을 눌러 확인 창이 뜨면 뒤로를 누르고, 다시 캘린더 탭을 눌러 나가기를 누른다
+    Then 확인 창은 항목 하나를 올리고 뒤로는 창만 닫아 쓰기 화면과 글이 남으며 나가기 뒤 캘린더는 쓰기 화면 바로 다음의 마지막 항목이다

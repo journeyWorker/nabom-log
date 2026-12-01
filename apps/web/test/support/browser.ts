@@ -92,6 +92,8 @@ export interface Tab {
    * past those Chrome skips. It throws when the browser has none to go to. A tab of the profile's own context only.
    */
   readonly back: () => Promise<void>;
+  /** Two of the browser's backs asked together (a repeated back key, a gesture that lands twice): the second does not wait for the page. */
+  readonly backTwice: () => Promise<void>;
   /** The browser's forward, as its button goes: the entry after this one, past those Chrome skips. */
   readonly forward: () => Promise<void>;
   /** The browser's reload, as a person pulls it or as an installed app that is opened again: the same entry, a new page. */
@@ -294,7 +296,7 @@ export const launchBrowser = async (): Promise<Browser> => {
     throw new Error(`the back button's worker did not start in ${STARTUP_MS} ms`);
   })();
   /** The browser's own back or forward for the tab `targetId` is (`BACK_BUTTON`); it throws when the browser has none to go to. */
-  const press = async (targetId: string, way: "back" | "forward"): Promise<void> => {
+  const press = async (targetId: string, way: "back" | "back-twice" | "forward"): Promise<void> => {
     const answer = (await send(
       "Runtime.evaluate",
       { expression: `travel(${JSON.stringify(targetId)}, "${way}")`, awaitPromise: true },
@@ -459,6 +461,7 @@ export const launchBrowser = async (): Promise<Browser> => {
           return { index: list.currentIndex, urls: list.entries.map((entry) => entry.url) };
         },
         back: () => press(targetId, "back"),
+        backTwice: () => press(targetId, "back-twice"),
         forward: () => press(targetId, "forward"),
         reload: async () => {
           await send("Page.reload", {}, sessionId);

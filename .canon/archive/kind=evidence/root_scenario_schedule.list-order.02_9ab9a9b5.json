@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:14:09.415497Z",
+  "attachments": [
+    {
+      "case": "the order of a list (D100) > schedule.list-order.02: an order that leaves rows out or names rows that are gone is taken as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/unit.xml",
+      "sha256": "b5da5984d6ae1d652f9da267f8cff4030ee8fb5ac9776009d8e33b3cb22ed91f"
+    }
+  ],
+  "code_tree": "726c2fd79c2fd27c2b06a1719bd9f1b8a238ba12",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "ed220e263ef459179785f5f748c94bb23156653f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "schedule.list-order.02",
+  "schema": 1,
+  "staging_id": "f33b62a1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:15:55.518297Z",
+  "attachments": [
+    {
+      "case": "the emotions > record.mood.07: a blank name, a name of nine, two emojis and an order that names one twice are not saved",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/unit.xml",
+      "sha256": "8d133e3e68f577278ef2f672cc5b05c17cb94c98579a979f3e06e430501d236b"
+    }
+  ],
+  "code_tree": "a6b665404f6f1fd831454c5975a063935153cdf5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "74ff7520943ffba55551336853b7d8846971e52b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 64,
+  "scenario_id": "record.mood.07",
+  "schema": 1,
+  "staging_id": "ccdaceb0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

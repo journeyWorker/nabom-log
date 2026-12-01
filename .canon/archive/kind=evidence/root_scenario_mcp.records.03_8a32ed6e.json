@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:14:09.415497Z",
+  "attachments": [
+    {
+      "case": "reading > mcp.records.03: a month of plans is the owner's, and the diary and the line are lengths until they are asked for",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/unit.xml",
+      "sha256": "b5da5984d6ae1d652f9da267f8cff4030ee8fb5ac9776009d8e33b3cb22ed91f"
+    }
+  ],
+  "code_tree": "726c2fd79c2fd27c2b06a1719bd9f1b8a238ba12",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "ed220e263ef459179785f5f748c94bb23156653f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 39,
+  "scenario_id": "mcp.records.03",
+  "schema": 1,
+  "staging_id": "780a9f08",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

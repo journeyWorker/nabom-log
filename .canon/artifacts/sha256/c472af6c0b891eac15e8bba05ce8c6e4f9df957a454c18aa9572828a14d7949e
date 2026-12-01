@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="1" errors="0" time="9.737641875">
+    <testsuite name="apps/web/test/list-order-browser.test.ts" timestamp="2026-12-01T08:21:28.382Z" hostname="journeyMac16.local" tests="6" failures="1" errors="0" skipped="5" time="9.737641875">
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.11: Tab reaches the first row&apos;s 아래로 and Enter moves it one down, the focus staying on it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the days that are coming &gt; schedule.list-order.12: a red day has no handle and no buttons in the sheet; the events and plans have both" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, carried out it widens nothing that scrolls, and let go on an hour is put at that hour" time="8.319737166">
+            <failure message="expected 14 to be 13 // Object.is equality" type="AssertionError">
+AssertionError: expected 14 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 14
+
+ ❯ apps/web/test/list-order-browser.test.ts:209:46
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.14: a row let go where nothing is goes back and nothing changes" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.15: at 384px a row of 언젠가 has its handle, and carried it changes the order" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

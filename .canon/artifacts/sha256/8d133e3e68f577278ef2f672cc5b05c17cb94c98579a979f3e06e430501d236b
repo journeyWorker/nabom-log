@@ -1,0 +1,1959 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="44" failures="0" errors="0" time="16.903411166">
+    <testsuite name="apps/api/test/mcp.test.ts" timestamp="2026-12-01T08:15:54.383Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="3.843594583">
+        <testcase classname="apps/api/test/mcp.test.ts" name="connecting &gt; mcp.records.01: a token connects and sees one tool for each plugin with its operations" time="0.304545291">
+            <system-out>
+[17:15:50.395] INFO (#35) http.span=96ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.474] INFO (#45) http.span=56ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:50.527] INFO (#49) http.span=51ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:50.562] INFO (#51) http.span=31ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:50.593] INFO (#53) http.span=27ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="connecting &gt; mcp.records.02: no token is 401 with where to make one, and a browser login or a token in the address is no way in" time="0.153810667">
+            <system-out>
+[17:15:50.642] INFO (#55) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.695] INFO (#59) http.span=41ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:50.697] INFO (#63) http.span=1ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[17:15:50.707] INFO (#64) http.span=9ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[17:15:50.709] INFO (#65) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[17:15:50.710] INFO (#66) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 400 }
+
+[17:15:50.711] INFO (#67) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 405 }
+
+[17:15:50.712] INFO (#68) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 405 }
+
+[17:15:50.747] INFO (#69) http.span=34ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 406 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="reading &gt; mcp.records.03: a month of plans is the owner&apos;s, and the diary and the line are lengths until they are asked for" time="0.621031833">
+            <system-out>
+[17:15:50.796] INFO (#71) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.851] INFO (#75) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.893] INFO (#79) http.span=31ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:50.953] INFO (#83) http.span=58ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.003] INFO (#93) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.045] INFO (#97) http.span=40ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.096] INFO (#101) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.138] INFO (#111) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.171] INFO (#115) http.span=32ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.200] INFO (#119) http.span=28ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.230] INFO (#122) http.span=28ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.265] INFO (#125) http.span=33ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.312] INFO (#128) http.span=46ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.347] INFO (#137) http.span=34ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.368] INFO (#140) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="reading &gt; mcp.records.04: a field that is not allowed is named, and no operation gives a photo file or the bundle" time="0.255145625">
+            <system-out>
+[17:15:51.415] INFO (#141) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.455] INFO (#145) http.span=30ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.490] INFO (#149) http.span=34ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.514] INFO (#152) http.span=23ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.539] INFO (#155) http.span=24ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.594] INFO (#159) http.span=54ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.623] INFO (#165) http.span=28ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.05: a plan written by a client is in the app, and once for a key" time="0.198491625">
+            <system-out>
+[17:15:51.668] INFO (#168) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.709] INFO (#172) http.span=29ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.761] INFO (#176) http.span=50ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.788] INFO (#179) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.814] INFO (#182) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.06: no key, no day, or no confirmation writes nothing" time="0.336634791">
+            <system-out>
+[17:15:51.867] INFO (#186) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.906] INFO (#190) http.span=30ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.963] INFO (#194) http.span=56ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.987] INFO (#197) http.span=23ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.012] INFO (#200) http.span=24ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.032] INFO (#203) http.span=19ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.055] INFO (#207) http.span=22ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.076] INFO (#210) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.137] INFO (#214) http.span=59ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.159] INFO (#219) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.07: a wrong operation is told what the operations are, and nothing of the server&apos;s inside is in an answer" time="0.213044666">
+            <system-out>
+[17:15:52.201] INFO (#223) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.247] INFO (#227) http.span=35ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.277] INFO (#231) http.span=30ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.300] INFO (#234) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.323] INFO (#236) http.span=22ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.345] INFO (#239) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.372] INFO (#242) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="permissions &gt; mcp.records.08: a read-only token cannot write and nothing is written, and a token of an operator reads only his own records" time="0.295670959">
+            <system-out>
+[17:15:52.418] INFO (#244) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.453] INFO (#248) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.481] INFO (#252) http.span=27ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 403 }
+
+[17:15:52.501] INFO (#255) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.526] INFO (#259) http.span=23ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.546] INFO (#262) http.span=19ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.580] INFO (#266) http.span=33ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.602] INFO (#269) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.641] INFO (#273) http.span=37ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.668] INFO (#276) http.span=24ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="revoking &gt; mcp.records.09: a revoked token is 401 from the next request" time="0.132702875">
+            <system-out>
+[17:15:52.708] INFO (#279) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.747] INFO (#283) http.span=29ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.774] INFO (#287) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.793] INFO (#289) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/tokens/tok_01a210a5-53bf-7a9b-88bb-11a5664c7fb4&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.800] INFO (#292) http.span=6ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="the order of a list from an agent (D100) &gt; schedule.list-order.17: the schedule tool reads and puts a list in order, and the CLI has the same two commands" time="0.29165275">
+            <system-out>
+[17:15:52.842] INFO (#293) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.880] INFO (#297) http.span=28ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.939] INFO (#301) http.span=58ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.980] INFO (#304) http.span=40ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:53.024] INFO (#307) http.span=43ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:53.053] INFO (#313) http.span=28ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:53.092] INFO (#317) http.span=37ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/record.test.ts" timestamp="2026-12-01T08:15:54.389Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="3.709080125">
+        <testcase classname="apps/api/test/record.test.ts" name="the mood of a day &gt; record.mood.01: choosing an emotion makes it the day&apos;s, and another choice replaces it" time="0.540090792">
+            <system-out>
+[17:15:50.400] INFO (#35) http.span=99ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.530] INFO (#45) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.583] INFO (#56) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.631] INFO (#60) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.684] INFO (#64) http.span=51ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.728] INFO (#71) http.span=23ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:50.758] INFO (#76) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.781] INFO (#77) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.802] INFO (#78) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.830] INFO (#79) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the mood of a day &gt; record.mood.02: a day ahead, an emotion not in the list and a hidden one are not chosen" time="0.250679541">
+            <system-out>
+[17:15:50.875] INFO (#84) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.934] INFO (#88) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-26/mood&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:50.977] INFO (#92) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[17:15:51.017] INFO (#96) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000007/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.053] INFO (#101) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:15:51.074] INFO (#105) http.span=19ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the mood of a day &gt; record.mood.03: taking the emotion off keeps both facts, and taking it off again ends as it was" time="0.287988291">
+            <system-out>
+[17:15:51.132] INFO (#109) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.191] INFO (#113) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.231] INFO (#117) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/clear-mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.270] INFO (#122) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/clear-mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.292] INFO (#126) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.330] INFO (#132) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.349] INFO (#136) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.369] INFO (#137) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the mood of a day &gt; record.mood.04: a line of a hundred characters is kept, and an empty one takes it away" time="0.251360542">
+            <system-out>
+[17:15:51.416] INFO (#141) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.472] INFO (#145) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.508] INFO (#149) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.548] INFO (#153) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.581] INFO (#159) http.span=18ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:51.600] INFO (#163) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.621] INFO (#164) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the mood of a day &gt; record.mood.05: a hundred and first character, a line break and a day ahead are not saved" time="0.120327">
+            <system-out>
+[17:15:51.662] INFO (#168) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.693] INFO (#172) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/line&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.707] INFO (#176) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/line&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.734] INFO (#180) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-26/line&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the emotions &gt; record.mood.06: the eight start the list, and one is added, changed, hidden and moved" time="0.546806667">
+            <system-out>
+[17:15:51.786] INFO (#184) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.831] INFO (#188) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.874] INFO (#189) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.912] INFO (#193) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000001&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.951] INFO (#197) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000007/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.973] INFO (#201) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.031] INFO (#202) http.span=57ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.052] INFO (#206) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.094] INFO (#207) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000007/show&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.133] INFO (#211) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000007/show&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.178] INFO (#215) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.215] INFO (#219) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.245] INFO (#225) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.268] INFO (#229) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.289] INFO (#230) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the emotions &gt; record.mood.07: a blank name, a name of nine, two emojis and an order that names one twice are not saved" time="0.239995458">
+            <system-out>
+[17:15:52.331] INFO (#234) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.382] INFO (#238) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:52.402] INFO (#242) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:52.417] INFO (#246) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:52.445] INFO (#250) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/reorder&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:52.473] INFO (#254) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53b0-7763-8e10-e2ebca4ad991&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[17:15:52.504] INFO (#258) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000001&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:52.529] INFO (#262) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/record.test.ts" name="the emotions &gt; record.mood.08: a hidden or renamed emotion stays on the days it was chosen, and a day with none is not listed" time="0.4335775">
+            <system-out>
+[17:15:52.566] INFO (#263) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.623] INFO (#267) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.665] INFO (#271) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.707] INFO (#275) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-18/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.745] INFO (#279) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000007/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.780] INFO (#283) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000007&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.800] INFO (#287) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.818] INFO (#292) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.836] INFO (#293) http.span=17ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.862] INFO (#303) http.span=17ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.882] INFO (#307) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.900] INFO (#308) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.918] INFO (#309) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-18&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.940] INFO (#310) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.962] INFO (#311) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/routine-manage.test.ts" timestamp="2026-12-01T08:15:54.392Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="5.097906542">
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.01: a new routine goes to the bottom of the list and its first occurrence is the day it was made" time="0.300587708">
+            <system-out>
+[17:15:50.401] INFO (#35) http.span=94ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.518] INFO (#45) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.567] INFO (#56) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.595] INFO (#63) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.02: a blank name, a nine-character name, a weekday that is none and a color that is none make no routine" time="0.208163708">
+            <system-out>
+[17:15:50.647] INFO (#65) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.686] INFO (#69) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:50.722] INFO (#73) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:50.742] INFO (#77) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:50.765] INFO (#81) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:50.783] INFO (#85) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:50.804] INFO (#89) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.03: new weekdays begin today and the past occurrences stay as they were" time="0.283563292">
+            <system-out>
+[17:15:50.854] INFO (#90) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.912] INFO (#94) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.967] INFO (#99) http.span=54ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a1e24c-1794-760d-8e14-7ddcd04cf09c&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.011] INFO (#107) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a1e24c-1794-760d-8e14-7ddcd04cf09c&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.041] INFO (#116) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.063] INFO (#117) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.088] INFO (#122) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.04: with a sticker today the new weekdays begin tomorrow, and today keeps its occurrence" time="0.250267583">
+            <system-out>
+[17:15:51.133] INFO (#124) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.184] INFO (#128) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.250] INFO (#133) http.span=64ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.294] INFO (#143) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a1e24c-179a-7823-8989-3bb903480fac&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.338] INFO (#149) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a1e24c-179a-7823-8989-3bb903480fac&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.05: a blank name is not saved and the routine stays as it was" time="0.179599833">
+            <system-out>
+[17:15:51.389] INFO (#155) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.440] INFO (#159) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.480] INFO (#164) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a210a5-53a2-7ed0-82b2-36e64e4e4e9e&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.498] INFO (#168) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a210a5-53a2-7ed0-82b2-36e64e4e4e9e&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.518] INFO (#172) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.06: archiving begins today, or tomorrow when today has a sticker, and the past stickers stay" time="0.386659709">
+            <system-out>
+[17:15:51.558] INFO (#173) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.611] INFO (#177) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.651] INFO (#182) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.702] INFO (#189) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.755] INFO (#195) http.span=51ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.800] INFO (#201) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a1e24c-17a8-796c-8473-105c6c4c8f93/archive&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.843] INFO (#207) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a1e24c-17aa-7418-8e0f-db2d3b4362a0/archive&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.865] INFO (#213) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.886] INFO (#217) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.905] INFO (#218) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.07: archiving an archived routine ends as it is, and an archived routine cannot be edited" time="0.272784125">
+            <system-out>
+[17:15:51.952] INFO (#219) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.011] INFO (#223) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.059] INFO (#228) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a210a5-53b4-75d5-887c-f45a6049b29c/archive&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.098] INFO (#234) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a210a5-53b4-75d5-887c-f45a6049b29c/archive&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.142] INFO (#240) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a210a5-53b4-75d5-887c-f45a6049b29c&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:15:52.178] INFO (#244) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/rtn_01a210a5-53b9-77d4-89ba-876d8b4ac89c/archive&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.08: reordering puts the list in that order and the journal keeps it" time="0.308958958">
+            <system-out>
+[17:15:52.221] INFO (#248) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.281] INFO (#252) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.326] INFO (#257) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.367] INFO (#264) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.404] INFO (#273) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.424] INFO (#283) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.453] INFO (#288) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.469] INFO (#289) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.487] INFO (#293) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="managing &gt; routine.manage.09: an order that names a routine twice is refused; one that leaves a routine out puts it after them" time="0.319612958">
+            <system-out>
+[17:15:52.528] INFO (#294) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.577] INFO (#298) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.609] INFO (#303) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.644] INFO (#310) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.672] INFO (#319) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/reorder&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:52.690] INFO (#323) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.727] INFO (#324) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.745] INFO (#334) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.771] INFO (#339) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.786] INFO (#340) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.806] INFO (#344) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="days off &gt; routine.manage.10: a day off is not an occurrence, so it is not in the denominator" time="0.220947667">
+            <system-out>
+[17:15:52.845] INFO (#345) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.897] INFO (#349) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.948] INFO (#354) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.966] INFO (#362) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.987] INFO (#363) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.005] INFO (#364) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.021] INFO (#365) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="days off &gt; routine.manage.10: one rest of three routines is read whole when paged one row at a time" time="0.260797875">
+            <system-out>
+[17:15:53.074] INFO (#366) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.127] INFO (#370) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.157] INFO (#375) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.187] INFO (#382) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.238] INFO (#391) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.254] INFO (#401) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.274] INFO (#403) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.289] INFO (#407) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="days off &gt; routine.manage.11: days that already hold a sticker, and days gone by, are not days off" time="0.232522666">
+            <system-out>
+[17:15:53.320] INFO (#409) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.355] INFO (#413) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.393] INFO (#418) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.426] INFO (#424) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:15:53.450] INFO (#428) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:15:53.479] INFO (#432) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:53.509] INFO (#436) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.521] INFO (#442) http.span=11ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="days off &gt; routine.manage.12: ending a rest that is on brings the routine back from today, and one that has not begun goes away" time="0.365367666">
+            <system-out>
+[17:15:53.547] INFO (#443) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.580] INFO (#447) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.604] INFO (#452) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.646] INFO (#459) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.690] INFO (#467) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.734] INFO (#473) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a20658-9bf3-7ae9-803e-bdf2cc464da8/end&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.774] INFO (#477) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a210a5-53f5-7516-82b5-4c79ee49579b/end&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.791] INFO (#482) http.span=16ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.808] INFO (#483) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.819] INFO (#484) http.span=10ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.839] INFO (#485) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.859] INFO (#492) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.874] INFO (#493) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.887] INFO (#497) http.span=12ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="days off &gt; routine.manage.13: ending an ended rest is as it was, and a rest with no end and no day to ask again is not saved" time="0.24651825">
+            <system-out>
+[17:15:53.910] INFO (#498) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.943] INFO (#502) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.968] INFO (#507) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:53.992] INFO (#511) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:54.011] INFO (#515) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.047] INFO (#516) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.072] INFO (#522) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a210a5-5401-7544-8747-6043644286b5/end&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.102] INFO (#526) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a210a5-5401-7544-8747-6043644286b5/end&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.133] INFO (#530) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a210a5-5405-75fc-88bc-b7eaf24e5e99/end&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/routine-manage.test.ts" name="days off &gt; routine.manage.14: a rest ends today, and resting longer takes a new day to ask again" time="0.220563375">
+            <system-out>
+[17:15:54.172] INFO (#534) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.214] INFO (#538) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.246] INFO (#543) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.268] INFO (#549) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a20b7e-f80b-7438-8ec0-1cb0674c98b5/extend&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.294] INFO (#553) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a20b7e-f80b-7438-8ec0-1cb0674c98b5/end&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.315] INFO (#557) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods/rst_01a20b7e-f80b-7438-8ec0-1cb0674c98b5/extend&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[17:15:54.331] INFO (#565) http.span=11ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.343] INFO (#566) http.span=11ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:54.354] INFO (#570) http.span=10ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/schedule-list-order.test.ts" timestamp="2026-12-01T08:15:54.398Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="4.141900833">
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.01: a day&apos;s order is kept whole and read back, and the next day&apos;s is not touched" time="0.669062083">
+            <system-out>
+[17:15:50.396] INFO (#35) http.span=95ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.511] INFO (#45) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.560] INFO (#55) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.606] INFO (#59) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.651] INFO (#63) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.698] INFO (#67) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.752] INFO (#71) http.span=52ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.799] INFO (#78) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.826] INFO (#83) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.851] INFO (#88) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.871] INFO (#93) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.916] INFO (#97) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:50.960] INFO (#108) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.02: an order that leaves rows out or names rows that are gone is taken as it is" time="0.267685458">
+            <system-out>
+[17:15:51.005] INFO (#113) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.058] INFO (#117) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.099] INFO (#121) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.139] INFO (#125) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.176] INFO (#130) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.196] INFO (#134) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.228] INFO (#142) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.03: an order that names a row twice or more than 500 rows is refused and nothing is kept" time="0.215567292">
+            <system-out>
+[17:15:51.276] INFO (#146) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.328] INFO (#150) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.365] INFO (#154) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.401] INFO (#158) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.416] INFO (#162) http.span=14ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.437] INFO (#166) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.04: of two devices the order sent last is kept, and another list&apos;s order is not touched" time="0.709931125">
+            <system-out>
+[17:15:51.488] INFO (#170) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.547] INFO (#174) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.588] INFO (#178) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.629] INFO (#182) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.665] INFO (#186) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.701] INFO (#190) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.736] INFO (#194) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.789] INFO (#198) http.span=52ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-559f-7814-82b8-efbbf24f70a3/attach&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.836] INFO (#204) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a210a5-55a1-7154-83b6-489db1449eac/attach&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[17:15:51.880] INFO (#208) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.918] INFO (#213) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.959] INFO (#218) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:51.982] INFO (#223) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.004] INFO (#227) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.045] INFO (#231) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.089] INFO (#236) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.109] INFO (#241) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.127] INFO (#245) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.153] INFO (#260) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.05: the routines and the emotions take an order that leaves some out: the rest stand after them" time="0.372553667">
+            <system-out>
+[17:15:52.197] INFO (#264) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.271] INFO (#268) http.span=62ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.311] INFO (#279) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.358] INFO (#286) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.401] INFO (#295) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.424] INFO (#305) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.445] INFO (#310) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.495] INFO (#315) http.span=49ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.526] INFO (#324) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines/reorder&apos;,
+  &apos;http.status&apos;: 400
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.06: a token that only reads cannot put a list in order" time="0.189323333">
+            <system-out>
+[17:15:52.566] INFO (#328) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.620] INFO (#332) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.643] INFO (#336) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[17:15:52.671] INFO (#340) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 403
+}
+
+[17:15:52.695] INFO (#341) http.span=23ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.716] INFO (#345) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/schedule-list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.07: an export carries the orders, and a restore brings them back" time="0.684043208">
+            <system-out>
+[17:15:52.760] INFO (#349) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.808] INFO (#353) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.842] INFO (#357) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.883] INFO (#361) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:52.916] INFO (#366) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.132] INFO (#464) http.span=40ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-55c4-78c2-8e4e-3c478e41fd9f/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.178] INFO (#465) http.span=43ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.231] INFO (#469) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.262] INFO (#487) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-55c8-7f83-8c14-9a7c8a453485/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[17:15:53.400] INFO (#585) http.span=15ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/list-orders&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-dom.test.tsx" timestamp="2026-12-01T08:15:54.401Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.10439875">
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.16: an order made with no connection &gt; schedule.list-order.16: the last order waiting on the device is the list&apos;s, one the rule refuses is not drawn, and one the device did not keep puts the rows back" time="0.083110042">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.18: the keyboard&apos;s way where it has no way &gt; schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it" time="0.020105625">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/list-order.test.ts" timestamp="2026-12-01T08:15:54.402Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.006530333">
+        <testcase classname="packages/domain/test/list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.08: the rows the order names stand first in its order, the rest after them as they were, a name of no row passed over" time="0.004182042">
+        </testcase>
+        <testcase classname="packages/domain/test/list-order.test.ts" name="the order of a list (D100) &gt; schedule.list-order.09: a part of the list put in a new order leaves the rows it does not show in their places" time="0.000736083">
+        </testcase>
+    </testsuite>
+</testsuites>

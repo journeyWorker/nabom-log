@@ -50,9 +50,11 @@ scenario(
       },
     });
     forgetSentRequests();
-    // a fling: a year of months go by in moments, with no pause long enough to call it stopped
+    // a fling: a year of months go by in moments, with no pause long enough to call it stopped. Each move is drawn
+    // (`act` flushes it) and the next comes before any timer can run: a busy machine stretches an awaited step past the
+    // 160ms the calendar waits for, which is a stop, not a fling
     for (let step = 1; step <= 40; step += 1)
-      await act(async () => {
+      act(() => {
         top += 330;
         fireEvent.scroll(scroller);
       });

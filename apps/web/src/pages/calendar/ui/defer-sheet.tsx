@@ -1,13 +1,7 @@
 import { useState } from "react";
 import type { Placement } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import {
-  addDays,
-  formatShortWeekday,
-  todayOf,
-  type LocalDate,
-  monthOf,
-} from "~/shared/lib/dates.ts";
+import { addDays, formatShortWeekday, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { IconArrowRight, IconCalendar, IconCloud } from "~/shared/ui/art/index.ts";
 import { BottomSheet, Button, RoundAction, DrawerTitle, showToast } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
@@ -79,7 +73,6 @@ function DeferBody({
           <DayCalendar
             mode="day"
             min={tomorrow}
-            initialMonth={monthOf(tomorrow)}
             onSelect={chooseDate}
             hint={m.deferral_picker_hint()}
           />

@@ -63,20 +63,23 @@ export interface MonthScroll {
  * Where the months stand in the scroll: the months are one tall strip, only the ones near the window are drawn, the month
  * with most of the window is the one the head names, a month asked for is scrolled to, and a swipe across turns one.
  * In `fill` the tile is the height that puts five weeks in the window (96px at the least).
+ *
+ * A calendar that is chosen from (`openDay`) opens with the week of that day at the top of the window, so the weeks
+ * after it are in sight: on the last days of a month the next month's first week is there, not a month of days that
+ * cannot be chosen. The head names that day's month until the window is moved.
  */
 export function useMonthScroll({
   fill,
   height,
   month,
-  initialMonth,
-  selectedDate,
+  openDay,
   onVisibleMonth,
 }: {
   readonly fill: boolean;
   readonly height: number | undefined;
   readonly month: YearMonth | undefined;
-  readonly initialMonth: YearMonth | undefined;
-  readonly selectedDate: LocalDate | undefined;
+  /** The day whose week is at the top of the window when the calendar opens; none to open at the top of a month. */
+  readonly openDay: LocalDate | undefined;
   readonly onVisibleMonth: ((month: YearMonth) => void) | undefined;
 }): MonthScroll {
   const reduce = useReducedMotion() === true;
@@ -99,15 +102,14 @@ export function useMonthScroll({
   heightRef.current = viewHeight;
   const buffer = viewHeight / 2;
 
-  const [start] = useState(() =>
-    indexOfMonth(strip, month ?? initialMonth ?? monthOf(selectedDate ?? todayOf())),
+  const [start] = useState(() => indexOfMonth(strip, month ?? monthOf(openDay ?? todayOf())));
+  const [openTop] = useState(() =>
+    openDay === undefined ? (strip.offsets[start] ?? 0) : rowOffset(strip, openDay),
   );
-  const [span, setSpan] = useState(() =>
-    rangeAt(strip, strip.offsets[start] ?? 0, viewHeight, buffer),
-  );
-  const [reading, setReading] = useState(() =>
-    rangeAt(strip, strip.offsets[start] ?? 0, viewHeight, buffer),
-  );
+  /* where the window was opened, while it has not been moved from there: the head keeps the opened day's month */
+  const opened = useRef<number | undefined>(openDay === undefined ? undefined : openTop);
+  const [span, setSpan] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
+  const [reading, setReading] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const readingRef = useRef(reading);
   readingRef.current = reading;
   const settling = useRef<number | undefined>(undefined);
@@ -154,11 +156,11 @@ export function useMonthScroll({
     return () => watch.disconnect();
   }, []);
 
-  /* a new tile moves every month: the month that was in the window is put back at its top. A scroller that is not laid out yet (it has no height of its own for a frame or two, and the browser keeps a scroll to what there is) takes it at the next frame, until it stands there */
+  /* a new tile moves every month: the month that was in the window is put back at its top (or the window stands where it was opened). A scroller that is not laid out yet (it has no height of its own for a frame or two, and the browser keeps a scroll to what there is) takes it at the next frame, until it stands there */
   useLayoutEffect(() => {
     const element = scroller.current;
     if (element === null) return undefined;
-    const top = strip.offsets[visibleRef.current] ?? 0;
+    const top = opened.current ?? strip.offsets[visibleRef.current] ?? 0;
     element.scrollTop = top;
     draw(element.scrollTop);
     settle();
@@ -201,6 +203,7 @@ export function useMonthScroll({
   const goTo = useCallback(
     (index: number, smooth: boolean): void => {
       const target = Math.min(stripRef.current.weeks.length - 1, Math.max(0, index));
+      opened.current = undefined;
       if (target !== visibleRef.current) {
         visibleRef.current = target;
         setVisible(target);
@@ -230,6 +233,9 @@ export function useMonthScroll({
       }, 120);
     }
     if (Date.now() < moving.current) return;
+    /* the window still stands where it was opened: the opened day's month is the one named */
+    if (opened.current !== undefined && Math.abs(element.scrollTop - opened.current) <= 1) return;
+    opened.current = undefined;
     const index = visibleIndex(stripRef.current, element.scrollTop, heightRef.current);
     if (index === visibleRef.current) return;
     visibleRef.current = index;

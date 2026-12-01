@@ -126,8 +126,8 @@ describe("이벤트 적기", () => {
   test("app.todo.22: every year from a day that has passed is a repeat that begins on that day", async () => {
     const { user } = await openApp("/someday/write/event");
     await title(user, "똥구리 생일");
-    /* a day that has passed, in the months the calendar draws around today: the past is pressed too (no `min`) */
-    const past = addDays(today, -30);
+    /* a day that has passed, in the week above today's (the calendar opens with today's week at its top and draws the weeks around it): the past is pressed too (no `min`) */
+    const past = addDays(today, -7);
     await user.click(await dayButton(past));
     await user.click(await screen.findByRole("radio", { name: m.someday_repeat_yearly() }));
     await make(user);

@@ -1,12 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cx } from "~/shared/lib/classes/index.ts";
 import {
   addDays,
@@ -35,8 +27,6 @@ interface Shared {
   readonly max?: LocalDate | undefined;
   /** The month the calendar is asked to show; the calendar scrolls to it when it changes and is not at it. */
   readonly month?: YearMonth | undefined;
-  /** The month it begins at, when it is not asked for one (the chosen day's month, or this one). */
-  readonly initialMonth?: YearMonth | undefined;
   /** The month that has most of the window changed (the head names it). */
   readonly onVisibleMonth?: ((month: YearMonth) => void) | undefined;
   /** The calendar takes the height it is given and the tile is what puts five weeks in it (the calendar tab). Without it the window is `height` px. */
@@ -109,26 +99,21 @@ export function DayCalendar(props: DayCalendarProps) {
       : props.mode === "range"
         ? props.selected?.from
         : undefined;
+  const today = todayOf();
   const scroll = useMonthScroll({
     fill,
     height: props.height,
     month: props.month,
-    initialMonth: props.initialMonth,
-    selectedDate: selected,
+    /* a calendar that is chosen from opens at the week of the chosen day, or of the first day that can be chosen from today */
+    openDay:
+      fill || mode === "look"
+        ? undefined
+        : (selected ?? (min !== undefined && min > today ? min : today)),
     onVisibleMonth: props.onVisibleMonth,
   });
   const [focus, setFocus] = useState<
     { readonly date: LocalDate; readonly turn: number } | undefined
   >(undefined);
-
-  /* a calendar that is chosen from opens with the chosen day in the window */
-  const { reveal } = scroll;
-  const opened = useRef(false);
-  useLayoutEffect(() => {
-    if (opened.current) return;
-    opened.current = true;
-    if (!fill && selected !== undefined) reveal(selected);
-  }, [fill, selected, reveal]);
 
   const disabled = useCallback(
     (date: LocalDate): boolean =>

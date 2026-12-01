@@ -38,6 +38,8 @@ interface Shared {
   readonly overlay?: PickView["overlay"];
   /** The days are places a row is dropped on (`data-place-day`). */
   readonly drop?: boolean | undefined;
+  /** The day a carried row is over, outlined as the place it would be put on. */
+  readonly dropOver?: LocalDate | undefined;
   /** The name of a calendar that is only looked at. */
   readonly label?: string | undefined;
   readonly className?: string | undefined;
@@ -146,7 +148,7 @@ export function DayCalendar(props: DayCalendarProps) {
         ? wanted
         : firstChoosable();
 
-  const { overlay, drop } = props;
+  const { overlay, drop, dropOver } = props;
   const rangeSelected = props.mode === "range" ? props.selected : undefined;
   const daySelected = props.mode === "day" ? props.selected : undefined;
   /* one object while nothing it says changed: a month is drawn again only when it does */
@@ -164,9 +166,10 @@ export function DayCalendar(props: DayCalendarProps) {
       disabled,
       tabStop,
       drop: drop === true,
+      dropOver,
       overlay,
     }),
-    [mode, daySelected, rangeSelected, disabled, tabStop, drop, overlay],
+    [mode, daySelected, rangeSelected, disabled, tabStop, drop, dropOver, overlay],
   );
 
   /* the arrow keys move between days, PageUp and PageDown between months; the day is scrolled to and then focused */

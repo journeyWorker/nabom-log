@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
@@ -44,14 +44,17 @@ function Line({
 /**
  * The floating line over the foot of the day: it fades in and out, and while it is there (and not on its way out) it
  * says how much of the foot of the window it covers (`setFootCover`), so a toast (`12/1로 미뤘어요 · 되돌리기`) stands
- * on its upper edge and never over its `돌아보기` and `×`.
+ * on its upper edge and never over its `돌아보기` and `×`; and how much of the foot of its page it covers (`onCover`), so
+ * the day can be scrolled past it: its last rows, its writing line and the focus are never left under it.
  */
 function Floating({
   onWrite,
   onSkip,
+  onCover,
 }: {
   readonly onWrite: () => void;
   readonly onSkip: () => void;
+  readonly onCover: (px: number) => void;
 }) {
   const reduce = useReducedMotion() === true;
   const box = useRef<HTMLDivElement>(null);
@@ -60,8 +63,11 @@ function Floating({
     const element = box.current;
     if (element === null || !present) return;
     const owner = Symbol("evening-ask");
-    const report = (): void =>
+    const report = (): void => {
       setFootCover(owner, window.innerHeight - element.getBoundingClientRect().top);
+      const page = element.offsetParent;
+      onCover(page === null ? 0 : page.clientHeight - element.offsetTop);
+    };
     report();
     const observer = new ResizeObserver(report);
     observer.observe(element);
@@ -70,8 +76,9 @@ function Floating({
       observer.disconnect();
       window.removeEventListener("resize", report);
       setFootCover(owner, 0);
+      onCover(0);
     };
-  }, [present]);
+  }, [present, onCover]);
   return (
     <motion.div
       ref={box}
@@ -83,6 +90,16 @@ function Floating({
       <Line floating onWrite={onWrite} onSkip={onSkip} />
     </motion.div>
   );
+}
+
+/**
+ * The room the day keeps under its rows for the question floating over its foot (`onCover` of `EveningAsk`): bottom padding
+ * and `scroll-padding-bottom` as high as the question, so the day scrolls on past it and a row moved or a field focused
+ * is scrolled clear of it. Only while it floats; the padding moves no row that is seen when it comes.
+ */
+export function useAskRoom(): readonly [CSSProperties | undefined, (px: number) => void] {
+  const [cover, setCover] = useState(0);
+  return [cover > 0 ? { paddingBottom: cover, scrollPaddingBottom: cover } : undefined, setCover];
 }
 
 /**
@@ -98,10 +115,13 @@ export function EveningAsk({
   state,
   onWrite,
   onSkip,
+  onCover,
 }: {
   readonly state: EveningState;
   readonly onWrite: () => void;
   readonly onSkip: () => void;
+  /** How much of the foot of the page the floating question covers in px, 0 when it does not float (or is going). */
+  readonly onCover: (px: number) => void;
 }) {
   return (
     <>
@@ -109,7 +129,9 @@ export function EveningAsk({
         <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
       </Collapse>
       <AnimatePresence>
-        {state === "float" && <Floating key="float" onWrite={onWrite} onSkip={onSkip} />}
+        {state === "float" && (
+          <Floating key="float" onWrite={onWrite} onSkip={onSkip} onCover={onCover} />
+        )}
       </AnimatePresence>
     </>
   );

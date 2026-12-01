@@ -19,7 +19,7 @@ import { DayWeather, PickRegion, RainBands, WeatherLines } from "~/features/weat
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
-import { formatFullDate, monthOf, partsOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { Follow } from "~/shared/ui/motion/index.ts";
@@ -27,7 +27,7 @@ import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayLines } from "../model/use-day-lines.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
-import { useDoneScene } from "../model/use-done-scene.ts";
+import { doneSceneText, useDoneScene } from "../model/use-done-scene.ts";
 import { useEveningAsk } from "../model/use-evening-ask.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { useMinutesNow } from "../model/use-now.ts";
@@ -38,7 +38,7 @@ import { DayAddLine } from "./day-add-line.tsx";
 import { DateLine } from "./day/date-line.tsx";
 import { DoneScene } from "./day/done-scene.tsx";
 import { DayList } from "./day/day-list.tsx";
-import { EveningAsk } from "./day/evening-ask.tsx";
+import { EveningAsk, useAskRoom } from "./day/evening-ask.tsx";
 import { NextDay } from "./day/next-day.tsx";
 import { FaceSpot } from "./day/face-spot.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
@@ -141,22 +141,16 @@ export function DayPage({
   const early = (entry: Entry): boolean => bonus.includes(entry) && entry.lastOn !== date;
   const defer = (entry: Entry): void => setDeferKey(entry.key);
 
-  /* what Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed */
-  const sceneText = (): string => {
-    if (summary.postponed > 0)
-      return m.day_done_mixed({ done: summary.done + 1, postponed: summary.postponed });
-    const say = [m.day_done_all_a, m.day_done_all_b, m.day_done_all_c][partsOf(date).day % 3];
-    return (say ?? m.day_done_all_a)({ total: summary.total });
-  };
   const toggle = (entry: Entry): void => {
     void actions.toggle(entry);
     /* the last open plan of today was checked, by a press: the day is covered once, after its sticker is seen to stick */
     const open = countedOn(rows, date).filter((each) => each.state === "open");
     if (isToday && entry.state === "open" && open.length === 1 && open[0] === entry)
-      scene.cover(entry.key, sceneText());
+      scene.cover(entry.key, doneSceneText(summary, date));
   };
 
-  const placing = useDayPlacing(date);
+  const placing = useDayPlacing(date, lines);
+  const [askRoom, setAskRoom] = useAskRoom();
   /* the page is a screen of its own: the opener is named first, so the focus is back on it when the day is */
   const open = (to: NavigateOptions, opener: string): void => {
     remember(opener);
@@ -217,7 +211,7 @@ export function DayPage({
         <PassedLine
           date={date}
           routines={routines}
-          rows={untimed.filter((entry) => !bonus.includes(entry))}
+          rows={bandRows.filter((entry) => !bonus.includes(entry))}
           onPress={scroll.toBand}
         />
       )}
@@ -242,6 +236,7 @@ export function DayPage({
           }
           routines={routineStrip}
           foot={foot}
+          ending={placing.untimedOver}
         />
       )}
       {!unreachable && (
@@ -301,7 +296,7 @@ export function DayPage({
         />
         <WeatherLines date={date} entries={rows} />
         <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
-        <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} />
+        <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
         <div
           ref={scroll.ref}
           data-slot="day-scroll"
@@ -311,7 +306,9 @@ export function DayPage({
           onTouchMove={scroll.gesture}
           onWheel={scroll.gesture}
           onKeyDown={scroll.gesture}
-          className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
+          style={askRoom}
+          data-receiving={placing.receiving ? "" : undefined}
+          className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
         >
           {view === "list"
             ? !nothingRead && (
@@ -325,6 +322,7 @@ export function DayPage({
                   onOpen={openEntry}
                   onDefer={defer}
                   onReorder={order.reorder}
+                  ending={placing.untimedOver}
                 />
               )
             : timetable}

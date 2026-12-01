@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from "react";
-import type { Entry } from "~/entities/plan-item/index.ts";
+import { EndGhost, type Entry } from "~/entities/plan-item/index.ts";
 import { ReorderList } from "~/shared/ui/index.ts";
 import { PlanRow } from "../plan-row.tsx";
 
@@ -22,6 +22,7 @@ export function DayList({
   onOpen,
   onDefer,
   onReorder,
+  ending = false,
 }: {
   readonly ref: RefObject<HTMLDivElement | null>;
   /** The day's rows in the order they were written. */
@@ -37,6 +38,8 @@ export function DayList({
   readonly onDefer: (entry: Entry) => void;
   /** The rows in their new order, once one is let go elsewhere or moved by a button. */
   readonly onReorder: (keys: ReadonlyArray<string>) => Promise<boolean>;
+  /** A row carried from the column beside the day is over it: where it would stand, at the end, is outlined. */
+  readonly ending?: boolean;
 }) {
   return (
     <div ref={ref} data-slot="day-list" className="px-page pb-6">
@@ -60,6 +63,7 @@ export function DayList({
           />
         )}
       </ReorderList>
+      {ending && <EndGhost />}
       {foot}
     </div>
   );

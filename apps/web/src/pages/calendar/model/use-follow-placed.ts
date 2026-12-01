@@ -1,0 +1,46 @@
+import { useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+import type { Entry } from "~/entities/plan-item/index.ts";
+
+/**
+ * A row let go on the day with no time (a row of 언젠가 carried beside the day) comes in at the end of the day's rows: once
+ * it is drawn the day is scrolled to it, to the middle, clear of the toast that says it was put there, and its face is lit
+ * and fades back (`data-arrived` while it does). The rows drawn when it was let go are the ones it is not.
+ */
+export function useFollowPlaced(
+  /** A row was just let go on the day with no time. */
+  follow: boolean,
+  /** The day was scrolled to it. */
+  followed: () => void,
+  lines: ReadonlyArray<Entry>,
+): void {
+  const done = useRef(followed);
+  done.current = followed;
+  const reduce = useReducedMotion() === true;
+  const before = useRef<ReadonlySet<string> | undefined>(undefined);
+  useEffect(() => {
+    if (!follow) {
+      before.current = undefined;
+      return;
+    }
+    before.current ??= new Set(lines.map((entry) => entry.key));
+    const added = lines.find((entry) => !before.current?.has(entry.key));
+    if (added === undefined) return;
+    const row = document.querySelector<HTMLElement>(
+      `[data-slot=day-scroll] [data-key="${CSS.escape(added.key)}"]`,
+    );
+    done.current();
+    if (row === null) return;
+    row.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    row.dataset["arrived"] = "";
+    const unmark = (): void => {
+      delete row.dataset["arrived"];
+    };
+    row
+      .animate([{ backgroundColor: "var(--accent)" }, { backgroundColor: "transparent" }], {
+        duration: 1600,
+        easing: "ease-in",
+      })
+      .finished.then(unmark, unmark);
+  }, [follow, lines, reduce]);
+}

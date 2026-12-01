@@ -82,6 +82,7 @@ export function MonthGrid({
               interactive={pick.interactive}
               tabStop={pick.tabStop === date}
               drop={pick.drop}
+              dropOver={pick.dropOver === date}
               overlay={pick.overlay?.(date, { stickers: stickersByDay.get(date) ?? NONE })}
               dayEntries={byDay.get(date) ?? NONE}
               bonus={bonusByDay.get(date) ?? NONE}

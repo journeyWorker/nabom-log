@@ -37,6 +37,8 @@ export function useCarry({
   const put = usePutOnDay();
   const [floating, setFloating] = useState<{ item: Carried; point: Point } | undefined>(undefined);
   const [ghost, setGhost] = useState<Span | undefined>(undefined);
+  /* the day of the month the row is over: outlined, as the hour it would stand in is */
+  const [overDay, setOverDay] = useState<LocalDate | undefined>(undefined);
   const dwell = useRef<{ day: LocalDate; timer: number } | undefined>(undefined);
   const latest = useRef({ day, onDay });
   useEffect(() => {
@@ -53,6 +55,7 @@ export function useCarry({
         return span?.start === was?.start && span?.end === was?.end ? was : span;
       });
       const over = landing?.kind === "day" ? landing.day : undefined;
+      setOverDay(over);
       if (over === dwell.current?.day) return;
       window.clearTimeout(dwell.current?.timer);
       dwell.current =
@@ -74,5 +77,5 @@ export function useCarry({
       void put.put(item, landing.kind === "day" ? landing.day : latest.current.day, at);
     },
   });
-  return { outside, floating, ghost };
+  return { outside, floating, ghost, overDay };
 }

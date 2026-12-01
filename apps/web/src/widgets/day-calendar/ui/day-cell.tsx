@@ -88,6 +88,7 @@ export const DayCell = memo(function DayCell({
   interactive = true,
   tabStop = false,
   drop = false,
+  dropOver = false,
   overlay,
   weather,
   height = 0,
@@ -118,6 +119,8 @@ export const DayCell = memo(function DayCell({
   readonly tabStop?: boolean;
   /** The day is a place a row is dropped on (`data-place-day`). */
   readonly drop?: boolean;
+  /** A carried row is over this day: the dashed outline of the hours' places says it would be put here. */
+  readonly dropOver?: boolean;
   /** Drawn over the tile, not pressed (the day a routine falls on). */
   readonly overlay?: ReactNode;
   /** What the forecast says for the day: the mark of rain or snow; none when it says neither or the forecast is not read. */
@@ -171,6 +174,7 @@ export const DayCell = memo(function DayCell({
     selected ? "selected-mark" : between ? "bg-card" : disabled ? undefined : CELL_FACE,
     CELL_FRAME,
     hasPhoto && "pb-5",
+    dropOver && "outline-2 -outline-offset-2 outline-dashed outline-selected-outline",
   );
   const inside = (
     <>
@@ -228,6 +232,7 @@ export const DayCell = memo(function DayCell({
       aria-current={selected ? "date" : undefined}
       data-date={date}
       data-place-day={drop && !disabled ? date : undefined}
+      data-drop-over={dropOver ? "" : undefined}
       disabled={disabled}
       tabIndex={tabStop ? 0 : -1}
       onClick={() => onSelect(date)}

@@ -9,22 +9,31 @@ import {
 } from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { useFollowPlaced } from "./use-follow-placed.ts";
 
 /**
  * What is done to the time of the day's blocks and what is put on the day: the to-dos in hand (from 600px a to-do is held
  * by `날짜에 놓기`, and a press on a free place of the axis puts it there, the next one after it), the outline of where a
  * carried row would land, and the writes of a dragged block, of a row dropped on the axis and of a press on it.
  */
-export function useDayPlacing(date: LocalDate) {
+export function useDayPlacing(date: LocalDate, lines: ReadonlyArray<Entry>) {
   const actions = useScheduleActions();
   const { put } = usePutOnDay();
   const [held, setHeld] = useState<ReadonlyArray<PlanItem>>([]);
   const [ghost, setGhost] = useState<Span | undefined>(undefined);
+  const [untimedOver, setUntimedOver] = useState(false);
+  /* a row let go on the day with no time is the last of it: the day follows it there once it is drawn (`followEnd`) */
+  const [followEnd, setFollowEnd] = useState(false);
 
+  useFollowPlaced(followEnd, () => setFollowEnd(false), lines);
   const timeOf = (span: Span) => ({ start: toTime(span.start), end: toTime(span.end) });
   return {
     held,
     setHeld,
+    /** A carried row is over the day with no time: the end of the day's rows shows where it would stand. */
+    untimedOver,
+    /** A carried row is over the day, with a time or with none: the day's own rows take no hover (`data-receiving`), so no row looks like the place it goes. */
+    receiving: untimedOver || ghost !== undefined,
     /** The props of the axis that are about time and putting. */
     axis: {
       held: held.length > 0,
@@ -49,9 +58,12 @@ export function useDayPlacing(date: LocalDate) {
       heldId: held[0]?.id,
       onHold: setHeld,
       onGhost: setGhost,
+      onUntimed: setUntimedOver,
       /** A row carried from the column was let go over the axis (a time) or over the band above it (none). */
       onDrop: (item: PlanItem, landing: Landing): void => {
         setHeld((now) => now.filter((each) => each.id !== item.id));
+        setUntimedOver(false);
+        if (landing.kind !== "time") setFollowEnd(true);
         void put(item, date, landing.kind === "time" ? timeOf(landing.span) : undefined);
       },
     },

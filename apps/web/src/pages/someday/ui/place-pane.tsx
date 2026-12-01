@@ -39,6 +39,7 @@ function PlaceBody({
   from,
   day,
   ghost,
+  overDay,
   onDay,
   onFinished,
 }: {
@@ -47,6 +48,8 @@ function PlaceBody({
   readonly from: LocalDate | undefined;
   readonly day: LocalDate;
   readonly ghost: Span | undefined;
+  /** The day of the month a carried row is over, outlined: it would be put there with no time. */
+  readonly overDay: LocalDate | undefined;
   readonly onDay: (day: LocalDate) => void;
   /** Every to-do is put: leaves the screen (nothing, when nothing is held). */
   readonly onFinished: () => void;
@@ -125,6 +128,7 @@ function PlaceBody({
           month={monthOf(day)}
           min={todayOf()}
           drop
+          dropOver={overDay}
           onSelect={onDay}
         />
       </div>
@@ -200,6 +204,7 @@ export function PlacePane({
   from,
   day,
   ghost,
+  overDay,
   onDay,
 }: {
   /** The to-dos in hand, in order; none when the column is only the place. */
@@ -211,6 +216,8 @@ export function PlacePane({
   readonly day: LocalDate;
   /** Where a carried row would stand on the hours. */
   readonly ghost: Span | undefined;
+  /** The day of the month a carried row is over, outlined: it would be put there with no time. */
+  readonly overDay: LocalDate | undefined;
   readonly onDay: (day: LocalDate) => void;
 }) {
   const key = ids.join(",");
@@ -229,6 +236,7 @@ export function PlacePane({
             from={undefined}
             day={day}
             ghost={ghost}
+            overDay={overDay}
             onDay={onDay}
             onFinished={() => undefined}
           />
@@ -249,6 +257,7 @@ export function PlacePane({
         from={from}
         day={day}
         ghost={ghost}
+        overDay={overDay}
         onDay={onDay}
       />
     </PageShell>

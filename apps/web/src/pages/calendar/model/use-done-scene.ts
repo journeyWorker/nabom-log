@@ -1,7 +1,19 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Entry } from "~/entities/plan-item/index.ts";
-import type { LocalDate } from "~/shared/lib/dates.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
+
+/** What Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed. */
+export const doneSceneText = (
+  summary: { readonly done: number; readonly postponed: number; readonly total: number },
+  date: LocalDate,
+): string => {
+  if (summary.postponed > 0)
+    return m.day_done_mixed({ done: summary.done + 1, postponed: summary.postponed });
+  const say = [m.day_done_all_a, m.day_done_all_b, m.day_done_all_c][partsOf(date).day % 3];
+  return (say ?? m.day_done_all_a)({ total: summary.total });
+};
 
 /** How long the sticker of the last check is seen to drop and burst on its row before the scene comes over it. */
 const STICK_MS = 300;

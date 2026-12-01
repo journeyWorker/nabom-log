@@ -37,6 +37,8 @@ export interface PickView {
   readonly tabStop: LocalDate | undefined;
   /** The days are places a row is dropped on. */
   readonly drop: boolean;
+  /** The day a carried row is over: outlined, it is where the row would be put. */
+  readonly dropOver?: string | undefined;
   readonly overlay:
     | ((date: LocalDate, day: { readonly stickers: ReadonlyArray<DaySticker> }) => ReactNode)
     | undefined;

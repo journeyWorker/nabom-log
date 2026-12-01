@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type RefObject } from "react";
 import { useBandOpen } from "../../model/use-band-open.ts";
-import type { Entry } from "~/entities/plan-item/index.ts";
+import { EndGhost, type Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { Pressable, ReorderList } from "~/shared/ui/index.ts";
@@ -32,6 +32,7 @@ export function UntimedBand({
   onOpen,
   onDefer,
   onReorder,
+  ending = false,
 }: {
   readonly ref: RefObject<HTMLDivElement | null>;
   readonly date: LocalDate;
@@ -51,6 +52,8 @@ export function UntimedBand({
   readonly onDefer: (entry: Entry) => void;
   /** The rows the band shows, in their new order. */
   readonly onReorder: (keys: ReadonlyArray<string>) => Promise<boolean>;
+  /** A row carried from the column beside the day is over it: where it would stand, at the end, is outlined. */
+  readonly ending?: boolean;
 }) {
   const [all, setAll] = useBandOpen(date);
   const [seen, setSeen] = useState(added);
@@ -93,6 +96,7 @@ export function UntimedBand({
       >
         {row}
       </ReorderList>
+      {ending && <EndGhost />}
       {/* the face of the app's fold (`AccordionTrigger`): the rest opens in the same list, so a row is carried past the third */}
       {more > 0 && (
         <Pressable

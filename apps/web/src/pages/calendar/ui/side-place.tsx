@@ -119,6 +119,7 @@ export function SidePlace({
   onRetry,
   onHold,
   onGhost,
+  onUntimed,
   onDrop,
 }: {
   readonly groups: ReadonlyArray<UnplacedGroup> | undefined;
@@ -133,6 +134,8 @@ export function SidePlace({
   readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
   /** Where the carried row would land on the axis, for its outline; `undefined` when it is not over a free place. */
   readonly onGhost: (span: Span | undefined) => void;
+  /** The carried row is over the day with no time (the day as its list, or the band over the axis): its place at the end is outlined. */
+  readonly onUntimed: (over: boolean) => void;
   readonly onDrop: (item: PlanItem, landing: Landing) => void;
 }) {
   const actions = useScheduleActions();
@@ -144,6 +147,7 @@ export function SidePlace({
       setFloating(next);
       const landing = next === undefined ? undefined : landingAt(next.point);
       const span = landing?.kind === "time" ? landing.span : undefined;
+      onUntimed(landing?.kind === "untimed");
       if (span?.start === ghost.current?.start && span?.end === ghost.current?.end) return;
       ghost.current = span;
       onGhost(span);

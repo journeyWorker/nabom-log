@@ -80,6 +80,7 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
             from={held.from}
             day={chosen}
             ghost={carry.ghost}
+            overDay={carry.overDay}
             onDay={setChosen}
           />
         ) : (

@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { cn } from "~/shared/lib/classes/index.ts";
 import { useLayerEntry } from "~/shared/lib/history/index.ts";
 import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
 
@@ -10,8 +11,10 @@ import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
  * line, and the way into the look back in its foot. Under 600px the scene covers the whole page; from 600px it covers the
  * day's column and the card is 480px at most. On a day whose emotion is already left there is one button, `닫기`; otherwise
  * `돌아보기` (the door's one name, as the date line's) and `나중에`. What is behind it is inert (the page puts that on it),
- * and Esc and the browser's and the phone's back close it (it is a layer: `useLayerEntry`). It is drawn once the checked row's sticker has stuck and burst (`useDoneScene`), so it fades in
- * over 150ms from its first frame and fades out over 100ms.
+ * and Esc and the browser's and the phone's back close it (it is a layer: `useLayerEntry`). It is drawn once the checked
+ * row's sticker has stuck and burst (`useDoneScene`), so it fades in over 150ms from its first frame. A button or Esc
+ * fades it out over 100ms, one way out at a time: while it fades nothing in it takes a press. The back closes it at once,
+ * whatever was fading: the back is the last word, and the scene's entry is already passed.
  */
 export function DoneScene({
   text,
@@ -28,14 +31,26 @@ export function DoneScene({
   const primary = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion() === true;
   const [leaving, setLeaving] = useState(false);
+  /* the way out that was taken: the timer of its fade, which the back and the scene's end cancel */
+  const going = useRef<{ readonly timer: number | undefined } | undefined>(undefined);
   useEffect(() => primary.current?.focus(), []);
+  useEffect(() => () => window.clearTimeout(going.current?.timer), []);
   /* the sticker was seen to stick before it is drawn (`useDoneScene`): it fades in over 150ms, and out over 100ms */
   const leave = (then: () => void): void => {
-    if (reduce) return then();
+    if (going.current !== undefined) return;
+    if (reduce) {
+      going.current = { timer: undefined };
+      then();
+      return;
+    }
+    going.current = { timer: window.setTimeout(then, 100) };
     setLeaving(true);
-    window.setTimeout(then, 100);
   };
-  useLayerEntry(true, () => leave(onClose));
+  useLayerEntry(true, () => {
+    window.clearTimeout(going.current?.timer);
+    going.current = { timer: undefined };
+    onClose();
+  });
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0 }}
@@ -54,7 +69,10 @@ export function DoneScene({
       onKeyDown={(event) => {
         if (event.key === "Escape") leave(onClose);
       }}
-      className="absolute inset-0 z-40 flex items-center justify-center bg-background px-page"
+      className={cn(
+        "absolute inset-0 z-40 flex items-center justify-center bg-background px-page",
+        leaving && "pointer-events-none",
+      )}
     >
       <Card className="w-full max-w-[480px] text-center">
         <CardContent className="flex flex-col items-center gap-6 pt-6">

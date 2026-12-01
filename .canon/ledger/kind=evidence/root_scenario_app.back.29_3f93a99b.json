@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T14:46:38.766672Z",
+  "attachments": [
+    {
+      "case": "app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 > app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/sheet-back-review/red-29.xml",
+      "sha256": "99dd431b5947ff45bebcd313926e942858760b40368b0ea8cb7a40c60f3cad9e"
+    }
+  ],
+  "code_tree": "48f1904f498579e9c136f7e1d78cd3d694d50355",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/red-29.xml"
+  },
+  "evidence_sha": "8c5331db8d94a8187046e82bcbfca2f6bbaf7227",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 55,
+  "scenario_id": "app.back.29",
+  "schema": 1,
+  "staging_id": "41dc0191",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

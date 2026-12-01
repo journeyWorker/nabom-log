@@ -16,7 +16,12 @@ import { useFollowPlaced } from "./use-follow-placed.ts";
  * by `날짜에 놓기`, and a press on a free place of the axis puts it there, the next one after it), the outline of where a
  * carried row would land, and the writes of a dragged block, of a row dropped on the axis and of a press on it.
  */
-export function useDayPlacing(date: LocalDate, lines: ReadonlyArray<Entry>) {
+export function useDayPlacing(
+  date: LocalDate,
+  lines: ReadonlyArray<Entry>,
+  /** A row was put on the day with no time: the band over the axis opens out, for it is put at the end, where `N개 더` hides. */
+  onUntimedPut: () => void,
+) {
   const actions = useScheduleActions();
   const { put } = usePutOnDay();
   const [held, setHeld] = useState<ReadonlyArray<PlanItem>>([]);
@@ -27,6 +32,19 @@ export function useDayPlacing(date: LocalDate, lines: ReadonlyArray<Entry>) {
 
   useFollowPlaced(followEnd, () => setFollowEnd(false), lines);
   const timeOf = (span: Span) => ({ start: toTime(span.start), end: toTime(span.end) });
+  /* the first to-do in hand is put on the day (at a time, or with none: the last of it, where the day follows it) and the next is in hand */
+  const putHeld = (time: { start: string; end: string } | undefined): void => {
+    const [item, ...rest] = held;
+    if (item === undefined) return;
+    setHeld(rest);
+    if (time === undefined) {
+      setFollowEnd(true);
+      onUntimedPut();
+    }
+    void put(item, date, time).then((kept) => {
+      if (!kept) setHeld((now) => [item, ...now]);
+    });
+  };
   return {
     held,
     setHeld,
@@ -44,14 +62,12 @@ export function useDayPlacing(date: LocalDate, lines: ReadonlyArray<Entry>) {
           ? actions.recordTime(entry, timeOf(span))
           : actions.update(entry.ref.id, { when: { kind: "timed", ...timeOf(span) } }),
       /** A free place of the axis was pressed with a to-do in hand: it is put there and the next one is in hand. */
-      onPlace: (slot: Span): void => {
-        const [item, ...rest] = held;
-        if (item === undefined) return;
-        setHeld(rest);
-        void put(item, date, timeOf(slot)).then((kept) => {
-          if (!kept) setHeld((now) => [item, ...now]);
-        });
-      },
+      onPlace: (slot: Span): void => putHeld(timeOf(slot)),
+    },
+    /** The end of the day's rows (the list, the band): outlined while a row is carried over it or a to-do is in hand, and pressable with one in hand. */
+    end: {
+      show: untimedOver || held.length > 0,
+      onPlace: held.length > 0 ? (): void => putHeld(undefined) : undefined,
     },
     /** The props of the column beside the day, and of a plan's page there, that are about putting. */
     side: {
@@ -63,7 +79,10 @@ export function useDayPlacing(date: LocalDate, lines: ReadonlyArray<Entry>) {
       onDrop: (item: PlanItem, landing: Landing): void => {
         setHeld((now) => now.filter((each) => each.id !== item.id));
         setUntimedOver(false);
-        if (landing.kind !== "time") setFollowEnd(true);
+        if (landing.kind !== "time") {
+          setFollowEnd(true);
+          onUntimedPut();
+        }
         void put(item, date, landing.kind === "time" ? timeOf(landing.span) : undefined);
       },
     },

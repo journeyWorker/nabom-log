@@ -151,7 +151,7 @@ export function DayPage({
       scene.cover(entry.key, doneSceneText(summary, date));
   };
 
-  const placing = useDayPlacing(date, lines);
+  const placing = useDayPlacing(date, lines, () => setAdded((count) => count + 1));
   const [askRoom, setAskRoom] = useAskRoom();
   /* the page is a screen of its own: the opener is named first, so the focus is back on it when the day is */
   const open = (to: NavigateOptions, opener: string): void => {
@@ -238,7 +238,8 @@ export function DayPage({
           }
           routines={routineStrip}
           foot={foot}
-          ending={placing.untimedOver}
+          ending={placing.end.show}
+          onPlaceEnd={placing.end.onPlace}
         />
       )}
       {!unreachable && (
@@ -325,7 +326,8 @@ export function DayPage({
                   onOpen={openEntry}
                   onDefer={defer}
                   onReorder={order.reorder}
-                  ending={placing.untimedOver}
+                  ending={placing.end.show}
+                  onPlaceEnd={placing.end.onPlace}
                 />
               )
             : timetable}

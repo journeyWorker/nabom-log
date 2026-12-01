@@ -1,6 +1,8 @@
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
+import { Pressable } from "~/shared/ui/index.ts";
+import { Collapse, DURATIONS } from "~/shared/ui/motion/index.ts";
 import { lengthPx, toPx, toTime } from "../model/day-axis.ts";
 
 /**
@@ -39,15 +41,40 @@ export function DropGhost({
 
 /**
  * The place at the end of the day's rows a carried row would stand in when it is let go on the day with no time (the day as
- * its list, or the band over the axis): the outline of the hours' places, in the flow of the rows, saying `끝에 놓기`.
+ * its list, or the band over the axis): the outline of the hours' places, in the flow of the rows, saying `끝에 놓기`. It
+ * gives its height to what is below as it comes (the carry is the person's: D40, 200ms) and gives it back as it goes.
+ * With a to-do in hand (`onPlace`) it is the place to press, as a free hour of the axis is: a button of the same outline.
+ * Its room is where the rows end, but a list longer than the screen has its end out of sight: it is then held at the foot
+ * of what is seen (`sticky`, nothing is moved by it), so the place of the row is in sight whatever the length, and it is
+ * where it belongs once the end is scrolled to.
  */
-export function EndGhost() {
+export function EndGhost({
+  show,
+  onPlace,
+}: {
+  readonly show: boolean;
+  /** A to-do is in hand: pressing the place puts it at the end. */
+  readonly onPlace?: (() => void) | undefined;
+}) {
+  const look =
+    "mt-1 flex min-h-row items-center rounded-surface border-2 border-dashed border-selected-outline bg-background px-3 text-caption font-bold";
   return (
-    <div
-      data-slot="drop-end"
-      className="mt-1 flex min-h-row items-center rounded-surface border-2 border-dashed border-selected-outline bg-background/60 px-3 text-caption font-bold"
-    >
-      {m.plan_drop_end()}
+    <div className="sticky bottom-2 z-10">
+      <Collapse show={show} opens={DURATIONS.base} closes={DURATIONS.base}>
+        {onPlace === undefined ? (
+          <div data-slot="drop-end" className={look}>
+            {m.plan_drop_end()}
+          </div>
+        ) : (
+          <Pressable
+            data-slot="drop-end"
+            onClick={onPlace}
+            className={cx(look, "w-full text-left")}
+          >
+            {m.plan_drop_end()}
+          </Pressable>
+        )}
+      </Collapse>
     </div>
   );
 }

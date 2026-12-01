@@ -33,6 +33,7 @@ export function UntimedBand({
   onDefer,
   onReorder,
   ending = false,
+  onPlaceEnd,
 }: {
   readonly ref: RefObject<HTMLDivElement | null>;
   readonly date: LocalDate;
@@ -52,8 +53,10 @@ export function UntimedBand({
   readonly onDefer: (entry: Entry) => void;
   /** The rows the band shows, in their new order. */
   readonly onReorder: (keys: ReadonlyArray<string>) => Promise<boolean>;
-  /** A row carried from the column beside the day is over it: where it would stand, at the end, is outlined. */
+  /** A row carried from the column beside the day is over it, or a to-do is in hand: where it would stand, at the end, is outlined. */
   readonly ending?: boolean;
+  /** A to-do is in hand: the outline at the end is a place to press. */
+  readonly onPlaceEnd?: (() => void) | undefined;
 }) {
   const [all, setAll] = useBandOpen(date);
   const [seen, setSeen] = useState(added);
@@ -96,7 +99,7 @@ export function UntimedBand({
       >
         {row}
       </ReorderList>
-      {ending && <EndGhost />}
+      {(all || more <= 0) && <EndGhost show={ending} onPlace={onPlaceEnd} />}
       {/* the face of the app's fold (`AccordionTrigger`): the rest opens in the same list, so a row is carried past the third */}
       {more > 0 && (
         <Pressable
@@ -113,6 +116,8 @@ export function UntimedBand({
           />
         </Pressable>
       )}
+      {/* folded, the row would stand past the rows `N개 더` hides: the outline is under it, not among the three */}
+      {!all && more > 0 && <EndGhost show={ending} onPlace={onPlaceEnd} />}
       {foot}
     </div>
   );

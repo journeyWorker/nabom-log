@@ -23,6 +23,7 @@ export function DayList({
   onDefer,
   onReorder,
   ending = false,
+  onPlaceEnd,
 }: {
   readonly ref: RefObject<HTMLDivElement | null>;
   /** The day's rows in the order they were written. */
@@ -38,8 +39,10 @@ export function DayList({
   readonly onDefer: (entry: Entry) => void;
   /** The rows in their new order, once one is let go elsewhere or moved by a button. */
   readonly onReorder: (keys: ReadonlyArray<string>) => Promise<boolean>;
-  /** A row carried from the column beside the day is over it: where it would stand, at the end, is outlined. */
+  /** A row carried from the column beside the day is over it, or a to-do is in hand: where it would stand, at the end, is outlined. */
   readonly ending?: boolean;
+  /** A to-do is in hand: the outline at the end is a place to press. */
+  readonly onPlaceEnd?: (() => void) | undefined;
 }) {
   return (
     <div ref={ref} data-slot="day-list" className="px-page pb-6">
@@ -63,7 +66,7 @@ export function DayList({
           />
         )}
       </ReorderList>
-      {ending && <EndGhost />}
+      <EndGhost show={ending} onPlace={onPlaceEnd} />
       {foot}
     </div>
   );

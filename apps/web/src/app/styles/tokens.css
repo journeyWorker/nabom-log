@@ -7,7 +7,8 @@
  *      hovered surface); the roles that are the product's own are added after them (`brand`, `selected`, `tile`,
  *      `success`, `warning`, `error`, `info`, `highlight`, `holiday`, `saturday`, `pen`, `scrim`).
  *   3. `@theme inline`: `--color-x: var(--x)` maps, so a utility reads the variable and the dark block wins.
- * This file writes no colour value except `tile` (a grey between two palette steps: it is not a step) and the two
+ * This file writes no colour value except `tile` (both themes) and the light `muted` (greys between two palette steps:
+ * they are not steps; the tile, its well and the paper are each a step apart) and the two
  * translucent scrims. Sizes, radius roles, shadows, motion and type are not themed: they are written once in
  * `@theme static`. Dark is the `dark` class on <html> (the `.dark` block); `data-theme` is not used. The dark values of
  * the roles v4 adds are the light values until a dark screen is drawn (docs/design/visual-v4/01-tokens-delta.md 6). A
@@ -32,7 +33,9 @@
   /* acorn: the surface of a secondary button */
   --secondary: var(--acorn-100);
   --secondary-foreground: var(--acorn-900);
-  --muted: var(--tile);
+  /* a well or a track (a skeleton, the rest of a progress bar): a grey a half step under stone-200, so it shows on the
+     tile (0.95) as on the paper and the card, and the quiet ink still reads on it (4.5:1) */
+  --muted: oklch(0.905 0.009 80);
   --muted-foreground: var(--stone-600);
   /* the hovered and pressed surface */
   --accent: var(--stone-200);
@@ -134,8 +137,9 @@
   --saturday: var(--blue-400);
   --pen: var(--acorn-200);
   --scrim: oklch(0.1 0.01 60 / 0.55);
-  /* provisional: a dark screen is not drawn yet (docs/design/visual-v4/01-tokens-delta.md 6) */
-  --tile: var(--stone-800);
+  /* a grey between the card (stone-900) and the well (stone-800), as the light tile is between its paper and its well:
+     a track, a skeleton and a hover show on it, and the text that reads on the well reads on it */
+  --tile: oklch(0.285 0.0125 63);
   --tile-pressed: var(--stone-700);
   --selected-outline: var(--stone-100);
   --control-outline: var(--stone-500);

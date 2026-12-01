@@ -1,5 +1,5 @@
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useDayRecord } from "~/entities/day-record/index.ts";
 import {
   countedOn,
@@ -117,8 +117,9 @@ export function DayPage({
   const { rows, bonus, lines: asWritten, blocks, spans, untimed } = useDayLines(all, date);
   /* the day's order (D100): the list and the band are the rows in it, the ones it does not name after them as written */
   const order = useListOrder(dayList(date));
-  const lines = order.arrange(asWritten, (entry) => entry.key);
-  const bandRows = order.arrange(untimed, (entry) => entry.key);
+  /* the same rows are the same arrays from draw to draw: what is drawn from them is not drawn again for nothing */
+  const lines = useMemo(() => order.arrange(asWritten, (entry) => entry.key), [order, asWritten]);
+  const bandRows = useMemo(() => order.arrange(untimed, (entry) => entry.key), [order, untimed]);
   const summary = summarize(countedOn(rows, date), bonus);
   const slides = useSlideLength(lines);
   const deferred = lines.find((entry) => entry.key === deferKey);

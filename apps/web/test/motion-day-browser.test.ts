@@ -22,18 +22,27 @@ const SUMMARY = `[...document.querySelectorAll("p")].find((p) => p.querySelector
 const SENTENCE = `${SUMMARY}.querySelector(".sr-only").textContent`;
 /** The first open plan's circle of the band. */
 const OPEN_CIRCLE = `[...document.querySelectorAll("[data-slot=band-rows] button[data-slot=pressable]")].find((b) => /, 안 ?함$/.test(b.getAttribute("aria-label")))`;
-/** The done number's cell: how many numbers it holds, the translate of the newest and its opacity; and the line's, the weather's and the date's places. */
+/** The done number's cell: how many numbers it holds, the translate of the newest and its opacity; the line's, the weather's and the date's places; and how many animations of a number have started. */
 const READ = `(() => {
   const cell = ${SUMMARY}.querySelectorAll("[data-slot=roll]")[1];
   const kids = [...cell.children];
   const last = cell.querySelector("[data-slot=roll-now]");
   const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-  return [kids.length, new DOMMatrixReadOnly(getComputedStyle(last).transform).m42, Number(getComputedStyle(last).opacity), ${SUMMARY}.getBoundingClientRect().height, box("[data-slot=weather]").top, [...document.querySelectorAll("h2")].find((h) => /요일/.test(h.textContent)).getBoundingClientRect().top, document.getAnimations().filter((a) => a.startTime !== null && a.effect?.target?.closest?.("[data-slot=roll]") != null).length];
+  return [kids.length, new DOMMatrixReadOnly(getComputedStyle(last).transform).m42, Number(getComputedStyle(last).opacity), ${SUMMARY}.getBoundingClientRect().height, box("[data-slot=weather]").top, [...document.querySelectorAll("h2")].find((h) => /요일/.test(h.textContent)).getBoundingClientRect().top, window.__rollsStarted ?? 0];
 })()`;
 
 const FOLLOW = (change: string): string => `(async () => {
   const frames = [];
   const started = performance.now();
+  /* an animation of a number is counted once it has started (its \`ready\`): a main thread four times slower can let a
+     whole roll go by between two frames, so the frames alone cannot say when it began */
+  window.__rollsStarted = 0;
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (...args) {
+    const made = animate.apply(this, args);
+    if (this.closest?.("[data-slot=roll]") != null) made.ready.then(() => { window.__rollsStarted += 1; }, () => {});
+    return made;
+  };
   ${change};
   await Promise.resolve();
   frames.push({ at: 0, v: ${READ} });
@@ -45,6 +54,7 @@ const FOLLOW = (change: string): string => `(async () => {
     };
     requestAnimationFrame(frame);
   });
+  Element.prototype.animate = animate;
   return frames;
 })()`;
 

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T15:01:43.715925Z",
+  "attachments": [
+    {
+      "case": "app.back.22: 해냄 장면은 한 번만 떠난다 > app.back.22: 해냄 장면이 사라지는 동안의 두 번째 누름은 아무것도 하지 않아 장면이 한 번만 닫히고 처음 고른 길만 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back-review/green.xml",
+      "sha256": "ed743361967aea781dd59dfdea3c873e3455551b29eb473b865cd0b435a0a2d3"
+    }
+  ],
+  "code_tree": "6b43eac13a7dd635e639cffc5e9d3ae6ed727ba6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/green.xml"
+  },
+  "evidence_sha": "73aa8e2462c0db99b6997ec39550be68f3b6f0c6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 77,
+  "scenario_id": "app.back.22",
+  "schema": 1,
+  "staging_id": "640f7c50",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

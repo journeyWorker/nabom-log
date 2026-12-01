@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "sheet-back-review"
+  },
+  "at": "2026-12-01T15:01:43.715925Z",
+  "attachments": [
+    {
+      "case": "app.back.07: 층의 기록은 화면을 바꾸지 않는다 > app.back.07: 시트를 여닫아도 주소와 스크롤이 그대로이고 서버 읽기가 늘지 않으며 닫힌 층의 항목에 앞으로가기로 닿으면 아무것도 열리지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back-review/green.xml",
+      "sha256": "ed743361967aea781dd59dfdea3c873e3455551b29eb473b865cd0b435a0a2d3"
+    }
+  ],
+  "code_tree": "6b43eac13a7dd635e639cffc5e9d3ae6ed727ba6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back-review/green.xml"
+  },
+  "evidence_sha": "73aa8e2462c0db99b6997ec39550be68f3b6f0c6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 62,
+  "scenario_id": "app.back.07",
+  "schema": 1,
+  "staging_id": "b1589943",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

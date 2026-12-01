@@ -63,6 +63,9 @@ const FACE_OPENER = "face-spot";
 /** A window the soft keyboard leaves lower than this has no room for the head of the day and a line: the head folds while it is up. */
 const TOO_LOW_TO_TYPE = 480;
 
+/** What a list of the day is given while its plans or its order are not read: no row, so none is put there to be moved when the order comes. */
+const NO_ROWS: ReadonlyArray<Entry> = [];
+
 /**
  * The day tab. The head names the week and steps it, the week's seven days are pressed to open one (a face under a day
  * that has its emotion), and the date line holds the date, the place of the weather, the door to the look back (the face
@@ -134,8 +137,10 @@ export function DayPage({
   /* the day opens on the hour that holds its first sight: that hour's line, with its label whole, is what is put at the top */
   const first = toPx(Math.floor(firstSight(isToday, now, blocks) / 60) * 60);
   const dayRead = (result.status === "success" && (!result.placeholder || !online)) || unreachable;
+  /* the day's rows are put in its lists once its own plans and its order are read (or cannot be): rows put there before would stand in the order they were written, under the place that is not seen yet, and the order that came would slide them (`Reorder.Item`) to their places in the frame the day is first seen (D40) */
+  const read = dayRead && order.settled;
   /* each day is drawn once its own plans, its order and the routines are read (or cannot be): until then its place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page is drawn the same way: not from the day before's rows, nor in the written order before its own order comes */
-  const settled = dayRead && order.settled && (routines.status !== "pending" || !online);
+  const settled = read && (routines.status !== "pending" || !online);
   const [drawnDay, setDrawnDay] = useState(settled ? date : undefined);
   if (settled && drawnDay !== date) setDrawnDay(date);
   const drawn = drawnDay === date;
@@ -227,7 +232,7 @@ export function DayPage({
           ref={scroll.band}
           date={date}
           spans={spans}
-          rows={bandRows}
+          rows={read ? bandRows : NO_ROWS}
           bonus={early}
           added={added}
           onToggle={toggle}
@@ -324,7 +329,7 @@ export function DayPage({
             ? !nothingRead && (
                 <DayList
                   ref={scroll.band}
-                  rows={lines}
+                  rows={read ? lines : NO_ROWS}
                   bonus={early}
                   routines={routineStrip}
                   foot={foot}

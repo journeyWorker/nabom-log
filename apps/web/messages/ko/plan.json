@@ -48,7 +48,6 @@
   "plan_time_invalid": "끝은 시작보다 뒤여야 해요",
   "plan_handle_end": "{title}, 끝 시각 끌기",
   "plan_handle_start": "{title}, 시작 시각 끌기",
-  "plan_place_done": "닫기",
   "plan_place_pick": "놓을 할 일을 왼쪽에서 골라 주세요",
   "plan_place_count": "{at} / {total}",
   "plan_place_gone": "지워진 할 일이에요",

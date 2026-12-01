@@ -68,9 +68,9 @@ scenario(
       return found as HTMLElement;
     });
     expect(card.textContent).toContain(SHOES);
-    // the screen covers the tab bar and has the way out at its head
-    expect(screen.getByRole("button", { name: m.plan_place_done() })).toBeTruthy();
+    // the screen covers the tab bar and has one way out, at its head
     expect(screen.getByRole("button", { name: m.common_back() })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: m.common_close() })).toBeNull();
   },
 );
 
@@ -191,7 +191,7 @@ scenario(
       return found as HTMLElement;
     });
     // nothing is held: the place is there, with no way out and no free place to press
-    expect(within(pane).queryByRole("button", { name: m.plan_place_done() })).toBeNull();
+    expect(within(pane).queryByRole("button", { name: m.common_close() })).toBeNull();
     expect(
       (
         within(pane).getByRole("button", {
@@ -199,8 +199,8 @@ scenario(
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(true);
-    // the grip of the row is there only beside the place
-    expect(screen.getByRole("button", { name: m.plan_side_grip({ title: SHOES }) })).toBeTruthy();
+    // the grip of the row (a handle for a finger or a mouse, not a button) is there only beside the place
+    expect(document.querySelector("[data-slot=row-grip]")).not.toBeNull();
     await user.click(screen.getByRole("button", { name: m.someday_place({ title: SHOES }) }));
     await user.click(await slot(14));
     await untilSettled();

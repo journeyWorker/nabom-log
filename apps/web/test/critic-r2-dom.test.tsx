@@ -290,12 +290,13 @@ scenario(
     device.viewport(900, 900);
     const { user } = await openApp("/someday");
     expect(await screen.findByText(m.plan_place_pick())).toBeTruthy();
-    expect(m.plan_place_done()).toBe("닫기");
+    expect(m.common_close()).toBe("닫기");
     await user.click(
       await screen.findByRole("button", { name: m.someday_place({ title: "옷장 정리" }) }),
     );
     await waitFor(() => expect(screen.queryByText(m.plan_place_pick())).toBeNull());
-    expect(screen.getAllByRole("button", { name: m.plan_place_done() }).length).toBeGreaterThan(0);
+    // the column's one way out is the head's ×, named 닫기; there is no second 닫기 beside it
+    expect(screen.getAllByRole("button", { name: m.common_close() })).toHaveLength(1);
   },
 );
 

@@ -31,7 +31,7 @@ interface Placed {
  * and `시간 없이 이 날에`, and the day's hours. Putting is the act and is kept at once: a press on a free place puts the to-do
  * there (an hour long), the handles of what was put fit its length, another press moves it. With several held the next
  * one comes up after each is put, and after the last (or the last skipped) the screen is left; with one it stays, so it
- * can be moved or taken back (`되돌리기`), and `닫기` leaves.
+ * can be moved or taken back (`되돌리기`), and the head's way out leaves.
  */
 function PlaceBody({
   ids,
@@ -187,20 +187,12 @@ function ShellBody(props: Omit<Parameters<typeof PlaceBody>[0], "onFinished">) {
   return <PlaceBody {...props} onFinished={leave} />;
 }
 
-function DoneButton() {
-  const leave = usePageBack();
-  return (
-    <Button variant="ghost" size="touch" className="min-w-target px-3" onClick={leave}>
-      {m.plan_place_done()}
-    </Button>
-  );
-}
-
 /**
- * The place screen (`날짜에 놓기`): the head with `←` and `닫기`, what is in hand, a small month, and the chosen day's hours,
- * for a to-do to be put on a day and a time. It is the whole screen under 600px (no tab bar) and the column at the right of
- * the 할 일 tab from 600px, the same elements at both. With nothing in hand (from 600px the column is always there) it is
- * the month and the hours with a head and no way out: a row of the list is carried onto them.
+ * The place screen (`날짜에 놓기`): the head with its one way out (`←`, or `×` in the column beside the list), what is in
+ * hand, a small month, and the chosen day's hours, for a to-do to be put on a day and a time. It is the whole screen
+ * under 600px (no tab bar) and the column at the right of the 할 일 tab from 600px, the same elements at both. With
+ * nothing in hand (from 600px the column is always there) it is the month and the hours with a head and no way out: a
+ * row of the list is carried onto them.
  */
 export function PlacePane({
   ids,
@@ -249,7 +241,6 @@ export function PlacePane({
       fallback={{ to: "/someday" }}
       placement="side"
       sideLabel={m.plan_sheet_title()}
-      actions={<DoneButton />}
     >
       <ShellBody
         key={key}

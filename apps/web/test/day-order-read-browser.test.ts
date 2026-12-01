@@ -2,8 +2,10 @@
  * A day whose order comes late (a slow connection), in the app itself (`support/day-lab.ts`: the dev server with its mock
  * account, a real Chrome): the rows stand once, in the day's own order, when the day is opened, and again when another day
  * is opened in the same page by the week strip or a swipe of it. They never stand in the order they were written first and
- * then move to the order kept (D40), and the day before's rows do not stay while the next is read. Tuesday 1 December
- * 2026 in Seoul; the days opened here are each given two more rows and an order that is not the written one.
+ * then move to the order kept (D40), nor slide from the places they were laid out in to the places the order kept gives them
+ * (the names of the rows in order do not tell that: the tops of the rows at each frame do), and the day before's rows do not
+ * stay while the next is read. Tuesday 1 December 2026 in Seoul; the days opened here are each given two more rows and an
+ * order that is not the written one.
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import type { Tab } from "./support/browser.ts";
@@ -26,6 +28,9 @@ const SLOW_ORDERS = `(() => { const real = window.fetch.bind(window); window.fet
 
 /** Each change of what the day's list shows: the moment, and its rows' names in order, or `(hidden)` while it is not seen. */
 const RECORDER = `(() => { window.__rows = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); if (scroll != null) { const names = getComputedStyle(scroll).visibility === "visible" ? [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name).join(" | ") : "(hidden)"; if (window.__rows.at(-1)?.[1] !== names) window.__rows.push([Math.round(performance.now()), names]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
+
+/** Each change of where the day's rows stand: the moment, and each row's name with its top in the scroll's own pixels (a row sliding into its place is a change at every frame), or `(hidden)` while the day is not seen. */
+const PLACES = `(() => { window.__places = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); if (scroll != null) { const top = scroll.getBoundingClientRect().top - scroll.scrollTop; const seen = getComputedStyle(scroll).visibility === "visible" ? [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name + "@" + Math.round(row.getBoundingClientRect().top - top)).join(" | ") : "(hidden)"; if (window.__places.at(-1)?.[1] !== seen) window.__places.push([Math.round(performance.now()), seen]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
 
 type Seen = readonly [number, string];
 
@@ -65,10 +70,13 @@ const open = async (
 ): Promise<{
   readonly before: string;
   readonly seen: ReadonlyArray<Seen>;
+  /** Where each row stood at each frame the day was seen after it was asked, but for the day before's. */
+  readonly placed: ReadonlyArray<Seen>;
   readonly at: number;
 }> => {
   const day = await tab.evaluate<string>(CHOSEN);
   const before = (await tab.evaluate<ReadonlyArray<Seen>>("window.__rows")).at(-1)?.[1] ?? "";
+  const standing = (await tab.evaluate<ReadonlyArray<Seen>>("window.__places")).at(-1)?.[1] ?? "";
   const from = await tab.evaluate<number>("performance.now()");
   await go();
   const at = await tab.evaluate<number>("performance.now()");
@@ -81,7 +89,10 @@ const open = async (
   const seen = (await tab.evaluate<ReadonlyArray<Seen>>("window.__rows")).filter(
     ([time]) => time >= from,
   );
-  return { before, seen, at };
+  const placed = (await tab.evaluate<ReadonlyArray<Seen>>("window.__places")).filter(
+    ([time, places]) => time >= from && places !== standing && places !== "(hidden)",
+  );
+  return { before, seen, placed, at };
 };
 
 /** The rows the list stood in after the day was asked: every arrangement seen, the day before's and the hidden aside. */
@@ -110,7 +121,7 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
       384,
       805,
       LIST_READY,
-      clockShim(NOW - Date.now()) + SLOW_ORDERS + RECORDER,
+      clockShim(NOW - Date.now()) + SLOW_ORDERS + RECORDER + PLACES,
     );
     await seed(tab);
     await wait(2000);
@@ -126,6 +137,7 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
       ),
     );
     expect(stood(tomorrow)).toHaveLength(1);
+    expect(tomorrow.placed).toHaveLength(1);
     expect(lingered(tomorrow)).toBeLessThan(100);
 
     // two days on, pressed: the same page, another day's read
@@ -136,6 +148,7 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
     );
     await keep(tab, "day-order-late-384-pressed");
     expect(stood(later)).toHaveLength(1);
+    expect(later.placed).toHaveLength(1);
     expect(stood(later)[0]?.startsWith("순서 3-2 | 순서 3-1")).toBe(true);
     expect(lingered(later)).toBeLessThan(100);
 
@@ -153,8 +166,34 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
     });
     await keep(tab, "day-order-late-384-swiped");
     expect(stood(swiped)).toHaveLength(1);
+    expect(swiped.placed).toHaveLength(1);
     expect(stood(swiped)[0]?.startsWith("순서 10-2 | 순서 10-1")).toBe(true);
     expect(lingered(swiped)).toBeLessThan(100);
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.44: a day opened with nothing kept on the device, its order read after its plans", () => {
+  test("schedule.list-order.44: at 384px with the order read 1.5s after the plans and no read kept on the device, the day is first seen with its rows in the order kept and they stand still from that frame", async () => {
+    const tab = await lab!.openWhen(
+      "/day",
+      384,
+      805,
+      LIST_READY,
+      clockShim(NOW - Date.now()) + SLOW_ORDERS + PLACES,
+    );
+    const written = await tab.evaluate<ReadonlyArray<string>>(
+      `[...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name)`,
+    );
+    await seed(tab);
+    await wait(2500);
+    const places = await tab.evaluate<ReadonlyArray<Seen>>("window.__places");
+    const stood = places.filter(([, seen]) => seen !== "(hidden)");
+    // the first row was moved down one place: the order kept is not the written one, and it is what the first frame seen has
+    const first = (stood[0]?.[1] ?? "").split(" | ").map((row) => row.replace(/@-?\d+$/, ""));
+    expect(first).toEqual([written[1], written[0], ...written.slice(2)]);
+    // and the rows stand where they are from that frame: not an arrangement more, not a row sliding into its place
+    expect(stood).toHaveLength(1);
     await tab.close();
   }, 120_000);
 });

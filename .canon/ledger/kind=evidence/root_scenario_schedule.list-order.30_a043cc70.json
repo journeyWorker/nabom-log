@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.30: a row held still while its list scrolls > schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/browser-3.xml",
+      "sha256": "b225ce4adaf494c514673a5fb2ef608dfc93ec4685084830935da248d07886b0"
+    },
+    {
+      "case": "schedule.list-order.30: a row held still while its list scrolls > schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/green-qa-0020.xml",
+      "sha256": "6066a2d76fb2b327d9f16c25358dc235b55f3c6403bd7c3c8b278c54ce78dcdf"
+    }
+  ],
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 155,
+  "scenario_id": "schedule.list-order.30",
+  "schema": 1,
+  "staging_id": "fc9a1212",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

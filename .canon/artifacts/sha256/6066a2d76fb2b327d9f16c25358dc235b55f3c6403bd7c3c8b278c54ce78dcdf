@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="50.427694167">
+    <testsuite name="apps/web/test/list-order-qa-browser.test.ts" timestamp="2026-12-01T15:33:36.502Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="50.427694167">
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.28: a row carried to the edge of a long day &gt; schedule.list-order.28: at 384px a day of 34 rows follows a finger held still at its foot, and the row is let go where it was seen, its last, in sight; held still at its head, it is let go first, in sight" time="25.64088275">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.30: a row held still while its list scrolls &gt; schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen" time="21.12999425">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="22" failures="0" errors="0" time="53.337025626">
+    <testsuite name="apps/web/test/day-held-escape-dom.test.tsx" timestamp="2026-12-01T15:37:48.621Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="2.967052167">
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다 &gt; schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다" time="2.962970833">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/keyboard-up-dom.test.tsx" timestamp="2026-12-01T15:37:48.622Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.035365375">
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="schedule.list-order.38: the soft keyboard on an iPhone &gt; schedule.list-order.38: with a field in focus, the keyboard that covers the foot of what is seen and leaves the window&apos;s height is up, and down again when it goes; on Android, where the window is lowered, the same; a pinch is no keyboard" time="0.034336875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layer-history-dom.test.tsx" timestamp="2026-12-01T15:37:48.622Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.546419875">
+        <testcase classname="apps/web/test/layer-history-dom.test.tsx" name="app.back.27: 앞 항목이 없는 층 항목에서 열린 앱도 움직인다 &gt; app.back.27: 기록에 앞 항목이 없는 층의 항목에서 앱이 열리면 물러서지 못하는 걸음을 기다리지 않고 그 항목에서 층을 지우며 앱의 이동이 그대로 간다" time="0.082351084">
+        </testcase>
+        <testcase classname="apps/web/test/layer-history-dom.test.tsx" name="app.back.26: 첫 프레임부터 열린 층은 엄격 모드에서도 항목이 하나다 &gt; app.back.26: 엄격 모드로 두 번 그려지는 앱의 첫 프레임에 열린 층은 규칙이 자식보다 늦게 서도 항목을 하나 올리고 뒤로가기에 닫힌다" time="0.067261833">
+        </testcase>
+        <testcase classname="apps/web/test/layer-history-dom.test.tsx" name="app.back.29: 해냄 장면이 사라지는 동안의 뒤로가기는 장면을 한 번만 닫는다 &gt; app.back.29: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다" time="0.394565084">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-12-01T15:37:48.623Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="40.489494042">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="5.608402666">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.652037834">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="8.535114584">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="3.023343916">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="4.070637167">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="3.473455167">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="3.205027791">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.566598125">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="1.872003">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="2.359804292">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="1.626892541">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.619832083">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.871087584">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-clock-dom.test.tsx" timestamp="2026-12-01T15:37:48.626Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="5.018346375">
+        <testcase classname="apps/web/test/settling-clock-dom.test.tsx" name="schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다 &gt; schedule.list-order.37: 기기 시계가 한 시간 뒤로 간 뒤 언젠가의 할 일을 오후 2시에 놓아도 놓은 줄이 그날에 남는다" time="5.014034791">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-owner-dom.test.tsx" timestamp="2026-12-01T15:37:48.627Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="4.280347792">
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; the person&apos;s own, and nobody&apos;s while it is not known whose screen it is" time="0.025234791">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; when the signed-in person changes, what was kept for the one before is let go" time="3.044985166">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="how long an applied write is kept &gt; a read of what draws no write (the access keys) does not hold it once the reads a screen draws have it" time="1.204712625">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/dom-3.xml",
+      "sha256": "8fc408a14dd6948bb68915ab910ac53fd4aa83ba2a93c0f2ae505174fb574e55"
+    },
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/dom-3.xml",
+      "sha256": "8fc408a14dd6948bb68915ab910ac53fd4aa83ba2a93c0f2ae505174fb574e55"
+    },
+    {
+      "case": "app.logout.14: another window of the device signed a person in > app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/dom-3.xml",
+      "sha256": "8fc408a14dd6948bb68915ab910ac53fd4aa83ba2a93c0f2ae505174fb574e55"
+    }
+  ],
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 97,
+  "scenario_id": "app.logout.14",
+  "schema": 1,
+  "staging_id": "09a0c5e8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -20,7 +20,7 @@ const ROWS = 28;
 const WRITE = `document.querySelector("[data-slot=day-list] input")`;
 
 describe("a line written at the end of a long day", () => {
-  test("schedule.add-line.follow.fold: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come", async () => {
+  test("schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come", async () => {
     const tab = await lab!.openWhen("/day", 859, 898, LIST_READY, LIST);
     await tab.evaluate(
       `document.querySelector("[data-slot=list-rows] > [data-slot=reorder-row] [data-move=down]").click()`,

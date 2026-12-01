@@ -21,7 +21,7 @@ const SLOW_ORDERS = `(() => { const real = window.fetch.bind(window); window.fet
 const WRITE = `document.querySelector("[data-slot=day-list] input")`;
 
 describe("the writing line of a day opened with a late read", () => {
-  test("schedule.add-line.read: (QA P3-5) from the first frame the day is seen the writing line stands where it ends up", async () => {
+  test("schedule.list-order.50: (QA P3-5) from the first frame the day is seen the writing line stands where it ends up", async () => {
     const tab = await lab!.openWhen("/day", 411, 866, LIST_READY, `${LIST}${SLOW_ORDERS}`);
     await tab.evaluate(
       `document.querySelector("[data-slot=list-rows] > [data-slot=reorder-row] [data-move=down]").click()`,

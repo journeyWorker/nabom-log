@@ -1,5 +1,6 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { DURATIONS } from "~/shared/ui/motion/index.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 
 /**
@@ -33,12 +34,20 @@ export function useFollowPlaced(
     if (row === null) return;
     row.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
     row.dataset["arrived"] = "";
+    const length = DURATIONS.arrive * 1000;
     const unmark = (): void => {
       delete row.dataset["arrived"];
+      row.style.removeProperty("background-color");
     };
+    if (reduce) {
+      /* a reduced motion fades nothing: the face is lit at once and let go at once when the time is out */
+      row.style.backgroundColor = "var(--accent)";
+      setTimeout(unmark, length);
+      return;
+    }
     row
       .animate([{ backgroundColor: "var(--accent)" }, { backgroundColor: "transparent" }], {
-        duration: 1600,
+        duration: length,
         easing: "ease-in",
       })
       .finished.then(unmark, unmark);

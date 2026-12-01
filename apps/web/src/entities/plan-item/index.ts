@@ -48,3 +48,4 @@ export {
   type SomedayCheck,
 } from "./model/use-schedule-actions.ts";
 export { DropGhost } from "./ui/drop-ghost.tsx";
+export { HourAxis } from "./ui/hour-axis.tsx";

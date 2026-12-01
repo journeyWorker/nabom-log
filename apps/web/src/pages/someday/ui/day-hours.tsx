@@ -1,24 +1,22 @@
 import { useMemo } from "react";
 import {
-  axisHours,
-  axisStart,
+  blockBox,
   datedEntries,
-  hourName,
+  HourAxis,
+  KIND_CHIP,
   rowsOn,
   spanOf,
   usePlanSnapshot,
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { makeTime, type ClockTime } from "~/shared/lib/clock.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { Pressable } from "~/shared/ui/index.ts";
-
-/** An hour's row is the 44px target. */
-const HOUR_PX = 44;
 
 /**
- * The hours of one day, to press a free place in: each hour is a button that gives its start (`onPick`), and the plans
- * the day has at a time are drawn over the hours, faint, so the free places are seen. It reads the day itself.
+ * The hours of one day, to press a free place in, on the day's own axis (`HourAxis`: from the hour the day begins at):
+ * each hour gives its start (`onPick`), and the plans the day has at a time stand over the hours in their kinds' faces,
+ * as on the day tab, so the free places are seen. It reads the day itself.
  */
 export function DayHours({
   date,
@@ -35,44 +33,37 @@ export function DayHours({
     () =>
       rowsOn(datedEntries(snapshot), date).flatMap((entry) =>
         entry.when?.kind === "timed" && entry.state !== "postponed"
-          ? [{ key: entry.key, title: entry.title, ...entry.when }]
+          ? [{ key: entry.key, title: entry.title, category: entry.category, ...entry.when }]
           : [],
       ),
     [snapshot, date],
   );
   return (
-    <div className="relative">
-      {axisHours().map((hour) => (
-        <Pressable
-          key={hour}
-          aria-label={m.day_slot({ hour: hourName(hour) })}
-          disabled={disabled}
-          onClick={() => onPick(makeTime(hour % 24, 0))}
-          style={{ height: HOUR_PX }}
-          className="flex w-full items-start rounded-none border-t border-dashed border-border text-left focus-visible:ring-inset disabled:opacity-50"
-        >
-          <span
-            aria-hidden
-            className="tabular w-16 shrink-0 pt-1 text-caption text-muted-foreground"
-          >
-            {hourName(hour)}
-          </span>
-        </Pressable>
-      ))}
-      {busy.map((block) => {
-        const { start: begin, end: finish } = spanOf(block.start, block.end);
-        const top = ((begin - axisStart()) / 60) * HOUR_PX;
-        const height = Math.max(((finish - begin) / 60) * HOUR_PX, 20);
-        return (
-          <div
-            key={block.key}
-            style={{ top, height }}
-            className="pointer-events-none absolute right-0 left-16 overflow-hidden rounded-surface bg-tile px-3 py-0.5 text-caption text-muted-foreground opacity-80"
-          >
-            <span className="line-clamp-1">{block.title}</span>
-          </div>
-        );
-      })}
-    </div>
+    <HourAxis
+      date={date}
+      label={m.day_axis()}
+      slotLabel={(hour) => m.day_slot({ hour })}
+      disabled={disabled}
+      faded
+      onPress={(hour) => onPick(makeTime(hour % 24, 0))}
+    >
+      <ul className="absolute inset-y-0 right-page left-14">
+        {busy.map((block) => {
+          const { start, end } = spanOf(block.start, block.end);
+          return (
+            <li
+              key={block.key}
+              style={blockBox(start, end, 0, 1)}
+              className={cx(
+                "absolute flex flex-col justify-center overflow-hidden rounded-surface px-3 text-caption font-bold",
+                KIND_CHIP[block.category],
+              )}
+            >
+              <span className="truncate">{block.title}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </HourAxis>
   );
 }

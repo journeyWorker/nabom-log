@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, type MouseEvent } from "react";
 import {
-  AXIS_TOP_ROOM,
   blockBox,
   blockOf,
-  axisHours,
   axisStart,
-  hourName,
+  firstSight,
+  HourAxis,
+  KIND_CHIP,
   lastEndFor,
   layoutDay,
   minuteOfPress,
@@ -25,10 +25,6 @@ import { m } from "~/shared/i18n/index.ts";
 import { formatClockRange } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { Pressable } from "~/shared/ui/index.ts";
-
-/** The axis opens with this hour at its top, when nothing is put on it. */
-const OPENS_AT = 7;
 
 /** Where a press at the half hour of `hour` puts a plan: an hour long, or what is left of the day (a plan does not pass midnight). */
 const slotOf = (hour: number, minute: number): Span => {
@@ -95,10 +91,11 @@ function PlacedBlock({
 }
 
 /**
- * The hours of the chosen day for putting a to-do: the plans that are there stand dim, a press on a free place of the
- * hours puts what is held there (30 minutes down from the press, an hour long; where a plan is too: they share the width),
- * and the plan that was put stands out with its handles. While a row is carried over it the hour it would stand in is
- * outlined. `holding` is false when nothing is held: the places are there and are not pressed.
+ * The hours of the chosen day for putting a to-do, on the day's own axis (`HourAxis`: from the hour the day begins at,
+ * with the line of now on today): the plans that are there stand in their kinds' faces as on the day tab, a press on a
+ * free place of the hours puts what is held there (30 minutes down from the press, an hour long; where a plan is too:
+ * they share the width), and the plan that was put stands out with its handles. While a row is carried over it the hour
+ * it would stand in is outlined. `holding` is false when nothing is held: the places are there and are not pressed.
  */
 export function PlaceAxis({
   day,
@@ -129,17 +126,22 @@ export function PlaceAxis({
   readonly onCommit: (span: Span) => Promise<unknown>;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
+  /* the plans of the day at a time; one that is put off has no place on the hours */
+  const blocks = useMemo(
+    () =>
+      entries.flatMap((entry) => {
+        const block = entry.state === "postponed" ? undefined : blockOf(entry);
+        return block === undefined ? [] : [block];
+      }),
+    [entries],
+  );
   const clusters = useMemo(() => {
-    const blocks = entries.flatMap((entry) => {
-      const block = entry.state === "postponed" ? undefined : blockOf(entry);
-      if (block === undefined) return [];
-      return [
-        block.entry.key === placed && preview !== undefined ? { ...block, ...preview } : block,
-      ];
-    });
+    const shown = blocks.map((block) =>
+      block.entry.key === placed && preview !== undefined ? { ...block, ...preview } : block,
+    );
     /* plans that share an hour stand side by side, all of them: `+N` has no room in a place that is pressed */
-    return layoutDay(blocks, new Set(layoutDay(blocks).map((cluster) => cluster.key)));
-  }, [entries, placed, preview]);
+    return layoutDay(shown, new Set(layoutDay(shown).map((cluster) => cluster.key)));
+  }, [blocks, placed, preview]);
   const first = useMemo(
     () =>
       entries.reduce<number | undefined>((soonest, entry) => {
@@ -149,25 +151,16 @@ export function PlaceAxis({
     [entries, placed],
   );
   /* the place a carried row would stand in has a plan over it already */
-  const busy = useMemo(
-    () =>
-      ghost !== undefined &&
-      overlapsBlock(
-        entries.flatMap((entry) => {
-          const block = entry.state === "postponed" ? undefined : blockOf(entry);
-          return block === undefined ? [] : [block];
-        }),
-        ghost,
-      ),
-    [entries, ghost],
-  );
+  const busy = useMemo(() => ghost !== undefined && overlapsBlock(blocks, ghost), [blocks, ghost]);
 
-  /* the day opens an hour before the plan that was put, an hour before now (today), or at 7 */
+  /* the day opens as the day tab opens (`firstSight`): an hour before the plan that was put, else an hour before now
+     (today), before the first plan, or at 8 */
   useEffect(() => {
     const element = scroller.current;
     if (element === null) return;
-    const at = first ?? (today ? now : OPENS_AT * 60);
-    element.scrollTop = toPx(Math.max(axisStart(), at - 60));
+    element.scrollTop = toPx(
+      first === undefined ? firstSight(today, now, blocks) : Math.max(axisStart(), first - 60),
+    );
     // the scroll is set when the day is chosen, not as the plan or the clock moves
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [day]);
@@ -181,67 +174,51 @@ export function PlaceAxis({
       data-slot="day-scroll"
       className="relative h-96 min-h-0 overflow-y-auto overscroll-contain rounded-surface"
     >
-      <div
-        role="group"
-        data-slot="time-axis"
-        aria-label={m.plan_place_axis()}
-        className="relative"
-        style={{ paddingTop: AXIS_TOP_ROOM }}
+      <HourAxis
+        date={day}
+        label={m.plan_place_axis()}
+        slotLabel={(hour) => m.plan_place_slot({ hour })}
+        now={today ? now : undefined}
+        disabled={!holding}
+        rain={<RainBands date={day} />}
+        onPress={press}
       >
-        {axisHours().map((hour) => (
-          <Pressable
-            key={hour}
-            disabled={!holding}
-            aria-label={m.plan_place_slot({ hour: hourName(hour) })}
-            onClick={(event) => press(hour, event)}
-            className="relative flex h-hour w-full items-start rounded-none border-t border-dashed border-border text-left"
-          >
-            <span
-              aria-hidden
-              className="tabular -mt-2.5 w-12 shrink-0 bg-background pl-1 text-caption whitespace-nowrap text-muted-foreground"
-            >
-              {hourName(hour)}
-            </span>
-          </Pressable>
-        ))}
-        <div
-          className="pointer-events-none absolute right-0 bottom-0 left-0"
-          style={{ top: AXIS_TOP_ROOM }}
-        >
-          <RainBands date={day} />
-          <ul className="absolute inset-y-0 right-page left-14">
-            {clusters.flatMap((cluster) =>
-              cluster.placed.map(({ block, col, cols }) =>
-                block.entry.key === placed ? (
-                  <PlacedBlock
-                    key={block.entry.key}
-                    block={block}
-                    col={col}
-                    cols={cols}
-                    preview={preview}
-                    onPreview={onPreview}
-                    onCommit={onCommit}
-                  />
-                ) : (
-                  <li
-                    key={block.entry.key}
-                    data-slot="dim-block"
-                    style={blockBox(block.start, block.end, col, cols)}
-                    className="absolute z-10 flex flex-col justify-center overflow-hidden rounded-surface bg-tile px-3 opacity-60"
-                  >
-                    <span className="truncate text-caption font-bold">{block.entry.title}</span>
-                  </li>
-                ),
+        <ul className="absolute inset-y-0 right-page left-14">
+          {clusters.flatMap((cluster) =>
+            cluster.placed.map(({ block, col, cols }) =>
+              block.entry.key === placed ? (
+                <PlacedBlock
+                  key={block.entry.key}
+                  block={block}
+                  col={col}
+                  cols={cols}
+                  preview={preview}
+                  onPreview={onPreview}
+                  onCommit={onCommit}
+                />
+              ) : (
+                /* a plan the day has: its kind's face, as on the day tab; it takes no press here */
+                <li
+                  key={block.entry.key}
+                  data-slot="dim-block"
+                  style={blockBox(block.start, block.end, col, cols)}
+                  className={cx(
+                    "absolute z-10 flex flex-col justify-center overflow-hidden rounded-surface px-3",
+                    KIND_CHIP[block.entry.category],
+                  )}
+                >
+                  <span className="truncate text-caption font-bold">{block.entry.title}</span>
+                </li>
               ),
-            )}
-          </ul>
-          {ghost !== undefined && (
-            <div className="absolute inset-y-0 right-page left-14">
-              <DropGhost start={ghost.start} end={ghost.end} busy={busy} z="z-30" />
-            </div>
+            ),
           )}
-        </div>
-      </div>
+        </ul>
+        {ghost !== undefined && (
+          <div className="absolute inset-y-0 right-page left-14">
+            <DropGhost start={ghost.start} end={ghost.end} busy={busy} z="z-30" />
+          </div>
+        )}
+      </HourAxis>
     </div>
   );
 }

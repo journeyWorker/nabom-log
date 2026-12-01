@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Fix021",
+    "role": "implementer",
+    "session_id": "review-021"
+  },
+  "at": "2026-12-01T18:08:59.249243Z",
+  "attachments": [
+    {
+      "case": "app.back.30: 파이프에 답하지 않는 시험 브라우저는 시험을 그 까닭으로 곧바로 실패시킨다 > app.back.30: 파이프로 묻는 동안 시험 브라우저가 끝나거나 답이 없으면 시험은 기다리지 않고 그 까닭을 대며 실패한다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-021/red-pipe.xml",
+      "sha256": "0779923ccd57c181a288c1eae9c0c3a54941f63f977216b74dd89292180e37dc"
+    }
+  ],
+  "code_tree": "262ada168a1d29ec85aff7093f5ee794d8b5bf68",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-021/red-pipe.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: askPipe waited for the test's time limit"
+  },
+  "evidence_sha": "f3630d82335c1d4fb530a0ac0172f382c1c12d56",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 115,
+  "scenario_id": "app.back.30",
+  "schema": 1,
+  "staging_id": "7467b68a",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

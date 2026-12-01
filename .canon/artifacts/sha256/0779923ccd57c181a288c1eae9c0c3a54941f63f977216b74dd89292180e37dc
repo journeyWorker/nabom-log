@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="10.007623791">
+    <testsuite name="apps/web/test/browser-pipe.test.ts" timestamp="2026-12-01T17:54:05.074Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="10.007623791">
+        <testcase classname="apps/web/test/browser-pipe.test.ts" name="app.back.30: 파이프에 답하지 않는 시험 브라우저는 시험을 그 까닭으로 곧바로 실패시킨다 &gt; app.back.30: 파이프로 묻는 동안 시험 브라우저가 끝나거나 답이 없으면 시험은 기다리지 않고 그 까닭을 대며 실패한다" time="10.006705416">
+            <failure message="Test timed out in 10000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;." type="TestTimeoutError">
+TestTimeoutError: Test timed out in 10000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;.
+ ❯ apps/web/test/browser-pipe.test.ts:15:3
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

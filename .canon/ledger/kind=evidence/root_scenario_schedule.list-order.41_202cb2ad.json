@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Fix021",
+    "role": "implementer",
+    "session_id": "review-021"
+  },
+  "at": "2026-12-01T18:14:12.154807Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it > schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/green-browser-1.xml",
+      "sha256": "5e3574fcb6f227f3a54f69bc608ee8804e4f6774ea9a91831d66f8fbfc853ca2"
+    },
+    {
+      "case": "schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it > schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/green-browser-2.xml",
+      "sha256": "9cfd308084d1ffa8746efbc71935d883a23025b8f1756893ca0c0d4360e31db2"
+    },
+    {
+      "case": "schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it > schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-021/green-browser-3.xml",
+      "sha256": "97a1888335109f2a1dca5de792a3ec596eb08d86b26ea5a31e5638e77f235ad7"
+    }
+  ],
+  "code_tree": "34915439b5524ff1a29e0a4805193ffaec54fd9a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-021/green-browser-1.xml,.evidence/review-021/green-browser-2.xml,.evidence/review-021/green-browser-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row in a real Chrome; also green on main f3630d82 before any change (the sticky place is held inside the scroll padding the floating question sets)"
+  },
+  "evidence_sha": "b8d656a33ea18dc899dffa8999ee48e26852fd6d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 168,
+  "scenario_id": "schedule.list-order.41",
+  "schema": 1,
+  "staging_id": "6694032d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

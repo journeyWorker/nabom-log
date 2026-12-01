@@ -317,5 +317,16 @@ Feature: 열린 층과 뒤로가기
   @app.back.29
   Scenario: 해냄 장면의 나중에를 누른 바로 뒤 장면이 사라지는 동안 뒤로가기를 누르면 장면은 한 번만 닫히고 화면과 기록 위치가 그대로다
     Given 해냄 장면이 열려 그 항목이 올라 있다
-    When 나중에를 누르고 장면이 사라지는 100ms 안에 뒤로를 누른다
+    When 나중에를 누르고, 사라짐이 끝나 닫기가 불린 뒤 장면이 걷히기 전에 뒤로가 닿는다
     Then 닫기는 한 번만 불리고 돌아보기는 불리지 않으며 주소와 기록 위치가 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-01T17:51:48Z","actor":{"agent_id":"Fix021","role":"implementer","session_id":"review-021"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F7
+  @app.back.30
+  Scenario: 파이프로 묻는 동안 시험 브라우저가 끝나거나 답이 없으면 시험은 기다리지 않고 그 까닭을 대며 실패한다
+    Given 시험이 뒤로 단추의 확장을 싣는 브라우저를 DevTools 파이프로 묻는다
+    When 브라우저가 답 없이 끝나거나, 끝나지 않고 답도 하지 않는다
+    Then 묻기는 끝난 까닭이나 기다린 시간을 대며 곧바로 실패하고 시험 전체의 시간 한도까지 기다리지 않는다

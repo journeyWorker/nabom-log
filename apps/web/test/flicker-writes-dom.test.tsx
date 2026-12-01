@@ -251,7 +251,7 @@ describe("a plan put in 언젠가", () => {
     const { user } = await openApp(`/someday/${waiting.id}`);
     await user.click(await screen.findByRole("button", { name: m.someday_promote() }));
     const slot = await screen.findByRole("button", {
-      name: m.plan_place_slot({ hour: `${m.time_pm()} 2시` }),
+      name: m.day_slot_place({ hour: `${m.time_pm()} 2시` }),
     });
     serverTakesTime(120);
     // the list's row (the hours beside it draw the plan as a block once it is put)

@@ -9,6 +9,7 @@ import {
   newSlot,
   toPx,
   toTime,
+  useHeldPlace,
   type Entry,
   type Span,
   type TimeBlock as Block,
@@ -70,14 +71,13 @@ export function TimeAxis({
   const [dragging, setDragging] = useState<{ key: string; span: Span } | undefined>(undefined);
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const clusters = useMemo(() => layoutDay(blocks, opened), [blocks, opened]);
-  /* the hour the pointer or the focus is on: with a to-do in hand its place is outlined, as it is where a carried row would stand */
-  const [over, setOver] = useState<number | undefined>(undefined);
-  const aimed = held && over !== undefined ? newSlot(over * 60, blocks) : undefined;
-  const outline = ghost ?? aimed;
+  /* with a to-do in hand: the hour the pointer or the focus is on is outlined where a press puts it (`useHeldPlace`, the
+     rule of every axis that takes one), as it is where a carried row would stand */
+  const place = useHeldPlace(held, blocks);
+  const outline = ghost ?? place.aimed;
 
   const press = (hour: number, event: MouseEvent<HTMLElement>): void => {
-    /* a to-do in hand is put at the hour that is pressed, where its outline said (a plan that is there moves it to that plan's end) */
-    if (held) onPlace(newSlot(hour * 60, blocks));
+    if (held) onPlace(place.slotAt(hour));
     else if (selected !== undefined) setSelected(undefined);
     else setDraft({ ...newSlot(hour * 60 + minuteOfPress(event), blocks), title: "" });
   };
@@ -101,11 +101,11 @@ export function TimeAxis({
     <HourAxis
       date={date}
       label={m.day_axis()}
-      slotLabel={(hour) => (held ? m.day_slot_place({ hour }) : m.day_slot({ hour }))}
+      slotLabel={held ? place.slotLabel : (hour) => m.day_slot({ hour })}
       now={now}
       outline={outline}
       hint={hintHour}
-      onOver={setOver}
+      onOver={place.onOver}
       rain={rain}
       onPress={press}
       onKeyDown={(event) => {

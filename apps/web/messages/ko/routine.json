@@ -34,7 +34,7 @@
   "routine_archive_detail_stuck": "오늘 붙인 스티커는 남고 내일부터 빠져요. 지난 스티커도 남아요.",
   "routine_open_routine": "{name} 고치기",
   "routine_every_day": "매일",
-  "routine_no_weekday": "요일 없이",
+  "routine_no_weekday": "할 때마다",
   "routine_no_weekday_chip": "요일 없이(할 때마다)",
   "routine_offplan_title": "이 날 기록을 지울까요?",
   "routine_offplan_detail": "다시 붙일 수 없어요.",

@@ -17,7 +17,7 @@ const CIRCLE = 14;
 
 /**
  * What the band says once it has gone by over the top of the day's scroll: one line that stays there (`sticky`) with
- * what of it is still to do, as it is in the band: the circle of each routine not yet stuck with its name, then the
+ * what of it is still to do, named and counted (`남은 일 4개`), as it is in the band: the circle of each routine not yet stuck with its name, then the
  * titles of the plans with no time not yet done, one after the other and cut at the end of the line. When nothing is
  * left it says how much was done instead (`루틴 2/2 · 시간 안 정한 일 1/1`, the counts of the date line, D9: a bonus
  * sticker is in neither). It is drawn as the button it is (the ink of the text, a surface, and the word `보기` at its
@@ -74,12 +74,15 @@ export function PassedLine({
       >
         <span className="min-w-0 truncate">
           {left.length > 0
-            ? left.map(({ key, part }, index) => (
-                <Fragment key={key}>
-                  {index > 0 && " · "}
-                  {part}
-                </Fragment>
-              ))
+            ? [
+                <Fragment key="name">{m.day_fold_left({ count: left.length })}</Fragment>,
+                ...left.map(({ key, part }) => (
+                  <Fragment key={key}>
+                    {" · "}
+                    {part}
+                  </Fragment>
+                )),
+              ]
             : said.length > 0
               ? said.join(" · ")
               : m.day_fold_empty()}

@@ -7,7 +7,7 @@ import { Pressable, ReorderList } from "~/shared/ui/index.ts";
 import { IconChevronUp } from "~/shared/ui/art/index.ts";
 import { PlanRow } from "../plan-row.tsx";
 
-/** How many plans with no time the band shows before the rest is `2개 더`. */
+/** How many plans with no time the band shows before the rest is `2개 더`: one row past them is shown, not folded (`N개 더` and `접기` take a row of room each, more than the one row it hides). */
 export const BAND_ROWS = 3;
 
 /**
@@ -64,8 +64,9 @@ export function UntimedBand({
     setSeen(added);
     setAll(true);
   }
-  const shown = all ? rows : rows.slice(0, BAND_ROWS);
   const more = rows.length - BAND_ROWS;
+  const folds = more >= 2;
+  const shown = all || !folds ? rows : rows.slice(0, BAND_ROWS);
   const row = (entry: Entry) => (
     <PlanRow
       entry={entry}
@@ -99,9 +100,9 @@ export function UntimedBand({
       >
         {row}
       </ReorderList>
-      {(all || more <= 0) && <EndGhost show={ending} onPlace={onPlaceEnd} />}
+      {(all || !folds) && <EndGhost show={ending} onPlace={onPlaceEnd} />}
       {/* the face of the app's fold (`AccordionTrigger`): the rest opens in the same list, so a row is carried past the third */}
-      {more > 0 && (
+      {folds && (
         <Pressable
           data-slot="band-more"
           aria-expanded={all}
@@ -117,7 +118,7 @@ export function UntimedBand({
         </Pressable>
       )}
       {/* folded, the row would stand past the rows `N개 더` hides: the outline is under it, not among the three */}
-      {!all && more > 0 && <EndGhost show={ending} onPlace={onPlaceEnd} />}
+      {!all && folds && <EndGhost show={ending} onPlace={onPlaceEnd} />}
       {foot}
     </div>
   );

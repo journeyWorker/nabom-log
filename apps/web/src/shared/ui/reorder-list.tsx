@@ -292,7 +292,7 @@ export function ReorderList<T>({
     setCarrying(false);
     if (!sameOrder(order, ids)) give(order);
   };
-  /* a row moved by a button goes past the fixed rows next to it, to the next row that is carried */
+  /* a row moved by a button trades places with the next row that is carried: the fixed rows between them stay where they are */
   const stepOf = (index: number, by: -1 | 1): number | undefined => {
     for (let at = index + by; at >= 0 && at < order.length; at += by)
       if (!isFixed(order[at] ?? "")) return at;
@@ -301,10 +301,12 @@ export function ReorderList<T>({
   const move = (index: number, by: -1 | 1): void => {
     const to = stepOf(index, by);
     if (to === undefined) return;
+    const moved = order[index];
+    const other = order[to];
+    if (moved === undefined || other === undefined) return;
     const next = [...order];
-    const [moved] = next.splice(index, 1);
-    if (moved === undefined) return;
-    next.splice(to, 0, moved);
+    next[index] = other;
+    next[to] = moved;
     give(next);
   };
   return (

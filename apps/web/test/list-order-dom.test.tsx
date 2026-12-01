@@ -15,8 +15,8 @@ const row = (list: string, order: ReadonlyArray<string>, at: number): OutboxRow 
   createdAt: at,
 });
 
-const names = (): ReadonlyArray<string | undefined> =>
-  [...document.querySelectorAll<HTMLElement>("[data-slot=reorder-row]")].map(
+const names = (within: ParentNode = document): ReadonlyArray<string | undefined> =>
+  [...within.querySelectorAll<HTMLElement>("[data-slot=reorder-row]")].map(
     (each) => each.dataset["name"],
   );
 
@@ -50,5 +50,33 @@ describe("schedule.list-order.16: an order made with no connection", () => {
       fireEvent.click(screen.getByRole("button", { name: m.common_order_down({ name: "a" }) }));
     });
     expect(names()).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("schedule.list-order.18: the keyboard's way where it has no way", () => {
+  test("schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it trades with the row past it", async () => {
+    const { container } = render(
+      <ReorderList
+        items={["생일", "holiday:2026-12-25", "여행"]}
+        keyOf={(id) => id}
+        nameOf={(id) => id}
+        fixed={(id) => id.startsWith("holiday:")}
+        onReorder={() => undefined}
+      >
+        {(id) => <span>{id}</span>}
+      </ReorderList>,
+    );
+    const button = (name: string) => screen.queryByRole("button", { name });
+    expect(button(m.common_order_up({ name: "생일" }))).toBeNull();
+    expect(button(m.common_order_down({ name: "여행" }))).toBeNull();
+    expect(button(m.common_order_up({ name: "holiday:2026-12-25" }))).toBeNull();
+    expect(button(m.common_order_down({ name: "holiday:2026-12-25" }))).toBeNull();
+    expect(
+      document.querySelector("[data-key='holiday:2026-12-25'] [data-slot=row-grip]"),
+    ).toBeNull();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: m.common_order_down({ name: "생일" }) }));
+    });
+    expect(names(container)).toEqual(["여행", "holiday:2026-12-25", "생일"]);
   });
 });

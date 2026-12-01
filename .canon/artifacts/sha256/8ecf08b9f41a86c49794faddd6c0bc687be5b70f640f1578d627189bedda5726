@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="20" failures="0" errors="0" time="114.972747916">
+    <testsuite name="apps/web/test/layer-back-browser.test.ts" timestamp="2026-12-01T12:59:32.428Z" hostname="journeyMac16.local" tests="14" failures="0" errors="0" skipped="0" time="90.105423458">
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.01: 뒤로가기는 열린 시트 하나만 닫는다 &gt; app.back.01: 할 일 탭의 다가오는 날 모두 보기 시트에서 뒤로가기를 누르면 시트만 닫히고 할 일 탭과 기록 위치가 그대로이며 포커스는 연 줄로 돌아온다" time="6.931150875">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.02: 미루기 시트의 뒤로가기는 앱을 닫지 않는다 &gt; app.back.02: 하루 줄을 밀어 연 미루기 시트에서 뒤로가기를 누르면 시트만 닫히고 앱이 닫히지 않는다" time="6.927185917">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.03: 확인 창의 뒤로가기는 취소다 &gt; app.back.03: 할 일의 버리기 확인 창에서 뒤로가기는 취소와 같아서 일이 버려지지 않고 그 일의 화면이 남는다" time="4.506202792">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.04: 층이 없을 때의 뒤로가기는 화면을 떠난다 &gt; app.back.04: 층이 없는 화면의 뒤로가기는 지금처럼 앞 화면으로 간다" time="3.552805416">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.06: 다른 길로 닫은 시트는 기록을 남기지 않는다 &gt; app.back.06: Esc나 바깥 누르기로 시트를 닫은 뒤 뒤로가기 한 번이 앞 화면으로 가고 앞으로가기는 시트를 열지 않는다" time="7.17572675">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.07: 층의 기록은 화면을 바꾸지 않는다 &gt; app.back.07: 시트를 여닫아도 주소와 스크롤이 그대로이고 서버 읽기가 늘지 않으며 닫힌 층의 항목에 앞으로가기로 닿으면 아무것도 열리지 않는다" time="5.134364708">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.10: 시트에서 간 화면의 뒤로가기는 시트 없는 앞 화면이다 &gt; app.back.10: 다가오는 날 시트에서 날을 누르면 그 날의 하루가 열리고 뒤로가기 한 번이 시트 없는 캘린더로 간다" time="5.695573458">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.12: 새로 고치면 층은 닫혀 있다 &gt; app.back.12: 시트를 연 채 새로 고치면 시트가 없고 뒤로가기 한 번이 앞 화면으로 간다" time="7.759659042">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화면에 남는다 &gt; app.back.14: 적던 일정 쓰기 화면의 뒤로가기는 나가기 확인 창을 열고 기록 위치와 주소가 그대로이며 한 번 더 누르면 창만 닫히고 글이 남는다" time="5.072337583">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히지 않는다 &gt; app.back.15: 앱 첫 화면 바로 다음의 쓰던 화면에서 뒤로가기를 두 번 눌러도 앱이 닫히지 않는다" time="5.65963175">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.16: 나가기는 앞 화면에 한 번에 간다 &gt; app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다" time="7.513215583">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.17: 나가기는 사람이 가던 곳으로 간다 &gt; app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다" time="4.424729667">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다 &gt; app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다" time="9.051384875">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.18: 작은 창의 시트도 뒤로가기에 닫힌다 &gt; app.back.18: 600px 이상에서 작은 창으로 선 시트도 브라우저의 뒤로가 시트만 닫는다" time="5.222736875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layer-stack-browser.test.ts" timestamp="2026-12-01T12:59:32.432Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="24.867324458">
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.05: 모든 층이 뒤로가기에 Esc처럼 닫힌다 &gt; app.back.05: 화면을 덮는 층, 해냄 장면, 고르는 시트는 뒤로가기에 Esc처럼 닫히고 고르던 값은 버려지며 토스트의 되돌리기는 시트를 닫지 않는다" time="5.77998825">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.08: 층 위의 층은 위에서부터 하나씩 닫힌다 &gt; app.back.08: 시트 위의 확인 창은 뒤로가기마다 맨 위 층부터 하나씩 닫히고 세 번째 뒤로가기가 앞 화면이다" time="3.594486958">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.09: 닫히며 열린 층은 닫힌 층의 자리를 잇는다 &gt; app.back.09: 시트에서 고른 직후 다른 층이 열리면 뒤로가기 한 번이 그 층만 닫고 한 번 더가 앞 화면이며 헛도는 뒤로가기가 없다" time="3.17458525">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.11: 시트에서 페이지를 떠나면 시트의 항목이 남지 않는다 &gt; app.back.11: 시트 안의 단추가 시트를 닫으며 페이지를 떠나면 한 번의 이동으로 앞 화면에 가고 시트의 항목이 남지 않는다" time="2.952385292">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.13: 겹친 층에서 새로 고쳐도 한 번에 원래 화면이다 &gt; app.back.13: 시트 위 확인 창이 열린 채 새로 고쳐도 두 항목을 한 번에 지나 뒤로가기 한 번이 앞 화면으로 간다" time="2.962381416">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.17: 다른 줄로 가는 나가기는 그 줄에 도착한다 &gt; app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다 (다른 줄)" time="3.577861625">
+        </testcase>
+    </testsuite>
+</testsuites>

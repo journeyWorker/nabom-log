@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-tab"
+  },
+  "at": "2026-12-01T13:00:24.768886Z",
+  "attachments": [
+    {
+      "case": "app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다 > app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back/back-green.xml",
+      "sha256": "8ecf08b9f41a86c49794faddd6c0bc687be5b70f640f1578d627189bedda5726"
+    }
+  ],
+  "code_tree": "3b4ae0fcf86b49d1adb838416242d8d8a3617ae6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-green.xml"
+  },
+  "evidence_sha": "eab5476459280523fda1f40241d0e69bda5eb3da",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 45,
+  "scenario_id": "app.back.19",
+  "schema": 1,
+  "staging_id": "56165b4c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

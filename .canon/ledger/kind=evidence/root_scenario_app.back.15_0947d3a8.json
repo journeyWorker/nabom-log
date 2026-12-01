@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-impl"
+  },
+  "at": "2026-12-01T12:08:54.857310Z",
+  "attachments": [
+    {
+      "case": "app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히지 않는다 > app.back.15: 앱 첫 화면 바로 다음의 쓰던 화면에서 뒤로가기를 두 번 눌러도 앱이 닫히지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back/back-green.xml",
+      "sha256": "b03b9a6afd0c33ff57225a9dec3fc36ba91a16fb20fe43f05d50e3a28537e2eb"
+    }
+  ],
+  "code_tree": "999645d3fdabeaab53a985a58bed83d2f94d88fa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-green.xml"
+  },
+  "evidence_sha": "2aefb28748466a90c317ca06b631cfe344a867b4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "app.back.15",
+  "schema": 1,
+  "staging_id": "0fc173b6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

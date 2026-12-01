@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-impl"
+  },
+  "at": "2026-12-01T12:08:54.857310Z",
+  "attachments": [
+    {
+      "case": "app.back.01: 뒤로가기는 열린 시트 하나만 닫는다 > app.back.01: 할 일 탭의 다가오는 날 모두 보기 시트에서 뒤로가기를 누르면 시트만 닫히고 할 일 탭과 기록 위치가 그대로이며 포커스는 연 줄로 돌아온다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back/back-green.xml",
+      "sha256": "b03b9a6afd0c33ff57225a9dec3fc36ba91a16fb20fe43f05d50e3a28537e2eb"
+    }
+  ],
+  "code_tree": "999645d3fdabeaab53a985a58bed83d2f94d88fa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-green.xml"
+  },
+  "evidence_sha": "2aefb28748466a90c317ca06b631cfe344a867b4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 8,
+  "scenario_id": "app.back.01",
+  "schema": 1,
+  "staging_id": "b88ecf99",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

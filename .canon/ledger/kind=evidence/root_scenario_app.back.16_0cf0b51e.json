@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "SheetBack",
+    "role": "implementer",
+    "session_id": "sheet-back-impl"
+  },
+  "at": "2026-12-01T12:08:54.857310Z",
+  "attachments": [
+    {
+      "case": "app.back.16: 나가기는 앞 화면에 한 번에 간다 > app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/sheet-back/back-green.xml",
+      "sha256": "b03b9a6afd0c33ff57225a9dec3fc36ba91a16fb20fe43f05d50e3a28537e2eb"
+    }
+  ],
+  "code_tree": "999645d3fdabeaab53a985a58bed83d2f94d88fa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/sheet-back/back-green.xml"
+  },
+  "evidence_sha": "2aefb28748466a90c317ca06b631cfe344a867b4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 23,
+  "scenario_id": "app.back.16",
+  "schema": 1,
+  "staging_id": "fb524b27",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

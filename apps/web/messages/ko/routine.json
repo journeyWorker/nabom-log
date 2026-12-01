@@ -32,8 +32,6 @@
   "routine_archive_title": "'{name}' 보관",
   "routine_archive_detail": "오늘부터 루틴과 캘린더의 앞날에서 빠져요. 지난 스티커는 남아요.",
   "routine_archive_detail_stuck": "오늘 붙인 스티커는 남고 내일부터 빠져요. 지난 스티커도 남아요.",
-  "routine_up": "{name} 위로",
-  "routine_down": "{name} 아래로",
   "routine_open_routine": "{name} 고치기",
   "routine_every_day": "매일",
   "routine_no_weekday": "요일 없이",

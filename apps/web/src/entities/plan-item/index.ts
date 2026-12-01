@@ -23,6 +23,12 @@ export {
 } from "./model/children.ts";
 export { categoryName } from "./model/category-name.ts";
 export { linksOf } from "./model/memo.ts";
+export {
+  orderQueryKey,
+  pendingOrder,
+  useListOrder,
+  type ListOrdering,
+} from "./model/list-order.ts";
 export { applyPending, type OverlayContext } from "./model/overlay.ts";
 export { WAITING_INPUT } from "./model/queries.ts";
 export { EMPTY_SNAPSHOT, type Snapshot } from "./model/snapshot.ts";

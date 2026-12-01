@@ -4,7 +4,6 @@ import { formatShort, formatShortWeekday, todayOf } from "~/shared/lib/dates.ts"
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { Badge, Item } from "~/shared/ui/index.ts";
 import { daysUntil, type EventCard as Card } from "../model/use-events.ts";
-import { TILE } from "./tile-group.tsx";
 
 /** `D-17`, `오늘`, or `진행 중` once a stretch of days has begun. */
 const waitingOf = (days: number): string =>
@@ -18,7 +17,7 @@ const waitingOf = (days: number): string =>
  * One line of the 다가오는 날 group (an event, an important plan or a red day), Avara's `item` with a `ui-badge`: the title,
  * under it the day or the days and how the preparing goes (`준비 3/4`, and how many of what is left is on no day yet), and
  * at the end how long to wait (`D-17`) on the kind's pale face in its ink (D71; a red day has no kind and its tag is the
- * tile's). A press opens the event's page.
+ * tile's). A press opens the event's page. It is the body of a line of the group's `ReorderList`, after its handle.
  */
 export function EventCard({ card, onOpen }: { readonly card: Card; readonly onOpen: () => void }) {
   const { key, title, category, day, lastDay, total, done, unplaced } = card;
@@ -33,22 +32,21 @@ export function EventCard({ card, onOpen }: { readonly card: Card; readonly onOp
         ? m.someday_event_prep_unplaced({ done, total, count: unplaced })
         : m.someday_event_prep({ done, total });
   return (
-    <li className={TILE}>
-      <Item
-        {...openerProps(key)}
-        aria-label={m.someday_event_open({ title })}
-        onClick={onOpen}
-        title={title}
-        description={preparing === undefined ? when : `${when} · ${preparing}`}
-        actions={
-          <Badge
-            variant="secondary"
-            className={category === undefined ? undefined : KIND_CHIP[category]}
-          >
-            {waitingOf(daysUntil(card, todayOf()))}
-          </Badge>
-        }
-      />
-    </li>
+    <Item
+      {...openerProps(key)}
+      aria-label={m.someday_event_open({ title })}
+      onClick={onOpen}
+      className="min-w-0 flex-1"
+      title={title}
+      description={preparing === undefined ? when : `${when} · ${preparing}`}
+      actions={
+        <Badge
+          variant="secondary"
+          className={category === undefined ? undefined : KIND_CHIP[category]}
+        >
+          {waitingOf(daysUntil(card, todayOf()))}
+        </Badge>
+      }
+    />
   );
 }

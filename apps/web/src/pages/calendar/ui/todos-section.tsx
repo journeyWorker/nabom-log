@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { MAX_CHILDREN, type ItemParent } from "@nabom/domain";
+import { childrenList, MAX_CHILDREN, type ItemParent } from "@nabom/domain";
 import { useEffect, useMemo, useRef } from "react";
 import {
   datedEntries,
@@ -7,13 +7,21 @@ import {
   placeAddress,
   placedAt,
   useChildren,
+  useListOrder,
   useScheduleActions,
   type Entry,
 } from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
-import { AddLine, Button, Pressable, SectionTitle, showToast } from "~/shared/ui/index.ts";
+import {
+  AddLine,
+  Button,
+  Pressable,
+  ReorderList,
+  SectionTitle,
+  showToast,
+} from "~/shared/ui/index.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 
 /** The parent a to-do of this row hangs on: the plan's chain (its first plan), or the day of a repeat. */
@@ -35,7 +43,8 @@ const whenOf = (item: PlanItem): string | undefined =>
  * The to-dos that hang on a plan or an event (`할 일`, `준비할 일` for an event): the head with how many are done, a line for
  * each (a circle, the title and, once it is put on a day, where; or `날짜에 놓기` while it has none), and at the end the line
  * to write the next. They are written with no day. Their checks are their own: the plan's circle and these never change each
- * other. An event whose to-dos are not all put has `남은 N개 하나씩 놓기`.
+ * other. An event whose to-dos are not all put has `남은 N개 하나씩 놓기`. They stand in the plan's order (D100): each is carried
+ * by its handle to another place, as the lines of every list are.
  *
  * To put one: from 600px the plan's page and the day's axis are on the screen together, so the line is held (`onHold`) and
  * a press on a free place of the axis puts it there; on a narrow window the small sheet of the day and the time opens.
@@ -56,7 +65,8 @@ export function TodosSection({
   const { columns } = useWindowClass();
   const navigate = useNavigate();
   const event = entry.category === "anniversary";
-  const items = kids.items ?? [];
+  const order = useListOrder(childrenList(entry.childKey));
+  const items = order.arrange(kids.items ?? [], (item) => item.id);
   const done = items.filter((item) => item.outcome === "done").length;
   const unplaced = useMemo(
     () => items.filter((item) => item.placement.kind === "someday" && item.outcome === "open"),
@@ -102,67 +112,81 @@ export function TodosSection({
           </span>
         )}
       </div>
-      <ul className="flex flex-col gap-seam">
-        {items.map((item) => {
-          const at = whenOf(item);
-          const checked = item.outcome === "done";
-          return (
-            <li
-              key={item.id}
-              data-held={heldId === item.id ? "" : undefined}
-              className={cx(
-                "flex min-h-row items-center gap-1 overflow-hidden rounded-chip first:rounded-t-group last:rounded-b-group",
-                heldId === item.id ? "selected-mark" : "bg-tile",
-              )}
-            >
-              <Pressable
-                aria-label={(checked ? m.plan_todo_done : m.plan_todo_open)({ title: item.title })}
-                onClick={() => toggle(item)}
-                className="flex size-target shrink-0 items-center justify-center rounded-full"
-              >
-                <KindCircle category={item.category} done={checked} />
-              </Pressable>
-              <div className="flex min-w-0 flex-1 flex-col py-2">
-                <span
-                  className={cx(
-                    "line-clamp-2 break-words text-body",
-                    checked ? "text-muted-foreground" : "text-foreground",
-                  )}
+      <div className="flex flex-col gap-seam">
+        <ReorderList
+          items={items}
+          keyOf={(item) => item.id}
+          nameOf={(item) => item.title}
+          onReorder={order.reorder}
+          className="gap-seam"
+          rowClassName={(item) =>
+            cx(
+              "min-h-row gap-1 overflow-hidden rounded-chip first:rounded-t-group",
+              heldId === item.id ? "selected-mark" : "bg-tile",
+            )
+          }
+        >
+          {(item) => {
+            const at = whenOf(item);
+            const checked = item.outcome === "done";
+            return (
+              <>
+                <Pressable
+                  aria-label={(checked ? m.plan_todo_done : m.plan_todo_open)({
+                    title: item.title,
+                  })}
+                  onClick={() => toggle(item)}
+                  className="flex size-target shrink-0 items-center justify-center rounded-full"
                 >
-                  {item.title}
-                </span>
-                {at !== undefined && (
-                  <Pressable
+                  <KindCircle category={item.category} done={checked} />
+                </Pressable>
+                <div className="flex min-w-0 flex-1 flex-col py-2">
+                  <span
+                    className={cx(
+                      "line-clamp-2 break-words text-body",
+                      checked ? "text-muted-foreground" : "text-foreground",
+                    )}
+                  >
+                    {item.title}
+                  </span>
+                  {at !== undefined && (
+                    <Pressable
+                      aria-label={m.plan_todo_place_aria({ title: item.title, action })}
+                      onClick={() => place([item])}
+                      className="tabular w-fit rounded-control text-left text-caption text-muted-foreground underline underline-offset-4"
+                    >
+                      {at}
+                    </Pressable>
+                  )}
+                </div>
+                {at === undefined && !checked && (
+                  <Button
+                    variant="ghost"
+                    size="touch"
                     aria-label={m.plan_todo_place_aria({ title: item.title, action })}
                     onClick={() => place([item])}
-                    className="tabular w-fit rounded-control text-left text-caption text-muted-foreground underline underline-offset-4"
                   >
-                    {at}
-                  </Pressable>
+                    {action}
+                  </Button>
                 )}
-              </div>
-              {at === undefined && !checked && (
-                <Button
-                  variant="ghost"
-                  size="touch"
-                  aria-label={m.plan_todo_place_aria({ title: item.title, action })}
-                  onClick={() => place([item])}
-                >
-                  {action}
-                </Button>
-              )}
-            </li>
-          );
-        })}
-        <AddLine
-          className="overflow-hidden rounded-chip bg-tile first:rounded-t-group last:rounded-b-group"
-          label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-          rows={items.length}
-          onAdd={(title) =>
-            !full && actions.addToSomeday({ title, category: "todo", parent: parentOf(entry) })
-          }
-        />
-      </ul>
+              </>
+            );
+          }}
+        </ReorderList>
+        <ul>
+          <AddLine
+            className={cx(
+              "overflow-hidden rounded-chip rounded-b-group bg-tile",
+              items.length === 0 && "rounded-t-group",
+            )}
+            label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+            rows={items.length}
+            onAdd={(title) =>
+              !full && actions.addToSomeday({ title, category: "todo", parent: parentOf(entry) })
+            }
+          />
+        </ul>
+      </div>
       {full && <p className="text-caption text-muted-foreground">{m.plan_todos_full()}</p>}
       {event && unplaced.length > 0 && (
         <Button variant="outline" size="touch" className="mt-2" onClick={() => place(unplaced)}>

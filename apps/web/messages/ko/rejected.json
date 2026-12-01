@@ -44,6 +44,7 @@
   "rejected_kind_routine_update": "루틴 고치기",
   "rejected_kind_routine_archive": "루틴 보관",
   "rejected_kind_routine_reorder": "루틴 순서 바꾸기",
+  "rejected_kind_list_reorder": "순서 바꾸기",
   "rejected_kind_sticker_create": "스티커 붙이기",
   "rejected_kind_sticker_delete": "스티커 떼기",
   "rejected_kind_rest_create": "쉬기 만들기",

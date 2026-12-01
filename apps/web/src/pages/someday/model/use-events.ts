@@ -63,7 +63,7 @@ const pageOf = (entry: Entry): NonNullable<EventCard["page"]> => ({
 });
 
 /**
- * The cards of the 이벤트 group, the nearest day first: the days that are coming (`useUpcomingDays`, the list the calendar
+ * The cards of the 이벤트 group, in the person's order (D100; the ones it does not name after them, the nearest first): the days that are coming (`useUpcomingDays`, the list the calendar
  * shows the first three of: events, important plans and red days of the next 30 days), and the events past them that
  * still have a to-do to do until their day has passed. A card is as the rows say now: the writes waiting on the device are
  * applied on top.
@@ -146,12 +146,19 @@ export const useEvents = () => {
         },
       ];
     });
-    return [...coming.days.map(ofDay), ...later.toSorted((a, b) => a.day.localeCompare(b.day))];
-  }, [coming.status, coming.days, beyond.data, preparing.data, pending, today]);
+    /* one order for the days that are coming (D100): the group, its sheet and the calendar's sheet */
+    return coming.order.arrange(
+      [...coming.days.map(ofDay), ...later.toSorted((a, b) => a.day.localeCompare(b.day))],
+      (card) => card.key,
+    );
+  }, [coming.status, coming.days, coming.order, beyond.data, preparing.data, pending, today]);
 
   const failed = coming.status === "error" || beyond.isError || preparing.isError;
   return {
     cards,
+    /** The nearest card by date, wherever it stands. */
+    nearestKey: coming.days[0]?.key,
+    order: coming.order,
     isError: cards === undefined && failed,
     retry: () => {
       coming.refetch();

@@ -63,6 +63,7 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 | `Todo Placed` | 날짜 없는 할 일을 날짜에 놓았을 때 | `has_time` |
 | `Todo Attached` | 할 일을 일정·이벤트에 묶었을 때 | `parent_kind`(`item`, `occurrence`) |
 | `Todo Detached` | 묶음에서 풀었을 때 | |
+| `List Reordered` | 하루, 언젠가, 일정에 묶인 할 일, 다가오는 날의 순서를 바꿨을 때 | `list_kind`: `day`, `someday`, `children`, `upcoming` |
 
 ### 루틴
 

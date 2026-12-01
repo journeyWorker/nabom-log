@@ -395,7 +395,8 @@ describe("app.offline.12: the server had already deleted the plan", () => {
       () => expect(within(day).queryByLabelText(m.day_row_done({ title: TITLE }))).toBeNull(),
       { timeout: 4000 },
     );
-    expect(within(day).queryByText(TITLE)).toBeNull();
+    /* the row folds shut as it is taken away (the list's 100ms) */
+    await waitFor(() => expect(within(day).queryByText(TITLE)).toBeNull());
     const sheet = await openStatus(user, m.sync_rejected({ count: 1 }), day);
     expect(
       within(sheet)

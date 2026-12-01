@@ -40,7 +40,7 @@ export function CalendarPage() {
   const beside = useWindowClass().size === "expanded";
   const [picking, setPicking] = useState(false);
   const [coming, setComing] = useState(false);
-  const { days: upcoming, status: upcomingStatus } = useUpcomingDays();
+  const { days: upcoming, ordered, order, status: upcomingStatus } = useUpcomingDays();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
   /* the title is the month that has most of the window, and it changes as the window moves */
@@ -171,7 +171,9 @@ export function CalendarPage() {
         <UpcomingSheet
           open={coming}
           onOpenChange={setComing}
-          days={upcoming}
+          days={ordered}
+          nearestKey={upcoming[0]?.key}
+          onReorder={order.reorder}
           onOpen={(day) => openDay(day.date)}
         />
         <MonthPicker

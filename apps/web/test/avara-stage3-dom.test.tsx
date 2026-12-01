@@ -48,8 +48,8 @@ describe("app.design.79: the order of 루틴 관리 and 감정 관리 is changed
     const [first, second, third] = rowNames();
     if (first === undefined || second === undefined || third === undefined)
       throw new Error("three routines");
-    await pressFocused(user, m.routine_down({ name: first }));
-    await pressFocused(user, m.routine_down({ name: first }));
+    await pressFocused(user, m.common_order_down({ name: first }));
+    await pressFocused(user, m.common_order_down({ name: first }));
     await waitFor(() => expect(rowNames().slice(0, 3)).toEqual([second, third, first]));
     await settle(300);
     const kept = mockState()
@@ -65,12 +65,12 @@ describe("app.design.79: the order of 루틴 관리 and 감정 관리 is changed
     const [glad, next, after] = rowNames();
     if (glad === undefined || next === undefined || after === undefined)
       throw new Error("three emotions");
-    await pressFocused(moods.user, m.record_down({ name: glad }));
+    await pressFocused(moods.user, m.common_order_down({ name: glad }));
     /* the row is the second now: its 위로 is there, and the focus is still on its 아래로 */
     expect(document.activeElement).toBe(
-      screen.getByRole("button", { name: m.record_down({ name: glad }) }),
+      screen.getByRole("button", { name: m.common_order_down({ name: glad }) }),
     );
-    await pressFocused(moods.user, m.record_down({ name: glad }));
+    await pressFocused(moods.user, m.common_order_down({ name: glad }));
     await waitFor(() => expect(rowNames().slice(0, 3)).toEqual([next, after, glad]));
     await settle(300);
     await openApp("/moods");
@@ -83,11 +83,11 @@ describe("app.design.79: the order of 루틴 관리 and 감정 관리 is changed
     await waitFor(() => expect(rowNames().length).toBeGreaterThanOrEqual(2));
     const [, second] = rowNames();
     if (second === undefined) throw new Error("two routines");
-    await pressFocused(user, m.routine_up({ name: second }));
+    await pressFocused(user, m.common_order_up({ name: second }));
     await waitFor(() => expect(rowNames()[0]).toBe(second));
-    expect(screen.queryByRole("button", { name: m.routine_up({ name: second }) })).toBeNull();
+    expect(screen.queryByRole("button", { name: m.common_order_up({ name: second }) })).toBeNull();
     expect(document.activeElement).toBe(
-      screen.getByRole("button", { name: m.routine_down({ name: second }) }),
+      screen.getByRole("button", { name: m.common_order_down({ name: second }) }),
     );
   }, 30_000);
 });

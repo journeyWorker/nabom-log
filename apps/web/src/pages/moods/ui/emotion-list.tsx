@@ -22,10 +22,7 @@ export function EmotionList({
       <ReorderList
         items={emotions}
         keyOf={(emotion) => emotion.id}
-        labels={{
-          up: (emotion) => m.record_up({ name: emotion.name }),
-          down: (emotion) => m.record_down({ name: emotion.name }),
-        }}
+        nameOf={(emotion) => emotion.name}
         onReorder={(order) => actions.reorderEmotions(order)}
         rowClassName="border-b border-border"
       >

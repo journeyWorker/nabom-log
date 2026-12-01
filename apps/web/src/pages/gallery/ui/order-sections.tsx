@@ -28,7 +28,7 @@ function ReorderCell() {
     <ReorderList
       items={rows}
       keyOf={(row) => row.id}
-      labels={{ up: (row) => `${row.name} up`, down: (row) => `${row.name} down` }}
+      nameOf={(row) => row.name}
       onReorder={(ids) => setRows(ids.flatMap((id) => rows.filter((row) => row.id === id)))}
       rowClassName="border-b border-border"
     >

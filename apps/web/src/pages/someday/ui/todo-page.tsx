@@ -105,11 +105,6 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
           onWriteSchedule={() => open({ to: "/someday/write/schedule" }, WRITE_SCHEDULE_OPENER)}
           onWriteEvent={(title) => open({ to: "/someday/write/event", search: { title } })}
           onPlace={place}
-          drag={{
-            grip: carry.grip,
-            body: carry.body,
-            carriedId: carry.floating?.item.id,
-          }}
         />
       </main>
       {carry.floating !== undefined && (

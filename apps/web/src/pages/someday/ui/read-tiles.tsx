@@ -1,6 +1,6 @@
 import { m } from "~/shared/i18n/index.ts";
 import { Button, Item, Skeleton } from "~/shared/ui/index.ts";
-import { TILE } from "./tile-group.tsx";
+import { TILE, TILE_ROWS } from "./tile-group.tsx";
 
 /**
  * The places of a group's lines while it is read, made of the line itself (`Item`), so a place is as tall as the line
@@ -20,7 +20,7 @@ export function WaitingTiles({
   readonly withAddLine?: boolean;
 }) {
   return (
-    <>
+    <ul className={TILE_ROWS}>
       {Array.from({ length: rows }, (_, row) => (
         <li key={row} aria-label={m.common_loading()} className={TILE}>
           <Item
@@ -37,7 +37,7 @@ export function WaitingTiles({
         </li>
       ))}
       {withAddLine && <li aria-hidden className={`${TILE} min-h-row`} />}
-    </>
+    </ul>
   );
 }
 
@@ -50,11 +50,11 @@ export function ReadFailedTile({
   readonly onRetry: () => void;
 }) {
   return (
-    <li role="alert" className={`${TILE} flex min-h-row items-center gap-2 pl-4 pr-1`}>
+    <div role="alert" className={`${TILE} flex min-h-row items-center gap-2 pl-4 pr-1`}>
       <span className="min-w-0 flex-1 text-label text-muted-foreground">{message}</span>
       <Button variant="ghost" size="touch" className="shrink-0 px-3" onClick={onRetry}>
         {m.day_reload()}
       </Button>
-    </li>
+    </div>
   );
 }

@@ -3,20 +3,21 @@ import { useBandOpen } from "../../model/use-band-open.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/shared/ui/index.ts";
+import { Pressable, ReorderList } from "~/shared/ui/index.ts";
+import { IconChevronUp } from "~/shared/ui/art/index.ts";
 import { PlanRow } from "../plan-row.tsx";
 
 /** How many plans with no time the band shows before the rest is `2개 더`. */
 export const BAND_ROWS = 3;
 
-/** The one fold of the band: the plans past the third. */
-const REST = "rest";
-
 /**
  * What has no time, over the axis, at its own height and cut by nothing: the routines, the plans over several days at the
- * head of the rows, the day's plans that have no time (three, and `N개 더` for the rest), and at the end the line to write a
- * new one. It is the head of the day's one scroll (`use-day-scroll.ts`), so what does not fit the screen is reached by
- * scrolling the day, and `N개 더` is the head of an `Accordion` that opens the rest under it in 200ms with what is below giving room (D40): a change the person made.
+ * head of the rows, the day's plans that have no time in the day's order (three, and `N개 더` for the rest), and at the end
+ * the line to write a new one. The rows are carried by their handles like the list's (`ReorderList`): the band is a part of
+ * the day's list, so a row moved here keeps the plans at a time, which are not in it, where they stand in the list
+ * (`reorderPart`). It is the head of the day's one scroll (`use-day-scroll.ts`), so what does not fit the screen is reached
+ * by scrolling the day, and `N개 더` opens the rest under the third row, what is below giving room (D40): a change the
+ * person made.
  */
 export function UntimedBand({
   ref,
@@ -24,21 +25,21 @@ export function UntimedBand({
   spans,
   rows,
   bonus,
-  slides,
   routines,
   foot,
   added,
   onToggle,
   onOpen,
   onDefer,
+  onReorder,
 }: {
   readonly ref: RefObject<HTMLDivElement | null>;
   readonly date: LocalDate;
   readonly spans: ReadonlyArray<Entry>;
+  /** The plans with no time, in the day's order. */
   readonly rows: ReadonlyArray<Entry>;
   /** The rows among them that are a plan done early for a later day (the acorn). */
   readonly bonus: (entry: Entry) => boolean;
-  readonly slides: number;
   /** The routines' lines (the place of the routine row: `routine-row` moves what is in it). */
   readonly routines: ReactNode;
   /** The line that writes a new one and what is said of the writes waiting. */
@@ -48,6 +49,8 @@ export function UntimedBand({
   readonly onToggle: (entry: Entry) => void;
   readonly onOpen: (entry: Entry) => void;
   readonly onDefer: (entry: Entry) => void;
+  /** The rows the band shows, in their new order. */
+  readonly onReorder: (keys: ReadonlyArray<string>) => Promise<boolean>;
 }) {
   const [all, setAll] = useBandOpen(date);
   const [seen, setSeen] = useState(added);
@@ -55,13 +58,11 @@ export function UntimedBand({
     setSeen(added);
     setAll(true);
   }
-  const first = rows.slice(0, BAND_ROWS);
-  const rest = rows.slice(BAND_ROWS);
+  const shown = all ? rows : rows.slice(0, BAND_ROWS);
+  const more = rows.length - BAND_ROWS;
   const row = (entry: Entry) => (
     <PlanRow
-      key={entry.key}
       entry={entry}
-      slides={slides}
       bonus={bonus(entry)}
       onToggle={onToggle}
       onOpen={onOpen}
@@ -71,28 +72,42 @@ export function UntimedBand({
   return (
     <div ref={ref} data-slot="untimed-band" className="px-page pb-2">
       {routines}
-      <ul data-slot="band-rows" className="flex flex-col">
-        {spans.map(row)}
-        {first.map(row)}
-      </ul>
-      {rest.length > 0 && (
-        <Accordion
-          type="single"
-          collapsible
-          value={all ? REST : ""}
-          onValueChange={(value) => setAll(value === REST)}
+      {/* a plan over several days heads the rows: it is in the list's order, and here it is the day's frame */}
+      {spans.length > 0 && (
+        <ul data-slot="band-spans" className="flex flex-col">
+          {spans.map((entry) => (
+            <li key={entry.key} className="flex items-center border-b border-border">
+              <span aria-hidden className="size-target shrink-0" />
+              {row(entry)}
+            </li>
+          ))}
+        </ul>
+      )}
+      <ReorderList
+        items={shown}
+        keyOf={(entry) => entry.key}
+        nameOf={(entry) => entry.title}
+        onReorder={onReorder}
+        slot="band-rows"
+        rowClassName="border-b border-border"
+      >
+        {row}
+      </ReorderList>
+      {/* the face of the app's fold (`AccordionTrigger`): the rest opens in the same list, so a row is carried past the third */}
+      {more > 0 && (
+        <Pressable
+          data-slot="band-more"
+          aria-expanded={all}
+          onClick={() => setAll(!all)}
+          className="flex min-h-row w-full items-center justify-between gap-3 rounded-chip text-left text-label font-bold text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <AccordionItem value={REST}>
-            <AccordionTrigger>
-              {all ? m.common_fold() : m.day_more_rows({ count: rest.length })}
-            </AccordionTrigger>
-            <AccordionContent>
-              <ul data-slot="band-rows" className="flex flex-col">
-                {rest.map(row)}
-              </ul>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+          {all ? m.common_fold() : m.day_more_rows({ count: more })}
+          <IconChevronUp
+            size={16}
+            aria-hidden
+            className={`shrink-0 transition-transform duration-base ease-enter motion-reduce:transition-none ${all ? "" : "rotate-180"}`}
+          />
+        </Pressable>
       )}
       {foot}
     </div>

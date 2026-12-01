@@ -32,7 +32,7 @@ export function Stage3Screen() {
         <ReorderList
           items={rows}
           keyOf={(row) => row}
-          labels={{ up: (row) => `${row} 위로`, down: (row) => `${row} 아래로` }}
+          nameOf={(row) => row}
           onReorder={(ids) => {
             window.order = { ids, times: (window.order?.times ?? 0) + 1 };
             setRows([...ids]);

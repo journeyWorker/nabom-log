@@ -471,18 +471,18 @@ scenario(
       <ReorderList
         items={["a", "b", "c"]}
         keyOf={(id) => id}
-        labels={{ up: (id) => `${id} up`, down: (id) => `${id} down` }}
+        nameOf={(id) => id}
         onReorder={() => undefined}
       >
         {(id) => <span>{id}</span>}
       </ReorderList>,
     );
-    const up = document.querySelector("[aria-label='b up'] path")?.getAttribute("d") ?? "";
-    const down = document.querySelector("[aria-label='b down'] path")?.getAttribute("d") ?? "";
+    const up = document.querySelector("[aria-label='b 위로'] path")?.getAttribute("d") ?? "";
+    const down = document.querySelector("[aria-label='b 아래로'] path")?.getAttribute("d") ?? "";
     expect(up).toContain("M12 19V5");
     expect(down).toContain("M12 5V19");
     expect(
-      document.querySelector("[aria-label='b up'] svg")?.getAttribute("class") ?? "",
+      document.querySelector("[aria-label='b 위로'] svg")?.getAttribute("class") ?? "",
     ).not.toContain("rotate");
   },
 );

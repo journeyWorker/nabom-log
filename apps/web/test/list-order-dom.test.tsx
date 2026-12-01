@@ -1,0 +1,54 @@
+// @vitest-environment jsdom
+import "./support/dom-env.ts";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, test } from "vite-plus/test";
+import { pendingOrder } from "~/entities/plan-item/index.ts";
+import type { OutboxRow } from "~/shared/outbox/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { ReorderList } from "~/shared/ui/index.ts";
+
+const row = (list: string, order: ReadonlyArray<string>, at: number): OutboxRow => ({
+  key: `k${at}`,
+  owner: "usr_t",
+  operation: "list-orders.reorder",
+  input: { list, order, today: "2026-12-01" },
+  createdAt: at,
+});
+
+const names = (): ReadonlyArray<string | undefined> =>
+  [...document.querySelectorAll<HTMLElement>("[data-slot=reorder-row]")].map(
+    (each) => each.dataset["name"],
+  );
+
+describe("schedule.list-order.16: an order made with no connection", () => {
+  test("schedule.list-order.16: the last order waiting on the device is the list's, one the rule refuses is not drawn, and one the device did not keep puts the rows back", async () => {
+    // two orders of the day waiting, and one of another list: the later of the day's is the one drawn
+    const waiting = [
+      row("day:2026-12-01", ["b", "a"], 1),
+      row("someday", ["x"], 2),
+      row("day:2026-12-01", ["c", "a", "b"], 3),
+    ];
+    expect(pendingOrder("day:2026-12-01", waiting)).toEqual(["c", "a", "b"]);
+    expect(pendingOrder("day:2026-12-02", waiting)).toBeUndefined();
+    // a name twice is refused by the server as by the rule here: it is not drawn, the order before it stays
+    expect(
+      pendingOrder("day:2026-12-01", [...waiting, row("day:2026-12-01", ["a", "a"], 4)]),
+    ).toEqual(["c", "a", "b"]);
+
+    // the device did not keep the write (`false`): the rows are back in the order the list was given
+    render(
+      <ReorderList
+        items={["a", "b", "c"]}
+        keyOf={(id) => id}
+        nameOf={(id) => id}
+        onReorder={async () => false}
+      >
+        {(id) => <span>{id}</span>}
+      </ReorderList>,
+    );
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: m.common_order_down({ name: "a" }) }));
+    });
+    expect(names()).toEqual(["a", "b", "c"]);
+  });
+});

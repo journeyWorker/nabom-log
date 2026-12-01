@@ -34,6 +34,7 @@ export const Event = {
   TodoPlaced: "Todo Placed",
   TodoAttached: "Todo Attached",
   TodoDetached: "Todo Detached",
+  ListReordered: "List Reordered",
 
   RoutineCreated: "Routine Created",
   RoutineUpdated: "Routine Updated",
@@ -124,6 +125,7 @@ export interface EventProps {
   [Event.TodoPlaced]: { readonly has_time: boolean };
   [Event.TodoAttached]: { readonly parent_kind: "item" | "occurrence" };
   [Event.TodoDetached]: Record<string, never>;
+  [Event.ListReordered]: { readonly list_kind: "day" | "someday" | "children" | "upcoming" };
 
   [Event.RoutineCreated]: { readonly weekday_count: number };
   [Event.RoutineUpdated]: { readonly changed_fields: ReadonlyArray<string> };

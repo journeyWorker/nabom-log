@@ -9,6 +9,7 @@ import {
   photosList,
   planItemsList,
   planSeriesExpand,
+  listOrdersList,
   profileGet,
   restPeriodsList,
   routinesList,
@@ -51,13 +52,14 @@ queryClient.getQueryCache().subscribe((event) => {
 
 /**
  * The reads a closed app shows: the plans and their repeats (the month, each day opened, the someday list, the to-dos
- * of a plan), the days, emotions and photos of a month, the routines, stickers and rests, the holidays, the growth
+ * of a plan) and the orders of the lists, the days, emotions and photos of a month, the routines, stickers and rests, the holidays, the growth
  * numbers, the profile and who is signed in. What else the app reads (the invites, the reports, the access keys, the
  * weather, the exports) is asked again when its screen opens, and is not kept.
  */
 const KEPT_READS: ReadonlySet<string> = new Set([
   planItemsList.name,
   planSeriesExpand.name,
+  listOrdersList.name,
   daysList.name,
   daysGet.name,
   emotionsList.name,

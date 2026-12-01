@@ -22,7 +22,8 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf, type Held } from "./support/screen.ts";
-import { nothingComing, VIEWER } from "./support/world.ts";
+import { nothingComing, unordered, VIEWER } from "./support/world.ts";
+import { SOMEDAY_LIST, UPCOMING_LIST } from "@nabom/domain";
 
 vi.mock("@tanstack/react-router", async (original) => ({
   ...(await original<typeof Router>()),
@@ -48,7 +49,7 @@ const htmlOf = (held: ReadonlyArray<Held>) =>
       onWriteEvent: noop,
       onPlace: noop,
     }),
-    [{ key: ["whoami"], data: VIEWER }, ...held],
+    [{ key: ["whoami"], data: VIEWER }, ...unordered(UPCOMING_LIST, SOMEDAY_LIST), ...held],
   );
 const list = (held: ReadonlyArray<Held>) => wordsOf(htmlOf(held));
 

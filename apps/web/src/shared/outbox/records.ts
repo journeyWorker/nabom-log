@@ -29,6 +29,7 @@ const KINDS: Readonly<Record<WriteName, Say>> = {
   "occurrences.move": m.rejected_kind_move,
   "occurrences.revert-move": m.rejected_kind_revert_move,
   "occurrences.record-time": m.rejected_kind_record_time,
+  "list-orders.reorder": m.rejected_kind_list_reorder,
   "feedback-reports.create": m.rejected_kind_feedback,
   "invites.create": m.rejected_kind_invite_create,
   "invites.delete": m.rejected_kind_invite_delete,
@@ -102,6 +103,10 @@ export const dateOfRecord = (row: Pick<RejectedRow, "operation" | "input">): str
       return textOf(input, "date");
     case "plan-series.create":
       return textOf(input, "start");
+    case "list-orders.reorder": {
+      const list = textOf(input, "list");
+      return list?.startsWith("day:") === true ? list.slice(4) : undefined;
+    }
     case "rest-periods.create":
       return textOf(input, "from");
     default:

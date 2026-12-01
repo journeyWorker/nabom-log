@@ -9,9 +9,11 @@ import {
   summarize,
   lengthPx,
   toPx,
+  useListOrder,
   useScheduleActions,
   type Entry,
 } from "~/entities/plan-item/index.ts";
+import { dayList, reorderPart } from "@nabom/domain";
 import { InstallGuide } from "~/features/install-guide/index.ts";
 import { DayWeather, PickRegion, RainBands, WeatherLines } from "~/features/weather/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
@@ -112,7 +114,11 @@ export function DayPage({
 
   /* the to-dos that hang on an event are named by it where they stand on a day (`생일 · 선물 고르기`) */
   const { entries: all, unplaced } = useNamedEntries(result.snapshot);
-  const { rows, bonus, lines, blocks, spans, untimed } = useDayLines(all, date);
+  const { rows, bonus, lines: asWritten, blocks, spans, untimed } = useDayLines(all, date);
+  /* the day's order (D100): the list and the band are the rows in it, the ones it does not name after them as written */
+  const order = useListOrder(dayList(date));
+  const lines = order.arrange(asWritten, (entry) => entry.key);
+  const bandRows = order.arrange(untimed, (entry) => entry.key);
   const summary = summarize(countedOn(rows, date), bonus);
   const slides = useSlideLength(lines);
   const deferred = lines.find((entry) => entry.key === deferKey);
@@ -125,7 +131,7 @@ export function DayPage({
   const first = toPx(Math.floor(firstSight(isToday, now, blocks) / 60) * 60);
   const dayRead = result.status === "success" || unreachable;
   /* the band and the axis are seen together once the day's plans and routines are read (or cannot be): until then their place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page keeps what is seen while it is read */
-  const settled = dayRead && (routines.status !== "pending" || !online);
+  const settled = dayRead && order.settled && (routines.status !== "pending" || !online);
   const [drawn, setDrawn] = useState(settled);
   if (settled && !drawn) setDrawn(true);
   const view = usePrefs((prefs) => prefs.dayView);
@@ -219,13 +225,20 @@ export function DayPage({
           ref={scroll.band}
           date={date}
           spans={spans}
-          rows={untimed}
+          rows={bandRows}
           bonus={early}
-          slides={slides}
           added={added}
           onToggle={toggle}
           onOpen={openEntry}
           onDefer={defer}
+          onReorder={(keys) =>
+            order.reorder(
+              reorderPart(
+                lines.map((entry) => entry.key),
+                keys,
+              ),
+            )
+          }
           routines={routineStrip}
           foot={foot}
         />
@@ -305,12 +318,12 @@ export function DayPage({
                   ref={scroll.band}
                   rows={lines}
                   bonus={early}
-                  slides={slides}
                   routines={routineStrip}
                   foot={foot}
                   onToggle={toggle}
                   onOpen={openEntry}
                   onDefer={defer}
+                  onReorder={order.reorder}
                 />
               )
             : timetable}

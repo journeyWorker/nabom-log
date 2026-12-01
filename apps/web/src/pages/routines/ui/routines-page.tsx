@@ -124,10 +124,7 @@ export function RoutinesPage() {
               <ReorderList
                 items={listed}
                 keyOf={(routine) => routine.id}
-                labels={{
-                  up: (routine) => m.routine_up({ name: routine.name }),
-                  down: (routine) => m.routine_down({ name: routine.name }),
-                }}
+                nameOf={(routine) => routine.name}
                 onReorder={(order) => actions.reorder(order)}
                 rowClassName="border-b border-border"
               >

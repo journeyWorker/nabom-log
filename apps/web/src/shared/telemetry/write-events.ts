@@ -7,7 +7,7 @@
  *
  * Only the shape of an input is read, never what the person wrote: a title or a note is `has_note`, a diary is its length.
  */
-import { kindOf, type Category } from "@nabom/domain";
+import { kindOf, listOf, type Category } from "@nabom/domain";
 import type { ApiError } from "../api/errors.ts";
 import type { WriteInput, WriteName } from "../api/operations.ts";
 import { Event, type ItemKind } from "./events.ts";
@@ -57,6 +57,8 @@ export const handlersOf = (track: Telemetry["track"]): Handlers => ({
   "occurrences.revert-move": (input) =>
     track(Event.PlanMoveReverted, { is_repeat: true, is_correction: input.correction === true }),
   "occurrences.record-time": () => track(Event.PlanTimeRecorded, { is_repeat: true }),
+  "list-orders.reorder": (input) =>
+    track(Event.ListReordered, { list_kind: listOf(input.list)?.kind ?? "day" }),
 
   // a report sent straight to the server is told by the feedback form; one kept on the device is told here
   "feedback-reports.create": (input) => track(Event.FeedbackSent, { feedback_kind: input.kind }),

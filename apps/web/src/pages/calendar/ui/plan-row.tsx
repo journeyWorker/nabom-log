@@ -8,7 +8,7 @@ import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconRepeat, PenArrow } from "~/shared/ui/art/index.ts";
-import { MotionRow, tiltOf } from "~/shared/ui/motion/index.ts";
+import { tiltOf } from "~/shared/ui/motion/index.ts";
 import { useJustChanged } from "../model/use-just-changed.ts";
 import { SWIPE_DISTANCE, useRowGestures } from "../model/use-row-gestures.ts";
 import { BonusMark, destinationOf, PostponedMark, ToggleMark } from "./row-mark.tsx";
@@ -20,8 +20,6 @@ export interface PlanRowProps {
   readonly onToggle: (entry: Entry) => void;
   readonly onOpen: (entry: Entry) => void;
   readonly onDefer: (entry: Entry) => void;
-  /** The length in seconds of the slide when the rows around this one move: a row added, or a row gone to its new time. */
-  readonly slides: number;
   /** The row says its time under its title (the day's list, where a plan at a time is a row too). */
   readonly withTime?: boolean;
 }
@@ -34,7 +32,8 @@ const variantOf = (key: string): 0 | 1 | 2 => (Math.abs(tiltOf(key)) % 3) as 0 |
 /**
  * One line of the day: the mark (dotted place, sticker, pen arrow or acorn), the title with its tags (in the day's list,
  * the time under it), and the way to the detail. A row that is 안함 also answers a left slide and a long hold with the
- * postponement sheet.
+ * postponement sheet. It is the body of a row of the day's `ReorderList`, after its handle: only the handle carries the
+ * row, so a slide or a hold of the body never changes the order.
  */
 export function PlanRow({
   entry,
@@ -42,7 +41,6 @@ export function PlanRow({
   onToggle,
   onOpen,
   onDefer,
-  slides,
   withTime = false,
 }: PlanRowProps) {
   const reduce = useReducedMotion() === true;
@@ -92,7 +90,7 @@ export function PlanRow({
   const clockId = `clock-${entry.key}`;
 
   return (
-    <MotionRow slides={slides} className="relative border-b border-border">
+    <div className="relative min-w-0 flex-1 self-stretch">
       <BonusMoment show={moment !== undefined} />
       {canDefer && (
         <motion.span
@@ -191,6 +189,6 @@ export function PlanRow({
           }
         />
       </motion.div>
-    </MotionRow>
+    </div>
   );
 }

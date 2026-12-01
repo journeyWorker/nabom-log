@@ -55,7 +55,11 @@ describe("이벤트 적기", () => {
     // the group shows the nearest three; the event 17 days away is in the sheet of all of them
     await user.click(await screen.findByRole("button", { name: m.someday_events_all() }));
     const row = within(await screen.findByRole("dialog")).getByRole("button", {
-      name: new RegExp("제주 여행"),
+      /* the row itself, not its 위로 and 아래로 */
+      name: (name) =>
+        name.startsWith("제주 여행") &&
+        name !== m.common_order_up({ name: "제주 여행" }) &&
+        name !== m.common_order_down({ name: "제주 여행" }),
     });
     expect(within(row).getByText(m.calendar_upcoming_away({ count: 17 }))).toBeDefined();
     const made = mockState().items.find((each) => each.title === "제주 여행");

@@ -3,7 +3,8 @@
  * keys are the ones the screens' own hooks use (`queryKeyOf` of their operation and input), so a screen drawn from them
  * is drawn from what it would read. What a test leaves out is an empty list.
  */
-import { DEFAULT_EMOTIONS } from "@nabom/domain";
+import { DEFAULT_EMOTIONS, SOMEDAY_LIST, UPCOMING_LIST } from "@nabom/domain";
+import { orderQueryKey } from "~/entities/plan-item/model/list-order.ts";
 import { stretchInput } from "~/entities/plan-item/model/queries.ts";
 import { EMOTIONS_INPUT, monthInput } from "~/entities/day-record/model/queries.ts";
 import { monthInput as insightInput } from "~/entities/insight/model/queries.ts";
@@ -65,8 +66,13 @@ export const nothingComing = (): ReadonlyArray<Held> => {
     { key: queryKeyOf(planItemsList, upcomingInput(today)), data: { items: [] } },
     { key: queryKeyOf(planItemsList, PREPARING_INPUT), data: { items: [] } },
     { key: queryKeyOf(holidaysList, HOLIDAYS_INPUT), data: { items: [] } },
+    ...unordered(UPCOMING_LIST, SOMEDAY_LIST),
   ];
 };
+
+/** Lists no order was given (D100): they stand as written. */
+export const unordered = (...lists: ReadonlyArray<string>): ReadonlyArray<Held> =>
+  lists.map((list) => ({ key: orderQueryKey(list), data: null }));
 
 const page = (items: ReadonlyArray<unknown> | undefined) => ({ items: items ?? [] });
 

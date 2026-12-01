@@ -61,8 +61,8 @@ export interface Tab {
     x: number,
     y: number,
   ) => Promise<void>;
-  /** A key pressed and let go, as the keyboard sends it (`Tab`, `Escape`): the browser does what the key does (Tab moves the focus). */
-  readonly key: (key: "Tab" | "Escape") => Promise<void>;
+  /** A key pressed and let go, as the keyboard sends it (`Tab`, `Escape`, `Enter`): the browser does what the key does (Tab moves the focus, Enter presses the button that has it). */
+  readonly key: (key: "Tab" | "Escape" | "Enter") => Promise<void>;
   /** A press of the mouse's main button at `x`, `y` (CSS pixels of the window): down, then up. */
   readonly click: (x: number, y: number) => Promise<void>;
   /** What the tab shows now, as a PNG of its window (`full`: the whole page, scrolled parts too). */
@@ -221,11 +221,20 @@ export const launchBrowser = async (): Promise<Browser> => {
           );
         },
         key: async (key) => {
-          const code = { Tab: 9, Escape: 27 }[key];
-          for (const type of ["rawKeyDown", "keyUp"] as const)
+          const code = { Tab: 9, Escape: 27, Enter: 13 }[key];
+          /* Enter is a key that types (`\r`): the browser presses the focused button only for a key down that carries it */
+          const text = key === "Enter" ? { text: "\r" } : {};
+          for (const type of [key === "Enter" ? "keyDown" : "rawKeyDown", "keyUp"] as const)
             await send(
               "Input.dispatchKeyEvent",
-              { type, key, code: key, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code },
+              {
+                type,
+                key,
+                code: key,
+                windowsVirtualKeyCode: code,
+                nativeVirtualKeyCode: code,
+                ...(type === "keyUp" ? {} : text),
+              },
               sessionId,
             );
         },

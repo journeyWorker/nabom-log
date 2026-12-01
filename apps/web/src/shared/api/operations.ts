@@ -12,6 +12,7 @@ import type {
   FeedbackReport,
   Invite,
   InviteRef,
+  ListOrder,
   MoveOccurrence,
   MovePlanItem,
   NewFeedbackReport,
@@ -25,6 +26,7 @@ import type {
   PlanItemRef,
   RecordOccurrenceTime,
   RecordTime,
+  ReorderList,
   RepeatPlanItem,
   RevertMove,
   RevertOccurrenceMove,
@@ -50,6 +52,12 @@ export const planSeriesExpand = read<ExpandInput, Page<Occurrence>>(
   "QUERY",
   () => "/v1/plan-series/expand",
   ({ from, to }) => ({ from, to }),
+);
+/** The orders a person gave the lists of the schedule (D100), by the list's name (`list-order.ts` of the plan items). */
+export const listOrdersList = read<ListInput, Page<ListOrder>>(
+  "list-orders.list",
+  "QUERY",
+  () => "/v1/list-orders",
 );
 export const invitesList = read<ListInput, Page<Invite>>(
   "invites.list",
@@ -193,6 +201,12 @@ const invitesCreate = write<NewInvite>(
   () => "/v1/invites",
   (i) => i,
 );
+const listOrdersReorder = write<ReorderList>(
+  "list-orders.reorder",
+  "POST",
+  () => "/v1/list-orders/reorder",
+  (i) => i,
+);
 const invitesDelete = write<InviteRef>("invites.delete", "DELETE", (i) => `/v1/invites/${i.id}`);
 
 /** Every write operation by name: the outbox stores a name and an input and finds the operation here. */
@@ -216,6 +230,7 @@ export const WRITE_OPERATIONS = {
   "occurrences.move": occurrencesMove,
   "occurrences.revert-move": occurrencesRevertMove,
   "occurrences.record-time": occurrencesRecordTime,
+  "list-orders.reorder": listOrdersReorder,
   "feedback-reports.create": feedbackReportsCreate,
   "invites.create": invitesCreate,
   "invites.delete": invitesDelete,

@@ -16,6 +16,7 @@ import {
   feedbackReportsList,
   insightsList,
   invitesList,
+  listOrdersList,
   photosList,
   planItemsList,
   planSeriesExpand,
@@ -32,6 +33,7 @@ const OVERLAID_READS: ReadonlySet<string> = new Set([
   emotionsList.name,
   planItemsList.name,
   planSeriesExpand.name,
+  listOrdersList.name,
   routinesList.name,
   restPeriodsList.name,
   stickersList.name,
@@ -57,6 +59,7 @@ const READS_BY_COLLECTION: Readonly<Record<string, ReadonlyArray<string>>> = {
   photos: [photosList.name, daysList.name, insightsList.name],
   "feedback-reports": [feedbackReportsList.name],
   invites: [invitesList.name],
+  "list-orders": [listOrdersList.name],
 };
 
 /** Whether the write `operation` can change what `query` shows. A write of a collection nobody listed here touches every read (the safe side). */

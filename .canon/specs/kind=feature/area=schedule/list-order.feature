@@ -451,3 +451,102 @@ Feature: schedule list-order
     Given 1440px의 낮은 창에서 저녁 질문이 하루의 아래에 떠 있고 하루 목록이 보이는 곳보다 길며 맨 위가 보인다
     When 언젠가 줄을 눌러 든다
     Then 목록 끝에 놓기 자리가 보이는 곳의 아래에 서되 저녁 질문 위에 서고, 그 가운데를 누르면 그 자리가 눌린다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:18:47Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.42
+  Scenario: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다
+    Given 390px에서 언젠가의 할 일을 보았고 기기에 그 읽기가 남은 뒤 앱을 다시 열었다
+    When 기기 시계를 한 시간 뒤로 돌린 뒤 그 할 일을 버리고, 앱을 연결된 채 다시 열고, 연결 없이 한 번 더 연다
+    Then 서버에 그 할 일이 없고 두 번 모두 언젠가에 그 할 일이 보이지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:18:54Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.43
+  Scenario: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다
+    Given 390px에서 언젠가의 할 일을 보았고 기기에 그 읽기가 남은 뒤 앱을 다시 열었다
+    When 기기 시계를 한 시간 뒤로 돌리고, 그사이 다른 기기에서 그 할 일이 버려진 뒤 앱을 다시 연다
+    Then 앱은 기기에 남은 읽기를 서버에 다시 물어 언젠가에 그 할 일이 보이지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:29:53Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F2
+  @schedule.list-order.45
+  Scenario: 낮은 폰(411×683)에서 키보드가 올라오면 주 머리와 주 띠가 200ms에 접혀 적는 줄이 목록 안에 다 보이고 키보드가 내려가면 돌아온다
+    Given 411×683에서 하루 목록 끝의 일정 추가 줄을 눌러 키보드가 올라와 창이 340px이다
+    When 키보드가 올라온 채 잠시 지난다
+    Then 목록 영역은 적는 줄 높이의 두 배 이상이고 적는 줄은 목록 안에 다 보인다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:30:42Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F2
+  @schedule.list-order.46
+  Scenario: 키보드가 내려가 저녁 질문이 목록 위로 돌아와도 포커스가 있는 적는 줄은 목록 안에 보인다
+    Given 411×866에서 저녁 질문이 목록 위에 서 있고 적는 줄에 포커스가 있어 키보드가 올라와 있다
+    When 키보드가 내려간다
+    Then 저녁 질문이 목록 위로 돌아오고 포커스가 있는 적는 줄은 목록 영역 안에 다 보인다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:31:17Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:happy
+  @flow:day-list-order.F2
+  @schedule.list-order.47
+  Scenario: 긴 하루 끝에 줄을 더하면 적는 줄을 보이게 하는 스크롤이 한 번에 뛰지 않고 부드럽게 이어진다
+    Given 859×898에서 화면보다 긴 하루의 끝 적는 줄에 제목을 쳤다
+    When Enter로 줄을 더한다
+    Then 목록은 한 번에 한 줄 높이로 뛰지 않고 여러 걸음으로 스크롤하며 적는 줄은 목록 안에 보인다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:31:40Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F6
+  @schedule.list-order.48
+  Scenario: 좁은 열(347px)에서 할 일을 든 안내 줄은 제목이 줄어들고 놓는 법과 그만두기는 다 보인다
+    Given 859×898 폴드 폭의 347px 하루 열에서 언젠가 줄을 들었다
+    When 안내 줄이 선다
+    Then 놓을 날짜나 자리를 눌러 주세요는 잘리지 않고 그만두기 앞에 서며 제목만 줄임표로 줄어든다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:31:59Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F6
+  @schedule.list-order.49
+  Scenario: 1280×744 태블릿의 목록 보기에서 할 일을 들어도 화면은 창 높이를 넘지 않고 안내 줄이 창 안에 있다
+    Given 1280×744 하루 탭 목록 보기에 줄이 창보다 많고 저녁 질문이 떠 있다
+    When 언젠가 줄을 든다
+    Then 문서 높이는 창 높이를 넘지 않고 안내 줄은 창 안에 있다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:32:42Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F1
+  @schedule.list-order.50
+  Scenario: 읽기가 늦게 닿는 날짜를 열면 보이는 첫 프레임부터 일정 추가 줄이 마지막 자리에 서 있다
+    Given 날짜의 읽기가 1.5초 늦게 닿는다
+    When 그 날짜를 연다
+    Then 하루가 보이는 첫 프레임부터 일정 추가 줄은 마지막 자리에서 1px 안에 있다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:47:22Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F1
+  @schedule.list-order.44
+  Scenario: 이 기기에 저장된 읽기가 없이 하루를 처음 열 때 순서 읽기가 계획 읽기보다 늦게 와도 줄은 저장된 순서의 자리에서 처음 보이고 그 뒤로 미끄러지지 않는다
+    Given 384px 하루 목록 보기를 이 기기에 저장된 읽기가 하나도 없이 열고, 그날 줄의 저장된 순서가 적은 순서와 다르며 순서 읽기가 계획 읽기보다 1.5초 늦게 온다
+    When 계획 읽기가 먼저 오고 이어서 순서 읽기가 와서 하루가 처음 보인다
+    Then 하루가 처음 보이는 프레임에 줄은 저장된 순서의 자리에 서 있고, 그 프레임부터 어느 줄도 적은 순서의 자리에서 저장된 자리로 미끄러지지 않는다

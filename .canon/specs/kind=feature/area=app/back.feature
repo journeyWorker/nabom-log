@@ -330,3 +330,25 @@ Feature: 열린 층과 뒤로가기
     Given 시험이 뒤로 단추의 확장을 싣는 브라우저를 DevTools 파이프로 묻는다
     When 브라우저가 답 없이 끝나거나, 끝나지 않고 답도 하지 않는다
     Then 묻기는 끝난 까닭이나 기다린 시간을 대며 곧바로 실패하고 시험 전체의 시간 한도까지 기다리지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:19:01Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F6
+  @app.back.31
+  Scenario: 앱 첫 화면 바로 다음의 쓰던 화면에 뒤로가 거의 한꺼번에 두 번 닿아도 적던 글은 기기에 남아 그 화면을 다시 열면 그대로다
+    Given 할 일 탭이 탭의 첫 화면이고 그 다음에 적던 이벤트 적기 화면이 있으며 제목에 길을 더 적었다
+    When 브라우저의 뒤로가 거의 한꺼번에 두 번 닿고 앱이 닫힌 뒤 이벤트 적기 화면을 다시 연다
+    Then 제목은 산책길이고 이전에 쓰던 내용이라는 줄이 보인다
+
+  # canon: {"schema":1,"at":"2026-12-01T21:29:12Z","actor":{"agent_id":"FixQAFinal","role":"implementer","session_id":"qa-final"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:sheet-back.F6
+  @app.back.32
+  Scenario: 쓰던 화면의 나가기 확인 창을 누르거나 폰의 뒤로로 닫으면 포커스가 입력 칸으로 돌아가지 않아 키보드가 다시 올라오지 않고 Esc로 닫으면 돌아간다
+    Given 쓰기 화면의 제목 칸에 글을 쳐 저장하지 않고 나갈까요가 열려 있다
+    When 돌아가기를 누르고, 다시 열어 Esc로 닫는다
+    Then 누른 뒤에는 포커스가 제목 칸에 있지 않고 글은 그대로이며, Esc로 닫은 뒤에는 포커스가 제목 칸에 돌아온다

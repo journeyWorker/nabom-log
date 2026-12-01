@@ -201,3 +201,5 @@ Source: `docs/reviews/qa/2026-12-01-release-2026.12.01-4.md` P2-2(에뮬레이�
 - `CloseWatcher`나 네이티브 `<dialog>`로 바꾸는 일. Safari가 지원한 뒤에 다시 본다.
 - 적던 것이 있는 시트에 나가기 확인을 더하는 일.
 - 서버와 계약. 웹만 바뀐다.
+
+Approved: 승상 2026-12-01T11:21:03Z — "위임: "나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해" (2026-11-29). brief 리뷰 docs/reviews/brief/sheet-back-round-1..3.json, 3라운드 P0/P1 0" (relayed by orchestrator nabom-log-OCO via ask) (code tree 5a15d838324799c569fc11bf02fc771b9296ffb3) (brief sha256:3b697860b75df69d42488543923a3274103b1d45417762befbc9d1ab59aeb721)

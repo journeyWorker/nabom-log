@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T11:31:19.332587Z",
+  "attachments": [
+    {
+      "path": "test-results/edge-drop/red-30-held.png",
+      "sha256": "a211392ff9d7a2c7cf5dae058243baf9b8a8a7e2708030927b1d37a0a2ee8b5c"
+    },
+    {
+      "case": "schedule.list-order.30: a row held still while its list scrolls > schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/edge-drop/red-30.xml",
+      "sha256": "20faf3c45643b7fc3ccba3e1b1783deec4841cd67f543aeda2f73f25bd0ada76"
+    }
+  ],
+  "code_tree": "be652081bbfa1d93bd508ab6c39a130b65604378",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/red-30.xml"
+  },
+  "evidence_sha": "1f198a64db25c88ca39567cc17c9c40ff4296bb8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 120,
+  "scenario_id": "schedule.list-order.30",
+  "schema": 1,
+  "staging_id": "f289faec",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

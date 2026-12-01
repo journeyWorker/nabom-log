@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="19.152757833">
+    <testsuite name="apps/web/test/day-order-read-browser.test.ts" timestamp="2026-12-01T12:11:59.801Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="19.152757833">
+        <testcase classname="apps/web/test/day-order-read-browser.test.ts" name="schedule.list-order.33: a day whose order is read late &gt; schedule.list-order.33: at 384px with the order read 1.5s late, the rows stand once in the day&apos;s order when another day is opened by the week strip (another page, then the same page) and by a swipe of it, and the day before&apos;s rows are not left standing" time="15.508564958">
+            <failure message="expected [ …(3) ] to have a length of 1 but got 3" type="AssertionError">
+AssertionError: expected [ …(3) ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ apps/web/test/day-order-read-browser.test.ts:128:29
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

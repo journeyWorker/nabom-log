@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T11:54:06.128629Z",
+  "attachments": [
+    {
+      "path": "test-results/edge-drop/red-31-steps.txt",
+      "sha256": "5d1aeb3a275ba50399119eb3f179ae4a83c722b5085801c84e3bedf029e59d9b"
+    },
+    {
+      "case": "schedule.list-order.31: what a read brings slides nothing > schedule.list-order.31: at 384px the line that adds stands still from the first frame the day is seen, and when another day is opened by the week strip (another page, then the same page) or by a swipe of it",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/edge-drop/red-31-32.xml",
+      "sha256": "fd0383db1834265a9ca1bbc2707bfd7c8a0c545cbc3885122cc06876285629a0"
+    }
+  ],
+  "code_tree": "6b668b9fa581b47bdffee34a27c706f74fade064",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/red-31-32.xml"
+  },
+  "evidence_sha": "1f198a64db25c88ca39567cc17c9c40ff4296bb8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "schedule.list-order.31",
+  "schema": 1,
+  "staging_id": "214b0f26",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

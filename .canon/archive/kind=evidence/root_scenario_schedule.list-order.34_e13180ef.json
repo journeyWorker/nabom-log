@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T12:18:17.363054Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.34: the third row of the folded card of the days that are coming > schedule.list-order.34: at 412px the third row of the folded card has 아래로, and Enter on it trades it with the fourth, which comes into the card with the focus on its 아래로, the reader told 4th of all, and nothing below the card moved",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/edge-drop/red-34.xml",
+      "sha256": "2bbef9c99a68f3b096424757af3c4ddafc456afd456b605a6c22a6f22010d2d6"
+    }
+  ],
+  "code_tree": "5956ab50675495079b9691f00a49ac5660191c84",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/red-34.xml"
+  },
+  "evidence_sha": "d4b684972c0a29426150c6fa7d57467df95ff89c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 125,
+  "scenario_id": "schedule.list-order.34",
+  "schema": 1,
+  "staging_id": "14dd8544",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

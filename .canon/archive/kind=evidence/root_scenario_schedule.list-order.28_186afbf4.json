@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T11:21:54.643452Z",
+  "attachments": [
+    {
+      "path": "test-results/edge-drop/red-28-held.png",
+      "sha256": "f24362b24ada9ab1f6d4ac94193bcce0e9c2bbfab89b4bf218dfaff560e7eeef"
+    },
+    {
+      "case": "schedule.list-order.28: a row carried to the edge of a long day > schedule.list-order.28: at 384px a day of 34 rows follows a finger held still at its foot, and the row is let go where it was seen, its last, in sight; held still at its head, it is let go first, in sight",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/edge-drop/red-28.xml",
+      "sha256": "f8dadfa1f327c0a72ce32d273955578f27549783a54de10a45e30d02cea03fb8"
+    }
+  ],
+  "code_tree": "80eeed845f9f323c99e1ec1a3af133113fcbbed3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/red-28.xml"
+  },
+  "evidence_sha": "1f198a64db25c88ca39567cc17c9c40ff4296bb8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 119,
+  "scenario_id": "schedule.list-order.28",
+  "schema": 1,
+  "staging_id": "2a4302ba",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T12:52:32.179227Z",
+  "attachments": [
+    {
+      "case": "a row of 언젠가 let go on the band > schedule.list-order.36: the row let go is lit with a fade that ends, and with a reduced motion it is lit at once without one (plan_5)",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/edge-drop/red-35-36.xml",
+      "sha256": "426cfbbd3ae936cb04186e337faf1abf8e2180fd2c5bbd94612ea74ac3bc53b4"
+    }
+  ],
+  "code_tree": "626448f787d72542bf1528bdb1dd399767445163",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/red-35-36.xml"
+  },
+  "evidence_sha": "7af60941920898360eee797da7b5de6f30e8e8e3",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 127,
+  "scenario_id": "schedule.list-order.36",
+  "schema": 1,
+  "staging_id": "5e1320a9",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

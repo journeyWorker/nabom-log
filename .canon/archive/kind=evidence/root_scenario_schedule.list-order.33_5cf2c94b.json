@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T12:12:10.300303Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.33: a day whose order is read late > schedule.list-order.33: at 384px with the order read 1.5s late, the rows stand once in the day's order when another day is opened by the week strip (another page, then the same page) and by a swipe of it, and the day before's rows are not left standing",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/edge-drop/red-33.xml",
+      "sha256": "ecdff496e27c3e20129da279fad04cd994d0f03d9c8c0fad3647edec00f72234"
+    }
+  ],
+  "code_tree": "3056899c10f80def3b6fb7332aa0546ed51e8aa2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/red-33.xml"
+  },
+  "evidence_sha": "e78d36c0790371d340dea285181392688ddc3018",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 124,
+  "scenario_id": "schedule.list-order.33",
+  "schema": 1,
+  "staging_id": "06a055a1",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

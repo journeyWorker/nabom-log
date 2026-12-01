@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="152" failures="0" errors="0" time="250.473819874">
+    <testsuite name="apps/web/test/avara-day-dom.test.tsx" timestamp="2026-12-01T13:54:16.666Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="6.391425">
+        <testcase classname="apps/web/test/avara-day-dom.test.tsx" name="app.design.75: the evening word is Ttottungi&apos;s card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n &gt; app.design.75: the evening word is Ttottungi&apos;s card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n" time="3.92136525">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/avara-day-dom.test.tsx" name="app.design.75: the days to come open from the calendar&apos;s head as the lines of the 할 일 tab&apos;s card: each day&apos;s title over its weekday, and D-n at the end (C-7) &gt; app.design.75: the days to come open from the calendar&apos;s head as the lines of the 할 일 tab&apos;s card: each day&apos;s title over its weekday, and D-n at the end (C-7)" time="1.53917525">
+        </testcase>
+        <testcase classname="apps/web/test/avara-day-dom.test.tsx" name="app.design.76: a day whose reads come late moves none of its lines: the evening word that comes after is over the foot, and a plan at four in the morning stays on the axis below the evening &gt; app.design.76: a day whose reads come late moves none of its lines: the evening word that comes after is over the foot, and a plan at four in the morning stays on the axis below the evening" time="0.925883875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-band-dom.test.tsx" timestamp="2026-12-01T13:54:16.668Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="2.030133291">
+        <testcase classname="apps/web/test/day-band-dom.test.tsx" name="band.fold.01: a band with four rows shows all four and no N개 더, and from five rows it folds to three (C-9) &gt; band.fold.01: a band with four rows shows all four and no N개 더, and from five rows it folds to three (C-9)" time="1.243152333">
+        </testcase>
+        <testcase classname="apps/web/test/day-band-dom.test.tsx" name="band.fold.02: the line over the axis names what it counts before the titles (C-6) &gt; band.fold.02: the line over the axis names what it counts before the titles (C-6)" time="0.771996125">
+        </testcase>
+        <testcase classname="apps/web/test/day-band-dom.test.tsx" name="band.fold.03: a routine with no weekday says 할 때마다, the word the chip that chooses it ends with (C-11) &gt; band.fold.03: a routine with no weekday says 할 때마다, the word the chip that chooses it ends with (C-11)" time="0.010858792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-dom.test.tsx" timestamp="2026-12-01T13:54:16.668Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="22.316670083">
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다 &gt; app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다" time="2.277906375">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다 &gt; app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다" time="1.147286042">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다 &gt; app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다" time="1.777607333">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다 &gt; app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다" time="2.975634708">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다 &gt; app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다" time="1.151775">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다 &gt; app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다" time="1.577592084">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다 &gt; app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다" time="2.171301208">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="일정 적기: the title&apos;s 완료 and a finger put on the calendar take the focus from the title, so the keyboard leaves the whole month in sight; nothing is made (QA P3-4 of 2026.12.01-1)" time="1.912665375">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.22: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다 &gt; app.calendar.22: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다" time="1.108043">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다 &gt; app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다" time="0.936464167">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="1.17847875">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="1.017203375">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="0.847405167">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다 &gt; app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다" time="0.231941334">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="a calendar that is chosen from says the month in its head once: that month&apos;s own line keeps its room and says nothing" time="0.943965875">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="the calendar tab says the month in its head once: the month in the window has its line&apos;s room and no name in it (C-17)" time="1.055788375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-first-read-dom.test.tsx" timestamp="2026-12-01T13:54:16.670Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="1.539133375">
+        <testcase classname="apps/web/test/day-first-read-dom.test.tsx" name="while the routines are still read the band and the axis are not seen, and they are seen together once they are" time="1.535253333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-fold-line-dom.test.tsx" timestamp="2026-12-01T13:54:16.670Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="3.138475041">
+        <testcase classname="apps/web/test/day-fold-line-dom.test.tsx" name="app.day.09: the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays &gt; app.day.09: the day is one scroll with the band over the axis: it opens on the axis past the band, whose line stands over it with what is done, pressing the line is back at the band, and what was written in the band stays" time="1.598463791">
+        </testcase>
+        <testcase classname="apps/web/test/day-fold-line-dom.test.tsx" name="app.day.22: a day with routines and nothing without a time folds to a line of the routines alone &gt; app.day.22: a day with routines and nothing without a time folds to a line of the routines alone" time="0.725320667">
+        </testcase>
+        <testcase classname="apps/web/test/day-fold-line-dom.test.tsx" name="app.day.28: the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with the word 펼치기 &gt; app.day.28: the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with the word 펼치기" time="0.808339916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-list-dom.test.tsx" timestamp="2026-12-01T13:54:16.671Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="17.725082792">
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다 &gt; schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다" time="2.828000166">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다 &gt; schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다" time="0.915886375">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.03: 목록의 줄은 동그라미로 해내고 누르면 상세가 열리며 왼쪽으로 밀면 미루기 시트가 열리고 일이 없는 날은 루틴 줄과 적는 줄만 있다 &gt; schedule.day-list.03: 목록의 줄은 동그라미로 해내고 누르면 상세가 열리며 왼쪽으로 밀면 미루기 시트가 열리고 일이 없는 날은 루틴 줄과 적는 줄만 있다" time="3.31039675">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.04: 달력 옆의 하루도 같은 목록이다 &gt; schedule.day-list.04: 달력 옆의 하루도 같은 목록이다" time="1.881288542">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다 &gt; schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다" time="1.887912417">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다 &gt; schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다" time="2.318767417">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다 &gt; schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다" time="2.954104958">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다 &gt; schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다" time="1.623988583">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-quiet-dom.test.tsx" timestamp="2026-12-01T13:54:16.671Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="2.194954834">
+        <testcase classname="apps/web/test/day-quiet-dom.test.tsx" name="a day that has not come &gt; its routines are dotted places that cannot be pressed, nothing says the day has not come, and there is no door to the look back" time="1.387681166">
+        </testcase>
+        <testcase classname="apps/web/test/day-quiet-dom.test.tsx" name="the routines&apos; line while a write waits with no connection &gt; the words come under the line when the press is made, and the circles stay" time="0.801986208">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-timeline-dom.test.tsx" timestamp="2026-12-01T13:54:16.671Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="23.686216084">
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day &gt; app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day" time="2.79603775">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today &gt; app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today" time="1.226967625">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00 &gt; app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00" time="1.549643833">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing &gt; app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing" time="1.166692833">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page &gt; app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page" time="1.947809875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더 &gt; app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더" time="1.76813625">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again &gt; app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again" time="1.475100667">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out &gt; app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out" time="1.01257775">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was &gt; app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was" time="1.109198459">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there &gt; app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there" time="0.762011583">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own &gt; app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own" time="0.786281333">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day &gt; app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day" time="1.787578542">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing &gt; app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing" time="1.002485083">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once &gt; app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once" time="0.936463209">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts &gt; app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts" time="0.779177334">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.29: a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan &gt; app.day.29: a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan" time="2.047142583">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there &gt; app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there" time="0.708296125">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.31: a day that has a plan has no `일정 넣기` on its axis &gt; app.day.31: a day that has a plan has no `일정 넣기` on its axis" time="0.819324875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-base-dom.test.tsx" timestamp="2026-12-01T13:54:16.673Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="8.211477041">
+        <testcase classname="apps/web/test/design-base-dom.test.tsx" name="app.design.12: what a person did before the new parts is done with them &gt; app.design.12: the row of a plan is checked from the day and the server has it done" time="3.868324292">
+        </testcase>
+        <testcase classname="apps/web/test/design-base-dom.test.tsx" name="app.design.12: what a person did before the new parts is done with them &gt; app.design.12: the sheet of 미루기 opens from a plan&apos;s detail and closes with Esc without moving the plan, and 내일 moves it" time="2.23451375">
+        </testcase>
+        <testcase classname="apps/web/test/design-base-dom.test.tsx" name="app.design.12: what a person did before the new parts is done with them &gt; app.design.12: the question before a deletion is answered with 취소 (nothing is deleted) and then with 삭제 (the plan is gone)" time="2.10143275">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-tabbar-dom.test.tsx" timestamp="2026-12-01T13:54:16.673Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="1.839865666">
+        <testcase classname="apps/web/test/design-tabbar-dom.test.tsx" name="app.design.20: C-405: the chosen tab is the selected face, not the filled green &gt; app.design.20: the lit tab is a pill with the selected face and the heaviest name, the other four are not, and no tab is filled with primary" time="1.835876167">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/event-write-dom.test.tsx" timestamp="2026-12-01T13:54:16.673Z" hostname="journeyMac16.local" tests="17" failures="0" errors="0" skipped="0" time="38.9887475">
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.05: a day pressed 17 days ahead and 적기 make the event, and its card says D-17" time="5.01357775">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.06: 적기 does not press with no title or with no day" time="2.67525025">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.26: a title with no day and a day with no title do not press 적기" time="1.639587625">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.20: two days pressed are the first and the last day of one event over several days" time="3.983170959">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.21: with several days chosen the repeat and the time do not press" time="1.54549275">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.22: every year from a day that has passed is a repeat that begins on that day" time="2.897918125">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.23: a time chosen is the time of the one day, and none is all day" time="2.78807125">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.27: a day before the first day is the new first day, not a stretch" time="2.094910417">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.28: the time put back to all day takes the end with it" time="2.699580375">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.29: 적기 makes the event, opens the 할 일 tab and says which day it was written on" time="1.902557042">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.30: a device that cannot keep the write leaves what was typed and 적기 pressable again" time="1.654710542">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.30: a device that cannot keep the write is told to PostHog, with the write and why" time="1.635994125">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.24: a title typed on the 이벤트 group&apos;s last line opens 이벤트 적기 with it" time="1.000366125">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.40: the days chosen are written over the calendar, and with several days the note is under the faded repeat and time" time="1.153080834">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.41: 적기 is in the bar at the foot, the form&apos;s own button, not in the flow of the form" time="0.965300708">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.42: the line after an event is written has 되돌리기, which takes the event back" time="2.64451925">
+        </testcase>
+        <testcase classname="apps/web/test/event-write-dom.test.tsx" name="이벤트 적기 &gt; app.todo.42: and the line after a repeat is written takes the whole repeat back" time="2.690233667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-dom.test.tsx" timestamp="2026-12-01T13:54:16.675Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.28610825">
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.16: an order made with no connection &gt; schedule.list-order.16: the last order waiting on the device is the list&apos;s, one the rule refuses is not drawn, and one the device did not keep puts the rows back" time="0.183024667">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.18: the keyboard&apos;s way where it has no way &gt; schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it moves one place, the red day giving way as to a finger; 위로 brings it back" time="0.063289875">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.20: a red day next to the one row that can move &gt; schedule.list-order.20: with one event and one red day, the event has 아래로 and it puts the red day first, then 위로 brings it back" time="0.013954333">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.21: a move by a button is said and seen &gt; schedule.list-order.21: after 아래로 a reader hears the row&apos;s new place among all and the row is scrolled into sight" time="0.019687583">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.29: a list of one row &gt; schedule.list-order.29: a row alone has no handle and no buttons, unless it can be carried out of its list" time="0.004648542">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/place-screen-dom.test.tsx" timestamp="2026-12-01T13:54:16.675Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="26.494450583">
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다 &gt; app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다" time="2.585965042">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다 &gt; app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다" time="4.671174375">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다 &gt; app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다" time="2.808193">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다 &gt; app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다" time="3.250280542">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다 &gt; app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다" time="2.644092041">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다 &gt; app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다" time="1.118218625">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다 &gt; app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다" time="1.410317084">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다 &gt; app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다" time="1.275793125">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다 &gt; app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다" time="1.051926042">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다 &gt; app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다" time="1.948358084">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.12: 시각 이름 위쪽이나 아래쪽을 누르면 이름이 가리키는 줄의 시각에 놓이고 하루 보기와 같다 &gt; app.place.12: 시각 이름 위쪽이나 아래쪽을 누르면 이름이 가리키는 줄의 시각에 놓이고 하루 보기와 같다" time="3.711400292">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다 &gt; app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다" time="0.012618167">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/plan-page-dom.test.tsx" timestamp="2026-12-01T13:54:16.678Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="20.930088292">
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다 &gt; app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다" time="4.212784833">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다 &gt; app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다" time="2.716580417">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다 &gt; app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다" time="2.831859292">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다 &gt; app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다" time="2.26838925">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다 &gt; app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다" time="1.996161333">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다 &gt; app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다" time="2.327913875">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.08: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다 &gt; app.plan.08: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다" time="1.80545675">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다 &gt; app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다" time="2.766324584">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabs-dom.test.tsx" timestamp="2026-12-01T13:54:16.679Z" hostname="journeyMac16.local" tests="27" failures="0" errors="0" skipped="0" time="32.189687375">
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit &gt; app.tabs.01: the app opens on the day tab at today, with five tabs in their order and the day lit" time="1.806296166">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.02: a tab&apos;s name is never cut: the bar grows with the text and a name breaks at its space &gt; app.tabs.02: a tab&apos;s name is never cut: the bar grows with the text and a name breaks at its space" time="0.762473791">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.03: the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen &gt; app.tabs.03: the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen" time="5.883072084">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.04: on a screen where a person writes the bar goes 90px down and out, cannot be reached and takes no room, and comes back 100ms after it is gone &gt; app.tabs.04: on a screen where a person writes the bar goes 90px down and out, cannot be reached and takes no room, and comes back 100ms after it is gone" time="4.281344">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab &gt; app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab" time="1.304611375">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.06: what a tab kept is not kept for the next launch: the app closed and opened again opens the day tab at today &gt; app.tabs.06: what a tab kept is not kept for the next launch: the app closed and opened again opens the day tab at today" time="1.654193209">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.07: a tab keeps how far it was scrolled and goes back to it &gt; app.tabs.07: a tab keeps how far it was scrolled and goes back to it" time="0.879475583">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month &gt; app.tabs.08: the calendar tab pressed while it stands on another month goes back to this month" time="0.949224167">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.09: the tab that stands pressed at its first screen moves nothing: no new place in the history, no new address &gt; app.tabs.09: the tab that stands pressed at its first screen moves nothing: no new place in the history, no new address" time="1.118946709">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.10: the day tab pressed on another day goes back to today, and a screen that was scrolled goes to its top &gt; app.tabs.10: the day tab pressed on another day goes back to today, and a screen that was scrolled goes to its top" time="0.776614291">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.11: the growth tab has the month&apos;s numbers and no photos, the album has the days kept and no numbers &gt; app.tabs.11: the growth tab has the month&apos;s numbers and no photos, the album has the days kept and no numbers" time="0.63472975">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.12: a month of the album with nothing kept has one line and nothing else &gt; app.tabs.12: a month of the album with nothing kept has one line and nothing else" time="0.610307583">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.13: an entered screen has the way back as an arrow at its left, never a chevron &gt; app.tabs.13: an entered screen has the way back as an arrow at its left, never a chevron" time="3.116091708">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.14: a screen opened by its address has its way back to the place above it &gt; app.tabs.14: a screen opened by its address has its way back to the place above it" time="0.989758625">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.15: the back key goes to the tab that was before: calendar, growth, album and back twice &gt; app.tabs.15: the back key goes to the tab that was before: calendar, growth, album and back twice" time="0.958076458">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.16: the last line of a screen keeps the bar&apos;s height, its distance from the foot and 16px clear &gt; app.tabs.16: the last line of a screen keeps the bar&apos;s height, its distance from the foot and 16px clear" time="0.655771833">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.17: the room under the last line and the bar itself both stand on the phone&apos;s safe area &gt; app.tabs.17: the room under the last line and the bar itself both stand on the phone&apos;s safe area" time="0.655588666">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.18: from 840px the tabs stand beside the screen in a column and there is no bar under it &gt; app.tabs.18: from 840px the tabs stand beside the screen in a column and there is no bar under it" time="0.839210166">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.19: folding and unfolding changes where the tabs stand and not which one is lit &gt; app.tabs.19: folding and unfolding changes where the tabs stand and not which one is lit" time="0.92418925">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.20: a screen entered from a tab keeps that tab lit, and the tab keeps it as what it last showed &gt; app.tabs.20: a screen entered from a tab keeps that tab lit, and the tab keeps it as what it last showed" time="0.738298208">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.21: the gear opens the settings, and the settings are one screen with what the menu held: the routines, the emotions, the reports, the way out and in, the sign-out &gt; app.tabs.21: the gear opens the settings, and the settings are one screen with what the menu held: the routines, the emotions, the reports, the way out and in, the sign-out" time="0.659063542">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.22: from 840px the gear is at the foot of the side navigation 16px under the top, the head does not draw it twice, and the side navigation comes first in the Tab order &gt; app.tabs.22: from 840px the gear is at the foot of the side navigation 16px under the top, the head does not draw it twice, and the side navigation comes first in the Tab order" time="0.58241">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.23: from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes &gt; app.tabs.23: from 840px a form opens beside the side navigation: the column and the screen stay where they were, only the bar under the screen goes" time="0.664313792">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.24: the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end &gt; app.tabs.24: the order of a list is changed by an arrow up and an arrow down, and a row of a list has no mark at its end" time="0.019015583">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.25: a month of the album is named once, in the head: another month that follows is named &gt; app.tabs.25: a month of the album is named once, in the head: another month that follows is named" time="0.017552708">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.26: the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab&apos;s icon is a sun &gt; app.tabs.26: the cards of the growth tab are tiles, a chosen segment is the card face with a 2px ink line, and the day tab&apos;s icon is a sun" time="0.68870125">
+        </testcase>
+        <testcase classname="apps/web/test/tabs-dom.test.tsx" name="app.tabs.27: in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen &gt; app.tabs.27: in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen" time="0.012282542">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/todo-tab-dom.test.tsx" timestamp="2026-12-01T13:54:16.681Z" hostname="journeyMac16.local" tests="25" failures="0" errors="0" skipped="0" time="42.511304667">
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.01: three titles and three Enters make three lines at the end, and no screen asks for a day" time="4.934091792">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.02: an empty title and Enter does nothing" time="2.399437208">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 언젠가 group &gt; app.todo.03: the circle does it in place: the line stays as a done line, and the circle takes it back" time="3.779641625">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the toast of a done to-do &gt; app.todo.25: it says 해냈어요 with 되돌리기, no word of today, and 되돌리기 gives the line back" time="3.923564708">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 루틴 group &gt; app.todo.07: a routine added from the group stands in it, and a press opens its settings" time="2.698320417">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.09: a note saved on the page is the first line under the title in the list" time="1.527804833">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do&apos;s page &gt; app.todo.10: the address of a to-do that is gone says so in one line, and the way back is the list" time="0.969437917">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.11: at 802px the list stays and a routine&apos;s form stands beside it, with the tabs under" time="0.899121708">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab in a window of two columns &gt; app.todo.12: a title being typed is still there when the window is folded and unfolded" time="1.22481825">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.14: from 840px the list is the left column and the place of a to-do the right one, with the 루틴 group in the list; from 600 to 839px the tab is one column, and a page that opens is the whole screen" time="2.778504334">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the 할 일 tab&apos;s two columns &gt; app.todo.15: the line that writes a to-do and the pill of a to-do draw one mark each: the field has no ring of its own and the pill is the tile&apos;s face on the card" time="0.979888167">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.16: a routine&apos;s 저장 is in the foot from the first look, not enabled until something is changed, and 쉬기 and 보관 do not move when it is" time="0.872066542">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the form of a routine &gt; app.todo.17: the name&apos;s letters are counted as they are typed, and a ninth says so in its place at once" time="1.023549959">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.31: a name typed on the emotions&apos; last line opens the form that adds one, with the name" time="0.609944083">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.32: a name typed on the access keys&apos; last line opens the page that makes one, with the name; the list says nothing of there being none" time="0.615183333">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.33: a to-do typed on the unplaced to-dos&apos; last line beside the day is written with no day" time="1.428113833">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the line to write on, at the end of every list that can take one &gt; app.todo.34: the preparing of an event is written on its page&apos;s last line, hanging on the event" time="1.416533708">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do done where it is (D69) &gt; app.todo.35: it is not on today&apos;s day, in its plan or as an acorn, and it stays on the list" time="1.812781958">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="a to-do done where it is (D69) &gt; app.todo.36: the to-dos done on earlier visits are folded at the end of the lines as 해낸 것 N개, and the circle of one takes it back" time="1.72847525">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.38: the group is 다가오는 날 with the nearest three, and 다가오는 날 모두 보기 opens the sheet of all of them" time="0.939993583">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.38: with three or fewer days that are coming there is no 모두 보기" time="0.830773208">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.39: the same job is one line: no 이벤트 적기 pill and no 루틴 추가 button, only the lines at the end, and the routine line stops at 8" time="0.896706875">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.43: a routine with no name or no weekday has 추가 faded and not pressable, and the line over it says which" time="0.939229625">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="다가오는 날 group, 이벤트 적기 and the lines that write &gt; app.todo.44: a to-do put off from a day keeps its two lines when it is done: the line does not get lower and the ones under it stay" time="1.693398083">
+        </testcase>
+        <testcase classname="apps/web/test/todo-tab-dom.test.tsx" name="the tab&apos;s first read &gt; a group under one that is still read waits for it: the lines that come move nothing that is seen (C-1, D40)" time="1.580119209">
+        </testcase>
+    </testsuite>
+</testsuites>

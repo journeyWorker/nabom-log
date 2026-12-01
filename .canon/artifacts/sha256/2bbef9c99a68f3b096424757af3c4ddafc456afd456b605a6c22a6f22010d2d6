@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="7.02187225">
+    <testsuite name="apps/web/test/upcoming-card-order-browser.test.ts" timestamp="2026-12-01T12:17:46.013Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="7.02187225">
+        <testcase classname="apps/web/test/upcoming-card-order-browser.test.ts" name="schedule.list-order.34: the third row of the folded card of the days that are coming &gt; schedule.list-order.34: at 412px the third row of the folded card has 아래로, and Enter on it trades it with the fourth, which comes into the card with the focus on its 아래로, the reader told 4th of all, and nothing below the card moved" time="4.923944042">
+            <failure message="expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/test/upcoming-card-order-browser.test.ts:53:61
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T13:54:43.789435Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.31: what a read brings slides nothing > schedule.list-order.31: at 384px the line that adds stands still from the first frame the day is seen, and when another day is opened by the week strip (another page, then the same page) or by a swipe of it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/edge-drop/green-31-36.xml",
+      "sha256": "f593189d774a94d2b81150a4a3b003de7822d9f2c7c79685db78ec011b79d866"
+    }
+  ],
+  "code_tree": "d09682dccba7b97d2cbc376433c4ef70993414f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/green-31-36.xml"
+  },
+  "evidence_sha": "0fa1e8160a4438e1b2021130203c997732ab8cc6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 131,
+  "scenario_id": "schedule.list-order.31",
+  "schema": 1,
+  "staging_id": "9279e91e",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

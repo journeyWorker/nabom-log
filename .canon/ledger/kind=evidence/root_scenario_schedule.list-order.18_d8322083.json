@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T13:54:23.185102Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.18: the keyboard's way where it has no way > schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it moves one place, the red day giving way as to a finger; 위로 brings it back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/edge-drop/green-dom.xml",
+      "sha256": "b34d8adc8fdec989795450fee37fb5b81fcfad39da8f2f23297b690c96714f50"
+    }
+  ],
+  "code_tree": "d09682dccba7b97d2cbc376433c4ef70993414f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/green-dom.xml"
+  },
+  "evidence_sha": "0fa1e8160a4438e1b2021130203c997732ab8cc6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 128,
+  "scenario_id": "schedule.list-order.18",
+  "schema": 1,
+  "staging_id": "7561de7b",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

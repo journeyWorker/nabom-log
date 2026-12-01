@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="2" errors="0" time="10.923506708">
+    <testsuite name="apps/web/test/day-follow-browser.test.ts" timestamp="2026-12-01T11:52:41.505Z" hostname="journeyMac16.local" tests="2" failures="2" errors="0" skipped="0" time="10.923506708">
+        <testcase classname="apps/web/test/day-follow-browser.test.ts" name="schedule.list-order.31: what a read brings slides nothing &gt; schedule.list-order.31: at 384px the line that adds stands still from the first frame the day is seen, and when another day is opened by the week strip (another page, then the same page) or by a swipe of it" time="5.363837209">
+            <failure message="expected 294 to be less than 0.5" type="AssertionError">
+AssertionError: expected 294 to be less than 0.5
+ ❯ apps/web/test/day-follow-browser.test.ts:96:29
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-follow-browser.test.ts" name="schedule.list-order.32: what the person does still slides &gt; schedule.list-order.32: at 384px a line written makes the line that adds slide down in about 200ms and a row moved down slides to its place; at 1440×1400 (the day does not scroll) a row of 언젠가 put at the end and taken back (되돌리기) gives the room back, the line that adds sliding up" time="3.05569375">
+            <failure message="expected 320 to be less than 300" type="AssertionError">
+AssertionError: expected 320 to be less than 300
+ ❯ apps/web/test/day-follow-browser.test.ts:145:65
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="7" errors="0" time="171.190221834">
+    <testsuite name="apps/web/test/day-edge-drop-browser.test.ts" timestamp="2026-12-01T12:51:51.680Z" hostname="journeyMac16.local" tests="7" failures="7" errors="0" skipped="0" time="171.190221834">
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a row of 언젠가 let go on the band &gt; schedule.list-order.35: a row let go on the folded band opens it out, stands last in it, and the day is scrolled to it and marks it (plan_1)" time="16.153157708">
+            <failure message="expected 524 to be greater than or equal to 619" type="AssertionError">
+AssertionError: expected 524 to be greater than or equal to 619
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:67:23
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a row of 언젠가 let go on the band &gt; schedule.list-order.35: the outline of the place comes and goes by growing, and the axis under it is moved a little at each frame, not by its whole height at one (plan_2)" time="15.577302542">
+            <failure message="expected 52 to be less than 30" type="AssertionError">
+AssertionError: expected 52 to be less than 30
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:109:32
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a row of 언젠가 let go on the band &gt; schedule.list-order.36: the row let go is lit with a fade that ends, and with a reduced motion it is lit at once without one (plan_5)" time="36.145516542">
+            <failure message="Error: never true: document.querySelector(&quot;[data-slot=band-rows] [data-arrived]&quot;) !== null
+    at ask (&lt;anonymous&gt;:1:248)" type="Error">
+Error: Error: never true: document.querySelector(&quot;[data-slot=band-rows] [data-arrived]&quot;) !== null
+    at ask (&lt;anonymous&gt;:1:248)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:194:17
+ ❯ lit apps/web/test/day-edge-drop-browser.test.ts:120:7
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:142:19
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a to-do in hand on the day&apos;s list (the hold of 날짜에 놓기) &gt; schedule.list-order.35: with a row of 언젠가 in hand the end of the list is a place to press, and click puts it there, scrolled to and marked (J-5)" time="31.020550542">
+            <failure message="Error: never true: document.querySelector(&quot;[data-slot=drop-end]&quot;)?.tagName === &quot;BUTTON&quot; &amp;&amp; document.querySelector(&quot;[data-slot=drop-end]&quot;).getBoundingClientRect().height &gt;= 48
+    at ask (&lt;anonymous&gt;:1:332)" type="Error">
+Error: Error: never true: document.querySelector(&quot;[data-slot=drop-end]&quot;)?.tagName === &quot;BUTTON&quot; &amp;&amp; document.querySelector(&quot;[data-slot=drop-end]&quot;).getBoundingClientRect().height &gt;= 48
+    at ask (&lt;anonymous&gt;:1:332)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:194:17
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:178:7
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a to-do in hand on the day&apos;s list (the hold of 날짜에 놓기) &gt; schedule.list-order.35: with a row of 언젠가 in hand the end of the list is a place to press, and Enter puts it there, scrolled to and marked (J-5)" time="27.944513833">
+            <failure message="Error: never true: document.querySelector(&quot;[data-slot=drop-end]&quot;)?.tagName === &quot;BUTTON&quot; &amp;&amp; document.querySelector(&quot;[data-slot=drop-end]&quot;).getBoundingClientRect().height &gt;= 48
+    at ask (&lt;anonymous&gt;:1:332)" type="Error">
+Error: Error: never true: document.querySelector(&quot;[data-slot=drop-end]&quot;)?.tagName === &quot;BUTTON&quot; &amp;&amp; document.querySelector(&quot;[data-slot=drop-end]&quot;).getBoundingClientRect().height &gt;= 48
+    at ask (&lt;anonymous&gt;:1:332)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:194:17
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:178:7
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="the end of a day&apos;s list longer than the screen &gt; schedule.list-order.35: a row of 언젠가 carried over it has the outline of its place in sight (QA5 P2-2)" time="14.602820125">
+            <failure message="expected 719 to be less than or equal to 520" type="AssertionError">
+AssertionError: expected 719 to be less than or equal to 520
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:254:26
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="the end of a day&apos;s list longer than the screen &gt; schedule.list-order.35: a row of 언젠가 in hand has the place to press in sight, and pressing it puts the row last (QA5 P2-2)" time="29.735750375">
+            <failure message="Error: never true: document.querySelector(&quot;[data-slot=drop-end]&quot;)?.tagName === &quot;BUTTON&quot; &amp;&amp; document.querySelector(&quot;[data-slot=drop-end]&quot;).getBoundingClientRect().height &gt;= 48
+    at ask (&lt;anonymous&gt;:1:332)" type="Error">
+Error: Error: never true: document.querySelector(&quot;[data-slot=drop-end]&quot;)?.tagName === &quot;BUTTON&quot; &amp;&amp; document.querySelector(&quot;[data-slot=drop-end]&quot;).getBoundingClientRect().height &gt;= 48
+    at ask (&lt;anonymous&gt;:1:332)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:194:17
+ ❯ apps/web/test/day-edge-drop-browser.test.ts:269:5
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

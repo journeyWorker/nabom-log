@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "EdgeDrop",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T13:54:31.331351Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.28: a row carried to the edge of a long day > schedule.list-order.28: at 384px a day of 34 rows follows a finger held still at its foot, and the row is let go where it was seen, its last, in sight; held still at its head, it is let go first, in sight",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/edge-drop/green-28-30.xml",
+      "sha256": "1e5ca7219b84e0b0ee300fbfd5b1149b158d88509cff1ca301a257e9d29e4f0a"
+    }
+  ],
+  "code_tree": "d09682dccba7b97d2cbc376433c4ef70993414f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/edge-drop/green-28-30.xml"
+  },
+  "evidence_sha": "0fa1e8160a4438e1b2021130203c997732ab8cc6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 129,
+  "scenario_id": "schedule.list-order.28",
+  "schema": 1,
+  "staging_id": "60668dc3",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

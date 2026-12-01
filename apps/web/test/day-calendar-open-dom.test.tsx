@@ -26,7 +26,7 @@ useApp();
 const LABEL = 32;
 const TILE = 72;
 const GAP = 3;
-const WINDOW = 412;
+const WINDOW = 380;
 
 const cellOf = (date: LocalDate): HTMLElement => {
   const cell = document.querySelector<HTMLElement>(`[data-date="${date}"]`);

@@ -274,7 +274,7 @@ describe("app.calendar.14: a day is chosen from the same calendar", () => {
       };
     })()`);
     expect(Math.round(seen.tile)).toBe(72);
-    expect(Math.round(seen.windowHeight)).toBe(412);
+    expect(Math.round(seen.windowHeight)).toBe(380);
     expect(seen.radius).toBe("12px");
     expect(seen.names).toBe(7);
   }, 120_000);

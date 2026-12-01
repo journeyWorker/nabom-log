@@ -26,9 +26,13 @@ import {
 
 /** A day tile in the calendar tab is never lower than this: when the window is shorter the calendar is scrolled (D58). */
 export const TILE_FLOOR = 96;
-/** The height of a tile in a calendar that is chosen from, and of the window it is seen in. */
+/**
+ * The height of a tile in a calendar that is chosen from, and of the window it is seen in: five weeks and the room under them,
+ * so a window opened at a week ends at a month's end with the next month's name out of it, or shows that name with more than
+ * half of its first week (75px a week: the window is 5 + 75n), and never a month's name alone at its foot.
+ */
 export const PICK_TILE = 72;
-export const PICK_WINDOW = 412;
+export const PICK_WINDOW = 380;
 /** The scroll has stopped when it has not moved for this long: only then are the months in the window asked of the server. */
 const SETTLED_MS = 160;
 /** A horizontal move past this many px turns the month. */

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="28" failures="0" errors="0" time="342.426084708">
+    <testsuite name="apps/web/test/day-add-follow-browser.test.ts" timestamp="2026-12-01T21:53:44.737Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="20.55096775">
+        <testcase classname="apps/web/test/day-add-follow-browser.test.ts" name="a line written at the end of a long day &gt; schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come" time="14.95959475">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-add-line-read-browser.test.ts" timestamp="2026-12-01T21:53:44.738Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="20.710576667">
+        <testcase classname="apps/web/test/day-add-line-read-browser.test.ts" name="the writing line of a day opened with a late read &gt; schedule.list-order.50: (QA P3-5) from the first frame the day is seen the writing line stands where it ends up" time="15.151591166">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-evening-keyboard-browser.test.ts" timestamp="2026-12-01T21:53:44.739Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="43.005593167">
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.float.384: (QA5 P1-2) with the question floating at 384x805, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="16.568981625">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.float.411: (QA5 P1-2) with the question floating at 411x866, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="8.844901916">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.inline.384: (QA5 P1-2) with the question above the list at 384x805, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="12.033106083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-follow-browser.test.ts" timestamp="2026-12-01T21:53:44.739Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="31.710846667">
+        <testcase classname="apps/web/test/day-follow-browser.test.ts" name="schedule.list-order.31: what a read brings slides nothing &gt; schedule.list-order.31: at 384px the line that adds stands still from the first frame the day is seen, and when another day is opened by the week strip (another page, then the same page) or by a swipe of it" time="16.27003325">
+        </testcase>
+        <testcase classname="apps/web/test/day-follow-browser.test.ts" name="schedule.list-order.32: what the person does still slides &gt; schedule.list-order.32: at 384px a line written makes the line that adds slide down in about 200ms and a row moved down slides to its place; at 1440×1400 (the day does not scroll) a row of 언젠가 put at the end and taken back (되돌리기) gives the room back, the line that adds sliding up" time="9.394218083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-held-fit-browser.test.ts" timestamp="2026-12-01T21:53:44.740Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="27.906171791">
+        <testcase classname="apps/web/test/day-held-fit-browser.test.ts" name="the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7) &gt; schedule.list-order.49: at 1280×744 the list&apos;s page is the window&apos;s height with the to-do in hand, and the line is inside the window (P2-1)" time="17.372439208">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-fit-browser.test.ts" name="the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7) &gt; schedule.list-order.48: at 347px wide the line keeps how to put the to-do and 그만두기 with a title that is long (P3-7)" time="10.5325735">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-keyboard-room-browser.test.ts" timestamp="2026-12-01T21:53:44.741Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="39.861396458">
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.45: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it" time="21.121438125">
+        </testcase>
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list&apos;s sight" time="13.182459625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-order-read-browser.test.ts" timestamp="2026-12-01T21:53:44.741Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="45.887349833">
+        <testcase classname="apps/web/test/day-order-read-browser.test.ts" name="schedule.list-order.33: a day whose order is read late &gt; schedule.list-order.33: at 384px with the order read 1.5s late, the rows stand once in the day&apos;s order when another day is opened by the week strip (another page, then the same page) and by a swipe of it, and the day before&apos;s rows are not left standing" time="29.698606">
+        </testcase>
+        <testcase classname="apps/web/test/day-order-read-browser.test.ts" name="schedule.list-order.44: a day opened with nothing kept on the device, its order read after its plans &gt; schedule.list-order.44: at 384px with the order read 1.5s after the plans and no read kept on the device, the day is first seen with its rows in the order kept and they stand still from that frame" time="10.676250959">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layer-back-browser.test.ts" timestamp="2026-12-01T21:53:44.741Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="112.793182375">
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.01: 뒤로가기는 열린 시트 하나만 닫는다 &gt; app.back.01: 할 일 탭의 다가오는 날 모두 보기 시트에서 뒤로가기를 누르면 시트만 닫히고 할 일 탭과 기록 위치가 그대로이며 포커스는 연 줄로 돌아온다" time="21.241429708">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.02: 미루기 시트의 뒤로가기는 앱을 닫지 않는다 &gt; app.back.02: 하루 줄을 밀어 연 미루기 시트에서 뒤로가기를 누르면 시트만 닫히고 앱이 닫히지 않는다" time="18.636948625">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.03: 확인 창의 뒤로가기는 취소다 &gt; app.back.03: 할 일의 버리기 확인 창에서 뒤로가기는 취소와 같아서 일이 버려지지 않고 그 일의 화면이 남는다" time="4.150475083">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.04: 층이 없을 때의 뒤로가기는 화면을 떠난다 &gt; app.back.04: 층이 없는 화면의 뒤로가기는 지금처럼 앞 화면으로 간다" time="2.416115292">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.06: 다른 길로 닫은 시트는 기록을 남기지 않는다 &gt; app.back.06: Esc나 바깥 누르기로 시트를 닫은 뒤 뒤로가기 한 번이 앞 화면으로 가고 앞으로가기는 시트를 열지 않는다" time="5.754469833">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.07: 층의 기록은 화면을 바꾸지 않는다 &gt; app.back.07: 시트를 여닫아도 주소와 스크롤이 그대로이고 서버 읽기가 늘지 않으며 닫힌 층의 항목에 앞으로가기로 닿으면 아무것도 열리지 않는다" time="4.518953125">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.10: 시트에서 간 화면의 뒤로가기는 시트 없는 앞 화면이다 &gt; app.back.10: 다가오는 날 시트에서 날을 누르면 그 날의 하루가 열리고 뒤로가기 한 번이 시트 없는 캘린더로 간다" time="4.647485916">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.12: 새로 고치면 층은 닫혀 있다 &gt; app.back.12: 시트를 연 채 새로 고치면 시트가 없고 뒤로가기 한 번이 앞 화면으로 간다" time="5.637220833">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화면에 남는다 &gt; app.back.14: 적던 일정 쓰기 화면의 뒤로가기는 나가기 확인 창을 열고 기록 위치와 주소가 그대로이며 한 번 더 누르면 창만 닫히고 글이 남는다" time="4.18879775">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히지 않는다 &gt; app.back.15: 앱 첫 화면 바로 다음의 쓰던 화면에서 뒤로가기를 두 번 눌러도 앱이 닫히지 않는다" time="4.740718334">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.31: 두 번이 한꺼번에 닿아도 적던 글은 남는다 &gt; app.back.31: 앱 첫 화면 바로 다음의 쓰던 화면에 뒤로가 거의 한꺼번에 두 번 닿아도 적던 글은 기기에 남아 그 화면을 다시 열면 그대로다" time="6.460212542">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.16: 나가기는 앞 화면에 한 번에 간다 &gt; app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다" time="12.39082475">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.17: 나가기는 사람이 가던 곳으로 간다 &gt; app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다" time="3.865384459">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다 &gt; app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다" time="4.914683208">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.18: 작은 창의 시트도 뒤로가기에 닫힌다 &gt; app.back.18: 600px 이상에서 작은 창으로 선 시트도 브라우저의 뒤로가 시트만 닫는다" time="3.476110208">
+        </testcase>
+    </testsuite>
+</testsuites>

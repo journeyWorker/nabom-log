@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="2" errors="0" time="13.252634167">
+    <testsuite name="apps/web/test/saved-reads-clock-dom.test.tsx" timestamp="2026-12-01T21:19:59.706Z" hostname="journeyMac16.local" tests="2" failures="2" errors="0" skipped="0" time="13.252634167">
+        <testcase classname="apps/web/test/saved-reads-clock-dom.test.tsx" name="schedule.list-order.42: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다 &gt; schedule.list-order.42: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다" time="6.512771458">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+            <failure message="expected &lt;button type=&quot;button&quot; …(3)&gt;…(1)&lt;/button&gt; to be null" type="AssertionError">
+AssertionError: expected &lt;button type=&quot;button&quot; …(3)&gt;…(1)&lt;/button&gt; to be null
+
+- Expected:
+null
+
++ Received:
+&lt;button
+  aria-label=&quot;새 운동화 알아보기, 날짜에 놓기&quot;
+  class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring group mr-1 flex shrink-0 items-center rounded-full px-1 focus-visible:ring-inset&quot;
+  data-slot=&quot;pressable&quot;
+  type=&quot;button&quot;
+&gt;
+  &lt;span
+    class=&quot;rounded-full bg-tile px-3 py-1.5 text-label font-medium text-foreground transition-transform duration-75 ease-out group-active:scale-95 motion-reduce:transition-none&quot;
+  &gt;
+    날짜에 놓기
+  &lt;/span&gt;
+&lt;/button&gt;
+
+ ❯ apps/web/test/saved-reads-clock-dom.test.tsx:86:25
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-clock-dom.test.tsx" name="schedule.list-order.43: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다 &gt; schedule.list-order.43: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다" time="6.734494125">
+            <failure message="expected &lt;button type=&quot;button&quot; …(3)&gt;…(1)&lt;/button&gt; to be null
+
+Ignored nodes: comments, script, style
+&lt;html
+  style=&quot;--bar-room: 92px; scroll-padding-top: 16px;&quot;
+&gt;
+  &lt;head /&gt;
+  &lt;body
+    style=&quot;&quot;
+  &gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;sr-only&quot;
+        data-slot=&quot;status-live&quot;
+        role=&quot;status&quot;
+      /&gt;
+      &lt;div
+        class=&quot;&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room w-full&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex flex-1 flex-col expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6&quot;
+            data-slot=&quot;columns&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-w-0 flex-1 flex-col expanded:h-full expanded:overflow-y-auto expanded:max-w-[560px]&quot;
+              data-slot=&quot;column-main&quot;
+            &gt;
+              &lt;div
+                class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col expanded:min-h-0 expanded:max-w-[560px]&quot;
+              &gt;
+                &lt;main
+                  aria-label=&quot;할 일&quot;
+                  class=&quot;flex flex-1 flex-col&quot;
+                &gt;
+                  &lt;header
+                    class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                    data-slot=&quot;app-bar&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                    &gt;
+                      &lt;h1
+                        class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                        tabindex=&quot;-1&quot;
+                      &gt;
+                        할 일
+                      &lt;/h1&gt;
+                      &lt;span
+                        class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                        data-slot=&quot;status-bubble-place&quot;
+                      /&gt;
+                      &lt;div
+                        class=&quot;relative -mx-1 size-target shrink-0&quot;
+                        data-slot=&quot;status-slot&quot;
+                      /&gt;
+                    &lt;/div&gt;
+                  &lt;/header&gt;
+                  &lt;div
+                    class=&quot;flex flex-col gap-group px-page pt-2 pb-6&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex flex-wrap gap-2&quot;
+                    &gt;
+                      &lt;button
+                        class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 border-border bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-11 gap-2 px-5 text-sm data-pending:pointer-events-none data-pending:opacity-40&quot;
+                        data-opener=&quot;write-schedule&quot;
+                        data-slot=&quot;button&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;svg
+                          aria-hidden=&quot;true&quot;
+                          focusable=&quot;false&quot;
+                          height=&quot;20&quot;
+                          viewBox=&quot;0 0 24 24&quot;
+                          width=&quot;20&quot;
+                          xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                        &gt;
+                          &lt;g
+                            fill=&quot;none&quot;
+                            stroke=&quot;currentColor&quot;
+                            stroke-linecap=&quot;round&quot;
+                            stroke-linejoin=&quot;round&quot;
+                            stroke-width=&quot;2&quot;
+                          &gt;
+                            &lt;path
+                              d=&quot;M12 5V19M5 12H19&quot;
+                            /&gt;
+                          &lt;/g&gt;
+                        &lt;/svg&gt;
+                        일정 추가
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                    &lt;section
+                      aria-labelledby=&quot;_r_4f_&quot;
+                      class=&quot;flex flex-col gap-2&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex min-h-target items-center&quot;
+                      &gt;
+                        &lt;h2
+                          class=&quot;text-subtitle font-bold text-foreground&quot;
+                          id=&quot;_r_4f_&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/h2&gt;
+                      &lt;/div&gt;
+                      &lt;div
+                        class=&quot;flex flex-col rounded-group text-card-foreground bg-card shadow-raised p-1.5&quot;
+                        data-slot=&quot;card&quot;
+                      &gt;
+                        &lt;div
+                          class=&quot;flex flex-col gap-0.5&quot;
+                        &gt;
+                          &lt;ul
+                            class=&quot;relative flex flex-col gap-0.5&quot;
+                            data-slot=&quot;upcoming-rows&quot;
+                            style=&quot;overflow-anchor..." type="AssertionError">
+AssertionError: expected &lt;button type=&quot;button&quot; …(3)&gt;…(1)&lt;/button&gt; to be null
+
+Ignored nodes: comments, script, style
+&lt;html
+  style=&quot;--bar-room: 92px; scroll-padding-top: 16px;&quot;
+&gt;
+  &lt;head /&gt;
+  &lt;body
+    style=&quot;&quot;
+  &gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;sr-only&quot;
+        data-slot=&quot;status-live&quot;
+        role=&quot;status&quot;
+      /&gt;
+      &lt;div
+        class=&quot;&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room w-full&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex flex-1 flex-col expanded:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] expanded:flex-none expanded:flex-row expanded:justify-center expanded:gap-6 expanded:overflow-hidden expanded:px-6&quot;
+            data-slot=&quot;columns&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-w-0 flex-1 flex-col expanded:h-full expanded:overflow-y-auto expanded:max-w-[560px]&quot;
+              data-slot=&quot;column-main&quot;
+            &gt;
+              &lt;div
+                class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col expanded:min-h-0 expanded:max-w-[560px]&quot;
+              &gt;
+                &lt;main
+                  aria-label=&quot;할 일&quot;
+                  class=&quot;flex flex-1 flex-col&quot;
+                &gt;
+                  &lt;header
+                    class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                    data-slot=&quot;app-bar&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                    &gt;
+                      &lt;h1
+                        class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                        tabindex=&quot;-1&quot;
+                      &gt;
+                        할 일
+                      &lt;/h1&gt;
+                      &lt;span
+                        class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                        data-slot=&quot;status-bubble-place&quot;
+                      /&gt;
+                      &lt;div
+                        class=&quot;relative -mx-1 size-target shrink-0&quot;
+                        data-slot=&quot;status-slot&quot;
+                      /&gt;
+                    &lt;/div&gt;
+                  &lt;/header&gt;
+                  &lt;div
+                    class=&quot;flex flex-col gap-group px-page pt-2 pb-6&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;flex flex-wrap gap-2&quot;
+                    &gt;
+                      &lt;button
+                        class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border bg-clip-padding font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 border-border bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-11 gap-2 px-5 text-sm data-pending:pointer-events-none data-pending:opacity-40&quot;
+                        data-opener=&quot;write-schedule&quot;
+                        data-slot=&quot;button&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;svg
+                          aria-hidden=&quot;true&quot;
+                          focusable=&quot;false&quot;
+                          height=&quot;20&quot;
+                          viewBox=&quot;0 0 24 24&quot;
+                          width=&quot;20&quot;
+                          xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                        &gt;
+                          &lt;g
+                            fill=&quot;none&quot;
+                            stroke=&quot;currentColor&quot;
+                            stroke-linecap=&quot;round&quot;
+                            stroke-linejoin=&quot;round&quot;
+                            stroke-width=&quot;2&quot;
+                          &gt;
+                            &lt;path
+                              d=&quot;M12 5V19M5 12H19&quot;
+                            /&gt;
+                          &lt;/g&gt;
+                        &lt;/svg&gt;
+                        일정 추가
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                    &lt;section
+                      aria-labelledby=&quot;_r_4f_&quot;
+                      class=&quot;flex flex-col gap-2&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex min-h-target items-center&quot;
+                      &gt;
+                        &lt;h2
+                          class=&quot;text-subtitle font-bold text-foreground&quot;
+                          id=&quot;_r_4f_&quot;
+                        &gt;
+                          다가오는 날
+                        &lt;/h2&gt;
+                      &lt;/div&gt;
+                      &lt;div
+                        class=&quot;flex flex-col rounded-group text-card-foreground bg-card shadow-raised p-1.5&quot;
+                        data-slot=&quot;card&quot;
+                      &gt;
+                        &lt;div
+                          class=&quot;flex flex-col gap-0.5&quot;
+                        &gt;
+                          &lt;ul
+                            class=&quot;relative flex flex-col gap-0.5&quot;
+                            data-slot=&quot;upcoming-rows&quot;
+                            style=&quot;overflow-anchor...
+
+- Expected:
+null
+
++ Received:
+&lt;button
+  aria-label=&quot;새 운동화 알아보기, 날짜에 놓기&quot;
+  class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring group mr-1 flex shrink-0 items-center rounded-full px-1 focus-visible:ring-inset&quot;
+  data-slot=&quot;pressable&quot;
+  type=&quot;button&quot;
+&gt;
+  &lt;span
+    class=&quot;rounded-full bg-tile px-3 py-1.5 text-label font-medium text-foreground transition-transform duration-75 ease-out group-active:scale-95 motion-reduce:transition-none&quot;
+  &gt;
+    날짜에 놓기
+  &lt;/span&gt;
+&lt;/button&gt;
+
+ ❯ timeout apps/web/test/saved-reads-clock-dom.test.tsx:107:45
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

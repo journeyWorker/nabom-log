@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="5" errors="0" time="352.542169292">
+    <testsuite name="apps/web/test/day-add-follow-browser.test.ts" timestamp="2026-12-01T21:35:51.797Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="65.289593958">
+        <testcase classname="apps/web/test/day-add-follow-browser.test.ts" name="a line written at the end of a long day &gt; schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come" time="40.63961125">
+            <failure message="expected 1 to be greater than or equal to 2" type="AssertionError">
+AssertionError: expected 1 to be greater than or equal to 2
+ ❯ apps/web/test/day-add-follow-browser.test.ts:57:30
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-add-line-read-browser.test.ts" timestamp="2026-12-01T21:35:51.807Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="65.993245042">
+        <testcase classname="apps/web/test/day-add-line-read-browser.test.ts" name="the writing line of a day opened with a late read &gt; schedule.list-order.50: (QA P3-5) from the first frame the day is seen the writing line stands where it ends up" time="40.750028792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-held-fit-browser.test.ts" timestamp="2026-12-01T21:35:51.809Z" hostname="journeyMac16.local" tests="2" failures="1" errors="0" skipped="0" time="87.149238084">
+        <testcase classname="apps/web/test/day-held-fit-browser.test.ts" name="the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7) &gt; schedule.list-order.49: at 1280×744 the list&apos;s page is the window&apos;s height with the to-do in hand, and the line is inside the window (P2-1)" time="49.016254542">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-fit-browser.test.ts" name="the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7) &gt; schedule.list-order.48: at 347px wide the line keeps how to put the to-do and 그만두기 with a title that is long (P3-7)" time="38.131984167">
+            <failure message="expected true to be false // Object.is equality" type="AssertionError">
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ apps/web/test/day-held-fit-browser.test.ts:75:23
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-keyboard-room-browser.test.ts" timestamp="2026-12-01T21:35:51.814Z" hostname="journeyMac16.local" tests="2" failures="2" errors="0" skipped="0" time="88.8066615">
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.45: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it" time="46.0364985">
+            <failure message="expected 59 to be greater than or equal to 96" type="AssertionError">
+AssertionError: expected 59 to be greater than or equal to 96
+ ❯ apps/web/test/day-keyboard-room-browser.test.ts:46:21
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list&apos;s sight" time="19.212255667">
+            <failure message="expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/test/day-keyboard-room-browser.test.ts:63:38
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/focus-return-dom.test.tsx" timestamp="2026-12-01T21:35:51.823Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="45.303430708">
+        <testcase classname="apps/web/test/focus-return-dom.test.tsx" name="app.back.32: the focus when the question of leaving is closed &gt; app.back.32: closed by a press, the focus is not put back in the title (no keyboard comes up); closed by Esc, it is" time="45.294117208">
+            <failure message="expected &lt;input data-slot=&quot;input&quot; …(5)&gt;&lt;/input&gt; not to be &lt;input data-slot=&quot;input&quot; …(5)&gt;&lt;/input&gt; // Object.is equality" type="AssertionError">
+AssertionError: expected &lt;input data-slot=&quot;input&quot; …(5)&gt;&lt;/input&gt; not to be &lt;input data-slot=&quot;input&quot; …(5)&gt;&lt;/input&gt; // Object.is equality
+ ❯ apps/web/test/focus-return-dom.test.tsx:49:40
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

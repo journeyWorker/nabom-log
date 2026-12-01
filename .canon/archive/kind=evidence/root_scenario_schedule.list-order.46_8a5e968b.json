@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "FixQAFinal",
+    "role": "implementer",
+    "session_id": "qa-final"
+  },
+  "at": "2026-12-01T22:03:57.810076Z",
+  "attachments": [
+    {
+      "case": "the writing line and the keyboard > schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list's sight",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa-final/red-p2p3.xml",
+      "sha256": "287bd583f7a8f3a3444d26cf9ee1d6e41e21c35645fb306824b3e90ebfa900e6"
+    }
+  ],
+  "code_tree": "1012ba12d1f8ea71aedd2121d2d0c98aa7a5d41b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa-final/red-p2p3.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: the focused writing line was out of the list once the keyboard went and the question came back"
+  },
+  "evidence_sha": "7b01a5be0df7abdc678c8120165a27d9daa5a859",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 177,
+  "scenario_id": "schedule.list-order.46",
+  "schema": 1,
+  "staging_id": "fbcd2a46",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

@@ -1,4 +1,5 @@
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
+import { motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { useDayRecord } from "~/entities/day-record/index.ts";
 import {
@@ -297,8 +298,9 @@ export function DayPage({
         <WeatherLines date={date} entries={rows} />
         <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
         <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
-        <div
+        <motion.div
           ref={scroll.ref}
+          layoutScroll /* motion measures what moves into place in here inside this scroll (the rows, the line that adds) */
           data-slot="day-scroll"
           aria-busy={!drawn}
           onScroll={scroll.onScroll}
@@ -341,7 +343,7 @@ export function DayPage({
               />
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
       {scene.text !== undefined && (
         <DoneScene

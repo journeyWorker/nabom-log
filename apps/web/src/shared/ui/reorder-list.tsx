@@ -1,228 +1,11 @@
-import { AnimatePresence, Reorder, useDragControls, useReducedMotion } from "motion/react";
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type RefObject,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from "react";
+import { AnimatePresence, Reorder } from "motion/react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { m } from "../i18n/index.ts";
 import { cn } from "../lib/classes/index.ts";
-import { holdSelection } from "../lib/window/index.ts";
-import { IconArrowDown, IconArrowUp } from "./art/index.ts";
-import { IconButton } from "./icon-button.tsx";
-import { SPRINGS } from "./motion/tokens.ts";
-
-/** The handle's six dots: what says a row can be carried. Drawn in the ink of quiet words. */
-function GripMark() {
-  return (
-    <span aria-hidden className="grid grid-cols-2 gap-0.5">
-      {Array.from({ length: 6 }, (_, at) => (
-        <span key={at} className="size-1 rounded-full bg-current" />
-      ))}
-    </span>
-  );
-}
-
-/** A point on the screen, in the viewport's pixels. */
-export interface ScreenPoint {
-  readonly x: number;
-  readonly y: number;
-}
-
-/**
- * The places outside the list a row can be let go on (D100 F6: the hours and the days beside the someday list). While the
- * carried row is out of the list the list's rows are back in their places and the screen is told where it floats (to draw
- * it under the finger and outline where it would land); let go there, the screen says whether it put it somewhere.
- */
-export interface Outside<T> {
-  /** The row is out of the list, under this point; `undefined` when it is back in the list or let go. */
-  readonly float: (item: T, point: ScreenPoint | undefined) => void;
-  /** The row was let go out of the list, here: the screen puts it where that is, or nowhere (the list does not change either way). */
-  readonly drop: (item: T, point: ScreenPoint) => void;
-}
+import { Row, type Carry, type Outside } from "./reorder-row.tsx";
 
 const sameOrder = (a: ReadonlyArray<string>, b: ReadonlyArray<string>): boolean =>
   a.length === b.length && a.every((id, at) => id === b[at]);
-
-/** What the rows of one carry share: where the list is on the screen and whether the row is out of it. */
-interface Carry {
-  box: DOMRect | undefined;
-  out: boolean;
-  from: ReadonlyArray<string>;
-}
-
-function Row<T>({
-  id,
-  item,
-  name,
-  fixed,
-  canUp,
-  canDown,
-  className,
-  carry,
-  outside,
-  bounds,
-  onMove,
-  onLift,
-  onDrop,
-  onOut,
-  children,
-}: {
-  readonly id: string;
-  readonly item: T;
-  readonly name: string;
-  /** No handle and no buttons: the row is passed by the others and stays where they leave it. */
-  readonly fixed: boolean;
-  readonly canUp: boolean;
-  readonly canDown: boolean;
-  readonly className: string | undefined;
-  readonly carry: RefObject<Carry>;
-  readonly outside: Outside<T> | undefined;
-  /** The list: a row that can leave it is held inside it, and only the finger goes out. */
-  readonly bounds: RefObject<HTMLUListElement | null>;
-  readonly onMove: (by: -1 | 1) => void;
-  readonly onLift: () => void;
-  /** The row was let go: `out` when out of the list (put elsewhere or nowhere, never an order). */
-  readonly onDrop: (out: boolean) => void;
-  readonly onOut: (out: boolean) => void;
-  readonly children: ReactNode;
-}) {
-  const reduce = useReducedMotion() === true;
-  const controls = useDragControls();
-  const [lifted, setLifted] = useState(false);
-  const [out, setOut] = useState(false);
-  const row = useRef<HTMLLIElement>(null);
-  /* the button pressed goes away with the move (the row becomes first or last): the focus goes to the one that stays */
-  const stays = useRef<"up" | "down" | undefined>(undefined);
-  useLayoutEffect(() => {
-    const pressed = stays.current;
-    stays.current = undefined;
-    if (pressed === undefined) return;
-    const other = pressed === "up" ? "down" : "up";
-    (
-      row.current?.querySelector<HTMLElement>(`[data-move="${pressed}"]`) ??
-      row.current?.querySelector<HTMLElement>(`[data-move="${other}"]`)
-    )?.focus();
-  }, [canUp, canDown]);
-  const move = (by: -1 | 1): void => {
-    stays.current = by < 0 ? "up" : "down";
-    onMove(by);
-  };
-  const point = (event: MouseEvent | TouchEvent | PointerEvent): ScreenPoint | undefined => {
-    if ("clientX" in event) return { x: event.clientX, y: event.clientY };
-    const touch = event.changedTouches[0];
-    return touch === undefined ? undefined : { x: touch.clientX, y: touch.clientY };
-  };
-  return (
-    <Reorder.Item
-      ref={row}
-      value={id}
-      dragListener={false}
-      dragControls={controls}
-      /* the row moves up and down its list only and stays inside it (it never covers what is over or under the list): out of
-         it the screen draws it under the finger (fixed, `Outside.float`), so a carry never widens or lengthens what scrolls */
-      drag="y"
-      dragConstraints={bounds}
-      dragElastic={0}
-      onDragStart={() => {
-        setLifted(true);
-        onLift();
-      }}
-      onDrag={(event) => {
-        if (outside === undefined) return;
-        const at = point(event);
-        const box = carry.current.box;
-        if (at === undefined || box === undefined) return;
-        const away = at.x < box.left || at.x > box.right || at.y < box.top || at.y > box.bottom;
-        if (away !== carry.current.out) {
-          carry.current.out = away;
-          setOut(away);
-          onOut(away);
-        }
-        outside.float(item, away ? at : undefined);
-      }}
-      onDragEnd={(event) => {
-        setLifted(false);
-        const wasOut = carry.current.out;
-        carry.current.out = false;
-        setOut(false);
-        const at = point(event);
-        if (outside !== undefined && wasOut) {
-          outside.float(item, undefined);
-          if (at !== undefined) outside.drop(item, at);
-        }
-        onDrop(wasOut);
-      }}
-      whileDrag={{ scale: 1.02 }}
-      transition={SPRINGS.settle}
-      exit={{
-        height: 0,
-        opacity: 0,
-        overflow: "hidden",
-        transition: { duration: reduce ? 0 : 0.1, ease: "easeIn" },
-      }}
-      data-slot="reorder-row"
-      data-name={name}
-      data-key={id}
-      data-lifted={lifted ? "" : undefined}
-      data-out={out ? "" : undefined}
-      className={cn(
-        "relative flex items-center bg-background transition-shadow duration-instant",
-        className,
-        lifted && "z-10 rounded-control bg-card shadow-overlay",
-        /* out of the list the screen draws the row under the finger: here it is not seen */
-        out && "opacity-0",
-      )}
-    >
-      {fixed ? (
-        <span aria-hidden data-slot="row-grip-space" className="size-target shrink-0" />
-      ) : (
-        <span
-          aria-hidden
-          data-slot="row-grip"
-          /* in a sheet the handle carries the row, not the sheet */
-          data-vaul-no-drag=""
-          onPointerDown={(event: ReactPointerEvent) => {
-            event.stopPropagation();
-            holdSelection();
-            controls.start(event);
-          }}
-          className="flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing"
-        >
-          <GripMark />
-        </span>
-      )}
-      {children}
-      {/* the way of the keyboard and of a reader: out of sight until the focus is in it, then over the row's end */}
-      {!fixed && (
-        <span className="sr-only flex focus-within:not-sr-only focus-within:absolute focus-within:inset-y-0 focus-within:right-0 focus-within:items-center focus-within:rounded-control focus-within:bg-card focus-within:shadow-overlay">
-          {canUp && (
-            <IconButton
-              data-move="up"
-              variant="ghost"
-              label={m.common_order_up({ name })}
-              onClick={() => move(-1)}
-            >
-              <IconArrowUp />
-            </IconButton>
-          )}
-          {canDown && (
-            <IconButton
-              data-move="down"
-              variant="ghost"
-              label={m.common_order_down({ name })}
-              onClick={() => move(1)}
-            >
-              <IconArrowDown />
-            </IconButton>
-          )}
-        </span>
-      )}
-    </Reorder.Item>
-  );
-}
 
 /**
  * A list the person orders (D100): Avara's `draggable-card-list` (motion) with the handle at the start, in the product's
@@ -275,7 +58,7 @@ export function ReorderList<T>({
   const [seen, setSeen] = useState<ReadonlyArray<string>>(ids);
   const [carrying, setCarrying] = useState(false);
   const group = useRef<HTMLUListElement>(null);
-  const carry = useRef<Carry>({ box: undefined, out: false, from: ids });
+  const carry = useRef<Carry>({ box: undefined, out: false, from: ids, grab: 0 });
   if (!carrying && !sameOrder(seen, ids)) {
     setSeen(ids);
     setOrder(ids);
@@ -293,9 +76,44 @@ export function ReorderList<T>({
         if (!ok) setSeen([]);
       });
   };
-  const lift = (): void => {
-    carry.current = { box: group.current?.getBoundingClientRect(), out: false, from: order };
+  const lift = (grab: number): void => {
+    carry.current = { box: group.current?.getBoundingClientRect(), out: false, from: order, grab };
     setCarrying(true);
+  };
+  /* Reorder moves a carried row past the next one only while the pointer moves, which way its velocity says: a finger held
+     still at the edge of a list that scrolls under it (by itself at the edge, or by another finger) has none, and the rows
+     under it would make no room, so the row would be let go where it was lifted, out of sight. At each frame of the carry
+     (the finger moved, or the list scrolled under it) the row takes the place its box under the finger has reached, by
+     Reorder's own rule: past the next row once its edge is past that row's middle. Where the rows stand is read from the
+     page (`offsetTop`, which their sliding into place does not move), so each frame reads the order the page holds. */
+  const follow = (id: string, y: number): void => {
+    const list = group.current;
+    if (list === null) return;
+    const drawn = new Map<string, HTMLElement>();
+    for (const child of list.children)
+      if (child instanceof HTMLElement && child.dataset.key !== undefined)
+        drawn.set(child.dataset.key, child);
+    const rows = order.flatMap((key) => {
+      const element = drawn.get(key);
+      return element === undefined ? [] : [{ key, element }];
+    });
+    const at = rows.findIndex((each) => each.key === id);
+    const carried = rows[at];
+    if (carried === undefined) return;
+    const origin = list.getBoundingClientRect().top + list.clientTop;
+    const middles = rows.map(
+      ({ element }) => origin + element.offsetTop + element.offsetHeight / 2,
+    );
+    const top = y - carry.current.grab;
+    const bottom = top + carried.element.offsetHeight;
+    let to = at;
+    while (bottom > (middles[to + 1] ?? Infinity)) to += 1;
+    if (to === at) while (top < (middles[to - 1] ?? -Infinity)) to -= 1;
+    const passed = rows[to]?.key;
+    if (to === at || passed === undefined) return;
+    const next = order.filter((key) => key !== id);
+    next.splice(next.indexOf(passed) + (to > at ? 1 : 0), 0, id);
+    setOrder(next);
   };
   /* the order is given only when the row was let go in the list somewhere else than it was lifted: a read that landed while it
      was carried (`ids` changed under it) is no move of the person's, and a row let go out of the list is put elsewhere or nowhere */
@@ -352,7 +170,8 @@ export function ReorderList<T>({
           if (!carry.current.out) setOrder(next);
         }}
         data-slot={slot}
-        className={cn("flex flex-col", className)}
+        /* `relative`: the rows' `offsetTop` is from the list's top, where `follow` reads them */
+        className={cn("relative flex flex-col", className)}
       >
         <AnimatePresence initial={false}>
           {order.map((id, index) => {
@@ -373,6 +192,7 @@ export function ReorderList<T>({
                 outside={outside}
                 bounds={group}
                 onMove={(by) => move(index, by)}
+                onFollow={(y) => follow(id, y)}
                 onLift={lift}
                 onDrop={drop}
                 onOut={(away) => {

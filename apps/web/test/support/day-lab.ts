@@ -39,6 +39,11 @@ export interface DayLab {
   ) => Promise<Tab>;
   /** The 할 일 tab at `width` by `height` (600px or more: the place column is beside the list), once the list's handles and the hours are drawn. */
   readonly openSomeday: (width: number, height: number) => Promise<Tab>;
+  /**
+   * Closes the tabs it opened and forgets what the browser kept for the app (the mock's memory, the reads kept, the
+   * device's choices): the next tab opens the app as the first one did. For tests that each start from the seeded day.
+   */
+  readonly fresh: () => Promise<void>;
   readonly quit: () => Promise<void>;
 }
 
@@ -162,6 +167,10 @@ export const openDayLab = async (): Promise<DayLab> => {
         `new Promise((done) => { const scroller = document.querySelector('[data-slot=day-scroll]'); let last = -1; let still = 0; const look = () => { still = scroller.scrollTop === last ? still + 1 : 0; last = scroller.scrollTop; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`,
       );
       return tab;
+    },
+    fresh: async () => {
+      for (const tab of tabs.splice(0)) await tab.close().catch(() => undefined);
+      await browser.renew();
     },
     quit: async () => {
       for (const tab of tabs) await tab.close().catch(() => undefined);

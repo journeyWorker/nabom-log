@@ -94,6 +94,12 @@ export interface Tab {
 export interface Browser {
   /** A new tab, as a person opens one: it shares what the browser keeps (service workers, storage) with the others. */
   readonly newTab: (options?: { readonly window?: boolean }) => Promise<Tab>;
+  /**
+   * Starts again with nothing kept (storage, IndexedDB, service workers, caches), as a new profile has it: the tabs
+   * opened after it are in a browser context of their own (CDP `Target.createBrowserContext`); the one before is
+   * disposed with its tabs.
+   */
+  readonly renew: () => Promise<void>;
   readonly quit: () => Promise<void>;
 }
 
@@ -172,12 +178,16 @@ export const launchBrowser = async (): Promise<Browser> => {
     socket.send(JSON.stringify({ id: last, method, params, sessionId }));
     return asked.promise;
   };
+  /* the browser context new tabs open in: the profile's own until `renew` makes one */
+  let context: string | undefined;
 
   return {
     newTab: async (options = {}) => {
       const { targetId } = (await send("Target.createTarget", {
         url: "about:blank",
-        newWindow: options.window === true,
+        /* a context of its own has no window of the profile's to open a tab in: each tab is a window of its own */
+        newWindow: options.window === true || context !== undefined,
+        ...(context === undefined ? {} : { browserContextId: context }),
       })) as {
         targetId: string;
       };
@@ -343,6 +353,13 @@ export const launchBrowser = async (): Promise<Browser> => {
           await send("Target.closeTarget", { targetId });
         },
       };
+    },
+    renew: async () => {
+      if (context !== undefined)
+        await send("Target.disposeBrowserContext", { browserContextId: context });
+      ({ browserContextId: context } = (await send("Target.createBrowserContext")) as {
+        browserContextId: string;
+      });
     },
     quit: async () => {
       socket.close();

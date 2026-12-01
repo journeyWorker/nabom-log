@@ -4,7 +4,7 @@
  * onto the hours (F6). What jsdom cannot say: motion's drag needs layout and frames. Each screen is kept as a picture for
  * the review (`NABOM_CAPTURES`, a folder; none: nothing is kept).
  */
-import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
 import { openDayLab, SHOWS_TIMETABLE, untilTrue, type DayLab } from "./support/day-lab.ts";
 import {
   boxOf,
@@ -24,6 +24,10 @@ let lab: DayLab | undefined;
 beforeAll(async () => {
   lab = await openDayLab();
 }, 120_000);
+/* each test starts from the seeded day: an order, a scroll, a view or an evening one test leaves is not the next one's */
+beforeEach(async () => {
+  await lab?.fresh();
+});
 afterAll(async () => {
   await lab?.quit();
 });

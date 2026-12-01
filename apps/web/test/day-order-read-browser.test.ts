@@ -175,6 +175,8 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
 
 describe("schedule.list-order.44: a day opened with nothing kept on the device, its order read after its plans", () => {
   test("schedule.list-order.44: at 384px with the order read 1.5s after the plans and no read kept on the device, the day is first seen with its rows in the order kept and they stand still from that frame", async () => {
+    // the mock keeps the order the test before moved a row to (`seed`): this one moves it back to the written order and nothing is left to be re-ordered, so it starts from the seeded day
+    await lab!.fresh();
     const tab = await lab!.openWhen(
       "/day",
       384,

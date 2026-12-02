@@ -80,11 +80,18 @@ const colours = (selector: ":root" | ".dark"): BootColours => {
   };
 };
 
-/** The build's page reads itself again once when its first script is gone, and says so after (`boot-guard.ts`, D126). */
+/** The page's charset: the first thing of its head, as a browser reads it in the first 1024 bytes only. */
+const CHARSET = '<meta charset="UTF-8" />';
+
+/**
+ * The build's page reads itself again once when its first script is gone, and says so after (`boot-guard.ts`, D126).
+ * The guard stands right after the charset, before every script of the head: in front of it the charset would be pushed
+ * past the first 1024 bytes, and the deployed server's `text/html` says none (review arch-036-01).
+ */
 const guardBoot = (): Plugin => ({
   name: "nabom-boot-guard",
   apply: "build",
-  transformIndexHtml: () => {
+  transformIndexHtml: (html) => {
     const guard: BootGuard = {
       key: RELOADED_KEY,
       gap: RELOAD_GAP_MS,
@@ -94,13 +101,12 @@ const guardBoot = (): Plugin => ({
       light: colours(":root"),
       dark: colours(".dark"),
     };
-    return [
-      {
-        tag: "script",
-        children: `(${String(bootGuard)})(${JSON.stringify(guard)});`,
-        injectTo: "head-prepend",
-      },
-    ];
+    if (!html.includes(CHARSET)) throw new Error(`the boot guard needs the page's ${CHARSET}`);
+    // a function, so that no `$` of the guard's text is read as a pattern of the replacement
+    return html.replace(
+      CHARSET,
+      () => `${CHARSET}\n    <script>(${String(bootGuard)})(${JSON.stringify(guard)});</script>`,
+    );
   },
 });
 

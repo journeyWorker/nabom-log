@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Fix027",
+    "role": "implementer",
+    "session_id": "review-027"
+  },
+  "at": "2026-12-02T11:48:52.100110Z",
+  "attachments": [
+    {
+      "case": "data.onboarding.10: the quiet of an empty month > data.onboarding.10: a past month with no plan says nothing in the calendar, and the growth tab has only the empty card (what gathers there, 이번 달 보기)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-onboarding-1.xml",
+      "sha256": "ffc5d217a4d66c7487ef192d745b613ad27d0c755f19423b58237a678e547967"
+    },
+    {
+      "case": "data.onboarding.10: the quiet of an empty month > data.onboarding.10: a past month with no plan says nothing in the calendar, and the growth tab has only the empty card (what gathers there, 이번 달 보기)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-onboarding-2.xml",
+      "sha256": "1566945e1c38e70769d85cb4728cc5bca1862b3ff96b964e4380605c326e9c07"
+    },
+    {
+      "case": "data.onboarding.10: the quiet of an empty month > data.onboarding.10: a past month with no plan says nothing in the calendar, and the growth tab has only the empty card (what gathers there, 이번 달 보기)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-onboarding-3.xml",
+      "sha256": "6b0130fabf4db330ea58712ae58b2a9ac92605b0bcace6e4ec30e6545193bffc"
+    }
+  ],
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-027/green-onboarding-1.xml,.evidence/review-027/green-onboarding-2.xml,.evidence/review-027/green-onboarding-3.xml"
+  },
+  "evidence_note": {
+    "summary": "red on d87f88db, green three times in a row on the affected files (DOM, real Chrome over the mock); CI test, dawn DOM and CI e2e green at d9876a19"
+  },
+  "evidence_sha": "d9876a19e00a215771d9870262997e3c1d28d139",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 81,
+  "scenario_id": "data.onboarding.10",
+  "schema": 1,
+  "staging_id": "f254288d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

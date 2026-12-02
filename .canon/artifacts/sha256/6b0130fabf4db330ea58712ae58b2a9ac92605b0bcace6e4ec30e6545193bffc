@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="0.108906166">
+    <testsuite name="apps/web/test/data-onboarding.test.ts" timestamp="2026-12-02T11:28:37.056Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="0.108906166">
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.03: the start of an empty month &gt; data.onboarding.03: an empty month is the grid and nothing else: no line under it, no sentence" time="0.033948667">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.04: the past has no start &gt; data.onboarding.04: last month, empty as it is, has no 오늘 일정 추가" time="0.0086715">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가" time="0.011087041">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the someday tab &gt; data.onboarding.06: a plan put off from a day is in the list, with the day it was put off from" time="0.017466167">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.07: no routine line, and 루틴 만들기 once" time="0.004698167">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="the routine section of an account with no routine &gt; data.onboarding.08: a routine of today makes its line appear" time="0.00342625">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.09: a day with nothing in an account that has plans &gt; data.onboarding.09: the empty day&apos;s cell reads as its date alone and draws no place" time="0.00646175">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.10: the quiet of an empty month &gt; data.onboarding.10: a past month with no plan says nothing in the calendar, and the growth tab has only the empty card (what gathers there, 이번 달 보기)" time="0.007601792">
+            <system-err>
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+Warning: useRouter must be used inside a &lt;RouterProvider&gt; component!
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.11: the way into the restore &gt; data.onboarding.11: the calendar of a first month has no way into the restore: it is in the settings" time="0.011168458">
+        </testcase>
+        <testcase classname="apps/web/test/data-onboarding.test.ts" name="data.onboarding.12: a month that could not be read &gt; data.onboarding.12: the reason and 다시 시도 are there, the starts are not" time="0.002012334">
+        </testcase>
+    </testsuite>
+</testsuites>

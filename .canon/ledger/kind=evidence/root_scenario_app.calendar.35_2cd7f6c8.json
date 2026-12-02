@@ -1,0 +1,132 @@
+{
+  "actor": {
+    "agent_id": "Fix027",
+    "role": "implementer",
+    "session_id": "review-027"
+  },
+  "at": "2026-12-02T11:48:05.742227Z",
+  "attachments": [
+    {
+      "case": "app.calendar.35: the marks a small tile holds > app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face's line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-dom-2.xml",
+      "sha256": "3d7749cc671290c8ffa650e60a24584ed5474690740d7a37788a744969256c9a"
+    },
+    {
+      "case": "app.calendar.35: the marks a small tile holds > app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face's line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-dom-3.xml",
+      "sha256": "4bae4f99622ea3b9104630a393bc70e31bcab1778681204aeb842844acf2c831"
+    },
+    {
+      "case": "app.calendar.35: the marks a small tile holds > app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face's line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-dom-4.xml",
+      "sha256": "e6fd0601a38f210f35ad3b1c0bbbade9547cc442543136647c5fff609891a9d6"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-1.xml",
+      "sha256": "40b558bcfab600c0be009f5e75fdb1a4ba9af4e811b807492aab1e4cef9931ec"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-1.xml",
+      "sha256": "40b558bcfab600c0be009f5e75fdb1a4ba9af4e811b807492aab1e4cef9931ec"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 384×854, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-1.xml",
+      "sha256": "40b558bcfab600c0be009f5e75fdb1a4ba9af4e811b807492aab1e4cef9931ec"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 411×866, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-1.xml",
+      "sha256": "40b558bcfab600c0be009f5e75fdb1a4ba9af4e811b807492aab1e4cef9931ec"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-2.xml",
+      "sha256": "e88a043dca640e107ac5bdecd1b33c5336f244f7df5fd416d0a8532ea63bafd3"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-2.xml",
+      "sha256": "e88a043dca640e107ac5bdecd1b33c5336f244f7df5fd416d0a8532ea63bafd3"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 384×854, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-2.xml",
+      "sha256": "e88a043dca640e107ac5bdecd1b33c5336f244f7df5fd416d0a8532ea63bafd3"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 411×866, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-2.xml",
+      "sha256": "e88a043dca640e107ac5bdecd1b33c5336f244f7df5fd416d0a8532ea63bafd3"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-3.xml",
+      "sha256": "63f705b619b335fde2d775958ec3c5f6d543fd8ff124bb585a725b823f694ef2"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-3.xml",
+      "sha256": "63f705b619b335fde2d775958ec3c5f6d543fd8ff124bb585a725b823f694ef2"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 384×854, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-3.xml",
+      "sha256": "63f705b619b335fde2d775958ec3c5f6d543fd8ff124bb585a725b823f694ef2"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 411×866, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-3.xml",
+      "sha256": "63f705b619b335fde2d775958ec3c5f6d543fd8ff124bb585a725b823f694ef2"
+    }
+  ],
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-027/green-dom-2.xml,.evidence/review-027/green-dom-3.xml,.evidence/review-027/green-dom-4.xml,.evidence/review-027/green-browser-1.xml,.evidence/review-027/green-browser-2.xml,.evidence/review-027/green-browser-3.xml"
+  },
+  "evidence_note": {
+    "summary": "red on d87f88db, green three times in a row on the affected files (DOM, real Chrome over the mock); CI test, dawn DOM and CI e2e green at d9876a19"
+  },
+  "evidence_sha": "d9876a19e00a215771d9870262997e3c1d28d139",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 211,
+  "scenario_id": "app.calendar.35",
+  "schema": 1,
+  "staging_id": "3b8c59fb",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

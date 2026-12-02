@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="39" failures="0" errors="0" time="119.614337499">
+    <testsuite name="apps/api/test/read-head.test.ts" timestamp="2026-12-02T02:24:42.462Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="5.022289125">
+        <testcase classname="apps/api/test/read-head.test.ts" name="schedule.list-order.65: a person&apos;s read answers with the end of their journal when it was made, and has every write up to it; a read that is nobody&apos;s answers with none" time="1.271040875">
+            <system-out>
+[11:23:51.464] INFO (#46) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:23:52.001] INFO (#52) http.span=498ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:23:52.211] INFO (#62) http.span=203ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[11:23:52.387] INFO (#66) http.span=172ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[11:23:52.500] INFO (#67) http.span=108ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[11:23:52.575] INFO (#68) http.span=5ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/children-batch-dom.test.tsx" timestamp="2026-12-02T02:24:42.464Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="7.190504583">
+        <testcase classname="apps/web/test/children-batch-dom.test.tsx" name="app.day.41: 열두 일정이 있는 하루를 열어도 딸린 할 일을 읽는 요청은 일정마다가 아니라 한 번이다 &gt; app.day.41: 열두 일정이 있는 하루를 열어도 딸린 할 일을 읽는 요청은 일정마다가 아니라 한 번이다" time="2.924326875">
+        </testcase>
+        <testcase classname="apps/web/test/children-batch-dom.test.tsx" name="app.day.42: 하루를 열면 그날의 일정만 읽고 그 달 전체는 읽지 않는다(그날을 못 읽을 때만 달의 것을 쓴다) &gt; app.day.42: 하루를 열면 그날의 일정만 읽고 그 달 전체는 읽지 않는다(그날을 못 읽을 때만 달의 것을 쓴다)" time="2.008478958">
+        </testcase>
+        <testcase classname="apps/web/test/children-batch-dom.test.tsx" name="app.day.43: 그날의 일정을 읽지 못할 때는 달에서 읽어 둔 그날의 일정을 쓴다 &gt; app.day.43: 그날의 일정을 읽지 못할 때는 달에서 읽어 둔 그날의 일정을 쓴다" time="2.246459209">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-dom.test.tsx" timestamp="2026-12-02T02:24:42.465Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.146438541">
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.16: an order made with no connection &gt; schedule.list-order.16: the last order waiting on the device is the list&apos;s, one the rule refuses is not drawn, and one the device did not keep puts the rows back" time="0.090657708">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.18: the keyboard&apos;s way where it has no way &gt; schedule.list-order.18: the first row has no 위로, the last no 아래로, a red day has neither, and 아래로 over it moves one place, the red day giving way as to a finger; 위로 brings it back" time="0.031763667">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.20: a red day next to the one row that can move &gt; schedule.list-order.20: with one event and one red day, the event has 아래로 and it puts the red day first, then 위로 brings it back" time="0.011023292">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.21: a move by a button is said and seen &gt; schedule.list-order.21: after 아래로 a reader hears the row&apos;s new place among all and the row is scrolled into sight" time="0.009482208">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-dom.test.tsx" name="schedule.list-order.29: a list of one row &gt; schedule.list-order.29: a row alone has no handle and no buttons, unless it can be carried out of its list" time="0.002208917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/offline-cache-dom.test.tsx" timestamp="2026-12-02T02:24:42.465Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="55.90399825">
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.01: the app opened with no connection &gt; app.offline.01: the calendar last seen is there with the no-connection status, and the day opens" time="5.575553834">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.02: writes made with no connection &gt; app.offline.02: two plans and a 함 change the rows, the count says 3, and a closed and opened app shows the same" time="4.104950667">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.03: a month the device never saw &gt; app.offline.03: the reason and 다시 시도 show instead of an empty month, and the month opens when the connection is back" time="3.507965333">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.04: the connection comes back &gt; app.offline.04: the three writes go up in the order written, the count goes, and a device with nothing kept shows them" time="3.892529041">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.05: reads of a device not opened for 31 days &gt; app.offline.05: the kept reads are emptied, and the calendar is the server&apos;s again" time="3.667579916">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.06: another account on the same device &gt; app.offline.06: after the first account signs out and another signs in, nothing of the first is shown, with no connection either" time="5.897490458">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a login that ran out opens the login screen with no connection, the first person&apos;s calendar is not shown, and the waiting write stays in their own store" time="1.931868125">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a cancelled invite takes everything off the device, writes too: the login screen says so and nothing is left" time="1.932754667">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.08: signing out with no connection &gt; app.offline.08: the calendar is gone and the login opens at once, and the server&apos;s sign-out is the first request when the connection is back" time="1.660412834">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.09: a month the device does not have &gt; app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it" time="2.151489167">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.10: 다시 시도 with no connection yet &gt; app.offline.10: the same reason stays and the month is still not drawn as empty" time="2.57655925">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: the reason is said and nothing waits to go" time="2.697673709">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: a routine that cannot be kept stays on its page with what was typed" time="2.635072916">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.12: the server had already deleted the plan &gt; app.offline.12: the day returns to the server&apos;s lines and the write is kept as one the server did not take" time="2.503677">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.13: reads kept for a device with something to send &gt; app.offline.13: 31 days without opening do not empty the calendar while a write waits" time="4.495440291">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.14: another account after an offline sign-out &gt; app.offline.14: the first account&apos;s plans are not shown to the second" time="2.573152625">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.15: a login the device did not hear ended &gt; app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it" time="1.973514958">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.16: the sign-out the server has not finished &gt; app.offline.16: only the sign-out is sent, and the server&apos;s login stays until it answers" time="2.118462125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/saved-reads-clock-dom.test.tsx" timestamp="2026-12-02T02:24:42.469Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="13.711005625">
+        <testcase classname="apps/web/test/saved-reads-clock-dom.test.tsx" name="schedule.list-order.42: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다 &gt; schedule.list-order.42: 기기 시계가 한 시간 늦은 동안 언젠가의 할 일을 버린 뒤 앱을 다시 열면 언젠가에 없고 연결 없이 열어도 같다" time="9.89783025">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-clock-dom.test.tsx" name="schedule.list-order.43: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다 &gt; schedule.list-order.43: 기기 시계가 늦은 채 다시 연 앱은 기기에 남은 읽기를 서버에 다시 물어 그사이 서버에서 바뀐 것이 보인다" time="3.808427834">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/saved-reads-head-dom.test.tsx" timestamp="2026-12-02T02:24:42.474Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="20.650558417">
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다 &gt; schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다" time="8.380373042">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다 &gt; schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다" time="6.308862375">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.63: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다 &gt; schedule.list-order.63: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다" time="2.73448675">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.64: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다 &gt; schedule.list-order.64: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다" time="3.222321916">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/saved-reads-windows-dom.test.tsx" timestamp="2026-12-02T02:24:42.475Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="16.989542958">
+        <testcase classname="apps/web/test/saved-reads-windows-dom.test.tsx" name="app.offline.32: windows of one device saving the reads &gt; app.offline.32: a window that holds an older read saves after the one that read the write, and a closed app opened with no connection shows the write" time="8.551903708">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-windows-dom.test.tsx" name="app.offline.32: windows of one device saving the reads &gt; the rows a save keeps &gt; app.offline.32: of a read the one asked last is kept whichever window saved it, the one being saved when they were asked at the same point of the journal, and a row with no point is replaced" time="0.011194083">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-windows-dom.test.tsx" name="app.offline.32: windows of one device saving the reads &gt; the rows a save keeps &gt; app.offline.32: a row older than the time reads are kept for is let go at the next open, and the copy of before (one row) is split into rows" time="2.299618375">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-windows-dom.test.tsx" name="app.offline.33: the app goes to the back or away &gt; app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (pagehide), not a second later" time="2.363218875">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-windows-dom.test.tsx" name="app.offline.33: the app goes to the back or away &gt; app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (hidden), not a second later" time="1.913909583">
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-windows-dom.test.tsx" name="app.offline.33: the app goes to the back or away &gt; app.offline.33: a calendar seen and left at once is on the device: the next open with no connection draws the month, not the reason it could not" time="1.844545458">
+        </testcase>
+    </testsuite>
+</testsuites>

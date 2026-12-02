@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Fix024",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:27:00.780010Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다 > schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-024-head/green-1.xml",
+      "sha256": "f1e79a1ff2ff38d82d22dcd93efcec56feeb373d4013e188a9bc2ad8313dca35"
+    },
+    {
+      "case": "schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다 > schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-024-head/green-2.xml",
+      "sha256": "ddb0808b9836725b0c0a8278e7d9a18816128cdd199630f2d0679fd18dc0c6ff"
+    },
+    {
+      "case": "schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다 > schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-024-head/green-3.xml",
+      "sha256": "9808b508f56967b6c72fd5b85856b9fddc6c0edd11f22a3ac6e86969e1f6aa64"
+    }
+  ],
+  "code_tree": "205805421cce4f540d8554caf200dc1733d63c9f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024-head/green-1.xml,.evidence/review-024-head/green-2.xml,.evidence/review-024-head/green-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row on the affected files (saved reads: head, clock, windows; to-dos batch; list orders; offline cache; the API's read head)"
+  },
+  "evidence_sha": "73acb584da40a5b65b797c103acb6ce698f6cd95",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 204,
+  "scenario_id": "schedule.list-order.61",
+  "schema": 1,
+  "staging_id": "1f53d18a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

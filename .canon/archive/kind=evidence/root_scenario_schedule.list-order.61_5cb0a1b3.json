@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Fix024",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:22:20.064224Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다 > schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024-head/red-head-dom.xml",
+      "sha256": "9f63fa413145725701f8c171b3e86125b73cfa504784c26459b94c40f5f132fe"
+    }
+  ],
+  "code_tree": "e73f39c8311a22a0188062723ed2c0dbdb3811af",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024-head/red-head-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: the window left behind saved its read of before over the newer one (both stamped with the head the windows had heard, 0); the day opened with no connection showed 방 정리 not done"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 197,
+  "scenario_id": "schedule.list-order.61",
+  "schema": 1,
+  "staging_id": "d3f9ab6c",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Fix024",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:22:58.388305Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.64: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다 > schedule.list-order.64: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024-head/red-head-dom.xml",
+      "sha256": "9f63fa413145725701f8c171b3e86125b73cfa504784c26459b94c40f5f132fe"
+    }
+  ],
+  "code_tree": "ca389f4dde3e11d357bf9a78d0a199d3cfbaac2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024-head/red-head-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: an app opened again at once asked every read it had brought back (GET /v1/profiles/me and six more), the journal being where it was"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 201,
+  "scenario_id": "schedule.list-order.64",
+  "schema": 1,
+  "staging_id": "0f2b8cb5",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

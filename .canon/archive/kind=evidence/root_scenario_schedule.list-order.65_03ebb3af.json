@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Fix024",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:23:11.217508Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.65: a person's read answers with the end of their journal when it was made, and has every write up to it; a read that is nobody's answers with none",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024-head/red-read-head-api.xml",
+      "sha256": "e199586a5cb8ec706d0f707b76d1653d83ac2951837381723dd0225ba2984efd"
+    }
+  ],
+  "code_tree": "ca389f4dde3e11d357bf9a78d0a199d3cfbaac2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024-head/red-read-head-api.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: a person's read answered with no meta.head (expected undefined to be 0)"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 203,
+  "scenario_id": "schedule.list-order.65",
+  "schema": 1,
+  "staging_id": "be29ff80",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

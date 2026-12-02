@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Fix024",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:22:45.260642Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.63: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다 > schedule.list-order.63: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024-head/red-head-dom.xml",
+      "sha256": "9f63fa413145725701f8c171b3e86125b73cfa504784c26459b94c40f5f132fe"
+    }
+  ],
+  "code_tree": "ca389f4dde3e11d357bf9a78d0a199d3cfbaac2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024-head/red-head-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: every read brought back was asked again when the connection came back, the profile and the holidays too (GET /v1/profiles/me ...)"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 199,
+  "scenario_id": "schedule.list-order.63",
+  "schema": 1,
+  "staging_id": "89e46535",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

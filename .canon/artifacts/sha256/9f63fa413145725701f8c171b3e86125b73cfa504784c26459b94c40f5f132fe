@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="4" errors="0" time="28.790275792">
+    <testsuite name="apps/web/test/saved-reads-head-dom.test.tsx" timestamp="2026-12-02T02:17:55.451Z" hostname="journeyMac16.local" tests="4" failures="4" errors="0" skipped="0" time="28.790275792">
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다 &gt; schedule.list-order.61: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다" time="13.240417959">
+            <failure message="Unable to find a label with the text of: 방 정리, 함
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ...
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: 방 정리, 함
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ...
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ apps/web/test/saved-reads-head-dom.test.tsx:126:30
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다 &gt; schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다" time="10.134889">
+            <failure message="Unable to find an element with the text: 택배 찾기. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ...
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element with the text: 택배 찾기. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ...
+
+Ignored nodes: comments, script, style
+&lt;main
+  aria-label=&quot;12월 2일 수요일&quot;
+  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+&gt;
+  &lt;div
+    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+  &gt;
+    &lt;div
+      class=&quot;overflow-hidden&quot;
+      style=&quot;height: auto; opacity: 1;&quot;
+    &gt;
+      &lt;header
+        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+        data-slot=&quot;app-bar&quot;
+      &gt;
+        &lt;div
+          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+        &gt;
+          &lt;h1
+            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+            tabindex=&quot;-1&quot;
+          &gt;
+            12월 첫째 주
+          &lt;/h1&gt;
+          &lt;span
+            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+            data-slot=&quot;status-bubble-place&quot;
+          /&gt;
+          &lt;div
+            class=&quot;relative -mx-1 size-target shrink-0&quot;
+            data-slot=&quot;status-slot&quot;
+          &gt;
+            &lt;button
+              aria-haspopup=&quot;dialog&quot;
+              aria-label=&quot;연결이 없어요&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-4 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 group/slot relative&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;span
+                aria-hidden=&quot;true&quot;
+                class=&quot;relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none&quot;
+                data-slot=&quot;status-pill&quot;
+              &gt;
+                &lt;span
+                  class=&quot;relative flex size-7 items-center justify-center rounded-full bg-warning text-warning-mark&quot;
+                  data-slot=&quot;status-disc&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;18&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+                    width=&quot;18&quot;
+                    xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  &gt;
+                    &lt;g
+                      fill=&quot;none&quot;
+                      stroke=&quot;currentColor&quot;
+                      stroke-linecap=&quot;round&quot;
+                      stroke-linejoin=&quot;round&quot;
+                      stroke-width=&quot;2&quot;
+                    &gt;
+                      &lt;path
+                        d=&quot;M12 19.3H12.01&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M9 15.8A4.2 4.2 0 0 1 15 15.8&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M5.8 12.6A8.6 8.6 0 0 1 18.2 12.6&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M2.6 9.4A13 13 0 0 1 21.4 9.4&quot;
+                      /&gt;
+                      &lt;path
+                        d=&quot;M4 4L20 20&quot;
+                      /&gt;
+                    &lt;/g&gt;
+                  &lt;/svg&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+          &gt;
+            &lt;button
+              aria-label=&quot;이전 주&quot;
+              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+              data-slot=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;24&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;24&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M15 5L8 12L15 19&quot;
+        ...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ apps/web/test/saved-reads-head-dom.test.tsx:145:30
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.63: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다 &gt; schedule.list-order.63: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다" time="2.697422292">
+            <failure message="expected [ &apos;GET /v1/profiles/me&apos;, …(1) ] to deeply equal []" type="AssertionError">
+AssertionError: expected [ &apos;GET /v1/profiles/me&apos;, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   &quot;GET /v1/profiles/me&quot;,
++   &quot;QUERY /v1/holidays&quot;,
++ ]
+
+ ❯ apps/web/test/saved-reads-head-dom.test.tsx:168:85
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/saved-reads-head-dom.test.tsx" name="schedule.list-order.64: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다 &gt; schedule.list-order.64: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다" time="2.712489209">
+            <failure message="expected [ &apos;GET /v1/profiles/me&apos;, …(6) ] to deeply equal []" type="AssertionError">
+AssertionError: expected [ &apos;GET /v1/profiles/me&apos;, …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   &quot;GET /v1/profiles/me&quot;,
++   &quot;QUERY /v1/holidays&quot;,
++   &quot;QUERY /v1/plan-items&quot;,
++   &quot;QUERY /v1/plan-items&quot;,
++   &quot;QUERY /v1/plan-items&quot;,
++   &quot;QUERY /v1/plan-items&quot;,
++   &quot;QUERY /v1/plan-items&quot;,
++ ]
+
+ ❯ apps/web/test/saved-reads-head-dom.test.tsx:183:96
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

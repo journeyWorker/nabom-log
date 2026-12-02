@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Fix024",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:22:38.742941Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다 > schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024-head/red-head-dom.xml",
+      "sha256": "9f63fa413145725701f8c171b3e86125b73cfa504784c26459b94c40f5f132fe"
+    }
+  ],
+  "code_tree": "ca389f4dde3e11d357bf9a78d0a199d3cfbaac2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024-head/red-head-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: the read the window left behind made after another device's write was stamped with what it had heard (0), under the writing window's row (1), and was not kept; 택배 찾기 was not on the day opened with no connection"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 198,
+  "scenario_id": "schedule.list-order.62",
+  "schema": 1,
+  "staging_id": "477506ea",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

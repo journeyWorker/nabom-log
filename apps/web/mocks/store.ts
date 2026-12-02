@@ -1,4 +1,5 @@
 /** The mock server's memory: kept in `localStorage` in the browser (a reload keeps it), in plain memory in a test. */
+import { emotionsOf } from "@nabom/domain";
 import { emptyData } from "./data/state.ts";
 import { emptyAccount } from "./account/index.ts";
 import { emptyRecord } from "./record/seed.ts";
@@ -23,6 +24,8 @@ export const getState = (today: string): MockState => {
   state.account ??= emptyAccount();
   state.weather ??= emptyWeather();
   state.orders ??= [];
+  // a state kept before the six emotions came holds the first eight: the six stand where the server places them
+  state.record.emotions = [...emotionsOf(state.record.emotions).values()];
   return state;
 };
 

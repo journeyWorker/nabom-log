@@ -14,8 +14,9 @@ export const dayEntries = sqliteTable(
 );
 
 /**
- * The emotions that were changed, added, hidden or put in another order. The eight everyone starts with are the domain's
- * starting point, not rows: a row is written when an emotion first differs from its start.
+ * The emotions that were changed, added, hidden or put in another order. The fourteen everyone starts with are the
+ * domain's starting point, not rows: a row is written when an emotion first differs from its start, and one with no row
+ * is placed by `emotionsOf`.
  */
 export const moods = sqliteTable(
   "moods",

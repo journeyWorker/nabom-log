@@ -51,7 +51,7 @@ export interface RecordWorld {
 }
 
 const builtin = (n: number, name: string, emoji: string): EmotionState => ({
-  id: `emo_00000000-0000-7000-8000-00000000000${n}`,
+  id: `emo_00000000-0000-7000-8000-${String(n).padStart(12, "0")}`,
   name,
   emoji,
   order: n,
@@ -59,7 +59,10 @@ const builtin = (n: number, name: string, emoji: string): EmotionState => ({
   face: "builtin",
 });
 
-/** Everyone starts with these eight. They are the starting point of the fold, not events: no write is needed to have them. */
+/**
+ * Everyone starts with these fourteen: the eight of the first list, then the six Ttottungi asked for (#79). They are the
+ * starting point of the fold, not events: no write is needed to have them.
+ */
 export const DEFAULT_EMOTIONS: ReadonlyArray<EmotionState> = [
   builtin(1, "뿌듯함", "😎"),
   builtin(2, "행복해", "😄"),
@@ -69,11 +72,56 @@ export const DEFAULT_EMOTIONS: ReadonlyArray<EmotionState> = [
   builtin(6, "설렘", "🥰"),
   builtin(7, "피곤함", "😴"),
   builtin(8, "속상함", "😢"),
+  builtin(9, "즐거움", "🥳"),
+  builtin(10, "화남", "😠"),
+  builtin(11, "우울함", "😞"),
+  builtin(12, "생각많음", "🤔"),
+  builtin(13, "무념무상", "😶"),
+  builtin(14, "불안함", "😰"),
 ];
 
 export const DEFAULT_EMOTION_MAP: ReadonlyMap<string, EmotionState> = new Map(
   DEFAULT_EMOTIONS.map((emotion) => [emotion.id, emotion]),
 );
+
+/**
+ * The place of every emotion of a person, from the places stored for them: an emotion they added, and one they started
+ * with once they changed it (named, hid or ordered it), has its stored place. One they started with and never changed
+ * takes, in the order they start in, the first place no other emotion holds. A person's places run 1…n with none
+ * missing, so the eight stand where they started and the six that came after them stand after every emotion the person
+ * had then, the ones they added and the order they gave included; an emotion added after the six has the place after
+ * the last one, so it stands after them.
+ */
+export const emotionPlaces = (stored: ReadonlyMap<string, number>): ReadonlyMap<string, number> => {
+  const places = new Map(stored);
+  const held = new Set(stored.values());
+  let free = 1;
+  for (const emotion of DEFAULT_EMOTIONS) {
+    if (places.has(emotion.id)) continue;
+    while (held.has(free)) free += 1;
+    places.set(emotion.id, free);
+    held.add(free);
+  }
+  return places;
+};
+
+/** The emotions of a person: the ones stored for them, and the ones they started with and never changed, each in its place. */
+export const emotionsOf = (
+  stored: ReadonlyArray<EmotionState>,
+): ReadonlyMap<string, EmotionState> => {
+  const kept = new Map(stored.map((each) => [each.id, each]));
+  const places = emotionPlaces(new Map(stored.map((each) => [each.id, each.order])));
+  return new Map([
+    ...DEFAULT_EMOTIONS.map(
+      (each) =>
+        [
+          each.id,
+          kept.get(each.id) ?? { ...each, order: places.get(each.id) ?? each.order },
+        ] as const,
+    ),
+    ...kept,
+  ]);
+};
 
 export const EMPTY_RECORD: RecordWorld = {
   emotions: DEFAULT_EMOTION_MAP,

@@ -1,4 +1,4 @@
-import { monthlyRrule } from "@nabom/domain";
+import { DEFAULT_EMOTIONS, monthlyRrule } from "@nabom/domain";
 /**
  * 또뚱이 역: three weeks of a person who runs a reading club (the private persona note 06): a poet who works
  * at something else now, and who writes things down as she means them. Routines of reading, copying poems and stretching;
@@ -31,20 +31,20 @@ const MOODS: Readonly<Record<number, number>> = {
   [-20]: 3,
   [-19]: 6,
   [-18]: 2,
-  [-16]: 4,
+  [-16]: 10,
   [-15]: 1,
   [-14]: 7,
-  [-13]: 3,
+  [-13]: 13,
   [-12]: 8,
-  [-11]: 8,
-  [-9]: 3,
+  [-11]: 11,
+  [-9]: 12,
   [-8]: 5,
-  [-7]: 2,
+  [-7]: 9,
   [-6]: 1,
   [-5]: 6,
   [-4]: 4,
   [-3]: 7,
-  [-2]: 3,
+  [-2]: 14,
   [-1]: 2,
   [0]: 3,
 };
@@ -271,7 +271,7 @@ export const ttottungi = (life: Life): void => {
     emoji: "🫧",
     today: life.d(custom),
   });
-  const builtin = (n: number): string => `emo_00000000-0000-7000-8000-00000000000${n}`;
+  const builtin = (n: number): string => DEFAULT_EMOTIONS[n - 1]?.id ?? "";
   for (const [offsetText, n] of Object.entries(MOODS)) {
     const offset = Number(offsetText);
     const at = life.at(offset, "22:40");

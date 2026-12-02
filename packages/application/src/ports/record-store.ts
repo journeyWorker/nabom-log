@@ -28,7 +28,7 @@ export type RecordWritten = typeof RecordWritten.Type;
 
 /** The rows a command loads before it decides. A row that is not there is simply not loaded. */
 export interface RecordReader {
-  /** The person's emotions: the eight they started with, as changed since. */
+  /** The person's emotions: the fourteen they started with, as changed since, each in its place (`emotionsOf`). */
   readonly emotions: Effect.Effect<void, StoreFailed>;
   readonly day: (day: string) => Effect.Effect<void, StoreFailed>;
   readonly photo: (id: string) => Effect.Effect<void, StoreFailed>;

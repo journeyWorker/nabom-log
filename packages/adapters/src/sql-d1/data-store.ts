@@ -3,11 +3,10 @@ import { DataStore, type JobRow } from "@nabom/application";
 import {
   type BundlePhoto,
   BundleImportedData,
-  DEFAULT_EMOTION_MAP,
   decodeEvent,
   decodeRecordEvent,
   decodeRoutineEvent,
-  type EmotionState,
+  emotionsOf,
   evolve,
   evolveRecord,
   evolveRoutines,
@@ -118,10 +117,7 @@ const recordWorld = (drizzle: Drizzle, owner: string) =>
     const emotions = yield* Effect.forEach(moodRows, (row) => emotionOfRow(row));
     const placed = yield* Effect.forEach(photoRows, (row) => photoOfRow(row));
     return {
-      emotions: new Map<string, EmotionState>([
-        ...DEFAULT_EMOTION_MAP,
-        ...emotions.map((each) => [each.id, each] as const),
-      ]),
+      emotions: emotionsOf(emotions),
       days: new Map(days.map((each) => [each.day, each] as const)),
       photos: new Map(placed.map((each) => [each.id, each] as const)),
       uploads: new Set<string>(),

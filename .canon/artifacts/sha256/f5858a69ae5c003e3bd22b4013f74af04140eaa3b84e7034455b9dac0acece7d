@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="16" failures="0" errors="0" time="20.01606225">
+    <testsuite name="apps/web/test/motion-browser.test.ts" timestamp="2026-12-02T13:58:49.806Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="20.01606225">
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves &gt; app.motion.01: the pill&apos;s left goes from the day to the growth tab through the places between, and the names and the bar stay" time="0.949413167">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.02: a tab pressed while the pill is on its way takes it on from where it is &gt; app.motion.02: the pill does not go back to where it began, and there is one" time="0.932083375">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay" time="0.899478958">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between" time="0.733273417">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.03: the pill of the side navigation glides down and up the same way &gt; app.motion.03: the pill&apos;s top goes from the day to the growth tab through the places between, and its left stays" time="1.00195375">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: it stands at the lit tab from the first frame, and at the form that replaces the other" time="1.160056833">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: the gear takes the pill away without a move, and gives it back at the lit tab" time="1.072183667">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.05: the selected-mark of a group glides to the chosen one and follows its width &gt; app.motion.05: the mark&apos;s left and width go to the third one through the places between, and the others do not move" time="0.998991333">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.06: the first choice stands in place, and a group that is faded away does not glide &gt; app.motion.06: nothing chosen shows no mark; the first choice is at its place in the first frame" time="0.950539708">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.06: the first choice stands in place, and a group that is faded away does not glide &gt; app.motion.06: the group that is switched off with a new value stands faded at the new one" time="0.947963958">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.07: the number that changed rolls, and only that one &gt; app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still" time="1.394309416">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.08: a number changed again on its way goes on from where it is &gt; app.motion.08: two changes 80ms apart leave one number, the last one, and no jump" time="0.990558708">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.09: a part that comes is clear in 200ms, one that goes is thin in 150ms, and the ones after it are carried &gt; app.motion.09: 미룸 comes, the bonus part after it makes room, and when 미룸 goes the bonus part takes the room back" time="1.362091166">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.10: when a number gets a digit more, the words after it are carried &gt; app.motion.10: 9 to 10 rolls as one piece and the words after it move right over 200ms" time="0.836265625">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.11: what the person did not do is drawn at once &gt; app.motion.11: a change with no write, a change after a write that is spent, and another day show one number at the first frame" time="1.01477325">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.13: with reduced motion the marks stand at the new place in the next frame and the numbers change at once &gt; app.motion.13: the pill, the mark and the numbers have no middle value" time="1.83063375">
+        </testcase>
+    </testsuite>
+</testsuites>

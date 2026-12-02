@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Fix027",
+    "role": "implementer",
+    "session_id": "review-027"
+  },
+  "at": "2026-12-02T14:00:01.432657Z",
+  "attachments": [
+    {
+      "case": "app.motion.07: the number that changed rolls, and only that one > app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027b/motion-1.xml",
+      "sha256": "f5858a69ae5c003e3bd22b4013f74af04140eaa3b84e7034455b9dac0acece7d"
+    },
+    {
+      "case": "app.motion.07: the number that changed rolls, and only that one > app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027b/motion-2.xml",
+      "sha256": "63a77119e5c6025d33a0901ea213d203323e66be654efe5cbb91913cf13e69bc"
+    },
+    {
+      "case": "app.motion.07: the number that changed rolls, and only that one > app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027b/motion-3.xml",
+      "sha256": "024cc3e089fdb4a7b144661e8926d4ed2efdfc2e11c27b1c1e25e9ef8d9c5832"
+    }
+  ],
+  "code_tree": "ab326ec2da030579b2a90e44a6456eea6e1a3730",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-027b/motion-1.xml,.evidence/review-027b/motion-2.xml,.evidence/review-027b/motion-3.xml"
+  },
+  "evidence_note": {
+    "summary": "times the roll from its startTime, not the change: red as CI (expected 2 to be 1) on d87f88db and the branch with the main thread held 90ms after the change, green 3/3 with it; whole file at MOTION_CPU=4 green 3/3"
+  },
+  "evidence_sha": "85e060217de39874a85f079fac90bd52eb4bdf77",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 15,
+  "scenario_id": "app.motion.07",
+  "schema": 1,
+  "staging_id": "08b33ccd",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -50,9 +50,9 @@ export const dotsThatFit = (total: number, width: number): number => {
 /**
  * The routines stuck on a day, one flat dot each on one line that takes no place. A dot is drawn only if it fits the
  * tile's width; the ones that do not are `+N개` (the same rule as the places above, C-625), so none is cut at the tile's edge.
- * Every dot is the quiet ink, with no white edge: one ink for every routine, so a dot is never read as a plan of the same
- * colour (the routines' colours are the kinds'), and in the dark it does not stand out over the plans' pale circles (C-4
- * of the design review of 2026.12.02-7). The day page draws each routine in its colour.
+ * Every dot is the quiet ink at half strength, with no white edge: one ink for every routine, so a dot is never read as
+ * a plan of the same colour (the routines' colours are the kinds'), and in neither theme does it stand out over the
+ * plans' pale circles (C-4 of the design review of 2026.12.02-7). The day page draws each routine in its colour.
  */
 function DotLine({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   /* the line is its own component, there while a day has dots: a tile is drawn first with its number alone and its dots arrive with the reads, and a width is read when the line is, not when the tile was */
@@ -75,7 +75,7 @@ function MeasuredDots({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   return (
     <span ref={line} aria-hidden className="flex w-full min-w-0 items-center gap-px pl-0.5">
       {dots.slice(0, fit).map((dot) => (
-        <span key={dot.key} className="size-3 shrink-0 rounded-full bg-muted-foreground" />
+        <span key={dot.key} className="size-3 shrink-0 rounded-full bg-muted-foreground/50" />
       ))}
       {fit < dots.length && (
         <span className="tabular pl-0.5 text-caption font-bold whitespace-nowrap text-muted-foreground">

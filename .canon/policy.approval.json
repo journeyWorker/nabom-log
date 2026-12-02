@@ -1,8 +1,8 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "승상",
-  "approved_at": "2026-12-02T06:38:34Z",
-  "note": "승상 답(2026-12-02, ask): D71·D1·D11 충돌을 보고 \"또뚱이 요청대로 할 일을 달력 칸에서 모두 뺀다\"를 고름. 최상단 규칙 \"또뚱이 요청이 최우선이다\". brief 리뷰 docs/reviews/brief/calendar-hide-todo-round-1.json approved P0/P1 0, P2(F5 실패 조건) 반영",
+  "approved_at": "2026-12-02T06:44:21Z",
+  "note": "승상 답(2026-12-02, ask): D3 충돌을 보고 \"여섯을 기본에 더해 14종\". 승상 지시 \"이모티콘이 아니라 generate_image 로 기존 감정들처럼 만들어라\". 최상단 규칙(또뚱이 요청 최우선). brief 리뷰 docs/reviews/brief/emotion-more-round-1.json(P1 3), round-2.json approved P0/P1 0, P2(그림 처리 규칙) 반영",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-log-OCO",

@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "Fix027",
+    "role": "implementer",
+    "session_id": "review-027"
+  },
+  "at": "2026-12-02T11:48:28.945056Z",
+  "attachments": [
+    {
+      "case": "app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it > app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-dom-2.xml",
+      "sha256": "3d7749cc671290c8ffa650e60a24584ed5474690740d7a37788a744969256c9a"
+    },
+    {
+      "case": "app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it > app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-dom-3.xml",
+      "sha256": "4bae4f99622ea3b9104630a393bc70e31bcab1778681204aeb842844acf2c831"
+    },
+    {
+      "case": "app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it > app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-dom-4.xml",
+      "sha256": "e6fd0601a38f210f35ad3b1c0bbbade9547cc442543136647c5fff609891a9d6"
+    }
+  ],
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-027/green-dom-2.xml,.evidence/review-027/green-dom-3.xml,.evidence/review-027/green-dom-4.xml"
+  },
+  "evidence_note": {
+    "summary": "red on d87f88db, green three times in a row on the affected files (DOM, real Chrome over the mock); CI test, dawn DOM and CI e2e green at d9876a19"
+  },
+  "evidence_sha": "d9876a19e00a215771d9870262997e3c1d28d139",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 31,
+  "scenario_id": "app.review.11",
+  "schema": 1,
+  "staging_id": "a3b5c76a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

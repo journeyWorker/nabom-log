@@ -3,10 +3,12 @@
  *
  * - the form of one emotion closed by Esc, by its head's way back or by 나가기 gives the focus back to the row that
  *   opened it (J-10); jsdom does not drop the focus of what is taken out, so this is asked here;
- * - the look back opened by its address and closed gives the focus to the day's 돌아보기 (C-24);
+ * - the look back opened by its address and closed gives the focus to the day's 돌아보기 (C-24), once only: the day come
+ *   back to or reloaded keeps the focus where it is (review arch-7r3-01);
  * - with reduced motion the big face of the emotion step is the new one at the first frame, with no frame of an empty
- *   tile (C-23);
- * - from 600px the form of one emotion over 감정 관리 darkens the window once: one scrim, over the dialog under it (C-25).
+ *   tile (C-23), also when the setting is turned on while the step is open (C-28);
+ * - from 600px the form of one emotion over 감정 관리 darkens the window once: one scrim, over the dialog under it (C-25),
+ *   and in the dark both frames have an edge (C-27).
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
@@ -142,33 +144,38 @@ describe("app.review.17: the focus is handed to 돌아보기 once", () => {
   }, 120_000);
 });
 
-describe("app.review.16: with reduced motion the big face changes at once", () => {
-  test("app.review.16: at 390×844 another emotion pressed is the one face of the tile at every frame, at full strength", async () => {
-    await theLab().fresh();
-    const tab = await theLab().openWhen(
-      "/day",
-      390,
-      844,
-      "document.querySelector('[data-slot=face-slot]') !== null",
+/**
+ * Another emotion pressed on the emotion step of today's look back at 390×844, with reduced motion asked for `before` the
+ * look back is opened or `while` the step is open: the face of the tile is the new one, whole, at every frame.
+ */
+const pressedFaceChangesAtOnce = async (asked: "before" | "while"): Promise<void> => {
+  await theLab().fresh();
+  const tab = await theLab().openWhen(
+    "/day",
+    390,
+    844,
+    "document.querySelector('[data-slot=face-slot]') !== null",
+  );
+  if (asked === "before") await tab.media({ reduceMotion: true });
+  const today = await todayIn(tab);
+  await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${today}/review`);
+  const head = `document.querySelector("${PAGE} h1")?.textContent ?? ""`;
+  await untilTrue(tab, `(${head}).includes(" · ")`, 90_000);
+  const mood = ` · ${m.record_step_name_mood()} · `;
+  // a day already written opens at its card: its face goes to the emotion step; a day with stickers begins before it
+  if ((await tab.evaluate<string>(head)).includes(` · ${m.record_step_name_card()} · `))
+    await tab.evaluate(
+      `document.querySelector(${JSON.stringify(`${PAGE} [aria-label="${m.record_step_card()}"] button`)}).click()`,
     );
-    await tab.reduceMotion();
-    const today = await todayIn(tab);
-    await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${today}/review`);
-    const head = `document.querySelector("${PAGE} h1")?.textContent ?? ""`;
-    await untilTrue(tab, `(${head}).includes(" · ")`, 90_000);
-    const mood = ` · ${m.record_step_name_mood()} · `;
-    // a day already written opens at its card: its face goes to the emotion step; a day with stickers begins before it
-    if ((await tab.evaluate<string>(head)).includes(` · ${m.record_step_name_card()} · `))
-      await tab.evaluate(
-        `document.querySelector(${JSON.stringify(`${PAGE} [aria-label="${m.record_step_card()}"] button`)}).click()`,
-      );
-    else if (!(await tab.evaluate<string>(head)).includes(mood))
-      await pressButton(tab, m.record_next());
-    await untilTrue(tab, `(${head}).includes(${JSON.stringify(mood)})`);
-    await untilTrue(tab, "document.querySelectorAll('[data-slot=mood-tile] img').length === 1");
-    const frames = await tab.evaluate<
-      ReadonlyArray<ReadonlyArray<readonly [string, number]>>
-    >(`(async () => {
+  else if (!(await tab.evaluate<string>(head)).includes(mood))
+    await pressButton(tab, m.record_next());
+  await untilTrue(tab, `(${head}).includes(${JSON.stringify(mood)})`);
+  await untilTrue(tab, "document.querySelectorAll('[data-slot=mood-tile] img').length === 1");
+  // the setting turned on while the step is open (C-28 of the design review of 2026.12.02-7, round 3)
+  if (asked === "while") await tab.media({ reduceMotion: true });
+  const frames = await tab.evaluate<
+    ReadonlyArray<ReadonlyArray<readonly [string, number]>>
+  >(`(async () => {
       /* each face in the tile, with how strongly it is drawn: the product of the opacities from it up to the tile */
       const read = () => [...document.querySelectorAll("[data-slot=mood-tile] img")].map((img) => {
         let strength = 1;
@@ -189,14 +196,54 @@ describe("app.review.16: with reduced motion the big face changes at once", () =
       });
       return [[[before, 1]], ...frames];
     })()`);
-    const [[before] = [], ...after] = frames;
-    for (const frame of after) {
-      // one face at every frame, the new one, drawn whole
-      expect(frame).toHaveLength(1);
-      const [src, strength] = frame[0] ?? ["", 0];
-      expect(src).not.toBe(before?.[0]);
-      expect(strength).toBeGreaterThan(0.99);
-    }
+  const [[before] = [], ...after] = frames;
+  for (const frame of after) {
+    // one face at every frame, the new one, drawn whole
+    expect(frame).toHaveLength(1);
+    const [src, strength] = frame[0] ?? ["", 0];
+    expect(src).not.toBe(before?.[0]);
+    expect(strength).toBeGreaterThan(0.99);
+  }
+};
+
+describe("app.review.16: with reduced motion the big face changes at once", () => {
+  test(
+    "app.review.16: at 390×844 another emotion pressed is the one face of the tile at every frame, at full strength",
+    () => pressedFaceChangesAtOnce("before"),
+    120_000,
+  );
+});
+
+describe("app.review.18: reduced motion turned on while the emotion step is open is followed at once", () => {
+  test(
+    "app.review.18: at 390×844 with the setting turned on at the step, another emotion pressed is the one face of the tile at every frame, at full strength",
+    () => pressedFaceChangesAtOnce("while"),
+    120_000,
+  );
+});
+
+describe("app.layout.21: in the dark the frames of the dialogs have an edge", () => {
+  test("app.layout.21: at 1440×900 dark the dialog of 감정 관리 under the scrim and the form over it are each edged with the border role", async () => {
+    const tab = await openFormByKeyboard(1440, 900);
+    await tab.media({ dark: true });
+    await untilTrue(tab, `document.documentElement.classList.contains("dark")`);
+    const seen = await tab.evaluate<{ border: string; under: string; over: string }>(`(() => {
+      const probe = document.createElement("div");
+      probe.style.color = "var(--border)";
+      document.body.append(probe);
+      const border = getComputedStyle(probe).color;
+      probe.remove();
+      /* the frame of a dialog: the nearest box from its main up that is drawn with a shadow */
+      const frame = (main) => {
+        for (let node = main; node !== null; node = node.parentElement)
+          if (getComputedStyle(node).boxShadow !== "none") return getComputedStyle(node).boxShadow;
+        return "none";
+      };
+      return { border, under: frame(document.querySelector("main:not(${PAGE} main)")), over: frame(document.querySelector("${PAGE} main")) };
+    })()`);
+    // a ring of 1px in the border role, around each frame
+    for (const shadow of [seen.under, seen.over])
+      expect(shadow).toContain(`${seen.border} 0px 0px 0px 1px`);
   }, 120_000);
 });
 

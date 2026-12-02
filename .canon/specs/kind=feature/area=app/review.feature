@@ -177,3 +177,14 @@ Feature: app review
     Given 1440×900 창에서 주소로 연 돌아보기를 Esc로 닫아 초점이 그날의 돌아보기 단추에 있다
     When 초점을 놓고 다른 탭에 갔다가 뒤로 돌아오고 그 화면을 새로 고친다
     Then 어느 때도 초점이 돌아보기 단추로 끌려가지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:10:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"review-followups"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:evening-review.F3
+  @app.review.18
+  Scenario: 감정 단계가 열린 동안 동작 줄이기를 켜면 그 뒤로 큰 얼굴이 바로 바뀐다
+    Given 390×844 창에서 돌아보기의 감정 단계가 열려 있다
+    When 동작 줄이기를 켜고 다른 감정을 누른다
+    Then 모든 프레임에서 타일에 얼굴은 새 감정의 것 하나이고 온전히 보인다

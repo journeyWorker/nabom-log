@@ -53,8 +53,14 @@ export interface Tab {
   readonly beforeLoad: (source: string) => Promise<void>;
   /** The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. */
   readonly viewport: (width: number, height: number) => Promise<void>;
-  /** The page is asked for reduced motion (`prefers-reduced-motion: reduce`), as a device with the setting on does. */
-  readonly reduceMotion: () => Promise<void>;
+  /**
+   * The page is asked for the device's settings (`prefers-reduced-motion: reduce`, `prefers-color-scheme: dark`) as a
+   * device with them on does; one not named is off (motion as it is, light). It can be asked again while the page is open.
+   */
+  readonly media: (asked: {
+    readonly reduceMotion?: boolean;
+    readonly dark?: boolean;
+  }) => Promise<void>;
   /** The page's main thread runs `rate` times slower, as on a loaded machine or a weak phone (1: as it is). */
   readonly throttleCpu: (rate: number) => Promise<void>;
   /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. */
@@ -365,10 +371,18 @@ export const launchBrowser = async (): Promise<Browser> => {
             sessionId,
           );
         },
-        reduceMotion: async () => {
+        media: async ({ reduceMotion = false, dark = false }) => {
           await send(
             "Emulation.setEmulatedMedia",
-            { features: [{ name: "prefers-reduced-motion", value: "reduce" }] },
+            {
+              features: [
+                {
+                  name: "prefers-reduced-motion",
+                  value: reduceMotion ? "reduce" : "no-preference",
+                },
+                { name: "prefers-color-scheme", value: dark ? "dark" : "light" },
+              ],
+            },
             sessionId,
           );
         },

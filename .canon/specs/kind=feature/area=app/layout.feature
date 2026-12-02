@@ -220,3 +220,14 @@ Feature: app layout
     Given 1440×900 창에서 감정 관리가 가운데 대화상자로 떠 있다
     When 감정 하나의 고치기 양식을 연다
     Then 스크림은 하나이고 그 스크림이 아래의 감정 관리 대화상자를 덮는다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:10:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"review-followups"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:adaptive-layout.F5
+  @app.layout.21
+  Scenario: 어두운 테마에서 겹친 대화상자는 저마다 가장자리가 보인다
+    Given 1440×900 어두운 테마 창에서 감정 관리 대화상자 위에 감정 고치기 양식이 열려 있다
+    When 두 대화상자를 본다
+    Then 막 아래의 감정 관리와 그 위의 양식 모두 틀에 테두리 역할 색의 1px 가장자리가 있다

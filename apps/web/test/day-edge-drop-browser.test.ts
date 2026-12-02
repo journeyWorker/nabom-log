@@ -26,7 +26,7 @@ const openHours = async (reduce = false): Promise<Tab> => {
   const tab = await lab!.openWhen("/day", 1440, 900, READY, SHOWS_TIMETABLE);
   if (reduce) {
     /* the setting is on when the app is opened, as a device with it on has it */
-    await tab.reduceMotion();
+    await tab.media({ reduceMotion: true });
     await tab.goto(await tab.evaluate<string>("location.href"));
     await untilTrue(tab, READY, 90_000);
   }

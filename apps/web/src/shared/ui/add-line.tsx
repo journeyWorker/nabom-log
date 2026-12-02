@@ -22,6 +22,9 @@ const TITLE_MAX = 100;
  * not a form: it may stand inside one (the to-dos of a plan), and Enter here writes the line, not the form. It keeps a
  * place above the tab bar and is brought into view after each line, so the soft keyboard never covers it. `rows` is how
  * many lines are above it: when it changes the focused field is scrolled to again, because the new line pushed it down.
+ * It slides down to its new place only when the lines above it grew by the one written here (D40: the person did it);
+ * lines a read brings (another device, a list the device kept from before) put it there at once, so it never passes
+ * over a line already drawn (QA 2026.12.02-7 P3-1).
  */
 export function AddLine({
   label,
@@ -44,6 +47,15 @@ export function AddLine({
   const [title, setTitle] = useState("");
   const line = useRef<HTMLLabelElement>(null);
   const reduce = useReducedMotion() === true;
+  /* the rows last drawn, whether a line was written here since, and how many times the line has slid for its own */
+  const [drawn, setDrawn] = useState(rows);
+  const [wrote, setWrote] = useState(false);
+  const [slid, setSlid] = useState(0);
+  if (rows !== drawn) {
+    setDrawn(rows);
+    if (wrote && rows === drawn + 1) setSlid(slid + 1);
+    setWrote(false);
+  }
 
   useEffect(() => {
     if (line.current?.contains(document.activeElement) === true)
@@ -55,6 +67,7 @@ export function AddLine({
     if (trimmed === "") return;
     /* the field is empty at once, so the next title can be typed while the line is put on the device */
     setTitle("");
+    setWrote(true);
     void Promise.resolve(onAdd(trimmed)).then((kept) => {
       if (!kept) setTitle((now) => (now === "" ? trimmed : now));
     });
@@ -62,6 +75,7 @@ export function AddLine({
 
   return (
     <MotionRow
+      moves={slid}
       className={cn(
         "rounded-control focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline",
         className,

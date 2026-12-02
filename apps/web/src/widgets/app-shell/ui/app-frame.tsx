@@ -52,7 +52,9 @@ export function PendingFrame({
 /**
  * The paper while the app opens and the person is being read: this month's head, its empty frame and the tabs, in the
  * places the calendar will put them, so nothing jumps when the real screen comes: the head and the weeks are the height of the
- * window between the head and the tabs, as the calendar's are, in the calendar's columns.
+ * window between the head and the tabs, as the calendar's are, in the calendar's columns. From 840px the column of the
+ * day beside the calendar is held from the first frame (empty, as the day's own frame holds its side column), so the
+ * weeks have the width they keep: what the layout is, the window's size alone says (D40).
  */
 export function AppFrame({
   month = monthOf(todayOf()),
@@ -63,9 +65,11 @@ export function AppFrame({
   readonly below?: ReactNode;
 }) {
   const { year, month: monthNumber } = partsOf(`${month}-01`);
+  /* the same reading of the window as the calendar's (`CalendarPage`): the day stands beside it from 840px */
+  const beside = useWindowClass().size === "expanded";
   return (
     <PendingFrame fills>
-      <Columns wide>
+      <Columns wide side={beside ? <div aria-hidden className="flex-1" /> : undefined}>
         <main aria-busy className="flex flex-col">
           <AppBar
             title={formatMonthHead(month)}

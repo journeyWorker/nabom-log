@@ -78,7 +78,8 @@ export function AppBar({
   onTitle,
   className,
 }: {
-  readonly title: string;
+  /** The name; words that must not be parted across lines may stand in an element of their own (`whitespace-nowrap`). */
+  readonly title: ReactNode;
   /** What a reader is told when it is shorter on the screen than whole (`10월` is `2026년 10월`). */
   readonly titleLabel?: string;
   /** The name of a tab's screen is long (`2025년 10월`): it is set at the size of an entered screen's name and breaks at its space onto two lines (the year over the month), so it is whole in the tightest head (360px) in any face. */

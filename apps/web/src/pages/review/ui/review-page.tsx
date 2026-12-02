@@ -8,7 +8,7 @@ import {
   useRecordActions,
 } from "~/entities/day-record/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
-import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
+import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import {
@@ -168,21 +168,39 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
  * The look back of a day (`/day/$date/review`), a place of its own over the whole window (`PageShell` `window`; the
  * content stands in the middle at 560px from 600px): what was stuck, the emotion, the line, the photos and the diary,
  * and the day's one card (docs/design/service-v3/02 §10, brief evening-review). The head's `←` is the step before (the
- * page is left from the first step) and `×` closes it; on the card, the last step, the foot's `닫기` is the one way out
- * and the head has no `×` beside it. The day's face spot, the evening question, the scene of the last
+ * page is left from the first step) and `×` closes it, as Esc does from any step; on the card, the last step, the foot's
+ * `닫기` is the one way out and the head has no `×` beside it. The day's face spot, the evening question, the scene of the last
  * check and the album's day all open it. A day whose emotion is already left opens at its card. Everything that is
  * written is kept as it is written, on the device first, so closing at any step leaves it; what the screen needs to
  * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced: until then the head
  * says the date only, the step's name and number (`스티커 · 1/5`) come with the first step.
+ *
+ * The head is one line on a phone (J-4 of the design review of 2026.12.02-7): the date is the person's short notation
+ * (`11/30`, the day behind it says the weekday), and the step's name and number are one unbreakable group, so the number
+ * never stands alone on a line. A reader hears the whole date.
  */
 export function ReviewPage({ date }: { readonly date: LocalDate }) {
   const flow = useReviewFlow(date, useOnline());
+  const position = flow.ready
+    ? m.record_step_position({
+        step: STEP_NAMES[flow.step](),
+        of: flow.position.of,
+        total: flow.position.total,
+      })
+    : undefined;
   return (
     <PageShell
       title={
-        flow.ready
-          ? `${formatFullDate(date)} · ${m.record_step_position({ step: STEP_NAMES[flow.step](), of: flow.position.of, total: flow.position.total })}`
-          : formatFullDate(date)
+        position === undefined ? (
+          formatShort(date)
+        ) : (
+          <>
+            {formatShort(date)} · <span className="whitespace-nowrap">{position}</span>
+          </>
+        )
+      }
+      titleLabel={
+        position === undefined ? formatFullDate(date) : `${formatFullDate(date)} · ${position}`
       }
       fallback={{ to: "/day/$date", params: { date } }}
       placement="window"

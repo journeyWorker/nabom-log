@@ -168,7 +168,7 @@ describe("schedule.list-order.32: what the person does still slides", () => {
     );
     const count = await wide.evaluate<number>(LINES);
     await wide.evaluate(
-      `[...document.querySelectorAll("[data-slot=side-rows] [data-slot=side-row]")].find((each) => each.textContent.includes("사진 앨범 만들기")).click()`,
+      `[...document.querySelectorAll("[data-slot=side-rows] [data-slot=side-row]")].find((each) => each.getAttribute("aria-label").startsWith("사진 앨범 만들기")).click()`,
     );
     await untilTrue(wide, `document.querySelector("[data-slot=drop-end]")?.tagName === "BUTTON"`);
     await wait(400);

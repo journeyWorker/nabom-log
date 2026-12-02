@@ -374,3 +374,14 @@ Feature: app calendar
     Given 달력 탭에서 다음 달로 스크롤했다
     When 주소가 바뀌거나 새로 고친다
     Then 라우터의 공식 옵션이 캘린더 탭만 빼고 달력은 주소의 달에 서며 달력에는 라우터 안쪽을 건드리는 코드가 없다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:37Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-month-only.F1
+  @app.calendar.35
+  Scenario: 고르는 작은 달력의 칸은 높이에 드는 표시만 그리고 나머지는 칸의 이름에 두어 표시가 칸 밖으로 잘리거나 서로 겹치지 않는다
+    Given 1280×800 할 일 탭 옆의 날짜에 놓기 달력과 390×844 날짜에 놓기 화면의 달력(칸 높이 72px)을 오늘 주 앞의 두 주가 보이게 스크롤했다
+    When 보이는 칸마다 안의 표시를 잰다
+    Then 어느 칸도 표시가 칸 아래로 나가지 않고 사진·루틴 점·미룸 표시·자리 줄이 서로 겹치지 않으며 그리지 못한 것은 칸의 이름이 말한다

@@ -418,3 +418,26 @@ scenario(
     expect(free.textContent).toBe(m.plan_drop_at({ time: formatClock("15:00") }));
   },
 );
+
+scenario(
+  "schedule.list-order.52",
+  "넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다",
+  async () => {
+    seed(waiting(SHOES));
+    device.viewport(1440, 900);
+    const { user } = await openApp("/someday");
+    await user.click(
+      await screen.findByRole("button", { name: m.someday_place({ title: SHOES }) }),
+    );
+    const pane = await screen.findByRole("complementary", { name: m.plan_sheet_title() });
+    expect(window.location.pathname).toBe("/someday/place");
+    expect(within(pane).getByRole("button", { name: m.common_close() })).toBeTruthy();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(window.location.pathname).toBe("/someday"));
+    await waitFor(() =>
+      expect(document.activeElement?.getAttribute("aria-label")).toBe(
+        m.someday_place({ title: SHOES }),
+      ),
+    );
+  },
+);

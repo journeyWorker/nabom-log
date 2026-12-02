@@ -231,6 +231,69 @@ describe("the line that says what to do while a to-do is in hand (C-5)", () => {
   }, 120_000);
 });
 
+describe("schedule.list-order.51: a toast and the line of a to-do in hand (J-6)", () => {
+  test("schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line", async () => {
+    const tab = await openList();
+    /* a toast: the first row is put on Thursday */
+    await takeInHand(tab);
+    await untilTrue(tab, `${THURSDAY}.getAttribute("aria-label").endsWith("에 놓기")`);
+    const thursday = await centre(tab, THURSDAY, false);
+    await tab.click(thursday.x, thursday.y);
+    await untilTrue(tab, `document.body.innerText.includes("12/3 목에 놓았어요")`);
+    await untilTrue(tab, `document.querySelector("[data-slot=held-line]") === null`);
+    /* with the toast still up, the next row is taken in hand */
+    await takeInHand(tab);
+    await untilTrue(
+      tab,
+      `document.querySelector("[data-slot=held-line]")?.getBoundingClientRect().height >= 44`,
+    );
+    await wait(400);
+    const toast = `[...document.querySelectorAll("[data-top-layer] [role=status]")].find((each) => each.textContent.includes("놓았어요"))`;
+    const toastBox = await boxOf(tab, toast);
+    const line = await boxOf(tab, `document.querySelector("[data-slot=held-line]")`);
+    if (toastBox === null || line === null) throw new Error("the toast and the line");
+    await keep(tab, "day-list-1440-held-toast");
+    expect(toastBox.bottom).toBeLessThanOrEqual(line.top + 0.5);
+    /* what is under the middle of `그만두기` is `그만두기` */
+    const cancelled = await tab.evaluate<boolean>(
+      `(() => { const button = [...document.querySelectorAll("[data-slot=held-line] button")].find((each) => each.textContent === "그만두기"); const box = button.getBoundingClientRect(); return button.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)); })()`,
+    );
+    expect(cancelled).toBe(true);
+    await tab.close();
+  }, 120_000);
+});
+
+describe("schedule.list-order.56: 끝에 놓기 after the last row (C-5)", () => {
+  test("schedule.list-order.56: with the last row near the foot of what is seen, a to-do taken in hand has 끝에 놓기 standing after the last row, both in sight and neither over the other", async () => {
+    const tab = await lab!.openWhen("/day", 1440, 640, `${LIST_READY} && ${SIDE_READY}`, LIST);
+    const scroller = `document.querySelector("[data-slot=day-scroll]")`;
+    const last = `[...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].at(-1)`;
+    /* the day is scrolled so its last row ends 80px above the foot of what is seen: the room under it is less than the line and the place together */
+    await tab.evaluate(
+      `(() => { const scroller = ${scroller}; scroller.scrollTop += ${last}.getBoundingClientRect().bottom - (scroller.getBoundingClientRect().bottom - 80); })()`,
+    );
+    await wait(300);
+    const room = await tab.evaluate<number>(
+      `${scroller}.getBoundingClientRect().bottom - ${last}.getBoundingClientRect().bottom`,
+    );
+    expect(Math.abs(room - 80)).toBeLessThan(2);
+    const at = await centre(tab, SIDE_ROW, false);
+    await tab.click(at.x, at.y);
+    await untilTrue(tab, `${SIDE_ROW}.getAttribute("aria-pressed") === "true"`);
+    await wait(600);
+    const row = await boxOf(tab, last);
+    const end = await boxOf(tab, `document.querySelector("[data-slot=drop-end]")`);
+    const seen = await boxOf(tab, scroller);
+    if (row === null || end === null || seen === null)
+      throw new Error("the row, the place, the day");
+    await keep(tab, "day-list-1440-held-end");
+    expect(end.top).toBeGreaterThanOrEqual(row.bottom - 0.5);
+    expect(row.top).toBeGreaterThanOrEqual(seen.top);
+    expect(end.bottom).toBeLessThanOrEqual(seen.bottom + 0.5);
+    await tab.close();
+  }, 120_000);
+});
+
 describe("the label of now under an outline (C-12)", () => {
   test("a row carried over the hour of now takes the label of now down, and it comes back when the row is over another hour (C-12)", async () => {
     release?.();

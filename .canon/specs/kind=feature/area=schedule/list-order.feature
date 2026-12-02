@@ -550,3 +550,69 @@ Feature: schedule list-order
     Given 384px 하루 목록 보기를 이 기기에 저장된 읽기가 하나도 없이 열고, 그날 줄의 저장된 순서가 적은 순서와 다르며 순서 읽기가 계획 읽기보다 1.5초 늦게 온다
     When 계획 읽기가 먼저 오고 이어서 순서 읽기가 와서 하루가 처음 보인다
     Then 하루가 처음 보이는 프레임에 줄은 저장된 순서의 자리에 서 있고, 그 프레임부터 어느 줄도 적은 순서의 자리에서 저장된 자리로 미끄러지지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:05Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.51
+  Scenario: 놓기 모드에 든 동안 떠 있던 토스트는 안내 줄 위에 서서 안내와 그만두기를 가리지 않는다
+    Given 1440px 하루 목록에서 언젠가 줄 하나를 주간 띠의 목요일에 놓아 '12/3 목에 놓았어요' 토스트가 떠 있다
+    When 토스트가 떠 있는 동안 다음 언젠가 줄을 눌러 든다
+    Then 토스트는 아래 안내 줄의 위 가장자리 위에 서고 그만두기의 가운데에는 그만두기가 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:11Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.52
+  Scenario: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다
+    Given 1440px 할 일 탭에서 언젠가 줄의 날짜에 놓기를 눌러 오른쪽에 날짜에 놓기 칸이 열렸다
+    When Esc를 누른다
+    Then 칸이 ×를 누른 것처럼 닫혀 주소가 /someday로 돌아가고 포커스는 그 줄의 날짜에 놓기에 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:16Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.53
+  Scenario: 마우스로 끄는 중 Esc를 누르면 끌기가 끝나 줄이 제자리로 가고 손을 떼도 아무것도 놓이지 않는다
+    Given 1280px 할 일 탭에서 언젠가 줄을 손잡이로 마우스로 끌어 오른쪽 시간 칸 위에 놓을 자리 윤곽이 섰다
+    When Esc를 누른 뒤 그 자리에서 손을 뗀다
+    Then 윤곽과 손에 든 줄이 사라지고 줄은 목록의 제자리에 있으며 손을 떼도 놓았다는 말이 없고 언젠가의 순서와 주소가 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:22Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.54
+  Scenario: 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝의 날짜에 놓기 알약으로 들고 제목은 그 할 일을 연다
+    Given 1440px 하루 오른쪽 언젠가 단에 '옷장 정리'가 있다
+    When 그 줄 끝의 날짜에 놓기 알약을 누르고 Esc로 그만둔 뒤 제목을 누른다
+    Then 알약의 글자는 할 일 탭의 줄처럼 '날짜에 놓기'이고 누르면 그 줄을 들며, 제목은 그 할 일의 페이지(/someday/할 일)를 연다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:27Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F1
+  @schedule.list-order.55
+  Scenario: 저녁 물음이 선 동안 돌아보기는 물음의 것 하나이고 ×로 닫으면 머리의 돌아보기가 다시 선다
+    Given 오늘 저녁 7시에 감정을 남기지 않아 저녁 물음이 날짜 줄 아래에 섰다
+    When 하루를 보고 물음의 ×를 누른다
+    Then 물음이 선 동안 돌아보기 단추는 물음의 것 하나이고 머리의 돌아보기는 자리만 두며, ×로 닫은 뒤에는 머리의 돌아보기가 그 자리에 다시 선다
+
+  # canon: {"schema":1,"at":"2026-12-02T00:18:32Z","actor":{"agent_id":"DesignP2","role":"implementer","session_id":"design-p2"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @schedule.list-order.56
+  Scenario: 목록 끝이 보이는 곳 가까이 있을 때 들면 끝에 놓기가 마지막 줄 다음에 서고 둘 다 보인다
+    Given 1440×640 하루 목록을 마지막 줄의 아래 끝이 보이는 곳의 아래 끝보다 80px 위에 오도록 스크롤했다
+    When 오른쪽 언젠가 줄의 날짜에 놓기를 눌러 든다
+    Then 끝에 놓기는 마지막 줄의 아래 끝 다음에 서서 그 줄을 덮지 않고 마지막 줄과 끝에 놓기가 모두 보이는 곳 안에 있다

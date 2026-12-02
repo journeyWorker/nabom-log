@@ -109,3 +109,45 @@ describe("a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2
     await tab.close();
   }, 120_000);
 });
+
+describe("schedule.list-order.53: Esc while a row is carried by the mouse (C-3)", () => {
+  test("schedule.list-order.53: a row of 언젠가 carried by the mouse over the hours and Esc pressed goes back to its place, and let go there nothing is put", async () => {
+    const tab = await openPlace();
+    const rows = `[...document.querySelectorAll("[data-slot=someday-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name)`;
+    const before = await tab.evaluate<ReadonlyArray<string>>(rows);
+    const from = await centre(
+      tab,
+      `document.querySelector("[data-slot=someday-rows] [data-slot=row-grip]")`,
+    );
+    const to = await centre(
+      tab,
+      `document.querySelector("[data-slot=place-pane] [data-slot=day-scroll]")`,
+      false,
+    );
+    await tab.mouse("mousePressed", from.x, from.y);
+    for (let step = 1; step <= 20; step += 1) {
+      await tab.mouse(
+        "mouseMoved",
+        from.x + ((to.x - from.x) * step) / 20,
+        from.y + ((to.y - from.y) * step) / 20,
+      );
+      await wait(24);
+    }
+    await untilTrue(tab, `document.querySelector("[data-slot=drop-ghost]") !== null`);
+    await tab.key("Escape");
+    await wait(600);
+    /* the carry is over: no outline, no row under the pointer, and the row is back in the list */
+    expect(
+      await tab.evaluate<boolean>(
+        `document.querySelector("[data-slot=drop-ghost]") === null && document.querySelector("[data-slot=carried-row]") === null && document.querySelector("[data-slot=someday-rows] [data-out]") === null`,
+      ),
+    ).toBe(true);
+    await tab.mouse("mouseMoved", to.x, to.y + 20);
+    await tab.mouse("mouseReleased", to.x, to.y + 20);
+    await wait(1200);
+    expect(await tab.evaluate<boolean>(`document.body.innerText.includes("놓았어요")`)).toBe(false);
+    expect(await tab.evaluate<ReadonlyArray<string>>(rows)).toEqual(before);
+    expect(await tab.evaluate<string>("location.pathname")).toBe("/someday");
+    await tab.close();
+  }, 120_000);
+});

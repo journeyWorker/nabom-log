@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, test } from "vite-plus/test";
-import { layoutOf, placesThatFit } from "~/widgets/day-calendar/model/slots.ts";
+import { layoutOf, tileFit, type TileMarks } from "~/widgets/day-calendar/model/slots.ts";
 import { upcomingOf } from "~/features/upcoming-days/model/upcoming.ts";
 import { addDays, monthOf, partsOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -138,19 +138,53 @@ describe("app.calendar.06: the way back from a day", () => {
   });
 });
 
+/** A tile's marks: none but the ones given. */
+const marks = (given: Partial<TileMarks>): TileMarks => ({
+  dots: false,
+  trace: false,
+  photo: false,
+  faceLine: false,
+  lanes: 0,
+  ...given,
+});
+
 describe("app.calendar.09: the places a tile holds", () => {
   test("app.calendar.09: the places that fit a tile are two to a line with the last line giving its place to +N개, and an unmeasured tile holds all six", () => {
-    expect(placesThatFit(0, false, false, 0, false)).toBe(6);
-    expect(placesThatFit(134, true, false, 0, false)).toBe(6);
+    expect(tileFit(0, marks({})).places).toBe(6);
+    expect(tileFit(134, marks({ dots: true })).places).toBe(6);
     // 94px: the number and the routine dots leave two lines of places; with the pen arrow too, one
-    expect(placesThatFit(94, true, false, 0, false)).toBe(4);
-    expect(placesThatFit(94, true, true, 0, false)).toBe(2);
-    expect(placesThatFit(40, true, true, 2, false)).toBe(2);
-    // 98px (690×740) with a photo: its mark keeps 20px at the foot, so the dots and two lines of places do not fit; one
-    expect(placesThatFit(98, true, false, 0, true)).toBe(2);
+    expect(tileFit(94, marks({ dots: true })).places).toBe(4);
+    expect(tileFit(94, marks({ dots: true, trace: true })).places).toBe(2);
+    expect(tileFit(40, marks({ dots: true, trace: true, lanes: 2 })).places).toBe(2);
+    // 98px (690×740) with a photo: its mark keeps its line at the foot, so the dots and two lines of places do not fit; one
+    expect(tileFit(98, marks({ dots: true, photo: true })).places).toBe(2);
     const slots = ["a", "b", "c"].map((key) => ({ kind: "open", key, category: "todo" }) as const);
     expect(layoutOf(slots, 2)).toEqual({ shown: [slots[0]], more: 2 });
     expect(layoutOf(slots).more).toBe(0);
+  });
+});
+
+describe("app.calendar.35: the marks a small tile holds", () => {
+  test("app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face's line", () => {
+    const all = { dots: true, trace: true, photo: true };
+    // 72px: number 28, places 22, dots 14; no room is left for the arrow or the photo
+    expect(tileFit(72, marks(all))).toEqual({ places: 2, dots: true, trace: false, photo: false });
+    // the face under the number of a narrow tile takes the room of the dots
+    expect(tileFit(72, marks({ ...all, faceLine: true }))).toEqual({
+      places: 2,
+      dots: false,
+      trace: false,
+      photo: false,
+    });
+    // a photo with no dots and no arrow keeps its line at the foot
+    expect(tileFit(72, marks({ photo: true }))).toEqual({
+      places: 2,
+      dots: false,
+      trace: false,
+      photo: true,
+    });
+    // a tile of the calendar tab holds them all, and two lines of places
+    expect(tileFit(134, marks(all))).toEqual({ places: 4, dots: true, trace: true, photo: true });
   });
 });
 

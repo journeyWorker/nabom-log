@@ -140,3 +140,22 @@ scenario("app.doors.07", "a day whose emotion is left asks nothing in the evenin
   await waitFor(() => expect(screen.getByRole("button", { name: /돌아보기$/ })).toBeTruthy());
   expect(screen.queryByText(m.day_evening_ask())).toBeNull();
 });
+
+scenario(
+  "schedule.list-order.55",
+  "저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다",
+  async () => {
+    at(19);
+    serverIs({ empty: true });
+    const { user } = await openApp("/day");
+    const day = await theDayAsDrawn();
+    await screen.findByText(m.day_evening_ask());
+    /* one door to the look back (the head's and the question's have the same name, `돌아보기`): the question's */
+    expect(within(day).getAllByRole("button", { name: m.day_evening_write() })).toHaveLength(1);
+    expect(day.querySelector("[data-slot=face-slot]")).toBeNull();
+    await user.click(screen.getByRole("button", { name: m.day_evening_skip() }));
+    await waitFor(() => expect(screen.queryByText(m.day_evening_ask())).toBeNull());
+    await waitFor(() => expect(day.querySelector("[data-slot=face-slot]")).not.toBeNull());
+    expect(within(day).getAllByRole("button", { name: m.day_face_add() })).toHaveLength(1);
+  },
+);

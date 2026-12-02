@@ -106,10 +106,10 @@ Feature: data onboarding
   @case:failure
   @flow:onboarding-empty.F5
   @data.onboarding.10
-  Scenario: 일정이 쌓인 계정의 빈 달과 성장 탭의 빈 달에는 문장도 시작 동작도 없다
+  Scenario: 일정이 쌓인 계정의 빈 달은 달력에 문장도 시작 동작도 없고 성장 탭에는 그 달을 짚지 않는 빈 카드와 시작 동작 하나만 있다
     Given 기록이 쌓인 계정의 일정도 기록도 없는 지난 달이 있다
     When 달력과 성장 탭에서 그 달을 연다
-    Then 달력에는 격자만 있고 성장 탭에는 카드도 문구도 시작 동작도 없다
+    Then 달력에는 격자만 있고 성장 탭에는 카드 대신 모이는 것의 한 줄과 이번 달 보기 하나만 있으며 그 달이 비었다고 말하지 않는다
 
   # canon: {"schema":1,"at":"2026-11-25T22:02:50Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:data

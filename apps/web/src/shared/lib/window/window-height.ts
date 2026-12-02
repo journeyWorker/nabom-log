@@ -15,6 +15,12 @@
  * higher, the keyboard going) is the window's new height. The keyboard going or coming is told to those who ask (`onWindowChange`, `isKeyboardUp`), as
  * the window becoming short or not is: a layer that the keyboard would leave no room (the evening question over the
  * day's foot) steps aside for as long as it is up.
+ *
+ * The keyboard goes with the focus, so it is read again each time the focus moves, not only when the window changes: a
+ * field can keep the focus with no keyboard (put away with the phone's back) while the window gets lower for something
+ * else (a call's pop-up, a split screen), which is the keyboard as far as the window can tell, and once the field lets
+ * go of the focus no resize may ever come. The window the focus leaves may still be lowered by the keyboard that is
+ * going: that is not the window's own height (a phone upright would be short for a moment), the resize that follows is.
  */
 const SHORT = 480;
 
@@ -36,7 +42,7 @@ const UNTYPED: Readonly<Record<string, true>> = {
 };
 
 /** Whether `element` takes typing: the focus on it brings up the soft keyboard. */
-export const takesTyping = (element: Element | null): boolean =>
+export const takesTyping = (element: EventTarget | null): boolean =>
   element instanceof HTMLTextAreaElement ||
   (element instanceof HTMLInputElement && UNTYPED[element.type] !== true) ||
   (element instanceof HTMLElement && element.isContentEditable);
@@ -49,16 +55,17 @@ let height = 0;
 let keyboardUp = false;
 const told = new Set<() => void>();
 
-const measure = (): void => {
+/** `resized`: the window or what is seen of it changed; otherwise the focus moved, and the window is as it was. */
+const measure = (resized: boolean): void => {
   const focused = document.activeElement;
   // a browser without the API (and jsdom) answers undefined, an old one null
   const seen = window.visualViewport ?? undefined;
   const seenHeight = Math.min(window.innerHeight, seen?.height ?? Infinity);
   /* a pinch makes what is seen smaller too, every way: that is no keyboard */
   const zoomed = seen !== undefined && Math.abs(seen.scale - 1) > 0.01;
-  const keyboard =
-    window.innerWidth === width && !zoomed && seenHeight < height && takesTyping(focused);
-  if (!keyboard) {
+  const lower = window.innerWidth === width && !zoomed && seenHeight < height;
+  const keyboard = lower && takesTyping(focused);
+  if (!keyboard && (resized || !lower)) {
     width = window.innerWidth;
     height = window.innerHeight;
   }
@@ -74,9 +81,14 @@ const measure = (): void => {
 /** Reads the window and follows it from now on (once); the app calls it before its first screen is drawn, so the CSS has it at the first frame. */
 export const watchWindowHeight = (): void => {
   if (width !== undefined) return;
-  measure();
-  window.addEventListener("resize", measure);
-  window.visualViewport?.addEventListener("resize", measure);
+  measure(true);
+  window.addEventListener("resize", () => measure(true));
+  window.visualViewport?.addEventListener("resize", () => measure(true));
+  document.addEventListener("focusin", () => measure(false));
+  /* from one field to another the keyboard stays: the focusin that follows reads it, and nothing that steps aside for it comes back between */
+  document.addEventListener("focusout", (event) => {
+    if (!takesTyping(event.relatedTarget)) measure(false);
+  });
 };
 
 /** Whether the window is short (it is read first if it has not been). */

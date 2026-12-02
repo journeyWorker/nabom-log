@@ -77,3 +77,19 @@ describe("schedule.list-order.38: the soft keyboard on an iPhone", () => {
     expect(chrome.isKeyboardUp()).toBe(false);
   });
 });
+
+describe("app.tabs.34: the keyboard goes with the focus", () => {
+  test("app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call's pop-up, a split screen) is no keyboard once the field lets go of the focus, though the window says nothing more", async () => {
+    const android = phone();
+    const chrome = await typing();
+    /* what the window cannot tell from the keyboard while the field has the focus */
+    android.lowered(30);
+    /* the person presses the day's name: the field lets go of the focus, and the window stays as it is */
+    const name = document.createElement("h1");
+    name.tabIndex = -1;
+    document.body.append(name);
+    name.focus();
+    /* jsdom has no `isContentEditable`: what it answers for a heading is undefined, not false */
+    expect(chrome.isKeyboardUp()).toBeFalsy();
+  });
+});

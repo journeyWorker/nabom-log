@@ -100,3 +100,25 @@ Feature: app review
     Given 기기가 감정을 남긴 날을 옛 읽기로 들고 있고 서버에서는 그 감정이 없다
     When 회고 주소를 다시 열고 서버가 느리게 답한다
     Then 한 장은 한 번도 보이지 않고 감정 단계로 시작한다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:42:24Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.11
+  Scenario: 회고는 어느 단계에서나 Esc로 ×처럼 닫히고 초점은 연 돌아보기 단추로 돌아간다
+    Given 하루 화면의 돌아보기 단추로 회고를 열어 한 줄 단계에 있다
+    When Esc를 누른다
+    Then 회고가 ×를 누른 것처럼 닫혀 그 날의 하루 화면이고 초점이 돌아보기 단추에 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:42:31Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:evening-review.F1
+  @app.review.12
+  Scenario: 폰에서 회고의 머리는 어느 단계에서나 날짜와 단계 이름과 번호가 한 줄이고 번호만 다음 줄로 떨어지지 않는다
+    Given 384×854와 390×844 창에서 지난해 12월 31일의 회고를 연다
+    When 감정, 한 줄, 사진 & 일기, 한 장 단계를 차례로 지나며 머리를 잰다
+    Then 머리는 12/31 · 단계 이름 · 번호가 늘 한 줄이고 읽는 이에게는 요일까지 든 날짜를 말한다

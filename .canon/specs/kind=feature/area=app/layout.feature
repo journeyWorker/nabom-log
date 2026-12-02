@@ -117,10 +117,10 @@ Feature: app layout
   @case:happy
   @flow:adaptive-layout.F5
   @app.layout.11
-  Scenario: 600px 이상의 창에서 성장 탭의 설정은 가운데 대화상자이고 폭 560px, 높이 창의 80%까지이며 뒤는 어두워지고 눌리지 않는다
+  Scenario: 600px 이상의 창에서 성장 탭의 설정은 가운데 대화상자이고 폭 560px, 높이 창의 80%까지이며 뒤는 어두워지고 눌리지 않고 840px부터 옆 내비게이션은 눌린다
     Given 폭 1280px의 창에서 성장 탭의 톱니를 누른다
     When 뜬 것을 본다
-    Then 가운데 대화상자가 있고 뒤의 화면과 내비게이션은 눌리지 않으며 초점은 대화상자의 이름에 있다
+    Then 가운데 대화상자가 있고 뒤의 화면은 눌리지 않으며 스크림은 옆 내비게이션 오른쪽에서 시작해 옆 내비게이션은 눌리고 초점은 대화상자의 이름에 있다
 
   # canon: {"schema":1,"at":"2026-11-28T05:00:13Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -198,3 +198,14 @@ Feature: app layout
     Given 아이폰의 Safari 탭이다
     When 캘린더와 하루 탭을 차례로 연다
     Then 캘린더에는 안내가 없고 하루 탭에는 설치 방법 버튼이 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:42:16Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:adaptive-layout.F5
+  @app.layout.19
+  Scenario: 840px부터 감정 관리와 그 위 감정 양식이 떠 있어도 스크림은 옆 내비게이션 오른쪽에서 시작하고 옆 내비게이션의 탭이 눌린다
+    Given 1440×900 창에서 감정 관리가 가운데 대화상자로 떠 있고 그 위에 감정 하나의 양식을 연다
+    When 옆 내비게이션의 성장 탭 자리를 누른다
+    Then 스크림이 옆 내비게이션을 덮지 않아 누른 곳이 성장 탭이고 양식은 먼저 닫히고 한 번 더 누르면 성장 탭으로 가며 700px 창에서는 아래 탭 막대가 스크림 아래라 눌리지 않는다

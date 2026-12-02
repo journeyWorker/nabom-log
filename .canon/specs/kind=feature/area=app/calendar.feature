@@ -385,3 +385,25 @@ Feature: app calendar
     Given 1280×800 할 일 탭 옆의 날짜에 놓기 달력과 390×844 날짜에 놓기 화면의 달력(칸 높이 72px)을 오늘 주 앞의 두 주가 보이게 스크롤했다
     When 보이는 칸마다 안의 표시를 잰다
     Then 어느 칸도 표시가 칸 아래로 나가지 않고 사진·루틴 점·미룸 표시·자리 줄이 서로 겹치지 않으며 그리지 못한 것은 칸의 이름이 말한다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:41:54Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-month-only.F2
+  @app.calendar.36
+  Scenario: 840px부터는 앱이 열리는 동안에도 달력 옆 하루 단의 자리가 있어 응답이 와도 달의 폭과 자리가 그대로다
+    Given 1440×900 창과 700×900 창에서 달력 탭을 한 번 연 기기다
+    When 모든 응답이 1.5초 늦게 오는 채 앱을 다시 연다
+    Then 1440에서는 처음 그린 틀부터 오른쪽에 하루 단의 자리가 있어 응답이 온 뒤에도 달의 왼쪽과 폭이 1px도 바뀌지 않고 700에서는 달이 처음부터 전체 폭이다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:42:08Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:calendar-month-only.F1
+  @app.calendar.37
+  Scenario: 좁은 칸에 감정 얼굴이 숫자 아래에 서고 그 달에 띠가 있어 일정 자리 한 줄이 들지 않으면 자리를 그리지 않고 칸의 이름이 말한다
+    Given 384×854 날짜에 놓기 달력에서 칸이 좁아 감정 얼굴이 숫자 아래에 서고 이번 달에 이틀짜리 약속이 있어 모든 칸이 띠 줄 하나를 둔다
+    When 오늘처럼 감정과 일정과 루틴 스티커가 있는 칸을 잰다
+    Then 칸 높이 72px 안에서 숫자, 얼굴, 띠 줄 다음에 일정 자리 한 줄이 들지 않으면 자리를 그리지 않고 루틴 점처럼 드는 것만 그려 어느 표시도 칸 아래로 나가지 않으며 그리지 못한 일정은 칸의 이름이 말한다

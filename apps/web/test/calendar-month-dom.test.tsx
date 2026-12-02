@@ -155,7 +155,8 @@ describe("app.calendar.09: the places a tile holds", () => {
     // 94px: the number and the routine dots leave two lines of places; with the pen arrow too, one
     expect(tileFit(94, marks({ dots: true })).places).toBe(4);
     expect(tileFit(94, marks({ dots: true, trace: true })).places).toBe(2);
-    expect(tileFit(40, marks({ dots: true, trace: true, lanes: 2 })).places).toBe(2);
+    // 40px with two lanes has no room for a line of places: none is drawn, and the tile's name says them (app.calendar.37)
+    expect(tileFit(40, marks({ dots: true, trace: true, lanes: 2 })).places).toBe(0);
     // 98px (690×740) with a photo: its mark keeps its line at the foot, so the dots and two lines of places do not fit; one
     expect(tileFit(98, marks({ dots: true, photo: true })).places).toBe(2);
     const slots = ["a", "b", "c"].map((key) => ({ kind: "open", key, category: "todo" }) as const);
@@ -185,6 +186,24 @@ describe("app.calendar.35: the marks a small tile holds", () => {
     });
     // a tile of the calendar tab holds them all, and two lines of places
     expect(tileFit(134, marks(all))).toEqual({ places: 4, dots: true, trace: true, photo: true });
+  });
+});
+
+describe("app.calendar.37: a narrow tile in a month with a band", () => {
+  test("app.calendar.37: a 72px tile whose face stands under its number and whose month keeps a lane for a band has no room for a line of places: it draws none, and the dots that still fit", () => {
+    // number 28, face 20, lane 8: 16px are left, under the 22 a line of places takes (QA 2026.12.02-7 P3-3: the circle ran past the foot)
+    expect(tileFit(72, marks({ dots: true, faceLine: true, lanes: 1 }))).toEqual({
+      places: 0,
+      dots: true,
+      trace: false,
+      photo: false,
+    });
+    // a tile with no place draws no place and no `+N개`: the tile's name says the plans
+    const slots = [
+      { kind: "open", key: "a", category: "appointment" },
+      { kind: "done", key: "b", category: "appointment" },
+    ] as const;
+    expect(layoutOf(slots, 0)).toEqual({ shown: [], more: 0 });
   });
 });
 

@@ -127,24 +127,30 @@ describe("insight.growth.10: the first month of an account", () => {
 });
 
 describe("insight.growth.11: an empty month of an account that has records", () => {
-  test("insight.growth.11: no card, no sentence and no start", () => {
-    const html = cardsScreen(
+  test("insight.growth.11: the same card as the first month, what gathers here and one start: 이번 달 보기 from another month, 오늘 일정 추가 this month; nothing that points at the month", () => {
+    const before = screenOf(
       createElement(MonthCards, {
         month: lastMonth,
         cards: cardsOf({ planned: 0, done: 0 }, lastMonth),
         moments: momentsOf([{ month: shiftMonth(lastMonth, -1), cards: [] }]),
       }),
     );
-    expect(html).toBe("");
-    // this month, when something was kept in an earlier one, is not the first month either
-    const now = cardsScreen(
+    expect(wordsOf(before)).toContain(m.growth_empty());
+    expect(wordsOf(before)).toContain(m.growth_this_month());
+    expect(before.match(/<button/g)).toHaveLength(1);
+    expect(wordsOf(before)).not.toContain(m.growth_card_routines());
+    expect(wordsOf(before)).not.toContain(m.growth_card_moods());
+    // this month, when something was kept in an earlier one, is not the first month: it has the card all the same
+    const now = screenOf(
       createElement(MonthCards, {
         month: thisMonth,
         cards: cardsOf({ planned: 0, done: 0 }, thisMonth),
         moments: momentsOf([{ month: lastMonth, cards: [] }]),
       }),
     );
-    expect(now).toBe("");
+    expect(wordsOf(now)).toContain(m.growth_empty());
+    expect(wordsOf(now)).toContain(m.calendar_add_today());
+    expect(now.match(/<button/g)).toHaveLength(1);
   });
 });
 

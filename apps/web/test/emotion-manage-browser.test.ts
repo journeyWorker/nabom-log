@@ -1,0 +1,125 @@
+/**
+ * The fourteen emotions where they are managed and chosen, in a real Chrome over the mock server (`support/day-lab.ts`),
+ * from the QA of 2026.12.02-7: a list of eight the device kept that becomes the server's sixteen while 감정 관리 is open
+ * moves nothing over anything (P3-1, D40), and `감정 관리` is in sight on the choice of the look back on a phone (P3-2).
+ * jsdom has no layout: the boxes are asked here.
+ */
+import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { m } from "~/shared/i18n/index.ts";
+import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
+
+let lab: DayLab | undefined;
+beforeAll(async () => {
+  lab = await openDayLab();
+}, 120_000);
+afterAll(async () => {
+  await lab?.quit();
+});
+
+/** Every frame of the page from its first: how many rows the list has, where its last row ends and where the writing line under it begins. */
+const WATCH_ROWS = `window.__rows = []; (() => {
+  const look = () => {
+    const rows = [...document.querySelectorAll("[data-slot=reorder-row]")];
+    const add = rows[0]?.closest("ul")?.parentElement?.querySelector(":scope > ul:last-of-type > li");
+    if (rows.length > 0 && add) window.__rows.push({ rows: rows.length, last: Math.max(...rows.map((row) => row.getBoundingClientRect().bottom)), add: add.getBoundingClientRect().top });
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+})();`;
+
+/**
+ * The device's kept read of the emotions becomes its first eight, a day old: the app shows them at once and reads the list
+ * again. The read is kept a moment after it is drawn: it is waited for.
+ */
+const KEEP_EIGHT = `(async () => {
+  const ask = (asked) => new Promise((done, fail) => { asked.onsuccess = () => done(asked.result); asked.onerror = fail; });
+  const end = Date.now() + 15000;
+  for (;;) {
+    const name = (await indexedDB.databases()).map((each) => each.name).find((each) => each?.startsWith("nabom:"));
+    if (name !== undefined) {
+      const db = await ask(indexedDB.open(name));
+      const rows = db.objectStoreNames.contains("queryCache") ? await ask(db.transaction("queryCache").objectStore("queryCache").getAll()) : [];
+      const row = rows.find((each) => each.key.startsWith('q:["emotions.list"') && JSON.parse(each.value).state.data.items.length >= 14);
+      if (row !== undefined) {
+        const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+        const value = JSON.parse(row.value);
+        value.state.data.items = value.state.data.items.slice(0, 8);
+        value.state.dataUpdatedAt = dayAgo;
+        await ask(db.transaction("queryCache", "readwrite").objectStore("queryCache").put({ ...row, at: dayAgo, value: JSON.stringify(value) }));
+        db.close();
+        return;
+      }
+      db.close();
+    }
+    if (Date.now() > end) throw new Error("the device kept no read of the emotions");
+    await new Promise((done) => requestAnimationFrame(done));
+  }
+})()`;
+
+interface Frame {
+  readonly rows: number;
+  readonly last: number;
+  readonly add: number;
+}
+
+describe("record.emotions.15: the list of 감정 관리 grows by a read and nothing passes over a row", () => {
+  test("record.emotions.15: at 390×844 the eight kept rows become sixteen and the line that adds an emotion is never over a row", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    await lab.fresh();
+    const tab = await lab.openWhen(
+      "/moods",
+      390,
+      844,
+      "document.querySelectorAll('[data-slot=reorder-row]').length >= 14",
+    );
+    await tab.evaluate(KEEP_EIGHT);
+    await tab.beforeLoad(WATCH_ROWS);
+    await tab.reload();
+    await untilTrue(tab, "document.querySelectorAll('[data-slot=reorder-row]').length >= 14");
+    // the slide the line had (150ms) is long over after sixty more frames
+    await untilTrue(
+      tab,
+      "window.__rows.length > 60 && window.__rows.slice(window.__rows.findIndex((frame) => frame.rows >= 14)).length > 60",
+    );
+    const frames = await tab.evaluate<ReadonlyArray<Frame>>("window.__rows");
+    // the kept eight were drawn first: the growth was seen
+    expect(frames.some((frame) => frame.rows === 8)).toBe(true);
+    const over = frames.filter((frame) => frame.add < frame.last - 1);
+    expect(over).toEqual([]);
+  }, 120_000);
+});
+
+describe("record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone", () => {
+  for (const [width, height] of [
+    [384, 854],
+    [411, 866],
+  ] as const)
+    test(`record.emotions.16: at ${width}×${height} with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      await lab.fresh();
+      const tab = await lab.open(width, height);
+      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+      await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+      await untilTrue(
+        tab,
+        `document.querySelectorAll("[data-scroll-restoration-id=page] [role=radio]").length >= 14`,
+      );
+      const seen = await tab.evaluate<{
+        top: number;
+        bottom: number;
+        bar: number;
+        hit: boolean;
+      }>(`(() => {
+        const page = document.querySelector("[data-scroll-restoration-id=page]");
+        const buttons = [...page.querySelectorAll("button")];
+        const manage = buttons.find((button) => button.textContent.trim() === ${JSON.stringify(m.record_manage())});
+        const choose = buttons.find((button) => button.textContent.trim() === ${JSON.stringify(m.record_choose())});
+        const box = manage.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return { top: box.top, bottom: box.bottom, bar: choose.closest(".sticky").getBoundingClientRect().top, hit: hit !== null && manage.contains(hit) };
+      })()`);
+      expect(seen.top).toBeGreaterThanOrEqual(0);
+      expect(seen.bottom).toBeLessThanOrEqual(seen.bar);
+      expect(seen.hit).toBe(true);
+    }, 120_000);
+});

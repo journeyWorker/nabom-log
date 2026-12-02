@@ -215,11 +215,13 @@ export function PageShell({
     return true;
   };
 
-  /* what had the focus when the page came (the row or the button that opened it) is given it back when the page goes
-     and leaves the focus nowhere, as a layer's opener is (`useFocusReturn`): a form over a list that stays drawn (J-10 of
-     the design review of 2026.12.02-7). A page of the router whose screen is drawn anew has its opener found by name
-     (`opener-focus`) */
-  const giveBack = useRef(useFocusReturn(true, layer));
+  /* what had the focus when the page came over the window (the row or the button that opened it) is given it back when
+     the page goes and leaves the focus nowhere, as a layer's opener is (`useFocusReturn`): a form over a list that stays
+     drawn (J-10 of the design review of 2026.12.02-7). Beside the screen's own page (`inline`) it holds nothing and
+     listens to nothing. A page of the router whose screen is drawn anew has its opener found by name (`opener-focus`) */
+  const returnFocus = useFocusReturn(!inline, layer);
+  const giveBack = useRef(returnFocus);
+  giveBack.current = returnFocus;
   /* the page is where the person is now: a reader starts at its name (a heading takes the focus with no ring drawn), the way back is the first stop of Tab, and a field that asked for the focus keeps it */
   useEffect(() => {
     const element = page.current;

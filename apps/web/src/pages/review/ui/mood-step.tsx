@@ -22,7 +22,7 @@ const DRAG_TURN = 48;
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
  * rests it breathes (4s). The row reads `설렘, 9개 중 3번째`. `pressed` counts the presses of `이 감정으로` (the page's
  * button): each makes the face press and spring back before it flies to the head of the next step. Motion reduced:
- * the face is swapped by opacity and nothing breathes or flies.
+ * the new face stands in the old one's place at once, and nothing breathes or flies.
  */
 export function MoodStep({
   choices,
@@ -96,40 +96,39 @@ export function MoodStep({
         >
           <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
             {/* the face that goes fades out over the one that comes in 200ms, as the tile's colour changes (C-16 of the
-                design review of 2026.12.02-7): the two stand in one cell of a grid while they cross */}
+                design review of 2026.12.02-7): the two stand in one cell of a grid while they cross. With motion reduced
+                the one face is drawn anew with the new emotion in the same frame, whole: no frame of an empty tile (C-23) */}
             <span ref={scope} className="grid">
-              <AnimatePresence>
-                <motion.span
-                  key={current.id}
-                  initial={reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0 }}
-                  animate={
-                    reduce
-                      ? { opacity: 1, transition: { duration: 0.1 } }
-                      : {
-                          scale: 1,
-                          opacity: 1,
-                          transition: {
-                            scale: { type: "spring", stiffness: 420, damping: 22 },
-                            opacity: { duration: 0.2, ease: "easeOut" },
-                          },
-                        }
-                  }
-                  exit={
-                    reduce
-                      ? undefined
-                      : { opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }
-                  }
-                  className="col-start-1 row-start-1 block"
-                >
+              {reduce ? (
+                <span className="col-start-1 row-start-1 block">
+                  <EmotionFace emotion={current} size={160} decorative />
+                </span>
+              ) : (
+                <AnimatePresence>
                   <motion.span
-                    animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="block"
+                    key={current.id}
+                    initial={{ scale: 0.82, opacity: 0 }}
+                    animate={{
+                      scale: 1,
+                      opacity: 1,
+                      transition: {
+                        scale: { type: "spring", stiffness: 420, damping: 22 },
+                        opacity: { duration: 0.2, ease: "easeOut" },
+                      },
+                    }}
+                    exit={{ opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
+                    className="col-start-1 row-start-1 block"
                   >
-                    <EmotionFace emotion={current} size={160} decorative />
+                    <motion.span
+                      animate={{ scale: [1, 1.04, 1] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                      className="block"
+                    >
+                      <EmotionFace emotion={current} size={160} decorative />
+                    </motion.span>
                   </motion.span>
-                </motion.span>
-              </AnimatePresence>
+                </AnimatePresence>
+              )}
             </span>
           </motion.span>
         </div>

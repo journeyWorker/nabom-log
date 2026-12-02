@@ -166,3 +166,14 @@ Feature: app review
     Given 동작 줄이기를 켠 390×844 창에서 돌아보기의 감정 단계다
     When 다른 감정을 누른다
     Then 모든 프레임에서 타일에 얼굴은 새 감정의 것 하나이고 온전히 보인다
+
+  # canon: {"schema":1,"at":"2026-12-03T12:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"review-followups"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.17
+  Scenario: 주소로 연 돌아보기를 닫으며 넘긴 초점은 한 번만이다
+    Given 1440×900 창에서 주소로 연 돌아보기를 Esc로 닫아 초점이 그날의 돌아보기 단추에 있다
+    When 초점을 놓고 다른 탭에 갔다가 뒤로 돌아오고 그 화면을 새로 고친다
+    Then 어느 때도 초점이 돌아보기 단추로 끌려가지 않는다

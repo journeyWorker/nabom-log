@@ -85,29 +85,60 @@ describe("record.emotions.20: the form of one emotion gives the focus back to it
   }
 });
 
+/** The day of today at 1440, its look back opened by its address and closed with Esc. */
+const closeLookBackOpenedByAddress = async (): Promise<Tab> => {
+  await theLab().fresh();
+  const tab = await theLab().openWhen(
+    "/day",
+    1440,
+    900,
+    "document.querySelector('[data-slot=face-slot]') !== null",
+  );
+  const today = await todayIn(tab);
+  await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${today}/review`);
+  await untilTrue(
+    tab,
+    `document.querySelector("${PAGE} h1")?.textContent.includes(" · ") === true`,
+    90_000,
+  );
+  await tab.key("Escape");
+  await untilTrue(tab, "!location.pathname.endsWith('/review')");
+  return tab;
+};
+
+const FOCUS_ON_DOOR = "document.activeElement?.getAttribute('data-slot') === 'face-slot'";
+/** Resolves after more frames than an opener is looked for (`opener-focus`, 60). */
+const PAST_THE_LOOK =
+  "new Promise((done) => { let left = 90; const next = () => (left -= 1) > 0 ? requestAnimationFrame(next) : done(true); requestAnimationFrame(next); })";
+
 describe("app.review.15: the look back opened by its address gives the focus to the day's 돌아보기", () => {
   test("app.review.15: at 1440×900 the look back opened by /day/{today}/review and closed with Esc leaves the focus on 돌아보기", async () => {
-    await theLab().fresh();
-    const tab = await theLab().openWhen(
-      "/day",
-      1440,
-      900,
-      "document.querySelector('[data-slot=face-slot]') !== null",
-    );
-    const today = await todayIn(tab);
-    await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${today}/review`);
+    const tab = await closeLookBackOpenedByAddress();
+    await untilTrue(tab, FOCUS_ON_DOOR, 3_000);
+  }, 120_000);
+});
+
+describe("app.review.17: the focus is handed to 돌아보기 once", () => {
+  test("app.review.17: at 1440×900 the day come back to from another tab, and the day reloaded, leave the focus where it is", async () => {
+    const tab = await closeLookBackOpenedByAddress();
+    await untilTrue(tab, FOCUS_ON_DOOR, 3_000);
+    const day = await tab.evaluate<string>("location.pathname");
+    // the focus is let go (nothing remembers 돌아보기 as the opener of the tab pressed), then the growth tab and back
+    await tab.evaluate("document.activeElement.blur()");
+    await tab.evaluate(`document.querySelector('nav a[href="/growth"]').click()`);
+    await untilTrue(tab, "location.pathname === '/growth'");
+    await tab.evaluate("history.back()");
     await untilTrue(
       tab,
-      `document.querySelector("${PAGE} h1")?.textContent.includes(" · ") === true`,
-      90_000,
+      `location.pathname === ${JSON.stringify(day)} && document.querySelector('[data-slot=face-slot]') !== null`,
     );
-    await tab.key("Escape");
-    await untilTrue(tab, "!location.pathname.endsWith('/review')");
-    await untilTrue(
-      tab,
-      "document.activeElement?.getAttribute('data-slot') === 'face-slot'",
-      3_000,
-    );
+    // an opener is looked for for 60 frames (`opener-focus`): past them, nothing gives 돌아보기 the focus
+    await tab.evaluate(PAST_THE_LOOK);
+    expect(await tab.evaluate<boolean>(FOCUS_ON_DOOR)).toBe(false);
+    await tab.evaluate("location.reload()");
+    await untilTrue(tab, "document.querySelector('[data-slot=face-slot]') !== null", 90_000);
+    await tab.evaluate(PAST_THE_LOOK);
+    expect(await tab.evaluate<boolean>(FOCUS_ON_DOOR)).toBe(false);
   }, 120_000);
 });
 

@@ -5,7 +5,7 @@
  * seen of it (VisualViewport) is lower. Either way the keyboard is up for as long as a field that takes typing has the
  * focus, and what steps aside for it (the tab bar, the evening question) does on both phones.
  */
-import { afterEach, describe, expect, test, vi } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
 const HEIGHT = 844;
 
@@ -94,6 +94,12 @@ describe("schedule.list-order.38: the soft keyboard on an iPhone", () => {
 });
 
 describe("app.tabs.34: the keyboard goes with the focus", () => {
+  /* a field let go starts the window's 500ms settling: on the fake clock it is dropped with the test (`afterEach`), and
+     cannot land on the document of the next test (review arch-tabbar-04) */
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
   test("app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call's pop-up, a split screen) is no keyboard once the field lets go of the focus, with nothing else taking it and the window saying nothing more", async () => {
     const android = phone();
     const chrome = await typing();
@@ -137,7 +143,6 @@ describe("app.tabs.34: the keyboard goes with the focus", () => {
   });
 
   test("app.tabs.34: on a call that left the window 30px lower, the field let go, then written in again and its keyboard put away with back (the field keeps the focus): the keyboard is down", async () => {
-    vi.useFakeTimers();
     const android = phone();
     const chrome = await typing();
     android.lowered(30);
@@ -163,7 +168,6 @@ describe("app.tabs.34: the keyboard goes with the focus", () => {
   });
 
   test("app.tabs.34: a split screen that left a window under 480px tall and wider than tall while a field had the focus is a short window once the field lets go and the window stands", async () => {
-    vi.useFakeTimers();
     const android = phone();
     const chrome = await typing();
     android.lowered(544);

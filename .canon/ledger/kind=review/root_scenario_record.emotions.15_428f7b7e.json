@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:03:18.162010Z",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.15: the list of 감정 관리 grows by a read and nothing passes over a row > record.emotions.15: at 390×844 the eight kept rows become sixteen and the line that adds an emotion is never over a row"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "adb854d5a2be4de3d71d5bbcccc672d654320322ed151b3494e07e6f12c386e3",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8VA6G0JD0R0EN15WHNZR2R8",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "record.emotions.15",
+  "schema": 2,
+  "worktree_dirty": false
+}

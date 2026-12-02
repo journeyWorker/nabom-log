@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:02:42.840643Z",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.calendar.09: the places a tile holds > app.calendar.09: the places that fit a tile are two to a line with the last line giving its place to +N개, and an unmeasured tile holds all six"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "8246aa090a7cddf35e1730b031b1b3fc0a8ca5b7598e1909007fc7997f92a9e5",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/calendar.feature"
+  },
+  "review_id": "01M8VA5DGRV3JBWKSRFA48P7XR",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.calendar.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

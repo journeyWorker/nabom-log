@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:03:00.548602Z",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.review.12: the head of the look back is one line on a phone > app.review.12: at 384×854 the date, the step and its number stand on one line at every step of 12월 31일",
+          "junit:app.review.12: the head of the look back is one line on a phone > app.review.12: at 390×844 the date, the step and its number stand on one line at every step of 12월 31일"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2cd9b8101362861b6ecd93b61bb62af166ed72c4a247c6bb4ce27e291e9091c6",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/review.feature"
+  },
+  "review_id": "01M8VA5YT4EH0DWT39ANY6Z6GD",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.review.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

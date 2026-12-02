@@ -363,3 +363,14 @@ Feature: app tabs
     Given 폭 205px의 창에서 화면의 머리를 그린다
     When 이름과 창의 폭을 잰다
     Then 이름은 둘 이상의 줄로 머리 안에 있고 가로로 넘치지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-02T15:47:42Z","actor":{"agent_id":"TabBarGone","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:tabs-five.F1
+  @app.tabs.34
+  Scenario: 적는 줄에 포커스가 있는 채 창이 키보드가 아닌 일로 낮아졌다가 적는 줄이 포커스를 놓으면 탭 막대가 돌아오고 캘린더 탭으로 간다
+    Given 411×659 하루 목록 끝의 적는 줄을 눌러 포커스가 있고 키보드는 내려가 있다
+    When 창이 같은 폭에서 30px 낮아지고(통화 팝업, 분할 화면) 하루의 이름을 눌러 적는 줄이 포커스를 놓는다
+    Then 탭 막대가 올라와 눌리고 캘린더 탭을 누르면 캘린더 아래에 탭 막대와 그 여백이 있다

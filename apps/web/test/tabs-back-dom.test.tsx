@@ -124,7 +124,7 @@ scenario(
 
 scenario(
   "app.tabs.31",
-  "from 840px the side navigation beside a form can be pressed, and a screen that holds what was written is asked first",
+  "from 840px the side navigation beside a form can be pressed, and a form with something changed asks first (D112)",
   async () => {
     device.wide(true);
     const { user } = await openApp(pageOfPlan());
@@ -134,21 +134,18 @@ scenario(
     await user.click(tab(m.common_tab_growth()));
     await waitFor(() => expect(window.location.pathname).toBe("/growth"));
 
-    // the emotion form holds what is written: a press of a tab asks it (it closes) and the press waits for the next one
+    // the emotion form with its name changed asks as every form does, and 나가기 goes to the tab pressed (D105, D112)
     await openApp("/moods");
     await user.type(
       await screen.findByRole("textbox", { name: m.record_emotion_add() }),
       "새 감정{Enter}",
     );
     await screen.findByRole("heading", { level: 1, name: m.record_emotion_form_add() });
+    await user.type(await screen.findByRole("textbox", { name: m.record_name_label() }), "들");
     await user.click(tab(m.common_tab_album()));
-    await waitFor(() =>
-      expect(
-        screen.queryByRole("heading", { level: 1, name: m.record_emotion_form_add() }),
-      ).toBeNull(),
-    );
+    await screen.findByRole("alertdialog", { name: m.common_leave_title() });
     expect(window.location.pathname).toBe("/moods");
-    await user.click(tab(m.common_tab_album()));
+    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
     await waitFor(() => expect(window.location.pathname).toBe("/album"));
   },
 );

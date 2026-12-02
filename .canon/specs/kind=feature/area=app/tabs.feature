@@ -337,10 +337,10 @@ Feature: app tabs
   @case:happy
   @flow:tabs-five.F5
   @app.tabs.31
-  Scenario: 840px 이상에서 양식 옆의 내비게이션은 눌리고 쓰던 것을 쥔 화면은 먼저 묻는다
-    Given 840px 이상에서 일정 추가 양식과 감정 양식이 열려 있다
+  Scenario: 840px 이상에서 양식 옆의 내비게이션은 눌리고 바꾼 것이 있는 양식은 먼저 묻는다
+    Given 840px 이상에서 일정 추가 양식과 이름을 고친 감정 양식이 열려 있다
     When 옆 내비게이션의 탭을 누른다
-    Then 일정 추가 양식에서는 바로 그 탭으로 가고 감정 양식은 먼저 물어 한 번 더 눌러야 간다
+    Then 일정 추가 양식에서는 바로 그 탭으로 가고 감정 양식은 저장하지 않고 나갈까요를 먼저 묻고 나가기로 그 탭에 간다
 
   # canon: {"schema":1,"at":"2026-11-28T09:00:05Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app

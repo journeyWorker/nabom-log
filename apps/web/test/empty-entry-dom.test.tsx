@@ -47,7 +47,7 @@ const partsOf = async (date: string): Promise<ReadonlyArray<string>> => {
 
 /**
  * Whether the cell shows the day as one that was recorded: a feeling, a photo, a routine sticker, a bonus sticker, or a
- * plan done. A plan that is only 안함 does not (`일정 1개, 해낸 일 0개` is plans, not a record).
+ * plan done. A plan that is only 안함 does not (`일정 1개` is plans, not a record).
  */
 const showsRecord = (parts: ReadonlyArray<string>): boolean =>
   parts.some(
@@ -56,7 +56,7 @@ const showsRecord = (parts: ReadonlyArray<string>): boolean =>
       part === m.calendar_cell_photo() ||
       part.startsWith("루틴 스티커") ||
       part.startsWith("보너스 스티커") ||
-      /^해낸 일 [1-9]/.test(part),
+      part.startsWith("해낸 일정"),
   );
 
 /** A plan done on its day: an appointment, the kind a cell draws (a to-do has no place in a cell, D108). */
@@ -231,7 +231,7 @@ describe("record.empty.09: the plan is turned back on a day that has a sticker",
     await closeDay(user);
     const parts = await partsOf(date);
     expect(parts).toContain("일정 1개");
-    expect(parts).toContain("해낸 일 0개");
+    expect(parts).not.toContain(m.calendar_cell_done({ count: 1 }));
     expect(parts).toContain(m.calendar_cell_routine({ count: 1 }));
     expect(showsRecord(parts)).toBe(true);
   });
@@ -252,7 +252,7 @@ describe("record.empty.10: the server does not turn the plan back", () => {
     await closeDay(user);
     const parts = await partsOf(date);
     expect(parts).toContain("일정 1개");
-    expect(parts).toContain("해낸 일 1개");
+    expect(parts).toContain(m.calendar_cell_done({ count: 1 }));
     expect(showsRecord(parts)).toBe(true);
   });
 });

@@ -25,7 +25,7 @@ Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. �
 |---|---|
 | `ttottungi-{sit,wave,acorn,sticker,sleep,jump}.webp` | 또뚱이 6포즈(앉기, 손 흔들기, 도토리 안기, 스티커 붙이기, 잠자기, 기뻐 뛰기) |
 | `ttongguri-{…}.webp` | 똥구리 같은 6포즈 |
-| `emotion-1`~`14.webp` | 또뚱이 표정 14종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함, 즐거움, 화남, 우울함, 생각많음, 무념무상, 불안함(9~14는 D108) |
+| `emotion-1`~`14.webp` | 또뚱이 표정 14종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함, 즐거움, 화남, 우울함, 생각많음, 무념무상, 불안함(9~14는 D109) |
 | `emotion-cell-1`~`14.webp` | 달력 칸(20px)과 28px에 쓰는 표정. 머리만 파스텔 원 위에 96px로 다시 만들었다(소품이 원 밖으로 나가지 않는다) |
 | `acorn-1`~`5.webp` | 도토리 스티커 5종 |
 | `bonus-early.webp`, `bonus-more.webp`, `bonus-ttongguri.webp` | 보너스 스티커 3종(글자를 지운 판) |

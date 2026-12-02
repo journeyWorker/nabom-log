@@ -59,14 +59,16 @@ export interface Dot {
 export const dotsOf = (routines: ReadonlyArray<DaySticker>): ReadonlyArray<Dot> =>
   routines.map((sticker) => ({ key: sticker.id, color: sticker.color }));
 
-/** Up to six places; with more, five places and `+N개` in the sixth with the number left over. */
+/** Up to six places; with more, five places and `+N개` in the sixth with the number left over. A tile with room for none draws none (its name says them). */
 export const layoutOf = (
   slots: ReadonlyArray<Slot>,
   max: number = MAX_PLACES,
 ): { readonly shown: ReadonlyArray<Slot>; readonly more: number } =>
-  slots.length > max
-    ? { shown: slots.slice(0, max - 1), more: slots.length - (max - 1) }
-    : { shown: slots, more: 0 };
+  max <= 0
+    ? { shown: [], more: 0 }
+    : slots.length > max
+      ? { shown: slots.slice(0, max - 1), more: slots.length - (max - 1) }
+      : { shown: slots, more: 0 };
 
 /**
  * The room each line of a tile takes: the number's line, the emotion's face when it stands under the number, a line of
@@ -103,24 +105,26 @@ export interface TileFit {
 
 /**
  * What a tile of `height` px draws, so nothing in it runs past its foot or lies over another mark (C-1 of the design
- * review of 2026.12.02-3): its number (and face) and one line of places first, then the routine dots, the pen arrow and
- * the photo's mark while each still fits, then more lines of places in the room left. A mark that does not fit is not
- * drawn: the tile's name still says it (`루틴 스티커 2개`, `미룬 일 1개`, `사진 있음`). 0 is a tile not measured yet: all.
+ * review of 2026.12.02-3): its number (and face) and the lanes of its month's bands, then one line of places when it fits,
+ * then the routine dots, the pen arrow and the photo's mark while each still fits, then more lines of places in the room
+ * left. A narrow tile with a face under its number in a month with a band has no room for a line of places at 72px
+ * (QA 2026.12.02-7 P3-3). What does not fit is not drawn: the tile's name still says it (`일정 1개`, `루틴 스티커 2개`,
+ * `미룬 일 1개`, `사진 있음`). 0 is a tile not measured yet: all.
  */
 export const tileFit = (height: number, marks: TileMarks): TileFit => {
   if (height <= 0)
     return { places: MAX_PLACES, dots: marks.dots, trace: marks.trace, photo: marks.photo };
-  let room =
-    height - NUMBER_LINE - (marks.faceLine ? FACE_LINE : 0) - marks.lanes * LANE_LINE - PLACES_LINE;
+  let room = height - NUMBER_LINE - (marks.faceLine ? FACE_LINE : 0) - marks.lanes * LANE_LINE;
   const takes = (has: boolean, line: number): boolean => {
     if (!has || room < line) return false;
     room -= line;
     return true;
   };
+  const placesLine = takes(true, PLACES_LINE);
   const dots = takes(marks.dots, DOTS_LINE);
   const trace = takes(marks.trace, TRACE_LINE);
   const photo = takes(marks.photo, PHOTO_LINE);
-  const lines = 1 + Math.max(0, Math.floor(room / PLACES_LINE));
+  const lines = placesLine ? 1 + Math.floor(room / PLACES_LINE) : 0;
   return { places: Math.min(MAX_PLACES, lines * 2), dots, trace, photo };
 };
 

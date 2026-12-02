@@ -153,7 +153,8 @@ export function usePageBack(): () => boolean {
  *
  * `placement="window"` is the whole window at every width (a flow that is a place of its own, the look back): from 600px
  * the paper is the window's and the content stands in the middle at 560px, not in a dialog over a scrim. `stepBack` lets
- * such a flow take the head's way back for its own steps.
+ * such a flow take the head's way back for its own steps. Esc leaves it at every width as its `×` leaves it, before
+ * anything of the screen behind it (the chain's `layer`, D107; J-5 of the design review of 2026.12.02-7).
  *
  * `foot` is a bar that stays at the bottom edge of the screen, above the keyboard, whatever is scrolled (a form's `저장`);
  * what is in it is put there by a `PageFoot`, and the bar is not drawn while it holds nothing.
@@ -164,6 +165,7 @@ export function usePageBack(): () => boolean {
  */
 export function PageShell({
   title,
+  titleLabel,
   fallback,
   beforeLeave,
   actions,
@@ -174,7 +176,9 @@ export function PageShell({
   className,
   children,
 }: {
-  readonly title: string;
+  readonly title: ReactNode;
+  /** What a reader is told when the head says it shorter than whole (`12/31` is `12월 31일 수요일`). */
+  readonly titleLabel?: string;
   readonly fallback: NavigateOptions;
   readonly beforeLeave?: () => boolean;
   readonly actions?: ReactNode;
@@ -231,6 +235,8 @@ export function PageShell({
   useEscape(ESCAPE_RANK.side, inline, () => {
     if (stepBack?.() !== true) leave();
   });
+  /* a place over the whole window leaves with Esc as its × leaves it (the whole of it, not a step): what is behind it is held, so it comes before all of that */
+  useEscape(ESCAPE_RANK.layer, placement === "window", () => void leave());
 
   /* the body and the foot come in from the right and leave to it together */
   const slide = {
@@ -296,6 +302,7 @@ export function PageShell({
             >
               <AppBar
                 title={title}
+                titleLabel={titleLabel}
                 backLabel={inline ? m.common_close() : m.common_back()}
                 backIcon={inline ? "close" : "arrow"}
                 onBack={() => {

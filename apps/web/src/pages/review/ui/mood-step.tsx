@@ -3,7 +3,8 @@ import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { EmotionFace, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { Button, ChoiceCard, ChoiceGroup } from "~/shared/ui/index.ts";
+import { IconPen } from "~/shared/ui/art/index.ts";
+import { Button, ChoiceCard, ChoiceGroup, Pressable } from "~/shared/ui/index.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
 
 /** How far the big face is dragged sideways, in px, before the next or the one before comes. */
@@ -11,7 +12,10 @@ const DRAG_TURN = 48;
 
 /**
  * The emotion's step: one big face in its colour with its name, and under it every emotion as a card with its face and
- * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row, then `감정 관리`. The big face is
+ * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row, and `감정 관리` as the
+ * last cell of the faces (evening-review F3: at the end of the faces): a cell of the same size, drawn as a way and not a
+ * choice (no face of its own, a dashed edge, the pen and the quiet ink), so with fourteen emotions it stands in the
+ * faces' last line, in sight on a phone, and not under the button at the foot (QA 2026.12.02-7 P3-2). The big face is
  * swiped (or the small one pressed, or an arrow key pressed on the row) and the one in the middle changes: it springs in
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
  * rests it breathes (4s). The row reads `설렘, 9개 중 3번째`. `pressed` counts the presses of `이 감정으로` (the page's
@@ -141,16 +145,18 @@ export function MoodStep({
               label={emotion.name}
             />
           ))}
+          {/* the arrow keys go round the faces only; Tab goes on from the chosen face to this cell */}
+          <Pressable
+            onClick={onManage}
+            className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface border border-dashed border-border px-1 py-2 text-muted-foreground transition-transform duration-instant ease-out active:scale-[0.97] motion-reduce:transition-none"
+          >
+            <span aria-hidden className="flex size-11 items-center justify-center">
+              <IconPen size={24} />
+            </span>
+            <span className="w-full truncate text-center text-label">{m.record_manage()}</span>
+          </Pressable>
         </div>
       </ChoiceGroup>
-      <Button
-        variant="ghost"
-        size="touch"
-        className="px-3 text-label text-muted-foreground"
-        onClick={onManage}
-      >
-        {m.record_manage()}
-      </Button>
       {onClear !== undefined && (
         <Button
           variant="ghost"

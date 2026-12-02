@@ -14,10 +14,11 @@ import { RoutineBars, useStepFrom } from "./routine-bars.tsx";
 /**
  * The cards of one month: the plans, the routines, the moods and the plans taken up again, all in counts. A card whose
  * reads are going keeps its frame; when a read cannot be made the screen says so once (not in each card). A month with
- * nothing has no card: the first month of a person, with no record anywhere, has one line and one way to begin. When a
- * read cannot be made but the month's counts were read before (a closed app, no connection), what was read is shown
- * as it was last seen, said in the status slot as the other tabs say it (`useStaleMark`); the error screen is for a month with
- * nothing read at all.
+ * nothing has no card but the empty one (`EmptyStart`, growth-stats F5): 똥구리, what gathers here in one line that points at
+ * no month, and one way on: this month's is the day's first plan, another month's is this month (J-2 of the design review
+ * of 2026.12.02-7). When a read cannot be made but the month's counts were read before (a closed app, no connection),
+ * what was read is shown as it was last seen, said in the status slot as the other tabs say it (`useStaleMark`); the
+ * error screen is for a month with nothing read at all.
  */
 export function MonthCards({
   month,
@@ -80,19 +81,18 @@ export function MonthCards({
     !moodsNaming &&
     recovered.length === 0;
 
-  if (nothing) {
-    const first =
-      month === monthOf(todayOf()) && moments.status === "success" && moments.months.length === 0;
-    // the first month of a person says what gathers here and gives the first thing to do; any other month with nothing has no card and no sentence
-    if (!first) return null;
+  if (nothing)
     return (
       <EmptyStart
         picture={<img src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
         line={m.growth_empty()}
-        start={{ label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }}
+        start={
+          month === monthOf(todayOf())
+            ? { label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }
+            : { label: m.growth_this_month(), onClick: () => void navigate({ to: "/growth" }) }
+        }
       />
     );
-  }
 
   return (
     <div className="flex flex-col gap-3 px-page" aria-busy={!loaded}>

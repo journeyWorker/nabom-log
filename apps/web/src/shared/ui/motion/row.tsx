@@ -37,16 +37,20 @@ export function MotionRow({
   children,
   className,
   slides = 0.15,
+  moves,
 }: {
   readonly children: ReactNode;
   readonly className?: string;
   /** The length of the slide in seconds (the day's rows: 180ms when one is added, 250ms when one goes to its new time). */
   readonly slides?: number;
+  /** When given, the row slides only on a render where this changed (motion's `layoutDependency`); on any other it stands where the page puts it. */
+  readonly moves?: number;
 }) {
   const reduce = useReducedMotion() === true;
   return (
     <motion.li
       layout={reduce ? false : "position"}
+      layoutDependency={moves}
       transition={{ layout: { duration: slides, ease: "easeOut" } }}
       exit={{
         height: 0,

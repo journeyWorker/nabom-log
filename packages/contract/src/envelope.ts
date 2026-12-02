@@ -18,7 +18,11 @@ export const HttpMeta = Schema.Struct({
       }),
     ),
   ),
-  /** The end of the person's journal (`seq`) after what this answer did or read. */
+  /**
+   * The end of the person's journal (`seq`). A write's answer: after what it did. The answer of a read of a person:
+   * where the journal was when the read was made, so the read has every write up to it (it may have later ones too). A
+   * device orders the reads it keeps by it, never by its own clock. None on an answer that is nobody's (`anyone`).
+   */
   head: Schema.optionalKey(Schema.Int),
   /** The ranges of the calendar a write touched, for the device to read again. */
   scopes: Schema.optionalKey(Schema.Array(Schema.String)),

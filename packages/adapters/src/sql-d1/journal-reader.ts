@@ -12,14 +12,18 @@ export const JournalReaderD1 = (db: D1Database): Layer.Layer<JournalReader> =>
     JournalReader,
     Effect.gen(function* () {
       const drizzle = yield* SQLiteD1Drizzle.makeWithDefaults({});
+      const headOf = Effect.fn("JournalReaderD1.head")(function* (owner: string) {
+        const heads = yield* drizzle
+          .select({ head: max(journal.seq) })
+          .from(journal)
+          .where(eq(journal.owner, owner))
+          .pipe(Effect.mapError((error) => storeFailed("read the journal head", error)));
+        return heads[0]?.head ?? 0;
+      });
       return JournalReader.of({
+        head: headOf,
         since: Effect.fn("JournalReaderD1.since")(function* (owner, after) {
-          const heads = yield* drizzle
-            .select({ head: max(journal.seq) })
-            .from(journal)
-            .where(eq(journal.owner, owner))
-            .pipe(Effect.mapError((error) => storeFailed("read the journal head", error)));
-          const head = heads[0]?.head ?? 0;
+          const head = yield* headOf(owner);
           const rows = yield* drizzle
             .select({
               module: journal.module,

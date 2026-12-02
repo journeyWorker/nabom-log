@@ -15,13 +15,13 @@
  * nothing to read, keep or drop.
  *
  * The installed app and every tab each hold their own cache in memory and all save into these rows. A row keeps the
- * read asked last, whichever window made it (`keeps`, inside the transaction that writes): a window that holds an older
- * read of a day (a tab left behind, an app that was not told of a write another window sent) must not put it over what
- * another window read after the write. Which read was asked last is told by the server's order, never by a clock: how
- * far the person's journal had reached when it was asked (`readHead`), which every write's answer says. A device's clock
- * can be put back, and a read made after a write would then look older than the copy and never be saved. The rows are
- * the app's own: they are written as the reads are held and read back as they were written, never checked against a
- * schema (what comes from the server was checked when it came).
+ * read made last, whichever window made it (`keeps`, inside the transaction that writes): a window that holds an older
+ * read of a day (a tab left behind, an app that was not told of a write another window or device sent) must not put it
+ * over what another window read after the write. Which read was made last is told by the server's order, never by a
+ * clock: how far the person's journal had reached when the server made it (`readHead`), which the answer of every read
+ * of the person's says. A device's clock can be put back, and a read made after a write would then look older than the
+ * copy and never be saved. The rows are the app's own: they are written as the reads are held and read back as they were
+ * written, never checked against a schema (what comes from the server was checked when it came).
  */
 import { CONTRACT_VERSION } from "@nabom/contract";
 import { hydrate, type DehydratedState, type Query, type QueryClient } from "@tanstack/react-query";
@@ -110,27 +110,30 @@ const SavedRead = Schema.Struct({
 const decodeRow = Schema.decodeUnknownResult(Schema.fromJsonString(SavedRead));
 
 /**
- * What `hydrate` takes of a row: a read that was made, as it was, and stale at once: it was not read by this page, so
- * the screen that uses it asks the server again whatever the device's clock says of its age. A row that cannot be read
- * is no read.
+ * What `hydrate` takes of a row: a read that was made, as it was, and as old as it is by the device's clock, but never
+ * younger than now (a clock put back would make it fresh for as long as the clock is behind). Whether the journal went on
+ * since it was made is the server's to say: the reads of the journal behind the head the page hears are asked again
+ * (`askBehindJournal`, `shared/sync/touched.ts`). A row that cannot be read is no read.
  */
 const readOf = (value: string): DehydratedState["queries"][number] | undefined => {
   const decoded = decodeRow(value);
   if (!Result.isSuccess(decoded)) return undefined;
   const saved = decoded.success;
+  const madeAt = Math.min(saved.state.dataUpdatedAt, Date.now());
   return {
     queryKey: saved.queryKey,
     queryHash: saved.queryHash,
-    dehydratedAt: saved.state.dataUpdatedAt,
+    dehydratedAt: madeAt,
     state: {
       ...saved.state,
+      dataUpdatedAt: madeAt,
       error: null,
       errorUpdateCount: 0,
       errorUpdatedAt: 0,
       fetchFailureCount: 0,
       fetchFailureReason: null,
       fetchMeta: null,
-      isInvalidated: true,
+      isInvalidated: false,
       status: "success",
       fetchStatus: "idle",
     },

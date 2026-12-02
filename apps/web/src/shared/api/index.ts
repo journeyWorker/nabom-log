@@ -1,4 +1,6 @@
 export { call, callAll, queryKeyOf, send, upload } from "./call.ts";
+export { heardHead, onHeadHeard } from "./journal-head.ts";
+export { readTogether } from "./together.ts";
 export { download, photoForm, uploadJson } from "./files.ts";
 export * from "./errors.ts";
 export { gateRequests, onSessionEnd, onUnsupported } from "./session-end.ts";

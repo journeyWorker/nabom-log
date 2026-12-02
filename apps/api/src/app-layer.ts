@@ -247,6 +247,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
       );
     }),
   });
+  // the person's journal: the `data` plugin reads its rows, the edge the head each read of a person is answered with
+  const journal = JournalReaderD1(bindings.DB);
   const adapters = Layer.mergeAll(
     background,
     weather,
@@ -261,7 +263,7 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     tracker,
     JobStarterWorkflows(bindings.JOBS),
     BlobsR2(bindings.MEDIA),
-    JournalReaderD1(bindings.DB),
+    journal,
     invites,
     TokenStoreD1(bindings.DB),
     SessionsBetterAuth(auth, bindings.DB),
@@ -273,6 +275,7 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     PhotoFilesService.pipe(Layer.provide(adapters)),
     BundleFilesService.pipe(Layer.provide(adapters)),
     Layer.succeed(PromiseBridge, (services, effect) => Effect.runPromiseWith(services)(effect)),
+    journal,
   );
   // a test fixes the time the app sees; the deployed Worker keeps the runtime's clock
   const services =

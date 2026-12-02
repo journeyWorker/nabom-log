@@ -36,6 +36,8 @@ interface Route {
   readonly method: string;
   readonly path: string;
   readonly write: boolean;
+  /** A person's (not `anyone`'s): its answer says the head of their journal, a read's where it was when it was made. */
+  readonly personal: boolean;
   readonly decode: (input: unknown) => Result.Result<unknown, { readonly message: string }>;
   readonly encode: (data: unknown) => Result.Result<unknown, { readonly message: string }>;
 }
@@ -60,6 +62,7 @@ const contractRoutes: ReadonlyArray<Route> = contractOperations([
       method: route.method,
       path: route.path,
       write: operation.spec.effect !== "read",
+      personal: !operation.spec.audience.includes("anyone"),
       decode: (input) =>
         Schema.decodeUnknownResult(operation.spec.input)(input, { onExcessProperty: "error" }),
       encode: Schema.encodeUnknownResult(operation.spec.output),
@@ -203,7 +206,11 @@ const serve =
       }
       return ok(
         encoded.success,
-        route.write ? { head: state.head, scopes: outcome.scopes ?? [] } : undefined,
+        route.write
+          ? { head: state.head, scopes: outcome.scopes ?? [] }
+          : route.personal
+            ? { head: state.head }
+            : undefined,
       );
     } catch (error) {
       if (error instanceof Failed) return failure(error.parts);

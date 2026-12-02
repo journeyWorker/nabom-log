@@ -81,18 +81,21 @@ const request = async (
     // no answer in time, a connection that failed, or an answer that is not JSON: none of them is an answer a screen can read
     throw new NetworkError({ cause });
   }
-  return answerOf(status, body);
+  return answerOf(status, body, init.signal ?? undefined);
 };
 
-/** What an answer is: the envelope's data, or the refusal it says (remembered, and heard once when it ends the login or turns the build away). */
 /** The text of an answer read as JSON; text that is not JSON is not an answer. */
 const readJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 
-const answerOf = (status: number, body: unknown): unknown => {
+/**
+ * What an answer is: the envelope's data, or the refusal it says (remembered, and heard once when it ends the login or
+ * turns the build away). `signal` is the one the read was asked with: its answer's head is the read's own.
+ */
+const answerOf = (status: number, body: unknown, signal?: AbortSignal): unknown => {
   if (!isEnvelope(body)) throw new NetworkError();
   if (body.ok) {
-    /* a write's answer says where the person's journal ends now: every read asked after it has the write */
-    hearHead(body.meta.head);
+    /* where the person's journal was: a write's answer, after it; a read's, when the read was made */
+    hearHead(body.meta.head, signal);
     return body.data;
   }
   const error = new ApiError(body.error, status, body.meta.requestId);

@@ -8,6 +8,8 @@ export interface JournalRow {
 }
 
 export interface JournalReaderShape {
+  /** The end of a person's journal now: the `seq` of its last row, 0 for none. */
+  readonly head: (owner: string) => Effect.Effect<number, StoreFailed>;
   /** The end of a person's journal and the rows after `after` up to it. */
   readonly since: (
     owner: string,
@@ -18,7 +20,10 @@ export interface JournalReaderShape {
   >;
 }
 
-/** Needed by `data`: a person's journal, read in order by position. */
+/**
+ * A person's journal, read in order by position. Needed by `data`, and by the edge, which says with each read of a person
+ * how far their journal had reached when it was made.
+ */
 export class JournalReader extends Context.Service<JournalReader, JournalReaderShape>()(
   "@nabom/application/ports/journal-reader/JournalReader",
 ) {}

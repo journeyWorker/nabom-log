@@ -1,4 +1,10 @@
-import { admit, Authenticator, type BundleFiles, type PhotoFiles } from "@nabom/application";
+import {
+  admit,
+  Authenticator,
+  type BundleFiles,
+  type JournalReader,
+  type PhotoFiles,
+} from "@nabom/application";
 import {
   type HttpRoute,
   failureParts,
@@ -194,11 +200,15 @@ const httpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) =>
 
 /**
  * `Request` in, `Response` out: the routes of `operations`, served with `services` (what the plugins' ports are
- * implemented by), as a web handler the Worker's `fetch` and an in-process test both call.
+ * implemented by, and the journal the edge reads the head of a person's read from), as a web handler the Worker's `fetch`
+ * and an in-process test both call.
  */
 export const webHandlerOf = <R, E>(
   operations: ReadonlyArray<AppOperation<R | Authenticator>>,
-  services: Layer.Layer<R | Authenticator | PhotoFiles | BundleFiles | PromiseBridge, E>,
+  services: Layer.Layer<
+    R | Authenticator | PhotoFiles | BundleFiles | PromiseBridge | JournalReader,
+    E
+  >,
 ) =>
   HttpRouter.toWebHandler(
     httpRoutes(operations).pipe(

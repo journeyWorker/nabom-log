@@ -1,4 +1,4 @@
-import { Authenticator, admit } from "@nabom/application";
+import { Authenticator, admit, type JournalReader } from "@nabom/application";
 import {
   AuthRequired,
   failureOf,
@@ -124,7 +124,7 @@ export const mcpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) => {
         if (request.headers["authorization"] === undefined) return yield* needsToken;
         const who = yield* (yield* Authenticator).authenticate(new Headers(request.headers));
         if (who.token === undefined) return yield* needsToken;
-        const services = yield* Effect.context<R>();
+        const services = yield* Effect.context<R | JournalReader>();
         const run = yield* PromiseBridge;
         // the status a refused call must have: who may not is HTTP's answer too, the SDK answers 200
         let refusal: number | undefined;

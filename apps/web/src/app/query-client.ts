@@ -18,7 +18,7 @@ import {
 } from "~/shared/api/index.ts";
 import { rememberReadNames } from "~/shared/outbox/index.ts";
 import { bringReadsBack, keepReadsOnDevice, KEEP_FOR, prepareCache } from "~/shared/auth/index.ts";
-import { orderReads } from "~/shared/sync/index.ts";
+import { askBehindJournal, orderReads } from "~/shared/sync/index.ts";
 
 /**
  * How long a read with nobody looking at it stays in memory: the longest a timer can wait (2^31 - 1 ms, about 24.8
@@ -85,13 +85,17 @@ const isKept = (query: Query): boolean =>
  * Brings the last reads back from the device before the first screen asks for them, then keeps saving: each read that
  * lands is put in its row, the reads that did not change are not written again (`persist.ts`). What the copy may be used
  * for is decided first (`prepareCache`: the version of the contract, whose it is, how long since it was opened).
- * Several windows of the device save into the same rows and each row keeps the read asked last, by the server's order.
+ * Several windows of the device save into the same rows and each row keeps the read made last, by the server's order.
+ * A read brought back is as fresh as its age says; who is signed in is asked at every open all the same, and its answer
+ * says how far the journal is: the reads behind it are asked again, and only they (`askBehindJournal`).
  */
 export const restoreQueryCache = async (): Promise<void> => {
   if ((await prepareCache()) === "restore") {
     await bringReadsBack(queryClient);
     for (const query of queryClient.getQueryCache().findAll())
       rememberReadNames(query.queryKey[0], query.state.data);
+    void queryClient.invalidateQueries({ queryKey: [whoami.name], refetchType: "none" });
+    askBehindJournal(queryClient);
   }
   const kept = keepReadsOnDevice(queryClient, isKept);
   // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what changed is saved now

@@ -10,7 +10,7 @@
  */
 import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useMemo, useSyncExternalStore } from "react";
-import { heardHead } from "../api/journal-head.ts";
+import { answeredHead, heardHead } from "../api/journal-head.ts";
 import type { OutboxRow } from "./db.ts";
 
 /** A write the server applied, and its place in the order of this page's reads and writes. */
@@ -18,11 +18,17 @@ export type AppliedRow = OutboxRow & { readonly appliedIn: number };
 
 /* the last place given: places only grow, whatever the clock does */
 let last = 0;
-/* where the try of each read that is going on was asked, and where the read whose answer each holds was asked */
-const asked = new WeakMap<object, number>();
+/** One try of a read: its place, the end of the journal the page had heard when it was asked, the signal it was asked
+ *  with (its answer's head is kept by it) and whether it only adds pages to the ones the read holds. */
+interface Try {
+  readonly place: number;
+  readonly heard: number;
+  readonly signal: AbortSignal | undefined;
+  readonly more: boolean;
+}
+/* the latest try of each read; where the read whose answer each holds was asked, and how far the journal had reached then */
+const asked = new WeakMap<object, Try>();
 const held = new WeakMap<object, number>();
-/* the end of the journal the page had heard when each try was asked, and the one of the read each holds */
-const askedAt = new WeakMap<object, number>();
 const heldAt = new WeakMap<object, number>();
 let rows: ReadonlyArray<AppliedRow> = [];
 const listeners = new Set<() => void>();
@@ -37,17 +43,28 @@ export const holdApplied = (row: OutboxRow): void => {
   notify();
 };
 
-/** `read` (a query of the reads' cache) is asked of the server, once more or for the first time. */
-export const readAsked = (read: object): void => {
+/**
+ * `read` (a query of the reads' cache) is asked of the server, once more or for the first time, with `signal`. `more`:
+ * the try only adds pages to the ones the read holds (the next month of a list read a month at a time), which stay as
+ * old as they are.
+ */
+export const readAsked = (read: object, signal?: AbortSignal, more = false): void => {
   last += 1;
-  asked.set(read, last);
-  askedAt.set(read, heardHead());
+  asked.set(read, { place: last, heard: heardHead(), signal, more });
 };
 
-/** The server's answer to `read` is what it holds now: the answer to its latest try. */
+/**
+ * The server's answer to `read` is what it holds now: the answer to its latest try. It has every write up to the head
+ * that answer said (a read of nobody's says none: it has what the page had heard when it was asked). A try that added
+ * pages holds the older ones too: the read is as old as the oldest of them.
+ */
 export const readLanded = (read: object): void => {
-  held.set(read, asked.get(read) ?? 0);
-  heldAt.set(read, askedAt.get(read) ?? 0);
+  const ask = asked.get(read);
+  const place = ask?.place ?? 0;
+  const head =
+    (ask?.signal === undefined ? undefined : answeredHead(ask.signal)) ?? ask?.heard ?? 0;
+  held.set(read, ask?.more === true ? Math.min(held.get(read) ?? 0, place) : place);
+  heldAt.set(read, ask?.more === true ? Math.min(heldAt.get(read) ?? 0, head) : head);
   notify();
 };
 

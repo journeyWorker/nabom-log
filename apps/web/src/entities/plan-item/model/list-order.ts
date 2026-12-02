@@ -12,6 +12,7 @@ import {
   callAll,
   listOrdersList,
   queryKeyOf,
+  readTogether,
   type ListInput,
   type Page,
 } from "~/shared/api/index.ts";
@@ -27,56 +28,17 @@ export const ordersInput = (lists: ReadonlyArray<string>): ListInput => ({
   limit: 200,
 });
 
-type Waiting = {
-  readonly list: string;
-  /** The read's own: a screen that went (a sign-out, another page) takes its read back. */
-  readonly signal: AbortSignal;
-  readonly resolve: (order: ReadonlyArray<string> | null) => void;
-  readonly reject: (error: unknown) => void;
-};
-
-let waiting: Array<Waiting> = [];
-
-/**
- * One read for the lists of a batch. It is taken back once every read that asked for it is (`signal`): a batch whose reads
- * all went before it left does not leave, as no read of the app leaves for a screen that is gone.
- */
-const readBatch = async (batch: ReadonlyArray<Waiting>): Promise<void> => {
-  const lists = [...new Set(batch.map((one) => one.list))];
-  const together = new AbortController();
-  const takeBack = (): void => {
-    if (batch.every((one) => one.signal.aborted)) together.abort();
-  };
-  for (const one of batch) one.signal.addEventListener("abort", takeBack, { once: true });
-  takeBack();
-  try {
-    const page: Page<ListOrder> = await callAll(
-      listOrdersList,
-      ordersInput(lists),
-      together.signal,
-    );
-    const byList = new Map(page.items.map((each) => [each.list, each.order] as const));
-    for (const one of batch) one.resolve(byList.get(one.list) ?? null);
-  } catch (error) {
-    for (const one of batch) one.reject(error);
-  }
-};
-
 /**
  * The order of one list, read with the ones of every list asked for in the same turn (a screen of a day, its someday list
  * and its plans' to-dos is one read). `null` is a list no order was given.
  */
-const loadOrder = (list: string, signal: AbortSignal): Promise<ReadonlyArray<string> | null> => {
-  const { promise, resolve, reject } = Promise.withResolvers<ReadonlyArray<string> | null>();
-  if (waiting.length === 0)
-    queueMicrotask(() => {
-      const batch = waiting;
-      waiting = [];
-      void readBatch(batch);
-    });
-  waiting.push({ list, signal, resolve, reject });
-  return promise;
-};
+const loadOrder = readTogether(
+  async (lists: ReadonlyArray<string>, signal) => {
+    const page: Page<ListOrder> = await callAll(listOrdersList, ordersInput(lists), signal);
+    return new Map(page.items.map((each) => [each.list, each.order] as const));
+  },
+  (byList, list): ReadonlyArray<string> | null => byList.get(list) ?? null,
+);
 
 /** The order the writes still on the device give a list: the last one waiting that the rule takes. */
 export const pendingOrder = (

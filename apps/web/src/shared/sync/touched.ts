@@ -14,9 +14,11 @@ import {
   daysList,
   emotionsList,
   feedbackReportsList,
+  heardHead,
   insightsList,
   invitesList,
   listOrdersList,
+  onHeadHeard,
   photosList,
   planItemsList,
   planSeriesExpand,
@@ -24,7 +26,7 @@ import {
   routinesList,
   stickersList,
 } from "~/shared/api/index.ts";
-import { appliedRows, readOrder, type AppliedRow } from "~/shared/outbox/index.ts";
+import { appliedRows, readHead, readOrder, type AppliedRow } from "~/shared/outbox/index.ts";
 
 /** The reads a write is drawn over (the ones `useShownWrites` is given the keys of). */
 const OVERLAID_READS: ReadonlySet<string> = new Set([
@@ -66,6 +68,34 @@ const READS_BY_COLLECTION: Readonly<Record<string, ReadonlyArray<string>>> = {
 export const touches = (operation: string, query: Query): boolean => {
   const reads = READS_BY_COLLECTION[operation.split(".")[0] ?? ""];
   return reads === undefined || reads.includes(String(query.queryKey[0]));
+};
+
+/** The reads the person's writes change: what the journal holds, so a head they are behind says they may be out of date. */
+const WRITTEN_READS: ReadonlySet<string> = new Set(Object.values(READS_BY_COLLECTION).flat());
+
+/**
+ * The reads brought back from the device's copy (none of them asked by this page) are as new as the journal was when
+ * each was made (`readHead`). Once the page hears that the journal is further on (an answer of the person's says so;
+ * who is signed in is asked at every open and when the connection comes back), those of the reads the writes change
+ * that are behind it are out of date: the ones open now are read again, the others when they open. One that is not
+ * behind is as the server has it and is not asked again (arch-024-03). The rest (the holidays, the profile) are not the
+ * journal's and keep their own time (`staleTime`). A read this page made is not asked again here: what this page wrote
+ * is `readLacking`'s. A read on its way is not called back: it lands with the head of its own answer. Returns how to stop.
+ */
+export const askBehindJournal = (client: QueryClient): (() => void) => {
+  const behind = (head: number): void =>
+    void client.invalidateQueries(
+      {
+        predicate: (query) =>
+          query.state.data !== undefined &&
+          readOrder(query) === 0 &&
+          WRITTEN_READS.has(String(query.queryKey[0])) &&
+          readHead(query) < head,
+      },
+      { cancelRefetch: false },
+    );
+  behind(heardHead());
+  return onHeadHeard(behind);
 };
 
 /** Whether a read was asked before a write the server applied that touches it: it does not show what the server has. */

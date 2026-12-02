@@ -893,6 +893,7 @@ drizzle schema와 journal·projection의 관계.
 |---|---|
 | push | outbox가 넣은 순서대로 하나씩 보낸다. 앞 command가 답(성공이나 거절)을 받기 전에 다음을 보내지 않는다. 각 command는 만들 때 정한 idempotency key를 끝까지 쓴다. 여러 개를 한 요청에 싣지 않는다(하루 수백 개라 필요가 없다. 느리다는 측정이 나오면 그때 싣는다) |
 | ack | 성공 envelope의 `meta`에 그 사람의 journal head와 이 command가 건드린 scope가 온다 |
+| 읽기 | 그 사람의 읽기에도 성공 envelope의 `meta.head`가 온다. 서버가 읽기 직전에 읽은 journal head라서, 그 읽기는 head까지의 쓰기를 모두 담는다. 기기는 남겨 둔 읽기를 이 head로 비교하고(시계는 쓰지 않는다), 다시 연 앱은 들은 head보다 뒤처진 읽기만 다시 묻는다 |
 | pull | `QUERY /v1/events/summarize`에 `{ "where": { "seq": { "$gt": <마지막으로 본 seq> } }, "groupBy": ["scope"] }` → `{ items: [{ scope, count }] }`와 `meta.head`. event의 내용을 내려보내지 않는다. 웹은 scope에 해당하는 query를 다시 읽는다. `events`의 registry는 v1에 이 모양 하나만 허락한다 |
 | 시점 | 앱이 열릴 때, 보일 때, online이 될 때, command 성공 직후. 주기 polling과 WebSocket은 없다 |
 | scope | `schedule:month:YYYY-MM`, `routine:month:YYYY-MM`, `record:month:YYYY-MM`, `schedule:someday`, `routine:list`, `record:moods`, `account:profile`, `app:feedback` |

@@ -140,3 +140,25 @@ Feature: 감정 여섯 개 더
     Given 우울함을 남긴 날이 있고 우울함을 숨긴 계정이다
     When 성장 탭을 연다
     Then 감정 분포에 우울함 표정 그림(emotion-11)과 1일이 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:42:36Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:emotion-more.F2
+  @record.emotions.15
+  Scenario: 감정 관리를 연 채 기기에 남은 여덟 줄이 서버의 열여섯 줄로 바뀌어도 감정 추가 줄이 이미 선 줄 위로 지나가지 않는다
+    Given 기기에 남은 감정 목록이 앞의 여덟 개뿐이고 하루 전 것이며 서버에는 열여섯 개가 있다
+    When 390×844 창에서 감정 관리를 열어 여덟 줄이 열여섯 줄로 바뀌는 동안 프레임마다 마지막 줄과 감정 추가 줄의 자리를 잰다
+    Then 여덟 줄이 먼저 보였다가 열여섯 줄이 되고 어느 프레임에서도 감정 추가 줄이 마지막 줄 위에 겹치지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-02T10:42:42Z","actor":{"agent_id":"Fix027","role":"implementer","session_id":"review-027"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:emotion-more.F4
+  @record.emotions.16
+  Scenario: 감정이 열네 개를 넘어도 폰의 감정 고르기에서 감정 관리가 얼굴 칸의 끝에 있어 첫 화면에 보이고 아래 단추에 가리지 않는다
+    Given 감정이 열여섯 개인 계정으로 384×854와 411×866 창에서 지난 날의 회고 감정 단계를 연다
+    When 감정 관리의 자리를 잰다
+    Then 감정 관리는 얼굴 칸의 끝 칸이라 창 안에 있고 이 감정으로 단추 줄 위에 있으며 그 자리를 누르면 감정 관리가 눌린다

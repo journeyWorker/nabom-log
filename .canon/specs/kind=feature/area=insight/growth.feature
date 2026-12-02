@@ -117,10 +117,10 @@ Feature: insight growth
   @case:failure
   @flow:growth-stats.F5
   @insight.growth.11
-  Scenario: 기록이 있던 계정의 빈 달에는 카드도 문구도 시작 동작도 없다
-    Given 기록이 있던 계정의 일정도 기록도 없는 지난 달이다
+  Scenario: 기록이 있던 계정의 빈 달에도 처음 달과 같은 빈 카드가 있고 문장은 그 달을 짚지 않으며 시작 동작은 하나다
+    Given 기록이 있던 계정의 일정도 기록도 없는 지난 달과 아직 기록이 없는 이번 달이다
     When 성장 탭에서 그 달을 연다
-    Then 카드도 문구도 시작 동작도 없다
+    Then 카드 대신 똥구리와 해낸 일정과 루틴, 감정이 달마다 여기 모여요 한 줄이 있고 지난 달에는 이번 달 보기, 이번 달에는 오늘 일정 추가 하나만 있다
 
   # canon: {"schema":1,"at":"2026-11-29T09:40:08Z","actor":{"agent_id":"TodoTabUI","role":"implementer"}}
   @subject:insight

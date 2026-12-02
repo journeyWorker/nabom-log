@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T00:23:29.846365Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.55: 저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다 > schedule.list-order.55: 저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/design-p2/red-dom.xml",
+      "sha256": "a89e1c56a97673547f7e9d33b2a8fd78312a22258db6b10b09424442b72b0a24"
+    }
+  ],
+  "code_tree": "193431b703a80d19568e30bee9e64693e67556f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/red-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: two 돌아보기 buttons while the evening question stood"
+  },
+  "evidence_sha": "c3dfb87174ddcb079a2a8c1962af473cee6329de",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 189,
+  "scenario_id": "schedule.list-order.55",
+  "schema": 1,
+  "staging_id": "012903e5",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

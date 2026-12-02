@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="3" errors="0" time="36.962653417">
+    <testsuite name="apps/web/test/day-doors-dom.test.tsx" timestamp="2026-12-02T00:16:47.768Z" hostname="journeyMac16.local" tests="8" failures="1" errors="0" skipped="0" time="7.209634">
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.01: the face spot of today opens the look back, over the day &gt; app.doors.01: the face spot of today opens the look back, over the day" time="1.263878625">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.02: the evening question is there from six on today, opens the look back, and is not there at five &gt; app.doors.02: the evening question is there from six on today, opens the look back, and is not there at five" time="0.721819541">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back &gt; app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back" time="0.804852042">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.04: the evening question closed with the cross is gone and is not asked of that day again on this device &gt; app.doors.04: the evening question closed with the cross is gone and is not asked of that day again on this device" time="0.8944235">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back &gt; app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back" time="1.285626708">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.06: the evening question that comes after the day was opened floats over the foot of the day and takes no place in the page &gt; app.doors.06: the evening question that comes after the day was opened floats over the foot of the day and takes no place in the page" time="0.751715583">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.07: a day whose emotion is left asks nothing in the evening &gt; app.doors.07: a day whose emotion is left asks nothing in the evening" time="0.762568209">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="schedule.list-order.55: 저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다 &gt; schedule.list-order.55: 저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다" time="0.72031625">
+            <failure message="expected [ &lt;button …(4)&gt;…(2)&lt;/button&gt;, …(1) ] to have a length of 1 but got 2" type="AssertionError">
+AssertionError: expected [ &lt;button …(4)&gt;…(2)&lt;/button&gt;, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ apps/web/test/day-doors-dom.test.tsx:154:81
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-held-escape-dom.test.tsx" timestamp="2026-12-02T00:16:47.771Z" hostname="journeyMac16.local" tests="2" failures="1" errors="0" skipped="0" time="2.761955583">
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다 &gt; schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다" time="1.985526917">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다 &gt; schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다" time="0.771804541">
+            <failure message="expected &apos;옷장 정리&apos; to be &apos;날짜에 놓기&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;옷장 정리&apos; to be &apos;날짜에 놓기&apos; // Object.is equality
+
+Expected: &quot;날짜에 놓기&quot;
+Received: &quot;옷장 정리&quot;
+
+ ❯ apps/web/test/day-held-escape-dom.test.tsx:67:30
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/place-screen-dom.test.tsx" timestamp="2026-12-02T00:16:47.772Z" hostname="journeyMac16.local" tests="13" failures="1" errors="0" skipped="0" time="26.991063834">
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다 &gt; app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다" time="1.413576792">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다 &gt; app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다" time="3.709490041">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useContext                 useContext
+8. useRef                     useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다 &gt; app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다" time="2.40415575">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다 &gt; app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다" time="2.008637333">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다 &gt; app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다" time="1.96930575">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다 &gt; app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다" time="1.114211791">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다 &gt; app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다" time="1.204711583">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다 &gt; app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다" time="1.315467709">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다 &gt; app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다" time="1.1130385">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다 &gt; app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다" time="1.749010375">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.12: 든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다 &gt; app.place.12: 든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다" time="2.888273667">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다 &gt; app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다" time="0.017092667">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다 &gt; schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다" time="6.078600166">
+            <failure message="expected &apos;/someday/place&apos; to be &apos;/someday&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html
+  style=&quot;scroll-padding-top: 16px;&quot;
+&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;sr-only&quot;
+        data-slot=&quot;status-live&quot;
+        role=&quot;status&quot;
+      /&gt;
+      &lt;nav
+        aria-label=&quot;탭&quot;
+        class=&quot;fixed inset-y-0 left-0 z-30 flex w-rail flex-col items-center gap-2 bg-card pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] shadow-float&quot;
+        data-side-nav=&quot;&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;pointer-events-none absolute top-0 left-0 origin-top-left transition-transform duration-base ease-enter motion-reduce:transition-none bg-selected rounded-full&quot;
+          data-slot=&quot;glide-mark&quot;
+          style=&quot;transition: none; transform: none; left: 0px; top: 0px; width: 0px; height: 0px;&quot;
+        /&gt;
+        &lt;a
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-bold text-muted-foreground hover:bg-tile h-15 w-16&quot;
+          href=&quot;/calendar&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;rect
+                height=&quot;14.5&quot;
+                rx=&quot;4&quot;
+                width=&quot;16&quot;
+                x=&quot;4&quot;
+                y=&quot;5.5&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M4 10.5H20M8.5 3.5V7.5M15.5 3.5V7.5&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;
+            캘린더
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-bold text-muted-foreground hover:bg-tile h-15 w-16&quot;
+          href=&quot;/day&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;circle
+                cx=&quot;12&quot;
+                cy=&quot;12&quot;
+                r=&quot;4&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M12 3V5M12 19V21M3 12H5M19 12H21M5.6 5.6L7 7M17 17L18.4 18.4M5.6 18.4L7 17M17 7L18.4 5.6&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;
+            하루
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a
+          aria-current=&quot;page&quot;
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-extrabold text-foreground h-15 w-16 active&quot;
+          data-glide=&quot;&quot;
+          data-status=&quot;active&quot;
+          href=&quot;/someday&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;path
+                d=&quot;M4 7.5L5.5 9L8 6M4 16.5L5.5 18L8 15&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M12 7.5H20M12 16.5H20&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;
+            할 일
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-bold text-muted-foreground hover:bg-tile h-15 w-16&quot;
+          href=&quot;/growth&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;path
+                d=&quot;M12 20V11.5M8 20H16&quot;
+              /&gt;
+              ..." type="AssertionError">
+AssertionError: expected &apos;/someday/place&apos; to be &apos;/someday&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html
+  style=&quot;scroll-padding-top: 16px;&quot;
+&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;sr-only&quot;
+        data-slot=&quot;status-live&quot;
+        role=&quot;status&quot;
+      /&gt;
+      &lt;nav
+        aria-label=&quot;탭&quot;
+        class=&quot;fixed inset-y-0 left-0 z-30 flex w-rail flex-col items-center gap-2 bg-card pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] shadow-float&quot;
+        data-side-nav=&quot;&quot;
+      &gt;
+        &lt;span
+          aria-hidden=&quot;true&quot;
+          class=&quot;pointer-events-none absolute top-0 left-0 origin-top-left transition-transform duration-base ease-enter motion-reduce:transition-none bg-selected rounded-full&quot;
+          data-slot=&quot;glide-mark&quot;
+          style=&quot;transition: none; transform: none; left: 0px; top: 0px; width: 0px; height: 0px;&quot;
+        /&gt;
+        &lt;a
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-bold text-muted-foreground hover:bg-tile h-15 w-16&quot;
+          href=&quot;/calendar&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;rect
+                height=&quot;14.5&quot;
+                rx=&quot;4&quot;
+                width=&quot;16&quot;
+                x=&quot;4&quot;
+                y=&quot;5.5&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M4 10.5H20M8.5 3.5V7.5M15.5 3.5V7.5&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;
+            캘린더
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-bold text-muted-foreground hover:bg-tile h-15 w-16&quot;
+          href=&quot;/day&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;circle
+                cx=&quot;12&quot;
+                cy=&quot;12&quot;
+                r=&quot;4&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M12 3V5M12 19V21M3 12H5M19 12H21M5.6 5.6L7 7M17 17L18.4 18.4M5.6 18.4L7 17M17 7L18.4 5.6&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;
+            하루
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a
+          aria-current=&quot;page&quot;
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-extrabold text-foreground h-15 w-16 active&quot;
+          data-glide=&quot;&quot;
+          data-status=&quot;active&quot;
+          href=&quot;/someday&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;path
+                d=&quot;M4 7.5L5.5 9L8 6M4 16.5L5.5 18L8 15&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M12 7.5H20M12 16.5H20&quot;
+              /&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span&gt;
+            할 일
+          &lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a
+          class=&quot;relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none font-bold text-muted-foreground hover:bg-tile h-15 w-16&quot;
+          href=&quot;/growth&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            focusable=&quot;false&quot;
+            height=&quot;22&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;22&quot;
+            xmlns=&quot;http://www.w3.org/2000/svg&quot;
+          &gt;
+            &lt;g
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;2&quot;
+            &gt;
+              &lt;path
+                d=&quot;M12 20V11.5M8 20H16&quot;
+              /&gt;
+              ...
+
+Expected: &quot;/someday&quot;
+Received: &quot;/someday/place&quot;
+
+ ❯ apps/web/test/place-screen-dom.test.tsx:436:58
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

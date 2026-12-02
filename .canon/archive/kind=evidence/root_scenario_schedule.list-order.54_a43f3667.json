@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T00:23:23.646019Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다 > schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/design-p2/red-dom.xml",
+      "sha256": "a89e1c56a97673547f7e9d33b2a8fd78312a22258db6b10b09424442b72b0a24"
+    }
+  ],
+  "code_tree": "193431b703a80d19568e30bee9e64693e67556f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/red-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: the row beside the day had no 날짜에 놓기 pill (the title was the button that held it)"
+  },
+  "evidence_sha": "c3dfb87174ddcb079a2a8c1962af473cee6329de",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 188,
+  "scenario_id": "schedule.list-order.54",
+  "schema": 1,
+  "staging_id": "e8c9502c",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

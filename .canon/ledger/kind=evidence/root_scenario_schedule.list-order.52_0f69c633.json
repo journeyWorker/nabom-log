@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T01:16:42.875950Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다 > schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/design-p2/green-dom-1.xml",
+      "sha256": "79213f348bd87a8b7ccdf169742bf4190c45ab422fcb40277379dd246432c25f"
+    },
+    {
+      "case": "schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다 > schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/design-p2/green-dom-2.xml",
+      "sha256": "becc26d22db8754798f50708546460f971ca15118af18f916b13c49f69547888"
+    },
+    {
+      "case": "schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다 > schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/design-p2/green-dom-3.xml",
+      "sha256": "7a9cb2a3ca002f79b59aa9bae0d43d78fe47ae0585165341f0932eb07e60409d"
+    }
+  ],
+  "code_tree": "6f039dae63368f177a7c2d2fe2d2d00109fc6703",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/green-dom-1.xml,.evidence/design-p2/green-dom-2.xml,.evidence/design-p2/green-dom-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row on the affected files (DOM and real Chrome)"
+  },
+  "evidence_sha": "c479ddef01c6e072fd10b2ff4f6654483cd85ca6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 192,
+  "scenario_id": "schedule.list-order.52",
+  "schema": 1,
+  "staging_id": "74945453",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

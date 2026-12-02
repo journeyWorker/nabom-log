@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="40" failures="5" errors="0" time="143.066073667">
+    <testsuite name="apps/web/test/calendar-layout-browser.test.ts" timestamp="2026-12-02T00:19:17.607Z" hostname="journeyMac16.local" tests="29" failures="2" errors="0" skipped="27" time="9.774497584">
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the months fill the window between the head and the tab bar &gt; app.calendar.01: at 390×844 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the months fill the window between the head and the tab bar &gt; app.calendar.01: at 390×740 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: a month is as high as its weeks &gt; app.calendar.07: a month of five weeks and one of six have the same tile, and the six is one row higher" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: a month is as high as its weeks &gt; app.calendar.07: five weeks of the month are in the window and the next month begins under them" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×740 no tile has more in it than its height holds, and the places and +N do not touch" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 690×740 no tile has more in it than its height holds, and the places and +N do not touch" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×844 no tile has more in it than its height holds, and the places and +N do not touch" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.10: a day tile is never lower than 96px &gt; app.calendar.10: in a window too short for five weeks of 96px a month is higher than the window and the calendar scrolls" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.11: the face of a day&apos;s emotion stays in its cell &gt; app.calendar.11: at 840px, where the calendar column is 328px and a cell 44px wide, no cell has its number or its emotion face going out at its right" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.35: a tile of the small month draws only what fits in it &gt; app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another" time="4.358105">
+            <failure message="expected [ …(4) ] to deeply equal []" type="AssertionError">
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   &quot;cut: 11월 29일, 일정 1개, 해낸 일 1개, 루틴 스티커 2개, 감정 피곤함&quot;,
++   &quot;cut: 11월 30일, 일정 3개, 해낸 일 2개, 루틴 스티커 2개, 감정 뿌듯함, 사진 있음&quot;,
++   &quot;cut: 12월 1일, 일정 1개, 해낸 일 1개, 루틴 스티커 3개, 감정 평온함&quot;,
++   &quot;cut: 오늘, 12월 2일, 일정 4개, 해낸 일 2개, 미룬 일 1개, 보너스 스티커 1개, 감정 여유로움, 고른 날&quot;,
++ ]
+
+ ❯ check apps/web/test/calendar-layout-browser.test.ts:232:24
+ ❯ apps/web/test/calendar-layout-browser.test.ts:238:5
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.35: a tile of the small month draws only what fits in it &gt; app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face stands under the number, no tile runs past its foot or has one mark over another" time="2.183300625">
+            <failure message="expected [ …(4) ] to deeply equal []" type="AssertionError">
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   &quot;cut: 11월 29일, 일정 1개, 해낸 일 1개, 루틴 스티커 2개, 감정 피곤함&quot;,
++   &quot;cut: 11월 30일, 일정 3개, 해낸 일 2개, 루틴 스티커 2개, 감정 뿌듯함, 사진 있음&quot;,
++   &quot;cut: 12월 1일, 일정 1개, 해낸 일 1개, 루틴 스티커 3개, 감정 평온함&quot;,
++   &quot;cut: 오늘, 12월 2일, 일정 4개, 해낸 일 2개, 미룬 일 1개, 보너스 스티커 1개, 감정 여유로움, 고른 날&quot;,
++ ]
+
+ ❯ check apps/web/test/calendar-layout-browser.test.ts:232:24
+ ❯ apps/web/test/calendar-layout-browser.test.ts:254:5
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.24: no empty row between two months &gt; app.calendar.24: one month ends where the next begins, with its name and the room under it and no empty row between" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.12: the months are one scroll &gt; app.calendar.12: scrolling down to the next month names it in the head and in the address, and nothing is empty on the way" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.13: a swipe across turns one month &gt; app.calendar.13: a move of 180px to the left puts the next month&apos;s name and then its first week under the weekday names" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.25: a move that is more down than across does not turn the month &gt; app.calendar.25: a move that is more down than across does not turn the month" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.14: a day is chosen from the same calendar &gt; app.calendar.14: the calendar in the page that writes a plan has the tile of the calendar tab and a window of its own" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 390×844 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 360×740 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 840×900 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 360×740 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 390×844 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: › puts the next month&apos;s name under the weekday names, and ‹ puts this one back" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: 오늘 from months away brings the calendar back to this month" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.30: a refresh stands on the month of the address &gt; app.calendar.30: after the calendar was scrolled from 2027-01 to 2027-02, four refreshes in a row leave the month and the address as they were" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.30: a refresh stands on the month of the address &gt; app.calendar.30: after the calendar was scrolled from 2027-01 to 2026-12, four refreshes in a row leave the month and the address as they were" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.33: a navigation does not put the calendar back &gt; app.calendar.33: a day pressed (the address changes) the moment the calendar was scrolled to the next month leaves the calendar on that month" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.31: a calendar that is chosen from has the head of the tab &gt; app.calendar.31: the month, ‹ › and 오늘 are over it, and › moves the window to the next month" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.32: the name of another year is one line &gt; app.calendar.32: at 390px the head of 2027년 7월 is one line and everything in it is inside the window" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.32: the name of another year is one line &gt; app.calendar.32: at 360px the head of 2027년 7월 is one line and everything in it is inside the window" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-place-mode-browser.test.ts" timestamp="2026-12-02T00:19:17.613Z" hostname="journeyMac16.local" tests="7" failures="2" errors="0" skipped="5" time="11.609505375">
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the week strip while a to-do is in hand or carried (C-1) &gt; with a to-do in hand a day to come is `에 놓기`, and a press puts the to-do on it with no time (C-1)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the week strip while a to-do is in hand or carried (C-1) &gt; a row carried over a day of the strip outlines it with the dashed line of the small month and is put on that day when let go (C-1)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the hours of the axis while a to-do is in hand (C-3) &gt; the hour pointed at is outlined with the time it would be put at, named `에 놓기`, and a press puts the to-do at that hour (C-3)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the line that says what to do while a to-do is in hand (C-5) &gt; it is one line of 44px with no ground that moves nothing of the day, and the row in hand has all four sides of its line (C-5)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="schedule.list-order.51: a toast and the line of a to-do in hand (J-6) &gt; schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line" time="6.526971583">
+            <failure message="expected 892 to be less than or equal to 856.5" type="AssertionError">
+AssertionError: expected 892 to be less than or equal to 856.5
+ ❯ apps/web/test/day-place-mode-browser.test.ts:256:29
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="schedule.list-order.56: 끝에 놓기 after the last row (C-5) &gt; schedule.list-order.56: with the last row near the foot of what is seen, a to-do taken in hand has 끝에 놓기 standing after the last row, both in sight and neither over the other" time="5.08123325">
+            <failure message="expected 540 to be greater than or equal to 559.5" type="AssertionError">
+AssertionError: expected 540 to be greater than or equal to 559.5
+ ❯ apps/web/test/day-place-mode-browser.test.ts:289:21
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the label of now under an outline (C-12) &gt; a row carried over the hour of now takes the label of now down, and it comes back when the row is over another hour (C-12)" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/place-drop-browser.test.ts" timestamp="2026-12-02T00:19:17.614Z" hostname="journeyMac16.local" tests="4" failures="1" errors="0" skipped="3" time="121.682070708">
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) a day only passed over is outlined with a dashed line and is not made the chosen day" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) a day it stays over for 600ms becomes the chosen day, and its dashed line stands inside the solid one and does not lie on it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) let go on a day before 600ms, the row is put there and the chosen day is the one it was" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="schedule.list-order.53: Esc while a row is carried by the mouse (C-3) &gt; schedule.list-order.53: a row of 언젠가 carried by the mouse over the hours and Esc pressed goes back to its place, and let go there nothing is put" time="121.681165833">
+            <failure message="Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;." type="TestTimeoutError">
+TestTimeoutError: Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;.
+ ❯ apps/web/test/place-drop-browser.test.ts:114:3
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

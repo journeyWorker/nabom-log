@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T00:23:42.298186Z",
+  "attachments": [
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/design-p2/red-browser.xml",
+      "sha256": "a7927f05fe6224549dae18d90b8c39c5545f8adf5e55cef9b2fb25f0346ac5d4"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face stands under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/design-p2/red-browser.xml",
+      "sha256": "a7927f05fe6224549dae18d90b8c39c5545f8adf5e55cef9b2fb25f0346ac5d4"
+    }
+  ],
+  "code_tree": "193431b703a80d19568e30bee9e64693e67556f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/red-browser.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: 72px tiles of the small month cut at their foot (today, 11/29, 11/30 with a photo, 12/1) at 1280 and 390"
+  },
+  "evidence_sha": "c3dfb87174ddcb079a2a8c1962af473cee6329de",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 207,
+  "scenario_id": "app.calendar.35",
+  "schema": 1,
+  "staging_id": "e77e2e23",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

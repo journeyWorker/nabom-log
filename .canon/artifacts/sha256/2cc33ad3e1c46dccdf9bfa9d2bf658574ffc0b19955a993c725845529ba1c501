@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="1" errors="0" time="7.034456625">
+    <testsuite name="apps/web/test/place-drop-browser.test.ts" timestamp="2026-12-02T00:22:41.046Z" hostname="journeyMac16.local" tests="4" failures="1" errors="0" skipped="3" time="7.034456625">
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) a day only passed over is outlined with a dashed line and is not made the chosen day" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) a day it stays over for 600ms becomes the chosen day, and its dashed line stands inside the solid one and does not lie on it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) let go on a day before 600ms, the row is put there and the chosen day is the one it was" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="schedule.list-order.53: Esc while a row is carried by the mouse (C-3) &gt; schedule.list-order.53: a row of 언젠가 carried by the mouse over the hours and Esc pressed goes back to its place, and let go there nothing is put" time="7.033578125">
+            <failure message="expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/test/place-drop-browser.test.ts:140:7
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

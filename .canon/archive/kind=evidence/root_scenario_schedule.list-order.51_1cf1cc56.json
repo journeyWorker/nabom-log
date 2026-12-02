@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T00:22:53.044695Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.51: a toast and the line of a to-do in hand (J-6) > schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/design-p2/red-browser.xml",
+      "sha256": "a7927f05fe6224549dae18d90b8c39c5545f8adf5e55cef9b2fb25f0346ac5d4"
+    }
+  ],
+  "code_tree": "193431b703a80d19568e30bee9e64693e67556f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/red-browser.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: the toast stood over the line of the to-do in hand (its bottom 892 under the line's top 856)"
+  },
+  "evidence_sha": "c3dfb87174ddcb079a2a8c1962af473cee6329de",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 185,
+  "scenario_id": "schedule.list-order.51",
+  "schema": 1,
+  "staging_id": "afe8943b",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

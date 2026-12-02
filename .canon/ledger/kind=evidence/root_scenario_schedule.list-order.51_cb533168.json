@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T01:16:34.140400Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.51: a toast and the line of a to-do in hand (J-6) > schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/design-p2/green-browser-1.xml",
+      "sha256": "61ed0ba950b3682c5b159c6d11ee83f4c53aec8e1612f55989f7a769343105cd"
+    },
+    {
+      "case": "schedule.list-order.51: a toast and the line of a to-do in hand (J-6) > schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/design-p2/green-browser-2.xml",
+      "sha256": "b02b8ddd2acc309b8eb125f832fc1af77a9c1cdff7852f36a13767ac10b6bc42"
+    },
+    {
+      "case": "schedule.list-order.51: a toast and the line of a to-do in hand (J-6) > schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/design-p2/green-browser-3.xml",
+      "sha256": "cf9351f82b83d66a194d4e6e96b782c2ff462ccb608df42945de4a0eb1129160"
+    }
+  ],
+  "code_tree": "6f039dae63368f177a7c2d2fe2d2d00109fc6703",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/green-browser-1.xml,.evidence/design-p2/green-browser-2.xml,.evidence/design-p2/green-browser-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row on the affected files (DOM and real Chrome)"
+  },
+  "evidence_sha": "c479ddef01c6e072fd10b2ff4f6654483cd85ca6",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 191,
+  "scenario_id": "schedule.list-order.51",
+  "schema": 1,
+  "staging_id": "6f4cbb1f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

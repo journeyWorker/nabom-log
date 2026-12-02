@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "DesignP2",
+    "role": "implementer",
+    "session_id": "design-p2"
+  },
+  "at": "2026-12-02T00:23:36.063896Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.56: 끝에 놓기 after the last row (C-5) > schedule.list-order.56: with the last row near the foot of what is seen, a to-do taken in hand has 끝에 놓기 standing after the last row, both in sight and neither over the other",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/design-p2/red-browser.xml",
+      "sha256": "a7927f05fe6224549dae18d90b8c39c5545f8adf5e55cef9b2fb25f0346ac5d4"
+    }
+  ],
+  "code_tree": "193431b703a80d19568e30bee9e64693e67556f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/design-p2/red-browser.xml"
+  },
+  "evidence_note": {
+    "summary": "red before the fix: 끝에 놓기 (top 540) lay over the last row (bottom 560)"
+  },
+  "evidence_sha": "c3dfb87174ddcb079a2a8c1962af473cee6329de",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 190,
+  "scenario_id": "schedule.list-order.56",
+  "schema": 1,
+  "staging_id": "19a0faa4",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

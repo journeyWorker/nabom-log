@@ -30,7 +30,9 @@
   --sticker-edge: var(--white);
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);
-  /* the tile behind an emotion's face on the look back and the album: the face asset's own ground mixed 52:48 with white (visual-v3 02-token-delta 2.2) */
+  /* the tile behind an emotion's face on the look back and the album: the face asset's own ground mixed 52:48 with white (visual-v3 02-token-delta 2.2).
+     Each has a hue of its own, the brief's (emotion-more) kept: the six after the first eight stand between theirs (화남 36 a redder apricot, 생각많음 110 mustard, 우울함 215 grey-blue,
+     불안함 290 grey-violet) and 무념무상 is the one with no hue, a clean light grey; the faces' own grounds were moved with them (D111) */
   --emotion-1: oklch(0.956 0.051 91);
   --emotion-2: oklch(0.934 0.029 20);
   --emotion-3: oklch(0.949 0.032 141);
@@ -40,11 +42,11 @@
   --emotion-7: oklch(0.93 0.026 267);
   --emotion-8: oklch(0.936 0.029 321);
   --emotion-9: oklch(0.949 0.031 178);
-  --emotion-10: oklch(0.914 0.045 34);
-  --emotion-11: oklch(0.917 0.011 248);
-  --emotion-12: oklch(0.897 0.052 97);
-  --emotion-13: oklch(0.938 0.003 286);
-  --emotion-14: oklch(0.92 0.019 310);
+  --emotion-10: oklch(0.927 0.047 36);
+  --emotion-11: oklch(0.932 0.029 215);
+  --emotion-12: oklch(0.938 0.039 110);
+  --emotion-13: oklch(0.948 0.003 250);
+  --emotion-14: oklch(0.932 0.029 290);
 }
 
 .dark {
@@ -76,11 +78,11 @@
   --emotion-7: oklch(0.32 0.04 267);
   --emotion-8: oklch(0.32 0.04 321);
   --emotion-9: oklch(0.32 0.04 178);
-  --emotion-10: oklch(0.32 0.05 34);
-  --emotion-11: oklch(0.32 0.015 248);
-  --emotion-12: oklch(0.32 0.045 97);
-  --emotion-13: oklch(0.32 0.004 286);
-  --emotion-14: oklch(0.32 0.025 310);
+  --emotion-10: oklch(0.32 0.05 36);
+  --emotion-11: oklch(0.32 0.04 215);
+  --emotion-12: oklch(0.32 0.045 110);
+  --emotion-13: oklch(0.32 0.004 250);
+  --emotion-14: oklch(0.32 0.04 290);
 }
 
 @theme inline {

@@ -103,7 +103,11 @@ describe("app.review.15: the look back opened by its address gives the focus to 
     );
     await tab.key("Escape");
     await untilTrue(tab, "!location.pathname.endsWith('/review')");
-    await untilTrue(tab, "document.activeElement?.getAttribute('data-slot') === 'face-slot'", 3_000);
+    await untilTrue(
+      tab,
+      "document.activeElement?.getAttribute('data-slot') === 'face-slot'",
+      3_000,
+    );
   }, 120_000);
 });
 
@@ -131,7 +135,9 @@ describe("app.review.16: with reduced motion the big face changes at once", () =
       await pressButton(tab, m.record_next());
     await untilTrue(tab, `(${head}).includes(${JSON.stringify(mood)})`);
     await untilTrue(tab, "document.querySelectorAll('[data-slot=mood-tile] img').length === 1");
-    const frames = await tab.evaluate<ReadonlyArray<ReadonlyArray<readonly [string, number]>>>(`(async () => {
+    const frames = await tab.evaluate<
+      ReadonlyArray<ReadonlyArray<readonly [string, number]>>
+    >(`(async () => {
       /* each face in the tile, with how strongly it is drawn: the product of the opacities from it up to the tile */
       const read = () => [...document.querySelectorAll("[data-slot=mood-tile] img")].map((img) => {
         let strength = 1;

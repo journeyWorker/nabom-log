@@ -45,10 +45,8 @@ const serveAfterDeploy = async (older: number) => {
   const server = await serveBuild(dist, 0, (request, response) => {
     if (request.headers["sec-fetch-mode"] !== "navigate") return false;
     asked += 1;
-    response.writeHead(200, {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-cache",
-    });
+    // as the deployed server answers the page: `text/html` with no charset, so the page's own `<meta charset>` says it
+    response.writeHead(200, { "Content-Type": "text/html", "Cache-Control": "no-cache" });
     response.end(asked <= older ? olderPage() : readFileSync(join(dist, "index.html")));
     return true;
   });
@@ -69,6 +67,17 @@ const SAYS_FAILED = `document.body.textContent.includes(${JSON.stringify(m.error
 const APP_DRAWN = `(document.getElementById("root")?.childElementCount ?? 0) > 0 && !(${SAYS_FAILED})`;
 
 describe("app.pwa.19: the page of an older build after a deploy", () => {
+  test("app.pwa.19: the build's page says its charset in its first 1024 bytes, and its guard stands before its first script", () => {
+    // a browser looks for the charset in the first 1024 bytes only (HTML §4.2.5.5); the server's header has none (review arch-036-01)
+    const page = readFileSync(join(dist, "index.html"));
+    const charset = page.indexOf('<meta charset="UTF-8"');
+    expect(charset).toBeGreaterThanOrEqual(0);
+    expect(charset).toBeLessThan(1024 - '<meta charset="UTF-8" />'.length);
+    const text = page.toString("utf8");
+    expect(text.indexOf("bootGuard")).toBeGreaterThan(-1);
+    expect(text.indexOf("bootGuard")).toBeLessThan(text.indexOf('<script type="module"'));
+  });
+
   test("app.pwa.19: the page whose first files are gone is read again once and the newer build opens", async () => {
     const { server, asked } = await serveAfterDeploy(1);
     const browser = await launchBrowser();

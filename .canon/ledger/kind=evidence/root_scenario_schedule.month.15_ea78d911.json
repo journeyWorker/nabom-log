@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "CalendarHideTodo",
+    "role": "implementer",
+    "session_id": "calendar-hide-todo-impl"
+  },
+  "at": "2026-12-02T07:20:09.710447Z",
+  "attachments": [
+    {
+      "case": "schedule.month.15: the growth tab's numbers > schedule.month.15: the plans and the done of the month count its to-dos",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/calendar-hide-todo/green-dom-1.xml",
+      "sha256": "dc9f29a5be05e0e90ff1cc6a7cdb3450f5140d6abf662cacb2b2b285ef4266a2"
+    },
+    {
+      "case": "schedule.month.15: the growth tab's numbers > schedule.month.15: the plans and the done of the month count its to-dos",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/calendar-hide-todo/green-dom-2.xml",
+      "sha256": "e49bdd089c1c5cb90f603f6c582bfa349633537a70c2d70545a92dea9b7885f5"
+    },
+    {
+      "case": "schedule.month.15: the growth tab's numbers > schedule.month.15: the plans and the done of the month count its to-dos",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/calendar-hide-todo/green-dom-3.xml",
+      "sha256": "26a5dc4aea56c8375bc8c923dda1e905b7feda83a3304db87bd552f315e23e59"
+    }
+  ],
+  "code_tree": "29feaf786590d901fbae497052a51a0852437c1a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/calendar-hide-todo/green-dom-1.xml,.evidence/calendar-hide-todo/green-dom-2.xml,.evidence/calendar-hide-todo/green-dom-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row on the affected DOM files (10 files, 78 tests) after the fix; bun run check 7/7, CI test command 278 files 1863 tests, dawn web DOM 188 files 1285 tests, e2e 37 files 199 tests"
+  },
+  "evidence_sha": "a6cdc705290ae8a875df1e2de2c325877e848583",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 59,
+  "scenario_id": "schedule.month.15",
+  "schema": 1,
+  "staging_id": "03ec3606",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

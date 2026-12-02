@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="78" failures="0" errors="0" time="90.717173622">
+    <testsuite name="apps/web/test/calendar-hide-todo-dom.test.tsx" timestamp="2026-12-02T07:19:24.860Z" hostname="journeyMac16.local" tests="11" failures="0" errors="0" skipped="0" time="20.646921958">
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.09: an appointment and a to-do on one day &gt; schedule.month.09: the cell has the appointment&apos;s circle alone, and its name counts one plan" time="4.015111667">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.10: a to-do done and an appointment done on one day &gt; schedule.month.10: the appointment has its sticker in the cell and the to-do has none" time="1.297278125">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.11: an appointment and seven to-dos on one day &gt; schedule.month.11: one circle and no +N: the to-dos are not counted in the cell" time="1.220050541">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.12: the titles and the bands &gt; schedule.month.12: a wide cell writes the appointment&apos;s title alone, and only the appointment over two days has a band" time="1.120854291">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.12: the titles and the bands &gt; schedule.month.12: a month whose only plan over two days is a to-do has no line of bands, so its cells keep their room" time="1.241732958">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.13: a day with only to-dos &gt; schedule.month.13: its cell is the cell of a day with nothing, its name counts no plan, and the day it opens has the to-do" time="1.711502042">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.14: a to-do done early and a to-do postponed &gt; schedule.month.14: no acorn on the day it was done and no arrow on the day it left, while the day pages keep the bonus sticker and the postponement" time="1.790311917">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.15: the growth tab&apos;s numbers &gt; schedule.month.15: the plans and the done of the month count its to-dos" time="0.742509">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.16: the category is changed &gt; schedule.month.16: an appointment turned to a to-do leaves its cell, and a to-do turned to an event comes into its cell" time="3.748463291">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.17: the server refuses the change of category &gt; schedule.month.17: the cell is what the server knows: the appointment&apos;s circle is there again" time="2.147634292">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.18: the calendar that chooses a day &gt; schedule.month.18: in 일정 적기&apos;s calendar a to-do has no circle, no chip and no count in its cell, while an appointment has its circle" time="1.595624667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/calendar-month-dom.test.tsx" timestamp="2026-12-02T07:19:24.865Z" hostname="journeyMac16.local" tests="12" failures="0" errors="0" skipped="0" time="16.253465166">
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.02: a press on a day &gt; app.calendar.02: under 600px it opens the day tab on that day" time="4.320733041">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.02: a press on a day &gt; app.calendar.02: from 600 to 839px the calendar has the whole width and a press opens the day tab" time="1.562533459">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.02: a press on a day &gt; app.calendar.02: from 840px it chooses the day for the column beside the calendar, and the calendar tab stays" time="1.972628666">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.03: the calendar is the month and nothing around it &gt; app.calendar.03: no switch of month and week, no achievement line, no 이 달의 한 장; the head holds the month&apos;s name and its step" time="1.257752666">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.03: the calendar is the month and nothing around it &gt; app.calendar.03: the name of the month opens the sheet of months, and a month in it turns the calendar" time="1.6642815">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.05: a month that cannot be read &gt; app.calendar.05: it is not drawn as an empty month: the reason and 다시 불러오기 take the grid&apos;s place, and the head can still turn the month" time="1.953446417">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.05: a month that cannot be read &gt; app.calendar.05: a month whose day records (the moods, the photos) cannot be read is not waited for: the reason and 다시 불러오기 take its grid&apos;s place, and the grid is not left busy" time="2.008790584">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.06: the way back from a day &gt; app.calendar.06: back from a day opened on the calendar is the same month of the calendar" time="1.388965667">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.09: the places a tile holds &gt; app.calendar.09: the places that fit a tile are two to a line with the last line giving its place to +N개, and an unmeasured tile holds all six" time="0.010957417">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.35: the marks a small tile holds &gt; app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face&apos;s line" time="0.039883709">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.04: 다가오는 날 &gt; app.calendar.04: the events, important plans and red days of the next 30 days, by date, three at most, with D-n" time="0.037321084">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-month-dom.test.tsx" name="app.calendar.08: with nothing coming there is no list &gt; app.calendar.08: with none there is none: no list, not even its name" time="0.010538917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-dom.test.tsx" timestamp="2026-12-02T07:19:24.877Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="23.862743916">
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다 &gt; app.calendar.15: 일정 적기의 달력에서 날을 누르면 그 날이 selected-mark가 되고 오늘의 숫자는 초록 면이다" time="3.147880709">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다 &gt; app.calendar.16: 일정 적기의 달력에서 지난 날은 흐리고 눌리지 않는다" time="1.765345042">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다 &gt; app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다" time="1.619685292">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다 &gt; app.calendar.18: 여러 날 고르기는 첫 누름이 시작이고 뒤의 날이 끝이며 사이의 날은 card 면이다" time="2.474166583">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다 &gt; app.calendar.20: 루틴 폼의 달력은 눌리지 않고 요일을 고르면 그 요일의 날에 루틴 색의 고리가 생긴다" time="1.277651166">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다 &gt; app.calendar.26: 루틴 폼 달력의 칸은 눌러도 아무 일이 없다" time="1.095464166">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다 &gt; app.calendar.21: 달력에는 Tab 정지가 하나이고 방향키가 날을 옮기며 Enter가 고른다" time="1.802065916">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="일정 적기: the title&apos;s 완료 and a finger put on the calendar take the focus from the title, so the keyboard leaves the whole month in sight; nothing is made (QA P3-4 of 2026.12.01-1)" time="2.038881958">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.22: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다 &gt; app.calendar.22: 다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다" time="1.173228333">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다 &gt; app.calendar.28: 머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다" time="1.224787833">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="1.668866625">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="1.356434792">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 &gt; app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달" time="0.955963834">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다 &gt; app.calendar.23: 날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다" time="0.098091667">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="a calendar that is chosen from says the month in its head once: that month&apos;s own line keeps its room and says nothing" time="1.221954167">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-dom.test.tsx" name="the calendar tab says the month in its head once: the month in the window has its line&apos;s room and no name in it (C-17)" time="0.928200584">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-model.test.ts" timestamp="2026-12-02T07:19:24.893Z" hostname="journeyMac16.local" tests="9" failures="0" errors="0" skipped="0" time="0.005564458">
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.12: the months are one strip, one under the other &gt; app.calendar.12: a hundred years each way, and this month is where it says" time="0.002136209">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.12: the months are one strip, one under the other &gt; app.calendar.12: every month is as high as its weeks, and the next begins where it ends with no gap between" time="0.001046209">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.12: the months are one strip, one under the other &gt; app.calendar.12: the month at an offset is the last that begins at or before it" time="0.000214542">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.24: only the months near the window are drawn &gt; app.calendar.24: only the months near the window are drawn, a buffer over and under" time="0.00015425">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.12: what the head names &gt; app.calendar.12: the month with most of the window is the one the head names" time="0.000122041">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.12: what the head names &gt; app.calendar.12: a day&apos;s row is where its week is, under the month&apos;s name" time="0.000169875">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.18: a start and an end are chosen by presses &gt; app.calendar.18: the first press is the start, a day after it is the end, a press after that starts again" time="0.000456833">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.18: a start and an end are chosen by presses &gt; app.calendar.18: the start and the end are the edges and the days between them are between" time="0.000152084">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-model.test.ts" name="app.calendar.19: a day before the start is a new start, not an end &gt; app.calendar.19: the end is left empty and the same day again keeps the start" time="0.0001245">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-open-dom.test.tsx" timestamp="2026-12-02T07:19:24.903Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="1.156918042">
+        <testcase classname="apps/web/test/day-calendar-open-dom.test.tsx" name="a calendar that a day is chosen from, opened &gt; on the last day of a month (11/30, the earliest that can be chosen): its week is at the top and the next month&apos;s first week is in the window" time="0.850528375">
+        </testcase>
+        <testcase classname="apps/web/test/day-calendar-open-dom.test.tsx" name="a calendar that a day is chosen from, opened &gt; with no day chosen: today&apos;s week is at the top" time="0.296990667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-calendar-range-dom.test.tsx" timestamp="2026-12-02T07:19:24.904Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.879282">
+        <testcase classname="apps/web/test/day-calendar-range-dom.test.tsx" name="app.calendar.19: 시작보다 앞의 날을 누르면 새 시작이 되고 끝은 비워지며 min 앞의 날은 눌리지 않는다 &gt; app.calendar.19: 시작보다 앞의 날을 누르면 새 시작이 되고 끝은 비워지며 min 앞의 날은 눌리지 않는다" time="3.874970625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-entry-dom.test.tsx" timestamp="2026-12-02T07:19:24.904Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="14.69756825">
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.06: the feeling is taken off a day that has more &gt; record.empty.06: the day keeps its photo, so its cell still shows a recorded day, with the feeling gone from it" time="5.504551958">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.07: the server does not take the feeling off &gt; record.empty.07: the feeling comes back on the day and its cell, and the refused write is kept" time="1.895506958">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.08: the diary is emptied on a day that has a photo &gt; record.empty.08: the day is still a recorded day: its cell shows the photo and the day still has its card among the photos and diaries" time="3.270106459">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.09: the plan is turned back on a day that has a sticker &gt; record.empty.09: the day is still a recorded day by its routine sticker, though no plan of it is done" time="2.084425583">
+        </testcase>
+        <testcase classname="apps/web/test/empty-entry-dom.test.tsx" name="record.empty.10: the server does not turn the plan back &gt; record.empty.10: the plan is done again on the day and its cell is a recorded day, and the refused write is kept" time="1.9384945">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/kind-circle-dom.test.tsx" timestamp="2026-12-02T07:19:24.905Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="9.375993208">
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.01: 하루 줄의 동그라미는 처음부터 종류의 옅은 면과 그림으로 채워져 있고, 해내면 그 위에 초록 스티커가 붙고 종류는 그대로 남는다 &gt; app.kind.01: 하루 줄의 동그라미는 처음부터 종류의 옅은 면과 그림으로 채워져 있고, 해내면 그 위에 초록 스티커가 붙고 종류는 그대로 남는다" time="4.9146385">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.02: 할 일 탭 줄의 동그라미는 할 일 종류의 면과 그림으로 채워져 있다 &gt; app.kind.02: 할 일 탭 줄의 동그라미는 할 일 종류의 면과 그림으로 채워져 있다" time="1.345842459">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.03: 일정 화면 머리의 동그라미도 그 일정의 종류로 채워져 있다 &gt; app.kind.03: 일정 화면 머리의 동그라미도 그 일정의 종류로 채워져 있다" time="0.905180042">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.04: 미룬 일정 줄에는 누를 동그라미가 없고 펜 화살표만 있다 &gt; app.kind.04: 미룬 일정 줄에는 누를 동그라미가 없고 펜 화살표만 있다" time="0.936472625">
+        </testcase>
+        <testcase classname="apps/web/test/kind-circle-dom.test.tsx" name="app.kind.05: 달력 칸의 일정 표시는 종류의 면과 링뿐인 20px 동그라미이고 해낸 것에는 그 위에 초록 스티커가 붙는다 &gt; app.kind.05: 달력 칸의 일정 표시는 종류의 면과 링뿐인 20px 동그라미이고 해낸 것에는 그 위에 초록 스티커가 붙는다" time="1.269521875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/record-web.test.ts" timestamp="2026-12-02T07:19:24.908Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="0.516713166">
+        <testcase classname="apps/web/test/record-web.test.ts" name="the month is in the address &gt; schedule.month.03: an address with a month keeps it, and the head says its year and month" time="0.0395585">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the month is in the address &gt; schedule.month.04: what does not read as a month is dropped, so this month opens" time="0.031925584">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="schedule.month.05: a cell is one press &gt; schedule.month.05: the whole cell opens its day, and it is read as the date, the plans and the done" time="0.012469583">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the cell follows the day page &gt; schedule.month.07: doing the plan turns the dotted place into a sticker" time="0.01116875">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the cell follows the day page &gt; schedule.month.08: when the write is refused it leaves the outbox and the cell is the server&apos;s again" time="0.016806125">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mood &gt; record.mood.09: taking off a mood that is already off ends with no day and no error" time="0.010328542">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mood &gt; record.mood.10: a day with no mood has no face and no word about one in its cell" time="0.052071458">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the diary &gt; record.diary.07: a refused diary says why at the diary only, and the text it carried stays the person&apos;s draft" time="0.033142709">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the diary &gt; record.diary.08: blanks are not a text: a day without a diary stays without, and a day with one loses it" time="0.018525292">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the diary &gt; record.diary.09: two saves with no connection are both waiting, and the last text is the diary" time="0.00991125">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the photos &gt; record.photo.08: taking off a photo that is already off ends with no photo and no error" time="0.084033667">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the photos &gt; record.photo.09: a photo the server will not take is not on the day, and its refusal is said at the photos" time="0.108104917">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the photos &gt; record.photo.10: when the login has ended the file does not open and the app is told once" time="0.035800583">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mark of a photo on the calendar &gt; record.photo.11: a day with photos has one mark in its cell, whatever their number, and a day without has none" time="0.021554084">
+        </testcase>
+        <testcase classname="apps/web/test/record-web.test.ts" name="the mark of a photo on the calendar &gt; record.photo.12: once the only photo is taken off its day is not a day with a photo" time="0.0264825">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/schedule-month.test.ts" timestamp="2026-12-02T07:19:24.912Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="0.322003458">
+        <testcase classname="apps/web/test/schedule-month.test.ts" name="schedule.month.03: the page shows the month of the address &gt; schedule.month.03: the month in the address is the month drawn, and the head says its year and month" time="0.316141792">
+        </testcase>
+        <testcase classname="apps/web/test/schedule-month.test.ts" name="schedule.month.06: a day in the calendar&apos;s address &gt; schedule.month.06: an address day is not a page over the calendar: the month alone opens, and the day is the day tab&apos;s address" time="0.003308875">
+        </testcase>
+    </testsuite>
+</testsuites>

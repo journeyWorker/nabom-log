@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="11" failures="9" errors="0" time="10.965167542">
+    <testsuite name="apps/web/test/calendar-hide-todo-dom.test.tsx" timestamp="2026-12-02T06:49:51.097Z" hostname="journeyMac16.local" tests="11" failures="9" errors="0" skipped="0" time="10.965167542">
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.09: an appointment and a to-do on one day &gt; schedule.month.09: the cell has the appointment&apos;s circle alone, and its name counts one plan" time="1.839993458">
+            <failure message="expected [ &apos;appointment&apos;, &apos;todo&apos; ] to deeply equal [ &apos;appointment&apos; ]" type="AssertionError">
+AssertionError: expected [ &apos;appointment&apos;, &apos;todo&apos; ] to deeply equal [ &apos;appointment&apos; ]
+
+- Expected
++ Received
+
+  [
+    &quot;appointment&quot;,
++   &quot;todo&quot;,
+  ]
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:98:33
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.10: a to-do done and an appointment done on one day &gt; schedule.month.10: the appointment has its sticker in the cell and the to-do has none" time="0.904638667">
+            <failure message="expected [ &apos;appointment done&apos;, &apos;todo done&apos; ] to deeply equal [ &apos;appointment done&apos; ]" type="AssertionError">
+AssertionError: expected [ &apos;appointment done&apos;, &apos;todo done&apos; ] to deeply equal [ &apos;appointment done&apos; ]
+
+- Expected
++ Received
+
+  [
+    &quot;appointment done&quot;,
++   &quot;todo done&quot;,
+  ]
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:114:33
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.11: an appointment and seven to-dos on one day &gt; schedule.month.11: one circle and no +N: the to-dos are not counted in the cell" time="0.869552959">
+            <failure message="expected [ Array(5) ] to deeply equal [ &apos;appointment&apos; ]" type="AssertionError">
+AssertionError: expected [ Array(5) ] to deeply equal [ &apos;appointment&apos; ]
+
+- Expected
++ Received
+
+  [
+-   &quot;appointment&quot;,
++   &quot;todo&quot;,
++   &quot;todo&quot;,
++   &quot;todo&quot;,
++   &quot;todo&quot;,
++   &quot;todo&quot;,
+  ]
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:128:33
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.12: the titles and the bands &gt; schedule.month.12: a wide cell writes the appointment&apos;s title alone, and only the appointment over two days has a band" time="0.870983292">
+            <failure message="expected [ &apos;appointment&apos;, &apos;todo&apos; ] to deeply equal [ &apos;appointment&apos; ]" type="AssertionError">
+AssertionError: expected [ &apos;appointment&apos;, &apos;todo&apos; ] to deeply equal [ &apos;appointment&apos; ]
+
+- Expected
++ Received
+
+  [
+    &quot;appointment&quot;,
++   &quot;todo&quot;,
+  ]
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:145:33
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.12: the titles and the bands &gt; schedule.month.12: a month whose only plan over two days is a to-do has no line of bands, so its cells keep their room" time="0.879407666">
+            <failure message="expected &lt;span aria-hidden=&quot;true&quot; …(2)&gt;…(1)&lt;/span&gt; to be null" type="AssertionError">
+AssertionError: expected &lt;span aria-hidden=&quot;true&quot; …(2)&gt;…(1)&lt;/span&gt; to be null
+
+- Expected:
+null
+
++ Received:
+&lt;span
+  aria-hidden=&quot;true&quot;
+  class=&quot;flex w-[calc(100%+3px)] flex-col gap-0.5 self-stretch&quot;
+  data-slot=&quot;cell-bands&quot;
+&gt;
+  &lt;span
+    class=&quot;h-1.5 -ml-0.5 -mr-0&quot;
+  /&gt;
+&lt;/span&gt;
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:164:66
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.13: a day with only to-dos &gt; schedule.month.13: its cell is the cell of a day with nothing, its name counts no plan, and the day it opens has the to-do" time="0.854605583">
+            <failure message="expected &lt;span …(4)&gt;&lt;span …(1)&gt;&lt;/span&gt;&lt;/span&gt; to be null" type="AssertionError">
+AssertionError: expected &lt;span …(4)&gt;&lt;span …(1)&gt;&lt;/span&gt;&lt;/span&gt; to be null
+
+- Expected:
+null
+
++ Received:
+&lt;span
+  class=&quot;relative inline-flex shrink-0 items-center justify-center rounded-full ring-inset ring-1 bg-kind-todo-soft text-kind-todo-ink ring-kind-todo-mark shrink-0&quot;
+  data-kind=&quot;todo&quot;
+  data-slot=&quot;kind-circle&quot;
+  style=&quot;width: 14px; height: 14px;&quot;
+&gt;
+  &lt;span
+    class=&quot;absolute right-0 bottom-0 inline-flex&quot;
+  /&gt;
+&lt;/span&gt;
+
+ ❯ drawsNothing apps/web/test/calendar-hide-todo-dom.test.tsx:87:57
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:173:5
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.14: a to-do done early and a to-do postponed &gt; schedule.month.14: no acorn on the day it was done and no arrow on the day it left, while the day pages keep the bonus sticker and the postponement" time="0.86464">
+            <failure message="expected SVGSVGElement{ …(2) } to be null" type="AssertionError">
+AssertionError: expected SVGSVGElement{ …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+&lt;svg
+  aria-hidden=&quot;true&quot;
+  focusable=&quot;false&quot;
+  height=&quot;20&quot;
+  viewBox=&quot;0 0 32 32&quot;
+  width=&quot;20&quot;
+  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+&gt;
+  &lt;g
+    fill=&quot;var(--sticker-edge)&quot;
+    stroke=&quot;var(--sticker-edge)&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;5&quot;
+  &gt;
+    &lt;path
+      d=&quot;M5.5 16C5.5 10 9.8 7.6 16 7.6C22.2 7.6 26.5 10 26.5 16C26.5 17.1 25.9 17.6 25 17.6L7 17.6C6.1 17.6 5.5 17.1 5.5 16Z&quot;
+    /&gt;
+    &lt;path
+      d=&quot;M7.6 17C7.6 24 11 27.6 16 28.6C21 27.6 24.4 24 24.4 17Z&quot;
+    /&gt;
+    &lt;path
+      d=&quot;M16 7.8C16 6 16.8 4.9 18.4 4.4&quot;
+      fill=&quot;none&quot;
+      stroke-width=&quot;7.4&quot;
+    /&gt;
+  &lt;/g&gt;
+  &lt;path
+    d=&quot;M16 7.8C16 6 16.8 4.9 18.4 4.4&quot;
+    fill=&quot;none&quot;
+    stroke=&quot;var(--pen)&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-width=&quot;2.4&quot;
+  /&gt;
+  &lt;path
+    d=&quot;M7.6 17C7.6 24 11 27.6 16 28.6C21 27.6 24.4 24 24.4 17Z&quot;
+    fill=&quot;var(--acorn-body)&quot;
+    stroke=&quot;var(--pen)&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.1&quot;
+  /&gt;
+  &lt;path
+    d=&quot;M5.5 16C5.5 10 9.8 7.6 16 7.6C22.2 7.6 26.5 10 26.5 16C26.5 17.1 25.9 17.6 25 17.6L7 17.6C6.1 17.6 5.5 17.1 5.5 16Z&quot;
+    fill=&quot;var(--acorn-cap)&quot;
+    stroke=&quot;var(--pen)&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.1&quot;
+  /&gt;
+  &lt;path
+    d=&quot;M10.6 12.6Q12 13.8 13.4 12.6M14.9 11.4Q16.3 12.6 17.7 11.4M19 12.6Q20.4 13.8 21.8 12.6&quot;
+    fill=&quot;none&quot;
+    stroke=&quot;var(--pen)&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-opacity=&quot;0.45&quot;
+    stroke-width=&quot;0.9&quot;
+  /&gt;
+  &lt;circle
+    cx=&quot;12.4&quot;
+    cy=&quot;21.8&quot;
+    fill=&quot;var(--pen)&quot;
+    r=&quot;1.2&quot;
+  /&gt;
+  &lt;circle
+    cx=&quot;19.6&quot;
+    cy=&quot;21.8&quot;
+    fill=&quot;var(--pen)&quot;
+    r=&quot;1.2&quot;
+  /&gt;
+  &lt;path
+    d=&quot;M14.4 24Q15.2 25.1 16 24Q16.8 25.1 17.6 24&quot;
+    fill=&quot;none&quot;
+    stroke=&quot;var(--pen)&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;0.9&quot;
+  /&gt;
+&lt;/svg&gt;
+
+ ❯ drawsNothing apps/web/test/calendar-hide-todo-dom.test.tsx:88:37
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:197:5
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.15: the growth tab&apos;s numbers &gt; schedule.month.15: the plans and the done of the month count its to-dos" time="0.589989416">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.16: the category is changed &gt; schedule.month.16: an appointment turned to a to-do leaves its cell, and a to-do turned to an event comes into its cell" time="0.857029958">
+            <failure message="expected [ &apos;todo&apos; ] to deeply equal []" type="AssertionError">
+AssertionError: expected [ &apos;todo&apos; ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   &quot;todo&quot;,
++ ]
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:251:44
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.17: the server refuses the change of category &gt; schedule.month.17: the cell is what the server knows: the appointment&apos;s circle is there again" time="1.397928959">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-hide-todo-dom.test.tsx" name="schedule.month.18: the calendar that chooses a day &gt; schedule.month.18: in 일정 적기&apos;s calendar a to-do has no circle, no chip and no count in its cell, while an appointment has its circle" time="1.032467625">
+            <failure message="expected &lt;span …(4)&gt;&lt;span …(1)&gt;&lt;/span&gt;&lt;/span&gt; to be null" type="AssertionError">
+AssertionError: expected &lt;span …(4)&gt;&lt;span …(1)&gt;&lt;/span&gt;&lt;/span&gt; to be null
+
+- Expected:
+null
+
++ Received:
+&lt;span
+  class=&quot;relative inline-flex shrink-0 items-center justify-center rounded-full ring-inset ring-1 bg-kind-todo-soft text-kind-todo-ink ring-kind-todo-mark shrink-0&quot;
+  data-kind=&quot;todo&quot;
+  data-slot=&quot;kind-circle&quot;
+  style=&quot;width: 14px; height: 14px;&quot;
+&gt;
+  &lt;span
+    class=&quot;absolute right-0 bottom-0 inline-flex&quot;
+  /&gt;
+&lt;/span&gt;
+
+ ❯ apps/web/test/calendar-hide-todo-dom.test.tsx:297:59
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

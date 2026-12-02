@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "CalendarHideTodo",
+    "role": "implementer",
+    "session_id": "calendar-hide-todo-impl"
+  },
+  "at": "2026-12-02T07:17:06.714606Z",
+  "attachments": [
+    {
+      "case": "schedule.month.12: the titles and the bands > schedule.month.12: a wide cell writes the appointment's title alone, and only the appointment over two days has a band",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/calendar-hide-todo/red-dom.xml",
+      "sha256": "0e13bdbd33a0162d4dc22a117e83d483c1b61cb0ae9819cbeb462a4831ddb03e"
+    },
+    {
+      "case": "schedule.month.12: the titles and the bands > schedule.month.12: a month whose only plan over two days is a to-do has no line of bands, so its cells keep their room",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/calendar-hide-todo/red-dom.xml",
+      "sha256": "0e13bdbd33a0162d4dc22a117e83d483c1b61cb0ae9819cbeb462a4831ddb03e"
+    }
+  ],
+  "code_tree": "609d580d6b38fa61c1c9bb1bef07230b03ae2354",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/calendar-hide-todo/red-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red on the code before the fix: the to-do had a title chip, and a month whose only span was a to-do had a line of bands"
+  },
+  "evidence_sha": "a6cdc705290ae8a875df1e2de2c325877e848583",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 48,
+  "scenario_id": "schedule.month.12",
+  "schema": 1,
+  "staging_id": "c9ff6a3f",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

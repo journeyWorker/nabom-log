@@ -137,7 +137,7 @@ describe("what a writer sees before the server has it", () => {
       name: "해냈다",
       emoji: "🏆",
       face: "emoji",
-      order: 8,
+      order: DEFAULT_EMOTIONS.length,
     });
   });
 

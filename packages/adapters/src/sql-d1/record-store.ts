@@ -4,6 +4,7 @@ import {
   DEFAULT_EMOTION_MAP,
   type DayState,
   type EmotionState,
+  emotionsOf,
   evolveRecord,
   type PhotoState,
   type RecordWorld,
@@ -38,10 +39,6 @@ type Drizzle = SQLiteD1Drizzle.EffectSQLiteD1Database;
 const keyed = <V>(states: ReadonlyArray<V>, key: (state: V) => string) =>
   states.map((state) => [key(state), state] as const);
 
-/** The emotions the person has: the eight they started with, each as the rows say it is now, and the ones they added. */
-const withStored = (stored: ReadonlyArray<EmotionState>): ReadonlyMap<string, EmotionState> =>
-  new Map([...DEFAULT_EMOTION_MAP, ...keyed(stored, (each) => each.id)]);
-
 /** The rows of one command: what it loaded, by key. The store folds the decision's events over them. */
 const loaderOf = (drizzle: Drizzle, owner: string) => {
   let emotionRows: ReadonlyMap<string, EmotionState> = DEFAULT_EMOTION_MAP;
@@ -61,7 +58,7 @@ const loaderOf = (drizzle: Drizzle, owner: string) => {
         Effect.flatMap((rows) => Effect.forEach(rows, (row) => emotionOfRow(row))),
         Effect.mapError(failed("the emotions")),
         Effect.map((states) => {
-          emotionRows = withStored(states);
+          emotionRows = emotionsOf(states);
         }),
       ),
     day: (day) =>
@@ -228,7 +225,7 @@ export const RecordStoreD1 = (db: D1Database): Layer.Layer<RecordStore> =>
               Effect.mapError((error) => storeFailed("read an emotion", error)),
             ),
           );
-          return [...withStored(stored).values()];
+          return [...emotionsOf(stored).values()];
         }),
         listPhotos: Effect.fn("RecordStoreD1.listPhotos")(function* (owner, query, count) {
           const rows = yield* drizzle

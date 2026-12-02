@@ -156,7 +156,8 @@ describe("emotion-more F2: an account from before the six", () => {
     // the file as it was written before the six: 산책 was added at the place after the eight
     const file = JSON.parse((await exported(api, source)).text);
     for (const event of file.events)
-      if (event.type === "record/EmotionAdded" && event.subject === `emotion/${walk}`) event.data.order = 9;
+      if (event.type === "record/EmotionAdded" && event.subject === `emotion/${walk}`)
+        event.data.order = 9;
     const target = await person(api, boss, "em9b");
     const done = await restored(api, target, JSON.stringify(file));
     expect(done.applied).toBeTruthy();

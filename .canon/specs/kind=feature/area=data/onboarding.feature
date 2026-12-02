@@ -7,10 +7,10 @@ Feature: data onboarding
   @case:happy
   @flow:onboarding-empty.F1
   @data.onboarding.01
-  Scenario: 새 계정에는 샘플 기록이 없고 감정 8종으로 시작한다
+  Scenario: 새 계정에는 샘플 기록이 없고 감정 14종으로 시작한다
     Given 새 계정이 있다
     When 모든 읽기를 한다
-    Then 일정과 루틴과 스티커와 일기와 사진은 비어 있고 감정은 8종이다
+    Then 일정과 루틴과 스티커와 일기와 사진은 비어 있고 감정은 14종이다
 
   # canon: {"schema":1,"at":"2026-11-25T17:14:54Z","actor":{"agent_id":"Impl1","role":"implementer","session_id":"ses_ad8c514fc0ffcc6596fd1412"}}
   @subject:data

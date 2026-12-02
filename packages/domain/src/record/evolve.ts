@@ -48,15 +48,25 @@ export const evolveRecord = (world: RecordWorld, event: RecordEvent): RecordWorl
       return withField(world, event.data.day, "diary", event.data.text);
     case "record/DiaryCleared":
       return withField(world, event.data.day, "diary", undefined);
-    case "record/EmotionAdded":
-      return withEmotion(world, {
-        id,
-        name: event.data.name,
-        emoji: event.data.emoji,
-        order: event.data.order,
-        hidden: false,
-        face: "emoji",
-      });
+    case "record/EmotionAdded": {
+      const { order } = event.data;
+      // a person adds an emotion at the place after the last; one that lands on a taken place is a record from before
+      // the six emotions of #79 came, folded where they already stand: the one there and every one after it move one
+      // place back, as `emotionsOf` places them after it
+      const taken = [...world.emotions.values()].some((each) => each.order === order);
+      const emotions = taken
+        ? new Map(
+            [...world.emotions].map(([key, each]) => [
+              key,
+              each.order >= order ? { ...each, order: each.order + 1 } : each,
+            ]),
+          )
+        : world.emotions;
+      return withEmotion(
+        { ...world, emotions },
+        { id, name: event.data.name, emoji: event.data.emoji, order, hidden: false, face: "emoji" },
+      );
+    }
     case "record/EmotionRevised":
       if (emotion === undefined) return world;
       return withEmotion(world, {

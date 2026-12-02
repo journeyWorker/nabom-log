@@ -1,4 +1,5 @@
 /** 승상 역: the operator, ten days of a person who builds the app and writes his own days down less than she does. */
+import { DEFAULT_EMOTIONS } from "@nabom/domain";
 import { Life } from "./script.ts";
 
 export const journey = (life: Life): void => {
@@ -75,7 +76,7 @@ export const journey = (life: Life): void => {
     placement: { kind: "someday" },
   });
 
-  const builtin = (n: number): string => `emo_00000000-0000-7000-8000-00000000000${n}`;
+  const builtin = (n: number): string => DEFAULT_EMOTIONS[n - 1]?.id ?? "";
   [
     [-8, 1],
     [-6, 3],

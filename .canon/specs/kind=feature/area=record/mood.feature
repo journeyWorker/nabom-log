@@ -62,7 +62,7 @@ Feature: record mood
   @case:happy
   @flow:day-mood.F4
   @record.mood.06
-  Scenario: 기본 8종에서 시작해 더하고 이름과 이모지를 고치고 숨기고 순서를 바꾼다
+  Scenario: 기본 14종에서 시작해 더하고 이름과 이모지를 고치고 숨기고 순서를 바꾼다
     Given 처음 쓰는 사람이다
     When 감정 목록을 보고 더하고 고치고 숨기고 순서를 바꾼다
     Then 기본 8종이 순서대로 있고 더한 것과 고친 것과 숨긴 것과 새 순서가 목록에 보인다

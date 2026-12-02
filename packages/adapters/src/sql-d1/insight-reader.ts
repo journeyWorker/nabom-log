@@ -2,7 +2,7 @@ import { D1Client } from "@effect/sql-d1/D1Client";
 import { InsightReader } from "@nabom/application";
 import {
   CARD_PHOTOS,
-  DEFAULT_EMOTION_MAP,
+  emotionPlaces,
   type MoodCount,
   monthBounds,
   occurrencesBetween,
@@ -204,10 +204,9 @@ export const InsightReaderD1 = (db: D1Database): Layer.Layer<InsightReader> =>
           const at = (index: number | undefined): ReadonlyArray<Record<string, unknown>> =>
             index === undefined ? [] : (results[index] ?? []);
 
-          const placed = new Map([
-            ...[...DEFAULT_EMOTION_MAP.values()].map((each) => [each.id, each.order] as const),
-            ...at(orderAt).map((row) => [String(row.id), Number(row.position)] as const),
-          ]);
+          const placed = emotionPlaces(
+            new Map(at(orderAt).map((row) => [String(row.id), Number(row.position)] as const)),
+          );
           return {
             routines: {
               routines: yield* Effect.forEach(rowsOf(routines, at(routinesAt?.routines)), (row) =>

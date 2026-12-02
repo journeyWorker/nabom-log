@@ -4,7 +4,7 @@
  * plugins are read here and never written.
  */
 import {
-  DEFAULT_EMOTION_MAP,
+  emotionPlaces,
   monthBounds,
   monthOfDay,
   occurrencesBetween,
@@ -62,12 +62,11 @@ export const moodCounts = (state: MockState, month: string): ReadonlyArray<MoodC
   return [...counts].map(([emotionId, days]) => ({ emotionId, days }));
 };
 
-/** The ids of the person's emotions, first to last: the eight everyone starts with, then the person's own. */
+/** The ids of the person's emotions, first to last, as the server places them (`emotionPlaces`). */
 export const emotionOrder = (state: MockState): ReadonlyArray<string> => {
-  const placed = new Map<string, number>([
-    ...[...DEFAULT_EMOTION_MAP.values()].map((each) => [each.id, each.order] as const),
-    ...state.record.emotions.map((each) => [each.id, each.order] as const),
-  ]);
+  const placed = emotionPlaces(
+    new Map(state.record.emotions.map((each) => [each.id, each.order] as const)),
+  );
   return [...placed].toSorted((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).map(([id]) => id);
 };
 

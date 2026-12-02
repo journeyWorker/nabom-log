@@ -1,6 +1,7 @@
 {
   "calendar_grid_label": "{year}년 {month}월 캘린더",
-  "calendar_cell_label": "{month}월 {day}일, 일정 {count}개, 해낸 일 {done}개",
+  "calendar_cell_label": "{month}월 {day}일, 일정 {count}개",
+  "calendar_cell_done": "해낸 일정 {count}개",
   "calendar_cell_label_empty": "{month}월 {day}일",
   "calendar_cell_today": "오늘",
   "calendar_cell_postponed": "미룬 일 {count}개",
@@ -24,5 +25,5 @@
   "calendar_pick_month_option": "{month}월",
   "calendar_cell_selected": "고른 날",
   "calendar_add_today": "오늘 일정 추가",
-  "calendar_more_places": "+{count}"
+  "calendar_more_places": "+{count}개"
 }

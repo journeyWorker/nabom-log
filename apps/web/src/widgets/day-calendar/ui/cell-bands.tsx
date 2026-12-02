@@ -13,8 +13,8 @@ const FILL: Readonly<Record<Category, string>> = {
 };
 
 /**
- * The lanes of bands on one day's cell: a line of 6px for each lane of the month (the same height on every cell of
- * the month, so the places under them are on the same line), and in it the segment of the band that is on this day. A
+ * The lanes of bands on one day's cell: a line of 6px for each lane of its week (the same height on every cell of
+ * the week, so the places under them are on the same line; `lanesOn`), and in it the segment of the band that is on this day. A
  * segment runs to the edges of the cell (over its padding and its rule) so the cells of a band are one line; it is
  * rounded where the plan begins and where it ends, and flat where it goes on over the end of a week.
  */

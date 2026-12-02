@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { DaySummary } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
+import { formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
 import { Segmented, Skeleton } from "~/shared/ui/index.ts";
 import { DaySummaryLine } from "../day-summary.tsx";
@@ -57,7 +57,7 @@ export function DateLine({
         {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
         {summary !== undefined && (
           <span className="min-w-0">
-            <DaySummaryLine key={date} summary={summary} />
+            <DaySummaryLine key={date} summary={summary} ahead={date > todayOf()} />
           </span>
         )}
         <p

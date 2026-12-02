@@ -1,13 +1,13 @@
 /**
  * What a day's cell draws, from the rows of the day: one place per plan, a plan after the last one the cell can hold
  * becomes `+N개`. A postponed plan has no place: its trace is the pen arrow at the foot of the cell. A plan done early earns
- * one acorn on the day it was done. A routine's sticker is not a place: it is a small dot of the routine's color on one
- * line under the places (`dotsOf`), so any number of them leaves the places to the plans (D68).
+ * one acorn on the day it was done. A routine's sticker is not a place: it is a small dot of the quiet ink on one line
+ * under the places (`dotsOf`), so any number of them leaves the places to the plans (D68).
  */
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import type { Category } from "~/shared/api/index.ts";
-import { kindOf, type RoutineColor } from "@nabom/domain";
+import { kindOf } from "@nabom/domain";
 import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
 
@@ -48,16 +48,14 @@ export const slotsOf = (
   ];
 };
 
-/** A routine's sticker on a day, as the dot of its color. */
+/** A routine's sticker on a day, as a dot of the quiet ink (C-4 of the design review of 2026.12.02-7). */
 export interface Dot {
   readonly key: string;
-  readonly color: RoutineColor;
 }
 
-/** The most dots a cell draws: the line is one, and the cell is about 55px wide. */
-/** The dots of a day: every routine stuck, in the order of the routines (the line draws as many as the tile is wide and says `+N` for the rest). */
+/** The dots of a day: every routine stuck, in the order of the routines (the line draws as many as the tile is wide and says `+N개` for the rest). */
 export const dotsOf = (routines: ReadonlyArray<DaySticker>): ReadonlyArray<Dot> =>
-  routines.map((sticker) => ({ key: sticker.id, color: sticker.color }));
+  routines.map((sticker) => ({ key: sticker.id }));
 
 /** Up to six places; with more, five places and `+N개` in the sixth with the number left over. A tile with room for none draws none (its name says them). */
 export const layoutOf = (
@@ -87,6 +85,8 @@ export const FACE_UNDER = 48;
 
 /** What a tile has to draw besides its places. */
 export interface TileMarks {
+  /** The day has plans to draw (a place each, or a title each on a wide tile). */
+  readonly places: boolean;
   readonly dots: boolean;
   readonly trace: boolean;
   readonly photo: boolean;
@@ -95,9 +95,12 @@ export interface TileMarks {
   readonly lanes: number;
 }
 
-/** What a tile draws: how many places (`+N개` in the last when the day has more) and which of its marks. */
+/** What a tile draws: how many places (`+N개` in the last when the day has more), how many lines of them (a wide tile writes a title on each), and which of its marks. */
 export interface TileFit {
   readonly places: number;
+  readonly lines: number;
+  /** The emotion's face on its line under the number (a narrow tile); a wide tile has it beside the number and always draws it. */
+  readonly face: boolean;
   readonly dots: boolean;
   readonly trace: boolean;
   readonly photo: boolean;
@@ -105,27 +108,36 @@ export interface TileFit {
 
 /**
  * What a tile of `height` px draws, so nothing in it runs past its foot or lies over another mark (C-1 of the design
- * review of 2026.12.02-3): its number (and face) and the lanes of its month's bands, then one line of places when it fits,
- * then the routine dots, the pen arrow and the photo's mark while each still fits, then more lines of places in the room
- * left. A narrow tile with a face under its number in a month with a band has no room for a line of places at 72px
- * (QA 2026.12.02-7 P3-3). What does not fit is not drawn: the tile's name still says it (`일정 1개`, `루틴 스티커 2개`,
- * `미룬 일 1개`, `사진 있음`). 0 is a tile not measured yet: all.
+ * review of 2026.12.02-3): its number and the lanes of its week's bands, then one line of places when the day has plans,
+ * then the emotion's face on its line (a narrow tile), the routine dots, the pen arrow and the photo's mark while each
+ * still fits, then more lines of places in the room left. The plans come before the face and the routines: a day that is
+ * picked for a plan says first what is planned on it (C-3 of the design review of 2026.12.02-7; QA 2026.12.02-7 P3-3 made
+ * a 72px tile with a face and a band draw its dots and none of its plans). What does not fit is not drawn: the tile's name
+ * still says it (`일정 1개`, `감정 …`, `루틴 스티커 2개`, `미룬 일 1개`, `사진 있음`). 0 is a tile not measured yet: all.
  */
 export const tileFit = (height: number, marks: TileMarks): TileFit => {
   if (height <= 0)
-    return { places: MAX_PLACES, dots: marks.dots, trace: marks.trace, photo: marks.photo };
-  let room = height - NUMBER_LINE - (marks.faceLine ? FACE_LINE : 0) - marks.lanes * LANE_LINE;
+    return {
+      places: MAX_PLACES,
+      lines: MAX_PLACES / 2,
+      face: marks.faceLine,
+      dots: marks.dots,
+      trace: marks.trace,
+      photo: marks.photo,
+    };
+  let room = height - NUMBER_LINE - marks.lanes * LANE_LINE;
   const takes = (has: boolean, line: number): boolean => {
     if (!has || room < line) return false;
     room -= line;
     return true;
   };
-  const placesLine = takes(true, PLACES_LINE);
+  const placesLine = takes(marks.places, PLACES_LINE);
+  const face = takes(marks.faceLine, FACE_LINE);
   const dots = takes(marks.dots, DOTS_LINE);
   const trace = takes(marks.trace, TRACE_LINE);
   const photo = takes(marks.photo, PHOTO_LINE);
   const lines = placesLine ? 1 + Math.floor(room / PLACES_LINE) : 0;
-  return { places: Math.min(MAX_PLACES, lines * 2), dots, trace, photo };
+  return { places: Math.min(MAX_PLACES, lines * 2), lines, face, dots, trace, photo };
 };
 
 export interface Trace {
@@ -149,9 +161,6 @@ export const traceOf = (dayEntries: ReadonlyArray<Entry>): Trace | undefined => 
   };
 };
 
-/** The most titles a wide cell (96px and over) writes: one line each. */
-export const MAX_TITLES = 2;
-
 export interface TitleLine {
   readonly key: string;
   readonly title: string;
@@ -160,24 +169,28 @@ export interface TitleLine {
 }
 
 /**
- * What a wide cell writes in the places of the stickers: the titles of the day's plans, two at most, the ones still open
- * first (they are what is left), and `+N개` for the rest. A postponed plan has none (its trace is the arrow).
+ * What a wide cell writes in the places of the stickers: the titles of the day's plans, one on each of the `lines` its
+ * height holds, the ones still open first (they are what is left); when they do not all fit, the last line is `+N개`
+ * for the rest (C-6 of the design review of 2026.12.02-7: a tile of 145px wrote two and `+1`). A postponed plan has none
+ * (its trace is the arrow).
  */
 export const titlesOf = (
   dayEntries: ReadonlyArray<Entry>,
+  lines: number,
 ): { readonly shown: ReadonlyArray<TitleLine>; readonly more: number } => {
   const planned = dayEntries.filter((entry) => entry.state !== "postponed");
   const ordered = [
     ...planned.filter((entry) => entry.state !== "done"),
     ...planned.filter((entry) => entry.state === "done"),
   ];
+  const fits = ordered.length <= lines ? ordered.length : Math.max(0, lines - 1);
   return {
-    shown: ordered.slice(0, MAX_TITLES).map((entry) => ({
+    shown: ordered.slice(0, fits).map((entry) => ({
       key: entry.key,
       title: entry.title,
       category: entry.category,
       done: entry.state === "done",
     })),
-    more: Math.max(0, ordered.length - MAX_TITLES),
+    more: ordered.length - fits,
   };
 };

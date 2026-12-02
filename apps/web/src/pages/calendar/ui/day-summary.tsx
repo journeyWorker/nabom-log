@@ -21,14 +21,20 @@ interface Part {
   readonly numbers: ReadonlyArray<number>;
 }
 
-const partsOf = (summary: DaySummary): ReadonlyArray<Part> => [
+const partsOf = (summary: DaySummary, ahead: boolean): ReadonlyArray<Part> => [
   ...(summary.total > 0
     ? [
-        {
-          key: "done" as const,
-          text: m.day_summary_done({ total: SLOTS[0], done: SLOTS[1] }),
-          numbers: [summary.total, summary.done],
-        },
+        ahead
+          ? {
+              key: "done" as const,
+              text: m.day_summary_planned({ total: SLOTS[0] }),
+              numbers: [summary.total],
+            }
+          : {
+              key: "done" as const,
+              text: m.day_summary_done({ total: SLOTS[0], done: SLOTS[1] }),
+              numbers: [summary.total, summary.done],
+            },
       ]
     : []),
   ...(summary.postponed > 0
@@ -169,7 +175,7 @@ interface Leaving {
  * not move is a new line.
  */
 function Line({
-  summary,
+  parts,
   shift,
   sentence,
   appear,
@@ -177,7 +183,7 @@ function Line({
   lefts,
   done,
 }: {
-  readonly summary: DaySummary;
+  readonly parts: ReadonlyArray<Part>;
   readonly shift: number;
   readonly sentence: string;
   readonly appear: ReadonlyArray<string>;
@@ -186,7 +192,6 @@ function Line({
   readonly done: (name: string) => void;
 }) {
   const root = useRef<HTMLSpanElement>(null);
-  const parts = partsOf(summary);
   /* where each part stands, for the one that goes to be drawn there while it thins out */
   useLayoutEffect(() => {
     for (const element of root.current?.querySelectorAll<HTMLElement>("[data-part]") ?? [])
@@ -219,12 +224,21 @@ function Line({
 
 /**
  * "계획한 일 4개 중 3개 해냄 · 미룸 1 · 보너스 스티커 1": the parts that are 0 are left out, and with no plan "계획한 일 N개 중 M개 해냄" is too.
+ * A day ahead says "계획한 일 4개": nothing is done on a day that has not come, and a 0 there reads as a judgement (C-7 of
+ * the design review of 2026.12.02-7).
  * What a person's write changes rolls (D86): the number that changed rolls over 200ms, a part that comes (미룸, 보너스) comes
  * clear in 200ms and one that goes thins out in 150ms, and the rest of the line is carried over the same length. What the
  * person did not do (the first values, a read that came late, another device's, a write the server did not take and the
  * screen gives back, another day) is drawn at once, as is everything with reduced motion.
  */
-export function DaySummaryLine({ summary }: { readonly summary: DaySummary }) {
+export function DaySummaryLine({
+  summary,
+  ahead,
+}: {
+  readonly summary: DaySummary;
+  /** The day has not come. */
+  readonly ahead: boolean;
+}) {
   const reduce = useReducedMotion() === true;
   const lefts = useRef(new Map<string, number>()).current;
   const [seen, setSeen] = useState({
@@ -249,8 +263,8 @@ export function DaySummaryLine({ summary }: { readonly summary: DaySummary }) {
   ) {
     const took = takePersonMove(seen.used);
     const moves = took.moves && !reduce;
-    const before = partsOf(seen.summary);
-    const after = partsOf(summary);
+    const before = partsOf(seen.summary, ahead);
+    const after = partsOf(summary, ahead);
     setSeen({
       summary,
       epoch: moves ? seen.epoch : seen.epoch + 1,
@@ -275,11 +289,12 @@ export function DaySummaryLine({ summary }: { readonly summary: DaySummary }) {
         : [],
     });
   }
-  const sentence = partsOf(summary).map(sayPart).join(" · ");
+  const parts = partsOf(summary, ahead);
+  const sentence = parts.map(sayPart).join(" · ");
   return (
     <Line
       key={seen.epoch}
-      summary={summary}
+      parts={parts}
       shift={seen.shift}
       sentence={sentence}
       appear={seen.appear}

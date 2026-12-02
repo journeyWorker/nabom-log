@@ -1,5 +1,6 @@
 {
   "day_summary_done": "계획한 일 {total}개 중 {done}개 해냄",
+  "day_summary_planned": "계획한 일 {total}개",
   "day_summary_postponed": "미룸 {count}",
   "day_summary_bonus": "보너스 스티커 {count}",
   "day_add": "일정 추가",

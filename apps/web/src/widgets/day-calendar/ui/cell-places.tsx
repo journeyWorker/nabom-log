@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { RoutineColor } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { KIND_CHIP, KindCircle } from "~/entities/plan-item/index.ts";
@@ -10,15 +9,6 @@ import type { Dot, Slot, TitleLine } from "../model/slots.ts";
 /** Same as `size-sticker-cell`: the art takes pixels, the box takes the token. */
 const CELL = 20;
 const PLACE = "flex size-sticker-cell items-center justify-center";
-
-/** A routine's color is one of the five of the category stickers (docs/design/system/tokens.md); a dot is flat, with no white edge. */
-const DOT: Readonly<Record<RoutineColor, string>> = {
-  green: "bg-kind-todo-mark",
-  coral: "bg-kind-appointment-mark",
-  yellow: "bg-kind-anniversary-mark",
-  blue: "bg-kind-important-mark",
-  purple: "bg-kind-fixed-mark",
-};
 
 /** The kind's circle of a done plan whose green sticker lands once after `delay` ms (until then it waits as open); with no delay it is simply done. */
 function LandingSticker({
@@ -44,10 +34,10 @@ function LandingSticker({
   );
 }
 
-/** A dot is 12px and the next stands 1px from it; `+N` is as wide as two figures of the caption size. */
+/** A dot is 12px and the next stands 1px from it; `+N개` is as wide as two figures and `개` of the caption size. */
 const DOT_PX = 12;
 const DOT_GAP = 1;
-const MORE_PX = 22;
+const MORE_PX = 30;
 
 /** How many of `total` dots a line `width` px wide draws: all that fit, and when not all fit, the room of `+N` is kept. */
 export const dotsThatFit = (total: number, width: number): number => {
@@ -59,7 +49,10 @@ export const dotsThatFit = (total: number, width: number): number => {
 
 /**
  * The routines stuck on a day, one flat dot each on one line that takes no place. A dot is drawn only if it fits the
- * tile's width; the ones that do not are `+N` (the same rule as the places above, C-625), so none is cut at the tile's edge.
+ * tile's width; the ones that do not are `+N개` (the same rule as the places above, C-625), so none is cut at the tile's edge.
+ * Every dot is the quiet ink, with no white edge: one ink for every routine, so a dot is never read as a plan of the same
+ * colour (the routines' colours are the kinds'), and in the dark it does not stand out over the plans' pale circles (C-4
+ * of the design review of 2026.12.02-7). The day page draws each routine in its colour.
  */
 function DotLine({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   /* the line is its own component, there while a day has dots: a tile is drawn first with its number alone and its dots arrive with the reads, and a width is read when the line is, not when the tile was */
@@ -82,7 +75,7 @@ function MeasuredDots({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   return (
     <span ref={line} aria-hidden className="flex w-full min-w-0 items-center gap-px pl-0.5">
       {dots.slice(0, fit).map((dot) => (
-        <span key={dot.key} className={cx("size-3 shrink-0 rounded-full", DOT[dot.color])} />
+        <span key={dot.key} className="size-3 shrink-0 rounded-full bg-muted-foreground" />
       ))}
       {fit < dots.length && (
         <span className="tabular pl-0.5 text-caption font-bold whitespace-nowrap text-muted-foreground">

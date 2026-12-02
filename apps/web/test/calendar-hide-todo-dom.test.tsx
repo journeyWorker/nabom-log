@@ -79,8 +79,11 @@ const circlesOf = (cell: HTMLElement, px: 20 | 14): ReadonlyArray<string> =>
     .map(
       (circle) => `${circle.dataset["kind"]}${circle.dataset["done"] === undefined ? "" : " done"}`,
     );
+/** A cell's name: its plans, and the ones done when there are some (the days are last month's: all of them have come). */
 const label = (n: number, count: number, done: number): string =>
-  m.calendar_cell_label({ month: monthNumber, day: n, count, done });
+  done === 0
+    ? m.calendar_cell_label({ month: monthNumber, day: n, count })
+    : `${m.calendar_cell_label({ month: monthNumber, day: n, count })}, ${m.calendar_cell_done({ count: done })}`;
 const emptyLabel = (n: number): string =>
   m.calendar_cell_label_empty({ month: monthNumber, day: n });
 

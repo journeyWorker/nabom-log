@@ -254,7 +254,7 @@ function SummaryScreen() {
       <h2 className="text-title font-bold">11월 30일 월요일</h2>
       <div data-line className="flex h-5 min-w-0 items-baseline">
         <span className="min-w-0">
-          <DaySummaryLine key={date} summary={summary} />
+          <DaySummaryLine key={date} summary={summary} ahead={false} />
         </span>
         <p className="ml-auto pl-3 text-label">공휴일</p>
       </div>

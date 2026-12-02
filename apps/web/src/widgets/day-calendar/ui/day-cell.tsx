@@ -6,10 +6,10 @@ import { summarize, type Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
-import { partsOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { partsOf, todayOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { IconPhoto, PenArrow } from "~/shared/ui/art/index.ts";
 import { CellWeather, newsWords } from "~/features/weather/index.ts";
-import { bandsOn, type Band } from "../model/bands.ts";
+import { bandsOn, lanesOn, type Band } from "../model/bands.ts";
 import {
   dotsOf,
   FACE_UNDER,
@@ -47,7 +47,11 @@ const labelOf = (
   const parts = [
     summary.total === 0
       ? m.calendar_cell_label_empty({ month, day })
-      : m.calendar_cell_label({ month, day, count: summary.total, done: summary.done }),
+      : m.calendar_cell_label({ month, day, count: summary.total }),
+    /* what was done is said when something was, and not of a day ahead: a 0 there reads as a judgement and as untrue (C-5 of the design review of 2026.12.02-7) */
+    ...(summary.done > 0 && date <= todayOf()
+      ? [m.calendar_cell_done({ count: summary.done })]
+      : []),
     ...(extras.holiday === undefined ? [] : [m.calendar_cell_holiday({ name: extras.holiday })]),
     ...(summary.postponed > 0 ? [m.calendar_cell_postponed({ count: summary.postponed })] : []),
     ...(extras.spans > 0 ? [m.calendar_cell_span({ count: extras.spans })] : []),
@@ -156,15 +160,19 @@ export const DayCell = memo(function DayCell({
 }) {
   const dots = dotsOf(stickers);
   const trace = traceOf(dayEntries);
+  const slots = slotsOf(dayEntries, bonus, held);
+  const weekLanes = lanesOn(bands, date, lanes);
+  const faceLine = mood !== undefined && width > 0 && width <= FACE_UNDER;
   const fit = tileFit(height, {
+    places: slots.length > 0,
     dots: dots.length > 0,
     trace: trace !== undefined,
     photo: hasPhoto,
-    faceLine: mood !== undefined && width > 0 && width <= FACE_UNDER,
-    lanes,
+    faceLine,
+    lanes: weekLanes,
   });
-  const { shown, more } = layoutOf(slotsOf(dayEntries, bonus, held), fit.places);
-  const { shown: titles, more: titlesMore } = titlesOf(dayEntries);
+  const { shown, more } = layoutOf(slots, fit.places);
+  const { shown: titles, more: titlesMore } = titlesOf(dayEntries, fit.lines);
   const weekday = weekdayOf(date);
   /* Sundays and the public holidays are the one red; the colour never says it alone: the cell's name says `공휴일` */
   const red = holiday !== undefined || weekday === 0;
@@ -211,10 +219,13 @@ export const DayCell = memo(function DayCell({
         >
           {partsOf(date).day}
         </span>
-        {mood !== undefined && <EmotionFace emotion={mood} size={20} decorative />}
+        {/* under the number of a narrow tile the face has a line of its own, after the plans' (`tileFit`) */}
+        {mood !== undefined && (!faceLine || fit.face) && (
+          <EmotionFace emotion={mood} size={20} decorative />
+        )}
       </span>
       {loading && <Skeleton aria-hidden className="mt-0.5 h-2.5 w-4/5 rounded-chip" />}
-      {lanes > 0 && <CellBands day={date} bands={crossing} lanes={lanes} />}
+      {weekLanes > 0 && <CellBands day={date} bands={crossing} lanes={weekLanes} />}
       <CellPlaces
         shown={shown}
         more={more}

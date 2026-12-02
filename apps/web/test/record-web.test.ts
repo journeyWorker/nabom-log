@@ -153,7 +153,7 @@ describe("schedule.month.05: a cell is one press", () => {
     direct.props.onClick();
     expect(opened).toHaveBeenCalledWith(DAY);
     expect(direct.props["aria-label"]).toBe(
-      m.calendar_cell_label({ month: 11, day: 24, count: 2, done: 1 }),
+      `${m.calendar_cell_label({ month: 11, day: 24, count: 2 })}, ${m.calendar_cell_done({ count: 1 })}`,
     );
   });
 });

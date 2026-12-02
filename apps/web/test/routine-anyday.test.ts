@@ -62,12 +62,14 @@ describe("the calendar reads the days done as the routine's color", () => {
     expect(month.get(MONDAY)?.map((each) => each.color)).toEqual(["blue", "green"]);
     expect(month.get(WEDNESDAY)?.map((each) => each.color)).toEqual(["green"]);
     expect(month.has("2026-11-26")).toBe(false);
-    expect(dotsOf(month.get(MONDAY) ?? []).map((dot) => dot.color)).toEqual(["blue", "green"]);
+    expect(dotsOf(month.get(MONDAY) ?? []).map((dot) => dot.key)).toEqual(
+      month.get(MONDAY)?.map((each) => each.id),
+    );
   });
 
-  test("routine.anyday.19: a sticker left by 더 해냄 is a dot of its routine's color and takes no place of the cell", () => {
+  test("routine.anyday.19: a sticker left by 더 해냄 is a dot of the cell and takes no place of it", () => {
     const month = stickersByDay(data, "2026-11");
-    expect(dotsOf(month.get(TUESDAY) ?? []).map((dot) => dot.color)).toEqual(["coral"]);
+    expect(dotsOf(month.get(TUESDAY) ?? [])).toHaveLength(1);
     // the places of a day with no plan are none, whatever routine stickers it has: they are the line of dots
     expect(slotsOf([], [], new Set())).toEqual([]);
   });

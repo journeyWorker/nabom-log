@@ -140,6 +140,7 @@ describe("app.calendar.06: the way back from a day", () => {
 
 /** A tile's marks: none but the ones given. */
 const marks = (given: Partial<TileMarks>): TileMarks => ({
+  places: true,
   dots: false,
   trace: false,
   photo: false,
@@ -169,10 +170,19 @@ describe("app.calendar.35: the marks a small tile holds", () => {
   test("app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face's line", () => {
     const all = { dots: true, trace: true, photo: true };
     // 72px: number 28, places 22, dots 14; no room is left for the arrow or the photo
-    expect(tileFit(72, marks(all))).toEqual({ places: 2, dots: true, trace: false, photo: false });
+    expect(tileFit(72, marks(all))).toEqual({
+      places: 2,
+      lines: 1,
+      face: false,
+      dots: true,
+      trace: false,
+      photo: false,
+    });
     // the face under the number of a narrow tile takes the room of the dots
     expect(tileFit(72, marks({ ...all, faceLine: true }))).toEqual({
       places: 2,
+      lines: 1,
+      face: true,
       dots: false,
       trace: false,
       photo: false,
@@ -180,24 +190,41 @@ describe("app.calendar.35: the marks a small tile holds", () => {
     // a photo with no dots and no arrow keeps its line at the foot
     expect(tileFit(72, marks({ photo: true }))).toEqual({
       places: 2,
+      lines: 1,
+      face: false,
       dots: false,
       trace: false,
       photo: true,
     });
     // a tile of the calendar tab holds them all, and two lines of places
-    expect(tileFit(134, marks(all))).toEqual({ places: 4, dots: true, trace: true, photo: true });
+    expect(tileFit(134, marks(all))).toEqual({
+      places: 4,
+      lines: 2,
+      face: false,
+      dots: true,
+      trace: true,
+      photo: true,
+    });
   });
 });
 
-describe("app.calendar.37: a narrow tile in a month with a band", () => {
-  test("app.calendar.37: a 72px tile whose face stands under its number and whose month keeps a lane for a band has no room for a line of places: it draws none, and the dots that still fit", () => {
-    // number 28, face 20, lane 8: 16px are left, under the 22 a line of places takes (QA 2026.12.02-7 P3-3: the circle ran past the foot)
-    expect(tileFit(72, marks({ dots: true, faceLine: true, lanes: 1 }))).toEqual({
-      places: 0,
-      dots: true,
-      trace: false,
-      photo: false,
-    });
+describe("app.calendar.37: a narrow tile in a week with a band", () => {
+  test("app.calendar.37: whatever a 72px tile holds, nothing it draws runs past its foot", () => {
+    // QA 2026.12.02-7 P3-3: a circle ran past the foot of a narrow tile with a face and a band; the lines a tile draws add up to its height at most
+    for (const lanes of [0, 1, 2])
+      for (const faceLine of [false, true])
+        for (const dots of [false, true]) {
+          const fit = tileFit(72, marks({ dots, faceLine, lanes, trace: true, photo: true }));
+          const used =
+            28 +
+            lanes * 8 +
+            fit.lines * 22 +
+            (fit.face ? 20 : 0) +
+            (fit.dots ? 14 : 0) +
+            (fit.trace ? 24 : 0) +
+            (fit.photo ? 22 : 0);
+          expect(used).toBeLessThanOrEqual(72);
+        }
     // a tile with no place draws no place and no `+N개`: the tile's name says the plans
     const slots = [
       { kind: "open", key: "a", category: "appointment" },

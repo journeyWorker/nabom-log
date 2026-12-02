@@ -85,7 +85,7 @@ describe("schedule.time-web.08: a plan over several days is a band over its cell
     for (const day of [5, 6, 7] as const)
       expect(cells[day].getAttribute("aria-label")).toContain(m.calendar_cell_span({ count: 1 }));
     expect(cells[7].getAttribute("aria-label")).toContain(
-      m.calendar_cell_label({ month: partsOf(dayOf(7)).month, day: 7, count: 1, done: 0 }),
+      m.calendar_cell_label({ month: partsOf(dayOf(7)).month, day: 7, count: 1 }),
     );
     for (const day of [5, 6] as const) {
       expect(cells[day].getAttribute("aria-label")).not.toMatch(/, 일정 \d개/);
@@ -124,7 +124,7 @@ describe("schedule.time-web.08: a plan over several days is a band over its cell
     const last = await cellOf(7);
     await waitFor(() =>
       expect(last.getAttribute("aria-label")).toContain(
-        m.calendar_cell_label({ month: partsOf(dayOf(7)).month, day: 7, count: 1, done: 1 }),
+        m.calendar_cell_label({ month: partsOf(dayOf(7)).month, day: 7, count: 1 }),
       ),
     );
     expect((await cellOf(5)).getAttribute("aria-label")).not.toMatch(/해낸 일/);

@@ -4,11 +4,11 @@ import { awayText } from "~/features/upcoming-days/index.ts";
 import { dotsThatFit } from "~/widgets/day-calendar/ui/cell-places.tsx";
 
 describe("app.calendar.27: the routine dots that fit the tile", () => {
-  test("app.calendar.27: all of them when they fit, and when they do not the room of +N is kept", () => {
-    // a 47px line holds three dots of 12px and their gaps; four do not, so two dots and the +N
+  test("app.calendar.27: all of them when they fit, and when they do not the room of +N개 is kept", () => {
+    // a 47px line holds three dots of 12px and their gaps; four do not, so one dot and the +N개 (30px)
     expect(dotsThatFit(3, 47)).toBe(3);
-    expect(dotsThatFit(4, 47)).toBe(2);
-    expect(dotsThatFit(6, 47)).toBe(2);
+    expect(dotsThatFit(4, 47)).toBe(1);
+    expect(dotsThatFit(6, 47)).toBe(1);
     // a wide tile holds them all, and an unmeasured one (width 0) draws them all
     expect(dotsThatFit(6, 96)).toBe(6);
     expect(dotsThatFit(6, 0)).toBe(6);

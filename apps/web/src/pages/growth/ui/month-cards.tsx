@@ -89,8 +89,17 @@ export function MonthCards({
         start={
           month === monthOf(todayOf())
             ? { label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }
-            : { label: m.growth_this_month(), onClick: () => void navigate({ to: "/growth" }) }
+            : {
+                label: m.growth_this_month(),
+                /* the button goes with the month it stood in: the focus is put on the name of the month it opened, where a reader goes on from (C-17 of the design review of 2026.12.02-7) */
+                onClick: () =>
+                  void navigate({ to: "/growth" }).then(() =>
+                    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }),
+                  ),
+              }
         }
+        /* it stands where a month's first card does: the cards have no room above them (C-14 of the design review of 2026.12.02-7) */
+        className="mt-0"
       />
     );
 

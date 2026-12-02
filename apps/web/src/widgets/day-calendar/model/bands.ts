@@ -5,7 +5,7 @@
  */
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { Category } from "~/shared/api/index.ts";
-import type { LocalDate } from "~/shared/lib/dates.ts";
+import { addDays, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 
 export interface Band {
   readonly key: string;
@@ -57,3 +57,15 @@ export const lanesOf = (bands: ReadonlyArray<Band>): number =>
 /** The bands that cross a day. */
 export const bandsOn = (bands: ReadonlyArray<Band>, day: LocalDate): ReadonlyArray<Band> =>
   bands.filter((band) => band.from <= day && day <= band.to);
+
+/**
+ * How many lanes the cells of a day's week hold: the most the bands that cross the week stand in, up to the month's
+ * (`lanes`, none while the month's bands are not drawn). The cells of a week are one line, so their places stand level;
+ * a week no band crosses keeps no room for one (C-3 of the design review of 2026.12.02-7: a band in the month's third
+ * week took a line from every narrow tile of the month).
+ */
+export const lanesOn = (bands: ReadonlyArray<Band>, day: LocalDate, lanes: number): number => {
+  const first = addDays(day, -weekdayOf(day));
+  const last = addDays(first, 6);
+  return Math.min(lanes, lanesOf(bands.filter((band) => band.from <= last && first <= band.to)));
+};

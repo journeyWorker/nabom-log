@@ -19,3 +19,4 @@ export { LineField } from "./ui/line-field.tsx";
 export { PhotoDiary } from "./ui/photo-diary/photo-diary.tsx";
 export { PhotoViewer } from "./ui/photo-diary/photo-viewer.tsx";
 export { emotionErrors } from "./model/emotion-validate.ts";
+export { REVIEW_OPENER } from "./model/review-opener.ts";

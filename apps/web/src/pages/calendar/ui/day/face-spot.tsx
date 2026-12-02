@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { EmotionFace, useDayRecord, useEmotions } from "~/entities/day-record/index.ts";
+import {
+  EmotionFace,
+  REVIEW_OPENER,
+  useDayRecord,
+  useEmotions,
+} from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
@@ -7,11 +12,6 @@ import { IconFace } from "~/shared/ui/art/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { Button } from "~/shared/ui/index.ts";
 
-/**
- * What names the door to the look back (this one, or the evening question's `돌아보기` while it stands in its place), for
- * the focus to come back to when the look back closes over the day (J-5 and J-8 of the design review of 2026.12.02-7).
- */
-export const REVIEW_OPENER = "face-spot";
 /** What the door is made of: the face (a drawn one while there is no emotion) and the word, in a pill that is 44px tall. */
 const DOOR = "pr-3 pl-2 font-bold";
 

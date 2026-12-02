@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import { takesTyping } from "../lib/window/index.ts";
 
 /**
@@ -12,20 +12,29 @@ import { takesTyping } from "../lib/window/index.ts";
  * did not ask for it again. Whoever closes a layer with a key (Esc, Enter on a button) is a person who works with the
  * keyboard and needs the focus where it was (WAI-ARIA dialog: the focus returns to the element that had it), so for a
  * key it goes back to a field too. The phone's back is no key: it is a move of the history and sends the page none.
+ *
+ * `layer` is the layer's own element when it is drawn as it opens (a page, `PageShell`): what is inside it is never its
+ * opener, so the opener is kept when the layer is opened again over itself (React's development run mounts every
+ * effect twice, the second time with the focus already on the layer's name).
  */
-export function useFocusReturn(open: boolean): (event: Event) => void {
+export function useFocusReturn(
+  open: boolean,
+  layer?: RefObject<HTMLElement | null>,
+): (event: Event) => void {
   const opener = useRef<HTMLElement | null>(null);
   const keyed = useRef(false);
   useLayoutEffect(() => {
     if (!open) return undefined;
-    if (document.activeElement instanceof HTMLElement) opener.current = document.activeElement;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && layer?.current?.contains(active) !== true)
+      opener.current = active;
     keyed.current = false;
     const note = (): void => {
       keyed.current = true;
     };
     document.addEventListener("keydown", note, true);
     return () => document.removeEventListener("keydown", note, true);
-  }, [open]);
+  }, [open, layer]);
   return (event) => {
     event.preventDefault();
     const element = opener.current;

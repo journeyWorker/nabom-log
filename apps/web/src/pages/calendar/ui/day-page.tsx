@@ -1,7 +1,7 @@
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { useDayRecord } from "~/entities/day-record/index.ts";
+import { REVIEW_OPENER, useDayRecord } from "~/entities/day-record/index.ts";
 import {
   countedOn,
   firstSight,
@@ -40,7 +40,7 @@ import { DoneScene } from "./day/done-scene.tsx";
 import { DayList } from "./day/day-list.tsx";
 import { EveningAsk, useAskRoom } from "./day/evening-ask.tsx";
 import { NextDay } from "./day/next-day.tsx";
-import { FaceSpot, REVIEW_OPENER } from "./day/face-spot.tsx";
+import { FaceSpot } from "./day/face-spot.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
 import { PassedLine } from "./day/passed-line.tsx";
 import { UntimedBand } from "./day/untimed-band.tsx";

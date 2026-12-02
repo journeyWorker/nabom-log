@@ -46,22 +46,42 @@ export function useRememberFocusedOpener(): void {
   );
 }
 
+/** The key of a history state that names the opener of a screen reached by a page's way out with nothing behind it. */
+const HANDED = "opener";
+
+/**
+ * The state (as the router's updater of it) for the move that leaves a page opened by its address to the screen it
+ * belongs to (its `fallback`): that screen gives the focus to the opener named, as if the page had been opened from it
+ * (C-24 of the design review of 2026.12.02-7: the look back opened by its address and closed leaves the focus on the
+ * day's 돌아보기).
+ */
+export const openerState =
+  (id: string) =>
+  <State extends object>(state: State): State & { readonly opener: string } => ({
+    ...state,
+    [HANDED]: id,
+  });
+
 /** Looks for the opener of the entry the router is on; gives it the focus when it is drawn (a screen is given about a second to draw it). Returns the way to stop looking. */
 const restore = (router: ReturnType<typeof useRouter>): (() => void) | undefined => {
-  if (remembered === undefined) return undefined;
-  const { entry, id } = remembered;
-  if (entry !== router.state.location.state.__TSR_key) return undefined;
+  const here = router.state.location.state;
+  const kept =
+    remembered !== undefined && remembered.entry === here.__TSR_key ? remembered.id : undefined;
+  const handed = HANDED in here ? here[HANDED] : undefined;
+  const id = kept ?? (typeof handed === "string" ? handed : undefined);
+  if (id === undefined) return undefined;
   let frame = 0;
   let tries = 0;
   const find = (): void => {
     const opener = [...document.querySelectorAll<HTMLElement>(`[${ATTRIBUTE}]`)].find(
       (element) => element.getAttribute(ATTRIBUTE) === id,
     );
-    if (opener !== undefined) {
-      opener.focus({ preventScroll: true });
-      remembered = undefined;
-    } else if ((tries += 1) < FRAMES) frame = requestAnimationFrame(find);
-    else remembered = undefined;
+    if (opener !== undefined) opener.focus({ preventScroll: true });
+    else if ((tries += 1) < FRAMES) {
+      frame = requestAnimationFrame(find);
+      return;
+    }
+    if (kept !== undefined) remembered = undefined;
   };
   find();
   return () => cancelAnimationFrame(frame);

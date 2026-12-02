@@ -8,7 +8,7 @@ import { Collapse, setFootCover } from "~/shared/ui/motion/index.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
-import { REVIEW_OPENER } from "./face-spot.tsx";
+import { REVIEW_OPENER } from "~/entities/day-record/index.ts";
 
 function Line({
   floating,

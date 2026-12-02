@@ -15,6 +15,7 @@ import { cx } from "../lib/classes/index.ts";
 import { ESCAPE_RANK, useEscape, useVisibleArea, useWindowClass } from "../lib/window/index.ts";
 import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
+import { useFocusReturn } from "./focus-return.ts";
 
 /**
  * What the pages open now keep inert, with how many hold each (a page over a page): an element that was inert before
@@ -214,6 +215,11 @@ export function PageShell({
     return true;
   };
 
+  /* what had the focus when the page came (the row or the button that opened it) is given it back when the page goes
+     and leaves the focus nowhere, as a layer's opener is (`useFocusReturn`): a form over a list that stays drawn (J-10 of
+     the design review of 2026.12.02-7). A page of the router whose screen is drawn anew has its opener found by name
+     (`opener-focus`) */
+  const giveBack = useRef(useFocusReturn(true, layer));
   /* the page is where the person is now: a reader starts at its name (a heading takes the focus with no ring drawn), the way back is the first stop of Tab, and a field that asked for the focus keeps it */
   useEffect(() => {
     const element = page.current;
@@ -221,10 +227,15 @@ export function PageShell({
       (element.querySelector<HTMLElement>("h1") ?? element).focus({ preventScroll: true });
   }, []);
 
-  useEffect(
-    () => (layer.current === null || inline ? undefined : holdBehind(layer.current)),
-    [inline],
-  );
+  useEffect(() => {
+    if (layer.current === null || inline) return undefined;
+    const letGo = holdBehind(layer.current);
+    return () => {
+      letGo();
+      if (document.activeElement === null || document.activeElement === document.body)
+        giveBack.current(new Event("close"));
+    };
+  }, [inline]);
 
   /* beside the screen's own page (from 600px) Esc leaves it as its × does, as Esc leaves a page that stands as a dialog
      (the app shell's): the keyboard alone gets out of it (J-7 of the design review of 2026.12.02-3). What is open over it
@@ -256,6 +267,8 @@ export function PageShell({
           <div
             ref={layer}
             data-scroll-restoration-id="page"
+            /* from 600px a page over the window stands on the scrim: a dialog it is opened over lets its own go (C-25) */
+            data-scrim={placement === "screen" ? "" : undefined}
             style={
               {
                 "--visible-height": height === undefined ? "100dvh" : `${height}px`,

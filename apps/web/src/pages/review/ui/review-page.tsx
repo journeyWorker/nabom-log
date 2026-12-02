@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
+  REVIEW_OPENER,
   useDayPhotos,
   useDayRecord,
   useEmotions,
@@ -9,6 +10,7 @@ import {
 } from "~/entities/day-record/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
+import { openerState } from "~/shared/lib/opener-focus.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import {
@@ -206,7 +208,8 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
       titleLabel={
         position === undefined ? formatFullDate(date) : `${formatFullDate(date)} · ${position}`
       }
-      fallback={{ to: "/day/$date", params: { date } }}
+      /* opened by its address there is no day behind it: the day it goes to gives the focus to its 돌아보기 (C-24) */
+      fallback={{ to: "/day/$date", params: { date }, state: openerState(REVIEW_OPENER) }}
       placement="window"
       foot
       stepBack={flow.back}

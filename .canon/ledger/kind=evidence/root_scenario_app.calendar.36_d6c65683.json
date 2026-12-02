@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "agent_id": "Fix027",
+    "role": "implementer",
+    "session_id": "review-027"
+  },
+  "at": "2026-12-02T11:47:53.843211Z",
+  "attachments": [
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 1440×900 the weeks drawn while the answers are held are where the calendar puts them, the day's column beside them held from the first frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-1.xml",
+      "sha256": "40b558bcfab600c0be009f5e75fdb1a4ba9af4e811b807492aab1e4cef9931ec"
+    },
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 700×900 the weeks drawn while the answers are held are where the calendar puts them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-1.xml",
+      "sha256": "40b558bcfab600c0be009f5e75fdb1a4ba9af4e811b807492aab1e4cef9931ec"
+    },
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 1440×900 the weeks drawn while the answers are held are where the calendar puts them, the day's column beside them held from the first frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-2.xml",
+      "sha256": "e88a043dca640e107ac5bdecd1b33c5336f244f7df5fd416d0a8532ea63bafd3"
+    },
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 700×900 the weeks drawn while the answers are held are where the calendar puts them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-2.xml",
+      "sha256": "e88a043dca640e107ac5bdecd1b33c5336f244f7df5fd416d0a8532ea63bafd3"
+    },
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 1440×900 the weeks drawn while the answers are held are where the calendar puts them, the day's column beside them held from the first frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-3.xml",
+      "sha256": "63f705b619b335fde2d775958ec3c5f6d543fd8ff124bb585a725b823f694ef2"
+    },
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 700×900 the weeks drawn while the answers are held are where the calendar puts them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-027/green-browser-3.xml",
+      "sha256": "63f705b619b335fde2d775958ec3c5f6d543fd8ff124bb585a725b823f694ef2"
+    }
+  ],
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-027/green-browser-1.xml,.evidence/review-027/green-browser-2.xml,.evidence/review-027/green-browser-3.xml"
+  },
+  "evidence_note": {
+    "summary": "red on d87f88db, green three times in a row on the affected files (DOM, real Chrome over the mock); CI test, dawn DOM and CI e2e green at d9876a19"
+  },
+  "evidence_sha": "d9876a19e00a215771d9870262997e3c1d28d139",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 209,
+  "scenario_id": "app.calendar.36",
+  "schema": 1,
+  "staging_id": "cfcbd751",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

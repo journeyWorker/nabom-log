@@ -257,3 +257,20 @@ scenario(
     expect(card).toBe(false);
   },
 );
+
+scenario(
+  "app.review.11",
+  "Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it",
+  async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp(`/day/${today}`);
+    const [door] = await screen.findAllByRole("button", { name: m.day_review_door() });
+    if (door === undefined) throw new Error("the day has no 돌아보기");
+    await user.click(door);
+    await toReviewStep(user, "line");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(window.location.pathname).toBe(`/day/${today}`));
+    expect(screen.queryByRole("textbox", { name: m.record_line_label() })).toBeNull();
+    await waitFor(() => expect(document.activeElement?.textContent).toContain(m.day_review_door()));
+  },
+);

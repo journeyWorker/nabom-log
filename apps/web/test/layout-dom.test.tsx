@@ -289,7 +289,7 @@ describe("app.layout.10: where a small window stands", () => {
 
 scenario(
   "app.layout.11",
-  "from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable",
+  "from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim that starts at the side navigation from 840px, and the side navigation beside it is pressed",
   async () => {
     device.viewport(1280, 800);
     const { user } = await openApp("/growth");
@@ -303,12 +303,15 @@ scenario(
     for (const name of [
       "two:fixed",
       "two:inset-0",
+      "expanded:left-rail",
+      "two:pl-0",
       "two:bg-scrim",
       "two:items-center",
       "two:justify-center",
     ])
       expect(backdrop.className, name).toContain(name);
-    expect(nav().hasAttribute("inert")).toBe(true);
+    // the side navigation is beside the dialog and is pressed, as it is beside a form (app.tabs.31; J-3 of the design review of 2026.12.02-7)
+    expect(nav().closest("[inert]")).toBeNull();
     await waitFor(() => expect(document.activeElement).toBe(title));
   },
 );

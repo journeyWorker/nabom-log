@@ -92,10 +92,6 @@ const restore = (router: ReturnType<typeof useRouter>): (() => void) | undefined
       : undefined;
   const id = kept ?? (typeof handed === "string" ? handed : undefined);
   if (id === undefined) return undefined;
-  if (kept === undefined) {
-    handedTaken = here.__TSR_key;
-    letGoOfHanded(router);
-  }
   let frame = 0;
   let tries = 0;
   const find = (): void => {
@@ -108,6 +104,12 @@ const restore = (router: ReturnType<typeof useRouter>): (() => void) | undefined
       return;
     }
     if (kept !== undefined) remembered = undefined;
+    else {
+      /* let go once the looking is over, not before: letting it go moves the router, and the frame's restore stops the
+         looking that is under way at each move (review arch-036-02) */
+      handedTaken = here.__TSR_key;
+      letGoOfHanded(router);
+    }
   };
   find();
   return () => cancelAnimationFrame(frame);

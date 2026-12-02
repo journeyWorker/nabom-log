@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:02:42.840643Z",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.calendar.37: a narrow tile in a month with a band > app.calendar.37: a 72px tile whose face stands under its number and whose month keeps a lane for a band has no room for a line of places: it draws none, and the dots that still fit",
+          "junit:app.calendar.37: a narrow tile in a month with a band draws only what fits in it > app.calendar.37: at 384×854, where the face stands under the number, a month with a two-day appointment keeps a lane in every tile and today's emotion and plans stay inside its tile"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "92e9a3d9949e3ec3934ce227f17c7bf358174a1be03618ce8f789b4fe940d443",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/calendar.feature"
+  },
+  "review_id": "01M8VA5DGRV3JBWKSRFA48P7XR",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.calendar.37",
+  "schema": 2,
+  "worktree_dirty": false
+}

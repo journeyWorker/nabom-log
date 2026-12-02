@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:02:54.427310Z",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim that starts at the side navigation from 840px, and the side navigation beside it is pressed > app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim that starts at the side navigation from 840px, and the side navigation beside it is pressed"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "30f90436679226a9b07cd7055dbdc567a4566d825271e6763b33aed43745748c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/layout.feature"
+  },
+  "review_id": "01M8VA5RTVP9739CW52YHWT7EA",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.layout.11",
+  "schema": 2,
+  "worktree_dirty": false
+}

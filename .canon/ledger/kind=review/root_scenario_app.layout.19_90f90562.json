@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:02:54.427310Z",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.layout.19: from 840px the side navigation beside a dialog is pressed > app.layout.19: at 1440×900 the growth tab beside 감정 관리, and beside the form of one emotion over it, is what a press lands on, and it goes to the growth tab",
+          "junit:app.layout.19: from 840px the side navigation beside a dialog is pressed > app.layout.19: at 700×900 the tabs are the bar under the dialog, and the scrim is over them"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c1c56df226ec2b0992e2bc333c49797ae7a39660e98cf0fb5beacc3923426023",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/layout.feature"
+  },
+  "review_id": "01M8VA5RTVP9739CW52YHWT7EA",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.layout.19",
+  "schema": 2,
+  "worktree_dirty": false
+}

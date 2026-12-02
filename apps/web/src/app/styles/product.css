@@ -39,6 +39,12 @@
   --emotion-6: oklch(0.924 0.038 314);
   --emotion-7: oklch(0.93 0.026 267);
   --emotion-8: oklch(0.936 0.029 321);
+  --emotion-9: oklch(0.949 0.031 178);
+  --emotion-10: oklch(0.914 0.045 34);
+  --emotion-11: oklch(0.917 0.011 248);
+  --emotion-12: oklch(0.897 0.052 97);
+  --emotion-13: oklch(0.938 0.003 286);
+  --emotion-14: oklch(0.92 0.019 310);
 }
 
 .dark {
@@ -69,6 +75,12 @@
   --emotion-6: oklch(0.32 0.045 314);
   --emotion-7: oklch(0.32 0.04 267);
   --emotion-8: oklch(0.32 0.04 321);
+  --emotion-9: oklch(0.32 0.04 178);
+  --emotion-10: oklch(0.32 0.05 34);
+  --emotion-11: oklch(0.32 0.015 248);
+  --emotion-12: oklch(0.32 0.045 97);
+  --emotion-13: oklch(0.32 0.004 286);
+  --emotion-14: oklch(0.32 0.025 310);
 }
 
 @theme inline {

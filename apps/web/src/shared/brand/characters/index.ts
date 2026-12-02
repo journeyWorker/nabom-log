@@ -19,6 +19,12 @@ import emotion5 from "./emotion-5.webp";
 import emotion6 from "./emotion-6.webp";
 import emotion7 from "./emotion-7.webp";
 import emotion8 from "./emotion-8.webp";
+import emotion9 from "./emotion-9.webp";
+import emotion10 from "./emotion-10.webp";
+import emotion11 from "./emotion-11.webp";
+import emotion12 from "./emotion-12.webp";
+import emotion13 from "./emotion-13.webp";
+import emotion14 from "./emotion-14.webp";
 import acorn1 from "./acorn-1.webp";
 import acorn2 from "./acorn-2.webp";
 import acorn3 from "./acorn-3.webp";
@@ -35,6 +41,12 @@ import cell5 from "./emotion-cell-5.webp";
 import cell6 from "./emotion-cell-6.webp";
 import cell7 from "./emotion-cell-7.webp";
 import cell8 from "./emotion-cell-8.webp";
+import cell9 from "./emotion-cell-9.webp";
+import cell10 from "./emotion-cell-10.webp";
+import cell11 from "./emotion-cell-11.webp";
+import cell12 from "./emotion-cell-12.webp";
+import cell13 from "./emotion-cell-13.webp";
+import cell14 from "./emotion-cell-14.webp";
 
 export const characters = {
   ttottungi: {
@@ -60,9 +72,9 @@ export const characters = {
 } as const;
 
 /**
- * Ttottungi's eight faces on a pastel circle (256x256, transparent corners).
- * Index follows the sheet, top to bottom, left to right; the mapping from index to
- * feeling lives with the feature that uses it.
+ * Ttottungi's fourteen faces on a pastel circle (256x256, transparent corners): the eight of the first sheet, top to
+ * bottom, left to right, then the six that came after them. The mapping from index to feeling lives with the feature
+ * that uses it.
  */
 export const emotionFaces = [
   emotion1,
@@ -73,10 +85,31 @@ export const emotionFaces = [
   emotion6,
   emotion7,
   emotion8,
+  emotion9,
+  emotion10,
+  emotion11,
+  emotion12,
+  emotion13,
+  emotion14,
 ] as const;
 
 /**
- * The same eight faces for a small circle (96x96, the head only on the same pastel, no hearts, flames or cups that
- * leave the circle): a calendar cell is 20px, a row of a list 28px. Same order as `emotionFaces`.
+ * The same fourteen faces for a small circle (96x96, the head only on the same pastel, no hearts, flames, clouds or
+ * cups): a calendar cell is 20px, a row of a list 28px. Same order as `emotionFaces`.
  */
-export const emotionCellFaces = [cell1, cell2, cell3, cell4, cell5, cell6, cell7, cell8] as const;
+export const emotionCellFaces = [
+  cell1,
+  cell2,
+  cell3,
+  cell4,
+  cell5,
+  cell6,
+  cell7,
+  cell8,
+  cell9,
+  cell10,
+  cell11,
+  cell12,
+  cell13,
+  cell14,
+] as const;

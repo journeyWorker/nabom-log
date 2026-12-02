@@ -12,9 +12,8 @@ import {
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
-import { ESCAPE_RANK, useEscape } from "../lib/escape-chain.ts";
 import { registerLeaveGuard } from "../lib/leave-guards.ts";
-import { useVisibleArea, useWindowClass } from "../lib/window/index.ts";
+import { ESCAPE_RANK, useEscape, useVisibleArea, useWindowClass } from "../lib/window/index.ts";
 import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 

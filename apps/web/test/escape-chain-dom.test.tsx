@@ -6,7 +6,7 @@
  */
 import { fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
-import { ESCAPE_RANK, useEscape, type EscapeRank } from "~/shared/lib/escape-chain.ts";
+import { ESCAPE_RANK, useEscape, type EscapeRank } from "~/shared/lib/window/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { dayAt, daysOpenAsTimetable, plan, today } from "./support/day-world.ts";
 import {

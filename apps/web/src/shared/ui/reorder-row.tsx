@@ -15,8 +15,7 @@ import {
 } from "react";
 import { m } from "../i18n/index.ts";
 import { cn } from "../lib/classes/index.ts";
-import { ESCAPE_RANK, useEscape } from "../lib/escape-chain.ts";
-import { holdSelection } from "../lib/window/index.ts";
+import { ESCAPE_RANK, holdSelection, useEscape } from "../lib/window/index.ts";
 import { IconArrowDown, IconArrowUp } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
 import { SPRINGS } from "./motion/tokens.ts";

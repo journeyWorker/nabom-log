@@ -9,7 +9,7 @@ import {
 } from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { ESCAPE_RANK, useEscape } from "~/shared/lib/escape-chain.ts";
+import { ESCAPE_RANK, useEscape } from "~/shared/lib/window/index.ts";
 import { useFollowPlaced } from "./use-follow-placed.ts";
 
 /**

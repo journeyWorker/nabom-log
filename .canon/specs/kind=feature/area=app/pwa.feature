@@ -181,3 +181,15 @@ Feature: app pwa
     Given 앱이 켜져 있고 입력칸에 포커스가 있으며 다른 창이 서버의 더 새로운 빌드를 이미 켰다
     When 이 화면의 서비스 워커가 바뀐 것을 화면이 알게 된다
     Then 입력하는 동안은 화면이 다시 그려지지 않고 입력칸을 떠나면 새 빌드로 다시 그려진다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"review-followups"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.19
+  Scenario: 배포 뒤 옛 빌드의 화면을 열어 첫 스크립트가 없으면 한 번만 다시 읽고 그래도 안 되면 말한다
+    Given 서버는 새 빌드로 바뀌었고 화면은 이제 없는 파일을 부르는 옛 빌드의 것이다
+    When 그 화면을 연다
+    Then 화면을 한 번 다시 읽어 새 빌드가 열리고
+    And 다시 읽어도 옛 화면이면 "못 불러왔어요."와 "다시 시도"를 보이며 스스로 다시 읽지 않는다

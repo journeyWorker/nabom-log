@@ -356,6 +356,8 @@ const SETTLE = `new Promise((done) => requestAnimationFrame(() => requestAnimati
 /** How many numbers a roll holds (the one that is going and the one that came), and the translate and the opacity of the one that came. */
 const ROLL_STATE = (index: number): string =>
   `(() => { const cell = ${ROLLS}[${index}]; const now = cell.querySelector("[data-slot=roll-now]"); return [cell.children.length, new DOMMatrixReadOnly(getComputedStyle(now).transform).m42, Number(getComputedStyle(now).opacity)]; })()`;
+/** When the roll began (its leaving's `startTime`, -1 before it has one) and the clock now: a Web Animation starts at the first frame drawn after the change, so on a runner whose first frame is late the 200ms starts late too. */
+const ROLL_CLOCK = `[document.getAnimations().find((a) => a.effect?.getTiming().fill === "forwards" && a.effect.target?.closest?.("[data-slot=roll]") != null)?.startTime ?? -1, performance.now()]`;
 
 describe("app.motion.07: the number that changed rolls, and only that one", () => {
   test("app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still", async () => {
@@ -363,7 +365,7 @@ describe("app.motion.07: the number that changed rolls, and only that one", () =
     const up = await tab.evaluate<ReadonlyArray<Frame>>(
       FOLLOW(
         "window.setSummary({ total: 4, done: 4, postponed: 0, bonus: 0 }, true)",
-        `[...${ROLL_STATE(1)}, ...${ROLL_STATE(0)}, ...${LINE_BOX}]`,
+        `[...${ROLL_STATE(1)}, ...${ROLL_STATE(0)}, ...${LINE_BOX}, ...${ROLL_CLOCK}]`,
       ),
     );
     const first = up[0] as Frame;
@@ -377,13 +379,18 @@ describe("app.motion.07: the number that changed rolls, and only that one", () =
       expect(near(frame.v[4] as number, 0, 0.01)).toBe(true);
       expect(near(frame.v[5] as number, 1, 0.01)).toBe(true);
     }
-    // it has come to rest by 250ms, with one number and none of the old
-    const at250 = up.find((frame) => frame.at >= 250) as Frame;
+    // the roll begins with the first frame drawn after the change, not later
+    const begun = up.find((frame) => (frame.v[9] as number) >= 0) as Frame;
+    const start = begun.v[9] as number;
+    expect(start <= ((up[1] as Frame).v[10] as number) + 1).toBe(true);
+    const since = (frame: Frame): number => (frame.v[10] as number) - start;
+    // it has come to rest by 250ms of it, with one number and none of the old
+    const at250 = up.find((frame) => since(frame) >= 250) as Frame;
     expect(at250.v[0]).toBe(1);
     expect(near(at250.v[1] as number, 0, 0.01)).toBe(true);
     expect(near(at250.v[2] as number, 1, 0.01)).toBe(true);
-    // it is under way at 80ms (not a jump) and the line, the weather line and what is below do not move at any frame
-    const at80 = up.find((frame) => frame.at >= 80) as Frame;
+    // it is under way at 80ms of it (not a jump) and the line, the weather line and what is below do not move at any frame
+    const at80 = up.find((frame) => since(frame) >= 80) as Frame;
     expect((at80.v[1] as number) > 0.5 && (at80.v[1] as number) < (first.v[1] as number)).toBe(
       true,
     );

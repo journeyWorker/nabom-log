@@ -69,7 +69,10 @@ export function AddLine({
     setTitle("");
     setWrote(true);
     void Promise.resolve(onAdd(trimmed)).then((kept) => {
-      if (!kept) setTitle((now) => (now === "" ? trimmed : now));
+      if (kept) return;
+      /* nothing was added for it: a line a read brings next is not this one, and does not slide it */
+      setWrote(false);
+      setTitle((now) => (now === "" ? trimmed : now));
     });
   };
 

@@ -163,24 +163,22 @@ function Bar({
 
 /**
  * The tabs beside a wide screen (840px and more): the same five, in the same order, in a column 80px wide that is a
- * white face with the same shadow. Nothing is drawn under it: the screen starts at its edge (`pl-rail`).
+ * white face with the same shadow. Nothing is drawn under it: the screen starts at its edge (`pl-rail`). It is never
+ * covered: a dialog's scrim starts at its edge, so it is pressed beside a dialog as beside a form (app.layout.19).
  */
 function Rail({
   tabs,
   still = false,
   enter = false,
-  covered = false,
 }: {
   readonly tabs: TabState;
   readonly still?: boolean;
   readonly enter?: boolean;
-  readonly covered?: boolean;
 }) {
   return (
     <nav
       aria-label={m.common_tab_bar()}
       data-side-nav=""
-      inert={covered}
       className={cx(
         enter && SWAP,
         still ? "relative h-96" : "fixed inset-y-0 left-0 z-30",
@@ -213,7 +211,8 @@ let drawnLast: "bar" | "rail" | undefined;
  * would stand over the keyboard and take a sixth of the window the field has left); the side navigation stays where it is (the column
  * and the screen do not move when a form opens). `where` is which of the two places this is drawn for: the side
  * navigation comes before the screen in the page (so Tab reaches it first), the bar after it. A fold or a turn that
- * changes which of them stands plays 200ms of the new one coming clear. `covered` while a dialog stands over the screen.
+ * changes which of them stands plays 200ms of the new one coming clear. `covered`: the bar while a dialog stands over the
+ * screen (it is under the dialog's scrim; the side navigation never is).
  */
 export function Navigation({
   tabs,
@@ -234,7 +233,7 @@ export function Navigation({
   }, [mine, now]);
   if (!mine) return null;
   return wide ? (
-    <Rail tabs={tabs} enter={enter} covered={covered} />
+    <Rail tabs={tabs} enter={enter} />
   ) : (
     <Bar tabs={tabs} enter={enter} covered={covered} />
   );

@@ -1,15 +1,13 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useMoments } from "~/entities/insight/index.ts";
 import {
-  formatMonthHead,
   formatMonthTitle,
-  isOtherYear,
   monthOf,
   shiftMonth,
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { AppBar, MonthSteps } from "~/shared/ui/index.ts";
+import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { MomentsSection } from "./moments-section.tsx";
 import { MonthPageDoor } from "./month-page-door.tsx";
 
@@ -28,9 +26,8 @@ export function AlbumPage() {
   return (
     <main className="flex w-full flex-col gap-4 pb-6">
       <AppBar
-        title={formatMonthHead(month)}
+        title={<MonthTitle month={month} />}
         titleLabel={formatMonthTitle(month)}
-        compact={isOtherYear(month)}
         actions={
           <MonthSteps
             away={month !== thisMonth}

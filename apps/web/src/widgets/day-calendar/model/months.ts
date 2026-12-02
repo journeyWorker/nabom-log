@@ -73,6 +73,14 @@ const monthsBetween = (from: YearMonth, to: YearMonth): number => {
 export const indexOfMonth = (strip: Strip, month: YearMonth): number =>
   Math.min(strip.weeks.length - 1, Math.max(0, monthsBetween(strip.base, month)));
 
+/**
+ * Where the window stands for a month: its first week right under the weekday names, the line of its name over it out of
+ * sight (the head names the month; a month's name is seen only where a scroll brings the next month in under the last).
+ * C-22 of the design review of 2026.12.02-7: the line kept for the name and saying nothing was an empty band over the weeks.
+ */
+export const monthTop = (strip: Strip, index: number): number =>
+  (strip.offsets[index] ?? 0) + LABEL_PX;
+
 /** The month the offset falls in (the last one that begins at or before it). */
 export const indexAtOffset = (strip: Strip, offset: number): number => {
   let low = 0;

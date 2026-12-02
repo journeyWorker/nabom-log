@@ -7,18 +7,11 @@ import {
   MonthStepsFrame,
   MonthTiles,
   WeekdayRow,
+  MonthTitle,
 } from "~/shared/ui/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
-import {
-  formatMonthHead,
-  isOtherYear,
-  formatMonthTitle,
-  monthOf,
-  partsOf,
-  todayOf,
-  type YearMonth,
-} from "~/shared/lib/dates.ts";
+import { formatMonthTitle, monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { useTabs } from "../model/use-tabs.ts";
 import { panelClass } from "./panel.ts";
@@ -72,18 +65,13 @@ export function AppFrame({
       <Columns wide side={beside ? <div aria-hidden className="flex-1" /> : undefined}>
         <main aria-busy className="flex flex-col">
           <AppBar
-            title={formatMonthHead(month)}
+            title={<MonthTitle month={month} />}
             titleLabel={formatMonthTitle(month)}
-            compact={isOtherYear(month)}
-            oneLine
             actions={<MonthStepsFrame />}
           />
-          {/* the calendar's first frame: the same weekday row, month line and tiles as the calendar (the tile is the height that puts five weeks in the window, 96px at the least; the head is 56px and its 1px rule), so what is read comes into places that are there. The month line keeps its room and says nothing: the head names the month (C-17) */}
+          {/* the calendar's first frame: the same weekday row and tiles as the calendar (the tile is the height that puts five weeks in the window, 96px at the least; the head is 56px and its 1px rule), so what is read comes into places that are there. The first week stands right under the weekday row, as the calendar's does: the month's name is the head's (C-22) */}
           <WeekdayRow />
           <div className="flex min-h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-appbar)-1px-env(safe-area-inset-top)-2rem)] flex-col overflow-hidden">
-            <p aria-hidden className="invisible flex h-8 items-center px-1 text-label font-bold">
-              {formatMonthHead(month)}
-            </p>
             <div
               role="group"
               aria-label={m.calendar_grid_label({ year, month: monthNumber })}

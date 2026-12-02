@@ -1,15 +1,13 @@
 import { useElementScrollRestoration, useNavigate, useSearch } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
 import {
-  formatMonthHead,
-  isOtherYear,
   formatMonthTitle,
   monthOf,
   shiftMonth,
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { AppBar, MonthSteps } from "~/shared/ui/index.ts";
+import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { SettingsLink } from "~/widgets/app-shell/index.ts";
 import { useGrowth } from "../model/use-growth.ts";
 import { MonthCards } from "./month-cards.tsx";
@@ -36,9 +34,8 @@ export function GrowthPage() {
   return (
     <main className="flex w-full flex-col gap-4 pb-6">
       <AppBar
-        title={formatMonthHead(month)}
+        title={<MonthTitle month={month} />}
         titleLabel={formatMonthTitle(month)}
-        compact={isOtherYear(month)}
         actions={
           <div className="flex shrink-0 items-center gap-1">
             <MonthSteps

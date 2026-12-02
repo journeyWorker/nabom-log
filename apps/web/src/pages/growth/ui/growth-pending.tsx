@@ -1,12 +1,7 @@
-import {
-  formatMonthHead,
-  isOtherYear,
-  formatMonthTitle,
-  type YearMonth,
-} from "~/shared/lib/dates.ts";
+import { formatMonthTitle, type YearMonth } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconSettings } from "~/shared/ui/art/index.ts";
-import { AppBar, MonthStepsFrame } from "~/shared/ui/index.ts";
+import { AppBar, MonthStepsFrame, MonthTitle } from "~/shared/ui/index.ts";
 import { Card } from "./card.tsx";
 
 /**
@@ -17,9 +12,8 @@ export function GrowthPending({ month }: { readonly month: YearMonth }) {
   return (
     <main aria-busy className="flex w-full flex-col gap-4 pb-6">
       <AppBar
-        title={formatMonthHead(month)}
+        title={<MonthTitle month={month} />}
         titleLabel={formatMonthTitle(month)}
-        compact={isOtherYear(month)}
         actions={
           <div aria-hidden className="flex shrink-0 items-center gap-1">
             <MonthStepsFrame />

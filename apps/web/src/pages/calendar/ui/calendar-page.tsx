@@ -4,7 +4,6 @@ import {
   monthOf,
   shiftMonth,
   todayOf,
-  formatMonthHead,
   isOtherYear,
   formatMonthTitle,
   type LocalDate,
@@ -13,7 +12,7 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { AppBar, Button, Columns, MonthSteps } from "~/shared/ui/index.ts";
+import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
@@ -119,10 +118,8 @@ export function CalendarPage() {
       {/* the calendar takes the window between the head and the tabs by its frame, not by a height measured after it is drawn: the weeks have their tile at the first frame, and nothing is put again a frame later */}
       <main className="relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1">
         <AppBar
-          title={formatMonthHead(shown)}
+          title={<MonthTitle month={shown} />}
           titleLabel={formatMonthTitle(shown)}
-          compact={isOtherYear(shown)}
-          oneLine
           className="@container/bar"
           onTitle={() => setPicking(true)}
           actions={

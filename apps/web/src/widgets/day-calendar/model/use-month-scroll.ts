@@ -17,6 +17,7 @@ import {
   baseMonth,
   indexOfMonth,
   monthAt,
+  monthTop,
   rangeAt,
   rowOffset,
   stripOf,
@@ -112,7 +113,7 @@ export function useMonthScroll({
 
   const [start] = useState(() => indexOfMonth(strip, month ?? monthOf(openDay ?? todayOf())));
   const [openTop] = useState(() =>
-    openDay === undefined ? (strip.offsets[start] ?? 0) : rowOffset(strip, openDay),
+    openDay === undefined ? monthTop(strip, start) : rowOffset(strip, openDay),
   );
   /* where the window was opened, while it has not been moved from there: the head keeps the opened day's month */
   const opened = useRef<number | undefined>(openDay === undefined ? undefined : openTop);
@@ -171,7 +172,7 @@ export function useMonthScroll({
   useLayoutEffect(() => {
     const element = scroller.current;
     if (element === null) return undefined;
-    const top = opened.current ?? strip.offsets[visibleRef.current] ?? 0;
+    const top = opened.current ?? monthTop(strip, visibleRef.current);
     element.scrollTop = top;
     draw(element.scrollTop);
     settle();
@@ -221,8 +222,8 @@ export function useMonthScroll({
         named.current?.(monthAt(stripRef.current, target));
       }
       moving.current = Date.now() + (smooth ? 500 : 50);
-      goingTo.current = stripRef.current.offsets[target] ?? 0;
-      scrollToTop(stripRef.current.offsets[target] ?? 0, smooth);
+      goingTo.current = monthTop(stripRef.current, target);
+      scrollToTop(goingTo.current, smooth);
       settle();
     },
     [scrollToTop, settle],

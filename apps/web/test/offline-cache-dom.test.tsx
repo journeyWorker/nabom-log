@@ -19,6 +19,7 @@ import {
   serverIs,
   serverSaysViewerIs,
   settle,
+  untilReadsHaveLanded,
   useApp,
   waitFor,
   refusedWrites,
@@ -316,6 +317,8 @@ const unseenMonth = async () => {
   for (let turn = 0; turn < 3; turn += 1)
     await user.click(screen.getByRole("button", { name: m.common_next_month() }));
   await screen.findAllByText(m.calendar_load_title());
+  // the reason can be the month passed on the way's: the one three on is what is asked of, once its read has ended
+  await untilReadsHaveLanded();
   return user;
 };
 

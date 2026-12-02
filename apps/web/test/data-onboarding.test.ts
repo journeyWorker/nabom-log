@@ -161,7 +161,7 @@ describe("data.onboarding.09: a day with nothing in an account that has plans", 
 });
 
 describe("data.onboarding.10: the quiet of an empty month", () => {
-  test("data.onboarding.10: a past month with no plan says nothing in the calendar or on the growth tab", () => {
+  test("data.onboarding.10: a past month with no plan says nothing in the calendar, and the growth tab has only the empty card (what gathers there, 이번 달 보기)", () => {
     expect(gridOnly(month(lastMonth, { firstMonth: "has" }))).toBe(true);
     const cards = {
       insight: {
@@ -198,7 +198,8 @@ describe("data.onboarding.10: the quiet of an empty month", () => {
       refetch: noop,
     };
     const html = screenOf(createElement(MonthCards, { month: lastMonth, cards, moments } as never));
-    expect(html).toBe("");
+    // onboarding-empty F5: the growth tab has growth-stats' one line and one start; nothing says the month is empty (J-2 of the design review of 2026.12.02-7)
+    expect(wordsOf(html)).toBe(`${m.growth_empty()} ${m.growth_this_month()}`);
   });
 });
 

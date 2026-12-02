@@ -1,0 +1,83 @@
+{
+  "actor": {
+    "agent_id": "CanonMigrate",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-02T22:18:31.025009Z",
+  "attachments": [
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call's pop-up, a split screen) is no keyboard once the field lets go of the focus, with nothing else taking it and the window saying nothing more",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/canon-047/tabs34-red-dom.xml",
+      "sha256": "4dacaf3489fa2e31921e466973a24d78dadacf86200266f6550761c0838cd47f"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: from one field to another with the keyboard up, the keyboard stays up and nothing that steps aside for it is told to come back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/tabs34-red-dom.xml",
+      "sha256": "4dacaf3489fa2e31921e466973a24d78dadacf86200266f6550761c0838cd47f"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a field let go while the keyboard is up does not make an upright phone a short window while the keyboard goes, nor on the way down",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/canon-047/tabs34-red-dom.xml",
+      "sha256": "4dacaf3489fa2e31921e466973a24d78dadacf86200266f6550761c0838cd47f"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: on a call that left the window 30px lower, the field let go, then written in again and its keyboard put away with back (the field keeps the focus): the keyboard is down",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/canon-047/tabs34-red-dom.xml",
+      "sha256": "4dacaf3489fa2e31921e466973a24d78dadacf86200266f6550761c0838cd47f"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: the keyboard put away with back while the field keeps the focus is down, though what is seen of the window is told a fraction of a pixel under its height",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/canon-047/tabs34-red-dom.xml",
+      "sha256": "4dacaf3489fa2e31921e466973a24d78dadacf86200266f6550761c0838cd47f"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a split screen that left a window under 480px tall and wider than tall while a field had the focus is a short window once the field lets go and the window stands",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/canon-047/tabs34-red-dom.xml",
+      "sha256": "4dacaf3489fa2e31921e466973a24d78dadacf86200266f6550761c0838cd47f"
+    },
+    {
+      "case": "the tab bar after a field lets go of the focus > app.tabs.34: at 411x659 the writing line pressed, the window 30px lower at the same width with no keyboard, a press where nothing takes the focus: the tab bar is back and pressed, and 캘린더 opens the calendar over the bar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/tabs34-red-browser.xml",
+      "sha256": "80ec4caec5c609cdf0556454f7a99ad1d4102e5808f9d4bd7b5875e193538b73"
+    },
+    {
+      "case": "the tab bar after a field lets go of the focus > app.tabs.34: on the same call the writing line pressed again, its keyboard up and then put away with back (the line keeps the focus): the tab bar is back",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/canon-047/tabs34-red-browser.xml",
+      "sha256": "80ec4caec5c609cdf0556454f7a99ad1d4102e5808f9d4bd7b5875e193538b73"
+    }
+  ],
+  "code_tree": "34d6fda9f957ab51c37474c099a1f066930be28e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/canon-047/tabs34-red-dom.xml,.evidence/canon-047/tabs34-red-browser.xml"
+  },
+  "evidence_note": {
+    "summary": "red at public/main 409fdc39 before the tab bar settle fix (forca-storage 2026-12-03-tabbar-gone/settle/junit)"
+  },
+  "evidence_sha": "409fdc39f3ffb49c414c1418187699c95da66398",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 227,
+  "scenario_id": "app.tabs.34",
+  "schema": 1,
+  "staging_id": "201beee9",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

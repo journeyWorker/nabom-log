@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "CanonMigrate",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-02T22:19:46.874699Z",
+  "attachments": [
+    {
+      "case": "app.design.85: a place is found by typing and chosen from the keyboard > app.design.85: 마포 leaves 마포구 alone, the focus stays in the field, and Enter makes it the place of the weather",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.design.85: a place is found by typing and chosen from the keyboard > app.design.85: words that name no place say so and leave no option",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    }
+  ],
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/avara-stage4-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "green on public/main 059999fc, re-run for the evidence 0.47 left unrecorded"
+  },
+  "evidence_sha": "14bdda34d915f21b92a115c8357a85041cca7a35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 494,
+  "scenario_id": "app.design.85",
+  "schema": 1,
+  "staging_id": "401e23e9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

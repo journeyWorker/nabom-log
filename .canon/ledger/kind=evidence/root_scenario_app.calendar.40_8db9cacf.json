@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "CanonMigrate",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-02T22:19:06.762790Z",
+  "attachments": [
+    {
+      "case": "app.calendar.40: a narrow tile gives its room to the plans before the routines > app.calendar.40: a 72px tile with a face under its number and a band's lane draws a line of places first, then the dots in the room left; the face's line does not fit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.calendar.40: a narrow tile gives its room to the plans before the routines > app.calendar.40: a week whose days no band crosses keeps no lane, though the month has a band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    }
+  ],
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/calendar-cell-words-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "green on public/main 059999fc, re-run for the evidence 0.47 left unrecorded"
+  },
+  "evidence_sha": "14bdda34d915f21b92a115c8357a85041cca7a35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 215,
+  "scenario_id": "app.calendar.40",
+  "schema": 1,
+  "staging_id": "c6b7dcaa",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

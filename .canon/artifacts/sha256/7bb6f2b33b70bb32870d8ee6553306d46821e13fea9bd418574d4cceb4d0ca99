@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="28" failures="0" errors="0" time="204.925877458">
+    <testsuite name="apps/web/test/dialog-rail-browser.test.ts" timestamp="2026-12-02T22:18:15.118Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="18.425935">
+        <testcase classname="apps/web/test/dialog-rail-browser.test.ts" name="app.layout.19: from 840px the side navigation beside a dialog is pressed &gt; app.layout.19: at 1440×900 the growth tab beside 감정 관리, and beside the form of one emotion over it, is what a press lands on, and it goes to the growth tab" time="11.146273542">
+        </testcase>
+        <testcase classname="apps/web/test/dialog-rail-browser.test.ts" name="app.layout.19: from 840px the side navigation beside a dialog is pressed &gt; app.layout.19: at 700×900 the tabs are the bar under the dialog, and the scrim is over them" time="3.02492725">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-close-focus-browser.test.ts" timestamp="2026-12-02T22:18:15.119Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="48.48251825">
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 1440×900 Esc closes the form and the row that opened it has the focus" time="11.922266375">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 1440×900 the head&apos;s way back, asked and left with 나가기, gives the focus to the row" time="4.03579575">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 390×844 Esc closes the form and the row that opened it has the focus" time="3.013651">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 390×844 the head&apos;s way back, asked and left with 나가기, gives the focus to the row" time="3.507992542">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.15: the look back opened by its address gives the focus to the day&apos;s 돌아보기 &gt; app.review.15: at 1440×900 the look back opened by /day/{today}/review and closed with Esc leaves the focus on 돌아보기" time="3.789878709">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.17: the focus is handed to 돌아보기 once &gt; app.review.17: at 1440×900 the day come back to from another tab, and the day reloaded, leave the focus where it is" time="7.7372415">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.16: with reduced motion the big face changes at once &gt; app.review.16: at 390×844 another emotion pressed is the one face of the tile at every frame, at full strength" time="4.066972625">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.18: reduced motion turned on while the emotion step is open is followed at once &gt; app.review.18: at 390×844 with the setting turned on at the step, another emotion pressed is the one face of the tile at every frame, at full strength" time="3.702434417">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.layout.21: in the dark the frames of the dialogs have an edge &gt; app.layout.21: at 1440×900 dark the dialog of 감정 관리 under the scrim and the form over it are each edged with the border role" time="1.571456584">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.layout.20: one scrim under the form over 감정 관리 &gt; app.layout.20: at 1440×900 the form of one emotion over the dialog of 감정 관리 has one scrim, over the dialog under it" time="1.509889167">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-form-review-ways-browser.test.ts" timestamp="2026-12-02T22:18:15.121Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="31.781589542">
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="record.emotions.17: a tab beside the form of one emotion goes where it was pressed &gt; record.emotions.17: at 1440×900 with the name changed, a press of the growth tab asks first, and 나가기 goes to the growth tab" time="11.87888675">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="record.emotions.18: Esc takes the form of one emotion alone &gt; record.emotions.18: at 1440×900 Esc closes the form back to 감정 관리, and with the name changed it asks first" time="3.566749417">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="record.emotions.18: Esc takes the form of one emotion alone &gt; record.emotions.18: at 390×844 Esc closes the form back to 감정 관리, and with the name changed it asks first" time="2.689243209">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="app.review.13: the focus is back on 돌아보기 when the look back closes &gt; app.review.13: at 1440×900 Esc closes the look back opened by Enter on 돌아보기, and 돌아보기 has the focus" time="3.842864917">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="app.review.13: the focus is back on 돌아보기 when the look back closes &gt; app.review.13: at 1440×900 the look back closed by its 닫기 or × gives the focus back to 돌아보기" time="2.385753791">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="app.review.14: the look back is at its emotion step again after 감정 관리 &gt; app.review.14: from the emotion step, 감정 관리 and its way back return to the emotion step, not the first" time="2.762275">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/month-head-browser.test.ts" timestamp="2026-12-02T22:18:15.122Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="45.2777655">
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 360px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line" time="11.933585291">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 390px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line" time="2.478676875">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 360px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line" time="2.170639">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 390px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line" time="8.344985333">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 360px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line" time="8.321863375">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 390px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line" time="8.062730083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/stale-build-browser.test.ts" timestamp="2026-12-02T22:18:15.123Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="29.703028291">
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the page whose first files are gone is read again once and the newer build opens" time="2.030677042">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself" time="5.84317475">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabbar-keyboard-browser.test.ts" timestamp="2026-12-02T22:18:15.124Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="31.255040875">
+        <testcase classname="apps/web/test/tabbar-keyboard-browser.test.ts" name="the tab bar after a field lets go of the focus &gt; app.tabs.34: at 411x659 the writing line pressed, the window 30px lower at the same width with no keyboard, a press where nothing takes the focus: the tab bar is back and pressed, and 캘린더 opens the calendar over the bar" time="18.66850675">
+        </testcase>
+        <testcase classname="apps/web/test/tabbar-keyboard-browser.test.ts" name="the tab bar after a field lets go of the focus &gt; app.tabs.34: on the same call the writing line pressed again, its keyboard up and then put away with back (the line keeps the focus): the tab bar is back" time="8.037041375">
+        </testcase>
+    </testsuite>
+</testsuites>

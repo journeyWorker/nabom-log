@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="27" failures="0" errors="0" time="26.236109416">
+    <testsuite name="apps/web/test/avara-stage4-dom.test.tsx" timestamp="2026-12-02T22:17:22.026Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="12.113608041">
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.85: a place is found by typing and chosen from the keyboard &gt; app.design.85: 마포 leaves 마포구 alone, the focus stays in the field, and Enter makes it the place of the weather" time="3.800588541">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.85: a place is found by typing and chosen from the keyboard &gt; app.design.85: words that name no place say so and leave no option" time="0.641363292">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.86: the login screen is the Google button alone &gt; app.design.86: a signed-out person sees the name and the Google button on one card, and no field for an address or a password" time="0.073633542">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.86: the login screen is the Google button alone &gt; app.design.86: an account that was not invited is told why on an alert card, with another account as the way on" time="0.072230625">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.87: the settings are cards, and the day&apos;s start is chosen on the time column &gt; app.design.87: the person&apos;s card is on top, the rows stand in cards, and ArrowUp then 저장 makes the day begin at 오전 5시" time="0.674767292">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.88: the copy button of a new key &gt; app.design.88: a copy the device refused says how to copy by hand, and leaving then asks" time="0.706733333">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.88: the copy button of a new key &gt; app.design.88: a page with no clipboard at all says how to copy by hand" time="0.643078791">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.88: the copy button of a new key &gt; app.design.88: a copy says 복사했어요 on the button and is 복사 again two seconds later" time="2.650877291">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.89: the settings&apos; frame while the app opens, and the steps of 가져오기 &gt; app.design.89: a slow answer opens the settings on the frame of its cards" time="2.247819959">
+        </testcase>
+        <testcase classname="apps/web/test/avara-stage4-dom.test.tsx" name="app.design.89: the settings&apos; frame while the app opens, and the steps of 가져오기 &gt; app.design.89: 가져오기 opens on its first step of four, said by the dots over it" time="0.598014833">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/calendar-cell-words-dom.test.tsx" timestamp="2026-12-02T22:17:22.028Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="5.743326792">
+        <testcase classname="apps/web/test/calendar-cell-words-dom.test.tsx" name="app.calendar.38: the name of a cell says what was done only when something was and the day has come &gt; app.calendar.38: a day gone by with one of two done says 해낸 일정 1개; one with none done and a day ahead say only the plans" time="3.907463625">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-cell-words-dom.test.tsx" name="app.calendar.39: a wide cell writes the titles its height holds, and +N개 for the rest &gt; app.calendar.39: three plans are three titles and no +N; eight are the titles that fit and +N개 for the others" time="1.068418958">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-cell-words-dom.test.tsx" name="app.calendar.40: a narrow tile gives its room to the plans before the routines &gt; app.calendar.40: a 72px tile with a face under its number and a band&apos;s lane draws a line of places first, then the dots in the room left; the face&apos;s line does not fit" time="0.012903208">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-cell-words-dom.test.tsx" name="app.calendar.40: a narrow tile gives its room to the plans before the routines &gt; app.calendar.40: a week whose days no band crosses keeps no lane, though the month has a band" time="0.012192834">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-cell-words-dom.test.tsx" name="app.calendar.41: the date line of a day ahead counts what is planned &gt; app.calendar.41: a day ahead with two plans says 계획한 일 2개 and nothing of what was done" time="0.738405625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-form-face-dom.test.tsx" timestamp="2026-12-02T22:17:22.028Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.106731125">
+        <testcase classname="apps/web/test/emotion-form-face-dom.test.tsx" name="record.emotions.19: the form of one emotion has its face &gt; record.emotions.19: the form of 여유로움 shows 여유로움&apos;s face over its name" time="3.102756041">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-tiles.test.ts" timestamp="2026-12-02T22:17:22.028Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.002063708">
+        <testcase classname="apps/web/test/emotion-tiles.test.ts" name="record.emotions.21: 불안함 is told apart from 피곤함 &gt; record.emotions.21: the tile of 불안함 is a greyer violet than 피곤함&apos;s, apart from it and from 무념무상&apos;s grey" time="0.00124675">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-start-dom.test.tsx" timestamp="2026-12-02T22:17:22.028Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="5.230639333">
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.01: the album of an account that has begun nothing &gt; app.empty.01: it says what gathers there in one line and gives the first thing to do, which opens today&apos;s look back" time="3.268992">
+        </testcase>
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.02: the growth tab of an account that has begun nothing &gt; app.empty.02: this month says what gathers there and gives one way to begin; another month says the same and its way is this month" time="1.317114709">
+        </testcase>
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.03: 이번 달 보기 takes the focus to the month it opens &gt; app.empty.03: after 이번 달 보기 the focus is on the head&apos;s name of this month, not on the page (C-17 of the design review of 2026.12.02-7)" time="0.639948917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/keyboard-up-dom.test.tsx" timestamp="2026-12-02T22:17:22.028Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.039740417">
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="schedule.list-order.38: the soft keyboard on an iPhone &gt; schedule.list-order.38: with a field in focus, the keyboard that covers the foot of what is seen and leaves the window&apos;s height is up, and down again when it goes; on Android, where the window is lowered, the same; a pinch is no keyboard" time="0.03025575">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call&apos;s pop-up, a split screen) is no keyboard once the field lets go of the focus, with nothing else taking it and the window saying nothing more" time="0.002051292">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: from one field to another with the keyboard up, the keyboard stays up and nothing that steps aside for it is told to come back" time="0.001239667">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: a field let go while the keyboard is up does not make an upright phone a short window while the keyboard goes, nor on the way down" time="0.001227167">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: on a call that left the window 30px lower, the field let go, then written in again and its keyboard put away with back (the field keeps the focus): the keyboard is down" time="0.001754792">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: the keyboard put away with back while the field keeps the focus is down, though what is seen of the window is told a fraction of a pixel under its height" time="0.000875416">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: a split screen that left a window under 480px tall and wider than tall while a field had the focus is a short window once the field lets go and the window stands" time="0.001321459">
+        </testcase>
+    </testsuite>
+</testsuites>

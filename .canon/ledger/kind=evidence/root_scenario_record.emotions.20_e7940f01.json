@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "agent_id": "CanonMigrate",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-02T22:21:18.746761Z",
+  "attachments": [
+    {
+      "case": "record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 1440×900 Esc closes the form and the row that opened it has the focus",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-browser.xml",
+      "sha256": "7bb6f2b33b70bb32870d8ee6553306d46821e13fea9bd418574d4cceb4d0ca99"
+    },
+    {
+      "case": "record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 1440×900 the head's way back, asked and left with 나가기, gives the focus to the row",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-browser.xml",
+      "sha256": "7bb6f2b33b70bb32870d8ee6553306d46821e13fea9bd418574d4cceb4d0ca99"
+    },
+    {
+      "case": "record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 390×844 Esc closes the form and the row that opened it has the focus",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-browser.xml",
+      "sha256": "7bb6f2b33b70bb32870d8ee6553306d46821e13fea9bd418574d4cceb4d0ca99"
+    },
+    {
+      "case": "record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 390×844 the head's way back, asked and left with 나가기, gives the focus to the row",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-browser.xml",
+      "sha256": "7bb6f2b33b70bb32870d8ee6553306d46821e13fea9bd418574d4cceb4d0ca99"
+    }
+  ],
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/emotion-close-focus-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "green on public/main 059999fc, re-run for the evidence 0.47 left unrecorded"
+  },
+  "evidence_sha": "14bdda34d915f21b92a115c8357a85041cca7a35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "record.emotions.20",
+  "schema": 1,
+  "staging_id": "7543b7d9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

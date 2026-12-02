@@ -1,0 +1,83 @@
+{
+  "actor": {
+    "agent_id": "CanonMigrate",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-02T22:21:25.291290Z",
+  "attachments": [
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call's pop-up, a split screen) is no keyboard once the field lets go of the focus, with nothing else taking it and the window saying nothing more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: from one field to another with the keyboard up, the keyboard stays up and nothing that steps aside for it is told to come back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a field let go while the keyboard is up does not make an upright phone a short window while the keyboard goes, nor on the way down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: on a call that left the window 30px lower, the field let go, then written in again and its keyboard put away with back (the field keeps the focus): the keyboard is down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: the keyboard put away with back while the field keeps the focus is down, though what is seen of the window is told a fraction of a pixel under its height",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a split screen that left a window under 480px tall and wider than tall while a field had the focus is a short window once the field lets go and the window stands",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-dom.xml",
+      "sha256": "3c387010d07e8c3d34e38f515e8d97c5febef63d6092abac1550d2b7b5164f9c"
+    },
+    {
+      "case": "the tab bar after a field lets go of the focus > app.tabs.34: at 411x659 the writing line pressed, the window 30px lower at the same width with no keyboard, a press where nothing takes the focus: the tab bar is back and pressed, and 캘린더 opens the calendar over the bar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-browser.xml",
+      "sha256": "7bb6f2b33b70bb32870d8ee6553306d46821e13fea9bd418574d4cceb4d0ca99"
+    },
+    {
+      "case": "the tab bar after a field lets go of the focus > app.tabs.34: on the same call the writing line pressed again, its keyboard up and then put away with back (the line keeps the focus): the tab bar is back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/canon-047/green-browser.xml",
+      "sha256": "7bb6f2b33b70bb32870d8ee6553306d46821e13fea9bd418574d4cceb4d0ca99"
+    }
+  ],
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web/test/keyboard-up-dom.test.tsx apps/web/test/tabbar-keyboard-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "green on public/main 059999fc, re-run for the evidence 0.47 left unrecorded"
+  },
+  "evidence_sha": "14bdda34d915f21b92a115c8357a85041cca7a35",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 228,
+  "scenario_id": "app.tabs.34",
+  "schema": 1,
+  "staging_id": "b4ee180c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

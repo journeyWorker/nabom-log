@@ -324,8 +324,9 @@ describe("a store that does not answer while a job runs", () => {
     await api.db.exec("ALTER TABLE journal RENAME TO journal_away");
     try {
       await expect(api.advanceJob(p.id, id)).rejects.toThrow();
-      const waiting = await as(api, p.cookie).get(`/v1/exports/${id}`);
-      expect(waiting.body.data.state).toBe("pending");
+      // the job waits for the runner (read in the store: with the journal away, a read of the person's answers with
+      // its head and cannot be made either)
+      expect((await jobsOf(p.id)).find((job) => job.id === id)?.state).toBe("pending");
       // the runner gave up on it
       await api.failJob(p.id, id);
     } finally {

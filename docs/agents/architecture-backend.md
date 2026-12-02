@@ -55,7 +55,7 @@ oqa의 결정을 그대로 쓴다(ADR 0001 결정 4).
 - **cast를 줄인다.** `as any`, `as unknown`, 타입 없는 `Object.keys/values/entries`·`JSON.parse`의 cast, 비-null 단언 `!`는 packages와 apps의 src, tools에서 쓰지 않는다(`no-unchecked-casts`).
 - **plugin은 자기 이름만 선언한다.** `definePort("<plugin>/<Name>")`과 `EventEnvelope("<plugin>/<Name>")`의 첫 마디는 그 파일이 있는 plugin 폴더의 이름이다. port 이름, collection, root operation, event type, 표 이름은 한 번만 선언한다(`plugin-owns-its-names`).
 - **route는 spec의 fold이고 URL 규칙을 따른다.** 읽기는 `GET`·`QUERY`, 쓰기는 `POST`·`PATCH`·`DELETE`, 경로는 `/v1/...`에 콜론이 없고 kebab-case, collection은 복수다. 생성한 `docs/api/operations.json`을 검사한다(`routes-follow-url-rules`).
-- **웹 문구:** 화면 문구는 `apps/web/messages/**`에만 있다. `apps/web/src`의 문자열, template, JSX 글에 한글이 있으면 안 된다(`no-raw-korean`). `연체`, `실패`, `놓쳤`, `깨졌`은 메시지와 코드에 쓰지 않는다(`copy-denylist`). `ui/*.tsx`는 400줄을 넘지 않는다(`max-component-size`).
+- **웹 문구:** 화면 문구는 `apps/web/messages/**`에만 있다. `apps/web/src`의 문자열, template, JSX 글에 한글이 있으면 안 된다(`no-raw-korean`). `연체`, `실패`, `놓쳤`, `깨졌`은 메시지와 코드에 쓰지 않는다(`copy-denylist`). `ui/*.tsx`는 400줄을 넘지 않는다(`max-component-size`). 동작 줄이기는 `shared/ui/motion`의 `useReducedMotion`으로 읽고 Motion의 것을 가져오지 않는다(`reduced-motion-followed`, D128).
 - **줄 수:** 손으로 쓴 `.ts`와 `.tsx`는 600줄을 넘지 않는다. 생성물(`*.gen.ts`)은 대상이 아니다. 기준선 파일은 없다(`max-file-lines`).
 - **language service의 문이 열려 있지 않다.** `tsconfig.json`의 plugin이 `ignoreEffectErrorsInTscExitCode`를 켜거나 gate한 진단(`floatingEffect`, `outdatedApi`, `missingEffectContext`, `missingEffectError`, `runEffectInsideEffect`, `deterministicKeys`, `schemaNumber`)을 error가 아니게 두면 실패한다(`language-service-gate`).
 - **import의 모양:** package는 `src/index.ts` 하나를 내보내고, package 안에서는 상대 `.ts` import를 쓴다.
@@ -78,7 +78,7 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 | 웹의 FSD layer | `bun run check:fsd` | `apps/web/steiger.config.ts`(steiger, 모든 규칙을 켠다). 위반이 0건이어야 한다 | 한 feature가 다른 feature를 import |
 | 생성물 | `bun run gen:check` | `tools/gen.ts --check`: 생성기 출력과 체크인된 파일을 바이트로 비교(`--root <dir>`은 다른 tree를 비교한다) | 생성기 출력과 다른 `docs/api/operations.json` |
 
-`tools/arch-check/`의 규칙 id: `no-ambient-time`, `no-effect-promise`, `no-sync-fs-outside-try`, `no-json-parse`, `effect-fn-port-methods`, `no-unchecked-casts`, `tagged-error-tags`, `effect-run-only-at-entry`, `env-only-at-entry`, `max-file-lines`, `no-silent-swallow`, `language-service-gate`, `plugin-owns-its-names`, `routes-follow-url-rules`, `no-raw-korean`, `copy-denylist`, `max-component-size`. 한 줄에 `<rule>: <path>:<line> <message>`로 나온다. exit 0은 통과, 1은 위반, 2는 검사를 돌릴 수 없음이다(분석한 TypeScript 모듈이 0개이거나 소스가 비었거나 파일이 읽히지 않을 때: 아무것도 보지 않고 통과하지 않는다).
+`tools/arch-check/`의 규칙 id: `no-ambient-time`, `no-effect-promise`, `no-sync-fs-outside-try`, `no-json-parse`, `effect-fn-port-methods`, `no-unchecked-casts`, `tagged-error-tags`, `effect-run-only-at-entry`, `env-only-at-entry`, `max-file-lines`, `no-silent-swallow`, `language-service-gate`, `plugin-owns-its-names`, `routes-follow-url-rules`, `no-raw-korean`, `copy-denylist`, `max-component-size`, `reduced-motion-followed`. 한 줄에 `<rule>: <path>:<line> <message>`로 나온다. exit 0은 통과, 1은 위반, 2는 검사를 돌릴 수 없음이다(분석한 TypeScript 모듈이 0개이거나 소스가 비었거나 파일이 읽히지 않을 때: 아무것도 보지 않고 통과하지 않는다).
 
 - `bun run check:arch --root <dir>`는 다른 tree를 검사한다. `--no-depcruise`는 구조 규칙만 돈다.
 - pack(팀의 `pack-effect-ts`)은 쓰지 않는다. 사설 registry에 있어 GitHub-hosted CI가 받을 수 없다. 같은 규칙을 이 레포의 코드(`tools/arch-check`)와 dependency-cruiser가 가진다.

@@ -79,6 +79,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `accent`(+`-foreground`) | `stone-200`, `stone-900` | `stone-800`, `stone-100` | 누름·호버 면 |
 | `destructive` | `red-700` | `red-400` | 삭제 버튼의 채움(글자는 `background`), 오류 글자 |
 | `border` | `stone-200` | `stone-800` | 구분선, 시간 선, 격자 선 |
+| `modal-edge` | `transparent` | `border` | 600px부터 가운데 뜨는 대화상자 틀의 1px 선(D127). 밝은 테마는 그림자가 가장자리를 가른다 |
 | `input` | `stone-500` | `stone-500` | 입력·선택의 가장자리, 시트 손잡이 |
 | `ring` | `green-600` | `green-400` | 포커스 링 |
 | `chart-1`~`5` | 종류의 `mark` 색 | 같다 | 할 일, 약속, 기념일, 중요일정, 고정일정 |

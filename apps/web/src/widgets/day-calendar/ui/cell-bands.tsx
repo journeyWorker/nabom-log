@@ -28,7 +28,11 @@ export function CellBands({
   readonly lanes: number;
 }) {
   return (
-    <span aria-hidden className="flex w-[calc(100%+3px)] flex-col gap-0.5 self-stretch">
+    <span
+      aria-hidden
+      data-slot="cell-bands"
+      className="flex w-[calc(100%+3px)] flex-col gap-0.5 self-stretch"
+    >
       {Array.from({ length: lanes }, (_, lane) => {
         const band = bands.find((each) => each.lane === lane);
         const starts = band?.from === day;

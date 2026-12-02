@@ -76,6 +76,12 @@ export const seedState = (today: LocalDate): MockState => {
     done("엄마랑 통화", "anniversary", d(-8)),
     dated("치과 예약 확인", "important", d(-6)),
     done("친구 생일 선물 사기", "anniversary", d(-6)),
+    /* a full day of plans the cells draw (a to-do has no place in a cell, D108): more than a tile holds, with an acorn of one done early */
+    done("동창 모임", "appointment", d(-5)),
+    done("관리비 납부", "fixed", d(-5)),
+    done("건강검진 예약", "important", d(-5)),
+    done("결혼식 축하 카드", "anniversary", d(-5)),
+    dated("독서 모임 발제", "important", d(-3), { outcome: "done", doneOn: d(-5) }),
     done("장 보기", "todo", d(-4)),
     done("도서관 책 반납", "appointment", d(-4)),
     done("영양제 챙기기", "fixed", d(-3)),

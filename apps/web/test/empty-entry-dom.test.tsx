@@ -59,12 +59,13 @@ const showsRecord = (parts: ReadonlyArray<string>): boolean =>
       /^해낸 일 [1-9]/.test(part),
   );
 
+/** A plan done on its day: an appointment, the kind a cell draws (a to-do has no place in a cell, D108). */
 const planOn = (on: string, title: string): PlanItemState => {
   const id = newId("itm");
   return {
     id,
     title,
-    category: "todo",
+    category: "appointment",
     placement: { kind: "date", on },
     outcome: "done",
     doneOn: on,

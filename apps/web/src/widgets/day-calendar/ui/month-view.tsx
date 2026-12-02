@@ -18,6 +18,7 @@ import { firstDayOf, lastDayOf, type LocalDate, type YearMonth } from "~/shared/
 import { ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { useOnline } from "~/shared/lib/window/index.ts";
 import { bandsOf, lanesOf, type Band } from "../model/bands.ts";
+import { cellEntries } from "../model/slots.ts";
 import { useReturnedStickers } from "../model/use-returned-stickers.ts";
 import { OPEN_PICK, type PickView } from "../model/selection.ts";
 import { MonthGrid } from "./month-grid.tsx";
@@ -66,7 +67,8 @@ export const MonthView = memo(function MonthView({
   useStaleMark(
     status === "success" ? firstFailure(failure, online ? undefined : "unreachable") : undefined,
   );
-  const entries = useMemo(() => datedEntries(snapshot), [snapshot]);
+  /* the cells draw no to-do (D108): every mark of the month below is made of these */
+  const entries = useMemo(() => cellEntries(datedEntries(snapshot)), [snapshot]);
   const byDay = useMemo(() => entriesByDay(entries), [entries]);
   const bands = useMemo(() => bandsOf(entries), [entries]);
   /* the bonus of every day is found once for the month, not by each cell looking through every plan of the month */

@@ -133,7 +133,12 @@ scenario(
   async () => {
     dayHolds(today, [
       plan(today, "병원", { category: "appointment" }),
-      plan(today, "책 읽기", { category: "todo", outcome: "done", doneOn: today } as never),
+      /* an event, not a to-do: a to-do has no place in a cell (D108) */
+      plan(today, "엄마 생신", {
+        category: "anniversary",
+        outcome: "done",
+        doneOn: today,
+      } as never),
     ]);
     await openApp("/calendar");
     /* the cell draws the plans twice, the places (20px) and, from 96px wide, the titles (14px): the places are what is read */
@@ -149,7 +154,7 @@ scenario(
     const circles = placesOf(cell);
     // the face and the ring of the kind, 20px, and no drawing; the done one has the sticker and the open one has none
     expect(new Set(circles.map((circle) => circle.dataset["kind"]))).toEqual(
-      new Set(["appointment", "todo"]),
+      new Set(["appointment", "anniversary"]),
     );
     for (const circle of circles) {
       expect(circle.style.width).toBe("20px");

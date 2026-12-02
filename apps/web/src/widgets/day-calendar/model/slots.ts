@@ -7,9 +7,16 @@
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import type { Category } from "~/shared/api/index.ts";
-import type { RoutineColor } from "@nabom/domain";
+import { kindOf, type RoutineColor } from "@nabom/domain";
 import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
+
+/**
+ * The plans a month's cells draw: every one but the to-dos (D108). A to-do has no circle, sticker, title, band, acorn or
+ * arrow in a cell, is not in its `+N` and not in its name; its day page still has it, and so do the numbers.
+ */
+export const cellEntries = (entries: ReadonlyArray<Entry>): ReadonlyArray<Entry> =>
+  entries.filter((entry) => kindOf(entry.category) !== "todo");
 
 export type Slot =
   | { readonly kind: "open"; readonly key: string; readonly category: Category }

@@ -47,6 +47,12 @@ const cellOf = async (day: number): Promise<HTMLElement> => {
   return screen.findByRole("button", { name: new RegExp(`^${month}월 ${day}일`) });
 };
 
+/** The sizes of the done circles a cell draws (a place's is 20px, a title's 14px). */
+const doneMarks = (cell: HTMLElement): ReadonlyArray<string> =>
+  [...cell.querySelectorAll<HTMLElement>("[data-slot=kind-circle][data-done]")].map(
+    (circle) => circle.style.width,
+  );
+
 /** The lines drawn on a cell: one segment for each lane of the month, filled when a band crosses the day. */
 const segmentsOf = (cell: HTMLElement): ReadonlyArray<HTMLElement> => [
   ...cell.querySelectorAll<HTMLElement>("span.h-1\\.5"),
@@ -127,8 +133,14 @@ describe("schedule.time-web.08: a plan over several days is a band over its cell
         m.calendar_cell_label({ month: partsOf(dayOf(7)).month, day: 7, count: 1 }),
       ),
     );
-    expect((await cellOf(5)).getAttribute("aria-label")).not.toMatch(/해낸 일/);
-    expect((await cellOf(6)).getAttribute("aria-label")).not.toMatch(/해낸 일/);
+    // the one check is one done sticker, in the last day's cell (a day ahead's name does not say it: D114): the place's
+    // 20px circle, and the 14px mark of its title, which the same cell writes instead from 96px wide
+    await waitFor(() => expect(doneMarks(last)).toEqual(["14px", "20px"]));
+    for (const day of [5, 6] as const) {
+      const cell = await cellOf(day);
+      expect(doneMarks(cell)).toEqual([]);
+      expect(cell.getAttribute("aria-label")).not.toMatch(/해낸 일/);
+    }
   });
 });
 

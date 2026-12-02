@@ -9,7 +9,7 @@
 import type { PlanItemState } from "@nabom/domain";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { addDays, monthOf, partsOf, todayOf } from "~/shared/lib/dates.ts";
+import { monthOf, partsOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import type { Band } from "~/widgets/day-calendar/model/bands.ts";
 import { lanesOn } from "~/widgets/day-calendar/model/bands.ts";
 import { tileFit, type TileMarks } from "~/widgets/day-calendar/model/slots.ts";
@@ -26,9 +26,13 @@ import { plan } from "./support/day-world.ts";
 
 useApp();
 
-const today = todayOf();
-/** Two days that are surely ahead and in this month or the next: the calendar is opened on their month. */
-const ahead = addDays(today, 2);
+/**
+ * Days fixed in the months around the run's: the 10th and 11th of the last month have surely gone by and the 10th of the
+ * next one is surely ahead, whatever day the tests run on, and each month is opened for its own.
+ */
+const LAST = shiftMonth(monthOf(todayOf()), -1);
+const NEXT = shiftMonth(monthOf(todayOf()), 1);
+const ahead = `${NEXT}-10`;
 const { month: aheadMonth, day: aheadDay } = partsOf(ahead);
 
 const accountHolds = (items: ReadonlyArray<PlanItemState>): void => {
@@ -55,8 +59,8 @@ const cellOf = async (date: string): Promise<HTMLElement> => {
 
 describe("app.calendar.38: the name of a cell says what was done only when something was and the day has come", () => {
   test("app.calendar.38: a day gone by with one of two done says 해낸 일정 1개; one with none done and a day ahead say only the plans", async () => {
-    const before = addDays(today, -1);
-    const longBefore = addDays(today, -2);
+    const before = `${LAST}-11`;
+    const longBefore = `${LAST}-10`;
     accountHolds([
       plan(before, "병원", { outcome: "done", doneOn: before } as Partial<PlanItemState>),
       plan(before, "미용실"),
@@ -64,46 +68,40 @@ describe("app.calendar.38: the name of a cell says what was done only when somet
       plan(ahead, "치과"),
     ]);
     device.viewport(390, 844);
-    await openApp(`/calendar?m=${monthOf(ahead)}`);
+    await openApp(`/calendar?m=${LAST}`);
     const { month, day } = partsOf(before);
-    const done = await cellOf(before);
-    if (monthOf(before) === monthOf(ahead))
-      expect(done.getAttribute("aria-label")).toBe(
-        `${m.calendar_cell_label({ month, day, count: 2 })}, ${m.calendar_cell_done({ count: 1 })}`,
-      );
-    const coming = await cellOf(ahead);
-    expect(coming.getAttribute("aria-label")).toBe(
+    expect((await cellOf(before)).getAttribute("aria-label")).toBe(
+      `${m.calendar_cell_label({ month, day, count: 2 })}, ${m.calendar_cell_done({ count: 1 })}`,
+    );
+    expect((await cellOf(longBefore)).getAttribute("aria-label")).toBe(
+      m.calendar_cell_label({ month, day: 10, count: 1 }),
+    );
+    await openApp(`/calendar?m=${NEXT}`);
+    expect((await cellOf(ahead)).getAttribute("aria-label")).toBe(
       m.calendar_cell_label({ month: aheadMonth, day: aheadDay, count: 1 }),
     );
-    if (monthOf(longBefore) === monthOf(ahead)) {
-      const { month: lm, day: ld } = partsOf(longBefore);
-      expect((await cellOf(longBefore)).getAttribute("aria-label")).toBe(
-        m.calendar_cell_label({ month: lm, day: ld, count: 1 }),
-      );
-    }
   });
 });
 
 describe("app.calendar.39: a wide cell writes the titles its height holds, and +N개 for the rest", () => {
   test("app.calendar.39: three plans are three titles and no +N; eight are the titles that fit and +N개 for the others", async () => {
     const eight = ["가", "나", "다", "라", "마", "바", "사", "아"];
+    const many = `${NEXT}-08`;
     accountHolds([
       ...["병원", "미용실", "은행"].map((title) => plan(ahead, title)),
-      ...eight.map((title) => plan(addDays(ahead, 7), title)),
+      ...eight.map((title) => plan(many, title)),
     ]);
     device.viewport(1440, 900);
-    await openApp(`/calendar?m=${monthOf(ahead)}`);
+    await openApp(`/calendar?m=${NEXT}`);
     const three = await cellOf(ahead);
     await waitFor(() => expect(three.textContent).toContain("은행"));
     expect(three.textContent).toContain("병원");
     expect(three.textContent).not.toMatch(/\+\d/);
-    if (monthOf(addDays(ahead, 7)) === monthOf(ahead)) {
-      const many = await cellOf(addDays(ahead, 7));
-      await waitFor(() => expect(many.textContent).toMatch(/\+\d+개/));
-      const written = eight.filter((title) => many.textContent?.includes(title)).length;
-      const more = Number(/\+(\d+)개/.exec(many.textContent ?? "")?.[1]);
-      expect(written + more).toBe(8);
-    }
+    const crowded = await cellOf(many);
+    await waitFor(() => expect(crowded.textContent).toMatch(/\+\d+개/));
+    const written = eight.filter((title) => crowded.textContent?.includes(title)).length;
+    const more = Number(/\+(\d+)개/.exec(crowded.textContent ?? "")?.[1]);
+    expect(written + more).toBe(8);
     // the height a wide tile of the calendar tab has at 1440 (145px) with the routines' line holds four titles
     expect(tileFit(145, marks({ dots: true })).lines).toBe(4);
     expect(m.calendar_more_places({ count: 1 })).toBe("+1개");

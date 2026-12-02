@@ -62,14 +62,40 @@ export const openerState =
     [HANDED]: id,
   });
 
+/** The entry whose handed opener was taken (the screen and the app's frame both look, at one arrival): it is taken once. */
+let handedTaken: string | undefined;
+
+/**
+ * The handed opener is the arrival's, not the entry's: once taken it is let go of the entry's state (the entry is put
+ * back without it), so coming back to the entry from another screen, or reloading it, does not give the focus again
+ * (review arch-7r3-01).
+ */
+const letGoOfHanded = (router: ReturnType<typeof useRouter>): void => {
+  const { href, state } = router.history.location;
+  if (!(HANDED in state)) return;
+  router.history.replace(
+    href,
+    Object.fromEntries(Object.entries(state).filter(([key]) => key !== HANDED)),
+    { ignoreBlocker: true },
+  );
+  router.history.flush();
+};
+
 /** Looks for the opener of the entry the router is on; gives it the focus when it is drawn (a screen is given about a second to draw it). Returns the way to stop looking. */
 const restore = (router: ReturnType<typeof useRouter>): (() => void) | undefined => {
   const here = router.state.location.state;
   const kept =
     remembered !== undefined && remembered.entry === here.__TSR_key ? remembered.id : undefined;
-  const handed = HANDED in here ? here[HANDED] : undefined;
+  const handed =
+    kept === undefined && HANDED in here && here.__TSR_key !== handedTaken
+      ? here[HANDED]
+      : undefined;
   const id = kept ?? (typeof handed === "string" ? handed : undefined);
   if (id === undefined) return undefined;
+  if (kept === undefined) {
+    handedTaken = here.__TSR_key;
+    letGoOfHanded(router);
+  }
   let frame = 0;
   let tries = 0;
   const find = (): void => {

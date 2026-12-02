@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "EmotionMore",
+    "role": "implementer",
+    "session_id": "emotion-more"
+  },
+  "at": "2026-12-02T07:23:56.799193Z",
+  "attachments": [
+    {
+      "case": "rain or snow expected for an outdoor plan > weather.rain.01: a chance of 70% in the hours of a plan at 14:00 to 16:00 is a notice, and the same chance at 18:00 is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "rain or snow expected for an outdoor plan > weather.rain.01: a chance of 70% in the hours of a plan at 14:00 to 16:00 is a notice, and the same chance at 18:00 is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "rain or snow expected for an outdoor plan > weather.rain.01: a chance of 70% in the hours of a plan at 14:00 to 16:00 is a notice, and the same chance at 18:00 is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    }
+  ],
+  "code_tree": "611fb27f776e63f3162c582efb5c30ff3f843fad",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more/green-1.xml,.evidence/emotion-more/green-2.xml,.evidence/emotion-more/green-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row at 82ed05f3 on the affected files (31 files, 252 tests): the four emotion-more files and the API, domain and web tests of the emotions, the restore, the export and the growth tab"
+  },
+  "evidence_sha": "82ed05f3051b34896a422ac1ff34e8e25f18cf38",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 33,
+  "scenario_id": "weather.rain.01",
+  "schema": 1,
+  "staging_id": "84a474fe",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

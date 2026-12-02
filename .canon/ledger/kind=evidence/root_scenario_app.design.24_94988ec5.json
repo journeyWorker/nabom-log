@@ -1,0 +1,384 @@
+{
+  "actor": {
+    "agent_id": "EmotionMore",
+    "role": "implementer",
+    "session_id": "emotion-more"
+  },
+  "at": "2026-12-02T07:23:56.799193Z",
+  "attachments": [
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a plan's detail is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a someday plan is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a rest is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new access key is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: export is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: import is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a report is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the settings is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the emotions is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the routines is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the access keys is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the sent reports is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the invites is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the rejected records is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a plan's detail is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a someday plan is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a rest is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new access key is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: export is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: import is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a report is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the settings is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the emotions is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the routines is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the access keys is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the sent reports is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the invites is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the rejected records is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a plan's detail is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a someday plan is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a rest is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new access key is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: export is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: import is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a report is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the settings is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the emotions is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the routines is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the access keys is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the sent reports is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the invites is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the rejected records is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    }
+  ],
+  "code_tree": "611fb27f776e63f3162c582efb5c30ff3f843fad",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more/green-1.xml,.evidence/emotion-more/green-2.xml,.evidence/emotion-more/green-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row at 82ed05f3 on the affected files (31 files, 252 tests): the four emotion-more files and the API, domain and web tests of the emotions, the restore, the export and the growth tab"
+  },
+  "evidence_sha": "82ed05f3051b34896a422ac1ff34e8e25f18cf38",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 489,
+  "scenario_id": "app.design.24",
+  "schema": 1,
+  "staging_id": "4843ffcf",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

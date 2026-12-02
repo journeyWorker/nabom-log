@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-02T05:53:40.925388Z",
+  "change_id": "calendar-hide-todo",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "달력 칸에서 할 일 빼기",
+  "title": "calendar-hide-todo"
+}

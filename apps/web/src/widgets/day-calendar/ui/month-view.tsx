@@ -92,10 +92,14 @@ export const MonthView = memo(function MonthView({
     }
     return result;
   }, [record.days, emotions.byId]);
-  /* a month whose plans, routine stickers or day records could not be read says so, with a way to read again */
-  const failed = monthReadFailed(status, routine.status, record.status);
+  /* a month whose plans, routine stickers or day records could not be read says so, with a way to read again; with no
+     connection a month the device has no plans of cannot be read either, so it says so from the moment it is drawn,
+     not as a grid of empty tiles while its scroll stops and its read fails (nothing is waited for offline) */
+  const unseen = !online && status === "pending";
+  const failed = unseen || monthReadFailed(status, routine.status, record.status);
   const retry = (): void => {
     const again = [refetch, routine.refetch, record.refetch];
+    if (unseen) void refetch();
     for (const index of failedIndexes(status, routine.status, record.status)) again[index]?.();
   };
   /* a cell is drawn once, with everything it holds: its plans, its routine dots, its holidays and its records (the moods and the photos) come together, so nothing arrives after the cell (D40). A read that failed is not waited for, and offline there is nothing to wait for */

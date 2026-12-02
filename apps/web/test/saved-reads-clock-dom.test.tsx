@@ -3,8 +3,8 @@
  * The device's copy of the reads, and a device whose clock is behind the one it read with (QA 2026.12.02-2, P1-2: with
  * the phone's clock five minutes or an hour back, a to-do put on a day, one thrown away and a plan deleted were back
  * where they were once the app was opened again, though the server had them right). The copy is ordered by how far the
- * person's journal had reached when each read was asked, and a read brought back from it is asked again, whatever the
- * clocks say.
+ * person's journal had reached when each read was made, and a read brought back from it is never fresher than now:
+ * whatever the clocks say, one the journal went past is asked again.
  */
 import { afterEach, expect, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
@@ -99,9 +99,10 @@ scenario(
   async () => {
     await seenOnSomeday();
     clockGoesBackAnHour();
-    // the to-do is thrown away on another device meanwhile
+    // the to-do is thrown away on another device meanwhile: a write, so the server's journal goes one further
     const state = mockState();
     state.items = state.items.filter((each) => each.title !== SHOES);
+    state.head += 1;
 
     await openApp("/someday");
     await waitFor(() => expect(onSomeday()).toBeNull(), { timeout: 4000 });

@@ -616,3 +616,58 @@ Feature: schedule list-order
     Given 1440×640 하루 목록을 마지막 줄의 아래 끝이 보이는 곳의 아래 끝보다 80px 위에 오도록 스크롤했다
     When 오른쪽 언젠가 줄의 날짜에 놓기를 눌러 든다
     Then 끝에 놓기는 마지막 줄의 아래 끝 다음에 서서 그 줄을 덮지 않고 마지막 줄과 끝에 놓기가 모두 보이는 곳 안에 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T02:20:29Z","actor":{"agent_id":"Fix024","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.61
+  Scenario: 읽기만 하는 두 창 중 한 창이 다른 기기의 쓰기 뒤에 다시 읽어 남긴 날은 그 전에 읽은 창이 나중에 저장해도 덮이지 않고 연결 없이 연 앱에 그 쓰기가 보인다
+    Given 같은 기기에서 연결된 채 오늘을 보고 기기에 남긴 뒤, 아무것도 쓰지 않은 창 하나가 그 복사본을 가지고 열려 있다
+    When 다른 기기가 '방 정리'를 함으로 바꾸고, 앱을 다시 열어 오늘을 읽어 남긴 뒤 열려 있던 창이 자기 읽기를 저장하고, 앱을 연결 없이 연다
+    Then 연결 없이 연 오늘에서 '방 정리'는 함이다
+
+  # canon: {"schema":1,"at":"2026-12-02T02:20:35Z","actor":{"agent_id":"Fix024","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.62
+  Scenario: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다
+    Given 같은 기기에서 연결된 채 오늘을 보고 기기에 남긴 뒤, 창 하나가 그 복사본을 가지고 열려 있다
+    When 앱에서 '방 정리'를 함으로 바꿔 기기에 남기고, 다른 기기가 오늘에 '택배 찾기'를 더한 뒤 열려 있던 창이 오늘의 일정을 다시 읽어 저장하고, 앱을 연결 없이 연다
+    Then 연결 없이 연 오늘에 '택배 찾기'가 있고 '방 정리'는 함이다
+
+  # canon: {"schema":1,"at":"2026-12-02T02:20:41Z","actor":{"agent_id":"Fix024","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F7
+  @schedule.list-order.63
+  Scenario: 연결 없이 연 앱은 연결이 돌아오면 그사이 다른 기기의 쓰기로 뒤처진 일정 읽기만 다시 묻고 공휴일과 프로필은 다시 묻지 않는다
+    Given 연결된 채 오늘을 보고 기기에 남겼고, 그 뒤 다른 기기가 '방 정리'를 함으로 바꿨다
+    When 앱을 연결 없이 열고 오늘의 '방 정리'가 아직 안 함인 것을 본 뒤 연결이 돌아온다
+    Then 오늘의 '방 정리'가 함이 되고, 그사이 누가 로그인했는지는 물었지만 공휴일과 프로필은 다시 묻지 않았다
+
+  # canon: {"schema":1,"at":"2026-12-02T02:20:46Z","actor":{"agent_id":"Fix024","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F7
+  @schedule.list-order.64
+  Scenario: 방금 본 앱을 다시 열면 그사이 저널이 그대로일 때 남은 읽기를 다시 묻지 않고 누가 로그인했는지만 묻고, 다른 기기가 쓴 뒤에 열면 일정 읽기만 다시 묻는다
+    Given 연결된 채 오늘을 보고 기기에 남겼다
+    When 바로 앱을 다시 열고, 그 뒤 다른 기기가 오늘에 '택배 찾기'를 더한 다음 앱을 한 번 더 연다
+    Then 첫 번째로 다시 열 때는 누가 로그인했는지만 묻고 일정·공휴일·프로필은 묻지 않으며, 두 번째에는 일정을 다시 물어 '택배 찾기'가 보이고 공휴일과 프로필은 묻지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-02T02:20:51Z","actor":{"agent_id":"Fix024","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:edge
+  @flow:day-list-order.F7
+  @schedule.list-order.65
+  Scenario: 그 사람의 읽기 답에는 읽기를 만들 때의 journal head가 실리고 그 head까지의 쓰기를 모두 담으며 누구의 것도 아닌 읽기에는 head가 없다
+    Given 로그인한 사람이 있고 그 사람의 journal이 있다
+    When 그 사람이 일정을 읽고, 다른 기기에서 일정 하나를 쓴 뒤 다시 읽고, 누가 로그인했는지 묻고, 로그인 없이 상태를 묻는다
+    Then 각 읽기의 meta.head는 그때 그 사람의 journal 끝이고 쓴 뒤의 읽기는 그 쓰기를 담으며, 다른 사람의 읽기는 그 사람의 head를, 로그인 없는 상태에는 head가 없다

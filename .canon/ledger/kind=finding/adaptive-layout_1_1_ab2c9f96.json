@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:03:50.945425Z",
+  "change_id": "adaptive-layout",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "disposition": "open",
+  "file_ref": "apps/web/src/widgets/app-shell/ui/tab-bar.tsx:168-183",
+  "kind": "finding",
+  "review_id": "01M8VA5RTVP9739CW52YHWT7EA",
+  "reviewed_sha": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "reviewer": "Review027",
+  "round": 1,
+  "scenario_ids": [
+    "app.layout.19"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "note",
+  "summary": "[구조] Rail still declares covered prop and inert={covered} after AppShell removed covered={asDialog} from where=\"side\", leaving a dead prop.",
+  "worktree_dirty": false
+}

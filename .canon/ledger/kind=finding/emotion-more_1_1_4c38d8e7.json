@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:03:45.396989Z",
+  "change_id": "emotion-more",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/ui/add-line.tsx:51-74",
+  "kind": "finding",
+  "review_id": "01M8VA6G0JD0R0EN15WHNZR2R8",
+  "reviewed_sha": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "reviewer": "Review027",
+  "round": 1,
+  "scenario_ids": [
+    "record.emotions.15"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "note",
+  "summary": "[정합성] AddLine does not reset wrote=false when onAdd returns false (or when form-opening callers cancel), so a later +1 background sync row can spuriously trigger a 150ms slide.",
+  "worktree_dirty": false
+}

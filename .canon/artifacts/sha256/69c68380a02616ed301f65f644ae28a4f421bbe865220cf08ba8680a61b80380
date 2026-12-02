@@ -1,0 +1,1939 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="14" errors="0" time="21.119362749">
+    <testsuite name="apps/api/test/emotion-more.test.ts" timestamp="2026-12-02T07:13:51.830Z" hostname="journeyMac16.local" tests="8" failures="8" errors="0" skipped="0" time="3.200962833">
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F1: fourteen to choose from &gt; record.emotions.01: an account that never added an emotion has fourteen, 즐거움 ninth, and 즐거움 becomes the day&apos;s mood" time="0.143778875">
+            <system-out>
+[16:13:36.625] INFO (#36) http.span=78ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:36.675] INFO (#46) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(4) ] to deeply equal [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(10) ]" type="AssertionError">
+AssertionError: expected [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(4) ] to deeply equal [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(10) ]
+
+- Expected
++ Received
+
+@@ -5,12 +5,6 @@
+    &quot;여유로움&quot;,
+    &quot;열정가득&quot;,
+    &quot;설렘&quot;,
+    &quot;피곤함&quot;,
+    &quot;속상함&quot;,
+-   &quot;즐거움&quot;,
+-   &quot;화남&quot;,
+-   &quot;우울함&quot;,
+-   &quot;생각많음&quot;,
+-   &quot;무념무상&quot;,
+-   &quot;불안함&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:70:43
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F2: an account from before the six &gt; record.emotions.05: the order, the hidden 피곤함 and the name 뿌듯 stay, and the six come after them all" time="0.124170459">
+            <system-out>
+[16:13:36.724] INFO (#49) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:36.803] INFO (#53) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ Array(8) ] to deeply equal [ …(14) ]" type="AssertionError">
+AssertionError: expected [ Array(8) ] to deeply equal [ …(14) ]
+
+- Expected
++ Received
+
+@@ -37,36 +37,6 @@
+    {
+      &quot;hidden&quot;: false,
+      &quot;name&quot;: &quot;속상함&quot;,
+      &quot;order&quot;: 8,
+    },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;즐거움&quot;,
+-     &quot;order&quot;: 9,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;화남&quot;,
+-     &quot;order&quot;: 10,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;우울함&quot;,
+-     &quot;order&quot;: 11,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;생각많음&quot;,
+-     &quot;order&quot;: 12,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;무념무상&quot;,
+-     &quot;order&quot;: 13,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;불안함&quot;,
+-     &quot;order&quot;: 14,
+-   },
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:95:29
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F2: an account from before the six &gt; record.emotions.06: after 산책 and 카페 (9 and 10) the six are eleventh to sixteenth, and one added now comes after them" time="0.082555292">
+            <system-out>
+[16:13:36.842] INFO (#54) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:36.886] INFO (#58) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ …(10) ] to deeply equal [ …(16) ]" type="AssertionError">
+AssertionError: expected [ …(10) ] to deeply equal [ …(16) ]
+
+- Expected
++ Received
+
+@@ -47,36 +47,6 @@
+    {
+      &quot;hidden&quot;: false,
+      &quot;name&quot;: &quot;카페&quot;,
+      &quot;order&quot;: 10,
+    },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;즐거움&quot;,
+-     &quot;order&quot;: 11,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;화남&quot;,
+-     &quot;order&quot;: 12,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;우울함&quot;,
+-     &quot;order&quot;: 13,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;생각많음&quot;,
+-     &quot;order&quot;: 14,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;무념무상&quot;,
+-     &quot;order&quot;: 15,
+-   },
+-   {
+-     &quot;hidden&quot;: false,
+-     &quot;name&quot;: &quot;불안함&quot;,
+-     &quot;order&quot;: 16,
+-   },
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:112:29
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F2: an account from before the six &gt; record.emotions.08: an account that had added its own 화남 has two 화남, and either can be chosen" time="0.078742083">
+            <system-out>
+[16:13:36.926] INFO (#59) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:36.965] INFO (#63) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ Array(1) ] to deeply equal ArrayContaining{…}" type="AssertionError">
+AssertionError: expected [ Array(1) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+  [
+    &quot;emo_01a210a5-538a-791a-8947-0a4fe44820bf&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000010&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:133:78
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F2: an account from before the six &gt; record.emotions.09: a file exported before the six is restored whole, its 산책 before the six" time="0.70139175">
+            <system-out>
+[16:13:37.002] INFO (#64) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.057] INFO (#68) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.095] INFO (#77) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.130] INFO (#83) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.160] INFO (#87) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.340] INFO (#185) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-5391-7ea0-892c-d271aa44949f/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.374] INFO (#186) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.435] INFO (#190) http.span=53ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.481] INFO (#208) http.span=45ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-5395-701f-8fec-d822724687a9/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.648] INFO (#304) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:13:37.667] INFO (#309) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(5) ] to deeply equal [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(11) ]" type="AssertionError">
+AssertionError: expected [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(5) ] to deeply equal [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(11) ]
+
+- Expected
++ Received
+
+@@ -6,12 +6,6 @@
+    &quot;열정가득&quot;,
+    &quot;설렘&quot;,
+    &quot;피곤함&quot;,
+    &quot;속상함&quot;,
+    &quot;산책&quot;,
+-   &quot;즐거움&quot;,
+-   &quot;화남&quot;,
+-   &quot;우울함&quot;,
+-   &quot;생각많음&quot;,
+-   &quot;무념무상&quot;,
+-   &quot;불안함&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:167:61
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F3: the six are changed like any other &gt; record.emotions.10: 불안함 hidden leaves the choice and comes back, 무념무상 renamed 무념 is 무념 on its day, and a name of nine is not saved" time="0.135274542">
+            <system-out>
+[16:13:37.702] INFO (#310) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.754] INFO (#314) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:37.781] INFO (#318) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000014/hide&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:37.802] INFO (#322) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+            <failure message="expected 404 to be 409 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/test/emotion-more.test.ts:177:57
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F3: the six are changed like any other &gt; record.emotions.12: an order sent by a copy that knows only the eight puts 설렘 first and leaves the six at the end; an order that names one twice is refused" time="0.119750666">
+            <system-out>
+[16:13:37.868] INFO (#326) http.span=64ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:37.922] INFO (#330) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/reorder&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ …(8) ] to deeply equal [ …(14) ]" type="AssertionError">
+AssertionError: expected [ …(8) ] to deeply equal [ …(14) ]
+
+- Expected
++ Received
+
+@@ -5,12 +5,6 @@
+    &quot;emo_00000000-0000-7000-8000-000000000003&quot;,
+    &quot;emo_00000000-0000-7000-8000-000000000004&quot;,
+    &quot;emo_00000000-0000-7000-8000-000000000005&quot;,
+    &quot;emo_00000000-0000-7000-8000-000000000007&quot;,
+    &quot;emo_00000000-0000-7000-8000-000000000008&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000009&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000010&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000011&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000012&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000013&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000014&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:204:35
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more.test.ts" name="emotion-more F4: where the six are seen &gt; record.emotions.13: the month counts 우울함&apos;s days, a hidden one&apos;s too, and a tie goes to 산책 that stood before the six" time="0.778109667">
+            <system-out>
+[16:13:37.982] INFO (#334) http.span=58ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:38.184] INFO (#338) http.span=186ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-02/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:38.214] INFO (#342) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-03/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:38.247] INFO (#346) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-04/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:38.277] INFO (#350) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-05/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:38.480] INFO (#354) http.span=202ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-06/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:38.610] INFO (#358) http.span=127ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-07/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:13:38.665] INFO (#362) http.span=53ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000011/hide&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:13:38.700] INFO (#366) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ { …(2) } ] to deeply equal ArrayContaining{…}" type="AssertionError">
+AssertionError: expected [ { …(2) } ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+  [
+    {
+      &quot;days&quot;: 2,
+      &quot;emotionId&quot;: &quot;emo_01a210a5-53a1-73da-88f4-a0b951401ca6&quot;,
+    },
+-   {
+-     &quot;days&quot;: 2,
+-     &quot;emotionId&quot;: &quot;emo_00000000-0000-7000-8000-000000000011&quot;,
+-   },
+-   {
+-     &quot;days&quot;: 2,
+-     &quot;emotionId&quot;: &quot;emo_00000000-0000-7000-8000-000000000009&quot;,
+-   },
+  ]
+
+ ❯ apps/api/test/emotion-more.test.ts:240:23
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-faces.test.ts" timestamp="2026-12-02T07:13:51.834Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="0.005755875">
+        <testcase classname="apps/web/test/emotion-faces.test.ts" name="emotion-more F1: the pictures of the six &gt; record.emotions.04: the six faces are drawn the way the eight are: a 256px round face with clear corners and a 96px head for a cell, in the order of the list" time="0.004982042">
+            <failure message="expected [ …(8) ] to have a length of 14 but got 8" type="AssertionError">
+AssertionError: expected [ …(8) ] to have a length of 14 but got 8
+
+- Expected
++ Received
+
+- 14
++ 8
+
+ ❯ apps/web/test/emotion-faces.test.ts:21:26
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-dom.test.tsx" timestamp="2026-12-02T07:13:51.834Z" hostname="journeyMac16.local" tests="4" failures="4" errors="0" skipped="0" time="17.90718975">
+        <testcase classname="apps/web/test/emotion-more-dom.test.tsx" name="record.emotions.02: the choice has fourteen faces, 즐거움 ninth as Ttottungi&apos;s face, and 즐거움 chosen is the face of today&apos;s cell &gt; record.emotions.02: the choice has fourteen faces, 즐거움 ninth as Ttottungi&apos;s face, and 즐거움 chosen is the face of today&apos;s cell" time="5.794452958">
+            <failure message="expected [ &lt;button …(10)&gt;…(2)&lt;/button&gt;, …(7) ] to have a length of 14 but got 8" type="AssertionError">
+AssertionError: expected [ &lt;button …(10)&gt;…(2)&lt;/button&gt;, …(7) ] to have a length of 14 but got 8
+
+- Expected
++ Received
+
+- 14
++ 8
+
+ ❯ apps/web/test/emotion-more-dom.test.tsx:46:20
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-dom.test.tsx" name="record.emotions.03: when the server answers that 즐거움 is not in the list, the choice goes back to the server&apos;s and says why &gt; record.emotions.03: when the server answers that 즐거움 is not in the list, the choice goes back to the server&apos;s and says why" time="0.7421745">
+            <failure message="Unable to find an accessible element with the role &quot;radio&quot; and name &quot;즐거움, 14개 중 9번째&quot;
+
+Here are the accessible roles:
+
+  radio:
+
+  Name &quot;뿌듯함, 8개 중 1번째&quot;:
+  &lt;button
+    aria-checked=&quot;true&quot;
+    aria-label=&quot;뿌듯함, 8개 중 1번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;checked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+  /&gt;
+
+  Name &quot;행복해, 8개 중 2번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;행복해, 8개 중 2번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000002&quot;
+  /&gt;
+
+  Name &quot;평온함, 8개 중 3번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;평온함, 8개 중 3번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000003&quot;
+  /&gt;
+
+  Name &quot;여유로움, 8개 중 4번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;여유로움, 8개 중 4번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000004&quot;
+  /&gt;
+
+  Name &quot;열정가득, 8개 중 5번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;열정가득, 8개 중 5번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000005&quot;
+  /&gt;
+
+  Name &quot;설렘, 8개 중 6번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;설렘, 8개 중 6번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000006&quot;
+  /&gt;
+
+  Name &quot;피곤함, 8개 중 7번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;피곤함, 8개 중 7번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000007&quot;
+  /&gt;
+
+  Name &quot;속상함, 8개 중 8번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;속상함, 8개 중 8번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000008&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;div
+  aria-label=&quot;대표 감정&quot;
+  aria-required=&quot;false&quot;
+  class=&quot;outline-none w-full&quot;
+  dir=&quot;ltr&quot;
+  role=&quot;radiogroup&quot;
+  style=&quot;outline: medium;&quot;
+  tabindex=&quot;0&quot;
+&gt;
+  &lt;div
+    class=&quot;grid w-full grid-cols-4 gap-2 px-1 py-2 sm:grid-cols-5&quot;
+  &gt;
+    &lt;button
+      aria-checked=&quot;true&quot;
+      aria-label=&quot;뿌듯함, 8개 중 1번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;checked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-1.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        뿌듯함
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;행복해, 8개 중 2번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;unchecked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000002&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-2.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        행복해
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;평온함, 8개 중 3번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;unchecked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000003&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-3.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        평온함
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;여유로움, 8개 중 4번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;unchecked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000004&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-4.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        여유로움
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;열정가득, 8개 중 5번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;radio&quot; and name &quot;즐거움, 14개 중 9번째&quot;
+
+Here are the accessible roles:
+
+  radio:
+
+  Name &quot;뿌듯함, 8개 중 1번째&quot;:
+  &lt;button
+    aria-checked=&quot;true&quot;
+    aria-label=&quot;뿌듯함, 8개 중 1번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;checked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+  /&gt;
+
+  Name &quot;행복해, 8개 중 2번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;행복해, 8개 중 2번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000002&quot;
+  /&gt;
+
+  Name &quot;평온함, 8개 중 3번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;평온함, 8개 중 3번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000003&quot;
+  /&gt;
+
+  Name &quot;여유로움, 8개 중 4번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;여유로움, 8개 중 4번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000004&quot;
+  /&gt;
+
+  Name &quot;열정가득, 8개 중 5번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;열정가득, 8개 중 5번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000005&quot;
+  /&gt;
+
+  Name &quot;설렘, 8개 중 6번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;설렘, 8개 중 6번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000006&quot;
+  /&gt;
+
+  Name &quot;피곤함, 8개 중 7번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;피곤함, 8개 중 7번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000007&quot;
+  /&gt;
+
+  Name &quot;속상함, 8개 중 8번째&quot;:
+  &lt;button
+    aria-checked=&quot;false&quot;
+    aria-label=&quot;속상함, 8개 중 8번째&quot;
+    class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+    data-radix-collection-item=&quot;&quot;
+    data-slot=&quot;choice-card&quot;
+    data-state=&quot;unchecked&quot;
+    role=&quot;radio&quot;
+    tabindex=&quot;-1&quot;
+    type=&quot;button&quot;
+    value=&quot;emo_00000000-0000-7000-8000-000000000008&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;div
+  aria-label=&quot;대표 감정&quot;
+  aria-required=&quot;false&quot;
+  class=&quot;outline-none w-full&quot;
+  dir=&quot;ltr&quot;
+  role=&quot;radiogroup&quot;
+  style=&quot;outline: medium;&quot;
+  tabindex=&quot;0&quot;
+&gt;
+  &lt;div
+    class=&quot;grid w-full grid-cols-4 gap-2 px-1 py-2 sm:grid-cols-5&quot;
+  &gt;
+    &lt;button
+      aria-checked=&quot;true&quot;
+      aria-label=&quot;뿌듯함, 8개 중 1번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;checked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-1.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        뿌듯함
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;행복해, 8개 중 2번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;unchecked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000002&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-2.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        행복해
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;평온함, 8개 중 3번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;unchecked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000003&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-3.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        평온함
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;여유로움, 8개 중 4번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant ease-out active:scale-[0.97] data-[state=checked]:selected-mark motion-reduce:transition-none&quot;
+      data-radix-collection-item=&quot;&quot;
+      data-slot=&quot;choice-card&quot;
+      data-state=&quot;unchecked&quot;
+      role=&quot;radio&quot;
+      tabindex=&quot;-1&quot;
+      type=&quot;button&quot;
+      value=&quot;emo_00000000-0000-7000-8000-000000000004&quot;
+    &gt;
+      &lt;span
+        aria-hidden=&quot;true&quot;
+        class=&quot;flex items-center justify-center&quot;
+      &gt;
+        &lt;img
+          alt=&quot;&quot;
+          class=&quot;size-target shrink-0 rounded-full object-cover&quot;
+          draggable=&quot;false&quot;
+          src=&quot;/apps/web/src/shared/brand/characters/emotion-4.webp&quot;
+        /&gt;
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;w-full truncate text-center text-label group-data-[state=checked]/card:font-bold&quot;
+      &gt;
+        여유로움
+      &lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      aria-checked=&quot;false&quot;
+      aria-label=&quot;열정가득, 8개 중 5번째&quot;
+      class=&quot;min-h-target cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring group/card flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface bg-tile px-1 py-2 transition-transform duration-instant...
+ ❯ Object.getElementError node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ joyRadio apps/web/test/emotion-more-dom.test.tsx:35:25
+ ❯ apps/web/test/emotion-more-dom.test.tsx:73:22
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-dom.test.tsx" name="record.emotions.11: 생각많음 in the list to change has its name and no emoji to type, and a name of nine is not saved &gt; record.emotions.11: 생각많음 in the list to change has its name and no emoji to type, and a name of nine is not saved" time="5.59645725">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;생각많음 고치기&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-instant ease-out motion-reduce:transition-none min-h-row flex-row items-center gap-2 rounded-cont...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-instant ease-out motion-reduce:transition-none min-h-row flex-row items-center gap-2 rounded-cont..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;생각많음 고치기&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-instant ease-out motion-reduce:transition-none min-h-row flex-row items-center gap-2 rounded-cont...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-instant ease-out motion-reduce:transition-none min-h-row flex-row items-center gap-2 rounded-cont...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ apps/web/test/emotion-more-dom.test.tsx:90:20
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-dom.test.tsx" name="record.emotions.14: a month with a day of 우울함, hidden since, has 우울함&apos;s face and its day in the growth tab&apos;s moods &gt; record.emotions.14: a month with a day of 우울함, hidden since, has 우울함&apos;s face and its day in the growth tab&apos;s moods" time="5.770276291">
+            <failure message="Unable to find an element with the text: 감정 분포. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;main
+          class=&quot;flex w-full flex-col gap-4 pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+            &gt;
+              &lt;h1
+                aria-label=&quot;2026년 12월&quot;
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                12월
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex shrink-0 items-center gap-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                &gt;
+                  &lt;button
+                    aria-label=&quot;이전 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M15 5L8 12L15 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                  &lt;button
+                    aria-label=&quot;다음 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M9 5L16 12L9 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;a
+                  aria-label=&quot;설정&quot;
+                  class=&quot;inline-flex size-target shrink-0 items-center justify-center rounded-full text-foreground data-[status=active]:bg-accent&quot;
+                  data-opener=&quot;settings&quot;
+                  href=&quot;/settings&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;24&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+  ...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;main
+          class=&quot;flex w-full flex-col gap-4 pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+            &gt;
+              &lt;h1
+                aria-label=&quot;2026년 12월&quot;
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                12월
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex shrink-0 items-center gap-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                &gt;
+                  &lt;button
+                    aria-label=&quot;이전 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M15 5L8 12L15 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                  &lt;button
+                    aria-label=&quot;다음 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M9 5L16 12L9 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;a
+                  aria-label=&quot;설정&quot;
+                  class=&quot;inline-flex size-target shrink-0 items-center justify-center rounded-full text-foreground data-[status=active]:bg-accent&quot;
+                  data-opener=&quot;settings&quot;
+                  href=&quot;/settings&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;24&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+  ..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element with the text: 감정 분포. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;main
+          class=&quot;flex w-full flex-col gap-4 pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+            &gt;
+              &lt;h1
+                aria-label=&quot;2026년 12월&quot;
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                12월
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex shrink-0 items-center gap-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                &gt;
+                  &lt;button
+                    aria-label=&quot;이전 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M15 5L8 12L15 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                  &lt;button
+                    aria-label=&quot;다음 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M9 5L16 12L9 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;a
+                  aria-label=&quot;설정&quot;
+                  class=&quot;inline-flex size-target shrink-0 items-center justify-center rounded-full text-foreground data-[status=active]:bg-accent&quot;
+                  data-opener=&quot;settings&quot;
+                  href=&quot;/settings&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;24&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+  ...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;main
+          class=&quot;flex w-full flex-col gap-4 pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+            &gt;
+              &lt;h1
+                aria-label=&quot;2026년 12월&quot;
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-display py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                12월
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex shrink-0 items-center gap-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                &gt;
+                  &lt;button
+                    aria-label=&quot;이전 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M15 5L8 12L15 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                  &lt;button
+                    aria-label=&quot;다음 달&quot;
+                    class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                    data-slot=&quot;button&quot;
+                    type=&quot;button&quot;
+                  &gt;
+                    &lt;svg
+                      aria-hidden=&quot;true&quot;
+                      focusable=&quot;false&quot;
+                      height=&quot;24&quot;
+                      viewBox=&quot;0 0 24 24&quot;
+                      width=&quot;24&quot;
+                      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                    &gt;
+                      &lt;g
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        stroke-linecap=&quot;round&quot;
+                        stroke-linejoin=&quot;round&quot;
+                        stroke-width=&quot;2&quot;
+                      &gt;
+                        &lt;path
+                          d=&quot;M9 5L16 12L9 19&quot;
+                        /&gt;
+                      &lt;/g&gt;
+                    &lt;/svg&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;a
+                  aria-label=&quot;설정&quot;
+                  class=&quot;inline-flex size-target shrink-0 items-center justify-center rounded-full text-foreground data-[status=active]:bg-accent&quot;
+                  data-opener=&quot;settings&quot;
+                  href=&quot;/settings&quot;
+                &gt;
+                  &lt;svg
+                    aria-hidden=&quot;true&quot;
+                    focusable=&quot;false&quot;
+                    height=&quot;24&quot;
+                    viewBox=&quot;0 0 24 24&quot;
+  ...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ apps/web/test/emotion-more-dom.test.tsx:124:32
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/emotion-more.test.ts" timestamp="2026-12-02T07:13:51.837Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="0.005454291">
+        <testcase classname="packages/domain/test/emotion-more.test.ts" name="emotion-more F2: a record from before the six, folded again &gt; record.emotions.07: folding a journal from before the six gives the emotions its stored rows give, the six after 산책 and 카페" time="0.004624042">
+            <failure message="emotionsOf is not a function" type="TypeError">
+TypeError: emotionsOf is not a function
+ ❯ packages/domain/test/emotion-more.test.ts:44:56
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

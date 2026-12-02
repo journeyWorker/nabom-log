@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "agent_id": "EmotionMore",
+    "role": "implementer",
+    "session_id": "emotion-more"
+  },
+  "at": "2026-12-02T07:23:56.799193Z",
+  "attachments": [
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: Burst is twelve pieces by default, three for a sticker, aria-hidden, takes no press, and is gone within 1.2s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: StickerStick that lands has a burst of three; one that does not, and a calendar cell's, has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: the circle that is pressed to stick has no grey face round it, on the day's plans and on the routines",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-1.xml",
+      "sha256": "b3c3c69ce6e2ed4c2b9ca1e41a1250b521cc4521cf872e241f3a44a17f1d36e3"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: Burst is twelve pieces by default, three for a sticker, aria-hidden, takes no press, and is gone within 1.2s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: StickerStick that lands has a burst of three; one that does not, and a calendar cell's, has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: the circle that is pressed to stick has no grey face round it, on the day's plans and on the routines",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-2.xml",
+      "sha256": "a92bf9447b5665b8ceb6da4e1e0e47da4e8837319fae6f13bfe9a0798e4bf0e4"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: Burst is twelve pieces by default, three for a sticker, aria-hidden, takes no press, and is gone within 1.2s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: StickerStick that lands has a burst of three; one that does not, and a calendar cell's, has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: the circle that is pressed to stick has no grey face round it, on the day's plans and on the routines",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more/green-3.xml",
+      "sha256": "501ee375a2c4a24ad778c0d348028b431eef64ce51156a7d02c023f7ebe8be84"
+    }
+  ],
+  "code_tree": "611fb27f776e63f3162c582efb5c30ff3f843fad",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more/green-1.xml,.evidence/emotion-more/green-2.xml,.evidence/emotion-more/green-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row at 82ed05f3 on the affected files (31 files, 252 tests): the four emotion-more files and the API, domain and web tests of the emotions, the restore, the export and the growth tab"
+  },
+  "evidence_sha": "82ed05f3051b34896a422ac1ff34e8e25f18cf38",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 490,
+  "scenario_id": "app.design.25",
+  "schema": 1,
+  "staging_id": "fa7527a4",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

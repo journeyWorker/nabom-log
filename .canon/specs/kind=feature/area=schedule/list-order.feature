@@ -617,6 +617,30 @@ Feature: schedule list-order
     When 오른쪽 언젠가 줄의 날짜에 놓기를 눌러 든다
     Then 끝에 놓기는 마지막 줄의 아래 끝 다음에 서서 그 줄을 덮지 않고 마지막 줄과 끝에 놓기가 모두 보이는 곳 안에 있다
 
+  # canon: {"schema":1,"at":"2026-12-02T02:12:18Z","actor":{"agent_id":"EscFix","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @flow:sheet-back.F3
+  @schedule.list-order.57
+  Scenario: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다
+    Given 1440px 하루에서 일정의 페이지가 오른쪽에 열려 있고 그 페이지의 할 일 하나를 날짜에 놓기로 손에 들었다
+    When 같은 페이지의 다른 할 일 줄을 손잡이로 끌어 든 채로 Esc를 세 번 누른다
+    Then 첫 Esc는 끌던 줄만 제자리로 돌려 보내고(아무것도 쓰지 않고 든 할 일은 그대로), 둘째 Esc는 든 할 일을 놓고, 셋째 Esc가 일정 페이지를 닫는다
+
+  # canon: {"schema":1,"at":"2026-12-02T02:12:24Z","actor":{"agent_id":"EscFix","role":"implementer","session_id":"review-024"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-list-order.F6
+  @flow:sheet-back.F3
+  @schedule.list-order.58
+  Scenario: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다
+    Given 1440px 하루에서 언젠가 줄 하나를 눌러 손에 들었고 일정 하나의 페이지를 열어 시간 맞추기 시트를 열었다
+    When 포커스가 시트 밖(본문)에 있는 채로 Esc를 누른다
+    Then 시트만 닫히고 손에 든 할 일과 일정 페이지는 그대로이며, 시트가 닫힌 뒤의 Esc는 손에 든 할 일을 놓는다
+
   # canon: {"schema":1,"at":"2026-12-02T02:20:29Z","actor":{"agent_id":"Fix024","role":"implementer","session_id":"review-024"}}
   @subject:schedule
   @lane:behavior

@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:31:35.534859Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.17: a tab beside the form of one emotion goes where it was pressed > record.emotions.17: at 1440×900 with the name changed, a press of the growth tab asks first, and 나가기 goes to the growth tab"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "0b019d37a8dc382a0777e98a2e48600e33a0c65dbee2eb90f16b54ad20cb83ee",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8WE4XVE0HMCNB9MFJFCF0KY",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "record.emotions.17",
+  "schema": 2,
+  "worktree_dirty": false
+}

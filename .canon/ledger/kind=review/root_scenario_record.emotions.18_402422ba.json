@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:31:35.534859Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.18: Esc takes the form of one emotion alone > record.emotions.18: at 1440×900 Esc closes the form back to 감정 관리, and with the name changed it asks first",
+          "junit:record.emotions.18: Esc takes the form of one emotion alone > record.emotions.18: at 390×844 Esc closes the form back to 감정 관리, and with the name changed it asks first"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "96aa9e538d57f55457ada1c4d5eb9e991a0cab5c0632fba9d7bbc90516df3b0f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8WE4XVE0HMCNB9MFJFCF0KY",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "record.emotions.18",
+  "schema": 2,
+  "worktree_dirty": false
+}

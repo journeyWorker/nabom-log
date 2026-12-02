@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:31:17.089268Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.review.18: reduced motion turned on while the emotion step is open is followed at once > app.review.18: at 390×844 with the setting turned on at the step, another emotion pressed is the one face of the tile at every frame, at full strength"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "725596779d5983019a8eafd31efb744c9d31e74a9c6c7fd02e911d24c6b66e63",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/evening-review/brief.md"
+  },
+  "review_id": "01M8WE4BV1A54DDXHFNE7X1N68",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.review.18",
+  "schema": 2,
+  "worktree_dirty": false
+}

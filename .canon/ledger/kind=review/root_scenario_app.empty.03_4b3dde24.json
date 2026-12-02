@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:30:48.145107Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.empty.03: 이번 달 보기 takes the focus to the month it opens > app.empty.03: after 이번 달 보기 the focus is on the head's name of this month, not on the page (C-17 of the design review of 2026.12.02-7)"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "56942b49e93746fb5cca936f5aea05dc6e6d80dde5de524fa54612f51b997493",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/empty.feature"
+  },
+  "review_id": "01M8WE3FJHKA8XX2JDAP6G8CCS",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.empty.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

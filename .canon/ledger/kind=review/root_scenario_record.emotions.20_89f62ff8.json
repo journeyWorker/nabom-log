@@ -1,0 +1,39 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:31:35.534859Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 1440×900 Esc closes the form and the row that opened it has the focus",
+          "junit:record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 1440×900 the head's way back, asked and left with 나가기, gives the focus to the row",
+          "junit:record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 390×844 Esc closes the form and the row that opened it has the focus",
+          "junit:record.emotions.20: the form of one emotion gives the focus back to its row > record.emotions.20: at 390×844 the head's way back, asked and left with 나가기, gives the focus to the row"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "e11ca1306c08401b4e672e4f5139bbfbb45b275bda4e95476463315c01eb94bb",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8WE4XVE0HMCNB9MFJFCF0KY",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "record.emotions.20",
+  "schema": 2,
+  "worktree_dirty": false
+}

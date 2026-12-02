@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:31:07.902237Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.19: the page of an older build after a deploy > app.pwa.19: the page whose first files are gone is read again once and the newer build opens",
+          "junit:app.pwa.19: the page of an older build after a deploy > app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2e05ef229bfb3d977d79dace4cd62442df06cb7b268d6ddc1ecc9f24fdba730d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/pwa-install/brief.md"
+  },
+  "review_id": "01M8WE42VYGEC015T2TCXNXW34",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.pwa.19",
+  "schema": 2,
+  "worktree_dirty": false
+}

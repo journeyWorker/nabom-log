@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:30:25.339188Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line",
+          "junit:app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line",
+          "junit:app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line",
+          "junit:app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line",
+          "junit:app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line",
+          "junit:app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "21afeed25c21b59b277d90f9c0df1d5a47cabd097a99a45638d3b98ee1859709",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/calendar.feature"
+  },
+  "review_id": "01M8WE2S9VGNB6FRQ01FG35CPE",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.calendar.42",
+  "schema": 2,
+  "worktree_dirty": false
+}

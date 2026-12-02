@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:30:25.339188Z",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.calendar.40: a narrow tile gives its room to the plans before the routines > app.calendar.40: a 72px tile with a face under its number and a band's lane draws a line of places first, then the dots in the room left; the face's line does not fit",
+          "junit:app.calendar.40: a narrow tile gives its room to the plans before the routines > app.calendar.40: a week whose days no band crosses keeps no lane, though the month has a band"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "eeb7302b08dc20fd21c2b053a69919eff118d814fcb56eba402b0b4afc8c8e02",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/calendar.feature"
+  },
+  "review_id": "01M8WE2S9VGNB6FRQ01FG35CPE",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.calendar.40",
+  "schema": 2,
+  "worktree_dirty": false
+}

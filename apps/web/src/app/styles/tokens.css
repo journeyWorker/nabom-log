@@ -43,6 +43,8 @@
   --destructive: var(--red-700);
   /* the line of a grid, a divider, a control edge, the focus ring */
   --border: var(--stone-200);
+  /* the edge of a dialog's frame: in the light its shadow parts it from what is behind, so it has none */
+  --modal-edge: transparent;
   --input: var(--stone-500);
   --ring: var(--green-600);
   /* shadcn's chart slots hold the five category colours, in the order of the categories */
@@ -111,6 +113,9 @@
   --accent-foreground: var(--stone-100);
   --destructive: var(--red-400);
   --border: var(--stone-800);
+  /* in the dark a dialog's shadow is lost on the dark behind it and under the scrim its frame is the scrim's colour: a
+     line of the border role keeps its edge (C-27 of the design review of 2026.12.02-7, round 3) */
+  --modal-edge: var(--border);
   --input: var(--stone-500);
   --ring: var(--green-400);
   --chart-1: var(--kind-todo-mark);
@@ -167,6 +172,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-modal-edge: var(--modal-edge);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);

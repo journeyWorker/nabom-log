@@ -306,7 +306,7 @@ export function PageShell({
                   ? "two:flex-1"
                   : placement === "window"
                     ? ""
-                    : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal",
+                    : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal two:ring-1 two:ring-modal-edge",
                 foot === true
                   ? cx(
                       "flex min-h-(--visible-height) flex-col",

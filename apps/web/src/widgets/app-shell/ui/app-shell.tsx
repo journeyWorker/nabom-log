@@ -20,12 +20,14 @@ import { panelClass } from "./panel.ts";
  * 840px the scrim starts at the side navigation's edge, as a form's does (`PageShell`): the tabs beside a dialog are
  * pressed as they are beside a form (J-3 of the design review of 2026.12.02-7); under it the bar is under the scrim.
  * A form opened over the dialog (the form of one emotion over 감정 관리) brings its own scrim, over the dialog: the
- * dialog's is let go meanwhile, so the window is darkened once and the dialog under the form with it (C-25).
+ * dialog's is let go meanwhile, so the window is darkened once and the dialog under the form with it (C-25). In the
+ * dark a dialog's frame is edged with a line (`modal-edge`), so the one under the scrim stays whole and the one over it
+ * parts from what is behind (C-27, D127).
  */
 const DIALOG_BACKDROP =
   "two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent";
 const DIALOG_PANEL =
-  "two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal";
+  "two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge";
 
 /**
  * A dialog is left with Esc, back to where it was opened from (the first screen of the tab that stands when there is

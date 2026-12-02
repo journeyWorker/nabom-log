@@ -32,18 +32,19 @@
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);
   /*
-   * A routine's dot in a calendar's tile (D68, D114): the routine's own colour, in the hue of its kind but a step deeper
-   * and fuller than the kind's `mark`, so a 12px dot of solid colour is not read as the pale 20px circle of a plan of that
-   * kind, and not so deep that a line of dots outweighs the plans above it.
+   * A routine's dot in a calendar's tile (D68, D114): the routine's own colour, in the hue of its kind and one step deeper
+   * than the kind's `mark`, with a little less colour, so a 12px dot of solid colour is not read as the pale 20px circle
+   * of a plan of that kind and is not read before the plans above it (C-19 of the design review of 2026.12.02-7).
    */
-  --routine-dot-green: oklch(0.74 0.14 140);
-  --routine-dot-coral: oklch(0.72 0.12 38);
-  --routine-dot-yellow: oklch(0.82 0.14 88);
-  --routine-dot-blue: oklch(0.7 0.11 245);
-  --routine-dot-purple: oklch(0.68 0.11 305);
+  --routine-dot-green: oklch(0.77 0.11 140);
+  --routine-dot-coral: oklch(0.76 0.09 38);
+  --routine-dot-yellow: oklch(0.84 0.12 88);
+  --routine-dot-blue: oklch(0.76 0.085 245);
+  --routine-dot-purple: oklch(0.75 0.085 305);
   /* the tile behind an emotion's face on the look back and the album: the face asset's own ground mixed 52:48 with white (visual-v3 02-token-delta 2.2).
      Each has a hue of its own, the brief's (emotion-more) kept: the six after the first eight stand between theirs (화남 36 a redder apricot, 생각많음 110 mustard, 우울함 215 grey-blue,
-     불안함 290 grey-violet) and 무념무상 is the one with no hue, a clean light grey; the faces' own grounds were moved with them (D111) */
+     불안함 290 grey-violet, with little colour so it is told from 피곤함's clear blue violet at 20px: C-20) and 무념무상 is the one with no hue, a clean light grey; the faces' own grounds
+     were moved with them (D111) */
   --emotion-1: oklch(0.956 0.051 91);
   --emotion-2: oklch(0.934 0.029 20);
   --emotion-3: oklch(0.949 0.032 141);
@@ -57,7 +58,7 @@
   --emotion-11: oklch(0.932 0.029 215);
   --emotion-12: oklch(0.938 0.039 110);
   --emotion-13: oklch(0.948 0.003 250);
-  --emotion-14: oklch(0.932 0.029 290);
+  --emotion-14: oklch(0.932 0.012 290);
 }
 
 .dark {
@@ -99,7 +100,7 @@
   --emotion-11: oklch(0.32 0.04 215);
   --emotion-12: oklch(0.32 0.045 110);
   --emotion-13: oklch(0.32 0.004 250);
-  --emotion-14: oklch(0.32 0.04 290);
+  --emotion-14: oklch(0.32 0.017 290);
 }
 
 @theme inline {

@@ -99,7 +99,7 @@ export const MonthView = memo(function MonthView({
   const failed = unseen || monthReadFailed(status, routine.status, record.status);
   const retry = (): void => {
     const again = [refetch, routine.refetch, record.refetch];
-    if (unseen) void refetch();
+    if (unseen) refetch();
     for (const index of failedIndexes(status, routine.status, record.status)) again[index]?.();
   };
   /* a cell is drawn once, with everything it holds: its plans, its routine dots, its holidays and its records (the moods and the photos) come together, so nothing arrives after the cell (D40). A read that failed is not waited for, and offline there is nothing to wait for */

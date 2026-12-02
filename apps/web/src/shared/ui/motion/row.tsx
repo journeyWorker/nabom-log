@@ -1,5 +1,6 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Children, isValidElement, useState, type ReactNode } from "react";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 const keysOf = (children: ReactNode): ReadonlyArray<string> =>
   Children.toArray(children).flatMap((child) =>
@@ -46,7 +47,7 @@ export function MotionRow({
   /** When given, the row slides only on a render where this changed (motion's `layoutDependency`); on any other it stands where the page puts it. */
   readonly moves?: number;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <motion.li
       layout={reduce ? false : "position"}

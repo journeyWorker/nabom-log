@@ -1,4 +1,3 @@
-import { useReducedMotion } from "motion/react";
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DaySummary } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -9,6 +8,7 @@ import {
   Roll,
   takePersonMove,
   useCarry,
+  useReducedMotion,
 } from "~/shared/ui/motion/index.ts";
 
 /** What stands in a message where a number goes, so the words around the numbers are known whatever order a language puts them in. */
@@ -239,7 +239,7 @@ export function DaySummaryLine({
   /** The day has not come. */
   readonly ahead: boolean;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const lefts = useRef(new Map<string, number>()).current;
   const [seen, setSeen] = useState({
     summary,

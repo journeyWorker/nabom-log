@@ -137,6 +137,10 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
     }),
     check: "check:arch: interaction-via-shared-ui (onClick on a DOM element)",
   },
+  seed("reduced-motion-followed", {
+    "apps/web/src/features/seeded/ui/__seeded_motion.ts":
+      'import { useReducedMotion } from "motion/react";\nexport const reduced = useReducedMotion;\n',
+  }),
   tokenSeed(
     "token-parity",
     "a name in :root and not in .dark",

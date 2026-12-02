@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 /**
  * What stands under a list that a person makes longer (the line that adds, and the sections below it): when the person
@@ -17,7 +18,7 @@ export function Follow({
   readonly turn: number;
   readonly children: ReactNode;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <motion.div
       layout={reduce ? false : "position"}

@@ -1,8 +1,8 @@
-import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** What Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed. */
 export const doneSceneText = (
@@ -37,7 +37,7 @@ export function useDoneScene(
   readonly cover: (key: string, text: string) => void;
   readonly close: () => void;
 } {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const [waiting, setWaiting] = useState<{ key: string; text: string } | undefined>(undefined);
   const [text, setText] = useState<string | undefined>(undefined);
   const stuck =

@@ -30,6 +30,7 @@ import {
   interactionViaSharedUi,
   maxComponentSize,
   noRawKorean,
+  reducedMotionFollowed,
 } from "./rules-web.ts";
 
 export type { ArchRule, CheckContext, Violation } from "./rule.ts";
@@ -55,6 +56,7 @@ export const RULES: ReadonlyArray<ArchRule> = [
   maxComponentSize,
   interactionViaSharedUi,
   sharedUiUsed,
+  reducedMotionFollowed,
   tokenParity,
   tokenContrast,
   tokenScale,

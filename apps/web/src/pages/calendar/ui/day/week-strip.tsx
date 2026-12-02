@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useMemo, type ReactNode } from "react";
 import { EmotionFace, useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -15,6 +15,7 @@ import {
 import { Pressable } from "~/shared/ui/index.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { stepWeek, turnOfDrag, weekOf } from "../../model/week.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** One day of the strip: 8px inside the edge above and below, so the chosen day's 2px ink line runs clear of the weekday and of the face. */
 export const WEEK_DAY =
@@ -86,7 +87,7 @@ export function WeekStrip({
   /** A to-do is in hand: a press on a day puts it there with no time. */
   readonly onPlace?: ((date: LocalDate) => void) | undefined;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const days = useMemo(() => weekOf(date), [date]);
   const first = days[0] ?? date;
   const last = days[6] ?? date;

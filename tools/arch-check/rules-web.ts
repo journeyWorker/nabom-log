@@ -183,3 +183,44 @@ export const interactionViaSharedUi: ArchRule = {
         }),
       ),
 };
+
+/** A name an import takes from a module: `{ useReducedMotion }` and `{ useReducedMotion as reduced }` alike. */
+const importedName = (specifier: AstNode): string | undefined => {
+  const imported: unknown = Reflect.get(specifier, "imported");
+  if (typeof imported !== "object" || imported === null) return undefined;
+  const name: unknown = Reflect.get(imported, "name");
+  return typeof name === "string" ? name : undefined;
+};
+
+/**
+ * Reduced motion is read through the app's own `useReducedMotion` (`shared/ui/motion`), which follows the device's setting
+ * while a screen is open; Motion's reads it once, when a component is first drawn, and a step open when the setting is
+ * turned on would go on moving (C-28 of the design review of 2026.12.02-7, D128).
+ */
+export const reducedMotionFollowed: ArchRule = {
+  id: "reduced-motion-followed",
+  run: (sources) =>
+    webSources(sources).flatMap((file) =>
+      [...walk(file.program)].flatMap((node) => {
+        if (node.type !== "ImportDeclaration") return [];
+        const source: unknown = Reflect.get(node, "source");
+        const from =
+          typeof source === "object" && source !== null ? Reflect.get(source, "value") : undefined;
+        if (from !== "motion/react") return [];
+        const specifiers: unknown = Reflect.get(node, "specifiers");
+        const takes =
+          Array.isArray(specifiers) &&
+          specifiers.some((specifier: AstNode) => importedName(specifier) === "useReducedMotion");
+        return takes
+          ? [
+              violationAt(
+                "reduced-motion-followed",
+                file,
+                node,
+                "Motion's useReducedMotion reads the setting once: use the one of shared/ui/motion, which follows it",
+              ),
+            ]
+          : [];
+      }),
+    ),
+};

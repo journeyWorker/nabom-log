@@ -1,10 +1,10 @@
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
-import { Collapse, setFootCover } from "~/shared/ui/motion/index.ts";
+import { Collapse, setFootCover, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
@@ -65,7 +65,7 @@ function Floating({
   readonly onSkip: () => void;
   readonly onCover: (px: number) => void;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const present = useIsPresent();
   useLayoutEffect(() => {

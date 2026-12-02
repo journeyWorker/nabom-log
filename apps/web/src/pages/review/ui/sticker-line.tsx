@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { DoneSticker } from "~/entities/plan-item/index.ts";
 import { RoutineDot } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { AcornSticker } from "~/shared/ui/art/index.ts";
 import type { DaySticker } from "../model/use-day-stickers.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** The gap between one sticker and the next as they are laid down: 60ms. */
 const STEP_S = 0.06;
@@ -29,7 +30,7 @@ export function StickerLine({
   readonly size: number;
   readonly lay?: boolean;
 }) {
-  const still = useReducedMotion() === true || !lay;
+  const still = useReducedMotion() || !lay;
   return (
     <ul
       aria-label={m.record_today_count({ count: stickers.length })}

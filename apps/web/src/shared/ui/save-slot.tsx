@@ -1,6 +1,7 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { cx } from "../lib/classes/index.ts";
+import { useReducedMotion } from "./motion/index.ts";
 
 /** The length of the room a form gives to what the person made: 200ms. */
 const SLOT_SECONDS = 0.2;
@@ -43,7 +44,7 @@ export function SaveSlot({
   readonly gap?: keyof typeof GAP;
   readonly children: ReactNode;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const slot = useRef<HTMLDivElement>(null);
   /** The room is open to its whole height (no motion is on its way). */
   const open = useRef(true);

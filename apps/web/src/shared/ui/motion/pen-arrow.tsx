@@ -1,13 +1,7 @@
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { useLayoutEffect } from "react";
 import { PEN_ARROW_VARIANTS } from "../art/index.ts";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 const SHAFT = 0.42;
 const HEAD = 0.075;
@@ -48,7 +42,7 @@ export function PenArrowDraw({
   readonly width: number;
   readonly className?: string;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const shape = PEN_ARROW_VARIANTS[variant];
   const start = reduce && draw ? 1 : 0;
   const shaft = useMotionValue(start);

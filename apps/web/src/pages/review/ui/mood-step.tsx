@@ -1,11 +1,12 @@
 import type { EmotionState } from "@nabom/domain";
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useEffect, useRef } from "react";
 import { EmotionFace, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPen } from "~/shared/ui/art/index.ts";
 import { Button, ChoiceCard, ChoiceGroup, Pressable } from "~/shared/ui/index.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** How far the big face is dragged sideways, in px, before the next or the one before comes. */
 const DRAG_TURN = 48;
@@ -40,7 +41,7 @@ export function MoodStep({
   /** Takes the day's emotion off (only when the day has one). */
   readonly onClear?: (() => void) | undefined;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const index = Math.max(
     0,
     choices.findIndex((emotion) => emotion.id === selectedId),

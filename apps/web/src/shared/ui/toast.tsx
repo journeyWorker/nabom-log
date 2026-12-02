@@ -1,8 +1,8 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
-import { DURATIONS, EASES, useFootCover } from "./motion/index.ts";
+import { DURATIONS, EASES, useFootCover, useReducedMotion } from "./motion/index.ts";
 
 export interface ToastMessage {
   readonly message: string;
@@ -114,7 +114,7 @@ export function Toasts() {
     () => toasts,
   );
   const cover = useFootCover();
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const region = useRef<HTMLElement>(null);
   useEffect(() => {
     const key = (event: KeyboardEvent): void => {

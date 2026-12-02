@@ -1,8 +1,9 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useFieldNote } from "../model/use-field-note.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /**
  * The line under a text field of a day, always there so what comes and goes in it moves nothing: at the left what is
@@ -26,7 +27,7 @@ export function FieldFoot({
   readonly max: number;
 }) {
   const { note, saved } = useFieldNote({ kind, date, text, typing, online });
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <div className="flex min-h-4 items-start justify-between gap-3 text-caption">
       <p

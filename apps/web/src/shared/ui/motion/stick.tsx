@@ -1,7 +1,8 @@
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Burst } from "./burst.tsx";
 import { SPRINGS } from "./tokens.ts";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 /** The fixed tilt of a sticker, from its id: the same item sits at the same angle every time it is drawn. */
 export const tiltOf = (id: string): number => {
@@ -74,7 +75,7 @@ export function StickerStick({
   play: boolean;
   burst?: boolean;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const [landing] = useState(play && !reduce);
   return landing ? (
     <LandingSticker tilt={tilt} burst={burst}>
@@ -87,7 +88,7 @@ export function StickerStick({
 
 /** Keeps a sticker on screen while it peels off (done to open): it lifts, turns and fades in 100ms, ease-in. */
 export function StickerPresence({ show, children }: { show: boolean; children: ReactNode }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <AnimatePresence initial={false}>
       {show && (

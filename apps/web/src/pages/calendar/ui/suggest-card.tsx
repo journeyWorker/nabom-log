@@ -1,5 +1,4 @@
 import { todayOf } from "~/shared/lib/dates.ts";
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
@@ -17,7 +16,7 @@ import {
   DrawerTitle,
 } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Collapse, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { CARD_LIMIT, useSuggestion } from "../model/use-suggestion.ts";
 
 /** The one fold of the card: the list of what waits. */
@@ -38,7 +37,7 @@ export function SuggestCard({
   const [open, setOpen] = useState(false);
   const [picking, setPicking] = useState(false);
   const footer = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   /* the list opens below the tabs: once it has opened (200ms), bring its last line, the date button, on screen */
   useEffect(() => {
     if (!open) return;

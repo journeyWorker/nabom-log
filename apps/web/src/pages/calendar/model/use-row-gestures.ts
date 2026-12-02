@@ -1,4 +1,4 @@
-import { animate, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, useMotionValue } from "motion/react";
 import {
   useEffect,
   useRef,
@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from "react";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** Slide the row this far to the left to open the postponement sheet (px). */
 export const SWIPE_DISTANCE = 56;
@@ -36,7 +37,7 @@ interface Options {
  * otherwise make: one movement never has two results.
  */
 export function useRowGestures({ enabled, onSwipe, onHold }: Options) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const [swiping, setSwiping] = useState(false);
   const consumed = useRef(false);

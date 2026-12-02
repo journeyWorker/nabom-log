@@ -1,12 +1,13 @@
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useLayoutEffect } from "react";
 import { characters } from "~/shared/brand/index.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** How long 똥구리 stays after the acorn is stuck. */
 export const MOMENT_MS = 1600;
 
 function Visit() {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const [scope, play] = useAnimate<HTMLDivElement>();
   useLayoutEffect(() => {
     if (reduce) return;

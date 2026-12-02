@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject, type UIEvent } from "react";
-import { useReducedMotion } from "motion/react";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
 import { AXIS_TOP_ROOM, LABEL_LEAD, PASSED_LINE_PX } from "~/entities/plan-item/index.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** Where each day's scroll was left in each view, for as long as the app is open: the day comes back to it, from another tab too. */
 const left = new Map<string, number>();
@@ -50,7 +50,7 @@ export function useDayScroll(
   const bandEnd = useRef(0);
   const opensAtBand = useRef(head);
   const [passed, setPassed] = useState(false);
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
 
   const endOfBand = (): number =>
     band.current === null ? 0 : band.current.offsetTop + band.current.offsetHeight;

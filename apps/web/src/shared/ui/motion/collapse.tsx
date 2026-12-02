@@ -1,5 +1,6 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 /**
  * A strip or card that opens where it is, so what is below slides instead of jumping: it opens in 150ms ease-out and
@@ -18,7 +19,7 @@ export function Collapse({
   readonly closes?: number;
   readonly children: ReactNode;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <AnimatePresence initial={false}>
       {show && (

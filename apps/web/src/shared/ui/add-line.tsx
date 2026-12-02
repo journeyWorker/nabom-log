@@ -1,9 +1,8 @@
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../lib/classes/index.ts";
 import { IconPlus } from "./art/index.ts";
 import { InlineField } from "./inline-field.tsx";
-import { MotionRow } from "./motion/index.ts";
+import { MotionRow, useReducedMotion } from "./motion/index.ts";
 
 /** A title is 1 to 100 characters. */
 const TITLE_MAX = 100;
@@ -46,7 +45,7 @@ export function AddLine({
 }) {
   const [title, setTitle] = useState("");
   const line = useRef<HTMLLabelElement>(null);
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   /* the rows last drawn, whether a line was written here since, and how many times the line has slid for its own */
   const [drawn, setDrawn] = useState(rows);
   const [wrote, setWrote] = useState(false);

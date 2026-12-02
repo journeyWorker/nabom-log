@@ -1,6 +1,7 @@
-import { animate, useMotionValue, useReducedMotion, type MotionValue } from "motion/react";
+import { animate, useMotionValue, type MotionValue } from "motion/react";
 import { useLayoutEffect, type RefObject } from "react";
 import { setFootCover } from "./foot-cover.ts";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 /** Seconds a sheet takes to reach its new height (docs/design/system/motion.md "바닥 시트"). */
 const FIT = 0.2;
@@ -32,7 +33,7 @@ export function useSheetFit(
   active: boolean,
 ): MotionValue<number | "auto"> {
   const height = useMotionValue<number | "auto">("auto");
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
     const bodyElement = body.current;

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useTransform } from "motion/react";
+import { motion, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Item } from "~/shared/ui/index.ts";
 import { clockOf, useChildren, type Entry } from "~/entities/plan-item/index.ts";
@@ -8,7 +8,7 @@ import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconRepeat, PenArrow } from "~/shared/ui/art/index.ts";
-import { tiltOf } from "~/shared/ui/motion/index.ts";
+import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { useJustChanged } from "../model/use-just-changed.ts";
 import { SWIPE_DISTANCE, useRowGestures } from "../model/use-row-gestures.ts";
 import { BonusMark, destinationOf, PostponedMark, ToggleMark } from "./row-mark.tsx";
@@ -43,7 +43,7 @@ export function PlanRow({
   onDefer,
   withTime = false,
 }: PlanRowProps) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const detailButton = useRef<HTMLButtonElement>(null);
   /* done before its day: its acorn is stuck on today, and 똥구리 waves once at that moment (a row that comes already done does not) */
   const moment = useBonusMoment(entry.early && entry.state === "done" ? [entry.key] : [], true);

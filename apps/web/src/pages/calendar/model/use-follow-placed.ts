@@ -1,6 +1,5 @@
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
-import { DURATIONS } from "~/shared/ui/motion/index.ts";
+import { DURATIONS, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 
 /**
@@ -17,7 +16,7 @@ export function useFollowPlaced(
 ): void {
   const done = useRef(followed);
   done.current = followed;
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const before = useRef<ReadonlySet<string> | undefined>(undefined);
   useEffect(() => {
     if (!follow) {

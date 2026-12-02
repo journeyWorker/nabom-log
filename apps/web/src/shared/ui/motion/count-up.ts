@@ -1,6 +1,6 @@
-import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { DURATIONS } from "./tokens.ts";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 /** Avara's curve for the fill and the number together (power3 out), so the two never drift apart. */
 const easeOutCubic = (t: number): number => 1 - (1 - t) ** 3;
@@ -13,7 +13,7 @@ const easeOutCubic = (t: number): number => 1 - (1 - t) ** 3;
  * read the same value, so they move as one.
  */
 export function useCountUp(target: number, from: number | undefined): number {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const [run] = useState(() =>
     from === undefined || reduce || from === target ? undefined : { from, to: target },
   );

@@ -1,6 +1,7 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { m } from "~/shared/i18n/index.ts";
 import { Button } from "~/shared/ui/index.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** A slide this far to the side skips the to-do in hand (px). */
 const SWIPE = 56;
@@ -25,7 +26,7 @@ export function HeldCard({
   /** Skips it; there only while several are held and the one in hand is not put. */
   readonly onSkip: (() => void) | undefined;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <div className="flex flex-col gap-1">
       <motion.div

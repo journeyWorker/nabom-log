@@ -1,5 +1,5 @@
 import type { NavigateOptions } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   createContext,
   useContext,
@@ -16,6 +16,7 @@ import { ESCAPE_RANK, useEscape, useVisibleArea, useWindowClass } from "../lib/w
 import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
+import { useReducedMotion } from "./motion/index.ts";
 
 /**
  * What the pages open now keep inert, with how many hold each (a page over a page): an element that was inert before
@@ -195,7 +196,7 @@ export function PageShell({
   readonly className?: string;
   readonly children: ReactNode;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const back = useBackTo(fallback);
   const { columns } = useWindowClass();
   const { height } = useVisibleArea();

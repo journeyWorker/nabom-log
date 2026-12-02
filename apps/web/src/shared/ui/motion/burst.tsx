@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "./reduced-motion.ts";
 
 /** How long a piece flies: one length of the product's moments (`--transition-duration-slow`, 300ms). */
 const FLY_SECONDS = 0.3;
@@ -27,7 +28,7 @@ export function Burst({
   /** How far, in px, a piece flies from the centre. */
   readonly reach?: number;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const [over, setOver] = useState(false);
   /* a piece whose animation never ended (a tab in the background) must not stay */
   useEffect(() => {

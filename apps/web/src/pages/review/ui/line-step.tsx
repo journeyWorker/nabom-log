@@ -1,8 +1,9 @@
 import type { EmotionState } from "@nabom/domain";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { EmotionFace, LineField } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /**
  * The one line: the chosen face in its small place at the top left (the big face of the step before flies here) with
@@ -20,7 +21,7 @@ export function LineStep({
   readonly held: string | undefined;
   readonly online: boolean;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   return (
     <section className="flex flex-1 flex-col gap-6 py-2">
       {emotion !== undefined && (

@@ -1,6 +1,6 @@
 import { cn } from "../lib/classes/index.ts";
 import { useLayerEntry } from "../lib/history/index.ts";
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import {
   useCallback,
@@ -18,7 +18,14 @@ import {
   useWindowClass,
   watchPresses,
 } from "../lib/window/index.ts";
-import { DURATIONS, EASES, SHEET_MAX_SHARE, useSheetDrag, useSheetFit } from "./motion/index.ts";
+import {
+  DURATIONS,
+  EASES,
+  SHEET_MAX_SHARE,
+  useSheetDrag,
+  useSheetFit,
+  useReducedMotion,
+} from "./motion/index.ts";
 import { useFocusReturn } from "./focus-return.ts";
 import { keepToasts } from "./toast.tsx";
 
@@ -107,7 +114,7 @@ export function BottomSheet({
   readonly description?: string | undefined;
   readonly children: ReactNode;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const wide = useWindowClass().columns > 1;
   const window_ = useWindowPlace(open);
   const { keyboard } = useVisibleArea();

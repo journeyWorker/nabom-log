@@ -1,10 +1,4 @@
-import {
-  Reorder,
-  useDragControls,
-  useIsPresent,
-  usePresenceData,
-  useReducedMotion,
-} from "motion/react";
+import { Reorder, useDragControls, useIsPresent, usePresenceData } from "motion/react";
 import {
   useLayoutEffect,
   useRef,
@@ -19,6 +13,7 @@ import { ESCAPE_RANK, holdSelection, useEscape } from "../lib/window/index.ts";
 import { IconArrowDown, IconArrowUp } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
 import { SPRINGS } from "./motion/tokens.ts";
+import { useReducedMotion } from "./motion/index.ts";
 
 /** The handle's six dots: what says a row can be carried. Drawn in the ink of quiet words. */
 function GripMark() {
@@ -100,7 +95,7 @@ export function Row<T>({
   readonly onOut: (out: boolean) => void;
   readonly children: ReactNode;
 }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const controls = useDragControls();
   const [lifted, setLifted] = useState(false);
   const [out, setOut] = useState(false);

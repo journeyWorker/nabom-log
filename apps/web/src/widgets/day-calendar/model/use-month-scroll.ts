@@ -1,4 +1,3 @@
-import { useReducedMotion } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -24,6 +23,7 @@ import {
   visibleIndex,
   type Strip,
 } from "./months.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** A day tile in the calendar tab is never lower than this: when the window is shorter the calendar is scrolled (D58). */
 export const TILE_FLOOR = 96;
@@ -89,7 +89,7 @@ export function useMonthScroll({
   readonly openDay: LocalDate | undefined;
   readonly onVisibleMonth: ((month: YearMonth) => void) | undefined;
 }): MonthScroll {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const named = useRef(onVisibleMonth);
   named.current = onVisibleMonth;
   const scroller = useRef<HTMLDivElement>(null);

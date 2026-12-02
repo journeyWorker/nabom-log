@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { characters } from "~/shared/brand/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cn } from "~/shared/lib/classes/index.ts";
 import { useLayerEntry } from "~/shared/lib/history/index.ts";
 import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /**
  * The scene that covers the day when its last plan is checked (once a day): a `Card` with Ttottungi and what he saw, in a
@@ -29,7 +30,7 @@ export function DoneScene({
   readonly onClose: () => void;
 }) {
   const primary = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const [leaving, setLeaving] = useState(false);
   /* the way out that was taken: the timer of its fade, which the back and the scene's end cancel, and whether its end has
      run. The scene is taken away by the page after that end, not in it: a back that lands in between finds it still

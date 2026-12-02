@@ -5,6 +5,8 @@
  * is drawn, before any press. React runs the layout effects of a frame from the innermost part out, so a layer in the
  * app's first frame (a router that has read its screen before the app is drawn over it) opens before the rule is on. A history with nothing before its entry is what a window opened on the app has.
  */
+// the device's settings a screen reads (`matchMedia`: the done scene follows reduced motion), as a browser has them
+import "./support/dom-env.ts";
 import {
   createBrowserHistory,
   createRootRoute,

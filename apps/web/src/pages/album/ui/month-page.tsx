@@ -1,4 +1,4 @@
-import { animate, useReducedMotion } from "motion/react";
+import { animate } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   PlanCountLine,
@@ -14,7 +14,7 @@ import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { AcornSticker, StickerDisc } from "~/shared/ui/art/index.ts";
 import { AppBar, Card, ErrorState, FullLayer, MemoriesStack, Skeleton } from "~/shared/ui/index.ts";
-import { tiltOf } from "~/shared/ui/motion/index.ts";
+import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import type { RoutineColor } from "@nabom/domain";
 
@@ -133,7 +133,7 @@ function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
  * is reduced; it wears the jumping picture only while it jumps.
  */
 function Pair({ first }: { readonly first: boolean }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const jumper = useRef<HTMLImageElement>(null);
   const [jumping, setJumping] = useState(false);
   const moving = first && !reduce;

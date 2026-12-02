@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
   REVIEW_OPENER,
@@ -31,6 +30,7 @@ import { LineStep } from "./line-step.tsx";
 import { MoodStep } from "./mood-step.tsx";
 import { ReviewPending } from "./review-pending.tsx";
 import { TodayStep } from "./today-step.tsx";
+import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** The way the face flies to the head of the line's step takes this long (the press that starts it is held for it): 160ms. */
 const PRESS_MS = 160;
@@ -59,7 +59,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   const navigate = useNavigate();
   const actions = useRecordActions();
   const leave = usePageBack();
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotion();
   const day = useDayRecord(date);
   const emotions = useEmotions();
   const photos = useDayPhotos(date);

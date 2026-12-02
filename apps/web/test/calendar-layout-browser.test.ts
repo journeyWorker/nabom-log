@@ -293,7 +293,7 @@ const DOTS = `(() => {
           const dots = [...line.querySelectorAll(".size-3.rounded-full")];
           const label = cell.getAttribute("aria-label");
           if (dots.some((dot) => dot.getBoundingClientRect().right > box.right + 0.5)) cut.push(label);
-          const more = [...line.children].find((each) => /^\\+\\d+$/.test(each.textContent ?? ""));
+          const more = [...line.children].find((each) => /^\\+\\d+개$/.test(each.textContent ?? ""));
           const total = Number((/루틴 스티커 (\\d+)개/.exec(label ?? "") ?? [])[1]);
           if (dots.length < total && more === undefined) rest.push(label);
           if (more !== undefined && more.getBoundingClientRect().right > box.right + 0.5) cut.push(label + " +N");

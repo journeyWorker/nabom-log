@@ -1,6 +1,6 @@
 # 에셋
 
-Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. 원본은 저장소 밖 비공개 자료의 `assets/`(원본 시트 4장, 처리 스크립트 `process_assets.py`·`make_icons.py`, 결과 `cutouts/`, 글꼴 원본 `fonts/Gaegu-Bold.ttf`)에 있고, 앱이 쓰는 것은 `apps/web/` 안에 복사돼 있다.
+Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. 원본은 저장소 밖 비공개 자료의 `assets/`(원본 시트 4장, 처리 스크립트 `process_assets.py`(저장소에는 `tools/process_assets.py`)·`make_icons.py`, 결과 `cutouts/`, 글꼴 원본 `fonts/Gaegu-Bold.ttf`)에 있고, 앱이 쓰는 것은 `apps/web/` 안에 복사돼 있다.
 
 ## 손으로 만든 SVG (`apps/web/src/shared/ui/art/`)
 
@@ -19,18 +19,18 @@ Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. �
 
 ## 캐릭터 컷아웃 (`apps/web/src/shared/brand/characters/`)
 
-기준 시트(`2026-11-24-design-concepts/assets/*.png`)에서 배경을 걷어 낸 투명 배경 WebP다. `generate_image`로 투명 배경 재생성을 한 번 시도했으나 흰 배경으로 나와 쓰지 않았다. 처리는 `process_assets.py`(PIL, numpy, scipy): 가장자리에서 flood fill로 흰 바닥과 바닥 그림자를 걷고, 알파를 3px 부풀려 흰 테두리(종이 위 다이컷)를 두르고, 높이를 256px(@2x 표시용)로 맞췄다. 파일마다 6~14KB다.
+기준 시트(`2026-11-24-design-concepts/assets/*.png`)에서 배경을 걷어 낸 투명 배경 WebP다. `generate_image`로 투명 배경 재생성을 한 번 시도했으나 흰 배경으로 나와 쓰지 않았다. 처리는 `process_assets.py`(PIL, numpy, scipy. 저장소의 `tools/process_assets.py`가 같은 처리를 `face`·`cell`·`cutout`으로 다시 쓸 수 있게 둔 것이다): 가장자리에서 flood fill로 흰 바닥과 바닥 그림자를 걷고, 알파를 3px 부풀려 흰 테두리(종이 위 다이컷)를 두르고, 높이를 256px(@2x 표시용)로 맞췄다. 파일마다 6~14KB다.
 
 | 파일 | 내용 |
 |---|---|
 | `ttottungi-{sit,wave,acorn,sticker,sleep,jump}.webp` | 또뚱이 6포즈(앉기, 손 흔들기, 도토리 안기, 스티커 붙이기, 잠자기, 기뻐 뛰기) |
 | `ttongguri-{…}.webp` | 똥구리 같은 6포즈 |
-| `emotion-1`~`8.webp` | 또뚱이 표정 8종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함 |
-| `emotion-cell-1`~`8.webp` | 달력 칸(20px)과 28px에 쓰는 표정. 머리만 파스텔 원 위에 96px로 다시 만들었다(소품이 원 밖으로 나가지 않는다) |
+| `emotion-1`~`14.webp` | 또뚱이 표정 14종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함, 즐거움, 화남, 우울함, 생각많음, 무념무상, 불안함(9~14는 D108) |
+| `emotion-cell-1`~`14.webp` | 달력 칸(20px)과 28px에 쓰는 표정. 머리만 파스텔 원 위에 96px로 다시 만들었다(소품이 원 밖으로 나가지 않는다) |
 | `acorn-1`~`5.webp` | 도토리 스티커 5종 |
 | `bonus-early.webp`, `bonus-more.webp`, `bonus-ttongguri.webp` | 보너스 스티커 3종(글자를 지운 판) |
 
-쓰는 곳: 로그인 화면(또뚱이), 언젠가 빈 화면(똥구리), PWA 아이콘. 화면당 온몸 캐릭터는 하나다. 감정 8종의 이름은 사용자 데이터라 이미지에도 코드에도 쓰지 않는다.
+쓰는 곳: 로그인 화면(또뚱이), 언젠가 빈 화면(똥구리), PWA 아이콘. 화면당 온몸 캐릭터는 하나다. 감정 14종의 이름은 사용자 데이터라 이미지에도 코드에도 쓰지 않는다.
 
 ## PWA 아이콘 (`apps/web/public/icons/`)
 
@@ -46,5 +46,5 @@ Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. �
 - **표정 소품.** 28px 이하는 `emotion-cell-N`(소품 없는 한 벌)을 쓰고 44px 이상은 전체 얼굴을 쓴다. 큰 얼굴에서 하트, 불꽃, 찻잔이 원 밖으로 나가고 `행복해`·`설렘`은 눈 하이라이트가 여럿이다(규칙은 하나). `여유로움`의 김이 원 가장자리에 남아 있다.
 - **도토리 얼굴 규칙.** 점 눈 두 개와 ω 입은 몸통에만 둔다. 모자의 `‿` 무늬는 눈을 감은 얼굴로 읽힌다.
 - **보너스의 글자.** 스티커 안에 글자를 넣지 않고 옆에 UI가 쓴다(`일찍 해냄`, `더 해냄`).
-- **새 감정의 표정.** 감정은 사용자가 늘릴 수 있다(D3). 새 감정에 표정을 어떻게 얻을지 정하지 않았다.
+- **새 감정의 표정.** 앱이 주는 감정의 표정은 `generate_image`에 기존 큰 얼굴(`emotion-1`~`8`)을 참조 이미지로 넣어 그리고, 칸용 머리는 그 얼굴과 기존 `emotion-cell-N`을 참조로 소품 없이 다시 그린다. 두 장 모두 `tools/process_assets.py`(`face`, `cell`)로 처리한다. 프롬프트에 투명 배경(PNG with alpha)을 요청하면 지금 모델(gpt-image-2.6)은 바깥이 투명한 그림을 주고, 이때 스크립트는 흰 바닥 flood fill 없이 알파로 그림을 가른 뒤 원으로 자르고 테두리·크기만 맞춘다. 흰 바탕으로 나온 그림은 flood fill로 바닥을 걷는다. 그다음 기존 얼굴 옆에 둔 비교 시트로 캐릭터·화풍·크기와 20·28px 가독을 본다(D108의 여섯이 이렇게 만들어졌다). 사용자가 직접 더한 감정은 이모지 동그라미다.
 - **스티커 대비.** 카테고리 스티커의 종이 위 대비가 3:1에 못 미친다. 상태는 모양이 말하고 있어 지금은 두지만, 흰 테두리 바깥에 같은 색상의 얇은 짙은 테두리를 두는 안을 사용해 보고 정한다.

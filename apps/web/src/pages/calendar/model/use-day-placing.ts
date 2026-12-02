@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   toTime,
   useScheduleActions,
@@ -9,6 +9,7 @@ import {
 } from "~/entities/plan-item/index.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { ESCAPE_RANK, useEscape } from "~/shared/lib/escape-chain.ts";
 import { useFollowPlaced } from "./use-follow-placed.ts";
 
 /**
@@ -34,24 +35,9 @@ export function useDayPlacing(
   const [followEnd, setFollowEnd] = useState(false);
 
   useFollowPlaced(followEnd, () => setFollowEnd(false), lines);
-  /* Esc lets go of what is in hand, as `그만두기` does; an Esc in a layer over the day (a sheet, a question) is the layer's.
-     It is taken first (the capture) and only once: the plan's page beside the day, which Esc also leaves, keeps it */
-  const holding = held.length > 0;
-  useEffect(() => {
-    if (!holding) return undefined;
-    const escape = (event: KeyboardEvent): void => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (
-        event.target instanceof Element &&
-        event.target.closest("[role=dialog], [role=alertdialog]") !== null
-      )
-        return;
-      event.preventDefault();
-      setHeld([]);
-    };
-    window.addEventListener("keydown", escape, true);
-    return () => window.removeEventListener("keydown", escape, true);
-  }, [holding]);
+  /* Esc lets go of what is in hand, as `그만두기` does. What Esc takes first is decided in the chain (D107): a layer over
+     the day (a sheet, a question) and a carried row come before it, the plan's page beside the day after it */
+  useEscape(ESCAPE_RANK.held, held.length > 0, () => setHeld([]));
   const timeOf = (span: Span) => ({ start: toTime(span.start), end: toTime(span.end) });
   /* the first to-do in hand is put on a day (this one at a time, or with none: the last of it, where the day follows it; another day with none) and the next is in hand */
   const putHeld = (

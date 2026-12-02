@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { useDayStartSync } from "~/features/weather/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { useDayStart } from "~/shared/lib/day/index.ts";
+import { ESCAPE_RANK, useEscape } from "~/shared/lib/escape-chain.ts";
 import { useRememberFocusedOpener, useRestoreOpenerOnReturn } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { cancelTouched, readLacking, SyncProvider } from "~/shared/sync/index.ts";
@@ -25,22 +26,16 @@ const DIALOG_PANEL =
 
 /**
  * A dialog is left with Esc, back to where it was opened from (the first screen of the tab that stands when there is
- * nothing behind it). A layer of its own that is open over it (a sheet, a question) takes Esc first.
+ * nothing behind it). It is the last of the chain (D107): a layer of its own that is open over it (a sheet, a question)
+ * takes Esc first.
  */
 function useDialogEscape(active: boolean, home: string): void {
   const router = useRouter();
   const canGoBack = useCanGoBack();
-  useEffect(() => {
-    if (!active) return undefined;
-    const leave = (event: KeyboardEvent): void => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (document.querySelector("[role=dialog], [role=alertdialog]") !== null) return;
-      if (canGoBack) router.history.back();
-      else void router.navigate({ to: home });
-    };
-    window.addEventListener("keydown", leave);
-    return () => window.removeEventListener("keydown", leave);
-  }, [active, canGoBack, home, router]);
+  useEscape(ESCAPE_RANK.screen, active, () => {
+    if (canGoBack) router.history.back();
+    else void router.navigate({ to: home });
+  });
 }
 
 /** How long a dialog's screen is given to be drawn (it is loaded when it is first asked for), in frames. */

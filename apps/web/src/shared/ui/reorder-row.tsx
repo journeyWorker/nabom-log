@@ -6,7 +6,6 @@ import {
   useReducedMotion,
 } from "motion/react";
 import {
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -16,6 +15,7 @@ import {
 } from "react";
 import { m } from "../i18n/index.ts";
 import { cn } from "../lib/classes/index.ts";
+import { ESCAPE_RANK, useEscape } from "../lib/escape-chain.ts";
 import { holdSelection } from "../lib/window/index.ts";
 import { IconArrowDown, IconArrowUp } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
@@ -108,20 +108,13 @@ export function Row<T>({
   const row = useRef<HTMLLIElement>(null);
   const grab = useRef(0);
   /* Esc calls the carry off (C-3 of the design review of 2026.12.02-3), as it lets go of a to-do in hand: the drag is
-     stopped where it is, the row goes back to its place and nothing is put or ordered. It is taken first (the capture),
-     so the page beside the list, which Esc also leaves, stays (`defaultPrevented`) */
+     stopped where it is, the row goes back to its place and nothing is put or ordered. What Esc takes first is decided
+     in the chain (D107): a carried row comes before a to-do in hand and the page beside the list */
   const called = useRef(false);
-  useEffect(() => {
-    if (!lifted) return undefined;
-    const escape = (event: KeyboardEvent): void => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      called.current = true;
-      controls.stop();
-    };
-    window.addEventListener("keydown", escape, true);
-    return () => window.removeEventListener("keydown", escape, true);
-  }, [lifted, controls]);
+  useEscape(ESCAPE_RANK.carried, lifted, () => {
+    called.current = true;
+    controls.stop();
+  });
   /* traded with a row the list does not draw (the `rest` of `ReorderList`, which names it to `AnimatePresence`): it leaves
      the flow in the frame it is taken away, and the row that comes in stands in its place, so nothing under the list moves */
   const traded = !useIsPresent() && usePresenceData() === id;

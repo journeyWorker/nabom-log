@@ -1,0 +1,142 @@
+Feature: 감정 여섯 개 더
+  # canon: {"schema":1,"at":"2026-12-02T07:11:03Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:03Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more.F1
+  @record.emotions.01
+  Scenario: 감정을 더한 적 없는 계정은 열네 개이고 즐거움이 아홉째이며 즐거움을 고르면 그날의 대표 감정이 된다
+    Given 감정을 더한 적 없는 계정이다
+    When 감정 목록을 읽고 즐거움을 오늘의 감정으로 고른다
+    Then 열네 개가 1부터 14까지 서고 아홉째가 즐거움이며 모두 표정 그림 감정이고 오늘의 감정이 즐거움이다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:09Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more.F1
+  @record.emotions.02
+  Scenario: 고르는 곳에 표정 그림 열네 개가 있고 즐거움이 아홉째이며 고르면 오늘 칸에 emotion-cell-9 얼굴이 있다
+    Given 감정을 더한 적 없는 계정으로 하루 돌아보기의 감정 단계를 연다
+    When 즐거움을 골라 이 감정으로를 누르고 달력을 연다
+    Then 고르는 곳의 열네 개가 모두 그림이고 아홉째가 즐거움 그림이며 오늘 칸에 emotion-cell-9 얼굴이 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:14Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F1
+  @record.emotions.03
+  Scenario: 서버가 목록에 없는 감정이라고 답하면 선택이 서버의 모습으로 돌아오고 이유가 보인다
+    Given 서버가 즐거움을 목록에 없는 감정이라고 답한다
+    When 즐거움을 골라 이 감정으로를 누른다
+    Then 오늘의 감정은 비어 있고 반영하지 못한 기록 목록이 목록에 없는 감정이라 원래대로 돌렸다고 말한다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:19Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F1
+  @record.emotions.04
+  Scenario: 새 여섯의 큰 얼굴과 칸용 머리가 기존 여덟과 같은 크기와 모양이고 목록 차례대로 있다
+    Given 앱이 그리는 감정 얼굴 목록이 있다
+    When 열네 개의 큰 얼굴과 칸용 머리 파일을 읽는다
+    Then 모두 투명한 모서리를 가진 WebP이고 큰 얼굴은 256×256, 칸용은 96×96이며 목록 차례대로 놓여 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:24Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F2
+  @record.emotions.05
+  Scenario: 피곤함을 숨기고 설렘을 맨 위로 옮기고 뿌듯함을 뿌듯으로 고친 계정은 그대로이고 새 여섯이 끝에 있다
+    Given 새 여섯이 나오기 전에 설렘을 맨 위로 옮기고 뿌듯함을 뿌듯으로 고치고 피곤함을 숨긴 계정이다
+    When 감정 목록을 읽고 피곤함과 불안함을 고른다
+    Then 차례와 이름과 숨김이 그대로이고 새 여섯이 아홉째부터 있으며 숨긴 피곤함은 409이고 불안함은 고를 수 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:29Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F2
+  @record.emotions.06
+  Scenario: 산책과 카페를 더한 계정에서 새 여섯은 열한째부터 열여섯째이고 지금 더한 감정은 그 뒤에 선다
+    Given 새 여섯이 나오기 전에 산책과 카페를 차례 9와 10으로 더한 계정이다
+    When 감정 목록을 읽고 고마움을 더한다
+    Then 새 여섯이 열한째부터 열여섯째이고 고마움이 17로 맨 끝이며 차례가 겹치는 감정이 없다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:34Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:edge
+  @flow:emotion-more.F2
+  @record.emotions.07
+  Scenario: 새 여섯이 나오기 전의 기록을 처음부터 다시 접으면 저장된 줄이 주는 목록과 같다
+    Given 새 여섯이 나오기 전의 기록(산책 추가, 순서 바꾸기, 카페 추가, 피곤함 숨김)이 있다
+    When 그 기록을 처음부터 다시 접는다
+    Then 그 기록이 남긴 줄로 놓은 목록과 같고 새 여섯은 산책과 카페 뒤에 선다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:39Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:edge
+  @flow:emotion-more.F2
+  @record.emotions.08
+  Scenario: 화남을 이미 더한 계정에는 화남이 둘 있고 둘 다 고를 수 있다
+    Given 새 여섯이 나오기 전에 화남을 더한 계정이다
+    When 감정 목록을 읽고 두 화남을 각각 다른 날에 고른다
+    Then 화남이 둘이고 목록이 열다섯 개이며 두 날이 각자의 화남을 가진다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:44Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F2
+  @record.emotions.09
+  Scenario: 새 여섯이 나오기 전의 내보내기 파일을 가져오면 감정 기록이 그대로 읽히고 산책이 새 여섯 앞에 선다
+    Given 새 여섯이 나오기 전에 산책을 차례 9로 더한 내보내기 파일이 있다
+    When 새 계정에 그 파일을 가져온다
+    Then 가져오기가 끝나고 지난 날의 감정이 그대로이며 산책이 새 여섯 앞에 서고 기록을 다시 접은 것과 줄이 같다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:49Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F3
+  @record.emotions.10
+  Scenario: 불안함을 숨기면 고를 수 없고 다시 보이면 돌아오며 무념무상을 무념으로 고치면 지난 날에도 무념이고 아홉 자 이름은 저장되지 않는다
+    Given 감정을 더한 적 없는 계정이다
+    When 불안함을 숨겼다 다시 보이고 무념무상을 무념으로 고치고 우울함을 아홉 자로 고친다
+    Then 숨긴 동안 불안함은 409이고 다시 보이면 고를 수 있으며 지난 날의 감정이 무념이고 아홉 자 이름은 400이다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:11:55Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F3
+  @record.emotions.11
+  Scenario: 감정 관리에서 생각많음은 이름만 고치고 이모지를 적는 칸이 없으며 아홉 자 이름은 저장되지 않는다
+    Given 감정 관리를 연다
+    When 생각많음을 열어 아홉 자 이름과 생각을 차례로 저장한다
+    Then 이모지 칸이 없고 아홉 자는 칸이 잘못됐다고 표시되며 저장되지 않고 생각은 저장된다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:12:00Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F3
+  @record.emotions.12
+  Scenario: 여덟만 아는 사본이 설렘을 맨 위로 옮기면 저장되고 새 여섯은 끝에 있으며 같은 감정을 두 번 적은 순서는 거절된다
+    Given 감정을 더한 적 없는 계정이다
+    When 여덟만 담아 설렘을 맨 위로 둔 순서를 보내고 즐거움을 두 번 적은 순서를 보낸다
+    Then 첫 순서는 저장되어 설렘이 맨 위이고 새 여섯이 끝이며 둘째는 400이고 목록은 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:12:05Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more.F4
+  @record.emotions.13
+  Scenario: 우울함을 남긴 달의 감정 분포에 우울함과 날 수가 있고 숨긴 뒤에도 세며 같은 날 수면 새 여섯 앞의 산책이 대표다
+    Given 새 여섯 전에 산책을 차례 9로 더한 계정이 이 달에 우울함, 즐거움, 산책을 이틀씩 남겼다
+    When 우울함을 숨기고 이 달의 감정 분포를 읽는다
+    Then 셋이 이틀씩 세어지고 대표 감정은 새 여섯 앞에 선 산책이다
+
+  # canon: {"schema":1,"at":"2026-12-02T07:12:10Z","actor":{"agent_id":"EmotionMore","role":"implementer","session_id":"emotion-more"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more.F4
+  @record.emotions.14
+  Scenario: 숨긴 우울함을 남긴 날이 있는 달의 성장 탭 감정 분포에 우울함 표정 그림과 날 수가 있다
+    Given 우울함을 남긴 날이 있고 우울함을 숨긴 계정이다
+    When 성장 탭을 연다
+    Then 감정 분포에 우울함 표정 그림(emotion-11)과 1일이 있다

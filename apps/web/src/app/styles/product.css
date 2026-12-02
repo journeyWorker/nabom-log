@@ -1,5 +1,6 @@
 /*
- * The tokens of the product that shadcn has no name for: the five kinds of a plan, the done sticker's edge, the acorn.
+ * The tokens of the product that shadcn has no name for: the five kinds of a plan, the routine dots, the done sticker's
+ * edge, the acorn.
  * The `shared/ui` shadcn files do not read these (so `shadcn add` can overwrite them); the product components outside
  * `ui/` do. Colour values are written here, in palette.css and (`tile` and the two scrims) in tokens.css, and nowhere
  * else (arch rule `no-raw-color`).
@@ -30,6 +31,16 @@
   --sticker-edge: var(--white);
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);
+  /*
+   * A routine's dot in a calendar's tile (D68, D114): the routine's own colour, in the hue of its kind but a step deeper
+   * and fuller than the kind's `mark`, so a 12px dot of solid colour is not read as the pale 20px circle of a plan of that
+   * kind, and not so deep that a line of dots outweighs the plans above it.
+   */
+  --routine-dot-green: oklch(0.74 0.14 140);
+  --routine-dot-coral: oklch(0.72 0.12 38);
+  --routine-dot-yellow: oklch(0.82 0.14 88);
+  --routine-dot-blue: oklch(0.7 0.11 245);
+  --routine-dot-purple: oklch(0.68 0.11 305);
   /* the tile behind an emotion's face on the look back and the album: the face asset's own ground mixed 52:48 with white (visual-v3 02-token-delta 2.2).
      Each has a hue of its own, the brief's (emotion-more) kept: the six after the first eight stand between theirs (화남 36 a redder apricot, 생각많음 110 mustard, 우울함 215 grey-blue,
      불안함 290 grey-violet) and 무념무상 is the one with no hue, a clean light grey; the faces' own grounds were moved with them (D111) */
@@ -68,6 +79,12 @@
   --sticker-edge: oklch(0.94 0.01 78);
   --acorn-cap: oklch(0.5 0.07 55);
   --acorn-body: oklch(0.76 0.1 70);
+  /* the routine dots in the dark: dimmer than the plans' rings (`mark`), so a plan stands before the routines of its day */
+  --routine-dot-green: oklch(0.58 0.12 140);
+  --routine-dot-coral: oklch(0.58 0.11 38);
+  --routine-dot-yellow: oklch(0.66 0.12 88);
+  --routine-dot-blue: oklch(0.56 0.11 245);
+  --routine-dot-purple: oklch(0.54 0.11 305);
   /* the emotion tiles in the dark: the same hues as the light ones, as deep as the kinds' faces, so cream text reads on them at 4.5:1 */
   --emotion-1: oklch(0.32 0.05 91);
   --emotion-2: oklch(0.32 0.04 20);
@@ -104,4 +121,9 @@
   --color-sticker-edge: var(--sticker-edge);
   --color-acorn-cap: var(--acorn-cap);
   --color-acorn-body: var(--acorn-body);
+  --color-routine-dot-green: var(--routine-dot-green);
+  --color-routine-dot-coral: var(--routine-dot-coral);
+  --color-routine-dot-yellow: var(--routine-dot-yellow);
+  --color-routine-dot-blue: var(--routine-dot-blue);
+  --color-routine-dot-purple: var(--routine-dot-purple);
 }

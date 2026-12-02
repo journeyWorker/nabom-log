@@ -1,13 +1,13 @@
 /**
  * What a day's cell draws, from the rows of the day: one place per plan, a plan after the last one the cell can hold
  * becomes `+N개`. A postponed plan has no place: its trace is the pen arrow at the foot of the cell. A plan done early earns
- * one acorn on the day it was done. A routine's sticker is not a place: it is a small dot of the quiet ink on one line
- * under the places (`dotsOf`), so any number of them leaves the places to the plans (D68).
+ * one acorn on the day it was done. A routine's sticker is not a place: it is a small dot of the routine's color on one
+ * line under the places (`dotsOf`), so any number of them leaves the places to the plans (D68).
  */
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { DaySticker } from "~/entities/routine/index.ts";
 import type { Category } from "~/shared/api/index.ts";
-import { kindOf } from "@nabom/domain";
+import { kindOf, type RoutineColor } from "@nabom/domain";
 import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { tiltOf } from "~/shared/ui/motion/index.ts";
 
@@ -48,14 +48,15 @@ export const slotsOf = (
   ];
 };
 
-/** A routine's sticker on a day, as a dot of the quiet ink (C-4 of the design review of 2026.12.02-7). */
+/** A routine's sticker on a day, as a dot of its color (D68). */
 export interface Dot {
   readonly key: string;
+  readonly color: RoutineColor;
 }
 
 /** The dots of a day: every routine stuck, in the order of the routines (the line draws as many as the tile is wide and says `+N개` for the rest). */
 export const dotsOf = (routines: ReadonlyArray<DaySticker>): ReadonlyArray<Dot> =>
-  routines.map((sticker) => ({ key: sticker.id }));
+  routines.map((sticker) => ({ key: sticker.id, color: sticker.color }));
 
 /** Up to six places; with more, five places and `+N개` in the sixth with the number left over. A tile with room for none draws none (its name says them). */
 export const layoutOf = (

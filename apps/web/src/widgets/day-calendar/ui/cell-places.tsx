@@ -1,3 +1,4 @@
+import type { RoutineColor } from "@nabom/domain";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -34,6 +35,15 @@ function LandingSticker({
   );
 }
 
+/** A routine's color is one of the five of the category stickers (docs/design/system/tokens.md), as a dot's own token. */
+const DOT: Readonly<Record<RoutineColor, string>> = {
+  green: "bg-routine-dot-green",
+  coral: "bg-routine-dot-coral",
+  yellow: "bg-routine-dot-yellow",
+  blue: "bg-routine-dot-blue",
+  purple: "bg-routine-dot-purple",
+};
+
 /** A dot is 12px and the next stands 1px from it; `+N개` is as wide as two figures and `개` of the caption size. */
 const DOT_PX = 12;
 const DOT_GAP = 1;
@@ -50,9 +60,9 @@ export const dotsThatFit = (total: number, width: number): number => {
 /**
  * The routines stuck on a day, one flat dot each on one line that takes no place. A dot is drawn only if it fits the
  * tile's width; the ones that do not are `+N개` (the same rule as the places above, C-625), so none is cut at the tile's edge.
- * Every dot is the quiet ink at half strength, with no white edge: one ink for every routine, so a dot is never read as
- * a plan of the same colour (the routines' colours are the kinds'), and in neither theme does it stand out over the
- * plans' pale circles (C-4 of the design review of 2026.12.02-7). The day page draws each routine in its colour.
+ * Each dot is its routine's colour (D68) in the routine dot's own token: deeper than the kind's `mark` in the light, so a
+ * solid 12px dot is not read as the pale 20px circle of a plan of the same kind, and dimmer than it in the dark, so a
+ * routine never stands out over the plans of its day (C-4 of the design review of 2026.12.02-7). No white edge.
  */
 function DotLine({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   /* the line is its own component, there while a day has dots: a tile is drawn first with its number alone and its dots arrive with the reads, and a width is read when the line is, not when the tile was */
@@ -75,7 +85,7 @@ function MeasuredDots({ dots }: { readonly dots: ReadonlyArray<Dot> }) {
   return (
     <span ref={line} aria-hidden className="flex w-full min-w-0 items-center gap-px pl-0.5">
       {dots.slice(0, fit).map((dot) => (
-        <span key={dot.key} className="size-3 shrink-0 rounded-full bg-muted-foreground/50" />
+        <span key={dot.key} className={cx("size-3 shrink-0 rounded-full", DOT[dot.color])} />
       ))}
       {fit < dots.length && (
         <span className="tabular pl-0.5 text-caption font-bold whitespace-nowrap text-muted-foreground">

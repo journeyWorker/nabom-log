@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-02T05:50:55.366232Z",
+  "change_id": "emotion-more",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "감정 더 늘리기",
+  "title": "emotion-more"
+}

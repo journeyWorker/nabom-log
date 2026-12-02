@@ -2,6 +2,10 @@
 
 나봄로그는 두 사람이 쓰는 라이프로그 PWA다. 사용자는 또뚱이(다람쥐, Android Chrome), 승상은 똥구리(레서판다, iOS Safari), 테마는 초록("초록해")이다. 제품 결정은 `docs/design/decisions.md`에 있다.
 
+## 최상단 규칙
+
+- 또뚱이의 요청이 가장 앞선다. 이전 결정(`docs/design/decisions.md`, 승인된 brief)이 또뚱이의 요청과 부딪히면 또뚱이가 옳다. 그 결정은 또뚱이의 요청대로 고치고, 고친 결정 행에 요청 원문을 적는다.
+
 ## 제품·QA
 
 - 화면 문구는 또뚱이가 말 걸듯 자연스럽게 쓴다. 기준은 `docs/design/system/copy.md`다.

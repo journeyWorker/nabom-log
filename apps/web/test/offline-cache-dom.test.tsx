@@ -140,6 +140,9 @@ describe("app.offline.03: a month the device never saw", () => {
     await todayCell();
     for (let turn = 0; turn < 3; turn += 1)
       await user.click(screen.getByRole("button", { name: m.common_next_month() }));
+    // with no connection there is nothing to wait for: the month the device never saw says why from the moment it is
+    // drawn, before its scroll has stopped and it is asked for (a slow runner found it a grid of empty tiles, PR #45)
+    expect(screen.queryByRole("group", { name: gridOfMonth(far) })).toBeNull();
     // the months are one scroll: the ones the device has are drawn, the one it has not says why and has no grid
     expect((await screen.findAllByText(m.calendar_load_title())).length).toBeGreaterThan(0);
     expect(screen.queryByRole("group", { name: gridOfMonth(far) })).toBeNull();

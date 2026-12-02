@@ -134,10 +134,15 @@ export function ReorderList<T>({
     setOrder(next);
   };
   /* the order is given only when the row was let go in the list somewhere else than it was lifted: a read that landed while it
-     was carried (`ids` changed under it) is no move of the person's, and a row let go out of the list is put elsewhere or nowhere */
-  const drop = (out: boolean): void => {
+     was carried (`ids` changed under it) is no move of the person's, and a row let go out of the list is put elsewhere or nowhere.
+     A carry called off with Esc gives the rows back the places they had when it was lifted */
+  const drop = (end: "in" | "out" | "back"): void => {
     setCarrying(false);
-    if (out || sameOrder(order, carry.current.from)) return;
+    if (end === "back") {
+      setOrder(carry.current.from);
+      return;
+    }
+    if (end === "out" || sameOrder(order, carry.current.from)) return;
     /* the rows a read brought or took while it was carried: the new ones after the rest, the gone ones out */
     give([...order.filter((id) => ids.includes(id)), ...ids.filter((id) => !order.includes(id))]);
   };

@@ -42,6 +42,8 @@ export interface MonthScroll {
   readonly scroller: RefObject<HTMLDivElement | null>;
   readonly strip: Strip;
   readonly tile: number;
+  /** The width of a tile in px, from the width of the window (0 while it is not measured): every month has the same. */
+  readonly tileWidth: number;
   readonly span: { readonly first: number; readonly last: number };
   /** The months drawn where the scroll stopped, the window and its buffer (the ones asked of the server): never a month that went by in a fling. */
   readonly reading: { readonly first: number; readonly last: number };
@@ -92,6 +94,8 @@ export function useMonthScroll({
   const scroller = useRef<HTMLDivElement>(null);
   const [base] = useState(() => baseMonth());
   const [measured, setMeasured] = useState(0);
+  /* the window's width, read with its height: a month that comes in is drawn with its tiles' width at once, not again after */
+  const [across, setAcross] = useState(0);
   const fallback = fill
     ? Math.max(480, ((typeof window === "undefined" ? 0 : window.innerHeight) || 800) - 160)
     : (height ?? PICK_WINDOW);
@@ -152,7 +156,10 @@ export function useMonthScroll({
   useLayoutEffect(() => {
     const element = scroller.current;
     if (element === null) return undefined;
-    const read = (): void => setMeasured(element.clientHeight);
+    const read = (): void => {
+      setMeasured(element.clientHeight);
+      setAcross(element.clientWidth);
+    };
     read();
     if (typeof ResizeObserver === "undefined") return undefined;
     const watch = new ResizeObserver(read);
@@ -314,6 +321,8 @@ export function useMonthScroll({
     scroller,
     strip,
     tile,
+    /* seven tiles and six gaps inside the 2px sides of the month's tiles (`MonthTiles`) */
+    tileWidth: across > 0 ? (across - 4 - 6 * TILE_GAP) / 7 : 0,
     span,
     reading,
     visible: monthAt(strip, visible),

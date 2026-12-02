@@ -286,7 +286,7 @@ export function DayPage({
           date={date}
           holiday={holiday}
           summary={result.status === "success" && lines.length > 0 ? summary : undefined}
-          face={<FaceSpot date={date} onPress={openReview} />}
+          face={<FaceSpot date={date} aside={ask.state !== "off"} onPress={openReview} />}
           weather={<DayWeather date={date} />}
           pick={<PickRegion />}
           view={view}

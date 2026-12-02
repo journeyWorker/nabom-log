@@ -56,4 +56,5 @@ export {
 } from "./model/use-schedule-actions.ts";
 export { CarriedRow } from "./ui/carried-row.tsx";
 export { DropGhost, EndGhost } from "./ui/drop-ghost.tsx";
+export { PlacePill } from "./ui/place-pill.tsx";
 export { HourAxis } from "./ui/hour-axis.tsx";

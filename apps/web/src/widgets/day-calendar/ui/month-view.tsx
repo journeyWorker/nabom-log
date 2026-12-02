@@ -39,6 +39,7 @@ export const MonthView = memo(function MonthView({
   month,
   openDay,
   tile = 96,
+  tileWidth = 0,
   pick = OPEN_PICK,
   reading = true,
   onSelectDay,
@@ -46,6 +47,8 @@ export const MonthView = memo(function MonthView({
   readonly month: YearMonth;
   readonly openDay: LocalDate | undefined;
   readonly tile?: number;
+  /** The width of a day's tile in px (0 while it is not measured). */
+  readonly tileWidth?: number;
   readonly pick?: PickView;
   /** The month is in the window and the scroll has stopped: only then is it asked of the server (a month that went by in a fling is not). What it already holds is drawn either way. */
   readonly reading?: boolean;
@@ -122,6 +125,7 @@ export const MonthView = memo(function MonthView({
       lanes={drawn ? lanes : 0}
       loading={!drawn}
       tile={tile}
+      tileWidth={tileWidth}
       pick={pick}
       onSelectDay={onSelectDay}
     />

@@ -9,6 +9,7 @@ import type { Pane } from "../model/pane.ts";
 import { useCarry } from "../model/use-carry.ts";
 import { PlacePane } from "./place-pane.tsx";
 import { RoutineGroup } from "./routine-group.tsx";
+import { placeOpener } from "./someday-row.tsx";
 import { TodoList, WRITE_SCHEDULE_OPENER } from "./todo-list.tsx";
 import { TodoPane } from "./todo-pane.tsx";
 
@@ -57,8 +58,8 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
     if (opener !== undefined) remember(opener);
     void navigate(pane === undefined ? to : { ...to, replace: true });
   };
-  const place = (id: string): void =>
-    void navigate({ ...placeAddress([id]), ...(pane === undefined ? {} : { replace: true }) });
+  /* `날짜에 놓기` opens the place screen as `open` does a page: the focus is back on it when the place is left (×, Esc, ←) */
+  const place = (id: string): void => open(placeAddress([id]), placeOpener(id));
 
   const routines = (
     <RoutineGroup

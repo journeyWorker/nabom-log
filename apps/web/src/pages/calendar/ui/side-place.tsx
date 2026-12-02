@@ -1,8 +1,10 @@
 import { childrenList, reorderPart, SOMEDAY_LIST } from "@nabom/domain";
+import { useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import {
   CarriedRow,
   KindCircle,
+  PlacePill,
   landingAt,
   useCarryOut,
   useChildren,
@@ -16,6 +18,7 @@ import {
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
+import { openerProps, useRememberOpener } from "~/shared/lib/opener-focus.ts";
 import {
   AddLine,
   Button,
@@ -25,11 +28,13 @@ import {
   type Outside,
 } from "~/shared/ui/index.ts";
 
-/** What the rows of the column need from it: which row is in hand, and what a press of a row and of its circle does. */
+/** What the rows of the column need from it: which row is in hand, and what a press of a row's pill, title and circle does. */
 interface Rows {
   readonly heldId: string | undefined;
   readonly outside: Outside<PlanItem>;
   readonly onHold: (items: ReadonlyArray<PlanItem>) => void;
+  /** The title of a to-do of the someday list was pressed: its page opens, as on the 할 일 tab. */
+  readonly onOpen: (item: PlanItem) => void;
 }
 
 /** A part of an ordered list the column shows (the to-dos not put on a day yet): it is ordered within the whole list. */
@@ -73,15 +78,26 @@ function PartList({
             >
               <KindCircle category={item.category} />
             </Pressable>
-            <Pressable
+            {/* the title opens the to-do as on the 할 일 tab; one of an event's (or of a plan's) has no page of its own there, and is words */}
+            {item.parent === undefined ? (
+              <Pressable
+                {...openerProps(item.id)}
+                aria-label={m.someday_detail({ title: item.title })}
+                onClick={() => ctx.onOpen(item)}
+                className="min-w-0 flex-1 rounded-control py-2 pr-2 text-left text-body break-words"
+              >
+                {item.title}
+              </Pressable>
+            ) : (
+              <span className="min-w-0 flex-1 py-2 pr-2 text-body break-words">{item.title}</span>
+            )}
+            {/* the same `날짜에 놓기` as the 할 일 tab's line: here it takes the to-do in hand, to be put on the day */}
+            <PlacePill
               aria-label={(held ? m.plan_side_held : m.plan_side_row)({ title: item.title })}
               aria-pressed={held}
               data-slot="side-row"
               onClick={() => ctx.onHold(held ? [] : [item])}
-              className="min-w-0 flex-1 rounded-control py-2 pr-2 text-left text-body break-words"
-            >
-              {item.title}
-            </Pressable>
+            />
           </>
         );
       }}
@@ -108,8 +124,9 @@ function EventGroup({ group, ctx }: { readonly group: UnplacedGroup; readonly ct
  * go back to their places and the hour it would stand in is outlined, and let go there it is put on the day at that time
  * (over the band above the axis, or over the day shown as its list: on the day with no time; over a day of the week strip: on
  * that day with no time, its outline the dashed line of the days of the small month). Let go anywhere else it goes
- * back and nothing changes. Or a row is pressed (`날짜에 놓기`: the row is in hand and outlined) and a free place of the axis
- * is pressed. The check of a row is its own (it is done today, in no day's plan).
+ * back and nothing changes. Or a row's `날짜에 놓기` (the pill of the 할 일 tab's line) is pressed: the row is in hand and
+ * outlined, and a free place of the axis is pressed. Its title opens the to-do's page, as on the 할 일 tab. The check of a
+ * row is its own (it is done today, in no day's plan).
  */
 export function SidePlace({
   groups,
@@ -162,7 +179,17 @@ export function SidePlace({
       if (landing !== undefined) onDrop(item, landing);
     },
   });
-  const ctx: Rows = { heldId, outside, onHold };
+  const navigate = useNavigate();
+  const remember = useRememberOpener();
+  const ctx: Rows = {
+    heldId,
+    outside,
+    onHold,
+    onOpen: (item) => {
+      remember(item.id);
+      void navigate({ to: "/someday/$id", params: { id: item.id } });
+    },
+  };
 
   return (
     <section

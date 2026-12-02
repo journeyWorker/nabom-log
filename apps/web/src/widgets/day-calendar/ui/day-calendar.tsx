@@ -221,6 +221,7 @@ export function DayCalendar(props: DayCalendarProps) {
           month={month}
           openDay={undefined}
           tile={scroll.tile}
+          tileWidth={scroll.tileWidth}
           pick={view}
           reading={index >= scroll.reading.first && index <= scroll.reading.last}
           onSelectDay={press}

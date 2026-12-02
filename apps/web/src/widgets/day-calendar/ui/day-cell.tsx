@@ -12,15 +12,20 @@ import { CellWeather, newsWords } from "~/features/weather/index.ts";
 import { bandsOn, type Band } from "../model/bands.ts";
 import {
   dotsOf,
+  FACE_UNDER,
   layoutOf,
-  placesThatFit,
   slotsOf,
+  tileFit,
   titlesOf,
   traceOf,
+  type Dot,
   type Trace,
 } from "../model/slots.ts";
 import { CellBands } from "./cell-bands.tsx";
 import { CellPlaces } from "./cell-places.tsx";
+
+/** A tile with no room for its routine dots draws none (its name says them). */
+const NO_DOTS: ReadonlyArray<Dot> = [];
 
 const labelOf = (
   date: LocalDate,
@@ -92,6 +97,7 @@ export const DayCell = memo(function DayCell({
   overlay,
   weather,
   height = 0,
+  width = 0,
   loading = false,
   dayEntries,
   bonus,
@@ -125,8 +131,10 @@ export const DayCell = memo(function DayCell({
   readonly overlay?: ReactNode;
   /** What the forecast says for the day: the mark of rain or snow; none when it says neither or the forecast is not read. */
   readonly weather?: RainKind | undefined;
-  /** The height of the tile in px (0 while it is not measured): the places that fit under the number. */
+  /** The height of the tile in px (0 while it is not measured): the places and the marks that fit under the number. */
   readonly height?: number;
+  /** The width of the tile in px (0 while it is not measured): a narrow one has its emotion's face on a line under the number. */
+  readonly width?: number;
   /** The month is being read: a pulsing mark stands where its places will, so an empty tile is not mistaken for a day with nothing. */
   readonly loading?: boolean;
   readonly dayEntries: ReadonlyArray<Entry>;
@@ -148,10 +156,14 @@ export const DayCell = memo(function DayCell({
 }) {
   const dots = dotsOf(stickers);
   const trace = traceOf(dayEntries);
-  const { shown, more } = layoutOf(
-    slotsOf(dayEntries, bonus, held),
-    placesThatFit(height, dots.length > 0, trace !== undefined, lanes, hasPhoto),
-  );
+  const fit = tileFit(height, {
+    dots: dots.length > 0,
+    trace: trace !== undefined,
+    photo: hasPhoto,
+    faceLine: mood !== undefined && width > 0 && width <= FACE_UNDER,
+    lanes,
+  });
+  const { shown, more } = layoutOf(slotsOf(dayEntries, bonus, held), fit.places);
   const { shown: titles, more: titlesMore } = titlesOf(dayEntries);
   const weekday = weekdayOf(date);
   /* Sundays and the public holidays are the one red; the colour never says it alone: the cell's name says `공휴일` */
@@ -173,7 +185,6 @@ export const DayCell = memo(function DayCell({
     interactive && !disabled && "hover:bg-accent active:bg-tile-pressed focus-visible:ring-inset",
     selected ? "selected-mark" : between ? "bg-card" : disabled ? undefined : CELL_FACE,
     CELL_FRAME,
-    hasPhoto && "pb-5",
     /* the place a row would be put is the dashed line of `drop-over` (D104), the same as the week strip's and the hours' */
     dropOver && "drop-over",
   );
@@ -209,13 +220,20 @@ export const DayCell = memo(function DayCell({
         more={more}
         titles={titles}
         titlesMore={titlesMore}
-        dots={dots}
+        dots={fit.dots ? dots : NO_DOTS}
         delays={delays}
       />
       <CellWeather kind={weather} />
-      {trace !== undefined && <PostponedMark trace={trace} />}
-      {hasPhoto && (
-        <IconPhoto size={16} className="absolute right-1 bottom-1 text-muted-foreground" />
+      {trace !== undefined && fit.trace && <PostponedMark trace={trace} />}
+      {/* the photo's mark is the last line of the tile, at its foot on the right, in the flow of the others: it never lies over them */}
+      {fit.photo && (
+        <span
+          aria-hidden
+          data-slot="cell-photo"
+          className="mt-auto flex h-5 w-full shrink-0 items-end justify-end pr-1 pb-1 text-muted-foreground"
+        >
+          <IconPhoto size={16} />
+        </span>
       )}
       {overlay}
     </>

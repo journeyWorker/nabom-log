@@ -62,38 +62,59 @@ export const layoutOf = (
     : { shown: slots, more: 0 };
 
 /**
- * The room a tile keeps for what is not the places: the number's line, the routine dots' line (12px), the pen arrow's
- * line, a lane of a band each, and the room at its foot for the photo's mark (`pb-5` of a tile with a photo).
+ * The room each line of a tile takes: the number's line, the emotion's face when it stands under the number, a line of
+ * places (the place, 20px, and the gap, 2px; a line holds two), the routine dots' line (12px), the pen arrow's line, a lane
+ * of a band each, and the photo's mark at the foot (its line, 20px, and the gap over it).
  */
 const NUMBER_LINE = 28;
+const FACE_LINE = 20;
+const PLACES_LINE = 22;
 const DOTS_LINE = 14;
 const TRACE_LINE = 24;
 const LANE_LINE = 8;
-const PHOTO_ROOM = 20;
-/** A line of places is the place (20px) and the gap (2px); a line holds two. */
-const PLACES_LINE = 22;
+const PHOTO_LINE = 22;
+/** A tile this wide or narrower has its emotion's face under its number (`@max-[44px]/cell` of `DayCell`, inside its 2px sides). */
+export const FACE_UNDER = 48;
+
+/** What a tile has to draw besides its places. */
+export interface TileMarks {
+  readonly dots: boolean;
+  readonly trace: boolean;
+  readonly photo: boolean;
+  /** The emotion's face stands on a line of its own, under the number (a narrow tile with a face). */
+  readonly faceLine: boolean;
+  readonly lanes: number;
+}
+
+/** What a tile draws: how many places (`+N개` in the last when the day has more) and which of its marks. */
+export interface TileFit {
+  readonly places: number;
+  readonly dots: boolean;
+  readonly trace: boolean;
+  readonly photo: boolean;
+}
 
 /**
- * How many places a tile of `height` px can hold (two to a line, at least one line): a tile that cannot hold all of
- * its day's places gives the last of what it can to `+N개`, so the places and the count never overlap. 0 is a tile that is not
- * measured yet: all six.
+ * What a tile of `height` px draws, so nothing in it runs past its foot or lies over another mark (C-1 of the design
+ * review of 2026.12.02-3): its number (and face) and one line of places first, then the routine dots, the pen arrow and
+ * the photo's mark while each still fits, then more lines of places in the room left. A mark that does not fit is not
+ * drawn: the tile's name still says it (`루틴 스티커 2개`, `미룬 일 1개`, `사진 있음`). 0 is a tile not measured yet: all.
  */
-export const placesThatFit = (
-  height: number,
-  hasDots: boolean,
-  hasTrace: boolean,
-  lanes: number,
-  hasPhoto: boolean,
-): number => {
-  if (height <= 0) return MAX_PLACES;
-  const room =
-    height -
-    NUMBER_LINE -
-    (hasDots ? DOTS_LINE : 0) -
-    (hasTrace ? TRACE_LINE : 0) -
-    lanes * LANE_LINE -
-    (hasPhoto ? PHOTO_ROOM : 0);
-  return Math.min(MAX_PLACES, Math.max(1, Math.floor(room / PLACES_LINE)) * 2);
+export const tileFit = (height: number, marks: TileMarks): TileFit => {
+  if (height <= 0)
+    return { places: MAX_PLACES, dots: marks.dots, trace: marks.trace, photo: marks.photo };
+  let room =
+    height - NUMBER_LINE - (marks.faceLine ? FACE_LINE : 0) - marks.lanes * LANE_LINE - PLACES_LINE;
+  const takes = (has: boolean, line: number): boolean => {
+    if (!has || room < line) return false;
+    room -= line;
+    return true;
+  };
+  const dots = takes(marks.dots, DOTS_LINE);
+  const trace = takes(marks.trace, TRACE_LINE);
+  const photo = takes(marks.photo, PHOTO_LINE);
+  const lines = 1 + Math.max(0, Math.floor(room / PLACES_LINE));
+  return { places: Math.min(MAX_PLACES, lines * 2), dots, trace, photo };
 };
 
 export interface Trace {

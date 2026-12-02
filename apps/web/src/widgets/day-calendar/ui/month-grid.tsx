@@ -35,6 +35,7 @@ export function MonthGrid({
   lanes,
   loading,
   tile,
+  tileWidth,
   pick,
   onSelectDay,
 }: {
@@ -58,6 +59,8 @@ export function MonthGrid({
   readonly loading: boolean;
   /** The height of a day's tile in px. */
   readonly tile: number;
+  /** The width of a day's tile in px (0 while it is not measured): a narrow tile has its emotion's face under its number. */
+  readonly tileWidth: number;
   /** What the calendar's mode makes of each day: chosen, between, not to be chosen, the one Tab stops on. */
   readonly pick: PickView;
   readonly onSelectDay: (date: LocalDate) => void;
@@ -94,6 +97,7 @@ export function MonthGrid({
               holiday={holidayByDay.get(date)}
               weather={weatherByDay.get(date)}
               height={height}
+              width={tileWidth}
               loading={loading}
               bands={bands}
               lanes={lanes}

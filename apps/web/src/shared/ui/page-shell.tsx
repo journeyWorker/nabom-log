@@ -225,6 +225,20 @@ export function PageShell({
   /* a tab pressed in the side navigation beside this page asks it first: what would be lost is asked, not dropped */
   useEffect(() => registerLeaveGuard(() => beforeLeave?.() === true), [beforeLeave]);
 
+  /* beside the screen's own page (from 600px) Esc leaves it as its × does, as Esc leaves a page that stands as a dialog
+     (the app shell's): the keyboard alone gets out of it (J-7 of the design review of 2026.12.02-3). What is open over it
+     (a sheet, a question) and what took Esc first (a carried row, a to-do in hand: `defaultPrevented`) keep it */
+  useEffect(() => {
+    if (!inline) return undefined;
+    const escape = (event: KeyboardEvent): void => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector("[role=dialog], [role=alertdialog]") !== null) return;
+      if (stepBack?.() !== true) leave();
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  });
+
   /* the body and the foot come in from the right and leave to it together */
   const slide = {
     initial: reduce ? (false as const) : { x: inline ? "100%" : LAYER_SIDE },

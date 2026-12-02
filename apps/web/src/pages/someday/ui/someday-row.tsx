@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { KindCircle, useScheduleActions } from "~/entities/plan-item/index.ts";
+import { KindCircle, PlacePill, useScheduleActions } from "~/entities/plan-item/index.ts";
 import type { SomedayItem } from "../model/use-someday-items.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { Item, Pressable } from "~/shared/ui/index.ts";
+
+/** What names a line's `날짜에 놓기`, for the focus to come back to it when the place screen is left (`openerProps`). */
+export const placeOpener = (id: string): string => `place:${id}`;
 
 /** The circle of a to-do not done yet: the pale face and the drawing of its kind, the same as an open line of the day. */
 const MARK = 28;
@@ -83,16 +86,11 @@ export function SomedayRow({
             title={item.title}
             description={noteOf(item)}
           />
-          {/* a 44px target holding a smaller pill: the tile face on the card, so it reads as a button and not as a second line */}
-          <Pressable
+          <PlacePill
+            {...openerProps(placeOpener(item.id))}
             aria-label={m.someday_place({ title: item.title })}
             onClick={onPlace}
-            className="group mr-1 flex shrink-0 items-center rounded-full px-1 focus-visible:ring-inset"
-          >
-            <span className="rounded-full bg-tile px-3 py-1.5 text-label font-medium text-foreground transition-transform duration-75 ease-out group-active:scale-95 motion-reduce:transition-none">
-              {m.someday_promote()}
-            </span>
-          </Pressable>
+          />
         </>
       )}
     </div>

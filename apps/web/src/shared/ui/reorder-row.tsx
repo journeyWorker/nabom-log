@@ -6,6 +6,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import {
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -94,8 +95,9 @@ export function Row<T>({
   readonly onLift: (grab: number) => void;
   /** The finger carrying the row in its list is at `y` (a move of its own, or the list scrolled under it). */
   readonly onFollow: (y: number) => void;
-  /** The row was let go: `out` when out of the list (put elsewhere or nowhere, never an order). */
-  readonly onDrop: (out: boolean) => void;
+  /** The row was let go: in its list (an order), out of it (put elsewhere or nowhere, never an order), or called off with
+   *  Esc (`back`: it goes back to where it was lifted, and nothing is written). */
+  readonly onDrop: (end: "in" | "out" | "back") => void;
   readonly onOut: (out: boolean) => void;
   readonly children: ReactNode;
 }) {
@@ -105,6 +107,21 @@ export function Row<T>({
   const [out, setOut] = useState(false);
   const row = useRef<HTMLLIElement>(null);
   const grab = useRef(0);
+  /* Esc calls the carry off (C-3 of the design review of 2026.12.02-3), as it lets go of a to-do in hand: the drag is
+     stopped where it is, the row goes back to its place and nothing is put or ordered. It is taken first (the capture),
+     so the page beside the list, which Esc also leaves, stays (`defaultPrevented`) */
+  const called = useRef(false);
+  useEffect(() => {
+    if (!lifted) return undefined;
+    const escape = (event: KeyboardEvent): void => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      called.current = true;
+      controls.stop();
+    };
+    window.addEventListener("keydown", escape, true);
+    return () => window.removeEventListener("keydown", escape, true);
+  }, [lifted, controls]);
   /* traded with a row the list does not draw (the `rest` of `ReorderList`, which names it to `AnimatePresence`): it leaves
      the flow in the frame it is taken away, and the row that comes in stands in its place, so nothing under the list moves */
   const traded = !useIsPresent() && usePresenceData() === id;
@@ -162,14 +179,16 @@ export function Row<T>({
       onDragEnd={(event) => {
         setLifted(false);
         const wasOut = carry.current.out;
+        const back = called.current;
+        called.current = false;
         carry.current.out = false;
         setOut(false);
         const at = point(event);
         if (outside !== undefined && wasOut) {
           outside.float(item, undefined);
-          if (at !== undefined) outside.drop(item, at);
+          if (at !== undefined && !back) outside.drop(item, at);
         }
-        onDrop(wasOut);
+        onDrop(back ? "back" : wasOut ? "out" : "in");
       }}
       whileDrag={{ scale: 1.02 }}
       transition={SPRINGS.settle}

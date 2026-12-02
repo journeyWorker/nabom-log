@@ -7,6 +7,13 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
 import { buildId, posthogEnv } from "../../tools/lib/posthog-env.ts";
+import {
+  bootGuard,
+  RELOAD_GAP_MS,
+  RELOADED_KEY,
+  type BootColours,
+  type BootGuard,
+} from "./src/shared/pwa/boot-guard.ts";
 
 const require = createRequire(import.meta.url);
 
@@ -26,6 +33,77 @@ const mockWorker = (): Plugin => ({
   },
 });
 
+/** What a build reads that must be there: a word or a role gone is the build's mistake, said where it is made. */
+const needed = (found: string | undefined, what: string): string => {
+  if (found === undefined) throw new Error(`the boot guard needs ${what}`);
+  return found;
+};
+
+/** A word of the app's own failed read, from its messages (the guard runs before the app's code). */
+const word = (file: string, key: string): string =>
+  needed(
+    (
+      JSON.parse(
+        readFileSync(new URL(`./messages/ko/${file}.json`, import.meta.url), "utf8"),
+      ) as Readonly<Record<string, string | undefined>>
+    )[key],
+    `the message ${key}`,
+  );
+
+/** The custom properties declared in one block of a token file (`:root`, `.dark`). */
+const declared = (file: string, selector: string): ReadonlyMap<string, string> => {
+  const css = readFileSync(new URL(`./src/app/styles/${file}.css`, import.meta.url), "utf8");
+  const start = css.indexOf(`\n${selector} {`);
+  const body = css.slice(start, css.indexOf("\n}", start));
+  return new Map(
+    [...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((found) => [
+      found[1] ?? "",
+      (found[2] ?? "").trim(),
+    ]),
+  );
+};
+
+/** The guard's roles in one theme, as the values the palette gives them (a role reads a step: `var(--stone-50)`). */
+const colours = (selector: ":root" | ".dark"): BootColours => {
+  const palette = declared("palette", ":root");
+  const roles = declared("tokens", selector);
+  const value = (role: string): string => {
+    const given = needed(roles.get(role), `the role --${role} in ${selector}`);
+    const step = /^var\(--([\w-]+)\)$/.exec(given)?.[1];
+    return step === undefined ? given : needed(palette.get(step), `the step --${step}`);
+  };
+  return {
+    background: value("background"),
+    card: value("card"),
+    "card-foreground": value("card-foreground"),
+    border: value("border"),
+  };
+};
+
+/** The build's page reads itself again once when its first script is gone, and says so after (`boot-guard.ts`, D126). */
+const guardBoot = (): Plugin => ({
+  name: "nabom-boot-guard",
+  apply: "build",
+  transformIndexHtml: () => {
+    const guard: BootGuard = {
+      key: RELOADED_KEY,
+      gap: RELOAD_GAP_MS,
+      title: word("errors", "errors_load_title"),
+      detail: word("errors", "errors_load_detail"),
+      retry: word("common", "common_retry"),
+      light: colours(":root"),
+      dark: colours(".dark"),
+    };
+    return [
+      {
+        tag: "script",
+        children: `(${String(bootGuard)})(${JSON.stringify(guard)});`,
+        injectTo: "head-prepend",
+      },
+    ];
+  },
+});
+
 export default defineConfig({
   define: {
     "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(posthog?.key ?? ""),
@@ -39,6 +117,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     mockWorker(),
+    guardBoot(),
     VitePWA({
       registerType: "prompt",
       injectRegister: false,

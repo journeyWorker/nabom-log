@@ -24,13 +24,11 @@
  * worker serving files to a page that was drawn from the old build would be asked for names that changed, so the page
  * is drawn again by `reload` after the new worker is active, and it is the new worker's files it loads.
  */
+import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 
 /** How often the app looks for a new build while it is in front of the person. */
 export const CHECK_EVERY_MS = 10 * 60_000;
-/** The page is not drawn again for an update more than once in this time: a build the server turns away as old must not loop. */
-const RELOAD_GAP_MS = 30_000;
-const RELOADED_KEY = "nabom.update-reloaded-at";
 
 /** A field a person writes in; a button, a box to tick or a file field is not writing. */
 const WRITING =

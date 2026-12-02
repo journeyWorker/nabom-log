@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="9" failures="3" errors="0" time="9.12600025">
+    <testsuite name="apps/web/test/day-held-escape-dom.test.tsx" timestamp="2026-12-02T02:22:37.020Z" hostname="journeyMac16.local" tests="4" failures="2" errors="0" skipped="0" time="6.080891583">
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다 &gt; schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다" time="2.08792075">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다 &gt; schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다" time="1.119313417">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.57: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다 &gt; schedule.list-order.57: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다" time="1.359924083">
+            <failure message="the first Esc only called the carry off: the to-do is still in hand: expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: the first Esc only called the carry off: the to-do is still in hand: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/test/day-held-escape-dom.test.tsx:177:93
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 &gt; schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다" time="1.509455917">
+            <failure message="Esc with the focus on the body is the open sheet&apos;s: it closes: expected &lt;h2 id=&quot;radix-_r_6p_&quot; …(2)&gt;&lt;/h2&gt; to be null" type="AssertionError">
+AssertionError: Esc with the focus on the body is the open sheet&apos;s: it closes: expected &lt;h2 id=&quot;radix-_r_6p_&quot; …(2)&gt;&lt;/h2&gt; to be null
+
+- Expected:
+null
+
++ Received:
+&lt;h2
+  class=&quot;text-foreground text-title font-bold&quot;
+  data-slot=&quot;drawer-title&quot;
+  id=&quot;radix-_r_6p_&quot;
+&gt;
+  계획한 시간
+&lt;/h2&gt;
+
+ ❯ apps/web/test/day-held-escape-dom.test.tsx:219:7
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/escape-chain-dom.test.tsx" timestamp="2026-12-02T02:22:37.025Z" hostname="journeyMac16.local" tests="5" failures="1" errors="0" skipped="0" time="3.045108667">
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-02) one Esc takes only the highest one that is there, in the order of D107: a carried row, a to-do in hand, the page beside, the screen" time="0.027729792">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-02) a key is Esc only, and one that was already taken (defaultPrevented) is not taken again" time="0.01866375">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-02) a layer that is in the document takes Esc from all of them, with the focus on the body or outside it" time="0.014116542">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-04) it is joined once across renders, and what Esc does is what the last render gave" time="0.013367917">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="(arch-024-04) the page beside the day keeps its Esc registration while what is under it is written and read again (one listener, not one per render)" time="2.967391625">
+            <failure message="expected 12 to be +0 // Object.is equality" type="AssertionError">
+AssertionError: expected 12 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 12
+
+ ❯ apps/web/test/escape-chain-dom.test.tsx:147:36
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

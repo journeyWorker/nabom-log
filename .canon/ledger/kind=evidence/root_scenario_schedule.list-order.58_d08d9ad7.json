@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "EscFix",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:29:16.100820Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 > schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-024/green-dom-1.xml",
+      "sha256": "a3fef08bddd90e2e862934739b4eaff94326ff5fc47fc913f588bd1e78827bad"
+    },
+    {
+      "case": "schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 > schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-024/green-dom-2.xml",
+      "sha256": "ee4df94cf59ce9d34313b731735984b33bfb080c596b5b62ace895bd0808d993"
+    },
+    {
+      "case": "schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 > schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-024/green-dom-3.xml",
+      "sha256": "5d263f34f5c623a2b4f006408b8f5a231a070de77db6149c45039d0a4d5b851c"
+    }
+  ],
+  "code_tree": "205805421cce4f540d8554caf200dc1733d63c9f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024/green-dom-1.xml,.evidence/review-024/green-dom-2.xml,.evidence/review-024/green-dom-3.xml"
+  },
+  "evidence_note": {
+    "summary": "green three times in a row on the affected DOM files (10 files, 92 tests) after the fix; real-Chrome place-drop and day-place-mode files green three times (11 tests)"
+  },
+  "evidence_sha": "f16c0e72fe4c7dca15fcc79c449b9ac6f22d7f83",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 210,
+  "scenario_id": "schedule.list-order.58",
+  "schema": 1,
+  "staging_id": "f521b142",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

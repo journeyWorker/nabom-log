@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "EscFix",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:22:51.742497Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.57: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다 > schedule.list-order.57: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024/red-dom.xml",
+      "sha256": "34123b3d38892b2af8cbab75ed146cac0431c12edb330b42ba8f5ae331fdba2d"
+    }
+  ],
+  "code_tree": "ca389f4dde3e11d357bf9a78d0a199d3cfbaac2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024/red-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red on the code before the fix: the first Esc of a carry over a to-do in hand also let the to-do go (one Esc took two levels)"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 200,
+  "scenario_id": "schedule.list-order.57",
+  "schema": 1,
+  "staging_id": "15806ee1",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

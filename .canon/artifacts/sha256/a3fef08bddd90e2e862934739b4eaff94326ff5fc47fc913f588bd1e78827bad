@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="92" failures="0" errors="0" time="124.016989084">
+    <testsuite name="apps/web/test/day-doors-dom.test.tsx" timestamp="2026-12-02T02:25:33.199Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="8.473032708">
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.01: the face spot of today opens the look back, over the day &gt; app.doors.01: the face spot of today opens the look back, over the day" time="1.861111334">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.02: the evening question is there from six on today, opens the look back, and is not there at five &gt; app.doors.02: the evening question is there from six on today, opens the look back, and is not there at five" time="0.803787917">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back &gt; app.doors.03: at seven the evening question is asked once the day is opened, and its write opens the look back" time="0.873707625">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.04: the evening question closed with the cross is gone and is not asked of that day again on this device &gt; app.doors.04: the evening question closed with the cross is gone and is not asked of that day again on this device" time="1.017383375">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back &gt; app.doors.05: checking the last plan of today covers the day with what was seen, and its button opens the look back" time="1.481823333">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.06: the evening question that comes after the day was opened floats over the foot of the day and takes no place in the page &gt; app.doors.06: the evening question that comes after the day was opened floats over the foot of the day and takes no place in the page" time="0.771082167">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="app.doors.07: a day whose emotion is left asks nothing in the evening &gt; app.doors.07: a day whose emotion is left asks nothing in the evening" time="0.73935775">
+        </testcase>
+        <testcase classname="apps/web/test/day-doors-dom.test.tsx" name="schedule.list-order.55: 저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다 &gt; schedule.list-order.55: 저녁 물음이 선 동안 머리의 돌아보기는 자리만 두고 내려가 돌아보기는 하나이고, ×로 물음을 닫으면 머리에 다시 선다" time="0.917699875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-held-escape-dom.test.tsx" timestamp="2026-12-02T02:25:33.202Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="7.933100917">
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다 &gt; schedule.list-order.39: 넓은 화면에서 언젠가 줄을 눌러 손에 든 뒤 Esc를 누르면 그만두기처럼 놓기를 그만둔다" time="2.957670458">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다 &gt; schedule.list-order.54: 넓은 화면 하루 옆 언젠가 줄은 할 일 탭의 줄처럼 끝에 날짜에 놓기 알약이 있어 그것을 누르면 들고, 제목을 누르면 그 할 일이 열린다" time="1.174037958">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.57: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다 &gt; schedule.list-order.57: 손에 든 할 일이 있는 채로 줄을 끌다가 Esc를 누르면 한 번에 하나씩만 거둔다: 끌던 줄이 먼저 돌아가고, 든 할 일을 놓고, 옆 페이지가 닫힌다" time="1.851155625">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-escape-dom.test.tsx" name="schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 &gt; schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다" time="1.940212541">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-list-dom.test.tsx" timestamp="2026-12-02T02:25:33.203Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="14.547240667">
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다 &gt; schedule.day-list.01: 처음 쓰는 기기에서 하루를 열면 시간을 정한 일 하나와 시간 없는 일 다섯이 루틴 줄 아래 한 목록에 적은 순서로 보이고 시간을 정한 줄은 제목 아래에 시간을 적는다" time="2.416640542">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다 &gt; schedule.day-list.02: 목록 보기에는 시간 축도 시간 없는 일을 접은 한 줄도 없고 이른 시각의 일정이 나중에 적혔으면 시간순으로 올라서지 않고 적은 자리에 있다" time="0.876309416">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.03: 목록의 줄은 동그라미로 해내고 누르면 상세가 열리며 왼쪽으로 밀면 미루기 시트가 열리고 일이 없는 날은 루틴 줄과 적는 줄만 있다 &gt; schedule.day-list.03: 목록의 줄은 동그라미로 해내고 누르면 상세가 열리며 왼쪽으로 밀면 미루기 시트가 열리고 일이 없는 날은 루틴 줄과 적는 줄만 있다" time="2.897241">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.04: 달력 옆의 하루도 같은 목록이다 &gt; schedule.day-list.04: 달력 옆의 하루도 같은 목록이다" time="1.134763208">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다 &gt; schedule.day-list.05: 목록 끝의 적는 줄에 우유 사기를 적고 Enter를 누르면 시간 없는 일이 되어 목록의 끝 줄이 된다" time="1.692411208">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다 &gt; schedule.day-list.06: 새로 적은 줄은 시간을 정한 줄의 앞이나 목록의 가운데에 끼지 않고 끝에 선다" time="1.737782625">
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다 &gt; schedule.day-list.07: 날짜 줄의 시간표를 누르면 그날의 시간 축이 보이고 목록을 누르면 돌아오며 고른 보기는 다른 날과 앱을 다시 열어도 같다" time="2.227212042">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/day-list-dom.test.tsx" name="schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다 &gt; schedule.day-list.09: 시간표 보기는 지금의 시간 축 화면 그대로라 빈 자리를 눌러 일정을 넣을 수 있고 다시 목록으로 오면 그 일정이 시간과 함께 목록의 끝 줄에 있다" time="1.55814725">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-side-dom.test.tsx" timestamp="2026-12-02T02:25:33.204Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="6.938326583">
+        <testcase classname="apps/web/test/day-side-dom.test.tsx" name="app.day.23: from 600px a block opens the plan in the column at the right with the day still there, another block takes its place, × closes it, and folding makes it the whole screen as the same element &gt; app.day.23: from 600px a block opens the plan in the column at the right with the day still there, another block takes its place, × closes it, and folding makes it the whole screen as the same element" time="3.13881375">
+        </testcase>
+        <testcase classname="apps/web/test/day-side-dom.test.tsx" name="app.day.24: a plan made with a title alone gets its repeat on its own page: the row waits for what was changed to be saved, opens the sheet, and the one write makes the rule from the plan &gt; app.day.24: a plan made with a title alone gets its repeat on its own page: the row waits for what was changed to be saved, opens the sheet, and the one write makes the rule from the plan" time="1.868151791">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/day-side-dom.test.tsx" name="app.day.26: the day is the one main of the window and a plan beside it is an aside with its name, as one landmark and not two mains; under 600px the plan alone is the main &gt; app.day.26: the day is the one main of the window and a plan beside it is an aside with its name, as one landmark and not two mains; under 600px the plan alone is the main" time="0.843040833">
+        </testcase>
+        <testcase classname="apps/web/test/day-side-dom.test.tsx" name="app.day.33: a page over the day (the look back, a plan under 600px) holds the day behind it with inert and aria-hidden, so the window has one main, and the day is the same element and open again when the page closes &gt; app.day.33: a page over the day (the look back, a plan under 600px) holds the day behind it with inert and aria-hidden, so the window has one main, and the day is the same element and open again when the page closes" time="1.083736917">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-timeline-dom.test.tsx" timestamp="2026-12-02T02:25:33.205Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="21.280792792">
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day &gt; app.day.01: the day tab shows the week, the date, the places of the weather and the face, the band of what has no time, and all 24 hours even with nothing on the day" time="2.352242375">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today &gt; app.day.02: a day of the week strip opens that day, the steps go a week back and forward, and 오늘 comes back to today" time="1.292419875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00 &gt; app.day.03: a press on a free place puts a new block there, 2:10 pm begins at 2:00, and a title and Enter keep the plan from 2:00 to 3:00" time="1.640698917">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing &gt; app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing" time="1.130276791">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page &gt; app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan&apos;s page" time="1.0516235">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더 &gt; app.day.06: three titles and three Enters make three lines at the end of the band, an empty Enter does nothing, and past the third the rest is N개 더" time="1.295305709">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again &gt; app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again" time="0.907139125">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out &gt; app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out" time="0.784351083">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was &gt; app.day.10: folding and unfolding the window keeps the day&apos;s elements, what was typed and where the axis was" time="1.016114958">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there &gt; app.day.11: from 600px the column at the right is the place of what is put on the day next and holds the to-dos not put yet, and under 600px it is not there" time="0.776282417">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own &gt; app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own" time="0.751401125">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day &gt; app.day.13: a day that cannot be read has one error with a way to try again, and the week&apos;s strip still opens another day" time="1.756834875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing &gt; app.day.20: an Enter in an empty line, or one with only blanks, does nothing and says nothing" time="1.092857583">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once &gt; app.day.21: with no connection the circle of a block makes it 함 and it stays, and when the connection is back the write goes up once" time="0.971041875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts &gt; app.day.25: the band has no box of its own to scroll or to cut it: it is as high as what it holds, and N개 더 opens every plan the summary counts" time="0.797425667">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.29: a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan &gt; app.day.29: a title written in the new block of the axis is still there, in the same field, when the window is folded and unfolded, and Enter keeps the plan" time="2.17778875">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there &gt; app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there" time="0.729387333">
+        </testcase>
+        <testcase classname="apps/web/test/day-timeline-dom.test.tsx" name="app.day.31: a day that has a plan has no `일정 넣기` on its axis &gt; app.day.31: a day that has a plan has no `일정 넣기` on its axis" time="0.749903667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/escape-chain-dom.test.tsx" timestamp="2026-12-02T02:25:33.207Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="3.9274645">
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-02) one Esc takes only the highest one that is there, in the order of D107: a carried row, a to-do in hand, the page beside, the screen" time="0.065042917">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-02) a key is Esc only, and one that was already taken (defaultPrevented) is not taken again" time="0.029182833">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-02) a layer that is in the document takes Esc from all of them, with the focus on the body or outside it" time="0.012905375">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="the chain of what Esc takes away &gt; (arch-024-04) it is joined once across renders, and what Esc does is what the last render gave" time="0.011800416">
+        </testcase>
+        <testcase classname="apps/web/test/escape-chain-dom.test.tsx" name="(arch-024-04) the page beside the day keeps its Esc registration while what is under it is written and read again (one listener, not one per render)" time="3.79839275">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/focus-return-dom.test.tsx" timestamp="2026-12-02T02:25:33.208Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="2.146981334">
+        <testcase classname="apps/web/test/focus-return-dom.test.tsx" name="app.back.32: the focus when the question of leaving is closed &gt; app.back.32: closed by a press, the focus is not put back in the title (no keyboard comes up); closed by Esc, it is" time="2.141782333">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layout-dom.test.tsx" timestamp="2026-12-02T02:25:33.208Z" hostname="journeyMac16.local" tests="23" failures="0" errors="0" skipped="0" time="17.598190541">
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.01: a window 412px wide is one column with the tabs under it &gt; app.layout.01: a window 412px wide is one column with the tabs under it" time="1.962442667">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.02: a phone on its side is one column and the tabs stand beside the screen &gt; app.layout.02: a phone on its side is one column and the tabs stand beside the screen" time="1.048807">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under &gt; app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under" time="0.015350291">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="from 600px a 560px main column stands against the one beside it, the pair in the middle of the window, within the room the shell keeps over the heads (C-16)" time="0.014516">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="from 600px every tab&apos;s head has the same room over it, so changing tabs does not move the head (C-16)" time="4.012556208">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="a main column that is a month grid is not held to 560px" time="0.011653541">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.04: a window under 480px tall is one column whatever its width &gt; app.layout.04: a window under 480px tall is one column whatever its width" time="0.012376791">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="the soft keyboard over a phone held upright leaves the tabs under the screen: a window made low by it is not short (D81, QA P2-3 of 2026.12.01-1)" time="0.874741834">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.05: from 840px the side column is 360 to 400px and from 1200px there are three columns, the first 320px &gt; app.layout.05: from 840px the side column is 360 to 400px and from 1200px there are three columns, the first 320px" time="0.012567542">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge &gt; app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge" time="0.595989125">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played &gt; app.layout.07: turning the window from 1024px to 768px changes where the tabs stand and not which one is lit, and the change is played" time="0.986098042">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.08: the gear stands at the foot of the side navigation, and the growth head does not draw it a second time &gt; app.layout.08: the gear stands at the foot of the side navigation, and the growth head does not draw it a second time" time="0.608327">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle &gt; app.layout.09: a sheet is a small window 360px wide from 600px, not the width of the window, and has no handle" time="0.902170541">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.10: where a small window stands &gt; app.layout.10: beside what was pressed, to its right when there is room, else to its left, else in the middle, and never nearer the edge than 24px" time="0.012717125">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.10: where a small window stands &gt; app.layout.10: from the pressed thing&apos;s top down in the upper half, from its bottom up in the lower, and in the middle on the foot when nothing was pressed" time="0.013128375">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable &gt; app.layout.11: from 600px the settings opened from the growth tab is a dialog in the middle, 560px wide and at most 80% tall, over a scrim, and what is behind it is not reachable" time="0.647360416">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.12: Esc closes the dialog and the focus goes back to the gear &gt; app.layout.12: Esc closes the dialog and the focus goes back to the gear" time="0.651807833">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.13: under 600px the same screen is a page, and Esc does not close it &gt; app.layout.13: under 600px the same screen is a page, and Esc does not close it" time="0.570908583">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.14: a form that was a whole screen is a dialog from 600px: the same page element with a style for it &gt; app.layout.14: a form that was a whole screen is a dialog from 600px: the same page element with a style for it" time="0.868161167">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element &gt; app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element" time="1.050955208">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open &gt; app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open" time="0.013498792">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.17: folding and unfolding keeps the chosen day: the day&apos;s screen is the same element and the tab the same &gt; app.layout.17: folding and unfolding keeps the chosen day: the day&apos;s screen is the same element and the tab the same" time="0.758392208">
+        </testcase>
+        <testcase classname="apps/web/test/layout-dom.test.tsx" name="app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar &gt; app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar" time="1.948491166">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/place-screen-dom.test.tsx" timestamp="2026-12-02T02:25:33.210Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="23.494154875">
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다 &gt; app.place.01: 좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다" time="1.996490541">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다 &gt; app.place.02: 오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다" time="4.179517666">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useState                   useState
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다 &gt; app.place.03: 둘을 들고 들어가 둘을 놓으면 1 / 2에서 2 / 2로 넘어가고 들어온 화면으로 돌아간다" time="2.443007417">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다 &gt; app.place.04: 시간 없이 이 날에는 그날의 시간 없는 일로 놓고 다른 날을 누르면 그날의 일정이 흐리게 보인다" time="2.080284667">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다 &gt; app.place.05: 900px에서 할 일 탭의 오른쪽 단은 놓을 자리가 늘 있고 줄을 눌러 든 뒤 빈 자리를 누르면 놓인다" time="1.863760834">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다 &gt; app.place.06: 그사이 지워진 할 일을 들고 열면 한 줄과 돌아가는 버튼이 보인다" time="1.104629625">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다 &gt; app.place.07: 이벤트에 딸린 할 일을 들면 이벤트 이름이 앞에 붙고 고른 날 옆에 이벤트까지 며칠인지 보인다" time="1.255885917">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다 &gt; app.place.08: 840px부터의 달력 오른쪽 단에서 블록을 누르면 하루 탭으로 가지 않고 그 단에서 일정이 열린다" time="1.314560458">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다 &gt; app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다" time="1.104969375">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다 &gt; app.place.10: 비 소식의 옮기기처럼 날짜가 있는 약속을 들고 열면 고른 날 시간에 놓이고 있던 날에는 옮겨 간 자국이 남는다" time="1.908552959">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.12: 든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다 &gt; app.place.12: 든 할 일의 시간 칸은 하루 보기처럼 그 시에 놓기이고 가리키거나 포커스하면 그 정시의 윤곽이 서며 칸 어디를 눌러도 그 정시에 놓인다" time="2.965345458">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다 &gt; app.place.13: 끌고 가는 일이 놓일 자리에 이미 일정이 있으면 미리보기가 겹친다고 말한다" time="0.011405209">
+        </testcase>
+        <testcase classname="apps/web/test/place-screen-dom.test.tsx" name="schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다 &gt; schedule.list-order.52: 넓은 화면 할 일 탭의 날짜에 놓기 칸은 Esc로 닫혀 그 칸의 ×와 같고 포커스는 그 줄의 날짜에 놓기로 돌아온다" time="1.260162792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/plan-page-dom.test.tsx" timestamp="2026-12-02T02:25:33.211Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="17.677704167">
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다 &gt; app.plan.01: 장소를 적고 저장하면 블록의 시간 옆에 보이고 지도 열기가 그 글로 찾으며 비우면 지도 열기가 없다" time="3.70385475">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다 &gt; app.plan.02: 야외를 켜고 지역을 제주시로 골라 저장한 뒤 다시 열면 둘 다 그대로다" time="2.317758">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다 &gt; app.plan.03: 딸린 할 일 둘을 날짜 없이 적고 하나를 체크하면 1/2가 되고 일정의 동그라미는 그대로다" time="2.156784125">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다 &gt; app.plan.04: 함인 일정의 끝을 5분 뒤로 두 번 옮겨 저장하면 실제 시간과 계획 시간이 나란히 보이고 끝이 시작보다 앞서면 저장이 눌리지 않는다" time="1.7199825">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다 &gt; app.plan.05: 600px부터 오른쪽 단의 놓지 않은 할 일을 눌러 들고 시간 축의 빈 자리를 누르면 그 자리에 한 시간으로 놓인다" time="1.640279917">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다 &gt; app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다" time="1.663003166">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.08: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다 &gt; app.plan.08: 시간 맞추기를 닫았다가 그사이 함이 된 일정을 다시 열면 실제 시간을 고치는 시트다" time="1.877538333">
+        </testcase>
+        <testcase classname="apps/web/test/plan-page-dom.test.tsx" name="app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다 &gt; app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다" time="2.593590791">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "EscFix",
+    "role": "implementer",
+    "session_id": "review-024"
+  },
+  "at": "2026-12-02T02:23:04.785378Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 > schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-024/red-dom.xml",
+      "sha256": "34123b3d38892b2af8cbab75ed146cac0431c12edb330b42ba8f5ae331fdba2d"
+    }
+  ],
+  "code_tree": "ca389f4dde3e11d357bf9a78d0a199d3cfbaac2b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-024/red-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "red on the code before the fix: Esc with focus on the body and a sheet open was taken by the to-do in hand and left the sheet open"
+  },
+  "evidence_sha": "50b4ac6bc6f20d7075b3f412d0d51760fd58c69a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 202,
+  "scenario_id": "schedule.list-order.58",
+  "schema": 1,
+  "staging_id": "e540c57d",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

@@ -96,3 +96,5 @@ Source: `docs/design/decisions.md` D1·D11·D63·D71·D73·D107, `.canon/changes
 - 성장 탭의 숫자와 이 달의 한 장의 스티커.
 - 하루 페이지, 할 일 탭, 일정 화면의 표시.
 - 날짜 없는 언젠가의 할 일은 원래 달력에 나오지 않는다(D73).
+
+Approved: 승상 2026-12-02T06:38:34Z — "승상 답(2026-12-02, ask): D71·D1·D11 충돌을 보고 "또뚱이 요청대로 할 일을 달력 칸에서 모두 뺀다"를 고름. 최상단 규칙 "또뚱이 요청이 최우선이다". brief 리뷰 docs/reviews/brief/calendar-hide-todo-round-1.json approved P0/P1 0, P2(F5 실패 조건) 반영" (relayed by orchestrator nabom-log-OCO via ask) (code tree 3c87930e11a6276a092573eb7159f1831c32ae9b) (brief sha256:19f060642db308bfa5dcd88127f3b36334125dd8996cdf70c5a8c835982c1274)

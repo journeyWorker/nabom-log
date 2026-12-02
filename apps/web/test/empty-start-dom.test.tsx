@@ -33,3 +33,13 @@ describe("app.empty.02: the growth tab of an account that has begun nothing", ()
     expect(window.location.pathname).toBe("/growth");
   });
 });
+
+describe("app.empty.03: 이번 달 보기 takes the focus to the month it opens", () => {
+  test("app.empty.03: after 이번 달 보기 the focus is on the head's name of this month, not on the page (C-17 of the design review of 2026.12.02-7)", async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp("/growth?m=2026-03");
+    await user.click(await screen.findByRole("button", { name: m.growth_this_month() }));
+    await waitFor(() => expect(window.location.search).not.toContain("m=2026-03"));
+    await waitFor(() => expect(document.activeElement?.tagName).toBe("H1"));
+  });
+});

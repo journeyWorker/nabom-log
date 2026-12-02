@@ -162,3 +162,36 @@ Feature: 감정 여섯 개 더
     Given 감정이 열여섯 개인 계정으로 384×854와 411×866 창에서 지난 날의 회고 감정 단계를 연다
     When 감정 관리의 자리를 잰다
     Then 감정 관리는 얼굴 칸의 끝 칸이라 창 안에 있고 이 감정으로 단추 줄 위에 있으며 그 자리를 누르면 감정 관리가 눌린다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @record.emotions.17
+  Scenario: 감정 고치기 옆의 탭은 바꾼 것이 있으면 먼저 묻고 나가기로 그 탭에 간다
+    Given 1440×900 창에서 감정 관리 위에 감정 하나의 양식을 열고 이름을 고쳤다
+    When 옆 내비게이션의 성장 탭을 누른다
+    Then 저장하지 않고 나갈까요가 먼저 뜨고 감정 관리에 머물며 나가기를 누르면 성장 탭으로 간다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @record.emotions.18
+  Scenario: Esc는 감정 고치기 한 층만 닫고 바꾼 것이 있으면 먼저 묻는다
+    Given 1440×900과 390×844 창에서 감정 관리 위에 감정 하나의 양식을 연다
+    When Esc를 누르고, 다시 열어 이름을 고친 뒤 Esc를 누른다
+    Then 처음에는 양식만 닫혀 감정 관리 목록이고 고친 뒤에는 저장하지 않고 나갈까요가 뜨며 그 질문의 Esc는 양식을 그대로 둔다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:release-judge.F1
+  @record.emotions.19
+  Scenario: 감정 고치기 양식은 이름 칸 위에 그 감정의 얼굴을 보인다
+    Given 390×844 창의 감정 관리다
+    When 여유로움을 눌러 양식을 연다
+    Then 이름 칸 위에 여유로움의 얼굴 그림이 있다

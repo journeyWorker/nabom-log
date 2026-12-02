@@ -22,3 +22,14 @@ Feature: app empty
     Given 아무것도 시작하지 않은 계정이다
     When 성장 탭의 이번 달과 다른 달을 연다
     Then 이번 달에는 모이는 것의 한 줄과 오늘 일정 추가가 있고 다른 달에는 같은 한 줄과 이번 달 보기가 있어 누르면 이번 달이다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:release-judge.F1
+  @app.empty.03
+  Scenario: 다른 달의 이번 달 보기를 누르면 초점이 이번 달의 이름에 있다
+    Given 아무것도 시작하지 않은 계정의 성장 탭 다른 달이다
+    When 이번 달 보기를 누른다
+    Then 이번 달이고 초점이 머리의 달 이름에 있다

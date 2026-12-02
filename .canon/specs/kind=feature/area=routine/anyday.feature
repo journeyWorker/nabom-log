@@ -183,10 +183,10 @@ Feature: 요일 없는 루틴
   @case:failure
   @flow:routine-anyday.F4
   @routine.anyday.19
-  Scenario: 옛 더 해냄 스티커도 도토리 자리가 아니라 루틴 색 점이다
+  Scenario: 옛 더 해냄 스티커도 도토리 자리가 아니라 루틴 점이다
     Given 요일 있는 루틴을 회차가 아닌 날에 붙인 옛 스티커가 있다
     When 달력 칸의 자료와 자리를 읽는다
-    Then 루틴 색 점으로 읽히고 도토리 자리는 생기지 않는다
+    Then 루틴 점 하나로 읽히고 도토리 자리는 생기지 않는다
 
   # canon: {"schema":1,"at":"2026-11-29T07:51:48Z","actor":{"agent_id":"canon-scaffold","role":"implementer"}}
   @subject:routine

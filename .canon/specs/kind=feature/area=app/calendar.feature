@@ -403,7 +403,51 @@ Feature: app calendar
   @case:failure
   @flow:calendar-month-only.F1
   @app.calendar.37
-  Scenario: 좁은 칸에 감정 얼굴이 숫자 아래에 서고 그 달에 띠가 있어 일정 자리 한 줄이 들지 않으면 자리를 그리지 않고 칸의 이름이 말한다
-    Given 384×854 날짜에 놓기 달력에서 칸이 좁아 감정 얼굴이 숫자 아래에 서고 이번 달에 이틀짜리 약속이 있어 모든 칸이 띠 줄 하나를 둔다
+  Scenario: 좁은 칸에 감정 얼굴이 숫자 아래에 서고 그 주에 띠가 있어도 칸에 그린 것은 칸 아래로 나가지 않는다
+    Given 384×854 날짜에 놓기 달력에서 칸이 좁아 감정 얼굴이 숫자 아래에 서고 이번 주에 이틀짜리 약속이 있어 그 주의 칸이 띠 줄 하나를 둔다
     When 오늘처럼 감정과 일정과 루틴 스티커가 있는 칸을 잰다
-    Then 칸 높이 72px 안에서 숫자, 얼굴, 띠 줄 다음에 일정 자리 한 줄이 들지 않으면 자리를 그리지 않고 루틴 점처럼 드는 것만 그려 어느 표시도 칸 아래로 나가지 않으며 그리지 못한 일정은 칸의 이름이 말한다
+    Then 칸 높이 72px 안에서 숫자, 띠 줄, 일정 자리 한 줄, 그다음 드는 표시만 그려 어느 표시도 칸 아래로 나가지 않으며 그리지 못한 것은 칸의 이름이 말한다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @app.calendar.38
+  Scenario: 칸의 이름은 해낸 일정이 있고 그날이 왔을 때만 해낸 수를 말한다
+    Given 어제 일정 둘 중 하나를 해냈고 그제 일정 하나를 하지 않았고 모레 일정 하나가 있다
+    When 달력 탭에서 세 칸의 이름을 읽는다
+    Then 어제는 일정 2개와 해낸 일정 1개를 말하고 그제와 모레는 일정 1개만 말한다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:release-judge.F1
+  @app.calendar.39
+  Scenario: 넓은 칸은 높이에 드는 만큼 제목을 쓰고 나머지는 +N개다
+    Given 1440×900 창의 달력 탭에서 한 날에 일정 셋, 다른 날에 일정 여덟이 있다
+    When 두 칸을 본다
+    Then 일정 셋인 칸은 제목 셋을 모두 쓰고 +N이 없으며 여덟인 칸은 드는 만큼 제목을 쓰고 나머지를 +N개로 말해 합이 여덟이다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @app.calendar.40
+  Scenario: 좁은 칸은 일정 자리를 감정 얼굴과 루틴 점보다 먼저 그리고 띠 자리는 그 주에만 둔다
+    Given 72px 칸에 감정 얼굴 줄, 띠 줄, 루틴 점, 일정이 모두 있고 그 달의 띠는 셋째 주에만 있다
+    When 칸이 무엇을 그릴지 정한다
+    Then 일정 자리 한 줄이 먼저 들고 남은 자리에 드는 것만 그리며 띠가 없는 주의 칸은 띠 자리를 두지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @app.calendar.41
+  Scenario: 아직 오지 않은 날의 날짜 줄은 계획한 일의 수만 말한다
+    Given 모레 일정이 둘 있다
+    When 모레의 하루 화면을 연다
+    Then 날짜 줄은 계획한 일 2개라고 말하고 해낸 수를 붙이지 않는다

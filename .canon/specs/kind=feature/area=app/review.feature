@@ -122,3 +122,25 @@ Feature: app review
     Given 384×854와 390×844 창에서 지난해 12월 31일의 회고를 연다
     When 감정, 한 줄, 사진 & 일기, 한 장 단계를 차례로 지나며 머리를 잰다
     Then 머리는 12/31 · 단계 이름 · 번호가 늘 한 줄이고 읽는 이에게는 요일까지 든 날짜를 말한다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.13
+  Scenario: 실제 브라우저에서 회고를 Esc나 닫기로 닫으면 초점이 연 돌아보기 단추에 있다
+    Given 1440×900 창의 하루 화면에서 돌아보기 단추에 초점을 두고 Enter로 회고를 연다
+    When Esc를 누르거나 한 장의 닫기 또는 머리의 ×를 누른다
+    Then 하루 화면이고 초점이 돌아보기 단추에 있다
+
+  # canon: {"schema":1,"at":"2026-12-02T16:35:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r2"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.14
+  Scenario: 감정 단계에서 감정 관리에 다녀오면 감정 단계다
+    Given 1440×900 창에서 회고의 감정 단계에 있다
+    When 격자 끝의 감정 관리를 누르고 감정 관리의 뒤로를 누른다
+    Then 회고가 떠나기 전과 같은 감정 단계와 같은 머리로 열린다

@@ -53,12 +53,7 @@ describe("app.layout.19: from 840px the side navigation beside a dialog is press
     await untilTrue(tab, "document.querySelector('[data-scroll-restoration-id=page]') !== null");
     const beside = await tab.evaluate<Under>(UNDER_THE_TAB);
     expect(beside).toMatchObject({ tab: true, inert: false });
-    // the emotion form holds what is written: the first press closes it and waits, the next one goes (app.tabs.31)
-    await tab.click(beside.x, beside.y);
-    await untilTrue(
-      tab,
-      "document.querySelector('[data-scroll-restoration-id=page]') === null && location.pathname === '/moods'",
-    );
+    // nothing was changed in the form: one press goes to the growth tab, as beside any form (record.emotions.17)
     await tab.click(beside.x, beside.y);
     await untilTrue(tab, "location.pathname === '/growth'");
   }, 120_000);

@@ -6,7 +6,9 @@ import { IconClose } from "~/shared/ui/art/index.ts";
 import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
 import { Collapse, setFootCover } from "~/shared/ui/motion/index.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
+import { openerProps } from "~/shared/lib/opener-focus.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
+import { REVIEW_OPENER } from "./face-spot.tsx";
 
 function Line({
   floating,
@@ -28,7 +30,12 @@ function Line({
         }
         action={
           <>
-            <Button variant="outline" size="touch" onClick={onWrite}>
+            <Button
+              variant="outline"
+              size="touch"
+              {...openerProps(REVIEW_OPENER)}
+              onClick={onWrite}
+            >
               {m.day_evening_write()}
             </Button>
             <IconButton variant="ghost" label={m.day_evening_skip()} onClick={onSkip}>

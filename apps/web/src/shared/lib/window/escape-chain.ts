@@ -12,7 +12,7 @@ import { useEffect, useEffectEvent } from "react";
 export const ESCAPE_RANK = {
   /** A row carried by its handle: it goes back to where it was lifted and nothing is written. */
   carried: 0,
-  /** A place over the whole window (the look back): left as its × does. All of the screen behind it is held, so it comes before that screen's own. */
+  /** A page over the window (`PageShell`: a form, the look back; from 600px a dialog over the scrim): left as its head's way out leaves it, asking first what would be lost. All of the screen behind it is held, so it comes before that screen's own. */
   layer: 1,
   /** A to-do in hand (`날짜에 놓기`): it is let go, as `그만두기` does. */
   held: 2,

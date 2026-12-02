@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { EmotionState } from "@nabom/domain";
-import { emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
+import { EmotionFace, emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
@@ -95,6 +95,16 @@ export function EmotionForm({
       }}
       className="flex flex-col gap-3"
     >
+      {/* the face that is changed, over its name: what the form is about is seen, and an emoji typed below is seen on it (C-10 of the design review of 2026.12.02-7) */}
+      {emotion !== undefined && (
+        <div className="flex justify-center">
+          <EmotionFace
+            emotion={{ ...emotion, emoji: ownEmoji ? emoji : emotion.emoji }}
+            size={64}
+            decorative
+          />
+        </div>
+      )}
       <TextField
         label={m.record_name_label()}
         note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}

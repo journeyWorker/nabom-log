@@ -40,7 +40,7 @@ import { DoneScene } from "./day/done-scene.tsx";
 import { DayList } from "./day/day-list.tsx";
 import { EveningAsk, useAskRoom } from "./day/evening-ask.tsx";
 import { NextDay } from "./day/next-day.tsx";
-import { FaceSpot } from "./day/face-spot.tsx";
+import { FaceSpot, REVIEW_OPENER } from "./day/face-spot.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
 import { PassedLine } from "./day/passed-line.tsx";
 import { UntimedBand } from "./day/untimed-band.tsx";
@@ -53,9 +53,6 @@ import { useNamedEntries } from "../model/use-named-entries.ts";
 import { HeldLine } from "./held-line.tsx";
 import { SidePlace } from "./side-place.tsx";
 import { DAY_FRAME } from "./day-pending.tsx";
-
-/** What names the door to the look back, for the focus to come back to when the day is. */
-const FACE_OPENER = "face-spot";
 
 /** What a list of the day is given while its plans or its order are not read: no row, so none is put there to be moved when the order comes. */
 const NO_ROWS: ReadonlyArray<Entry> = [];
@@ -169,7 +166,7 @@ export function DayPage({
           entry.key,
         );
   const openReview = (): void => {
-    remember(FACE_OPENER);
+    remember(REVIEW_OPENER);
     void navigate({ to: "/day/$date/review", params: { date } });
   };
   const goTo = (target: LocalDate): void =>

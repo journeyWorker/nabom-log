@@ -112,7 +112,11 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
                 selectedId={selectedId}
                 pressed={pressed}
                 onSelect={setPicked}
-                onManage={() => void navigate({ to: "/moods" })}
+                onManage={() => {
+                  /* the way back from 감정 관리 is this step again (J-9 of the design review of 2026.12.02-7) */
+                  flow.keep();
+                  void navigate({ to: "/moods" });
+                }}
                 onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
               />
             ) : emotions.status === "pending" && !unread ? (

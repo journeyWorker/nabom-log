@@ -1,5 +1,5 @@
 import type { EmotionState } from "@nabom/domain";
-import { motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { EmotionFace, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -12,7 +12,9 @@ const DRAG_TURN = 48;
 
 /**
  * The emotion's step: one big face in its colour with its name, and under it every emotion as a card with its face and
- * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row, and `감정 관리` as the
+ * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row at every width (so
+ * fourteen and one of the person's fill four rows with `감정 관리`, and none stands alone on a fifth: C-8 of the design
+ * review of 2026.12.02-7), and `감정 관리` as the
  * last cell of the faces (evening-review F3: at the end of the faces): a cell of the same size, drawn as a way and not a
  * choice (no face of its own, a dashed edge, the pen and the quiet ink), so with fourteen emotions it stands in the
  * faces' last line, in sight on a phone, and not under the button at the foot (QA 2026.12.02-7 P3-2). The big face is
@@ -93,29 +95,41 @@ export function MoodStep({
           className="flex size-52 items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
         >
           <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
-            <span ref={scope} className="block">
-              <motion.span
-                key={current.id}
-                initial={reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0.6 }}
-                animate={
-                  reduce
-                    ? { opacity: 1, transition: { duration: 0.1 } }
-                    : {
-                        scale: 1,
-                        opacity: 1,
-                        transition: { type: "spring", stiffness: 420, damping: 22 },
-                      }
-                }
-                className="block"
-              >
+            {/* the face that goes fades out over the one that comes in 200ms, as the tile's colour changes (C-16 of the
+                design review of 2026.12.02-7): the two stand in one cell of a grid while they cross */}
+            <span ref={scope} className="grid">
+              <AnimatePresence>
                 <motion.span
-                  animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="block"
+                  key={current.id}
+                  initial={reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0 }}
+                  animate={
+                    reduce
+                      ? { opacity: 1, transition: { duration: 0.1 } }
+                      : {
+                          scale: 1,
+                          opacity: 1,
+                          transition: {
+                            scale: { type: "spring", stiffness: 420, damping: 22 },
+                            opacity: { duration: 0.2, ease: "easeOut" },
+                          },
+                        }
+                  }
+                  exit={
+                    reduce
+                      ? undefined
+                      : { opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }
+                  }
+                  className="col-start-1 row-start-1 block"
                 >
-                  <EmotionFace emotion={current} size={160} decorative />
+                  <motion.span
+                    animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="block"
+                  >
+                    <EmotionFace emotion={current} size={160} decorative />
+                  </motion.span>
                 </motion.span>
-              </motion.span>
+              </AnimatePresence>
             </span>
           </motion.span>
         </div>
@@ -131,7 +145,7 @@ export function MoodStep({
         }}
         className="w-full"
       >
-        <div className="grid w-full grid-cols-4 gap-2 px-1 py-2 sm:grid-cols-5">
+        <div className="grid w-full grid-cols-4 gap-2 px-1 py-2">
           {choices.map((emotion, place) => (
             <ChoiceCard
               key={emotion.id}

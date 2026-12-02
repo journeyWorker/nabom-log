@@ -32,10 +32,10 @@ const EMOJI: Readonly<Record<FaceSize, string>> = {
 const builtinIndex = (emotion: EmotionState): number =>
   emotion.face === "builtin" ? DEFAULT_EMOTIONS.findIndex((each) => each.id === emotion.id) : -1;
 
-/** The tile colour behind an emotion's face (`--emotion-1`…`14`): the ground of the face asset; an emotion the person added has none and is on `selected`. */
+/** The tile colour behind an emotion's face (`--emotion-1`…`14`): the ground of the face asset; an emotion the person added has none and is on the paper's light face (`card`), as its circle is. */
 export const emotionTint = (emotion: EmotionState): string => {
   const index = builtinIndex(emotion);
-  return index < 0 ? "var(--selected)" : `var(--emotion-${index + 1})`;
+  return index < 0 ? "var(--card)" : `var(--emotion-${index + 1})`;
 };
 /**
  * An emotion as a circle: Ttottungi's face when it is one of the fourteen and still wears it, the emoji the person gave
@@ -73,7 +73,8 @@ export function EmotionFace({
       className={cx(
         FACE_BOX[size],
         EMOJI[size],
-        "flex shrink-0 items-center justify-center rounded-full bg-selected leading-none select-none",
+        /* the paper's own light face with a thin rule, as the other faces' circles are pale: an emoji is drawn in its own colours, and on the green of `selected` a green or a pale one was lost (C-11 of the design review of 2026.12.02-7) */
+        "flex shrink-0 items-center justify-center rounded-full bg-card leading-none ring-1 ring-border ring-inset select-none",
         className,
       )}
     >

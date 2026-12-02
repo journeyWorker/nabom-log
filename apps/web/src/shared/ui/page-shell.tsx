@@ -12,7 +12,6 @@ import {
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
-import { registerLeaveGuard } from "../lib/leave-guards.ts";
 import { ESCAPE_RANK, useEscape, useVisibleArea, useWindowClass } from "../lib/window/index.ts";
 import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
@@ -25,7 +24,8 @@ const held = new Map<Element, { count: number; own: boolean; hidden: string | nu
 
 /**
  * What stays reachable behind the page: the layers (a bottom sheet) and the toasts that mark their portal on `<body>` for
- * themselves, and the side navigation (it stands beside the page, not behind it, and a press of it asks the page first).
+ * themselves, and the side navigation (it stands beside the page, not behind it: a tab pressed there is a move of the
+ * router, which the page's question catches as it catches every way out, `useLeaveAsk`).
  */
 const LEFT_ALONE = "[data-top-layer], [data-side-nav]";
 
@@ -226,17 +226,17 @@ export function PageShell({
     [inline],
   );
 
-  /* a tab pressed in the side navigation beside this page asks it first: what would be lost is asked, not dropped */
-  useEffect(() => registerLeaveGuard(() => beforeLeave?.() === true), [beforeLeave]);
-
   /* beside the screen's own page (from 600px) Esc leaves it as its × does, as Esc leaves a page that stands as a dialog
      (the app shell's): the keyboard alone gets out of it (J-7 of the design review of 2026.12.02-3). What is open over it
      (a sheet, a question), a carried row and a to-do in hand come first (the chain, D107) */
   useEscape(ESCAPE_RANK.side, inline, () => {
     if (stepBack?.() !== true) leave();
   });
-  /* a place over the whole window leaves with Esc as its × leaves it (the whole of it, not a step): what is behind it is held, so it comes before all of that */
-  useEscape(ESCAPE_RANK.layer, placement === "window", () => void leave());
+  /* a page over the window (the whole screen on a phone, a dialog over the scrim from 600px, a place of its own like the
+     look back) leaves with Esc as its head's way out leaves it (the whole page, not a step), asking first what would be
+     lost: what is behind it is held, so it comes before all of that, the dialog under it included (one Esc, one level:
+     J-7 of the design review of 2026.12.02-7 round 2, D107) */
+  useEscape(ESCAPE_RANK.layer, !inline, () => void leave());
 
   /* the body and the foot come in from the right and leave to it together */
   const slide = {

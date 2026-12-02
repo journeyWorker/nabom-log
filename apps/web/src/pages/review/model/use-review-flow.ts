@@ -1,3 +1,4 @@
+import { useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
@@ -24,7 +25,35 @@ export interface ReviewFlow {
   readonly go: (step: Step) => void;
   /** One step back along the way the person came; false when there is none (the flow's first step: the page is left). */
   readonly back: () => boolean;
+  /**
+   * The step the person is at, and the way they came, written on the look back's entry of the history before it is
+   * left for a screen that comes back to it (감정 관리): the way back to the entry opens the look back where it was.
+   */
+  readonly keep: () => void;
 }
+
+/** Where the flow is: the step and the steps visited before it, for the way back. */
+interface At {
+  readonly step: Step;
+  readonly trail: ReadonlyArray<Step>;
+}
+
+/** The key of the entry's state the flow is kept under (`keep`). */
+const KEPT = "review";
+
+/** The steps in their order; a day with nothing stuck has no first. */
+const STEPS: ReadonlyArray<Step> = ["today", "mood", "line", "diary", "card"];
+const isStep = (value: unknown): value is Step =>
+  typeof value === "string" && (STEPS as ReadonlyArray<string>).includes(value);
+
+/** The flow kept on the entry, when it is one (the entry was left for 감정 관리 and is come back to). */
+const keptAt = (state: object): At | undefined => {
+  const kept: unknown = KEPT in state ? (state as Record<string, unknown>)[KEPT] : undefined;
+  if (typeof kept !== "object" || kept === null || !("step" in kept) || !("trail" in kept))
+    return undefined;
+  const { step, trail } = kept;
+  return isStep(step) && Array.isArray(trail) && trail.every(isStep) ? { step, trail } : undefined;
+};
 
 /**
  * Where the look back is and how it moves. A day with something stuck on it begins at what was done, a day with nothing
@@ -46,12 +75,10 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
       first: written ? "card" : stickers.length > 0 ? "today" : "mood",
       today: stickers.length > 0,
     });
-  const [at, setAt] = useState<{ step: Step; trail: ReadonlyArray<Step> } | undefined>(undefined);
+  const router = useRouter();
+  const [at, setAt] = useState<At | undefined>(() => keptAt(router.state.location.state));
   const step = at?.step ?? began?.first ?? "mood";
-  const order: ReadonlyArray<Step> =
-    began?.today === true
-      ? ["today", "mood", "line", "diary", "card"]
-      : ["mood", "line", "diary", "card"];
+  const order = began?.today === true ? STEPS : STEPS.slice(1);
   const move = (to: Step): void => setAt({ step: to, trail: [...(at?.trail ?? []), step] });
   return {
     ready: began !== undefined,
@@ -71,6 +98,13 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
       if (at === undefined || before === undefined) return false;
       setAt({ step: before, trail: at.trail.slice(0, -1) });
       return true;
+    },
+    keep: () => {
+      const { href, state } = router.state.location;
+      router.history.replace(href, { ...state, [KEPT]: { step, trail: at?.trail ?? [] } });
+      /* the history writes its changes at the end of the task, a replace and the push after it as one push: the entry
+         is written now, before the move that leaves it */
+      router.history.flush();
     },
   };
 }

@@ -1,6 +1,5 @@
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { askBeforeLeaving } from "~/shared/lib/leave-guards.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import {
   hidesBar,
@@ -95,8 +94,6 @@ export function useTabs(): TabState {
     if (shown) memory.set(lit, { href, scrollY: window.scrollY });
   }, [own, lit, shown, href]);
   const press = (tab: Tab): void => {
-    /* a screen that holds what a person wrote asks first (the side navigation stands beside it): the press goes on when it is pressed again */
-    if (askBeforeLeaving()) return;
     if (lit === tab.id) {
       if (href !== tab.root) void router.navigate({ to: tab.root, replace: true });
       else if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });

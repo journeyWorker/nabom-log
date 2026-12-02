@@ -144,3 +144,25 @@ Feature: app review
     Given 1440×900 창에서 회고의 감정 단계에 있다
     When 격자 끝의 감정 관리를 누르고 감정 관리의 뒤로를 누른다
     Then 회고가 떠나기 전과 같은 감정 단계와 같은 머리로 열린다
+
+  # canon: {"schema":1,"at":"2026-12-03T09:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r3"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.15
+  Scenario: 주소로 바로 연 돌아보기를 닫아도 초점은 그날의 돌아보기 단추에 있다
+    Given 1440×900 창에서 오늘의 돌아보기를 주소로 바로 연다
+    When Esc로 닫는다
+    Then 그날 하루 화면이고 초점이 돌아보기 단추에 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T09:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r3"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:evening-review.F3
+  @app.review.16
+  Scenario: 동작 줄이기에서 다른 감정을 고르면 큰 얼굴이 그 프레임에 바로 바뀐다
+    Given 동작 줄이기를 켠 390×844 창에서 돌아보기의 감정 단계다
+    When 다른 감정을 누른다
+    Then 모든 프레임에서 타일에 얼굴은 새 감정의 것 하나이고 온전히 보인다

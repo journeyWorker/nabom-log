@@ -195,3 +195,25 @@ Feature: 감정 여섯 개 더
     Given 390×844 창의 감정 관리다
     When 여유로움을 눌러 양식을 연다
     Then 이름 칸 위에 여유로움의 얼굴 그림이 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T09:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r3"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:release-judge.F1
+  @record.emotions.20
+  Scenario: 감정 고치기를 어떻게 닫아도 초점은 연 감정 줄에 있다
+    Given 1440×900과 390×844 창의 감정 관리에서 첫 감정 줄에 초점을 두고 Enter로 감정 고치기를 연다
+    When Esc로 닫거나 이름을 고친 뒤 머리의 뒤로와 나가기로 닫는다
+    Then 감정 관리 목록이고 초점이 연 감정 줄에 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T09:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r3"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:release-judge.F1
+  @record.emotions.21
+  Scenario: 불안함의 바탕은 회보라라 20px에서도 피곤함과 갈린다
+    Given 불안함과 피곤함과 무념무상의 타일 색이 있다
+    When 색을 OKLab으로 잰다
+    Then 불안함은 피곤함과도 무념무상의 회색과도 0.015 넘게 떨어져 있다

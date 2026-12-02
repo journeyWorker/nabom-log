@@ -153,7 +153,7 @@ Feature: app calendar
   Scenario: 좌우로 56px 넘게 쓸면 한 달씩 넘어간다
     Given 달력 탭을 연다
     When 손가락을 왼쪽으로 180px 쓴다
-    Then 다음 달의 이름과 첫 주가 요일 줄 아래에 선다
+    Then 다음 달의 첫 주가 요일 줄 바로 아래에 선다
 
   # canon: {"schema":1,"at":"2026-11-29T09:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -315,10 +315,10 @@ Feature: app calendar
   @case:happy
   @flow:calendar-one.F1
   @app.calendar.29
-  Scenario: 이전 달과 다음 달과 오늘을 누르면 달력이 그 달로 옮겨 가 그 달의 이름 줄이 요일 줄 아래에 선다
+  Scenario: 이전 달과 다음 달과 오늘을 누르면 달력이 그 달로 옮겨 가 그 달의 첫 주가 요일 줄 아래에 선다
     Given 달력 탭이 열려 있다
     When 다음 달을 누르고 이전 달을 누르고 몇 달 먼 달에서 오늘을 누른다
-    Then 머리의 이름과 주소만이 아니라 달력이 그 달로 옮겨 가 이름 줄이 요일 줄 아래에 선다
+    Then 머리의 이름과 주소만이 아니라 달력이 그 달로 옮겨 가 첫 주가 요일 줄 바로 아래에 선다
 
   # canon: {"schema":1,"at":"2026-11-29T13:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -340,7 +340,7 @@ Feature: app calendar
   Scenario: 날짜를 고르는 달력에도 달력 탭과 같은 머리가 있다
     Given 일정 적기, 이벤트 적기, 루틴 만들기 화면의 달력이다
     When 머리를 본다
-    Then 이전 달과 다음 달이 있고 이 달이 보일 때는 오늘이 없으며 다음 달을 누르면 창이 그 달로 가고 오늘이 생겨 눌러 돌아온다
+    Then 이전 달과 다음 달이 있고 이 달이 보일 때는 오늘이 없으며 다음 달을 누르면 그 달의 첫 주가 요일 줄 아래에 서고 오늘이 생겨 눌러 돌아온다
 
   # canon: {"schema":1,"at":"2026-11-29T13:00:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app
@@ -451,3 +451,14 @@ Feature: app calendar
     Given 모레 일정이 둘 있다
     When 모레의 하루 화면을 연다
     Then 날짜 줄은 계획한 일 2개라고 말하고 해낸 수를 붙이지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T09:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r3"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:release-judge.F1
+  @app.calendar.42
+  Scenario: 다른 해의 달도 달 이름은 같은 크기이고 해는 작은 글자로 붙는다
+    Given 360px과 390px 창의 달력, 성장, 사진첩 탭에서 다음 해의 달을 연다
+    When 머리를 잰다
+    Then 달 이름은 이 해의 달과 같은 크기이고 해는 더 작은 조용한 글자로 같은 줄에 있으며 단추는 모두 창 안에 있고 이름을 가리지 않는다

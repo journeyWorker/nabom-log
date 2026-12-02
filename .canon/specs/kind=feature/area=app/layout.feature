@@ -209,3 +209,14 @@ Feature: app layout
     Given 1440×900 창에서 감정 관리가 가운데 대화상자로 떠 있고 그 위에 감정 하나의 양식을 연다
     When 아무것도 바꾸지 않고 옆 내비게이션의 성장 탭 자리를 누른다
     Then 스크림이 옆 내비게이션을 덮지 않아 누른 곳이 성장 탭이고 한 번에 성장 탭으로 가며 700px 창에서는 아래 탭 막대가 스크림 아래라 눌리지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T09:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"design-7r3"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:adaptive-layout.F5
+  @app.layout.20
+  Scenario: 감정 관리 위에 감정 고치기를 열어도 어두운 막은 한 장이다
+    Given 1440×900 창에서 감정 관리가 가운데 대화상자로 떠 있다
+    When 감정 하나의 고치기 양식을 연다
+    Then 스크림은 하나이고 그 스크림이 아래의 감정 관리 대화상자를 덮는다

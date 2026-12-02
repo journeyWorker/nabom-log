@@ -226,14 +226,14 @@ const swipeOf = (dx: number, dy: number): string => `(() => {
   })()`;
 
 describe("app.calendar.13: a swipe across turns one month", () => {
-  test("app.calendar.13: a move of 180px to the left puts the next month's name and then its first week under the weekday names", async () => {
+  test("app.calendar.13: a move of 180px to the left puts the next month's first week under the weekday names", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
     const tab = await lab.openCalendar(390, 844, "2026-11");
     await tab.evaluate(swipeOf(-180, 10));
     await untilTrue(tab, headIs("2026-12"));
     await untilTrue(
       tab,
-      `Math.abs(${group(2026, 12)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+      `Math.abs(${group(2026, 12)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top) < 2`,
     );
   }, 120_000);
 });
@@ -341,17 +341,17 @@ describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
   const gap = (month: string): string =>
     `${groupOf(month)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top`;
 
-  test("app.calendar.29: › puts the next month's name under the weekday names, and ‹ puts this one back", async () => {
+  test("app.calendar.29: › puts the next month's first week under the weekday names, and ‹ puts this one back", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
     const tab = await lab.openCalendar(390, 844, PLUS_ONE);
     await tab.evaluate(`document.querySelector("button[aria-label='다음 달']").click()`);
     await untilTrue(tab, headIs(PLUS_TWO));
     await tab.evaluate(settled());
-    expect(Math.abs((await tab.evaluate<number>(gap(PLUS_TWO))) - 32)).toBeLessThan(2);
+    expect(Math.abs(await tab.evaluate<number>(gap(PLUS_TWO)))).toBeLessThan(2);
     await tab.evaluate(`document.querySelector("button[aria-label='이전 달']").click()`);
     await untilTrue(tab, headIs(PLUS_ONE));
     await tab.evaluate(settled());
-    expect(Math.abs((await tab.evaluate<number>(gap(PLUS_ONE))) - 32)).toBeLessThan(2);
+    expect(Math.abs(await tab.evaluate<number>(gap(PLUS_ONE)))).toBeLessThan(2);
   }, 120_000);
 
   test("app.calendar.29: 오늘 from months away brings the calendar back to this month", async () => {
@@ -362,7 +362,7 @@ describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
     );
     await untilTrue(tab, headIs(NOW));
     await tab.evaluate(settled());
-    expect(Math.abs((await tab.evaluate<number>(gap(NOW))) - 32)).toBeLessThan(2);
+    expect(Math.abs(await tab.evaluate<number>(gap(NOW)))).toBeLessThan(2);
   }, 120_000);
 });
 
@@ -490,7 +490,7 @@ describe("app.calendar.31: a calendar that is chosen from has the head of the ta
     );
     await untilTrue(
       tab,
-      `Math.abs(${seenGroup(PLUS_ONE)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+      `Math.abs(${seenGroup(PLUS_ONE)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top) < 2`,
     );
     // another month is shown: 오늘 is there, and it takes the window back
     await untilTrue(
@@ -502,7 +502,7 @@ describe("app.calendar.31: a calendar that is chosen from has the head of the ta
     );
     await untilTrue(
       tab,
-      `Math.abs(${seenGroup(NOW)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top - 32) < 2`,
+      `Math.abs(${seenGroup(NOW)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top) < 2`,
     );
   }, 120_000);
 });

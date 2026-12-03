@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:28:07.161199Z",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "kind": "review",
+  "outcome": "indeterminate",
+  "pin": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.22: the words left on a writing line are there when the page is drawn again > app.pwa.22: the day drawn again by a reload has the words that were on its writing line"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c4a379a14d3219088057a5f89cd8ccfc88f181532ec9c07fc2be3b2677f89298",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8YJKTVSH8A0XRYYVBN129NF",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.22",
+  "schema": 2,
+  "worktree_dirty": false
+}

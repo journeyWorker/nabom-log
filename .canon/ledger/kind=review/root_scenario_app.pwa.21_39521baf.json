@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:27:44.408407Z",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "kind": "review",
+  "pin": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.21: a device whose worker keeps the app's page as a script opens again with 다시 시도 > app.pwa.21: 다시 시도 lets go of the worker and the app's files, the app opens anew, and the device's store is kept"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "ada0d7c65dfca3809b1a2dce7f24acd9d46fbcf80edb5b298bef714b6af752eb",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8YJK4MR9062CVYHV4H8H5EN",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.21",
+  "schema": 2,
+  "worktree_dirty": false
+}

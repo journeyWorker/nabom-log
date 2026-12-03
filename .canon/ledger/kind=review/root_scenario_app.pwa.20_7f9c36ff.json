@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:27:44.408407Z",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "kind": "review",
+  "pin": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.20: a worker of a build whose file is gone is not installed > app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have",
+          "junit:app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a file that is not a screen and not in the build is 404",
+          "junit:app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a screen opened by its address is the app's page",
+          "junit:app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a script of the build is the script",
+          "junit:app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+          "junit:app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: the server's paths are the server's, a navigation to one too",
+          "junit:app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a file that is not a screen and not in the build is 404",
+          "junit:app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a screen opened by its address is the app's page",
+          "junit:app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a script of the build is the script",
+          "junit:app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+          "junit:app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: the server's paths are the server's, a navigation to one too"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "76f3f25b522a58ff27811635834a07ac11f61185653e19ddcbe5ab698e9c5d9b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8YJK4MR9062CVYHV4H8H5EN",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.20",
+  "schema": 2,
+  "worktree_dirty": false
+}

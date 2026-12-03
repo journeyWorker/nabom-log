@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:28:13.257353Z",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "kind": "review",
+  "pin": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.41: in a wide and low window the big face stands left of the faces > record.emotions.41: at 1280×744 with sixteen emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로",
+          "junit:record.emotions.41: in a wide and low window the big face stands left of the faces > record.emotions.41: at 1440×900 with sixteen emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1e59ce08ee0244d58d10613b2f70b084ac7d3cb5e7f9a7fef2b693882a9d5c8b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8YJM0T9KNNY2R2JRPSC9PRD",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.41",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:32:35.513723Z",
+  "change_id": "pwa-install",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/outbox/use-line-draft.ts:20-26",
+  "introduced_by": "60e4fd54a5c079d8ce4c1819165f083004fa4206",
+  "kind": "finding",
+  "review_id": "01M8YJKTVSH8A0XRYYVBN129NF",
+  "reviewed_sha": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "reviewer": "Review041",
+  "round": 2,
+  "scenario_ids": [
+    "app.pwa.22"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "blocker",
+  "summary": "[정합성] useLineDraft/usePageDraft debounces writes for 400ms without holdWhile, never flushes on blur or submit clear, and drops typing before draft.ready; an immediate D82 focusout/CLIENT_UNSUPPORTED reload cuts off or resurrects the draft (masked by wait(1_500) in day-reload-browser.test.ts).",
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:28:13.257353Z",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "kind": "review",
+  "pin": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.39: the big face keeps the size of the window without the keyboard when the line's keyboard goes > record.emotions.39: at 411×980 back from the line with the keyboard up, the tile is drawn at its size for 980 and does not change as the keyboard goes"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "32b1e3c7e2dd0263fe8e22faae611ba6bbf873d885802e530cc1a04442bf53bc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8YJM0T9KNNY2R2JRPSC9PRD",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.39",
+  "schema": 2,
+  "worktree_dirty": false
+}

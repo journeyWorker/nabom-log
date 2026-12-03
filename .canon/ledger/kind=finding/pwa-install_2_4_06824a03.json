@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-041-r1"
+  },
+  "at": "2026-12-03T18:32:47.886748Z",
+  "change_id": "pwa-install",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "disposition": "open",
+  "file_ref": "apps/api/src/app-page.ts:20-26",
+  "introduced_by": "a8f8bc66e3d1c0c78dde6aff87631096569406f2",
+  "kind": "finding",
+  "review_id": "01M8YJK4MR9062CVYHV4H8H5EN",
+  "reviewed_sha": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "reviewer": "Review041",
+  "round": 2,
+  "scenario_ids": [
+    "app.pwa.20"
+  ],
+  "schema": 2,
+  "seq": 4,
+  "severity": "should_fix",
+  "summary": "[실패 경로] withAppPage requires Sec-Fetch-Mode: navigate with no fallback when the header is absent, returning 404 JSON on deep links (/day, /login) in older WebViews, link previews, and non-HTTPS origins (e.g. emulator 10.0.2.2); HEAD navigation branch is also untested.",
+  "worktree_dirty": false
+}

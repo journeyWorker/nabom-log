@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-038-r1"
+  },
+  "at": "2026-12-03T10:10:37.366275Z",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "kind": "review",
+  "pin": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) > record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)",
+          "junit:record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it > record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3043ebc221489e8b16711b065351fc3bb8f4dda17470949489f7da820433601f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewer": "Review038",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.31",
+  "schema": 2,
+  "worktree_dirty": false
+}

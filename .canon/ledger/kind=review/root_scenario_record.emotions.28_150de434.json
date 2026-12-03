@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-038-r1"
+  },
+  "at": "2026-12-03T10:10:37.366275Z",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "kind": "review",
+  "pin": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:emotion-more-2 F4: an emotion the person added is deleted > record.emotions.28: a deleted emotion is read with its mark, is chosen, named, hidden or shown no more, and deleting it again changes nothing"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "117183291be3583519027be276b76eb0ea2df26e3626214333abc277337ed67c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewer": "Review038",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.28",
+  "schema": 2,
+  "worktree_dirty": false
+}

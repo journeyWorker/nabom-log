@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-038-r1"
+  },
+  "at": "2026-12-03T10:11:56.412278Z",
+  "change_id": "emotion-more-2",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "disposition": "open",
+  "file_ref": "tools/pr/land.sh:33",
+  "introduced_by": "789d87a90db73e424477373199587ac64844db5b",
+  "kind": "finding",
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewed_sha": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "reviewer": "Review038",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[갱신·배포] land.sh and ff.sh query gh pr list --head without filtering isCrossRepository, so an open fork PR sharing the land/<branch> name can skip PR creation or hijack check lookup.",
+  "worktree_dirty": false
+}

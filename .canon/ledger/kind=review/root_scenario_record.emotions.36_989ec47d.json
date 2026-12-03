@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-038-r1"
+  },
+  "at": "2026-12-03T10:10:37.366275Z",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "kind": "review",
+  "pin": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:emotion-more-2 F6: a copy that does not know of the deleting > record.emotions.36: a mood a copy chose before 몽글몽글 was deleted, sent after, is refused as an emotion not on the list",
+          "junit:record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told > record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "60faa34f93082d5131fe02bc2360284fe5e58eb2bff673a50b12a897e895cf7e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewer": "Review038",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.36",
+  "schema": 2,
+  "worktree_dirty": false
+}

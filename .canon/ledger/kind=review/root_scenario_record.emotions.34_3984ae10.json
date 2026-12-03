@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-038-r1"
+  },
+  "at": "2026-12-03T10:10:37.366275Z",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "kind": "review",
+  "pin": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back's choice to take off, and once it is taken off it is not there > record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back's choice to take off, and once it is taken off it is not there"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "76e60f0e68339e0de35c89b43453bb3745e183bcbf72c0ad08f692004c88f29e",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewer": "Review038",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.34",
+  "schema": 2,
+  "worktree_dirty": false
+}

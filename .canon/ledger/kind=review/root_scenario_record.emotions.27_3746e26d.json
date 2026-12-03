@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-038-r1"
+  },
+  "at": "2026-12-03T10:10:37.366275Z",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "kind": "review",
+  "pin": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:emotion-more-2 F3: the two are changed like any other > record.emotions.27: 그럭저럭괜찮음 is hidden and shown, renamed 그럭저럭 on its day too, and a name of nine is not saved",
+          "junit:record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved > record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "acaf45c6916ce375c5cdfde23956f67ae5bad04376b8aaed9c5e97beda2dd3b7",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewer": "Review038",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.27",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -39,7 +39,7 @@ const needed = (found: string | undefined, what: string): string => {
   return found;
 };
 
-/** A word of the app's own failed read, from its messages (the guard runs before the app's code). */
+/** A word of the page that could not open, from the app's messages (the guard runs before the app's code). */
 const word = (file: string, key: string): string =>
   needed(
     (
@@ -95,8 +95,8 @@ const guardBoot = (): Plugin => ({
     const guard: BootGuard = {
       key: RELOADED_KEY,
       gap: RELOAD_GAP_MS,
-      title: word("errors", "errors_load_title"),
-      detail: word("errors", "errors_load_detail"),
+      title: word("errors", "errors_boot_title"),
+      detail: word("errors", "errors_boot_detail"),
       retry: word("common", "common_retry"),
       light: colours(":root"),
       dark: colours(".dark"),

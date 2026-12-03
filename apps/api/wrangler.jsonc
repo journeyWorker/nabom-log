@@ -25,9 +25,15 @@
   "placement": { "region": "aws:ap-southeast-1" },
   // `bun run deploy:dev` deploys src/main-qa.ts with the web app built for the dev Worker (apps/web/dist-qa) as its assets;
   // the production env below has its own entry (src/main.ts) and its own assets (apps/web/dist)
+  // A path the build does not have is the Worker's (`not_found_handling: "none"`): it answers a screen opened by its address
+  // (`Sec-Fetch-Mode: navigate`) with the app's page through `ASSETS`, and anything else with its own 404, so a script of a
+  // build that is gone is never the app's page under the script's name (src/app-page.ts, D133). Cloudflare's
+  // `single-page-application` mode answers every such path with the page once `run_worker_first` is a list, and the list is
+  // needed: Google's sign-in callback is a navigation the server answers.
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
     "run_worker_first": ["/v1/*", "/api/*", "/mcp"],
   },
   "vars": {
@@ -79,10 +85,11 @@
         "VAPID_PUBLIC_KEY": "BF8pp-zuu611KNhLaoXCAtcnrlCTsPGGAYRHUZvaSVS03VeFKJx132VwvWccDIaRUPs6EoN25XaCOnx88G9ztaU",
         "VAPID_SUBJECT": "mailto:6878608+journeyWorker@users.noreply.github.com",
       },
-      // the web app's build: bun run --cwd apps/web build. The Worker answers /v1, /api and /mcp first; the rest is the app.
+      // the web app's build: bun run --cwd apps/web build. The Worker answers /v1, /api and /mcp first, and what the build does not have (as above)
       "assets": {
         "directory": "../web/dist",
-        "not_found_handling": "single-page-application",
+        "binding": "ASSETS",
+        "not_found_handling": "none",
         "run_worker_first": ["/v1/*", "/api/*", "/mcp"],
       },
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nabom-log-media" }],

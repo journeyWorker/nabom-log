@@ -10,10 +10,14 @@ import { serveBuild } from "./support/static-server.ts";
 
 /**
  * The page of an older build opened after a deploy (C-26 of the design review of 2026.12.02-7, round 3): the page names
- * files the server does not have any more, and the server answers those names with the app's page, as the deployed one
- * does (`not_found_handling: single-page-application`), so the app's first script does not run. The page is read again
- * once, and the newer build opens; when the newer page cannot be had either, the page says it could not load and offers
- * `다시 시도`, and is not read again by itself. A real Chrome over the build, made here in a folder of the temporary directory.
+ * files the server does not have any more, which the server answers with `404` as the deployed one does (D133), so the
+ * app's first script does not run. The page is read again once, and the newer build opens; when the newer page cannot be
+ * had either, the page says it could not open and offers `다시 시도`, and is not read again by itself.
+ *
+ * And a device whose service worker keeps the app's page under a script's name (QA 2026.12.03-9 P1-1): a worker of a
+ * build whose file is gone is not installed (app.pwa.20), and on a device that already holds one, `다시 시도` lets go of
+ * the worker and the app's files and the app opens anew, with what the person wrote on the device kept (app.pwa.21).
+ * A real Chrome over the build, made here in a folder of the temporary directory.
  */
 const web = new URL("../", import.meta.url);
 let dist = "";
@@ -63,7 +67,7 @@ const until = async (tab: Tab, condition: string, what: string): Promise<void> =
   throw new Error(`the page never showed: ${what}`);
 };
 
-const SAYS_FAILED = `document.body.textContent.includes(${JSON.stringify(m.errors_load_title())}) && [...document.querySelectorAll("button")].some((button) => button.textContent.trim() === ${JSON.stringify(m.common_retry())})`;
+const SAYS_FAILED = `document.body.textContent.includes(${JSON.stringify(m.errors_boot_title())}) && document.body.textContent.includes(${JSON.stringify(m.errors_boot_detail())}) && [...document.querySelectorAll("button")].some((button) => button.textContent.trim() === ${JSON.stringify(m.common_retry())})`;
 const APP_DRAWN = `(document.getElementById("root")?.childElementCount ?? 0) > 0 && !(${SAYS_FAILED})`;
 
 describe("app.pwa.19: the page of an older build after a deploy", () => {
@@ -118,4 +122,140 @@ describe("app.pwa.19: the page of an older build after a deploy", () => {
       await server.stop();
     }
   }, 60_000);
+});
+
+/** The files the build's service worker keeps before it is installed (`self.__WB_MANIFEST` as `generateSW` writes it into `sw.js`). */
+const precached = (): ReadonlyArray<string> =>
+  [...readFileSync(join(dist, "sw.js"), "utf8").matchAll(/url:"([^"]+)"/g)].map(
+    (found) => `/${found[1] ?? ""}`,
+  );
+
+/** The first script the build's page runs. */
+const firstScript = (): string => {
+  const found = /<script type="module" crossorigin src="([^"]+)"/.exec(
+    readFileSync(join(dist, "index.html"), "utf8"),
+  )?.[1];
+  if (found === undefined) throw new Error("the build's page has no first script");
+  return found;
+};
+
+/** What the browser keeps of the app's files: for each script, the type its kept answer says. */
+const KEPT_SCRIPTS = `caches.keys().then((names) => Promise.all(names.map((name) => caches.open(name).then(async (cache) => Promise.all((await cache.keys()).filter((asked) => new URL(asked.url).pathname.endsWith(".js")).map(async (asked) => [new URL(asked.url).pathname, (await cache.match(asked)).headers.get("content-type") ?? ""])))))).then((lists) => lists.flat())`;
+
+describe("app.pwa.20: a worker of a build whose file is gone is not installed", () => {
+  test("app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have", async () => {
+    const page = readFileSync(join(dist, "index.html"), "utf8");
+    /* a script the page does not load first (a later screen's): the page opens, and the worker asks for it as it installs */
+    const gone = precached().find(
+      (path) => path.startsWith("/assets/") && path.endsWith(".js") && !page.includes(path),
+    );
+    if (gone === undefined) throw new Error("the build has no later script");
+    let goneAsked = 0;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      if ((request.url ?? "").split("?")[0] !== gone) return false;
+      goneAsked += 1;
+      response.writeHead(404, { "Content-Type": "application/json" });
+      response.end('{"ok":false}');
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.goto(`${server.origin}/`);
+      await until(tab, APP_DRAWN, "the app drawn");
+      // the worker is asked for once the page has loaded; its install asks for every file, and then it ends, one way or the other
+      const deadline = Date.now() + 20_000;
+      while (goneAsked === 0 && Date.now() < deadline)
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(goneAsked).toBeGreaterThan(0);
+      await until(
+        tab,
+        "navigator.serviceWorker.getRegistration().then((registration) => registration === undefined || registration.installing === null)",
+        "the worker's install ended",
+      );
+      expect(
+        await tab.evaluate<boolean>(
+          "navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null)",
+        ),
+      ).toBe(false);
+      const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
+      expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 60_000);
+});
+
+describe("app.pwa.21: a device whose worker keeps the app's page as a script opens again with 다시 시도", () => {
+  test("app.pwa.21: 다시 시도 lets go of the worker and the app's files, the app opens anew, and the device's store is kept", async () => {
+    const server = await serveBuild(dist);
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.goto(`${server.origin}/`);
+      await until(tab, APP_DRAWN, "the app drawn");
+      const script = firstScript();
+      await until(
+        tab,
+        `navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null).then((active) => active && ${KEPT_SCRIPTS}.then((kept) => kept.some(([path]) => path === ${JSON.stringify(script)})))`,
+        "the worker active with the app's files",
+      );
+      // what the person wrote and the server has not got is on the device (IndexedDB): it must stay
+      await tab.evaluate(`new Promise((done, fail) => {
+        const opened = indexedDB.open("nabom:kept", 1);
+        opened.onupgradeneeded = () => opened.result.createObjectStore("outbox");
+        opened.onsuccess = () => {
+          const writing = opened.result.transaction("outbox", "readwrite");
+          writing.objectStore("outbox").put("산책 가기", 1);
+          writing.oncomplete = () => { opened.result.close(); done(true); };
+          writing.onerror = fail;
+        };
+        opened.onerror = fail;
+      })`);
+      // the device of QA 2026.12.03-9: the worker's kept answer for the first script is the app's page
+      await tab.evaluate(`caches.keys().then(async (names) => {
+        for (const name of names) {
+          const cache = await caches.open(name);
+          for (const asked of await cache.keys())
+            if (new URL(asked.url).pathname === ${JSON.stringify(script)})
+              await cache.put(asked, new Response(${JSON.stringify(readFileSync(join(dist, "index.html"), "utf8"))}, { status: 200, headers: { "content-type": "text/html" } }));
+        }
+      })`);
+
+      await tab.goto(`${server.origin}/day`);
+      // read again once by itself, and still the page as a script: it says so, in words that do not blame the connection
+      await until(tab, SAYS_FAILED, "the words of a page that could not open, and 다시 시도");
+      const shown = await tab.evaluate<number>("performance.timeOrigin");
+      await new Promise((resolve) => setTimeout(resolve, 3_000));
+      expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
+
+      await tab.evaluate(
+        `[...document.querySelectorAll("button")].find((button) => button.textContent.trim() === ${JSON.stringify(m.common_retry())}).click()`,
+      );
+      await until(tab, APP_DRAWN, "the app opened anew");
+      // the worker is asked for again and keeps the build's own files: every script it keeps is a script
+      await until(
+        tab,
+        `navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null).then((active) => active && ${KEPT_SCRIPTS}.then((kept) => kept.some(([path]) => path === ${JSON.stringify(script)})))`,
+        "a worker active again with the app's files",
+      );
+      const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
+      expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
+      expect(
+        await tab.evaluate<string>(`new Promise((done, fail) => {
+          const opened = indexedDB.open("nabom:kept");
+          opened.onsuccess = () => {
+            const asked = opened.result.transaction("outbox").objectStore("outbox").get(1);
+            asked.onsuccess = () => { opened.result.close(); done(asked.result); };
+            asked.onerror = fail;
+          };
+          opened.onerror = fail;
+        })`),
+      ).toBe("산책 가기");
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 90_000);
 });

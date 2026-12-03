@@ -2,6 +2,8 @@
 declare namespace Cloudflare {
   interface Env {
     DB: D1Database;
+    // the build's static files (`assets.binding`): the Worker hands a screen opened by its address the app's page (`app-page.ts`)
+    ASSETS: Fetcher;
     MEDIA: R2Bucket;
     JOBS: Workflow<{
       owner: string;

@@ -78,6 +78,7 @@ const measure = (): void => {
   window.clearTimeout(settling);
   settling = undefined;
   const before = height;
+  const widthBefore = width;
   if (settles) {
     settling = window.setTimeout(() => {
       settling = undefined;
@@ -90,7 +91,8 @@ const measure = (): void => {
   const short = isShort();
   const root = document.documentElement;
   const shortChanged = root.hasAttribute("data-short") !== short;
-  if (!shortChanged && keyboard === keyboardUp && height === before) return;
+  if (!shortChanged && keyboard === keyboardUp && height === before && width === widthBefore)
+    return;
   if (shortChanged) root.toggleAttribute("data-short", short);
   keyboardUp = keyboard;
   for (const tell of told) tell();
@@ -121,7 +123,10 @@ export const isKeyboardUp = (): boolean => keyboardUp;
 /** The window's own height: what it is without the soft keyboard, kept while the keyboard is up and while the window settles after it (D132). */
 export const windowHeight = (): number => height;
 
-/** `tell` is called each time the window becomes short or stops being short, each time the soft keyboard comes up or goes, and each time the window's own height changes. */
+/** Whether the window is wider than its own height (the keyboard's lowering of it does not count): a tablet or a screen on its side. */
+export const isLandscapeWindow = (): boolean => (width ?? 0) > height;
+
+/** `tell` is called each time the window becomes short or stops being short, each time the soft keyboard comes up or goes, and each time the window's own size changes. */
 export const onWindowChange = (tell: () => void): (() => void) => {
   told.add(tell);
   return () => {

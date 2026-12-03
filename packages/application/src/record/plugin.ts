@@ -236,6 +236,18 @@ export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => (
           );
           return yield* emotionOf(written, input.id);
         }),
+        "emotions.delete": Effect.fn("Record.deleteEmotion")(function* (call, input) {
+          const written = yield* run(call, "emotions.delete", input, {
+            kind: "delete-emotion",
+            id: input.id,
+            today: input.today,
+          }).pipe(
+            Effect.catchTag("RecordRefused", (refused) =>
+              Effect.fail(emotionFailureOf(refused.reason, input.id)),
+            ),
+          );
+          return yield* emotionOf(written, input.id);
+        }),
         "emotions.reorder": Effect.fn("Record.reorderEmotions")(function* (call, input) {
           const written = yield* run(call, "emotions.reorder", input, {
             kind: "reorder-emotions",

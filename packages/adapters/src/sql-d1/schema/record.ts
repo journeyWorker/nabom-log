@@ -14,9 +14,10 @@ export const dayEntries = sqliteTable(
 );
 
 /**
- * The emotions that were changed, added, hidden or put in another order. The fourteen everyone starts with are the
- * domain's starting point, not rows: a row is written when an emotion first differs from its start, and one with no row
- * is placed by `emotionsOf`.
+ * The emotions that were changed, added, hidden, deleted or put in another order. The sixteen everyone starts with are
+ * the domain's starting point, not rows: a row is written when an emotion first differs from its start, and one with no
+ * row is placed by `emotionsOf`. A deleted emotion keeps its row (`deleted` 1): the days given it still name it, and its
+ * place stays held.
  */
 export const moods = sqliteTable(
   "moods",
@@ -28,6 +29,7 @@ export const moods = sqliteTable(
     position: integer("position").notNull(),
     hidden: integer("hidden").notNull(),
     face: text("face").notNull(),
+    deleted: integer("deleted").notNull().default(0),
   },
   (table) => [primaryKey({ columns: [table.owner, table.id] })],
 );

@@ -57,6 +57,8 @@ export const decodeRecordEvent = (fact: JournalFact): Result.Result<RecordEvent,
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "record/EmotionShown":
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
+    case "record/EmotionDeleted":
+      return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "record/EmotionsReordered":
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "record/PhotoAttached":
@@ -66,7 +68,7 @@ export const decodeRecordEvent = (fact: JournalFact): Result.Result<RecordEvent,
   }
 };
 
-/** The rows a journal of the record makes when folded from its first event (the fourteen emotions are where it starts). */
+/** The rows a journal of the record makes when folded from its first event (the sixteen emotions are where it starts). */
 export const replayRecord = (
   facts: ReadonlyArray<JournalFact>,
 ): Result.Result<RecordWorld, string> => {

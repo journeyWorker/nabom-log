@@ -24,7 +24,10 @@ export { DaySummary };
 export const DayRecord = DayState;
 export type DayRecord = typeof DayRecord.Type;
 
-/** An emotion of your list, hidden ones included: a day keeps the face it was given. */
+/**
+ * An emotion of your list, hidden and deleted ones included: a day keeps the face it was given. A deleted one has
+ * `deleted: true` and is no more one to choose, name, hide or show.
+ */
 export const Emotion = EmotionState;
 export type Emotion = typeof Emotion.Type;
 
@@ -225,6 +228,16 @@ export const RecordSpec = definePort("record/Record", {
           ...write,
           on: "item",
           summary: "Bring a hidden emotion back into the choice",
+          input: EmotionRef,
+          output: Emotion,
+          errors: emotionErrors,
+          examples: [],
+        },
+        delete: {
+          ...write,
+          effect: "destructive",
+          summary:
+            "Delete an emotion you added: it leaves your list for good, and the days it was chosen on keep it",
           input: EmotionRef,
           output: Emotion,
           errors: emotionErrors,

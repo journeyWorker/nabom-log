@@ -21,6 +21,7 @@ export const loadRecordFor = (
       case "revise-emotion":
       case "hide-emotion":
       case "show-emotion":
+      case "delete-emotion":
       case "reorder-emotions":
         return yield* reader.emotions;
       case "attach-photo":

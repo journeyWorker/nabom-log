@@ -51,7 +51,7 @@ export const evolveRecord = (world: RecordWorld, event: RecordEvent): RecordWorl
     case "record/EmotionAdded": {
       const { order } = event.data;
       // a person adds an emotion at the place after the last; one that lands on a taken place is a record from before
-      // the six emotions of #79 came, folded where they already stand: the one there and every one after it move one
+      // the emotions of #79 or #81 came, folded where they already stand: the one there and every one after it move one
       // place back, as `emotionsOf` places them after it
       const taken = [...world.emotions.values()].some((each) => each.order === order);
       const emotions = taken
@@ -78,6 +78,8 @@ export const evolveRecord = (world: RecordWorld, event: RecordEvent): RecordWorl
       return emotion === undefined ? world : withEmotion(world, { ...emotion, hidden: true });
     case "record/EmotionShown":
       return emotion === undefined ? world : withEmotion(world, { ...emotion, hidden: false });
+    case "record/EmotionDeleted":
+      return emotion === undefined ? world : withEmotion(world, { ...emotion, deleted: true });
     case "record/EmotionsReordered": {
       let next = world;
       event.data.order.forEach((each, index) => {

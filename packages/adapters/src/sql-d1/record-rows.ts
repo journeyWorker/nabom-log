@@ -29,6 +29,7 @@ const MoodColumns = Schema.Struct({
   position: Schema.Int,
   hidden: Schema.Int,
   face: EmotionFace,
+  deleted: Schema.Int,
 });
 const PhotoColumns = Schema.Struct({ id: PhotoId, day: Day, position: Schema.Int });
 
@@ -53,6 +54,7 @@ export const emotionOfRow = (row: unknown) =>
     order: r.position,
     hidden: r.hidden !== 0,
     face: r.face,
+    ...(r.deleted === 0 ? {} : { deleted: true as const }),
   }));
 
 export const photoOfRow = (row: unknown) =>
@@ -74,6 +76,7 @@ export const rowOfEmotion = (owner: string, state: EmotionState): MoodRow => ({
   position: state.order,
   hidden: state.hidden ? 1 : 0,
   face: state.face,
+  deleted: state.deleted === true ? 1 : 0,
 });
 
 export const rowOfPhoto = (owner: string, state: PhotoState): PhotoRow => ({

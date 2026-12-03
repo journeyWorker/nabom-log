@@ -4,7 +4,7 @@ import type { JournalFact } from "../journal-fact.ts";
 import type { RecordEvent } from "./events.ts";
 import { decodeRecordEvent } from "./replay.ts";
 
-/** The emotion list: a device reads it again when any emotion is added, changed, hidden or put in another order. */
+/** The emotion list: a device reads it again when any emotion is added, changed, hidden, deleted or put in another order. */
 export const RECORD_MOODS_SCOPE = "record:moods";
 
 export const recordMonthScope = (day: string): string => `record:month:${monthOfDay(day)}`;
@@ -16,6 +16,7 @@ export const recordEventScopes = (event: RecordEvent): ReadonlyArray<string> => 
     case "record/EmotionRevised":
     case "record/EmotionHidden":
     case "record/EmotionShown":
+    case "record/EmotionDeleted":
     case "record/EmotionsReordered":
       return [RECORD_MOODS_SCOPE];
     default:

@@ -19,7 +19,7 @@ export const REQUEST_ID_HEADER = "X-Request-Id";
 export const SESSION_HEADER = "X-Nabom-Session";
 
 /** The contract version this build of the API and of its clients speaks. */
-export const CONTRACT_VERSION = 12;
+export const CONTRACT_VERSION = 13;
 
 /**
  * The versions that broke the apps before them: an old app would write what the server now refuses or reads as another
@@ -28,7 +28,7 @@ export const CONTRACT_VERSION = 12;
  *
  * Add a version here only with the reason, in the comment of that version below.
  */
-export const BREAKING_CONTRACTS = [2, 3, 4, 5, 6, 7, 10, 11] as const;
+export const BREAKING_CONTRACTS = [2, 3, 4, 5, 6, 7, 10, 11, 13] as const;
 
 /**
  * The oldest client version the server still reads: the last version that broke old apps. A change that only adds does not
@@ -93,4 +93,9 @@ export const MIN_CLIENT_CONTRACT: number = BREAKING_CONTRACTS[BREAKING_CONTRACTS
  * passed over and a row the order leaves out stands after the others (until now a left-out or unknown name was refused). Only
  * added and widened: an app of version 11 draws every list in the order it was written and its writes are taken as they were,
  * so it is not asked to open again.
+ */
+/*
+ * 13: an emotion a person added can be deleted (`emotions.delete`, D130): the list still answers it, for the days that were
+ * given it, with `deleted: true`, and it is no more chosen, named, hidden or shown. An app of version 12 does not know the
+ * mark and would draw a deleted emotion in the choice and in 감정 관리 as one to use, so it is asked to open again.
  */

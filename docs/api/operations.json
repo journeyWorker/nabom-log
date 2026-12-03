@@ -1087,6 +1087,40 @@
     ]
   },
   {
+    "name": "emotions.delete",
+    "method": "DELETE",
+    "path": "/v1/emotions/{id}",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "destructive",
+    "summary": "Delete an emotion you added: it leaves your list for good, and the days it was chosen on keep it",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "emotion",
+      "delete"
+    ]
+  },
+  {
     "name": "emotions.reorder",
     "method": "POST",
     "path": "/v1/emotions/reorder",

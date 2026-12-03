@@ -1,7 +1,7 @@
 import { compareDays } from "../calendar.ts";
 import { arrange, orderRefusal } from "../list-order.ts";
 import type { RecordEvent } from "./events.ts";
-import type { RecordWorld } from "./state.ts";
+import { DEFAULT_EMOTION_MAP, type EmotionState, type RecordWorld } from "./state.ts";
 
 /** Why a command is refused. The use case turns each into the failure of its operation. */
 export const RECORD_REFUSALS = [
@@ -9,6 +9,7 @@ export const RECORD_REFUSALS = [
   "emotion-missing",
   "emotion-hidden",
   "emotion-exists",
+  "emotion-builtin",
   "blank-name",
   "nothing-to-change",
   "order-repeats",
@@ -58,6 +59,7 @@ export type RecordCommand =
     }
   | { readonly kind: "hide-emotion"; readonly id: string; readonly today: string }
   | { readonly kind: "show-emotion"; readonly id: string; readonly today: string }
+  | { readonly kind: "delete-emotion"; readonly id: string; readonly today: string }
   | {
       readonly kind: "reorder-emotions";
       readonly order: ReadonlyArray<string>;
@@ -80,6 +82,12 @@ const done = (...events: ReadonlyArray<RecordEvent>): RecordDecision => ({
 /** A day that has not come has no record: what is felt, written and photographed is of a day that is here or gone. */
 const isFuture = (day: string, today: string): boolean => compareDays(day, today) > 0;
 
+/** An emotion that is still on the list: a deleted one is no more named, hidden or shown. */
+const liveEmotion = (world: RecordWorld, id: string): EmotionState | undefined => {
+  const emotion = world.emotions.get(id);
+  return emotion?.deleted === true ? undefined : emotion;
+};
+
 /**
  * `decideRecord(world, command)`: the events a command makes, or the reason it is refused. A command that changes
  * nothing makes no events and is not refused: asking again for what is already so ends as it is. The world holds what
@@ -93,6 +101,8 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
       if (emotion === undefined) return refuse("emotion-missing");
       const held = world.days.get(command.day)?.mood;
       if (held === command.emotionId) return done();
+      // a deleted emotion stays on the days that had it and is chosen for none more: to a copy that still lists it, it is gone
+      if (emotion.deleted === true) return refuse("emotion-missing");
       if (emotion.hidden) return refuse("emotion-hidden");
       return done({
         type: "record/MoodSet",
@@ -169,7 +179,7 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
       });
     }
     case "revise-emotion": {
-      const emotion = world.emotions.get(command.id);
+      const emotion = liveEmotion(world, command.id);
       if (emotion === undefined) return refuse("emotion-missing");
       const name = command.name?.trim();
       if (name === "") return refuse("blank-name");
@@ -191,12 +201,24 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
     }
     case "hide-emotion":
     case "show-emotion": {
-      const emotion = world.emotions.get(command.id);
+      const emotion = liveEmotion(world, command.id);
       if (emotion === undefined) return refuse("emotion-missing");
       const hide = command.kind === "hide-emotion";
       if (emotion.hidden === hide) return done();
       return done({
         type: hide ? "record/EmotionHidden" : "record/EmotionShown",
+        subject: { kind: "emotion", id: command.id },
+        occurredAt: command.today,
+        data: {},
+      });
+    }
+    case "delete-emotion": {
+      const emotion = world.emotions.get(command.id);
+      if (emotion === undefined) return refuse("emotion-missing");
+      if (DEFAULT_EMOTION_MAP.has(command.id)) return refuse("emotion-builtin");
+      if (emotion.deleted === true) return done();
+      return done({
+        type: "record/EmotionDeleted",
         subject: { kind: "emotion", id: command.id },
         occurredAt: command.today,
         data: {},

@@ -117,6 +117,7 @@ export const roleOf = (restored: RestoredFact): Result.Result<Role, string> => {
     case "record/EmotionRevised":
     case "record/EmotionHidden":
     case "record/EmotionShown":
+    case "record/EmotionDeleted":
       return Result.succeed({ requires: [self] });
     case "record/MoodSet":
       return Result.succeed({ requires: [key(module, "emotion", event.data.emotionId)] });

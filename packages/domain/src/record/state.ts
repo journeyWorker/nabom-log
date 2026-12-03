@@ -2,7 +2,11 @@ import { Schema } from "effect";
 import { Day } from "../day.ts";
 import { EmotionFace, EmotionId, EmotionName, Emoji, PhotoId } from "./values.ts";
 
-/** An emotion of the person's list. It is never deleted: hiding takes it out of the choice, not out of the days it was chosen on. */
+/**
+ * An emotion of the person's list. Hiding takes it out of the choice, not out of the days it was chosen on. One the
+ * person added can be deleted (`deleted: true`): it leaves the list and the choice for good, and keeps its name, emoji
+ * and place, so the days given it still show it and no other emotion moves into its place.
+ */
 export const EmotionState = Schema.Struct({
   id: EmotionId,
   name: EmotionName,
@@ -10,6 +14,7 @@ export const EmotionState = Schema.Struct({
   order: Schema.Int,
   hidden: Schema.Boolean,
   face: EmotionFace,
+  deleted: Schema.optionalKey(Schema.Literal(true)),
 });
 export type EmotionState = typeof EmotionState.Type;
 
@@ -60,8 +65,8 @@ const builtin = (n: number, name: string, emoji: string): EmotionState => ({
 });
 
 /**
- * Everyone starts with these fourteen: the eight of the first list, then the six Ttottungi asked for (#79). They are the
- * starting point of the fold, not events: no write is needed to have them.
+ * Everyone starts with these sixteen: the eight of the first list, then the six Ttottungi asked for (#79), then the two
+ * of #81. They are the starting point of the fold, not events: no write is needed to have them, and none is deleted.
  */
 export const DEFAULT_EMOTIONS: ReadonlyArray<EmotionState> = [
   builtin(1, "뿌듯함", "😎"),
@@ -78,6 +83,8 @@ export const DEFAULT_EMOTIONS: ReadonlyArray<EmotionState> = [
   builtin(12, "생각많음", "🤔"),
   builtin(13, "무념무상", "😶"),
   builtin(14, "불안함", "😰"),
+  builtin(15, "기분좋음", "😊"),
+  builtin(16, "그럭저럭괜찮음", "🙂"),
 ];
 
 export const DEFAULT_EMOTION_MAP: ReadonlyMap<string, EmotionState> = new Map(
@@ -85,12 +92,12 @@ export const DEFAULT_EMOTION_MAP: ReadonlyMap<string, EmotionState> = new Map(
 );
 
 /**
- * The place of every emotion of a person, from the places stored for them: an emotion they added, and one they started
- * with once they changed it (named, hid or ordered it), has its stored place. One they started with and never changed
- * takes, in the order they start in, the first place no other emotion holds. A person's places run 1…n with none
- * missing, so the eight stand where they started and the six that came after them stand after every emotion the person
- * had then, the ones they added and the order they gave included; an emotion added after the six has the place after
- * the last one, so it stands after them.
+ * The place of every emotion of a person, from the places stored for them: an emotion they added (a deleted one too),
+ * and one they started with once they changed it (named, hid or ordered it), has its stored place. One they started
+ * with and never changed takes, in the order they start in, the first place no other emotion holds. A person's places
+ * run 1…n with none missing, so the eight stand where they started and the ones that came after them (the six of #79,
+ * the two of #81) stand after every emotion the person had then, the ones they added and the order they gave included;
+ * an emotion added after them has the place after the last one, so it stands after them.
  */
 export const emotionPlaces = (stored: ReadonlyMap<string, number>): ReadonlyMap<string, number> => {
   const places = new Map(stored);

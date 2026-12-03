@@ -33,6 +33,10 @@ export const emotionFailureOf = (reason: RecordRefusal, id: string) => {
       return new EmotionNotFound({ message: `you have no emotion ${id}` });
     case "emotion-exists":
       return new EmotionConflict({ message: `an emotion ${id} is already written` });
+    case "emotion-builtin":
+      return new EmotionConflict({
+        message: "an emotion the app gives is not deleted: hide it to take it out of the choice",
+      });
     case "blank-name":
       return new InputInvalid({
         message: "the name is blank: write one to eight characters",

@@ -21,6 +21,8 @@ export const EmotionRevisedData = Schema.Struct({
 });
 export const EmotionHiddenData = Schema.Struct({});
 export const EmotionShownData = Schema.Struct({});
+/** A person's own emotion taken off their list for good: its name, emoji and place stay, and so do the days given it. */
+export const EmotionDeletedData = Schema.Struct({});
 export const EmotionsReorderedData = Schema.Struct({ order: Schema.Array(EmotionId) });
 export const PhotoAttachedData = Schema.Struct({ day: Day, order: Schema.Int });
 export const PhotoRemovedData = Schema.Struct({ day: Day });
@@ -35,6 +37,7 @@ export const EmotionAdded = EventEnvelope("record/EmotionAdded", EmotionAddedDat
 export const EmotionRevised = EventEnvelope("record/EmotionRevised", EmotionRevisedData);
 export const EmotionHidden = EventEnvelope("record/EmotionHidden", EmotionHiddenData);
 export const EmotionShown = EventEnvelope("record/EmotionShown", EmotionShownData);
+export const EmotionDeleted = EventEnvelope("record/EmotionDeleted", EmotionDeletedData);
 export const EmotionsReordered = EventEnvelope("record/EmotionsReordered", EmotionsReorderedData);
 export const PhotoAttached = EventEnvelope("record/PhotoAttached", PhotoAttachedData);
 export const PhotoRemoved = EventEnvelope("record/PhotoRemoved", PhotoRemovedData);
@@ -51,6 +54,7 @@ export const RECORD_DATA = {
   "record/EmotionRevised": EmotionRevisedData,
   "record/EmotionHidden": EmotionHiddenData,
   "record/EmotionShown": EmotionShownData,
+  "record/EmotionDeleted": EmotionDeletedData,
   "record/EmotionsReordered": EmotionsReorderedData,
   "record/PhotoAttached": PhotoAttachedData,
   "record/PhotoRemoved": PhotoRemovedData,

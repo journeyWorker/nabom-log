@@ -1,0 +1,66 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T19:09:44.166339Z",
+  "attachments": [
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app's page",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r041/worker-red.xml",
+      "sha256": "67ce8b69186116f81488a40ceddc1341dbce4fcbae5d2e12ab0dfb08749d8fcb"
+    },
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.26: HEAD of a screen is the app's page, with no body, whether or not the browser says it navigates",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r041/worker-red.xml",
+      "sha256": "67ce8b69186116f81488a40ceddc1341dbce4fcbae5d2e12ab0dfb08749d8fcb"
+    },
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r041/worker-red.xml",
+      "sha256": "67ce8b69186116f81488a40ceddc1341dbce4fcbae5d2e12ab0dfb08749d8fcb"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app's page",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r041/worker-red.xml",
+      "sha256": "67ce8b69186116f81488a40ceddc1341dbce4fcbae5d2e12ab0dfb08749d8fcb"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: HEAD of a screen is the app's page, with no body, whether or not the browser says it navigates",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r041/worker-red.xml",
+      "sha256": "67ce8b69186116f81488a40ceddc1341dbce4fcbae5d2e12ab0dfb08749d8fcb"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r041/worker-red.xml",
+      "sha256": "67ce8b69186116f81488a40ceddc1341dbce4fcbae5d2e12ab0dfb08749d8fcb"
+    }
+  ],
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r041/worker-red.xml"
+  },
+  "evidence_sha": "a7c1ea6d5a60c487b3be1b4858449303649f8d32",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 85,
+  "scenario_id": "app.pwa.26",
+  "schema": 1,
+  "staging_id": "11aaf98e",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

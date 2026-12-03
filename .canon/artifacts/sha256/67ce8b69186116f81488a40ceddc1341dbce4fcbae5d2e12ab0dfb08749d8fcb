@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="16" failures="4" errors="0" time="4.761863958">
+    <testsuite name="apps/api/test/assets-routing.test.ts" timestamp="2026-12-03T18:46:09.742Z" hostname="journeyMac16.local" tests="16" failures="4" errors="0" skipped="0" time="4.761863958">
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script of the build is the script" time="0.418870333">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.023362583">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.012970083">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.014972833">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.040535209">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app&apos;s page" time="0.007723084">
+            <failure message="expected { path: &apos;/day&apos;, status: 404 } to deeply equal { path: &apos;/day&apos;, status: 200 }" type="AssertionError">
+AssertionError: expected { path: &apos;/day&apos;, status: 404 } to deeply equal { path: &apos;/day&apos;, status: 200 }
+
+- Expected
++ Received
+
+  {
+    &quot;path&quot;: &quot;/day&quot;,
+-   &quot;status&quot;: 200,
++   &quot;status&quot;: 404,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:159:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: HEAD of a screen is the app&apos;s page, with no body, whether or not the browser says it navigates" time="0.008945792">
+            <failure message="expected { mode: &apos;none&apos;, status: 404 } to deeply equal { mode: &apos;none&apos;, status: 200 }" type="AssertionError">
+AssertionError: expected { mode: &apos;none&apos;, status: 404 } to deeply equal { mode: &apos;none&apos;, status: 200 }
+
+- Expected
++ Received
+
+  {
+    &quot;mode&quot;: &quot;none&quot;,
+-   &quot;status&quot;: 200,
++   &quot;status&quot;: 404,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:168:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script" time="0.026863875">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script of the build is the script" time="0.795360667">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.01506425">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.014756208">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.013793375">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.015874333">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app&apos;s page" time="0.0042365">
+            <failure message="expected { path: &apos;/day&apos;, status: 404 } to deeply equal { path: &apos;/day&apos;, status: 200 }" type="AssertionError">
+AssertionError: expected { path: &apos;/day&apos;, status: 404 } to deeply equal { path: &apos;/day&apos;, status: 200 }
+
+- Expected
++ Received
+
+  {
+    &quot;path&quot;: &quot;/day&quot;,
+-   &quot;status&quot;: 200,
++   &quot;status&quot;: 404,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:159:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: HEAD of a screen is the app&apos;s page, with no body, whether or not the browser says it navigates" time="0.007829166">
+            <failure message="expected { mode: &apos;none&apos;, status: 404 } to deeply equal { mode: &apos;none&apos;, status: 200 }" type="AssertionError">
+AssertionError: expected { mode: &apos;none&apos;, status: 404 } to deeply equal { mode: &apos;none&apos;, status: 200 }
+
+- Expected
++ Received
+
+  {
+    &quot;mode&quot;: &quot;none&quot;,
+-   &quot;status&quot;: 200,
++   &quot;status&quot;: 404,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:168:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script" time="0.020452167">
+        </testcase>
+    </testsuite>
+</testsuites>

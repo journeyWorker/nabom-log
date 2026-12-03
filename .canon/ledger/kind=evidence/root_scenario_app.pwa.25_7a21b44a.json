@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T19:10:25.177982Z",
+  "attachments": [
+    {
+      "case": "app.pwa.25: what the device keeps of the applied writes is told only what changed of them > app.pwa.25: a write kept and writes let go are told, each as itself; a read that lands is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r041/green-1.xml",
+      "sha256": "1288325917808689709c4782d6e05dcfa0855fefd15e9ef04d5a569b8d0fb942"
+    }
+  ],
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r041/green-1.xml"
+  },
+  "evidence_sha": "a7c1ea6d5a60c487b3be1b4858449303649f8d32",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 90,
+  "scenario_id": "app.pwa.25",
+  "schema": 1,
+  "staging_id": "319edf92",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

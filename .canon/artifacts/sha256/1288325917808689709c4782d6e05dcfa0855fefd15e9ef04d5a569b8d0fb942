@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="65" failures="0" errors="0" time="79.710971835">
+    <testsuite name="apps/api/test/assets-routing.test.ts" timestamp="2026-12-03T19:05:20.674Z" hostname="journeyMac16.local" tests="16" failures="0" errors="0" skipped="0" time="2.496676458">
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script of the build is the script" time="0.546442625">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.034990083">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.015028458">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.023124166">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.040693708">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app&apos;s page" time="0.016228666">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: HEAD of a screen is the app&apos;s page, with no body, whether or not the browser says it navigates" time="0.008211459">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the dev Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script" time="0.022329833">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script of the build is the script" time="0.8857205">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.016629458">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.0137415">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.0148015">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.019938375">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app&apos;s page" time="0.013892458">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: HEAD of a screen is the app&apos;s page, with no body, whether or not the browser says it navigates" time="0.008325">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="the production Worker: the build&apos;s files, the app&apos;s page and the server&apos;s paths &gt; app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script" time="0.02468475">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-reload-browser.test.ts" timestamp="2026-12-03T19:05:20.676Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="16.524547417">
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.22: the words left on a writing line are there when the page is drawn again &gt; app.pwa.22: the day drawn again as its writing line is left has the words that were on it" time="5.464609125">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.23: a write the server took is drawn from the first frame of the page drawn again &gt; app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late" time="5.431465791">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.24: the words on a writing line are the words of that list &gt; app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back" time="3.155929125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/growth-last-seen-dom.test.tsx" timestamp="2026-12-03T19:05:20.676Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="4.020511625">
+        <testcase classname="apps/web/test/growth-last-seen-dom.test.tsx" name="성장 &amp; 사진첩 opened with no connection &gt; a read that was never made does not turn the month&apos;s counts into an error: they show as last seen, said by the status slot as the other tabs say it" time="4.017000375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-12-03T19:05:20.676Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="34.826559334">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="3.7814465">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.660650541">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="8.087264">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useSyncExternalStore       useSyncExternalStore
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="2.697043792">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.268354791">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="2.612888292">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="2.681548334">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.1353445">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="1.917210459">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="1.886257125">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="1.630943917">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.600561333">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.862713125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/page-draft.test.ts" timestamp="2026-12-03T19:05:20.677Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="0" time="0.011670875">
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; typed, rested, left, opened again: the fields come back, all of them" time="0.005026125">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; it is kept under the page&apos;s key, which is apart from the day&apos;s own drafts" time="0.000620708">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; it waits for the typing to rest, and writes only the last of it" time="0.000703208">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what is typed on a page of its own is there when the page is opened again &gt; a page that goes before the typing rests writes what waits at once" time="0.000419958">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="whose draft it is &gt; another person on the same device does not read it" time="0.000386666">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="whose draft it is &gt; another person&apos;s page is not cleared by one who opens the same page" time="0.000324">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; saved: the draft is cleared, and a page that goes after writes nothing" time="0.000309167">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; dropped while a write of it is still waiting: that write does not happen" time="0.000205125">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; fields that are the same as they were when the page opened leave no draft" time="0.000377791">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="when the draft goes &gt; a page that changes a record: a draft equal to the record&apos;s values is not one, and is cleared" time="0.000409667">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a text that is not JSON is no draft, and is cleared" time="0.000567791">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a record of another shape is no draft, and is cleared" time="0.0007515">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a record the page can read is a draft" time="0.000197">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; a store that cannot be reached is no draft, and does not stop the page" time="0.000243958">
+        </testcase>
+        <testcase classname="apps/web/test/page-draft.test.ts" name="what the device holds that is not the page&apos;s record &gt; fields that cannot be written as the record (a number that is not finite) are not kept" time="0.000224209">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rel9-day-dom.test.tsx" timestamp="2026-12-03T19:05:20.678Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="5.099092">
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.34: the line that writes a plan is the one line of every list, in the band&apos;s list, and not a form with its own edge" time="1.240217542">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.35: a routine not stuck is the pale face and ring of its color, not the grey dotted place, and stuck it is its sticker" time="0.850070292">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.36: the folded line counts the routines that have the day, and a routine with no weekday is a +1 only on a day it was stuck" time="0.014926125">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.37: the line of midnight in a day that begins at six says the next day, and the line under the axis opens it" time="0.798029542">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.37: a day that begins at midnight has no turn to name: its first line is the day&apos;s own" time="0.720237541">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.38: the time sheet&apos;s chosen line is the mark of a choice across its columns, and the columns are the one control (no second fields beside them)" time="0.040656709">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.39: the hint of a free place on an empty day is the quiet text colour at full strength" time="0.729926958">
+        </testcase>
+        <testcase classname="apps/web/test/rel9-day-dom.test.tsx" name="app.day.40: with no weather the weather&apos;s own line has no width, so the way to choose the place stands where the date does" time="0.701358375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-applied.test.ts" timestamp="2026-12-03T19:05:20.679Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.002134959">
+        <testcase classname="apps/web/test/settling-applied.test.ts" name="app.pwa.25: what the device keeps of the applied writes is told only what changed of them &gt; app.pwa.25: a write kept and writes let go are told, each as itself; a read that lands is not" time="0.001425166">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-owner-dom.test.tsx" timestamp="2026-12-03T19:05:20.679Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="2.754761583">
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; the person&apos;s own, and nobody&apos;s while it is not known whose screen it is" time="0.020503542">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; when the signed-in person changes, what was kept for the one before is let go" time="1.569241375">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="how long an applied write is kept &gt; a read of what draws no write (the access keys) does not hold it once the reads a screen draws have it" time="1.161240833">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/stale-build-browser.test.ts" timestamp="2026-12-03T19:05:20.679Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="13.975017584">
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the build&apos;s page says its charset in its first 1024 bytes, and its guard stands before its first script" time="0.001087583">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the page whose first files are gone is read again once and the newer build opens" time="1.140898875">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself" time="3.90397425">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.20: a worker of a build whose file is gone is not installed &gt; app.pwa.20: the worker&apos;s cache is not filled with the app&apos;s page under the name of a script the server does not have" time="0.825474667">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.21: a device whose worker keeps the app&apos;s page as a script opens again with 다시 시도 &gt; app.pwa.21: 다시 시도 lets go of the worker and the app&apos;s files, the app opens anew, and the device&apos;s store is kept" time="4.830461042">
+        </testcase>
+    </testsuite>
+</testsuites>

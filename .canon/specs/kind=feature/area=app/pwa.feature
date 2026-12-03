@@ -241,3 +241,39 @@ Feature: app pwa
     Given 하루에 일정을 적어 서버가 받았지만 그 뒤의 읽기는 서버가 답하지 않아 기기의 읽기 사본에는 그 일정이 없다
     When 앱이 화면을 다시 그리고 새 읽기가 늦게 온다
     Then 하루의 줄이 그려진 첫 프레임부터 그 일정이 있고 새 읽기가 올 때까지 한 프레임도 빠지지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T19:00:19Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:pwa-install.F4
+  @app.pwa.24
+  Scenario: 적는 줄의 글은 그 목록의 것이라 다른 날로 옮겨도 그 날 줄에 따라가지 않고 돌아오면 그 날 글이 있다
+    Given 하루 화면의 오늘 일정 추가 줄은 비어 있다
+    When 주 띠에서 다음 날을 눌러 그 날 줄에 글을 적고, 오늘로 돌아와 오늘 줄에 다른 글을 적고, 다시 다음 날과 오늘을 차례로 누른다
+    Then 오늘로 돌아왔을 때 오늘 줄은 비어 있어 다음 날의 글이 따라오지 않고
+    And 다음 날 줄에는 다음 날의 글이, 오늘 줄에는 오늘의 글이 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T19:00:28Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:pwa-install.F4
+  @app.pwa.25
+  Scenario: 기기에 남기는 서버가 받은 기록은 그 기록이 남거나 놓일 때만 바뀌고 읽기가 올 때마다 다시 쓰지 않는다
+    Given 기기가 서버가 받은 기록을 읽기 사본 옆에 남긴다
+    When 서버가 기록 하나를 받고, 읽기가 오고, 기록이 놓인다
+    Then 기기에는 남은 기록과 놓인 기록만 그때마다 알려지고
+    And 읽기가 오는 것은 알려지지 않아 기기의 기록 줄을 다시 쓰지 않으며 남긴 것이 없는 다른 창이 다른 창의 기록 줄을 지우지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T19:00:35Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:pwa-install.F4
+  @app.pwa.26
+  Scenario: 탐색이라고 말하지 않는 브라우저도 HTML을 받는 화면 주소에는 앱 화면을 받고 파일과 스크립트 요청은 여전히 404다
+    Given 배포한 Worker의 정적 자산에는 지금 빌드의 파일만 있다
+    When `Sec-Fetch-Mode`를 보내지 않고 HTML을 받겠다는 브라우저가 화면 주소를 열고, 화면 주소를 HEAD로 묻고, 파일과 스크립트 요청을 보낸다
+    Then 화면 주소에는 앱 화면(HTML)이 오고 HEAD에도 앱 화면의 머리가 오며
+    And 확장자 있는 파일, HTML을 받지 않는 요청, 스크립트나 fetch라고 말한 요청은 여전히 404다

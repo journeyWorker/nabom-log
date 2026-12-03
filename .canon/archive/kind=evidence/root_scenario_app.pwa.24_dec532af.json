@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T19:09:30.880402Z",
+  "attachments": [
+    {
+      "case": "app.pwa.24: the words on a writing line are the words of that list > app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r041/reload-red.xml",
+      "sha256": "86c5d7df5e315c4d3aab2271de841d6d7379601c655e87a0dfc9a86982d0a581"
+    }
+  ],
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r041/reload-red.xml"
+  },
+  "evidence_sha": "a7c1ea6d5a60c487b3be1b4858449303649f8d32",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 83,
+  "scenario_id": "app.pwa.24",
+  "schema": 1,
+  "staging_id": "c21b6e02",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

@@ -10,7 +10,9 @@ import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { failure } from "../mocks/envelope.ts";
 import type { MockState } from "../mocks/store.ts";
+import { rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
 import {
+  deviceStopsAnswering,
   mockState,
   openApp,
   refusedWrites,
@@ -172,6 +174,44 @@ scenario(
         screen.getByRole("button", { name: m.record_emotion_edit({ name: "그럭저럭괜찮음" }) }),
       ),
     );
+  },
+);
+
+scenario(
+  "record.emotions.31",
+  "삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were",
+  async () => {
+    withOwn();
+    const { user } = await openApp("/moods");
+    await user.click(await rowOf("몽글몽글"));
+    const name = await screen.findByRole("textbox", { name: m.record_name_label() });
+    await user.clear(name);
+    await user.type(name, "몽글");
+    // what was typed is kept on the device as a draft before the store stops answering
+    await waitFor(async () =>
+      expect(await rowsIn(storeNameOf(SEED_OWNER), "drafts")).toMatchObject([
+        { key: expect.stringContaining(`moods:${SOFT}`) },
+      ]),
+    );
+    await deviceStopsAnswering();
+    await user.click(await deleteButton());
+    const asked = await question("몽글몽글");
+    const confirm = within(asked).getByRole("button", { name: m.common_delete() });
+    await user.click(confirm);
+    // while the device is asked the act takes no second press and says it waits
+    expect(confirm.getAttribute("aria-busy")).toBe("true");
+    // the limit is the write's own (`STORE_ANSWER_MS`); the wait is for the toast
+    expect(await screen.findByText(m.errors_store_silent(), {}, { timeout: 8000 })).toBeTruthy();
+    expect(screen.queryByText(m.record_deleted_toast({ name: "몽글몽글" }))).toBeNull();
+    // the question stays, its 삭제 ready to be pressed again; 취소 goes back to the form as it was
+    await waitFor(() => expect(confirm.getAttribute("aria-busy")).toBeNull());
+    await user.click(within(asked).getByRole("button", { name: m.common_cancel() }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(
+      (screen.getByRole("textbox", { name: m.record_name_label() }) as HTMLInputElement).value,
+    ).toBe("몽글");
+    expect(await rowsIn(storeNameOf(SEED_OWNER), "drafts")).toHaveLength(1);
+    expect(stored(SOFT)?.deleted).toBeUndefined();
   },
 );
 

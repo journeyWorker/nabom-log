@@ -38,6 +38,7 @@ export function EmotionForm({
 }) {
   const actions = useRecordActions();
   const [deleting, setDeleting] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const draft = usePageDraft({
     page: `moods:${emotion?.id ?? "new"}`,
     schema: EmotionFields,
@@ -89,6 +90,21 @@ export function EmotionForm({
     if (!kept) return;
     draft.discard();
     onBack();
+  };
+
+  /* the emotion goes once the device has kept its deleting, as a save does: one it could not keep says why and leaves the
+     question, the form and what was typed where they are */
+  const remove = async (): Promise<void> => {
+    if (emotion === undefined || removing) return;
+    /* the saved name, not one being typed: it is the emotion that goes, and what was typed goes with it */
+    const { id, name: saved } = emotion;
+    setRemoving(true);
+    const sent = await actions.deleteEmotion(id);
+    setRemoving(false);
+    if (!sent) return;
+    showToast({ message: m.record_deleted_toast({ name: saved }) });
+    draft.discard();
+    onDeleted();
   };
 
   if (!draft.ready) return <LocalWait className="h-40 w-full" />;
@@ -176,15 +192,8 @@ export function EmotionForm({
           actions={[
             {
               label: m.common_delete(),
-              onClick: () => {
-                /* the saved name, not one being typed: it is the emotion that goes, and what was typed goes with it */
-                const { id, name: saved } = emotion;
-                void actions.deleteEmotion(id).then((sent) => {
-                  if (sent) showToast({ message: m.record_deleted_toast({ name: saved }) });
-                });
-                draft.discard();
-                onDeleted();
-              },
+              pending: removing,
+              onClick: () => void remove(),
             },
           ]}
           cancelLabel={m.common_cancel()}

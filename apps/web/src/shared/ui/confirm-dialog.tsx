@@ -10,6 +10,8 @@ export interface ConfirmAction {
   /** What the choice does, in one line under the button. */
   readonly detail?: string;
   readonly onClick: () => void;
+  /** The act is waiting for what it asked (the device keeping a write): its button takes no press and says it waits. */
+  readonly pending?: boolean;
 }
 
 export interface ConfirmDialogProps {
@@ -101,6 +103,7 @@ export function ConfirmDialog({
                   variant="destructive"
                   size="touch"
                   className="w-full"
+                  pending={action.pending === true}
                   onClick={action.onClick}
                 >
                   {action.label}

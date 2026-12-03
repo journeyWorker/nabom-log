@@ -1,23 +1,45 @@
 #!/usr/bin/env bash
-# ff.sh <land-branch> [sha]: wait for every check of the PR land/<land-branch> on journeyWorker/nabom-log, and fast-forward
-# main to the commit only when every check's state is `pass` or `skipping` (a job only a release runs), with at least one
-# `pass`. The state column of `gh pr checks` decides, not its exit code; `no checks` and an HTTP 5xx mean wait.
+# ff.sh <land-branch> [sha]: wait for every check of the open PR land/<land-branch> on journeyWorker/nabom-log, and
+# fast-forward main to the commit only when every check's state is `pass` or `skipping` (a job only a release runs), with
+# at least one `pass`. The state column of `gh pr checks` decides, not its exit code; `no checks` and an HTTP 5xx mean wait.
+# The PR is the open one whose head is the commit: a branch name also names every closed or merged PR that once had it,
+# and `gh pr checks <branch>` falls back to one of those, whose checks are another commit's (PR #43, merged at d87f88db,
+# let bd46e543 onto main with no CI). So the PR is found among the open ones, its checks are read by its number, and its
+# head is held to the commit before the checks are read and again before main moves; anything else stops with the reason.
 set -u
 b="land/${1#land/}"
 repo=journeyWorker/nabom-log
 cd "$(dirname "$0")/../.." || exit 1
 sha="${2:-$(git rev-parse "public/$b" 2>/dev/null)}"
 [ -n "$sha" ] || { echo NO-SHA; exit 1; }
+transient='no checks|HTTP 5[0-9][0-9]|could not resolve|timeout'
+
+# sets `pr` to the number of the open PR of the branch on main, once its head is the commit; stops otherwise
+hold_head() {
+  local found head
+  while :; do
+    found=$(gh pr list -R "$repo" --head "$b" --base main --state open --json number,headRefOid --jq '.[] | "\(.number) \(.headRefOid)"' 2>&1) && break
+    grep -qiE "$transient" <<<"$found" || { echo "PR-UNREAD: $found"; exit 1; }
+    sleep 30
+  done
+  [ -n "$found" ] || { echo "NO-OPEN-PR: $b has no open PR on main (a closed or merged one of that name is another commit's)"; exit 1; }
+  read -r pr head <<<"$found"
+  [ "$head" = "$sha" ] || { echo "HEAD-NOT-PUSHED: PR #$pr of $b is at $head, not $sha: its checks are not this commit's"; exit 1; }
+}
+
 sleep 30
+hold_head
 while :; do
-  out=$(gh pr checks "$b" -R "$repo" 2>&1)
-  if grep -qiE 'no checks|HTTP 5[0-9][0-9]|could not resolve|timeout' <<<"$out"; then sleep 30; continue; fi
+  out=$(gh pr checks "$pr" -R "$repo" 2>&1)
+  if grep -qiE "$transient" <<<"$out"; then sleep 30; continue; fi
   # the state is the second column: pass, fail, pending, skipping, cancel
   if awk -F'\t' 'NF>=2 && ($2=="pending"||$2=="queued"||$2=="in_progress"){f=1} END{exit !f}' <<<"$out"; then sleep 30; continue; fi
   break
 done
 awk -F'\t' 'NF>=2{print $1" "$2}' <<<"$out"
 if awk -F'\t' 'NF>=2{n++; if($2=="pass")p++; else if($2!="skipping")bad=1} END{exit !(p>0 && !bad)}' <<<"$out"; then
+  # a push to the branch while the checks ran makes them another commit's
+  hold_head
   git fetch -q public
   git push -q public "$sha":refs/heads/main && echo FF-PUSHED
 else

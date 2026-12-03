@@ -180,6 +180,7 @@ export function TodosSection({
               items.length === 0 && "rounded-t-group",
             )}
             label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
+            draft={`todos:${entry.childKey}`}
             rows={items.length}
             onAdd={(title) =>
               !full && actions.addToSomeday({ title, category: "todo", parent: parentOf(entry) })

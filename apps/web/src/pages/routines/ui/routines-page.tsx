@@ -143,6 +143,7 @@ export function RoutinesPage() {
             <ul className="border-b border-border">
               <AddLine
                 label={m.someday_routine_line()}
+                draft="routines"
                 rows={listed.length}
                 maxLength={NAME_MAX}
                 onAdd={(name) => {

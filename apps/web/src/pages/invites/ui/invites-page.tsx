@@ -69,6 +69,7 @@ export function InvitesPage() {
               ))}
               <AddLine
                 label={m.auth_invite_email()}
+                draft="invites"
                 rows={invites.length}
                 error={error}
                 onType={() => setError(undefined)}

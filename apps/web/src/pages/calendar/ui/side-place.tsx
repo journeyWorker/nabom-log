@@ -215,6 +215,7 @@ export function SidePlace({
           <ul>
             <AddLine
               label={m.plan_side_add()}
+              draft="side:someday"
               rows={loose?.length ?? 0}
               onAdd={(title) => actions.addToSomeday({ title, category: "todo" })}
             />

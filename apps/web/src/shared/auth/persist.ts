@@ -22,13 +22,31 @@
  * of the person's says. A device's clock can be put back, and a read made after a write would then look older than the
  * copy and never be saved. The rows are the app's own: they are written as the reads are held and read back as they were
  * written, never checked against a schema (what comes from the server was checked when it came).
+ *
+ * One more row holds the writes the server applied that the reads may not have yet (`settling.ts`): a page drawn again
+ * before they were read back (the app drawn again for a new build while the server answered no read: QA 2026.12.03-9
+ * P2-4, D82) brings them back with the reads, and draws them over the reads it brought back until a read of its own has
+ * them, as the page before did. They go with the reads.
  */
 import { CONTRACT_VERSION } from "@nabom/contract";
 import { hydrate, type DehydratedState, type Query, type QueryClient } from "@tanstack/react-query";
 import { Result, Schema } from "effect";
 import { hearHead } from "../api/journal-head.ts";
-import { openStore, openStoreOf, type CacheRow, type NabomDb } from "../outbox/db.ts";
-import { readBroughtBack, readHead } from "../outbox/settling.ts";
+import {
+  openStore,
+  openStoreOf,
+  type CacheRow,
+  type NabomDb,
+  type OutboxRow,
+} from "../outbox/db.ts";
+import {
+  appliedRows,
+  holdApplied,
+  onAppliedChange,
+  readBroughtBack,
+  readHead,
+} from "../outbox/settling.ts";
+import { holdWhile } from "../pwa/index.ts";
 import { lastViewer } from "./device.ts";
 
 export const CACHE_VERSION = String(CONTRACT_VERSION);
@@ -41,6 +59,8 @@ const READ_ROW = "q:";
 /** Where the whole copy was one row (the app of before): it is split into rows at the first open. */
 const OLD_COPY_KEY = "nabom-query-cache";
 const META_KEY = "nabom-query-meta";
+/** The writes the server applied that the copied reads may lack (`settling.ts`). */
+const APPLIED_KEY = "nabom-applied-writes";
 /** The reads that land are saved together, at most once in this long. */
 const SAVE_WAIT_MS = 1000;
 /** The longest a restore holds the thread of the screen before it lets it draw. */
@@ -156,6 +176,19 @@ const saveRows = async (queries: ReadonlyArray<Query>): Promise<void> => {
   });
 };
 
+/** The writes kept for the reads (of the person the device has open), without their places in this page's order. */
+const saveApplied = async (): Promise<void> => {
+  const owner = lastViewer()?.id;
+  const store = owner === undefined ? undefined : openStoreOf(owner);
+  if (owner === undefined || store === undefined) return;
+  const rows: ReadonlyArray<OutboxRow> = appliedRows()
+    .filter((row) => row.owner === owner)
+    .map(({ appliedIn: _place, ...row }) => row);
+  await (rows.length === 0
+    ? store.queryCache.delete(APPLIED_KEY)
+    : store.queryCache.put({ key: APPLIED_KEY, value: JSON.stringify(rows) }));
+};
+
 export interface KeptReads {
   /** Saves what changed at once: for the moment the app goes to the back or away, when there may be no later save. */
   readonly saveNow: () => Promise<void>;
@@ -188,6 +221,9 @@ export const keepReadsOnDevice = (
     changed.set(event.query.queryHash, event.query);
     timer ??= setTimeout(() => void saveNow(), SAVE_WAIT_MS);
   });
+  /* the page is not drawn again while they are being kept (`holdWhile`): drawn again, it brings them back */
+  // failure-policy: a save that did not go leaves the row as it was; the next change saves it again
+  onAppliedChange(() => void holdWhile(saveApplied()).catch(() => undefined));
   return { saveNow };
 };
 
@@ -255,6 +291,13 @@ export const bringReadsBack = async (client: QueryClient): Promise<void> => {
   const store = openStore()?.store;
   if (store === undefined) return;
   await splitOldCopy(store);
+  /* the writes the reads may lack are held before any read is asked: every read this page asks has them */
+  const applied = await store.queryCache.get(APPLIED_KEY);
+  const owner = lastViewer()?.id;
+  for (const row of applied === undefined
+    ? []
+    : (JSON.parse(applied.value) as ReadonlyArray<OutboxRow>))
+    if (row.owner === owner) holdApplied(row);
   const rows = await store.queryCache.where("key").startsWith(READ_ROW).toArray();
   const now = Date.now();
   const gone = new Set(rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key));
@@ -285,6 +328,7 @@ export const forgetSavedReads = async (): Promise<void> => {
     await store.queryCache.where("key").startsWith(READ_ROW).delete();
     await store.queryCache.delete(OLD_COPY_KEY);
     await store.queryCache.delete(META_KEY);
+    await store.queryCache.delete(APPLIED_KEY);
   });
 };
 

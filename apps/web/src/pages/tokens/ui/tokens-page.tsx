@@ -113,6 +113,7 @@ export function TokensPage() {
               {online && !full && (
                 <AddLine
                   label={m.tokens_create()}
+                  draft="tokens"
                   rows={live.length}
                   maxLength={NAME_MAX}
                   onAdd={(name) => {

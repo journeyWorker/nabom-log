@@ -27,6 +27,7 @@ export function DayAddLine({
     <ul>
       <AddLine
         label={m.day_add()}
+        draft={`day:${date}`}
         rows={rows}
         maxLength={TITLE_MAX}
         onAdd={(title) => {

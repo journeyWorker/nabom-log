@@ -110,10 +110,10 @@ export function SyncProvider({
   /* since when another window has been sending this person's writes with this one not having its turn */
   const busySince = useRef<number | undefined>(undefined);
 
-  /* what the server applied is drawn for the person who made it: another person, or nobody, has none of it */
+  /* what the server applied is drawn for the person who made it: another person, or nobody, has none of it. What was kept
+     for the person is not let go when this is drawn again for them: the page brought it back from the device (`persist.ts`) */
   useEffect(() => {
     releaseApplied((row) => row.owner !== owner);
-    return () => releaseApplied(() => true);
   }, [owner]);
 
   /* the server turned this build away and the page could not be drawn again for it (it was a moment ago): the line that says the app is out of date is there, with its way to open it anew, as for a write that was stopped */

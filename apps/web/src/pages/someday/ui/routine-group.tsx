@@ -66,6 +66,7 @@ export function RoutineGroup({
             <AddLine
               className={TILE}
               label={m.someday_routine_line()}
+              draft="someday:routines"
               rows={listed.length}
               maxLength={NAME_MAX}
               onAdd={(name) => {

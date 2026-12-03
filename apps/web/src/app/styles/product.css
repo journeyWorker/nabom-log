@@ -44,7 +44,8 @@
   /* the tile behind an emotion's face on the look back and the album: the face asset's own ground mixed 52:48 with white (visual-v3 02-token-delta 2.2).
      Each has a hue of its own, the brief's (emotion-more) kept: the six after the first eight stand between theirs (화남 36 a redder apricot, 생각많음 110 mustard, 우울함 215 grey-blue,
      불안함 290 grey-violet, with little colour so it is told from 피곤함's clear blue violet at 20px: C-20) and 무념무상 is the one with no hue, a clean light grey; the faces' own grounds
-     were moved with them (D111) */
+     were moved with them (D111). The two of #81 (D129) take the widest gaps left: 기분좋음 a light rose (352, between 속상함 321 and 행복해 20) and 그럭저럭괜찮음 a sand with
+     little colour (75, between 열정가득 61 and 뿌듯함 91), each at least 0.0158 apart from every other tile in OKLab (D120's closest pair) */
   --emotion-1: oklch(0.956 0.051 91);
   --emotion-2: oklch(0.934 0.029 20);
   --emotion-3: oklch(0.949 0.032 141);
@@ -59,6 +60,8 @@
   --emotion-12: oklch(0.938 0.039 110);
   --emotion-13: oklch(0.948 0.003 250);
   --emotion-14: oklch(0.932 0.012 290);
+  --emotion-15: oklch(0.938 0.039 352);
+  --emotion-16: oklch(0.938 0.018 75);
 }
 
 .dark {
@@ -101,6 +104,8 @@
   --emotion-12: oklch(0.32 0.045 110);
   --emotion-13: oklch(0.32 0.004 250);
   --emotion-14: oklch(0.32 0.017 290);
+  --emotion-15: oklch(0.32 0.045 352);
+  --emotion-16: oklch(0.32 0.022 75);
 }
 
 @theme inline {

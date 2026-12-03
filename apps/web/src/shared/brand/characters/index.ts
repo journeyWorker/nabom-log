@@ -25,6 +25,8 @@ import emotion11 from "./emotion-11.webp";
 import emotion12 from "./emotion-12.webp";
 import emotion13 from "./emotion-13.webp";
 import emotion14 from "./emotion-14.webp";
+import emotion15 from "./emotion-15.webp";
+import emotion16 from "./emotion-16.webp";
 import acorn1 from "./acorn-1.webp";
 import acorn2 from "./acorn-2.webp";
 import acorn3 from "./acorn-3.webp";
@@ -47,6 +49,8 @@ import cell11 from "./emotion-cell-11.webp";
 import cell12 from "./emotion-cell-12.webp";
 import cell13 from "./emotion-cell-13.webp";
 import cell14 from "./emotion-cell-14.webp";
+import cell15 from "./emotion-cell-15.webp";
+import cell16 from "./emotion-cell-16.webp";
 
 export const characters = {
   ttottungi: {
@@ -72,8 +76,8 @@ export const characters = {
 } as const;
 
 /**
- * Ttottungi's fourteen faces on a pastel circle (256x256, transparent corners): the eight of the first sheet, top to
- * bottom, left to right, then the six that came after them. The mapping from index to feeling lives with the feature
+ * Ttottungi's sixteen faces on a pastel circle (256x256, transparent corners): the eight of the first sheet, top to
+ * bottom, left to right, then the six that came after them (#79) and the two after those (#81). The mapping from index to feeling lives with the feature
  * that uses it.
  */
 export const emotionFaces = [
@@ -91,10 +95,12 @@ export const emotionFaces = [
   emotion12,
   emotion13,
   emotion14,
+  emotion15,
+  emotion16,
 ] as const;
 
 /**
- * The same fourteen faces for a small circle (96x96, the head only on the same pastel, no hearts, flames, clouds or
+ * The same sixteen faces for a small circle (96x96, the head only on the same pastel, no hearts, flames, clouds or
  * cups): a calendar cell is 20px, a row of a list 28px. Same order as `emotionFaces`.
  */
 export const emotionCellFaces = [
@@ -112,4 +118,6 @@ export const emotionCellFaces = [
   cell12,
   cell13,
   cell14,
+  cell15,
+  cell16,
 ] as const;

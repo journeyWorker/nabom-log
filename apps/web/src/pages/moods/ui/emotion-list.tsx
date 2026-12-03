@@ -69,6 +69,7 @@ export function EmotionList({
       <ul className="border-b border-border">
         <AddLine
           label={m.record_emotion_add()}
+          draft="emotions"
           rows={emotions.length}
           onAdd={(name) => {
             onAdd(name);

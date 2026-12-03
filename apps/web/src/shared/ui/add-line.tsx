@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../lib/classes/index.ts";
+import { useLineDraft } from "../outbox/index.ts";
 import { IconPlus } from "./art/index.ts";
 import { InlineField } from "./inline-field.tsx";
 import { MotionRow, useReducedMotion } from "./motion/index.ts";
@@ -23,10 +24,12 @@ const TITLE_MAX = 100;
  * many lines are above it: when it changes the focused field is scrolled to again, because the new line pushed it down.
  * It slides down to its new place only when the lines above it grew by the one written here (D40: the person did it);
  * lines a read brings (another device, a list the device kept from before) put it there at once, so it never passes
- * over a line already drawn (QA 2026.12.02-7 P3-1).
+ * over a line already drawn (QA 2026.12.02-7 P3-1). What is left on the line is kept on the device under `draft` (the
+ * list's own name), so the page drawn again by itself (a new build, D82) or a closed app has it back (QA 2026.12.03-9 P2-3).
  */
 export function AddLine({
   label,
+  draft,
   rows,
   onAdd,
   onType,
@@ -36,6 +39,8 @@ export function AddLine({
 }: {
   /** The name of the field for a reader, and what stands in it while it is empty. */
   readonly label: string;
+  /** The list's own name, which its line's words are kept under on the device (`day:2026-12-03`, `someday`). */
+  readonly draft: string;
   readonly rows: number;
   readonly onAdd: (title: string) => Promise<boolean> | boolean;
   readonly onType?: () => void;
@@ -44,6 +49,16 @@ export function AddLine({
   readonly className?: string;
 }) {
   const [title, setTitle] = useState("");
+  const kept = useLineDraft(draft);
+  /* the words the device kept are put on the line once, when it answers, unless something was typed before it did */
+  const [filled, setFilled] = useState(false);
+  if (!filled && kept.kept !== undefined) {
+    setFilled(true);
+    if (title === "" && kept.kept !== "") setTitle(kept.kept);
+  }
+  /* what is on the line now, for an answer that comes after it may have changed */
+  const typed = useRef(title);
+  typed.current = title;
   const line = useRef<HTMLLabelElement>(null);
   const reduce = useReducedMotion();
   /* the rows last drawn, whether a line was written here since, and how many times the line has slid for its own */
@@ -66,12 +81,15 @@ export function AddLine({
     if (trimmed === "") return;
     /* the field is empty at once, so the next title can be typed while the line is put on the device */
     setTitle("");
+    kept.keep("");
     setWrote(true);
-    void Promise.resolve(onAdd(trimmed)).then((kept) => {
-      if (kept) return;
+    void Promise.resolve(onAdd(trimmed)).then((added) => {
+      if (added) return;
       /* nothing was added for it: a line a read brings next is not this one, and does not slide it */
       setWrote(false);
-      setTitle((now) => (now === "" ? trimmed : now));
+      if (typed.current !== "") return;
+      setTitle(trimmed);
+      kept.keep(trimmed);
     });
   };
 
@@ -106,6 +124,7 @@ export function AddLine({
           value={title}
           onValueChange={(next) => {
             setTitle(next);
+            kept.keep(next);
             onType?.();
           }}
           maxLength={maxLength}

@@ -98,6 +98,9 @@ const subscribe = (listener: () => void): (() => void) => {
   return () => listeners.delete(listener);
 };
 
+/** `listener` is called each time the writes kept change: one is kept, or let go (the device keeps a copy of them, `persist.ts`). */
+export const onAppliedChange = subscribe;
+
 /**
  * Where the oldest of the reads of `reads` (their query keys) was asked, in the order of this page's reads and writes:
  * 0 when one of them was not asked by this page (none in the cache, or one brought back from the device). It changes as

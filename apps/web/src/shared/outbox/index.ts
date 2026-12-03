@@ -36,6 +36,7 @@ export { onAppliedElsewhere } from "./elsewhere.ts";
 export { rememberedName, rememberReadNames } from "./names.ts";
 export { handOverDraft } from "./hand-over.ts";
 export { usePageDraft, type PageDraft } from "./use-page-draft.ts";
+export { useLineDraft, type LineDraft } from "./use-line-draft.ts";
 export { fullReasonOf, useRefusalsAt } from "./rejections.ts";
 export { deleteRejected, refusedRows, resendRejected } from "./rejected.ts";
 export {

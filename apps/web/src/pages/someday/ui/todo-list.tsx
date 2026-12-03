@@ -158,6 +158,7 @@ export function TodoList({
               <AddLine
                 className={TILE}
                 label={m.someday_event_line()}
+                draft="someday:events"
                 rows={Math.min(cards.length, UPCOMING_ROWS)}
                 onAdd={(title) => {
                   onWriteEvent(title);
@@ -218,6 +219,7 @@ export function TodoList({
                 <AddLine
                   className={TILE}
                   label={m.someday_add()}
+                  draft="someday"
                   rows={lines.length + earlier.length}
                   onAdd={(title) => addToSomeday({ title, category: "todo" })}
                 />

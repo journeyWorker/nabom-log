@@ -14,7 +14,8 @@
  * - every key is flat snake_case, starts with its file's name (`day_add` in `day.json`) and is in one file only;
  * - every message holds text and `{name}` parameters, nothing else between braces;
  * - the compiled module has exactly the keys of the files (none missing, none left over from an earlier compile);
- * - every message is used by a screen (`m.<key>`): a message nothing reads misleads whoever edits the copy.
+ * - every message is used by a screen (`m.<key>`, or the build's `word(...)` for the card before the app runs): a message
+ *   nothing reads misleads whoever edits the copy.
  *
  * It is also the compile step of `typecheck` and of the tests (`tools/i18n-setup.ts`): the output is never committed.
  */
@@ -119,11 +120,20 @@ const sourcesBelow = (dir: string): ReadonlyArray<string> =>
     return /\.tsx?$/.test(name) && !name.endsWith(".d.ts") ? [path] : [];
   });
 
-/** The keys of `m.<key>` that the screens (everything under `src/`) read. */
+/**
+ * The keys of `m.<key>` that the screens (everything under `src/`) read, and the words the build writes into the page
+ * for the card shown before any of the app runs (`word("<file>", "<key>")` in `vite.config.ts`, D126).
+ */
 const usedKeys = (web: string): ReadonlySet<string> => {
   const used = new Set<string>();
   for (const path of sourcesBelow(join(web, "src")))
     for (const hit of readFileSync(path, "utf8").matchAll(/\bm\.([a-z][a-z0-9_]*)/g))
+      used.add(hit[1] as string);
+  const config = join(web, "vite.config.ts");
+  if (existsSync(config))
+    for (const hit of readFileSync(config, "utf8").matchAll(
+      /\bword\(\s*"[a-z_]+",\s*"([a-z][a-z0-9_]*)"\s*\)/g,
+    ))
       used.add(hit[1] as string);
   return used;
 };

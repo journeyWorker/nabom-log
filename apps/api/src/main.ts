@@ -1,6 +1,7 @@
 import { env, waitUntil } from "cloudflare:workers";
 import { webHandler } from "./app-layer.ts";
 import { exceptionReporterOf } from "./exception-report.ts";
+import { withAppPage } from "./app-page.ts";
 import { logged } from "./request-log.ts";
 import { jobsOf, scheduledOf } from "./worker.ts";
 
@@ -15,7 +16,10 @@ const web = webHandler(env, {
 
 export const DataJobs = jobsOf(web);
 
+/* a screen opened by its address is the app's page; every other path the build's files do not have is the server's (D133) */
+const serve = withAppPage(env.ASSETS, web.handler);
+
 export default {
-  fetch: (request: Request): Promise<Response> => logged(request, web.handler),
+  fetch: (request: Request): Promise<Response> => logged(request, serve),
   scheduled: scheduledOf(web),
 } satisfies ExportedHandler<Env>;

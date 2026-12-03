@@ -83,11 +83,16 @@ const pressDay = async (tab: Tab, by: number): Promise<void> => {
   await wait(400);
 };
 
-/** Every frame of the new page from its first: whether its rows are drawn, and whether the line that went up is one of them. */
-const WATCH = `window.__frames = []; (() => {
+/**
+ * Every frame of the new page from its first: whether its rows are drawn, and whether the line that went up is one of
+ * them (`__frames`); and in each frame the writing line is drawn in, the words on it (`__lines`).
+ */
+const WATCH = `window.__frames = []; window.__lines = []; (() => {
   const look = () => {
     const rows = [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")];
     if (rows.length > 0) window.__frames.push(rows.some((row) => row.textContent.includes(${JSON.stringify(SENT)})));
+    const line = ${WRITE};
+    if (line !== null) window.__lines.push(line.value);
     requestAnimationFrame(look);
   };
   requestAnimationFrame(look);
@@ -135,6 +140,16 @@ describe("app.pwa.22: the words left on a writing line are there when the page i
   test("app.pwa.22: the day drawn again as its writing line is left has the words that were on it", async () => {
     const tab = await drawnAgain();
     expect(await lineOf(tab)).toBe(TYPED);
+    await tab.close();
+  }, 180_000);
+});
+
+describe("app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in", () => {
+  test("app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in", async () => {
+    const tab = await drawnAgain();
+    const lines = await tab.evaluate<ReadonlyArray<string>>("window.__lines");
+    expect(lines.length).toBeGreaterThan(10);
+    expect(lines.filter((words) => words !== TYPED)).toEqual([]);
     await tab.close();
   }, 180_000);
 });

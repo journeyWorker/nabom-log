@@ -11,14 +11,18 @@ import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 /** How far the big face is dragged sideways, in px, before the next or the one before comes. */
 const DRAG_TURN = 48;
 
+/** The big face in its tile: 160 of the tile's 208px, whatever height the tile has (D132). */
+const FACE_IN_TILE = "size-[calc(var(--tile)*10/13)]";
+
 /**
  * The emotion's step: one big face in its colour with its name, and under it every emotion as a card with its face and
  * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row at every width (C-8 of
  * the design review of 2026.12.02-7; with the sixteen the app gives, `감정 관리` stands alone on a fifth row, as it does
  * for some counts of the person's own: emotion-more-2 F1), and `감정 관리` as the
  * last cell of the faces (evening-review F3: at the end of the faces): a cell of the same size, drawn as a way and not a
- * choice (no face of its own, a dashed edge, the pen and the quiet ink), so however many emotions there are it stands in the
- * faces' last line, in sight on a phone, and not under the button at the foot (QA 2026.12.02-7 P3-2). The big face is
+ * choice (no face of its own, a dashed edge, the pen and the quiet ink), so it is always the faces' last cell; on a phone
+ * the big face gives up height for the faces (D132), and with up to five rows of them (nineteen emotions) `감정 관리` is in
+ * sight above the button at the foot, unscrolled (QA 2026.12.02-7 P3-2). The big face is
  * swiped (or the small one pressed, or an arrow key pressed on the row) and the one in the middle changes: it springs in
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
  * rests it breathes (4s). The row reads `설렘, 9개 중 3번째`. `pressed` counts the presses of `이 감정으로` (the page's
@@ -88,12 +92,17 @@ export function MoodStep({
           if (info.offset.x <= -DRAG_TURN) turn(1);
           else if (info.offset.x >= DRAG_TURN) turn(-1);
         }}
-        className="flex w-full touch-pan-y justify-center"
+        /* on a phone the big face takes the height the step leaves it (D132): this is a size container that grows into
+           what is left of the page above the bar of `이 감정으로`, and the tile is that height, at most its full 208px and
+           at least 96px, so the five rows of faces and `감정 관리` stand whole above the bar from a phone 844px tall. The
+           page is as tall as the window without the keyboard here: the step has no field that takes typing. From 600px
+           the tile is its full size */
+        className="flex max-h-52 min-h-24 w-full flex-1 basis-0 touch-pan-y justify-center [container-type:size] [--tile:clamp(6rem,100cqh,13rem)] two:max-h-none two:min-h-0 two:flex-none two:basis-auto two:[container-type:normal] two:[--tile:13rem]"
       >
         <div
           data-slot="mood-tile"
           style={{ backgroundColor: emotionTint(current) }}
-          className="flex size-52 items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
+          className="flex size-(--tile) items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
         >
           <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
             {/* the face that goes fades out over the one that comes in 200ms, as the tile's colour changes (C-16 of the
@@ -102,7 +111,7 @@ export function MoodStep({
             <span ref={scope} className="grid">
               {reduce ? (
                 <span className="col-start-1 row-start-1 block">
-                  <EmotionFace emotion={current} size={160} decorative />
+                  <EmotionFace emotion={current} size={160} decorative className={FACE_IN_TILE} />
                 </span>
               ) : (
                 <AnimatePresence>
@@ -125,7 +134,12 @@ export function MoodStep({
                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                       className="block"
                     >
-                      <EmotionFace emotion={current} size={160} decorative />
+                      <EmotionFace
+                        emotion={current}
+                        size={160}
+                        decorative
+                        className={FACE_IN_TILE}
+                      />
                     </motion.span>
                   </motion.span>
                 </AnimatePresence>

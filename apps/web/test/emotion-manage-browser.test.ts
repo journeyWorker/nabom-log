@@ -93,6 +93,7 @@ describe("record.emotions.16: 감정 관리 is in sight on the choice of the loo
   for (const [width, height] of [
     [384, 854],
     [411, 866],
+    [390, 844],
   ] as const)
     test(`record.emotions.16: at ${width}×${height} with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on`, async () => {
       if (lab === undefined) throw new Error("the lab did not start");

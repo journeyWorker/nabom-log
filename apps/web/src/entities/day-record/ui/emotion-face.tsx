@@ -7,7 +7,7 @@ import { useEmotionList } from "../model/use-reads.ts";
  * The sizes a face is drawn at, in px; no other. 20 is a calendar cell (`face-cell`, the same circle as a sticker),
  * 28 a row of a list (`sticker`), 44 the least a face that is pressed may be (`target`) and the chosen face of a day,
  * 52 a face of the choice (five to a row of the day page: `size-13` of the spacing scale, no name of its own), 64 the
- * face of a month (`target-large`), 160 the big face of the look back's choice (`size-40`). Up to 28 the head on its pastel circle is drawn (the hearts and flames of the full
+ * face of a month (`target-large`), 160 the big face of the look back's choice (`size-40`; on a phone its tile is the height the step leaves, and the face is drawn smaller in it: D132). Up to 28 the head on its pastel circle is drawn (the hearts and flames of the full
  * face are too small to read there); from 44 on, the full face.
  */
 export type FaceSize = 20 | 28 | 44 | 52 | 64 | 160;

@@ -91,6 +91,7 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 | `Emotion Created` | 감정을 만들었을 때 | |
 | `Emotion Updated` | 감정을 고쳤을 때 | `changed_fields` |
 | `Emotion Hidden` / `Emotion Shown` | 감정을 숨기거나 다시 보였을 때 | |
+| `Emotion Deleted` | 사람이 더한 감정을 삭제했을 때 | |
 | `Emotions Reordered` | 감정 순서를 바꿨을 때 | |
 | `Photo Attached` | 사진을 그날에 붙였을 때 | |
 | `Photo Detached` | 사진을 뗐을 때 | |

@@ -98,6 +98,7 @@ const guardBoot = (): Plugin => ({
       title: word("errors", "errors_boot_title"),
       detail: word("errors", "errors_boot_detail"),
       retry: word("common", "common_retry"),
+      waiting: word("errors", "errors_boot_waiting"),
       light: colours(":root"),
       dark: colours(".dark"),
     };

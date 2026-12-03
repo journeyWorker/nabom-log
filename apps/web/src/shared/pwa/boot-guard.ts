@@ -15,6 +15,9 @@
  * page again (D133): a worker whose cache holds the app's page under a script's name (QA 2026.12.03-9 P1-1) answers the
  * script so at every reading, and only the server's own files open the app again. The app asks for a worker again as
  * it opens. What the person wrote and the drafts are in IndexedDB, which is not touched. It reads the page once per press.
+ * With no connection the worker and its files are all that could open the app, and the page could not be read: pressed
+ * then, it lets go of nothing, says it opens anew once the connection is back, and does so at the `online` the browser
+ * says (QA 2026.12.04-2 P2-2, D135). Pressed, the button stays pressed and looks so until the page is read again.
  */
 
 /** The page is not drawn again by itself more than once in this time: a build the server keeps turning away must not loop. */
@@ -37,6 +40,8 @@ export interface BootGuard {
   readonly title: string;
   readonly detail: string;
   readonly retry: string;
+  /** What the card says once `다시 시도` was pressed with no connection (`errors_boot_waiting`). */
+  readonly waiting: string;
   readonly light: BootColours;
   readonly dark: BootColours;
 }
@@ -65,29 +70,40 @@ export function bootGuard(guard: BootGuard): void {
     retry.textContent = guard.retry;
     retry.style.cssText = `margin-top:12px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid ${colours.border};background:transparent;color:inherit;font:inherit;font-size:0.875rem;font-weight:700`;
     retry.addEventListener("click", () => {
-      // pressed once: it is at work until the page is read again
+      // pressed once: it is at work until the page is read again, and looks so (no press is taken twice)
       retry.disabled = true;
-      try {
-        sessionStorage.setItem(guard.key, String(Date.now()));
-      } catch {
-        // failure-policy: the person asked for it; the page is read again whether or not the moment is kept
+      retry.style.opacity = "0.5";
+      retry.style.cursor = "default";
+      const again = (): void => {
+        try {
+          sessionStorage.setItem(guard.key, String(Date.now()));
+        } catch {
+          // failure-policy: the person asked for it; the page is read again whether or not the moment is kept
+        }
+        /* what the device keeps of the app is let go of: a worker that answers a script with the page (QA 2026.12.03-9
+           P1-1) would answer it so again. The app's files only: the person's store (IndexedDB) is not touched */
+        const workers =
+          "serviceWorker" in navigator
+            ? navigator.serviceWorker
+                .getRegistrations()
+                .then((registrations) =>
+                  Promise.all(registrations.map((registration) => registration.unregister())),
+                )
+            : undefined;
+        const files =
+          typeof caches === "undefined"
+            ? undefined
+            : caches.keys().then((names) => Promise.all(names.map((name) => caches.delete(name))));
+        // failure-policy: what could not be let go of is not waited for; the page is read again either way, once per press
+        void Promise.allSettled([workers, files]).then(() => location.reload());
+      };
+      if (navigator.onLine) {
+        again();
+        return;
       }
-      /* what the device keeps of the app is let go of: a worker that answers a script with the page (QA 2026.12.03-9
-         P1-1) would answer it so again. The app's files only: the person's store (IndexedDB) is not touched */
-      const workers =
-        "serviceWorker" in navigator
-          ? navigator.serviceWorker
-              .getRegistrations()
-              .then((registrations) =>
-                Promise.all(registrations.map((registration) => registration.unregister())),
-              )
-          : undefined;
-      const files =
-        typeof caches === "undefined"
-          ? undefined
-          : caches.keys().then((names) => Promise.all(names.map((name) => caches.delete(name))));
-      // failure-policy: what could not be let go of is not waited for; the page is read again either way, once per press
-      void Promise.allSettled([workers, files]).then(() => location.reload());
+      // no connection: the worker and its files are kept, and the page is read again once the browser says it is back
+      detail.textContent = guard.waiting;
+      addEventListener("online", again, { once: true });
     });
     card.append(title, detail, retry);
     // read out as an alert; the button is the first stop of Tab, as the app's own failed read is (no ring drawn unasked)

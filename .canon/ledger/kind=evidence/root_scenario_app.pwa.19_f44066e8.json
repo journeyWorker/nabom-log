@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T14:09:09.595897Z",
+  "attachments": [
+    {
+      "case": "app.pwa.19: the page of an older build after a deploy > app.pwa.19: the build's page says its charset in its first 1024 bytes, and its guard stands before its first script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa-chrome-green.xml",
+      "sha256": "85a8502b3a087ad33d125d2e3075736237b731f059d59ef2b94bc8264ebc05c5"
+    },
+    {
+      "case": "app.pwa.19: the page of an older build after a deploy > app.pwa.19: the page whose first files are gone is read again once and the newer build opens",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa-chrome-green.xml",
+      "sha256": "85a8502b3a087ad33d125d2e3075736237b731f059d59ef2b94bc8264ebc05c5"
+    },
+    {
+      "case": "app.pwa.19: the page of an older build after a deploy > app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa-chrome-green.xml",
+      "sha256": "85a8502b3a087ad33d125d2e3075736237b731f059d59ef2b94bc8264ebc05c5"
+    }
+  ],
+  "code_tree": "927c2bd6ac046e17da1d72dfa4fa60f233a76a70",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/pwa-chrome-green.xml"
+  },
+  "evidence_sha": "fe02fa3b785bd80032edaec3a9a3304f1f741eed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 72,
+  "scenario_id": "app.pwa.19",
+  "schema": 1,
+  "staging_id": "3c7ab7c7",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

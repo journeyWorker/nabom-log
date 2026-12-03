@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="5" failures="0" errors="0" time="16.223338625">
+    <testsuite name="apps/web/test/stale-build-browser.test.ts" timestamp="2026-12-03T14:07:59.861Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="16.223338625">
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the build&apos;s page says its charset in its first 1024 bytes, and its guard stands before its first script" time="0.001600125">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the page whose first files are gone is read again once and the newer build opens" time="1.148688625">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself" time="4.1057775">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.20: a worker of a build whose file is gone is not installed &gt; app.pwa.20: the worker&apos;s cache is not filled with the app&apos;s page under the name of a script the server does not have" time="1.046320584">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.21: a device whose worker keeps the app&apos;s page as a script opens again with 다시 시도 &gt; app.pwa.21: 다시 시도 lets go of the worker and the app&apos;s files, the app opens anew, and the device&apos;s store is kept" time="5.265114125">
+        </testcase>
+    </testsuite>
+</testsuites>

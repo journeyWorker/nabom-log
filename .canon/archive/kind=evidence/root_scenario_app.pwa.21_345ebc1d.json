@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T14:07:19.950045Z",
+  "attachments": [
+    {
+      "case": "app.pwa.21: a device whose worker keeps the app's page as a script opens again with 다시 시도 > app.pwa.21: 다시 시도 lets go of the worker and the app's files, the app opens anew, and the device's store is kept",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa9/pwa-chrome-red.xml",
+      "sha256": "c764674373ef8331a57e433834c4851430134ced89bd112cd20a2496bca7c6aa"
+    }
+  ],
+  "code_tree": "8c615f2e96b98d89158059a1378866786fc505b4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/pwa-chrome-red.xml"
+  },
+  "evidence_sha": "fe02fa3b785bd80032edaec3a9a3304f1f741eed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 69,
+  "scenario_id": "app.pwa.21",
+  "schema": 1,
+  "staging_id": "b8082b2d",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

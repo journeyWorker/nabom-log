@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="4" errors="0" time="3.007731166">
+    <testsuite name="apps/api/test/assets-routing.test.ts" timestamp="2026-12-03T14:01:57.275Z" hostname="journeyMac16.local" tests="10" failures="4" errors="0" skipped="0" time="3.007731166">
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a script of the build is the script" time="1.062250916">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.019599875">
+            <failure message="expected { mode: &apos;no-cors&apos;, status: 200 } to deeply equal { mode: &apos;no-cors&apos;, status: 404 }" type="AssertionError">
+AssertionError: expected { mode: &apos;no-cors&apos;, status: 200 } to deeply equal { mode: &apos;no-cors&apos;, status: 404 }
+
+- Expected
++ Received
+
+  {
+    &quot;mode&quot;: &quot;no-cors&quot;,
+-   &quot;status&quot;: 404,
++   &quot;status&quot;: 200,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:95:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.005210916">
+            <failure message="expected { path: &apos;/version.json&apos;, status: 200 } to deeply equal { path: &apos;/version.json&apos;, status: 404 }" type="AssertionError">
+AssertionError: expected { path: &apos;/version.json&apos;, status: 200 } to deeply equal { path: &apos;/version.json&apos;, status: 404 }
+
+- Expected
++ Received
+
+  {
+    &quot;path&quot;: &quot;/version.json&quot;,
+-   &quot;status&quot;: 404,
++   &quot;status&quot;: 200,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:103:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.022928542">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.088587375">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a script of the build is the script" time="0.960984708">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.004524167">
+            <failure message="expected { mode: &apos;no-cors&apos;, status: 200 } to deeply equal { mode: &apos;no-cors&apos;, status: 404 }" type="AssertionError">
+AssertionError: expected { mode: &apos;no-cors&apos;, status: 200 } to deeply equal { mode: &apos;no-cors&apos;, status: 404 }
+
+- Expected
++ Received
+
+  {
+    &quot;mode&quot;: &quot;no-cors&quot;,
+-   &quot;status&quot;: 404,
++   &quot;status&quot;: 200,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:95:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.004656542">
+            <failure message="expected { path: &apos;/version.json&apos;, status: 200 } to deeply equal { path: &apos;/version.json&apos;, status: 404 }" type="AssertionError">
+AssertionError: expected { path: &apos;/version.json&apos;, status: 200 } to deeply equal { path: &apos;/version.json&apos;, status: 404 }
+
+- Expected
++ Received
+
+  {
+    &quot;path&quot;: &quot;/version.json&quot;,
+-   &quot;status&quot;: 404,
++   &quot;status&quot;: 200,
+  }
+
+ ❯ apps/api/test/assets-routing.test.ts:103:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.018107834">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.0337425">
+        </testcase>
+    </testsuite>
+</testsuites>

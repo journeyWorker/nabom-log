@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "qa10-fix"
+  },
+  "at": "2026-12-03T23:02:23.196214Z",
+  "attachments": [
+    {
+      "case": "app.pwa.28: the device lets go of an applied write only once its saved reads have it > app.pwa.28: let go of the moment the window's read has it, the write stays on the device until that read is saved there",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r042/arch-red.xml",
+      "sha256": "ada595751f6664071cc946ebf14e227bcdca08ee680ee63dc5e1bf346bf3a05d"
+    },
+    {
+      "case": "app.pwa.28: the device lets go of an applied write only once its saved reads have it > app.pwa.28: another window that holds no read of the day lets go of the write, and the device keeps it for the saved read that lacks it",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r042/arch-red.xml",
+      "sha256": "ada595751f6664071cc946ebf14e227bcdca08ee680ee63dc5e1bf346bf3a05d"
+    },
+    {
+      "case": "app.pwa.28: the device lets go of an applied write only once its saved reads have it > app.pwa.28: a write whose reads the device does not keep, or keeps from after it, goes at once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r042/arch-red.xml",
+      "sha256": "ada595751f6664071cc946ebf14e227bcdca08ee680ee63dc5e1bf346bf3a05d"
+    }
+  ],
+  "code_tree": "00a9d1805fe2e2e05c083d94bd7fd86e3c36d7fc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r042/arch-red.xml"
+  },
+  "evidence_sha": "d0f72f21bd45b6ec45abbdaa72a08cfc0df8baac",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 101,
+  "scenario_id": "app.pwa.28",
+  "schema": 1,
+  "staging_id": "a27d3fa8",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

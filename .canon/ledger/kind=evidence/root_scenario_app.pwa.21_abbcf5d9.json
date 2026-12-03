@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "qa10-fix"
+  },
+  "at": "2026-12-03T23:06:42.997522Z",
+  "attachments": [
+    {
+      "case": "app.pwa.21: a device whose worker keeps the app's page as a script opens again with 다시 시도 > app.pwa.21: 다시 시도 lets go of the worker and the app's files, the app opens anew, and the device's store is kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r042/green-3.xml",
+      "sha256": "f4d734f147ab29de9e6f604fc98103cab034e88468d5ffe0015c9c7a66585428"
+    }
+  ],
+  "code_tree": "b3af0a532a52b7938357a9e39a89261e931d5711",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r042/green-3.xml"
+  },
+  "evidence_sha": "bb684fbf88d6492b1b1f8b893190ac5b31a9cc69",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 94,
+  "scenario_id": "app.pwa.21",
+  "schema": 1,
+  "staging_id": "ae721bb9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

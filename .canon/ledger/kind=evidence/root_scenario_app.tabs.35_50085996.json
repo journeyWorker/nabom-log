@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "qa10-fix"
+  },
+  "at": "2026-12-03T23:02:04.717477Z",
+  "attachments": [
+    {
+      "case": "a press while the keyboard is up > app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on the next day of the week strip opens that day",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r042/p21-red.xml",
+      "sha256": "3ea1f844e655e185ae09709610cac9f826a9c03bb004794d0405ed3d82637708"
+    },
+    {
+      "case": "a press while the keyboard is up > app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on 돌아보기 opens the look back",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r042/p21-red.xml",
+      "sha256": "3ea1f844e655e185ae09709610cac9f826a9c03bb004794d0405ed3d82637708"
+    }
+  ],
+  "code_tree": "53f72fb971a18ebbba3cea0f3a988d4438b6a3aa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r042/p21-red.xml"
+  },
+  "evidence_sha": "098d6694da2ecd52614552d374e07c5d6d66065e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 231,
+  "scenario_id": "app.tabs.35",
+  "schema": 1,
+  "staging_id": "43195b94",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

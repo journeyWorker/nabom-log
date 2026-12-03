@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="46" failures="0" errors="0" time="165.5727025">
+    <testsuite name="apps/web/test/applied-device-head.test.ts" timestamp="2026-12-03T22:54:45.977Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="0.021106917">
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: let go of the moment the window&apos;s read has it, the write stays on the device until that read is saved there" time="0.01527575">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: another window that holds no read of the day lets go of the write, and the device keeps it for the saved read that lacks it" time="0.002864">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: a write whose reads the device does not keep, or keeps from after it, goes at once" time="0.002079042">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-evening-keyboard-browser.test.ts" timestamp="2026-12-03T22:54:45.978Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="29.572590666">
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.float.384: (QA5 P1-2) with the question floating at 384x805, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="8.756658417">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.float.411: (QA5 P1-2) with the question floating at 411x866, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="7.560038417">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.inline.384: (QA5 P1-2) with the question above the list at 384x805, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="11.56835875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-keyboard-room-browser.test.ts" timestamp="2026-12-03T22:54:45.978Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="25.469643625">
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.45: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it" time="12.111777625">
+        </testcase>
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list&apos;s sight" time="11.716646958">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-reload-browser.test.ts" timestamp="2026-12-03T22:54:45.979Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="22.233054">
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.22: the words left on a writing line are there when the page is drawn again &gt; app.pwa.22: the day drawn again as its writing line is left has the words that were on it" time="5.59311475">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in &gt; app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in" time="5.492208125">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.23: a write the server took is drawn from the first frame of the page drawn again &gt; app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late" time="5.50989075">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.24: the words on a writing line are the words of that list &gt; app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back" time="3.1582285">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/keyboard-tap-browser.test.ts" timestamp="2026-12-03T22:54:45.979Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="12.067638583">
+        <testcase classname="apps/web/test/keyboard-tap-browser.test.ts" name="a press while the keyboard is up &gt; app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on the next day of the week strip opens that day" time="5.135905125">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-tap-browser.test.ts" name="a press while the keyboard is up &gt; app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on 돌아보기 opens the look back" time="5.150584834">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/keyboard-up-dom.test.tsx" timestamp="2026-12-03T22:54:45.980Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="0.027148334">
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="schedule.list-order.38: the soft keyboard on an iPhone &gt; schedule.list-order.38: with a field in focus, the keyboard that covers the foot of what is seen and leaves the window&apos;s height is up, and down again when it goes; on Android, where the window is lowered, the same; a pinch is no keyboard" time="0.018787583">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call&apos;s pop-up, a split screen) is no keyboard once the field lets go of the focus, with nothing else taking it and the window saying nothing more" time="0.002240708">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: from one field to another with the keyboard up, the keyboard stays up and nothing that steps aside for it is told to come back" time="0.001223">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: a field let go while the keyboard is up does not make an upright phone a short window while the keyboard goes, nor on the way down" time="0.001051125">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: on a call that left the window 30px lower, the field let go, then written in again and its keyboard put away with back (the field keeps the focus): the keyboard is down" time="0.001103125">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: the keyboard put away with back while the field keeps the focus is down, though what is seen of the window is told a fraction of a pixel under its height" time="0.000723208">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-up-dom.test.tsx" name="app.tabs.34: the keyboard goes with the focus &gt; app.tabs.34: a split screen that left a window under 480px tall and wider than tall while a field had the focus is a short window once the field lets go and the window stands" time="0.00109475">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-12-03T22:54:45.980Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="34.805178">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="3.751017375">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.664802541">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="8.071421625">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useSyncExternalStore       useSyncExternalStore
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="2.688878083">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.269952666">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="2.596992083">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="2.69911825">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.126628208">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="1.902409875">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="1.903661625">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="1.607624792">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.630307166">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.884189375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-applied.test.ts" timestamp="2026-12-03T22:54:45.982Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.002078167">
+        <testcase classname="apps/web/test/settling-applied.test.ts" name="app.pwa.25: what the device keeps of the applied writes is told only what changed of them &gt; app.pwa.25: a write kept and writes let go are told, each as itself; a read that lands is not" time="0.001352959">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-owner-dom.test.tsx" timestamp="2026-12-03T22:54:45.982Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="2.873741125">
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; the person&apos;s own, and nobody&apos;s while it is not known whose screen it is" time="0.019509167">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; when the signed-in person changes, what was kept for the one before is let go" time="1.66998575">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="how long an applied write is kept &gt; a read of what draws no write (the access keys) does not hold it once the reads a screen draws have it" time="1.180781083">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/stale-build-browser.test.ts" timestamp="2026-12-03T22:54:45.982Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="22.601191916">
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the build&apos;s page says its charset in its first 1024 bytes, and its guard stands before its first script" time="0.001025209">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the page whose first files are gone is read again once and the newer build opens" time="1.068396625">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself" time="4.129570959">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.20: a worker of a build whose file is gone is not installed &gt; app.pwa.20: the worker&apos;s cache is not filled with the app&apos;s page under the name of a script the server does not have" time="1.158282583">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.21: a device whose worker keeps the app&apos;s page as a script opens again with 다시 시도 &gt; app.pwa.21: 다시 시도 lets go of the worker and the app&apos;s files, the app opens anew, and the device&apos;s store is kept" time="5.22849625">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.27: 다시 시도 with no connection &gt; app.pwa.27: (QA 2026.12.04-2 P2-2, P3-1) 다시 시도 pressed with no connection keeps the card, the worker and the app&apos;s files, looks pressed and says it waits; with the connection back the app opens anew" time="8.447748334">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabbar-keyboard-browser.test.ts" timestamp="2026-12-03T22:54:45.983Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="15.899331167">
+        <testcase classname="apps/web/test/tabbar-keyboard-browser.test.ts" name="the tab bar after a field lets go of the focus &gt; app.tabs.34: at 411x659 the writing line pressed, the window 30px lower at the same width with no keyboard, a press where nothing takes the focus: the tab bar is back and pressed, and 캘린더 opens the calendar over the bar" time="6.3476245">
+        </testcase>
+        <testcase classname="apps/web/test/tabbar-keyboard-browser.test.ts" name="the tab bar after a field lets go of the focus &gt; app.tabs.34: on the same call the writing line pressed again, its keyboard up and then put away with back (the line keeps the focus): the tab bar is back" time="7.899083375">
+        </testcase>
+    </testsuite>
+</testsuites>

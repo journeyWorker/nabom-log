@@ -5,7 +5,6 @@
  * another window keeps there (code review 2026.12.04-1 arch-041-03).
  */
 import { afterEach, describe, expect, test } from "vite-plus/test";
-import type { OutboxRow } from "~/shared/outbox/db.ts";
 import {
   holdApplied,
   onAppliedChange,
@@ -13,10 +12,12 @@ import {
   readLanded,
   releaseApplied,
   type AppliedChange,
+  type AppliedWrite,
 } from "~/shared/outbox/settling.ts";
 
-const row = (key: string): OutboxRow => ({
+const row = (key: string): AppliedWrite => ({
   key,
+  head: 0,
   owner: "usr_a",
   operation: "plan-items.create",
   input: { id: `itm_${key}`, title: key },

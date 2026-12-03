@@ -8,7 +8,7 @@
  *   when it is opened again, not now.
  * - A write is drawn over the reads it touches until each of them was read after the server applied it.
  */
-import type { Query, QueryClient } from "@tanstack/react-query";
+import type { Query, QueryClient, QueryKey } from "@tanstack/react-query";
 import {
   daysGet,
   daysList,
@@ -64,8 +64,8 @@ const READS_BY_COLLECTION: Readonly<Record<string, ReadonlyArray<string>>> = {
   "list-orders": [listOrdersList.name],
 };
 
-/** Whether the write `operation` can change what `query` shows. A write of a collection nobody listed here touches every read (the safe side). */
-export const touches = (operation: string, query: Query): boolean => {
+/** Whether the write `operation` can change what `query` shows (a read of the cache, or one the device keeps). A write of a collection nobody listed here touches every read (the safe side). */
+export const touches = (operation: string, query: { readonly queryKey: QueryKey }): boolean => {
   const reads = READS_BY_COLLECTION[operation.split(".")[0] ?? ""];
   return reads === undefined || reads.includes(String(query.queryKey[0]));
 };

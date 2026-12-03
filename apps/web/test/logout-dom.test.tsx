@@ -134,6 +134,7 @@ describe("app.logout.01: signing out with writes still to go and a connection", 
     const { queryClient } = await import("~/app/query-client.ts");
     kept.holdApplied({
       key: "key-applied",
+      head: 0,
       owner: "usr_seed001",
       operation: "days.line",
       input: { id: today, text: "올라간 줄", today },

@@ -13,8 +13,14 @@ import { useMemo, useSyncExternalStore } from "react";
 import { answeredHead, heardHead } from "../api/journal-head.ts";
 import type { OutboxRow } from "./db.ts";
 
+/**
+ * A write the server applied, with how far the person's journal had reached when its answer came (`head`): a read asked
+ * from that point on has it, whichever window asked it (the device's copy of the reads is compared by it, `persist.ts`).
+ */
+export type AppliedWrite = OutboxRow & { readonly head: number };
+
 /** A write the server applied, and its place in the order of this page's reads and writes. */
-export type AppliedRow = OutboxRow & { readonly appliedIn: number };
+export type AppliedRow = AppliedWrite & { readonly appliedIn: number };
 
 /* the last place given: places only grow, whatever the clock does */
 let last = 0;
@@ -48,13 +54,13 @@ const tell = (change: AppliedChange): void => {
   for (const listener of appliedListeners) listener(change);
 };
 
-const keep = (row: OutboxRow): AppliedRow => {
+const keep = (row: AppliedWrite): AppliedRow => {
   last += 1;
   return { ...row, appliedIn: last };
 };
 
 /** Keeps `row`, which the server has just applied: every read asked from now on has it. */
-export const holdApplied = (row: OutboxRow): void => {
+export const holdApplied = (row: AppliedWrite): void => {
   const kept = keep(row);
   rows = [...rows, kept];
   notify();
@@ -65,7 +71,7 @@ export const holdApplied = (row: OutboxRow): void => {
  * Keeps `brought`, the writes the device kept for the reads it brought back (`persist.ts`), in their order: every read
  * asked from now on has them. The device has them already, and is not told of them.
  */
-export const holdBroughtBack = (brought: ReadonlyArray<OutboxRow>): void => {
+export const holdBroughtBack = (brought: ReadonlyArray<AppliedWrite>): void => {
   if (brought.length === 0) return;
   rows = [...rows, ...brought.map(keep)];
   notify();

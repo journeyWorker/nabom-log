@@ -5,7 +5,7 @@
  * which rows the server applied, before it lets go of them, and the others draw them as the sender's own screen does
  * (`settling.ts`) and read again.
  */
-import type { OutboxRow } from "./db.ts";
+import type { AppliedWrite } from "./settling.ts";
 
 const CHANNEL = "nabom-applied";
 
@@ -18,7 +18,7 @@ const own = (): BroadcastChannel | undefined => {
   return channel;
 };
 
-const isRow = (value: unknown): value is OutboxRow =>
+const isApplied = (value: unknown): value is AppliedWrite =>
   typeof value === "object" &&
   value !== null &&
   "key" in value &&
@@ -26,17 +26,19 @@ const isRow = (value: unknown): value is OutboxRow =>
   "owner" in value &&
   typeof value.owner === "string" &&
   "operation" in value &&
-  typeof value.operation === "string";
+  typeof value.operation === "string" &&
+  "head" in value &&
+  typeof value.head === "number";
 
-/** The server applied `row`: the other windows of the device are told (never this one). */
-export const tellApplied = (row: OutboxRow): void => own()?.postMessage(row);
+/** The server applied `row`: the other windows of the device are told (never this one), with how far the journal reached. */
+export const tellApplied = (row: AppliedWrite): void => own()?.postMessage(row);
 
 /** `listener` hears each row another window of the device sent and the server applied; returns the way to stop. */
-export const onAppliedElsewhere = (listener: (row: OutboxRow) => void): (() => void) => {
+export const onAppliedElsewhere = (listener: (row: AppliedWrite) => void): (() => void) => {
   const heard = own();
   if (heard === undefined) return () => undefined;
   const receive = (event: MessageEvent<unknown>): void => {
-    if (isRow(event.data)) listener(event.data);
+    if (isApplied(event.data)) listener(event.data);
   };
   heard.addEventListener("message", receive);
   return () => heard.removeEventListener("message", receive);

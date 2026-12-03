@@ -12,6 +12,7 @@
  */
 import type { Transaction } from "dexie";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
+import { heardHead } from "../api/journal-head.ts";
 import { send, upload } from "../api/call.ts";
 import { photoForm } from "../api/files.ts";
 import {
@@ -35,6 +36,7 @@ import {
 import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, noteWaiting } from "./hooks.ts";
+import type { AppliedWrite } from "./settling.ts";
 
 /** `elsewhere`: another window of the device sends this person's writes, so this one did not. `unreadable`: the store did not answer this window, which let go of the lock. */
 export type FlushStop =
@@ -66,7 +68,7 @@ class LocalFailure extends Error {
 
 export interface FlushHooks {
   /** A row was applied by the server. Said before the device lets go of the row, so a screen never has it in neither place. */
-  readonly applied: (row: OutboxRow) => void;
+  readonly applied: (row: AppliedWrite) => void;
   /** A row was refused and moved to the rejected table. */
   readonly rejected: (row: OutboxRow, refusal: Refusal) => void;
   readonly stopped: (reason: FlushStop) => void;
@@ -375,8 +377,10 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
       const photo = await answered(owner, waitingPhoto(store, row));
       photoId = photo?.id;
       await sendRow(operation, row, photo);
-      tellApplied(row);
-      hooks.applied(row);
+      // the answer of the write said how far the journal reached with it: the reads that have it are asked from there on
+      const applied: AppliedWrite = { ...row, head: heardHead() };
+      tellApplied(applied);
+      hooks.applied(applied);
       // the server has the row: the row and the files it carried leave the device in one step
       await answered(
         owner,

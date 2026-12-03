@@ -18,7 +18,7 @@ import {
 } from "~/shared/api/index.ts";
 import { rememberReadNames } from "~/shared/outbox/index.ts";
 import { bringReadsBack, keepReadsOnDevice, KEEP_FOR, prepareCache } from "~/shared/auth/index.ts";
-import { askBehindJournal, orderReads } from "~/shared/sync/index.ts";
+import { askBehindJournal, orderReads, touches } from "~/shared/sync/index.ts";
 
 /**
  * How long a read with nobody looking at it stays in memory: the longest a timer can wait (2^31 - 1 ms, about 24.8
@@ -101,7 +101,7 @@ export const restoreQueryCache = async (): Promise<void> => {
     askBehindJournal(queryClient);
   }
   keeping?.stop();
-  const kept = keepReadsOnDevice(queryClient, isKept);
+  const kept = keepReadsOnDevice(queryClient, isKept, touches);
   // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what changed is saved now
   const saveNow = (): void => void kept.saveNow();
   const hidden = (): void => {

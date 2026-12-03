@@ -13,14 +13,15 @@ import { openApp, serverSaysViewerIs, settle, useApp, waitFor } from "./support/
 
 // after the DOM support: the device store is made on import and needs the fake IndexedDB it sets up
 import { viewerQuery } from "~/shared/auth/index.ts";
-import { holdApplied, useSettlingRows, type OutboxRow } from "~/shared/outbox/index.ts";
+import { holdApplied, useSettlingRows, type AppliedWrite } from "~/shared/outbox/index.ts";
 
 useApp();
 
 const today = todayOf();
 
-const applied = (owner: string, title: string): OutboxRow => ({
+const applied = (owner: string, title: string): AppliedWrite => ({
   key: title,
+  head: 0,
   owner,
   operation: "plan-items.create",
   input: { id: `itm_${title}`, title, category: "todo", placement: { kind: "date", on: today } },

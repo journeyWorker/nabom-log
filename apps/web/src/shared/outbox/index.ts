@@ -20,6 +20,7 @@ export {
   useReadOrder,
   useSettlingRows,
   type AppliedRow,
+  type AppliedWrite,
 } from "./settling.ts";
 export {
   compact,

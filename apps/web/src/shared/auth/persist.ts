@@ -28,25 +28,29 @@
  * the server answered no read: QA 2026.12.03-9 P2-4, D82) brings them back with the reads, and draws them over the reads
  * it brought back until a read of its own has them, as the page before did. A window writes the row of a write it keeps
  * and deletes the rows of the ones it lets go, and no other: the windows of the device each keep their own, and one that
- * holds none of them never takes another's (code review 2026.12.04-1 arch-041-03). They go with the reads.
+ * holds none of them never takes another's (code review 2026.12.04-1 arch-041-03). A row says how far the journal had
+ * reached with its write, and goes only once the reads kept here that the write touches were asked from there on
+ * (code review 2026.12.04-2 arch-042-01). They go with the reads.
  */
 import { CONTRACT_VERSION } from "@nabom/contract";
-import { hydrate, type DehydratedState, type Query, type QueryClient } from "@tanstack/react-query";
+import {
+  hydrate,
+  type DehydratedState,
+  type Query,
+  type QueryClient,
+  type QueryKey,
+} from "@tanstack/react-query";
 import { Result, Schema } from "effect";
 import { hearHead } from "../api/journal-head.ts";
-import {
-  openStore,
-  openStoreOf,
-  type CacheRow,
-  type NabomDb,
-  type OutboxRow,
-} from "../outbox/db.ts";
+import { openStore, openStoreOf, type CacheRow, type NabomDb } from "../outbox/db.ts";
 import {
   holdBroughtBack,
   onAppliedChange,
   readBroughtBack,
   readHead,
   type AppliedChange,
+  type AppliedRow,
+  type AppliedWrite,
 } from "../outbox/settling.ts";
 import { holdWhile } from "../pwa/index.ts";
 import { lastViewer } from "./device.ts";
@@ -64,7 +68,7 @@ const META_KEY = "nabom-query-meta";
 /** The rows of the writes the server applied that the copied reads may lack (`settling.ts`): this, then the write's key. */
 const APPLIED_ROW = "nabom-applied-writes";
 const appliedRowKey = (key: string): string => `${APPLIED_ROW}:${key}`;
-/** The row of one: what a row that cannot be read as it was written holds is no write. */
+/** The row of one: what a row that cannot be read as it was written (a row of before the journal's place was kept) is no write. */
 const decodeApplied = Schema.decodeUnknownResult(
   Schema.fromJsonString(
     Schema.Struct({
@@ -74,6 +78,7 @@ const decodeApplied = Schema.decodeUnknownResult(
       operation: Schema.String,
       input: Schema.Unknown,
       createdAt: Schema.Finite,
+      head: Schema.Finite,
     }),
   ),
 );
@@ -192,25 +197,56 @@ const saveRows = async (queries: ReadonlyArray<Query>): Promise<void> => {
   });
 };
 
+/** Whether the write `operation` can change what a read (named by its query key) shows (`touches`, `shared/sync/touched.ts`). */
+export type Touches = (operation: string, read: { readonly queryKey: QueryKey }) => boolean;
+
+/** The query key of a read's row, as it was written; none for a row that cannot be read. */
+const keyOfRow = (row: CacheRow): QueryKey | undefined => {
+  const decoded = decodeRow(row.value);
+  return Result.isSuccess(decoded) ? decoded.success.queryKey : undefined;
+};
+
 /**
  * What changed of the writes this window keeps for the reads, on the device: the rows of the ones kept (of the person the
- * device has open, without their places in this page's order) are written, the rows of the ones let go deleted, and no
- * other row is touched.
+ * device has open, without their places in this page's order) are written, and no other row is touched. The row of one
+ * let go is deleted only once no read the device keeps that the write touches was asked before the journal reached it
+ * (code review 2026.12.04-2 arch-042-01): the window lets go as soon as the reads it holds have the write, and those
+ * reach their rows a moment later (`SAVE_WAIT_MS`), or never from a window that holds none of them. A page drawn again
+ * meanwhile brings the write back with the older reads. Returns the ones let go whose rows stay, to be asked again.
  */
-const keepApplied = async ({ kept, gone }: AppliedChange): Promise<void> => {
+const keepApplied = async (
+  { kept, gone }: AppliedChange,
+  touches: Touches,
+): Promise<ReadonlyArray<AppliedRow>> => {
   const owner = lastViewer()?.id;
   const store = owner === undefined ? undefined : openStoreOf(owner);
-  if (owner === undefined || store === undefined) return;
+  if (owner === undefined || store === undefined) return [];
   const rows = kept
     .filter((row) => row.owner === owner)
     .map(({ appliedIn: _place, ...row }) => ({
       key: appliedRowKey(row.key),
       value: JSON.stringify(row),
     }));
-  await store.transaction("rw", store.queryCache, async () => {
-    if (gone.length > 0)
-      await store.queryCache.bulkDelete(gone.map((row) => appliedRowKey(row.key)));
+  return store.transaction("rw", store.queryCache, async () => {
+    const waiting: Array<AppliedRow> = [];
+    if (gone.length > 0) {
+      const reads = (await store.queryCache.where("key").startsWith(READ_ROW).toArray()).flatMap(
+        (row) => {
+          const queryKey = keyOfRow(row);
+          return queryKey === undefined ? [] : [{ queryKey, head: row.head ?? 0 }];
+        },
+      );
+      const lacking = (write: AppliedWrite): boolean =>
+        reads.some((read) => read.head < write.head && touches(write.operation, read));
+      const going: Array<string> = [];
+      for (const write of gone) {
+        if (lacking(write)) waiting.push(write);
+        else going.push(appliedRowKey(write.key));
+      }
+      if (going.length > 0) await store.queryCache.bulkDelete(going);
+    }
     if (rows.length > 0) await store.queryCache.bulkPut(rows);
+    return waiting;
   });
 };
 
@@ -225,14 +261,26 @@ export interface KeptReads {
  * Keeps the reads on the device as they land: a read that landed is saved a moment later (with the ones that landed in
  * that moment), and only the reads that landed and `kept` says are for the device, never the whole cache. A read that
  * `kept` leaves out is in no row, which is the point: the screen that asks it again reads it. The writes the server
- * applied that this window keeps for its reads are kept with them, as they change.
+ * applied that this window keeps for its reads are kept with them, as they change; one it let go of whose saved reads
+ * lack it yet (`touches` names them) goes from the device once the reads saved after it have it.
  */
 export const keepReadsOnDevice = (
   client: QueryClient,
   kept: (query: Query) => boolean,
+  touches: Touches,
 ): KeptReads => {
   const changed = new Map<string, Query>();
+  /* the writes let go of whose rows stay for the saved reads that lack them, by key */
+  const waiting = new Map<string, AppliedRow>();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /* the page is not drawn again while they are being kept (`holdWhile`): drawn again, it brings them back */
+  // failure-policy: a write whose row did not go is not brought back by a page drawn again, which reads it as a page of before D82 did
+  const keepChange = (change: AppliedChange): Promise<void> =>
+    holdWhile(keepApplied(change, touches))
+      .then((still) => {
+        for (const write of still) waiting.set(write.key, write);
+      })
+      .catch(() => undefined);
   const saveNow = async (): Promise<void> => {
     clearTimeout(timer);
     timer = undefined;
@@ -242,18 +290,26 @@ export const keepReadsOnDevice = (
     changed.clear();
     if (queries.length === 0) return;
     // failure-policy: a save that did not go leaves the rows as they were; the next read that lands saves it again
-    await saveRows(queries).catch(() => undefined);
+    const saved = await saveRows(queries).then(
+      () => true,
+      () => false,
+    );
+    if (!saved || waiting.size === 0) return;
+    /* the reads saved now may be the last that lacked a write this window let go of */
+    const gone = [...waiting.values()];
+    waiting.clear();
+    await keepChange({ kept: [], gone });
   };
   const stopReads = client.getQueryCache().subscribe((event) => {
     if (event.type !== "updated" || event.action.type !== "success") return;
     changed.set(event.query.queryHash, event.query);
     timer ??= setTimeout(() => void saveNow(), SAVE_WAIT_MS);
   });
-  /* the page is not drawn again while they are being kept (`holdWhile`): drawn again, it brings them back */
-  // failure-policy: a write whose row did not go is not brought back by a page drawn again, which reads it as a page of before D82 did
-  const stopApplied = onAppliedChange(
-    (change) => void holdWhile(keepApplied(change)).catch(() => undefined),
-  );
+  const stopApplied = onAppliedChange((change) => {
+    /* a write kept again is not this window's to let go of from the device */
+    for (const write of change.kept) waiting.delete(write.key);
+    void keepChange(change);
+  });
   return {
     saveNow,
     stop: () => {
@@ -331,7 +387,7 @@ export const bringReadsBack = async (client: QueryClient): Promise<void> => {
   /* the writes the reads may lack are held before any read is asked: every read this page asks has them, in the order
      they were put on the device; a row that cannot be read as one is no write and goes */
   const owner = lastViewer()?.id;
-  const brought: Array<OutboxRow> = [];
+  const brought: Array<AppliedWrite> = [];
   const unreadable: Array<string> = [];
   for (const row of await store.queryCache.where("key").startsWith(APPLIED_ROW).toArray()) {
     const decoded = decodeApplied(row.value);

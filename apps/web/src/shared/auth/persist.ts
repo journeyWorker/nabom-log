@@ -61,6 +61,21 @@ const OLD_COPY_KEY = "nabom-query-cache";
 const META_KEY = "nabom-query-meta";
 /** The writes the server applied that the copied reads may lack (`settling.ts`). */
 const APPLIED_KEY = "nabom-applied-writes";
+/** The row of them: what a row that cannot be read as it was written holds is no write. */
+const decodeApplied = Schema.decodeUnknownResult(
+  Schema.fromJsonString(
+    Schema.Array(
+      Schema.Struct({
+        seq: Schema.optionalKey(Schema.Finite),
+        key: Schema.String,
+        owner: Schema.String,
+        operation: Schema.String,
+        input: Schema.Unknown,
+        createdAt: Schema.Finite,
+      }),
+    ),
+  ),
+);
 /** The reads that land are saved together, at most once in this long. */
 const SAVE_WAIT_MS = 1000;
 /** The longest a restore holds the thread of the screen before it lets it draw. */
@@ -293,10 +308,9 @@ export const bringReadsBack = async (client: QueryClient): Promise<void> => {
   await splitOldCopy(store);
   /* the writes the reads may lack are held before any read is asked: every read this page asks has them */
   const applied = await store.queryCache.get(APPLIED_KEY);
+  const decoded = applied === undefined ? undefined : decodeApplied(applied.value);
   const owner = lastViewer()?.id;
-  for (const row of applied === undefined
-    ? []
-    : (JSON.parse(applied.value) as ReadonlyArray<OutboxRow>))
+  for (const row of decoded !== undefined && Result.isSuccess(decoded) ? decoded.success : [])
     if (row.owner === owner) holdApplied(row);
   const rows = await store.queryCache.where("key").startsWith(READ_ROW).toArray();
   const now = Date.now();

@@ -50,6 +50,7 @@ const KINDS: Readonly<Record<WriteName, Say>> = {
   "emotions.update": m.rejected_kind_emotion_update,
   "emotions.hide": m.rejected_kind_emotion_hide,
   "emotions.show": m.rejected_kind_emotion_show,
+  "emotions.delete": m.rejected_kind_emotion_delete,
   "emotions.reorder": m.rejected_kind_emotion_reorder,
   "photos.attach": m.rejected_kind_photo_attach,
   "photos.detach": m.rejected_kind_photo_detach,

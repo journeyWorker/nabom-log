@@ -32,14 +32,14 @@ const EMOJI: Readonly<Record<FaceSize, string>> = {
 const builtinIndex = (emotion: EmotionState): number =>
   emotion.face === "builtin" ? DEFAULT_EMOTIONS.findIndex((each) => each.id === emotion.id) : -1;
 
-/** The tile colour behind an emotion's face (`--emotion-1`…`14`): the ground of the face asset; an emotion the person added has none and is on the paper's light face (`card`), as its circle is. */
+/** The tile colour behind an emotion's face (`--emotion-1`…`16`): the ground of the face asset; an emotion the person added has none and is on the paper's light face (`card`), as its circle is. */
 export const emotionTint = (emotion: EmotionState): string => {
   const index = builtinIndex(emotion);
   return index < 0 ? "var(--card)" : `var(--emotion-${index + 1})`;
 };
 /**
- * An emotion as a circle: Ttottungi's face when it is one of the fourteen and still wears it, the emoji the person gave
- * it otherwise (a change of the emoji of one of the fourteen makes it an emoji). A hidden emotion is drawn as any other:
+ * An emotion as a circle: Ttottungi's face when it is one of the sixteen and still wears it, the emoji the person gave
+ * it otherwise (a change of the emoji of one of the sixteen makes it an emoji). A hidden or deleted emotion is drawn as any other:
  * a day keeps the face it was given. `decorative` leaves the name to what is beside the face.
  */
 export function EmotionFace({

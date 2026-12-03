@@ -61,6 +61,12 @@ const refusalParts = (reason: RecordRefusal, subject: string, field: string): Fa
       return failureParts(
         new EmotionConflict({ message: `an emotion ${subject} is already written` }),
       );
+    case "emotion-builtin":
+      return failureParts(
+        new EmotionConflict({
+          message: "an emotion the app gives is not deleted: hide it to take it out of the choice",
+        }),
+      );
     case "blank-name":
       return {
         code: "INPUT_INVALID",
@@ -264,6 +270,12 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
   "emotions.show": impl((state, input: DayWrite) =>
     emotionAnswer(
       run(state, { kind: "show-emotion", id: input.id, today: input.today }, input.id, "/id"),
+      input.id,
+    ),
+  ),
+  "emotions.delete": impl((state, input: DayWrite) =>
+    emotionAnswer(
+      run(state, { kind: "delete-emotion", id: input.id, today: input.today }, input.id, "/id"),
       input.id,
     ),
   ),

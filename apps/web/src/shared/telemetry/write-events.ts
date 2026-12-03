@@ -98,6 +98,7 @@ export const handlersOf = (track: Telemetry["track"]): Handlers => ({
     track(Event.EmotionUpdated, { changed_fields: changedFields(input) }),
   "emotions.hide": () => track(Event.EmotionHidden, {}),
   "emotions.show": () => track(Event.EmotionShown, {}),
+  "emotions.delete": () => track(Event.EmotionDeleted, {}),
   "emotions.reorder": () => track(Event.EmotionsReordered, {}),
   "photos.attach": () => track(Event.PhotoAttached, {}),
   "photos.detach": () => track(Event.PhotoDetached, {}),

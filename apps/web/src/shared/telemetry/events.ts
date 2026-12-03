@@ -55,6 +55,7 @@ export const Event = {
   EmotionUpdated: "Emotion Updated",
   EmotionHidden: "Emotion Hidden",
   EmotionShown: "Emotion Shown",
+  EmotionDeleted: "Emotion Deleted",
   EmotionsReordered: "Emotions Reordered",
   PhotoAttached: "Photo Attached",
   PhotoDetached: "Photo Detached",
@@ -146,6 +147,7 @@ export interface EventProps {
   [Event.EmotionUpdated]: { readonly changed_fields: ReadonlyArray<string> };
   [Event.EmotionHidden]: Record<string, never>;
   [Event.EmotionShown]: Record<string, never>;
+  [Event.EmotionDeleted]: Record<string, never>;
   [Event.EmotionsReordered]: Record<string, never>;
   [Event.PhotoAttached]: Record<string, never>;
   [Event.PhotoDetached]: Record<string, never>;

@@ -70,8 +70,10 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const mood = day.record.mood;
-  /* the choice is the visible emotions; the one the day was given stays even when it is hidden since */
-  const choices = emotions.emotions.filter((emotion) => !emotion.hidden || emotion.id === mood);
+  /* the choice is the visible emotions; the one the day was given stays even when it is hidden or deleted since, to be taken off */
+  const choices = emotions.emotions.filter(
+    (emotion) => (!emotion.hidden && emotion.deleted !== true) || emotion.id === mood,
+  );
   const selectedId = picked ?? mood ?? choices[0]?.id;
   const chosen = mood === undefined ? undefined : emotions.byId.get(mood);
   const unread = emotions.status === "error" || (emotions.status === "pending" && !online);

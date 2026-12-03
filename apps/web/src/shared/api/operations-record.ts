@@ -91,6 +91,12 @@ export const RECORD_WRITES = {
     (input) => `${emotion(input)}/show`,
     ({ today }) => ({ today }),
   ),
+  "emotions.delete": write<Input<typeof EmotionRef>>(
+    "emotions.delete",
+    "DELETE",
+    emotion,
+    ({ today }) => ({ today }),
+  ),
   "emotions.reorder": write<Input<typeof ReorderEmotions>>(
     "emotions.reorder",
     "POST",

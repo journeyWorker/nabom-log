@@ -1,11 +1,11 @@
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EmotionState } from "@nabom/domain";
 import { useEmotions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { AppBar, ErrorState, PageShell, Skeleton } from "~/shared/ui/index.ts";
 import { EmotionForm } from "./emotion-form.tsx";
-import { EmotionList } from "./emotion-list.tsx";
+import { ADD_LINE, EmotionList, type ListFocus } from "./emotion-list.tsx";
 
 type View =
   | { readonly kind: "list" }
@@ -13,7 +13,8 @@ type View =
 
 /**
  * `/moods`: the emotion list of the person: add one, change a name or an emoji, hide one or bring it back, move one up
- * or down. Nothing here deletes an emotion: a hidden one leaves the choice and the days that were given it keep it.
+ * or down, and delete one they added (D130): a hidden one leaves the choice, a deleted one leaves the list for good, and
+ * the days that were given either keep it.
  * The list is a screen to look at, so the tab bar is under it; the form of one emotion is one to write in, so it is a
  * page of its own over the tabs (`PageShell`), whose way back and 취소 both return to the list.
  */
@@ -21,7 +22,34 @@ export function MoodsPage() {
   const router = useRouter();
   const canGoBack = useCanGoBack();
   const [view, setView] = useState<View>({ kind: "list" });
-  const { status, refetch } = useEmotions();
+  const [focus, setFocus] = useState<ListFocus | undefined>(undefined);
+  const { emotions, status, refetch } = useEmotions();
+  /* whether the last thing the person did was a key: the line to add on raises the soft keyboard, so a press never lands there (D119, D131) */
+  const keyed = useRef(false);
+  useEffect(() => {
+    const key = (): void => {
+      keyed.current = true;
+    };
+    const press = (): void => {
+      keyed.current = false;
+    };
+    document.addEventListener("keydown", key, true);
+    document.addEventListener("pointerdown", press, true);
+    return () => {
+      document.removeEventListener("keydown", key, true);
+      document.removeEventListener("pointerdown", press, true);
+    };
+  }, []);
+
+  /* the row that opened the form is gone: the focus goes to the row under it; from the last row, by a key to the line to
+     add on, by a press to the row above (D131). The sixteen the app gives are never deleted, so there is always a row above */
+  const deleted = (id: string): void => {
+    const rows = emotions.filter((each) => each.deleted !== true);
+    const at = rows.findIndex((each) => each.id === id);
+    const key = rows[at + 1]?.id ?? (keyed.current ? ADD_LINE : rows[at - 1]?.id);
+    if (key !== undefined) setFocus((last) => ({ key, n: (last?.n ?? 0) + 1 }));
+    setView({ kind: "list" });
+  };
   return (
     <>
       <main className="w-full pb-6">
@@ -41,6 +69,7 @@ export function MoodsPage() {
           )}
           {status === "success" && (
             <EmotionList
+              focus={focus}
               onAdd={(name) => setView({ kind: "form", name })}
               onEdit={(emotion) => setView({ kind: "form", emotion })}
             />
@@ -63,6 +92,9 @@ export function MoodsPage() {
             emotion={view.emotion}
             name={view.name}
             onBack={() => setView({ kind: "list" })}
+            onDeleted={() => {
+              if (view.emotion !== undefined) deleted(view.emotion.id);
+            }}
           />
         </PageShell>
       )}

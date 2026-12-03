@@ -28,6 +28,8 @@ export interface RecordActions {
   ) => Promise<boolean>;
   readonly hideEmotion: (id: string) => Promise<boolean>;
   readonly showEmotion: (id: string) => Promise<boolean>;
+  /** Deletes an emotion the person added: it leaves the list for good, and the days given it keep it. */
+  readonly deleteEmotion: (id: string) => Promise<boolean>;
   /** All the emotions of the list, hidden ones too, in the new order. */
   readonly reorderEmotions: (order: ReadonlyArray<string>) => Promise<boolean>;
   /** Keeps the two JPEGs on the device and queues the photo onto the day; the outbox uploads it first. */
@@ -51,6 +53,7 @@ export const useRecordActions = (): RecordActions => {
       reviseEmotion: (id, patch) => write("emotions.update", { id, ...patch, today: todayOf() }),
       hideEmotion: (id) => write("emotions.hide", { id, today: todayOf() }),
       showEmotion: (id) => write("emotions.show", { id, today: todayOf() }),
+      deleteEmotion: (id) => write("emotions.delete", { id, today: todayOf() }),
       reorderEmotions: (order) => write("emotions.reorder", { order, today: todayOf() }),
       addPhoto: async (day, files) => {
         if (owner === undefined) return false;

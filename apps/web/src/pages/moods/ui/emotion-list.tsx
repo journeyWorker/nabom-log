@@ -1,24 +1,50 @@
 import type { EmotionState } from "@nabom/domain";
+import { useEffect, useMemo, useRef } from "react";
 import { EmotionFace, useEmotions, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { AddLine, Badge, Item, ReorderList } from "~/shared/ui/index.ts";
 
+/** The key of the line to add on, when the focus is to go there. */
+export const ADD_LINE = "add";
+
+/** Where the focus goes once the list is drawn again: a row's id or `ADD_LINE`; `n` asks again for the same place. */
+export interface ListFocus {
+  readonly key: string;
+  readonly n: number;
+}
+
 /**
  * The emotions in the person's order, each to open (to change) and to carry to another place by its handle (or 위로 and
- * 아래로 from the keyboard), and at the end the line to write the next one on.
+ * 아래로 from the keyboard), and at the end the line to write the next one on. A deleted emotion is not on it: it is
+ * read only for the days that were given it. The row that leaves is folded away as any row of a `ReorderList` is.
  */
 export function EmotionList({
+  focus,
   onAdd,
   onEdit,
 }: {
+  readonly focus?: ListFocus | undefined;
   /** A name typed on the last line: the form that adds an emotion opens with it (it asks the emoji too). */
   readonly onAdd: (name: string) => void;
   readonly onEdit: (emotion: EmotionState) => void;
 }) {
-  const { emotions } = useEmotions();
+  const { emotions: all } = useEmotions();
+  const emotions = useMemo(() => all.filter((emotion) => emotion.deleted !== true), [all]);
   const actions = useRecordActions();
+  const list = useRef<HTMLDivElement>(null);
+  /* after the form's page has gone and given the focus back to the row that opened it, which is leaving */
+  useEffect(() => {
+    if (focus === undefined) return;
+    const target =
+      focus.key === ADD_LINE
+        ? list.current?.querySelector<HTMLElement>("input")
+        : list.current?.querySelector<HTMLElement>(
+            `[data-key="${CSS.escape(focus.key)}"] [data-slot="item"]`,
+          );
+    target?.focus();
+  }, [focus]);
   return (
-    <div className="flex flex-col">
+    <div ref={list} className="flex flex-col">
       <ReorderList
         items={emotions}
         keyOf={(emotion) => emotion.id}

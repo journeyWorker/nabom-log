@@ -1,13 +1,15 @@
 import { useState } from "react";
-import type { EmotionState } from "@nabom/domain";
+import { DEFAULT_EMOTION_MAP, type EmotionState } from "@nabom/domain";
 import { EmotionFace, emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
   Button,
+  ConfirmDialog,
   DraftNote,
   LocalWait,
   SaveSlot,
+  showToast,
   TextField,
   useLeaveAsk,
 } from "~/shared/ui/index.ts";
@@ -16,21 +18,26 @@ import { EmotionFields } from "../model/drafts.ts";
 /**
  * One emotion to add or to change: a name and an emoji, and for one that exists, to hide it or bring it back. 저장 is
  * there once the name or the emoji was changed (a new emotion has it from the start). `onBack` returns to the list.
+ * One the person added can also be deleted, after a question (D130): it leaves the list for good and the days given it
+ * keep it; `onDeleted` returns to the list with the focus on the row that took its place.
  * What is typed is kept on the device (a draft of this emotion, or of the new one) until it is saved, or dropped on
- * purpose with 취소 or by hiding or showing the emotion; the head's way back and a reload keep it, and leaving with
- * something typed since the form opened asks first (`useLeaveAsk`).
+ * purpose with 취소, by hiding or showing the emotion, or by deleting it; the head's way back and a reload keep it, and
+ * leaving with something typed since the form opened asks first (`useLeaveAsk`).
  */
 export function EmotionForm({
   emotion,
   name: given,
   onBack,
+  onDeleted,
 }: {
   readonly emotion: EmotionState | undefined;
   /** A name typed on the list's last line: the form opens with it, over a draft of an earlier visit. */
   readonly name?: string | undefined;
   readonly onBack: () => void;
+  readonly onDeleted: () => void;
 }) {
   const actions = useRecordActions();
+  const [deleting, setDeleting] = useState(false);
   const draft = usePageDraft({
     page: `moods:${emotion?.id ?? "new"}`,
     schema: EmotionFields,
@@ -137,6 +144,17 @@ export function EmotionForm({
           {emotion.hidden ? m.record_show() : m.record_hide()}
         </Button>
       )}
+      {/* the one act of this screen that cannot be undone, so the red word as a plan's 삭제 (a face the app gives is only hidden) */}
+      {emotion !== undefined && !DEFAULT_EMOTION_MAP.has(emotion.id) && (
+        <Button
+          variant="destructive-text"
+          size="touch"
+          className="w-full"
+          onClick={() => setDeleting(true)}
+        >
+          {m.common_delete()}
+        </Button>
+      )}
       <Button
         variant="ghost"
         size="touch"
@@ -149,6 +167,29 @@ export function EmotionForm({
         {m.common_cancel()}
       </Button>
       {ask}
+      {emotion !== undefined && (
+        <ConfirmDialog
+          open={deleting}
+          onOpenChange={setDeleting}
+          title={m.record_delete_title({ name: emotion.name })}
+          detail={m.record_delete_detail()}
+          actions={[
+            {
+              label: m.common_delete(),
+              onClick: () => {
+                /* the saved name, not one being typed: it is the emotion that goes, and what was typed goes with it */
+                const { id, name: saved } = emotion;
+                void actions.deleteEmotion(id).then((sent) => {
+                  if (sent) showToast({ message: m.record_deleted_toast({ name: saved }) });
+                });
+                draft.discard();
+                onDeleted();
+              },
+            },
+          ]}
+          cancelLabel={m.common_cancel()}
+        />
+      )}
     </form>
   );
 }

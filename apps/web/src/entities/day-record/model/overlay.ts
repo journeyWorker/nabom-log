@@ -53,6 +53,8 @@ export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
       return { kind: "hide-emotion", id: text("id"), today };
     case "emotions.show":
       return { kind: "show-emotion", id: text("id"), today };
+    case "emotions.delete":
+      return { kind: "delete-emotion", id: text("id"), today };
     case "emotions.reorder":
       return { kind: "reorder-emotions", order: input["order"] as ReadonlyArray<string>, today };
     case "photos.attach":
@@ -66,7 +68,7 @@ export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
 
 /** What the server holds, as the rules' rows. A day the server has nothing left for is no row. */
 export interface Held {
-  /** Absent while the list is not read: the fourteen everyone starts with stand in. */
+  /** Absent while the list is not read: the sixteen everyone starts with stand in. */
   readonly emotions?: ReadonlyArray<EmotionState>;
   readonly days?: ReadonlyArray<DayState>;
   readonly photos?: ReadonlyArray<PhotoState>;

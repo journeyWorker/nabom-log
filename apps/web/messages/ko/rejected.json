@@ -58,6 +58,7 @@
   "rejected_kind_emotion_update": "감정 고치기",
   "rejected_kind_emotion_hide": "감정 숨기기",
   "rejected_kind_emotion_show": "감정 다시 보이기",
+  "rejected_kind_emotion_delete": "감정 삭제",
   "rejected_kind_emotion_reorder": "감정 순서 바꾸기",
   "rejected_kind_photo_attach": "사진 붙이기",
   "rejected_kind_photo_detach": "사진 떼기",

@@ -13,11 +13,11 @@ const DRAG_TURN = 48;
 
 /**
  * The emotion's step: one big face in its colour with its name, and under it every emotion as a card with its face and
- * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row at every width (so
- * fourteen and one of the person's fill four rows with `감정 관리`, and none stands alone on a fifth: C-8 of the design
- * review of 2026.12.02-7), and `감정 관리` as the
+ * its name (Avara's `radio-button`, icon-cards: the chosen one is `selected-mark`), four to a row at every width (C-8 of
+ * the design review of 2026.12.02-7; with the sixteen the app gives, `감정 관리` stands alone on a fifth row, as it does
+ * for some counts of the person's own: emotion-more-2 F1), and `감정 관리` as the
  * last cell of the faces (evening-review F3: at the end of the faces): a cell of the same size, drawn as a way and not a
- * choice (no face of its own, a dashed edge, the pen and the quiet ink), so with fourteen emotions it stands in the
+ * choice (no face of its own, a dashed edge, the pen and the quiet ink), so however many emotions there are it stands in the
  * faces' last line, in sight on a phone, and not under the button at the foot (QA 2026.12.02-7 P3-2). The big face is
  * swiped (or the small one pressed, or an arrow key pressed on the row) and the one in the middle changes: it springs in
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
@@ -162,7 +162,7 @@ export function MoodStep({
           {/* the arrow keys go round the faces only; Tab goes on from the chosen face to this cell */}
           <Pressable
             onClick={onManage}
-            className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-surface border border-dashed border-border px-1 py-2 text-muted-foreground transition-transform duration-instant ease-out active:scale-[0.97] motion-reduce:transition-none"
+            className="flex min-w-0 flex-col items-center justify-start gap-1 rounded-surface border border-dashed border-border px-1 py-2 text-muted-foreground transition-transform duration-instant ease-out active:scale-[0.97] motion-reduce:transition-none"
           >
             <span aria-hidden className="flex size-11 items-center justify-center">
               <IconPen size={24} />

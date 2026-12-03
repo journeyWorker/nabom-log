@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T16:10:37.270017Z",
+  "attachments": [
+    {
+      "case": "the writing line of a day opened with a late read > schedule.list-order.50: (QA P3-5) from the first frame the day is seen the writing line stands where it ends up",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full-2.xml",
+      "sha256": "d061f6ddf30e331d94d8d54ad877bd926f20e7689346312be5d853a86c581be4"
+    }
+  ],
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/e2e-full-2.xml"
+  },
+  "evidence_sha": "284336fdcae1d962dc4f3bf0a218e62a83c66b79",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 213,
+  "scenario_id": "schedule.list-order.50",
+  "schema": 1,
+  "staging_id": "eff36b8c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

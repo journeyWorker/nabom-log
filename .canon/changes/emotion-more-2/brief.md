@@ -171,3 +171,5 @@ Source: 또뚱이 제보 #81(#79의 후속, 비공개 자료, 2026-12-03, 화면
 - 감정 추가 화면에서 이모지를 고르기 쉽게 하는 일(지금은 키보드로 하나를 적는다).
 - 감정 추천, 감정 알림, 기존 열넷의 이름과 그림 바꾸기.
 - 성장 탭 감정 분포의 모양과 이 달의 한 장의 구성.
+
+Approved: 승상 2026-12-03T03:20:23Z — "승상 답(2026-12-03, ask): #81 "추가된 이모지 삭제"는 사용자가 더한 감정을 삭제할 수 있게; 진행은 "brief대로 승인(독립 리뷰어 brief 리뷰를 통과하면 바로 구현·운영)". 최상단 규칙(또뚱이 요청 최우선). brief 리뷰 docs/reviews/brief/emotion-more-2-round-1.json approved P0/P1 0, P2·P3 반영" (relayed by orchestrator nabom-log-OCO via ask) (code tree 5a235de78071b18799db16b6ae191bc95aa2f363) (brief sha256:31c5c58fd04f8d077181f8dce7775174ebe35e6e2a0996490f6560ed1dbf3c28)

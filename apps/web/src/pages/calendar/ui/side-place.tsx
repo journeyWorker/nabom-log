@@ -1,4 +1,5 @@
 import { childrenList, reorderPart, SOMEDAY_LIST } from "@nabom/domain";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import {
@@ -160,6 +161,7 @@ export function SidePlace({
   readonly onDrop: (item: PlanItem, landing: Landing) => void;
 }) {
   const actions = useScheduleActions();
+  const writing = useLineDraft("side:someday");
   const [floating, setFloating] = useState<{ item: PlanItem; point: Point } | undefined>(undefined);
   const ghost = useRef<Span | undefined>(undefined);
 
@@ -215,7 +217,7 @@ export function SidePlace({
           <ul>
             <AddLine
               label={m.plan_side_add()}
-              draft="side:someday"
+              draft={writing}
               rows={loose?.length ?? 0}
               onAdd={(title) => actions.addToSomeday({ title, category: "todo" })}
             />

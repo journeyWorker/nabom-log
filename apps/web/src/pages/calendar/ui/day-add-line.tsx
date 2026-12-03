@@ -1,4 +1,5 @@
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { AddLine } from "~/shared/ui/index.ts";
@@ -23,11 +24,12 @@ export function DayAddLine({
   readonly onAdded: () => void;
 }) {
   const actions = useScheduleActions();
+  const writing = useLineDraft(`day:${date}`);
   return (
     <ul>
       <AddLine
         label={m.day_add()}
-        draft={`day:${date}`}
+        draft={writing}
         rows={rows}
         maxLength={TITLE_MAX}
         onAdd={(title) => {

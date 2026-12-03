@@ -25,6 +25,7 @@ import {
 import type { FailureCode } from "@nabom/contract";
 import { failure, ok } from "../../mocks/envelope.ts";
 import type { OutboxRow, RejectedRow } from "~/shared/outbox/db.ts";
+import { releaseApplied } from "~/shared/outbox/settling.ts";
 import { deviceOf, deviceTables, emptyDevice, rowsInTable } from "./device-store.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, todayOf } from "~/shared/lib/dates.ts";
@@ -404,6 +405,8 @@ export const useApp = (): void => {
   afterEach(async () => {
     // the screens are unmounted first: what they write as they close (a draft, a text still being typed) goes to a store still open
     cleanup();
+    // what the app drew of the writes the server applied is the page's own: the next test is another page
+    releaseApplied(() => true);
     closeLaunch?.();
     storeIsQuiet = undefined;
     deviceReadsAgain();

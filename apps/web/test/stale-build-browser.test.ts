@@ -241,7 +241,11 @@ describe("app.pwa.21: a device whose worker keeps the app's page as a script ope
       await tab.evaluate(`${RETRY}.click()`);
       await until(tab, APP_DRAWN, "the app opened anew");
       // the worker is asked for again and keeps the build's own files: every script it keeps is a script
-      await until(tab, WORKER_KEEPS_FIRST_SCRIPT(script), "a worker active again with the app's files");
+      await until(
+        tab,
+        WORKER_KEEPS_FIRST_SCRIPT(script),
+        "a worker active again with the app's files",
+      );
       const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
       expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
       expect(
@@ -287,7 +291,11 @@ describe("app.pwa.27: 다시 시도 with no connection", () => {
 
       await tab.offline(false);
       await until(tab, APP_DRAWN, "the app opened anew once the connection is back");
-      await until(tab, WORKER_KEEPS_FIRST_SCRIPT(script), "a worker active again with the app's files");
+      await until(
+        tab,
+        WORKER_KEEPS_FIRST_SCRIPT(script),
+        "a worker active again with the app's files",
+      );
       const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
       expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
     } finally {

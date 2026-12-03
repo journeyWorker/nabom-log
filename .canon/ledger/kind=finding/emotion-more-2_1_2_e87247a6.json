@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-039-r2"
+  },
+  "at": "2026-12-03T12:18:49.095034Z",
+  "change_id": "emotion-more-2",
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "disposition": "fixed",
+  "file_ref": "tools/pr/land.sh:33",
+  "introduced_by": "789d87a90db73e424477373199587ac64844db5b",
+  "kind": "finding",
+  "reason": "land.sh and ff.sh filter isCrossRepository == false; verified live against gh pr list and by 3 fork-PR cases in pr-land.test.ts",
+  "resolution_code_tree": "a0642eecb9d1cc6df511282c94ee4829429d1cd4",
+  "resolution_sha": "7b33fd75f11eec06a716b1a43064ccdddf693eb3",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8XP4WNPXHX93NQGKDT1H096",
+  "reviewed_sha": "2fb72384221061e1eef3bcbcecf55e5c4fee4349",
+  "reviewer": "Review038",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[갱신·배포] land.sh and ff.sh query gh pr list --head without filtering isCrossRepository, so an open fork PR sharing the land/<branch> name can skip PR creation or hijack check lookup.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review038",
+    "role": "reviewer",
+    "session_id": "review-release-039-r2"
+  },
+  "at": "2026-12-03T12:19:02.620076Z",
+  "code_tree": "d60557b17b8661f807753aad6c4e52491a76b376",
+  "kind": "review",
+  "pin": "e50140bf9fbbe2ebce4fe7477432705892e482e1",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) > record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)",
+          "junit:record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it > record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it",
+          "junit:record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were > record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3043ebc221489e8b16711b065351fc3bb8f4dda17470949489f7da820433601f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M8XXG1AW0ZMH8M72K325BDTA",
+  "reviewer": "Review038",
+  "reviewer_harness": "omp",
+  "scenario_id": "record.emotions.31",
+  "schema": 2,
+  "worktree_dirty": false
+}

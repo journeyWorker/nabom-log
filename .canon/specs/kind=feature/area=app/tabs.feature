@@ -374,3 +374,14 @@ Feature: app tabs
     Given 411×659 하루 목록 끝의 적는 줄을 눌러 포커스가 있고 키보드는 내려가 있다
     When 창이 같은 폭에서 30px 낮아지고(통화 팝업, 분할 화면) 하루의 이름을 눌러 적는 줄이 포커스를 놓는다
     Then 탭 막대가 올라와 눌리고 캘린더 탭을 누르면 캘린더 아래에 탭 막대와 그 여백이 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T22:45:17Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"qa10-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:tabs-five.F1
+  @app.tabs.35
+  Scenario: 키보드가 올라온 채 주 띠의 날이나 돌아보기를 처음 누르면 손가락 아래의 그 단추가 눌려 그곳으로 간다
+    Given 411×655 하루 목록 끝의 적는 줄을 눌러 키보드가 올라와 창이 283px이다
+    When 주 띠의 다음 날이나 돌아보기를 한 번 누르고 키보드가 창을 떠나기 전에 손가락을 뗀다
+    Then 누른 단추는 손가락 아래에서 움직이지 않고 그 날이나 돌아보기로 간다

@@ -277,3 +277,38 @@ Feature: app pwa
     When `Sec-Fetch-Mode`를 보내지 않고 HTML을 받겠다는 브라우저가 화면 주소를 열고, 화면 주소를 HEAD로 묻고, 파일과 스크립트 요청을 보낸다
     Then 화면 주소에는 앱 화면(HTML)이 오고 HEAD에도 앱 화면의 머리가 오며
     And 확장자 있는 파일, HTML을 받지 않는 요청, 스크립트나 fetch라고 말한 요청은 여전히 404다
+
+  # canon: {"schema":1,"at":"2026-12-03T22:44:56Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"qa10-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.27
+  Scenario: 연결이 없을 때 누른 다시 시도는 서비스 워커와 앱 파일을 두고 카드에 머물며 기다린다고 말하고 연결이 돌아오면 새로 연다
+    Given 서비스 워커가 첫 스크립트 자리에 앱 화면(HTML)을 들고 있어 `나봄로그를 열지 못했어요` 카드가 떠 있고 연결이 없다
+    When `다시 시도`를 누른다
+    Then 카드가 그대로이고 단추는 눌린 채 옅어지며 둘째 줄이 `연결이 돌아오면 새로 열어 볼게요.`가 되고 서비스 워커와 앱 파일은 남으며
+    And 연결이 돌아오면 서비스 워커와 앱 파일을 비우고 앱이 새로 열린다
+
+  # canon: {"schema":1,"at":"2026-12-03T22:45:04Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"qa10-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:pwa-install.F4
+  @app.pwa.28
+  Scenario: 다른 창이나 읽기가 쓰기를 놓아도 기기에 저장된 그 쓰기의 읽기가 그 저널 위치 전의 것이면 기기의 받은 기록 줄은 남는다
+    Given 기기에 하루 일정 읽기가 저널 위치 5로 저장되어 있다
+    When 서버가 저널 위치 7에서 일정 하나를 받고, 이 창의 읽기가 그 일정을 가져와 쓰기를 놓거나, 그 읽기를 갖지 않은 다른 창이 쓰기를 놓는다
+    Then 기기의 받은 기록 줄은 저장된 하루 읽기가 위치 7부터 물은 것으로 바뀔 때까지 남고
+    And 그 쓰기가 닿는 읽기가 기기에 없거나 그 뒤의 것이면 줄은 바로 지워진다
+
+  # canon: {"schema":1,"at":"2026-12-03T22:45:11Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"qa10-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:pwa-install.F4
+  @app.pwa.29
+  Scenario: 다시 그린 하루의 적는 줄은 그려지는 첫 프레임부터 남긴 글이 있다
+    Given 하루의 일정 추가 줄에 올리지 않은 글이 있고 서버가 읽기에 답하지 않는다
+    When 줄을 떠나며 앱이 스스로 다시 그려지고 새 읽기가 늦게 온다
+    Then 적는 줄이 그려지는 모든 프레임에 그 글이 있고 빈 줄인 프레임이 없다

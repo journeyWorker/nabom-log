@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T14:20:58.875125Z",
+  "attachments": [
+    {
+      "case": "app.pwa.22: the words left on a writing line are there when the page is drawn again > app.pwa.22: the day drawn again by a reload has the words that were on its writing line",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa9/reload-red.xml",
+      "sha256": "7908c56c43a2d95dc578ff268f84436402f67eb51a777a5b8e3491b27db6141d"
+    }
+  ],
+  "code_tree": "74877f3e1670c24a001e5663d1bb5022b17b2eb8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/reload-red.xml"
+  },
+  "evidence_sha": "764d157b8fac2d79ba925ca857db80e78c0d4a9a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 73,
+  "scenario_id": "app.pwa.22",
+  "schema": 1,
+  "staging_id": "5d7ad733",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

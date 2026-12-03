@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { isKeyboardUp, onWindowChange, windowHeight } from "./window-height.ts";
+import { isKeyboardUp, isLandscapeWindow, onWindowChange, windowHeight } from "./window-height.ts";
 
 /**
  * Whether the soft keyboard is up. The app asks Android Chrome to shrink the layout over the keyboard
@@ -14,4 +14,9 @@ export function useKeyboardUp(): boolean {
 /** The window's own height, without the soft keyboard (`window-height.ts`); 0 where there is no window (the server). */
 export function useWindowHeight(): number {
   return useSyncExternalStore(onWindowChange, windowHeight, () => 0);
+}
+
+/** Whether the window is wider than its own height, the soft keyboard not counted (`window-height.ts`). */
+export function useLandscapeWindow(): boolean {
+  return useSyncExternalStore(onWindowChange, isLandscapeWindow, () => false);
 }

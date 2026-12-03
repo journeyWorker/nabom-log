@@ -179,3 +179,47 @@ describe("record.emotions.39: the big face keeps the size of the window without 
     expect(sizes[0]).toBeGreaterThan(96);
   }, 120_000);
 });
+
+describe("record.emotions.41: in a wide and low window the big face stands left of the faces", () => {
+  for (const [width, height] of [
+    [1280, 744],
+    [1440, 900],
+  ] as const)
+    test(`record.emotions.41: at ${width}×${height} with sixteen emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      await lab.fresh();
+      const tab = await lab.open(width, height);
+      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+      await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+      await untilTrue(tab, `document.querySelectorAll("${PAGE} [role=radio]").length >= 14`);
+      const seen = await tab.evaluate<{
+        tile: { left: number; right: number; height: number };
+        grid: { left: number; top: number; bottom: number };
+        manage: { top: number; bottom: number };
+        bar: number;
+        hit: boolean;
+      }>(`(() => {
+        const page = document.querySelector("${PAGE}");
+        const buttons = [...page.querySelectorAll("button")];
+        const manage = buttons.find((button) => button.textContent.trim() === ${JSON.stringify(m.record_manage())});
+        const choose = buttons.find((button) => button.textContent.trim() === ${JSON.stringify(m.record_choose())});
+        const radios = [...page.querySelectorAll("[role=radio]")].map((radio) => radio.getBoundingClientRect());
+        const tile = document.querySelector("[data-slot=mood-tile]").getBoundingClientRect();
+        const box = manage.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return {
+          tile: { left: tile.left, right: tile.right, height: tile.height },
+          grid: { left: Math.min(...radios.map((each) => each.left)), top: Math.min(...radios.map((each) => each.top)), bottom: Math.max(...radios.map((each) => each.bottom), box.bottom) },
+          manage: { top: box.top, bottom: box.bottom },
+          bar: choose.closest(".sticky").getBoundingClientRect().top,
+          hit: hit !== null && manage.contains(hit),
+        };
+      })()`);
+      // the big face at its full size, left of the faces, and the faces from the top of the step
+      expect(seen.tile.height).toBe(208);
+      expect(seen.tile.right).toBeLessThanOrEqual(seen.grid.left);
+      expect(seen.manage.top).toBeGreaterThanOrEqual(0);
+      expect(seen.grid.bottom).toBeLessThanOrEqual(seen.bar);
+      expect(seen.hit).toBe(true);
+    }, 120_000);
+});

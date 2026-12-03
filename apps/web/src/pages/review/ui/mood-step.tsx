@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { EmotionFace, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPen } from "~/shared/ui/art/index.ts";
+import { useLandscapeWindow, useWindowClass } from "~/shared/lib/window/index.ts";
 import { Button, ChoiceCard, ChoiceGroup, Pressable } from "~/shared/ui/index.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
@@ -46,6 +47,12 @@ export function MoodStep({
   readonly onClear?: (() => void) | undefined;
 }) {
   const reduce = useReducedMotion();
+  /* a wide window lower than it is wide (a tablet on its side, a desktop): the big face and its name stand left of the
+     faces, whose five rows and `감정 관리` then fit under the head (단두대 #153, D134). The window's own height decides it,
+     the keyboard not counted, so nothing is laid out anew while a keyboard comes or goes; phones and an open fold keep the
+     big face over the faces (D132) */
+  const windowClass = useWindowClass();
+  const side = useLandscapeWindow() && windowClass.size === "expanded" && windowClass.columns > 1;
   const index = Math.max(
     0,
     choices.findIndex((emotion) => emotion.id === selectedId),
@@ -72,6 +79,16 @@ export function MoodStep({
   }, [pressed, reduce, animate, scope]);
 
   if (current === undefined) return null;
+  const clear = onClear !== undefined && (
+    <Button
+      variant="ghost"
+      size="touch"
+      className="px-3 text-label text-muted-foreground"
+      onClick={onClear}
+    >
+      {m.record_unchoose()}
+    </Button>
+  );
   const turn = (by: -1 | 1): void => {
     const to = choices[index + by];
     if (to !== undefined) onSelect(to.id);
@@ -80,85 +97,96 @@ export function MoodStep({
   return (
     <section
       aria-label={m.record_step_mood()}
-      className="flex flex-1 flex-col items-center gap-5 py-2"
+      className={
+        side
+          ? "flex flex-1 items-start justify-center gap-4 py-2"
+          : "flex flex-1 flex-col items-center gap-5 py-2"
+      }
     >
-      <motion.div
-        drag={reduce ? false : "x"}
-        dragDirectionLock
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.3}
-        dragSnapToOrigin
-        onDragEnd={(_event, info) => {
-          if (info.offset.x <= -DRAG_TURN) turn(1);
-          else if (info.offset.x >= DRAG_TURN) turn(-1);
-        }}
-        /* the big face takes the height the step leaves it (D132), at every width: this is a size container that grows
+      <div className={side ? "flex w-52 shrink-0 flex-col items-center gap-5 pt-2" : "contents"}>
+        <motion.div
+          drag={reduce ? false : "x"}
+          dragDirectionLock
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.3}
+          dragSnapToOrigin
+          onDragEnd={(_event, info) => {
+            if (info.offset.x <= -DRAG_TURN) turn(1);
+            else if (info.offset.x >= DRAG_TURN) turn(-1);
+          }}
+          /* the big face takes the height the step leaves it (D132), at every width: this is a size container that grows
            into what is left of the page above the bar of `이 감정으로`, and the tile is that height, at most its full
            208px and at least 96px, so the five rows of faces and `감정 관리` stand whole above the bar from a phone 844px
            tall and on an open fold (859×870, QA 2026.12.03-9 P2-1). The page is laid out on the window without the
            keyboard (`keyboardFree` of the page): a keyboard of the line, still going as this step is drawn, changes nothing
            here (P2-2) */
-        className="flex max-h-52 min-h-24 w-full flex-1 basis-0 touch-pan-y justify-center [container-type:size] [--tile:clamp(6rem,100cqh,13rem)]"
-      >
-        <div
-          data-slot="mood-tile"
-          style={{ backgroundColor: emotionTint(current) }}
-          className="flex size-(--tile) items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
+          className={
+            side
+              ? "flex w-full touch-pan-y justify-center [--tile:13rem]"
+              : "flex max-h-52 min-h-24 w-full flex-1 basis-0 touch-pan-y justify-center [container-type:size] [--tile:clamp(6rem,100cqh,13rem)]"
+          }
         >
-          <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
-            {/* the face that goes fades out over the one that comes in 200ms, as the tile's colour changes (C-16 of the
+          <div
+            data-slot="mood-tile"
+            style={{ backgroundColor: emotionTint(current) }}
+            className="flex size-(--tile) items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
+          >
+            <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
+              {/* the face that goes fades out over the one that comes in 200ms, as the tile's colour changes (C-16 of the
                 design review of 2026.12.02-7): the two stand in one cell of a grid while they cross. With motion reduced
                 the one face is drawn anew with the new emotion in the same frame, whole: no frame of an empty tile (C-23) */}
-            <span ref={scope} className="grid">
-              {reduce ? (
-                <span className="col-start-1 row-start-1 block">
-                  <EmotionFace emotion={current} size={160} decorative className={FACE_IN_TILE} />
-                </span>
-              ) : (
-                <AnimatePresence>
-                  <motion.span
-                    key={current.id}
-                    initial={{ scale: 0.82, opacity: 0 }}
-                    animate={{
-                      scale: 1,
-                      opacity: 1,
-                      transition: {
-                        scale: { type: "spring", stiffness: 420, damping: 22 },
-                        opacity: { duration: 0.2, ease: "easeOut" },
-                      },
-                    }}
-                    exit={{ opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
-                    className="col-start-1 row-start-1 block"
-                  >
+              <span ref={scope} className="grid">
+                {reduce ? (
+                  <span className="col-start-1 row-start-1 block">
+                    <EmotionFace emotion={current} size={160} decorative className={FACE_IN_TILE} />
+                  </span>
+                ) : (
+                  <AnimatePresence>
                     <motion.span
-                      animate={{ scale: [1, 1.04, 1] }}
-                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                      className="block"
+                      key={current.id}
+                      initial={{ scale: 0.82, opacity: 0 }}
+                      animate={{
+                        scale: 1,
+                        opacity: 1,
+                        transition: {
+                          scale: { type: "spring", stiffness: 420, damping: 22 },
+                          opacity: { duration: 0.2, ease: "easeOut" },
+                        },
+                      }}
+                      exit={{ opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
+                      className="col-start-1 row-start-1 block"
                     >
-                      <EmotionFace
-                        emotion={current}
-                        size={160}
-                        decorative
-                        className={FACE_IN_TILE}
-                      />
+                      <motion.span
+                        animate={{ scale: [1, 1.04, 1] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                        className="block"
+                      >
+                        <EmotionFace
+                          emotion={current}
+                          size={160}
+                          decorative
+                          className={FACE_IN_TILE}
+                        />
+                      </motion.span>
                     </motion.span>
-                  </motion.span>
-                </AnimatePresence>
-              )}
-            </span>
-          </motion.span>
-        </div>
-      </motion.div>
-      <p aria-hidden className="text-title font-bold">
-        {current.name}
-      </p>
+                  </AnimatePresence>
+                )}
+              </span>
+            </motion.span>
+          </div>
+        </motion.div>
+        <p aria-hidden className="text-title font-bold">
+          {current.name}
+        </p>
+        {side && clear}
+      </div>
       <ChoiceGroup
         aria-label={m.record_mood_group()}
         value={current.id}
         onValueChange={(next) => {
           if (typeof next === "string") onSelect(next);
         }}
-        className="w-full"
+        className={side ? "min-w-0 flex-1" : "w-full"}
       >
         <div className="grid w-full grid-cols-4 gap-2 px-1 py-2">
           {choices.map((emotion, place) => (
@@ -186,16 +214,7 @@ export function MoodStep({
           </Pressable>
         </div>
       </ChoiceGroup>
-      {onClear !== undefined && (
-        <Button
-          variant="ghost"
-          size="touch"
-          className="px-3 text-label text-muted-foreground"
-          onClick={onClear}
-        >
-          {m.record_unchoose()}
-        </Button>
-      )}
+      {!side && clear}
     </section>
   );
 }

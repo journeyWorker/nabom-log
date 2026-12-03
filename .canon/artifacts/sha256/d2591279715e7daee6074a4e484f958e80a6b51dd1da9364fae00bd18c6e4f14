@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="2.773071041">
+    <testsuite name="apps/api/test/assets-routing.test.ts" timestamp="2026-12-03T15:25:27.025Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="2.773071041">
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a script of the build is the script" time="0.987303167">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.025089">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.014978">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.01804725">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the dev Worker answers a path its build does not have &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.037577958">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a script of the build is the script" time="1.030664625">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a script the build does not have is 404 and never the app&apos;s page, for a page or a service worker that loads it" time="0.017880292">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a file that is not a screen and not in the build is 404" time="0.012166583">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: a screen opened by its address is the app&apos;s page" time="0.013923542">
+        </testcase>
+        <testcase classname="apps/api/test/assets-routing.test.ts" name="app.pwa.20: the production Worker answers a path its build does not have &gt; app.pwa.20: the server&apos;s paths are the server&apos;s, a navigation to one too" time="0.016628375">
+        </testcase>
+    </testsuite>
+</testsuites>

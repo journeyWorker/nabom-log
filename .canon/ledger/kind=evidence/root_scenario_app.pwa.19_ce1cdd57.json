@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T15:25:36.218422Z",
+  "attachments": [
+    {
+      "case": "app.pwa.19: the page of an older build after a deploy > app.pwa.19: the build's page says its charset in its first 1024 bytes, and its guard stands before its first script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    },
+    {
+      "case": "app.pwa.19: the page of an older build after a deploy > app.pwa.19: the page whose first files are gone is read again once and the newer build opens",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    },
+    {
+      "case": "app.pwa.19: the page of an older build after a deploy > app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    }
+  ],
+  "code_tree": "6a137555c98a63a342ab307d2721729de42be483",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/e2e-full.xml"
+  },
+  "evidence_sha": "486dc3186b61600e71be809677e22f549b340f5c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 78,
+  "scenario_id": "app.pwa.19",
+  "schema": 1,
+  "staging_id": "0eb7e470",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

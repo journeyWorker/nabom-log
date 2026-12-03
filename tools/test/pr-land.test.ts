@@ -23,6 +23,8 @@ interface Pr {
   readonly head: string;
   readonly state: "OPEN" | "CLOSED" | "MERGED";
   readonly oid: string;
+  /** A PR from a fork of the repository: `--head` names its branch too, as GitHub has no owner in it there. */
+  readonly fork?: boolean;
 }
 interface World {
   readonly prs: Array<Pr>;
@@ -30,8 +32,12 @@ interface World {
   readonly checks: Record<string, ReadonlyArray<readonly [string, string]>>;
 }
 
-/** `gh` as far as the two scripts ask it, over the world in `world.json`; each call is written to `calls.log`. */
+/**
+ * `gh` as far as the two scripts ask it, over the world in `world.json`; each call is written to `calls.log`. A list is
+ * the fields asked (`--json`) of every PR of that head, forks' included, and `--jq` runs on it with jq as gh's does.
+ */
 const GH = `#!/usr/bin/env bun
+import { spawnSync } from "node:child_process";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 const dir = ${JSON.stringify("__DIR__")};
 const args = process.argv.slice(2);
@@ -54,8 +60,13 @@ if (group !== "pr") process.exit(2);
 if (verb === "view") process.exit(pick(positional) === undefined ? 1 : 0);
 if (verb === "list") {
   const state = (flag("--state") ?? "open").toUpperCase();
-  for (const pr of world.prs)
-    if (pr.head === flag("--head") && (state === "ALL" || pr.state === state)) console.log(pr.number + " " + pr.oid);
+  const fields = { number: (pr) => pr.number, headRefOid: (pr) => pr.oid, isCrossRepository: (pr) => pr.fork === true };
+  const listed = world.prs
+    .filter((pr) => pr.head === flag("--head") && (state === "ALL" || pr.state === state))
+    .map((pr) => Object.fromEntries(flag("--json").split(",").map((field) => [field, fields[field](pr)])));
+  const jq = flag("--jq");
+  if (jq === undefined) console.log(JSON.stringify(listed));
+  else process.stdout.write(spawnSync("jq", ["-r", jq], { input: JSON.stringify(listed), encoding: "utf8" }).stdout);
   process.exit(0);
 }
 if (verb === "create") {
@@ -206,6 +217,50 @@ test("ff.sh does not fast-forward when a check of the pushed commit failed, thou
   );
   expect(gh.run("ff.sh", "emotions", LANDED)).toContain("NOT-MERGED");
   expect(gh.main()).toBeUndefined();
+});
+
+test("ff.sh reads the open PR of this repository, not a fork's of the same branch name at another commit", () => {
+  const gh = stubbed(
+    {
+      prs: [
+        { number: 90, head: "land/emotions", state: "OPEN", oid: OLD, fork: true },
+        { number: 81, head: "land/emotions", state: "OPEN", oid: LANDED },
+      ],
+      checks: { [OLD]: [["check", "fail"]], [LANDED]: PASSED },
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("FF-PUSHED");
+  expect(gh.main()).toBe(LANDED);
+});
+
+test("ff.sh does not take the checks of a fork's PR at the pushed commit when this repository has no open PR", () => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 90, head: "land/emotions", state: "OPEN", oid: LANDED, fork: true }],
+      checks: { [LANDED]: PASSED },
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("land/emotions has no open PR");
+  expect(gh.main()).toBeUndefined();
+});
+
+test("land.sh opens its own PR when a fork has an open PR of the same branch name", () => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 90, head: "land/emotions", state: "OPEN", oid: OLD, fork: true }],
+      checks: { [OLD]: PASSED, [LANDED]: PASSED },
+    },
+    LANDED,
+  );
+  const worktree = join(base, "worktree");
+  if (!existsSync(worktree)) spawnSync("mkdir", ["-p", worktree]);
+  expect(gh.run("land.sh", worktree, "emotions", "title", "body")).toContain("FF-PUSHED");
+  expect(gh.calls()).toContain(
+    "gh pr create -R journeyWorker/nabom-log --base main --head land/emotions",
+  );
+  expect(gh.main()).toBe(LANDED);
 });
 
 test("land.sh opens a new PR when the branch's only PR is merged, and main waits for that PR's own checks", () => {

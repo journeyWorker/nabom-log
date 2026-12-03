@@ -28,8 +28,9 @@ fi
 sha=$(git rev-parse HEAD)
 git push -q -f public HEAD:refs/heads/land/"$b" || exit 1
 cd "$here/../.." || exit 1
-# the open PR of the branch, or a new one: `gh pr view <branch>` also finds a closed or merged PR of the same name, and the
-# commit would then have no PR of its own to run its checks (ff.sh holds the PR's head to it)
-open=$(gh pr list -R "$repo" --head land/"$b" --base main --state open --json number --jq '.[].number') || exit 1
+# this repository's open PR of the branch, or a new one: `gh pr view <branch>` also finds a closed or merged PR of the same
+# name, and `--head` a fork's open one, and the commit would then have no PR of its own to run its checks (ff.sh holds the
+# PR's head to it)
+open=$(gh pr list -R "$repo" --head land/"$b" --base main --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number') || exit 1
 [ -n "$open" ] || gh pr create -R "$repo" --base main --head land/"$b" --title "$title" --body "$body" | tail -1
 "$here/ff.sh" "$b" "$sha"

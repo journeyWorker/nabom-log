@@ -4,8 +4,9 @@
 # at least one `pass`. The state column of `gh pr checks` decides, not its exit code; `no checks` and an HTTP 5xx mean wait.
 # The PR is the open one whose head is the commit: a branch name also names every closed or merged PR that once had it,
 # and `gh pr checks <branch>` falls back to one of those, whose checks are another commit's (PR #43, merged at d87f88db,
-# let bd46e543 onto main with no CI). So the PR is found among the open ones, its checks are read by its number, and its
-# head is held to the commit before the checks are read and again before main moves; anything else stops with the reason.
+# let bd46e543 onto main with no CI), and `--head` names a fork's PR of the same branch name too (GitHub takes no owner
+# there). So the PR is found among the open ones of this repository, its checks are read by its number, and its head is
+# held to the commit before the checks are read and again before main moves; anything else stops with the reason.
 set -u
 b="land/${1#land/}"
 repo=journeyWorker/nabom-log
@@ -14,11 +15,11 @@ sha="${2:-$(git rev-parse "public/$b" 2>/dev/null)}"
 [ -n "$sha" ] || { echo NO-SHA; exit 1; }
 transient='no checks|HTTP 5[0-9][0-9]|could not resolve|timeout'
 
-# sets `pr` to the number of the open PR of the branch on main, once its head is the commit; stops otherwise
+# sets `pr` to the number of this repository's open PR of the branch on main, once its head is the commit; stops otherwise
 hold_head() {
   local found head
   while :; do
-    found=$(gh pr list -R "$repo" --head "$b" --base main --state open --json number,headRefOid --jq '.[] | "\(.number) \(.headRefOid)"' 2>&1) && break
+    found=$(gh pr list -R "$repo" --head "$b" --base main --state open --json number,headRefOid,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | "\(.number) \(.headRefOid)"' 2>&1) && break
     grep -qiE "$transient" <<<"$found" || { echo "PR-UNREAD: $found"; exit 1; }
     sleep 30
   done

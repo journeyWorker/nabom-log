@@ -1,3 +1,4 @@
+import { bringLineDraftsAhead } from "~/shared/outbox/index.ts";
 import { openDevice } from "./open-device.ts";
 import { restoreQueryCache } from "./query-client.ts";
 
@@ -14,13 +15,14 @@ export type DeviceStart = "ready" | "held";
 
 /**
  * What `main.tsx` does with the device before it draws the first screen: opens the store (`openDevice`), brings the
- * last reads back (`restoreQueryCache`). It always ends within `STORE_WAIT_MS`: the first screen never waits on it
- * for longer. What is still waiting goes on in the background and lands when the store answers.
+ * last reads back (`restoreQueryCache`) and the words left on the writing lines (`bringLineDraftsAhead`). It always
+ * ends within `STORE_WAIT_MS`: the first screen never waits on it for longer. What is still waiting goes on in the
+ * background and lands when the store answers.
  */
 export const startDevice = async (): Promise<DeviceStart> => {
   const open = async (): Promise<DeviceStart> => {
     const opened = await openDevice();
-    await restoreQueryCache();
+    await Promise.all([restoreQueryCache(), bringLineDraftsAhead()]);
     return opened;
   };
   // failure-policy: a store that cannot be read leaves the screens to read from the server, as on a device that has nothing yet; the next open asks again

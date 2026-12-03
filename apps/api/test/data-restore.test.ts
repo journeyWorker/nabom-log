@@ -377,7 +377,7 @@ describe("whose a restore is", () => {
 });
 
 describe("an account that is new", () => {
-  test("data.onboarding.01: there is no sample record anywhere, and the fourteen emotions are the start", async () => {
+  test("data.onboarding.01: there is no sample record anywhere, and the sixteen emotions are the start", async () => {
     const n = await person(api, boss, "dn1");
     const shown = await screens(api, n);
     expect(shown.items).toEqual([]);
@@ -401,6 +401,8 @@ describe("an account that is new", () => {
       "생각많음",
       "무념무상",
       "불안함",
+      "기분좋음",
+      "그럭저럭괜찮음",
     ]);
     expect(shown.insight).toMatchObject([{ planned: 0, done: 0, open: 0, recovered: 0, bonus: 0 }]);
     expect(await journalOf(n.id)).toEqual([]);

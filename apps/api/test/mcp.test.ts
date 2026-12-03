@@ -315,6 +315,38 @@ describe("writing", () => {
     expect((await as(api, p.cookie).query("/v1/plan-items", MONTH)).body.data.items).toEqual([]);
   });
 
+  test("record.emotions.38: deleting an emotion over MCP is refused without the confirmation and done with it", async () => {
+    const p = await person(api, boss, "mc8");
+    const token = await issued(p.cookie, "write");
+    const id = `emo_${uuid7()}`;
+    await as(api, p.cookie).write("POST", "/v1/emotions", {
+      id,
+      name: "몽글몽글",
+      emoji: "🫧",
+      today: TODAY,
+    });
+    const listed = async () =>
+      (await as(api, p.cookie).get("/v1/emotions")).body.data.items.find(
+        (each: { id: string }) => each.id === id,
+      );
+    const bare = await tool(token.secret, "record", "emotions.delete", {
+      id,
+      today: TODAY,
+      operation: uuid7(),
+    });
+    expect(bare.isError).toBe(true);
+    expect(bare.document.error).toMatchObject({ code: "INPUT_INVALID", field: "/confirm" });
+    expect((await listed())?.deleted).toBeUndefined();
+    const confirmed = await tool(token.secret, "record", "emotions.delete", {
+      id,
+      today: TODAY,
+      operation: uuid7(),
+      confirm: true,
+    });
+    expect(confirmed.document.ok).toBe(true);
+    expect(await listed()).toMatchObject({ name: "몽글몽글", deleted: true });
+  });
+
   test("mcp.records.07: a wrong operation is told what the operations are, and nothing of the server's inside is in an answer", async () => {
     const p = await person(api, boss, "mc4");
     const token = await issued(p.cookie, "write");

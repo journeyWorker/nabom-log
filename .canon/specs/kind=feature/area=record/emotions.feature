@@ -217,3 +217,173 @@ Feature: 감정 여섯 개 더
     Given 불안함과 피곤함과 무념무상의 타일 색이 있다
     When 색을 OKLab으로 잰다
     Then 불안함은 피곤함과도 무념무상의 회색과도 0.015 넘게 떨어져 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:03Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more-2.F1
+  @record.emotions.22
+  Scenario: 감정을 더한 적 없는 계정은 열여섯 개이고 기분좋음이 열다섯째 그럭저럭괜찮음이 열여섯째이며 기분좋음을 고르면 그날의 대표 감정이 된다
+    Given 감정을 더한 적 없는 계정이다
+    When 감정 목록을 읽고 기분좋음을 오늘의 감정으로 고른다
+    Then 열여섯 개가 1부터 16까지 서고 열다섯째가 기분좋음, 열여섯째가 그럭저럭괜찮음이며 둘 다 표정 그림 감정이고 오늘의 감정이 기분좋음이다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:11Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more-2.F1
+  @record.emotions.23
+  Scenario: 돌아보기 감정 단계에 표정 그림 열여섯 개가 있고 기분좋음을 고르면 오늘 칸에 emotion-cell-15 얼굴이 있다
+    Given 감정을 더한 적 없는 계정으로 하루 돌아보기의 감정 단계를 연다
+    When 기분좋음을 골라 이 감정으로를 누르고 달력을 연다
+    Then 고르는 곳의 열여섯 개가 모두 그림이고 열다섯째가 기분좋음 그림이며 오늘 칸에 emotion-cell-15 얼굴이 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:16Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F1
+  @record.emotions.24
+  Scenario: 새 둘의 큰 얼굴과 칸용 머리가 기존 열넷과 같은 크기와 모양이고 새 두 타일은 빛과 어둠 모두 다른 타일과 OKLab 0.0158 이상 떨어져 있다
+    Given 앱이 그리는 감정 얼굴 목록과 타일 색이 있다
+    When 열여섯 개의 큰 얼굴과 칸용 머리 파일을 읽고 타일 색을 OKLab으로 잰다
+    Then 모두 투명한 모서리의 WebP이고 큰 얼굴은 256×256, 칸용은 96×96으로 목록 차례대로 있으며 새 두 타일은 빛과 어둠 모두 다른 타일과 0.0158 이상 떨어져 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:21Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F2
+  @record.emotions.25
+  Scenario: 이미 쓰던 계정의 순서 숨김 이름은 그대로이고 새 둘은 그때 있던 모든 감정 뒤에 선다
+    Given 새 둘이 나오기 전에 설렘을 맨 위로 옮기고 뿌듯함을 뿌듯으로 고치고 피곤함을 숨긴 계정, #79 전에 산책과 카페를 더한 계정, #79 뒤에 몽글몽글을 더한 계정이 있다
+    When 각 계정의 감정 목록을 읽는다
+    Then 차례와 숨김과 이름이 그대로이고 새 둘은 각각 맨 끝(17·18, 16·17)에 서며 숨긴 피곤함은 고를 수 없다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:26Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:edge
+  @flow:emotion-more-2.F2
+  @record.emotions.26
+  Scenario: 기분좋음을 이미 더한 계정에는 기분좋음이 둘 있고 둘 다 고를 수 있으며 새 둘이 나오기 전의 기록을 다시 접어도 저장된 줄과 같다
+    Given 기분좋음을 이미 더한 계정이 있고 새 둘이 나오기 전의 일지가 있다
+    When 감정 목록을 읽고 두 기분좋음을 고르며 그 일지를 처음부터 다시 접는다
+    Then 기분좋음이 둘이고 둘 다 오늘의 감정이 될 수 있으며 다시 접은 목록이 저장된 줄이 주는 목록과 같다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:31Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F3
+  @record.emotions.27
+  Scenario: 그럭저럭괜찮음은 숨기고 다시 보이고 이름을 고치며 양식에 이모지 칸과 삭제가 없고 아홉 자 이름은 저장되지 않는다
+    Given 그럭저럭괜찮음을 남긴 지난 날이 있는 계정이다
+    When 그럭저럭괜찮음을 숨겼다가 다시 보이고 그럭저럭으로 고치고 감정 관리에서 그 양식을 열며 기분좋음의 이름을 아홉 자로 적는다
+    Then 숨긴 동안은 고를 수 없고 다시 보이면 고를 수 있으며 지난 날도 그럭저럭이고 양식에 이모지 칸과 삭제가 없고 아홉 자 이름은 저장되지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:37Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more-2.F4
+  @record.emotions.28
+  Scenario: 더한 감정을 삭제하면 목록 읽기에 삭제 표시로 남고 다시 고르거나 고치거나 숨길 수 없으며 두 번 삭제해도 바뀌는 것이 없다
+    Given 몽글몽글 🫧을 더하고 지난 날에 남긴 계정이다
+    When 몽글몽글을 삭제하고 다시 고르고 고치고 숨기고 다시 보이고 한 번 더 삭제한다
+    Then 목록 읽기에 삭제 표시로 남고 감정 관리 목록에는 없으며 지난 날은 몽글몽글이고 고르기와 고치기와 숨기기와 다시 보이기는 목록에 없는 감정으로 거절되며 두 번째 삭제는 바뀌는 것이 없다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:42Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F4
+  @record.emotions.29
+  Scenario: 기본 감정의 삭제는 서버가 거절하고 숨긴 더한 감정은 삭제된다
+    Given 감정을 더한 적 없는 계정과 산책을 더해 숨긴 계정이다
+    When 설렘과 기분좋음을 삭제하고 숨긴 산책을 삭제한다
+    Then 기본 감정의 삭제는 EMOTION_CONFLICT로 거절되어 목록이 그대로이고 숨긴 산책은 삭제된다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:47Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:edge
+  @flow:emotion-more-2.F4
+  @record.emotions.30
+  Scenario: 산책을 삭제해도 카페와 새 감정들의 차례는 그대로이고 같은 이름으로 다시 더하면 끝에 새 감정이 선다
+    Given #79 전에 산책(9)과 카페(10)를 더하고 산책을 지난 날에 남긴 계정이다
+    When 산책을 삭제하고 같은 이름과 이모지로 산책을 다시 더한다
+    Then 카페와 #79의 여섯과 새 둘의 차례가 그대로이고 새 산책은 맨 끝의 다른 감정이며 지난 날은 처음 산책을 가리킨다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:51Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more-2.F4
+  @record.emotions.31
+  Scenario: 감정 관리에서 몽글몽글을 삭제하면 확인 창이 묻고 삭제를 고르면 목록과 고르는 곳에서 빠지며 알림이 뜨고 초점이 아래 줄로 간다
+    Given 몽글몽글을 더한 계정으로 감정 관리를 연다
+    When 몽글몽글을 열어 삭제를 누르고 확인 창에서 삭제를 고른다
+    Then 확인 창이 '몽글몽글' 삭제를 묻고, 고른 뒤 목록과 돌아보기의 고르는 곳에서 몽글몽글이 빠지고 삭제했다는 알림이 뜨며 초점이 아래 줄에 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:33:56Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F4
+  @record.emotions.32
+  Scenario: 삭제 확인 창에서 취소나 Esc나 뒤로가기를 고르면 양식과 적던 이름이 그대로이고 이름을 고치던 중 삭제하면 나가기를 묻지 않고 저장된 이름으로 묻는다
+    Given 몽글몽글을 더한 계정으로 감정 관리에서 몽글몽글을 연다
+    When 확인 창을 취소, Esc, 뒤로가기로 닫고, 이름을 고치던 중 삭제를 확정한다
+    Then 닫으면 양식과 적던 이름이 그대로이고 몽글몽글이 남으며, 이름을 고치던 중에도 확인 창은 저장된 이름으로 묻고 삭제 뒤 나가기를 묻지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:34:01Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:happy
+  @flow:emotion-more-2.F5
+  @record.emotions.33
+  Scenario: 삭제한 감정을 남긴 날은 그대로이고 그 달의 감정 분포가 날 수를 세며 내보낸 파일을 가져와도 삭제가 그대로다
+    Given 몽글몽글을 사흘 남긴 계정이다
+    When 몽글몽글을 삭제하고 그 달의 숫자를 읽고 내보낸 파일을 새 계정에 가져온다
+    Then 사흘이 몽글몽글이고 그 달의 감정 분포에 몽글몽글이 날 수 3이며 가져온 계정에서도 몽글몽글은 삭제된 채 사흘에 남는다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:34:06Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:edge
+  @flow:emotion-more-2.F5
+  @record.emotions.34
+  Scenario: 오늘의 감정이 삭제한 감정이면 돌아보기에 남아 감정 빼기로 뺄 수 있고 뺀 뒤에는 고르는 곳에 없다
+    Given 오늘의 감정이 몽글몽글인데 몽글몽글이 삭제된 계정으로 돌아보기의 감정 단계를 연다
+    When 고르는 곳을 보고 감정 빼기를 누른 뒤 다시 본다
+    Then 처음에는 몽글몽글이 고르는 곳에 있고 감정 빼기 뒤에는 고르는 곳에 없다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:34:11Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F5
+  @record.emotions.35
+  Scenario: 삭제한 감정을 남긴 달의 성장 탭 감정 분포에 그 이모지와 날 수가 있고 카드가 읽는 중으로 멈추지 않는다
+    Given 몽글몽글을 이틀 남기고 삭제한 계정으로 성장 탭을 연다
+    When 그 달의 감정 분포 카드를 본다
+    Then 🫧와 몽글몽글과 날 수 2가 있고 카드가 읽는 중으로 남지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:34:16Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F6
+  @record.emotions.36
+  Scenario: 삭제를 모르는 사본이 삭제한 감정을 고르면 서버가 목록에 없는 감정으로 거절하고 반영하지 못한 기록에 이유가 남는다
+    Given 몽글몽글을 삭제한 계정이고 앱에 삭제를 모르는 사본이 있다
+    When 그 사본으로 몽글몽글을 하루의 감정으로 고른다
+    Then 서버가 EMOTION_NOT_FOUND로 거절하고 그날은 비어 있으며 반영하지 못한 기록이 목록에 없는 감정이라 원래대로 돌렸다고 말한다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:34:21Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F6
+  @record.emotions.37
+  Scenario: 계약 12의 앱은 거절되어 새 앱을 받고 기기의 읽기 사본 버전은 13이다
+    Given 몽글몽글을 삭제한 계정이다
+    When 계약 12와 13의 앱이 감정 목록을 읽는다
+    Then 12는 CLIENT_UNSUPPORTED로 거절되고 13은 삭제 표시가 붙은 목록을 읽으며 기기의 읽기 사본 버전은 13이다
+
+  # canon: {"schema":1,"at":"2026-12-03T03:34:26Z","actor":{"agent_id":"Brief81","role":"implementer","session_id":"emotion-more-2"}}
+  @subject:record
+  @case:failure
+  @flow:emotion-more-2.F4
+  @record.emotions.38
+  Scenario: MCP의 감정 삭제는 확인 없이 거절되고 확인과 함께 보내면 삭제된다
+    Given 몽글몽글을 더한 계정과 쓰기 접근 키가 있다
+    When MCP의 record 도구로 emotions.delete를 확인 없이 보내고 확인과 함께 다시 보낸다
+    Then 확인 없는 것은 /confirm 입력 오류로 거절되어 몽글몽글이 남고 확인과 함께 보낸 것은 삭제한다

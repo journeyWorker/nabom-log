@@ -33,18 +33,18 @@ const moodOf = () => mockState().record.days.find((each) => each.day === today)?
 const faces = () => screen.findByRole("radiogroup", { name: m.record_mood_group() });
 const joyRadio = async () =>
   within(await faces()).getByRole("radio", {
-    name: m.record_face_option({ name: "즐거움", total: 14, n: 9 }),
+    name: m.record_face_option({ name: "즐거움", total: 16, n: 9 }),
   });
 
 scenario(
   "record.emotions.02",
-  "the choice has fourteen faces, 즐거움 ninth as Ttottungi's face, and 즐거움 chosen is the face of today's cell",
+  "the choice has every drawn face (the two of #81 after the six), 즐거움 ninth as Ttottungi's face, and 즐거움 chosen is the face of today's cell",
   async () => {
     serverIs({ empty: true });
     const { user } = await openApp(`/day/${today}/review`);
     const radios = within(await faces()).getAllByRole("radio");
-    expect(radios).toHaveLength(14);
-    // every one of the fourteen is a drawn face, none an emoji in a circle
+    expect(radios).toHaveLength(16);
+    // every one of them is a drawn face, none an emoji in a circle
     for (const radio of radios) expect(radio.querySelector("img")).not.toBeNull();
     const joy = await joyRadio();
     expect(joy.querySelector("img")?.getAttribute("src")).toContain("emotion-9.");

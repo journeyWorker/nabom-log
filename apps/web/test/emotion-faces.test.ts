@@ -18,8 +18,9 @@ const canvasOf = (file: string) => {
 
 describe("emotion-more F1: the pictures of the six", () => {
   test("record.emotions.04: the six faces are drawn the way the eight are: a 256px round face with clear corners and a 96px head for a cell, in the order of the list", () => {
-    expect(emotionFaces).toHaveLength(14);
-    expect(emotionCellFaces).toHaveLength(14);
+    // the two of #81 follow them (record.emotions.24)
+    expect(emotionFaces).toHaveLength(16);
+    expect(emotionCellFaces).toHaveLength(16);
     for (let n = 1; n <= 14; n += 1) {
       expect(emotionFaces[n - 1]).toMatch(new RegExp(`emotion-${n}\\.webp`));
       expect(emotionCellFaces[n - 1]).toMatch(new RegExp(`emotion-cell-${n}\\.webp`));

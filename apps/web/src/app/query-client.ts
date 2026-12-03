@@ -81,6 +81,9 @@ const KEPT_READS: ReadonlySet<string> = new Set([
 const isKept = (query: Query): boolean =>
   KEPT_READS.has(String(query.queryKey[0])) && Date.now() - query.state.dataUpdatedAt <= KEEP_FOR;
 
+/* what keeps the reads now: a restore made again (a test opening the app again in one process) stops it first */
+let keeping: { readonly stop: () => void } | undefined;
+
 /**
  * Brings the last reads back from the device before the first screen asks for them, then keeps saving: each read that
  * lands is put in its row, the reads that did not change are not written again (`persist.ts`). What the copy may be used
@@ -97,11 +100,20 @@ export const restoreQueryCache = async (): Promise<void> => {
     void queryClient.invalidateQueries({ queryKey: [whoami.name], refetchType: "none" });
     askBehindJournal(queryClient);
   }
+  keeping?.stop();
   const kept = keepReadsOnDevice(queryClient, isKept);
   // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what changed is saved now
   const saveNow = (): void => void kept.saveNow();
-  document.addEventListener("visibilitychange", () => {
+  const hidden = (): void => {
     if (document.visibilityState === "hidden") saveNow();
-  });
+  };
+  document.addEventListener("visibilitychange", hidden);
   window.addEventListener("pagehide", saveNow);
+  keeping = {
+    stop: () => {
+      kept.stop();
+      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("pagehide", saveNow);
+    },
+  };
 };

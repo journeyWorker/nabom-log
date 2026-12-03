@@ -6,7 +6,9 @@
  * A draft is one record of the page's fields, written as JSON text under the key `page:<page>` of the person who
  * wrote it. It is written once the typing has rested, and again when the page goes. It is not kept while the fields
  * are the same as they were when the page opened (nothing was written), it goes when the page saves or the person
- * drops it, and a text that cannot be read as the page's record is no draft: it is cleared.
+ * drops it, and a text that cannot be read as the page's record is no draft: it is cleared. From the moment something is
+ * typed until the device has it, the keeping is one piece of work handed to `hold` (`holdWhile`): a page that is drawn
+ * again by itself waits for it, and what was typed is not cut by the reload (D82, code review 2026.12.04-1 arch-041-02).
  */
 import { Result, Schema } from "effect";
 
@@ -43,6 +45,7 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   page,
   schema,
   delay = PAGE_DRAFT_AFTER_MS,
+  hold = () => undefined,
 }: {
   readonly store: DraftStore;
   readonly owner: string;
@@ -50,6 +53,8 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   readonly page: string;
   readonly schema: Schema.Codec<T, unknown>;
   readonly delay?: number;
+  /** Takes the keeping, from what is typed until the device has it, as work in flight (`holdWhile`). */
+  readonly hold?: (work: Promise<void>) => void;
 }): PageDraftKeeper<T> => {
   const key = pageDraftKey(page);
   const text = Schema.fromJsonString(schema);
@@ -59,10 +64,23 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   let waiting: string | null | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let finished = false;
+  /* the end of the work handed to `hold` for what waits and its write: called once the device has it */
+  let held: (() => void) | undefined;
+
+  const holding = (): void => {
+    if (held !== undefined) return;
+    const { promise, resolve } = Promise.withResolvers<void>();
+    held = resolve;
+    hold(promise);
+  };
 
   /* a draft is best effort: a store that cannot be reached loses the draft, it does not stop the page */
-  // failure-policy: the draft of a page is a convenience; an unreachable device store must not block typing or leaving
-  const settle = (done: Promise<void>): void => void done.catch(() => undefined);
+  const settle = (done: Promise<void>): void => {
+    const end = held;
+    held = undefined;
+    // failure-policy: the draft of a page is a convenience; an unreachable device store must not block typing or leaving
+    void done.catch(() => undefined).finally(() => end?.());
+  };
 
   const write = (): void => {
     clearTimeout(timer);
@@ -85,7 +103,8 @@ export const createPageDraftKeeper = <T extends DraftFields>({
       const read = decode(row.text);
       const same = Result.isSuccess(read) && sameFields(encode(read.success), encode(initial));
       if (Result.isSuccess(read) && !same) return read.success;
-      settle(store.clear(owner, key));
+      // failure-policy: a draft that is no draft stays on the device until the next one is written over it
+      void store.clear(owner, key).catch(() => undefined);
       return undefined;
     },
     keep: (value, initial) => {
@@ -97,6 +116,7 @@ export const createPageDraftKeeper = <T extends DraftFields>({
       waiting = sameFields(now, first) ? null : now.success;
       clearTimeout(timer);
       timer = setTimeout(write, delay);
+      holding();
     },
     flush: write,
     drop: () => {

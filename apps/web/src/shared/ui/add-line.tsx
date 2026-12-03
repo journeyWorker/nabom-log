@@ -26,18 +26,15 @@ const TITLE_MAX = 100;
  * lines a read brings (another device, a list the device kept from before) put it there at once, so it never passes
  * over a line already drawn (QA 2026.12.02-7 P3-1). What is left on the line is kept on the device (`draft`, the screen's
  * `useLineDraft` under the list's own name), so the page drawn again by itself (a new build, D82) or a closed app has it
- * back (QA 2026.12.03-9 P2-3).
+ * back (QA 2026.12.03-9 P2-3); it is written at once as the field is left and as a line is written. The line of another
+ * list (another day opened in the same page) is another line: what was typed, its slide and an answer still to come for
+ * a title written there stay with the list they were of (code review 2026.12.04-1 arch-041-01).
  */
-export function AddLine({
-  label,
-  draft,
-  rows,
-  onAdd,
-  onType,
-  error,
-  maxLength = TITLE_MAX,
-  className,
-}: {
+export function AddLine(props: AddLineProps) {
+  return <WritingLine key={props.draft.line} {...props} />;
+}
+
+interface AddLineProps {
   /** The name of the field for a reader, and what stands in it while it is empty. */
   readonly label: string;
   /** The line's words kept on the device under the list's own name (`useLineDraft("day:2026-12-03")`). */
@@ -48,7 +45,18 @@ export function AddLine({
   readonly error?: string | undefined;
   readonly maxLength?: number;
   readonly className?: string;
-}) {
+}
+
+function WritingLine({
+  label,
+  draft,
+  rows,
+  onAdd,
+  onType,
+  error,
+  maxLength = TITLE_MAX,
+  className,
+}: AddLineProps) {
   const [title, setTitle] = useState("");
   /* the words the device kept are put on the line once, when it answers, unless something was typed before it did */
   const [filled, setFilled] = useState(false);
@@ -82,6 +90,7 @@ export function AddLine({
     /* the field is empty at once, so the next title can be typed while the line is put on the device */
     setTitle("");
     draft.keep("");
+    draft.flush();
     setWrote(true);
     void Promise.resolve(onAdd(trimmed)).then((added) => {
       if (added) return;
@@ -103,6 +112,7 @@ export function AddLine({
     >
       <label
         ref={line}
+        onBlur={() => draft.flush()}
         onKeyDown={(press) => {
           if (press.key !== "Enter" || press.nativeEvent.isComposing) return;
           press.preventDefault();

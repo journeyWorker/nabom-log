@@ -44,14 +44,17 @@ interface RunningWorker {
   dispose(): Promise<void>;
 }
 
-/** How a browser asks: a page opened by its address (`navigate`), a script a page or a service worker loads, a `fetch`. */
-type Mode = "navigate" | "no-cors" | "cors";
+/**
+ * How a browser asks: a page opened by its address (`navigate`), a script a page or a service worker loads, a `fetch`;
+ * `none`: a browser that says nothing of it (an address with no HTTPS, an old in-app web view), which says what it takes.
+ */
+type Mode = "navigate" | "no-cors" | "cors" | "none";
 
 for (const [name, entry, env] of [
   ["the dev Worker", "src/main-qa.ts", undefined],
   ["the production Worker", "src/main.ts", "production"],
 ] as const)
-  describe(`app.pwa.20: ${name} answers a path its build does not have`, () => {
+  describe(`${name}: the build's files, the app's page and the server's paths`, () => {
     let worker: RunningWorker | undefined;
     beforeAll(async () => {
       worker = await unstable_startWorker({
@@ -75,14 +78,19 @@ for (const [name, entry, env] of [
     });
 
     /* `fetch` sets `Sec-Fetch-Mode` itself (`cors`), as a browser does for a script's `fetch`: the browser's other requests are written out as it sends them */
-    const ask = async (path: string, mode: Mode) => {
+    const ask = async (
+      path: string,
+      mode: Mode,
+      { method = "GET", accept = mode === "navigate" ? "text/html" : "*/*" } = {},
+    ) => {
       if (worker === undefined) throw new Error("the Worker did not start");
       const url = new URL(path, await worker.url).href;
       return new Promise<{ status: number; type: string; body: string }>((done, fail) => {
         const asked = request(
           url,
           {
-            headers: { "sec-fetch-mode": mode, accept: mode === "navigate" ? "text/html" : "*/*" },
+            method,
+            headers: mode === "none" ? { accept } : { "sec-fetch-mode": mode, accept },
           },
           (response) => {
             let body = "";
@@ -143,5 +151,45 @@ for (const [name, entry, env] of [
       const unknown = await ask("/v1/no-such-route", "navigate");
       expect(unknown.status).toBe(404);
       expect(unknown.type).toContain("application/json");
+    });
+
+    test("app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app's page", async () => {
+      for (const path of ["/day", "/day/2026-12-03", "/login", "/someday/write/schedule"]) {
+        const page = await ask(path, "none", {
+          accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+        });
+        expect({ path, status: page.status }).toEqual({ path, status: 200 });
+        expect(page.type).toContain("text/html");
+        expect(page.body).toBe(PAGE);
+      }
+    });
+
+    test("app.pwa.26: HEAD of a screen is the app's page, with no body, whether or not the browser says it navigates", async () => {
+      for (const mode of ["navigate", "none"] as const) {
+        const head = await ask("/day/2026-12-03", mode, { method: "HEAD", accept: "text/html" });
+        expect({ mode, status: head.status }).toEqual({ mode, status: 200 });
+        expect(head.type).toContain("text/html");
+        expect(head.body).toBe("");
+      }
+    });
+
+    test("app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script", async () => {
+      const asked = [
+        ["/assets/index-gone.js", "none", "text/html"],
+        ["/version.json", "none", "text/html"],
+        ["/day/2026-12-03", "none", "*/*"],
+        ["/day/2026-12-03", "cors", "text/html"],
+        ["/day/2026-12-03", "no-cors", "text/html"],
+      ] as const;
+      for (const [path, mode, accept] of asked) {
+        const gone = await ask(path, mode, { accept });
+        expect({ path, mode, accept, status: gone.status }).toEqual({
+          path,
+          mode,
+          accept,
+          status: 404,
+        });
+        expect(gone.body).not.toContain(PAGE);
+      }
     });
   });

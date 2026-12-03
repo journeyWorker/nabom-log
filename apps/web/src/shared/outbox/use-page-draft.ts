@@ -17,8 +17,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Schema } from "effect";
 import { useViewer } from "../auth/viewer.ts";
+import { holdWhile } from "../pwa/index.ts";
 import { clearDraft, loadDraft, saveDraft } from "./drafts.ts";
 import { createPageDraftKeeper, pageDraftKey, type DraftFields } from "./page-draft.ts";
+
+/* a page drawn again by itself waits for what is being kept (`in-flight.ts`) */
+const holdDraft = (work: Promise<void>): void => void holdWhile(work);
 
 export interface PageDraft<T extends DraftFields> {
   /** The device has been asked for the draft: only now is `value` the page's fields. */
@@ -27,10 +31,15 @@ export interface PageDraft<T extends DraftFields> {
   readonly value: T;
   /** The page opened on a draft of an earlier visit, and nothing was typed since: the page says so (`DraftNote`). */
   readonly restored: boolean;
-  /** Changes some fields; the draft is written once the typing rests, and when the page goes. */
+  /**
+   * Changes some fields; the draft is written once the typing rests, and when the page goes. Fields changed before the
+   * device answered (`ready`) are put over what it had.
+   */
   readonly patch: (fields: Partial<T>) => void;
   /** Puts the fields back to `initial` and lets go of the draft (what is typed after is kept as usual). */
   readonly revert: () => void;
+  /** Writes at once what waits to be written (the field is left, a line was written). */
+  readonly flush: () => void;
   /** The page is done with the draft (saved, or dropped on purpose): it is cleared and nothing is written after. */
   readonly discard: () => void;
 }
@@ -66,8 +75,16 @@ export const usePageDraft = <T extends DraftFields>({
   const viewerKnown = viewer.status !== "pending";
   const id = `${owner ?? ""}\u0000${pageDraftKey(page)}`;
   const [held, setHeld] = useState<Held<T> | undefined>(undefined);
-  const latest = useRef({ initial, handed, held });
-  latest.current = { initial, handed, held: latest.current.held };
+  const latest = useRef<{
+    initial: T;
+    handed: Partial<T> | undefined;
+    held: Held<T> | undefined;
+    id: string;
+    /** Fields typed on this page before the device answered: put over what it had. */
+    early: Partial<T> | undefined;
+  }>({ initial, handed, held, id, early: undefined });
+  if (latest.current.id !== id) latest.current.early = undefined;
+  latest.current = { ...latest.current, initial, handed, id };
 
   const keeper = useMemo(
     () =>
@@ -78,22 +95,24 @@ export const usePageDraft = <T extends DraftFields>({
             owner,
             page,
             schema,
+            hold: holdDraft,
           }),
     [owner, page, schema],
   );
 
-  /* the draft of this person on this page, or `initial`, with what the page was handed typed over it: the page draws its fields after this, not before */
+  /* the draft of this person on this page, or `initial`, with what the page was handed, and what was typed before the device answered, over it: the page draws its fields after this, not before */
   useEffect(() => {
     const open = (found: T | undefined): void => {
-      const given = latest.current.handed;
+      const over = { ...latest.current.handed, ...latest.current.early };
+      latest.current.early = undefined;
       const base = found ?? latest.current.initial;
-      const opened =
-        given === undefined
-          ? { id, value: base, restored: found !== undefined }
-          : { id, value: { ...base, ...given }, restored: false };
+      const typed = Object.keys(over).length > 0;
+      const opened = typed
+        ? { id, value: { ...base, ...over }, restored: false }
+        : { id, value: base, restored: found !== undefined };
       latest.current.held = opened;
       setHeld(opened);
-      if (given !== undefined) keeper?.keep(opened.value, latest.current.initial);
+      if (typed) keeper?.keep(opened.value, latest.current.initial);
     };
     if (keeper === undefined) {
       if (viewerKnown) open(undefined);
@@ -129,8 +148,13 @@ export const usePageDraft = <T extends DraftFields>({
     value: ready ? held.value : initial,
     restored: ready && held.restored,
     patch: (fields) => {
+      /* a page of before (another list, another person) is not this one: what it hands now is not kept for this */
+      if (latest.current.id !== id) return;
       const now = latest.current.held;
-      if (now?.id !== id) return;
+      if (now?.id !== id) {
+        latest.current.early = { ...latest.current.early, ...fields };
+        return;
+      }
       const next = { id, value: { ...now.value, ...fields }, restored: false };
       latest.current.held = next;
       setHeld(next);
@@ -145,6 +169,7 @@ export const usePageDraft = <T extends DraftFields>({
       /* the fields are `initial` again: the keeper clears what the device holds, and keeps what is typed after */
       keeper?.keep(next.value, latest.current.initial);
     },
+    flush: () => keeper?.flush(),
     discard: () => keeper?.drop(),
   };
 };

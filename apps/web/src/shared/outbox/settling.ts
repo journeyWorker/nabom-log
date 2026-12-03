@@ -31,15 +31,43 @@ const asked = new WeakMap<object, Try>();
 const held = new WeakMap<object, number>();
 const heldAt = new WeakMap<object, number>();
 let rows: ReadonlyArray<AppliedRow> = [];
+/* the screens: told of every change of what they draw (a write kept or let go, a read landed) */
 const listeners = new Set<() => void>();
 const notify = (): void => {
   for (const listener of listeners) listener();
 };
 
+/** What changed of the writes kept: the ones kept, and the ones let go. */
+export interface AppliedChange {
+  readonly kept: ReadonlyArray<AppliedRow>;
+  readonly gone: ReadonlyArray<AppliedRow>;
+}
+/* the device's copy of them (`persist.ts`): told of the writes only, and only of what changed */
+const appliedListeners = new Set<(change: AppliedChange) => void>();
+const tell = (change: AppliedChange): void => {
+  for (const listener of appliedListeners) listener(change);
+};
+
+const keep = (row: OutboxRow): AppliedRow => {
+  last += 1;
+  return { ...row, appliedIn: last };
+};
+
 /** Keeps `row`, which the server has just applied: every read asked from now on has it. */
 export const holdApplied = (row: OutboxRow): void => {
-  last += 1;
-  rows = [...rows, { ...row, appliedIn: last }];
+  const kept = keep(row);
+  rows = [...rows, kept];
+  notify();
+  tell({ kept: [kept], gone: [] });
+};
+
+/**
+ * Keeps `brought`, the writes the device kept for the reads it brought back (`persist.ts`), in their order: every read
+ * asked from now on has them. The device has them already, and is not told of them.
+ */
+export const holdBroughtBack = (brought: ReadonlyArray<OutboxRow>): void => {
+  if (brought.length === 0) return;
+  rows = [...rows, ...brought.map(keep)];
   notify();
 };
 
@@ -87,10 +115,12 @@ export const appliedRows = (): ReadonlyArray<AppliedRow> => rows;
 
 /** Lets go of the writes `reflected` says every read already has. */
 export const releaseApplied = (reflected: (row: AppliedRow) => boolean): void => {
-  const kept = rows.filter((row) => !reflected(row));
-  if (kept.length === rows.length) return;
-  rows = kept;
+  const gone = rows.filter(reflected);
+  if (gone.length === 0) return;
+  const going = new Set(gone);
+  rows = rows.filter((row) => !going.has(row));
   notify();
+  tell({ kept: [], gone });
 };
 
 const subscribe = (listener: () => void): (() => void) => {
@@ -98,8 +128,14 @@ const subscribe = (listener: () => void): (() => void) => {
   return () => listeners.delete(listener);
 };
 
-/** `listener` is called each time the writes kept change: one is kept, or let go (the device keeps a copy of them, `persist.ts`). */
-export const onAppliedChange = subscribe;
+/**
+ * `listener` is told each time writes are kept or let go, with what changed (the device keeps a copy of them,
+ * `persist.ts`); never when a read lands, which changes none of them. Returns the way to stop.
+ */
+export const onAppliedChange = (listener: (change: AppliedChange) => void): (() => void) => {
+  appliedListeners.add(listener);
+  return () => void appliedListeners.delete(listener);
+};
 
 /**
  * Where the oldest of the reads of `reads` (their query keys) was asked, in the order of this page's reads and writes:

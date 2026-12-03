@@ -227,8 +227,8 @@ Feature: app pwa
   @flow:pwa-install.F4
   @app.pwa.22
   Scenario: 화면이 스스로 다시 그려져도 적는 줄에 남겨 둔 글은 그대로 있다
-    Given 하루의 일정 추가 줄에 글을 적고 올리지 않은 채 줄을 떠났다
-    When 앱이 화면을 다시 그린다(서버가 옛 빌드를 거절했을 때처럼)
+    Given 하루의 일정 추가 줄에 글을 적고 올리지 않았다
+    When 줄을 떠나자마자 앱이 화면을 다시 그린다(새 빌드가 기다리고 있을 때, 서버가 옛 빌드를 거절했을 때처럼 기기에 남기는 중인 것이 끝나기만 기다리고)
     Then 다시 그려진 하루의 일정 추가 줄에 그 글이 그대로 있다
 
   # canon: {"schema":1,"at":"2026-12-03T14:20:33Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}

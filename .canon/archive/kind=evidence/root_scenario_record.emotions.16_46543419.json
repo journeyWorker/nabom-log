@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "FaceShrink",
+    "role": "implementer",
+    "session_id": "face-shrink"
+  },
+  "at": "2026-12-03T08:54:02.753234Z",
+  "attachments": [
+    {
+      "case": "record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone > record.emotions.16: at 384×854 with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/face-shrink/emotions16-red.xml",
+      "sha256": "688994fc703a9c099dfdf0eb6f3e37b001d6e524cbd7897e5cc76af8ce218132"
+    },
+    {
+      "case": "record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone > record.emotions.16: at 411×866 with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/face-shrink/emotions16-red.xml",
+      "sha256": "688994fc703a9c099dfdf0eb6f3e37b001d6e524cbd7897e5cc76af8ce218132"
+    },
+    {
+      "case": "record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone > record.emotions.16: at 390×844 with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/face-shrink/emotions16-red.xml",
+      "sha256": "688994fc703a9c099dfdf0eb6f3e37b001d6e524cbd7897e5cc76af8ce218132"
+    }
+  ],
+  "code_tree": "69cb45602ae42b8e4f463ac6690f9f70d1d1de90",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/face-shrink/emotions16-red.xml"
+  },
+  "evidence_note": {
+    "summary": "red: record.emotions.16 at 384×854, 411×866 and 390×844 on main bd46e543 before the big face shrinks (871 > 775, 787, 765)"
+  },
+  "evidence_sha": "bd46e543510c2b353dab128406d114854f7a9e41",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 69,
+  "scenario_id": "record.emotions.16",
+  "schema": 1,
+  "staging_id": "9dfc0dab",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

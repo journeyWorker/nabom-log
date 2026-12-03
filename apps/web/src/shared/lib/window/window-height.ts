@@ -22,9 +22,10 @@
  * else (a call's pop-up, a split screen), which is the keyboard as far as the window can tell, and once the field lets
  * go of the focus no resize may ever come. While the keyboard goes the window is still lowered by it, on its way back
  * (Android Chrome tells it at 375 and then at 659): that is not the window's own height (a phone upright would be short
- * for a moment). So once the keyboard is told down the window settles: it is its own height again when it is no longer
- * lower, or when it has stood as it is for `SETTLE_MS` (the keyboard did not lower it: the call's pop-up stays), unless a
- * field takes the focus first.
+ * for a moment). So once the field lets go the window settles: the keyboard is still up, and the window keeps its own
+ * height, until it is no longer lower or has stood as it is for `SETTLE_MS` (the keyboard did not lower it: the call's
+ * pop-up stays), unless a field takes the focus first. What stepped aside comes back then, not as the field lets go: the
+ * press that let it go is still under the finger, and is let go of on what it was pressed on (QA 2026.12.04-2 P2-1).
  */
 const SHORT = 480;
 
@@ -64,7 +65,8 @@ const told = new Set<() => void>();
 /** The window settling once the keyboard is told down (see above); `undefined` when it is not. */
 let settling: number | undefined;
 
-const measure = (): void => {
+/** `settled`: the window has stood as it is for `SETTLE_MS` since the keyboard was told down, and is the window's own. */
+const read = (settled: boolean): void => {
   const focused = document.activeElement;
   // a browser without the API (and jsdom) answers undefined, an old one null
   const seen = window.visualViewport ?? undefined;
@@ -73,8 +75,11 @@ const measure = (): void => {
   const zoomed = seen !== undefined && Math.abs(seen.scale - 1) > 0.01;
   /* the window's height is whole pixels and what is seen of it is told in fractions (628.95 for a window of 629): lower is a whole pixel lower */
   const lower = window.innerWidth === width && !zoomed && height - seenHeight >= 1;
-  const keyboard = lower && takesTyping(focused);
-  const settles = !keyboard && lower && (keyboardUp || settling !== undefined);
+  const typing = lower && takesTyping(focused);
+  const settles = !settled && !typing && lower && (keyboardUp || settling !== undefined);
+  /* the field let go while the window is still lower: what stepped aside stays aside until the window is back or has
+     settled, or a press that let the field go is let go of over what came back under the finger (QA 2026.12.04-2 P2-1) */
+  const keyboard = typing || settles;
   window.clearTimeout(settling);
   settling = undefined;
   const before = height;
@@ -82,7 +87,7 @@ const measure = (): void => {
   if (settles) {
     settling = window.setTimeout(() => {
       settling = undefined;
-      measure();
+      read(true);
     }, SETTLE_MS);
   } else if (!keyboard) {
     width = window.innerWidth;
@@ -96,6 +101,10 @@ const measure = (): void => {
   if (shortChanged) root.toggleAttribute("data-short", short);
   keyboardUp = keyboard;
   for (const tell of told) tell();
+};
+
+const measure = (): void => {
+  read(false);
 };
 
 /** Reads the window and follows it from now on (once); the app calls it before its first screen is drawn, so the CSS has it at the first frame. */

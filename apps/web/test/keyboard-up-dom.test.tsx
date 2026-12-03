@@ -108,6 +108,10 @@ describe("app.tabs.34: the keyboard goes with the focus", () => {
     expect(chrome.isKeyboardUp()).toBe(true);
     /* the person presses where nothing takes the focus: the field lets it go, and no element is given it */
     field().blur();
+    /* the window is still lower: what stepped aside stays aside under the finger that let the field go (QA 2026.12.04-2 P2-1) */
+    expect(chrome.isKeyboardUp()).toBe(true);
+    /* and is back once the window has stood as it is (500ms) */
+    vi.advanceTimersByTime(500);
     expect(chrome.isKeyboardUp()).toBe(false);
   });
 

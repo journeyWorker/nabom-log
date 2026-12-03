@@ -187,59 +187,61 @@ describe("app.pwa.20: a worker of a build whose file is gone is not installed", 
   }, 60_000);
 });
 
+const RETRY = `[...document.querySelectorAll("button")].find((button) => button.textContent.trim() === ${JSON.stringify(m.common_retry())})`;
+const WORKER_KEEPS_FIRST_SCRIPT = (script: string): string =>
+  `navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null).then((active) => active && ${KEPT_SCRIPTS}.then((kept) => kept.some(([path]) => path === ${JSON.stringify(script)})))`;
+
+/**
+ * The device of QA 2026.12.03-9: the app opened once (a worker active with the app's files), something the person wrote
+ * on the device (IndexedDB), and then the worker's kept answer for the first script is the app's page. The app opened
+ * again says it could not open, and offers 다시 시도.
+ */
+const openPoisoned = async (tab: Tab, origin: string): Promise<void> => {
+  await tab.goto(`${origin}/`);
+  await until(tab, APP_DRAWN, "the app drawn");
+  const script = firstScript();
+  await until(tab, WORKER_KEEPS_FIRST_SCRIPT(script), "the worker active with the app's files");
+  // what the person wrote and the server has not got is on the device (IndexedDB): it must stay
+  await tab.evaluate(`new Promise((done, fail) => {
+    const opened = indexedDB.open("nabom:kept", 1);
+    opened.onupgradeneeded = () => opened.result.createObjectStore("outbox");
+    opened.onsuccess = () => {
+      const writing = opened.result.transaction("outbox", "readwrite");
+      writing.objectStore("outbox").put("산책 가기", 1);
+      writing.oncomplete = () => { opened.result.close(); done(true); };
+      writing.onerror = fail;
+    };
+    opened.onerror = fail;
+  })`);
+  await tab.evaluate(`caches.keys().then(async (names) => {
+    for (const name of names) {
+      const cache = await caches.open(name);
+      for (const asked of await cache.keys())
+        if (new URL(asked.url).pathname === ${JSON.stringify(script)})
+          await cache.put(asked, new Response(${JSON.stringify(readFileSync(join(dist, "index.html"), "utf8"))}, { status: 200, headers: { "content-type": "text/html" } }));
+    }
+  })`);
+  await tab.goto(`${origin}/day`);
+  // read again once by itself, and still the page as a script: it says so, in words that do not blame the connection
+  await until(tab, SAYS_FAILED, "the words of a page that could not open, and 다시 시도");
+};
+
 describe("app.pwa.21: a device whose worker keeps the app's page as a script opens again with 다시 시도", () => {
   test("app.pwa.21: 다시 시도 lets go of the worker and the app's files, the app opens anew, and the device's store is kept", async () => {
     const server = await serveBuild(dist);
     const browser = await launchBrowser();
     try {
       const tab = await browser.newTab();
-      await tab.goto(`${server.origin}/`);
-      await until(tab, APP_DRAWN, "the app drawn");
+      await openPoisoned(tab, server.origin);
       const script = firstScript();
-      await until(
-        tab,
-        `navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null).then((active) => active && ${KEPT_SCRIPTS}.then((kept) => kept.some(([path]) => path === ${JSON.stringify(script)})))`,
-        "the worker active with the app's files",
-      );
-      // what the person wrote and the server has not got is on the device (IndexedDB): it must stay
-      await tab.evaluate(`new Promise((done, fail) => {
-        const opened = indexedDB.open("nabom:kept", 1);
-        opened.onupgradeneeded = () => opened.result.createObjectStore("outbox");
-        opened.onsuccess = () => {
-          const writing = opened.result.transaction("outbox", "readwrite");
-          writing.objectStore("outbox").put("산책 가기", 1);
-          writing.oncomplete = () => { opened.result.close(); done(true); };
-          writing.onerror = fail;
-        };
-        opened.onerror = fail;
-      })`);
-      // the device of QA 2026.12.03-9: the worker's kept answer for the first script is the app's page
-      await tab.evaluate(`caches.keys().then(async (names) => {
-        for (const name of names) {
-          const cache = await caches.open(name);
-          for (const asked of await cache.keys())
-            if (new URL(asked.url).pathname === ${JSON.stringify(script)})
-              await cache.put(asked, new Response(${JSON.stringify(readFileSync(join(dist, "index.html"), "utf8"))}, { status: 200, headers: { "content-type": "text/html" } }));
-        }
-      })`);
-
-      await tab.goto(`${server.origin}/day`);
-      // read again once by itself, and still the page as a script: it says so, in words that do not blame the connection
-      await until(tab, SAYS_FAILED, "the words of a page that could not open, and 다시 시도");
       const shown = await tab.evaluate<number>("performance.timeOrigin");
       await new Promise((resolve) => setTimeout(resolve, 3_000));
       expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
 
-      await tab.evaluate(
-        `[...document.querySelectorAll("button")].find((button) => button.textContent.trim() === ${JSON.stringify(m.common_retry())}).click()`,
-      );
+      await tab.evaluate(`${RETRY}.click()`);
       await until(tab, APP_DRAWN, "the app opened anew");
       // the worker is asked for again and keeps the build's own files: every script it keeps is a script
-      await until(
-        tab,
-        `navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null).then((active) => active && ${KEPT_SCRIPTS}.then((kept) => kept.some(([path]) => path === ${JSON.stringify(script)})))`,
-        "a worker active again with the app's files",
-      );
+      await until(tab, WORKER_KEEPS_FIRST_SCRIPT(script), "a worker active again with the app's files");
       const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
       expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
       expect(
@@ -258,4 +260,39 @@ describe("app.pwa.21: a device whose worker keeps the app's page as a script ope
       await server.stop();
     }
   }, 90_000);
+});
+
+describe("app.pwa.27: 다시 시도 with no connection", () => {
+  test("app.pwa.27: (QA 2026.12.04-2 P2-2, P3-1) 다시 시도 pressed with no connection keeps the card, the worker and the app's files, looks pressed and says it waits; with the connection back the app opens anew", async () => {
+    const server = await serveBuild(dist);
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await openPoisoned(tab, server.origin);
+      const script = firstScript();
+      const shown = await tab.evaluate<number>("performance.timeOrigin");
+      await tab.offline(true);
+      await tab.evaluate(`${RETRY}.click()`);
+      // nothing to wait on says the page was not let go of: the browser's own time is given to it (two seconds)
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
+      const card = await tab.evaluate<{ disabled: boolean; opacity: number; waits: boolean }>(
+        `({ disabled: ${RETRY}.disabled, opacity: Number(getComputedStyle(${RETRY}).opacity), waits: document.body.textContent.includes(${JSON.stringify(m.errors_boot_waiting())}) })`,
+      );
+      expect(card.disabled).toBe(true);
+      expect(card.opacity).toBeLessThan(1);
+      expect(card.waits).toBe(true);
+      // the worker and its files are what opens the app with no connection: they are kept
+      expect(await tab.evaluate<boolean>(WORKER_KEEPS_FIRST_SCRIPT(script))).toBe(true);
+
+      await tab.offline(false);
+      await until(tab, APP_DRAWN, "the app opened anew once the connection is back");
+      await until(tab, WORKER_KEEPS_FIRST_SCRIPT(script), "a worker active again with the app's files");
+      const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
+      expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 120_000);
 });

@@ -3,6 +3,7 @@
   "errors_load_detail": "연결이 돌아오면 한 번만 더 불러와 줄래요?",
   "errors_boot_title": "나봄로그를 열지 못했어요.",
   "errors_boot_detail": "다시 시도를 누르면 새로 열어 볼게요.",
+  "errors_boot_waiting": "연결이 돌아오면 새로 열어 볼게요.",
   "errors_title_required": "제목을 적어 주세요",
   "errors_gone": "다른 곳에서 지운 일정이라 바꿀 수 없었어요",
   "errors_same_day": "같은 날로는 미룰 수 없어요",

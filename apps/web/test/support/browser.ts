@@ -63,6 +63,8 @@ export interface Tab {
   }) => Promise<void>;
   /** The page's main thread runs `rate` times slower, as on a loaded machine or a weak phone (1: as it is). */
   readonly throttleCpu: (rate: number) => Promise<void>;
+  /** The page has no connection (`navigator.onLine` false, `offline` said) until it is given one back (`online` said). */
+  readonly offline: (off: boolean) => Promise<void>;
   /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. */
   readonly touch: (
     type: "touchStart" | "touchMove" | "touchEnd",
@@ -388,6 +390,14 @@ export const launchBrowser = async (): Promise<Browser> => {
         },
         throttleCpu: async (rate) => {
           await send("Emulation.setCPUThrottlingRate", { rate }, sessionId);
+        },
+        offline: async (off) => {
+          await send("Network.enable", {}, sessionId);
+          await send(
+            "Network.emulateNetworkConditions",
+            { offline: off, latency: 0, downloadThroughput: -1, uploadThroughput: -1 },
+            sessionId,
+          );
         },
         touch: async (type, x, y) => {
           await send("Emulation.setTouchEmulationEnabled", { enabled: true }, sessionId);

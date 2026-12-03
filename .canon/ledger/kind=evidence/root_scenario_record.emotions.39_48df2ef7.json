@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T14:33:37.271198Z",
+  "attachments": [
+    {
+      "case": "record.emotions.39: the big face keeps the size of the window without the keyboard when the line's keyboard goes > record.emotions.39: at 411×980 back from the line with the keyboard up, the tile is drawn at its size for 980 and does not change as the keyboard goes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/emotions-green-2.xml",
+      "sha256": "d7b6ebaf2b63a8127f8592a39b953ed2061906ec930bc87c34720de972b7ac83"
+    }
+  ],
+  "code_tree": "3e09d335d26eb0d3cdbdf7b837db948f0eafb094",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/emotions-green-2.xml"
+  },
+  "evidence_sha": "5674380c8d69bd66e7f6e56c153c70053ee69f9f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 82,
+  "scenario_id": "record.emotions.39",
+  "schema": 1,
+  "staging_id": "538a11d6",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

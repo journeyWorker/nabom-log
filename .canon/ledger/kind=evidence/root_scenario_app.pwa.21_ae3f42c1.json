@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T15:25:42.325616Z",
+  "attachments": [
+    {
+      "case": "app.pwa.21: a device whose worker keeps the app's page as a script opens again with 다시 시도 > app.pwa.21: 다시 시도 lets go of the worker and the app's files, the app opens anew, and the device's store is kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    }
+  ],
+  "code_tree": "6a137555c98a63a342ab307d2721729de42be483",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/e2e-full.xml"
+  },
+  "evidence_sha": "486dc3186b61600e71be809677e22f549b340f5c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 79,
+  "scenario_id": "app.pwa.21",
+  "schema": 1,
+  "staging_id": "1e349238",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

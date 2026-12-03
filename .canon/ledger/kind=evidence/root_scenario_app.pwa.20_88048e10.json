@@ -1,0 +1,101 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T15:25:29.827401Z",
+  "attachments": [
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-final.xml",
+      "sha256": "d2591279715e7daee6074a4e484f958e80a6b51dd1da9364fae00bd18c6e4f14"
+    },
+    {
+      "case": "app.pwa.20: a worker of a build whose file is gone is not installed > app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    }
+  ],
+  "code_tree": "6a137555c98a63a342ab307d2721729de42be483",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/pwa20-worker-final.xml,.evidence/qa9/e2e-full.xml"
+  },
+  "evidence_sha": "486dc3186b61600e71be809677e22f549b340f5c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 77,
+  "scenario_id": "app.pwa.20",
+  "schema": 1,
+  "staging_id": "ea82f55d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

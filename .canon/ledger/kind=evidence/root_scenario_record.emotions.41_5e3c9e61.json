@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T15:26:13.606175Z",
+  "attachments": [
+    {
+      "case": "record.emotions.41: in a wide and low window the big face stands left of the faces > record.emotions.41: at 1280×744 with sixteen emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    },
+    {
+      "case": "record.emotions.41: in a wide and low window the big face stands left of the faces > record.emotions.41: at 1440×900 with sixteen emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    }
+  ],
+  "code_tree": "6a137555c98a63a342ab307d2721729de42be483",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/e2e-full.xml"
+  },
+  "evidence_sha": "486dc3186b61600e71be809677e22f549b340f5c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 85,
+  "scenario_id": "record.emotions.41",
+  "schema": 1,
+  "staging_id": "8e0cb17f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "FaceShrink",
+    "role": "implementer",
+    "session_id": "review-038"
+  },
+  "at": "2026-12-03T10:20:13.700705Z",
+  "attachments": [
+    {
+      "case": "record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it > record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-038/emotions31-red.xml",
+      "sha256": "62427ef11633cbf5170580716674ec5f3d26bf782237088339f60965a4ffcabf"
+    },
+    {
+      "case": "record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) > record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-038/emotions31-red.xml",
+      "sha256": "62427ef11633cbf5170580716674ec5f3d26bf782237088339f60965a4ffcabf"
+    },
+    {
+      "case": "record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were > record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/review-038/emotions31-red.xml",
+      "sha256": "62427ef11633cbf5170580716674ec5f3d26bf782237088339f60965a4ffcabf"
+    }
+  ],
+  "code_tree": "cfa2b4874462439b6eb1d83dce9b5364412c7ef9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-038/emotions31-red.xml"
+  },
+  "evidence_note": {
+    "summary": "red: arch-038-01, 삭제 that the device does not keep closed the form and dropped the draft at 3a86fa97 (the act was not busy and did not wait)"
+  },
+  "evidence_sha": "3a86fa97123ccf98e4e5d4e7b56b16601637fd2e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 71,
+  "scenario_id": "record.emotions.31",
+  "schema": 1,
+  "staging_id": "a472713a",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

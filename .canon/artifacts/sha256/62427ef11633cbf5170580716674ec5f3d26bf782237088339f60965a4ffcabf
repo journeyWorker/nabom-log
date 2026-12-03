@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="9" failures="1" errors="0" time="7.862839458">
+    <testsuite name="apps/web/test/emotion-more-2-dom.test.tsx" timestamp="2026-12-03T10:15:50.281Z" hostname="journeyMac16.local" tests="9" failures="1" errors="0" skipped="6" time="7.862839458">
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today&apos;s cell &gt; record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today&apos;s cell" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved &gt; record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it &gt; record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it" time="4.414192417">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useSyncExternalStore       useSyncExternalStore
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) &gt; record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)" time="2.087820875">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were &gt; record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were" time="1.355417042">
+            <failure message="expected null to be &apos;true&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected null to be &apos;true&apos; // Object.is equality
+
+- Expected:
+&quot;true&quot;
+
++ Received:
+null
+
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:202:47
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving &gt; record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there &gt; record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting &gt; record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told &gt; record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

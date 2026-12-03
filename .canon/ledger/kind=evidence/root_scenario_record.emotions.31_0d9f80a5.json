@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "FaceShrink",
+    "role": "implementer",
+    "session_id": "review-038"
+  },
+  "at": "2026-12-03T10:25:48.063536Z",
+  "attachments": [
+    {
+      "case": "record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it > record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-038/unit-green-1.xml",
+      "sha256": "6471c41196cfdc7f0c2b30eff47bbdee0565c13bb2a25ff2c1ecec73fe33a305"
+    },
+    {
+      "case": "record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) > record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-038/unit-green-1.xml",
+      "sha256": "6471c41196cfdc7f0c2b30eff47bbdee0565c13bb2a25ff2c1ecec73fe33a305"
+    },
+    {
+      "case": "record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were > record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review-038/unit-green-1.xml",
+      "sha256": "6471c41196cfdc7f0c2b30eff47bbdee0565c13bb2a25ff2c1ecec73fe33a305"
+    }
+  ],
+  "code_tree": "a67afa655479b0a0dea2039bfdf381cf67420569",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review-038/unit-green-1.xml"
+  },
+  "evidence_note": {
+    "summary": "green: arch-038-01, 삭제 waits for the device busy, and the form and draft stay when it does not keep it; the deleting by press and by key as before (D131)"
+  },
+  "evidence_sha": "fb24cd194c36f7ddd86bbf5f30d5612b97ab28aa",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 73,
+  "scenario_id": "record.emotions.31",
+  "schema": 1,
+  "staging_id": "92cded5d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

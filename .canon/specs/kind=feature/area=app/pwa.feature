@@ -192,4 +192,30 @@ Feature: app pwa
     Given 서버는 새 빌드로 바뀌었고 화면은 이제 없는 파일을 부르는 옛 빌드의 것이다
     When 그 화면을 연다
     Then 화면을 한 번 다시 읽어 새 빌드가 열리고
-    And 다시 읽어도 옛 화면이면 "못 불러왔어요."와 "다시 시도"를 보이며 스스로 다시 읽지 않는다
+    And 다시 읽어도 옛 화면이면 "나봄로그를 열지 못했어요."와 "다시 시도"를 보이며 스스로 다시 읽지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:01:27Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.20
+  Scenario: 서버는 빌드에 없는 파일에 404를 주고 앱 화면은 화면 주소를 연 탐색에만 준다
+    Given 배포한 Worker의 정적 자산에는 지금 빌드의 파일만 있다
+    When 빌드에 없는 스크립트와 화면이 아닌 파일을 화면이나 서비스 워커가 묻고, 화면 주소와 서버 경로를 탐색으로 연다
+    Then 없는 파일은 404이고 앱 화면(HTML)이 오지 않으며
+    And 화면 주소를 연 탐색에만 앱 화면이 오고 서버 경로는 탐색이어도 서버가 답하며
+    And 빌드에 없는 파일을 담으려던 서비스 워커는 설치되지 않아 스크립트 자리에 HTML을 담지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:01:35Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.21
+  Scenario: 사전 캐시에 스크립트 자리로 HTML이 든 기기는 다시 시도로 서비스 워커와 앱 캐시를 비우고 새로 열리며 기기에 적어 둔 것은 남는다
+    Given 빌드한 앱을 실제 Chrome으로 열어 서비스 워커가 사전 캐시를 채웠고 기기 저장소에 아직 올리지 못한 기록이 있다
+    And 사전 캐시에서 첫 화면이 부르는 스크립트 하나가 HTML(text/html)로 바뀌었다
+    When 앱을 다시 열어 한 번 다시 읽은 뒤에도 열리지 않아 연결 탓이 아닌 말과 "다시 시도"가 보이고 "다시 시도"를 누른다
+    Then 서비스 워커 등록과 앱의 캐시 저장소가 비워지고 앱이 새로 열리며 다시 받은 사전 캐시에 HTML이 든 스크립트가 없고
+    And 기기 저장소(IndexedDB)의 기록은 그대로이고 화면은 스스로 거듭 다시 읽지 않는다

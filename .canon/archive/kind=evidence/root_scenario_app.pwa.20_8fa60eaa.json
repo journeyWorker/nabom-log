@@ -1,0 +1,94 @@
+{
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T14:04:13.573481Z",
+  "attachments": [
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the dev Worker answers a path its build does not have > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    },
+    {
+      "case": "app.pwa.20: the production Worker answers a path its build does not have > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/pwa20-worker-red.xml",
+      "sha256": "cd55486a63294466eb2506e1861497c97c38bba4cfe205d318294738039fdfca"
+    }
+  ],
+  "code_tree": "00fdeeef967e58977fd203ec57454c8b791a2028",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/pwa20-worker-red.xml"
+  },
+  "evidence_sha": "fe02fa3b785bd80032edaec3a9a3304f1f741eed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 68,
+  "scenario_id": "app.pwa.20",
+  "schema": 1,
+  "staging_id": "0882ad37",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

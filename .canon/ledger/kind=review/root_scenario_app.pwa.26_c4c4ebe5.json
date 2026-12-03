@@ -1,0 +1,39 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-042-r2"
+  },
+  "at": "2026-12-03T20:40:04.730865Z",
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "kind": "review",
+  "pin": "c2abfce54712175c91c10dd32108633cf7c653bf",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the dev Worker: the build's files, the app's page and the server's paths > app.pwa.26: HEAD of a screen is the app's page, with no body, whether or not the browser says it navigates",
+          "junit:the dev Worker: the build's files, the app's page and the server's paths > app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app's page",
+          "junit:the dev Worker: the build's files, the app's page and the server's paths > app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script",
+          "junit:the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: HEAD of a screen is the app's page, with no body, whether or not the browser says it navigates",
+          "junit:the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app's page",
+          "junit:the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "16b5e28528f526571875ffa8e63e2a69f76fb2d44d6f1168e2ea7d40efce9ba7",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8YT5EVTMH1H1ANPN0M7W3E2",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.26",
+  "schema": 2,
+  "worktree_dirty": false
+}

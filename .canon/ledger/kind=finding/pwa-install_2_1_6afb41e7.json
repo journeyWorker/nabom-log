@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-042-r2"
+  },
+  "at": "2026-12-03T20:39:43.404049Z",
+  "change_id": "pwa-install",
+  "code_tree": "88849703433463877cb92a9105b579561068d328",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/shared/ui/add-line.tsx:52-58",
+  "introduced_by": "60e4fd54a5c079d8ce4c1819165f083004fa4206",
+  "kind": "finding",
+  "reason": "AddLine keys WritingLine by draft.line so switching days/lists remounts with isolated state and usePageDraft ignores stale-id patches; verified by app.pwa.24 browser test.",
+  "resolution_code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "resolution_sha": "7201d11e6aeda341ea7f83cf5f7ecd978d718839",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8YJKTVSH8A0XRYYVBN129NF",
+  "reviewed_sha": "8a7e3bd09ddd5a34626492be2340a4106cbce5dd",
+  "reviewer": "Review041",
+  "round": 2,
+  "scenario_ids": [
+    "app.pwa.22"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "[정합성] AddLine does not reset title or filled when its draft prop switches to another list (DayPage/DayAddLine stay mounted across date switches), leaking day A's unfinished text onto day B and ignoring day B's saved draft.",
+  "worktree_dirty": false
+}

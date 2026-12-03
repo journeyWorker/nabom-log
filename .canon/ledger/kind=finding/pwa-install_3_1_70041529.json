@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-042-r2"
+  },
+  "at": "2026-12-03T20:40:40.110012Z",
+  "change_id": "pwa-install",
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/auth/persist.ts:200-215",
+  "introduced_by": "7201d11e6aeda341ea7f83cf5f7ecd978d718839",
+  "kind": "finding",
+  "review_id": "01M8YT5EVTMH1H1ANPN0M7W3E2",
+  "reviewed_sha": "c2abfce54712175c91c10dd32108633cf7c653bf",
+  "reviewer": "Review041",
+  "round": 3,
+  "scenario_ids": [
+    "app.pwa.23"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[정합성] keepApplied deletes nabom-applied-writes:<key> immediately when any window calls releaseApplied, without checking whether IndexedDB's persisted q: read rows have reached that write's journal head (a second tab lacking the touched query in memory after onAppliedElsewhere, or a reload inside the 1000ms SAVE_WAIT_MS debounce, drops the first-frame overlay without data loss).",
+  "worktree_dirty": false
+}

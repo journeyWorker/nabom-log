@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-042-r2"
+  },
+  "at": "2026-12-03T20:40:04.730865Z",
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "kind": "review",
+  "pin": "c2abfce54712175c91c10dd32108633cf7c653bf",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.23: a write the server took is drawn from the first frame of the page drawn again > app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "88f4a98537cbe5a880b3e0c49eeee7ca1e5f69dad72ec029c80aee20b320421c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8YT5EVTMH1H1ANPN0M7W3E2",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.23",
+  "schema": 2,
+  "worktree_dirty": false
+}

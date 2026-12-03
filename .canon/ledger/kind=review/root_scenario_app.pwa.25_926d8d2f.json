@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-042-r2"
+  },
+  "at": "2026-12-03T20:40:04.730865Z",
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "kind": "review",
+  "pin": "c2abfce54712175c91c10dd32108633cf7c653bf",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.25: what the device keeps of the applied writes is told only what changed of them > app.pwa.25: a write kept and writes let go are told, each as itself; a read that lands is not"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "135061c7549393634bec4fcfa3d922e25bb3d9b2b1f354532fcd295b7807cae1",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8YT5EVTMH1H1ANPN0M7W3E2",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.25",
+  "schema": 2,
+  "worktree_dirty": false
+}

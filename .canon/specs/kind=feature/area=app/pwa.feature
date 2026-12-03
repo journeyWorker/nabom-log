@@ -219,3 +219,25 @@ Feature: app pwa
     When 앱을 다시 열어 한 번 다시 읽은 뒤에도 열리지 않아 연결 탓이 아닌 말과 "다시 시도"가 보이고 "다시 시도"를 누른다
     Then 서비스 워커 등록과 앱의 캐시 저장소가 비워지고 앱이 새로 열리며 다시 받은 사전 캐시에 HTML이 든 스크립트가 없고
     And 기기 저장소(IndexedDB)의 기록은 그대로이고 화면은 스스로 거듭 다시 읽지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:20:27Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.22
+  Scenario: 화면이 스스로 다시 그려져도 적는 줄에 남겨 둔 글은 그대로 있다
+    Given 하루의 일정 추가 줄에 글을 적고 올리지 않은 채 줄을 떠났다
+    When 앱이 화면을 다시 그린다(서버가 옛 빌드를 거절했을 때처럼)
+    Then 다시 그려진 하루의 일정 추가 줄에 그 글이 그대로 있다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:20:33Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.23
+  Scenario: 서버가 받은 기록은 화면이 다시 그려진 첫 프레임부터 보이고 늦게 온 읽기로 사라졌다 돌아오지 않는다
+    Given 하루에 일정을 적어 서버가 받았지만 그 뒤의 읽기는 서버가 답하지 않아 기기의 읽기 사본에는 그 일정이 없다
+    When 앱이 화면을 다시 그리고 새 읽기가 늦게 온다
+    Then 하루의 줄이 그려진 첫 프레임부터 그 일정이 있고 새 읽기가 올 때까지 한 프레임도 빠지지 않는다

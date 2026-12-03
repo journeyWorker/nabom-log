@@ -14,7 +14,8 @@
  * zoomed, while such a field has the focus keeps the height it had; anything else (a turn, a fold, a window made lower or
  * higher, the keyboard going) is the window's new height. The keyboard going or coming is told to those who ask (`onWindowChange`, `isKeyboardUp`), as
  * the window becoming short or not is: a layer that the keyboard would leave no room (the evening question over the
- * day's foot) steps aside for as long as it is up.
+ * day's foot) steps aside for as long as it is up. The window's own height is told too (`windowHeight`): a page laid out
+ * on it (the look back's emotion, D132) keeps its size while the keyboard comes and goes.
  *
  * The keyboard goes with the focus, so it is read again each time the focus moves, not only when the window changes: a
  * field can keep the focus with no keyboard (put away with the phone's back) while the window gets lower for something
@@ -76,6 +77,7 @@ const measure = (): void => {
   const settles = !keyboard && lower && (keyboardUp || settling !== undefined);
   window.clearTimeout(settling);
   settling = undefined;
+  const before = height;
   if (settles) {
     settling = window.setTimeout(() => {
       settling = undefined;
@@ -88,7 +90,7 @@ const measure = (): void => {
   const short = isShort();
   const root = document.documentElement;
   const shortChanged = root.hasAttribute("data-short") !== short;
-  if (!shortChanged && keyboard === keyboardUp) return;
+  if (!shortChanged && keyboard === keyboardUp && height === before) return;
   if (shortChanged) root.toggleAttribute("data-short", short);
   keyboardUp = keyboard;
   for (const tell of told) tell();
@@ -116,7 +118,10 @@ export const isShortWindow = (): boolean => {
 /** Whether the soft keyboard is up. */
 export const isKeyboardUp = (): boolean => keyboardUp;
 
-/** `tell` is called each time the window becomes short or stops being short, and each time the soft keyboard comes up or goes. */
+/** The window's own height: what it is without the soft keyboard, kept while the keyboard is up and while the window settles after it (D132). */
+export const windowHeight = (): number => height;
+
+/** `tell` is called each time the window becomes short or stops being short, each time the soft keyboard comes up or goes, and each time the window's own height changes. */
 export const onWindowChange = (tell: () => void): (() => void) => {
   told.add(tell);
   return () => {

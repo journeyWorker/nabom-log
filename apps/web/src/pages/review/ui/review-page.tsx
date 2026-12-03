@@ -214,6 +214,8 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
       fallback={{ to: "/day/$date", params: { date }, state: openerState(REVIEW_OPENER) }}
       placement="window"
       foot
+      /* the emotion's step has no field: it is laid out on the window without the keyboard, which the line's keyboard may still be leaving (D132) */
+      keyboardFree={flow.ready && flow.step === "mood"}
       stepBack={flow.back}
       actions={flow.ready && flow.step === "card" ? undefined : <CloseButton />}
     >

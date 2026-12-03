@@ -6,6 +6,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import type { Tab } from "./support/browser.ts";
 import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
 
 let lab: DayLab | undefined;
@@ -89,11 +90,13 @@ describe("record.emotions.15: the list of 감정 관리 grows by a read and noth
   }, 120_000);
 });
 
-describe("record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone", () => {
+describe("record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone and an open fold", () => {
   for (const [width, height] of [
     [384, 854],
     [411, 866],
     [390, 844],
+    // an open fold (QA 2026.12.03-9 P2-1): wider than 600px, and as short as a phone
+    [859, 870],
   ] as const)
     test(`record.emotions.16: at ${width}×${height} with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on`, async () => {
       if (lab === undefined) throw new Error("the lab did not start");
@@ -127,4 +130,52 @@ describe("record.emotions.16: 감정 관리 is in sight on the choice of the loo
       // the big face has one size, 160 of its tile's 208, and not its own 160px beside it: which wins is not left to the order of the style sheet (D132)
       expect(seen.sizes).toEqual(["size-[calc(var(--tile)*10/13)]"]);
     }, 120_000);
+});
+
+const PAGE = "[data-scroll-restoration-id=page]";
+
+const press = (tab: Tab, name: string): Promise<unknown> =>
+  tab.evaluate(
+    `[...document.querySelectorAll("${PAGE} button")].find((button) => button.textContent.trim() === ${JSON.stringify(name)} || button.getAttribute("aria-label") === ${JSON.stringify(name)}).click()`,
+  );
+
+/** Every frame from now: the big face's tile, its height (none while the step is not drawn). */
+const WATCH_TILE = `window.__tiles = []; (() => {
+  const look = () => {
+    const tile = document.querySelector("[data-slot=mood-tile]");
+    window.__tiles.push(tile === null ? null : Math.round(tile.getBoundingClientRect().height * 10) / 10);
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+})();`;
+
+describe("record.emotions.39: the big face keeps the size of the window without the keyboard when the line's keyboard goes", () => {
+  test("record.emotions.39: at 411×980 back from the line with the keyboard up, the tile is drawn at its size for 980 and does not change as the keyboard goes", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    await lab.fresh();
+    const tab = await lab.open(411, 980);
+    const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+    await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+    await untilTrue(tab, `document.querySelector("[data-slot=mood-tile]") !== null`);
+    await press(tab, m.record_choose());
+    await untilTrue(tab, `document.querySelector("${PAGE} textarea, ${PAGE} input") !== null`);
+    // the line's field is pressed and the keyboard comes: Android Chrome makes the window 376px lower
+    await tab.evaluate(`document.querySelector("${PAGE} textarea, ${PAGE} input").focus()`);
+    await tab.viewport(411, 604);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await tab.evaluate(WATCH_TILE);
+    // the head's ← while the keyboard is up: the emotion's step is drawn, and the keyboard goes as the field goes
+    await press(tab, m.common_back());
+    await untilTrue(tab, `document.querySelector("[data-slot=mood-tile]") !== null`);
+    await tab.viewport(411, 980);
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    const tiles = (await tab.evaluate<ReadonlyArray<number | null>>("window.__tiles")).filter(
+      (height): height is number => height !== null,
+    );
+    expect(tiles.length).toBeGreaterThan(30);
+    // one size from the first frame the step is drawn: the one of 980 without the keyboard (more than the least, 96)
+    const sizes = [...new Set(tiles)];
+    expect(sizes).toHaveLength(1);
+    expect(sizes[0]).toBeGreaterThan(96);
+  }, 120_000);
 });

@@ -12,7 +12,13 @@ import {
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
-import { ESCAPE_RANK, useEscape, useVisibleArea, useWindowClass } from "../lib/window/index.ts";
+import {
+  ESCAPE_RANK,
+  useEscape,
+  useVisibleArea,
+  useWindowClass,
+  useWindowHeight,
+} from "../lib/window/index.ts";
 import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
@@ -172,6 +178,7 @@ export function PageShell({
   beforeLeave,
   actions,
   foot,
+  keyboardFree,
   stepBack,
   placement = "screen",
   sideLabel,
@@ -188,6 +195,12 @@ export function PageShell({
   readonly foot?: boolean;
   /** `side`: from 600px the page stands in the column the screen laid out for it, not over the window. */
   readonly placement?: "screen" | "side" | "window";
+  /**
+   * With `foot`: the page is at least as tall as the window without the soft keyboard, not only as what is seen of it.
+   * What it holds is laid out on that height while a keyboard comes or goes (a step with no field, drawn as the keyboard
+   * of the step before goes: the look back's emotion, D132), and it scrolls under the keyboard instead of shrinking.
+   */
+  readonly keyboardFree?: boolean;
   /** The head's way back is asked first: when it returns true it went back a step of its own (a flow of steps) and the page stays; otherwise the page is left as the way back leaves it. The browser's back and `usePageBack()` leave whatever it says. */
   readonly stepBack?: () => boolean;
   /** The name of the column the page stands in (an `aside`) when it is laid out beside the screen's own page, from 600px. */
@@ -200,6 +213,7 @@ export function PageShell({
   const back = useBackTo(fallback);
   const { columns } = useWindowClass();
   const { height } = useVisibleArea();
+  const ownHeight = useWindowHeight();
   const inline = placement === "side" && columns >= 2;
   /* a page beside the screen's own is not the window's main one: it is what that is about. The element stays the same when the window folds or unfolds, so what was typed in it is kept: only its role changes */
   const Page = placement === "side" ? "div" : "main";
@@ -275,6 +289,9 @@ export function PageShell({
             style={
               {
                 "--visible-height": height === undefined ? "100dvh" : `${height}px`,
+                ...(keyboardFree === true && ownHeight > 0
+                  ? { "--window-height": `${ownHeight}px` }
+                  : {}),
               } as CSSProperties
             }
             className={cx(
@@ -310,7 +327,10 @@ export function PageShell({
                     : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal two:ring-1 two:ring-modal-edge",
                 foot === true
                   ? cx(
-                      "flex min-h-(--visible-height) flex-col",
+                      "flex flex-col",
+                      keyboardFree === true && ownHeight > 0
+                        ? "min-h-[max(var(--visible-height),var(--window-height))]"
+                        : "min-h-(--visible-height)",
                       placement !== "window" && "two:min-h-0",
                     )
                   : "pb-[calc(var(--spacing-page)*2+env(safe-area-inset-bottom))]",

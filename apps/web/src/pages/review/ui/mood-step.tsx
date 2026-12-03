@@ -20,8 +20,8 @@ const FACE_IN_TILE = "size-[calc(var(--tile)*10/13)]";
  * the design review of 2026.12.02-7; with the sixteen the app gives, `감정 관리` stands alone on a fifth row, as it does
  * for some counts of the person's own: emotion-more-2 F1), and `감정 관리` as the
  * last cell of the faces (evening-review F3: at the end of the faces): a cell of the same size, drawn as a way and not a
- * choice (no face of its own, a dashed edge, the pen and the quiet ink), so it is always the faces' last cell; on a phone
- * the big face gives up height for the faces (D132), and with up to five rows of them (nineteen emotions) `감정 관리` is in
+ * choice (no face of its own, a dashed edge, the pen and the quiet ink), so it is always the faces' last cell; in a window
+ * that is short for it the big face gives up height for the faces (D132), and with up to five rows of them (nineteen emotions) `감정 관리` is in
  * sight above the button at the foot, unscrolled (QA 2026.12.02-7 P3-2). The big face is
  * swiped (or the small one pressed, or an arrow key pressed on the row) and the one in the middle changes: it springs in
  * its new place, the tile takes the emotion's colour, a short vibration is given on a device that has one, and while it
@@ -92,12 +92,13 @@ export function MoodStep({
           if (info.offset.x <= -DRAG_TURN) turn(1);
           else if (info.offset.x >= DRAG_TURN) turn(-1);
         }}
-        /* on a phone the big face takes the height the step leaves it (D132): this is a size container that grows into
-           what is left of the page above the bar of `이 감정으로`, and the tile is that height, at most its full 208px and
-           at least 96px, so the five rows of faces and `감정 관리` stand whole above the bar from a phone 844px tall. The
-           page is as tall as the window without the keyboard here: the step has no field that takes typing. From 600px
-           the tile is its full size */
-        className="flex max-h-52 min-h-24 w-full flex-1 basis-0 touch-pan-y justify-center [container-type:size] [--tile:clamp(6rem,100cqh,13rem)] two:max-h-none two:min-h-0 two:flex-none two:basis-auto two:[container-type:normal] two:[--tile:13rem]"
+        /* the big face takes the height the step leaves it (D132), at every width: this is a size container that grows
+           into what is left of the page above the bar of `이 감정으로`, and the tile is that height, at most its full
+           208px and at least 96px, so the five rows of faces and `감정 관리` stand whole above the bar from a phone 844px
+           tall and on an open fold (859×870, QA 2026.12.03-9 P2-1). The page is laid out on the window without the
+           keyboard (`keyboardFree` of the page): a keyboard of the line, still going as this step is drawn, changes nothing
+           here (P2-2) */
+        className="flex max-h-52 min-h-24 w-full flex-1 basis-0 touch-pan-y justify-center [container-type:size] [--tile:clamp(6rem,100cqh,13rem)]"
       >
         <div
           data-slot="mood-tile"

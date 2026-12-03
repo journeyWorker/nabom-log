@@ -3,10 +3,21 @@
  * line where its rows put it. Nothing the person did moves it after that: the line did not slide in from where it stood
  * with no rows (150ms, from its own layout animation), which the read, not the person, had put it to.
  */
-import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
 import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
 import { centre, LIST_READY, wait } from "./support/list-order.ts";
+import { holdPagesAt } from "./support/test-clock.ts";
 
+/* the day pressed is two days on in the week strip, which shows today's week from Sunday: on a Wednesday afternoon it is
+   that Friday, at every hour and on every weekday the test is run (from a Friday or a Saturday it is in the next week);
+   held at each test, after the run's clock (`NABOM_TEST_NOW`) has set its own */
+let release: (() => void) | undefined;
+beforeEach(() => {
+  release = holdPagesAt("2026-12-02T14:00:00+09:00");
+});
+afterEach(() => {
+  release?.();
+});
 let lab: DayLab | undefined;
 beforeAll(async () => {
   lab = await openDayLab();
@@ -28,8 +39,9 @@ describe("the writing line of a day opened with a late read", () => {
     );
     await untilTrue(tab, `localStorage.getItem("nabom.mock.db.v3") !== null`);
     await wait(2500);
+    const today = await todayIn(tab);
     const target = await tab.evaluate<string>(
-      `(() => { const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date(Date.now() + 2 * 86400000)); const db = JSON.parse(localStorage.getItem("nabom.mock.db.v3")); const today = ${JSON.stringify(await todayIn(tab))}; const like = db.items.find((item) => item.placement.kind === "date" && item.placement.on === today && item.outcome === "open"); for (let at = 1; at <= 3; at += 1) { const id = like.id.slice(0, -4) + String(8000 + at); if (db.items.some((item) => item.id === id)) continue; db.items.push({ ...like, id, chainRoot: id, title: "뒷날 " + at, placement: { ...like.placement, on: day } }); } localStorage.setItem("nabom.mock.db.v3", JSON.stringify(db)); return day; })()`,
+      `(() => { const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date(Date.parse(${JSON.stringify(`${today}T12:00:00+09:00`)}) + 2 * 86400000)); const db = JSON.parse(localStorage.getItem("nabom.mock.db.v3")); const today = ${JSON.stringify(today)}; const like = db.items.find((item) => item.placement.kind === "date" && item.placement.on === today && item.outcome === "open"); for (let at = 1; at <= 3; at += 1) { const id = like.id.slice(0, -4) + String(8000 + at); if (db.items.some((item) => item.id === id)) continue; db.items.push({ ...like, id, chainRoot: id, title: "뒷날 " + at, placement: { ...like.placement, on: day } }); } localStorage.setItem("nabom.mock.db.v3", JSON.stringify(db)); return day; })()`,
     );
     await tab.evaluate(
       `(async () => { for (const { name } of await indexedDB.databases()) { const db = await new Promise((done, fail) => { const open = indexedDB.open(name); open.onsuccess = () => done(open.result); open.onerror = fail; }); if (db.objectStoreNames.contains("queryCache")) await new Promise((done) => { const tx = db.transaction("queryCache", "readwrite"); tx.objectStore("queryCache").clear(); tx.oncomplete = done; }); db.close(); } })()`,

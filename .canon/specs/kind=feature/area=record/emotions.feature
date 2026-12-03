@@ -159,7 +159,7 @@ Feature: 감정 여섯 개 더
   @flow:emotion-more.F4
   @record.emotions.16
   Scenario: 감정이 열네 개를 넘어도 폰의 감정 고르기에서 감정 관리가 얼굴 칸의 끝에 있어 첫 화면에 보이고 아래 단추에 가리지 않는다
-    Given 감정이 열여섯 개인 계정으로 384×854, 411×866, 390×844 창에서 지난 날의 회고 감정 단계를 연다
+    Given 감정이 열여섯 개인 계정으로 384×854, 411×866, 390×844 창과 펼친 폴드 859×870 창에서 지난 날의 회고 감정 단계를 연다
     When 감정 관리의 자리를 잰다
     Then 감정 관리는 얼굴 칸의 끝 칸이라 창 안에 있고 이 감정으로 단추 줄 위에 있으며 그 자리를 누르면 감정 관리가 눌린다
 
@@ -387,3 +387,14 @@ Feature: 감정 여섯 개 더
     Given 몽글몽글을 더한 계정과 쓰기 접근 키가 있다
     When MCP의 record 도구로 emotions.delete를 확인 없이 보내고 확인과 함께 다시 보낸다
     Then 확인 없는 것은 /confirm 입력 오류로 거절되어 몽글몽글이 남고 확인과 함께 보낸 것은 삭제한다
+
+  # canon: {"schema":1,"at":"2026-12-03T14:15:08Z","actor":{"agent_id":"QA9Fix","role":"implementer","session_id":"qa9-fix"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:emotion-more.F4
+  @record.emotions.39
+  Scenario: 키보드가 올라온 한 줄 단계에서 돌아와 키보드가 내려가도 큰 얼굴은 키보드 없는 창 높이의 크기로 그려지고 바뀌지 않는다
+    Given 411×980 폰에서 돌아보기의 한 줄 단계 글 칸을 눌러 키보드가 올라와 창이 604px이다
+    When 머리의 ←로 감정 단계에 돌아오고 키보드가 내려가 창이 980px로 돌아온다
+    Then 감정 단계가 처음 그려진 프레임부터 큰 얼굴 타일은 키보드 없는 980px 창의 크기(96px보다 큼)이고 키보드가 내려가는 동안 한 번도 바뀌지 않는다

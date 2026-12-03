@@ -110,6 +110,7 @@ describe("record.emotions.16: 감정 관리 is in sight on the choice of the loo
         bottom: number;
         bar: number;
         hit: boolean;
+        sizes: ReadonlyArray<string>;
       }>(`(() => {
         const page = document.querySelector("[data-scroll-restoration-id=page]");
         const buttons = [...page.querySelectorAll("button")];
@@ -117,10 +118,13 @@ describe("record.emotions.16: 감정 관리 is in sight on the choice of the loo
         const choose = buttons.find((button) => button.textContent.trim() === ${JSON.stringify(m.record_choose())});
         const box = manage.getBoundingClientRect();
         const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-        return { top: box.top, bottom: box.bottom, bar: choose.closest(".sticky").getBoundingClientRect().top, hit: hit !== null && manage.contains(hit) };
+        const face = document.querySelector("[data-slot=mood-tile] img");
+        return { top: box.top, bottom: box.bottom, bar: choose.closest(".sticky").getBoundingClientRect().top, hit: hit !== null && manage.contains(hit), sizes: [...face.classList].filter((name) => name.startsWith("size-")) };
       })()`);
       expect(seen.top).toBeGreaterThanOrEqual(0);
       expect(seen.bottom).toBeLessThanOrEqual(seen.bar);
       expect(seen.hit).toBe(true);
+      // the big face has one size, 160 of its tile's 208, and not its own 160px beside it: which wins is not left to the order of the style sheet (D132)
+      expect(seen.sizes).toEqual(["size-[calc(var(--tile)*10/13)]"]);
     }, 120_000);
 });

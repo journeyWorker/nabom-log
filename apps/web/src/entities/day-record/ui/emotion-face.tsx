@@ -1,6 +1,6 @@
 import { DEFAULT_EMOTIONS, type EmotionState } from "@nabom/domain";
 import { emotionCellFaces, emotionFaces } from "~/shared/brand/index.ts";
-import { cx } from "~/shared/lib/classes/index.ts";
+import { cn } from "~/shared/lib/classes/index.ts";
 import { useEmotionList } from "../model/use-reads.ts";
 
 /**
@@ -51,6 +51,7 @@ export function EmotionFace({
   readonly emotion: EmotionState;
   readonly size: FaceSize;
   readonly decorative?: boolean;
+  /** Classes of the caller's; a size among them takes the place of the size's own box (`cn`). */
   readonly className?: string;
 }) {
   const index = builtinIndex(emotion);
@@ -62,7 +63,7 @@ export function EmotionFace({
         src={face}
         alt={decorative ? "" : emotion.name}
         draggable={false}
-        className={cx(FACE_BOX[size], "shrink-0 rounded-full object-cover", className)}
+        className={cn(FACE_BOX[size], "shrink-0 rounded-full object-cover", className)}
       />
     );
   return (
@@ -70,7 +71,7 @@ export function EmotionFace({
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : emotion.name}
       aria-hidden={decorative ? true : undefined}
-      className={cx(
+      className={cn(
         FACE_BOX[size],
         EMOJI[size],
         /* the paper's own light face with a thin rule, as the other faces' circles are pale: an emoji is drawn in its own colours, and on the green of `selected` a green or a pale one was lost (C-11 of the design review of 2026.12.02-7) */
@@ -105,6 +106,6 @@ export function EmotionFaceById({
       <EmotionFace emotion={emotion} size={size} decorative={decorative} className={className} />
     );
   return (
-    <span aria-hidden className={cx(FACE_BOX[size], "shrink-0 rounded-full bg-muted", className)} />
+    <span aria-hidden className={cn(FACE_BOX[size], "shrink-0 rounded-full bg-muted", className)} />
   );
 }

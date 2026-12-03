@@ -1,4 +1,5 @@
 import { reorderPart, SOMEDAY_LIST } from "@nabom/domain";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState, type ReactNode } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
@@ -67,6 +68,8 @@ export function TodoList({
   const waiting = useSomedayItems();
   const order = useListOrder(SOMEDAY_LIST);
   const { addToSomeday } = useScheduleActions();
+  const eventWriting = useLineDraft("someday:events");
+  const somedayWriting = useLineDraft("someday");
   const beside = useWindowClass().size === "expanded";
   /* the to-dos done on this list stay in their places as done lines until the tab is left (D69); the ones done earlier are folded at the end of the group */
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
@@ -158,7 +161,7 @@ export function TodoList({
               <AddLine
                 className={TILE}
                 label={m.someday_event_line()}
-                draft="someday:events"
+                draft={eventWriting}
                 rows={Math.min(cards.length, UPCOMING_ROWS)}
                 onAdd={(title) => {
                   onWriteEvent(title);
@@ -219,7 +222,7 @@ export function TodoList({
                 <AddLine
                   className={TILE}
                   label={m.someday_add()}
-                  draft="someday"
+                  draft={somedayWriting}
                   rows={lines.length + earlier.length}
                   onAdd={(title) => addToSomeday({ title, category: "todo" })}
                 />

@@ -1,4 +1,5 @@
 import { NAME_MAX } from "@nabom/domain";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import {
   daysLabel,
   plannedDays,
@@ -30,6 +31,7 @@ export function RoutineGroup({
 }) {
   const { routines, status, refetch } = useRoutines();
   const actions = useRoutineActions();
+  const writing = useLineDraft("someday:routines");
   const listed = routines.filter((routine) => routine.archivedFrom === undefined);
   return (
     <TileGroup title={m.someday_routines_title()}>
@@ -66,7 +68,7 @@ export function RoutineGroup({
             <AddLine
               className={TILE}
               label={m.someday_routine_line()}
-              draft="someday:routines"
+              draft={writing}
               rows={listed.length}
               maxLength={NAME_MAX}
               onAdd={(name) => {

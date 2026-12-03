@@ -1,4 +1,5 @@
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState } from "react";
 import type { AccessToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -34,6 +35,7 @@ const NAME_MAX = 20;
 export function TokensPage() {
   const { tokens, isError, retry, revoke } = useTokens();
   const online = useOnline();
+  const writing = useLineDraft("tokens");
   const router = useRouter();
   const canGoBack = useCanGoBack();
   const navigate = useNavigate();
@@ -113,7 +115,7 @@ export function TokensPage() {
               {online && !full && (
                 <AddLine
                   label={m.tokens_create()}
-                  draft="tokens"
+                  draft={writing}
                   rows={live.length}
                   maxLength={NAME_MAX}
                   onAdd={(name) => {

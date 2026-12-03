@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { childrenList, MAX_CHILDREN, type ItemParent } from "@nabom/domain";
 import { useEffect, useMemo, useRef } from "react";
 import {
@@ -61,6 +62,7 @@ export function TodosSection({
   readonly onHold?: ((items: ReadonlyArray<PlanItem>) => void) | undefined;
 }) {
   const actions = useScheduleActions();
+  const writing = useLineDraft(`todos:${entry.childKey}`);
   const kids = useChildren(entry.childKey);
   const { columns } = useWindowClass();
   const navigate = useNavigate();
@@ -180,7 +182,7 @@ export function TodosSection({
               items.length === 0 && "rounded-t-group",
             )}
             label={event ? m.plan_todos_add_event() : m.plan_todos_add_plan()}
-            draft={`todos:${entry.childKey}`}
+            draft={writing}
             rows={items.length}
             onAdd={(title) =>
               !full && actions.addToSomeday({ title, category: "todo", parent: parentOf(entry) })

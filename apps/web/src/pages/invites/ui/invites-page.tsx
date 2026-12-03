@@ -1,4 +1,5 @@
 import { Navigate, useCanGoBack, useRouter } from "@tanstack/react-router";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -10,6 +11,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Invites are the operator's: anyone else is sent back to the menu. */
 export function InvitesPage() {
   const viewer = useViewer();
+  const writing = useLineDraft("invites");
   const { invites, isError, retry, add, revoke } = useInvites();
   const router = useRouter();
   const canGoBack = useCanGoBack();
@@ -69,7 +71,7 @@ export function InvitesPage() {
               ))}
               <AddLine
                 label={m.auth_invite_email()}
-                draft="invites"
+                draft={writing}
                 rows={invites.length}
                 error={error}
                 onType={() => setError(undefined)}

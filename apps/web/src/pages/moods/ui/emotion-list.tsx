@@ -1,4 +1,5 @@
 import type { EmotionState } from "@nabom/domain";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useEffect, useMemo, useRef } from "react";
 import { EmotionFace, useEmotions, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -31,6 +32,7 @@ export function EmotionList({
   const { emotions: all } = useEmotions();
   const emotions = useMemo(() => all.filter((emotion) => emotion.deleted !== true), [all]);
   const actions = useRecordActions();
+  const writing = useLineDraft("emotions");
   const list = useRef<HTMLDivElement>(null);
   /* after the form's page has gone and given the focus back to the row that opened it, which is leaving */
   useEffect(() => {
@@ -69,7 +71,7 @@ export function EmotionList({
       <ul className="border-b border-border">
         <AddLine
           label={m.record_emotion_add()}
-          draft="emotions"
+          draft={writing}
           rows={emotions.length}
           onAdd={(name) => {
             onAdd(name);

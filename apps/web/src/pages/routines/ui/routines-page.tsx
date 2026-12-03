@@ -1,4 +1,5 @@
 import { useCanGoBack, useNavigate, useRouter, type NavigateOptions } from "@tanstack/react-router";
+import { useLineDraft } from "~/shared/outbox/index.ts";
 import { NAME_MAX } from "@nabom/domain";
 import { useMemo, useState } from "react";
 import {
@@ -43,6 +44,7 @@ import { RoutineListRow } from "./routine-list-row.tsx";
  */
 export function RoutinesPage() {
   const navigate = useNavigate();
+  const writing = useLineDraft("routines");
   const router = useRouter();
   const canGoBack = useCanGoBack();
   const today = todayOf();
@@ -143,7 +145,7 @@ export function RoutinesPage() {
             <ul className="border-b border-border">
               <AddLine
                 label={m.someday_routine_line()}
-                draft="routines"
+                draft={writing}
                 rows={listed.length}
                 maxLength={NAME_MAX}
                 onAdd={(name) => {

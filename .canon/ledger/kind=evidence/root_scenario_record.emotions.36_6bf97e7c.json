@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:49:12.158684Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F6: a copy that does not know of the deleting > record.emotions.36: a mood a copy chose before 몽글몽글 was deleted, sent after, is refused as an emotion not on the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    },
+    {
+      "case": "record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told > record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    }
+  ],
+  "code_tree": "69cb45602ae42b8e4f463ac6690f9f70d1d1de90",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-green.xml"
+  },
+  "evidence_note": {
+    "summary": "green at HEAD after the emotion-more-2 implementation"
+  },
+  "evidence_sha": "3fd069978e1037de96917b117fa9595190c0f701",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 64,
+  "scenario_id": "record.emotions.36",
+  "schema": 1,
+  "staging_id": "5d3c8090",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

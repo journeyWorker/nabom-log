@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:47:26.743605Z",
+  "attachments": [
+    {
+      "case": "record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it > record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-red.xml",
+      "sha256": "4311036afa81aba9107bcb6bab75282ad2f2c5c0cf97236acacf54627c4afe04"
+    }
+  ],
+  "code_tree": "5a235de78071b18799db16b6ae191bc95aa2f363",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-red.xml"
+  },
+  "evidence_note": {
+    "summary": "red: the new tests run against approved base f501819d before the implementation (emotion-more-2)"
+  },
+  "evidence_sha": "f501819d74a9b0a0fc601741bc373af7d05db0fd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 54,
+  "scenario_id": "record.emotions.31",
+  "schema": 1,
+  "staging_id": "23d24eb6",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

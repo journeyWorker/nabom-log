@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:49:23.322393Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F6: a copy that does not know of the deleting > record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-red.xml",
+      "sha256": "4311036afa81aba9107bcb6bab75282ad2f2c5c0cf97236acacf54627c4afe04"
+    },
+    {
+      "case": "record.emotions.37: the copy a device keeps of its reads is of contract 13: a copy of 12 is dropped and read again > record.emotions.37: the copy a device keeps of its reads is of contract 13: a copy of 12 is dropped and read again",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-red.xml",
+      "sha256": "4311036afa81aba9107bcb6bab75282ad2f2c5c0cf97236acacf54627c4afe04"
+    }
+  ],
+  "code_tree": "5a235de78071b18799db16b6ae191bc95aa2f363",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-red.xml"
+  },
+  "evidence_note": {
+    "summary": "red: the new tests run against approved base f501819d before the implementation (emotion-more-2)"
+  },
+  "evidence_sha": "f501819d74a9b0a0fc601741bc373af7d05db0fd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 65,
+  "scenario_id": "record.emotions.37",
+  "schema": 1,
+  "staging_id": "fcde0783",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

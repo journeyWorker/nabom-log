@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="32" failures="0" errors="0" time="58.333054584">
+    <testsuite name="apps/api/test/emotion-more-2.test.ts" timestamp="2026-12-03T07:41:52.685Z" hostname="journeyMac16.local" tests="10" failures="0" errors="0" skipped="0" time="17.342378958">
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F1: sixteen to choose from &gt; record.emotions.22: an account that never added an emotion has sixteen, 기분좋음 fifteenth and 그럭저럭괜찮음 sixteenth, and 기분좋음 becomes the day&apos;s mood" time="1.201499708">
+            <system-out>
+[16:41:30.501] INFO (#36) http.span=215ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:30.614] INFO (#46) http.span=81ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:30.778] INFO (#49) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:30.826] INFO (#59) http.span=47ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:30.917] INFO (#65) http.span=75ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:31.057] INFO (#69) http.span=137ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.243] INFO (#70) http.span=180ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.475] INFO (#71) http.span=225ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.25: the order, the hidden 피곤함 and the name 뿌듯 stay; after 산책 and 카페 the two are seventeenth and eighteenth, after 몽글몽글 sixteenth and seventeenth" time="1.267975375">
+            <system-out>
+[16:41:31.601] INFO (#76) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.729] INFO (#80) http.span=57ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.783] INFO (#81) http.span=51ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.881] INFO (#82) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[16:41:32.063] INFO (#86) http.span=180ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.231] INFO (#90) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.389] INFO (#91) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.544] INFO (#95) http.span=67ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.637] INFO (#96) http.span=90ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.746] INFO (#101) http.span=107ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.26: an account that had added its own 기분좋음 has two, and either can be chosen" time="0.537557666">
+            <system-out>
+[16:41:32.867] INFO (#102) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.988] INFO (#106) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:33.095] INFO (#107) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:33.283] INFO (#111) http.span=185ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F3: the two are changed like any other &gt; record.emotions.27: 그럭저럭괜찮음 is hidden and shown, renamed 그럭저럭 on its day too, and a name of nine is not saved" time="2.073161625">
+            <system-out>
+[16:41:33.513] INFO (#115) http.span=226ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:33.653] INFO (#119) http.span=112ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:33.710] INFO (#123) http.span=53ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000016/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:33.791] INFO (#127) http.span=79ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[16:41:33.896] INFO (#131) http.span=104ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000016/show&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:34.115] INFO (#135) http.span=217ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:34.388] INFO (#139) http.span=270ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000016&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:34.626] INFO (#143) http.span=233ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:34.795] INFO (#147) http.span=158ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000015&apos;,
+  &apos;http.status&apos;: 400
+}
+
+[16:41:34.872] INFO (#151) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:34.933] INFO (#157) http.span=37ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:34.983] INFO (#161) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.044] INFO (#162) http.span=60ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.294] INFO (#163) http.span=248ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.358] INFO (#164) http.span=59ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.28: a deleted emotion is read with its mark, is chosen, named, hidden or shown no more, and deleting it again changes nothing" time="1.354560167">
+            <system-out>
+[16:41:35.448] INFO (#168) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.596] INFO (#172) http.span=134ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.680] INFO (#176) http.span=82ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.750] INFO (#180) http.span=69ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-539f-7ad0-81df-b8db0e4708af&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.801] INFO (#184) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.847] INFO (#185) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.910] INFO (#186) http.span=60ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.018] INFO (#190) http.span=107ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:41:36.105] INFO (#194) http.span=86ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-539f-7ad0-81df-b8db0e4708af&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:41:36.204] INFO (#198) http.span=98ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-539f-7ad0-81df-b8db0e4708af/hide&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:41:36.351] INFO (#202) http.span=142ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-539f-7ad0-81df-b8db0e4708af/show&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:41:36.460] INFO (#206) http.span=108ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.531] INFO (#210) http.span=70ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-539f-7ad0-81df-b8db0e4708af&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.581] INFO (#217) http.span=35ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.624] INFO (#221) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.670] INFO (#222) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.711] INFO (#223) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.29: an emotion the app gives is not deleted, and a hidden one the person added is" time="0.871638">
+            <system-out>
+[16:41:36.794] INFO (#227) http.span=80ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.877] INFO (#231) http.span=65ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000006&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[16:41:36.943] INFO (#235) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000015&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[16:41:36.999] INFO (#239) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.086] INFO (#240) http.span=84ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.159] INFO (#244) http.span=69ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53ad-7f1c-8173-f3229b48b0af/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.248] INFO (#248) http.span=83ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53ad-7f1c-8173-f3229b48b0af&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.293] INFO (#252) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.358] INFO (#256) http.span=42ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.478] INFO (#260) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.580] INFO (#261) http.span=87ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.30: deleting 산책 leaves 카페, the six and the two where they stood, and a 산책 added again is a new one at the end" time="2.245083833">
+            <system-out>
+[16:41:38.057] INFO (#265) http.span=470ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:38.468] INFO (#269) http.span=324ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:38.561] INFO (#273) http.span=91ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:38.978] INFO (#274) http.span=416ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53b3-7a86-81b2-e7890b48c0af&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:39.254] INFO (#278) http.span=247ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:39.351] INFO (#279) http.span=93ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:39.490] INFO (#283) http.span=137ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:39.556] INFO (#284) http.span=65ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:39.828] INFO (#285) http.span=270ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F5: the days given a deleted emotion &gt; record.emotions.33: the days keep 몽글몽글, the month counts its three days, and a file exported after it was deleted restores it deleted" time="2.973374542">
+            <system-out>
+[16:41:40.070] INFO (#289) http.span=233ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.173] INFO (#293) http.span=83ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.258] INFO (#297) http.span=84ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-02/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.342] INFO (#301) http.span=83ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-03/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.445] INFO (#305) http.span=91ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-04/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.554] INFO (#309) http.span=107ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53bb-7c36-8520-6efc644701a2&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.607] INFO (#313) http.span=51ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.733] INFO (#317) http.span=124ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/insights&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.823] INFO (#327) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:41.356] INFO (#429) http.span=78ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/exports/exp_01a210a5-53c1-7352-89ea-6349d74349a5/bundle&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:41.463] INFO (#430) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:41.610] INFO (#434) http.span=116ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:41.695] INFO (#458) http.span=84ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/imports/imp_01a210a5-53c5-7881-8613-5ce1a04c5980/apply&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.174] INFO (#562) http.span=90ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:42.237] INFO (#566) http.span=62ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.295] INFO (#567) http.span=57ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.357] INFO (#573) http.span=43ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:42.461] INFO (#577) http.span=103ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-02&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.539] INFO (#578) http.span=77ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-03&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.611] INFO (#579) http.span=71ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-04&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.733] INFO (#580) http.span=121ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:42.805] INFO (#581) http.span=68ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.36: a mood a copy chose before 몽글몽글 was deleted, sent after, is refused as an emotion not on the list" time="0.523998833">
+            <system-out>
+[16:41:42.910] INFO (#585) http.span=104ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:43.018] INFO (#589) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:43.095] INFO (#593) http.span=75ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53c9-7fdc-801e-e55c2249e59d&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:43.265] INFO (#597) http.span=168ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-21/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[16:41:43.329] INFO (#601) http.span=59ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions" time="0.41436375">
+            <system-out>
+[16:41:43.451] INFO (#605) http.span=118ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:43.546] INFO (#609) http.span=81ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:43.689] INFO (#613) http.span=140ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53cf-76f8-803c-0b50e84a71ba&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:43.695] INFO (#617) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 422
+}
+
+[16:41:43.743] INFO (#618) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/mcp.test.ts" timestamp="2026-12-03T07:41:52.721Z" hostname="journeyMac16.local" tests="11" failures="0" errors="0" skipped="0" time="14.262553167">
+        <testcase classname="apps/api/test/mcp.test.ts" name="connecting &gt; mcp.records.01: a token connects and sees one tool for each plugin with its operations" time="0.501040916">
+            <system-out>
+[16:41:30.485] INFO (#36) http.span=136ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:30.610] INFO (#46) http.span=92ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:30.711] INFO (#50) http.span=98ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:30.785] INFO (#52) http.span=68ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:30.832] INFO (#54) http.span=39ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="connecting &gt; mcp.records.02: no token is 401 with where to make one, and a browser login or a token in the address is no way in" time="0.731181083">
+            <system-out>
+[16:41:30.991] INFO (#56) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.395] INFO (#60) http.span=320ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:31.434] INFO (#64) http.span=2ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[16:41:31.457] INFO (#65) http.span=18ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[16:41:31.459] INFO (#66) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[16:41:31.460] INFO (#67) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 400 }
+
+[16:41:31.466] INFO (#68) http.span=2ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 405 }
+
+[16:41:31.469] INFO (#69) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 405 }
+
+[16:41:31.564] INFO (#70) http.span=93ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 406 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="reading &gt; mcp.records.03: a month of plans is the owner&apos;s, and the diary and the line are lengths until they are asked for" time="2.032692708">
+            <system-out>
+[16:41:31.689] INFO (#72) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.786] INFO (#76) http.span=82ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:31.893] INFO (#80) http.span=93ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:32.204] INFO (#84) http.span=302ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.317] INFO (#94) http.span=111ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.476] INFO (#98) http.span=157ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:32.649] INFO (#103) http.span=171ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.737] INFO (#113) http.span=86ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:32.834] INFO (#117) http.span=96ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:32.915] INFO (#121) http.span=75ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.019] INFO (#124) http.span=100ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.110] INFO (#127) http.span=80ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.373] INFO (#130) http.span=261ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.469] INFO (#139) http.span=94ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.595] INFO (#142) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="reading &gt; mcp.records.04: a field that is not allowed is named, and no operation gives a photo file or the bundle" time="1.096695834">
+            <system-out>
+[16:41:33.704] INFO (#143) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:33.781] INFO (#147) http.span=63ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.853] INFO (#151) http.span=70ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:33.942] INFO (#154) http.span=88ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:34.011] INFO (#157) http.span=65ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:34.242] INFO (#161) http.span=229ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:34.693] INFO (#167) http.span=445ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.05: a plan written by a client is in the app, and once for a key" time="0.716571417">
+            <system-out>
+[16:41:34.882] INFO (#170) http.span=173ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.009] INFO (#174) http.span=65ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.112] INFO (#178) http.span=100ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.332] INFO (#181) http.span=212ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.401] INFO (#184) http.span=64ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.06: no key, no day, or no confirmation writes nothing" time="0.847894917">
+            <system-out>
+[16:41:35.532] INFO (#188) http.span=111ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:35.660] INFO (#192) http.span=100ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.752] INFO (#196) http.span=91ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.790] INFO (#199) http.span=36ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.836] INFO (#202) http.span=45ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.884] INFO (#205) http.span=47ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:35.948] INFO (#209) http.span=63ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.000] INFO (#212) http.span=50ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.179] INFO (#216) http.span=177ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.265] INFO (#221) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; record.emotions.38: deleting an emotion over MCP is refused without the confirmation and done with it" time="0.553659">
+            <system-out>
+[16:41:36.397] INFO (#225) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.477] INFO (#229) http.span=53ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.571] INFO (#233) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.647] INFO (#239) http.span=75ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.691] INFO (#242) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.782] INFO (#243) http.span=89ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:36.822] INFO (#246) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.07: a wrong operation is told what the operations are, and nothing of the server&apos;s inside is in an answer" time="0.440612875">
+            <system-out>
+[16:41:36.907] INFO (#247) http.span=84ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:36.978] INFO (#251) http.span=54ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.042] INFO (#255) http.span=61ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.103] INFO (#258) http.span=60ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.142] INFO (#260) http.span=37ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.212] INFO (#263) http.span=69ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.262] INFO (#266) http.span=49ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="permissions &gt; mcp.records.08: a read-only token cannot write and nothing is written, and a token of an operator reads only his own records" time="2.015092625">
+            <system-out>
+[16:41:37.333] INFO (#268) http.span=67ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:37.402] INFO (#272) http.span=52ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:37.464] INFO (#276) http.span=59ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 403 }
+
+[16:41:38.020] INFO (#279) http.span=554ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:38.082] INFO (#283) http.span=60ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:38.178] INFO (#286) http.span=94ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:38.471] INFO (#290) http.span=291ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:38.563] INFO (#293) http.span=91ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:38.944] INFO (#297) http.span=380ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:39.278] INFO (#300) http.span=302ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="revoking &gt; mcp.records.09: a revoked token is 401 from the next request" time="0.792353708">
+            <system-out>
+[16:41:39.487] INFO (#303) http.span=207ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:39.589] INFO (#307) http.span=77ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:39.978] INFO (#311) http.span=384ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.049] INFO (#313) http.span=69ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/tokens/tok_01a210a5-53c7-7469-8a2b-0e445440dc9d&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.071] INFO (#316) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="the order of a list from an agent (D100) &gt; schedule.list-order.17: the schedule tool reads and puts a list in order, and the CLI has the same two commands" time="0.695458875">
+            <system-out>
+[16:41:40.186] INFO (#317) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[16:41:40.244] INFO (#321) http.span=42ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.363] INFO (#325) http.span=110ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.485] INFO (#328) http.span=121ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.568] INFO (#331) http.span=82ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.645] INFO (#337) http.span=76ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[16:41:40.763] INFO (#341) http.span=117ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-2-cache.test.ts" timestamp="2026-12-03T07:41:52.733Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.008863">
+        <testcase classname="apps/web/test/emotion-more-2-cache.test.ts" name="emotion-more-2 F6: the reads a device kept before contract 13 &gt; record.emotions.37: the device&apos;s copy of its reads is of contract 13, and a copy of 12 is dropped and read again" time="0.006779667">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-2-dom.test.tsx" timestamp="2026-12-03T07:41:52.737Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="26.706044625">
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today&apos;s cell &gt; record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today&apos;s cell" time="11.202922958">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved &gt; record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved" time="1.484785125">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it &gt; record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it" time="3.363905208">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useSyncExternalStore       useSyncExternalStore
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) &gt; record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)" time="2.029315625">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving &gt; record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving" time="1.620988375">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there &gt; record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there" time="3.227510958">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting &gt; record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting" time="0.82731375">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told &gt; record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told" time="2.940804417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-2-faces.test.ts" timestamp="2026-12-03T07:41:52.739Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.006883959">
+        <testcase classname="apps/web/test/emotion-more-2-faces.test.ts" name="emotion-more-2 F1: the pictures and the tiles of the two &gt; record.emotions.24: the two faces are drawn as the fourteen are, in the order of the list, and their tiles are told apart from every other in the light and in the dark" time="0.005291167">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/emotion-more-2.test.ts" timestamp="2026-12-03T07:41:52.740Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.006330875">
+        <testcase classname="packages/domain/test/emotion-more-2.test.ts" name="emotion-more-2 F2: a record from before the two, folded again &gt; record.emotions.26: a journal from before the two (its own 기분좋음 and a 몽글몽글 deleted since) folds to what its stored rows give, the two after them" time="0.00538725">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:48:13.348195Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F5: the days given a deleted emotion > record.emotions.33: the days keep 몽글몽글, the month counts its three days, and a file exported after it was deleted restores it deleted",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-red.xml",
+      "sha256": "4311036afa81aba9107bcb6bab75282ad2f2c5c0cf97236acacf54627c4afe04"
+    }
+  ],
+  "code_tree": "5a235de78071b18799db16b6ae191bc95aa2f363",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-red.xml"
+  },
+  "evidence_note": {
+    "summary": "red: the new tests run against approved base f501819d before the implementation (emotion-more-2)"
+  },
+  "evidence_sha": "f501819d74a9b0a0fc601741bc373af7d05db0fd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 58,
+  "scenario_id": "record.emotions.33",
+  "schema": 1,
+  "staging_id": "6511266a",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

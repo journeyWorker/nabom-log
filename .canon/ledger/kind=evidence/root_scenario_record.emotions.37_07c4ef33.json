@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:49:32.431642Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F6: a copy that does not know of the deleting > record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    },
+    {
+      "case": "emotion-more-2 F6: the reads a device kept before contract 13 > record.emotions.37: the device's copy of its reads is of contract 13, and a copy of 12 is dropped and read again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    }
+  ],
+  "code_tree": "69cb45602ae42b8e4f463ac6690f9f70d1d1de90",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-green.xml"
+  },
+  "evidence_note": {
+    "summary": "green at HEAD after the emotion-more-2 implementation"
+  },
+  "evidence_sha": "3fd069978e1037de96917b117fa9595190c0f701",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 66,
+  "scenario_id": "record.emotions.37",
+  "schema": 1,
+  "staging_id": "bd5df12f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

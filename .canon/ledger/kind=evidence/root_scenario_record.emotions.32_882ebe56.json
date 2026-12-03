@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:48:04.523573Z",
+  "attachments": [
+    {
+      "case": "record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving > record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    }
+  ],
+  "code_tree": "69cb45602ae42b8e4f463ac6690f9f70d1d1de90",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-green.xml"
+  },
+  "evidence_note": {
+    "summary": "green at HEAD after the emotion-more-2 implementation"
+  },
+  "evidence_sha": "3fd069978e1037de96917b117fa9595190c0f701",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 57,
+  "scenario_id": "record.emotions.32",
+  "schema": 1,
+  "staging_id": "63795e50",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

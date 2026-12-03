@@ -1,0 +1,2825 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="32" failures="20" errors="1" time="36.352415167">
+    <testsuite name="apps/api/test/emotion-more-2.test.ts" timestamp="2026-12-03T03:38:27.525Z" hostname="journeyMac16.local" tests="10" failures="10" errors="0" skipped="0" time="1.951127875">
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F1: sixteen to choose from &gt; record.emotions.22: an account that never added an emotion has sixteen, 기분좋음 fifteenth and 그럭저럭괜찮음 sixteenth, and 기분좋음 becomes the day&apos;s mood" time="0.147316791">
+            <system-out>
+[12:37:57.314] INFO (#36) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.368] INFO (#46) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(10) ] to deeply equal [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(12) ]" type="AssertionError">
+AssertionError: expected [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(10) ] to deeply equal [ &apos;뿌듯함&apos;, &apos;행복해&apos;, &apos;평온함&apos;, &apos;여유로움&apos;, …(12) ]
+
+- Expected
++ Received
+
+@@ -11,8 +11,6 @@
+    &quot;화남&quot;,
+    &quot;우울함&quot;,
+    &quot;생각많음&quot;,
+    &quot;무념무상&quot;,
+    &quot;불안함&quot;,
+-   &quot;기분좋음&quot;,
+-   &quot;그럭저럭괜찮음&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more-2.test.ts:83:43
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.25: the order, the hidden 피곤함 and the name 뿌듯 stay; after 산책 and 카페 the two are seventeenth and eighteenth, after 몽글몽글 sixteenth and seventeenth" time="0.095665167">
+            <system-out>
+[12:37:57.415] INFO (#49) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.468] INFO (#53) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ &apos;무념무상&apos;, &apos;불안함&apos; ] to deeply equal [ &apos;기분좋음&apos;, &apos;그럭저럭괜찮음&apos; ]" type="AssertionError">
+AssertionError: expected [ &apos;무념무상&apos;, &apos;불안함&apos; ] to deeply equal [ &apos;기분좋음&apos;, &apos;그럭저럭괜찮음&apos; ]
+
+- Expected
++ Received
+
+  [
+-   &quot;기분좋음&quot;,
+-   &quot;그럭저럭괜찮음&quot;,
++   &quot;무념무상&quot;,
++   &quot;불안함&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more-2.test.ts:114:29
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.26: an account that had added its own 기분좋음 has two, and either can be chosen" time="0.083677958">
+            <system-out>
+[12:37:57.508] INFO (#54) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.552] INFO (#58) http.span=29ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected [ Array(1) ] to deeply equal ArrayContaining{…}" type="AssertionError">
+AssertionError: expected [ Array(1) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+  [
+    &quot;emo_01a210a5-5386-798d-8d70-6b15424ffeb0&quot;,
+-   &quot;emo_00000000-0000-7000-8000-000000000015&quot;,
+  ]
+
+ ❯ apps/api/test/emotion-more-2.test.ts:149:80
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F3: the two are changed like any other &gt; record.emotions.27: 그럭저럭괜찮음 is hidden and shown, renamed 그럭저럭 on its day too, and a name of nine is not saved" time="0.160364083">
+            <system-out>
+[12:37:57.594] INFO (#59) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.653] INFO (#63) http.span=48ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[12:37:57.680] INFO (#70) http.span=26ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000016/hide&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[12:37:57.713] INFO (#74) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+            <failure message="expected 404 to be 409 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/test/emotion-more-2.test.ts:163:54
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.28: a deleted emotion is read with its mark, is chosen, named, hidden or shown no more, and deleting it again changes nothing" time="0.139796708">
+            <system-out>
+[12:37:57.754] INFO (#78) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.810] INFO (#82) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.849] INFO (#89) http.span=38ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.851] INFO (#94) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-538e-70c5-81a3-9e3f3645c2b3&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+            <failure message="expected 404 to be 200 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/emotion-more-2.test.ts:188:25
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.29: an emotion the app gives is not deleted, and a hidden one the person added is" time="0.04227075">
+            <system-out>
+[12:37:57.887] INFO (#95) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.895] INFO (#99) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000006&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+            <failure message="expected 404 to be 409 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/test/emotion-more-2.test.ts:224:30
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.30: deleting 산책 leaves 카페, the six and the two where they stood, and a 산책 added again is a new one at the end" time="0.118840375">
+            <system-out>
+[12:37:57.930] INFO (#100) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.993] INFO (#104) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.013] INFO (#108) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.014] INFO (#109) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-5397-7e1c-84a7-06fc9243f097&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+            <failure message="expected 404 to be 200 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/emotion-more-2.test.ts:243:44
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F5: the days given a deleted emotion &gt; record.emotions.33: the days keep 몽글몽글, the month counts its three days, and a file exported after it was deleted restores it deleted" time="0.182803">
+            <system-out>
+[12:37:58.047] INFO (#110) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.092] INFO (#114) http.span=35ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.126] INFO (#118) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-02/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.161] INFO (#122) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-03/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.196] INFO (#126) http.span=34ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-04/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.197] INFO (#130) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-539d-7204-88ff-9d7e6146fe88&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+            <failure message="expected 404 to be 200 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/test/emotion-more-2.test.ts:260:49
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.36: a mood a copy chose before 몽글몽글 was deleted, sent after, is refused as an emotion not on the list" time="0.109819708">
+            <system-out>
+[12:37:58.231] INFO (#131) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.273] INFO (#135) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.274] INFO (#139) http.span=0ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-53a5-7bee-8e68-cab1f64fb79f&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[12:37:58.307] INFO (#140) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-21/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+            <failure message="expected 200 to be 404 // Object.is equality" type="AssertionError">
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ apps/api/test/emotion-more-2.test.ts:288:25
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions" time="0.000376334">
+            <failure message="expected 12 to be 13 // Object.is equality" type="AssertionError">
+AssertionError: expected 12 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 12
+
+ ❯ apps/api/test/emotion-more-2.test.ts:294:30
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/api/test/mcp.test.ts" timestamp="2026-12-03T03:38:27.532Z" hostname="journeyMac16.local" tests="11" failures="1" errors="0" skipped="0" time="3.113071875">
+        <testcase classname="apps/api/test/mcp.test.ts" name="connecting &gt; mcp.records.01: a token connects and sees one tool for each plugin with its operations" time="0.227793083">
+            <system-out>
+[12:37:57.314] INFO (#36) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.364] INFO (#46) http.span=37ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.408] INFO (#50) http.span=42ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.431] INFO (#52) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.453] INFO (#54) http.span=19ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="connecting &gt; mcp.records.02: no token is 401 with where to make one, and a browser login or a token in the address is no way in" time="0.112856417">
+            <system-out>
+[12:37:57.491] INFO (#56) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.525] INFO (#60) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.527] INFO (#64) http.span=1ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[12:37:57.536] INFO (#65) http.span=8ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[12:37:57.538] INFO (#66) http.span=1ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+[12:37:57.539] INFO (#67) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 400 }
+
+[12:37:57.540] INFO (#68) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 405 }
+
+[12:37:57.541] INFO (#69) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 405 }
+
+[12:37:57.567] INFO (#70) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 406 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="reading &gt; mcp.records.03: a month of plans is the owner&apos;s, and the diary and the line are lengths until they are asked for" time="0.52929925">
+            <system-out>
+[12:37:57.609] INFO (#72) http.span=41ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.653] INFO (#76) http.span=36ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.686] INFO (#80) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.733] INFO (#84) http.span=46ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.778] INFO (#94) http.span=44ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.818] INFO (#98) http.span=38ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.862] INFO (#103) http.span=42ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.893] INFO (#113) http.span=30ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:57.920] INFO (#117) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.948] INFO (#121) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:57.977] INFO (#124) http.span=28ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.004] INFO (#127) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.045] INFO (#130) http.span=40ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.077] INFO (#139) http.span=31ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.096] INFO (#142) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="reading &gt; mcp.records.04: a field that is not allowed is named, and no operation gives a photo file or the bundle" time="0.200828834">
+            <system-out>
+[12:37:58.131] INFO (#143) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.160] INFO (#147) http.span=22ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.190] INFO (#151) http.span=29ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.213] INFO (#154) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.230] INFO (#157) http.span=16ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.270] INFO (#161) http.span=39ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.297] INFO (#167) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.05: a plan written by a client is in the app, and once for a key" time="0.14970225">
+            <system-out>
+[12:37:58.331] INFO (#170) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.361] INFO (#174) http.span=22ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.401] INFO (#178) http.span=39ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.423] INFO (#181) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.442] INFO (#184) http.span=18ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.06: no key, no day, or no confirmation writes nothing" time="0.240628542">
+            <system-out>
+[12:37:58.476] INFO (#188) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.505] INFO (#192) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.543] INFO (#196) http.span=38ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.557] INFO (#199) http.span=13ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.572] INFO (#202) http.span=14ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.593] INFO (#205) http.span=20ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.609] INFO (#209) http.span=15ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.627] INFO (#212) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.667] INFO (#216) http.span=39ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.688] INFO (#221) http.span=20ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; record.emotions.38: deleting an emotion over MCP is refused without the confirmation and done with it" time="0.116571791">
+            <system-out>
+[12:37:58.717] INFO (#225) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.747] INFO (#229) http.span=22ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.779] INFO (#233) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.798] INFO (#239) http.span=18ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+            <failure message="expected { code: &apos;QUERY_INVALID&apos;, …(5) } to match object { code: &apos;INPUT_INVALID&apos;, …(1) }
+(4 matching properties omitted from actual)" type="AssertionError">
+AssertionError: expected { code: &apos;QUERY_INVALID&apos;, …(5) } to match object { code: &apos;INPUT_INVALID&apos;, …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   &quot;code&quot;: &quot;INPUT_INVALID&quot;,
+-   &quot;field&quot;: &quot;/confirm&quot;,
++   &quot;code&quot;: &quot;QUERY_INVALID&quot;,
++   &quot;field&quot;: &quot;/op&quot;,
+  }
+
+ ❯ apps/api/test/mcp.test.ts:338:33
+            </failure>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="writing &gt; mcp.records.07: a wrong operation is told what the operations are, and nothing of the server&apos;s inside is in an answer" time="0.139531708">
+            <system-out>
+[12:37:58.834] INFO (#242) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.862] INFO (#246) http.span=22ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.887] INFO (#250) http.span=24ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.900] INFO (#253) http.span=12ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.916] INFO (#255) http.span=15ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.929] INFO (#258) http.span=12ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:58.944] INFO (#261) http.span=14ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="permissions &gt; mcp.records.08: a read-only token cannot write and nothing is written, and a token of an operator reads only his own records" time="0.213218875">
+            <system-out>
+[12:37:58.973] INFO (#263) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:58.996] INFO (#267) http.span=17ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.011] INFO (#271) http.span=14ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 403 }
+
+[12:37:59.031] INFO (#274) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:59.052] INFO (#278) http.span=21ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.069] INFO (#281) http.span=16ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.095] INFO (#285) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.109] INFO (#288) http.span=13ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.132] INFO (#292) http.span=23ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.157] INFO (#295) http.span=25ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="revoking &gt; mcp.records.09: a revoked token is 401 from the next request" time="0.086175291">
+            <system-out>
+[12:37:59.182] INFO (#298) http.span=24ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:59.206] INFO (#302) http.span=18ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.225] INFO (#306) http.span=18ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.239] INFO (#308) http.span=13ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/tokens/tok_01a210a5-53c6-7cd7-84e9-23071e44579d&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:59.243] INFO (#311) http.span=4ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 401 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/mcp.test.ts" name="the order of a list from an agent (D100) &gt; schedule.list-order.17: the schedule tool reads and puts a list in order, and the CLI has the same two commands" time="0.216657958">
+            <system-out>
+[12:37:59.276] INFO (#312) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[12:37:59.301] INFO (#316) http.span=19ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.339] INFO (#320) http.span=37ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.372] INFO (#323) http.span=33ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.406] INFO (#326) http.span=33ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.430] INFO (#332) http.span=23ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+[12:37:59.460] INFO (#336) http.span=29ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/mcp&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-2-dom.test.tsx" timestamp="2026-12-03T03:38:27.535Z" hostname="journeyMac16.local" tests="8" failures="7" errors="0" skipped="0" time="31.277878375">
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today&apos;s cell &gt; record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today&apos;s cell" time="3.264911125">
+            <failure message="expected [ &lt;button …(10)&gt;…(2)&lt;/button&gt;, …(13) ] to have a length of 16 but got 14" type="AssertionError">
+AssertionError: expected [ &lt;button …(10)&gt;…(2)&lt;/button&gt;, …(13) ] to have a length of 16 but got 14
+
+- Expected
++ Received
+
+- 16
++ 14
+
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:75:20
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved &gt; record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved" time="5.600862833">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;그럭저럭괜찮음 고치기&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;그럭저럭괜찮음 고치기&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          class=&quot;w-full pb-6&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;0&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outline-none focus-visible:ring-2 focus-visible:ring-ring flex w-full text-left transition-[transform,background-color] duration-...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ rowOf apps/web/test/emotion-more-2-dom.test.tsx:63:10
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:99:28
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it &gt; record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it" time="5.64365825">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;삭제&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;삭제&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ deleteButton apps/web/test/emotion-more-2-dom.test.tsx:64:35
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:118:28
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving &gt; record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving" time="5.637124333">
+            <failure message="Unable to find role=&quot;button&quot; and name &quot;삭제&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;button&quot; and name &quot;삭제&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-scrim two:has-[[data-scrim]]:bg-transparent&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar max-w-md two:max-w-[560px] two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge&quot;
+      &gt;
+        &lt;main
+          aria-hidden=&quot;true&quot;
+          class=&quot;w-full pb-6&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;header
+            class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+            data-slot=&quot;app-bar&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-2&quot;
+            &gt;
+              &lt;button
+                aria-label=&quot;뒤로&quot;
+                class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6&quot;
+                data-slot=&quot;button&quot;
+                type=&quot;button&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                  height=&quot;24&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;24&quot;
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                &gt;
+                  &lt;g
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                    stroke-linecap=&quot;round&quot;
+                    stroke-linejoin=&quot;round&quot;
+                    stroke-width=&quot;2&quot;
+                  &gt;
+                    &lt;path
+                      d=&quot;M19 12H5M11 6L5 12L11 18&quot;
+                    /&gt;
+                  &lt;/g&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+              &lt;h1
+                class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title py-1 leading-tight break-keep&quot;
+                tabindex=&quot;-1&quot;
+              &gt;
+                감정 관리
+              &lt;/h1&gt;
+              &lt;span
+                class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                data-slot=&quot;status-bubble-place&quot;
+              /&gt;
+              &lt;div
+                class=&quot;relative -mx-1 size-target shrink-0&quot;
+                data-slot=&quot;status-slot&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div
+            class=&quot;flex flex-col gap-4 px-page pt-4&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex flex-col&quot;
+            &gt;
+              &lt;ul
+                class=&quot;relative flex flex-col&quot;
+                style=&quot;overflow-anchor: none;&quot;
+              &gt;
+                &lt;li
+                  class=&quot;relative flex items-center bg-background transition-shadow duration-instant border-b border-border&quot;
+                  data-key=&quot;emo_00000000-0000-7000-8000-000000000001&quot;
+                  data-name=&quot;뿌듯함&quot;
+                  data-slot=&quot;reorder-row&quot;
+                  style=&quot;z-index: unset; transform: none;&quot;
+                  tabindex=&quot;-1&quot;
+                &gt;
+                  &lt;span
+                    aria-hidden=&quot;true&quot;
+                    class=&quot;flex size-target shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground active:cursor-grabbing&quot;
+                    data-slot=&quot;row-grip&quot;
+                    data-vaul-no-drag=&quot;&quot;
+                  &gt;
+                    &lt;span
+                      aria-hidden=&quot;true&quot;
+                      class=&quot;grid grid-cols-2 gap-0.5&quot;
+                    &gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                      &lt;span
+                        class=&quot;size-1 rounded-full bg-current&quot;
+                      /&gt;
+                    &lt;/span&gt;
+                  &lt;/span&gt;
+                  &lt;button
+                    aria-label=&quot;뿌듯함 고치기&quot;
+                    class=&quot;[:where(&amp;)]:min-h-target [:where(&amp;)]:min-w-target outli...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ deleteButton apps/web/test/emotion-more-2-dom.test.tsx:64:35
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:150:28
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there &gt; record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there" time="5.706877208">
+            <failure message="Unable to find role=&quot;radiogroup&quot; and name &quot;대표 감정&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;div
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto two:max-w-[560px]&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;12월 3일 목요일&quot;
+                class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;overflow-hidden&quot;
+                    style=&quot;height: auto; opacity: 1;&quot;
+                  &gt;
+                    &lt;header
+                      class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                      data-slot=&quot;app-bar&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                      &gt;
+                        &lt;h1
+                          class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+                          tabindex=&quot;-1&quot;
+                        &gt;
+                          12월 첫째 주
+                        &lt;/h1&gt;
+                        &lt;span
+                          class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                          data-slot=&quot;status-bubble-place&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;relative -mx-1 size-target shrink-0&quot;
+                          data-slot=&quot;status-slot&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                        &gt;
+                          &lt;button
+                            aria-label=&quot;이전 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;
+                              focusable=&quot;false&quot;
+                              height=&quot;24&quot;
+                              viewBox=&quot;0 0 24 24&quot;
+                              width=&quot;24&quot;
+                              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                            &gt;
+                              &lt;g
+                                fill=&quot;none&quot;
+                                stroke=&quot;currentColor&quot;
+                                stroke-linecap=&quot;round&quot;
+                                stroke-linejoin=&quot;round&quot;
+                                stroke-width=&quot;2&quot;
+                              &gt;
+                                &lt;path
+                                  d=&quot;M15 5L8 12L15 19&quot;
+                                /&gt;
+                              &lt;/g&gt;
+                            &lt;/svg&gt;
+                          &lt;/button&gt;
+                          &lt;button
+                            aria-label=&quot;다음 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;div
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto two:max-w-[560px]&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;12월 3일 목요일&quot;
+                class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;overflow-hidden&quot;
+                    style=&quot;height: auto; opacity: 1;&quot;
+                  &gt;
+                    &lt;header
+                      class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                      data-slot=&quot;app-bar&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                      &gt;
+                        &lt;h1
+                          class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+                          tabindex=&quot;-1&quot;
+                        &gt;
+                          12월 첫째 주
+                        &lt;/h1&gt;
+                        &lt;span
+                          class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                          data-slot=&quot;status-bubble-place&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;relative -mx-1 size-target shrink-0&quot;
+                          data-slot=&quot;status-slot&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                        &gt;
+                          &lt;button
+                            aria-label=&quot;이전 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;
+                              focusable=&quot;false&quot;
+                              height=&quot;24&quot;
+                              viewBox=&quot;0 0 24 24&quot;
+                              width=&quot;24&quot;
+                              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                            &gt;
+                              &lt;g
+                                fill=&quot;none&quot;
+                                stroke=&quot;currentColor&quot;
+                                stroke-linecap=&quot;round&quot;
+                                stroke-linejoin=&quot;round&quot;
+                                stroke-width=&quot;2&quot;
+                              &gt;
+                                &lt;path
+                                  d=&quot;M15 5L8 12L15 19&quot;
+                                /&gt;
+                              &lt;/g&gt;
+                            &lt;/svg&gt;
+                          &lt;/button&gt;
+                          &lt;button
+                            aria-label=&quot;다음 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;radiogroup&quot; and name &quot;대표 감정&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;div
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto two:max-w-[560px]&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;12월 3일 목요일&quot;
+                class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;overflow-hidden&quot;
+                    style=&quot;height: auto; opacity: 1;&quot;
+                  &gt;
+                    &lt;header
+                      class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                      data-slot=&quot;app-bar&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                      &gt;
+                        &lt;h1
+                          class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+                          tabindex=&quot;-1&quot;
+                        &gt;
+                          12월 첫째 주
+                        &lt;/h1&gt;
+                        &lt;span
+                          class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                          data-slot=&quot;status-bubble-place&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;relative -mx-1 size-target shrink-0&quot;
+                          data-slot=&quot;status-slot&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                        &gt;
+                          &lt;button
+                            aria-label=&quot;이전 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;
+                              focusable=&quot;false&quot;
+                              height=&quot;24&quot;
+                              viewBox=&quot;0 0 24 24&quot;
+                              width=&quot;24&quot;
+                              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                            &gt;
+                              &lt;g
+                                fill=&quot;none&quot;
+                                stroke=&quot;currentColor&quot;
+                                stroke-linecap=&quot;round&quot;
+                                stroke-linejoin=&quot;round&quot;
+                                stroke-width=&quot;2&quot;
+                              &gt;
+                                &lt;path
+                                  d=&quot;M15 5L8 12L15 19&quot;
+                                /&gt;
+                              &lt;/g&gt;
+                            &lt;/svg&gt;
+                          &lt;/button&gt;
+                          &lt;button
+                            aria-label=&quot;다음 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;...
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;sr-only&quot;
+      data-slot=&quot;status-live&quot;
+      inert=&quot;&quot;
+      role=&quot;status&quot;
+    /&gt;
+    &lt;div
+      class=&quot;&quot;
+    &gt;
+      &lt;div
+        class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+      &gt;
+        &lt;div
+          aria-hidden=&quot;true&quot;
+          class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6&quot;
+          data-slot=&quot;columns&quot;
+          inert=&quot;&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto two:max-w-[560px]&quot;
+            data-slot=&quot;column-main&quot;
+          &gt;
+            &lt;div
+              class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]&quot;
+            &gt;
+              &lt;main
+                aria-label=&quot;12월 3일 목요일&quot;
+                class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+              &gt;
+                &lt;div
+                  class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;overflow-hidden&quot;
+                    style=&quot;height: auto; opacity: 1;&quot;
+                  &gt;
+                    &lt;header
+                      class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                      data-slot=&quot;app-bar&quot;
+                    &gt;
+                      &lt;div
+                        class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                      &gt;
+                        &lt;h1
+                          class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+                          tabindex=&quot;-1&quot;
+                        &gt;
+                          12월 첫째 주
+                        &lt;/h1&gt;
+                        &lt;span
+                          class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                          data-slot=&quot;status-bubble-place&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;relative -mx-1 size-target shrink-0&quot;
+                          data-slot=&quot;status-slot&quot;
+                        /&gt;
+                        &lt;div
+                          class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                        &gt;
+                          &lt;button
+                            aria-label=&quot;이전 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;
+                              focusable=&quot;false&quot;
+                              height=&quot;24&quot;
+                              viewBox=&quot;0 0 24 24&quot;
+                              width=&quot;24&quot;
+                              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                            &gt;
+                              &lt;g
+                                fill=&quot;none&quot;
+                                stroke=&quot;currentColor&quot;
+                                stroke-linecap=&quot;round&quot;
+                                stroke-linejoin=&quot;round&quot;
+                                stroke-width=&quot;2&quot;
+                              &gt;
+                                &lt;path
+                                  d=&quot;M15 5L8 12L15 19&quot;
+                                /&gt;
+                              &lt;/g&gt;
+                            &lt;/svg&gt;
+                          &lt;/button&gt;
+                          &lt;button
+                            aria-label=&quot;다음 주&quot;
+                            class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                            data-slot=&quot;button&quot;
+                            type=&quot;button&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;...
+ ❯ waitForWrapper node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ faces apps/web/test/emotion-more-2-dom.test.tsx:61:28
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:189:25
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting &gt; record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting" time="0.656557167">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told &gt; record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told" time="4.749116167">
+            <failure message="expected [] to have a length of 1 but got +0
+
+Ignored nodes: comments, script, style
+&lt;html
+  style=&quot;scroll-padding-top: 16px; --bar-room: 92px;&quot;
+&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;sr-only&quot;
+        data-slot=&quot;status-live&quot;
+        inert=&quot;&quot;
+        role=&quot;status&quot;
+      /&gt;
+      &lt;div
+        class=&quot;&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+        &gt;
+          &lt;div
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6&quot;
+            data-slot=&quot;columns&quot;
+            inert=&quot;&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto two:max-w-[560px]&quot;
+              data-slot=&quot;column-main&quot;
+            &gt;
+              &lt;div
+                class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]&quot;
+              &gt;
+                &lt;main
+                  aria-label=&quot;12월 3일 목요일&quot;
+                  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;overflow-hidden&quot;
+                      style=&quot;height: auto; opacity: 1;&quot;
+                    &gt;
+                      &lt;header
+                        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                        data-slot=&quot;app-bar&quot;
+                      &gt;
+                        &lt;div
+                          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                        &gt;
+                          &lt;h1
+                            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+                            tabindex=&quot;-1&quot;
+                          &gt;
+                            12월 첫째 주
+                          &lt;/h1&gt;
+                          &lt;span
+                            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                            data-slot=&quot;status-bubble-place&quot;
+                          /&gt;
+                          &lt;div
+                            class=&quot;relative -mx-1 size-target shrink-0&quot;
+                            data-slot=&quot;status-slot&quot;
+                          /&gt;
+                          &lt;div
+                            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                          &gt;
+                            &lt;button
+                              aria-label=&quot;이전 주&quot;
+                              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                              data-slot=&quot;button&quot;
+                              type=&quot;button&quot;
+                            &gt;
+                              &lt;svg
+                                aria-hidden=&quot;true&quot;
+                                focusable=&quot;false&quot;
+                                height=&quot;24&quot;
+                                viewBox=&quot;0 0 24 24&quot;
+                                width=&quot;24&quot;
+                                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                              &gt;
+                                &lt;g
+                                  fill=&quot;none&quot;
+                                  stroke=&quot;currentColor&quot;
+                                  stroke-linecap=&quot;round&quot;
+                                  stroke-linejoin=&quot;round&quot;
+                                  stroke-width=&quot;2&quot;
+                                &gt;
+                                  &lt;path
+                                    d=&quot;M15 5L8 12L15 19&quot;
+                                  /&gt;
+                                &lt;/g&gt;
+                              &lt;/svg&gt;
+                            &lt;/button&gt;
+                            &lt;button
+                              aria-label=&quot;다음 주&quot;
+                              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-c..." type="AssertionError">
+AssertionError: expected [] to have a length of 1 but got +0
+
+Ignored nodes: comments, script, style
+&lt;html
+  style=&quot;scroll-padding-top: 16px; --bar-room: 92px;&quot;
+&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;sr-only&quot;
+        data-slot=&quot;status-live&quot;
+        inert=&quot;&quot;
+        role=&quot;status&quot;
+      /&gt;
+      &lt;div
+        class=&quot;&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex min-h-dvh flex-col pb-above-bar two:pt-head-room max-w-md two:max-w-[560px]&quot;
+        &gt;
+          &lt;div
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex flex-1 flex-col two:h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom)-var(--spacing-head-room))] two:flex-none two:flex-row two:justify-center two:gap-6 two:overflow-hidden two:px-6&quot;
+            data-slot=&quot;columns&quot;
+            inert=&quot;&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex min-w-0 flex-1 flex-col two:h-full two:overflow-y-auto two:max-w-[560px]&quot;
+              data-slot=&quot;column-main&quot;
+            &gt;
+              &lt;div
+                class=&quot;mx-auto flex w-full max-w-md flex-1 flex-col two:min-h-0 two:max-w-[560px]&quot;
+              &gt;
+                &lt;main
+                  aria-label=&quot;12월 3일 목요일&quot;
+                  class=&quot;relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;relative flex min-h-0 flex-1 flex-col&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;overflow-hidden&quot;
+                      style=&quot;height: auto; opacity: 1;&quot;
+                    &gt;
+                      &lt;header
+                        class=&quot;pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none&quot;
+                        data-slot=&quot;app-bar&quot;
+                      &gt;
+                        &lt;div
+                          class=&quot;flex min-h-appbar items-center gap-1 pr-2 pl-page&quot;
+                        &gt;
+                          &lt;h1
+                            class=&quot;min-w-0 font-sans font-bold text-foreground outline-none text-title leading-5 break-keep&quot;
+                            tabindex=&quot;-1&quot;
+                          &gt;
+                            12월 첫째 주
+                          &lt;/h1&gt;
+                          &lt;span
+                            class=&quot;@container relative min-w-0 flex-1 self-stretch&quot;
+                            data-slot=&quot;status-bubble-place&quot;
+                          /&gt;
+                          &lt;div
+                            class=&quot;relative -mx-1 size-target shrink-0&quot;
+                            data-slot=&quot;status-slot&quot;
+                          /&gt;
+                          &lt;div
+                            class=&quot;flex shrink-0 items-center gap-0.5 rounded-full bg-tile p-0.5&quot;
+                          &gt;
+                            &lt;button
+                              aria-label=&quot;이전 주&quot;
+                              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-card dark:hover:bg-card&quot;
+                              data-slot=&quot;button&quot;
+                              type=&quot;button&quot;
+                            &gt;
+                              &lt;svg
+                                aria-hidden=&quot;true&quot;
+                                focusable=&quot;false&quot;
+                                height=&quot;24&quot;
+                                viewBox=&quot;0 0 24 24&quot;
+                                width=&quot;24&quot;
+                                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                              &gt;
+                                &lt;g
+                                  fill=&quot;none&quot;
+                                  stroke=&quot;currentColor&quot;
+                                  stroke-linecap=&quot;round&quot;
+                                  stroke-linejoin=&quot;round&quot;
+                                  stroke-width=&quot;2&quot;
+                                &gt;
+                                  &lt;path
+                                    d=&quot;M15 5L8 12L15 19&quot;
+                                  /&gt;
+                                &lt;/g&gt;
+                              &lt;/svg&gt;
+                            &lt;/button&gt;
+                            &lt;button
+                              aria-label=&quot;다음 주&quot;
+                              class=&quot;outline-none focus-visible:ring-2 focus-visible:ring-ring group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,opacity] duration-instant ease-out select-none active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive motion-reduce:transition-none motion-reduce:active:scale-100 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-11 data-pending:pointer-events-none data-pending:opacity-40 [&amp;_svg:not([class*=&apos;size-&apos;])]:size-6 hover:bg-c...
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ timeout apps/web/test/emotion-more-2-dom.test.tsx:236:61
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.37: the copy a device keeps of its reads is of contract 13: a copy of 12 is dropped and read again &gt; record.emotions.37: the copy a device keeps of its reads is of contract 13: a copy of 12 is dropped and read again" time="0.014691959">
+            <failure message="expected &apos;12&apos; to be &apos;13&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;12&apos; to be &apos;13&apos; // Object.is equality
+
+Expected: &quot;13&quot;
+Received: &quot;12&quot;
+
+ ❯ apps/web/test/emotion-more-2-dom.test.tsx:247:27
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-2-faces.test.ts" timestamp="2026-12-03T03:38:27.539Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="0.005521709">
+        <testcase classname="apps/web/test/emotion-more-2-faces.test.ts" name="emotion-more-2 F1: the pictures and the tiles of the two &gt; record.emotions.24: the two faces are drawn as the fourteen are, in the order of the list, and their tiles are told apart from every other in the light and in the dark" time="0.004699708">
+            <failure message="expected [ …(14) ] to have a length of 16 but got 14" type="AssertionError">
+AssertionError: expected [ …(14) ] to have a length of 16 but got 14
+
+- Expected
++ Received
+
+- 16
++ 14
+
+ ❯ apps/web/test/emotion-more-2-faces.test.ts:40:26
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/domain/test/emotion-more-2.test.ts" timestamp="2026-12-03T03:38:27.539Z" hostname="journeyMac16.local" tests="1" failures="1" errors="0" skipped="0" time="0.004815333">
+        <testcase classname="packages/domain/test/emotion-more-2.test.ts" name="emotion-more-2 F2: a record from before the two, folded again &gt; record.emotions.26: a journal from before the two (its own 기분좋음 and a 몽글몽글 deleted since) folds to what its stored rows give, the two after them" time="0.0039045">
+            <failure message="the record has no event record/EmotionDeleted" type="Error">
+Error: the record has no event record/EmotionDeleted
+ ❯ packages/domain/test/emotion-more-2.test.ts:35:41
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="vitest unhandled errors" timestamp="2026-12-03T03:38:27.540Z" hostname="journeyMac16.local" tests="1" failures="0" errors="1" skipped="0" time="0">
+        <testcase classname="vitest unhandled errors" name="Unhandled Rejection: MissingAPIError IndexedDB API missing. Please visit https://tinyurl.com/y2uuvskb" time="0">
+            <error message="MissingAPIError IndexedDB API missing. Please visit https://tinyurl.com/y2uuvskb" type="DatabaseClosedError">
+DatabaseClosedError: MissingAPIError IndexedDB API missing. Please visit https://tinyurl.com/y2uuvskb
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { inner: { name: &apos;MissingAPIError&apos;, message: &apos;IndexedDB API missing. Please visit https://tinyurl.com/y2uuvskb&apos;, inner: null, constructor: &apos;Function&lt;DexieError&gt;&apos;, toString: &apos;Function&lt;toString&gt;&apos; } }
+This error originated in &quot;apps/web/test/emotion-more-2-dom.test.tsx&quot; test file. It doesn&apos;t mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was &quot;record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told&quot;. This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+            </error>
+        </testcase>
+    </testsuite>
+</testsuites>

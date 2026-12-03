@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:47:18.781134Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F4: an emotion the person added is deleted > record.emotions.30: deleting 산책 leaves 카페, the six and the two where they stood, and a 산책 added again is a new one at the end",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    }
+  ],
+  "code_tree": "69cb45602ae42b8e4f463ac6690f9f70d1d1de90",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-green.xml"
+  },
+  "evidence_note": {
+    "summary": "green at HEAD after the emotion-more-2 implementation"
+  },
+  "evidence_sha": "3fd069978e1037de96917b117fa9595190c0f701",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 53,
+  "scenario_id": "record.emotions.30",
+  "schema": 1,
+  "staging_id": "bbd890e2",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

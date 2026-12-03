@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:47:38.621704Z",
+  "attachments": [
+    {
+      "case": "record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it > record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    },
+    {
+      "case": "record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) > record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-green.xml",
+      "sha256": "9dd179c16b2e593c7583d0423e2186168481b15d80894d3d5fa0291f63021bf2"
+    }
+  ],
+  "code_tree": "69cb45602ae42b8e4f463ac6690f9f70d1d1de90",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-green.xml"
+  },
+  "evidence_note": {
+    "summary": "green at HEAD after the emotion-more-2 implementation"
+  },
+  "evidence_sha": "3fd069978e1037de96917b117fa9595190c0f701",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 55,
+  "scenario_id": "record.emotions.31",
+  "schema": 1,
+  "staging_id": "9b37d471",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

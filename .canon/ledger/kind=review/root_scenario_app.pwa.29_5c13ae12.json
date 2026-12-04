@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-045-r2"
+  },
+  "at": "2026-12-04T02:26:08.238319Z",
+  "code_tree": "d73736722e023f3ab4ad52156d9282867d89e118",
+  "kind": "review",
+  "pin": "b987a926897e3dd729d02cd4f6792682bf7644ea",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in > app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "0cdbaf1b0d7b748c7781d3549a1c9841c6ad0d3609b06fd6f3df0bf45fa619b5",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8ZDZ3QEYYXVPGESDXMNW1VF",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.29",
+  "schema": 2,
+  "worktree_dirty": false
+}

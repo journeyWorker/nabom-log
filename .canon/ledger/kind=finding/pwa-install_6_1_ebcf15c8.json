@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-045-r2"
+  },
+  "at": "2026-12-04T02:26:00.281602Z",
+  "change_id": "pwa-install",
+  "code_tree": "b11bb1ad417de9ceb7e0f8521b9a65291f042b86",
+  "disposition": "fixed",
+  "file_ref": "apps/web/test/line-draft-ahead-dom.test.tsx:82-90",
+  "introduced_by": "0a27bee3f8775b9f922f3c7cafec0e55cc19ff39",
+  "kind": "finding",
+  "reason": "Cross-account test now awaits answered=true and flushes keep('B의 글') inside act() before unmount, exercising keepLineDraftAhead's owner guard; verified by line-draft-ahead-dom.test.tsx (6/6) and day-reload-browser.test.ts (4/4).",
+  "resolution_code_tree": "d73736722e023f3ab4ad52156d9282867d89e118",
+  "resolution_sha": "db54a660af205c5d578fab4368f7fbff06322684",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8ZDM0GTHKKN81SJ93JQJZ6B",
+  "reviewed_sha": "35498f0a4522f4784581343b736da3b6ff498151",
+  "reviewer": "Review041",
+  "round": 6,
+  "scenario_ids": [
+    "app.pwa.30"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[테스트] After moving keepLineDraftAhead out of keep() into useEffect([answered, words, key]), the cross-account test in line-draft-ahead-dom.test.tsx:82-90 calls keep() and immediately unmounts before answered becomes true, so it never reaches keepLineDraftAhead's owner guard.",
+  "worktree_dirty": false
+}

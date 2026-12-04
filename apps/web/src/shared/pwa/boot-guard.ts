@@ -15,15 +15,26 @@
  * page again (D133): a worker whose cache holds the app's page under a script's name (QA 2026.12.03-9 P1-1) answers the
  * script so at every reading, and only the server's own files open the app again. The app asks for a worker again as
  * it opens. What the person wrote and the drafts are in IndexedDB, which is not touched. It reads the page once per press.
- * With no connection the worker and its files are all that could open the app, and the page could not be read: pressed
- * then, it lets go of nothing, says it opens anew once the connection is back, and does so at the `online` the browser
- * says (QA 2026.12.04-2 P2-2, D135). Pressed, the button stays pressed and looks so until the page is read again.
+ * The worker and its files are all that could open the app with no way to the server, and the page could not be read
+ * then: before it lets go of them it asks the server's status (`/v1/status`, which no worker of the app answers) and lets
+ * go only once the server answers it as itself, a JSON `200`. The browser saying it is online is not enough: a Wi-Fi with
+ * no way out (a captive portal, a router whose line is down) or the moment the browser says `online` before the network
+ * is ready says so too (code review 2026.12.04-3 arch-043-03). Not answered, it lets go of nothing, says it opens anew
+ * once the connection is back, and asks again when the browser says `online` and every few seconds (a portal signed in
+ * to says nothing) (QA 2026.12.04-2 P2-2, D135). Pressed, the button stays pressed and looks so until the page is read
+ * again.
  */
 
 /** The page is not drawn again by itself more than once in this time: a build the server keeps turning away must not loop. */
 export const RELOAD_GAP_MS = 30_000;
 /** Where the page keeps the moment it was last drawn again by itself (`sessionStorage`: the tab's own). */
 export const RELOADED_KEY = "nabom.update-reloaded-at";
+/** Where the server says it is there: a JSON `200` from the server itself (D133: the app's worker never answers it). */
+export const STATUS_PATH = "/v1/status";
+/** How long the server is given to answer its status before it counts as not reached. */
+export const STATUS_WAIT_MS = 3000;
+/** How often a card that waits for the server asks it again. */
+export const STATUS_EVERY_MS = 5000;
 
 /** The roles the card is drawn with, as values (`tokens.css` read by the build: the page's style sheet may be gone too). */
 export interface BootColours {
@@ -40,8 +51,12 @@ export interface BootGuard {
   readonly title: string;
   readonly detail: string;
   readonly retry: string;
-  /** What the card says once `다시 시도` was pressed with no connection (`errors_boot_waiting`). */
+  /** What the card says once `다시 시도` was pressed and the server was not reached (`errors_boot_waiting`). */
   readonly waiting: string;
+  /** The server's status (`STATUS_PATH`), how long it is given (`STATUS_WAIT_MS`) and how often it is asked again (`STATUS_EVERY_MS`). */
+  readonly status: string;
+  readonly statusWait: number;
+  readonly statusEvery: number;
   readonly light: BootColours;
   readonly dark: BootColours;
 }
@@ -97,13 +112,39 @@ export function bootGuard(guard: BootGuard): void {
         // failure-policy: what could not be let go of is not waited for; the page is read again either way, once per press
         void Promise.allSettled([workers, files]).then(() => location.reload());
       };
-      if (navigator.onLine) {
-        again();
-        return;
-      }
-      // no connection: the worker and its files are kept, and the page is read again once the browser says it is back
-      detail.textContent = guard.waiting;
-      addEventListener("online", again, { once: true });
+      /* the server answers as itself: a JSON 200 of its status, asked past every cache */
+      const reached = async (): Promise<boolean> => {
+        try {
+          const answer = await fetch(guard.status, {
+            cache: "no-store",
+            signal: AbortSignal.timeout(guard.statusWait),
+          });
+          return (
+            answer.ok && (answer.headers.get("content-type") ?? "").includes("application/json")
+          );
+        } catch {
+          // failure-policy: no answer in time is no way to the server; the card waits and asks again
+          return false;
+        }
+      };
+      let asking = false;
+      let later = 0;
+      const tryAgain = async (): Promise<void> => {
+        if (asking) return;
+        asking = true;
+        clearTimeout(later);
+        if (navigator.onLine && (await reached())) {
+          removeEventListener("online", tryAgain);
+          again();
+          return;
+        }
+        // no way to the server: the worker and its files are kept, and it is asked again
+        asking = false;
+        detail.textContent = guard.waiting;
+        later = window.setTimeout(() => void tryAgain(), guard.statusEvery);
+      };
+      addEventListener("online", tryAgain);
+      void tryAgain();
     });
     card.append(title, detail, retry);
     // read out as an alert; the button is the first stop of Tab, as the app's own failed read is (no ring drawn unasked)

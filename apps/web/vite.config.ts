@@ -11,6 +11,9 @@ import {
   bootGuard,
   RELOAD_GAP_MS,
   RELOADED_KEY,
+  STATUS_EVERY_MS,
+  STATUS_PATH,
+  STATUS_WAIT_MS,
   type BootColours,
   type BootGuard,
 } from "./src/shared/pwa/boot-guard.ts";
@@ -99,6 +102,9 @@ const guardBoot = (): Plugin => ({
       detail: word("errors", "errors_boot_detail"),
       retry: word("common", "common_retry"),
       waiting: word("errors", "errors_boot_waiting"),
+      status: STATUS_PATH,
+      statusWait: STATUS_WAIT_MS,
+      statusEvery: STATUS_EVERY_MS,
       light: colours(":root"),
       dark: colours(".dark"),
     };

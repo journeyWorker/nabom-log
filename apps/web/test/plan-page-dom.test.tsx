@@ -251,17 +251,15 @@ scenario(
         parent: { kind: "item", id: parent.id },
       } as never);
     const { user } = await openPlan();
-    expect(
-      await within(todos()).findByText(m.plan_todos_count({ done: 0, total: 50 })),
-    ).toBeTruthy();
-    expect(within(todos()).getByText(m.plan_todos_full())).toBeTruthy();
-    await user.type(
-      screen.getByRole("textbox", { name: m.plan_todos_add_plan() }),
-      "쉰한 번째{Enter}",
-    );
-    await untilSettled();
+    const section = within(await screen.findByRole("region", { name: m.plan_todos_plan() }));
+    await section.findByText(m.plan_todos_count({ done: 0, total: 50 }));
+    expect(section.getByText(m.plan_todos_full())).toBeTruthy();
+    const line = section.getByRole<HTMLInputElement>("textbox", { name: m.plan_todos_add_plan() });
+    await user.type(line, "쉰한 번째{Enter}");
+    // The rejected title comes back to the writing line; there is no write to wait for.
+    await waitFor(() => expect(line.value).toBe("쉰한 번째"));
     expect(mockState().items.filter((each) => each.parent !== undefined)).toHaveLength(50);
-    expect(within(todos()).queryByText("쉰한 번째")).toBeNull();
+    expect(section.queryByText("쉰한 번째")).toBeNull();
   },
 );
 

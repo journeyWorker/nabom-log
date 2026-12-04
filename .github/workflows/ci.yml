@@ -155,3 +155,24 @@ jobs:
           path: test-results/e2e-junit.xml
           if-no-files-found: ignore
           retention-days: 30
+
+  # A run on main (the nightly, or the one tools/pr/ff.sh starts after a PR whose release-only jobs were skipped) has no
+  # PR to show its failure on, and two nightlies failed unseen (runs 46911946846 and 47188628152). Its failure opens one
+  # issue, or comments on the one still open, so it is in the issue list that is read between releases.
+  main-failed:
+    needs: [check, atip, web-dawn, e2e]
+    if: failure() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: main CI 실패
+      BODY: "${{ github.event_name }} run on ${{ github.sha }} failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+    steps:
+      - run: |
+          set -euo pipefail
+          open=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi

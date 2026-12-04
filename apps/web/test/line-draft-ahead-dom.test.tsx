@@ -10,7 +10,15 @@
  */
 import "./support/dom-env.ts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { forgetReads, viewerQuery } from "~/shared/auth/index.ts";
@@ -82,7 +90,10 @@ describe("app.pwa.30: the words read ahead for the writing lines are the open pe
     await bringLineDraftsAhead();
     const other = signedIn(B);
     const typed = renderHook(() => useLineDraft(LINE), { wrapper: wrapper(other) });
-    typed.result.current.keep("B의 글");
+    /* the device answers for B's line, and what B types after it is on that line */
+    await waitFor(() => expect(typed.result.current.answered).toBe(true));
+    act(() => typed.result.current.keep("B의 글"));
+    expect(typed.result.current.kept).toBe("B의 글");
     typed.unmount();
     const back = signedIn(A);
     const { result } = renderHook(() => useLineDraft(LINE), { wrapper: wrapper(back) });

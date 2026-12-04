@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "r043-fix"
+  },
+  "at": "2026-12-04T00:26:51.517126Z",
+  "attachments": [
+    {
+      "case": "app.pwa.20: a worker of a build whose file is gone is not installed > app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r043/green-3.xml",
+      "sha256": "facf78125d456b3cc9a020672331b682b4a55dbe16da9b8869c9017e1106cff0"
+    }
+  ],
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r043/green-3.xml"
+  },
+  "evidence_sha": "192af49020a42abf20fb0d3a7a671c3c6722764d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 106,
+  "scenario_id": "app.pwa.20",
+  "schema": 1,
+  "staging_id": "707a6c32",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

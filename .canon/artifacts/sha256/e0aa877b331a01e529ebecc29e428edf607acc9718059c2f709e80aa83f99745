@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="5" failures="2" errors="0" time="0.029749833">
+    <testsuite name="apps/web/test/applied-device-head.test.ts" timestamp="2026-12-04T00:14:11.826Z" hostname="journeyMac16.local" tests="5" failures="2" errors="0" skipped="0" time="0.029749833">
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: let go of the moment the window&apos;s read has it, the write stays on the device until that read is saved there" time="0.01525">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: another window that holds no read of the day lets go of the write, and the device keeps it for the saved read that lacks it" time="0.002718333">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: a write whose reads the device does not keep, or keeps from after it, goes at once" time="0.0021465">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.32: the applied writes the device keeps cost what they change, and not for ever &gt; app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device&apos;s saved reads again" time="0.005429167">
+            <failure message="expected &quot;Mock&quot; to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st Mock call:
+
+    Array [
+      &quot;key&quot;,
+    ]
+
+
+Number of calls: 1
+" type="AssertionError">
+AssertionError: expected &quot;Mock&quot; to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st Mock call:
+
+    Array [
+      &quot;key&quot;,
+    ]
+
+
+Number of calls: 1
+
+ ❯ apps/web/test/applied-device-head.test.ts:134:24
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.32: the applied writes the device keeps cost what they change, and not for ever &gt; app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn" time="0.003335833">
+            <failure message="expected [ &apos;nabom-applied-writes:k-1&apos; ] to deeply equal []" type="AssertionError">
+AssertionError: expected [ &apos;nabom-applied-writes:k-1&apos; ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   &quot;nabom-applied-writes:k-1&quot;,
++ ]
+
+ ❯ apps/web/test/applied-device-head.test.ts:148:37
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

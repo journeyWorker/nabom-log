@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "r043-fix"
+  },
+  "at": "2026-12-04T00:22:28.522288Z",
+  "attachments": [
+    {
+      "case": "app.pwa.31: 다시 시도 where the browser says it is online but the server is not reached > app.pwa.31: (code review arch-043-03) behind a captive portal 다시 시도 keeps the card, the worker and the app's files, and opens the app anew once the server answers",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a3-red.xml",
+      "sha256": "2c0a1002d7c59d78531035ca33bad61d94116ede62a58c67ff4cf6cec9cefa99"
+    }
+  ],
+  "code_tree": "923babd4835e697c804d76cf69f1717054652716",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r043/a3-red.xml"
+  },
+  "evidence_sha": "5e9f84c25b1b69c86ddd5730a629821cd4302cf0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 118,
+  "scenario_id": "app.pwa.31",
+  "schema": 1,
+  "staging_id": "d96911ee",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

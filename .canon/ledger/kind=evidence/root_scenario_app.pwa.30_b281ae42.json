@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "r043-fix"
+  },
+  "at": "2026-12-04T00:26:49.730815Z",
+  "attachments": [
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r043/green-3.xml",
+      "sha256": "facf78125d456b3cc9a020672331b682b4a55dbe16da9b8869c9017e1106cff0"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed on a line while another account's store is open is not on that line when the first account comes back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r043/green-3.xml",
+      "sha256": "facf78125d456b3cc9a020672331b682b4a55dbe16da9b8869c9017e1106cff0"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r043/green-3.xml",
+      "sha256": "facf78125d456b3cc9a020672331b682b4a55dbe16da9b8869c9017e1106cff0"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r043/green-3.xml",
+      "sha256": "facf78125d456b3cc9a020672331b682b4a55dbe16da9b8869c9017e1106cff0"
+    }
+  ],
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r043/green-3.xml"
+  },
+  "evidence_sha": "192af49020a42abf20fb0d3a7a671c3c6722764d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 115,
+  "scenario_id": "app.pwa.30",
+  "schema": 1,
+  "staging_id": "063f1429",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

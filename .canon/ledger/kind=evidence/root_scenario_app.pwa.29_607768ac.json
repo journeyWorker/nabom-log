@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "r043-fix"
+  },
+  "at": "2026-12-04T00:26:55.261219Z",
+  "attachments": [
+    {
+      "case": "app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in > app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r043/green-3.xml",
+      "sha256": "facf78125d456b3cc9a020672331b682b4a55dbe16da9b8869c9017e1106cff0"
+    }
+  ],
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r043/green-3.xml"
+  },
+  "evidence_sha": "192af49020a42abf20fb0d3a7a671c3c6722764d",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 114,
+  "scenario_id": "app.pwa.29",
+  "schema": 1,
+  "staging_id": "8da9c249",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

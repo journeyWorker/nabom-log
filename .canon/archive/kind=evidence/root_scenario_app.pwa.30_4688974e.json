@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "r043-fix"
+  },
+  "at": "2026-12-04T00:22:27.341530Z",
+  "attachments": [
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a1-red.xml",
+      "sha256": "b0ee9b0715b7068f3ad8e2177bf8e2179eff246ec9f9b3b710278d0ff711f41a"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed on a line while another account's store is open is not on that line when the first account comes back",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a1-red.xml",
+      "sha256": "b0ee9b0715b7068f3ad8e2177bf8e2179eff246ec9f9b3b710278d0ff711f41a"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a1-red.xml",
+      "sha256": "b0ee9b0715b7068f3ad8e2177bf8e2179eff246ec9f9b3b710278d0ff711f41a"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a1-red.xml",
+      "sha256": "b0ee9b0715b7068f3ad8e2177bf8e2179eff246ec9f9b3b710278d0ff711f41a"
+    }
+  ],
+  "code_tree": "341422dd02047682a430468d8de62d9667eef287",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r043/a1-red.xml"
+  },
+  "evidence_sha": "862808e99a1abdf404ef97a3eedece868c9b294b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 116,
+  "scenario_id": "app.pwa.30",
+  "schema": 1,
+  "staging_id": "5d419cae",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

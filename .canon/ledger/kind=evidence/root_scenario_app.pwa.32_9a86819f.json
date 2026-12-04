@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "QA10Fix",
+    "role": "implementer",
+    "session_id": "r043-fix"
+  },
+  "at": "2026-12-04T00:22:28.097101Z",
+  "attachments": [
+    {
+      "case": "app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device's saved reads again",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a2-red.xml",
+      "sha256": "e0aa877b331a01e529ebecc29e428edf607acc9718059c2f709e80aa83f99745"
+    },
+    {
+      "case": "app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r043/a2-red.xml",
+      "sha256": "e0aa877b331a01e529ebecc29e428edf607acc9718059c2f709e80aa83f99745"
+    }
+  ],
+  "code_tree": "c54984ceac85632c0de00620546e104eb758aad4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r043/a2-red.xml"
+  },
+  "evidence_sha": "02cca1a36aa6be438f55a0d91a26b5c50c037efb",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 120,
+  "scenario_id": "app.pwa.32",
+  "schema": 1,
+  "staging_id": "fac8ecfa",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

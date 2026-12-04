@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="66" failures="0" errors="0" time="170.159767584">
+    <testsuite name="apps/web/test/app-pwa-browser.test.ts" timestamp="2026-12-04T00:26:35.357Z" hostname="journeyMac16.local" tests="2" failures="0" errors="0" skipped="0" time="6.494224125">
+        <testcase classname="apps/web/test/app-pwa-browser.test.ts" name="app.pwa.10: a real browser installs the build and opens it with no connection &gt; app.pwa.10: the worker is registered and active, controls the next open, and with the server gone a new tab opens the app&apos;s frame" time="1.361557583">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa-browser.test.ts" name="app.pwa.15: the built app is drawn again from a newer build by itself &gt; app.pwa.15: the build&apos;s own worker is replaced by a newer one when the app is seen again, with nobody pressing anything" time="2.950898709">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/applied-device-head.test.ts" timestamp="2026-12-04T00:26:35.357Z" hostname="journeyMac16.local" tests="5" failures="0" errors="0" skipped="0" time="0.024537542">
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: let go of the moment the window&apos;s read has it, the write stays on the device until that read is saved there" time="0.014244292">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: another window that holds no read of the day lets go of the write, and the device keeps it for the saved read that lacks it" time="0.002478292">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.28: the device lets go of an applied write only once its saved reads have it &gt; app.pwa.28: a write whose reads the device does not keep, or keeps from after it, goes at once" time="0.002099375">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.32: the applied writes the device keeps cost what they change, and not for ever &gt; app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device&apos;s saved reads again" time="0.002859208">
+        </testcase>
+        <testcase classname="apps/web/test/applied-device-head.test.ts" name="app.pwa.32: the applied writes the device keeps cost what they change, and not for ever &gt; app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn" time="0.001932417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/auto-update-browser.test.ts" timestamp="2026-12-04T00:26:35.358Z" hostname="journeyMac16.local" tests="8" failures="0" errors="0" skipped="0" time="29.3122615">
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.12: a newer build is found when the app is seen again, and the page is drawn again from it with nobody pressing anything" time="2.577132875">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: while a person is writing in a field the newer build waits, and takes over when the field is left" time="4.019186833">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, the newer worker having taken over by itself" time="4.274264625">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, the newer worker taking over when told" time="4.077245417">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.14: the server turning the build away as too old draws the app again from the newer build at once, with a field in hand" time="3.505921084">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.16: a chunk of the page&apos;s own build that is gone draws the page again from the newer build at once, once and not in a loop" time="3.316003417">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.17: after a sign-out has cleared the worker, the page keeps the worker it asks for next up to date" time="2.788443375">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.18: the worker of a page changes under it because another window took the newer build over: the page is drawn again once the field is left" time="4.678800125">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-reload-browser.test.ts" timestamp="2026-12-04T00:26:35.359Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="21.337834584">
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.22: the words left on a writing line are there when the page is drawn again &gt; app.pwa.22: the day drawn again as its writing line is left has the words that were on it" time="5.639277">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in &gt; app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in" time="5.485356084">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.23: a write the server took is drawn from the first frame of the page drawn again &gt; app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late" time="5.498855709">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.24: the words on a writing line are the words of that list &gt; app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back" time="3.175658875">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/line-draft-ahead-dom.test.tsx" timestamp="2026-12-04T00:26:35.359Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="0.078370542">
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in" time="0.0224965">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: what is typed on a line while another account&apos;s store is open is not on that line when the first account comes back" time="0.007494125">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since" time="0.045390333">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is" time="0.002142375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logout-dom.test.tsx" timestamp="2026-12-04T00:26:35.359Z" hostname="journeyMac16.local" tests="13" failures="0" errors="0" skipped="0" time="34.229868458">
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing" time="3.522215833">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.01: signing out with writes still to go and a connection &gt; app.logout.01: what the screens keep in memory of the person&apos;s writes goes in the first step, before the store is deleted" time="2.62150725">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.02: signing out with writes that cannot go &gt; app.logout.02: the question says how many are lost, and the answer takes everything off the device" time="7.963139208">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useSyncExternalStore       useSyncExternalStore
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.03: 취소 in the question &gt; app.logout.03: nothing is taken off the device and the person is still signed in" time="2.629061041">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about" time="3.260648166">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection" time="2.584672708">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.04: a connection that does not get the writes up &gt; app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over" time="2.681121791">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.05: the invite is withdrawn &gt; app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all" time="2.110945709">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own" time="1.838283375">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.13: another window of the device signed the person out &gt; app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too" time="1.920770375">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the window at the login opens the calendar, with no press, after asking the server who is signed in" time="1.594249">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screen the person was going to opens, and a window woken in front with no storage event goes too" time="0.617105708">
+        </testcase>
+        <testcase classname="apps/web/test/logout-dom.test.tsx" name="app.logout.14: another window of the device signed a person in &gt; app.logout.14: the screens that say the invite was withdrawn or the account was refused stay where they are" time="0.878990791">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/offline-cache-dom.test.tsx" timestamp="2026-12-04T00:26:35.361Z" hostname="journeyMac16.local" tests="18" failures="0" errors="0" skipped="0" time="49.57238175">
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.01: the app opened with no connection &gt; app.offline.01: the calendar last seen is there with the no-connection status, and the day opens" time="2.922435834">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.02: writes made with no connection &gt; app.offline.02: two plans and a 함 change the rows, the count says 3, and a closed and opened app shows the same" time="2.849240041">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.03: a month the device never saw &gt; app.offline.03: the reason and 다시 시도 show instead of an empty month, and the month opens when the connection is back" time="2.560416167">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.04: the connection comes back &gt; app.offline.04: the three writes go up in the order written, the count goes, and a device with nothing kept shows them" time="3.395286583">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.05: reads of a device not opened for 31 days &gt; app.offline.05: the kept reads are emptied, and the calendar is the server&apos;s again" time="3.534203292">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.06: another account on the same device &gt; app.offline.06: after the first account signs out and another signs in, nothing of the first is shown, with no connection either" time="5.954045">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a login that ran out opens the login screen with no connection, the first person&apos;s calendar is not shown, and the waiting write stays in their own store" time="1.943901459">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.07: the server says the login is over &gt; app.offline.07: a cancelled invite takes everything off the device, writes too: the login screen says so and nothing is left" time="1.937098084">
+            <system-err>
+Dexie.delete(&apos;nabom:usr_seed001&apos;) was blocked
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.08: signing out with no connection &gt; app.offline.08: the calendar is gone and the login opens at once, and the server&apos;s sign-out is the first request when the connection is back" time="1.687612458">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.09: a month the device does not have &gt; app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it" time="1.941409792">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.10: 다시 시도 with no connection yet &gt; app.offline.10: the same reason stays and the month is still not drawn as empty" time="2.347124334">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: the reason is said and nothing waits to go" time="2.711069708">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.11: a device that cannot keep a write &gt; app.offline.11: a routine that cannot be kept stays on its page with what was typed" time="2.552022916">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.12: the server had already deleted the plan &gt; app.offline.12: the day returns to the server&apos;s lines and the write is kept as one the server did not take" time="2.258192125">
+            <system-err>
+React has detected a change in the order of Hooks called by Row. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useSyncExternalStore       useSyncExternalStore
+2. useRef                     useRef
+3. useState                   useState
+4. useState                   useState
+5. useRef                     useRef
+6. useRef                     useRef
+7. useRef                     useRef
+8. useEffectEvent             useEffectEvent
+9. useEffect                  useEffect
+10. useContext                useContext
+11. useRef                    useContext
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.13: reads kept for a device with something to send &gt; app.offline.13: 31 days without opening do not empty the calendar while a write waits" time="4.379262959">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.14: another account after an offline sign-out &gt; app.offline.14: the first account&apos;s plans are not shown to the second" time="2.54734975">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.15: a login the device did not hear ended &gt; app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it" time="1.946956709">
+        </testcase>
+        <testcase classname="apps/web/test/offline-cache-dom.test.tsx" name="app.offline.16: the sign-out the server has not finished &gt; app.offline.16: only the sign-out is sent, and the server&apos;s login stays until it answers" time="2.099481">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/pwa-logout-browser.test.ts" timestamp="2026-12-04T00:26:35.362Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="3.632974625">
+        <testcase classname="apps/web/test/pwa-logout-browser.test.ts" name="app.pwa.11: signing out leaves the app&apos;s own files and its worker &gt; app.pwa.11: the sign-out&apos;s answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in" time="1.377747792">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-applied.test.ts" timestamp="2026-12-04T00:26:35.362Z" hostname="journeyMac16.local" tests="1" failures="0" errors="0" skipped="0" time="0.00218425">
+        <testcase classname="apps/web/test/settling-applied.test.ts" name="app.pwa.25: what the device keeps of the applied writes is told only what changed of them &gt; app.pwa.25: a write kept and writes let go are told, each as itself; a read that lands is not" time="0.001429625">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/settling-owner-dom.test.tsx" timestamp="2026-12-04T00:26:35.362Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="2.772102792">
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; the person&apos;s own, and nobody&apos;s while it is not known whose screen it is" time="0.019374833">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="whose applied writes a screen draws &gt; when the signed-in person changes, what was kept for the one before is let go" time="1.544118208">
+        </testcase>
+        <testcase classname="apps/web/test/settling-owner-dom.test.tsx" name="how long an applied write is kept &gt; a read of what draws no write (the access keys) does not hold it once the reads a screen draws have it" time="1.205063542">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/stale-build-browser.test.ts" timestamp="2026-12-04T00:26:35.363Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="0" time="22.703027416">
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the build&apos;s page says its charset in its first 1024 bytes, and its guard stands before its first script" time="0.001001208">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the page whose first files are gone is read again once and the newer build opens" time="0.757248333">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself" time="3.849082041">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.20: a worker of a build whose file is gone is not installed &gt; app.pwa.20: the worker&apos;s cache is not filled with the app&apos;s page under the name of a script the server does not have" time="0.833786916">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.21: a device whose worker keeps the app&apos;s page as a script opens again with 다시 시도 &gt; app.pwa.21: 다시 시도 lets go of the worker and the app&apos;s files, the app opens anew, and the device&apos;s store is kept" time="4.644363959">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.27: 다시 시도 with no connection &gt; app.pwa.27: (QA 2026.12.04-2 P2-2, P3-1) 다시 시도 pressed with no connection keeps the card, the worker and the app&apos;s files, looks pressed and says it waits; with the connection back the app opens anew" time="3.687108333">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.31: 다시 시도 where the browser says it is online but the server is not reached &gt; app.pwa.31: (code review arch-043-03) behind a captive portal 다시 시도 keeps the card, the worker and the app&apos;s files, and opens the app anew once the server answers" time="6.726197709">
+        </testcase>
+    </testsuite>
+</testsuites>

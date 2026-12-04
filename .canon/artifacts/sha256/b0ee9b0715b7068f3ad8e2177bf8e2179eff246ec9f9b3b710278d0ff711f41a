@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="4" errors="0" time="5.068022792">
+    <testsuite name="apps/web/test/line-draft-ahead-dom.test.tsx" timestamp="2026-12-04T00:12:45.003Z" hostname="journeyMac16.local" tests="4" failures="4" errors="0" skipped="0" time="5.068022792">
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in" time="0.031262875">
+            <failure message="expected &apos;지운 초안&apos; not to be &apos;지운 초안&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;지운 초안&apos; not to be &apos;지운 초안&apos; // Object.is equality
+ ❯ apps/web/test/line-draft-ahead-dom.test.tsx:61:37
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: what is typed on a line while another account&apos;s store is open is not on that line when the first account comes back" time="0.007192542">
+            <failure message="expected &apos;B의 글&apos; not to be &apos;B의 글&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;B의 글&apos; not to be &apos;B의 글&apos; // Object.is equality
+ ❯ apps/web/test/line-draft-ahead-dom.test.tsx:73:37
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since" time="5.025300208">
+            <failure message="expected &apos;&apos; to be &apos;다른 창 글&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div /&gt;
+    &lt;div /&gt;
+    &lt;div /&gt;
+    &lt;div&gt;
+      &lt;li
+        class=&quot;rounded-control focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline&quot;
+      &gt;
+        &lt;label
+          class=&quot;flex min-h-row scroll-mb-tabbar cursor-text items-center gap-1 pr-2&quot;
+        &gt;
+          &lt;span
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex size-target shrink-0 items-center justify-center&quot;
+          &gt;
+            &lt;span
+              class=&quot;flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;20&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;20&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M12 5V19M5 12H19&quot;
+                  /&gt;
+                &lt;/g&gt;
+              &lt;/svg&gt;
+            &lt;/span&gt;
+          &lt;/span&gt;
+          &lt;input
+            aria-label=&quot;일정 추가&quot;
+            autocomplete=&quot;off&quot;
+            class=&quot;w-full min-w-0 border-border transition-[border-color,box-shadow] duration-fast ease-out outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10 motion-reduce:transition-none min-h-0 rounded-none border-0 bg-transparent p-0 text-body font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-base h-row&quot;
+            data-slot=&quot;input&quot;
+            enterkeyhint=&quot;done&quot;
+            maxlength=&quot;100&quot;
+            placeholder=&quot;일정 추가&quot;
+            value=&quot;&quot;
+          /&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" type="AssertionError">
+AssertionError: expected &apos;&apos; to be &apos;다른 창 글&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div /&gt;
+    &lt;div /&gt;
+    &lt;div /&gt;
+    &lt;div&gt;
+      &lt;li
+        class=&quot;rounded-control focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline&quot;
+      &gt;
+        &lt;label
+          class=&quot;flex min-h-row scroll-mb-tabbar cursor-text items-center gap-1 pr-2&quot;
+        &gt;
+          &lt;span
+            aria-hidden=&quot;true&quot;
+            class=&quot;flex size-target shrink-0 items-center justify-center&quot;
+          &gt;
+            &lt;span
+              class=&quot;flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground&quot;
+            &gt;
+              &lt;svg
+                aria-hidden=&quot;true&quot;
+                focusable=&quot;false&quot;
+                height=&quot;20&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                width=&quot;20&quot;
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              &gt;
+                &lt;g
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;2&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M12 5V19M5 12H19&quot;
+                  /&gt;
+                &lt;/g&gt;
+              &lt;/svg&gt;
+            &lt;/span&gt;
+          &lt;/span&gt;
+          &lt;input
+            aria-label=&quot;일정 추가&quot;
+            autocomplete=&quot;off&quot;
+            class=&quot;w-full min-w-0 border-border transition-[border-color,box-shadow] duration-fast ease-out outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/10 motion-reduce:transition-none min-h-0 rounded-none border-0 bg-transparent p-0 text-body font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-base h-row&quot;
+            data-slot=&quot;input&quot;
+            enterkeyhint=&quot;done&quot;
+            maxlength=&quot;100&quot;
+            placeholder=&quot;일정 추가&quot;
+            value=&quot;&quot;
+          /&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+- Expected
++ Received
+
+- 다른 창 글
+
+ ❯ apps/web/test/line-draft-ahead-dom.test.tsx:90:86
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.bun/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is" time="0.003484292">
+            <failure message="promise rejected &quot;Error: the drafts cannot be read&quot; instead of resolving" type="AssertionError">
+AssertionError: promise rejected &quot;Error: the drafts cannot be read&quot; instead of resolving
+ ❯ apps/web/test/line-draft-ahead-dom.test.tsx:103:41
+
+Caused by: Caused by: Error: the drafts cannot be read
+ ❯ Table.&lt;anonymous&gt; apps/web/test/line-draft-ahead-dom.test.tsx:101:13
+ ❯ bringLineDraftsAhead apps/web/src/shared/outbox/use-line-draft.ts:29:6
+ ❯ apps/web/test/line-draft-ahead-dom.test.tsx:103:18
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

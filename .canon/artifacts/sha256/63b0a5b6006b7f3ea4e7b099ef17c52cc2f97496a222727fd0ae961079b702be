@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="22.726147083">
+    <testsuite name="apps/web/test/day-reload-browser.test.ts" timestamp="2026-12-04T02:23:40.752Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="22.145903583">
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.22: the words left on a writing line are there when the page is drawn again &gt; app.pwa.22: the day drawn again as its writing line is left has the words that were on it" time="5.735540542">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in &gt; app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in" time="5.595345708">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.23: a write the server took is drawn from the first frame of the page drawn again &gt; app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late" time="5.549043875">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.24: the words on a writing line are the words of that list &gt; app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back" time="3.229560375">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/line-draft-ahead-dom.test.tsx" timestamp="2026-12-04T02:23:40.753Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="0.5802435">
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in" time="0.0264065">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: what is typed on a line while another account&apos;s store is open is not on that line when the first account comes back" time="0.059960417">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since" time="0.050635083">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: words read ahead that another window wrote as a line or wiped off since go when the device answers, and are not on the line drawn again" time="0.016237292">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: what is typed over words read ahead before the device answers stays on the line" time="0.422695625">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is" time="0.003162833">
+        </testcase>
+    </testsuite>
+</testsuites>

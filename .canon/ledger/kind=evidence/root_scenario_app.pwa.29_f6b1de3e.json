@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r045-fix"
+  },
+  "at": "2026-12-04T02:23:56.833114Z",
+  "attachments": [
+    {
+      "case": "app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in > app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    }
+  ],
+  "code_tree": "d73736722e023f3ab4ad52156d9282867d89e118",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r045/green.xml"
+  },
+  "evidence_note": {
+    "command_result": "day-reload-browser 4 passed (4)",
+    "summary": "green at db54a660: 다시 그린 하루의 적는 줄은 첫 프레임부터 남긴 글이 있다 (pwa-install#4.1 닫힌 뒤 재증빙)"
+  },
+  "evidence_sha": "db54a660af205c5d578fab4368f7fbff06322684",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 124,
+  "scenario_id": "app.pwa.29",
+  "schema": 1,
+  "staging_id": "20a5da1e",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,70 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r045-fix"
+  },
+  "at": "2026-12-04T02:23:49.768533Z",
+  "attachments": [
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed on a line while another account's store is open is not on that line when the first account comes back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: words read ahead that another window wrote as a line or wiped off since go when the device answers, and are not on the line drawn again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed over words read ahead before the device answers stays on the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r045/green.xml",
+      "sha256": "63b0a5b6006b7f3ea4e7b099ef17c52cc2f97496a222727fd0ae961079b702be"
+    }
+  ],
+  "code_tree": "d73736722e023f3ab4ad52156d9282867d89e118",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r045/green.xml"
+  },
+  "evidence_note": {
+    "command_result": "6 passed (6), 3회",
+    "summary": "green at db54a660: 계정 전환 테스트가 B의 기기 답 뒤 keep으로 keepLineDraftAhead 주인 가드를 지난다(가드를 끄면 'B의 글'이 A에 나와 실패)"
+  },
+  "evidence_sha": "db54a660af205c5d578fab4368f7fbff06322684",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 123,
+  "scenario_id": "app.pwa.30",
+  "schema": 1,
+  "staging_id": "d61aab75",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

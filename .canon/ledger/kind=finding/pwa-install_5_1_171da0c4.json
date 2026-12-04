@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-045-r1"
+  },
+  "at": "2026-12-04T02:19:57.817241Z",
+  "change_id": "pwa-install",
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/shared/outbox/line-drafts-ahead.ts:53-54",
+  "introduced_by": "c507b9b26ddf3229a096aeed0200f5fe742f5513",
+  "kind": "finding",
+  "reason": "useLineDraft exposes answered and syncs ahead via useEffect once ready; AddLine tracks { words, answered } in put and replaces untouched provisional ahead text with the authoritative device answer without flickering on matching text or clobbering pre-answer typing; verified by app.pwa.30 DOM tests.",
+  "resolution_code_tree": "b11bb1ad417de9ceb7e0f8521b9a65291f042b86",
+  "resolution_sha": "0a27bee3f8775b9f922f3c7cafec0e55cc19ff39",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8ZB5F1XDH7P3HN2WJ95ZWSV",
+  "reviewed_sha": "99452f18eca1581a8527c6da28e6d8fa991eb79c",
+  "reviewer": "Review041",
+  "round": 5,
+  "scenario_ids": [
+    "app.pwa.30"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[정합성] When another window submits or clears a line draft that this window cached in line-drafts-ahead at startup, AddLine fills title from lineDraftAhead(key) on frame 1 and sets filled=true permanently, so keeper.load() returning empty never clears the stale text (not just frame 1).",
+  "worktree_dirty": false
+}

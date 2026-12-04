@@ -1,0 +1,39 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-045-r1"
+  },
+  "at": "2026-12-04T02:20:04.506129Z",
+  "code_tree": "b11bb1ad417de9ceb7e0f8521b9a65291f042b86",
+  "kind": "review",
+  "pin": "35498f0a4522f4784581343b736da3b6ff498151",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed on a line while another account's store is open is not on that line when the first account comes back",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed over words read ahead before the device answers stays on the line",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: words read ahead that another window wrote as a line or wiped off since go when the device answers, and are not on the line drawn again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3b6428a15ede938d4f7048467dcd39def4dbe7e9b19da92b009ac0c90430e732",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8ZDM0GTHKKN81SJ93JQJZ6B",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.30",
+  "schema": 2,
+  "worktree_dirty": false
+}

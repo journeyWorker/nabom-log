@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="22" failures="0" errors="0" time="9.209828625">
+    <testsuite name="apps/web/test/layer-back-browser.test.ts" timestamp="2026-12-04T08:59:52.029Z" hostname="journeyMac16.local" tests="15" failures="0" errors="0" skipped="14" time="6.385969625">
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.01: 뒤로가기는 열린 시트 하나만 닫는다 &gt; app.back.01: 할 일 탭의 다가오는 날 모두 보기 시트에서 뒤로가기를 누르면 시트만 닫히고 할 일 탭과 기록 위치가 그대로이며 포커스는 연 줄로 돌아온다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.02: 미루기 시트의 뒤로가기는 앱을 닫지 않는다 &gt; app.back.02: 하루 줄을 밀어 연 미루기 시트에서 뒤로가기를 누르면 시트만 닫히고 앱이 닫히지 않는다" time="3.813270125">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.03: 확인 창의 뒤로가기는 취소다 &gt; app.back.03: 할 일의 버리기 확인 창에서 뒤로가기는 취소와 같아서 일이 버려지지 않고 그 일의 화면이 남는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.04: 층이 없을 때의 뒤로가기는 화면을 떠난다 &gt; app.back.04: 층이 없는 화면의 뒤로가기는 지금처럼 앞 화면으로 간다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.06: 다른 길로 닫은 시트는 기록을 남기지 않는다 &gt; app.back.06: Esc나 바깥 누르기로 시트를 닫은 뒤 뒤로가기 한 번이 앞 화면으로 가고 앞으로가기는 시트를 열지 않는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.07: 층의 기록은 화면을 바꾸지 않는다 &gt; app.back.07: 시트를 여닫아도 주소와 스크롤이 그대로이고 서버 읽기가 늘지 않으며 닫힌 층의 항목에 앞으로가기로 닿으면 아무것도 열리지 않는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.10: 시트에서 간 화면의 뒤로가기는 시트 없는 앞 화면이다 &gt; app.back.10: 다가오는 날 시트에서 날을 누르면 그 날의 하루가 열리고 뒤로가기 한 번이 시트 없는 캘린더로 간다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.12: 새로 고치면 층은 닫혀 있다 &gt; app.back.12: 시트를 연 채 새로 고치면 시트가 없고 뒤로가기 한 번이 앞 화면으로 간다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화면에 남는다 &gt; app.back.14: 적던 일정 쓰기 화면의 뒤로가기는 나가기 확인 창을 열고 기록 위치와 주소가 그대로이며 한 번 더 누르면 창만 닫히고 글이 남는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히지 않는다 &gt; app.back.15: 앱 첫 화면 바로 다음의 쓰던 화면에서 뒤로가기를 두 번 눌러도 앱이 닫히지 않는다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.31: 두 번이 한꺼번에 닿아도 적던 글은 남는다 &gt; app.back.31: 앱 첫 화면 바로 다음의 쓰던 화면에 뒤로가 거의 한꺼번에 두 번 닿아도 적던 글은 기기에 남아 그 화면을 다시 열면 그대로다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.16: 나가기는 앞 화면에 한 번에 간다 &gt; app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.17: 나가기는 사람이 가던 곳으로 간다 &gt; app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다 &gt; app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.18: 작은 창의 시트도 뒤로가기에 닫힌다 &gt; app.back.18: 600px 이상에서 작은 창으로 선 시트도 브라우저의 뒤로가 시트만 닫는다" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/motion-pill-browser.test.ts" timestamp="2026-12-04T08:59:52.033Z" hostname="journeyMac16.local" tests="7" failures="0" errors="0" skipped="6" time="2.823859">
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves &gt; app.motion.01: the pill&apos;s left goes from the day to the growth tab through the places between, and the names and the bar stay" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.02: a tab pressed while the pill is on its way takes it on from where it is &gt; app.motion.02: the pill does not go back to where it began, and there is one" time="0.450525792">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.03: the pill of the side navigation glides down and up the same way &gt; app.motion.03: the pill&apos;s top goes from the day to the growth tab through the places between, and its left stays" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: it stands at the lit tab from the first frame, and at the form that replaces the other" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: the gear takes the pill away without a move, and gives it back at the lit tab" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

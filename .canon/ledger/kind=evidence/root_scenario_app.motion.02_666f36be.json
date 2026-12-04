@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T09:00:48.002358Z",
+  "attachments": [
+    {
+      "case": "app.motion.02: a tab pressed while the pill is on its way takes it on from where it is > app.motion.02: the pill does not go back to where it began, and there is one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047-adjacent/green.xml",
+      "sha256": "3957aabee66cf7e5e27420e4e91f986e0a55b2d794f2b500fda7323263b95145"
+    }
+  ],
+  "code_tree": "d60354c667c2eb71c219d2e3a51668c23c8a16d4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047-adjacent/green.xml"
+  },
+  "evidence_sha": "e487c99eb26630e7c1bbc59abf25b985cce252de",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 24,
+  "scenario_id": "app.motion.02",
+  "schema": 1,
+  "staging_id": "0c99de93",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

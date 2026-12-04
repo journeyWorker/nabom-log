@@ -5,9 +5,9 @@
  *
  * The gate calls evidence stale once it is more than `max_commits_behind` commits behind HEAD (.canon/policy.yaml). This
  * runs `vp test run` with the junit reporter, and only when every test
- * passed binds the report to its scenarios with `canon evidence add --all-scenarios` (one record per scenario, each with
+ * passed binds the report to its scenarios with `canon evidence add-all` (one record per scenario, each with
  * its own cases). Run it when `canon gate check` reports stale evidence, as the last commit of a PR; commit `.canon/`
- * afterwards. Any other argument goes to `canon evidence add` as it is.
+ * afterwards. Any other argument goes to `canon evidence add-all` as it is.
  * Exit 0 = the records are written; 1 = a test failed (nothing is recorded) or canon refused; 2 = wrong arguments.
  */
 import { spawnSync } from "node:child_process";
@@ -38,8 +38,7 @@ const recorded = spawnSync(
   "canon",
   [
     "evidence",
-    "add",
-    "--all-scenarios",
+    "add-all",
     "--report",
     `junit:${REPORT}`,
     "--ref",

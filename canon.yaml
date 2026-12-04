@@ -19,13 +19,13 @@ plans:
   #     root: docs/superpowers/plans
   sources: []
 write:
-  # Staged writes (`canon evidence add`, `canon finding add|close`,
-  # `canon divergence add`) promote in the same run. `manual` keeps
+  # Staged writes (`canon evidence add`, `canon findings create|close`,
+  # `canon divergences add`) promote in the same run. `manual` keeps
   # them staged until `canon gate promote`; `--no-promote` keeps one.
   promote: auto
 # approval:
 #   # An agent may record the answer a human gave in the conversation for
-#   # `canon brief approve`, `canon policy approve`, `canon divergence accept`
+#   # `canon briefs approve`, `canon policy approve`, `canon divergences accept`
 #   # and a `canon migrate --commit` that re-binds approvals, with
 #   # `--relayed-via <tool>`; the record says it was relayed. `deny` refuses that
 #   # (ACTOR_DENIED): the human runs those calls themselves. Default: allow.

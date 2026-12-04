@@ -78,29 +78,39 @@ describe("app.motion.01: the pill of the bar glides to the pressed tab in 200ms 
 describe("app.motion.02: a tab pressed while the pill is on its way takes it on from where it is", () => {
   test("app.motion.02: the pill does not go back to where it began, and there is one", async () => {
     const tab = await needLab().open("tabs", 390);
-    const frames = await tab.evaluate<ReadonlyArray<Frame>>(
-      FOLLOW(
-        `${LINK("성장")}.click()`,
-        `[${MARK}.getBoundingClientRect().left, ${PILL_COUNT}, ${LINK("사진첩")}.getBoundingClientRect().left]`,
-        500,
-        `${LINK("사진첩")}.click()`,
-        80,
-      ),
-    );
-    const lefts = frames.map((frame) => frame.v[0] as number);
-    const album = (frames[0] as Frame).v[2] as number;
-    const start = lefts[0] as number;
-    // no frame is a jump: the biggest step of one frame is far under the distance between two tabs
-    let biggest = 0;
-    for (let i = 1; i < lefts.length; i += 1)
-      biggest = Math.max(biggest, Math.abs((lefts[i] as number) - (lefts[i - 1] as number)));
-    expect(biggest).toBeLessThan(45);
-    // it never goes back toward where it started, and it ends at the tab pressed last
-    for (let i = 1; i < lefts.length; i += 1)
-      expect(lefts[i] as number).toBeGreaterThanOrEqual((lefts[i - 1] as number) - 0.01);
-    expect(lefts.every((left) => left >= start - 0.01)).toBe(true);
-    expect(near(lefts[lefts.length - 1] as number, album)).toBe(true);
-    for (const frame of frames) expect(frame.v[1]).toBe(1);
+    const { start, growth, from, album, glided } = await tab.evaluate<{
+      start: number;
+      growth: number;
+      from: number;
+      album: number;
+      glided: Played;
+    }>(`(async () => {
+      const pill = ${MARK};
+      const growthTab = ${LINK("성장")};
+      const albumTab = ${LINK("사진첩")};
+      const left = (element) => element.getBoundingClientRect().left;
+      const start = left(pill);
+      growthTab.click();
+      await Promise.resolve();
+      await Promise.resolve();
+      const first = pill.getAnimations().find((animation) => animation.transitionProperty === "transform");
+      // Stop at a visible place during the first glide, even if the next frame itself is late.
+      first.pause();
+      first.currentTime = 80;
+      const from = left(pill);
+      const glided = await ${PLAY("albumTab.click()", `[left(pill), ${PILL_COUNT}]`, "pill.getAnimations()")};
+      return { start, growth: left(growthTab), from, album: left(albumTab), glided };
+    })()`);
+    expect(from).toBeGreaterThan(start + 5);
+    expect(from).toBeLessThan(growth - 5);
+    expectGlide(glided, 0, from, album);
+    let previous = from;
+    for (const frame of glided.frames) {
+      const [left, pills] = frame.v;
+      expect(left as number).toBeGreaterThanOrEqual(previous - 0.01);
+      expect(pills).toBe(1);
+      previous = left as number;
+    }
   }, 60_000);
 });
 

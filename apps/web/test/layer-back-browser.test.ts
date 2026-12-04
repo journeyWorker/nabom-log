@@ -105,23 +105,19 @@ describe("app.back.02: 미루기 시트의 뒤로가기는 앱을 닫지 않는�
     // the day is the first screen the tab opened: before it is only the tab's empty page, where a back that leaves goes
     const tab = await openApp("/day");
     const before = await tab.entries();
-    const rows = await tab.evaluate<number>(
-      `document.querySelectorAll("[data-slot=list-rows] > *").length`,
+    const row = `document.querySelector('[data-slot=list-rows] > [data-name="방 정리"]')`;
+    await untilTrue(tab, `${row} !== null`);
+    await tab.evaluate(`${row}.scrollIntoView({ block: "center", behavior: "instant" })`);
+    const point = `(() => { const r = ${row}.getBoundingClientRect(); return { x: r.x + r.width * 0.7, y: r.y + r.height / 2 }; })()`;
+    await untilTrue(
+      tab,
+      `(() => { const { x, y } = ${point}; return ${row}.contains(document.elementFromPoint(x, y)); })()`,
     );
-    for (let row = 0; row < rows; row += 1) {
-      const box = await tab.evaluate<{ x: number; y: number } | null>(
-        `(() => { const each = document.querySelectorAll("[data-slot=list-rows] > *")[${row}]; if (!each) return null; const r = each.getBoundingClientRect(); return { x: r.x + r.width * 0.7, y: r.y + r.height / 2 }; })()`,
-      );
-      if (box === null) continue;
-      await tab.touch("touchStart", box.x, box.y);
-      for (let step = 1; step <= 8; step += 1) {
-        await tab.touch("touchMove", box.x - step * 25, box.y);
-        await pause(16);
-      }
-      await tab.touch("touchEnd", box.x - 200, box.y);
-      await pause(600);
-      if (await tab.evaluate<boolean>(`${SHEET} !== null`)) break;
-    }
+    const { x, y } = await tab.evaluate<{ x: number; y: number }>(point);
+    await tab.touch("touchStart", x, y);
+    for (let step = 1; step <= 8; step += 1) await tab.touch("touchMove", x - step * 25, y);
+    await tab.touch("touchEnd", x - 200, y);
+    await untilTrue(tab, `${SHEET} !== null`);
     expect(await tab.evaluate<string>(`${SHEET}?.textContent ?? ""`)).toContain("미루");
     await tab.back();
     await untilTrue(tab, `${LAYERS} === 0`);

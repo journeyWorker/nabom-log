@@ -26,9 +26,11 @@ const TITLE_MAX = 100;
  * lines a read brings (another device, a list the device kept from before) put it there at once, so it never passes
  * over a line already drawn (QA 2026.12.02-7 P3-1). What is left on the line is kept on the device (`draft`, the screen's
  * `useLineDraft` under the list's own name), so the page drawn again by itself (a new build, D82) or a closed app has it
- * back (QA 2026.12.03-9 P2-3); it is written at once as the field is left and as a line is written. The line of another
- * list (another day opened in the same page) is another line: what was typed, its slide and an answer still to come for
- * a title written there stay with the list they were of (code review 2026.12.04-1 arch-041-01).
+ * back (QA 2026.12.03-9 P2-3); it is written at once as the field is left and as a line is written. The words read ahead
+ * for it are on its first frame, and give way to the device's answer unless something was typed over them before it came
+ * (another window may have written them as a line or wiped them off: code review 2026.12.04-4 arch-044-01). The line of
+ * another list (another day opened in the same page) is another line: what was typed, its slide and an answer still to
+ * come for a title written there stay with the list they were of (code review 2026.12.04-1 arch-041-01).
  */
 export function AddLine(props: AddLineProps) {
   return <WritingLine key={props.draft.line} {...props} />;
@@ -58,11 +60,12 @@ function WritingLine({
   className,
 }: AddLineProps) {
   const [title, setTitle] = useState("");
-  /* the words the device kept are put on the line once, when it answers, unless something was typed before it did */
-  const [filled, setFilled] = useState(false);
-  if (!filled && draft.kept !== undefined) {
-    setFilled(true);
-    if (title === "" && draft.kept !== "") setTitle(draft.kept);
+  /* the words last put on the line, and whether they were the device's answer: after the answer nothing more is put */
+  const [put, setPut] = useState<{ readonly words: string; readonly answered: boolean }>();
+  if (draft.kept !== undefined && (put === undefined || (!put.answered && draft.answered))) {
+    setPut({ words: draft.kept, answered: draft.answered });
+    /* what was typed over the words put before is kept; the same words put again change nothing on the screen (D40) */
+    if (title === (put?.words ?? "")) setTitle(draft.kept);
   }
   /* what is on the line now, for an answer that comes after it may have changed */
   const typed = useRef(title);

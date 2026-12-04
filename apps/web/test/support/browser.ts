@@ -111,6 +111,12 @@ export interface Tab {
   readonly reload: () => Promise<void>;
   /** Text typed into what has the focus, as a keyboard's composed text arrives (`input` events, no key presses). */
   readonly type: (text: string) => Promise<void>;
+  /**
+   * The service workers of `origin` in this tab's browser context are let go of, registrations and all, as clearing the
+   * site's data lets go of them (`Storage.clearDataForOrigin`); the rest of what the site keeps stays. It returns once
+   * they are gone.
+   */
+  readonly forgetServiceWorkers: (origin: string) => Promise<void>;
   readonly close: () => Promise<void>;
 }
 
@@ -511,6 +517,13 @@ export const launchBrowser = async (): Promise<Browser> => {
         },
         type: async (text) => {
           await send("Input.insertText", { text }, sessionId);
+        },
+        forgetServiceWorkers: async (origin) => {
+          await send(
+            "Storage.clearDataForOrigin",
+            { origin, storageTypes: "service_workers" },
+            sessionId,
+          );
         },
         close: async () => {
           await send("Target.closeTarget", { targetId });

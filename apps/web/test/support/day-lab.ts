@@ -93,11 +93,32 @@ export const openDayLab = async (): Promise<DayLab> => {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   const browser = await launchBrowser();
-  const tabs: Array<Tab> = [];
+  /* the lab's tabs that are open: the app's pages */
+  const open = new Set<Tab>();
+  /*
+   * The app's mock server is msw's service worker, and it unregisters itself as the last page it serves goes, at each
+   * reload too: a page is then served by a worker whose registration is going, and when that page closes the
+   * registration is cleared a moment later. A page of the app opened in that moment (a test after the one that closed
+   * its tab) waits in msw's registering for ever and its first screen is never drawn (schedule.list-order.46: `#root`
+   * empty, no worker, "Failed to update a ServiceWorker … Not found"). The app's last page lets go of the service workers
+   * of the app before it closes, so the page opened next registers its mock server anew.
+   */
+  const newTab = async (): Promise<Tab> => {
+    const tab = await browser.newTab();
+    const kept: Tab = {
+      ...tab,
+      close: async () => {
+        open.delete(kept);
+        if (open.size === 0) await tab.forgetServiceWorkers(origin);
+        await tab.close();
+      },
+    };
+    open.add(kept);
+    return kept;
+  };
   return {
     open: async (width = 390, height = 844) => {
-      const tab = await browser.newTab();
-      tabs.push(tab);
+      const tab = await newTab();
       await tab.viewport(width, height);
       await tab.beforeLoad(SHOWS_TIMETABLE);
       await tab.goto(`${origin}/day`);
@@ -113,8 +134,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       return tab;
     },
     openPage: async (path, width, height) => {
-      const tab = await browser.newTab();
-      tabs.push(tab);
+      const tab = await newTab();
       await tab.viewport(width, height);
       await tab.goto(`${origin}${path}`);
       await untilTrue(
@@ -132,8 +152,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       return tab;
     },
     openWhen: async (path, width, height, ready, before) => {
-      const tab = await browser.newTab();
-      tabs.push(tab);
+      const tab = await newTab();
       await tab.viewport(width, height);
       if (before !== undefined) await tab.beforeLoad(before);
       await tab.goto(`${origin}${path}`);
@@ -141,8 +160,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       return tab;
     },
     openCalendar: async (width, height, month) => {
-      const tab = await browser.newTab();
-      tabs.push(tab);
+      const tab = await newTab();
       await tab.viewport(width, height);
       await tab.goto(`${origin}/calendar${month === undefined ? "" : `?m=${month}`}`);
       await untilTrue(
@@ -162,8 +180,7 @@ export const openDayLab = async (): Promise<DayLab> => {
       return tab;
     },
     openSomeday: async (width, height) => {
-      const tab = await browser.newTab();
-      tabs.push(tab);
+      const tab = await newTab();
       await tab.viewport(width, height);
       await tab.goto(`${origin}/someday`);
       // the list's handles and the place column's hours are drawn
@@ -179,11 +196,11 @@ export const openDayLab = async (): Promise<DayLab> => {
       return tab;
     },
     fresh: async () => {
-      for (const tab of tabs.splice(0)) await tab.close().catch(() => undefined);
+      for (const tab of open) await tab.close().catch(() => undefined);
       await browser.renew();
     },
     quit: async () => {
-      for (const tab of tabs) await tab.close().catch(() => undefined);
+      for (const tab of open) await tab.close().catch(() => undefined);
       await browser.quit();
       server.kill();
     },

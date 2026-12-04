@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="1" errors="0" time="110.498374042">
+    <testsuite name="apps/web/test/day-keyboard-room-browser.test.ts" timestamp="2026-12-04T04:50:48.446Z" hostname="journeyMac16.local" tests="2" failures="1" errors="0" skipped="0" time="110.498374042">
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.45: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it" time="16.750330667">
+        </testcase>
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list&apos;s sight" time="90.065996042">
+            <failure message="Error: never true: document.querySelectorAll(&apos;[data-slot=list-rows] [data-slot=row-grip]&apos;).length &gt;= 3 &amp;&amp; document.querySelector(&apos;[data-slot=day-scroll]&apos;)?.getAttribute(&apos;aria-busy&apos;) === &apos;false&apos;
+    at ask (&lt;anonymous&gt;:1:351)" type="Error">
+Error: Error: never true: document.querySelectorAll(&apos;[data-slot=list-rows] [data-slot=row-grip]&apos;).length &gt;= 3 &amp;&amp; document.querySelector(&apos;[data-slot=day-scroll]&apos;)?.getAttribute(&apos;aria-busy&apos;) === &apos;false&apos;
+    at ask (&lt;anonymous&gt;:1:351)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:359:17
+ ❯ Object.openWhen apps/web/test/support/day-lab.ts:140:7
+ ❯ openEvening apps/web/test/support/evening.ts:29:15
+ ❯ apps/web/test/day-keyboard-room-browser.test.ts:52:17
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

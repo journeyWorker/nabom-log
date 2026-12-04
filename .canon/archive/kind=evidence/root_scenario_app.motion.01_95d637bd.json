@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r046-flaky"
+  },
+  "at": "2026-12-04T04:49:21.646667Z",
+  "attachments": [
+    {
+      "case": "app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves > app.motion.01: the pill's left goes from the day to the growth tab through the places between, and the names and the bar stay",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r046/motion-red.xml",
+      "sha256": "4b2c4b7248864ee1731db5cd64044ad765647aa4db1a32c324242ca92be612a3"
+    }
+  ],
+  "code_tree": "6e708f8430c485376497026d23b53ed8d7195eb9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r046/motion-red.xml"
+  },
+  "evidence_note": {
+    "command_result": "2 failed | 14 passed (16)",
+    "summary": "red at e3e0c030: 첫 프레임이 300ms 늦으면 벽시계 판정(at(250)이 누른 탭에 없음)이 실패한다. transition은 처음 그려지는 프레임에 시작하므로 늦은 러너에서는 200ms도 늦게 시작한다 (CI e2e 47226951659 attempt 1과 같은 원인)"
+  },
+  "evidence_sha": "e3e0c0303909d3107524fa597a9c4bc95fcdcbc1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "app.motion.01",
+  "schema": 1,
+  "staging_id": "320cdc93",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

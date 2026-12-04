@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r046-flaky"
+  },
+  "at": "2026-12-04T04:51:05.936704Z",
+  "attachments": [
+    {
+      "case": "the writing line and the keyboard > schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list's sight",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r046/e2e.xml",
+      "sha256": "e144cd3ea3289839ddadf5e4bfd0ca673bb42624f030ed22538638c4a53a7bd9"
+    }
+  ],
+  "code_tree": "7d9f68cefda0dd1e858421bd13f3f5e32825b4e7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r046/e2e.xml"
+  },
+  "evidence_note": {
+    "command_result": "3병렬 24회 0 실패(전 6/24), 5병렬+burner 10회 0 실패, 순차 8회 0 실패, e2e 253/253",
+    "summary": "green at 1ffe9fd5: 앱의 마지막 탭은 닫기 전에 그 컨텍스트의 서비스 워커를 놓아(Storage.clearDataForOrigin) 다음 탭이 목 서버를 새로 등록한다"
+  },
+  "evidence_sha": "1ffe9fd5276c4fd1a854211e7b1f13be4dce0680",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 215,
+  "scenario_id": "schedule.list-order.46",
+  "schema": 1,
+  "staging_id": "f9936114",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

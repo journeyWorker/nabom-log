@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r046-flaky"
+  },
+  "at": "2026-12-04T04:50:59.309467Z",
+  "attachments": [
+    {
+      "case": "the writing line and the keyboard > schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list's sight",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r046/list-order-46-red.xml",
+      "sha256": "f47803d26fce533c75fbcaebfdaeaf8b8be177d7d4f35830d02a3575c4c891bb"
+    }
+  ],
+  "code_tree": "6e708f8430c485376497026d23b53ed8d7195eb9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r046/list-order-46-red.xml"
+  },
+  "evidence_note": {
+    "command_result": "6 failed / 24 runs (3 parallel)",
+    "summary": "red at e3e0c030(day-lab은 public/main과 같음): 3병렬에서 24회 중 6회 둘째 탭이 90s 동안 비었다(#root 자식 0, controller 없음, 등록 []). msw 목 워커는 다시 읽기마다 스스로 등록을 풀고, 마지막 탭을 닫으면 그 등록이 지워지는 사이 새 탭의 msw 등록이 영영 끝나지 않는다('Failed to update a ServiceWorker … Not found')"
+  },
+  "evidence_sha": "e3e0c0303909d3107524fa597a9c4bc95fcdcbc1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 214,
+  "scenario_id": "schedule.list-order.46",
+  "schema": 1,
+  "staging_id": "b53457d9",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

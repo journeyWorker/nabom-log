@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r046-flaky"
+  },
+  "at": "2026-12-04T04:49:53.119077Z",
+  "attachments": [
+    {
+      "case": "app.motion.03: the pill of the side navigation glides down and up the same way > app.motion.03: the pill's top goes from the day to the growth tab through the places between, and its left stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r046/e2e.xml",
+      "sha256": "e144cd3ea3289839ddadf5e4bfd0ca673bb42624f030ed22538638c4a53a7bd9"
+    }
+  ],
+  "code_tree": "7d9f68cefda0dd1e858421bd13f3f5e32825b4e7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r046/e2e.xml"
+  },
+  "evidence_note": {
+    "command_result": "e2e 253/253, 부하 10회 통과",
+    "summary": "green at 1ffe9fd5: 옆 내비게이션 알약 글라이드를 그 transition과 제 시각으로 판정한다"
+  },
+  "evidence_sha": "1ffe9fd5276c4fd1a854211e7b1f13be4dce0680",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 19,
+  "scenario_id": "app.motion.03",
+  "schema": 1,
+  "staging_id": "10b53441",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

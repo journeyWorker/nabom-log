@@ -1,0 +1,42 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r046-flaky"
+  },
+  "at": "2026-12-04T04:49:46.448946Z",
+  "attachments": [
+    {
+      "case": "app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves > app.motion.01: the pill's left goes from the day to the growth tab through the places between, and the names and the bar stay",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r046/e2e.xml",
+      "sha256": "e144cd3ea3289839ddadf5e4bfd0ca673bb42624f030ed22538638c4a53a7bd9"
+    },
+    {
+      "case": "app.motion.01: the numbers `motion` is given are the lengths and curves of tokens.css > app.motion.01: duration-fast and duration-base, ease-enter and ease-exit are the same in both",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r046/motion-tokens.xml",
+      "sha256": "a8789d2a6513bb659e39d0c1ea58367121b23b24769991834ac23bda04d6aca2"
+    }
+  ],
+  "code_tree": "7d9f68cefda0dd1e858421bd13f3f5e32825b4e7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r046/e2e.xml"
+  },
+  "evidence_note": {
+    "command_result": "e2e 253/253, 부하(5병렬+burner 8) 10회 7/7",
+    "summary": "green at 1ffe9fd5: 알약 글라이드를 그 transition(transform, 200ms, ease-enter)과 제 시각으로 판정한다. 늦은 첫 프레임에서도 통과한다"
+  },
+  "evidence_sha": "1ffe9fd5276c4fd1a854211e7b1f13be4dce0680",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 18,
+  "scenario_id": "app.motion.01",
+  "schema": 1,
+  "staging_id": "250bf093",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

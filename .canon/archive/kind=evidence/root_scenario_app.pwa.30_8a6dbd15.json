@@ -1,0 +1,70 @@
+{
+  "actor": {
+    "agent_id": "Fix044",
+    "role": "implementer",
+    "session_id": "r044-fix"
+  },
+  "at": "2026-12-04T01:53:04.375751Z",
+  "attachments": [
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r044/a1-red.xml",
+      "sha256": "68c1e2b2f9297c9125e84865e2d17eabd8be4f0a3f6d89213897f1e3162b2d37"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed on a line while another account's store is open is not on that line when the first account comes back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r044/a1-red.xml",
+      "sha256": "68c1e2b2f9297c9125e84865e2d17eabd8be4f0a3f6d89213897f1e3162b2d37"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r044/a1-red.xml",
+      "sha256": "68c1e2b2f9297c9125e84865e2d17eabd8be4f0a3f6d89213897f1e3162b2d37"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: words read ahead that another window wrote as a line or wiped off since go when the device answers, and are not on the line drawn again",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/r044/a1-red.xml",
+      "sha256": "68c1e2b2f9297c9125e84865e2d17eabd8be4f0a3f6d89213897f1e3162b2d37"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed over words read ahead before the device answers stays on the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r044/a1-red.xml",
+      "sha256": "68c1e2b2f9297c9125e84865e2d17eabd8be4f0a3f6d89213897f1e3162b2d37"
+    },
+    {
+      "case": "app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r044/a1-red.xml",
+      "sha256": "68c1e2b2f9297c9125e84865e2d17eabd8be4f0a3f6d89213897f1e3162b2d37"
+    }
+  ],
+  "code_tree": "2b1e245cf9973b04b777de465fca7acdea338bc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r044/a1-red.xml"
+  },
+  "evidence_note": {
+    "command_result": "1 failed | 5 passed (6)",
+    "summary": "red at 6e97034b: 다른 창이 비운 줄의 앞서 읽은 '옛 글'이 기기 답('') 뒤에도 남는다 (expected '옛 글' to be '')"
+  },
+  "evidence_sha": "6e97034b3a695eb7f12903d0d0ac44e38f6f560b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "app.pwa.30",
+  "schema": 1,
+  "staging_id": "4231217d",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

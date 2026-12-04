@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="0.56579825">
+    <testsuite name="apps/web/test/line-draft-ahead-dom.test.tsx" timestamp="2026-12-04T01:52:37.642Z" hostname="journeyMac16.local" tests="6" failures="0" errors="0" skipped="0" time="0.56579825">
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in" time="0.026848583">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: what is typed on a line while another account&apos;s store is open is not on that line when the first account comes back" time="0.005228958">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since" time="0.060014042">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: words read ahead that another window wrote as a line or wiped off since go when the device answers, and are not on the line drawn again" time="0.027759208">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: what is typed over words read ahead before the device answers stays on the line" time="0.4375735">
+        </testcase>
+        <testcase classname="apps/web/test/line-draft-ahead-dom.test.tsx" name="app.pwa.30: the words read ahead for the writing lines are the open person&apos;s only &gt; app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is" time="0.007447042">
+        </testcase>
+    </testsuite>
+</testsuites>

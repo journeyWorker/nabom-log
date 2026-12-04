@@ -118,8 +118,9 @@ export const openDayLab = async (): Promise<DayLab> => {
     open.add(kept);
     return kept;
   };
+  // a tab that is gone already (its page crashed) must not keep the rest open or stop `fresh` from renewing the browser
   const closeTabs = async (): Promise<void> => {
-    for (const tab of open) await tab.close();
+    for (const tab of open) await tab.close().catch(() => undefined);
   };
   return {
     open: async (width = 390, height = 844) => {

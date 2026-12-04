@@ -111,7 +111,9 @@ export function Row<T>({
   });
   /* traded with a row the list does not draw (the `rest` of `ReorderList`, which names it to `AnimatePresence`): it leaves
      the flow in the frame it is taken away, and the row that comes in stands in its place, so nothing under the list moves */
-  const traded = !useIsPresent() && usePresenceData() === id;
+  const present = useIsPresent();
+  const named = usePresenceData();
+  const traded = !present && named === id;
   /* the button pressed goes away with the move (the row becomes first or last): the focus goes to the one that stays */
   const stays = useRef<"up" | "down" | undefined>(undefined);
   useLayoutEffect(() => {

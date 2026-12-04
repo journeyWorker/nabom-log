@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:45:45.473949Z",
+  "attachments": [
+    {
+      "case": "app.motion.13: with reduced motion the marks stand at the new place in the next frame and the numbers change at once > app.motion.13: the pill, the mark and the numbers set nothing playing and stand at the new place in the next frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047/motion-green.xml",
+      "sha256": "4e5dd508ca70a81d4171263c424c6418a2367978c315d2152adb11f1ff46118d"
+    }
+  ],
+  "code_tree": "7f7bc6908b972263e52ce642b518aa5c79ce29f1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047/motion-green.xml"
+  },
+  "evidence_sha": "b46aeb70587971efff2b2ec4ebad8fa684fc45dd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 23,
+  "scenario_id": "app.motion.13",
+  "schema": 1,
+  "staging_id": "0e87ad8a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

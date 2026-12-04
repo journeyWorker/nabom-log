@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:51:19.133882Z",
+  "attachments": [
+    {
+      "case": "app.back.16: 나가기는 앞 화면에 한 번에 간다 > app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047/back-green.xml",
+      "sha256": "c4e87fadf1561281310957cd97b4625e9dccf5c4059d1697d6091e139450c534"
+    }
+  ],
+  "code_tree": "583b0da7e6c527067235ea34c5217ad6c83efe2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047/back-green.xml"
+  },
+  "evidence_sha": "f1d2b0494b9544d6b08448cdcb06c0c365fd4e05",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 123,
+  "scenario_id": "app.back.16",
+  "schema": 1,
+  "staging_id": "5699696d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

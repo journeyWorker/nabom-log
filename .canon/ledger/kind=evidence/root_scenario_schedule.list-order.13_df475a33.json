@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:51:51.312925Z",
+  "attachments": [
+    {
+      "case": "D100 F6: one handle, the order or the day > schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, carried out it widens nothing that scrolls, and let go on an hour is put at that hour",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047-row/row-green.xml",
+      "sha256": "744dc944a73d40264a2a453210ea5b149de7be30bcda93b7356dc10917f15e30"
+    }
+  ],
+  "code_tree": "583b0da7e6c527067235ea34c5217ad6c83efe2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047-row/row-green.xml"
+  },
+  "evidence_sha": "f1d2b0494b9544d6b08448cdcb06c0c365fd4e05",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 216,
+  "scenario_id": "schedule.list-order.13",
+  "schema": 1,
+  "staging_id": "8be9fbb0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

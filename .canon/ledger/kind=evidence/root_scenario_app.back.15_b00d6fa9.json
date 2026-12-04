@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:51:12.569414Z",
+  "attachments": [
+    {
+      "case": "app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히지 않는다 > app.back.15: 앱 첫 화면 바로 다음의 쓰던 화면에서 뒤로가기를 두 번 눌러도 앱이 닫히지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047/back-green.xml",
+      "sha256": "c4e87fadf1561281310957cd97b4625e9dccf5c4059d1697d6091e139450c534"
+    }
+  ],
+  "code_tree": "583b0da7e6c527067235ea34c5217ad6c83efe2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047/back-green.xml"
+  },
+  "evidence_sha": "f1d2b0494b9544d6b08448cdcb06c0c365fd4e05",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 122,
+  "scenario_id": "app.back.15",
+  "schema": 1,
+  "staging_id": "8e6da4b1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

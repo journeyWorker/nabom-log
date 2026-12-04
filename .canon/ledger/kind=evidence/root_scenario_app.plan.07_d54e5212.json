@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:45:55.764381Z",
+  "attachments": [
+    {
+      "case": "app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다 > app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047/plan-green.xml",
+      "sha256": "ac209f21d3437ae7d7bd41345d9995f75cd7cfe5a3d3c49417a15f30b5f1c044"
+    }
+  ],
+  "code_tree": "bc78297e80d2ac352ebcfafd506566652e4ce9e5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047/plan-green.xml"
+  },
+  "evidence_sha": "45bf1f9ef3597e78f0a7f8f245375aac32a6ca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 51,
+  "scenario_id": "app.plan.07",
+  "schema": 1,
+  "staging_id": "5651a051",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

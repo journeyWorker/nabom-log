@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:51:04.318550Z",
+  "attachments": [
+    {
+      "case": "app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화면에 남는다 > app.back.14: 적던 일정 쓰기 화면의 뒤로가기는 나가기 확인 창을 열고 기록 위치와 주소가 그대로이며 한 번 더 누르면 창만 닫히고 글이 남는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047/back-green.xml",
+      "sha256": "c4e87fadf1561281310957cd97b4625e9dccf5c4059d1697d6091e139450c534"
+    }
+  ],
+  "code_tree": "583b0da7e6c527067235ea34c5217ad6c83efe2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047/back-green.xml"
+  },
+  "evidence_sha": "f1d2b0494b9544d6b08448cdcb06c0c365fd4e05",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "app.back.14",
+  "schema": 1,
+  "staging_id": "84bd3fa1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

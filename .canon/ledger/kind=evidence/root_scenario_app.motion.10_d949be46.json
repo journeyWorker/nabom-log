@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Flaky047",
+    "role": "implementer",
+    "session_id": "flaky-047"
+  },
+  "at": "2026-12-04T08:44:54.589491Z",
+  "attachments": [
+    {
+      "case": "app.motion.10: when a number gets a digit more, the words after it are carried > app.motion.10: 9 to 10 rolls as one piece and the words after it move right over 200ms",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/f047/motion-green.xml",
+      "sha256": "4e5dd508ca70a81d4171263c424c6418a2367978c315d2152adb11f1ff46118d"
+    }
+  ],
+  "code_tree": "7f7bc6908b972263e52ce642b518aa5c79ce29f1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/f047/motion-green.xml"
+  },
+  "evidence_sha": "b46aeb70587971efff2b2ec4ebad8fa684fc45dd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "app.motion.10",
+  "schema": 1,
+  "staging_id": "66105b92",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

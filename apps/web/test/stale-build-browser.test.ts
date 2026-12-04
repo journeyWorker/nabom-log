@@ -304,3 +304,46 @@ describe("app.pwa.27: 다시 시도 with no connection", () => {
     }
   }, 120_000);
 });
+
+describe("app.pwa.31: 다시 시도 where the browser says it is online but the server is not reached", () => {
+  test("app.pwa.31: (code review arch-043-03) behind a captive portal 다시 시도 keeps the card, the worker and the app's files, and opens the app anew once the server answers", async () => {
+    /* the portal of a Wi-Fi with no way out: every address answers its own page, the server's status included */
+    let portal = true;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      if (!portal || (request.url ?? "").split("?")[0] !== "/v1/status") return false;
+      response.writeHead(200, { "Content-Type": "text/html" });
+      response.end("<html><body>Wi-Fi 로그인</body></html>");
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await openPoisoned(tab, server.origin);
+      const script = firstScript();
+      const shown = await tab.evaluate<number>("performance.timeOrigin");
+      expect(await tab.evaluate<boolean>("navigator.onLine")).toBe(true);
+      await tab.evaluate(`${RETRY}.click()`);
+      // nothing to wait on says the page was not let go of: the browser's own time is given to it (two seconds)
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
+      expect(
+        await tab.evaluate<boolean>(
+          `document.body.textContent.includes(${JSON.stringify(m.errors_boot_waiting())}) && ${RETRY}.disabled`,
+        ),
+      ).toBe(true);
+      expect(await tab.evaluate<boolean>(WORKER_KEEPS_FIRST_SCRIPT(script))).toBe(true);
+
+      /* the person signs in to the Wi-Fi: the server answers, and the card goes on by itself */
+      portal = false;
+      await until(tab, APP_DRAWN, "the app opened anew once the server answers");
+      await until(
+        tab,
+        WORKER_KEEPS_FIRST_SCRIPT(script),
+        "a worker active again with the app's files",
+      );
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 120_000);
+});

@@ -48,14 +48,6 @@ export const FOLLOW = (
 /** `a` is `b`, to `by` pixels. */
 export const near = (a: number, b: number, by = 0.6): boolean => Math.abs(a - b) <= by;
 
-/** The first frame from which the values stay at their last ones (to `by`). */
-export const settledAt = (frames: ReadonlyArray<Frame>, index: number, by = 0.6): number => {
-  const end = frames[frames.length - 1]?.v[index] ?? 0;
-  let last = 0;
-  for (const frame of frames) if (!near(frame.v[index] ?? 0, end, by)) last = frame.at;
-  return last;
-};
-
 /** Where a link of the tabs is, by its text. */
 export const LINK = (name: string): string =>
   `[...document.querySelectorAll("nav a")].find((a) => a.textContent === "${name}")`;
@@ -99,7 +91,7 @@ export const PLAY = (
   ${change};
   await Promise.resolve();
   await Promise.resolve();
-  const runs = running().map((a) => ({ moves: a.transitionProperty ?? Object.keys(a.effect.getKeyframes()[0] ?? {}).filter((key) => !["offset", "computedOffset", "easing", "composite"].includes(key)).join(" "), duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing }));
+  const runs = running().map((a) => ({ moves: a.transitionProperty ?? Object.keys(a.effect.getKeyframes()[0] ?? {}).filter((key) => !["offset", "computedOffset", "easing", "composite"].includes(key)).sort().join(" "), duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing }));
   const frames = [{ at: 0, v: read(), own: own() }];
   const held = performance.now() + ${late};
   while (performance.now() < held);
@@ -116,6 +108,10 @@ export const PLAY = (
   });
   return { runs, frames };
 })()`;
+
+/** The kinds of what a change set off, each once: "what it moves, how long, how". */
+export const kinds = (runs: ReadonlyArray<Run>): ReadonlyArray<string> =>
+  [...new Set(runs.map((run) => `${run.moves} ${run.duration}ms ${run.easing}`))].sort();
 
 /** As the page draws it, and on a runner whose first frame comes 300ms late. */
 export const LATE = [0, 300] as const;

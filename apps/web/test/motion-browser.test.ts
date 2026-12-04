@@ -7,13 +7,17 @@
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { openAppBarLab, type AppBarLab } from "./support/appbar-lab.ts";
 import {
+  ENTER,
+  EXIT,
+  expectGlide,
+  expectWay,
   FOLLOW,
+  kinds,
   LATE,
   LINK,
   MARK,
   near,
   PLAY,
-  settledAt,
   type Frame,
   type Played,
 } from "./support/motion.ts";
@@ -50,7 +54,7 @@ describe("app.motion.05: the selected-mark of a group glides to the chosen one a
       // the second one is wider than the others: the widths are not all one
       expect((widths[1] as number) > (widths[0] as number) + 20).toBe(true);
       // from the first one to the second (the wider): the width follows
-      const { frames } = await tab.evaluate<Played>(
+      const glided = await tab.evaluate<Played>(
         PLAY(
           `${RADIO("하나")}.click(); ${RADIO("Supercalifragilisticexpialidocious")}.click()`,
           `[${SEG_MARK}.getBoundingClientRect().left, ${SEG_MARK}.getBoundingClientRect().width, ${RADIO("하나")}.getBoundingClientRect().left, ${RADIO("Supercalifragilisticexpialidocious")}.getBoundingClientRect().left, ${RADIO("Supercalifragilisticexpialidocious")}.getBoundingClientRect().width, document.querySelector("[data-above]").getBoundingClientRect().top, document.querySelector("[data-below]").getBoundingClientRect().top, ${SEG_MARK}.getBoundingClientRect().height, ${RADIO("셋")}.getBoundingClientRect().left]`,
@@ -58,26 +62,12 @@ describe("app.motion.05: the selected-mark of a group glides to the chosen one a
           late,
         ),
       );
+      const { frames } = glided;
       const first = frames[0] as Frame;
       const last = frames[frames.length - 1] as Frame;
-      expect(near(first.v[0] as number, first.v[2] as number)).toBe(true);
-      expect(near(first.v[1] as number, widths[0] as number)).toBe(true);
-      expect(near(last.v[0] as number, last.v[3] as number)).toBe(true);
-      expect(near(last.v[1] as number, last.v[4] as number)).toBe(true);
-      // in between, the mark is between the two places and between the two widths
-      const mid = frames.find((frame) => frame.at > 70) as Frame;
-      expect((mid.v[0] as number) > (first.v[0] as number) + 3).toBe(true);
-      expect(
-        (mid.v[0] as number) < (last.v[0] as number) - 0.01 ||
-          near(mid.v[0] as number, last.v[0] as number),
-      ).toBe(true);
-      expect(
-        (mid.v[1] as number) >= (first.v[1] as number) - 0.5 &&
-          (mid.v[1] as number) <= (last.v[1] as number) + 0.5,
-      ).toBe(true);
-      const done = settledAt(frames, 0);
-      expect(done).toBeGreaterThan(100);
-      expect(done).toBeLessThan(260);
+      // by the glide's own 200ms: its left goes from the first one to the second, and its width follows
+      expectGlide(glided, 0, first.v[2] as number, last.v[3] as number);
+      expectWay(frames, 1, widths[0] as number, last.v[4] as number, 200);
       // the choices and the lines around the group do not move, and the mark keeps its height
       for (const frame of frames) {
         for (const index of [2, 3, 4, 5, 6, 7, 8])
@@ -229,7 +219,7 @@ describe("app.motion.09: a part that comes is clear in 200ms, one that goes is t
       await tab.evaluate("window.setSummary({ total: 4, done: 3, postponed: 0, bonus: 1 }, false)");
       await tab.evaluate(SETTLE);
       const bonusLeft = `${PIECE("보너스 스티커 ")}.getBoundingClientRect().left`;
-      const { frames: comes } = await tab.evaluate<Played>(
+      const comes = await tab.evaluate<Played>(
         PLAY(
           "window.setSummary({ total: 4, done: 3, postponed: 1, bonus: 1 }, true)",
           `[Number(getComputedStyle(${PART(2)}).opacity), ${bonusLeft}, ${LINE_BOX.slice(1, -1)}]`,
@@ -237,30 +227,19 @@ describe("app.motion.09: a part that comes is clear in 200ms, one that goes is t
           late,
         ),
       );
-      const first = comes[0] as Frame;
-      const last = comes[comes.length - 1] as Frame;
-      expect((first.v[0] as number) < 0.2).toBe(true);
-      expect(near(last.v[0] as number, 1, 0.01)).toBe(true);
-      // it is not clear yet at 60ms and is by 250ms
-      expect(((comes.find((frame) => frame.at >= 60) as Frame).v[0] as number) < 0.9).toBe(true);
-      expect(near((comes.find((frame) => frame.at >= 250) as Frame).v[0] as number, 1, 0.01)).toBe(
-        true,
-      );
-      // the bonus part is carried to the right, not put there: it passes the places between
+      // 미룸 comes clear in 200ms easing in; the parts after it are carried over the same length
+      expect(kinds(comes.runs)).toEqual([`opacity 200ms ${ENTER}`, `transform 200ms ${ENTER}`]);
+      const first = comes.frames[0] as Frame;
+      const last = comes.frames[comes.frames.length - 1] as Frame;
+      expectWay(comes.frames, 0, 0, 1, 200, 0.05);
+      // the bonus part is carried to the right, not put there
       expect((last.v[1] as number) - (first.v[1] as number) > 20).toBe(true);
-      expect(
-        comes.some(
-          (frame) =>
-            (frame.v[1] as number) > (first.v[1] as number) + 3 &&
-            (frame.v[1] as number) < (last.v[1] as number) - 3,
-        ),
-      ).toBe(true);
-      expect(settledAt(comes, 1)).toBeLessThan(260);
-      for (const frame of comes)
+      expectWay(comes.frames, 1, first.v[1] as number, last.v[1] as number, 200);
+      for (const frame of comes.frames)
         for (const index of [2, 3, 4])
           expect(near(frame.v[index] as number, first.v[index] as number, 0.01)).toBe(true);
-      // it goes: thinned out by 150ms and out of the line by 250ms; the bonus part is carried back in the same length
-      const { frames: goes } = await tab.evaluate<Played>(
+      // it goes
+      const goes = await tab.evaluate<Played>(
         PLAY(
           "window.setSummary({ total: 4, done: 3, postponed: 0, bonus: 1 }, true)",
           `[document.querySelectorAll("[data-line] [aria-hidden] > span").length, ${bonusLeft}, ${LINE_BOX.slice(1, -1)}]`,
@@ -268,15 +247,20 @@ describe("app.motion.09: a part that comes is clear in 200ms, one that goes is t
           late,
         ),
       );
-      await tab.evaluate(SETTLE);
-      const g0 = goes[0] as Frame;
-      const gEnd = goes[goes.length - 1] as Frame;
+      // it thins out in 150ms easing out, the bonus part is carried back over the same length, and then it is gone
+      expect(kinds(goes.runs)).toEqual([`opacity 150ms ${EXIT}`, `transform 150ms ${ENTER}`]);
+      const g0 = goes.frames[0] as Frame;
+      const gEnd = goes.frames[goes.frames.length - 1] as Frame;
       expect(g0.v[0]).toBe(3);
-      expect(gEnd.v[0]).toBe(2);
       expect((g0.v[1] as number) - (gEnd.v[1] as number) > 20).toBe(true);
-      expect(settledAt(goes, 1)).toBeLessThan(220);
-      expect(settledAt(goes, 1)).toBeGreaterThan(80);
-      for (const frame of goes)
+      expectWay(goes.frames, 1, g0.v[1] as number, gEnd.v[1] as number, 150);
+      await tab.evaluate(SETTLE);
+      expect(
+        await tab.evaluate<number>(
+          `document.querySelectorAll("[data-line] [aria-hidden] > span").length`,
+        ),
+      ).toBe(2);
+      for (const frame of goes.frames)
         for (const index of [2, 3, 4])
           expect(near(frame.v[index] as number, g0.v[index] as number, 0.01)).toBe(true);
     }
@@ -291,7 +275,7 @@ describe("app.motion.10: when a number gets a digit more, the words after it are
         "window.setSummary({ total: 12, done: 9, postponed: 0, bonus: 0 }, false)",
       );
       await tab.evaluate(SETTLE);
-      const { frames } = await tab.evaluate<Played>(
+      const played = await tab.evaluate<Played>(
         PLAY(
           "window.setSummary({ total: 12, done: 10, postponed: 0, bonus: 0 }, true)",
           `[${PIECE("개 해냄")}.getBoundingClientRect().left, ${ROLL_STATE(1)}[0]]`,
@@ -299,19 +283,19 @@ describe("app.motion.10: when a number gets a digit more, the words after it are
           late,
         ),
       );
+      // 9 rolls up to 10 in 200ms easing in (the one that came and the one that goes), and the words after it are carried over the same length
+      expect(kinds(played.runs)).toEqual([
+        `opacity transform 200ms ${ENTER}`,
+        `transform 200ms ${ENTER}`,
+      ]);
+      const { frames } = played;
       const first = frames[0] as Frame;
       const last = frames[frames.length - 1] as Frame;
       expect(first.v[1]).toBe(2);
-      expect(last.v[1]).toBe(1);
       expect((last.v[0] as number) - (first.v[0] as number) > 3).toBe(true);
-      expect(
-        frames.some(
-          (frame) =>
-            (frame.v[0] as number) > (first.v[0] as number) + 1 &&
-            (frame.v[0] as number) < (last.v[0] as number) - 1,
-        ),
-      ).toBe(true);
-      expect(settledAt(frames, 0)).toBeLessThan(260);
+      expectWay(frames, 0, first.v[0] as number, last.v[0] as number, 200);
+      await tab.evaluate(SETTLE);
+      expect(await tab.evaluate<number>(`${ROLLS}[1].children.length`)).toBe(1);
       expect(await tab.evaluate<string>(`${ROLLS}[1].textContent`)).toBe("10");
     }
   }, 60_000);
@@ -350,36 +334,39 @@ describe("app.motion.11: what the person did not do is drawn at once", () => {
 });
 
 describe("app.motion.13: with reduced motion the marks stand at the new place in the next frame and the numbers change at once", () => {
-  test("app.motion.13: the pill, the mark and the numbers have no middle value", async () => {
+  test("app.motion.13: the pill, the mark and the numbers set nothing playing and stand at the new place in the next frame", async () => {
     const tabs = await needLab().open("tabs", 390, true);
-    const pill = await tabs.evaluate<ReadonlyArray<Frame>>(
-      FOLLOW(
+    const pill = await tabs.evaluate<Played>(
+      PLAY(
         `${LINK("성장")}.click()`,
         `[${MARK}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().left]`,
-        300,
+        `${MARK}.getAnimations()`,
       ),
     );
-    for (const frame of pill)
+    expect(pill.runs).toEqual([]);
+    for (const frame of pill.frames)
       expect(near(frame.v[0] as number, frame.v[1] as number, 0.01)).toBe(true);
     const group = await needLab().open("segmented", 390, true);
-    const mark = await group.evaluate<ReadonlyArray<Frame>>(
-      FOLLOW(
+    const mark = await group.evaluate<Played>(
+      PLAY(
         `${RADIO("셋")}.click()`,
         `[${SEG_MARK}.getBoundingClientRect().left, ${RADIO("셋")}.getBoundingClientRect().left]`,
-        300,
+        `${SEG_MARK}.getAnimations()`,
       ),
     );
-    for (const frame of mark)
+    expect(mark.runs).toEqual([]);
+    for (const frame of mark.frames)
       expect(near(frame.v[0] as number, frame.v[1] as number, 0.01)).toBe(true);
     const line = await needLab().open("summary", 390, true);
-    const numbers = await line.evaluate<ReadonlyArray<Frame>>(
-      FOLLOW(
+    const numbers = await line.evaluate<Played>(
+      PLAY(
         "window.setSummary({ total: 4, done: 4, postponed: 1, bonus: 0 }, true)",
         `[...${ROLL_STATE(1)}, document.querySelectorAll("[data-line] [aria-hidden] > span").length]`,
-        300,
+        LINE_PLAYS,
       ),
     );
-    for (const frame of numbers) {
+    expect(numbers.runs).toEqual([]);
+    for (const frame of numbers.frames) {
       expect(frame.v[0]).toBe(1);
       expect(frame.v[3]).toBe(2);
       expect(near(frame.v[2] as number, 1, 0.01)).toBe(true);

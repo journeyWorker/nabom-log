@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-044-r2"
+  },
+  "at": "2026-12-04T01:37:04.784708Z",
+  "change_id": "pwa-install",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/shared/pwa/boot-guard.ts:74-106",
+  "introduced_by": "8be6375cf9c55e10dfef17492e9398d1447204ea",
+  "kind": "finding",
+  "reason": "bootGuard probes /v1/status (JSON 200, no-store, 3s timeout) before unregistering SW and clearing Cache Storage, staying on the card and retrying on online and every 5s when unreachable; verified by app.pwa.31 captive-portal Chrome test.",
+  "resolution_code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "resolution_sha": "cac230761e70e727987d4c9e183d1d287632d424",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8Z6489EC0S1SVE1FQAFGGJK",
+  "reviewed_sha": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "reviewer": "Review041",
+  "round": 4,
+  "scenario_ids": [
+    "app.pwa.27"
+  ],
+  "schema": 2,
+  "seq": 3,
+  "severity": "should_fix",
+  "summary": "[실패 경로] bootGuard retry trusts navigator.onLine (and online event) without probing server reachability; on dead Wi-Fi, captive portal, or premature Android online event, again() unregisters SW and wipes Cache Storage before reloading into the browser offline page.",
+  "worktree_dirty": false
+}

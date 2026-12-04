@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-044-r2"
+  },
+  "at": "2026-12-04T01:36:59.619349Z",
+  "change_id": "pwa-install",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/shared/auth/persist.ts:204-245",
+  "introduced_by": "259cfa50be00002eee00fa96b1a280458f77cbdf",
+  "kind": "finding",
+  "reason": "keepApplied extracts read names from row.key without decodeRow, saveNow re-checks only waiting writes touched by saved queries, and bringReadsBack expires applied rows older than KEEP_FOR; verified by app.pwa.32 tests.",
+  "resolution_code_tree": "b8cc6165d38805039d402fd0ca26022dcb76e0f5",
+  "resolution_sha": "47e5702a1c4575aad8165c10413af701aa22519b",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8Z6489EC0S1SVE1FQAFGGJK",
+  "reviewed_sha": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "reviewer": "Review041",
+  "round": 4,
+  "scenario_ids": [
+    "app.pwa.28"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[메인 스레드·메모리] keepApplied loads every q: row from IndexedDB and runs full JSON+Schema decodeRow(row.value) just to read queryKey[0], and saveNow re-runs it on every unrelated query save while any stale past-day q: row keeps writes in waiting (also nabom-applied-writes rows lack KEEP_FOR expiry in bringReadsBack).",
+  "worktree_dirty": false
+}

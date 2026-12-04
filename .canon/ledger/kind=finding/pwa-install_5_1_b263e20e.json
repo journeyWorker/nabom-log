@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-044-r2"
+  },
+  "at": "2026-12-04T01:37:42.623281Z",
+  "change_id": "pwa-install",
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/outbox/line-drafts-ahead.ts:53-54",
+  "introduced_by": "c507b9b26ddf3229a096aeed0200f5fe742f5513",
+  "kind": "finding",
+  "review_id": "01M8ZB5F1XDH7P3HN2WJ95ZWSV",
+  "reviewed_sha": "99452f18eca1581a8527c6da28e6d8fa991eb79c",
+  "reviewer": "Review041",
+  "round": 5,
+  "scenario_ids": [
+    "app.pwa.30"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[정합성] When another window submits or clears a line draft that this window cached in line-drafts-ahead at startup, AddLine fills title from lineDraftAhead(key) on frame 1 and sets filled=true permanently, so keeper.load() returning empty never clears the stale text (not just frame 1).",
+  "worktree_dirty": false
+}

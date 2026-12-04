@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-044-r2"
+  },
+  "at": "2026-12-04T01:37:10.717803Z",
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "kind": "review",
+  "pin": "99452f18eca1581a8527c6da28e6d8fa991eb79c",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a line the device had no words for when they were read ahead takes the words another window wrote since",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: after a sign-out the words the device had are not on the line of the next sign-in",
+          "junit:app.pwa.30: the words read ahead for the writing lines are the open person's only > app.pwa.30: what is typed on a line while another account's store is open is not on that line when the first account comes back"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "3b6428a15ede938d4f7048467dcd39def4dbe7e9b19da92b009ac0c90430e732",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8ZB5F1XDH7P3HN2WJ95ZWSV",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.30",
+  "schema": 2,
+  "worktree_dirty": false
+}

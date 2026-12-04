@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-044-r2"
+  },
+  "at": "2026-12-04T01:36:54.307731Z",
+  "change_id": "pwa-install",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/shared/outbox/use-line-draft.ts:22-66",
+  "introduced_by": "2d051afb44e93f2788781a44e6372a647e89b038",
+  "kind": "finding",
+  "reason": "line-drafts-ahead.ts scopes reads/writes to openStore()?.owner, forgetDrawn and dom.tsx clear ahead, absent keys return undefined, and bringLineDraftsAhead catches its own errors; verified by app.pwa.30 DOM tests.",
+  "resolution_code_tree": "38d7eeffde953e927b86ef93dae6192c6e3456a1",
+  "resolution_sha": "c507b9b26ddf3229a096aeed0200f5fe742f5513",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M8Z65FJT0ETVRHTQF0G1QQY0",
+  "reviewed_sha": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "reviewer": "Review041",
+  "round": 4,
+  "scenario_ids": [
+    "app.pwa.29"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "[정합성] use-line-draft.ts module cache ahead is never cleared in forgetDrawn/wipeDevice, keep() mutates ahead.words without checking ahead.owner === openStore()?.owner (leaking text across accounts on in-page switch), known returns '' instead of undefined for absent keys (locking AddLine filled=true and dropping cross-tab drafts), and bringLineDraftsAhead rejection cuts short restoreQueryCache in start-device.ts Promise.all.",
+  "worktree_dirty": false
+}

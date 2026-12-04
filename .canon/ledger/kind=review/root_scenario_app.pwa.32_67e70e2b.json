@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-044-r2"
+  },
+  "at": "2026-12-04T01:37:10.717803Z",
+  "code_tree": "86a40aa934943e3dca33698096c81cafb59a885c",
+  "kind": "review",
+  "pin": "99452f18eca1581a8527c6da28e6d8fa991eb79c",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device's saved reads again",
+          "junit:app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "7cc6680380a87e0423627fde8aeb07f0c2157db57af0c4a45f2c170f73e621d4",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8ZB5F1XDH7P3HN2WJ95ZWSV",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.32",
+  "schema": 2,
+  "worktree_dirty": false
+}

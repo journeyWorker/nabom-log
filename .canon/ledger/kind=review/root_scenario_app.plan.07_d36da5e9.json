@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-046-r1"
+  },
+  "at": "2026-12-04T10:06:48.260365Z",
+  "code_tree": "d60354c667c2eb71c219d2e3a51668c23c8a16d4",
+  "kind": "review",
+  "pin": "a90fb4ea7edaf2d620055d9315a247ae70f6876e",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다 > app.plan.07: 한 일정에 할 일이 쉰 개이면 쉰한 번째는 적히지 않고 까닭이 한 줄로 보인다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "6a45906b15c20524aa861df947be93e0adcf4f0260e05493168b05323a91c86b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/plan.feature"
+  },
+  "review_id": "01M908AKY4TWCSBY02WANNPH02",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.plan.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

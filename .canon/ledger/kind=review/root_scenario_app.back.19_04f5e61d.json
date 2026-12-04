@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-046-r1"
+  },
+  "at": "2026-12-04T10:06:19.237649Z",
+  "code_tree": "d60354c667c2eb71c219d2e3a51668c23c8a16d4",
+  "kind": "review",
+  "pin": "a90fb4ea7edaf2d620055d9315a247ae70f6876e",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다 > app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "7d14992d48c882ff906e9dbd12b543c7f07550ea0e436562de2ab11e6a61c699",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/back.feature"
+  },
+  "review_id": "01M9089QK511AAD292DYWKQEH0",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.back.19",
+  "schema": 2,
+  "worktree_dirty": false
+}

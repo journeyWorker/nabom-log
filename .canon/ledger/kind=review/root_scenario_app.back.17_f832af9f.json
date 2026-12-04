@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-046-r1"
+  },
+  "at": "2026-12-04T10:06:19.237649Z",
+  "code_tree": "d60354c667c2eb71c219d2e3a51668c23c8a16d4",
+  "kind": "review",
+  "pin": "a90fb4ea7edaf2d620055d9315a247ae70f6876e",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.back.17: 나가기는 사람이 가던 곳으로 간다 > app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "6c1600554f42d275c7b2ded852bad431b7c6a1348f072cd6b0d1e8330df20125",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/back.feature"
+  },
+  "review_id": "01M9089QK511AAD292DYWKQEH0",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.back.17",
+  "schema": 2,
+  "worktree_dirty": false
+}

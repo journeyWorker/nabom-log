@@ -10,10 +10,11 @@
  */
 import "./support/dom-env.ts";
 import { QueryClient } from "@tanstack/react-query";
-import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
-import { keepReadsOnDevice, type KeptReads } from "~/shared/auth/persist.ts";
-import { closeDeviceStore, openDeviceStore } from "~/shared/outbox/db.ts";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
+import { bringReadsBack, KEEP_FOR, keepReadsOnDevice, type KeptReads } from "~/shared/auth/persist.ts";
+import { closeDeviceStore, openDeviceStore, openStore } from "~/shared/outbox/db.ts";
 import {
+  appliedRows,
   holdApplied,
   readBroughtBack,
   releaseApplied,
@@ -112,5 +113,39 @@ describe("app.pwa.28: the device lets go of an applied write only once its saved
     releaseApplied(() => true);
     await whenIdle();
     expect(await appliedOnDevice()).toEqual([]);
+  });
+});
+
+describe("app.pwa.32: the applied writes the device keeps cost what they change, and not for ever", () => {
+  test("app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device's saved reads again", async () => {
+    const client = await windowWithDaySaved();
+    holdApplied(WRITE);
+    await whenIdle();
+    releaseApplied(() => true);
+    await whenIdle();
+    expect(await appliedOnDevice()).toEqual(["nabom-applied-writes:k-1"]);
+    const store = openStore()?.store;
+    if (store === undefined) throw new Error("the store is open");
+    const looked = vi.spyOn(store.queryCache, "where");
+    /* who is signed in, read again: the write does not touch it */
+    client.setQueryData(["whoami"], VIEWER);
+    await kept!.saveNow();
+    await whenIdle();
+    expect(looked).not.toHaveBeenCalled();
+    expect(await appliedOnDevice()).toEqual(["nabom-applied-writes:k-1"]);
+  });
+
+  test("app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn", async () => {
+    const store = openStore()?.store;
+    if (store === undefined) throw new Error("the store is open");
+    /* kept on the device more than `KEEP_FOR` ago, as an unopened read's row is */
+    await store.queryCache.put({
+      key: "nabom-applied-writes:k-1",
+      value: JSON.stringify(WRITE),
+      at: Date.now() - KEEP_FOR - 60_000,
+    });
+    await bringReadsBack(new QueryClient());
+    expect(await appliedOnDevice()).toEqual([]);
+    expect(appliedRows()).toEqual([]);
   });
 });

@@ -312,3 +312,39 @@ Feature: app pwa
     Given 하루의 일정 추가 줄에 올리지 않은 글이 있고 서버가 읽기에 답하지 않는다
     When 줄을 떠나며 앱이 스스로 다시 그려지고 새 읽기가 늦게 온다
     Then 적는 줄이 그려지는 모든 프레임에 그 글이 있고 빈 줄인 프레임이 없다
+
+  # canon: {"schema":1,"at":"2026-12-04T00:17:48Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"r043-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.30
+  Scenario: 앞서 읽은 적는 줄 글은 연 사람의 것이라 로그아웃이나 다른 계정 뒤에 남지 않고, 앞서 읽지 못한 줄은 다른 창이 적은 글을 받으며, 읽지 못해도 앱은 그대로 열린다
+    Given 또뚱이의 기기에 하루 적는 줄의 글이 남아 있고 첫 화면 전에 앞서 읽었다
+    When 로그아웃하고 다시 로그인하거나, 다른 계정으로 바꿔 그 줄에 적고 돌아오거나, 이 창이 연 뒤 다른 창이 다른 날 줄에 글을 적고 그 날을 열거나, 기기의 초안을 읽지 못한다
+    Then 지운 글과 다른 계정의 글은 줄에 오지 않고
+    And 다른 창이 적은 글은 그 날 줄에 오며 초안을 읽지 못해도 앱은 읽기 사본을 기다려 그대로 열린다
+
+  # canon: {"schema":1,"at":"2026-12-04T00:17:55Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"r043-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:pwa-install.F4
+  @app.pwa.31
+  Scenario: 브라우저는 연결됐다는데 서버에 닿지 않으면 다시 시도는 서비스 워커와 앱 파일을 두고 기다리다 서버가 답하면 새로 연다
+    Given 서비스 워커가 첫 스크립트 자리에 앱 화면을 들고 있어 `나봄로그를 열지 못했어요` 카드가 떠 있고, 브라우저는 연결됐다고 하지만 Wi-Fi 로그인 화면이 모든 주소에 답한다
+    When `다시 시도`를 누른다
+    Then 카드가 그대로이고 둘째 줄이 `연결이 돌아오면 새로 열어 볼게요.`가 되며 서비스 워커와 앱 파일은 남고
+    And 서버가 상태에 JSON으로 답하게 되면 스스로 지우고 앱이 새로 열린다
+
+  # canon: {"schema":1,"at":"2026-12-04T00:18:01Z","actor":{"agent_id":"QA10Fix","role":"implementer","session_id":"r043-fix"}}
+  @subject:app
+  @lane:behavior
+  @case:edge
+  @flow:pwa-install.F4
+  @app.pwa.32
+  Scenario: 기기의 받은 기록 줄은 그 쓰기가 닿지 않는 읽기를 저장할 때 다시 훑지 않고 읽기 보관 기한이 지나면 연 때 지워진다
+    Given 기기에 하루 읽기가 쓰기 전 저널 위치로 저장되어 있어 놓은 쓰기의 받은 기록 줄이 기기에 남아 있다
+    When 그 쓰기가 닿지 않는 읽기(누가 로그인했는지)를 저장하고, 따로 30일 넘게 둔 받은 기록 줄이 있는 기기에서 앱을 연다
+    Then 닿지 않는 읽기의 저장은 기기의 읽기 행을 다시 훑지 않고 받은 기록 줄은 그대로이며
+    And 30일 넘은 줄은 열 때 지워지고 그 쓰기는 화면에 그려지지 않는다

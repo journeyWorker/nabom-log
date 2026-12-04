@@ -25,6 +25,7 @@ import {
 import type { FailureCode } from "@nabom/contract";
 import { failure, ok } from "../../mocks/envelope.ts";
 import type { OutboxRow, RejectedRow } from "~/shared/outbox/db.ts";
+import { forgetLineDraftsAhead } from "~/shared/outbox/line-drafts-ahead.ts";
 import { releaseApplied } from "~/shared/outbox/settling.ts";
 import { deviceOf, deviceTables, emptyDevice, rowsInTable } from "./device-store.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -407,6 +408,8 @@ export const useApp = (): void => {
     cleanup();
     // what the app drew of the writes the server applied is the page's own: the next test is another page
     releaseApplied(() => true);
+    // and the words of the writing lines it read ahead
+    forgetLineDraftsAhead();
     closeLaunch?.();
     storeIsQuiet = undefined;
     deviceReadsAgain();

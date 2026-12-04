@@ -15,7 +15,8 @@ import { forgetReads, viewerQuery } from "~/shared/auth/index.ts";
 import { closeDeviceStore, openDeviceStore, openStore } from "~/shared/outbox/db.ts";
 import { saveDraft } from "~/shared/outbox/drafts.ts";
 import { pageDraftKey } from "~/shared/outbox/page-draft.ts";
-import { bringLineDraftsAhead, useLineDraft } from "~/shared/outbox/use-line-draft.ts";
+import { bringLineDraftsAhead } from "~/shared/outbox/line-drafts-ahead.ts";
+import { useLineDraft } from "~/shared/outbox/use-line-draft.ts";
 import { AddLine } from "~/shared/ui/add-line.tsx";
 import { deleteAllDatabases } from "./support/device-store.ts";
 

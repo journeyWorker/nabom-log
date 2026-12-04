@@ -200,11 +200,13 @@ const saveRows = async (queries: ReadonlyArray<Query>): Promise<void> => {
 /** Whether the write `operation` can change what a read (named by its query key) shows (`touches`, `shared/sync/touched.ts`). */
 export type Touches = (operation: string, read: { readonly queryKey: QueryKey }) => boolean;
 
-/** The query key of a read's row, as it was written; none for a row that cannot be read. */
-const keyOfRow = (row: CacheRow): QueryKey | undefined => {
-  const decoded = decodeRow(row.value);
-  return Result.isSuccess(decoded) ? decoded.success.queryKey : undefined;
-};
+/**
+ * The name of the read a read's row keeps (`plan-items.list`), from the row's key alone: the key is `q:` and the read's
+ * query hash, which TanStack Query writes as the query key in JSON, the name first. The row's value (the whole answer)
+ * is not looked into. None for a key that is not so.
+ */
+const READ_NAME = /^q:\["((?:[^"\\]|\\.)*)"/;
+const nameOfReadRow = (key: string): string | undefined => READ_NAME.exec(key)?.[1];
 
 /**
  * What changed of the writes this window keeps for the reads, on the device: the rows of the ones kept (of the person the
@@ -221,23 +223,28 @@ const keepApplied = async (
   const owner = lastViewer()?.id;
   const store = owner === undefined ? undefined : openStoreOf(owner);
   if (owner === undefined || store === undefined) return [];
+  const now = Date.now();
   const rows = kept
     .filter((row) => row.owner === owner)
     .map(({ appliedIn: _place, ...row }) => ({
       key: appliedRowKey(row.key),
       value: JSON.stringify(row),
+      at: now,
     }));
   return store.transaction("rw", store.queryCache, async () => {
     const waiting: Array<AppliedRow> = [];
     if (gone.length > 0) {
-      const reads = (await store.queryCache.where("key").startsWith(READ_ROW).toArray()).flatMap(
-        (row) => {
-          const queryKey = keyOfRow(row);
-          return queryKey === undefined ? [] : [{ queryKey, head: row.head ?? 0 }];
-        },
-      );
+      /* how far the journal had reached for the oldest saved read of each name: a write lacks a name read before it */
+      const oldest = new Map<string, number>();
+      for (const row of await store.queryCache.where("key").startsWith(READ_ROW).toArray()) {
+        const name = nameOfReadRow(row.key);
+        if (name !== undefined)
+          oldest.set(name, Math.min(oldest.get(name) ?? Infinity, row.head ?? 0));
+      }
       const lacking = (write: AppliedWrite): boolean =>
-        reads.some((read) => read.head < write.head && touches(write.operation, read));
+        [...oldest].some(
+          ([name, head]) => head < write.head && touches(write.operation, { queryKey: [name] }),
+        );
       const going: Array<string> = [];
       for (const write of gone) {
         if (lacking(write)) waiting.push(write);
@@ -294,10 +301,14 @@ export const keepReadsOnDevice = (
       () => true,
       () => false,
     );
-    if (!saved || waiting.size === 0) return;
-    /* the reads saved now may be the last that lacked a write this window let go of */
-    const gone = [...waiting.values()];
-    waiting.clear();
+    if (!saved) return;
+    /* the reads saved now may be the last that lacked a write this window let go of: only the writes they touch are
+       asked of the device again */
+    const gone = [...waiting.values()].filter((write) =>
+      queries.some((query) => touches(write.operation, query)),
+    );
+    if (gone.length === 0) return;
+    for (const write of gone) waiting.delete(write.key);
     await keepChange({ kept: [], gone });
   };
   const stopReads = client.getQueryCache().subscribe((event) => {
@@ -385,16 +396,18 @@ export const bringReadsBack = async (client: QueryClient): Promise<void> => {
   if (store === undefined) return;
   await splitOldCopy(store);
   /* the writes the reads may lack are held before any read is asked: every read this page asks has them, in the order
-     they were put on the device; a row that cannot be read as one is no write and goes */
+     they were put on the device; a row that cannot be read as one is no write and goes, and so does one kept longer than
+     a read is (`KEEP_FOR`): the reads it was kept for have gone too */
   const owner = lastViewer()?.id;
+  const now = Date.now();
   const brought: Array<AppliedWrite> = [];
-  const unreadable: Array<string> = [];
+  const dropped: Array<string> = [];
   for (const row of await store.queryCache.where("key").startsWith(APPLIED_ROW).toArray()) {
     const decoded = decodeApplied(row.value);
-    if (Result.isFailure(decoded)) unreadable.push(row.key);
+    if (Result.isFailure(decoded) || now - (row.at ?? 0) > KEEP_FOR) dropped.push(row.key);
     else if (decoded.success.owner === owner) brought.push(decoded.success);
   }
-  if (unreadable.length > 0) await store.queryCache.bulkDelete(unreadable);
+  if (dropped.length > 0) await store.queryCache.bulkDelete(dropped);
   holdBroughtBack(
     brought.toSorted(
       (one, other) =>
@@ -402,7 +415,6 @@ export const bringReadsBack = async (client: QueryClient): Promise<void> => {
     ),
   );
   const rows = await store.queryCache.where("key").startsWith(READ_ROW).toArray();
-  const now = Date.now();
   const gone = new Set(rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key));
   if (gone.size > 0) await store.queryCache.bulkDelete([...gone]);
   const cache = client.getQueryCache();

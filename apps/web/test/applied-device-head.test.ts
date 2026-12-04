@@ -11,7 +11,12 @@
 import "./support/dom-env.ts";
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
-import { bringReadsBack, KEEP_FOR, keepReadsOnDevice, type KeptReads } from "~/shared/auth/persist.ts";
+import {
+  bringReadsBack,
+  KEEP_FOR,
+  keepReadsOnDevice,
+  type KeptReads,
+} from "~/shared/auth/persist.ts";
 import { closeDeviceStore, openDeviceStore, openStore } from "~/shared/outbox/db.ts";
 import {
   appliedRows,

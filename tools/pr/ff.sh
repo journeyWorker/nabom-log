@@ -42,7 +42,12 @@ if awk -F'\t' 'NF>=2{n++; if($2=="pass")p++; else if($2!="skipping")bad=1} END{e
   # a push to the branch while the checks ran makes them another commit's
   hold_head
   git fetch -q public
-  git push -q public "$sha":refs/heads/main && echo FF-PUSHED
+  git push -q public "$sha":refs/heads/main && echo FF-PUSHED || exit 1
+  # main's push starts no run on this repository (its CI history has no push event), so a PR whose release-only jobs
+  # (e2e, web-dawn) were skipping lands with them never run: they run on main now, by hand, as the nightly would
+  if awk -F'\t' 'NF>=2 && $2=="skipping"{f=1} END{exit !f}' <<<"$out"; then
+    gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1"
+  fi
 else
   echo NOT-MERGED
 fi

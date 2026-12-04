@@ -76,44 +76,96 @@ const MARK = `document.querySelector("nav [data-slot=glide-mark]")`;
 
 const PILL_COUNT = `document.querySelectorAll("nav [data-slot=glide-mark]:not([hidden])").length`;
 
+/** A frame of the pill's glide: `own` is the glide's own time at that frame (0 before it is drawn, -1 once it has run out). */
+interface GlideFrame extends Frame {
+  readonly own: number;
+}
+
+/** What the pill's glide is (each transition on the pill right after the change), and its frames. */
+interface Glided {
+  readonly runs: ReadonlyArray<{
+    readonly property: string;
+    readonly duration: number;
+    readonly easing: string;
+  }>;
+  readonly frames: ReadonlyArray<GlideFrame>;
+}
+
+/**
+ * `FOLLOW` for the tabs' pill: runs `change`, then reads `read` at the moment of the change and at each frame until the
+ * pill's glide (its CSS transition) has run out, a frame after it (5s at most). `late`: the page's main thread is held
+ * that long before its first frame, as on a loaded runner whose frames come late (a transition starts at the first
+ * frame the browser draws it in, so its 200ms start late too).
+ */
+const GLIDE = (change: string, read: string, late: number): string => `(async () => {
+  const read = () => (${read});
+  const own = () => ${MARK}.getAnimations()[0]?.currentTime ?? -1;
+  const started = performance.now();
+  ${change};
+  await Promise.resolve();
+  await Promise.resolve();
+  const runs = ${MARK}.getAnimations().map((a) => ({ property: a.transitionProperty, duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing }));
+  const frames = [{ at: 0, v: read(), own: own() }];
+  const held = performance.now() + ${late};
+  while (performance.now() < held);
+  let ran = false;
+  await new Promise((done) => {
+    const frame = () => {
+      const at = performance.now() - started;
+      const now = own();
+      frames.push({ at, v: read(), own: now });
+      if (now > 0) ran = true;
+      if ((ran && now === -1) || at > 5000) done(); else requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+  return { runs, frames };
+})()`;
+
+/** As the page draws it, and on a runner whose first frame comes 300ms late. */
+const LATE = [0, 300] as const;
+
 describe("app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves", () => {
   test("app.motion.01: the pill's left goes from the day to the growth tab through the places between, and the names and the bar stay", async () => {
-    const tab = await needLab().open("tabs", 390);
-    const frames = await tab.evaluate<ReadonlyArray<Frame>>(
-      FOLLOW(
-        `${LINK("성장")}.click()`,
-        `[${MARK}.getBoundingClientRect().left, ${LINK("하루")}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().width, document.querySelector("nav > div").getBoundingClientRect().top, document.querySelector("nav > div").getBoundingClientRect().height, ${LINK("성장")}.getBoundingClientRect().top, ${MARK}.getBoundingClientRect().width, ${MARK}.getBoundingClientRect().height]`,
-      ),
-    );
-    const first = frames[0] as Frame;
-    const last = frames[frames.length - 1] as Frame;
-    const from = first.v[1] as number;
-    const to = last.v[2] as number;
-    // the first frame still shows it at the tab it left, and it ends at the tab pressed
-    expect(near(first.v[0] as number, from)).toBe(true);
-    expect(near(last.v[0] as number, to)).toBe(true);
-    // it passes the places between, once, in one direction
-    const lefts = frames.map((frame) => frame.v[0] as number);
-    expect(lefts.some((left) => left > from + 5 && left < to - 5)).toBe(true);
-    for (let i = 1; i < lefts.length; i += 1)
-      expect(lefts[i] as number).toBeGreaterThanOrEqual((lefts[i - 1] as number) - 0.01);
-    // 200ms: it is still on its way at 80ms and has stopped by 250ms
-    const at = (ms: number): Frame => frames.find((frame) => frame.at >= ms) as Frame;
-    expect((at(80).v[0] as number) < to - 5).toBe(true);
-    expect(near(at(250).v[0] as number, to)).toBe(true);
-    const done = settledAt(frames, 0);
-    expect(done).toBeGreaterThan(120);
-    expect(done).toBeLessThan(260);
-    // the tabs' places and size, the bar and the pill's own size do not change at any frame
-    for (const frame of frames) {
-      expect(near(frame.v[1] as number, first.v[1] as number, 0.01)).toBe(true);
-      expect(near(frame.v[2] as number, first.v[2] as number, 0.01)).toBe(true);
-      expect(near(frame.v[3] as number, first.v[3] as number, 0.01)).toBe(true);
-      expect(near(frame.v[4] as number, first.v[4] as number, 0.01)).toBe(true);
-      expect(near(frame.v[5] as number, first.v[5] as number, 0.01)).toBe(true);
-      expect(near(frame.v[6] as number, first.v[6] as number, 0.01)).toBe(true);
-      expect(near(frame.v[7] as number, first.v[7] as number, 0.5)).toBe(true);
-      expect(near(frame.v[8] as number, first.v[8] as number, 0.5)).toBe(true);
+    for (const late of LATE) {
+      const tab = await needLab().open("tabs", 390);
+      const { frames } = await tab.evaluate<Glided>(
+        GLIDE(
+          `${LINK("성장")}.click()`,
+          `[${MARK}.getBoundingClientRect().left, ${LINK("하루")}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().width, document.querySelector("nav > div").getBoundingClientRect().top, document.querySelector("nav > div").getBoundingClientRect().height, ${LINK("성장")}.getBoundingClientRect().top, ${MARK}.getBoundingClientRect().width, ${MARK}.getBoundingClientRect().height]`,
+          late,
+        ),
+      );
+      const first = frames[0] as Frame;
+      const last = frames[frames.length - 1] as Frame;
+      const from = first.v[1] as number;
+      const to = last.v[2] as number;
+      // the first frame still shows it at the tab it left, and it ends at the tab pressed
+      expect(near(first.v[0] as number, from)).toBe(true);
+      expect(near(last.v[0] as number, to)).toBe(true);
+      // it passes the places between, once, in one direction
+      const lefts = frames.map((frame) => frame.v[0] as number);
+      expect(lefts.some((left) => left > from + 5 && left < to - 5)).toBe(true);
+      for (let i = 1; i < lefts.length; i += 1)
+        expect(lefts[i] as number).toBeGreaterThanOrEqual((lefts[i - 1] as number) - 0.01);
+      // 200ms: it is still on its way at 80ms and has stopped by 250ms
+      const at = (ms: number): Frame => frames.find((frame) => frame.at >= ms) as Frame;
+      expect((at(80).v[0] as number) < to - 5).toBe(true);
+      expect(near(at(250).v[0] as number, to)).toBe(true);
+      const done = settledAt(frames, 0);
+      expect(done).toBeGreaterThan(120);
+      expect(done).toBeLessThan(260);
+      // the tabs' places and size, the bar and the pill's own size do not change at any frame
+      for (const frame of frames) {
+        expect(near(frame.v[1] as number, first.v[1] as number, 0.01)).toBe(true);
+        expect(near(frame.v[2] as number, first.v[2] as number, 0.01)).toBe(true);
+        expect(near(frame.v[3] as number, first.v[3] as number, 0.01)).toBe(true);
+        expect(near(frame.v[4] as number, first.v[4] as number, 0.01)).toBe(true);
+        expect(near(frame.v[5] as number, first.v[5] as number, 0.01)).toBe(true);
+        expect(near(frame.v[6] as number, first.v[6] as number, 0.01)).toBe(true);
+        expect(near(frame.v[7] as number, first.v[7] as number, 0.5)).toBe(true);
+        expect(near(frame.v[8] as number, first.v[8] as number, 0.5)).toBe(true);
+      }
     }
   }, 60_000);
 });
@@ -188,31 +240,36 @@ describe("app.design.71: a tab pressed again on the pill's way leaves one pill, 
 
 describe("app.motion.03: the pill of the side navigation glides down and up the same way", () => {
   test("app.motion.03: the pill's top goes from the day to the growth tab through the places between, and its left stays", async () => {
-    const tab = await needLab().open("tabs", 1280);
-    await tab.evaluate("window.setWide(true)");
-    await tab.evaluate(
-      `new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))`,
-    );
-    const frames = await tab.evaluate<ReadonlyArray<Frame>>(
-      FOLLOW(
-        `${LINK("성장")}.click()`,
-        `[${MARK}.getBoundingClientRect().top, ${MARK}.getBoundingClientRect().left, ${LINK("하루")}.getBoundingClientRect().top, ${LINK("성장")}.getBoundingClientRect().top]`,
-      ),
-    );
-    const first = frames[0] as Frame;
-    const last = frames[frames.length - 1] as Frame;
-    const from = first.v[2] as number;
-    const to = first.v[3] as number;
-    expect(near(first.v[0] as number, from)).toBe(true);
-    expect(near(last.v[0] as number, to)).toBe(true);
-    expect(
-      frames.some((frame) => (frame.v[0] as number) > from + 5 && (frame.v[0] as number) < to - 5),
-    ).toBe(true);
-    const done = settledAt(frames, 0);
-    expect(done).toBeGreaterThan(120);
-    expect(done).toBeLessThan(260);
-    for (const frame of frames)
-      expect(near(frame.v[1] as number, first.v[1] as number, 0.01)).toBe(true);
+    for (const late of LATE) {
+      const tab = await needLab().open("tabs", 1280);
+      await tab.evaluate("window.setWide(true)");
+      await tab.evaluate(
+        `new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))`,
+      );
+      const { frames } = await tab.evaluate<Glided>(
+        GLIDE(
+          `${LINK("성장")}.click()`,
+          `[${MARK}.getBoundingClientRect().top, ${MARK}.getBoundingClientRect().left, ${LINK("하루")}.getBoundingClientRect().top, ${LINK("성장")}.getBoundingClientRect().top]`,
+          late,
+        ),
+      );
+      const first = frames[0] as Frame;
+      const last = frames[frames.length - 1] as Frame;
+      const from = first.v[2] as number;
+      const to = first.v[3] as number;
+      expect(near(first.v[0] as number, from)).toBe(true);
+      expect(near(last.v[0] as number, to)).toBe(true);
+      expect(
+        frames.some(
+          (frame) => (frame.v[0] as number) > from + 5 && (frame.v[0] as number) < to - 5,
+        ),
+      ).toBe(true);
+      const done = settledAt(frames, 0);
+      expect(done).toBeGreaterThan(120);
+      expect(done).toBeLessThan(260);
+      for (const frame of frames)
+        expect(near(frame.v[1] as number, first.v[1] as number, 0.01)).toBe(true);
+    }
   }, 60_000);
 });
 

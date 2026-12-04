@@ -6,7 +6,17 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { openAppBarLab, type AppBarLab } from "./support/appbar-lab.ts";
-import { FOLLOW, LINK, MARK, near, type Frame } from "./support/motion.ts";
+import {
+  expectGlide,
+  FOLLOW,
+  LATE,
+  LINK,
+  MARK,
+  near,
+  PLAY,
+  type Frame,
+  type Played,
+} from "./support/motion.ts";
 
 let lab: AppBarLab | undefined;
 beforeAll(async () => {
@@ -23,82 +33,15 @@ const needLab = (): AppBarLab => {
 
 const PILL_COUNT = `document.querySelectorAll("nav [data-slot=glide-mark]:not([hidden])").length`;
 
-/** A frame of the pill's glide: `own` is the glide's own time at that frame (0 before it is drawn, -1 once it has run out). */
-interface GlideFrame extends Frame {
-  readonly own: number;
-}
-
-/** What the pill's glide is (each transition on the pill right after the change), and its frames. */
-interface Glided {
-  readonly runs: ReadonlyArray<{
-    readonly property: string;
-    readonly duration: number;
-    readonly easing: string;
-  }>;
-  readonly frames: ReadonlyArray<GlideFrame>;
-}
-
-/**
- * `FOLLOW` for the tabs' pill: runs `change`, then reads `read` at the moment of the change and at each frame until the
- * pill's glide (its CSS transition) has run out, a frame after it (5s at most). `late`: the page's main thread is held
- * that long before its first frame, as on a loaded runner whose frames come late (a transition starts at the first
- * frame the browser draws it in, so its 200ms start late too).
- */
-const GLIDE = (change: string, read: string, late: number): string => `(async () => {
-  const read = () => (${read});
-  const own = () => ${MARK}.getAnimations()[0]?.currentTime ?? -1;
-  const started = performance.now();
-  ${change};
-  await Promise.resolve();
-  await Promise.resolve();
-  const runs = ${MARK}.getAnimations().map((a) => ({ property: a.transitionProperty, duration: a.effect.getTiming().duration, easing: a.effect.getTiming().easing }));
-  const frames = [{ at: 0, v: read(), own: own() }];
-  const held = performance.now() + ${late};
-  while (performance.now() < held);
-  let ran = false;
-  await new Promise((done) => {
-    const frame = () => {
-      const at = performance.now() - started;
-      const now = own();
-      frames.push({ at, v: read(), own: now });
-      if (now > 0) ran = true;
-      if ((ran && now === -1) || at > 5000) done(); else requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-  });
-  return { runs, frames };
-})()`;
-
-/** As the page draws it, and on a runner whose first frame comes 300ms late. */
-const LATE = [0, 300] as const;
-
-/**
- * The pill's glide by its own clock, not the runner's (D86): one transition of its transform, 200ms (`duration-base`)
- * easing in (`ease-enter`); the place read at `index` stays at `from` until the glide is drawn, is still well short of
- * `to` in the first half of it (a glide, not a jump), and is `to` once it has run out.
- */
-const expectGlide = ({ runs, frames }: Glided, index: number, from: number, to: number): void => {
-  expect(runs).toEqual([
-    { property: "transform", duration: 200, easing: "cubic-bezier(0.2, 0, 0, 1)" },
-  ]);
-  const drawn = frames.findIndex((frame) => frame.own > 0);
-  expect(drawn).toBeGreaterThan(0);
-  for (const [i, frame] of frames.entries()) {
-    const place = frame.v[index] as number;
-    if (i < drawn) expect(near(place, from)).toBe(true);
-    else if (frame.own === -1) expect(near(place, to)).toBe(true);
-    else if (frame.own < 100) expect(place).toBeLessThan(to - 5);
-  }
-};
-
 describe("app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves", () => {
   test("app.motion.01: the pill's left goes from the day to the growth tab through the places between, and the names and the bar stay", async () => {
     for (const late of LATE) {
       const tab = await needLab().open("tabs", 390);
-      const glided = await tab.evaluate<Glided>(
-        GLIDE(
+      const glided = await tab.evaluate<Played>(
+        PLAY(
           `${LINK("성장")}.click()`,
           `[${MARK}.getBoundingClientRect().left, ${LINK("하루")}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().left, ${LINK("성장")}.getBoundingClientRect().width, document.querySelector("nav > div").getBoundingClientRect().top, document.querySelector("nav > div").getBoundingClientRect().height, ${LINK("성장")}.getBoundingClientRect().top, ${MARK}.getBoundingClientRect().width, ${MARK}.getBoundingClientRect().height]`,
+          `${MARK}.getAnimations()`,
           late,
         ),
       );
@@ -208,10 +151,11 @@ describe("app.motion.03: the pill of the side navigation glides down and up the 
       await tab.evaluate(
         `new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))`,
       );
-      const glided = await tab.evaluate<Glided>(
-        GLIDE(
+      const glided = await tab.evaluate<Played>(
+        PLAY(
           `${LINK("성장")}.click()`,
           `[${MARK}.getBoundingClientRect().top, ${MARK}.getBoundingClientRect().left, ${LINK("하루")}.getBoundingClientRect().top, ${LINK("성장")}.getBoundingClientRect().top]`,
+          `${MARK}.getAnimations()`,
           late,
         ),
       );

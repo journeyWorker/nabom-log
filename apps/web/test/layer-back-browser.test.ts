@@ -4,7 +4,7 @@
  * button and the phone's back key go (past the entries Chrome skips), not a script of the page, and the tab's own list
  * of entries is read to say where the person is. jsdom has no history of its own to ask.
  */
-import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { afterAll, afterEach, beforeAll, describe, expect, test } from "vite-plus/test";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import type { Tab } from "./support/browser.ts";
 import {
@@ -22,6 +22,10 @@ let lab: DayLab | undefined;
 beforeAll(async () => {
   lab = await openDayLab();
 }, 120_000);
+// Previous scenarios' live tabs share the draft store and keep running in the background.
+afterEach(async () => {
+  await lab?.closeTabs();
+});
 afterAll(async () => {
   await lab?.quit();
 });

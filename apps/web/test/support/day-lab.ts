@@ -40,6 +40,8 @@ export interface DayLab {
   ) => Promise<Tab>;
   /** The 할 일 tab at `width` by `height` (600px or more: the place column is beside the list), once the list's handles and the hours are drawn. */
   readonly openSomeday: (width: number, height: number) => Promise<Tab>;
+  /** Closes the app's pages without changing the profile (the Back extension works only in that profile). */
+  readonly closeTabs: () => Promise<void>;
   /**
    * Closes the tabs it opened and forgets what the browser kept for the app (the mock's memory, the reads kept, the
    * device's choices): the next tab opens the app as the first one did. For tests that each start from the seeded day.
@@ -115,6 +117,9 @@ export const openDayLab = async (): Promise<DayLab> => {
     };
     open.add(kept);
     return kept;
+  };
+  const closeTabs = async (): Promise<void> => {
+    for (const tab of open) await tab.close();
   };
   return {
     open: async (width = 390, height = 844) => {
@@ -195,14 +200,15 @@ export const openDayLab = async (): Promise<DayLab> => {
       );
       return tab;
     },
+    closeTabs,
     fresh: async () => {
-      for (const tab of open) await tab.close().catch(() => undefined);
+      await closeTabs();
       await browser.renew();
     },
     quit: async () => {
-      for (const tab of open) await tab.close().catch(() => undefined);
-      await browser.quit();
-      server.kill();
+      await closeTabs()
+        .finally(() => browser.quit())
+        .finally(() => server.kill());
     },
   };
 };

@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-043-r1"
+  },
+  "at": "2026-12-04T00:10:31.651824Z",
+  "change_id": "pwa-install",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/auth/persist.ts:204-245",
+  "introduced_by": "259cfa50be00002eee00fa96b1a280458f77cbdf",
+  "kind": "finding",
+  "review_id": "01M8Z6489EC0S1SVE1FQAFGGJK",
+  "reviewed_sha": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "reviewer": "Review041",
+  "round": 4,
+  "scenario_ids": [
+    "app.pwa.28"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[메인 스레드·메모리] keepApplied loads every q: row from IndexedDB and runs full JSON+Schema decodeRow(row.value) just to read queryKey[0], and saveNow re-runs it on every unrelated query save while any stale past-day q: row keeps writes in waiting (also nabom-applied-writes rows lack KEEP_FOR expiry in bringReadsBack).",
+  "worktree_dirty": false
+}

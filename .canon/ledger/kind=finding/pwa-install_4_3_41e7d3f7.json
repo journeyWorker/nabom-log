@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-043-r1"
+  },
+  "at": "2026-12-04T00:10:38.130234Z",
+  "change_id": "pwa-install",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "disposition": "open",
+  "file_ref": "apps/web/src/shared/pwa/boot-guard.ts:74-106",
+  "introduced_by": "8be6375cf9c55e10dfef17492e9398d1447204ea",
+  "kind": "finding",
+  "review_id": "01M8Z6489EC0S1SVE1FQAFGGJK",
+  "reviewed_sha": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "reviewer": "Review041",
+  "round": 4,
+  "scenario_ids": [
+    "app.pwa.27"
+  ],
+  "schema": 2,
+  "seq": 3,
+  "severity": "should_fix",
+  "summary": "[실패 경로] bootGuard retry trusts navigator.onLine (and online event) without probing server reachability; on dead Wi-Fi, captive portal, or premature Android online event, again() unregisters SW and wipes Cache Storage before reloading into the browser offline page.",
+  "worktree_dirty": false
+}

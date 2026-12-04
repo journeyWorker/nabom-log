@@ -1,0 +1,36 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-043-r1"
+  },
+  "at": "2026-12-04T00:09:08.142210Z",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "kind": "review",
+  "pin": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.28: the device lets go of an applied write only once its saved reads have it > app.pwa.28: a write whose reads the device does not keep, or keeps from after it, goes at once",
+          "junit:app.pwa.28: the device lets go of an applied write only once its saved reads have it > app.pwa.28: another window that holds no read of the day lets go of the write, and the device keeps it for the saved read that lacks it",
+          "junit:app.pwa.28: the device lets go of an applied write only once its saved reads have it > app.pwa.28: let go of the moment the window's read has it, the write stays on the device until that read is saved there"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "04738fe5c04aa88e7ede6f0055e1d21e554ecb11ca9b53cced5ee8c51ab94312",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8Z6489EC0S1SVE1FQAFGGJK",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.28",
+  "schema": 2,
+  "worktree_dirty": false
+}

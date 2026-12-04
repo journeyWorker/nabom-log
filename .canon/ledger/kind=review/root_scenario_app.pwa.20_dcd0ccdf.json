@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-043-r1"
+  },
+  "at": "2026-12-04T00:09:08.142210Z",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "kind": "review",
+  "pin": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.pwa.20: a worker of a build whose file is gone is not installed > app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "76f3f25b522a58ff27811635834a07ac11f61185653e19ddcbe5ab698e9c5d9b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/pwa.feature"
+  },
+  "review_id": "01M8Z6489EC0S1SVE1FQAFGGJK",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.pwa.20",
+  "schema": 2,
+  "worktree_dirty": false
+}

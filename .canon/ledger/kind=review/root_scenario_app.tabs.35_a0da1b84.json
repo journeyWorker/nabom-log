@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-release-043-r1"
+  },
+  "at": "2026-12-04T00:09:54.693475Z",
+  "code_tree": "883be84eb5dfa014f4e18d0d7c80e2683091ba3f",
+  "kind": "review",
+  "pin": "c8ec0ee8133b5e205fc704036a6ae3a4c1f1f87f",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:a press while the keyboard is up > app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on the next day of the week strip opens that day",
+          "junit:a press while the keyboard is up > app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on 돌아보기 opens the look back"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "8923dc5d5c029c36d0ff776ca0bce74e40bee7c3d63337b5e72cffc205e8131d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/tabs.feature"
+  },
+  "review_id": "01M8Z65NR52XJF8ZQ07CSN327D",
+  "reviewer": "Review041",
+  "reviewer_harness": "omp",
+  "scenario_id": "app.tabs.35",
+  "schema": 2,
+  "worktree_dirty": false
+}

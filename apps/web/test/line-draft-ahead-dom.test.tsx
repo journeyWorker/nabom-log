@@ -4,16 +4,18 @@
  * words of the person whose store is open, and of nobody after them (code review 2026.12.04-3 arch-043-01): a sign-out
  * or another account takes them with the rest of what is drawn of the person, what is typed for one account is never
  * kept for another, a line the device had no words for when they were read still takes the words another window wrote
- * since, and a store that cannot be read for them opens the app as it would without them.
+ * since, and a store that cannot be read for them opens the app as it would without them. Words read ahead that another
+ * window has since written as a line or wiped off give way to the device's answer, now and when the line is drawn again,
+ * unless something was typed over them first (code review 2026.12.04-4 arch-044-01).
  */
 import "./support/dom-env.ts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, renderHook, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { forgetReads, viewerQuery } from "~/shared/auth/index.ts";
 import { closeDeviceStore, openDeviceStore, openStore } from "~/shared/outbox/db.ts";
-import { saveDraft } from "~/shared/outbox/drafts.ts";
+import { clearDraft, loadDraft, saveDraft } from "~/shared/outbox/drafts.ts";
 import { pageDraftKey } from "~/shared/outbox/page-draft.ts";
 import { bringLineDraftsAhead } from "~/shared/outbox/line-drafts-ahead.ts";
 import { useLineDraft } from "~/shared/outbox/use-line-draft.ts";
@@ -39,7 +41,20 @@ const wrapper =
   ({ children }: { readonly children: ReactNode }) =>
     createElement(QueryClientProvider, { client }, children);
 
+/** The day's writing line as a screen draws it. */
+const Line = () =>
+  createElement(AddLine, {
+    label: "일정 추가",
+    draft: useLineDraft(LINE),
+    rows: 0,
+    onAdd: () => true,
+  });
+
+const field = (): HTMLInputElement =>
+  screen.getByRole<HTMLInputElement>("textbox", { name: "일정 추가" });
+
 afterEach(async () => {
+  cleanup();
   const client = new QueryClient();
   await forgetReads(client);
   closeDeviceStore();
@@ -79,19 +94,37 @@ describe("app.pwa.30: the words read ahead for the writing lines are the open pe
     await bringLineDraftsAhead();
     /* another window of the device writes on that day's line after this one opened */
     await saveDraft(A.id, KEY, JSON.stringify({ text: "다른 창 글" }));
-    const Line = () =>
-      createElement(AddLine, {
-        label: "일정 추가",
-        draft: useLineDraft(LINE),
-        rows: 0,
-        onAdd: () => true,
-      });
     render(createElement(Line), { wrapper: wrapper(client) });
-    await waitFor(() =>
-      expect(screen.getByRole<HTMLInputElement>("textbox", { name: "일정 추가" }).value).toBe(
-        "다른 창 글",
-      ),
-    );
+    await waitFor(() => expect(field().value).toBe("다른 창 글"));
+  });
+
+  test("app.pwa.30: words read ahead that another window wrote as a line or wiped off since go when the device answers, and are not on the line drawn again", async () => {
+    const client = signedIn(A);
+    await saveDraft(A.id, KEY, JSON.stringify({ text: "옛 글" }));
+    await bringLineDraftsAhead();
+    /* another window of the device writes the words as a line (or wipes them off): the device keeps none for the line */
+    await clearDraft(A.id, KEY);
+    const first = render(createElement(Line), { wrapper: wrapper(client) });
+    await waitFor(() => expect(field().value).toBe(""));
+    first.unmount();
+    /* another day was opened and this one is opened again: its first frame is what the device answered */
+    render(createElement(Line), { wrapper: wrapper(client) });
+    expect(field().value).toBe("");
+  });
+
+  test("app.pwa.30: what is typed over words read ahead before the device answers stays on the line", async () => {
+    const client = signedIn(A);
+    await saveDraft(A.id, KEY, JSON.stringify({ text: "옛 글" }));
+    await bringLineDraftsAhead();
+    await clearDraft(A.id, KEY);
+    render(createElement(Line), { wrapper: wrapper(client) });
+    expect(field().value).toBe("옛 글");
+    fireEvent.change(field(), { target: { value: "새 글" } });
+    /* the device has answered: what was typed before it did is put over its answer and kept */
+    await waitFor(async () => expect((await loadDraft(A.id, KEY))?.text).toContain("새 글"), {
+      timeout: 2000,
+    });
+    expect(field().value).toBe("새 글");
   });
 
   test("app.pwa.30: a store whose drafts cannot be read for the lines leaves the opening of the app as it is", async () => {

@@ -4,6 +4,7 @@
  * day's one card; the head's `←` is the step before and `×` closes it.
  */
 import { DEFAULT_EMOTIONS, LINE_MAX } from "@nabom/domain";
+import { http, HttpResponse } from "msw";
 import { expect, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
@@ -13,6 +14,7 @@ import {
   openApp,
   screen,
   serverIs,
+  serverUses,
   serverTakesTime,
   settle,
   useApp,
@@ -49,6 +51,17 @@ const region = (name: string) => screen.findByRole("region", { name });
 const back = () => screen.getByRole("button", { name: m.common_back() });
 const moodOf = () => mockState().record.days.find((each) => each.day === today)?.mood;
 const lineField = () => screen.findByRole("textbox", { name: m.record_line_label() });
+
+scenario("app.review.19", "retrying the initial read opens the completed day's card at 5/5", async () => {
+  let failDay = true;
+  serverUses(http.get(`*/v1/days/${today}`, () => (failDay ? HttpResponse.error() : undefined)));
+  const { user } = await openApp(review);
+  await screen.findByText(m.record_day_unread());
+  failDay = false;
+  await user.click(screen.getByRole("button", { name: m.common_retry() }));
+  await region(m.record_step_card());
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("5/5");
+});
 
 scenario(
   "app.review.01",

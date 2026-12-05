@@ -1,0 +1,42 @@
+{
+  "actor": {
+    "agent_id": "P3fix047",
+    "role": "implementer",
+    "session_id": "p3-047"
+  },
+  "at": "2026-12-05T04:18:35.247982Z",
+  "attachments": [
+    {
+      "case": "record.emotions.43: at 384px the long name wraps at its word boundary and the row stays level",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.43: at 411px the long name wraps at its word boundary and the row stays level",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    }
+  ],
+  "code_tree": "b5569f4c0f4d86e4b965e6a1029a869e23a586be",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "/Volumes/External/wt/nabom-log/p3-047/.canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+  },
+  "evidence_note": {
+    "command_result": "2 passed in Chrome on a clean checkout",
+    "summary": "At 384px and 411px the label wraps as 그럭저럭 / 괜찮음 and all four cards in its row have equal height."
+  },
+  "evidence_sha": "8129a77707f5b3d76fe920ea707bde3062982a61",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 87,
+  "scenario_id": "record.emotions.43",
+  "schema": 1,
+  "staging_id": "ed666632",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

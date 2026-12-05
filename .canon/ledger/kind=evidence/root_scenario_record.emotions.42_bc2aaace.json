@@ -1,0 +1,84 @@
+{
+  "actor": {
+    "agent_id": "P3fix047",
+    "role": "implementer",
+    "session_id": "p3-047"
+  },
+  "at": "2026-12-05T04:17:59.892546Z",
+  "attachments": [
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 384×854 with 17 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 390×844 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 411×866 with 18 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 411×878 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 411×980 with 17 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 859×870 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 1280×744 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 800×1224 with 18 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    }
+  ],
+  "code_tree": "b5569f4c0f4d86e4b965e6a1029a869e23a586be",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "/Volumes/External/wt/nabom-log/p3-047/.canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+  },
+  "evidence_note": {
+    "command_result": "8 passed in Chrome on a clean checkout",
+    "summary": "The 44px mood-removal control and 감정 관리 clear the sticky action bar at eight viewport sizes with 17–19 moods."
+  },
+  "evidence_sha": "8129a77707f5b3d76fe920ea707bde3062982a61",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 86,
+  "scenario_id": "record.emotions.42",
+  "schema": 1,
+  "staging_id": "68388785",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

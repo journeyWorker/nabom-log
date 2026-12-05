@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "P3fix047",
+    "role": "implementer",
+    "session_id": "p3-047"
+  },
+  "at": "2026-12-05T04:16:34.001318Z",
+  "attachments": [
+    {
+      "case": "app.review.19: reloading the open review keeps its step, draft and way back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf",
+      "sha256": "f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+    }
+  ],
+  "code_tree": "b5569f4c0f4d86e4b965e6a1029a869e23a586be",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "/Volumes/External/wt/nabom-log/p3-047/.canon/artifacts/sha256/f04a84dcfb50a367a62692466f825d43f2a9f36fc731ed1a7128e28bda3f9fcf"
+  },
+  "evidence_note": {
+    "command_result": "1 passed in Chrome on a clean checkout",
+    "summary": "Reload at 3/5 retains the same step, the typed line and Back through the mood and card."
+  },
+  "evidence_sha": "8129a77707f5b3d76fe920ea707bde3062982a61",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 39,
+  "scenario_id": "app.review.19",
+  "schema": 1,
+  "staging_id": "67b6321b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

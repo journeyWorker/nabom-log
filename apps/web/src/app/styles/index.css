@@ -181,9 +181,15 @@
   }
 }
 
-/* Capture only the outgoing page; the cover uncovers the live page without blocking its controls. */
+/* Keep the arrival live for input; only the outgoing page is captured. */
 :root:not([data-page-capture]) {
   view-transition-name: none;
+}
+:root:active-view-transition-type(page):not([data-page-capture]) #root {
+  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-in;
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: var(--transition-duration-fast) !important;
+  }
 }
 ::view-transition,
 ::view-transition-group(*),

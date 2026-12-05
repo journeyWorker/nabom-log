@@ -111,17 +111,19 @@ test.each([false, true])(
       readonly midway: boolean;
     }>(`(async () => {
     const deadline = performance.now() + 2500;
-    const find = (name) => document.getAnimations().find((animation) => animation.animationName === name);
+    const page = document.getElementById("root");
     const next = () => new Promise((done) => requestAnimationFrame(done));
     document.querySelector('nav a[href="/growth"]').click();
     while (performance.now() < deadline) {
       await next();
-      const enter = find("nabom-page-in");
-      const leave = find("nabom-page-out");
+      const animations = document.getAnimations();
+      const enter = animations.find((animation) => animation.animationName === "nabom-page-in" && animation.effect.target === page && !animation.effect.pseudoElement);
+      const leave = animations.find((animation) => animation.animationName === "nabom-page-out" && animation.effect.pseudoElement === "::view-transition-old(root)");
       if (!enter || !leave) continue;
       const inProgress = enter.effect.getComputedTiming().progress;
       const outProgress = leave.effect.getComputedTiming().progress;
-      if (inProgress > 0 && inProgress < 1 && outProgress > 0 && outProgress < 1) {
+      const opacity = Number(getComputedStyle(page).opacity);
+      if (opacity > 0 && opacity < 1 && inProgress > 0 && inProgress < 1 && outProgress > 0 && outProgress < 1) {
         return { entering: enter.effect.getTiming().duration, leaving: leave.effect.getTiming().duration, midway: true };
       }
     }

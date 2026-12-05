@@ -18,6 +18,7 @@ const drafts = vi.hoisted(() => ({
 vi.mock("~/shared/auth/index.ts", () => ({ useViewer: () => ({ data: { id: "usr_a" } }) }));
 vi.mock("~/shared/outbox/index.ts", () => ({
   saveDraft: drafts.save,
+  keepSessionDraft: vi.fn(),
   clearDraft: drafts.clear,
   loadDraft: drafts.load,
 }));
@@ -56,8 +57,9 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     act(() => result.current.onChange("A"));
     await act(async () => void (await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS)));
     expect(save).toHaveBeenCalledWith("A");
-    // B is written to the draft even before the next outbox save starts.
+    // B's draft is kept after the shorter draft delay, before its outbox save starts.
     act(() => result.current.onChange("AB"));
+    await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
     expect(drafts.save).toHaveBeenLastCalledWith("usr_a", "line:2026-11-29", "AB");
     drafts.clear.mockClear();
     await act(async () => {
@@ -72,8 +74,8 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     const { result, unmount } = field(save);
     await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
     act(() => result.current.onChange("남은 글"));
-    expect(drafts.save).toHaveBeenCalledWith("usr_a", "line:2026-11-29", "남은 글");
     unmount();
+    expect(drafts.save).toHaveBeenCalledWith("usr_a", "line:2026-11-29", "남은 글");
     await vi.advanceTimersByTimeAsync(0);
     expect(save).toHaveBeenCalledWith("남은 글");
     expect(drafts.clear).not.toHaveBeenCalled();

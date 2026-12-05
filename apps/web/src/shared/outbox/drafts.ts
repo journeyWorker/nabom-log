@@ -10,6 +10,7 @@
  * their store again (`openStoreOf` has none for them).
  */
 import { openStoreOf, type NabomDb, type OutboxRow } from "./db.ts";
+import { personalKey } from "../auth/personal.ts";
 
 export interface Draft {
   readonly text: string;
@@ -20,16 +21,67 @@ export interface Draft {
 /** The key of the draft of a day's line or diary. */
 export const textDraftKey = (kind: "line" | "diary", day: string): string => `${kind}:${day}`;
 
+const SESSION_DRAFT = "nabom.draft:";
+const sessionKey = (owner: string, key: string): string => personalKey(`draft:${key}`, owner);
+
+/** Keep the latest edit when a reload might interrupt the asynchronous device write. */
+export const keepSessionDraft = (owner: string, key: string, text: string): void => {
+  if (openStoreOf(owner) === undefined) return;
+  try {
+    sessionStorage.setItem(sessionKey(owner, key), text);
+  } catch {
+    // failure-policy: the browser can disable storage; the device write is still attempted.
+  }
+};
+
+export const forgetSessionDrafts = (): void => {
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const key = sessionStorage.key(i);
+      if (key?.startsWith(SESSION_DRAFT) === true) sessionStorage.removeItem(key);
+    }
+  } catch {
+    // failure-policy: a browser without session storage has no accessible drafts to erase.
+  }
+};
+
 export const loadDraft = async (owner: string, key: string): Promise<Draft | undefined> => {
+  try {
+    const text = sessionStorage.getItem(sessionKey(owner, key));
+    if (text !== null) return { text, refused: false };
+  } catch {
+    // failure-policy: the device store can still supply a draft when session storage is unavailable.
+  }
   const row = await openStoreOf(owner)?.drafts.get([owner, key]);
   return row === undefined ? undefined : { text: row.text, refused: row.refused === true };
 };
 
 export const saveDraft = async (owner: string, key: string, text: string): Promise<void> => {
-  await openStoreOf(owner)?.drafts.put({ owner, key, text, updatedAt: Date.now() });
+  const store = openStoreOf(owner);
+  if (store === undefined) return;
+  const storageKey = sessionKey(owner, key);
+  let snapshot: string | null = null;
+  try {
+    snapshot = sessionStorage.getItem(storageKey);
+  } catch {
+    // failure-policy: this does not prevent the IndexedDB write.
+  }
+  await store.drafts.put({ owner, key, text, updatedAt: Date.now() });
+  if (snapshot === null) return;
+  try {
+    // A more recent pagehide can have stored text ahead of this IndexedDB write.
+    if (sessionStorage.getItem(storageKey) === snapshot) sessionStorage.removeItem(storageKey);
+  } catch {
+    // failure-policy: the text is already kept in IndexedDB.
+  }
 };
 
 export const clearDraft = async (owner: string, key: string): Promise<void> => {
+  try {
+    sessionStorage.removeItem(sessionKey(owner, key));
+  } catch {
+    // failure-policy: an unavailable session store must not prevent clearing the device draft.
+  }
   await openStoreOf(owner)?.drafts.delete([owner, key]);
 };
 

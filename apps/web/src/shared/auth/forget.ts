@@ -18,6 +18,7 @@
 import type { Whoami } from "@nabom/contract";
 import type { QueryClient } from "@tanstack/react-query";
 import { eraseDeviceStore, openDeviceStore, openStore } from "../outbox/db.ts";
+import { forgetSessionDrafts } from "../outbox/drafts.ts";
 import { forgetWatchedRows } from "../outbox/hooks.ts";
 import { forgetLineDraftsAhead } from "../outbox/line-drafts-ahead.ts";
 import { releaseApplied } from "../outbox/settling.ts";
@@ -39,6 +40,7 @@ const forgetPhotoFiles = async (): Promise<void> => {
 
 /** What is drawn in memory of the person's writes: the writes the server applied that the reads lack, the rows the screens keep of the store, and the words of the writing lines read ahead. */
 const forgetDrawn = (): void => {
+  forgetSessionDrafts();
   releaseApplied(() => true);
   forgetWatchedRows();
   forgetLineDraftsAhead();

@@ -1,22 +1,61 @@
 /**
  * A text that saves itself: the line and the diary of a day. Typing writes nothing to the server. When the typing
  * stops for 1.5 seconds, or the focus leaves the field, or the screen is closed or hidden, the text is saved once (a
- * write on the device, sent by the outbox, which only keeps the last unsent write of each field). Drafts are kept on
- * each edit under the person who wrote them, without waiting for a pause or for the page to close. The next open puts
- * the draft back and saves it. A text the server refused
+ * write on the device, sent by the outbox, which only keeps the last unsent write of each field). Drafts are kept
+ * after a short pause under the person who wrote them, with a synchronous snapshot when the app is hidden.
+ * The next open puts the draft back and saves it. A text the server refused
  * is kept as a draft too and is put back the same way, but it is not sent again until the person changes it.
  *
  * What is typed here is the truth of the field. The server's answer, a read again, the write coming back: none of
  * them replaces it, whether it is being typed, waiting to go, sent, refused or turned down. Only a field nobody has
  * typed in, which is empty and does not hold the focus, follows what the server says (a text written on another device).
  */
-import { useCallback, useEffect, useRef, useState, type FocusEvent, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent, type RefObject } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
-import { clearDraft, loadDraft, saveDraft } from "~/shared/outbox/index.ts";
+import { clearDraft, keepSessionDraft, loadDraft, saveDraft } from "~/shared/outbox/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 
 /** How long the typing rests before the text is saved. */
 export const SAVE_AFTER_MS = 1500;
+
+const DRAFT_AFTER_MS = 400;
+
+/** Keep only the last draft operation waiting behind a write already in IndexedDB. */
+const draftQueue = (owner: string, key: string) => {
+  let waiting: string | null | undefined;
+  let timer: number | undefined;
+  let writing = false;
+  let release: (() => void) | undefined;
+  const flush = (): void => {
+    clearTimeout(timer);
+    timer = undefined;
+    if (writing || waiting === undefined) return;
+    const next = waiting;
+    waiting = undefined;
+    writing = true;
+    const work = next === null ? clearDraft(owner, key) : saveDraft(owner, key, next);
+    // failure-policy: draft storage is best effort; a failure must not prevent typing or leaving.
+    void work.catch(() => undefined).finally(() => {
+      writing = false;
+      if (waiting === undefined) {
+        release?.();
+        release = undefined;
+      } else if (timer === undefined) flush();
+    });
+  };
+  const queue = (next: string | null): void => {
+    waiting = next;
+    if (release === undefined) {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      release = resolve;
+      void holdWhile(promise);
+    }
+    clearTimeout(timer);
+    if (next === null) flush();
+    else timer = window.setTimeout(flush, DRAFT_AFTER_MS);
+  };
+  return { queue, flush };
+};
 
 /** The text cut to `max` UTF-16 units (the rule's length) without leaving half of a surrogate pair. */
 export const clampText = (text: string, max: number): string => {
@@ -71,6 +110,11 @@ export const useAutosavedText = ({
   latest.current = { text: latest.current.text, held, save };
   const dirty = useRef(false);
   const saveTimer = useRef<number | undefined>(undefined);
+  const saving = useRef(0);
+  const draftQueueForField = useMemo(
+    () => (owner === undefined ? undefined : draftQueue(owner, draftKey)),
+    [owner, draftKey],
+  );
 
   const flush = useCallback((): void => {
     clearTimeout(saveTimer.current);
@@ -78,24 +122,25 @@ export const useAutosavedText = ({
     dirty.current = false;
     setTyping(false);
     const { text: next, held: now, save: write } = latest.current;
-    const forget = (): void => {
-      if (owner !== undefined) void holdWhile(clearDraft(owner, draftKey));
-    };
     if (!wouldChange(now, next)) {
-      forget();
+      draftQueueForField?.queue(null);
       return;
     }
-    void holdWhile(write(next)).then((saved) => {
-      // a text typed while this one was being kept is the person's now and has its draft: this one's is not the draft to clear
-      if (saved) {
-        if (!dirty.current && latest.current.text === next) forget();
-        return;
-      }
-      // The write was not kept; the text is still in the draft and the next change saves again.
+    saving.current++;
+    const notKept = (): void => {
       dirty.current = true;
       setTyping(true);
-    });
-  }, [owner, draftKey]);
+    };
+    void holdWhile(write(next))
+      .then((saved) => {
+        // A newer edit owns the draft, even if another save has already started for it.
+        if (!saved) notKept();
+        else if (!dirty.current && latest.current.text === next) draftQueueForField?.queue(null);
+      }, notKept)
+      .finally(() => {
+        saving.current--;
+      });
+  }, [draftQueueForField]);
 
   const arm = useCallback((): void => {
     dirty.current = true;
@@ -120,10 +165,11 @@ export const useAutosavedText = ({
   useEffect(() => {
     if (owner === undefined) return;
     let current = true;
-    void loadDraft(owner, draftKey).then((draft) => {
+    // failure-policy: a device read failure must not leave the field disabled.
+    void loadDraft(owner, draftKey).catch(() => undefined).then((draft) => {
       if (!current) return;
       if (draft !== undefined && !own.current) {
-        if (draft.text === latest.current.held) void holdWhile(clearDraft(owner, draftKey));
+        if (draft.text === latest.current.held) draftQueueForField?.queue(null);
         else {
           own.current = true;
           setText(draft.text);
@@ -137,21 +183,29 @@ export const useAutosavedText = ({
     return () => {
       current = false;
     };
-  }, [owner, draftKey, arm]);
+  }, [owner, draftKey, arm, draftQueueForField]);
 
   /* closing the screen, or the app going to the background, saves what is waiting */
   useEffect(() => {
-    const hidden = (): void => {
-      if (document.visibilityState === "hidden") flush();
-    };
-    document.addEventListener("visibilitychange", hidden);
-    window.addEventListener("pagehide", flush);
-    return () => {
-      document.removeEventListener("visibilitychange", hidden);
-      window.removeEventListener("pagehide", flush);
+    const leaving = (): void => {
+      if (owner !== undefined && (dirty.current || saving.current > 0)) {
+        keepSessionDraft(owner, draftKey, latest.current.text);
+      }
+      draftQueueForField?.flush();
       flush();
     };
-  }, [flush]);
+    const hidden = (): void => {
+      if (document.visibilityState === "hidden") leaving();
+    };
+    document.addEventListener("visibilitychange", hidden);
+    window.addEventListener("pagehide", leaving);
+    return () => {
+      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("pagehide", leaving);
+      draftQueueForField?.flush();
+      flush();
+    };
+  }, [draftKey, draftQueueForField, flush, owner]);
 
   const onBlur = (event: FocusEvent): void => {
     if (event.currentTarget.contains(event.relatedTarget)) return;
@@ -164,7 +218,7 @@ export const useAutosavedText = ({
     if (kept === latest.current.text) return;
     setText(kept);
     latest.current.text = kept;
-    if (owner !== undefined) void holdWhile(saveDraft(owner, draftKey, kept));
+    draftQueueForField?.queue(kept);
     arm();
   };
 

@@ -170,7 +170,14 @@ const pressedFaceCrossfades = async (asked: "before" | "while"): Promise<void> =
   else if (!(await tab.evaluate<string>(head)).includes(mood))
     await pressButton(tab, m.record_next());
   await untilTrue(tab, `(${head}).includes(${JSON.stringify(mood)})`);
-  await untilTrue(tab, "document.querySelectorAll('[data-slot=mood-tile] img').length === 1");
+  await untilTrue(
+    tab,
+    `(() => {
+    const faces = document.querySelectorAll("[data-slot=mood-tile] img");
+    const face = faces[0];
+    return faces.length === 1 && face.naturalWidth > 0 && Number(getComputedStyle(face).opacity) > 0.99;
+  })()`,
+  );
   // the setting turned on while the step is open (C-28 of the design review of 2026.12.02-7, round 3)
   if (asked === "while") await tab.media({ reduceMotion: true });
   const frames = await tab.evaluate<
@@ -203,6 +210,7 @@ const pressedFaceCrossfades = async (asked: "before" | "while"): Promise<void> =
         frame.length === 2 &&
         frame.some(([src, strength]) => src === before?.[0] && strength > 0 && strength < 0.99),
     ),
+    JSON.stringify({ before, first: after.slice(0, 6), final: after.at(-1) }),
   ).toBe(true);
   const final = after.at(-1);
   expect(final).toHaveLength(1);

@@ -41,9 +41,9 @@ const openApp = async (path: string, width = 412): Promise<Tab> => {
     path,
     width,
     915,
-    "document.querySelector('main') !== null && document.querySelector('nav') !== null",
+    "document.querySelector('main:not([aria-busy])') !== null && document.querySelector('nav:not([inert])') !== null",
   );
-  await pause(800);
+  await untilTrue(tab, `!document.documentElement.matches(":active-view-transition")`);
   return tab;
 };
 

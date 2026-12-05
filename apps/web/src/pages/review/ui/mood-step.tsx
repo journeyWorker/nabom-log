@@ -140,7 +140,7 @@ export function MoodStep({
             <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
               {/* Keep both faces in the same grid cell until the older face has faded. */}
               <span ref={scope} className="grid">
-                <AnimatePresence initial={false}>
+                <AnimatePresence initial={false} custom={reduce}>
                   <motion.span
                     key={current.id}
                     initial={reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0 }}
@@ -157,13 +157,16 @@ export function MoodStep({
                         },
                       },
                     }}
-                    exit={{
-                      opacity: 0,
-                      transition: {
-                        duration: reduce ? DURATIONS.instant : DURATIONS.fast,
-                        ease: EASES.exit,
-                      },
+                    variants={{
+                      leave: (reduced: boolean) => ({
+                        opacity: 0,
+                        transition: {
+                          duration: reduced ? DURATIONS.instant : DURATIONS.fast,
+                          ease: EASES.exit,
+                        },
+                      }),
                     }}
+                    exit="leave"
                     className="col-start-1 row-start-1 block"
                   >
                     <motion.span

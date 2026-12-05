@@ -1,3 +1,4 @@
+import { AnimatePresence } from "motion/react";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -81,9 +82,10 @@ export function MoodsPage() {
           )}
         </Fade>
       </main>
-      <Fade face={view.kind === "form" && "form"}>
+      <AnimatePresence initial={false}>
         {view.kind === "form" && (
           <PageShell
+            key="emotion-form"
             title={(view.emotion === undefined
               ? m.record_emotion_form_add
               : m.record_emotion_form_edit)()}
@@ -104,7 +106,7 @@ export function MoodsPage() {
             />
           </PageShell>
         )}
-      </Fade>
+      </AnimatePresence>
     </>
   );
 }

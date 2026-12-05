@@ -137,7 +137,7 @@ export function MoodStep({
             style={{ backgroundColor: emotionTint(current) }}
             className="flex size-(--tile) items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
           >
-            <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
+            <motion.span layoutId={FACE_LAYOUT} className="block rounded-full">
               {/* Keep both faces in the same grid cell until the older face has faded. */}
               <span ref={scope} className="grid">
                 <AnimatePresence initial={false} custom={reduce}>

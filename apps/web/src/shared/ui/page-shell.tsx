@@ -231,10 +231,7 @@ export function PageShell({
     return true;
   };
 
-  /* what had the focus when the page came over the window (the row or the button that opened it) is given it back when
-     the page goes and leaves the focus nowhere, as a layer's opener is (`useFocusReturn`): a form over a list that stays
-     drawn (J-10 of the design review of 2026.12.02-7). Beside the screen's own page (`inline`) it holds nothing and
-     listens to nothing. A page of the router whose screen is drawn anew has its opener found by name (`opener-focus`) */
+  /* A page taking over the window restores its opener; a side page does not trap focus. */
   const returnFocus = useFocusReturn(!inline, layer);
   const giveBack = useRef(returnFocus);
   giveBack.current = returnFocus;
@@ -246,11 +243,19 @@ export function PageShell({
   }, []);
 
   useEffect(() => {
-    if (layer.current === null || inline || !present) return undefined;
-    const letGo = holdBehind(layer.current);
+    const surface = layer.current;
+    if (surface === null || inline || !present) return undefined;
+    const letGo = holdBehind(surface);
     return () => {
       letGo();
-      if (document.activeElement === null || document.activeElement === document.body)
+      const active = document.activeElement;
+      const closingQuestion = active?.closest('[role="alertdialog"][data-state="closed"]');
+      if (
+        active === null ||
+        active === document.body ||
+        surface.contains(active) ||
+        closingQuestion != null
+      )
         giveBack.current(new Event("close"));
     };
   }, [inline, present]);
@@ -285,11 +290,22 @@ export function PageShell({
     <LeaveContext value={leave}>
       <AskContext value={ask}>
         <FootContext value={bar}>
-          {/* as tall as what the person sees (VisualViewport), as a bottom sheet and a full layer are: iOS Safari does not
-              shrink the window for the soft keyboard, so a page as tall as the window would be pushed up under it, head
-              and all, to show the field; this one ends where the keyboard begins and scrolls inside itself */}
-          <div
+          {/* The visual viewport keeps the page and its scroll above the iOS keyboard. */}
+          <motion.div
             ref={layer}
+            inert={!present}
+            initial={inline ? false : { opacity: 0 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
+            }}
+            exit={{
+              opacity: 0,
+              transition: {
+                duration: reduce ? DURATIONS.instant : DURATIONS.fast,
+                ease: EASES.exit,
+              },
+            }}
             data-scroll-restoration-id="page"
             /* from 600px a page over the window stands on the scrim: a dialog it is opened over lets its own go (C-25) */
             data-scrim={placement === "screen" ? "" : undefined}
@@ -375,7 +391,7 @@ export function PageShell({
                 />
               )}
             </Page>
-          </div>
+          </motion.div>
         </FootContext>
       </AskContext>
     </LeaveContext>

@@ -263,6 +263,7 @@ describe("app.layout.21: in the dark the frames of the dialogs have an edge", ()
 describe("app.layout.20: one scrim under the form over 감정 관리", () => {
   test("app.layout.20: at 1440×900 the form of one emotion over the dialog of 감정 관리 has one scrim, over the dialog under it", async () => {
     const tab = await openFormByKeyboard(1440, 900);
+    await untilTrue(tab, `!document.documentElement.matches(":active-view-transition")`);
     const seen = await tab.evaluate<{ scrims: number; underCovered: boolean }>(`(() => {
       const probe = document.createElement("div");
       probe.style.background = "var(--scrim)";

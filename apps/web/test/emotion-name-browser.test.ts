@@ -41,7 +41,9 @@ for (const width of [384, 411])
       return { lines: [...lines.values()], heights: row.map((each) => each.getBoundingClientRect().height) };
     })()`);
     console.info(`${width}px`, JSON.stringify(seen));
-    expect(seen.lines).toEqual(["그럭저럭", "괜찮음"]);
+    // whether it wraps at all depends on the font the machine has (a CI runner's fits it on one line); where it breaks
+    // does not: never inside a word (`그럭저럭괜 / 찮음` was the bug)
+    expect([[NAME], ["그럭저럭", "괜찮음"]]).toContainEqual(seen.lines);
     expect(seen.heights).toHaveLength(4);
     expect(new Set(seen.heights).size).toBe(1);
   }, 120_000);

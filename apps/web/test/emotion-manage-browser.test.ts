@@ -255,10 +255,7 @@ describe("record.emotions.42: 감정 빼기 and 감정 관리 can both be reache
       await untilTrue(tab, 'document.querySelector("[data-slot=day-card] button") !== null');
       await tab.media({ reduceMotion: true });
       await tab.evaluate('document.querySelector("[data-slot=day-card] button").click()');
-      await untilTrue(
-        tab,
-        `document.querySelectorAll('${PAGE} [role=radio]').length === ${count}`,
-      );
+      await untilTrue(tab, `document.querySelectorAll('${PAGE} [role=radio]').length === ${count}`);
       const seen = await tab.evaluate<{
         bar: number;
         scroll: number;

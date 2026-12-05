@@ -410,3 +410,27 @@ Feature: 감정 여섯 개 더
     When 큰 얼굴과 격자와 감정 관리의 자리를 잰다
     Then 큰 얼굴은 208px로 격자 왼쪽에 서고 모든 얼굴과 감정 관리가 이 감정으로 줄 위에 있으며 그 자리를 누르면 감정 관리가 눌린다
     And 폰과 펼친 폴드(859×870)는 큰 얼굴이 격자 위에 선다
+
+  # canon: {"schema":1,"at":"2026-12-05T03:51:13Z","actor":{"agent_id":"P3fix047","role":"implementer","session_id":"p3-047"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:emotion-more.F4
+  @record.emotions.42
+  Scenario: 처음 화면에서 감정 빼기와 감정 관리가 모두 보인다
+    Given 감정이 열일곱 개에서 열아홉 개 사이인 계정으로 감정을 고른 날의 돌아보기 감정 단계를 연다
+    When 스크롤하지 않고 처음 화면을 본다
+    Then 감정 빼기 단추와 감정 관리 칸 전체가 이 감정으로 줄 위에 보인다
+    And 그 자리에서 감정 빼기를 누르면 그날의 감정이 빠진다
+
+  # canon: {"schema":1,"at":"2026-12-05T03:52:39Z","actor":{"agent_id":"P3fix047","role":"implementer","session_id":"p3-047"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:emotion-more-2.F1
+  @record.emotions.43
+  Scenario: 그럭저럭괜찮음은 두 단어 사이에서 줄을 나눈다
+    Given 384px와 411px 창에서 돌아보기 감정 단계를 연다
+    When 그럭저럭괜찮음이 두 줄로 놓인다
+    Then 그럭저럭과 괜찮음 사이에서 줄이 바뀌고 같은 줄에 놓인 카드의 높이는 모두 같다
+    And 큰 얼굴 아래와 감정 관리에서도 같은 자리에서 줄을 나눌 수 있다

@@ -45,9 +45,8 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     act(() => result.current.onChange("A"));
     await act(async () => void (await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS)));
     expect(save).toHaveBeenCalledWith("A");
-    // B is typed while A is being kept, and its draft is written at the pause
+    // B is written to the draft even before the next outbox save starts.
     act(() => result.current.onChange("AB"));
-    await act(async () => void (await vi.advanceTimersByTimeAsync(400)));
     expect(drafts.save).toHaveBeenLastCalledWith("usr_a", "line:2026-11-29", "AB");
     drafts.clear.mockClear();
     await act(async () => {
@@ -57,16 +56,15 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     expect(drafts.clear).not.toHaveBeenCalled();
   });
 
-  test("app.offline.47: a text the device could not keep, saved as the screen is left before its draft was written, is a draft at once", async () => {
+  test("app.offline.47: leaving immediately keeps the draft even when the outbox cannot keep the write", async () => {
     const save = vi.fn(async () => false);
     const { result, unmount } = field(save);
     await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
     act(() => result.current.onChange("남은 글"));
-    drafts.save.mockClear();
-    // the screen is left within the 300ms the draft waits: the flush cleared that timer and the write is not kept
+    expect(drafts.save).toHaveBeenCalledWith("usr_a", "line:2026-11-29", "남은 글");
     unmount();
     await vi.advanceTimersByTimeAsync(0);
     expect(save).toHaveBeenCalledWith("남은 글");
-    expect(drafts.save).toHaveBeenCalledWith("usr_a", "line:2026-11-29", "남은 글");
+    expect(drafts.clear).not.toHaveBeenCalled();
   });
 });

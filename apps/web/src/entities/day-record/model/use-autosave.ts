@@ -1,8 +1,9 @@
 /**
  * A text that saves itself: the line and the diary of a day. Typing writes nothing to the server. When the typing
  * stops for 1.5 seconds, or the focus leaves the field, or the screen is closed or hidden, the text is saved once (a
- * write on the device, sent by the outbox, which keeps of the writes of one field that have not gone only the last). A draft is kept on the device at each pause (`draftKey`), under the person who wrote it, so an app closed
- * without warning still has what was typed; the next open puts the draft back and saves it. A text the server refused
+ * write on the device, sent by the outbox, which only keeps the last unsent write of each field). Drafts are kept on
+ * each edit under the person who wrote them, without waiting for a pause or for the page to close. The next open puts
+ * the draft back and saves it. A text the server refused
  * is kept as a draft too and is put back the same way, but it is not sent again until the person changes it.
  *
  * What is typed here is the truth of the field. The server's answer, a read again, the write coming back: none of
@@ -16,8 +17,6 @@ import { holdWhile } from "~/shared/pwa/index.ts";
 
 /** How long the typing rests before the text is saved. */
 export const SAVE_AFTER_MS = 1500;
-/** How long the typing rests before the draft is written to the device. */
-const DRAFT_AFTER_MS = 300;
 
 /** The text cut to `max` UTF-16 units (the rule's length) without leaving half of a surrogate pair. */
 export const clampText = (text: string, max: number): string => {
@@ -72,11 +71,9 @@ export const useAutosavedText = ({
   latest.current = { text: latest.current.text, held, save };
   const dirty = useRef(false);
   const saveTimer = useRef<number | undefined>(undefined);
-  const draftTimer = useRef<number | undefined>(undefined);
 
   const flush = useCallback((): void => {
     clearTimeout(saveTimer.current);
-    clearTimeout(draftTimer.current);
     if (!dirty.current) return;
     dirty.current = false;
     setTyping(false);
@@ -94,29 +91,18 @@ export const useAutosavedText = ({
         if (!dirty.current && latest.current.text === next) forget();
         return;
       }
-      // not kept on the device: the text is a draft at once (the flush cleared the timer that would have written it, and a
-      // screen that is left now has nothing else), and the next change saves again
-      if (owner !== undefined && !dirty.current) void holdWhile(saveDraft(owner, draftKey, next));
+      // The write was not kept; the text is still in the draft and the next change saves again.
       dirty.current = true;
       setTyping(true);
     });
   }, [owner, draftKey]);
 
-  const arm = useCallback(
-    (next: string): void => {
-      dirty.current = true;
-      setTyping(true);
-      clearTimeout(saveTimer.current);
-      clearTimeout(draftTimer.current);
-      saveTimer.current = window.setTimeout(flush, SAVE_AFTER_MS);
-      if (owner !== undefined)
-        draftTimer.current = window.setTimeout(
-          () => void holdWhile(saveDraft(owner, draftKey, next)),
-          DRAFT_AFTER_MS,
-        );
-    },
-    [flush, owner, draftKey],
-  );
+  const arm = useCallback((): void => {
+    dirty.current = true;
+    setTyping(true);
+    clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(flush, SAVE_AFTER_MS);
+  }, [flush]);
 
   /* what the server says is followed only by a field that is nobody's yet: empty, and not where the focus is */
   useEffect(() => {
@@ -143,7 +129,7 @@ export const useAutosavedText = ({
           setText(draft.text);
           latest.current.text = draft.text;
           // typed and not saved: it is saved now; a refused text is not sent again until it is changed
-          if (!draft.refused) arm(draft.text);
+          if (!draft.refused) arm();
         }
       }
       setReady(true);
@@ -175,9 +161,11 @@ export const useAutosavedText = ({
   const onChange = (next: string): void => {
     own.current = true;
     const kept = clampText(singleLine ? next.replaceAll(/[\r\n]+/g, " ") : next, max);
+    if (kept === latest.current.text) return;
     setText(kept);
     latest.current.text = kept;
-    arm(kept);
+    if (owner !== undefined) void holdWhile(saveDraft(owner, draftKey, kept));
+    arm();
   };
 
   return { text, ready: ready || owner === undefined, typing, frame, onChange, onBlur };

@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useMemo, useState } from "react";
 import {
   datedEntries,
@@ -100,86 +101,90 @@ function PlaceBody({
     }
   };
 
-  if (ids.length > 0 && items === undefined)
-    return held.status === "gone" ? (
-      <GoneLine onBack={onFinished} />
-    ) : (
-      <Skeleton className="h-16 w-full" />
-    );
-
+  const pending = ids.length > 0 && items === undefined;
   return (
-    <div className="flex flex-col gap-4">
-      {item !== undefined && items !== undefined && (
-        <HeldCard
-          title={event === undefined ? item.title : `${event.title} · ${item.title}`}
-          at={index + 1}
-          total={items.length}
-          where={
-            placed === undefined
-              ? undefined
-              : placedAt(
-                  placed.day,
-                  placed.span === undefined ? undefined : toTime(placed.span.start),
-                )
-          }
-          onSkip={items.length > 1 && placed === undefined ? advance : undefined}
-        />
+    <Fade face={pending ? (held.status === "gone" ? "gone" : "pending") : "ready"}>
+      {pending ? (
+        held.status === "gone" ? (
+          <GoneLine onBack={onFinished} />
+        ) : (
+          <Skeleton className="h-16 w-full" />
+        )
+      ) : (
+        <div className="flex flex-col gap-4">
+          {item !== undefined && items !== undefined && (
+            <HeldCard
+              title={event === undefined ? item.title : `${event.title} · ${item.title}`}
+              at={index + 1}
+              total={items.length}
+              where={
+                placed === undefined
+                  ? undefined
+                  : placedAt(
+                      placed.day,
+                      placed.span === undefined ? undefined : toTime(placed.span.start),
+                    )
+              }
+              onSkip={items.length > 1 && placed === undefined ? advance : undefined}
+            />
+          )}
+          {/* the same calendar as the calendar tab's, with what is written on each day: the day is chosen while looking at it (D63) */}
+          <div data-slot="place-month" role="group" aria-label={m.plan_place_month()}>
+            <DayCalendar
+              mode="day"
+              selected={day}
+              month={day === inView ? undefined : monthOf(day)}
+              min={todayOf()}
+              drop
+              dropOver={overDay}
+              onSelect={(pressed) => {
+                setInView(pressed);
+                onDay(pressed);
+              }}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-body font-bold">
+              {formatFullDate(day)}
+              {event !== undefined && eventDay !== undefined
+                ? ` · ${relationOf({ title: event.title, day: eventDay }, day)}`
+                : ""}
+            </p>
+            {item !== undefined && (
+              <Button
+                variant="outline"
+                size="touch"
+                pending={waiting}
+                disabled={here !== undefined && here.span === undefined}
+                onClick={() => void putAt(undefined)}
+              >
+                {m.plan_sheet_untimed()}
+              </Button>
+            )}
+          </div>
+          {status === "error" && (
+            <p role="status" className="text-label text-muted-foreground">
+              {m.plan_place_axis_unread()}
+            </p>
+          )}
+          {status !== "error" && (
+            <PlaceAxis
+              day={day}
+              entries={entries}
+              placed={here === undefined ? undefined : here.id}
+              preview={preview}
+              ghost={ghost}
+              holding={item !== undefined && !waiting}
+              today={day === todayOf()}
+              now={minutesNow()}
+              onPress={(slot) => void putAt(slot)}
+              onPreview={setPreview}
+              onCommit={(span) => putAt(span)}
+            />
+          )}
+        </div>
       )}
-      {/* the same calendar as the calendar tab's, with what is written on each day: the day is chosen while looking at it (D63) */}
-      <div data-slot="place-month" role="group" aria-label={m.plan_place_month()}>
-        <DayCalendar
-          mode="day"
-          selected={day}
-          month={day === inView ? undefined : monthOf(day)}
-          min={todayOf()}
-          drop
-          dropOver={overDay}
-          onSelect={(pressed) => {
-            setInView(pressed);
-            onDay(pressed);
-          }}
-        />
-      </div>
-      <div className="flex flex-col gap-2">
-        <p className="text-body font-bold">
-          {formatFullDate(day)}
-          {event !== undefined && eventDay !== undefined
-            ? ` · ${relationOf({ title: event.title, day: eventDay }, day)}`
-            : ""}
-        </p>
-        {item !== undefined && (
-          <Button
-            variant="outline"
-            size="touch"
-            pending={waiting}
-            disabled={here !== undefined && here.span === undefined}
-            onClick={() => void putAt(undefined)}
-          >
-            {m.plan_sheet_untimed()}
-          </Button>
-        )}
-      </div>
-      {status === "error" && (
-        <p role="status" className="text-label text-muted-foreground">
-          {m.plan_place_axis_unread()}
-        </p>
-      )}
-      {status !== "error" && (
-        <PlaceAxis
-          day={day}
-          entries={entries}
-          placed={here === undefined ? undefined : here.id}
-          preview={preview}
-          ghost={ghost}
-          holding={item !== undefined && !waiting}
-          today={day === todayOf()}
-          now={minutesNow()}
-          onPress={(slot) => void putAt(slot)}
-          onPreview={setPreview}
-          onCommit={(span) => putAt(span)}
-        />
-      )}
-    </div>
+    </Fade>
   );
 }
 

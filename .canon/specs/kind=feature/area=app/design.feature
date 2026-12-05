@@ -150,10 +150,10 @@ Feature: app design
   @case:happy
   @flow:ds-base.F6
   @app.design.14
-  Scenario: 루틴 관리 화면의 루틴과 쉬기 목록은 각각 한 번만 그려지고 저장된 목록이 서버의 목록으로 통째로 바뀔 때 옛 줄이 새 줄 옆에 남지 않는다
+  Scenario: 루틴과 쉬기 목록을 통째로 바꾸면 앞 목록은 옅어지고 새 목록은 또렷해진다
     Given 저장된 목록을 가진 기기에서 다른 번호의 서버 목록을 받아 루틴 관리 화면을 연다
-    When 목록이 바뀌는 동안 화면의 줄을 센다
-    Then 루틴과 쉬기의 줄은 각각 한 번씩만 있고 옛 줄은 새 줄 옆에 한 번도 나타나지 않는다
+    When 목록이 바뀌는 동안 조작할 수 있는 줄을 센다
+    Then 나가는 줄은 자리를 차지하거나 입력을 받지 않고 같은 위치에서 옅어지며 새 줄만 조작할 수 있다
 
   # canon: {"schema":1,"at":"2026-11-27T05:01:00Z","actor":{"agent_id":"WebUI","role":"implementer"}}
   @subject:app

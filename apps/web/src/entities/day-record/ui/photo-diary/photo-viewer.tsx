@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import type { DayPhoto } from "../../model/use-reads.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
@@ -58,27 +59,29 @@ export function PhotoViewer({
   const shown = photos[index];
   const picture = (each: number, variant: "image" | "thumbnail") => {
     const photo = photos[each];
-    if (photo === undefined)
-      return (
-        <Skeleton
-          role="img"
-          aria-label={m.common_loading()}
-          className={
-            variant === "image"
-              ? "aspect-square max-h-full w-full max-w-md rounded-chip"
-              : "size-full rounded-chip"
-          }
-        />
-      );
     return (
-      <PhotoThumb
-        key={photo.id}
-        photoId={photo.id}
-        size={variant === "image" ? "natural" : "fill"}
-        variant={variant}
-        waiting={photo.waiting === true}
-        className={variant === "image" ? undefined : "h-full"}
-      />
+      <Fade face={photo?.id ?? "waiting"} className="size-full [&>div]:size-full">
+        {photo === undefined ? (
+          <Skeleton
+            role="img"
+            aria-label={m.common_loading()}
+            className={
+              variant === "image"
+                ? "aspect-square max-h-full w-full max-w-md rounded-chip"
+                : "size-full rounded-chip"
+            }
+          />
+        ) : (
+          <PhotoThumb
+            key={photo.id}
+            photoId={photo.id}
+            size={variant === "image" ? "natural" : "fill"}
+            variant={variant}
+            waiting={photo.waiting === true}
+            className={variant === "image" ? undefined : "h-full"}
+          />
+        )}
+      </Fade>
     );
   };
   return (

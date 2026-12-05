@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { hourName } from "~/entities/plan-item/index.ts";
@@ -43,7 +44,11 @@ export function DayStartPage() {
     <main className="w-full pb-6">
       <AppBar title={m.settings_day_start()} backLabel={m.common_back()} onBack={leave} />
       <div className="flex flex-col gap-4 px-page pt-4">
-        {failed && <Alert tone="error" title={m.settings_day_start_error()} />}
+        <Fade fit face={failed && "error"} className="-mb-4">
+          <div className="pb-4">
+            <Alert tone="error" title={m.settings_day_start_error()} />
+          </div>
+        </Fade>
         <Card className="items-center py-5">
           <div
             inert={pending}

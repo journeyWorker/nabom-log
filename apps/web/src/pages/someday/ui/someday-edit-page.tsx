@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { TITLE_MAX } from "@nabom/domain";
 import { useId, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
@@ -53,23 +54,34 @@ function ItemLoader({ id }: { readonly id: string }) {
   const [shown, setShown] = useState(item);
   if (item !== undefined && JSON.stringify(item) !== JSON.stringify(shown)) setShown(item);
 
-  if (shown !== undefined) return <Detail key={shown.id} item={shown} />;
-  if (items !== undefined)
-    return (
-      <ErrorState
-        title={m.someday_gone()}
-        detail={m.someday_gone_detail()}
-        exit={{
-          label: m.someday_gone_back(),
-          /* the page is not left in the history: the way back from the list is not this page again */
-          onClick: () => void navigate({ to: "/someday", replace: true }),
-        }}
-      />
+  const body = () => {
+    if (shown !== undefined) return <Detail key={shown.id} item={shown} />;
+    if (items !== undefined)
+      return (
+        <ErrorState
+          title={m.someday_gone()}
+          detail={m.someday_gone_detail()}
+          exit={{
+            label: m.someday_gone_back(),
+            /* the page is not left in the history: the way back from the list is not this page again */
+            onClick: () => void navigate({ to: "/someday", replace: true }),
+          }}
+        />
+      );
+    return isError ? (
+      <ErrorState title={m.someday_load_title()} detail={m.errors_load_detail()} onRetry={retry} />
+    ) : (
+      <Skeleton className="h-40 w-full" />
     );
-  return isError ? (
-    <ErrorState title={m.someday_load_title()} detail={m.errors_load_detail()} onRetry={retry} />
-  ) : (
-    <Skeleton className="h-40 w-full" />
+  };
+  return (
+    <Fade
+      face={
+        shown !== undefined ? "item" : items !== undefined ? "gone" : isError ? "error" : "pending"
+      }
+    >
+      {body()}
+    </Fade>
   );
 }
 
@@ -104,87 +116,90 @@ function Detail({ item }: { readonly item: SomedayItem }) {
     leave();
   };
 
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
-
-  return (
-    <>
-      <form
-        id={formId}
-        noValidate
-        className="flex flex-col gap-group"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void save();
-        }}
-      >
-        <div className="flex flex-col gap-1">
-          <Tiles>
-            <TitleTile
-              label={m.someday_title_label()}
-              value={title}
-              maxLength={TITLE_MAX}
-              onValueChange={(next) => draft.patch({ title: next })}
-            />
-          </Tiles>
-          <div className="flex justify-end">
-            <DraftNote restored={draft.restored} onRevert={draft.revert} />
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    body = (
+      <>
+        <form
+          id={formId}
+          noValidate
+          className="flex flex-col gap-group"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void save();
+          }}
+        >
+          <div className="flex flex-col gap-1">
+            <Tiles>
+              <TitleTile
+                label={m.someday_title_label()}
+                value={title}
+                maxLength={TITLE_MAX}
+                onValueChange={(next) => draft.patch({ title: next })}
+              />
+            </Tiles>
+            <div className="flex justify-end">
+              <DraftNote restored={draft.restored} onRevert={draft.revert} />
+            </div>
           </div>
-        </div>
-        <Tiles>
-          <Tile className="px-4 py-3">
-            <MemoField value={memo} onChange={(next) => draft.patch({ memo: next })} />
-          </Tile>
-        </Tiles>
-        <div className="flex flex-col gap-2 border-t border-border pt-4">
-          <Button
-            variant="outline"
-            size="touch"
-            className="w-full"
-            onClick={() => void navigate({ ...placeAddress([item.id]), replace: true })}
-          >
-            {m.someday_promote()}
-          </Button>
-          <Button
-            variant="destructive-text"
-            size="touch"
-            className="w-full"
-            onClick={() => setDiscarding(true)}
-          >
-            <IconTrash size={20} />
-            {m.someday_discard()}
-          </Button>
-        </div>
-      </form>
+          <Tiles>
+            <Tile className="px-4 py-3">
+              <MemoField value={memo} onChange={(next) => draft.patch({ memo: next })} />
+            </Tile>
+          </Tiles>
+          <div className="flex flex-col gap-2 border-t border-border pt-4">
+            <Button
+              variant="outline"
+              size="touch"
+              className="w-full"
+              onClick={() => void navigate({ ...placeAddress([item.id]), replace: true })}
+            >
+              {m.someday_promote()}
+            </Button>
+            <Button
+              variant="destructive-text"
+              size="touch"
+              className="w-full"
+              onClick={() => setDiscarding(true)}
+            >
+              <IconTrash size={20} />
+              {m.someday_discard()}
+            </Button>
+          </div>
+        </form>
 
-      <PageFoot>
-        <div className="flex flex-col gap-1">
-          {/* the place of the reason is held: the bar is the same height whether it says one or not */}
-          <MissingLine>{trimmed === "" ? m.errors_title_required() : ""}</MissingLine>
-          <Button type="submit" form={formId} size="primary" disabled={!savable} pending={saving}>
-            {m.common_save()}
-          </Button>
-        </div>
-      </PageFoot>
+        <PageFoot>
+          <div className="flex flex-col gap-1">
+            {/* the place of the reason is held: the bar is the same height whether it says one or not */}
+            <MissingLine>{trimmed === "" ? m.errors_title_required() : ""}</MissingLine>
+            <Button type="submit" form={formId} size="primary" disabled={!savable} pending={saving}>
+              {m.common_save()}
+            </Button>
+          </div>
+        </PageFoot>
 
-      <ConfirmDialog
-        open={discarding}
-        onOpenChange={setDiscarding}
-        title={m.someday_discard_title({ title: item.title })}
-        detail={m.someday_discard_detail()}
-        cancelLabel={m.common_cancel()}
-        actions={[
-          {
-            label: m.someday_discard(),
-            onClick: () =>
-              void remove(item.id).then((sent) => {
-                if (!sent) return;
-                draft.discard();
-                leave();
-              }),
-          },
-        ]}
-      />
-      {ask}
-    </>
-  );
+        <ConfirmDialog
+          open={discarding}
+          onOpenChange={setDiscarding}
+          title={m.someday_discard_title({ title: item.title })}
+          detail={m.someday_discard_detail()}
+          cancelLabel={m.common_cancel()}
+          actions={[
+            {
+              label: m.someday_discard(),
+              onClick: () =>
+                void remove(item.id).then((sent) => {
+                  if (!sent) return;
+                  draft.discard();
+                  leave();
+                }),
+            },
+          ]}
+        />
+        {ask}
+      </>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

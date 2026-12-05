@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -51,81 +52,84 @@ function ScheduleForm() {
   const [waiting, setWaiting] = useState(false);
   const titleForm = useRef<HTMLFormElement>(null);
   const { leave, ask } = useLeaveAsk({ changed: draft.ready && draft.value.title !== "" });
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    const title = draft.value.title.trim();
+    const make = async (start?: ClockTime): Promise<void> => {
+      if (title === "" || waiting) return;
+      setWaiting(true);
+      const kept = await add({
+        title,
+        category: "appointment",
+        on: day,
+        ...(start === undefined ? {} : { when: { kind: "timed", start, end: anHourAfter(start) } }),
+      });
+      setWaiting(false);
+      if (!kept) return;
+      draft.discard();
+      showToast({
+        message: m.someday_wrote_toast({
+          when:
+            start === undefined
+              ? formatShortWeekday(day)
+              : `${formatShortWeekday(day)} ${formatClock(start)}`,
+        }),
+      });
+      leave();
+    };
 
-  const title = draft.value.title.trim();
-  const make = async (start?: ClockTime): Promise<void> => {
-    if (title === "" || waiting) return;
-    setWaiting(true);
-    const kept = await add({
-      title,
-      category: "appointment",
-      on: day,
-      ...(start === undefined ? {} : { when: { kind: "timed", start, end: anHourAfter(start) } }),
-    });
-    setWaiting(false);
-    if (!kept) return;
-    draft.discard();
-    showToast({
-      message: m.someday_wrote_toast({
-        when:
-          start === undefined
-            ? formatShortWeekday(day)
-            : `${formatShortWeekday(day)} ${formatClock(start)}`,
-      }),
-    });
-    leave();
-  };
+    /** The title is done: its field lets the focus go, and the soft keyboard goes with it. */
+    const doneTyping = (): void => {
+      const typing = document.activeElement;
+      if (typing instanceof HTMLElement && titleForm.current?.contains(typing) === true)
+        typing.blur();
+    };
 
-  /** The title is done: its field lets the focus go, and the soft keyboard goes with it. */
-  const doneTyping = (): void => {
-    const typing = document.activeElement;
-    if (typing instanceof HTMLElement && titleForm.current?.contains(typing) === true)
-      typing.blur();
-  };
-
-  return (
-    <>
-      <form
-        ref={titleForm}
-        className="contents"
-        onSubmit={(event) => {
-          event.preventDefault();
-          doneTyping();
-        }}
-      >
-        <TextField
-          label={m.someday_title_label()}
-          note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-          value={draft.value.title}
-          onValueChange={(next) => draft.patch({ title: next })}
-          maxLength={100}
-          enterKeyHint="done"
-          autoFocus
-        />
-      </form>
-      <div className="contents" onPointerDownCapture={doneTyping}>
-        <DayCalendar mode="day" selected={day} min={todayOf()} onSelect={setDay} />
-      </div>
-      <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
-        <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
-        <DayHours date={day} disabled={title === ""} onPick={(start) => void make(start)} />
-      </section>
-      <PageFoot>
-        <div className="flex flex-col gap-1">
-          <MissingLine>{title === "" ? m.errors_title_required() : ""}</MissingLine>
-          {/* the title's Enter makes nothing: the day and the hour are still to be chosen, and today is only where the calendar begins */}
-          <Button
-            size="primary"
-            pending={waiting}
-            disabled={title === ""}
-            onClick={() => void make()}
-          >
-            {m.someday_write_untimed()}
-          </Button>
+    body = (
+      <>
+        <form
+          ref={titleForm}
+          className="contents"
+          onSubmit={(event) => {
+            event.preventDefault();
+            doneTyping();
+          }}
+        >
+          <TextField
+            label={m.someday_title_label()}
+            note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+            value={draft.value.title}
+            onValueChange={(next) => draft.patch({ title: next })}
+            maxLength={100}
+            enterKeyHint="done"
+            autoFocus
+          />
+        </form>
+        <div className="contents" onPointerDownCapture={doneTyping}>
+          <DayCalendar mode="day" selected={day} min={todayOf()} onSelect={setDay} />
         </div>
-      </PageFoot>
-      {ask}
-    </>
-  );
+        <section aria-label={formatFullDate(day)} className="flex flex-col gap-2">
+          <h2 className="text-subtitle font-bold">{formatFullDate(day)}</h2>
+          <DayHours date={day} disabled={title === ""} onPick={(start) => void make(start)} />
+        </section>
+        <PageFoot>
+          <div className="flex flex-col gap-1">
+            <MissingLine>{title === "" ? m.errors_title_required() : ""}</MissingLine>
+            {/* the title's Enter makes nothing: the day and the hour are still to be chosen, and today is only where the calendar begins */}
+            <Button
+              size="primary"
+              pending={waiting}
+              disabled={title === ""}
+              onClick={() => void make()}
+            >
+              {m.someday_write_untimed()}
+            </Button>
+          </div>
+        </PageFoot>
+        {ask}
+      </>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

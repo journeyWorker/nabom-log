@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useRef, type ReactElement } from "react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
+import { useLayoutEffect, useRef, type ReactElement } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
@@ -11,7 +12,7 @@ import {
   IconTodo,
   type ArtProps,
 } from "~/shared/ui/art/index.ts";
-import { GlideMark } from "~/shared/ui/motion/index.ts";
+import { DURATIONS, EASES, GlideMark, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { TABS, type Tab, type TabId } from "../model/tabs.ts";
 import { type TabState } from "../model/use-tabs.ts";
 import { SettingsLink } from "./settings-link.tsx";
@@ -72,9 +73,6 @@ function TabLink({
  * device is larger, so a name is never cut. Content goes on behind it; every screen's last line keeps `--bar-room`
  * clear, which this bar measures and tells the page (`pb-bar-room`).
  */
-/** One drawn for the other: the one that comes is clear to see in 200ms (no time at all when motion is reduced). */
-const SWAP = "animate-in fade-in-0 duration-200 motion-reduce:animate-none";
-
 /**
  * How many bars tell the page their room now. The app's first frame and the shell each draw a bar, and the one gives way
  * to the other in one commit: the room is taken away only once that commit is over and no bar tells it, so a screen that
@@ -86,22 +84,22 @@ let telling = 0;
 function Bar({
   tabs,
   still = false,
-  enter = false,
   covered = false,
 }: {
   readonly tabs: TabState;
   readonly still?: boolean;
-  readonly enter?: boolean;
   /** A dialog stands over the screen: the bar cannot be pressed. */
   readonly covered?: boolean;
 }) {
   const bar = useRef<HTMLDivElement>(null);
   const typing = useKeyboardUp();
   const hidden = !tabs.shown || typing;
+  const present = useIsPresent();
+  const reduce = useReducedMotion();
   useLayoutEffect(() => {
     const element = bar.current;
     const root = document.documentElement;
-    if (element === null || hidden || still) {
+    if (element === null || hidden || still || !present) {
       root.style.removeProperty("--bar-room");
       return undefined;
     }
@@ -121,25 +119,34 @@ function Bar({
         if (telling === 0) root.style.removeProperty("--bar-room");
       });
     };
-  }, [hidden, still]);
+  }, [hidden, still, present]);
   return (
-    <nav
+    <motion.nav
       aria-label={m.common_tab_bar()}
-      inert={hidden || covered}
+      inert={hidden || covered || !present}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: hidden && !still ? 0 : 1,
+        transition: {
+          duration: hidden ? DURATIONS.fast : reduce ? DURATIONS.fast : DURATIONS.base,
+          ease: hidden ? EASES.exit : EASES.enter,
+        },
+      }}
+      exit={{
+        opacity: 0,
+        transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
+      }}
       data-hidden={hidden ? "" : undefined}
       className={cx(
-        "pointer-events-none flex justify-center transition-[translate,opacity] duration-base motion-reduce:transition-none",
-        enter && SWAP,
+        "pointer-events-none flex justify-center transition-[translate] duration-base motion-reduce:transition-none",
         still
           ? "relative"
           : "fixed inset-x-0 bottom-0 px-tabbar-inset pb-[calc(var(--spacing-tabbar-inset)+env(safe-area-inset-bottom))]",
+        !still && present && "[view-transition-name:nabom-tabs]",
         // away from a screen that is written on: 90px down and out in 200ms (ease-exit), over the form's paper while it goes; back 100ms after the form is gone (visual-v4 02-motion 5.1)
         hidden && !still
-          ? "z-45 translate-y-[90px] opacity-0 ease-exit"
-          : cx(
-              !still && "z-30",
-              "translate-y-0 opacity-100 delay-100 ease-enter motion-reduce:delay-0",
-            ),
+          ? cx("z-45 duration-fast ease-exit", !reduce && "translate-y-[90px]")
+          : cx(!still && "z-30", "translate-y-0 delay-100 ease-enter motion-reduce:delay-0"),
       )}
     >
       <div
@@ -157,7 +164,7 @@ function Bar({
           />
         ))}
       </div>
-    </nav>
+    </motion.nav>
   );
 }
 
@@ -166,22 +173,26 @@ function Bar({
  * white face with the same shadow. Nothing is drawn under it: the screen starts at its edge (`pl-rail`). It is never
  * covered: a dialog's scrim starts at its edge, so it is pressed beside a dialog as beside a form (app.layout.19).
  */
-function Rail({
-  tabs,
-  still = false,
-  enter = false,
-}: {
-  readonly tabs: TabState;
-  readonly still?: boolean;
-  readonly enter?: boolean;
-}) {
+function Rail({ tabs, still = false }: { readonly tabs: TabState; readonly still?: boolean }) {
+  const present = useIsPresent();
+  const reduce = useReducedMotion();
   return (
-    <nav
+    <motion.nav
       aria-label={m.common_tab_bar()}
+      inert={!present}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
+      }}
+      exit={{
+        opacity: 0,
+        transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
+      }}
       data-side-nav=""
       className={cx(
-        enter && SWAP,
         still ? "relative h-96" : "fixed inset-y-0 left-0 z-30",
+        !still && present && "[view-transition-name:nabom-tabs]",
         "flex w-rail flex-col items-center gap-2 bg-card pt-[calc(16px+env(safe-area-inset-top))] pb-[calc(16px+env(safe-area-inset-bottom))] shadow-float",
       )}
     >
@@ -198,12 +209,9 @@ function Rail({
       <div className="mt-auto">
         <SettingsLink inRail />
       </div>
-    </nav>
+    </motion.nav>
   );
 }
-
-/** What the tabs were drawn as last, so a change from one to the other (and only that) is played. */
-let drawnLast: "bar" | "rail" | undefined;
 
 /**
  * The way between the five tabs: under the screen on a phone, beside it from 840px and in a window under 480px tall.
@@ -225,17 +233,12 @@ export function Navigation({
   readonly where: "side" | "under";
   readonly covered?: boolean;
 }) {
-  const now = wide ? "rail" : "bar";
   const mine = wide === (where === "side");
-  const enter = mine && drawnLast !== undefined && drawnLast !== now;
-  useEffect(() => {
-    if (mine) drawnLast = now;
-  }, [mine, now]);
-  if (!mine) return null;
-  return wide ? (
-    <Rail tabs={tabs} enter={enter} />
-  ) : (
-    <Bar tabs={tabs} enter={enter} covered={covered} />
+  return (
+    <AnimatePresence initial={false}>
+      {mine &&
+        (wide ? <Rail key="rail" tabs={tabs} /> : <Bar key="bar" tabs={tabs} covered={covered} />)}
+    </AnimatePresence>
   );
 }
 

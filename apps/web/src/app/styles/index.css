@@ -160,3 +160,64 @@
     scroll-behavior: auto !important;
   }
 }
+
+.photo-decode {
+  transition: opacity var(--transition-duration-fast) var(--ease-enter);
+}
+@starting-style {
+  .photo-decode {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-decode {
+    transition-duration: var(--transition-duration-instant) !important;
+  }
+  .reduce-fade[data-state="open"] {
+    animation: var(--transition-duration-fast) var(--ease-enter) both nabom-page-in !important;
+  }
+  .reduce-fade[data-state="closed"] {
+    animation: var(--transition-duration-instant) var(--ease-exit) both nabom-page-out !important;
+  }
+}
+
+/* The router snapshots the two pages, never keeps an old route interactive. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  background: var(--color-background);
+}
+::view-transition-old(root) {
+  animation: var(--transition-duration-fast) var(--ease-exit) both nabom-page-out;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-in;
+  mix-blend-mode: normal;
+}
+::view-transition-old(nabom-tabs):not(:only-child) {
+  display: none;
+}
+::view-transition-group(nabom-tabs),
+::view-transition-new(nabom-tabs):not(:only-child) {
+  animation: none;
+}
+@keyframes nabom-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes nabom-page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) {
+    animation-duration: var(--transition-duration-instant);
+  }
+  ::view-transition-new(root) {
+    animation-duration: var(--transition-duration-fast);
+  }
+}

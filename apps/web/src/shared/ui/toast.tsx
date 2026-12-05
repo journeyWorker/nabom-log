@@ -155,15 +155,15 @@ export function Toasts() {
             <motion.li
               key={toast.id}
               role="status"
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{
                 opacity: 1,
-                y: 0,
-                transition: { duration: reduce ? 0 : DURATIONS.fast, ease: EASES.enter },
+                ...(reduce ? {} : { y: 0 }),
+                transition: { duration: DURATIONS.fast, ease: EASES.enter },
               }}
               exit={{
                 opacity: 0,
-                transition: { duration: reduce ? 0 : 0.1, ease: EASES.exit },
+                transition: { duration: DURATIONS.instant, ease: EASES.exit },
               }}
               className="pointer-events-auto flex min-h-target items-center gap-3 rounded-surface bg-pen py-2 pr-2 pl-4 text-label text-background shadow-overlay"
             >

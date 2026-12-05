@@ -5,6 +5,7 @@ import type { MomentsResult } from "~/entities/insight/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { Button, EmptyStart, ErrorState, MasonryGrid, Skeleton } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { DayViewer } from "./day-viewer.tsx";
 import { MomentCard } from "./moment-card.tsx";
 
@@ -30,6 +31,27 @@ export function MomentsSection({
   readonly month: YearMonth;
   readonly moments: MomentsResult;
 }) {
+  const empty =
+    moments.status === "success" &&
+    month === monthOf(todayOf()) &&
+    moments.months.length === 0 &&
+    !moments.hasMore;
+  return (
+    <Fade face={empty ? "empty" : moments.status} fit>
+      <MomentsContent month={month} moments={moments} empty={empty} />
+    </Fade>
+  );
+}
+
+function MomentsContent({
+  month,
+  moments,
+  empty,
+}: {
+  readonly month: YearMonth;
+  readonly moments: MomentsResult;
+  readonly empty: boolean;
+}) {
   /* how many months before the head's the person has asked for */
   const [before, setBefore] = useState(0);
   /* the day whose photos are open large; it stays after they close, so the layer leaves with its photo drawn */
@@ -45,7 +67,7 @@ export function MomentsSection({
     );
   if (moments.status === "pending") return <MomentsPending />;
   // an account with no photo and no diary in any month: what gathers here, and the first thing to do (not a sentence about this month)
-  if (month === monthOf(todayOf()) && moments.months.length === 0 && !moments.hasMore)
+  if (empty)
     return (
       <EmptyStart
         line={m.growth_album_empty()}
@@ -66,11 +88,18 @@ export function MomentsSection({
   return (
     <section className="flex flex-col gap-3 px-page">
       <h2 className="sr-only">{m.growth_moments_title()}</h2>
-      {own === 0 && <p className="text-label text-muted-foreground">{m.growth_moments_none()}</p>}
+      <Fade fit face={own === 0 && "no-month"} className="-mb-3">
+        <p className="pb-3 text-label text-muted-foreground">{m.growth_moments_none()}</p>
+      </Fade>
       {shown.map(({ month: each, cards }) => {
         const { year, month: number } = partsOf(`${each}-01`);
         return (
-          <div key={each} className="flex flex-col gap-2">
+          <Fade
+            key={each}
+            face={each}
+            appear
+            className="[&>div]:flex [&>div]:flex-col [&>div]:gap-2"
+          >
             {/* the head already says the month that is looked at: a month is named here only when it is another one, or when several follow one another */}
             {(shown.length > 1 || each !== month) && (
               <h3 className="tabular text-label font-medium text-muted-foreground">
@@ -85,30 +114,36 @@ export function MomentsSection({
                 />
               )}
             </MasonryGrid>
-          </div>
+          </Fade>
         );
       })}
-      {moments.moreFailed && (
-        <ErrorState
-          title={m.growth_moments_more_failed_title()}
-          detail={m.growth_moments_load_detail()}
-          onRetry={moments.loadMore}
-          className="px-0 py-2"
-        />
-      )}
-      {hidden && !moments.moreFailed && (
-        <Button
-          variant={shown.length === 0 ? "ghost" : "outline"}
-          size="touch"
-          pending={moments.loadingMore}
-          onClick={more}
-          className={
-            shown.length === 0 ? "-ml-3 self-start px-3 text-muted-foreground" : "self-center"
-          }
-        >
-          {(shown.length === 0 ? m.growth_moments_previous : m.growth_moments_more)()}
-        </Button>
-      )}
+      <Fade
+        fit
+        face={moments.moreFailed ? "error" : hidden && (shown.length === 0 ? "earlier" : "more")}
+        className="[&>div]:flex [&>div]:flex-col"
+      >
+        {moments.moreFailed && (
+          <ErrorState
+            title={m.growth_moments_more_failed_title()}
+            detail={m.growth_moments_load_detail()}
+            onRetry={moments.loadMore}
+            className="px-0 py-2"
+          />
+        )}
+        {hidden && !moments.moreFailed && (
+          <Button
+            variant={shown.length === 0 ? "ghost" : "outline"}
+            size="touch"
+            pending={moments.loadingMore}
+            onClick={more}
+            className={
+              shown.length === 0 ? "-ml-3 self-start px-3 text-muted-foreground" : "self-center"
+            }
+          >
+            {(shown.length === 0 ? m.growth_moments_previous : m.growth_moments_more)()}
+          </Button>
+        )}
+      </Fade>
       {viewing !== undefined && (
         <DayViewer
           key={viewing.card.day}

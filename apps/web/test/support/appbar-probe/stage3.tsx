@@ -8,6 +8,7 @@ import {
   StepperContent,
   StepperDots,
 } from "~/shared/ui/index.ts";
+import { MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
 
 declare global {
   interface Window {
@@ -64,6 +65,7 @@ const ROWS = ["운동", "독서", "물 마시기", "일기"];
 export function Stage3Screen() {
   const [rows, setRows] = useState(ROWS);
   const [at, setAt] = useState(0);
+  const [extra, setExtra] = useState(false);
   return (
     <MotionConfig reducedMotion="user">
       <main data-stage3="" className="flex flex-col gap-4 p-page">
@@ -80,6 +82,23 @@ export function Stage3Screen() {
           {(row) => <Item title={row} onClick={() => {}} className="min-w-0 flex-1" />}
         </ReorderList>
         <RaceList />
+        <div data-presence-list="">
+          <Button size="touch" onClick={() => setExtra(!extra)}>
+            줄 바꾸기
+          </Button>
+          <ul>
+            <MotionRows>
+              {extra && (
+                <MotionRow key="extra">
+                  <span data-extra="">새 줄</span>
+                </MotionRow>
+              )}
+              <MotionRow key="kept">
+                <span data-kept="">남은 줄</span>
+              </MotionRow>
+            </MotionRows>
+          </ul>
+        </div>
         <StepperDots at={at} total={4} label={`${at + 1}/4`} />
         <StepperContent step={String(at)} at={at}>
           <p data-step-body="" className="h-row rounded-surface bg-tile p-3">

@@ -11,7 +11,7 @@ import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { minutesNow } from "~/shared/lib/day/index.ts";
-import { tiltOf } from "~/shared/ui/motion/index.ts";
+import { Fade, tiltOf } from "~/shared/ui/motion/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
 import {
   BottomSheet,
@@ -127,142 +127,145 @@ export function ScheduleEditor({
     leave();
   };
 
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
-
-  return (
-    <>
-      <form
-        id={formId}
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          void save();
-        }}
-        className="flex flex-col gap-group"
-      >
-        <div className="flex flex-col gap-1">
-          <Tiles>
-            <TitleTile
-              label={m.day_title_label()}
-              value={fields.title}
-              maxLength={TITLE_MAX}
-              onValueChange={(title) => draft.patch({ title })}
-              mark={
-                <ToggleMark
-                  entry={entry}
-                  tilt={tiltOf(entry.key)}
-                  stick={false}
-                  onToggle={() => void actions.toggle(entry)}
-                />
-              }
-            />
-          </Tiles>
-          <div className="flex justify-end">
-            <DraftNote restored={draft.restored} onRevert={draft.revert} />
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    body = (
+      <>
+        <form
+          id={formId}
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            void save();
+          }}
+          className="flex flex-col gap-group"
+        >
+          <div className="flex flex-col gap-1">
+            <Tiles>
+              <TitleTile
+                label={m.day_title_label()}
+                value={fields.title}
+                maxLength={TITLE_MAX}
+                onValueChange={(title) => draft.patch({ title })}
+                mark={
+                  <ToggleMark
+                    entry={entry}
+                    tilt={tiltOf(entry.key)}
+                    stick={false}
+                    onToggle={() => void actions.toggle(entry)}
+                  />
+                }
+              />
+            </Tiles>
+            <div className="flex justify-end">
+              <DraftNote restored={draft.restored} onRevert={draft.revert} />
+            </div>
           </div>
-        </div>
-        <Tiles>
-          <Tile>
-            <PickRow
-              label={m.day_date_label()}
-              value={formatFullDate(fields.on)}
-              locked={dateLocked}
-              onPress={() => setDateOpen(true)}
+          <Tiles>
+            <Tile>
+              <PickRow
+                label={m.day_date_label()}
+                value={formatFullDate(fields.on)}
+                locked={dateLocked}
+                onPress={() => setDateOpen(true)}
+              />
+              {dateLocked && (
+                <p className="px-4 pb-2 text-caption text-muted-foreground">
+                  {past ? m.day_date_locked() : m.day_date_locked_done()}
+                </p>
+              )}
+            </Tile>
+            <TimeRows
+              fields={fields}
+              problems={problems}
+              actual={timeSet?.actual}
+              onAdjust={timeSet === undefined ? undefined : () => setAdjusting(true)}
+              onPatch={draft.patch}
             />
-            {dateLocked && (
-              <p className="px-4 pb-2 text-caption text-muted-foreground">
-                {past ? m.day_date_locked() : m.day_date_locked_done()}
-              </p>
-            )}
-          </Tile>
-          <TimeRows
-            fields={fields}
-            problems={problems}
-            actual={timeSet?.actual}
-            onAdjust={timeSet === undefined ? undefined : () => setAdjusting(true)}
-            onPatch={draft.patch}
+            {canRepeat(entry) && <RepeatRow entry={entry} locked={changed} />}
+          </Tiles>
+          <PlaceFields fields={fields} onPatch={draft.patch} />
+          <TodosSection entry={entry} heldId={heldId} onHold={onHold} />
+          <Tiles>
+            <Tile className="px-4 py-3">
+              <MemoField value={fields.memo} onChange={(next) => draft.patch({ memo: next })} />
+            </Tile>
+            <Tile className="px-4 py-3">
+              <CategoryPicker
+                value={fields.category}
+                onChange={(next) => draft.patch({ category: next })}
+              />
+            </Tile>
+          </Tiles>
+          <ScheduleActions
+            canPostpone={entry.state === "open"}
+            placeHeld={entry.state === "done"}
+            onPostpone={() => setDeferring(true)}
+            onDelete={() => setAsking(true)}
           />
-          {canRepeat(entry) && <RepeatRow entry={entry} locked={changed} />}
-        </Tiles>
-        <PlaceFields fields={fields} onPatch={draft.patch} />
-        <TodosSection entry={entry} heldId={heldId} onHold={onHold} />
-        <Tiles>
-          <Tile className="px-4 py-3">
-            <MemoField value={fields.memo} onChange={(next) => draft.patch({ memo: next })} />
-          </Tile>
-          <Tile className="px-4 py-3">
-            <CategoryPicker
-              value={fields.category}
-              onChange={(next) => draft.patch({ category: next })}
-            />
-          </Tile>
-        </Tiles>
-        <ScheduleActions
-          canPostpone={entry.state === "open"}
-          placeHeld={entry.state === "done"}
-          onPostpone={() => setDeferring(true)}
-          onDelete={() => setAsking(true)}
+        </form>
+        <TimeAdjustSheet
+          entry={adjusting && timeSet !== undefined ? entry : undefined}
+          now={entry.on === today ? minutesNow() : undefined}
+          onPreview={NO_PREVIEW}
+          onClose={() => setAdjusting(false)}
+          onSaved={
+            entry.state === "done"
+              ? undefined
+              : (time) => draft.patch({ start: time.start, end: time.end })
+          }
         />
-      </form>
-      <TimeAdjustSheet
-        entry={adjusting && timeSet !== undefined ? entry : undefined}
-        now={entry.on === today ? minutesNow() : undefined}
-        onPreview={NO_PREVIEW}
-        onClose={() => setAdjusting(false)}
-        onSaved={
-          entry.state === "done"
-            ? undefined
-            : (time) => draft.patch({ start: time.start, end: time.end })
-        }
-      />
 
-      <PageFoot>
-        <div className="flex flex-col gap-1">
-          {/* the place of the reason is held: the bar is the same height whether it says one or not */}
-          <MissingLine>{problems.title ? m.errors_title_required() : ""}</MissingLine>
-          {/* the button is in the bar, outside the form's place in the tree, and the form's own (`form`): its wait locks the form */}
-          <Button type="submit" form={formId} size="primary" disabled={!savable} pending={saving}>
-            {m.common_save()}
-          </Button>
-        </div>
-      </PageFoot>
+        <PageFoot>
+          <div className="flex flex-col gap-1">
+            {/* the place of the reason is held: the bar is the same height whether it says one or not */}
+            <MissingLine>{problems.title ? m.errors_title_required() : ""}</MissingLine>
+            {/* the button is in the bar, outside the form's place in the tree, and the form's own (`form`): its wait locks the form */}
+            <Button type="submit" form={formId} size="primary" disabled={!savable} pending={saving}>
+              {m.common_save()}
+            </Button>
+          </div>
+        </PageFoot>
 
-      <BottomSheet open={dateOpen} onOpenChange={setDateOpen}>
-        <div className="flex flex-col gap-3">
-          <DrawerTitle className="text-title font-bold">{m.day_date_label()}</DrawerTitle>
-          <DayCalendar
-            mode="day"
-            selected={fields.on}
-            min={first.on < today ? first.on : today}
-            onSelect={(next) => {
-              setOn(next);
-              setDateOpen(false);
-            }}
-          />
-        </div>
-      </BottomSheet>
-      <DeferSheet
-        target={deferring ? { title: entry.title, on: entry.on } : undefined}
-        onClose={() => setDeferring(false)}
-        onChoose={async (to) => {
-          setDeferring(false);
-          if (!(await actions.postpone(entry, to))) return;
-          draft.discard();
-          leave();
-        }}
-      />
-      <DeleteDialogs
-        entry={entry}
-        childCount={kids.items?.filter((item) => item.placement.kind === "someday").length ?? 0}
-        open={asking}
-        onOpenChange={setAsking}
-        onDelete={async () => {
-          if (entry.ref.kind !== "item" || !(await actions.remove(entry.ref.id))) return;
-          draft.discard();
-          leave();
-        }}
-      />
-      {ask}
-    </>
-  );
+        <BottomSheet open={dateOpen} onOpenChange={setDateOpen}>
+          <div className="flex flex-col gap-3">
+            <DrawerTitle className="text-title font-bold">{m.day_date_label()}</DrawerTitle>
+            <DayCalendar
+              mode="day"
+              selected={fields.on}
+              min={first.on < today ? first.on : today}
+              onSelect={(next) => {
+                setOn(next);
+                setDateOpen(false);
+              }}
+            />
+          </div>
+        </BottomSheet>
+        <DeferSheet
+          target={deferring ? { title: entry.title, on: entry.on } : undefined}
+          onClose={() => setDeferring(false)}
+          onChoose={async (to) => {
+            setDeferring(false);
+            if (!(await actions.postpone(entry, to))) return;
+            draft.discard();
+            leave();
+          }}
+        />
+        <DeleteDialogs
+          entry={entry}
+          childCount={kids.items?.filter((item) => item.placement.kind === "someday").length ?? 0}
+          open={asking}
+          onOpenChange={setAsking}
+          onDelete={async () => {
+            if (entry.ref.kind !== "item" || !(await actions.remove(entry.ref.id))) return;
+            draft.discard();
+            leave();
+          }}
+        />
+        {ask}
+      </>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

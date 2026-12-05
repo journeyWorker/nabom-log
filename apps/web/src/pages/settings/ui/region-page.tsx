@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { RegionList, useHomeRegion } from "~/features/weather/index.ts";
@@ -19,7 +20,11 @@ export function RegionPage() {
     <main className="w-full pb-6">
       <AppBar title={m.weather_region()} backLabel={m.common_back()} onBack={leave} />
       <div className="flex flex-col gap-4 px-page pt-4">
-        {failed && <Alert tone="error" title={m.weather_region_error()} />}
+        <Fade fit face={failed && "error"} className="-mb-4">
+          <div className="pb-4">
+            <Alert tone="error" title={m.weather_region_error()} />
+          </div>
+        </Fade>
         <RegionList
           selected={region?.code}
           disabled={pending}

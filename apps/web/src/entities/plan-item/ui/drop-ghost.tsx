@@ -89,7 +89,7 @@ export function EndGhost({
     <>
       <div ref={end} aria-hidden />
       <div ref={held} className="sticky bottom-2 z-10">
-        <Collapse show={show} opens={DURATIONS.base} closes={DURATIONS.base}>
+        <Collapse show={show} duration="base">
           {onPlace === undefined ? (
             <div data-slot="drop-end" className={look}>
               {m.plan_drop_end()}

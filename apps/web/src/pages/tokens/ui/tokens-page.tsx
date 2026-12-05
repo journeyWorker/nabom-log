@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState } from "react";
@@ -85,58 +86,40 @@ export function TokensPage() {
       />
       <div className="flex flex-col gap-4 px-page pt-4">
         <p className="text-label text-muted-foreground">{m.tokens_intro()}</p>
-        {!online && <Alert role="status" tone="info" title={m.tokens_offline()} />}
-        {online && full && <Alert role="status" tone="info" title={m.tokens_limit()} />}
-        {revokeError !== undefined && <Alert tone="error" title={revokeError} />}
-        {tokens === undefined && !isError && (
-          <Skeleton aria-label={m.common_loading()} className="h-24" />
-        )}
-        {tokens === undefined && isError && (
-          <ErrorState
-            title={m.tokens_load_title()}
-            detail={m.tokens_load_detail()}
-            onRetry={retry}
-          />
-        )}
-        {tokens !== undefined && (
-          <Card className="overflow-hidden">
-            <ul>
-              <MotionRows>
-                {live.map((token) => (
-                  <TokenRow
-                    key={token.id}
-                    token={token}
-                    online={online}
-                    revoking={revokingIds.has(token.id)}
-                    onRevoke={() => setRevoking(token)}
-                  />
-                ))}
-              </MotionRows>
-              {online && !full && (
-                <AddLine
-                  label={m.tokens_create()}
-                  draft={writing}
-                  rows={live.length}
-                  maxLength={NAME_MAX}
-                  onAdd={(name) => {
-                    remember("create");
-                    void navigate({ to: "/settings/tokens/new", search: { name } });
-                    return true;
-                  }}
-                />
-              )}
-            </ul>
-          </Card>
-        )}
-        {expired.length > 0 && (
-          <section className="flex flex-col gap-2">
-            <h2 className="text-label font-medium text-muted-foreground">
-              {m.tokens_expired_title()}
-            </h2>
+        <Fade face={!online ? "offline" : full ? "full" : false} fit className="-mb-4">
+          <div className="pb-4">
+            <Alert
+              role="status"
+              tone="info"
+              title={!online ? m.tokens_offline() : m.tokens_limit()}
+            />
+          </div>
+        </Fade>
+        <Fade face={revokeError !== undefined && "error"} fit className="-mb-4">
+          <div className="pb-4">
+            <Alert tone="error" title={revokeError} />
+          </div>
+        </Fade>
+        <Fade
+          face={tokens !== undefined ? "list" : isError ? "error" : "pending"}
+          fit
+          className="[&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+        >
+          {tokens === undefined && !isError && (
+            <Skeleton aria-label={m.common_loading()} className="h-24" />
+          )}
+          {tokens === undefined && isError && (
+            <ErrorState
+              title={m.tokens_load_title()}
+              detail={m.tokens_load_detail()}
+              onRetry={retry}
+            />
+          )}
+          {tokens !== undefined && (
             <Card className="overflow-hidden">
               <ul>
                 <MotionRows>
-                  {expired.map((token) => (
+                  {live.map((token) => (
                     <TokenRow
                       key={token.id}
                       token={token}
@@ -146,10 +129,45 @@ export function TokensPage() {
                     />
                   ))}
                 </MotionRows>
+                {online && !full && (
+                  <AddLine
+                    label={m.tokens_create()}
+                    draft={writing}
+                    rows={live.length}
+                    maxLength={NAME_MAX}
+                    onAdd={(name) => {
+                      remember("create");
+                      void navigate({ to: "/settings/tokens/new", search: { name } });
+                      return true;
+                    }}
+                  />
+                )}
               </ul>
             </Card>
-          </section>
-        )}
+          )}
+          {expired.length > 0 && (
+            <section className="flex flex-col gap-2">
+              <h2 className="text-label font-medium text-muted-foreground">
+                {m.tokens_expired_title()}
+              </h2>
+              <Card className="overflow-hidden">
+                <ul>
+                  <MotionRows>
+                    {expired.map((token) => (
+                      <TokenRow
+                        key={token.id}
+                        token={token}
+                        online={online}
+                        revoking={revokingIds.has(token.id)}
+                        onRevoke={() => setRevoking(token)}
+                      />
+                    ))}
+                  </MotionRows>
+                </ul>
+              </Card>
+            </section>
+          )}
+        </Fade>
       </div>
       <ConfirmDialog
         open={revoking !== undefined}

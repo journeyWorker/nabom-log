@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { DIARY_MAX } from "@nabom/domain";
 import { useAutosavedText } from "../../model/use-autosave.ts";
 import { useRecordActions } from "../../model/use-record-actions.ts";
@@ -30,23 +31,27 @@ export function DiaryField({
     save: (text) => actions.writeDiary(date, text),
     draftKey: textDraftKey("diary", date),
   });
-  if (!field.ready) return <LocalWait className="h-36 w-full rounded-control" />;
-  return (
-    <div ref={field.frame} onBlur={field.onBlur} className="flex flex-col gap-1">
-      <TextArea
-        label={m.record_diary_label()}
-        value={field.text}
-        onValueChange={field.onChange}
-        large
-      />
-      <FieldFoot
-        kind="diary"
-        date={date}
-        text={field.text}
-        typing={field.typing}
-        online={online}
-        max={DIARY_MAX}
-      />
-    </div>
-  );
+  let body;
+  if (!field.ready) body = <LocalWait className="h-36 w-full rounded-control" />;
+  else {
+    body = (
+      <div ref={field.frame} onBlur={field.onBlur} className="flex flex-col gap-1">
+        <TextArea
+          label={m.record_diary_label()}
+          value={field.text}
+          onValueChange={field.onChange}
+          large
+        />
+        <FieldFoot
+          kind="diary"
+          date={date}
+          text={field.text}
+          typing={field.typing}
+          online={online}
+          max={DIARY_MAX}
+        />
+      </div>
+    );
+  }
+  return <Fade face={field.ready ? "ready" : "pending"}>{body}</Fade>;
 }

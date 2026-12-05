@@ -1,3 +1,4 @@
+import { Fade, ImageFade } from "~/shared/ui/motion/index.ts";
 import { animate } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -93,37 +94,51 @@ function Pile({
 function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
   const { insight, status, refetch } = useMonthInsight(month, ["moods", "photos"]);
   const { byId } = useEmotions();
-  if (status === "error")
-    return (
-      <ErrorState
-        title={m.growth_month_page_load_title()}
-        detail={m.growth_month_page_load_detail()}
-        onRetry={refetch}
-      />
-    );
-  if (insight === undefined) return <Skeleton aria-hidden className="mx-page h-48 rounded-group" />;
-  const top = insight.topMood;
-  const photos = insight.photos ?? [];
-  if (top === undefined && photos.length === 0) return null;
-  /* the month's face and its latest photos on one card: the face at the left, the photos as a pile at the right */
-  return (
-    <Card variant="flat" className="mx-page flex-row items-center justify-center gap-6 p-4">
-      {top !== undefined && (
-        <div className="flex flex-col items-center gap-1">
-          <EmotionFaceById emotionId={top} size={64} />
-          <span className="text-label text-muted-foreground">{byId.get(top)?.name}</span>
-        </div>
-      )}
-      {photos.length > 0 && (
-        <MemoriesStack
-          label={m.growth_month_page_photos({ count: photos.length })}
-          className="w-36"
-          pictures={photos.map((photo) => (
-            <PhotoThumb key={photo.id} photoId={photo.id} size="fill" className="h-full" />
-          ))}
+  const body = () => {
+    if (status === "error")
+      return (
+        <ErrorState
+          title={m.growth_month_page_load_title()}
+          detail={m.growth_month_page_load_detail()}
+          onRetry={refetch}
         />
-      )}
-    </Card>
+      );
+    if (insight === undefined)
+      return <Skeleton aria-hidden className="mx-page h-48 rounded-group" />;
+    const top = insight.topMood;
+    const photos = insight.photos ?? [];
+    if (top === undefined && photos.length === 0) return null;
+    /* the month's face and its latest photos on one card: the face at the left, the photos as a pile at the right */
+    return (
+      <Card variant="flat" className="mx-page flex-row items-center justify-center gap-6 p-4">
+        {top !== undefined && (
+          <div className="flex flex-col items-center gap-1">
+            <EmotionFaceById emotionId={top} size={64} />
+            <span className="text-label text-muted-foreground">{byId.get(top)?.name}</span>
+          </div>
+        )}
+        {photos.length > 0 && (
+          <MemoriesStack
+            label={m.growth_month_page_photos({ count: photos.length })}
+            className="w-36"
+            pictures={photos.map((photo) => (
+              <PhotoThumb key={photo.id} photoId={photo.id} size="fill" className="h-full" />
+            ))}
+          />
+        )}
+      </Card>
+    );
+  };
+  const state =
+    status === "error"
+      ? "error"
+      : insight === undefined
+        ? "pending"
+        : (insight.topMood !== undefined || (insight.photos?.length ?? 0) > 0) && "content";
+  return (
+    <Fade fit face={state}>
+      {body()}
+    </Fade>
   );
 }
 
@@ -158,8 +173,8 @@ function Pair({ first }: { readonly first: boolean }) {
         aria-label={m.growth_month_page_pair()}
         className="flex shrink-0 items-end gap-1"
       >
-        <img src={characters.ttottungi.sit} alt="" className="h-16 w-auto" />
-        <img
+        <ImageFade src={characters.ttottungi.sit} alt="" className="h-16 w-auto" />
+        <ImageFade
           ref={jumper}
           src={jumping ? characters.ttongguri.jump : characters.ttongguri.sit}
           alt=""

@@ -1,3 +1,4 @@
+import { Fade, MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
 import { useMemo, useState } from "react";
 import {
   isAhead,
@@ -93,90 +94,106 @@ function Line({
     else void actions.unstick(sticker.id);
   };
 
-  if (unread)
-    return (
-      <div className={`flex ${LINE} items-center justify-between gap-3`}>
-        <p className="min-w-0 flex-1 text-label text-muted-foreground">{m.routine_unread()}</p>
-        <Button variant="outline" size="touch" onClick={refetch}>
-          {m.day_reload()}
-        </Button>
-      </div>
-    );
-  if (status === "pending") return <Placeholders ahead={ahead} />;
-  if (listedRoutines(data).length === 0)
-    return (
-      <div className={`flex ${LINE} items-center`}>
-        <Button
-          {...openerProps(MAKE_OPENER)}
-          variant="secondary"
-          size="touch"
-          onClick={() => leaveFor(MAKE_OPENER, onMake)}
-        >
-          {m.routine_make()}
-        </Button>
-      </div>
-    );
-  /* a day none of the routines can be stuck on has no `루틴` name and no row of circles, and nothing else stands in its place (C-636, D68) */
-  if (lines.length === 0) return null;
+  const body = () => {
+    if (unread)
+      return (
+        <div className={`flex ${LINE} items-center justify-between gap-3`}>
+          <p className="min-w-0 flex-1 text-label text-muted-foreground">{m.routine_unread()}</p>
+          <Button variant="outline" size="touch" onClick={refetch}>
+            {m.day_reload()}
+          </Button>
+        </div>
+      );
+    if (status === "pending") return <Placeholders ahead={ahead} />;
+    if (listedRoutines(data).length === 0)
+      return (
+        <div className={`flex ${LINE} items-center`}>
+          <Button
+            {...openerProps(MAKE_OPENER)}
+            variant="secondary"
+            size="touch"
+            onClick={() => leaveFor(MAKE_OPENER, onMake)}
+          >
+            {m.routine_make()}
+          </Button>
+        </div>
+      );
+    /* a day none of the routines can be stuck on has no `루틴` name and no row of circles, and nothing else stands in its place (C-636, D68) */
+    if (lines.length === 0) return null;
 
-  return (
-    <div className="flex flex-col">
-      <div className={`relative flex ${LINE} items-start`}>
-        <Pressable
-          {...openerProps(MANAGE_OPENER)}
-          onClick={() => leaveFor(MANAGE_OPENER, onManage)}
-          className={`flex h-target ${DOOR} shrink-0 items-center gap-0.5 rounded-chip text-label font-bold`}
-        >
-          {m.routine_section()}
-          {/* it opens a screen: the arrow of the lines that do (the settings' rows, D44) */}
-          <IconArrowRight size={16} className="shrink-0 text-muted-foreground" />
-        </Pressable>
-        <ul
-          ref={edges.ref}
-          onScroll={edges.onScroll}
-          style={edges.style}
-          className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
-        >
-          {lines.map((line) => (
-            <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
-          ))}
-          {/* the last of the line, after the last circle: the circles have all the width, and the end that has more is faded */}
-          {restable && (
-            <li className="shrink-0">
-              <Button
-                {...openerProps(REST_OPENER)}
-                variant="ghost"
-                size="touch"
-                className="px-3 text-label text-muted-foreground"
-                onClick={() => leaveFor(REST_OPENER, onRest)}
-              >
-                {m.routine_rest_strip()}
-              </Button>
-            </li>
-          )}
-        </ul>
-      </div>
-      {ahead && (
-        <p className={`${NOTE} text-caption text-muted-foreground`}>{m.routine_ahead_note()}</p>
-      )}
-      <RefusalLines messages={reasons} />
-      <ConfirmDialog
-        open={erasing !== undefined}
-        onOpenChange={(open) => !open && setErasing(undefined)}
-        title={m.routine_offplan_title()}
-        detail={m.routine_offplan_detail()}
-        actions={[
-          {
-            label: m.routine_offplan_erase(),
-            onClick: () => {
-              if (erasing !== undefined) void actions.unstick(erasing);
-              setErasing(undefined);
+    return (
+      <div className="flex flex-col">
+        <div className={`relative flex ${LINE} items-start`}>
+          <Pressable
+            {...openerProps(MANAGE_OPENER)}
+            onClick={() => leaveFor(MANAGE_OPENER, onManage)}
+            className={`flex h-target ${DOOR} shrink-0 items-center gap-0.5 rounded-chip text-label font-bold`}
+          >
+            {m.routine_section()}
+            {/* it opens a screen: the arrow of the lines that do (the settings' rows, D44) */}
+            <IconArrowRight size={16} className="shrink-0 text-muted-foreground" />
+          </Pressable>
+          <ul
+            ref={edges.ref}
+            onScroll={edges.onScroll}
+            style={edges.style}
+            className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
+          >
+            <MotionRows>
+              {lines.map((line) => (
+                <RoutineMark key={line.routine.id} line={line} locked={ahead} onToggle={toggle} />
+              ))}
+              {/* the last of the line, after the last circle: the circles have all the width, and the end that has more is faded */}
+              {restable && (
+                <MotionRow key="rest" className="shrink-0">
+                  <Button
+                    {...openerProps(REST_OPENER)}
+                    variant="ghost"
+                    size="touch"
+                    className="px-3 text-label text-muted-foreground"
+                    onClick={() => leaveFor(REST_OPENER, onRest)}
+                  >
+                    {m.routine_rest_strip()}
+                  </Button>
+                </MotionRow>
+              )}
+            </MotionRows>
+          </ul>
+        </div>
+        {ahead && (
+          <p className={`${NOTE} text-caption text-muted-foreground`}>{m.routine_ahead_note()}</p>
+        )}
+        <RefusalLines messages={reasons} />
+        <ConfirmDialog
+          open={erasing !== undefined}
+          onOpenChange={(open) => !open && setErasing(undefined)}
+          title={m.routine_offplan_title()}
+          detail={m.routine_offplan_detail()}
+          actions={[
+            {
+              label: m.routine_offplan_erase(),
+              onClick: () => {
+                if (erasing !== undefined) void actions.unstick(erasing);
+                setErasing(undefined);
+              },
             },
-          },
-        ]}
-        cancelLabel={m.common_cancel()}
-      />
-    </div>
+          ]}
+          cancelLabel={m.common_cancel()}
+        />
+      </div>
+    );
+  };
+  const state = unread
+    ? "error"
+    : status === "pending"
+      ? "pending"
+      : listedRoutines(data).length === 0
+        ? "new"
+        : lines.length > 0 && "routines";
+  return (
+    <Fade face={state} fit>
+      {body()}
+    </Fade>
   );
 }
 

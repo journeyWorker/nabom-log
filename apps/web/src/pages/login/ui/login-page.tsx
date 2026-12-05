@@ -1,3 +1,4 @@
+import { ImageFade } from "~/shared/ui/motion/index.ts";
 import { lazy, Suspense } from "react";
 import { useLogoutWaiting } from "~/shared/auth/index.ts";
 import { characters } from "~/shared/brand/index.ts";
@@ -58,7 +59,7 @@ export function LoginPage({
       {/* Avara's login-form (minimal), the Google button alone: the two people come in with Google only (no address, no password) */}
       <Card className="w-full items-center gap-6 px-6 py-8">
         {/* the file's own size: the picture's place is held before it is loaded, so the title does not move when it comes */}
-        <img
+        <ImageFade
           src={characters.ttottungi.sit}
           width={250}
           height={256}

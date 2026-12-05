@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import { DEFAULT_EMOTION_MAP, type EmotionState } from "@nabom/domain";
 import { EmotionFace, emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
@@ -107,98 +108,101 @@ export function EmotionForm({
     onDeleted();
   };
 
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
-
-  return (
-    <form
-      noValidate
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (changed) void save();
-      }}
-      className="flex flex-col gap-3"
-    >
-      {/* the face that is changed, over its name: what the form is about is seen, and an emoji typed below is seen on it (C-10 of the design review of 2026.12.02-7) */}
-      {emotion !== undefined && (
-        <div className="flex justify-center">
-          <EmotionFace
-            emotion={{ ...emotion, emoji: ownEmoji ? emoji : emotion.emoji }}
-            size={64}
-            decorative
-          />
-        </div>
-      )}
-      <TextField
-        label={m.record_name_label()}
-        note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-        value={name}
-        onValueChange={(next) => draft.patch({ name: next })}
-        error={nameError === undefined ? undefined : nameError()}
-        autoFocus={emotion === undefined}
-      />
-      {ownEmoji && (
-        <TextField
-          label={m.record_emoji_label()}
-          value={emoji}
-          onValueChange={(next) => draft.patch({ emoji: next })}
-          error={emojiError === undefined ? undefined : emojiError()}
-        />
-      )}
-      {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
-      <SaveSlot show={changed} gap={3}>
-        <Button type="submit" size="primary" className="w-full">
-          {m.common_save()}
-        </Button>
-      </SaveSlot>
-      {emotion !== undefined && (
-        <Button
-          variant="outline"
-          size="touch"
-          className="w-full"
-          onClick={() => void toggleHidden()}
-        >
-          {emotion.hidden ? m.record_show() : m.record_hide()}
-        </Button>
-      )}
-      {/* the one act of this screen that cannot be undone, so the red word as a plan's 삭제 (a face the app gives is only hidden) */}
-      {emotion !== undefined && !DEFAULT_EMOTION_MAP.has(emotion.id) && (
-        <Button
-          variant="destructive-text"
-          size="touch"
-          className="w-full"
-          onClick={() => setDeleting(true)}
-        >
-          {m.common_delete()}
-        </Button>
-      )}
-      <Button
-        variant="ghost"
-        size="touch"
-        className="w-full"
-        onClick={() => {
-          draft.discard();
-          onBack();
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    body = (
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (changed) void save();
         }}
+        className="flex flex-col gap-3"
       >
-        {m.common_cancel()}
-      </Button>
-      {ask}
-      {emotion !== undefined && (
-        <ConfirmDialog
-          open={deleting}
-          onOpenChange={setDeleting}
-          title={m.record_delete_title({ name: emotion.name })}
-          detail={m.record_delete_detail()}
-          actions={[
-            {
-              label: m.common_delete(),
-              pending: removing,
-              onClick: () => void remove(),
-            },
-          ]}
-          cancelLabel={m.common_cancel()}
+        {/* the face that is changed, over its name: what the form is about is seen, and an emoji typed below is seen on it (C-10 of the design review of 2026.12.02-7) */}
+        {emotion !== undefined && (
+          <div className="flex justify-center">
+            <EmotionFace
+              emotion={{ ...emotion, emoji: ownEmoji ? emoji : emotion.emoji }}
+              size={64}
+              decorative
+            />
+          </div>
+        )}
+        <TextField
+          label={m.record_name_label()}
+          note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+          value={name}
+          onValueChange={(next) => draft.patch({ name: next })}
+          error={nameError === undefined ? undefined : nameError()}
+          autoFocus={emotion === undefined}
         />
-      )}
-    </form>
-  );
+        {ownEmoji && (
+          <TextField
+            label={m.record_emoji_label()}
+            value={emoji}
+            onValueChange={(next) => draft.patch({ emoji: next })}
+            error={emojiError === undefined ? undefined : emojiError()}
+          />
+        )}
+        {/* the place is held while nothing is changed: what is under it does not move when 저장 comes */}
+        <SaveSlot show={changed} gap={3}>
+          <Button type="submit" size="primary" className="w-full">
+            {m.common_save()}
+          </Button>
+        </SaveSlot>
+        {emotion !== undefined && (
+          <Button
+            variant="outline"
+            size="touch"
+            className="w-full"
+            onClick={() => void toggleHidden()}
+          >
+            {emotion.hidden ? m.record_show() : m.record_hide()}
+          </Button>
+        )}
+        {/* the one act of this screen that cannot be undone, so the red word as a plan's 삭제 (a face the app gives is only hidden) */}
+        {emotion !== undefined && !DEFAULT_EMOTION_MAP.has(emotion.id) && (
+          <Button
+            variant="destructive-text"
+            size="touch"
+            className="w-full"
+            onClick={() => setDeleting(true)}
+          >
+            {m.common_delete()}
+          </Button>
+        )}
+        <Button
+          variant="ghost"
+          size="touch"
+          className="w-full"
+          onClick={() => {
+            draft.discard();
+            onBack();
+          }}
+        >
+          {m.common_cancel()}
+        </Button>
+        {ask}
+        {emotion !== undefined && (
+          <ConfirmDialog
+            open={deleting}
+            onOpenChange={setDeleting}
+            title={m.record_delete_title({ name: emotion.name })}
+            detail={m.record_delete_detail()}
+            actions={[
+              {
+                label: m.common_delete(),
+                pending: removing,
+                onClick: () => void remove(),
+              },
+            ]}
+            cancelLabel={m.common_cancel()}
+          />
+        )}
+      </form>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "../lib/classes/index.ts";
-import { DURATIONS, EASING } from "./motion/tokens.ts";
+import { Fade } from "./motion/fade.tsx";
 
 /** How far a step comes in from the side (Avara's is 45px). */
 const SLIDE_PX = 24;
@@ -59,10 +59,8 @@ export function StepperDots({
 }
 
 /**
- * The body of Avara's `stepper` (`StepperContent`): the step that comes is drawn in place of the one before, and slides in
- * 24px from the right when it is a step on (`next`), from the left when it is a step back, in 200ms with the curve of what
- * comes in (Web Animations, as Avara's). Only the body moves: the head and the foot stand still. The first step is drawn
- * where it is; with reduced motion every step is.
+ * The step that comes in from one side hands off to the one leaving from the other. The head and foot stand still.
+ * A first step is already in place; reduced motion fades without sliding.
  */
 export function StepperContent({
   step,
@@ -77,34 +75,18 @@ export function StepperContent({
   readonly className?: string;
   readonly children: ReactNode;
 }) {
-  const box = useRef<HTMLDivElement>(null);
-  const before = useRef({ step, at });
-  useLayoutEffect(() => {
-    const was = before.current;
-    before.current = { step, at };
-    const child = box.current?.firstElementChild;
-    if (was.step === step || child === null || child === undefined) return;
-    if (typeof child.animate !== "function") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const from = (at >= was.at ? 1 : -1) * SLIDE_PX;
-    const run = child.animate(
-      [
-        { transform: `translateX(${from}px)`, opacity: 0 },
-        { transform: "translateX(0)", opacity: 1 },
-      ],
-      { duration: DURATIONS.base * 1000, easing: EASING.enter },
-    );
-    return () => run.cancel();
-  }, [step, at]);
+  const [previous, setPrevious] = useState({ step, at, slide: 0 });
+  const slide = previous.step === step ? previous.slide : at >= previous.at ? SLIDE_PX : -SLIDE_PX;
+  if (previous.step !== step) setPrevious({ step, at, slide });
   return (
-    <div
-      ref={box}
-      data-slot="stepper-content"
-      className={cn("relative flex overflow-x-clip", className)}
-    >
-      <div key={step} className="flex min-w-0 flex-1 flex-col">
+    <div data-slot="stepper-content" className={cn("relative flex overflow-x-clip", className)}>
+      <Fade
+        face={step}
+        slide={slide}
+        className="flex min-w-0 flex-1 [&>div]:flex [&>div]:min-w-0 [&>div]:flex-1 [&>div]:flex-col"
+      >
         {children}
-      </div>
+      </Fade>
     </div>
   );
 }

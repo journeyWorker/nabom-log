@@ -1,3 +1,4 @@
+import { DURATIONS, EASES, ImageFade } from "~/shared/ui/motion/index.ts";
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useLayoutEffect } from "react";
 import { characters } from "~/shared/brand/index.ts";
@@ -26,13 +27,21 @@ function Visit() {
     <motion.div
       ref={scope}
       aria-hidden
-      style={reduce ? undefined : { opacity: 0 }}
-      exit={
-        reduce ? undefined : { opacity: 0, y: 4, transition: { duration: 0.1, ease: "easeIn" } }
+      initial={reduce ? { opacity: 0 } : false}
+      animate={
+        reduce
+          ? { opacity: 1, transition: { duration: DURATIONS.fast, ease: EASES.enter } }
+          : undefined
       }
+      style={reduce ? undefined : { opacity: 0 }}
+      exit={{
+        opacity: 0,
+        ...(reduce ? {} : { y: 4 }),
+        transition: { duration: DURATIONS.instant, ease: EASES.exit },
+      }}
       className="pointer-events-none absolute -top-5 right-16 origin-bottom"
     >
-      <img src={characters.ttongguri.wave} alt="" className="h-14 w-auto" />
+      <ImageFade src={characters.ttongguri.wave} alt="" className="h-14 w-auto" />
     </motion.div>
   );
 }

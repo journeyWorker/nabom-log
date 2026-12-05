@@ -1,45 +1,26 @@
-import { AnimatePresence, motion } from "motion/react";
-import { Children, isValidElement, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
+import type { ReactNode, Ref } from "react";
 import { useReducedMotion } from "./reduced-motion.ts";
+import { DURATIONS, EASES } from "./tokens.ts";
 
-const keysOf = (children: ReactNode): ReadonlyArray<string> =>
-  Children.toArray(children).flatMap((child) =>
-    isValidElement(child) && child.key !== null ? [child.key] : [],
-  );
-
-/**
- * The rows of a list that moves (`MotionRow`s): one that leaves folds shut where it was while the others stay. When
- * every row is replaced at once (the list read again came back under other ids, or the copy the device kept gave way
- * to the server's) there is nothing of the old list left to fold: it is swapped for the new one in the same frame, so
- * the two are never on the page together.
- */
+/** During a replacement, old rows leave the layout and fade while their replacements take their places. */
 export function MotionRows({ children }: { readonly children: ReactNode }) {
-  const keys = keysOf(children);
-  const [shown, setShown] = useState({ keys, generation: 0 });
-  if (shown.keys.join("\n") !== keys.join("\n")) {
-    const replaced =
-      shown.keys.length > 0 && keys.length > 0 && !keys.some((key) => shown.keys.includes(key));
-    setShown({ keys, generation: shown.generation + (replaced ? 1 : 0) });
-  }
   return (
-    <AnimatePresence initial={false} key={shown.generation}>
+    <AnimatePresence initial={false} mode="popLayout">
       {children}
     </AnimatePresence>
   );
 }
 
-/**
- * A row of a list that moves: when rows change places (위로, 아래로) each one slides to its new place in 150ms
- * ease-out, so two rows are seen to trade; a row that is taken away folds shut in 100ms ease-in. Put the rows in a
- * `MotionRows` for the leaving. Only transform and opacity move while a row slides (the fold is the one place
- * size is animated: a line leaving where it is). Reduced motion: the rows just change.
- */
+/** New and removed rows fade. Neighbors slide to their new places after a removed row leaves layout. */
 export function MotionRow({
   children,
   className,
   slides = 0.15,
   moves,
+  ref,
 }: {
+  readonly ref?: Ref<HTMLLIElement>;
   readonly children: ReactNode;
   readonly className?: string;
   /** The length of the slide in seconds (the day's rows: 180ms when one is added, 250ms when one goes to its new time). */
@@ -48,16 +29,23 @@ export function MotionRow({
   readonly moves?: number;
 }) {
   const reduce = useReducedMotion();
+  const present = useIsPresent();
   return (
     <motion.li
+      ref={ref}
+      inert={!present}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
+      }}
       layout={reduce ? false : "position"}
       layoutDependency={moves}
-      transition={{ layout: { duration: slides, ease: "easeOut" } }}
+      transition={{ layout: { duration: slides, ease: EASES.enter } }}
       exit={{
-        height: 0,
         opacity: 0,
         overflow: "hidden",
-        transition: { duration: reduce ? 0 : 0.1, ease: "easeIn" },
+        transition: { duration: DURATIONS.instant, ease: EASES.exit },
       }}
       className={className}
     >

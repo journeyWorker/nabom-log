@@ -30,7 +30,7 @@ export function MemoField({
         inTile
       />
       {/* the reading of the addresses comes as they are typed: it gives the fields under it room in 200ms and gives it back (D40) */}
-      <Collapse show={links.length > 0} opens={0.2} closes={0.2}>
+      <Collapse show={links.length > 0} duration="base">
         <ul aria-label={m.day_memo_links()} className="flex flex-col">
           {links.map((address) => (
             <li key={address}>

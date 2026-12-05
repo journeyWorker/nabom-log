@@ -7,7 +7,7 @@ import { IconPen } from "~/shared/ui/art/index.ts";
 import { useLandscapeWindow, useWindowClass } from "~/shared/lib/window/index.ts";
 import { Button, ChoiceCard, ChoiceGroup, Pressable } from "~/shared/ui/index.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
-import { useReducedMotion } from "~/shared/ui/motion/index.ts";
+import { DURATIONS, EASES, Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** How far the big face is dragged sideways, in px, before the next or the one before comes. */
 const DRAG_TURN = 48;
@@ -79,19 +79,21 @@ export function MoodStep({
   }, [pressed, reduce, animate, scope]);
 
   if (current === undefined) return null;
-  const clear = onClear !== undefined && (
-    <Button
-      variant="ghost"
-      size="touch"
-      className={
-        side
-          ? "px-3 text-label text-muted-foreground"
-          : "col-start-3 justify-self-end px-3 text-label text-muted-foreground"
-      }
-      onClick={onClear}
+  const clear = (
+    <Fade
+      inline
+      face={onClear !== undefined && "clear"}
+      className={side ? undefined : "col-start-3 justify-self-end"}
     >
-      {m.record_unchoose()}
-    </Button>
+      <Button
+        variant="ghost"
+        size="touch"
+        className="px-3 text-label text-muted-foreground"
+        onClick={onClear}
+      >
+        {m.record_unchoose()}
+      </Button>
+    </Fade>
   );
   const turn = (by: -1 | 1): void => {
     const to = choices[index + by];
@@ -136,45 +138,52 @@ export function MoodStep({
             className="flex size-(--tile) items-center justify-center rounded-group transition-colors duration-200 motion-reduce:transition-none"
           >
             <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
-              {/* the face that goes fades out over the one that comes in 200ms, as the tile's colour changes (C-16 of the
-                design review of 2026.12.02-7): the two stand in one cell of a grid while they cross. With motion reduced
-                the one face is drawn anew with the new emotion in the same frame, whole: no frame of an empty tile (C-23) */}
+              {/* Keep both faces in the same grid cell until the older face has faded. */}
               <span ref={scope} className="grid">
-                {reduce ? (
-                  <span className="col-start-1 row-start-1 block">
-                    <EmotionFace emotion={current} size={160} decorative className={FACE_IN_TILE} />
-                  </span>
-                ) : (
-                  <AnimatePresence>
-                    <motion.span
-                      key={current.id}
-                      initial={{ scale: 0.82, opacity: 0 }}
-                      animate={{
-                        scale: 1,
-                        opacity: 1,
-                        transition: {
-                          scale: { type: "spring", stiffness: 420, damping: 22 },
-                          opacity: { duration: 0.2, ease: "easeOut" },
+                <AnimatePresence initial={false}>
+                  <motion.span
+                    key={current.id}
+                    initial={reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0 }}
+                    animate={{
+                      ...(reduce ? {} : { scale: 1 }),
+                      opacity: 1,
+                      transition: {
+                        ...(reduce
+                          ? {}
+                          : { scale: { type: "spring", stiffness: 420, damping: 22 } }),
+                        opacity: {
+                          duration: reduce ? DURATIONS.fast : DURATIONS.base,
+                          ease: EASES.enter,
                         },
-                      }}
-                      exit={{ opacity: 0, transition: { duration: 0.2, ease: "easeIn" } }}
-                      className="col-start-1 row-start-1 block"
+                      },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      transition: {
+                        duration: reduce ? DURATIONS.instant : DURATIONS.fast,
+                        ease: EASES.exit,
+                      },
+                    }}
+                    className="col-start-1 row-start-1 block"
+                  >
+                    <motion.span
+                      animate={reduce ? { scale: 1 } : { scale: [1, 1.04, 1] }}
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : { duration: 4, repeat: Infinity, ease: "easeInOut" }
+                      }
+                      className="block"
                     >
-                      <motion.span
-                        animate={{ scale: [1, 1.04, 1] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                        className="block"
-                      >
-                        <EmotionFace
-                          emotion={current}
-                          size={160}
-                          decorative
-                          className={FACE_IN_TILE}
-                        />
-                      </motion.span>
+                      <EmotionFace
+                        emotion={current}
+                        size={160}
+                        decorative
+                        className={FACE_IN_TILE}
+                      />
                     </motion.span>
-                  </AnimatePresence>
-                )}
+                  </motion.span>
+                </AnimatePresence>
               </span>
             </motion.span>
           </div>
@@ -187,9 +196,11 @@ export function MoodStep({
               : "grid min-h-target w-full grid-cols-[1fr_minmax(0,2fr)_1fr] items-center gap-2"
           }
         >
-          <p aria-hidden className="col-start-2 text-center text-title font-bold">
-            <EmotionName name={current.name} />
-          </p>
+          <Fade inline face={current.id} className="col-start-2 text-center text-title font-bold">
+            <span aria-hidden>
+              <EmotionName name={current.name} />
+            </span>
+          </Fade>
           {clear}
         </div>
       </div>

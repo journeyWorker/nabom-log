@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+import { MotionRow } from "~/shared/ui/motion/index.ts";
 import type { RoutineColor } from "@nabom/domain";
 import type { StripLine } from "../model/derive.ts";
 import { RoutineDot } from "./routine-sticker.tsx";
@@ -65,7 +67,9 @@ export function RoutineMark({
   line,
   locked,
   onToggle,
+  ref,
 }: {
+  readonly ref?: Ref<HTMLLIElement>;
   readonly line: StripLine;
   /** The day has not come: nothing is stuck. */
   readonly locked: boolean;
@@ -80,7 +84,7 @@ export function RoutineMark({
       ? m.routine_row_ahead({ name: routine.name })
       : (stuck ? m.routine_row_done : m.routine_row_open)({ name: routine.name });
   return (
-    <li className="shrink-0">
+    <MotionRow ref={ref} className="shrink-0">
       <Pressable
         aria-label={label}
         disabled={locked || resting}
@@ -120,6 +124,6 @@ export function RoutineMark({
           {routine.name}
         </span>
       </Pressable>
-    </li>
+    </MotionRow>
   );
 }

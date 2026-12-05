@@ -1,3 +1,4 @@
+import { Fade, ImageFade, MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { hasPlanCounts, PlanCountLine, type MomentsResult } from "~/entities/insight/index.ts";
 import { EmotionFace } from "~/entities/day-record/index.ts";
@@ -52,15 +53,6 @@ export function MonthCards({
   useStaleMark(unread ? undefined : lastSeen);
   const before = useStepFrom(month, insightStatus === "pending" ? undefined : insight?.routines);
 
-  if (unread)
-    return (
-      <ErrorState
-        title={m.growth_card_load_title()}
-        detail={m.growth_card_load_detail()}
-        onRetry={retry}
-      />
-    );
-
   /* a routine whose name could not be read is not drawn: a bar without its name says nothing */
   const routineRows = (insight?.routines ?? []).filter((row) => routines.byId.has(row.routineId));
   /* an emotion whose name is still not known after the list was read again is not drawn: a circle without its name says nothing */
@@ -84,82 +76,137 @@ export function MonthCards({
     !moodsNaming &&
     recovered.length === 0;
 
-  if (nothing)
-    return (
-      <EmptyStart
-        picture={<img src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
-        line={m.growth_empty()}
-        start={
-          month === monthOf(todayOf())
-            ? { label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }
-            : {
-                label: m.growth_this_month(),
-                /* the button goes with the month it stood in: the focus is put on the name of the month it opened, where a reader goes on from (C-17 of the design review of 2026.12.02-7) */
-                onClick: () =>
-                  void navigate({ to: "/growth" }).then(() =>
-                    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }),
-                  ),
-              }
-        }
-        /* it stands where a month's first card does: the cards have no room above them (C-14 of the design review of 2026.12.02-7) */
-        className="mt-0"
-      />
-    );
+  const body = () => {
+    if (unread)
+      return (
+        <ErrorState
+          title={m.growth_card_load_title()}
+          detail={m.growth_card_load_detail()}
+          onRetry={retry}
+        />
+      );
 
+    if (nothing)
+      return (
+        <EmptyStart
+          picture={<ImageFade src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
+          line={m.growth_empty()}
+          start={
+            month === monthOf(todayOf())
+              ? { label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }
+              : {
+                  label: m.growth_this_month(),
+                  /* the button goes with the month it stood in: the focus is put on the name of the month it opened, where a reader goes on from (C-17 of the design review of 2026.12.02-7) */
+                  onClick: () =>
+                    void navigate({ to: "/growth" }).then(() =>
+                      document
+                        .querySelector<HTMLElement>("main h1")
+                        ?.focus({ preventScroll: true }),
+                    ),
+                }
+          }
+          /* it stands where a month's first card does: the cards have no room above them (C-14 of the design review of 2026.12.02-7) */
+          className="mt-0"
+        />
+      );
+
+    return (
+      <div className="flex flex-col gap-3 px-page" aria-busy={!loaded}>
+        <Fade
+          face={(!loaded || (insight !== undefined && hasPlanCounts(insight))) && "plans"}
+          fit
+          className="-mb-3 [&>div]:pb-3"
+        >
+          {(!loaded || (insight !== undefined && hasPlanCounts(insight))) && (
+            <Card
+              title={m.growth_card_plans()}
+              pending={insightStatus === "pending"}
+              placeholder="h-7"
+            >
+              {insight !== undefined && <PlanCountLine counts={insight} />}
+            </Card>
+          )}
+        </Fade>
+        <Fade
+          face={(!loaded || routineRows.length > 0 || routinesNaming) && "routines"}
+          fit
+          className="-mb-3 [&>div]:pb-3"
+        >
+          {(!loaded || routineRows.length > 0 || routinesNaming) && (
+            <Card
+              title={m.growth_card_routines()}
+              pending={
+                insightStatus === "pending" || routines.status === "pending" || routinesNaming
+              }
+              placeholder="h-66"
+              onOpen={() => void navigate({ to: "/routines" })}
+            >
+              <RoutineBars
+                month={month}
+                rows={routineRows}
+                before={before}
+                routines={routines.byId}
+              />
+            </Card>
+          )}
+        </Fade>
+        <Fade
+          face={(!loaded || moodsNaming || moodRows.length > 0) && "moods"}
+          fit
+          className="-mb-3 [&>div]:pb-3"
+        >
+          {(!loaded || moodsNaming || moodRows.length > 0) && (
+            <Card
+              title={m.growth_card_moods()}
+              pending={insightStatus === "pending" || emotions.status === "pending" || moodsNaming}
+              placeholder="h-75"
+            >
+              <ul className="flex flex-wrap gap-x-3 gap-y-3">
+                <MotionRows>
+                  {moodRows.map(({ emotion, days }) => (
+                    <MotionRow key={emotion.id} className="flex w-16 flex-col items-center gap-1">
+                      <EmotionFace emotion={emotion} size={44} />
+                      {/* one line cut when long (app.design.15): the word-boundary wrap of EmotionName has no use here */}
+                      <span className="w-full truncate text-center text-label">{emotion.name}</span>
+                      <span className="tabular text-label text-muted-foreground">
+                        {m.growth_mood_days({ days })}
+                      </span>
+                    </MotionRow>
+                  ))}
+                </MotionRows>
+              </ul>
+            </Card>
+          )}
+        </Fade>
+        <Fade face={recovered.length > 0 && "recovered"} fit>
+          {recovered.length > 0 && (
+            <Card title={m.growth_card_recovered()} pending={false} placeholder="h-12">
+              <ul className="flex flex-col">
+                <MotionRows>
+                  {recovered.map((entry) => (
+                    <MotionRow
+                      key={entry.key}
+                      className="flex min-h-row items-center justify-between gap-3 border-b border-border last:border-b-0"
+                    >
+                      <span className="line-clamp-2 min-w-0 break-words text-body">
+                        {entry.title}
+                      </span>
+                      <span className="tabular shrink-0 text-label text-muted-foreground">
+                        {m.growth_recovered_row({ day: formatShort(entry.doneOn ?? "") })}
+                      </span>
+                    </MotionRow>
+                  ))}
+                </MotionRows>
+              </ul>
+            </Card>
+          )}
+        </Fade>
+      </div>
+    );
+  };
   return (
-    <div className="flex flex-col gap-3 px-page" aria-busy={!loaded}>
-      {(!loaded || (insight !== undefined && hasPlanCounts(insight))) && (
-        <Card title={m.growth_card_plans()} pending={insightStatus === "pending"} placeholder="h-7">
-          {insight !== undefined && <PlanCountLine counts={insight} />}
-        </Card>
-      )}
-      {(!loaded || routineRows.length > 0 || routinesNaming) && (
-        <Card
-          title={m.growth_card_routines()}
-          pending={insightStatus === "pending" || routines.status === "pending" || routinesNaming}
-          placeholder="h-66"
-          onOpen={() => void navigate({ to: "/routines" })}
-        >
-          <RoutineBars month={month} rows={routineRows} before={before} routines={routines.byId} />
-        </Card>
-      )}
-      {(!loaded || moodsNaming || moodRows.length > 0) && (
-        <Card
-          title={m.growth_card_moods()}
-          pending={insightStatus === "pending" || emotions.status === "pending" || moodsNaming}
-          placeholder="h-75"
-        >
-          <ul className="flex flex-wrap gap-x-3 gap-y-3">
-            {moodRows.map(({ emotion, days }) => (
-              <li key={emotion.id} className="flex w-16 flex-col items-center gap-1">
-                <EmotionFace emotion={emotion} size={44} />
-                {/* one line cut when long (app.design.15): the word-boundary wrap of EmotionName has no use here */}
-                <span className="w-full truncate text-center text-label">{emotion.name}</span>
-                <span className="tabular text-label text-muted-foreground">
-                  {m.growth_mood_days({ days })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-      {recovered.length > 0 && (
-        <Card title={m.growth_card_recovered()} pending={false} placeholder="h-12">
-          <ul className="flex flex-col">
-            {recovered.map((entry) => (
-              <li
-                key={entry.key}
-                className="flex min-h-row items-center justify-between gap-3 border-b border-border last:border-b-0"
-              >
-                <span className="line-clamp-2 min-w-0 break-words text-body">{entry.title}</span>
-                <span className="tabular shrink-0 text-label text-muted-foreground">
-                  {m.growth_recovered_row({ day: formatShort(entry.doneOn ?? "") })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-    </div>
+    <Fade fit face={unread ? "error" : nothing ? "empty" : "cards"}>
+      {body()}
+    </Fade>
   );
 }

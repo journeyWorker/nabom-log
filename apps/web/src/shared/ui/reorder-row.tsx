@@ -3,6 +3,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type Ref,
   type RefObject,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -12,7 +13,7 @@ import { cn } from "../lib/classes/index.ts";
 import { ESCAPE_RANK, holdSelection, useEscape } from "../lib/window/index.ts";
 import { IconArrowDown, IconArrowUp } from "./art/index.ts";
 import { IconButton } from "./icon-button.tsx";
-import { SPRINGS } from "./motion/tokens.ts";
+import { DURATIONS, EASES, SPRINGS } from "./motion/tokens.ts";
 import { useReducedMotion } from "./motion/index.ts";
 
 /** The handle's six dots: what says a row can be carried. Drawn in the ink of quiet words. */
@@ -71,7 +72,9 @@ export function Row<T>({
   onDrop,
   onOut,
   children,
+  ref,
 }: {
+  readonly ref?: Ref<HTMLLIElement>;
   readonly id: string;
   readonly item: T;
   readonly name: string;
@@ -137,7 +140,20 @@ export function Row<T>({
   };
   return (
     <Reorder.Item
-      ref={row}
+      ref={(element: HTMLLIElement | null) => {
+        row.current = element;
+        if (typeof ref === "function") return ref(element);
+        if (ref != null) ref.current = element;
+      }}
+      inert={!present}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: out ? 0 : 1,
+        transition: {
+          duration: out ? DURATIONS.instant : DURATIONS.fast,
+          ease: out ? EASES.exit : EASES.enter,
+        },
+      }}
       value={id}
       dragListener={false}
       dragControls={controls}
@@ -182,10 +198,10 @@ export function Row<T>({
       whileDrag={{ scale: 1.02 }}
       transition={SPRINGS.settle}
       exit={{
-        height: 0,
+        ...(reduce || traded ? {} : { height: 0 }),
         opacity: 0,
         overflow: "hidden",
-        transition: { duration: reduce || traded ? 0 : 0.1, ease: "easeIn" },
+        transition: { duration: DURATIONS.instant, ease: EASES.exit },
       }}
       data-slot="reorder-row"
       data-name={name}
@@ -196,9 +212,6 @@ export function Row<T>({
         "relative flex items-center bg-background transition-shadow duration-instant",
         className,
         lifted && "z-10 rounded-control bg-card shadow-overlay",
-        /* out of the list the screen draws the row under the finger: here it is not seen */
-        out && "opacity-0",
-        traded && "absolute inset-x-0 opacity-0",
       )}
     >
       {fixed ? (

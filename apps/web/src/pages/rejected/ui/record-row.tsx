@@ -1,3 +1,5 @@
+import { ImageFade } from "~/shared/ui/motion/index.ts";
+import type { Ref } from "react";
 import { useEffect, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
@@ -19,7 +21,7 @@ function Thumbnail({ blob }: { readonly blob: Blob }) {
   return url === undefined ? (
     <span aria-hidden className="size-14 shrink-0 rounded-chip bg-muted" />
   ) : (
-    <img src={url} alt="" className="size-14 shrink-0 rounded-chip object-cover" />
+    <ImageFade src={url} alt="" className="size-14 shrink-0 rounded-chip object-cover" />
   );
 }
 
@@ -33,7 +35,9 @@ function Thumbnail({ blob }: { readonly blob: Blob }) {
 export function RecordRow({
   view,
   actions,
+  ref,
 }: {
+  readonly ref?: Ref<HTMLLIElement>;
   readonly view: RecordView;
   /** What can be done with the record; a record waiting to go has none. */
   readonly actions?: {
@@ -47,7 +51,7 @@ export function RecordRow({
   const deleteFirst =
     viewed === undefined && view.sendAgain === undefined && view.text === undefined;
   return (
-    <MotionRow>
+    <MotionRow ref={ref}>
       <div className="pb-3">
         <div className="flex flex-col gap-3 rounded-surface border border-border bg-card p-4">
           <div className="flex items-start gap-3">

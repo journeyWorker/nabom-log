@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
@@ -34,22 +35,29 @@ const saidOf = (band: RainBand): string => {
 export function RainBands({ date }: { readonly date: LocalDate }) {
   const bands = useRainBands(date);
   const start = useDayStart() * 60;
-  if (bands.length === 0) return null;
   return (
     <div data-slot="rain-bands" className="pointer-events-none absolute inset-y-0 left-12 w-1.5">
-      {bands.map((band) => (
-        <span
-          key={`${band.start}-${band.kind}`}
-          data-kind={band.kind}
-          style={{
-            top: `${((band.start - start) / DAY_MINUTES) * 100}%`,
-            height: `${((band.end - band.start) / DAY_MINUTES) * 100}%`,
-          }}
-          className="absolute inset-x-0 rounded-full bg-info-foreground/45"
-        >
-          <span className="sr-only">{saidOf(band)}</span>
-        </span>
-      ))}
+      <Fade
+        face={
+          bands.length > 0 &&
+          bands.map(({ start, end, kind }) => `${start}-${end}-${kind}`).join(",")
+        }
+        className="size-full [&>div]:size-full"
+      >
+        {bands.map((band) => (
+          <span
+            key={`${band.start}-${band.kind}`}
+            data-kind={band.kind}
+            style={{
+              top: `${((band.start - start) / DAY_MINUTES) * 100}%`,
+              height: `${((band.end - band.start) / DAY_MINUTES) * 100}%`,
+            }}
+            className="absolute inset-x-0 rounded-full bg-info-foreground/45"
+          >
+            <span className="sr-only">{saidOf(band)}</span>
+          </span>
+        ))}
+      </Fade>
     </div>
   );
 }

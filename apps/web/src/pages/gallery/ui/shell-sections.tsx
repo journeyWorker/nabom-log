@@ -1,3 +1,4 @@
+import { ImageFade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import { characters } from "~/shared/brand/index.ts";
 import { IconArrowRight, IconClose } from "~/shared/ui/art/index.ts";
@@ -76,7 +77,7 @@ export function ShellSections() {
               <Alert
                 tone="brand"
                 media={
-                  <img
+                  <ImageFade
                     src={characters.ttottungi.wave}
                     alt=""
                     draggable={false}
@@ -132,7 +133,7 @@ export function ShellSections() {
         cells={{
           default: (
             <EmptyStart
-              picture={<img src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
+              picture={<ImageFade src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
               line="A month of days gathers here."
               start={{ label: "Write today", onClick: noop }}
               className="mx-0 my-0"
@@ -148,7 +149,7 @@ export function ShellSections() {
               <CardContent className="flex flex-col gap-1 pt-5">
                 <p className="text-title font-bold">All done today</p>
                 <p className="text-label text-muted-foreground">Three of three.</p>
-                <img src={characters.ttottungi.jump} alt="" className="h-20 w-auto" />
+                <ImageFade src={characters.ttottungi.jump} alt="" className="h-20 w-auto" />
               </CardContent>
               <CardFooter>
                 <Button size="touch" onClick={noop}>

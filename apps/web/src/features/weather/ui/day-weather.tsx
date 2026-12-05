@@ -5,6 +5,7 @@ import { dayView } from "../model/day-view.ts";
 import { useKoreanHour } from "../model/use-hour.ts";
 import { useHomeRegion } from "../model/use-home-region.ts";
 import { Skeleton } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useWeatherDays, useWeatherWaiting } from "../model/queries.ts";
 
 /**
@@ -18,24 +19,25 @@ export function DayWeather({ date }: { readonly date: LocalDate }) {
   const waiting = useWeatherWaiting();
   const hour = useKoreanHour();
   const day = days.get(date);
-  if (day === undefined)
-    return waiting ? (
-      <Skeleton aria-hidden data-slot="weather-waiting" className="h-5 w-16 rounded-chip" />
-    ) : null;
-  const view = dayView(day, date === todayOf(), hour);
-  if (view === undefined) return null;
+  const view = day === undefined ? undefined : dayView(day, date === todayOf(), hour);
   return (
-    <p className="flex min-w-0 items-baseline gap-2">
-      <span className="sr-only">{view.whole}</span>
-      <span aria-hidden className="tabular text-label font-bold whitespace-nowrap">
-        {view.headline}
-      </span>
-      {view.detail !== undefined && (
-        <span aria-hidden className="min-w-0 truncate text-caption text-muted-foreground">
-          {view.detail}
-        </span>
+    <Fade face={view !== undefined ? "weather" : day === undefined && waiting && "pending"}>
+      {view !== undefined ? (
+        <p className="flex min-w-0 items-baseline gap-2">
+          <span className="sr-only">{view.whole}</span>
+          <span aria-hidden className="tabular text-label font-bold whitespace-nowrap">
+            {view.headline}
+          </span>
+          {view.detail !== undefined && (
+            <span aria-hidden className="min-w-0 truncate text-caption text-muted-foreground">
+              {view.detail}
+            </span>
+          )}
+        </p>
+      ) : (
+        <Skeleton aria-hidden data-slot="weather-waiting" className="h-5 w-16 rounded-chip" />
       )}
-    </p>
+    </Fade>
   );
 }
 
@@ -46,13 +48,15 @@ export function DayWeather({ date }: { readonly date: LocalDate }) {
  */
 export function PickRegion() {
   const home = useHomeRegion();
-  if (!home.loaded || home.region !== undefined) return null;
+  const shown = home.loaded && home.region === undefined;
   return (
-    <Link
-      to="/settings/weather/region"
-      className="-my-2.5 flex h-11 shrink-0 items-center rounded-chip text-label font-medium whitespace-nowrap text-primary-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      {m.weather_pick_region()}
-    </Link>
+    <Fade inline face={shown && "pick"}>
+      <Link
+        to="/settings/weather/region"
+        className="-my-2.5 flex h-11 shrink-0 items-center rounded-chip text-label font-medium whitespace-nowrap text-primary-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {m.weather_pick_region()}
+      </Link>
+    </Fade>
   );
 }

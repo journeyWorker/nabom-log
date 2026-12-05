@@ -1,5 +1,5 @@
 import type { NavigateOptions } from "@tanstack/react-router";
-import { motion } from "motion/react";
+import { motion, useIsPresent } from "motion/react";
 import {
   createContext,
   useContext,
@@ -22,7 +22,7 @@ import {
 import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
-import { useReducedMotion } from "./motion/index.ts";
+import { DURATIONS, EASES, useReducedMotion } from "./motion/index.ts";
 
 /**
  * What the pages open now keep inert, with how many hold each (a page over a page): an element that was inert before
@@ -123,7 +123,8 @@ const FootContext = createContext<HTMLElement | null>(null);
  */
 export function PageFoot({ children }: { readonly children: ReactNode }) {
   const bar = useContext(FootContext);
-  return bar === null ? null : createPortal(children, bar);
+  const present = useIsPresent();
+  return bar === null || !present ? null : createPortal(children, bar);
 }
 
 /**
@@ -210,6 +211,7 @@ export function PageShell({
   readonly children: ReactNode;
 }) {
   const reduce = useReducedMotion();
+  const present = useIsPresent();
   const back = useBackTo(fallback);
   const { columns } = useWindowClass();
   const { height } = useVisibleArea();
@@ -225,8 +227,7 @@ export function PageShell({
 
   const leave = (): boolean => {
     if (ask.current?.() === true || beforeLeave?.() === true) return false;
-    if (reduce) back();
-    else setLeaving(true);
+    setLeaving(true);
     return true;
   };
 
@@ -245,33 +246,39 @@ export function PageShell({
   }, []);
 
   useEffect(() => {
-    if (layer.current === null || inline) return undefined;
+    if (layer.current === null || inline || !present) return undefined;
     const letGo = holdBehind(layer.current);
     return () => {
       letGo();
       if (document.activeElement === null || document.activeElement === document.body)
         giveBack.current(new Event("close"));
     };
-  }, [inline]);
+  }, [inline, present]);
 
   /* beside the screen's own page (from 600px) Esc leaves it as its × does, as Esc leaves a page that stands as a dialog
      (the app shell's): the keyboard alone gets out of it (J-7 of the design review of 2026.12.02-3). What is open over it
      (a sheet, a question), a carried row and a to-do in hand come first (the chain, D107) */
-  useEscape(ESCAPE_RANK.side, inline, () => {
+  useEscape(ESCAPE_RANK.side, inline && present, () => {
     if (stepBack?.() !== true) leave();
   });
   /* a page over the window (the whole screen on a phone, a dialog over the scrim from 600px, a place of its own like the
      look back) leaves with Esc as its head's way out leaves it (the whole page, not a step), asking first what would be
      lost: what is behind it is held, so it comes before all of that, the dialog under it included (one Esc, one level:
      J-7 of the design review of 2026.12.02-7 round 2, D107) */
-  useEscape(ESCAPE_RANK.layer, !inline, () => void leave());
+  useEscape(ESCAPE_RANK.layer, !inline && present, () => void leave());
 
   /* the body and the foot come in from the right and leave to it together */
   const slide = {
-    initial: reduce ? (false as const) : { x: inline ? "100%" : LAYER_SIDE },
+    initial: reduce ? { opacity: 0 } : { x: inline ? "100%" : LAYER_SIDE },
     animate: leaving
-      ? { x: inline ? "100%" : LAYER_SIDE, transition: { duration: 0.15, ease: "easeIn" as const } }
-      : { x: 0, transition: { duration: reduce ? 0 : 0.2, ease: "easeOut" as const } },
+      ? {
+          ...(reduce ? { opacity: 0 } : { x: inline ? "100%" : LAYER_SIDE }),
+          transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
+        }
+      : {
+          ...(reduce ? { opacity: 1 } : { x: 0 }),
+          transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
+        },
   };
 
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cx } from "../lib/classes/index.ts";
+import { Fade } from "./motion/fade.tsx";
 import { Skeleton } from "./skeleton.tsx";
 
 /** How long the place waits before it is drawn: what is read from this device answers in a few milliseconds, and a skeleton that came and went in them is a blink. */
@@ -16,5 +16,9 @@ export function LocalWait({ className }: { readonly className: string }) {
     const timer = setTimeout(() => setDrawn(true), DRAWN_AFTER_MS);
     return () => clearTimeout(timer);
   }, []);
-  return <Skeleton aria-hidden className={cx(className, !drawn && "invisible")} />;
+  return (
+    <Fade face={drawn && "waiting"} className={`${className} [&>div]:size-full`}>
+      <Skeleton aria-hidden className="size-full rounded-[inherit]" />
+    </Fade>
+  );
 }

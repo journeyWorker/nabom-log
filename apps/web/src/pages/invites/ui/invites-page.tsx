@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { Navigate, useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState } from "react";
@@ -44,7 +45,11 @@ export function InvitesPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: "/settings" })
         }
       />
-      <div className="flex flex-col gap-4 px-page pt-4">
+      <Fade
+        face={invites !== undefined ? "list" : isError ? "error" : "pending"}
+        fit
+        className="px-page pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+      >
         {invites === undefined && !isError && <Skeleton className="h-16" />}
         {invites === undefined && isError && (
           <ErrorState
@@ -80,7 +85,7 @@ export function InvitesPage() {
             </ul>
           </Card>
         )}
-      </div>
+      </Fade>
     </main>
   );
 }

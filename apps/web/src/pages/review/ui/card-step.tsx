@@ -1,3 +1,4 @@
+import { ImageFade } from "~/shared/ui/motion/index.ts";
 import type { EmotionState } from "@nabom/domain";
 import {
   EmotionFace,
@@ -52,7 +53,12 @@ export function CardStep({
     >
       {fresh && (
         <div className="flex w-full items-center gap-2">
-          <img src={characters.ttottungi.sit} alt="" draggable={false} className="h-12 w-auto" />
+          <ImageFade
+            src={characters.ttottungi.sit}
+            alt=""
+            draggable={false}
+            className="h-12 w-auto"
+          />
           <p className="text-body font-medium">{m.record_card_done()}</p>
         </div>
       )}

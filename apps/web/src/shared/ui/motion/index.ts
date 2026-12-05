@@ -2,6 +2,8 @@ export { Burst } from "./burst.tsx";
 export { PenArrowDraw } from "./pen-arrow.tsx";
 export { StickerPresence, StickerStick, tiltOf } from "./stick.tsx";
 export { Collapse } from "./collapse.tsx";
+export { Fade } from "./fade.tsx";
+export { ImageFade } from "./image-fade.tsx";
 export { Follow } from "./follow.tsx";
 export { MotionRow, MotionRows } from "./row.tsx";
 export { setFootCover, useFootCover } from "./foot-cover.ts";

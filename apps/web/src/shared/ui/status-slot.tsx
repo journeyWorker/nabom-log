@@ -14,6 +14,7 @@ import { cx } from "../lib/classes/index.ts";
 import { IconAlert, IconInfo, IconWifiOff } from "./art/index.ts";
 import { BottomSheet } from "./bottom-sheet.tsx";
 import { DrawerTitle } from "./bottom-sheet.tsx";
+import { Fade } from "./motion/fade.tsx";
 import { Button } from "./waiting-button.tsx";
 
 /**
@@ -166,40 +167,44 @@ export function StatusBubble() {
   const prompt = view?.prompt;
   const mine = seat?.top === id;
   return (
-    <span
+    <div
       data-slot="status-bubble-place"
       className="@container relative min-w-0 flex-1 self-stretch"
     >
-      {mine && prompt !== undefined && (
-        <button
-          type="button"
-          data-slot="status-prompt"
-          onClick={prompt.run}
-          className="absolute top-1/2 right-0 flex h-11 w-max max-w-full -translate-y-1/2 items-center gap-2 overflow-hidden rounded-full border border-border bg-card pr-4 pl-3 text-label text-foreground shadow-raised outline-none before:size-2 before:shrink-0 before:rounded-full before:bg-warning-mark before:content-[''] focus-visible:ring-2 focus-visible:ring-ring active:opacity-80 @max-[6.5rem]:hidden"
-        >
-          {/* the pill's still dot (drawn before the words), then the sentence where the head has room, the press always (a place under 6.5rem draws nothing: the slot and its sheet say it) */}
-          <span className="hidden @min-[17rem]:inline">{prompt.say}</span>
-          <span className="font-bold whitespace-nowrap underline underline-offset-2">
-            {prompt.press}
+      <Fade
+        face={!mine ? false : prompt !== undefined ? "prompt" : seat?.shown === true && "offline"}
+        className="size-full"
+      >
+        {prompt !== undefined ? (
+          <button
+            type="button"
+            data-slot="status-prompt"
+            onClick={prompt.run}
+            className="absolute top-1/2 right-0 flex h-11 w-max max-w-full -translate-y-1/2 items-center gap-2 overflow-hidden rounded-full border border-border bg-card pr-4 pl-3 text-label text-foreground shadow-raised outline-none before:size-2 before:shrink-0 before:rounded-full before:bg-warning-mark before:content-[''] focus-visible:ring-2 focus-visible:ring-ring active:opacity-80 @max-[6.5rem]:hidden"
+          >
+            {/* the pill's still dot (drawn before the words), then the sentence where the head has room, the press always (a place under 6.5rem draws nothing: the slot and its sheet say it) */}
+            <span className="hidden @min-[17rem]:inline">{prompt.say}</span>
+            <span className="font-bold whitespace-nowrap underline underline-offset-2">
+              {prompt.press}
+            </span>
+          </button>
+        ) : (
+          <span
+            role="status"
+            data-slot="status-bubble"
+            className="pointer-events-none absolute top-1/2 right-0 flex w-max max-w-full -translate-y-1/2 items-center overflow-hidden rounded-full border border-border bg-card pl-3 shadow-raised before:size-2 before:shrink-0 before:rounded-full before:bg-warning-mark before:content-[''] @max-[6.5rem]:sr-only"
+          >
+            {/* the pill's still dot (drawn before the words; no connection is not a going); the whole sentence where it fits, where the head has less room only its first words, whole (`연결이 없어요`), never a sentence cut in the middle: the rest is in the status sheet */}
+            <span className="hidden py-2 pr-4 pl-2 text-center text-label text-foreground @min-[17rem]:block">
+              {m.sync_offline_moment()}
+            </span>
+            <span className="block py-2 pr-3 pl-2 text-center text-label whitespace-nowrap text-foreground @min-[17rem]:hidden">
+              {m.sync_offline()}
+            </span>
           </span>
-        </button>
-      )}
-      {mine && prompt === undefined && seat?.shown === true && (
-        <span
-          role="status"
-          data-slot="status-bubble"
-          className="pointer-events-none absolute top-1/2 right-0 flex w-max max-w-full -translate-y-1/2 items-center overflow-hidden rounded-full border border-border bg-card pl-3 shadow-raised before:size-2 before:shrink-0 before:rounded-full before:bg-warning-mark before:content-[''] @max-[6.5rem]:sr-only"
-        >
-          {/* the pill's still dot (drawn before the words; no connection is not a going); the whole sentence where it fits, where the head has less room only its first words, whole (`연결이 없어요`), never a sentence cut in the middle: the rest is in the status sheet */}
-          <span className="hidden py-2 pr-4 pl-2 text-center text-label text-foreground @min-[17rem]:block">
-            {m.sync_offline_moment()}
-          </span>
-          <span className="block py-2 pr-3 pl-2 text-center text-label whitespace-nowrap text-foreground @min-[17rem]:hidden">
-            {m.sync_offline()}
-          </span>
-        </span>
-      )}
-    </span>
+        )}
+      </Fade>
+    </div>
   );
 }
 
@@ -238,74 +243,88 @@ export function StatusSlot() {
   const summary = view?.summary;
   return (
     <div data-slot="status-slot" className="relative -mx-1 size-target shrink-0">
-      {summary !== undefined && (
-        <Button
-          variant="ghost"
-          size="icon-touch"
-          aria-label={summary.label}
-          aria-haspopup="dialog"
-          onClick={() => setOpen(true)}
-          className="group/slot relative"
-        >
-          <span
-            aria-hidden
-            data-slot="status-pill"
-            className="relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none"
+      <Fade face={summary !== undefined && "status"} className="size-full">
+        {summary !== undefined && (
+          <Button
+            variant="ghost"
+            size="icon-touch"
+            aria-label={summary.label}
+            aria-haspopup="dialog"
+            onClick={() => setOpen(true)}
+            className="group/slot relative"
           >
-            {summary.pulse === true && (
+            <span
+              aria-hidden
+              data-slot="status-pill"
+              className="relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none"
+            >
+              {summary.pulse === true && (
+                <span
+                  data-slot="status-pulse"
+                  className={cx(
+                    "absolute inset-1 animate-ripple rounded-full border-2 motion-reduce:hidden",
+                    RING[summary.tone],
+                  )}
+                />
+              )}
               <span
-                data-slot="status-pulse"
+                data-slot="status-disc"
                 className={cx(
-                  "absolute inset-1 animate-ripple rounded-full border-2 motion-reduce:hidden",
-                  RING[summary.tone],
+                  "relative flex size-7 items-center justify-center rounded-full",
+                  DISC[summary.tone],
                 )}
+              >
+                <Fade inline face={summary.mark} className="size-4.5">
+                  {summary.mark === "offline" ? (
+                    <IconWifiOff size={18} />
+                  ) : summary.mark === "alert" ? (
+                    <IconAlert size={18} />
+                  ) : (
+                    <IconInfo size={18} />
+                  )}
+                </Fade>
+              </span>
+            </span>
+            <Fade
+              inline
+              face={summary.count === undefined ? false : String(summary.count)}
+              className="pointer-events-none absolute! top-0 right-0 min-w-5"
+            >
+              <span
+                aria-hidden
+                data-slot="status-count"
+                className={cx(
+                  "tabular flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-caption font-bold",
+                  COUNT[summary.tone],
+                )}
+              >
+                {summary.count}
+              </span>
+            </Fade>
+            <Fade
+              inline
+              face={summary.more && "more"}
+              className="pointer-events-none absolute! right-1 bottom-1 size-2"
+            >
+              <span
+                aria-hidden
+                data-slot="status-more"
+                className="block size-2 rounded-full bg-foreground ring-2 ring-background"
               />
-            )}
-            <span
-              data-slot="status-disc"
-              className={cx(
-                "relative flex size-7 items-center justify-center rounded-full",
-                DISC[summary.tone],
-              )}
-            >
-              {summary.mark === "offline" ? (
-                <IconWifiOff size={18} />
-              ) : summary.mark === "alert" ? (
-                <IconAlert size={18} />
-              ) : (
-                <IconInfo size={18} />
-              )}
-            </span>
-          </span>
-          {summary.count !== undefined && (
-            <span
-              aria-hidden
-              data-slot="status-count"
-              className={cx(
-                "tabular pointer-events-none absolute top-0 right-0 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-caption font-bold",
-                COUNT[summary.tone],
-              )}
-            >
-              {summary.count}
-            </span>
-          )}
-          {summary.more && (
-            <span
-              aria-hidden
-              data-slot="status-more"
-              className="pointer-events-none absolute right-1 bottom-1 size-2 rounded-full bg-foreground ring-2 ring-background"
-            />
-          )}
-        </Button>
-      )}
+            </Fade>
+          </Button>
+        )}
+      </Fade>
       {view !== undefined && (
         <BottomSheet open={open} onOpenChange={setOpen}>
           <DrawerTitle className="pb-2 text-title font-bold">{m.sync_status_title()}</DrawerTitle>
-          {summary === undefined ? (
-            <p className="text-label text-muted-foreground">{m.sync_status_none()}</p>
-          ) : (
-            view.detail(() => setOpen(false))
-          )}
+          <Fade face={summary === undefined ? "empty" : "detail"}>
+            {summary === undefined ? (
+              <p className="text-label text-muted-foreground">{m.sync_status_none()}</p>
+            ) : (
+              view.detail(() => setOpen(false))
+            )}
+          </Fade>
         </BottomSheet>
       )}
     </div>

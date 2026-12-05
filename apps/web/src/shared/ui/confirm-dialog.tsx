@@ -31,9 +31,9 @@ export interface ConfirmDialogProps {
   readonly entry?: boolean;
 }
 
-/** Comes in from 0.96 in 150ms ease-out, leaves to 0.98 in 100ms ease-in; none when motion is reduced. */
+/** Comes in from 0.96 in 150ms, leaves to 0.98 in 100ms. Reduced motion keeps only the fade. */
 const MOVE =
-  "duration-fast ease-out data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-instant data-[state=closed]:ease-in motion-reduce:animate-none";
+  "reduce-fade duration-fast ease-out data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-instant data-[state=closed]:ease-in";
 
 /**
  * Asks before what cannot be undone: Avara's `modal` (confirmation) on Radix `AlertDialog`. A small card in the middle

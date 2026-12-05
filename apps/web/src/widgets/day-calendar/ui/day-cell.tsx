@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { memo, type ReactNode } from "react";
 import { CELL_FACE, CELL_FRAME, Pressable, Skeleton } from "~/shared/ui/index.ts";
 import type { EmotionState, RainKind } from "@nabom/domain";
@@ -224,7 +225,9 @@ export const DayCell = memo(function DayCell({
           <EmotionFace emotion={mood} size={20} decorative />
         )}
       </span>
-      {loading && <Skeleton aria-hidden className="mt-0.5 h-2.5 w-4/5 rounded-chip" />}
+      <Fade inline face={loading && "loading"} className="block w-full">
+        <Skeleton aria-hidden className="mt-0.5 h-2.5 w-4/5 rounded-chip" />
+      </Fade>
       {weekLanes > 0 && <CellBands day={date} bands={crossing} lanes={weekLanes} />}
       <CellPlaces
         shown={shown}

@@ -1,3 +1,4 @@
+import { MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import { InstallSteps, promptInstall, useInstallMode } from "~/features/install-guide/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -12,15 +13,18 @@ import { Item } from "~/shared/ui/index.ts";
 export function InstallRow() {
   const mode = useInstallMode();
   const [stepsOpen, setStepsOpen] = useState(false);
-  if (mode === "none") return null;
   return (
-    <li>
-      <Item
-        onClick={() => (mode === "prompt" ? void promptInstall() : setStepsOpen(true))}
-        title={m.install_title()}
-        actions={<IconPlusSquare size={20} className="shrink-0" />}
-      />
-      {mode === "steps" && <InstallSteps open={stepsOpen} onOpenChange={setStepsOpen} />}
-    </li>
+    <MotionRows>
+      {mode !== "none" && (
+        <MotionRow key="install">
+          <Item
+            onClick={() => (mode === "prompt" ? void promptInstall() : setStepsOpen(true))}
+            title={m.install_title()}
+            actions={<IconPlusSquare size={20} className="shrink-0" />}
+          />
+          {mode === "steps" && <InstallSteps open={stepsOpen} onOpenChange={setStepsOpen} />}
+        </MotionRow>
+      )}
+    </MotionRows>
   );
 }

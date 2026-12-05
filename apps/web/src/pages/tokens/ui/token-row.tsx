@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import type { AccessToken, TokenMode } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -30,7 +31,9 @@ export function TokenRow({
   online,
   revoking,
   onRevoke,
+  ref,
 }: {
+  readonly ref?: Ref<HTMLLIElement>;
   readonly token: AccessToken;
   readonly online: boolean;
   /** `폐기` was pressed and the server has not answered. */
@@ -39,7 +42,7 @@ export function TokenRow({
 }) {
   const expired = token.state === "expired";
   return (
-    <MotionRow className="border-b border-border last:border-b-0">
+    <MotionRow ref={ref} className="border-b border-border last:border-b-0">
       <div className="flex min-h-row items-center gap-2 py-2 pl-4 pr-2">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <p className="flex flex-wrap items-baseline gap-x-2 text-body">

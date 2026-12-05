@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
@@ -305,38 +306,40 @@ export function DayPage({
           data-receiving={placing.receiving ? "" : undefined}
           className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
         >
-          {view === "list"
-            ? !nothingRead && (
-                <DayList
-                  ref={scroll.band}
-                  rows={read ? lines : NO_ROWS}
-                  bonus={early}
-                  routines={routineStrip}
-                  foot={foot}
-                  onToggle={toggle}
-                  onOpen={openEntry}
-                  onDefer={defer}
-                  onReorder={order.reorder}
-                  ending={placing.end.show}
-                  onPlaceEnd={placing.end.onPlace}
+          <Fade face={drawn && (unreachable ? "error" : view)} className="h-full [&>div]:h-full">
+            {view === "list"
+              ? !nothingRead && (
+                  <DayList
+                    ref={scroll.band}
+                    rows={read ? lines : NO_ROWS}
+                    bonus={early}
+                    routines={routineStrip}
+                    foot={foot}
+                    onToggle={toggle}
+                    onOpen={openEntry}
+                    onDefer={defer}
+                    onReorder={order.reorder}
+                    ending={placing.end.show}
+                    onPlaceEnd={placing.end.onPlace}
+                  />
+                )
+              : timetable}
+            {unreachable && (
+              <div className="px-page">
+                <ErrorState
+                  title={m.errors_load_title()}
+                  detail={m.errors_load_detail()}
+                  exit={{
+                    label: m.day_reload(),
+                    onClick: () => {
+                      refetch();
+                      if (routinesUnread) routines.refetch();
+                    },
+                  }}
                 />
-              )
-            : timetable}
-          {unreachable && (
-            <div className="px-page">
-              <ErrorState
-                title={m.errors_load_title()}
-                detail={m.errors_load_detail()}
-                exit={{
-                  label: m.day_reload(),
-                  onClick: () => {
-                    refetch();
-                    if (routinesUnread) routines.refetch();
-                  },
-                }}
-              />
-            </div>
-          )}
+              </div>
+            )}
+          </Fade>
         </motion.div>
       </div>
       {/* at the foot of the day, outside what the evening question floats over: opening it moves no row of the day (D40) */}

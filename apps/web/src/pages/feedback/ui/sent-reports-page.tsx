@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { m } from "~/shared/i18n/index.ts";
 import { openerProps, useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
@@ -41,7 +42,19 @@ export function SentReportsPage() {
   return (
     <main className="w-full pb-6">
       <AppBar title={m.feedback_sent_list()} backLabel={m.common_back()} onBack={leave} />
-      <div className="flex flex-col gap-4 px-page pt-4">
+      <Fade
+        face={
+          reports !== undefined
+            ? reports.length > 0
+              ? "list"
+              : "empty"
+            : isError
+              ? "error"
+              : "pending"
+        }
+        fit
+        className="px-page pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+      >
         {isPending && (
           <div aria-label={m.common_loading()} className="flex flex-col gap-3">
             <Skeleton className="h-16" />
@@ -99,7 +112,7 @@ export function SentReportsPage() {
             ))}
           </ul>
         )}
-      </div>
+      </Fade>
     </main>
   );
 }

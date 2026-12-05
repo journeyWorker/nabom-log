@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useRoutineActions } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
@@ -33,21 +34,25 @@ export function RoutineAddPanel({
         typed.days.length > 0 ||
         typed.anyday),
   });
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
-  return (
-    <>
-      <RoutineForm
-        draft={draft}
-        renderMonth={renderMonth}
-        submitLabel={m.common_add()}
-        onSubmit={async (fields) => {
-          /* a write the device could not keep says so and leaves what was typed where it is */
-          if (!(await actions.add(fields))) return;
-          draft.discard();
-          leave();
-        }}
-      />
-      {ask}
-    </>
-  );
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    body = (
+      <>
+        <RoutineForm
+          draft={draft}
+          renderMonth={renderMonth}
+          submitLabel={m.common_add()}
+          onSubmit={async (fields) => {
+            /* a write the device could not keep says so and leaves what was typed where it is */
+            if (!(await actions.add(fields))) return;
+            draft.discard();
+            leave();
+          }}
+        />
+        {ask}
+      </>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

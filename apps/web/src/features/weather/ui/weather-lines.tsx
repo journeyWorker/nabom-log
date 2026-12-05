@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useMemo, useState, type ReactNode } from "react";
 import { rainNoticeText } from "@nabom/domain";
 import type { Entry } from "~/entities/plan-item/index.ts";
@@ -119,7 +120,7 @@ function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }
         )}
       </Alert>
       {/* the list is a card of its own under the line, drawn in the line's place of no height: it opens over the day and moves nothing */}
-      <Collapse show={several && open} opens={0.2} closes={0.2}>
+      <Collapse show={several && open} duration="base">
         <ul
           aria-label={m.weather_notice_list({ count: notices.length })}
           className="mt-2 flex flex-col gap-2 rounded-surface border border-border bg-card px-4 py-3"
@@ -171,24 +172,27 @@ function OutdoorLine({
     }
     return undefined;
   }, [entries, closed, days, date]);
-  if (found === undefined) return null;
   return (
-    <LineCard>
-      {/* compact: the sentence and its `×` in one row, so a thin hint does not take the row of buttons an `Alert` gives a question */}
-      <Alert role="status">
-        <div className="flex items-center gap-2">
-          <p className="min-w-0 flex-1">{outdoorSaid(found.entry.title, found.line)}</p>
-          <IconButton
-            variant="ghost"
-            label={m.weather_outdoor_close()}
-            className="-my-2 -mr-2 shrink-0"
-            onClick={() => close(found.entry.key)}
-          >
-            <IconClose />
-          </IconButton>
-        </div>
-      </Alert>
-    </LineCard>
+    <Fade face={found?.entry.key ?? false}>
+      {found !== undefined && (
+        <LineCard>
+          {/* compact: the sentence and its `×` in one row, so a thin hint does not take the row of buttons an `Alert` gives a question */}
+          <Alert role="status">
+            <div className="flex items-center gap-2">
+              <p className="min-w-0 flex-1">{outdoorSaid(found.entry.title, found.line)}</p>
+              <IconButton
+                variant="ghost"
+                label={m.weather_outdoor_close()}
+                className="-my-2 -mr-2 shrink-0"
+                onClick={() => close(found.entry.key)}
+              >
+                <IconClose />
+              </IconButton>
+            </div>
+          </Alert>
+        </LineCard>
+      )}
+    </Fade>
   );
 }
 
@@ -210,7 +214,19 @@ export function WeatherLines({
     [all],
   );
   const isToday = date === todayOf();
-  if (isToday && notices.length > 0) return <NoticeLine notices={notices} />;
-  if (notices.some((notice) => notice.on === date)) return null;
-  return <OutdoorLine date={date} entries={entries} />;
+  const mode =
+    isToday && notices.length > 0
+      ? "notice"
+      : notices.some((notice) => notice.on === date)
+        ? false
+        : "outdoor";
+  return (
+    <Fade face={mode}>
+      {mode === "notice" ? (
+        <NoticeLine notices={notices} />
+      ) : (
+        <OutdoorLine date={date} entries={entries} />
+      )}
+    </Fade>
+  );
 }

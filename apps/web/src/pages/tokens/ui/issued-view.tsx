@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import type { IssuedToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -44,7 +45,11 @@ export function IssuedView({
           if (ok) onCopied();
         }}
       />
-      {failed && <Alert tone="warning" role="status" title={m.tokens_issued_copy_failed()} />}
+      <Fade fit face={failed && "error"} className="-mb-4">
+        <div className="pb-4">
+          <Alert tone="warning" role="status" title={m.tokens_issued_copy_failed()} />
+        </div>
+      </Fade>
       <p className="text-center text-label text-muted-foreground">{m.tokens_issued_once()}</p>
       <Button size="touch" variant="ghost" className="w-full" onClick={onClose}>
         {m.tokens_issued_close()}

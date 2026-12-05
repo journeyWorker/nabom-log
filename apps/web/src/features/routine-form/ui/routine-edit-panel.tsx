@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { sameDays, stickerOn, type RoutineState } from "@nabom/domain";
 import { useState } from "react";
@@ -46,7 +47,7 @@ export function RoutineEditPanel({
   if (routine !== undefined && JSON.stringify(routine) !== JSON.stringify(shown)) setShown(routine);
 
   return (
-    <>
+    <Fade face={shown !== undefined ? "routine" : status}>
       {status === "pending" && shown === undefined && <Skeleton className="h-40 w-full" />}
       {status === "error" && shown === undefined && (
         <ErrorState
@@ -69,7 +70,7 @@ export function RoutineEditPanel({
       {shown !== undefined && (
         <RoutineEditor key={shown.id} routine={shown} data={data} renderMonth={renderMonth} />
       )}
-    </>
+    </Fade>
   );
 }
 
@@ -106,85 +107,88 @@ function RoutineEditor({
       anyday !== initial.anyday ||
       !sameDays(days, initial.days),
   });
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
-
-  return (
-    <>
-      <RoutineForm
-        draft={draft}
-        renderMonth={renderMonth}
-        routineId={routine.id}
-        submitLabel={m.common_save()}
-        initial={initial}
-        onSubmit={async (fields) => {
-          const days = sameDays(fields.days, initial.days) ? undefined : fields.days;
-          const changed =
-            fields.name !== routine.name || fields.color !== routine.color || days !== undefined;
-          /* a write the device could not keep says so and leaves what was typed where it is */
-          if (
-            changed &&
-            !(await actions.revise(routine.id, {
-              ...(fields.name === routine.name ? {} : { name: fields.name }),
-              ...(fields.color === routine.color ? {} : { color: fields.color }),
-              ...(days === undefined ? {} : { days }),
-            }))
-          )
-            return;
-          draft.discard();
-          leave();
-        }}
-        extra={
-          <div className="flex gap-2">
-            {initial.days.length > 0 && (
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    body = (
+      <>
+        <RoutineForm
+          draft={draft}
+          renderMonth={renderMonth}
+          routineId={routine.id}
+          submitLabel={m.common_save()}
+          initial={initial}
+          onSubmit={async (fields) => {
+            const days = sameDays(fields.days, initial.days) ? undefined : fields.days;
+            const changed =
+              fields.name !== routine.name || fields.color !== routine.color || days !== undefined;
+            /* a write the device could not keep says so and leaves what was typed where it is */
+            if (
+              changed &&
+              !(await actions.revise(routine.id, {
+                ...(fields.name === routine.name ? {} : { name: fields.name }),
+                ...(fields.color === routine.color ? {} : { color: fields.color }),
+                ...(days === undefined ? {} : { days }),
+              }))
+            )
+              return;
+            draft.discard();
+            leave();
+          }}
+          extra={
+            <div className="flex gap-2">
+              {initial.days.length > 0 && (
+                <Button
+                  variant="outline"
+                  size="touch"
+                  className="flex-1"
+                  onClick={() =>
+                    /* the rest takes this page's place: its way back is the day or the list this one was opened from */
+                    void navigate({
+                      to: "/routines/rest",
+                      search: { routine: routine.id },
+                      replace: true,
+                    })
+                  }
+                >
+                  {m.routine_rest()}
+                </Button>
+              )}
               <Button
                 variant="outline"
                 size="touch"
                 className="flex-1"
-                onClick={() =>
-                  /* the rest takes this page's place: its way back is the day or the list this one was opened from */
-                  void navigate({
-                    to: "/routines/rest",
-                    search: { routine: routine.id },
-                    replace: true,
-                  })
-                }
+                onClick={() => setArchiving(true)}
               >
-                {m.routine_rest()}
+                {m.routine_archive()}
               </Button>
-            )}
-            <Button
-              variant="outline"
-              size="touch"
-              className="flex-1"
-              onClick={() => setArchiving(true)}
-            >
-              {m.routine_archive()}
-            </Button>
-          </div>
-        }
-      />
-      <ConfirmDialog
-        open={archiving}
-        onOpenChange={setArchiving}
-        title={m.routine_archive_title({ name: routine.name })}
-        detail={(stuckToday ? m.routine_archive_detail_stuck : m.routine_archive_detail)()}
-        actions={[
-          {
-            label: m.routine_archive(),
-            onClick: () => {
-              const { id, name } = routine;
-              /* no undo: the contract has no way to bring an archived routine back */
-              void actions.archive(id).then((sent) => {
-                if (sent) showToast({ message: m.routine_archived_toast({ name }) });
-              });
-              draft.discard();
-              leave();
+            </div>
+          }
+        />
+        <ConfirmDialog
+          open={archiving}
+          onOpenChange={setArchiving}
+          title={m.routine_archive_title({ name: routine.name })}
+          detail={(stuckToday ? m.routine_archive_detail_stuck : m.routine_archive_detail)()}
+          actions={[
+            {
+              label: m.routine_archive(),
+              onClick: () => {
+                const { id, name } = routine;
+                /* no undo: the contract has no way to bring an archived routine back */
+                void actions.archive(id).then((sent) => {
+                  if (sent) showToast({ message: m.routine_archived_toast({ name }) });
+                });
+                draft.discard();
+                leave();
+              },
             },
-          },
-        ]}
-        cancelLabel={m.common_cancel()}
-      />
-      {ask}
-    </>
-  );
+          ]}
+          cancelLabel={m.common_cancel()}
+        />
+        {ask}
+      </>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

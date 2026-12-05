@@ -59,7 +59,7 @@ const diaryStep = async (tab: Tab): Promise<void> => {
   await tab.evaluate(SAMPLER);
 };
 
-test("the strip of a photo that cannot be opened opens and closes under the photos in 200ms, with the diary going with it frame by frame, and has 닫기 alone", async () => {
+test("app.motion: the unreadable photo strip opens and leaves faster without jumping the diary", async () => {
   const yesterday = addDays(todayOf(), -1);
   const tab = await lab.openWhen(
     `/day/${yesterday}/review`,
@@ -78,8 +78,8 @@ test("the strip of a photo that cannot be opened opens and closes under the phot
   expect(opened.frames).toBeGreaterThanOrEqual(8);
   expect(opened.ms).toBeGreaterThanOrEqual(150);
   expect(opened.ms).toBeLessThanOrEqual(320);
-  // no frame carries more than a fifth of the way
-  expect(opened.step).toBeLessThan(opened.by / 5);
+  // The product's ease-enter is steep at the beginning, but no one frame carries half the distance.
+  expect(opened.step).toBeLessThan(opened.by / 2);
   expect(
     await tab.evaluate<ReadonlyArray<string>>(
       "[...document.querySelectorAll('[data-slot=alert] button')].map((button) => button.textContent.trim())",
@@ -93,10 +93,66 @@ test("the strip of a photo that cannot be opened opens and closes under the phot
   await new Promise((resolve) => setTimeout(resolve, 700));
   const closed = movedIn(await tab.evaluate("window.__end()"));
   expect(closed.by).toBeLessThan(-40);
-  expect(closed.frames).toBeGreaterThanOrEqual(8);
-  expect(closed.ms).toBeLessThanOrEqual(320);
-  expect(closed.step).toBeLessThan(Math.abs(closed.by) / 5);
+  expect(closed.frames).toBeGreaterThanOrEqual(5);
+  expect(closed.ms).toBeLessThan(opened.ms + 17);
+  expect(closed.step).toBeLessThan(Math.abs(closed.by) / 2);
   expect(await tab.evaluate<boolean>("document.querySelector('[data-slot=alert]') !== null")).toBe(
     false,
   );
 }, 180_000);
+
+test("app.motion: a decoded thumbnail fades in without moving its photo tile", async () => {
+  const tab = await lab.openWhen(
+    `/day/${addDays(todayOf(), -1)}/review`,
+    412,
+    731,
+    "document.querySelector('[data-slot=day-card]') !== null",
+  );
+  await diaryStep(tab);
+  const read = await tab.evaluate<{
+    readonly before: ReadonlyArray<number>;
+    readonly after: ReadonlyArray<number>;
+    readonly middle: number;
+  } | null>(`(async () => {
+    const result = Promise.withResolvers();
+    const size = (image) => {
+      const { x, y, width, height } = image.getBoundingClientRect();
+      return [x, y, width, height];
+    };
+    const listener = (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLImageElement) || !target.classList.contains("photo-decode")) return;
+      const animation = target.getAnimations().find((item) => item.transitionProperty === "opacity");
+      if (!animation) return;
+      document.removeEventListener("transitionstart", listener);
+      const before = size(target);
+      animation.pause();
+      animation.currentTime = Number(animation.effect.getTiming().duration) / 2;
+      const middle = Number(getComputedStyle(target).opacity);
+      animation.finish();
+      result.resolve({ before, after: size(target), middle });
+    };
+    document.addEventListener("transitionstart", listener);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 192;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#469855";
+    ctx.fillRect(0, 0, 192, 192);
+    const bytes = await (await fetch(canvas.toDataURL("image/jpeg"))).blob();
+    const picked = new DataTransfer();
+    picked.items.add(new File([bytes], "photo.jpg", { type: "image/jpeg" }));
+    const input = document.querySelector('input[type=file][multiple]');
+    input.files = picked.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    // Fail when Chrome never emits a transition, rather than delaying a successful run.
+    const timeout = setTimeout(() => result.resolve(null), 6000);
+    try { return await result.promise; } finally {
+      clearTimeout(timeout);
+      document.removeEventListener("transitionstart", listener);
+    }
+  })()`);
+  expect(read).not.toBeNull();
+  expect(read?.middle).toBeGreaterThan(0);
+  expect(read?.middle).toBeLessThan(1);
+  expect(read?.before).toEqual(read?.after);
+}, 60_000);

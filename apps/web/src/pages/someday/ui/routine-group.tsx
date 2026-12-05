@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { NAME_MAX } from "@nabom/domain";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import {
@@ -35,50 +36,52 @@ export function RoutineGroup({
   const listed = routines.filter((routine) => routine.archivedFrom === undefined);
   return (
     <TileGroup title={m.someday_routines_title()}>
-      {/* the group is the last of the list: the number of its places moves nothing under it */}
-      {status === "pending" && <WaitingTiles rows={2} described withAddLine />}
-      {status === "error" && (
-        <ReadFailedTile message={m.someday_routines_load()} onRetry={refetch} />
-      )}
-      {status === "success" && (
-        <>
-          <ReorderList
-            items={listed}
-            keyOf={(routine) => routine.id}
-            nameOf={(routine) => routine.name}
-            onReorder={(order) => actions.reorder(order)}
-            className={TILE_ROWS}
-            rowClassName={(routine) =>
-              `bg-card ${TILE} ${selected === routine.id ? "selected-mark" : ""}`
-            }
-          >
-            {(routine) => (
-              <Item
-                {...openerProps(routine.id)}
-                aria-label={m.routine_open_routine({ name: routine.name })}
-                onClick={() => onOpen(routine.id)}
-                className="min-w-0 flex-1"
-                media={<RoutineDot color={routine.color} className="size-sticker" />}
-                title={routine.name}
-                description={daysLabel(plannedDays(routine))}
+      <Fade face={status} fit>
+        {/* the group is the last of the list: the number of its places moves nothing under it */}
+        {status === "pending" && <WaitingTiles rows={2} described withAddLine />}
+        {status === "error" && (
+          <ReadFailedTile message={m.someday_routines_load()} onRetry={refetch} />
+        )}
+        {status === "success" && (
+          <>
+            <ReorderList
+              items={listed}
+              keyOf={(routine) => routine.id}
+              nameOf={(routine) => routine.name}
+              onReorder={(order) => actions.reorder(order)}
+              className={TILE_ROWS}
+              rowClassName={(routine) =>
+                `bg-card ${TILE} ${selected === routine.id ? "selected-mark" : ""}`
+              }
+            >
+              {(routine) => (
+                <Item
+                  {...openerProps(routine.id)}
+                  aria-label={m.routine_open_routine({ name: routine.name })}
+                  onClick={() => onOpen(routine.id)}
+                  className="min-w-0 flex-1"
+                  media={<RoutineDot color={routine.color} className="size-sticker" />}
+                  title={routine.name}
+                  description={daysLabel(plannedDays(routine))}
+                />
+              )}
+            </ReorderList>
+            <ul className={TILE_ROWS}>
+              <AddLine
+                className={TILE}
+                label={m.someday_routine_line()}
+                draft={writing}
+                rows={listed.length}
+                maxLength={NAME_MAX}
+                onAdd={(name) => {
+                  onAddNamed(name);
+                  return true;
+                }}
               />
-            )}
-          </ReorderList>
-          <ul className={TILE_ROWS}>
-            <AddLine
-              className={TILE}
-              label={m.someday_routine_line()}
-              draft={writing}
-              rows={listed.length}
-              maxLength={NAME_MAX}
-              onAdd={(name) => {
-                onAddNamed(name);
-                return true;
-              }}
-            />
-          </ul>
-        </>
-      )}
+            </ul>
+          </>
+        )}
+      </Fade>
     </TileGroup>
   );
 }

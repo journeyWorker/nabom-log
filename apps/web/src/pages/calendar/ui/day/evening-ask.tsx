@@ -1,10 +1,17 @@
+import { ImageFade } from "~/shared/ui/motion/index.ts";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
-import { Collapse, setFootCover, useReducedMotion } from "~/shared/ui/motion/index.ts";
+import {
+  Collapse,
+  DURATIONS,
+  EASES,
+  setFootCover,
+  useReducedMotion,
+} from "~/shared/ui/motion/index.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
@@ -26,7 +33,12 @@ function Line({
         tone="brand"
         compact
         media={
-          <img src={characters.ttottungi.wave} alt="" draggable={false} className="h-10 w-auto" />
+          <ImageFade
+            src={characters.ttottungi.wave}
+            alt=""
+            draggable={false}
+            className="h-10 w-auto"
+          />
         }
         action={
           <>
@@ -91,9 +103,16 @@ function Floating({
   return (
     <motion.div
       ref={box}
-      initial={reduce ? false : { opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: reduce ? 0 : 0.2, ease: "easeOut" } }}
-      exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15, ease: "easeIn" } }}
+      inert={!present}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
+      }}
+      exit={{
+        opacity: 0,
+        transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
+      }}
       className="absolute inset-x-page bottom-2 z-20"
     >
       <Line floating onWrite={onWrite} onSkip={onSkip} />
@@ -174,7 +193,7 @@ export function EveningAsk({
   const keyboard = useKeyboardUp();
   return (
     <>
-      <Collapse show={state === "inline" && !keyboard} opens={0.2} closes={0.2}>
+      <Collapse show={state === "inline" && !keyboard} duration="base">
         <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
       </Collapse>
       <AnimatePresence>

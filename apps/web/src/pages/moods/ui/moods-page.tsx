@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { EmotionState } from "@nabom/domain";
@@ -58,7 +59,11 @@ export function MoodsPage() {
           backLabel={m.common_back()}
           onBack={() => (canGoBack ? router.history.back() : void router.navigate({ to: "/" }))}
         />
-        <div className="flex flex-col gap-4 px-page pt-4">
+        <Fade
+          face={status}
+          fit
+          className="px-page pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+        >
           {status === "pending" && <Skeleton className="h-40 w-full" />}
           {status === "error" && (
             <ErrorState
@@ -74,30 +79,32 @@ export function MoodsPage() {
               onEdit={(emotion) => setView({ kind: "form", emotion })}
             />
           )}
-        </div>
+        </Fade>
       </main>
-      {view.kind === "form" && (
-        <PageShell
-          title={(view.emotion === undefined
-            ? m.record_emotion_form_add
-            : m.record_emotion_form_edit)()}
-          fallback={{ to: "/moods" }}
-          beforeLeave={() => {
-            setView({ kind: "list" });
-            return true;
-          }}
-        >
-          <EmotionForm
-            key={view.emotion?.id ?? "new"}
-            emotion={view.emotion}
-            name={view.name}
-            onBack={() => setView({ kind: "list" })}
-            onDeleted={() => {
-              if (view.emotion !== undefined) deleted(view.emotion.id);
+      <Fade face={view.kind === "form" && "form"}>
+        {view.kind === "form" && (
+          <PageShell
+            title={(view.emotion === undefined
+              ? m.record_emotion_form_add
+              : m.record_emotion_form_edit)()}
+            fallback={{ to: "/moods" }}
+            beforeLeave={() => {
+              setView({ kind: "list" });
+              return true;
             }}
-          />
-        </PageShell>
-      )}
+          >
+            <EmotionForm
+              key={view.emotion?.id ?? "new"}
+              emotion={view.emotion}
+              name={view.name}
+              onBack={() => setView({ kind: "list" })}
+              onDeleted={() => {
+                if (view.emotion !== undefined) deleted(view.emotion.id);
+              }}
+            />
+          </PageShell>
+        )}
+      </Fade>
     </>
   );
 }

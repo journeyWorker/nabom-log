@@ -31,7 +31,7 @@ export function OutdoorAsk({ outdoor }: { readonly outdoor: boolean }) {
   const askable = state === "off" || ios;
   return (
     <>
-      <Collapse show={turned && outdoor && !asked && askable} opens={0.2} closes={0.2}>
+      <Collapse show={turned && outdoor && !asked && askable} duration="base">
         <div className="px-1 pt-2 pb-3">
           <Alert
             tone="brand"

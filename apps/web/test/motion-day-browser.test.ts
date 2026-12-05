@@ -98,3 +98,40 @@ describe("app.motion.12: a press on a circle of the day tab rolls the number it 
     expect(back.some((frame) => frame.v[0] === 2)).toBe(true);
   }, 120_000);
 });
+
+test.each([false, true])(
+  "app.motion: tab navigation plays both fades (reduced: %s)",
+  async (reduceMotion) => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.open(390, 844);
+    await tab.media({ reduceMotion });
+    const fades = await tab.evaluate<{
+      readonly entering: number;
+      readonly leaving: number;
+      readonly midway: boolean;
+    }>(`(async () => {
+    const deadline = performance.now() + 2500;
+    const find = (name) => document.getAnimations().find((animation) => animation.animationName === name);
+    const next = () => new Promise((done) => requestAnimationFrame(done));
+    document.querySelector('nav a[href="/growth"]').click();
+    while (performance.now() < deadline) {
+      await next();
+      const enter = find("nabom-page-in");
+      const leave = find("nabom-page-out");
+      if (!enter || !leave) continue;
+      const inProgress = enter.effect.getComputedTiming().progress;
+      const outProgress = leave.effect.getComputedTiming().progress;
+      if (inProgress > 0 && inProgress < 1 && outProgress > 0 && outProgress < 1) {
+        return { entering: enter.effect.getTiming().duration, leaving: leave.effect.getTiming().duration, midway: true };
+      }
+    }
+    return { entering: 0, leaving: 0, midway: false };
+  })()`);
+    expect(fades).toEqual({
+      entering: reduceMotion ? 150 : 200,
+      leaving: reduceMotion ? 100 : 150,
+      midway: true,
+    });
+  },
+  30_000,
+);

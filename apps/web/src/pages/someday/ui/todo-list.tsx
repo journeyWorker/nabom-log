@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { reorderPart, SOMEDAY_LIST } from "@nabom/domain";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState, type ReactNode } from "react";
@@ -121,118 +122,133 @@ export function TodoList({
       </div>
 
       <TileGroup title={m.someday_events_title()}>
-        {cards === undefined &&
-          (events.isError ? (
-            <ReadFailedTile message={m.someday_load_title()} onRetry={events.retry} />
-          ) : (
-            <WaitingTiles rows={UPCOMING_ROWS} described withAddLine />
-          ))}
-        {cards !== undefined && shownCards !== undefined && (
-          <>
-            {/* the first three of the days that are coming, in their order: the third trades with the fourth, which comes into the card as it goes out (`rest`) */}
-            <ReorderList
-              items={shownCards}
-              rest={cards.slice(UPCOMING_ROWS).map((card) => card.key)}
-              keyOf={(card) => card.key}
-              nameOf={(card) => card.title}
-              fixed={isRedDay}
-              slot="upcoming-rows"
-              onReorder={events.order.reorder}
-              className={TILE_ROWS}
-              rowClassName={`bg-card ${TILE}`}
-            >
-              {(card) => (
-                <UpcomingLine
-                  line={card}
-                  onOpen={() => onOpenEvent(card.page?.id, card.page?.on ?? card.day)}
-                />
-              )}
-            </ReorderList>
-            <ul className={TILE_ROWS}>
-              {cards.length > UPCOMING_ROWS && (
-                <li className={TILE}>
-                  <Item
-                    title={m.someday_events_all()}
-                    aria-haspopup="dialog"
-                    onClick={() => setAllOpen(true)}
-                  />
-                </li>
-              )}
-              <AddLine
-                className={TILE}
-                label={m.someday_event_line()}
-                draft={eventWriting}
-                rows={Math.min(cards.length, UPCOMING_ROWS)}
-                onAdd={(title) => {
-                  onWriteEvent(title);
-                  return true;
-                }}
-              />
-            </ul>
-          </>
-        )}
-      </TileGroup>
-
-      {eventsRead && (
-        <TileGroup title={m.someday_title()}>
-          {lines === undefined || !order.settled ? (
-            waiting.isError ? (
-              <ReadFailedTile message={m.someday_load_title()} onRetry={waiting.retry} />
+        <Fade face={cards !== undefined ? "events" : events.isError ? "error" : "pending"} fit>
+          {cards === undefined &&
+            (events.isError ? (
+              <ReadFailedTile message={m.someday_load_title()} onRetry={events.retry} />
             ) : (
-              <WaitingTiles rows={3} withAddLine />
-            )
-          ) : (
+              <WaitingTiles rows={UPCOMING_ROWS} described withAddLine />
+            ))}
+          {cards !== undefined && shownCards !== undefined && (
             <>
-              {/* the lines of 언젠가 in its order; the ones done on earlier visits are folded under them and keep their order */}
+              {/* the first three of the days that are coming, in their order: the third trades with the fourth, which comes into the card as it goes out (`rest`) */}
               <ReorderList
-                items={lines}
-                keyOf={(item) => item.id}
-                nameOf={(item) => item.title}
-                {...(carryOut === undefined ? {} : { outside: carryOut })}
-                slot="someday-rows"
-                onReorder={(ids) =>
-                  order.reorder(
-                    reorderPart(
-                      (all ?? []).map((item) => item.id),
-                      ids,
-                    ),
-                  )
-                }
+                items={shownCards}
+                rest={cards.slice(UPCOMING_ROWS).map((card) => card.key)}
+                keyOf={(card) => card.key}
+                nameOf={(card) => card.title}
+                fixed={isRedDay}
+                slot="upcoming-rows"
+                onReorder={events.order.reorder}
                 className={TILE_ROWS}
-                rowClassName={(item) => `bg-card ${marked(item.id)}`}
+                rowClassName={`bg-card ${TILE}`}
               >
-                {row}
+                {(card) => (
+                  <UpcomingLine
+                    line={card}
+                    onOpen={() => onOpenEvent(card.page?.id, card.page?.on ?? card.day)}
+                  />
+                )}
               </ReorderList>
               <ul className={TILE_ROWS}>
-                {earlier.length > 0 && (
-                  <DoneFold
-                    count={earlier.length}
-                    open={!folded}
-                    onOpenChange={(open) => setFolded(!open)}
-                  >
-                    {earlier.map((item) => (
-                      <li key={item.id} className={`${marked(item.id)} flex items-center`}>
-                        {/* the place of the handle: the circles of the folded lines stand under the ones above */}
-                        <span aria-hidden className="size-target shrink-0" />
-                        {row(item)}
-                      </li>
-                    ))}
-                  </DoneFold>
+                {cards.length > UPCOMING_ROWS && (
+                  <li className={TILE}>
+                    <Item
+                      title={m.someday_events_all()}
+                      aria-haspopup="dialog"
+                      onClick={() => setAllOpen(true)}
+                    />
+                  </li>
                 )}
                 <AddLine
                   className={TILE}
-                  label={m.someday_add()}
-                  draft={somedayWriting}
-                  rows={lines.length + earlier.length}
-                  onAdd={(title) => addToSomeday({ title, category: "todo" })}
+                  label={m.someday_event_line()}
+                  draft={eventWriting}
+                  rows={Math.min(cards.length, UPCOMING_ROWS)}
+                  onAdd={(title) => {
+                    onWriteEvent(title);
+                    return true;
+                  }}
                 />
               </ul>
             </>
           )}
-        </TileGroup>
-      )}
+        </Fade>
+      </TileGroup>
 
-      {eventsRead && somedayRead && routines}
+      <Fade fit face={eventsRead && "todo"} className="-mb-3 [&>div]:pb-3">
+        <TileGroup title={m.someday_title()}>
+          <Fade
+            face={
+              lines !== undefined && order.settled
+                ? "someday"
+                : waiting.isError
+                  ? "error"
+                  : "pending"
+            }
+            fit
+          >
+            {lines === undefined || !order.settled ? (
+              waiting.isError ? (
+                <ReadFailedTile message={m.someday_load_title()} onRetry={waiting.retry} />
+              ) : (
+                <WaitingTiles rows={3} withAddLine />
+              )
+            ) : (
+              <>
+                {/* the lines of 언젠가 in its order; the ones done on earlier visits are folded under them and keep their order */}
+                <ReorderList
+                  items={lines}
+                  keyOf={(item) => item.id}
+                  nameOf={(item) => item.title}
+                  {...(carryOut === undefined ? {} : { outside: carryOut })}
+                  slot="someday-rows"
+                  onReorder={(ids) =>
+                    order.reorder(
+                      reorderPart(
+                        (all ?? []).map((item) => item.id),
+                        ids,
+                      ),
+                    )
+                  }
+                  className={TILE_ROWS}
+                  rowClassName={(item) => `bg-card ${marked(item.id)}`}
+                >
+                  {row}
+                </ReorderList>
+                <ul className={TILE_ROWS}>
+                  {earlier.length > 0 && (
+                    <DoneFold
+                      count={earlier.length}
+                      open={!folded}
+                      onOpenChange={(open) => setFolded(!open)}
+                    >
+                      {earlier.map((item) => (
+                        <li key={item.id} className={`${marked(item.id)} flex items-center`}>
+                          {/* the place of the handle: the circles of the folded lines stand under the ones above */}
+                          <span aria-hidden className="size-target shrink-0" />
+                          {row(item)}
+                        </li>
+                      ))}
+                    </DoneFold>
+                  )}
+                  <AddLine
+                    className={TILE}
+                    label={m.someday_add()}
+                    draft={somedayWriting}
+                    rows={lines.length + earlier.length}
+                    onAdd={(title) => addToSomeday({ title, category: "todo" })}
+                  />
+                </ul>
+              </>
+            )}
+          </Fade>
+        </TileGroup>
+      </Fade>
+
+      <Fade fit face={eventsRead && somedayRead && "routines"}>
+        {routines}
+      </Fade>
 
       <UpcomingSheet
         open={allOpen}

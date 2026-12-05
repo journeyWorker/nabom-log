@@ -1,40 +1,38 @@
 import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useReducedMotion } from "./reduced-motion.ts";
+import { DURATIONS, EASES } from "./tokens.ts";
 
 /**
- * A strip or card that opens where it is, so what is below slides instead of jumping: it opens in 150ms ease-out and
- * closes in 100ms ease-in (the one place size is animated: an area opening in place). `opens` and `closes` are the
- * lengths in seconds: what a person opens (the time rows of a plan) gives its surroundings room, and gives it back,
- * in the same 200ms (D40). Reduced motion: it just shows.
+ * An area that opens in place: its neighbors get room smoothly, and get it back more quickly. Reduced motion only fades.
  */
 export function Collapse({
   show,
-  opens = 0.15,
-  closes = 0.1,
+  duration = "fast",
   children,
 }: {
   readonly show: boolean;
-  readonly opens?: number;
-  readonly closes?: number;
+  readonly duration?: "fast" | "base";
   readonly children: ReactNode;
 }) {
   const reduce = useReducedMotion();
+  const enter = reduce ? DURATIONS.fast : DURATIONS[duration];
+  const leave = reduce || duration === "fast" ? DURATIONS.instant : DURATIONS.fast;
   return (
     <AnimatePresence initial={false}>
       {show && (
         <motion.div
           key="collapse"
-          initial={reduce ? false : { height: 0, opacity: 0 }}
+          initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
           animate={{
             height: "auto",
             opacity: 1,
-            transition: { duration: reduce ? 0 : opens, ease: "easeOut" },
+            transition: { duration: enter, ease: EASES.enter },
           }}
           exit={{
-            height: 0,
+            ...(reduce ? {} : { height: 0 }),
             opacity: 0,
-            transition: { duration: reduce ? 0 : closes, ease: "easeIn" },
+            transition: { duration: leave, ease: EASES.exit },
           }}
           className="overflow-hidden"
         >

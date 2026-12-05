@@ -4,6 +4,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
 import { Segmented, Skeleton } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { DaySummaryLine } from "../day-summary.tsx";
 
 const VIEWS: ReadonlyArray<{ readonly value: DayView; readonly label: string }> = [
@@ -55,17 +56,17 @@ export function DateLine({
       </div>
       <div className="flex h-5 min-w-0 items-baseline">
         {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
-        {summary !== undefined && (
-          <span className="min-w-0">
-            <DaySummaryLine key={date} summary={summary} ahead={date > todayOf()} />
-          </span>
-        )}
-        <p
-          data-slot="holiday-name"
-          className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
-        >
-          {holiday}
-        </p>
+        <Fade face={summary !== undefined && date} className="min-w-0 [&>[inert]]:w-max">
+          {summary !== undefined && <DaySummaryLine summary={summary} ahead={date > todayOf()} />}
+        </Fade>
+        <Fade face={holiday ?? false} className="ml-auto min-w-0 [&>[inert]]:w-max">
+          <p
+            data-slot="holiday-name"
+            className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
+          >
+            {holiday}
+          </p>
+        </Fade>
       </div>
       <div className="mt-1 flex items-center gap-3">
         {/* the weather's line holds its own height beside the choice; the weather has no width of its own while it is nothing, so the way to choose the place of it begins where the summary and the date do (C-656) */}
@@ -79,17 +80,22 @@ export function DateLine({
           </div>
           {pick}
         </div>
-        {view === undefined || onView === undefined ? (
-          <Skeleton aria-hidden className={`${VIEW_PLACE} rounded-full`} />
-        ) : (
-          <Segmented
-            options={VIEWS}
-            value={view}
-            onValueChange={onView}
-            aria-label={m.day_view_label()}
-            className={VIEW_PLACE}
-          />
-        )}
+        <Fade
+          face={view === undefined || onView === undefined ? "pending" : "control"}
+          className={VIEW_PLACE}
+        >
+          {view === undefined || onView === undefined ? (
+            <Skeleton aria-hidden className={`${VIEW_PLACE} rounded-full`} />
+          ) : (
+            <Segmented
+              options={VIEWS}
+              value={view}
+              onValueChange={onView}
+              aria-label={m.day_view_label()}
+              className={VIEW_PLACE}
+            />
+          )}
+        </Fade>
       </div>
     </div>
   );

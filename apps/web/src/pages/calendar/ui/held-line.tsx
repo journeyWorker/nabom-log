@@ -48,7 +48,7 @@ export function HeldLine({
     };
   }, [shown]);
   return (
-    <Collapse show={shown} opens={0.2} closes={0.2}>
+    <Collapse show={shown} duration="base">
       <div
         ref={line}
         role="status"

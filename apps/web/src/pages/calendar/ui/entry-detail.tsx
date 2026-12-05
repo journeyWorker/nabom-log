@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
@@ -89,7 +90,17 @@ function EntryLoader({
   const end = shown === undefined ? undefined : chainEndOf(result.snapshot, shown);
 
   return (
-    <>
+    <Fade
+      face={
+        plan.unreachable
+          ? "error"
+          : result.status === "pending"
+            ? "pending"
+            : shown === undefined
+              ? "missing"
+              : "entry"
+      }
+    >
       {plan.unreachable && (
         <ErrorState
           title={m.errors_load_title()}
@@ -112,7 +123,7 @@ function EntryLoader({
         ) : (
           <EntryDetail key={shown.key} entry={shown} end={end} heldId={heldId} onHold={onHold} />
         ))}
-    </>
+    </Fade>
   );
 }
 

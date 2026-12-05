@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { Card, Item } from "~/shared/ui/index.ts";
 
@@ -25,26 +26,27 @@ export function NotEntered({
   readonly counts: ReadonlyArray<{ readonly reason: string; readonly count: number }>;
 }) {
   const total = counts.reduce((sum, each) => sum + each.count, 0);
-  if (total === 0) return null;
   return (
-    <section className="flex flex-col gap-2">
-      <h2 className="text-label font-medium text-muted-foreground">
-        {m.backup_import_not_entered({ count: total })}
-      </h2>
-      <Card className="p-1.5">
-        <ul className="flex flex-col gap-0.5">
-          {counts.map((each) => (
-            <li key={each.reason}>
-              <Item
-                title={m.backup_import_reason_line({
-                  reason: reasonLabel(each.reason),
-                  count: each.count,
-                })}
-              />
-            </li>
-          ))}
-        </ul>
-      </Card>
-    </section>
+    <Fade fit face={total > 0 && "missing"}>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-label font-medium text-muted-foreground">
+          {m.backup_import_not_entered({ count: total })}
+        </h2>
+        <Card className="p-1.5">
+          <ul className="flex flex-col gap-0.5">
+            {counts.map((each) => (
+              <li key={each.reason}>
+                <Item
+                  title={m.backup_import_reason_line({
+                    reason: reasonLabel(each.reason),
+                    count: each.count,
+                  })}
+                />
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </section>
+    </Fade>
   );
 }

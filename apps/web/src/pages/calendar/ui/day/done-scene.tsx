@@ -1,3 +1,4 @@
+import { DURATIONS, EASES, ImageFade } from "~/shared/ui/motion/index.ts";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { characters } from "~/shared/brand/index.ts";
@@ -5,7 +6,6 @@ import { m } from "~/shared/i18n/index.ts";
 import { cn } from "~/shared/lib/classes/index.ts";
 import { useLayerEntry } from "~/shared/lib/history/index.ts";
 import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
-import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /**
  * The scene that covers the day when its last plan is checked (once a day): a `Card` with Ttottungi and what he saw, in a
@@ -30,7 +30,6 @@ export function DoneScene({
   readonly onClose: () => void;
 }) {
   const primary = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion();
   const [leaving, setLeaving] = useState(false);
   /* the way out that was taken: the timer of its fade, which the back and the scene's end cancel, and whether its end has
      run. The scene is taken away by the page after that end, not in it: a back that lands in between finds it still
@@ -48,23 +47,22 @@ export function DoneScene({
   /* the sticker was seen to stick before it is drawn (`useDoneScene`): it fades in over 150ms, and out over 100ms */
   const leave = (then: () => void): void => {
     if (going.current !== undefined) return;
-    if (reduce) {
-      end(then);
-      return;
-    }
-    going.current = { timer: window.setTimeout(() => end(then), 100), ended: false };
+    going.current = {
+      timer: window.setTimeout(() => end(then), DURATIONS.instant * 1000),
+      ended: false,
+    };
     setLeaving(true);
   };
-  useLayerEntry(true, () => end(onClose));
+  useLayerEntry(true, () => leave(onClose));
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0 }}
+      initial={{ opacity: 0 }}
       animate={
         leaving
-          ? { opacity: 0, transition: { duration: 0.1, ease: "easeIn" } }
+          ? { opacity: 0, transition: { duration: DURATIONS.instant, ease: EASES.exit } }
           : {
               opacity: 1,
-              transition: { duration: reduce ? 0 : 0.15, ease: "easeOut" },
+              transition: { duration: DURATIONS.fast, ease: EASES.enter },
             }
       }
       data-slot="done-scene"
@@ -81,7 +79,12 @@ export function DoneScene({
     >
       <Card className="w-full max-w-[480px] text-center">
         <CardContent className="flex flex-col items-center gap-6 pt-6">
-          <img src={characters.ttottungi.jump} alt="" draggable={false} className="h-40 w-auto" />
+          <ImageFade
+            src={characters.ttottungi.jump}
+            alt=""
+            draggable={false}
+            className="h-40 w-auto"
+          />
           <p className="text-title font-bold">{text}</p>
         </CardContent>
         <CardFooter className="flex-col items-stretch">

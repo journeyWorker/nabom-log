@@ -30,7 +30,7 @@ export function DayHead({
 }) {
   const folded = useKeyboardUp() && window.innerHeight < TOO_LOW_TO_TYPE;
   return (
-    <Collapse show={!folded} opens={0.2} closes={0.2}>
+    <Collapse show={!folded} duration="base">
       <WeekHead date={date} today={today} onGo={onGo} />
       <InstallGuide className="shrink-0 px-page pt-2" />
       <WeekStrip date={date} onPick={onGo} over={over} onPlace={onPlace} />

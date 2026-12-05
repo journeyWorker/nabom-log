@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import type { IssuedToken, TokenMode } from "~/shared/api/index.ts";
@@ -75,70 +76,79 @@ function NewForm({ onIssued }: { readonly onIssued: (issued: IssuedToken) => voi
   const [pending, setPending] = useState(false);
   const once = useSingleFlight();
   const { ask } = useLeaveAsk({ changed: draft.ready && draft.value.name !== (given ?? "") });
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    const submit = (): void => {
+      if (!online || pending) return;
+      const name = draft.value.name.trim();
+      if (name === "") return setError(m.tokens_error_name_required());
+      setError(undefined);
+      // held in the handler too: a second Enter or press can come before the first is drawn as waiting
+      void once("create", () => {
+        setPending(true);
+        return create(name, mode).then(
+          (made) => {
+            setPending(false);
+            /* made: the name is no longer a draft; the value goes to the page's state and nowhere else */
+            draft.discard();
+            onIssued(made);
+          },
+          (failure: unknown) => {
+            setPending(false);
+            setError(failure instanceof TokenFailure ? failure.say() : m.tokens_error_create());
+          },
+        );
+      });
+    };
 
-  const submit = (): void => {
-    if (!online || pending) return;
-    const name = draft.value.name.trim();
-    if (name === "") return setError(m.tokens_error_name_required());
-    setError(undefined);
-    // held in the handler too: a second Enter or press can come before the first is drawn as waiting
-    void once("create", () => {
-      setPending(true);
-      return create(name, mode).then(
-        (made) => {
-          setPending(false);
-          /* made: the name is no longer a draft; the value goes to the page's state and nowhere else */
-          draft.discard();
-          onIssued(made);
-        },
-        (failure: unknown) => {
-          setPending(false);
-          setError(failure instanceof TokenFailure ? failure.say() : m.tokens_error_create());
-        },
-      );
-    });
-  };
-
-  return (
-    <form
-      className="flex flex-col gap-4"
-      noValidate
-      onSubmit={(event) => {
-        event.preventDefault();
-        submit();
-      }}
-    >
-      <TextField
-        autoFocus
-        label={m.tokens_form_name()}
-        note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-        value={draft.value.name}
-        maxLength={NAME_MAX}
-        onValueChange={(name) => {
-          draft.patch({ name });
-          setError(undefined);
+    body = (
+      <form
+        className="flex flex-col gap-4"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
         }}
-        error={error}
-      />
-      <Segmented
-        aria-label={m.tokens_mode_label()}
-        value={mode}
-        onValueChange={setMode}
-        options={[
-          { value: "read", label: m.tokens_mode_read() },
-          { value: "write", label: m.tokens_mode_write() },
-        ]}
-      />
-      <Button type="submit" size="primary" className="w-full" disabled={!online} pending={pending}>
-        {m.tokens_form_submit()}
-      </Button>
-      {!online && (
-        <p role="status" className="text-center text-label text-muted-foreground">
-          {m.tokens_offline()}
-        </p>
-      )}
-      {ask}
-    </form>
-  );
+      >
+        <TextField
+          autoFocus
+          label={m.tokens_form_name()}
+          note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+          value={draft.value.name}
+          maxLength={NAME_MAX}
+          onValueChange={(name) => {
+            draft.patch({ name });
+            setError(undefined);
+          }}
+          error={error}
+        />
+        <Segmented
+          aria-label={m.tokens_mode_label()}
+          value={mode}
+          onValueChange={setMode}
+          options={[
+            { value: "read", label: m.tokens_mode_read() },
+            { value: "write", label: m.tokens_mode_write() },
+          ]}
+        />
+        <Button
+          type="submit"
+          size="primary"
+          className="w-full"
+          disabled={!online}
+          pending={pending}
+        >
+          {m.tokens_form_submit()}
+        </Button>
+        {!online && (
+          <p role="status" className="text-center text-label text-muted-foreground">
+            {m.tokens_offline()}
+          </p>
+        )}
+        {ask}
+      </form>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

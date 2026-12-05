@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { IconChevronRight } from "~/shared/ui/art/index.ts";
 import { Card as Surface, Pressable, Skeleton } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 
 /**
  * A card of the month, the shared `Card` on the tile face (`flat`): its label, and its body. The frame stays while the
@@ -37,7 +38,9 @@ export function Card({
             <IconChevronRight size={20} aria-hidden className="text-muted-foreground" />
           </Pressable>
         )}
-        {pending ? <Skeleton aria-hidden className={`${placeholder} w-full`} /> : children}
+        <Fade face={pending ? "pending" : "loaded"} fit>
+          {pending ? <Skeleton aria-hidden className={`${placeholder} w-full`} /> : children}
+        </Fade>
       </Surface>
     </section>
   );

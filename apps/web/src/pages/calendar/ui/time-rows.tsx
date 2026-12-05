@@ -16,9 +16,6 @@ import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 import { withTimed, type Problems, type ScheduleFields } from "../model/schedule-fields.ts";
 
-/** What a person opens (the rows of a time, the last day) gives its surroundings room in 200ms, and gives it back in the same (D40). */
-const SPAN = 0.2;
-
 const KINDS = [
   { value: "allDay", label: m.day_all_day() },
   { value: "timed", label: m.day_timed() },
@@ -61,7 +58,7 @@ export function TimeRows({
           aria-labelledby={label}
         />
       </div>
-      <Collapse show={timed} opens={SPAN} closes={SPAN}>
+      <Collapse show={timed} duration="base">
         <div className="flex flex-col">
           <PickRow
             indent
@@ -82,14 +79,14 @@ export function TimeRows({
             invalid={problems.end}
             onPress={onAdjust ?? (() => setSheet("end"))}
           />
-          <Collapse show={problems.end} opens={SPAN} closes={SPAN}>
+          <Collapse show={problems.end} duration="base">
             <FieldError className="pb-2 pl-8" role="alert">
               {m.day_end_before_start()}
             </FieldError>
           </Collapse>
         </div>
       </Collapse>
-      <Collapse show={!timed} opens={SPAN} closes={SPAN}>
+      <Collapse show={!timed} duration="base">
         <div className="flex flex-col">
           <PickRow
             label={m.day_end_date()}
@@ -97,7 +94,7 @@ export function TimeRows({
             invalid={problems.endOn}
             onPress={() => setSheet("endOn")}
           />
-          <Collapse show={problems.endOn} opens={SPAN} closes={SPAN}>
+          <Collapse show={problems.endOn} duration="base">
             <FieldError className="px-4 pb-2" role="alert">
               {m.day_end_date_before_start()}
             </FieldError>

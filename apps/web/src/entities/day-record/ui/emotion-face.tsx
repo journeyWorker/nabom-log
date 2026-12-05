@@ -1,3 +1,4 @@
+import { ImageFade } from "~/shared/ui/motion/index.ts";
 import { DEFAULT_EMOTIONS, type EmotionState } from "@nabom/domain";
 import { emotionCellFaces, emotionFaces } from "~/shared/brand/index.ts";
 import { cn } from "~/shared/lib/classes/index.ts";
@@ -59,7 +60,7 @@ export function EmotionFace({
   const face = index < 0 ? undefined : faces[index];
   if (face !== undefined)
     return (
-      <img
+      <ImageFade
         src={face}
         alt={decorative ? "" : emotion.name}
         draggable={false}

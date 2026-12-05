@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -104,29 +105,41 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
         />
         <StepperContent step={step} at={flow.position.of} className="flex-1">
           {step === "today" && <TodayStep stickers={flow.stickers} />}
-          {step === "mood" &&
-            (selectedId !== undefined && choices.length > 0 ? (
-              <MoodStep
-                choices={choices}
-                selectedId={selectedId}
-                pressed={pressed}
-                onSelect={setPicked}
-                onManage={() => void navigate({ to: "/moods" })}
-                onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
-              />
-            ) : emotions.status === "pending" && !unread ? (
-              <ReviewPending />
-            ) : (
-              <ErrorState
-                title={m.record_faces_unread()}
-                exit={{
-                  label: m.day_reload(),
-                  onClick: () => {
-                    emotions.refetch();
-                  },
-                }}
-              />
-            ))}
+          {step === "mood" && (
+            <Fade
+              face={
+                selectedId !== undefined && choices.length > 0
+                  ? "mood"
+                  : emotions.status === "pending" && !unread
+                    ? "pending"
+                    : "error"
+              }
+              className="flex flex-1 [&>div]:flex [&>div]:flex-1 [&>div]:flex-col"
+            >
+              {selectedId !== undefined && choices.length > 0 ? (
+                <MoodStep
+                  choices={choices}
+                  selectedId={selectedId}
+                  pressed={pressed}
+                  onSelect={setPicked}
+                  onManage={() => void navigate({ to: "/moods" })}
+                  onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
+                />
+              ) : emotions.status === "pending" && !unread ? (
+                <ReviewPending />
+              ) : (
+                <ErrorState
+                  title={m.record_faces_unread()}
+                  exit={{
+                    label: m.day_reload(),
+                    onClick: () => {
+                      emotions.refetch();
+                    },
+                  }}
+                />
+              )}
+            </Fade>
+          )}
           {step === "line" && (
             <LineStep date={date} emotion={chosen} held={day.record.line} online={online} />
           )}
@@ -145,26 +158,37 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
         </StepperContent>
       </div>
       <PageFoot>
-        {step === "card" ? (
-          <Button size="primary" className="w-full" onClick={leave}>
-            {m.common_close()}
-          </Button>
-        ) : step === "mood" && selectedId !== undefined && choices.length > 0 ? (
-          <Button size="primary" className="w-full" disabled={flying} onClick={choose}>
-            {m.record_choose()}
-          </Button>
-        ) : (
-          <Button
-            size="primary"
-            className="w-full"
-            onClick={() => {
-              flow.next();
-              if (step === "diary") telemetry.track(Event.DayReviewCompleted, {});
-            }}
-          >
-            {m.record_next()}
-          </Button>
-        )}
+        <Fade
+          face={
+            step === "card"
+              ? "close"
+              : step === "mood" && selectedId !== undefined && choices.length > 0
+                ? "choose"
+                : "next"
+          }
+          className="w-full"
+        >
+          {step === "card" ? (
+            <Button size="primary" className="w-full" onClick={leave}>
+              {m.common_close()}
+            </Button>
+          ) : step === "mood" && selectedId !== undefined && choices.length > 0 ? (
+            <Button size="primary" className="w-full" disabled={flying} onClick={choose}>
+              {m.record_choose()}
+            </Button>
+          ) : (
+            <Button
+              size="primary"
+              className="w-full"
+              onClick={() => {
+                flow.next();
+                if (step === "diary") telemetry.track(Event.DayReviewCompleted, {});
+              }}
+            >
+              {m.record_next()}
+            </Button>
+          )}
+        </Fade>
       </PageFoot>
     </>
   );
@@ -215,15 +239,24 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
       /* the emotion's step has no field: it is laid out on the window without the keyboard, which the line's keyboard may still be leaving (D132) */
       keyboardFree={flow.ready && flow.step === "mood"}
       stepBack={flow.back}
-      actions={flow.ready && flow.step === "card" ? undefined : <CloseButton />}
+      actions={
+        <Fade inline face={!(flow.ready && flow.step === "card") && "close"}>
+          <CloseButton />
+        </Fade>
+      }
     >
-      {flow.failed ? (
-        <ErrorState title={m.record_day_unread()} onRetry={flow.reload} />
-      ) : flow.ready ? (
-        <Body date={date} flow={flow} />
-      ) : (
-        <ReviewPending />
-      )}
+      <Fade
+        face={flow.failed ? "error" : flow.ready ? "body" : "pending"}
+        className="flex min-h-0 flex-1 [&>div]:flex [&>div]:min-h-0 [&>div]:flex-1 [&>div]:flex-col"
+      >
+        {flow.failed ? (
+          <ErrorState title={m.record_day_unread()} onRetry={flow.reload} />
+        ) : flow.ready ? (
+          <Body date={date} flow={flow} />
+        ) : (
+          <ReviewPending />
+        )}
+      </Fade>
     </PageShell>
   );
 }

@@ -1,9 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Review J-1 (ds-base, round 1): 루틴 관리 showed the routines and the rests twice and the title 쉬기 over a row. The
- * rows were the ones the device kept from the last open (other ids: the server was seeded again), then the server's:
- * every row of the list changed its key at once, so each row of the old list stayed on the page, folding shut, beside
- * the new one. A list is on the page once; what replaces it all is not folded away beside it.
+ * While a replaced list crossfades, only the incoming list remains in the layout and available for interaction.
  */
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
@@ -21,7 +18,7 @@ import {
 
 useApp();
 
-const rows = (): number => document.querySelectorAll("main li").length;
+const rows = (): number => document.querySelectorAll("main li:not([inert], [inert] *)").length;
 
 describe("app.design.14: 루틴 관리 lists each routine and each rest once", () => {
   test("app.design.14: the routines and the rests are each on the page once", async () => {
@@ -33,7 +30,7 @@ describe("app.design.14: 루틴 관리 lists each routine and each rest once", (
     expect(new Set(lines).size).toBe(lines.length);
   });
 
-  test("app.design.14: the rows the device kept, replaced by the server's with other ids, are never on the page beside them", async () => {
+  test("app.design.14: a server replacement never duplicates the interactive rows", async () => {
     await openApp("/routines");
     await screen.findByRole("heading", { name: m.routine_rest(), level: 2 });
     const listed = rows();

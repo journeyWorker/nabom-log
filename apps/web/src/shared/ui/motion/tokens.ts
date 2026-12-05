@@ -19,7 +19,7 @@ export const SPRINGS = {
  * together). `arrive` is script's only: how long a row that was put on the day stays lit (`useFollowPlaced`), a length to
  * be read and not a transition.
  */
-export const DURATIONS = { fast: 0.15, base: 0.2, arrive: 1.6 } as const;
+export const DURATIONS = { instant: 0.1, fast: 0.15, base: 0.2, arrive: 1.6 } as const;
 export const EASES = { enter: [0.2, 0, 0, 1], exit: [0.4, 0, 1, 1] } as const;
 /** The curves as Web Animations take them. */
 export const EASING = {

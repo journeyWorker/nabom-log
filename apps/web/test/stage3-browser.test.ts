@@ -70,7 +70,7 @@ describe("app.design.78: a row of a list the person orders is carried by its han
 
 /** Presses the button named `label` under the step, then reads the step's left edge and the buttons' at each frame for 300ms. */
 const STEP = (label: string): string => `(async () => {
-  const body = () => document.querySelector("[data-step-body]").getBoundingClientRect().left;
+  const body = () => document.querySelector("[data-step-body]:not([inert] *)").getBoundingClientRect().left;
   const foot = () => document.querySelector("[data-step-foot]").getBoundingClientRect().top;
   const button = [...document.querySelectorAll("[data-step-foot] button")].find((each) => each.textContent === ${JSON.stringify(label)});
   const rest = { left: body(), foot: foot() };
@@ -80,7 +80,8 @@ const STEP = (label: string): string => `(async () => {
   await new Promise((done) => {
     const frame = () => {
       const at = performance.now() - started;
-      frames.push({ at, left: body(), foot: foot() });
+      const leaving = document.querySelector("[inert] [data-step-body]")?.parentElement;
+      frames.push({ at, left: body(), foot: foot(), leaving: leaving ? Number(getComputedStyle(leaving).opacity) : null });
       if (at < 300) requestAnimationFrame(frame); else done();
     };
     requestAnimationFrame(frame);
@@ -94,6 +95,7 @@ interface Steps {
     readonly at: number;
     readonly left: number;
     readonly foot: number;
+    readonly leaving: number | null;
   }>;
 }
 
@@ -105,6 +107,9 @@ describe("app.design.80: 다음 brings the next step in from the right and 뒤�
     expect(firstOn).toBeDefined();
     expect((firstOn?.left ?? 0) - on.rest.left).toBeGreaterThan(8);
     expect((firstOn?.left ?? 0) - on.rest.left).toBeLessThanOrEqual(24);
+    expect(on.frames.some(({ leaving }) => leaving !== null && leaving > 0 && leaving < 1)).toBe(
+      true,
+    );
     expect(
       on.frames.filter((each) => each.at > 240).every((each) => each.left === on.rest.left),
     ).toBe(true);
@@ -120,6 +125,9 @@ describe("app.design.83: with reduced motion a step is in its place at once and 
     const tab = await needLab().open("stage3", 412, true);
     const on = await tab.evaluate<Steps>(STEP("다음"));
     expect(on.frames.every((each) => each.left === on.rest.left)).toBe(true);
+    expect(on.frames.some(({ leaving }) => leaving !== null && leaving > 0 && leaving < 1)).toBe(
+      true,
+    );
     const angles = await tab.evaluate<
       ReadonlyArray<number>
     >(`[...document.querySelectorAll("[data-slot=memories-stack] span[aria-hidden]")]
@@ -129,6 +137,38 @@ describe("app.design.83: with reduced motion a step is in its place at once and 
     expect([...angles].toSorted((a, b) => a - b)).toEqual([-6, 6]);
   }, 60_000);
 });
+
+test("app.motion: a list row fades in while its neighbor gives up its place, then leaves", async () => {
+  const tab = await needLab().open("stage3", 412);
+  const phases = await tab.evaluate<
+    ReadonlyArray<{ opacity: number; neighbor: number }>
+  >(`(async () => {
+    const list = document.querySelector("[data-presence-list]");
+    const kept = list.querySelector("[data-kept]");
+    const resting = kept.getBoundingClientRect().top;
+    const phases = [];
+    for (const exiting of [false, true]) {
+      list.querySelector("button").click();
+      const deadline = performance.now() + 1400;
+      while (performance.now() < deadline) {
+        const next = Promise.withResolvers();
+        requestAnimationFrame(next.resolve);
+        await next.promise;
+        const row = list.querySelector("[data-extra]")?.closest("li");
+        if (!row || row.inert !== exiting) continue;
+        const opacity = Number(getComputedStyle(row).opacity);
+        const neighbor = kept.getBoundingClientRect().top - resting;
+        if (opacity <= 0 || opacity >= 1 || neighbor <= 0) continue;
+        phases.push({ opacity, neighbor });
+        if (!exiting) await Promise.all(row.getAnimations().map((animation) => animation.finished));
+        break;
+      }
+    }
+    return phases;
+  })()`);
+  expect(phases).toHaveLength(2);
+  await untilTrue(tab, '!document.querySelector("[data-extra]")');
+}, 30_000);
 
 /** The middle of the handle of the race list's row named `name`, and the top of the row; `scroll`: the row is first put in the middle of the screen. */
 const raceRowOf = (tab: Tab, name: string, scroll = true): Promise<Box> =>

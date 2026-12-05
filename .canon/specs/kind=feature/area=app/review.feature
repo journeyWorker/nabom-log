@@ -162,10 +162,10 @@ Feature: app review
   @case:edge
   @flow:evening-review.F3
   @app.review.16
-  Scenario: 동작 줄이기에서 다른 감정을 고르면 큰 얼굴이 그 프레임에 바로 바뀐다
+  Scenario: 동작 줄이기에서 다른 감정을 고르면 큰 얼굴이 제자리에서 페이드한다
     Given 동작 줄이기를 켠 390×844 창에서 돌아보기의 감정 단계다
     When 다른 감정을 누른다
-    Then 모든 프레임에서 타일에 얼굴은 새 감정의 것 하나이고 온전히 보인다
+    Then 옛 얼굴이 옅어지는 동안 같은 자리에 새 얼굴이 또렷해지고 두 얼굴은 이동하거나 커지지 않는다
 
   # canon: {"schema":1,"at":"2026-12-03T12:00:00Z","actor":{"agent_id":"Design7r2","role":"implementer","session_id":"review-followups"}}
   @subject:app
@@ -184,10 +184,10 @@ Feature: app review
   @case:edge
   @flow:evening-review.F3
   @app.review.18
-  Scenario: 감정 단계가 열린 동안 동작 줄이기를 켜면 그 뒤로 큰 얼굴이 바로 바뀐다
+  Scenario: 감정 단계가 열린 동안 동작 줄이기를 켜면 그 뒤의 큰 얼굴은 제자리에서 페이드한다
     Given 390×844 창에서 돌아보기의 감정 단계가 열려 있다
     When 동작 줄이기를 켜고 다른 감정을 누른다
-    Then 모든 프레임에서 타일에 얼굴은 새 감정의 것 하나이고 온전히 보인다
+    Then 옛 얼굴이 옅어지는 동안 같은 자리에 새 얼굴이 또렷해지고 두 얼굴은 이동하거나 커지지 않는다
 
   # canon: {"schema":1,"at":"2026-12-05T03:49:38Z","actor":{"agent_id":"P3fix047","role":"implementer","session_id":"p3-047"}}
   @subject:app

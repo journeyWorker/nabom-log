@@ -20,7 +20,7 @@ import {
   TimePickerSheet,
   useLeaveAsk,
 } from "~/shared/ui/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Fade, Collapse } from "~/shared/ui/motion/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { WriteEventFields } from "../model/drafts.ts";
 import {
@@ -87,174 +87,177 @@ function EventForm() {
         typed.repeat !== "none" ||
         typed.start !== ""),
   });
-  if (!draft.ready) return <LocalWait className="h-40 w-full" />;
+  let body;
+  if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    const { title, from, to, start, end } = draft.value;
+    const repeat: Repeat = isRepeat(draft.value.repeat) ? draft.value.repeat : "none";
+    const days: Days | undefined = from === "" ? undefined : { from, ...(to === "" ? {} : { to }) };
+    const stretch = isStretch(days);
+    const trimmed = title.trim();
+    const ready = trimmed !== "" && days !== undefined;
 
-  const { title, from, to, start, end } = draft.value;
-  const repeat: Repeat = isRepeat(draft.value.repeat) ? draft.value.repeat : "none";
-  const days: Days | undefined = from === "" ? undefined : { from, ...(to === "" ? {} : { to }) };
-  const stretch = isStretch(days);
-  const trimmed = title.trim();
-  const ready = trimmed !== "" && days !== undefined;
+    const make = async (): Promise<void> => {
+      if (days === undefined || waiting) return;
+      if (trimmed === "") return;
+      setWaiting(true);
+      const timed =
+        start === ""
+          ? undefined
+          : ({ kind: "timed", start, ...(end === "" ? {} : { end }) } as const);
+      let kept: boolean;
+      /* the id is the screen's own, so the line after the write can take it back */
+      const id = newId(repeat !== "none" && !stretch ? "ser" : "itm");
+      if (stretch) {
+        kept = await add({
+          id,
+          title: trimmed,
+          category: "anniversary",
+          on: days.from,
+          when: { kind: "span", to: days.to },
+        });
+      } else if (repeat !== "none") {
+        kept = await addSeries({
+          id,
+          title: trimmed,
+          category: "anniversary",
+          start: days.from,
+          rrule: rruleOf(repeat, days.from),
+          ...(timed === undefined ? {} : { when: timed }),
+        });
+      } else {
+        kept = await add({
+          id,
+          title: trimmed,
+          category: "anniversary",
+          on: days.from,
+          ...(timed === undefined ? {} : { when: timed }),
+        });
+      }
+      setWaiting(false);
+      if (!kept) return;
+      draft.discard();
+      const when = stretch ? daysLine(days) : formatShortWeekday(days.from);
+      const series = repeat !== "none" && !stretch;
+      showToast({
+        message: m.someday_wrote_toast({
+          when: series ? `${REPEAT_NAMES[repeat]()} ${when}` : when,
+        }),
+        action: {
+          label: m.common_undo(),
+          onClick: () => void (series ? removeSeries(id, "all") : remove(id)),
+        },
+      });
+      leave();
+    };
 
-  const make = async (): Promise<void> => {
-    if (days === undefined || waiting) return;
-    if (trimmed === "") return;
-    setWaiting(true);
-    const timed =
-      start === ""
-        ? undefined
-        : ({ kind: "timed", start, ...(end === "" ? {} : { end }) } as const);
-    let kept: boolean;
-    /* the id is the screen's own, so the line after the write can take it back */
-    const id = newId(repeat !== "none" && !stretch ? "ser" : "itm");
-    if (stretch) {
-      kept = await add({
-        id,
-        title: trimmed,
-        category: "anniversary",
-        on: days.from,
-        when: { kind: "span", to: days.to },
-      });
-    } else if (repeat !== "none") {
-      kept = await addSeries({
-        id,
-        title: trimmed,
-        category: "anniversary",
-        start: days.from,
-        rrule: rruleOf(repeat, days.from),
-        ...(timed === undefined ? {} : { when: timed }),
-      });
-    } else {
-      kept = await add({
-        id,
-        title: trimmed,
-        category: "anniversary",
-        on: days.from,
-        ...(timed === undefined ? {} : { when: timed }),
-      });
-    }
-    setWaiting(false);
-    if (!kept) return;
-    draft.discard();
-    const when = stretch ? daysLine(days) : formatShortWeekday(days.from);
-    const series = repeat !== "none" && !stretch;
-    showToast({
-      message: m.someday_wrote_toast({
-        when: series ? `${REPEAT_NAMES[repeat]()} ${when}` : when,
-      }),
-      action: {
-        label: m.common_undo(),
-        onClick: () => void (series ? removeSeries(id, "all") : remove(id)),
-      },
-    });
-    leave();
-  };
-
-  return (
-    <form
-      noValidate
-      id={formId}
-      onSubmit={(event) => {
-        event.preventDefault();
-        void make();
-      }}
-      className="flex flex-col gap-4"
-    >
-      <TextField
-        label={m.someday_title_label()}
-        note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
-        value={title}
-        onValueChange={(next) => draft.patch({ title: next })}
-        maxLength={100}
-        autoFocus={given === undefined}
-      />
-      <div className="flex flex-col gap-2">
-        <span className="text-label font-medium">{m.someday_write_repeat()}</span>
-        <Segmented
-          aria-label={m.someday_write_repeat()}
-          options={REPEATS.map((value) => ({ value, label: REPEAT_NAMES[value]() }))}
-          value={stretch ? "none" : repeat}
-          disabled={stretch}
-          onValueChange={(next) => draft.patch({ repeat: next })}
+    body = (
+      <form
+        noValidate
+        id={formId}
+        onSubmit={(event) => {
+          event.preventDefault();
+          void make();
+        }}
+        className="flex flex-col gap-4"
+      >
+        <TextField
+          label={m.someday_title_label()}
+          note={<DraftNote restored={draft.restored} onRevert={draft.revert} />}
+          value={title}
+          onValueChange={(next) => draft.patch({ title: next })}
+          maxLength={100}
+          autoFocus={given === undefined}
         />
-      </div>
-      <div className="flex flex-col overflow-hidden rounded-group bg-tile">
-        <Item
-          aria-label={`${m.someday_write_time()} ${start === "" ? m.someday_write_all_day() : formatClock(start)}`}
-          title={m.someday_write_time()}
-          actions={start === "" ? m.someday_write_all_day() : formatClock(start)}
-          disabled={stretch}
-          onClick={() => setPicking("start")}
-        />
-        {start !== "" && !stretch && (
-          <Item
-            aria-label={`${m.someday_write_time_end()} ${end === "" ? m.someday_write_time_unset() : formatClock(end)}`}
-            title={m.someday_write_time_end()}
-            actions={end === "" ? m.someday_write_time_unset() : formatClock(end)}
-            className="pl-8"
-            onClick={() => setPicking("end")}
+        <div className="flex flex-col gap-2">
+          <span className="text-label font-medium">{m.someday_write_repeat()}</span>
+          <Segmented
+            aria-label={m.someday_write_repeat()}
+            options={REPEATS.map((value) => ({ value, label: REPEAT_NAMES[value]() }))}
+            value={stretch ? "none" : repeat}
+            disabled={stretch}
+            onValueChange={(next) => draft.patch({ repeat: next })}
           />
-        )}
-      </div>
-      {/* why the repeat and the time are faded: they are for one day; it folds in under them when a stretch is chosen */}
-      <Collapse show={stretch}>
-        <p className="text-caption text-muted-foreground">{m.someday_write_stretch_note()}</p>
-      </Collapse>
-      {/* the days chosen, in words: the calendar alone does not say where a stretch ends; its place is held */}
-      <p aria-live="polite" className="tabular -mb-2 h-6 text-body font-bold">
-        {days === undefined ? "" : stretch ? daysLine(days) : formatShortWeekday(days.from)}
-      </p>
-      <DayCalendar
-        mode="range"
-        selected={days}
-        onChange={(next) => draft.patch({ from: next.from, to: next.to ?? "" })}
-      />
-      <PageFoot>
-        <div className="flex flex-col gap-1">
-          <MissingLine>
-            {trimmed === ""
-              ? m.errors_title_required()
-              : days === undefined
-                ? m.someday_write_pick_day()
-                : ""}
-          </MissingLine>
-          {/* the button is in the bar, outside the form's place in the tree, and the form's own (`form`): its wait locks the form */}
-          <Button type="submit" form={formId} size="primary" pending={waiting} disabled={!ready}>
-            {m.someday_write_make()}
-          </Button>
         </div>
-      </PageFoot>
-      <TimePickerSheet
-        open={picking === "start"}
-        onOpenChange={(open) => !open && setPicking(undefined)}
-        title={m.someday_write_time_start()}
-        value={start === "" ? FIRST_TIME : start}
-        clearLabel={m.someday_write_time_clear()}
-        onDone={(time) => {
-          draft.patch({ start: time, ...(end !== "" && end <= time ? { end: "" } : {}) });
-          setPicking(undefined);
-        }}
-        onClear={() => {
-          draft.patch({ start: "", end: "" });
-          setPicking(undefined);
-        }}
-      />
-      <TimePickerSheet
-        open={picking === "end"}
-        onOpenChange={(open) => !open && setPicking(undefined)}
-        title={m.someday_write_time_end()}
-        value={end === "" ? anHourAfter(start === "" ? FIRST_TIME : start) : end}
-        clearLabel={m.someday_write_time_end_clear()}
-        onDone={(time) => {
-          draft.patch({ end: time > start ? time : "" });
-          setPicking(undefined);
-        }}
-        onClear={() => {
-          draft.patch({ end: "" });
-          setPicking(undefined);
-        }}
-      />
-      {ask}
-    </form>
-  );
+        <div className="flex flex-col overflow-hidden rounded-group bg-tile">
+          <Item
+            aria-label={`${m.someday_write_time()} ${start === "" ? m.someday_write_all_day() : formatClock(start)}`}
+            title={m.someday_write_time()}
+            actions={start === "" ? m.someday_write_all_day() : formatClock(start)}
+            disabled={stretch}
+            onClick={() => setPicking("start")}
+          />
+          {start !== "" && !stretch && (
+            <Item
+              aria-label={`${m.someday_write_time_end()} ${end === "" ? m.someday_write_time_unset() : formatClock(end)}`}
+              title={m.someday_write_time_end()}
+              actions={end === "" ? m.someday_write_time_unset() : formatClock(end)}
+              className="pl-8"
+              onClick={() => setPicking("end")}
+            />
+          )}
+        </div>
+        {/* why the repeat and the time are faded: they are for one day; it folds in under them when a stretch is chosen */}
+        <Collapse show={stretch}>
+          <p className="text-caption text-muted-foreground">{m.someday_write_stretch_note()}</p>
+        </Collapse>
+        {/* the days chosen, in words: the calendar alone does not say where a stretch ends; its place is held */}
+        <p aria-live="polite" className="tabular -mb-2 h-6 text-body font-bold">
+          {days === undefined ? "" : stretch ? daysLine(days) : formatShortWeekday(days.from)}
+        </p>
+        <DayCalendar
+          mode="range"
+          selected={days}
+          onChange={(next) => draft.patch({ from: next.from, to: next.to ?? "" })}
+        />
+        <PageFoot>
+          <div className="flex flex-col gap-1">
+            <MissingLine>
+              {trimmed === ""
+                ? m.errors_title_required()
+                : days === undefined
+                  ? m.someday_write_pick_day()
+                  : ""}
+            </MissingLine>
+            {/* the button is in the bar, outside the form's place in the tree, and the form's own (`form`): its wait locks the form */}
+            <Button type="submit" form={formId} size="primary" pending={waiting} disabled={!ready}>
+              {m.someday_write_make()}
+            </Button>
+          </div>
+        </PageFoot>
+        <TimePickerSheet
+          open={picking === "start"}
+          onOpenChange={(open) => !open && setPicking(undefined)}
+          title={m.someday_write_time_start()}
+          value={start === "" ? FIRST_TIME : start}
+          clearLabel={m.someday_write_time_clear()}
+          onDone={(time) => {
+            draft.patch({ start: time, ...(end !== "" && end <= time ? { end: "" } : {}) });
+            setPicking(undefined);
+          }}
+          onClear={() => {
+            draft.patch({ start: "", end: "" });
+            setPicking(undefined);
+          }}
+        />
+        <TimePickerSheet
+          open={picking === "end"}
+          onOpenChange={(open) => !open && setPicking(undefined)}
+          title={m.someday_write_time_end()}
+          value={end === "" ? anHourAfter(start === "" ? FIRST_TIME : start) : end}
+          clearLabel={m.someday_write_time_end_clear()}
+          onDone={(time) => {
+            draft.patch({ end: time > start ? time : "" });
+            setPicking(undefined);
+          }}
+          onClear={() => {
+            draft.patch({ end: "" });
+            setPicking(undefined);
+          }}
+        />
+        {ask}
+      </form>
+    );
+  }
+  return <Fade face={draft.ready ? "ready" : "pending"}>{body}</Fade>;
 }

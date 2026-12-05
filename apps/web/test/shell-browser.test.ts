@@ -122,3 +122,74 @@ describe("app.design.74: with reduced motion the shell's loops are not drawn and
     expect(await tab.evaluate<string>(LIGHT)).toBe("shimmer");
   }, 60_000);
 });
+
+test("app.motion: status enters and leaves within the same 44px head slot", async () => {
+  const tab = await needLab().open("shell", 412);
+  const frames = await tab.evaluate<ReadonlyArray<{ opacity: number; x: number; width: number }>>(
+    `(async () => {
+      const frames = [];
+      for (const state of ["offline", "none"]) {
+        window.setStatus(state);
+        const deadline = performance.now() + 1200;
+        while (performance.now() < deadline) {
+          const next = Promise.withResolvers();
+          requestAnimationFrame(next.resolve);
+          await next.promise;
+          const slot = document.querySelector("[data-slot=status-slot]");
+          const layer = slot.querySelector("button")?.parentElement;
+          if (!layer) continue;
+          const opacity = Number(getComputedStyle(layer).opacity);
+          if (opacity <= 0 || opacity >= 1 || layer.inert !== (state === "none")) continue;
+          const { x, width } = slot.getBoundingClientRect();
+          frames.push({ opacity, x, width });
+          if (state === "offline") {
+            await Promise.all(layer.getAnimations().map((animation) => animation.finished));
+          }
+          break;
+        }
+      }
+      return frames;
+    })()`,
+  );
+  expect(frames).toHaveLength(2);
+  expect(frames.map(({ width }) => width)).toEqual([44, 44]);
+  expect(frames[0]?.x).toBe(frames[1]?.x);
+  await untilTrue(tab, '!document.querySelector("[data-slot=status-slot] button")');
+}, 30_000);
+
+test("app.motion: pending, loaded and error faces crossfade without moving the next slot", async () => {
+  const tab = await needLab().open("shell", 412);
+  const checks = await tab.evaluate<
+    ReadonlyArray<{ steady: boolean; both: boolean }>
+  >(`(async () => {
+    const slot = document.querySelector("[data-query]");
+    const below = slot.querySelector("[data-query-below]");
+    const top = below.getBoundingClientRect().top;
+    const checks = [];
+    for (const text of ["읽은 내용", "읽지 못했어요"]) {
+      slot.querySelector("button").click();
+      const until = performance.now() + 1500;
+      let steady = true;
+      let both = false;
+      while (performance.now() < until) {
+        const next = Promise.withResolvers();
+        requestAnimationFrame(next.resolve);
+        await next.promise;
+        steady &&= below.getBoundingClientRect().top === top;
+        const outgoing = slot.querySelector("[inert]");
+        const incoming = slot.querySelector("[data-fade-active]");
+        if (outgoing && incoming?.textContent === text) {
+          const opacities = [outgoing, incoming].map((face) => Number(getComputedStyle(face).opacity));
+          both ||= opacities.every((opacity) => opacity > 0 && opacity < 1);
+        }
+        if (both && !outgoing) break;
+      }
+      checks.push({ steady, both });
+    }
+    return checks;
+  })()`);
+  expect(checks).toEqual([
+    { steady: true, both: true },
+    { steady: true, both: true },
+  ]);
+}, 30_000);

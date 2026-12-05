@@ -146,9 +146,9 @@ describe("app.review.17: the focus is handed to 돌아보기 once", () => {
 
 /**
  * Another emotion pressed on the emotion step of today's look back at 390×844, with reduced motion asked for `before` the
- * look back is opened or `while` the step is open: the face of the tile is the new one, whole, at every frame.
+ * look back is opened or `while` the step is open: the faces crossfade without leaving the fixed tile.
  */
-const pressedFaceChangesAtOnce = async (asked: "before" | "while"): Promise<void> => {
+const pressedFaceCrossfades = async (asked: "before" | "while"): Promise<void> => {
   await theLab().fresh();
   const tab = await theLab().openWhen(
     "/day",
@@ -197,27 +197,32 @@ const pressedFaceChangesAtOnce = async (asked: "before" | "while"): Promise<void
       return [[[before, 1]], ...frames];
     })()`);
   const [[before] = [], ...after] = frames;
-  for (const frame of after) {
-    // one face at every frame, the new one, drawn whole
-    expect(frame).toHaveLength(1);
-    const [src, strength] = frame[0] ?? ["", 0];
-    expect(src).not.toBe(before?.[0]);
-    expect(strength).toBeGreaterThan(0.99);
-  }
+  expect(
+    after.some(
+      (frame) =>
+        frame.length === 2 &&
+        frame.some(([src, strength]) => src === before?.[0] && strength > 0 && strength < 0.99),
+    ),
+  ).toBe(true);
+  const final = after.at(-1);
+  expect(final).toHaveLength(1);
+  const [src, strength] = final?.[0] ?? ["", 0];
+  expect(src).not.toBe(before?.[0]);
+  expect(strength).toBeGreaterThan(0.99);
 };
 
-describe("app.review.16: with reduced motion the big face changes at once", () => {
+describe("app.review.16: with reduced motion the big face crossfades in place", () => {
   test(
-    "app.review.16: at 390×844 another emotion pressed is the one face of the tile at every frame, at full strength",
-    () => pressedFaceChangesAtOnce("before"),
+    "app.review.16: at 390×844 another emotion fades in as the previous face fades out",
+    () => pressedFaceCrossfades("before"),
     120_000,
   );
 });
 
 describe("app.review.18: reduced motion turned on while the emotion step is open is followed at once", () => {
   test(
-    "app.review.18: at 390×844 with the setting turned on at the step, another emotion pressed is the one face of the tile at every frame, at full strength",
-    () => pressedFaceChangesAtOnce("while"),
+    "app.review.18: at 390×844 a preference change applies the reduced fade to the next emotion",
+    () => pressedFaceCrossfades("while"),
     120_000,
   );
 });

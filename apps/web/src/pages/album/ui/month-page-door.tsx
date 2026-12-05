@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import { PhotoThumb } from "~/entities/day-record/index.ts";
 import {
@@ -79,8 +80,11 @@ function RecordsOnly({
     (insight.topMood !== undefined ||
       (insight.photos ?? []).length > 0 ||
       (insight.moments ?? []).length > 0);
-  if (!kept) return null;
-  return <PageEntry month={month} moments={moments} counts={counts} doneStickers={doneStickers} />;
+  return (
+    <Fade face={kept && "records"}>
+      <PageEntry month={month} moments={moments} counts={counts} doneStickers={doneStickers} />
+    </Fade>
+  );
 }
 
 /**
@@ -96,14 +100,27 @@ export function MonthPageDoor({
   readonly moments: MomentsResult;
 }) {
   const { numbers, doneStickers } = useMonthNumbers(month);
-  if (numbers === undefined || month >= monthOf(todayOf())) return null;
   return (
-    <div className="flex justify-start px-page">
-      {hasPlanCounts(numbers) ? (
-        <PageEntry month={month} moments={moments} counts={numbers} doneStickers={doneStickers} />
-      ) : (
-        <RecordsOnly month={month} moments={moments} counts={numbers} doneStickers={doneStickers} />
+    <Fade face={numbers !== undefined && month < monthOf(todayOf()) && month} fit>
+      {numbers !== undefined && (
+        <div className="flex justify-start px-page">
+          {hasPlanCounts(numbers) ? (
+            <PageEntry
+              month={month}
+              moments={moments}
+              counts={numbers}
+              doneStickers={doneStickers}
+            />
+          ) : (
+            <RecordsOnly
+              month={month}
+              moments={moments}
+              counts={numbers}
+              doneStickers={doneStickers}
+            />
+          )}
+        </div>
       )}
-    </div>
+    </Fade>
   );
 }

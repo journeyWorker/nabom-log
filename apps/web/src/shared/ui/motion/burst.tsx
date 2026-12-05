@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "./reduced-motion.ts";
+import { DURATIONS, EASES } from "./tokens.ts";
 
 /** How long a piece flies: one length of the product's moments (`--transition-duration-slow`, 300ms). */
 const FLY_SECONDS = 0.3;
@@ -35,33 +36,41 @@ export function Burst({
     const timer = window.setTimeout(() => setOver(true), GONE_MS);
     return () => window.clearTimeout(timer);
   }, []);
-  if (reduce || over) return null;
+  if (over) return null;
   return (
     <span
       aria-hidden
       data-slot="burst"
       className="pointer-events-none absolute inset-0 z-10 grid place-items-center overflow-visible"
     >
-      {Array.from({ length: pieces }, (_, index) => {
+      {Array.from({ length: reduce ? 1 : pieces }, (_, index) => {
         /* spread round the circle, the first straight up; every other piece flies a little less far, so they are apart */
         const angle = (index / pieces) * 2 * Math.PI - Math.PI / 2;
         const far = reach * (index % 2 === 0 ? 1 : 0.7);
         return (
           <motion.span
             key={index}
-            initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-            animate={{
-              x: Math.cos(angle) * far,
-              y: Math.sin(angle) * far,
-              opacity: [1, 1, 0],
-              scale: 0.5,
-            }}
-            transition={{
-              duration: FLY_SECONDS,
-              ease: "easeOut",
-              opacity: { duration: FLY_SECONDS, times: [0, 0.6, 1] },
-            }}
-            onAnimationComplete={index === pieces - 1 ? () => setOver(true) : undefined}
+            initial={reduce ? { opacity: 0 } : { x: 0, y: 0, opacity: 1, scale: 1 }}
+            animate={
+              reduce
+                ? { opacity: [0, 1, 0] }
+                : {
+                    x: Math.cos(angle) * far,
+                    y: Math.sin(angle) * far,
+                    opacity: [1, 1, 0],
+                    scale: 0.5,
+                  }
+            }
+            transition={
+              reduce
+                ? { duration: DURATIONS.fast + DURATIONS.instant, ease: EASES.enter }
+                : {
+                    duration: FLY_SECONDS,
+                    ease: "easeOut",
+                    opacity: { duration: FLY_SECONDS, times: [0, 0.6, 1] },
+                  }
+            }
+            onAnimationComplete={reduce || index === pieces - 1 ? () => setOver(true) : undefined}
             className={`col-start-1 row-start-1 size-1.5 rounded-full ${PIECES[index % PIECES.length]}`}
           />
         );

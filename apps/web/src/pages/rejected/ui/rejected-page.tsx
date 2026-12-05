@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
@@ -26,7 +27,11 @@ export function RejectedPage() {
   return (
     <main className="w-full pb-6">
       <AppBar title={m.rejected_title()} backLabel={m.common_back()} onBack={leave} />
-      <div className="flex flex-col gap-6 px-page pt-4">
+      <Fade
+        face={nothing ? "empty" : records.status}
+        fit
+        className="px-page pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-6"
+      >
         {records.status === "loading" && (
           <div aria-label={m.common_loading()} className="flex flex-col gap-3">
             <Skeleton className="h-24" />
@@ -80,7 +85,7 @@ export function RejectedPage() {
             </ul>
           </section>
         )}
-      </div>
+      </Fade>
       <ConfirmDialog
         open={asked?.open === true}
         onOpenChange={(open) => setAsked((was) => (was === undefined ? was : { ...was, open }))}

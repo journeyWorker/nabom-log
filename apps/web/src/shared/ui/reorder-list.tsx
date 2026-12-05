@@ -209,7 +209,7 @@ export function ReorderList<T>({
         /* `relative`: the rows' `offsetTop` is from the list's top, where `follow` reads them */
         className={cn("relative flex flex-col", className)}
       >
-        <AnimatePresence initial={false} custom={traded}>
+        <AnimatePresence initial={false} custom={traded} mode="popLayout">
           {order.map((id, index) => {
             const item = byId.get(id);
             if (item === undefined) return null;

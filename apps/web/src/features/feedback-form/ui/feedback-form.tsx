@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useEffect, useId, useRef } from "react";
 import { FEEDBACK_TEXT_MAX } from "@nabom/domain";
 import type { FeedbackKind } from "~/shared/api/index.ts";
@@ -82,92 +83,99 @@ export function FeedbackForm({ online }: { readonly online: boolean }) {
   }, [form.textError]);
   /* a card of words kept for the limit says it too: when one stands, the form's own line is not said twice */
   const kept = form.kept.length > 0;
-  if (!form.ready) return <LocalWait className="h-40 w-full" />;
-  return (
-    <form
-      noValidate
-      onSubmit={(event) => {
-        event.preventDefault();
-        form.send();
-      }}
-      className="flex flex-col gap-5"
-    >
-      {form.kept.map((report, at) => (
-        <KeptCard
-          key={report.id}
-          report={report}
-          reasonId={form.limited && at === 0 ? limitId : undefined}
-          onRestore={() => form.restore(report)}
-          onDismiss={() => form.dismiss(report)}
-        />
-      ))}
-      {/* nothing is chosen until the person chooses: a chosen one is not un-chosen by pressing it again */}
-      <Field className="gap-1">
-        <div className="flex items-center justify-between gap-2">
-          <FieldLabel id={kindLabel}>{m.feedback_kind_label()}</FieldLabel>
-          <DraftNote restored={form.restored} onRevert={form.revert} />
+  let body;
+  if (!form.ready) body = <LocalWait className="h-40 w-full" />;
+  else {
+    body = (
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          form.send();
+        }}
+        className="flex flex-col gap-5"
+      >
+        {form.kept.map((report, at) => (
+          <KeptCard
+            key={report.id}
+            report={report}
+            reasonId={form.limited && at === 0 ? limitId : undefined}
+            onRestore={() => form.restore(report)}
+            onDismiss={() => form.dismiss(report)}
+          />
+        ))}
+        {/* nothing is chosen until the person chooses: a chosen one is not un-chosen by pressing it again */}
+        <Field className="gap-1">
+          <div className="flex items-center justify-between gap-2">
+            <FieldLabel id={kindLabel}>{m.feedback_kind_label()}</FieldLabel>
+            <DraftNote restored={form.restored} onRevert={form.revert} />
+          </div>
+          <Segmented
+            aria-labelledby={kindLabel}
+            value={form.kind === "" ? null : form.kind}
+            onValueChange={form.setKind}
+            autoFocus
+            options={KINDS.map((kind) => ({ value: kind.value, label: kind.label() }))}
+          />
+        </Field>
+        <div className="flex flex-col gap-1">
+          <TextArea
+            label={m.feedback_text_label()}
+            value={form.text}
+            onValueChange={form.setText}
+            error={form.textError}
+            inputRef={words}
+            maxLength={FEEDBACK_TEXT_MAX}
+            maxLines={WORDS_LINES}
+          />
+          {/* always there, so the count coming moves nothing: at the right, like the one of a day's line */}
+          <p
+            role="status"
+            className="tabular min-h-4 text-right text-caption text-muted-foreground"
+          >
+            {form.text.length >= COUNT_FROM &&
+              m.record_count({ count: form.text.length, max: FEEDBACK_TEXT_MAX })}
+          </p>
         </div>
-        <Segmented
-          aria-labelledby={kindLabel}
-          value={form.kind === "" ? null : form.kind}
-          onValueChange={form.setKind}
-          autoFocus
-          options={KINDS.map((kind) => ({ value: kind.value, label: kind.label() }))}
-        />
-      </Field>
-      <div className="flex flex-col gap-1">
-        <TextArea
-          label={m.feedback_text_label()}
-          value={form.text}
-          onValueChange={form.setText}
-          error={form.textError}
-          inputRef={words}
-          maxLength={FEEDBACK_TEXT_MAX}
-          maxLines={WORDS_LINES}
-        />
-        {/* always there, so the count coming moves nothing: at the right, like the one of a day's line */}
-        <p role="status" className="tabular min-h-4 text-right text-caption text-muted-foreground">
-          {form.text.length >= COUNT_FROM &&
-            m.record_count({ count: form.text.length, max: FEEDBACK_TEXT_MAX })}
-        </p>
-      </div>
-      <div className="flex flex-col gap-2">
-        {form.refusal !== undefined && !(form.limited && kept) && (
-          <p id={limitId} role="alert" className="text-label text-destructive">
-            {form.refusal === "limit" ? (
-              <>
-                {m.feedback_too_many()}
-                <br />
-                {m.feedback_too_many_kept()}
-              </>
-            ) : (
-              m.feedback_not_taken()
-            )}
-          </p>
-        )}
-        <Button
-          type="submit"
-          size="primary"
-          className="w-full"
-          disabled={form.needKind || form.limited}
-          aria-describedby={form.limited ? limitId : undefined}
-          pending={form.sending}
-        >
-          {m.feedback_send()}
-        </Button>
-        {form.needKind && (
-          <p role="status" className="text-center text-label text-muted-foreground">
-            {m.feedback_need_kind()}
-          </p>
-        )}
-        {!online && (
-          <p role="status" className="text-center text-label text-muted-foreground">
-            {m.feedback_offline_note()}
-          </p>
-        )}
-      </div>
-      <ContextList context={form.context} />
-      {ask}
-    </form>
-  );
+        <div className="flex flex-col gap-2">
+          {form.refusal !== undefined && !(form.limited && kept) && (
+            <p id={limitId} role="alert" className="text-label text-destructive">
+              {form.refusal === "limit" ? (
+                <>
+                  {m.feedback_too_many()}
+                  <br />
+                  {m.feedback_too_many_kept()}
+                </>
+              ) : (
+                m.feedback_not_taken()
+              )}
+            </p>
+          )}
+          <Button
+            type="submit"
+            size="primary"
+            className="w-full"
+            disabled={form.needKind || form.limited}
+            aria-describedby={form.limited ? limitId : undefined}
+            pending={form.sending}
+          >
+            {m.feedback_send()}
+          </Button>
+          {form.needKind && (
+            <p role="status" className="text-center text-label text-muted-foreground">
+              {m.feedback_need_kind()}
+            </p>
+          )}
+          {!online && (
+            <p role="status" className="text-center text-label text-muted-foreground">
+              {m.feedback_offline_note()}
+            </p>
+          )}
+        </div>
+        <ContextList context={form.context} />
+        {ask}
+      </form>
+    );
+  }
+  return <Fade face={form.ready ? "ready" : "pending"}>{body}</Fade>;
 }

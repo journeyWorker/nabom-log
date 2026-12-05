@@ -1,3 +1,4 @@
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useNavigate, useRouter, type NavigateOptions } from "@tanstack/react-router";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import { NAME_MAX } from "@nabom/domain";
@@ -111,7 +112,7 @@ export function RoutinesPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: "/day", replace: true })
         }
       />
-      <div className="flex flex-col px-page pt-4">
+      <Fade face={status} fit className="px-page pt-4 [&>div]:flex [&>div]:flex-col">
         {status === "pending" && <Skeleton className="h-24 w-full" />}
         {status === "error" && (
           <ErrorState
@@ -176,7 +177,7 @@ export function RoutinesPage() {
             {archived.length > 0 && <ArchivedList routines={archived} />}
           </>
         )}
-      </div>
+      </Fade>
 
       <BottomSheet
         open={asking !== undefined}

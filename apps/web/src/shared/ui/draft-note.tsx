@@ -1,4 +1,5 @@
 import { m } from "../i18n/index.ts";
+import { Fade } from "./motion/fade.tsx";
 import { Button } from "./waiting-button.tsx";
 
 /**
@@ -15,18 +16,19 @@ export function DraftNote({
   readonly restored: boolean;
   readonly onRevert: () => void;
 }) {
-  if (!restored) return null;
   return (
-    <span className="flex h-3.5 min-w-0 items-center justify-end gap-2 text-caption text-muted-foreground">
-      <span className="truncate">{m.common_draft_restored()}</span>
-      <Button
-        variant="link"
-        size="touch"
-        className="-my-4.5 h-target shrink-0 px-2"
-        onClick={onRevert}
-      >
-        {m.common_undo()}
-      </Button>
-    </span>
+    <Fade inline face={restored && "draft"}>
+      <span className="flex h-3.5 min-w-0 items-center justify-end gap-2 text-caption text-muted-foreground">
+        <span className="truncate">{m.common_draft_restored()}</span>
+        <Button
+          variant="link"
+          size="touch"
+          className="-my-4.5 h-target shrink-0 px-2"
+          onClick={onRevert}
+        >
+          {m.common_undo()}
+        </Button>
+      </span>
+    </Fade>
   );
 }

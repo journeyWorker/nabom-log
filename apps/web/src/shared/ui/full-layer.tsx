@@ -76,7 +76,7 @@ export function FullLayer({
             above ? "z-45" : "z-35",
             there
               ? "animate-none"
-              : "duration-base ease-out data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-fast data-[state=closed]:ease-in motion-reduce:animate-none",
+              : "reduce-fade duration-base ease-out data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-fast data-[state=closed]:ease-in",
           )}
         >
           <DialogPrimitive.Title className="sr-only">{label}</DialogPrimitive.Title>

@@ -31,13 +31,10 @@ import {
   Tiles,
   useLeaveAsk,
 } from "~/shared/ui/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Collapse, Fade } from "~/shared/ui/motion/index.ts";
 import { DateField } from "./date-field.tsx";
 
 type Span = "today" | "range";
-
-/** What a person opens (the days of a stretch, what is wrong) gives its surroundings room in 200ms, and gives it back in the same (D40). */
-const SPAN = 0.2;
 
 const REFUSALS: Readonly<Partial<Record<RoutineRefusal, Say>>> = {
   "rest-open-end": m.routine_rest_end_required,
@@ -194,105 +191,107 @@ function RestForm() {
 
   return (
     <>
-      {status === "pending" && <Skeleton className="h-24 w-full" />}
-      {status === "error" && (
-        <ErrorState
-          title={m.errors_load_title()}
-          detail={m.errors_load_detail()}
-          onRetry={refetch}
-        />
-      )}
-      {status === "success" && (
-        <form
-          id={formId}
-          noValidate
-          className="flex flex-col gap-group"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void submit();
-          }}
-        >
-          <Tiles>
-            <Tile className="px-4 py-3">
-              <FieldSet className="gap-1">
-                <FieldLabel className="text-caption font-normal text-muted-foreground">
-                  {m.routine_rest_routines()}
-                </FieldLabel>
-                <div className="flex flex-col">
-                  {listed.map((each) => (
-                    <RoutineChoice
-                      key={each.id}
-                      id={`${base}-${each.id}`}
-                      name={each.name}
-                      color={each.color}
-                      selected={chosen.includes(each.id)}
-                      onChange={(selected) => {
-                        keep({
-                          chosen: selected
-                            ? [...chosen, each.id]
-                            : chosen.filter((id) => id !== each.id),
-                        });
-                        setProblem(undefined);
-                      }}
-                    />
-                  ))}
+      <Fade face={status} fit>
+        {status === "pending" && <Skeleton className="h-24 w-full" />}
+        {status === "error" && (
+          <ErrorState
+            title={m.errors_load_title()}
+            detail={m.errors_load_detail()}
+            onRetry={refetch}
+          />
+        )}
+        {status === "success" && (
+          <form
+            id={formId}
+            noValidate
+            className="flex flex-col gap-group"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submit();
+            }}
+          >
+            <Tiles>
+              <Tile className="px-4 py-3">
+                <FieldSet className="gap-1">
+                  <FieldLabel className="text-caption font-normal text-muted-foreground">
+                    {m.routine_rest_routines()}
+                  </FieldLabel>
+                  <div className="flex flex-col">
+                    {listed.map((each) => (
+                      <RoutineChoice
+                        key={each.id}
+                        id={`${base}-${each.id}`}
+                        name={each.name}
+                        color={each.color}
+                        selected={chosen.includes(each.id)}
+                        onChange={(selected) => {
+                          keep({
+                            chosen: selected
+                              ? [...chosen, each.id]
+                              : chosen.filter((id) => id !== each.id),
+                          });
+                          setProblem(undefined);
+                        }}
+                      />
+                    ))}
+                  </div>
+                </FieldSet>
+              </Tile>
+            </Tiles>
+            {/* the days, as a plan's time is: the choice at the top of the tile, and the days of a stretch as its lines under it */}
+            <Tiles>
+              <Tile>
+                <div className="px-4 pt-3 pb-2">
+                  <Segmented
+                    aria-label={m.routine_rest_title()}
+                    value={span}
+                    onValueChange={change(setSpan)}
+                    options={[
+                      { value: "today", label: m.routine_rest_today() },
+                      { value: "range", label: m.routine_rest_range() },
+                    ]}
+                  />
                 </div>
-              </FieldSet>
-            </Tile>
-          </Tiles>
-          {/* the days, as a plan's time is: the choice at the top of the tile, and the days of a stretch as its lines under it */}
-          <Tiles>
-            <Tile>
-              <div className="px-4 pt-3 pb-2">
-                <Segmented
-                  aria-label={m.routine_rest_title()}
-                  value={span}
-                  onValueChange={change(setSpan)}
-                  options={[
-                    { value: "today", label: m.routine_rest_today() },
-                    { value: "range", label: m.routine_rest_range() },
-                  ]}
-                />
-              </div>
-              <Collapse show={span === "range"} opens={SPAN} closes={SPAN}>
-                <div className="flex flex-col">
-                  <DateField
-                    label={m.routine_rest_start()}
-                    value={from}
-                    min={today}
-                    onChange={change((day: LocalDate) =>
-                      keep({
-                        from: day,
-                        ...(to !== undefined && to < day ? { to: undefined } : {}),
-                      }),
-                    )}
-                  />
-                  <DateField
-                    label={m.routine_rest_last()}
-                    value={to}
-                    min={from}
-                    onChange={change(setTo)}
-                    onClear={() => change(setTo)(undefined)}
-                  />
-                  <Collapse show={to === undefined} opens={SPAN} closes={SPAN}>
+                <Collapse show={span === "range"} duration="base">
+                  <div className="flex flex-col">
                     <DateField
-                      label={m.routine_rest_review()}
-                      value={reviewOn}
-                      min={from}
-                      onChange={change(setReviewOn)}
+                      label={m.routine_rest_start()}
+                      value={from}
+                      min={today}
+                      onChange={change((day: LocalDate) =>
+                        keep({
+                          from: day,
+                          ...(to !== undefined && to < day ? { to: undefined } : {}),
+                        }),
+                      )}
                     />
-                  </Collapse>
-                </div>
-              </Collapse>
-            </Tile>
-          </Tiles>
-        </form>
-      )}
+                    <DateField
+                      label={m.routine_rest_last()}
+                      value={to}
+                      min={from}
+                      onChange={change(setTo)}
+                      onClear={() => change(setTo)(undefined)}
+                    />
+                    <Collapse show={to === undefined} duration="base">
+                      <DateField
+                        label={m.routine_rest_review()}
+                        value={reviewOn}
+                        min={from}
+                        onChange={change(setReviewOn)}
+                      />
+                    </Collapse>
+                  </div>
+                </Collapse>
+              </Tile>
+            </Tiles>
+          </form>
+        )}
+      </Fade>
       {status === "success" && (
         <PageFoot>
           <Field data-invalid={problem !== undefined} className="gap-1">
             {/* what is wrong comes when 쉬기 is pressed: the bar gives it room in 200ms (D40) */}
-            <Collapse show={problem !== undefined} opens={SPAN} closes={SPAN}>
+            <Collapse show={problem !== undefined} duration="base">
               <FieldError id={problemId} className="pb-1 text-center">
                 {problem?.message}
                 {problem?.day !== undefined && (

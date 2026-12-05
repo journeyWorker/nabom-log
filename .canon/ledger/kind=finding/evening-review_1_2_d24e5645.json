@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-048"
+  },
+  "at": "2026-12-05T07:32:09.731119Z",
+  "change_id": "evening-review",
+  "code_tree": "092b53cbb0d811f2d5dca6d3f54e0e961d488318",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/pages/review/model/use-review-flow.ts:89-101",
+  "introduced_by": "2b1b08dacbc1e508363cb12288a1d9fddc6c83f4",
+  "kind": "finding",
+  "reason": "useReviewFlow guards at/ready/keepAt with !failed so day-read error does not pollute history.state; regression test added",
+  "resolution_code_tree": "db66e2713d6285b765e0092a71480443c54be370",
+  "resolution_sha": "2a43b0e97c2ac20526072aa5b054df75d7d2bd52",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M92CN6JXYFCB6FKHZFA3JM19",
+  "reviewed_sha": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "reviewer": "Review041",
+  "round": 1,
+  "scenario_ids": [
+    "app.review.19"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "useReviewFlow persists fallback {step:'mood',today:false} into history.state on day-read error, so retry/reload opens wrong step and count",
+  "worktree_dirty": false
+}

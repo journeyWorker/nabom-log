@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-048"
+  },
+  "at": "2026-12-05T07:47:23.068087Z",
+  "code_tree": "194ac6091ee30cc6a17f4fcc64159a9eb316a101",
+  "kind": "review",
+  "pin": "e1ed6a3804631f480d104ac1ce97f6d9f79ff790",
+  "pins": {
+    "checks": [
+      {
+        "checks": [],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "e8b235c93d717ba09e7ef11fbae8af5ab32f22ed7b0c8a394694cca3ab38b881",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=insight/growth.feature"
+  },
+  "review_id": "01M92JR1SWYPHT2KY9HNQXHCHR",
+  "reviewer": "Review041",
+  "scenario_id": "insight.growth.12",
+  "schema": 2,
+  "worktree_dirty": false
+}

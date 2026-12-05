@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-048"
+  },
+  "at": "2026-12-05T07:45:54.968040Z",
+  "code_tree": "194ac6091ee30cc6a17f4fcc64159a9eb316a101",
+  "kind": "review",
+  "pin": "e1ed6a3804631f480d104ac1ce97f6d9f79ff790",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.47: the draft of a text that was typed while the last was being kept > app.offline.47: a text the device could not keep, saved as the screen is left before its draft was written, is a draft at once",
+          "junit:app.offline.47: the draft of a text that was typed while the last was being kept > app.offline.47: the write of A finishes after B was typed: the draft of B is not cleared with A's"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "2936a42042b5e341767348a9b0b1cd6ffcf44bff4fc643c33eb2bb7c5fef8a0a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/offline.feature"
+  },
+  "review_id": "01M92JNBRRQMP05FP486TPJF8W",
+  "reviewer": "Review041",
+  "scenario_id": "app.offline.47",
+  "schema": 2,
+  "worktree_dirty": false
+}

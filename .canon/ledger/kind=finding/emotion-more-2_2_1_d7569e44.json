@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-048"
+  },
+  "at": "2026-12-05T07:35:58.484026Z",
+  "change_id": "emotion-more-2",
+  "code_tree": "092b53cbb0d811f2d5dca6d3f54e0e961d488318",
+  "disposition": "fixed",
+  "file_ref": "apps/web/test/emotion-name-browser.test.ts:44-46",
+  "introduced_by": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "kind": "finding",
+  "reason": "emotion-name-browser.test.ts now forces font-independent wrap at (5-glyph + 7-glyph)/2 across grid card, big title, and /moods list",
+  "resolution_code_tree": "7c0bea94fa279a9fc96c8400fdeb36b0a59ec67a",
+  "resolution_sha": "3046b86996443813857f043f844f9eab80e6f52a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M92CNF5XNMCVMHV1W0T2RNNS",
+  "reviewed_sha": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "reviewer": "Review041",
+  "round": 2,
+  "scenario_ids": [
+    "record.emotions.43"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "record.emotions.43 accepts unwrapped single-line [NAME] without forcing a wrap, so pre-fix broken code passes on CI runners",
+  "worktree_dirty": false
+}

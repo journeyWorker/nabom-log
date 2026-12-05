@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-048"
+  },
+  "at": "2026-12-05T07:28:03.704602Z",
+  "change_id": "evening-review",
+  "code_tree": "092b53cbb0d811f2d5dca6d3f54e0e961d488318",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/entities/day-record/model/use-autosave.ts:161-169",
+  "introduced_by": "0367141d2e71203f0f30b60112a97fb679bf6933",
+  "kind": "finding",
+  "reason": "400ms debounced single-flight IDB draftQueue + owner/key-scoped sessionStorage sync snapshot on pagehide/visibilitychange with CAS and forgetDrawn cleanup",
+  "resolution_code_tree": "f43b1ce018f1adbc5b436140f916b2a18cdea16e",
+  "resolution_sha": "f746f32dfe67566d889388b39187f36e93d24769",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M92CN6JXYFCB6FKHZFA3JM19",
+  "reviewed_sha": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "reviewer": "Review041",
+  "round": 1,
+  "scenario_ids": [
+    "app.review.19"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "useAutosavedText writes full text to IndexedDB on every keystroke/IME update without debounce, coalescing, or rejection handling (affects 10,000-char DiaryField too)",
+  "worktree_dirty": false
+}

@@ -1,4 +1,5 @@
-import { useState, type ReactNode, type RefObject } from "react";
+import { useIsPresent } from "motion/react";
+import { useState, type ReactNode, type RefCallback } from "react";
 import { useBandOpen } from "../../model/use-band-open.ts";
 import { EndGhost, type Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -35,7 +36,7 @@ export function UntimedBand({
   ending = false,
   onPlaceEnd,
 }: {
-  readonly ref: RefObject<HTMLDivElement | null>;
+  readonly ref: RefCallback<HTMLDivElement>;
   readonly date: LocalDate;
   readonly spans: ReadonlyArray<Entry>;
   /** The plans with no time, in the day's order. */
@@ -58,6 +59,7 @@ export function UntimedBand({
   /** A to-do is in hand: the outline at the end is a place to press. */
   readonly onPlaceEnd?: (() => void) | undefined;
 }) {
+  const present = useIsPresent();
   const [all, setAll] = useBandOpen(date);
   const [seen, setSeen] = useState(added);
   if (seen !== added) {
@@ -77,7 +79,7 @@ export function UntimedBand({
     />
   );
   return (
-    <div ref={ref} data-slot="untimed-band" className="px-page pb-2">
+    <div ref={present ? ref : undefined} data-slot="untimed-band" className="px-page pb-2">
       {routines}
       {/* a plan over several days heads the rows: it is in the list's order, and here it is the day's frame */}
       {spans.length > 0 && (

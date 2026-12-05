@@ -311,7 +311,6 @@ export function DayPage({
             {view === "list"
               ? !nothingRead && (
                   <DayList
-                    ref={scroll.band}
                     rows={read ? lines : NO_ROWS}
                     bonus={early}
                     routines={routineStrip}

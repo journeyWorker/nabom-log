@@ -49,10 +49,12 @@ function FadeLayer({
 /** Only changing-height slots observe size. The leaving face is always outside layout. */
 function FitFade({
   face,
+  ready,
   children,
   className,
 }: {
   readonly face: string | false;
+  readonly ready: boolean;
   readonly children: ReactNode;
   readonly className?: string;
 }) {
@@ -89,7 +91,7 @@ function FitFade({
       observer?.disconnect();
       resizing?.stop();
     };
-  }, [face, height, reduce]);
+  }, [face, height, ready, reduce]);
   return (
     <motion.div ref={slot} style={{ height }} className={className}>
       {children}
@@ -131,7 +133,7 @@ export function Fade({
   );
   if (fit)
     return (
-      <FitFade face={face} className={slotClass}>
+      <FitFade face={face} ready={ready} className={slotClass}>
         {content}
       </FitFade>
     );

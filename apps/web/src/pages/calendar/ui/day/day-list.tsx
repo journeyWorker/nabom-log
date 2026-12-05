@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from "react";
+import type { ReactNode } from "react";
 import { EndGhost, type Entry } from "~/entities/plan-item/index.ts";
 import { ReorderList } from "~/shared/ui/index.ts";
 import { PlanRow } from "../plan-row.tsx";
@@ -13,7 +13,6 @@ import { PlanRow } from "../plan-row.tsx";
  * to write. It is the head of the day's one scroll, as the band is in the timetable.
  */
 export function DayList({
-  ref,
   rows,
   bonus,
   routines,
@@ -25,7 +24,6 @@ export function DayList({
   ending = false,
   onPlaceEnd,
 }: {
-  readonly ref: RefObject<HTMLDivElement | null>;
   /** The day's rows in the order they were written. */
   readonly rows: ReadonlyArray<Entry>;
   /** The rows among them that are a plan done early for a later day (the acorn). */
@@ -45,7 +43,7 @@ export function DayList({
   readonly onPlaceEnd?: (() => void) | undefined;
 }) {
   return (
-    <div ref={ref} data-slot="day-list" className="px-page pb-6">
+    <div data-slot="day-list" className="px-page pb-6">
       {routines}
       <ReorderList
         items={rows}

@@ -4,7 +4,9 @@
  * the day opens past the band on an hour whose label is whole, and the line over the axis says what is in the band.
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
-import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { seedState } from "../mocks/seed.ts";
+import { openDayLab, SHOWS_TIMETABLE, untilTrue, type DayLab } from "./support/day-lab.ts";
 import { holdPagesAt } from "./support/test-clock.ts";
 
 let lab: DayLab | undefined;
@@ -122,6 +124,78 @@ describe("app.day.27: the day is one scroll in which the band is as high as it i
     expect(read.rows).toBeGreaterThanOrEqual(5);
     expect(read.cut).toEqual([]);
   }, 120_000);
+});
+
+describe("app.day.27: a band after a fade still keeps the hour in place", () => {
+  for (const change of ["date", "view"] as const) {
+    test(`app.day.27: the band after a fade keeps its hour when the ${change} changes`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      await lab.fresh();
+      const today = "2026-11-30";
+      const tomorrow = "2026-12-01";
+      const seed = seedState(today);
+      seed.items = seed.items.map((item) =>
+        item.title === "세탁소 맡긴 옷 찾기"
+          ? { ...item, when: { kind: "timed", start: "13:00", end: "14:00" } }
+          : item,
+      );
+      const before = `localStorage.setItem('nabom.mock.db.v3', ${JSON.stringify(JSON.stringify(seed))}); ${change === "date" ? SHOWS_TIMETABLE : ""}`;
+      const release = holdPagesAt(`${today}T14:00:00+09:00`);
+      const active = "[data-slot=day-scroll] [data-fade-active]";
+      try {
+        const tab = await lab
+          .openWhen(
+            change === "date" ? "/day" : `/day/${tomorrow}`,
+            390,
+            844,
+            `document.querySelector('${active} [data-slot=${change === "date" ? "untimed-band" : "day-list"}]') !== null`,
+            before,
+          )
+          .finally(release);
+        await tab.evaluate(
+          change === "date"
+            ? `document.querySelector('[role=group][aria-label="이번 주"] [aria-current=date]').nextElementSibling.click()`
+            : `[...document.querySelectorAll('[role=radio]')].find((radio) => radio.textContent === ${JSON.stringify(m.day_view_timetable())}).click()`,
+        );
+        const band = `document.querySelector('${active} [data-slot=untimed-band]')`;
+        await untilTrue(
+          tab,
+          `${band} !== null && ${band}.closest('[data-slot=day-scroll]').scrollTop > 0`,
+        );
+        await untilTrue(
+          tab,
+          `document.querySelectorAll('[data-slot=day-scroll] [data-slot=untimed-band], [data-slot=day-scroll] [data-slot=day-list]').length === 1`,
+        );
+        // A late width change runs ResizeObserver without moving the axis in the layout.
+        // A late height change needs the same amount of scroll compensation to keep the hour still.
+        const movement = await tab.evaluate<{
+          width: number;
+          height: number;
+          grew: number;
+        }>(`(async () => {
+          const band = ${band};
+          const scroll = band.closest('[data-slot=day-scroll]');
+          const resize = (write) => new Promise((done) => {
+            const observer = new ResizeObserver(() => {
+              observer.disconnect();
+              requestAnimationFrame(() => requestAnimationFrame(done));
+            });
+            observer.observe(band);
+            write();
+          });
+          const top = scroll.scrollTop;
+          await resize(() => band.style.width = (band.offsetWidth - 1) + 'px');
+          const wide = scroll.scrollTop;
+          const height = band.offsetHeight;
+          await resize(() => band.style.paddingBottom = (parseFloat(getComputedStyle(band).paddingBottom) + 32) + 'px');
+          return { width: wide - top, height: scroll.scrollTop - wide, grew: band.offsetHeight - height };
+        })()`);
+        expect(movement).toEqual({ width: 0, height: 32, grew: 32 });
+      } finally {
+        await lab.fresh();
+      }
+    }, 120_000);
+  }
 });
 
 /** The pill of now and its line, and the date line's date, summary and weather: where they are on the page. */

@@ -1,7 +1,7 @@
 import { useState, type ComponentProps } from "react";
 import { cx } from "../../lib/classes/index.ts";
 
-/** Keep the image's own geometry while its pixels load. */
+/** Keep the image's geometry while its pixels load. On failure it stays invisible; the caller owns the error state. */
 export function ImageFade({ className, src, onLoad, onError, ...props }: ComponentProps<"img">) {
   const [drawn, setDrawn] = useState<string>();
   return (

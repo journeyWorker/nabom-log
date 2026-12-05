@@ -1,4 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject, type UIEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefCallback,
+  type RefObject,
+  type UIEvent,
+} from "react";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
 import { AXIS_TOP_ROOM, LABEL_LEAD, PASSED_LINE_PX } from "~/entities/plan-item/index.ts";
@@ -10,8 +19,8 @@ const left = new Map<string, number>();
 export interface DayScroll {
   /** The one scroll of the day: the list, or the band of what has no time and then the axis. */
   readonly ref: RefObject<HTMLDivElement | null>;
-  /** The head of the scroll: the list, or the band (the element that holds the routines, the plans with no time and the line that writes one). */
-  readonly band: RefObject<HTMLDivElement | null>;
+  /** The active timetable's untimed band. The list opens at the top and needs no measurement. */
+  readonly band: RefCallback<HTMLDivElement>;
   /** The band has gone by over the top: a line of what is done in it stands there. */
   readonly passed: boolean;
   readonly onScroll: (event: UIEvent<HTMLDivElement>) => void;
@@ -20,6 +29,9 @@ export interface DayScroll {
   /** Back to the head of the day, where the band is (what the line over the axis does). */
   readonly toBand: () => void;
 }
+
+const endOfBand = (band: HTMLDivElement | null): number =>
+  band === null ? 0 : band.offsetTop + band.offsetHeight;
 
 /**
  * The scroll of a day. In the list (`목록`, D100) it opens at the head. In the timetable the band and the axis are one
@@ -44,7 +56,19 @@ export function useDayScroll(
   const at = `${view} ${date}`;
   const head = view === "list" || atBand;
   const ref = useRef<HTMLDivElement>(null);
-  const band = useRef<HTMLDivElement>(null);
+  const currentBand = useRef<HTMLDivElement | null>(null);
+  const [watchedBand, setWatchedBand] = useState<HTMLDivElement | null>(null);
+  const band = useCallback<RefCallback<HTMLDivElement>>((element) => {
+    if (element === null) return undefined;
+    currentBand.current = element;
+    setWatchedBand(element);
+    return () => {
+      /* The previous face can detach after its replacement has attached. */
+      if (currentBand.current !== element) return;
+      currentBand.current = null;
+      setWatchedBand(null);
+    };
+  }, []);
   const placed = useRef<string | undefined>(undefined);
   const touched = useRef(false);
   const bandEnd = useRef(0);
@@ -52,17 +76,16 @@ export function useDayScroll(
   const [passed, setPassed] = useState(false);
   const reduce = useReducedMotion();
 
-  const endOfBand = (): number =>
-    band.current === null ? 0 : band.current.offsetTop + band.current.offsetHeight;
-
   useLayoutEffect(() => {
     const element = ref.current;
     if (element === null || !ready || placed.current === at) return;
     placed.current = at;
     opensAtBand.current = head;
     touched.current = false;
-    const axis = element.querySelector<HTMLElement>("[data-slot=time-axis]");
-    bandEnd.current = endOfBand();
+    const axis = element.querySelector<HTMLElement>(
+      ":scope [data-fade-active] [data-slot=time-axis]",
+    );
+    bandEnd.current = endOfBand(currentBand.current);
     const to = (axis?.offsetTop ?? 0) + AXIS_TOP_ROOM + first - PASSED_LINE_PX - LABEL_LEAD;
     element.scrollTop = head ? 0 : Math.max(0, to);
     const saved = left.get(at);
@@ -71,13 +94,21 @@ export function useDayScroll(
   }, [at, view, ready, first, head]);
 
   /* the band grows or shrinks as what it holds is read: before the person has touched the scroll the hour stays where it was put */
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = ref.current;
-    const watched = band.current;
-    if (element === null || watched === null || typeof ResizeObserver === "undefined")
+    const watched = watchedBand;
+    if (
+      element === null ||
+      !ready ||
+      watched === null ||
+      currentBand.current !== watched ||
+      typeof ResizeObserver === "undefined"
+    )
       return undefined;
+    bandEnd.current = endOfBand(watched);
     const watch = new ResizeObserver(() => {
-      const end = endOfBand();
+      if (currentBand.current !== watched) return;
+      const end = endOfBand(watched);
       const by = end - bandEnd.current;
       bandEnd.current = end;
       if (by !== 0 && !touched.current && placed.current === at && !opensAtBand.current) {
@@ -85,9 +116,9 @@ export function useDayScroll(
         setPassed(element.scrollTop >= end);
       }
     });
-    watch.observe(watched);
+    watch.observe(watched, { box: "border-box" });
     return () => watch.disconnect();
-  }, [at]);
+  }, [at, ready, watchedBand]);
 
   /* the scroll is hidden while a row's page is the whole screen (under 600px) and its place goes with it: when it is drawn again it is put back where it was */
   useEffect(() => {

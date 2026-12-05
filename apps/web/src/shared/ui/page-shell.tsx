@@ -23,6 +23,7 @@ import { useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
 import { DURATIONS, EASES, useReducedMotion } from "./motion/index.ts";
+import { usePageSlide } from "./motion/page-slide.ts";
 
 /**
  * What the pages open now keep inert, with how many hold each (a page over a page): an element that was inert before
@@ -36,9 +37,6 @@ const held = new Map<Element, { count: number; own: boolean; hidden: string | nu
  * router, which the page's question catches as it catches every way out, `useLeaveAsk`).
  */
 const LEFT_ALONE = "[data-top-layer], [data-side-nav]";
-
-/** Past the right edge of the screen: where the body of the page waits before it comes in and goes to when it leaves. */
-const LAYER_SIDE = "100vw";
 
 /**
  * Makes all that is behind `page` inert (the screen it covers and the tab bar): every sibling of it and of each of its
@@ -272,19 +270,7 @@ export function PageShell({
      J-7 of the design review of 2026.12.02-7 round 2, D107) */
   useEscape(ESCAPE_RANK.layer, !inline && present, () => void leave());
 
-  /* the body and the foot come in from the right and leave to it together */
-  const slide = {
-    initial: reduce ? { opacity: 0 } : { x: inline ? "100%" : LAYER_SIDE },
-    animate: leaving
-      ? {
-          ...(reduce ? { opacity: 0 } : { x: inline ? "100%" : LAYER_SIDE }),
-          transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
-        }
-      : {
-          ...(reduce ? { opacity: 1 } : { x: 0 }),
-          transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
-        },
-  };
+  const slide = usePageSlide(inline, reduce, leaving, back);
 
   return (
     <LeaveContext value={leave}>
@@ -372,10 +358,7 @@ export function PageShell({
               />
               <motion.div
                 data-form-scope=""
-                {...slide}
-                onAnimationComplete={() => {
-                  if (leaving) back();
-                }}
+                style={slide}
                 className={cx(
                   "flex flex-col gap-4 px-page pt-formtop",
                   foot === true && "flex-1 pb-6",
@@ -386,7 +369,7 @@ export function PageShell({
               </motion.div>
               {foot === true && (
                 <motion.div
-                  {...slide}
+                  style={slide}
                   ref={setBar}
                   className="sticky bottom-0 z-10 border-t border-border bg-background px-page pt-2 pb-[calc(var(--spacing-page)+env(safe-area-inset-bottom))] empty:hidden"
                 />

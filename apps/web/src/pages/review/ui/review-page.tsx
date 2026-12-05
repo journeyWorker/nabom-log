@@ -221,13 +221,15 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
   return (
     <PageShell
       title={
-        position === undefined ? (
-          formatShort(date)
-        ) : (
-          <>
-            {formatShort(date)} · <span className="whitespace-nowrap">{position}</span>
-          </>
-        )
+        <span className="text-[length:clamp(var(--text-body),4vw,var(--text-title))]">
+          {formatShort(date)}
+          {position !== undefined && (
+            <>
+              {" "}
+              · <span className="whitespace-nowrap">{position}</span>
+            </>
+          )}
+        </span>
       }
       titleLabel={
         position === undefined ? formatFullDate(date) : `${formatFullDate(date)} · ${position}`

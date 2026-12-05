@@ -2,6 +2,7 @@
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { device, openApp, screen, settle, useApp, waitFor } from "./support/dom.tsx";
+import { watchPlace } from "./support/flicker.ts";
 
 useApp();
 
@@ -31,11 +32,17 @@ const bodyOf = (head: HTMLElement): HTMLElement => {
 
 describe("a screen of its own opens and closes: the head is where it always is, the body moves", () => {
   test("coming in: the paper, the head and its back button are still while the body is on its way from the right", async () => {
+    const frames = watchPlace(
+      () => document.querySelector("[data-scroll-restoration-id='page'] header"),
+      (head) => `${moved(head as HTMLElement)}:${bodyOf(head as HTMLElement).style.transform}`,
+    );
     await openApp("/settings/tokens/new", { frame: true });
     // the body has not arrived yet: it is carried off to the right ...
-    await waitFor(() => expect(bodyOf(headOf()).style.transform).toContain("translateX"));
+    await waitFor(() =>
+      expect(frames.looks()).toContainEqual(expect.stringContaining("translateX")),
+    );
     // ... and the head, with the paper it stands on, is not
-    expect(moved(headOf())).toBe(false);
+    expect(frames.looks().some((frame) => frame?.startsWith("true:"))).toBe(false);
     await settle(500);
     const head = headOf();
     expect(moved(head)).toBe(false);

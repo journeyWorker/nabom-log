@@ -133,10 +133,7 @@ export function MonthCards({
             {moodRows.map(({ emotion, days }) => (
               <li key={emotion.id} className="flex w-16 flex-col items-center gap-1">
                 <EmotionFace emotion={emotion} size={44} />
-                <EmotionName
-                  name={emotion.name}
-                  className="w-full truncate text-center text-label"
-                />
+                <EmotionName name={emotion.name} className="w-full text-center text-label" />
                 <span className="tabular text-label text-muted-foreground">
                   {m.growth_mood_days({ days })}
                 </span>

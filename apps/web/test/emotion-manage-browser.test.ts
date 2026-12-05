@@ -278,7 +278,6 @@ describe("record.emotions.42: 감정 빼기 and 감정 관리 can both be reache
           manage: box(button(${JSON.stringify(m.record_manage())})),
         };
       })()`);
-      console.info(`${width}×${height}, ${count} emotions`, JSON.stringify(seen));
       expect(seen.scroll).toBe(0);
       for (const action of [seen.clear, seen.manage]) {
         expect(action.top).toBeGreaterThanOrEqual(0);

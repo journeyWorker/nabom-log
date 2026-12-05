@@ -169,6 +169,7 @@ describe("record.emotions.39: the big face keeps the size of the window without 
     await untilTrue(tab, `document.querySelector("[data-slot=mood-tile]") !== null`);
     await tab.viewport(411, 980);
     await new Promise((resolve) => setTimeout(resolve, 1_000));
+    await untilTrue(tab, "window.__tiles.filter((height) => height !== null).length > 30");
     const tiles = (await tab.evaluate<ReadonlyArray<number | null>>("window.__tiles")).filter(
       (height): height is number => height !== null,
     );

@@ -190,11 +190,7 @@ function Line({
       : listedRoutines(data).length === 0
         ? "new"
         : lines.length > 0 && "routines";
-  return (
-    <Fade face={state} fit>
-      {body()}
-    </Fade>
-  );
+  return <Fade face={state}>{body()}</Fade>;
 }
 
 /**

@@ -9,7 +9,7 @@ import { LocalWait, TextArea } from "~/shared/ui/index.ts";
 
 /**
  * The diary of the day, whole, up to 10000 characters. Typing writes nothing to the server: the text is kept on the
- * device at each pause (a draft under the person who wrote it) and saved once when the typing has rested for 1.5
+ * device as it is typed (a draft under the person who wrote it) and saved once when the typing has rested for 1.5
  * seconds or the screen is closed; every save is one more version in the journal, and the last one is what the day
  * shows. A text of blanks takes the diary away. What is typed stays in the field whatever the server says, and under
  * it is said that it is not up yet, was refused or is saved.

@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-047"
+  },
+  "at": "2026-12-05T06:01:07.005841Z",
+  "code_tree": "092b53cbb0d811f2d5dca6d3f54e0e961d488318",
+  "kind": "review",
+  "outcome": "indeterminate",
+  "pin": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:record.emotions.43: at 384px the long name wraps at its word boundary and the row stays level",
+          "junit:record.emotions.43: at 411px the long name wraps at its word boundary and the row stays level"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "65f31d7d2afd2ce01a6a8f88cd2630769ba3f97d34c47950b32e5a5300196b1b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=record/emotions.feature"
+  },
+  "review_id": "01M92CNF5XNMCVMHV1W0T2RNNS",
+  "reviewer": "Review041",
+  "scenario_id": "record.emotions.43",
+  "schema": 2,
+  "worktree_dirty": false
+}

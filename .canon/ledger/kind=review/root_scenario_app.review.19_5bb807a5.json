@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-047"
+  },
+  "at": "2026-12-05T06:00:58.205665Z",
+  "code_tree": "092b53cbb0d811f2d5dca6d3f54e0e961d488318",
+  "kind": "review",
+  "outcome": "indeterminate",
+  "pin": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.review.19: reloading the open review keeps its step, draft and way back"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "560a3bc51d473da894133871c6e57b3801d924c790c7a2e4349ed67070a7d2c2",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/review.feature"
+  },
+  "review_id": "01M92CN6JXYFCB6FKHZFA3JM19",
+  "reviewer": "Review041",
+  "scenario_id": "app.review.19",
+  "schema": 2,
+  "worktree_dirty": false
+}

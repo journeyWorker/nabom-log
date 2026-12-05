@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "Review041",
+    "role": "reviewer",
+    "session_id": "review-047"
+  },
+  "at": "2026-12-05T06:01:27.925214Z",
+  "change_id": "evening-review",
+  "code_tree": "092b53cbb0d811f2d5dca6d3f54e0e961d488318",
+  "disposition": "open",
+  "file_ref": "apps/web/src/entities/day-record/model/use-autosave.ts:161-169",
+  "introduced_by": "0367141d2e71203f0f30b60112a97fb679bf6933",
+  "kind": "finding",
+  "review_id": "01M92CN6JXYFCB6FKHZFA3JM19",
+  "reviewed_sha": "7a1e273205adfbb58f92e3163abf8b9849991ac3",
+  "reviewer": "Review041",
+  "round": 1,
+  "scenario_ids": [
+    "app.review.19"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "useAutosavedText writes full text to IndexedDB on every keystroke/IME update without debounce, coalescing, or rejection handling (affects 10,000-char DiaryField too)",
+  "worktree_dirty": false
+}

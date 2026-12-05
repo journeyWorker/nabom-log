@@ -54,6 +54,22 @@ test.each(["line", "diary"])("%s: fast typing only writes the last draft", async
   expect(drafts.save).toHaveBeenLastCalledWith("usr_a", `${kind}:2026-11-29`, "글".repeat(32));
 });
 
+test("a slow draft write is followed by only the latest waiting text", async () => {
+  const { promise, resolve } = Promise.withResolvers<undefined>();
+  drafts.save.mockImplementationOnce(() => promise);
+  const { result } = field(async () => false);
+  act(() => result.current.onChange("A"));
+  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  act(() => result.current.onChange("AB"));
+  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  act(() => result.current.onChange("ABC"));
+  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  expect(drafts.save).toHaveBeenCalledTimes(1);
+  await act(async () => resolve(undefined));
+  expect(drafts.save).toHaveBeenCalledTimes(2);
+  expect(drafts.save).toHaveBeenLastCalledWith("usr_a", "line:2026-11-29", "ABC");
+});
+
 describe("app.offline.47: the draft of a text that was typed while the last was being kept", () => {
   test("app.offline.47: the write of A finishes after B was typed: the draft of B is not cleared with A's", async () => {
     const { promise: kept, resolve } = Promise.withResolvers<boolean>();

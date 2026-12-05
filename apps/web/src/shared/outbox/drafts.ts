@@ -28,7 +28,8 @@ const sessionKey = (owner: string, key: string): string => personalKey(`draft:${
 export const keepSessionDraft = (owner: string, key: string, text: string): void => {
   if (openStoreOf(owner) === undefined) return;
   try {
-    sessionStorage.setItem(sessionKey(owner, key), text);
+    // Even identical text may be a newer snapshot if the person edited and then reverted it.
+    sessionStorage.setItem(sessionKey(owner, key), `${crypto.randomUUID()}\n${text}`);
   } catch {
     // failure-policy: the browser can disable storage; the device write is still attempted.
   }
@@ -47,8 +48,8 @@ export const forgetSessionDrafts = (): void => {
 
 export const loadDraft = async (owner: string, key: string): Promise<Draft | undefined> => {
   try {
-    const text = sessionStorage.getItem(sessionKey(owner, key));
-    if (text !== null) return { text, refused: false };
+    const snapshot = sessionStorage.getItem(sessionKey(owner, key));
+    if (snapshot !== null) return { text: snapshot.slice(snapshot.indexOf("\n") + 1), refused: false };
   } catch {
     // failure-policy: the device store can still supply a draft when session storage is unavailable.
   }

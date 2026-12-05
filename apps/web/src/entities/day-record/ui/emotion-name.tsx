@@ -16,10 +16,11 @@ export function EmotionName({
   readonly className?: string;
 }) {
   return (
-    <span className={cn("wrap-break-word", className)}>
+    <span className={cn("break-keep wrap-break-word", className)}>
       {name === SOSO_NAME ? (
         <>
           {name.slice(0, SOSO_WORD_BOUNDARY)}
+          <wbr />
           {name.slice(SOSO_WORD_BOUNDARY)}
         </>
       ) : (

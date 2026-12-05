@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import type { Tab } from "./support/browser.ts";
 import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
 
 let lab: DayLab | undefined;
@@ -11,39 +12,68 @@ afterAll(async () => {
 });
 
 const NAME = "그럭저럭괜찮음";
+const WORDS = ["그럭저럭", "괜찮음"];
+
+async function expectWordLines(tab: Tab, element: string): Promise<void> {
+  await untilTrue(tab, `(${element})?.textContent === ${JSON.stringify(NAME)}`);
+  const seen = await tab.evaluate<{ lines: string[]; wordBreak: string }>(`(async () => {
+    await document.fonts.ready;
+    const text = ${element};
+    const { display, width } = text.style;
+    if (getComputedStyle(text).display === 'inline') text.style.display = 'inline-block';
+    const range = document.createRange();
+    text.style.width = 'max-content';
+    const glyphs = [];
+    const nodes = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+    for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+      for (let i = 0; i < node.length; i++) glyphs.push([node, i]);
+    }
+    const box = ([node, i]) => {
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      return range.getBoundingClientRect();
+    };
+    const widths = glyphs.map((glyph) => box(glyph).width);
+    const prefix = widths.slice(0, 5).reduce((a, b) => a + b, 0);
+    const whole = widths.reduce((a, b) => a + b, 0);
+    // Five glyphs fit, but seven cannot. Neither the font nor its actual advance is assumed.
+    text.style.width = ((prefix + whole) / 2) + 'px';
+    const lines = new Map();
+    for (const glyph of glyphs) {
+      const [node, i] = glyph;
+      const { top } = box(glyph);
+      lines.set(top, (lines.get(top) ?? '') + node.textContent[i]);
+    }
+    Object.assign(text.style, { display, width });
+    return { lines: [...lines.values()], wordBreak: getComputedStyle(text).wordBreak };
+  })()`);
+  expect(seen.lines).toEqual(WORDS);
+  expect(seen.wordBreak).toBe("keep-all");
+}
 
 for (const width of [384, 411])
   test(`record.emotions.43: at ${width}px the long name wraps at its word boundary and the row stays level`, async () => {
     if (lab === undefined) throw new Error("the lab did not start");
     await lab.fresh();
     const tab = await lab.open(width, 866);
+    const origin = await tab.evaluate<string>("location.origin");
     const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
-    await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+    await tab.goto(`${origin}/day/${day}/review`);
     const label = JSON.stringify(m.record_face_option({ name: NAME, total: 17, n: 16 }));
     const radio = `document.querySelector('[role=radio][aria-label=${label}]')`;
-    await untilTrue(tab, `${radio} !== null`);
-    const seen = await tab.evaluate<{ lines: string[]; heights: number[] }>(`(async () => {
-      await document.fonts.ready;
+    await expectWordLines(tab, `${radio}?.lastElementChild.lastElementChild`);
+    const heights = await tab.evaluate<number[]>(`(() => {
       const card = ${radio};
-      const text = card.lastElementChild.lastElementChild;
-      const nodes = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-      const range = document.createRange();
-      const lines = new Map();
-      for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
-        for (let i = 0; i < node.length; i++) {
-          range.setStart(node, i);
-          range.setEnd(node, i + 1);
-          const {top} = range.getBoundingClientRect();
-          lines.set(top, (lines.get(top) ?? '') + node.textContent[i]);
-        }
-      }
       const row = [...card.parentElement.children].filter((each) => each.offsetTop === card.offsetTop);
-      return { lines: [...lines.values()], heights: row.map((each) => each.getBoundingClientRect().height) };
+      return row.map((each) => each.getBoundingClientRect().height);
     })()`);
-    console.info(`${width}px`, JSON.stringify(seen));
-    // whether it wraps at all depends on the font the machine has (a CI runner's fits it on one line); where it breaks
-    // does not: never inside a word (`그럭저럭괜 / 찮음` was the bug)
-    expect([[NAME], ["그럭저럭", "괜찮음"]]).toContainEqual(seen.lines);
-    expect(seen.heights).toHaveLength(4);
-    expect(new Set(seen.heights).size).toBe(1);
+    expect(heights).toHaveLength(4);
+    expect(new Set(heights).size).toBe(1);
+
+    await tab.evaluate(`${radio}.click()`);
+    await expectWordLines(tab, "document.querySelector('p[aria-hidden].text-title > span')");
+
+    await tab.goto(`${origin}/moods`);
+    const editLabel = JSON.stringify(m.record_emotion_edit({ name: NAME }));
+    await expectWordLines(tab, `document.querySelector('[aria-label=${editLabel}] .line-clamp-2')`);
   }, 120_000);

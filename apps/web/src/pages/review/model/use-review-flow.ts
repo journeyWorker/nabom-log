@@ -83,26 +83,28 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const [ready, setReady] = useState(false);
   const first = record.record.mood !== undefined ? "card" : stickers.length > 0 ? "today" : "mood";
   const step = at?.step ?? first;
+  const failed = online && record.status === "error";
   // Wait for the day, and for photos only when the card will be drawn first (D40).
   const waiting =
     online && (!record.heard || pending || (step === "card" && photos.status === "pending"));
-  if (!ready && !waiting) {
+  if (!ready && !waiting && !failed) {
     if (at === undefined) setAt({ step: first, trail: [], today: stickers.length > 0 });
     setReady(true);
   }
   useLayoutEffect(() => {
     if (
       ready &&
+      !failed &&
       at !== undefined &&
       history.location.pathname === pathname &&
       keptAt(history.location.state) === undefined
     )
       keepAt(history, at);
-  }, [at, ready, history, pathname]);
+  }, [at, failed, ready, history, pathname]);
 
   const order = at?.today === true ? STEPS : STEPS.slice(1);
   const put = (position: At): void => {
-    if (history.location.pathname !== pathname) return;
+    if (failed || history.location.pathname !== pathname) return;
     setAt(position);
     keepAt(history, position);
   };
@@ -111,7 +113,7 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   };
   return {
     ready,
-    failed: online && record.status === "error",
+    failed,
     reload: record.refetch,
     step,
     position: { of: Math.max(1, order.indexOf(step) + 1), total: order.length },

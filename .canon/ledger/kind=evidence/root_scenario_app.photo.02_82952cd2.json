@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:39:57.286915Z",
+  "attachments": [
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "6748c70b67c8975875f892c1eed99bae9d62530c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/e2e-junit.xml"
+  },
+  "evidence_sha": "d1b9d4fce1ca6718dc7a1f6bfa528816a07ec91b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "app.photo.02",
+  "schema": 1,
+  "staging_id": "0a7ebf25",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

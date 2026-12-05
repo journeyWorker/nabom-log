@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:40:00.496660Z",
+  "attachments": [
+    {
+      "case": "app.pwa.16: a window that heard nothing of the update is drawn again from the newer build > app.pwa.17: after a sign-out has cleared the worker, the page keeps the worker it asks for next up to date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "6748c70b67c8975875f892c1eed99bae9d62530c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/e2e-junit.xml"
+  },
+  "evidence_sha": "d1b9d4fce1ca6718dc7a1f6bfa528816a07ec91b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 154,
+  "scenario_id": "app.pwa.17",
+  "schema": 1,
+  "staging_id": "a0bce7eb",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

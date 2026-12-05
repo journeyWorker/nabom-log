@@ -83,7 +83,11 @@ export function MoodStep({
     <Button
       variant="ghost"
       size="touch"
-      className="px-3 text-label text-muted-foreground"
+      className={
+        side
+          ? "px-3 text-label text-muted-foreground"
+          : "col-start-3 justify-self-end px-3 text-label text-muted-foreground"
+      }
       onClick={onClear}
     >
       {m.record_unchoose()}
@@ -100,7 +104,7 @@ export function MoodStep({
       className={
         side
           ? "flex flex-1 items-start justify-center gap-4 py-2"
-          : "flex flex-1 flex-col items-center gap-5 py-2"
+          : "flex flex-1 flex-col items-center py-2"
       }
     >
       <div className={side ? "flex w-52 shrink-0 flex-col items-center gap-5 pt-2" : "contents"}>
@@ -175,10 +179,19 @@ export function MoodStep({
             </motion.span>
           </div>
         </motion.div>
-        <p aria-hidden className="text-title font-bold">
-          {current.name}
-        </p>
-        {side && clear}
+        {/* D136: Reserve the same row with or without a saved emotion so the grid does not move. */}
+        <div
+          className={
+            side
+              ? "contents"
+              : "grid min-h-target w-full grid-cols-[1fr_minmax(0,2fr)_1fr] items-center gap-2"
+          }
+        >
+          <p aria-hidden className="col-start-2 text-center text-title font-bold">
+            {current.name}
+          </p>
+          {clear}
+        </div>
       </div>
       <ChoiceGroup
         aria-label={m.record_mood_group()}
@@ -186,7 +199,7 @@ export function MoodStep({
         onValueChange={(next) => {
           if (typeof next === "string") onSelect(next);
         }}
-        className={side ? "min-w-0 flex-1" : "w-full"}
+        className={side ? "min-w-0 flex-1" : "mt-5 w-full"}
       >
         <div className="grid w-full grid-cols-4 gap-2 px-1 py-2">
           {choices.map((emotion, place) => (
@@ -214,7 +227,6 @@ export function MoodStep({
           </Pressable>
         </div>
       </ChoiceGroup>
-      {!side && clear}
     </section>
   );
 }

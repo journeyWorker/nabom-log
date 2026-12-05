@@ -36,6 +36,17 @@ const field = (save: (text: string) => Promise<boolean>) =>
     useAutosavedText({ held: undefined, save, max: 100, draftKey: "line:2026-11-29" }),
   );
 
+test.each(["line", "diary"])("%s: fast typing only writes the last draft", async (kind) => {
+  const { result } = renderHook(() =>
+    useAutosavedText({ held: undefined, save: async () => false, max: 10_000, draftKey: `${kind}:2026-11-29` }),
+  );
+  await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
+  for (let length = 1; length <= 32; length++) act(() => result.current.onChange("글".repeat(length)));
+  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  expect(drafts.save).toHaveBeenCalledTimes(1);
+  expect(drafts.save).toHaveBeenLastCalledWith("usr_a", `${kind}:2026-11-29`, "글".repeat(32));
+});
+
 describe("app.offline.47: the draft of a text that was typed while the last was being kept", () => {
   test("app.offline.47: the write of A finishes after B was typed: the draft of B is not cleared with A's", async () => {
     const { promise: kept, resolve } = Promise.withResolvers<boolean>();

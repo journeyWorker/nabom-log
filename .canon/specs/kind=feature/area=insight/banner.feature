@@ -119,7 +119,7 @@ Feature: insight banner
   @insight.banner.12
   Scenario: 이번 달에는 이 달의 한 장이 없고 지난 달에는 있다
     Given 지난 달에는 안함이 많고 이번 달에도 일정이 있다
-    When 이번 달과 지난 달의 한 줄 옆을 본다
+    When 앨범에서 이번 달과 지난 달의 달 머리를 본다
     Then 이번 달에는 이 달의 한 장 버튼이 없고 지난 달에는 있다
 
   # canon: {"schema":1,"at":"2026-11-26T01:20:57Z","actor":{"agent_id":"WebUI","role":"implementer"}}

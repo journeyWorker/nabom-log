@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:38:56.564837Z",
+  "attachments": [
+    {
+      "case": "insight.banner.15: a viewed month stays seated across openings and restarts; a new month jumps",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/album-month-page-junit.xml",
+      "sha256": "53cb2ee2385af2d6be8d17896d0ff89bc7208f998f571707b8c875ce61c0d0ab"
+    }
+  ],
+  "code_tree": "6748c70b67c8975875f892c1eed99bae9d62530c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/album-month-page-junit.xml"
+  },
+  "evidence_sha": "8a5bd633acadadc45d5e96d75ebba8ed66d8b263",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 86,
+  "scenario_id": "insight.banner.15",
+  "schema": 1,
+  "staging_id": "7ea86103",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

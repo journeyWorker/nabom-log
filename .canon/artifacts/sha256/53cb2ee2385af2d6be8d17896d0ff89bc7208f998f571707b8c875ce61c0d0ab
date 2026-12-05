@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="0" errors="0" time="9.038899375">
+    <testsuite name="apps/web/test/album-month-page-dom.test.tsx" timestamp="2026-12-05T09:38:28.001Z" hostname="journeyMac16.local" tests="4" failures="0" errors="0" skipped="0" time="9.038899375">
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.12: the album offers a page for last month but not this month" time="2.325161334">
+        </testcase>
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.13: on first opening Ttongguri sits, jumps once, and sits again" time="2.058100708">
+        </testcase>
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.14: with reduced motion the page opens and Ttongguri stays seated" time="1.443906167">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.15: a viewed month stays seated across openings and restarts; a new month jumps" time="3.206507834">
+        </testcase>
+    </testsuite>
+</testsuites>

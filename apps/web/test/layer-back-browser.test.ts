@@ -218,13 +218,29 @@ describe("app.back.10: 시트에서 간 화면의 뒤로가기는 시트 없는 
     const tab = await openApp("/day");
     await press(tab, "캘린더");
     await untilTrue(tab, `location.pathname === "/calendar"`);
-    await pause(800);
-    const calendar = await tab.entries();
-    await pressAt(
+    const upcoming = `[...document.querySelectorAll("button")].find((each) => !each.closest("[inert]") && (each.getAttribute("aria-label") ?? "").startsWith("다가오는 날"))`;
+    const transition = `document.getAnimations().filter((each) => each.effect?.pseudoElement?.startsWith("::view-transition"))`;
+    // Hold the fade near its end, so a real pointer press goes to the arriving page while it is visible but still transitioning.
+    await untilTrue(
       tab,
-      `[...document.querySelectorAll("button")].find((each) => (each.getAttribute("aria-label") ?? "").startsWith("다가오는 날"))`,
+      `(() => {
+        if (${upcoming} === undefined) return false;
+        const animations = ${transition};
+        if (animations.length === 0) return false;
+        for (const animation of animations) {
+          animation.pause();
+          animation.currentTime = animation.effect.getComputedTiming().endTime * 0.85;
+        }
+        return true;
+      })()`,
     );
-    await untilTrue(tab, `${SHEET} !== null`);
+    const calendar = await tab.entries();
+    try {
+      await pressAt(tab, upcoming);
+      await untilTrue(tab, `${SHEET} !== null`);
+    } finally {
+      await tab.evaluate(`(${transition}).forEach((animation) => animation.finish())`);
+    }
     await pause(400);
     await pressAt(tab, `${SHEET}.querySelector("button[aria-haspopup], li button, [role=button]")`);
     await untilTrue(tab, `location.pathname.startsWith("/day/")`);

@@ -181,7 +181,10 @@
   }
 }
 
-/* The router snapshots the two pages, never keeps an old route interactive. */
+/* Capture only the outgoing page; the cover uncovers the live page without blocking its controls. */
+:root:not([data-page-capture]) {
+  view-transition-name: none;
+}
 ::view-transition,
 ::view-transition-group(*),
 ::view-transition-image-pair(*),
@@ -191,21 +194,11 @@
 }
 ::view-transition-group(root) {
   background: var(--color-background);
+  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-out;
 }
 ::view-transition-old(root) {
   animation: var(--transition-duration-fast) var(--ease-exit) both nabom-page-out;
   mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-in;
-  mix-blend-mode: normal;
-}
-::view-transition-old(nabom-tabs):not(:only-child) {
-  display: none;
-}
-::view-transition-group(nabom-tabs),
-::view-transition-new(nabom-tabs):not(:only-child) {
-  animation: none;
 }
 @keyframes nabom-page-out {
   to {
@@ -221,7 +214,7 @@
   ::view-transition-old(root) {
     animation-duration: var(--transition-duration-instant);
   }
-  ::view-transition-new(root) {
+  ::view-transition-group(root) {
     animation-duration: var(--transition-duration-fast);
   }
 }

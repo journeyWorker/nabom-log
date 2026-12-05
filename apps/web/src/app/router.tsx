@@ -16,7 +16,9 @@ export const router = createRouter({
       const changedMonth =
         (toLocation.pathname === "/album" || toLocation.pathname === "/growth") &&
         fromLocation.searchStr !== toLocation.searchStr;
-      return pathChanged || changedMonth ? ["page"] : false;
+      if (!pathChanged && !changedMonth) return false;
+      document.documentElement.setAttribute("data-page-capture", "");
+      return ["page"];
     },
   },
   // the router puts a scroll back at every navigation but on the calendar tab, which stands on the month of its address (`restoresScroll`)
@@ -24,6 +26,12 @@ export const router = createRouter({
   // a screen that threw: the app says so in its own words (`RouteError`), and PostHog hears which error it was
   defaultErrorComponent: RouteError,
   defaultOnCatch: (error) => telemetry.exception(error, { failure: "render" }),
+});
+
+// This fires inside the transition update, between its old and new captures. The incoming page
+// must paint and receive input as live DOM, not as a view-transition snapshot.
+router.subscribe("onBeforeRouteMount", () => {
+  document.documentElement.removeAttribute("data-page-capture");
 });
 
 declare module "@tanstack/react-router" {

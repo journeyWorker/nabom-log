@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { monthOf } from "~/shared/lib/dates.ts";
 import type { Tab } from "./support/browser.ts";
 import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
 
@@ -78,24 +77,3 @@ for (const width of [384, 411])
     const editLabel = JSON.stringify(m.record_emotion_edit({ name: NAME }));
     await expectWordLines(tab, `document.querySelector('[aria-label=${editLabel}] .line-clamp-2')`);
   }, 120_000);
-
-test("the month card wraps a long emotion name instead of truncating it", async () => {
-  if (lab === undefined) throw new Error("the lab did not start");
-  await lab.fresh();
-  const tab = await lab.open();
-  const day = await todayIn(tab);
-  const origin = await tab.evaluate<string>("location.origin");
-  await tab.evaluate(`(async () => {
-    const response = await fetch('/v1/days/${day}/mood', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': '01936af8-a123-7abc-8def-000000000016' },
-      body: JSON.stringify({ today: '${day}', emotionId: 'emo_00000000-0000-7000-8000-000000000016' }),
-    });
-    if (!response.ok) throw new Error(await response.text());
-  })()`);
-  await tab.goto(`${origin}/growth?m=${monthOf(day)}`);
-  const face = JSON.stringify(NAME);
-  const name = `document.querySelector('img[alt=${face}], [role=img][aria-label=${face}]')?.closest('li')?.children[1]`;
-  await expectWordLines(tab, name);
-  expect(await tab.evaluate(`getComputedStyle(${name}).textOverflow`)).toBe("clip");
-}, 120_000);

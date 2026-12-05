@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { hasPlanCounts, PlanCountLine, type MomentsResult } from "~/entities/insight/index.ts";
-import { EmotionFace, EmotionName } from "~/entities/day-record/index.ts";
+import { EmotionFace } from "~/entities/day-record/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { firstFailure } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -133,7 +133,8 @@ export function MonthCards({
             {moodRows.map(({ emotion, days }) => (
               <li key={emotion.id} className="flex w-16 flex-col items-center gap-1">
                 <EmotionFace emotion={emotion} size={44} />
-                <EmotionName name={emotion.name} className="w-full text-center text-label" />
+                {/* one line cut when long (app.design.15): the word-boundary wrap of EmotionName has no use here */}
+                <span className="w-full truncate text-center text-label">{emotion.name}</span>
                 <span className="tabular text-label text-muted-foreground">
                   {m.growth_mood_days({ days })}
                 </span>

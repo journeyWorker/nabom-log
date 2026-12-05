@@ -223,3 +223,76 @@ describe("record.emotions.41: in a wide and low window the big face stands left 
       expect(seen.hit).toBe(true);
     }, 120_000);
 });
+
+describe("record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling", () => {
+  for (const [width, height, count] of [
+    [384, 854, 17],
+    [390, 844, 19],
+    [411, 866, 18],
+    [411, 878, 19],
+    [411, 980, 17],
+    [859, 870, 19],
+    [1280, 744, 19],
+    [800, 1224, 18],
+  ] as const)
+    test(`record.emotions.42: at ${width}×${height} with ${count} emotions both actions are visible above 이 감정으로`, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      await lab.fresh();
+      const tab = await lab.open(width, height);
+      const day = await todayIn(tab);
+      await tab.evaluate(`(async () => {
+        for (let i = 17; i < ${count}; i++) {
+          const key = '01936af8-a123-7abc-8def-0000000000' + i;
+          const response = await fetch('/v1/emotions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+            body: JSON.stringify({ id: 'emo_' + key, name: '테스트' + i, emoji: '🌿', today: ${JSON.stringify(day)} }),
+          });
+          if (!response.ok) throw new Error(await response.text());
+        }
+      })()`);
+      await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+      await untilTrue(tab, 'document.querySelector("[data-slot=day-card] button") !== null');
+      await tab.media({ reduceMotion: true });
+      await tab.evaluate('document.querySelector("[data-slot=day-card] button").click()');
+      await untilTrue(
+        tab,
+        `document.querySelectorAll('${PAGE} [role=radio]').length === ${count}`,
+      );
+      const seen = await tab.evaluate<{
+        bar: number;
+        scroll: number;
+        clear: { top: number; bottom: number; x: number; y: number; hit: boolean };
+        manage: { top: number; bottom: number; hit: boolean };
+      }>(`(async () => {
+        await document.fonts.ready;
+        const page = document.querySelector('${PAGE}');
+        const buttons = [...page.querySelectorAll('button')];
+        const button = (name) => buttons.find((each) => each.textContent.trim() === name);
+        const box = (element) => {
+          const {top, bottom, left, width, height} = element.getBoundingClientRect();
+          const x = left + width / 2, y = top + height / 2;
+          return { top, bottom, x, y, hit: element.contains(document.elementFromPoint(x, y)) };
+        };
+        return {
+          bar: button(${JSON.stringify(m.record_choose())}).closest('.sticky').getBoundingClientRect().top,
+          scroll: page.scrollTop,
+          clear: box(button(${JSON.stringify(m.record_unchoose())})),
+          manage: box(button(${JSON.stringify(m.record_manage())})),
+        };
+      })()`);
+      console.info(`${width}×${height}, ${count} emotions`, JSON.stringify(seen));
+      expect(seen.scroll).toBe(0);
+      for (const action of [seen.clear, seen.manage]) {
+        expect(action.top).toBeGreaterThanOrEqual(0);
+        expect(action.bottom).toBeLessThanOrEqual(seen.bar);
+        expect(action.hit).toBe(true);
+      }
+      expect(seen.clear.bottom - seen.clear.top).toBeGreaterThanOrEqual(44);
+      await tab.click(seen.clear.x, seen.clear.y);
+      await untilTrue(
+        tab,
+        `![...document.querySelectorAll('${PAGE} button')].some((button) => button.textContent.trim() === ${JSON.stringify(m.record_unchoose())})`,
+      );
+    }, 120_000);
+});

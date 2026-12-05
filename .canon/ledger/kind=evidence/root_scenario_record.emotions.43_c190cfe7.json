@@ -1,0 +1,29 @@
+{
+  "actor": {
+    "agent_id": "Fix047",
+    "role": "implementer",
+    "session_id": "review-047-fix"
+  },
+  "at": "2026-12-05T06:20:32.927497Z",
+  "code_tree": "8ae6ef954995ded8752018845f49cc538f382394",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x vp test run --maxWorkers=1 (9 directly affected suites; junit sha256 4cdc01c5bc9a589d8259d42e19acc0bb86c2ea43b0c57af66751cd8272cfe8b8)"
+  },
+  "evidence_note": {
+    "command_result": "9 files passed, 74 tests passed, 0 failed",
+    "summary": "arch-047-03: both widths render the same two word lines in the picker, selected face and emotion management; removing wbr and break-keep fails"
+  },
+  "evidence_sha": "ebe8a8f0cd976ad729ee5c4dd66a117b4a4c4020",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 88,
+  "scenario_id": "record.emotions.43",
+  "schema": 1,
+  "staging_id": "d504b61a",
+  "surface_ref": [
+    "apps/web/test/emotion-name-browser.test.ts"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

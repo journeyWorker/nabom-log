@@ -1,4 +1,11 @@
+import { DEFAULT_EMOTIONS } from "@nabom/domain";
 import { cn } from "~/shared/lib/classes/index.ts";
+
+const SOSO_NAME = DEFAULT_EMOTIONS.find(
+  (emotion) => emotion.id === "emo_00000000-0000-7000-8000-000000000016",
+)?.name;
+/** 그럭저럭 / 괜찮음 */
+const SOSO_WORD_BOUNDARY = 4;
 
 /** A visual break opportunity leaves the stored name and its text unchanged. */
 export function EmotionName({
@@ -10,11 +17,11 @@ export function EmotionName({
 }) {
   return (
     <span className={cn("break-keep wrap-break-word", className)}>
-      {name === "그럭저럭괜찮음" ? (
+      {name === SOSO_NAME ? (
         <>
-          그럭저럭
+          {name.slice(0, SOSO_WORD_BOUNDARY)}
           <wbr />
-          괜찮음
+          {name.slice(SOSO_WORD_BOUNDARY)}
         </>
       ) : (
         name

@@ -135,7 +135,7 @@ export function MonthCards({
                 <EmotionFace emotion={emotion} size={44} />
                 <EmotionName
                   name={emotion.name}
-                  className="line-clamp-2 w-full text-center text-label"
+                  className="w-full truncate text-center text-label"
                 />
                 <span className="tabular text-label text-muted-foreground">
                   {m.growth_mood_days({ days })}

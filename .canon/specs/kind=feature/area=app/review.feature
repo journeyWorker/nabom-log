@@ -188,3 +188,14 @@ Feature: app review
     Given 390×844 창에서 돌아보기의 감정 단계가 열려 있다
     When 동작 줄이기를 켜고 다른 감정을 누른다
     Then 모든 프레임에서 타일에 얼굴은 새 감정의 것 하나이고 온전히 보인다
+
+  # canon: {"schema":1,"at":"2026-12-05T03:49:38Z","actor":{"agent_id":"P3fix047","role":"implementer","session_id":"p3-047"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.19
+  Scenario: 돌아보기를 다시 열면 보던 단계와 적던 글이 남는다
+    Given 스티커와 감정이 있는 날의 돌아보기에서 한 줄 단계(3/5)에 글을 쓰고 있다
+    When 폴드를 펼친 크기로 바꾸고 열려 있던 페이지를 새로 고친다
+    Then 적던 글과 한 줄 단계(3/5)가 그대로이고 머리의 뒤로를 누르면 지나온 감정과 카드로 돌아간다

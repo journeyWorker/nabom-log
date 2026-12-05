@@ -66,3 +66,41 @@ describe("app.review.12: the head of the look back is one line on a phone", () =
       expect(seen.filter((head) => head.lines !== 1)).toEqual([]);
     }, 120_000);
 });
+
+test("app.review.19: reloading the open review keeps its step, draft and way back", async () => {
+  if (lab === undefined) throw new Error("the lab did not start");
+  await lab.fresh();
+  const tab = await lab.open(384, 854);
+  const day = await todayIn(tab);
+  await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+  await headSays(tab, m.record_step_name_card());
+  await tab.evaluate(`document.querySelector("[data-slot=day-card] button").click()`);
+  await headSays(tab, m.record_step_name_mood());
+  await press(tab, m.record_choose());
+  await headSays(tab, m.record_step_name_line());
+  const before = await tab.evaluate<{ text: string; lines: number }>(HEAD);
+  expect(before.text).toContain("3/5");
+
+  const field = `${PAGE} textarea, ${PAGE} input`;
+  const draft = "접었다 펴도 남는 한 줄";
+  await tab.evaluate(`document.querySelector(${JSON.stringify(field)}).focus()`);
+  await tab.type(draft);
+  await tab.viewport(859, 870);
+  const oldDocument = await tab.evaluate<number>("performance.timeOrigin");
+  await tab.reload();
+  await untilTrue(
+    tab,
+    `performance.timeOrigin !== ${oldDocument} && / · [1-5]\\/5$/.test(document.querySelector("${PAGE} h1")?.textContent)`,
+  );
+  expect((await tab.evaluate<{ text: string; lines: number }>(HEAD)).text).toBe(before.text);
+  await untilTrue(
+    tab,
+    `document.querySelector(${JSON.stringify(field)})?.value === ${JSON.stringify(draft)}`,
+  );
+
+  const back = `document.querySelector('${PAGE} button[aria-label=${JSON.stringify(m.common_back())}]').click()`;
+  await tab.evaluate(back);
+  await headSays(tab, m.record_step_name_mood());
+  await tab.evaluate(back);
+  await headSays(tab, m.record_step_name_card());
+}, 120_000);

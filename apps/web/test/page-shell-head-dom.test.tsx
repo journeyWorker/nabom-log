@@ -31,7 +31,7 @@ const bodyOf = (head: HTMLElement): HTMLElement => {
 
 describe("a screen of its own opens and closes: the head is where it always is, the body moves", () => {
   test("coming in: the paper, the head and its back button are still while the body is on its way from the right", async () => {
-    await openApp("/settings/tokens/new");
+    await openApp("/settings/tokens/new", { frame: true });
     // the body has not arrived yet: it is carried off to the right ...
     await waitFor(() => expect(bodyOf(headOf()).style.transform).toContain("translateX"));
     // ... and the head, with the paper it stands on, is not

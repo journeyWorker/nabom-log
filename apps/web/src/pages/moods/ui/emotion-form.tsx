@@ -103,6 +103,7 @@ export function EmotionForm({
     const sent = await actions.deleteEmotion(id);
     setRemoving(false);
     if (!sent) return;
+    setDeleting(false);
     showToast({ message: m.record_deleted_toast({ name: saved }) });
     draft.discard();
     onDeleted();

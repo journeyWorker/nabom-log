@@ -39,7 +39,7 @@ export function useFocusReturn(
     event.preventDefault();
     const element = opener.current;
     opener.current = null;
-    if (element?.isConnected !== true) return;
+    if (element?.isConnected !== true || element.closest("[inert]") !== null) return;
     if (!keyed.current && takesTyping(element)) return;
     element.focus({ preventScroll: true });
   };

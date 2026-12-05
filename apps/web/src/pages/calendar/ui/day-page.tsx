@@ -50,6 +50,7 @@ import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/o
 import { RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
 import { useSlideLength } from "../model/use-slide-length.ts";
 import { useDayPlacing } from "../model/use-day-placing.ts";
+import { useDayTurn } from "../model/use-day-turn.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
 import { HeldLine } from "./held-line.tsx";
 import { SidePlace } from "./side-place.tsx";
@@ -136,6 +137,8 @@ export function DayPage({
   const [drawnDay, setDrawnDay] = useState(settled ? date : undefined);
   if (settled && drawnDay !== date) setDrawnDay(date);
   const drawn = drawnDay === date;
+  const { turning, goTo } = useDayTurn(date, today);
+  const visible = drawn && !turning;
   const slide = useSlideLength(lines, date, drawn && result.status === "success");
   const view = usePrefs((prefs) => prefs.dayView);
   const setView = usePrefs((prefs) => prefs.setDayView);
@@ -170,12 +173,6 @@ export function DayPage({
     remember(REVIEW_OPENER);
     void navigate({ to: "/day/$date/review", params: { date } });
   };
-  const goTo = (target: LocalDate): void =>
-    void navigate(
-      target === today
-        ? { to: "/day", replace: true }
-        : { to: "/day/$date", params: { date: target }, replace: true },
-    );
 
   const routineStrip = (
     <RoutineStrip
@@ -296,7 +293,7 @@ export function DayPage({
           ref={scroll.ref}
           layoutScroll /* motion measures what moves into place in here inside this scroll (the rows, the line that adds) */
           data-slot="day-scroll"
-          aria-busy={!drawn}
+          aria-busy={!visible}
           onScroll={scroll.onScroll}
           onPointerDown={scroll.gesture}
           onTouchMove={scroll.gesture}
@@ -304,9 +301,13 @@ export function DayPage({
           onKeyDown={scroll.gesture}
           style={askRoom}
           data-receiving={placing.receiving ? "" : undefined}
-          className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
+          className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${visible ? "" : "invisible"}`}
         >
-          <Fade key={date} face={unreachable ? "error" : view}>
+          <Fade
+            face={turning ? false : `${date}:${unreachable ? "error" : view}`}
+            ready={drawn}
+            className="[&>[inert]]:visible"
+          >
             {view === "list"
               ? !nothingRead && (
                   <DayList

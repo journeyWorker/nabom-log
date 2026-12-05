@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, type ReactNode } from "react";
 import { EmotionFace, useEmotions, useMonthDays } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -97,6 +97,27 @@ export function WeekStrip({
   const moods = useMonthDays(monthOf(first)).days;
   const laterMoods = useMonthDays(monthOf(last)).days;
   const today = todayOf();
+  const start = useRef<{ readonly id: number; readonly x: number; readonly y: number }>(undefined);
+  const pickAfterSwipe = useEffectEvent((by: -1 | 1) => onPick(stepWeek(date, by)));
+  useEffect(() => {
+    if (reduce) return undefined;
+    /* Motion settles the strip; the release itself chooses the date, even when frames are late. */
+    const release = (event: PointerEvent): void => {
+      const from = start.current;
+      if (from?.id !== event.pointerId) return;
+      start.current = undefined;
+      if (event.type !== "pointerup") return;
+      const by = turnOfDrag({ x: event.clientX - from.x, y: event.clientY - from.y });
+      if (by !== 0) pickAfterSwipe(by);
+    };
+    window.addEventListener("pointerup", release, true);
+    window.addEventListener("pointercancel", release, true);
+    return () => {
+      start.current = undefined;
+      window.removeEventListener("pointerup", release, true);
+      window.removeEventListener("pointercancel", release, true);
+    };
+  }, [reduce]);
   return (
     <motion.div
       role="group"
@@ -106,9 +127,9 @@ export function WeekStrip({
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.2}
       dragSnapToOrigin
-      onDragEnd={(_event, info) => {
-        const by = turnOfDrag(info.offset);
-        if (by !== 0) onPick(stepWeek(date, by));
+      onPointerDownCapture={(event) => {
+        if (!reduce && event.isPrimary && event.button === 0)
+          start.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
       }}
       className="grid shrink-0 touch-pan-y grid-cols-7 gap-[3px] overflow-x-auto px-0.5 [scrollbar-width:none]"
     >

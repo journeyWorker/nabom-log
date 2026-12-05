@@ -153,7 +153,7 @@ describe("app.rejected.04: the records that wait to go", () => {
       { timeout: 4000 },
     );
     expect(await waitingWrites()).toHaveLength(0);
-    expect(screen.queryByText("첫째로 적은 일정")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("첫째로 적은 일정")).toBeNull());
   });
 });
 

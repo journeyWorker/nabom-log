@@ -8,25 +8,27 @@ function FadeLayer({
   children,
   slide,
   inline,
+  ready,
 }: {
   readonly children: ReactNode;
   readonly slide: number;
   readonly inline: boolean;
+  readonly ready: boolean;
 }) {
   const present = useIsPresent();
   const reduce = useReducedMotion();
   const Layer = inline ? motion.span : motion.div;
   return (
     <Layer
-      inert={!present}
-      aria-hidden={!present || undefined}
-      data-fade-active={present ? "" : undefined}
+      inert={!present || !ready}
+      aria-hidden={!present || !ready || undefined}
+      data-fade-active={present && ready ? "" : undefined}
       className={
         present ? (inline ? "block" : undefined) : "pointer-events-none absolute inset-0 block"
       }
       initial={{ opacity: 0, x: slide }}
       animate={{
-        opacity: 1,
+        opacity: ready ? 1 : 0,
         x: 0,
         transition: { duration: reduce ? DURATIONS.fast : DURATIONS.base, ease: EASES.enter },
       }}
@@ -104,6 +106,7 @@ export function Fade({
   inline = false,
   fit = false,
   appear = false,
+  ready = true,
 }: {
   readonly face: string | false;
   readonly children: ReactNode;
@@ -112,13 +115,15 @@ export function Fade({
   readonly inline?: boolean;
   readonly fit?: boolean;
   readonly appear?: boolean;
+  /** The reserved face can be laid out before its first correct frame is ready to be seen. */
+  readonly ready?: boolean;
 }) {
   const offset = useReducedMotion() ? 0 : slide;
-  const slotClass = `relative${inline ? " inline-block" : ""}${fit ? " overflow-clip [overflow-clip-margin:4px]" : ""}${className === undefined ? "" : ` ${className}`}`;
+  const slotClass = `relative${inline ? " inline-block" : ""}${fit ? " overflow-y-clip [overflow-clip-margin:4px]" : ""}${className === undefined ? "" : ` ${className}`}`;
   const content = (
     <AnimatePresence initial={appear} custom={offset}>
       {face !== false && (
-        <FadeLayer key={face} slide={offset} inline={inline}>
+        <FadeLayer key={face} slide={offset} inline={inline} ready={ready}>
           {children}
         </FadeLayer>
       )}

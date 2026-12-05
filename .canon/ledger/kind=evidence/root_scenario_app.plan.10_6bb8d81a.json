@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다 > app.plan.10: 일정 화면의 시작·끝 줄을 누르면 시간 맞추기가 열린다: 안함이면 계획 시간을, 함이면 실제 시간을 고친다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 61,
+  "scenario_id": "app.plan.10",
+  "schema": 1,
+  "staging_id": "e5e02cb3",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

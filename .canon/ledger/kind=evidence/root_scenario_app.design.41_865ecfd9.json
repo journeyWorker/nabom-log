@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: an emotion: with nothing changed there is no room (so no gap) in the form; with a change the room cancels the form's gap and holds it inside",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: the button is scrolled into view once, when the room has opened, and not again 350ms later",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length > app.design.41: gap 16px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length > app.design.41: gap 16px: closing, the line under it only moves up, and the slot leaves where the line already is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length > app.design.41: gap 20px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length > app.design.41: gap 20px: closing, the line under it only moves up, and the slot leaves where the line already is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 535,
+  "scenario_id": "app.design.41",
+  "schema": 1,
+  "staging_id": "2566a76f",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

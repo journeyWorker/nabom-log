@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.rejected.13: a refused record says what it was about and what it was going to do > app.rejected.13: a time changed on a plan is told with the plan's name and `시간 바꾸기`, in words with nothing of a line or a server",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.rejected.13: a refused record says what it was about and what it was going to do > app.rejected.13: the name of a plan that was read is kept when the read no longer has it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.rejected.13: a refused record says what it was about and what it was going to do > app.rejected.13: what a change was going to change is said by its members, and a write that is no change says nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 69,
+  "scenario_id": "app.rejected.13",
+  "schema": 1,
+  "staging_id": "71f580c2",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

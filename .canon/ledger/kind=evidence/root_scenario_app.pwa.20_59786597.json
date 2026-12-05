@@ -1,0 +1,104 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the dev Worker: the build's files, the app's page and the server's paths > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.pwa.20: a worker of a build whose file is gone is not installed > app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 141,
+  "scenario_id": "app.pwa.20",
+  "schema": 1,
+  "staging_id": "f6e46ac7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

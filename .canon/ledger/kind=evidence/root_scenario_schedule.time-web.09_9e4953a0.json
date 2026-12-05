@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.09: an address in a memo is pressed to open > schedule.time-web.09: an http(s) address is a link to a new tab that cannot reach the app, and a text that is not one is not a link",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "schedule.time-web.09: an address in a memo is pressed to open > schedule.time-web.09: a memo with no address has no list of them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "schedule.time-web.09: the addresses of a memo > schedule.time-web.09: http and https addresses are links, their sentence's punctuation is not, and each is one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "schedule.time-web.09: the addresses of a memo > schedule.time-web.09: a text that is not an http(s) address is not a link",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 140,
+  "scenario_id": "schedule.time-web.09",
+  "schema": 1,
+  "staging_id": "047cf86a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

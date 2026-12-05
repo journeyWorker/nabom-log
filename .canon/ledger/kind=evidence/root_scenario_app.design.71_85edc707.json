@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.design.71: a tab pressed again on the pill's way leaves one pill, and with reduced motion the pill stands at once > app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.71: a tab pressed again on the pill's way leaves one pill, and with reduced motion the pill stands at once > app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 564,
+  "scenario_id": "app.design.71",
+  "schema": 1,
+  "staging_id": "f9fc702c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

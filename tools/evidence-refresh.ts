@@ -1,7 +1,7 @@
 /**
  * `bun run evidence:refresh`: re-record the evidence of every scenario from one real run of the whole test suite.
  *
- *   bun run evidence:refresh --actor <name> --session <ses_…> [--role <role>]
+ *   bun run evidence:refresh --actor <name> --session <ses_…> --role <role>
  *
  * The gate calls evidence stale once it is more than `max_commits_behind` commits behind HEAD (.canon/policy.yaml). This
  * runs the suite the way CI does, in two runs with the junit reporter: the tests without a Chrome on every worker, then
@@ -31,10 +31,12 @@ const RUNS = [
 }));
 
 const forwarded = process.argv.slice(2);
-for (const required of ["--actor", "--session"]) {
+// canon 0.49 refuses `evidence add-all` without the attesting role, after the whole suite has run: ask before running it
+const roleDeclared = process.env["CANON_ROLE"] !== undefined;
+for (const required of ["--actor", "--session", ...(roleDeclared ? [] : ["--role"])]) {
   if (!forwarded.includes(required)) {
     console.error(
-      `evidence:refresh: ${required} is missing (bun run evidence:refresh --actor <name> --session <ses_…>)`,
+      `evidence:refresh: ${required} is missing (bun run evidence:refresh --actor <name> --session <ses_…> --role <role>)`,
     );
     process.exit(2);
   }

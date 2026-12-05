@@ -1,0 +1,83 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 384×854 with 17 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 390×844 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 411×866 with 18 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 411×878 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 411×980 with 17 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 859×870 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 1280×744 with 19 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling > record.emotions.42: at 800×1224 with 18 emotions both actions are visible above 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 129,
+  "scenario_id": "record.emotions.42",
+  "schema": 1,
+  "staging_id": "280fbad8",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

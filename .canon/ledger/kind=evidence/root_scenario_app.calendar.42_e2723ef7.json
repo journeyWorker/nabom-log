@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 259,
+  "scenario_id": "app.calendar.42",
+  "schema": 1,
+  "staging_id": "ed36b7dd",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

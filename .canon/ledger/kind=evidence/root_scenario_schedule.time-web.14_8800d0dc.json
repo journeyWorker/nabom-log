@@ -1,0 +1,48 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.14: a plan whose day is past keeps its day and can be postponed > schedule.time-web.14: the date line is locked and says so, 미루기 is on, 저장 is off while nothing is changed, and the three are in their places",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "schedule.time-web.14: a plan whose day is past keeps its day and can be postponed > schedule.time-web.14: a refused change of the day says the same sentence where the day shows what was refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "schedule.time-web.14: what the server refused of the new fields is said where it was pressed > schedule.time-web.14: date-locked is the sentence of the locked date, an end before the start and a last day before the first are theirs",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 145,
+  "scenario_id": "schedule.time-web.14",
+  "schema": 1,
+  "staging_id": "09a35cbf",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

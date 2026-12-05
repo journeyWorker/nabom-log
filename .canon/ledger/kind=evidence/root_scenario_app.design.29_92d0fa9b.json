@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the shell, the growth tab, the day's page and a page shell with no connection and records waiting have a slot in each head and no band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the day's page, in the day tab, has its own slot that says what the shell's says",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: a page shell has a slot in its own head, once, over the shell's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head over its first frame, with the tab bar: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the calendar's head in another month: the large name, 오늘, the step and the menu: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: an entered screen: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head of another year is whole at 360px in a face wider than the one it was drawn with: two lines at the space, never cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head of another year is whole at 390px in a face wider than the one it was drawn with: two lines at the space, never cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the check can fail: a band in the flow under the head moves the first line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 523,
+  "scenario_id": "app.design.29",
+  "schema": 1,
+  "staging_id": "ca0d0878",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

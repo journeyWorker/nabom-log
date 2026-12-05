@@ -57,26 +57,53 @@ export function useDayScroll(
   const head = view === "list" || atBand;
   const ref = useRef<HTMLDivElement>(null);
   const currentBand = useRef<HTMLDivElement | null>(null);
-  const [watchedBand, setWatchedBand] = useState<HTMLDivElement | null>(null);
-  const band = useCallback<RefCallback<HTMLDivElement>>((element) => {
-    if (element === null) return undefined;
-    currentBand.current = element;
-    setWatchedBand(element);
-    return () => {
-      /* The previous face can detach after its replacement has attached. */
-      if (currentBand.current !== element) return;
-      currentBand.current = null;
-      setWatchedBand(null);
-    };
-  }, []);
+  const bandEnd = useRef<number | undefined>(undefined);
+  const readyAt = useRef<string | undefined>(undefined);
   const placed = useRef<string | undefined>(undefined);
   const touched = useRef(false);
-  const bandEnd = useRef(0);
   const opensAtBand = useRef(head);
   const [passed, setPassed] = useState(false);
   const reduce = useReducedMotion();
 
+  /* Bind the observer to the node's lifetime without rendering again when the view changes. */
+  const band = useCallback<RefCallback<HTMLDivElement>>((node) => {
+    if (node === null) return undefined;
+    currentBand.current = node;
+    bandEnd.current = undefined;
+    const watch =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(() => {
+            if (currentBand.current !== node) return;
+            const before = bandEnd.current;
+            const end = endOfBand(node);
+            bandEnd.current = end;
+            const element = ref.current;
+            if (
+              element !== null &&
+              before !== undefined &&
+              before !== end &&
+              readyAt.current !== undefined &&
+              placed.current === readyAt.current &&
+              !touched.current &&
+              !opensAtBand.current
+            ) {
+              element.scrollTop += end - before;
+              setPassed(element.scrollTop >= end);
+            }
+          });
+    watch?.observe(node, { box: "border-box" });
+    return () => {
+      watch?.disconnect();
+      /* The previous face can detach after its replacement has attached. */
+      if (currentBand.current !== node) return;
+      currentBand.current = null;
+      bandEnd.current = undefined;
+    };
+  }, []);
+
   useLayoutEffect(() => {
+    readyAt.current = ready ? at : undefined;
     const element = ref.current;
     if (element === null || !ready || placed.current === at) return;
     placed.current = at;
@@ -92,33 +119,6 @@ export function useDayScroll(
     if (saved !== undefined) element.scrollTop = saved;
     setPassed(view === "timetable" && element.scrollTop >= bandEnd.current);
   }, [at, view, ready, first, head]);
-
-  /* the band grows or shrinks as what it holds is read: before the person has touched the scroll the hour stays where it was put */
-  useLayoutEffect(() => {
-    const element = ref.current;
-    const watched = watchedBand;
-    if (
-      element === null ||
-      !ready ||
-      watched === null ||
-      currentBand.current !== watched ||
-      typeof ResizeObserver === "undefined"
-    )
-      return undefined;
-    bandEnd.current = endOfBand(watched);
-    const watch = new ResizeObserver(() => {
-      if (currentBand.current !== watched) return;
-      const end = endOfBand(watched);
-      const by = end - bandEnd.current;
-      bandEnd.current = end;
-      if (by !== 0 && !touched.current && placed.current === at && !opensAtBand.current) {
-        element.scrollTop += by;
-        setPassed(element.scrollTop >= end);
-      }
-    });
-    watch.observe(watched, { box: "border-box" });
-    return () => watch.disconnect();
-  }, [at, ready, watchedBand]);
 
   /* the scroll is hidden while a row's page is the whole screen (under 600px) and its place goes with it: when it is drawn again it is put back where it was */
   useEffect(() => {
@@ -139,7 +139,7 @@ export function useDayScroll(
     if (placed.current !== at) return;
     const top = event.currentTarget.scrollTop;
     left.set(at, top);
-    setPassed(view === "timetable" && top >= bandEnd.current);
+    setPassed(view === "timetable" && top >= (bandEnd.current ?? 0));
   };
   const toBand = (): void => {
     touched.current = true;

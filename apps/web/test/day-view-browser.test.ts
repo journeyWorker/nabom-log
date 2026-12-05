@@ -3,13 +3,16 @@
  * layout. A change of the view changes the body alone: the head, the week and the date line stay where they are in
  * every frame, and the mark of the choice glides to the one pressed.
  */
-import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { afterAll, afterEach, beforeAll, describe, expect, test } from "vite-plus/test";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 
 let lab: DayLab | undefined;
 beforeAll(async () => {
   lab = await openDayLab();
 }, 120_000);
+afterEach(async () => {
+  await lab?.fresh();
+});
 afterAll(async () => {
   await lab?.quit();
 });

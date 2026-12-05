@@ -32,7 +32,14 @@ export {
   type FlushStop,
   type Sent,
 } from "./outbox.ts";
-export { clearDraft, keepSessionDraft, loadDraft, saveDraft, textDraftKey, textOfWrite } from "./drafts.ts";
+export {
+  clearDraft,
+  keepSessionDraft,
+  loadDraft,
+  saveDraft,
+  textDraftKey,
+  textOfWrite,
+} from "./drafts.ts";
 export { onAppliedElsewhere } from "./elsewhere.ts";
 export { rememberedName, rememberReadNames } from "./names.ts";
 export { handOverDraft } from "./hand-over.ts";

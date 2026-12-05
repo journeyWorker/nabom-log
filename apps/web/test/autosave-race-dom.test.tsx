@@ -39,10 +39,16 @@ const field = (save: (text: string) => Promise<boolean>) =>
 
 test.each(["line", "diary"])("%s: fast typing only writes the last draft", async (kind) => {
   const { result } = renderHook(() =>
-    useAutosavedText({ held: undefined, save: async () => false, max: 10_000, draftKey: `${kind}:2026-11-29` }),
+    useAutosavedText({
+      held: undefined,
+      save: async () => false,
+      max: 10_000,
+      draftKey: `${kind}:2026-11-29`,
+    }),
   );
   await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
-  for (let length = 1; length <= 32; length++) act(() => result.current.onChange("글".repeat(length)));
+  for (let length = 1; length <= 32; length++)
+    act(() => result.current.onChange("글".repeat(length)));
   await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
   expect(drafts.save).toHaveBeenCalledTimes(1);
   expect(drafts.save).toHaveBeenLastCalledWith("usr_a", `${kind}:2026-11-29`, "글".repeat(32));

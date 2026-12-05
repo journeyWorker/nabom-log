@@ -10,7 +10,15 @@
  * them replaces it, whether it is being typed, waiting to go, sent, refused or turned down. Only a field nobody has
  * typed in, which is empty and does not hold the focus, follows what the server says (a text written on another device).
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FocusEvent,
+  type RefObject,
+} from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { clearDraft, keepSessionDraft, loadDraft, saveDraft } from "~/shared/outbox/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
@@ -35,13 +43,15 @@ const draftQueue = (owner: string, key: string) => {
     writing = true;
     const work = next === null ? clearDraft(owner, key) : saveDraft(owner, key, next);
     // failure-policy: draft storage is best effort; a failure must not prevent typing or leaving.
-    void work.catch(() => undefined).finally(() => {
-      writing = false;
-      if (waiting === undefined) {
-        release?.();
-        release = undefined;
-      } else if (timer === undefined) flush();
-    });
+    void work
+      .catch(() => undefined)
+      .finally(() => {
+        writing = false;
+        if (waiting === undefined) {
+          release?.();
+          release = undefined;
+        } else if (timer === undefined) flush();
+      });
   };
   const queue = (next: string | null): void => {
     waiting = next;
@@ -166,20 +176,22 @@ export const useAutosavedText = ({
     if (owner === undefined) return;
     let current = true;
     // failure-policy: a device read failure must not leave the field disabled.
-    void loadDraft(owner, draftKey).catch(() => undefined).then((draft) => {
-      if (!current) return;
-      if (draft !== undefined && !own.current) {
-        if (draft.text === latest.current.held) draftQueueForField?.queue(null);
-        else {
-          own.current = true;
-          setText(draft.text);
-          latest.current.text = draft.text;
-          // typed and not saved: it is saved now; a refused text is not sent again until it is changed
-          if (!draft.refused) arm();
+    void loadDraft(owner, draftKey)
+      .catch(() => undefined)
+      .then((draft) => {
+        if (!current) return;
+        if (draft !== undefined && !own.current) {
+          if (draft.text === latest.current.held) draftQueueForField?.queue(null);
+          else {
+            own.current = true;
+            setText(draft.text);
+            latest.current.text = draft.text;
+            // typed and not saved: it is saved now; a refused text is not sent again until it is changed
+            if (!draft.refused) arm();
+          }
         }
-      }
-      setReady(true);
-    });
+        setReady(true);
+      });
     return () => {
       current = false;
     };

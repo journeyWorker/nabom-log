@@ -85,6 +85,7 @@ test("app.review.19: reloading the open review keeps its step, draft and way bac
   const draft = "접었다 펴도 남는 한 줄";
   await tab.evaluate(`document.querySelector(${JSON.stringify(field)}).focus()`);
   await tab.type(draft);
+  expect(await tab.evaluate(`document.querySelector(${JSON.stringify(field)}).value`)).toBe(draft);
   await tab.viewport(859, 870);
   const oldDocument = await tab.evaluate<number>("performance.timeOrigin");
   await tab.reload();

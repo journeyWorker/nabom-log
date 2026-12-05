@@ -93,11 +93,6 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   };
 
   const { step } = flow;
-  /* the look back is done when its last step is passed to the card; a day already written opens at its card, and looking at it is no look back */
-  const { fresh } = flow;
-  useEffect(() => {
-    if (fresh) telemetry.track(Event.DayReviewCompleted, {});
-  }, [fresh]);
   return (
     <>
       <div className="relative flex flex-1 flex-col gap-3">
@@ -116,11 +111,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
                 selectedId={selectedId}
                 pressed={pressed}
                 onSelect={setPicked}
-                onManage={() => {
-                  /* the way back from 감정 관리 is this step again (J-9 of the design review of 2026.12.02-7) */
-                  flow.keep();
-                  void navigate({ to: "/moods" });
-                }}
+                onManage={() => void navigate({ to: "/moods" })}
                 onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
               />
             ) : emotions.status === "pending" && !unread ? (
@@ -163,7 +154,14 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
             {m.record_choose()}
           </Button>
         ) : (
-          <Button size="primary" className="w-full" onClick={flow.next}>
+          <Button
+            size="primary"
+            className="w-full"
+            onClick={() => {
+              flow.next();
+              if (step === "diary") telemetry.track(Event.DayReviewCompleted, {});
+            }}
+          >
             {m.record_next()}
           </Button>
         )}
@@ -178,8 +176,8 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
  * and the day's one card (docs/design/service-v3/02 §10, brief evening-review). The head's `←` is the step before (the
  * page is left from the first step) and `×` closes it, as Esc does from any step; on the card, the last step, the foot's
  * `닫기` is the one way out and the head has no `×` beside it. The day's face spot, the evening question, the scene of the last
- * check and the album's day all open it. A day whose emotion is already left opens at its card. Everything that is
- * written is kept as it is written, on the device first, so closing at any step leaves it; what the screen needs to
+ * check and the album's day all open it. A day whose emotion is already left opens at its card on a new visit.
+ * The open visit resumes at its last step. What is written is kept as it is written, on the device first; what the screen needs to
  * begin (the day, the stickers) is read before anything is drawn, so no step is drawn and then replaced: until then the head
  * says the date only, the step's name and number (`스티커 · 1/5`) come with the first step.
  *

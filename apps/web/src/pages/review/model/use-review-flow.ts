@@ -1,5 +1,5 @@
-import { useRouter } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRouter, type RouterHistory } from "@tanstack/react-router";
+import { useLayoutEffect, useState } from "react";
 import { useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { useDayStickers, type DaySticker } from "./use-day-stickers.ts";
@@ -25,20 +25,16 @@ export interface ReviewFlow {
   readonly go: (step: Step) => void;
   /** One step back along the way the person came; false when there is none (the flow's first step: the page is left). */
   readonly back: () => boolean;
-  /**
-   * The step the person is at, and the way they came, written on the look back's entry of the history before it is
-   * left for a screen that comes back to it (감정 관리): the way back to the entry opens the look back where it was.
-   */
-  readonly keep: () => void;
 }
 
 /** Where the flow is: the step and the steps visited before it, for the way back. */
 interface At {
   readonly step: Step;
   readonly trail: ReadonlyArray<Step>;
+  readonly today: boolean;
 }
 
-/** The key of the entry's state the flow is kept under (`keep`). */
+/** The position belongs to this visit, not to every visit to the same date. */
 const KEPT = "review";
 
 /** The steps in their order; a day with nothing stuck has no first. */
@@ -46,14 +42,29 @@ const STEPS: ReadonlyArray<Step> = ["today", "mood", "line", "diary", "card"];
 const isStep = (value: unknown): value is Step =>
   typeof value === "string" && (STEPS as ReadonlyArray<string>).includes(value);
 
-/** The flow kept on the entry, when it is one (the entry was left for 감정 관리 and is come back to). */
+/** The position of the current entry survives reload and returning from another screen. */
 const keptAt = (state: object): At | undefined => {
   const kept: unknown = KEPT in state ? (state as Record<string, unknown>)[KEPT] : undefined;
-  if (typeof kept !== "object" || kept === null || !("step" in kept) || !("trail" in kept))
+  if (
+    typeof kept !== "object" ||
+    kept === null ||
+    !("step" in kept) ||
+    !("trail" in kept) ||
+    !("today" in kept)
+  )
     return undefined;
-  const { step, trail } = kept;
-  return isStep(step) && Array.isArray(trail) && trail.every(isStep) ? { step, trail } : undefined;
+  const { step, trail, today } = kept;
+  return isStep(step) && Array.isArray(trail) && trail.every(isStep) && typeof today === "boolean"
+    ? { step, trail, today }
+    : undefined;
 };
+
+function keepAt(history: RouterHistory, at: At): void {
+  const { href, state } = history.location;
+  history.replace(href, { ...state, [KEPT]: at }, { ignoreBlocker: true });
+  // Flush before an immediate reload or a navigation pushes a different entry.
+  history.flush();
+}
 
 /**
  * Where the look back is and how it moves. A day with something stuck on it begins at what was done, a day with nothing
@@ -65,23 +76,41 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const record = useDayRecord(date, { fresh: true });
   const { pending, stickers } = useDayStickers(date);
   const photos = useDayPhotos(date);
-  const written = record.record.mood !== undefined;
-  /* online, what an earlier visit left on the device is not what the day holds (an emotion taken back elsewhere would still start the flow at the card): nothing begins before the server has answered. A day that opens at its card waits for its photos too: the card is drawn once with its pile, so a pile that comes later does not push the diary's lines down (D40). With no connection the answer does not come, and the flow begins with what the device holds (the day is written there and goes up later) */
-  const waiting = online && (!record.heard || pending || (written && photos.status === "pending"));
-  const [began, setBegan] = useState<{ first: Step; today: boolean } | undefined>(undefined);
-  /* where the flow begins is decided once, when what it stands on is read: choosing the emotion must not move the start to the card, and a read going again must not take the screen away */
-  if (began === undefined && !waiting)
-    setBegan({
-      first: written ? "card" : stickers.length > 0 ? "today" : "mood",
-      today: stickers.length > 0,
-    });
   const router = useRouter();
-  const [at, setAt] = useState<At | undefined>(() => keptAt(router.state.location.state));
-  const step = at?.step ?? began?.first ?? "mood";
-  const order = began?.today === true ? STEPS : STEPS.slice(1);
-  const move = (to: Step): void => setAt({ step: to, trail: [...(at?.trail ?? []), step] });
+  const { history } = router;
+  const { pathname } = router.state.location;
+  const [at, setAt] = useState<At | undefined>(() => keptAt(history.location.state));
+  const [ready, setReady] = useState(false);
+  const first = record.record.mood !== undefined ? "card" : stickers.length > 0 ? "today" : "mood";
+  const step = at?.step ?? first;
+  // Wait for the day, and for photos only when the card will be drawn first (D40).
+  const waiting =
+    online && (!record.heard || pending || (step === "card" && photos.status === "pending"));
+  if (!ready && !waiting) {
+    if (at === undefined) setAt({ step: first, trail: [], today: stickers.length > 0 });
+    setReady(true);
+  }
+  useLayoutEffect(() => {
+    if (
+      ready &&
+      at !== undefined &&
+      history.location.pathname === pathname &&
+      keptAt(history.location.state) === undefined
+    )
+      keepAt(history, at);
+  }, [at, ready, history, pathname]);
+
+  const order = at?.today === true ? STEPS : STEPS.slice(1);
+  const put = (position: At): void => {
+    if (history.location.pathname !== pathname) return;
+    setAt(position);
+    keepAt(history, position);
+  };
+  const move = (to: Step): void => {
+    if (at !== undefined) put({ ...at, step: to, trail: [...at.trail, at.step] });
+  };
   return {
-    ready: began !== undefined,
+    ready,
     failed: online && record.status === "error",
     reload: record.refetch,
     step,
@@ -96,15 +125,8 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
     back: () => {
       const before = at?.trail.at(-1);
       if (at === undefined || before === undefined) return false;
-      setAt({ step: before, trail: at.trail.slice(0, -1) });
+      put({ ...at, step: before, trail: at.trail.slice(0, -1) });
       return true;
-    },
-    keep: () => {
-      const { href, state } = router.state.location;
-      router.history.replace(href, { ...state, [KEPT]: { step, trail: at?.trail ?? [] } });
-      /* the history writes its changes at the end of the task, a replace and the push after it as one push: the entry
-         is written now, before the move that leaves it */
-      router.history.flush();
     },
   };
 }

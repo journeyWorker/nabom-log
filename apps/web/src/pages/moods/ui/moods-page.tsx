@@ -43,13 +43,14 @@ export function MoodsPage() {
     };
   }, []);
 
+  const nextFocus = useRef<ListFocus>(undefined);
   /* the row that opened the form is gone: the focus goes to the row under it; from the last row, by a key to the line to
      add on, by a press to the row above (D131). The sixteen the app gives are never deleted, so there is always a row above */
   const deleted = (id: string): void => {
     const rows = emotions.filter((each) => each.deleted !== true);
     const at = rows.findIndex((each) => each.id === id);
     const key = rows[at + 1]?.id ?? (keyed.current ? ADD_LINE : rows[at - 1]?.id);
-    if (key !== undefined) setFocus((last) => ({ key, n: (last?.n ?? 0) + 1 }));
+    if (key !== undefined) nextFocus.current = { key, n: (focus?.n ?? 0) + 1 };
     setView({ kind: "list" });
   };
   return (
@@ -82,7 +83,15 @@ export function MoodsPage() {
           )}
         </Fade>
       </main>
-      <AnimatePresence initial={false}>
+      <AnimatePresence
+        initial={false}
+        onExitComplete={() => {
+          const next = nextFocus.current;
+          if (next === undefined) return;
+          nextFocus.current = undefined;
+          setFocus(next);
+        }}
+      >
         {view.kind === "form" && (
           <PageShell
             key="emotion-form"

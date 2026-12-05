@@ -1,10 +1,11 @@
+import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
 import type { DaySummary } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
 import { Segmented, Skeleton } from "~/shared/ui/index.ts";
-import { Fade } from "~/shared/ui/motion/index.ts";
+import { DURATIONS, EASES, Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { DaySummaryLine } from "../day-summary.tsx";
 
 const VIEWS: ReadonlyArray<{ readonly value: DayView; readonly label: string }> = [
@@ -48,6 +49,7 @@ export function DateLine({
   readonly view?: DayView;
   readonly onView?: (view: DayView) => void;
 }) {
+  const reduce = useReducedMotion();
   return (
     <div className="shrink-0 px-page pt-1 pb-2">
       <div className="flex items-center justify-between gap-3">
@@ -59,14 +61,33 @@ export function DateLine({
         <Fade face={summary !== undefined && date} className="min-w-0 [&>[inert]]:w-max">
           {summary !== undefined && <DaySummaryLine summary={summary} ahead={date > todayOf()} />}
         </Fade>
-        <Fade face={holiday ?? false} className="ml-auto min-w-0 [&>[inert]]:w-max">
-          <p
-            data-slot="holiday-name"
-            className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
-          >
-            {holiday}
-          </p>
-        </Fade>
+        <p
+          key={date}
+          data-slot="holiday-name"
+          className="ml-auto min-w-0 truncate pl-3 text-label font-medium text-holiday empty:hidden"
+        >
+          <AnimatePresence initial={false}>
+            {holiday !== undefined && (
+              <motion.span
+                key={holiday}
+                initial={{ opacity: 0 }}
+                animate={{
+                  opacity: 1,
+                  transition: { duration: DURATIONS.base, ease: EASES.enter },
+                }}
+                exit={{
+                  opacity: 0,
+                  transition: {
+                    duration: reduce ? DURATIONS.instant : DURATIONS.fast,
+                    ease: EASES.exit,
+                  },
+                }}
+              >
+                {holiday}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </p>
       </div>
       <div className="mt-1 flex items-center gap-3">
         {/* the weather's line holds its own height beside the choice; the weather has no width of its own while it is nothing, so the way to choose the place of it begins where the summary and the date do (C-656) */}

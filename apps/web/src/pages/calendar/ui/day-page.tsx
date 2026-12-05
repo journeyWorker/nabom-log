@@ -306,7 +306,7 @@ export function DayPage({
           data-receiving={placing.receiving ? "" : undefined}
           className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${drawn ? "" : "invisible"}`}
         >
-          <Fade face={drawn && (unreachable ? "error" : view)} className="h-full [&>div]:h-full">
+          <Fade key={date} face={unreachable ? "error" : view}>
             {view === "list"
               ? !nothingRead && (
                   <DayList

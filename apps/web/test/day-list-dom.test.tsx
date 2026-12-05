@@ -246,7 +246,7 @@ scenario(
         .join(),
     ).toContain("치과");
     expect(day.querySelector("[data-slot=untimed-band]")).not.toBeNull();
-    expect(day.querySelector("[data-slot=day-list]")).toBeNull();
+    expect(day.querySelector("[data-slot=day-list]:not([inert] *)")).toBeNull();
     expect(viewChoice(day, m.day_view_timetable()).getAttribute("aria-checked")).toBe("true");
     // another day is shown in the same view
     const next = `${past.slice(0, 8)}16`;
@@ -261,7 +261,7 @@ scenario(
     // and back to the list, which is kept too
     await user.click(viewChoice(again, m.day_view_list()));
     await waitFor(() => expect(listRows(again)).toHaveLength(6));
-    expect(again.querySelector("[data-slot=time-axis]")).toBeNull();
+    expect(again.querySelector("[data-slot=time-axis]:not([inert] *)")).toBeNull();
     await openApp(dayAt(past));
     const last = await theDayAsDrawn(past);
     await waitFor(() => expect(listRows(last)).toHaveLength(6));

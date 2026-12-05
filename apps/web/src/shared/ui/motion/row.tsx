@@ -34,6 +34,7 @@ export function MotionRow({
     <motion.li
       ref={ref}
       inert={!present}
+      aria-hidden={!present || undefined}
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,

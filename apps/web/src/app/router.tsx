@@ -11,7 +11,7 @@ export const router = createRouter({
   defaultPreload: "intent",
   defaultViewTransition: {
     types: ({ fromLocation, toLocation, pathChanged }) => {
-      if (fromLocation === undefined) return ["page"];
+      if (fromLocation === undefined) return false;
       // The calendar's visible month is driven by its own scrolling surface, not route navigation.
       const changedMonth =
         (toLocation.pathname === "/album" || toLocation.pathname === "/growth") &&

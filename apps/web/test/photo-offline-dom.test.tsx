@@ -32,7 +32,7 @@ const DAY = `${shiftMonth(monthOf(todayOf()), -1)}-17`;
 
 /** The thumbnails a card draws. */
 const pictures = (card: HTMLElement): ReadonlyArray<HTMLImageElement> =>
-  [...card.querySelectorAll("img")].filter((img) =>
+  [...card.querySelectorAll("img:not([inert] *)")].filter((img) =>
     (img.getAttribute("src") ?? "").includes("/thumbnail"),
   );
 

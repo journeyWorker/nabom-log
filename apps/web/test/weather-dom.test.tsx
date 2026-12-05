@@ -138,7 +138,7 @@ describe("the weather of the day", () => {
     const link = await screen.findByRole("link", { name: m.weather_pick_region() });
     const line = link.closest("div");
     expect(line?.querySelector("[data-slot=weather]")).not.toBeNull();
-    expect(line?.lastElementChild).toBe(link);
+    expect(line?.lastElementChild?.contains(link)).toBe(true);
     expect(line?.querySelector("[data-slot=face-slot]")).toBeNull();
     expect(link.className).toContain("whitespace-nowrap");
     expect(slot().textContent).toBe("");
@@ -316,7 +316,9 @@ describe("the weather on the blocks, the axis and the calendar", () => {
     const block = await screen.findAllByText(m.weather_news_rain(), undefined, { timeout: 5_000 });
     expect(block.length).toBeGreaterThan(0);
     await waitFor(() =>
-      expect(document.querySelector("[data-slot=rain-bands] > span")).not.toBeNull(),
+      expect(
+        document.querySelector("[data-slot=rain-bands] [data-kind]:not([inert] *)"),
+      ).not.toBeNull(),
     );
   });
 

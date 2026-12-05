@@ -7,7 +7,6 @@ import { useDayStart } from "~/shared/lib/day/index.ts";
 import { useRememberFocusedOpener, useRestoreOpenerOnReturn } from "~/shared/lib/opener-focus.ts";
 import { ESCAPE_RANK, useEscape, useWindowClass } from "~/shared/lib/window/index.ts";
 import { cancelTouched, readLacking, SyncProvider } from "~/shared/sync/index.ts";
-import { Fade } from "~/shared/ui/motion/index.ts";
 import { TABS } from "../model/tabs.ts";
 import { useTabs } from "../model/use-tabs.ts";
 import { DeviceStatus } from "./device-status.tsx";
@@ -105,9 +104,7 @@ export function AppShell() {
             className={cx(panelClass(tabs.fills, tabs.dialog), tabs.dialog && DIALOG_PANEL)}
           >
             {/* the hour the day begins at changed (chosen here or on another device): every screen is drawn for the new today */}
-            <Fade face={String(dayStart)} className="h-full [&>div]:h-full">
-              <Outlet />
-            </Fade>
+            <Outlet key={dayStart} />
           </div>
         </div>
         <Navigation tabs={tabs} wide={wide} where="under" covered={asDialog} />

@@ -294,6 +294,7 @@ export function PageShell({
           <motion.div
             ref={layer}
             inert={!present}
+            aria-hidden={!present || undefined}
             initial={inline ? false : { opacity: 0 }}
             animate={{
               opacity: 1,

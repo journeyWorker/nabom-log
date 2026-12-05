@@ -19,6 +19,7 @@ function FadeLayer({
   return (
     <Layer
       inert={!present}
+      aria-hidden={!present || undefined}
       data-fade-active={present ? "" : undefined}
       className={
         present ? (inline ? "block" : undefined) : "pointer-events-none absolute inset-0 block"

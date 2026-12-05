@@ -202,12 +202,11 @@ scenario(
     await openApp("/someday");
     await screen.findByRole("navigation", { name: m.common_tab_bar() });
     expect(litTabs()).toEqual([m.common_tab_todo()]);
-    expect(nav().className).not.toContain("animate-in");
+    expect(nav().style.opacity).toBe("1");
     await act(async () => device.viewport(768, 1024));
     expect(nav().className).toContain("fixed inset-x-0 bottom-0");
-    expect(nav().className).toContain("animate-in");
-    expect(nav().className).toContain("duration-200");
-    expect(nav().className).toContain("motion-reduce:animate-none");
+    expect(Number(nav().style.opacity)).toBeLessThan(1);
+    await waitFor(() => expect(nav().style.opacity).toBe("1"));
     expect(litTabs()).toEqual([m.common_tab_todo()]);
     expect(window.location.pathname).toBe("/someday");
   },

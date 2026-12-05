@@ -71,7 +71,10 @@ for (const width of [384, 411])
     expect(new Set(heights).size).toBe(1);
 
     await tab.evaluate(`${radio}.click()`);
-    await expectWordLines(tab, "document.querySelector('p[aria-hidden].text-title > span')");
+    await expectWordLines(
+      tab,
+      "document.querySelector('p[aria-hidden].text-title [data-fade-active] > span')",
+    );
 
     await tab.goto(`${origin}/moods`);
     const editLabel = JSON.stringify(m.record_emotion_edit({ name: NAME }));

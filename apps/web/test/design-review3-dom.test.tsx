@@ -110,9 +110,11 @@ describe("app.design.40: C-426: the line of the moment the connection goes is in
       "[data-slot=status-bubble]",
     );
     expect(onMonth?.closest("[data-slot=app-bar]"), "the line is in a head").not.toBeNull();
-    expect(onMonth?.parentElement?.nextElementSibling?.getAttribute("data-slot")).toBe(
-      "status-slot",
-    );
+    expect(
+      onMonth
+        ?.closest("[data-slot=status-bubble-place]")
+        ?.nextElementSibling?.getAttribute("data-slot"),
+    ).toBe("status-slot");
     await waitFor(() => expect(screen.queryByText(m.sync_offline_moment())).toBeNull(), {
       timeout: 5000,
     });
@@ -127,7 +129,11 @@ describe("app.design.40: C-426: the line of the moment the connection goes is in
     const head = line.closest("[data-slot=app-bar]");
     expect(head, "the line is in a head").not.toBeNull();
     expect(layer.contains(head), "the head is the day's").toBe(true);
-    expect(line.parentElement?.nextElementSibling?.getAttribute("data-slot")).toBe("status-slot");
+    expect(
+      line
+        .closest("[data-slot=status-bubble-place]")
+        ?.nextElementSibling?.getAttribute("data-slot"),
+    ).toBe("status-slot");
     expect(line.className).toContain("absolute");
   });
 });

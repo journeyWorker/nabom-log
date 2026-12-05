@@ -122,7 +122,7 @@ describe("a row of 언젠가 let go on the band", () => {
         `document.querySelector("[data-slot=band-rows] [data-arrived]") !== null`,
       );
       const animations = await tab.evaluate<number>(
-        `document.querySelector("[data-slot=band-rows] [data-arrived]").getAnimations().filter((each) => !(each instanceof CSSTransition)).length`,
+        `document.querySelector("[data-slot=band-rows] [data-arrived]").getAnimations().filter((each) => each.effect?.getKeyframes().some((frame) => "backgroundColor" in frame)).length`,
       );
       const face = await tab.evaluate<string>(
         `getComputedStyle(document.querySelector("[data-slot=band-rows] [data-arrived]")).backgroundColor`,

@@ -158,7 +158,7 @@ scenario(
     await screen.findByRole("heading", { level: 1, name: m.day_form_title_edit() });
     const hidden = screen.getByRole("navigation", { name: m.common_tab_bar(), hidden: true });
     // Tailwind moves with `translate`, not `transform`: the transition names the property that moves, or the bar jumps and only fades
-    expect(hidden.className).toContain("transition-[translate,opacity]");
+    expect(hidden.className).toContain("transition-[translate]");
     expect(hidden.className).toContain("translate-y-[90px]");
     const index = readFileSync(resolve(__dirname, "../index.html"), "utf8");
     expect(index).toContain('<meta name="text-scale" content="scale" />');

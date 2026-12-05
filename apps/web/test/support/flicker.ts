@@ -73,7 +73,8 @@ export const labelOf = (element: Element): string => element.getAttribute("aria-
 export const skeletonsDrawn = (): Element | null => {
   const count = document.createElement("i");
   count.textContent = String(
-    document.querySelectorAll("[data-slot=skeleton]:not(.invisible)").length,
+    document.querySelectorAll("[data-slot=skeleton]:not(.invisible, .invisible *, [inert] *)")
+      .length,
   );
   return count;
 };

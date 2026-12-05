@@ -1,3 +1,4 @@
+import { useIsPresent } from "motion/react";
 import { useEffect, useState } from "react";
 import { Fade } from "./motion/fade.tsx";
 import { Skeleton } from "./skeleton.tsx";
@@ -12,10 +13,12 @@ const DRAWN_AFTER_MS = 150;
  */
 export function LocalWait({ className }: { readonly className: string }) {
   const [drawn, setDrawn] = useState(false);
+  const present = useIsPresent();
   useEffect(() => {
+    if (!present || drawn) return undefined;
     const timer = setTimeout(() => setDrawn(true), DRAWN_AFTER_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [drawn, present]);
   return (
     <Fade face={drawn && "waiting"} className={`${className} [&>div]:size-full`}>
       <Skeleton aria-hidden className="size-full rounded-[inherit]" />

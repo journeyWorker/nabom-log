@@ -3,6 +3,7 @@
  * A photo going up says how far it has gone on its own tile (Avara `upload` with `progress` circular): the value is the
  * one the sending has (D83). Kept apart from the screens' tests: it draws the day's grid alone.
  */
+import "./support/dom-env.ts";
 import type { PhotoState } from "@nabom/domain";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen } from "@testing-library/react";

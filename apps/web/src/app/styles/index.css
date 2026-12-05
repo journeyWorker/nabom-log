@@ -182,7 +182,11 @@
 }
 
 /* The router snapshots the two pages, never keeps an old route interactive. */
-::view-transition {
+::view-transition,
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
   pointer-events: none;
 }
 ::view-transition-group(root) {

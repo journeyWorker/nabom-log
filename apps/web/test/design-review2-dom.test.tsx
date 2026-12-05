@@ -141,7 +141,7 @@ describe("app.design.33: C-419: the status slot looks pressable and the moment t
     const pill = button.querySelector("[data-slot=status-pill]");
     expect(pill?.className).toContain("border");
     expect(pill?.className).toContain("group-active/slot:scale-95");
-    expect(button.parentElement?.className).toContain("size-target");
+    expect(button.closest("[data-slot=status-slot]")?.className).toContain("size-target");
     const words = await screen.findByText(m.sync_offline_moment());
     const bubble = words.closest("[data-slot=status-bubble]") as HTMLElement;
     expect(bubble.getAttribute("role")).toBe("status");

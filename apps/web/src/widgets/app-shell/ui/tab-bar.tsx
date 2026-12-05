@@ -124,6 +124,7 @@ function Bar({
     <motion.nav
       aria-label={m.common_tab_bar()}
       inert={hidden || covered || !present}
+      aria-hidden={!present || undefined}
       initial={{ opacity: 0 }}
       animate={{
         opacity: hidden && !still ? 0 : 1,
@@ -180,6 +181,7 @@ function Rail({ tabs, still = false }: { readonly tabs: TabState; readonly still
     <motion.nav
       aria-label={m.common_tab_bar()}
       inert={!present}
+      aria-hidden={!present || undefined}
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,

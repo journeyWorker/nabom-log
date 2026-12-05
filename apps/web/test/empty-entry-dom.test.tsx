@@ -103,7 +103,10 @@ const withPhoto = (state: MockState, on: string) => {
 const closeDay = async (user: Opened["user"]) => {
   // the look back is a page over the tabs: its `×` closes it, and the day is behind it
   const [close] = screen.queryAllByRole("button", { name: m.common_close() });
-  if (close !== undefined) await user.click(close);
+  if (close !== undefined) {
+    await user.click(close);
+    await waitFor(() => expect(window.location.pathname).not.toMatch(/\/review$/));
+  }
   await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
   await waitFor(() => expect(screen.queryByRole("main", { name: /월 \d+일 .요일$/ })).toBeNull());
   const head = await screen.findByRole("heading", { level: 1 });

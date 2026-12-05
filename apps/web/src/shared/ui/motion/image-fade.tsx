@@ -17,15 +17,12 @@ export function ImageFade({ className, src, onLoad, onError, ...props }: Compone
             if (image.currentSrc === current) setDrawn(src);
           },
           () => {
-            if (image.currentSrc === current && image.complete) setDrawn(src);
+            if (image.currentSrc === current && image.naturalWidth > 0) setDrawn(src);
           },
         );
         onLoad?.(event);
       }}
-      onError={(event) => {
-        setDrawn(src);
-        onError?.(event);
-      }}
+      onError={onError}
     />
   );
 }

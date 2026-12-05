@@ -79,7 +79,7 @@ describe("insight.moments.06: a photo that cannot be read", () => {
     fireEvent.error(thumbnails.at(-1) as HTMLImageElement);
     expect(within(pile).getAllByRole("img", { name: m.record_photo_load_failed() }).length).toBe(1);
     expect(
-      [...pile.querySelectorAll("img")].filter((img) =>
+      [...pile.querySelectorAll("img:not([inert] *)")].filter((img) =>
         (img.getAttribute("src") ?? "").includes("/thumbnail"),
       ).length,
     ).toBe(thumbnails.length - 1);

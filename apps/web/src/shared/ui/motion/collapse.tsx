@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import type { ReactNode } from "react";
 import { useReducedMotion } from "./reduced-motion.ts";
 import { DURATIONS, EASES } from "./tokens.ts";
@@ -15,30 +15,42 @@ export function Collapse({
   readonly duration?: "fast" | "base";
   readonly children: ReactNode;
 }) {
+  return (
+    <AnimatePresence initial={false}>
+      {show && <Disclosure duration={duration}>{children}</Disclosure>}
+    </AnimatePresence>
+  );
+}
+
+function Disclosure({
+  duration,
+  children,
+}: {
+  readonly duration: "fast" | "base";
+  readonly children: ReactNode;
+}) {
+  const present = useIsPresent();
   const reduce = useReducedMotion();
   const enter = reduce ? DURATIONS.fast : DURATIONS[duration];
   const leave = reduce || duration === "fast" ? DURATIONS.instant : DURATIONS.fast;
   return (
-    <AnimatePresence initial={false}>
-      {show && (
-        <motion.div
-          key="collapse"
-          initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-          animate={{
-            height: "auto",
-            opacity: 1,
-            transition: { duration: enter, ease: EASES.enter },
-          }}
-          exit={{
-            ...(reduce ? {} : { height: 0 }),
-            opacity: 0,
-            transition: { duration: leave, ease: EASES.exit },
-          }}
-          className="overflow-hidden"
-        >
-          {children}
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <motion.div
+      inert={!present}
+      aria-hidden={!present || undefined}
+      initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+      animate={{
+        height: "auto",
+        opacity: 1,
+        transition: { duration: enter, ease: EASES.enter },
+      }}
+      exit={{
+        ...(reduce ? {} : { height: 0 }),
+        opacity: 0,
+        transition: { duration: leave, ease: EASES.exit },
+      }}
+      className="overflow-hidden"
+    >
+      {children}
+    </motion.div>
   );
 }

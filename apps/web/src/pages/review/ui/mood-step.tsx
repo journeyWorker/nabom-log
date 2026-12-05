@@ -199,11 +199,11 @@ export function MoodStep({
               : "grid min-h-target w-full grid-cols-[1fr_minmax(0,2fr)_1fr] items-center gap-2"
           }
         >
-          <Fade inline face={current.id} className="col-start-2 text-center text-title font-bold">
-            <span aria-hidden>
+          <p aria-hidden className="col-start-2 text-center text-title font-bold">
+            <Fade inline face={current.id}>
               <EmotionName name={current.name} />
-            </span>
-          </Fade>
+            </Fade>
+          </p>
           {clear}
         </div>
       </div>

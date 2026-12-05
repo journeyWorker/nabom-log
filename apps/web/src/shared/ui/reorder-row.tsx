@@ -146,6 +146,7 @@ export function Row<T>({
         if (ref != null) ref.current = element;
       }}
       inert={!present}
+      aria-hidden={!present || undefined}
       initial={{ opacity: 0 }}
       animate={{
         opacity: out ? 0 : 1,

@@ -1,6 +1,6 @@
 import type { EmotionState } from "@nabom/domain";
 import { motion } from "motion/react";
-import { EmotionFace, LineField } from "~/entities/day-record/index.ts";
+import { EmotionFace, EmotionName, LineField } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { FACE_LAYOUT } from "./face-layout.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
@@ -29,7 +29,9 @@ export function LineStep({
           <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
             <EmotionFace emotion={emotion} size={44} decorative />
           </motion.span>
-          <p className="min-w-0 truncate text-title font-bold">{emotion.name}</p>
+          <p className="min-w-0 text-title font-bold">
+            <EmotionName name={emotion.name} />
+          </p>
         </div>
       )}
       <LineField date={date} held={held} online={online} />

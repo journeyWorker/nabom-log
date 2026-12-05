@@ -1,6 +1,7 @@
 import type { EmotionState } from "@nabom/domain";
 import {
   EmotionFace,
+  EmotionName,
   emotionTint,
   PhotoThumb,
   type DayPhoto,
@@ -85,7 +86,9 @@ export function CardStep({
           </Pressable>
           <div className="min-w-0 flex-1">
             {emotion !== undefined && (
-              <p className="truncate text-title font-bold">{emotion.name}</p>
+              <p className="text-title font-bold">
+                <EmotionName name={emotion.name} />
+              </p>
             )}
           </div>
         </div>

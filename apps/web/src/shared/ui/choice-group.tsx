@@ -40,7 +40,7 @@ export function ChoiceCard({
 }: Omit<ComponentProps<typeof RadioGroup.Item>, "children"> & {
   readonly icon: ReactNode;
   /** The name under the picture (up to two lines). */
-  readonly label: string;
+  readonly label: ReactNode;
 }) {
   const name = "col-start-1 row-start-1 line-clamp-2 text-center text-label";
   return (

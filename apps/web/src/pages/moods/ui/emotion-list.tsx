@@ -1,7 +1,12 @@
 import type { EmotionState } from "@nabom/domain";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useEffect, useMemo, useRef } from "react";
-import { EmotionFace, useEmotions, useRecordActions } from "~/entities/day-record/index.ts";
+import {
+  EmotionFace,
+  EmotionName,
+  useEmotions,
+  useRecordActions,
+} from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { AddLine, Badge, Item, ReorderList } from "~/shared/ui/index.ts";
 
@@ -60,7 +65,7 @@ export function EmotionList({
             onClick={() => onEdit(emotion)}
             className="min-w-0 flex-1"
             media={<EmotionFace emotion={emotion} size={28} decorative />}
-            title={emotion.name}
+            title={<EmotionName name={emotion.name} className="line-clamp-2 text-foreground" />}
             actions={
               emotion.hidden ? <Badge variant="secondary">{m.record_hidden()}</Badge> : undefined
             }

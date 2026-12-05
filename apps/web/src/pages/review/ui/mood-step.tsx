@@ -1,7 +1,7 @@
 import type { EmotionState } from "@nabom/domain";
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { useEffect, useRef } from "react";
-import { EmotionFace, emotionTint } from "~/entities/day-record/index.ts";
+import { EmotionFace, EmotionName, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPen } from "~/shared/ui/art/index.ts";
 import { useLandscapeWindow, useWindowClass } from "~/shared/lib/window/index.ts";
@@ -188,7 +188,7 @@ export function MoodStep({
           }
         >
           <p aria-hidden className="col-start-2 text-center text-title font-bold">
-            {current.name}
+            <EmotionName name={current.name} />
           </p>
           {clear}
         </div>
@@ -212,7 +212,7 @@ export function MoodStep({
                 n: place + 1,
               })}
               icon={<EmotionFace emotion={emotion} size={44} decorative />}
-              label={emotion.name}
+              label={<EmotionName name={emotion.name} />}
             />
           ))}
           {/* the arrow keys go round the faces only; Tab goes on from the chosen face to this cell */}

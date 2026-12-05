@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { hasPlanCounts, PlanCountLine, type MomentsResult } from "~/entities/insight/index.ts";
-import { EmotionFaceById } from "~/entities/day-record/index.ts";
+import { EmotionFace, EmotionName } from "~/entities/day-record/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { firstFailure } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -65,8 +65,11 @@ export function MonthCards({
   const routineRows = (insight?.routines ?? []).filter((row) => routines.byId.has(row.routineId));
   /* an emotion whose name is still not known after the list was read again is not drawn: a circle without its name says nothing */
   const moodRows = (insight?.moods ?? [])
-    .filter((row) => emotions.byId.has(row.emotionId))
-    .toSorted((a, b) => b.days - a.days);
+    .flatMap((row) => {
+      const emotion = emotions.byId.get(row.emotionId);
+      return emotion === undefined ? [] : [{ emotion, days: row.days }];
+    })
+    .sort((a, b) => b.days - a.days);
   const loaded = status !== "pending";
   /* the month says it has routines but none is named yet (the names are read on their own, and a read kept from an earlier visit may not hold them): the card is there, held, while they are read */
   const routinesNaming =
@@ -127,14 +130,15 @@ export function MonthCards({
           placeholder="h-75"
         >
           <ul className="flex flex-wrap gap-x-3 gap-y-3">
-            {moodRows.map((row) => (
-              <li key={row.emotionId} className="flex w-16 flex-col items-center gap-1">
-                <EmotionFaceById emotionId={row.emotionId} size={44} />
-                <span className="w-full truncate text-center text-label">
-                  {emotions.byId.get(row.emotionId)?.name}
-                </span>
+            {moodRows.map(({ emotion, days }) => (
+              <li key={emotion.id} className="flex w-16 flex-col items-center gap-1">
+                <EmotionFace emotion={emotion} size={44} />
+                <EmotionName
+                  name={emotion.name}
+                  className="line-clamp-2 w-full text-center text-label"
+                />
                 <span className="tabular text-label text-muted-foreground">
-                  {m.growth_mood_days({ days: row.days })}
+                  {m.growth_mood_days({ days })}
                 </span>
               </li>
             ))}

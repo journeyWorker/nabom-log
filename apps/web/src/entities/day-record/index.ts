@@ -14,6 +14,7 @@ export {
 export { useDayRecordFailure } from "./model/use-day-failure.ts";
 export { useRecordActions, type RecordActions } from "./model/use-record-actions.ts";
 export { EmotionFace, emotionTint, EmotionFaceById, type FaceSize } from "./ui/emotion-face.tsx";
+export { EmotionName } from "./ui/emotion-name.tsx";
 export { PhotoThumb } from "./ui/photo-thumb.tsx";
 export { LineField } from "./ui/line-field.tsx";
 export { PhotoDiary } from "./ui/photo-diary/photo-diary.tsx";

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="3.665812555">
+    <testsuite name="apps/web/test/motion-pill-browser.test.ts" timestamp="2026-12-06T15:37:20.983Z" hostname="forca-forca-92e1ae13" tests="7" failures="0" errors="0" skipped="6" time="3.665812555">
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves &gt; app.motion.01: the pill&apos;s left goes from the day to the growth tab through the places between, and the names and the bar stay" time="1.057585576">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.02: a tab pressed while the pill is on its way takes it on from where it is &gt; app.motion.02: the pill does not go back to where it began, and there is one" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.03: the pill of the side navigation glides down and up the same way &gt; app.motion.03: the pill&apos;s top goes from the day to the growth tab through the places between, and its left stays" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: it stands at the lit tab from the first frame, and at the form that replaces the other" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: the gear takes the pill away without a move, and gives it back at the lit tab" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

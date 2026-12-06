@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "GalaxyPhoto",
+    "role": "implementer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-06T15:35:05.415583Z",
+  "attachments": [
+    {
+      "case": "app.photo.06: a future date cannot take the place of the selected day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-galaxy-photo.xml",
+      "sha256": "99228e78acae7db43a63dc679b1f8af1b614916b47c34018eca172f46d662d52"
+    }
+  ],
+  "code_tree": "fce4025a67d7e6e937bec775bb56ea0ddf13ae44",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x vp test run --maxWorkers=1 apps/web/test/photo-entry-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "Seven photo entry cases passed in the forca sandbox."
+  },
+  "evidence_sha": "9783e839ef16ad51e0d1093a58611f7fde115fa7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 17,
+  "scenario_id": "app.photo.06",
+  "schema": 1,
+  "staging_id": "6ad7f294",
+  "surface_ref": [
+    "apps/web/"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

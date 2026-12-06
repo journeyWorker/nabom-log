@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "GalaxyPhoto",
+    "role": "implementer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-06T15:38:01.221375Z",
+  "attachments": [
+    {
+      "case": "app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves > app.motion.01: the pill's left goes from the day to the growth tab through the places between, and the names and the bar stay",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-galaxy-tab-pill.xml",
+      "sha256": "a5de54a58a7a60bc233131d0bbe03000b680f63c9c8ce587b4baf259dd90db41"
+    }
+  ],
+  "code_tree": "fce4025a67d7e6e937bec775bb56ea0ddf13ae44",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x vp test run --maxWorkers=1 apps/web/test/motion-pill-browser.test.ts"
+  },
+  "evidence_note": {
+    "summary": "Verified the tab indicator movement in the forca sandbox."
+  },
+  "evidence_sha": "b96f471c341dc532ce1fa97eb03698f346f55963",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 584,
+  "scenario_id": "app.design.69",
+  "schema": 1,
+  "staging_id": "72449524",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

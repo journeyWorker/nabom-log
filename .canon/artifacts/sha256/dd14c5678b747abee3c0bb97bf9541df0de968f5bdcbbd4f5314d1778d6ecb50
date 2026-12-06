@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="31" failures="0" errors="0" time="95.060116788">
+    <testsuite name="apps/web/test/album-month-page-dom.test.tsx" timestamp="2026-12-06T08:39:58.751Z" hostname="forca-forca-92e1ae13" tests="4" failures="0" errors="0" skipped="0" time="8.914316747">
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.12: the album offers a page for last month but not this month" time="1.897154207">
+        </testcase>
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.13: on first opening Ttongguri sits, jumps once, and sits again" time="2.122287274">
+        </testcase>
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.14: with reduced motion the page opens and Ttongguri stays seated" time="1.505724884">
+            <system-err>
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/album-month-page-dom.test.tsx" name="insight.banner.15: a viewed month stays seated across openings and restarts; a new month jumps" time="3.383596849">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-view-browser.test.ts" timestamp="2026-12-06T08:39:58.753Z" hostname="forca-forca-92e1ae13" tests="2" failures="0" errors="0" skipped="0" time="8.206462973">
+        <testcase classname="apps/web/test/day-view-browser.test.ts" name="schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다 &gt; schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다" time="3.721423152">
+        </testcase>
+        <testcase classname="apps/web/test/day-view-browser.test.ts" name="schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다 &gt; schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다" time="1.850070414">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-start-dom.test.tsx" timestamp="2026-12-06T08:39:58.754Z" hostname="forca-forca-92e1ae13" tests="3" failures="0" errors="0" skipped="0" time="4.562313334">
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.01: the album of an account that has begun nothing &gt; app.empty.01: it says what gathers there in one line and gives the first thing to do, which opens today&apos;s look back" time="2.263043642">
+        </testcase>
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.02: the growth tab of an account that has begun nothing &gt; app.empty.02: this month says what gathers there and gives one way to begin; another month says the same and its way is this month" time="1.55836384">
+        </testcase>
+        <testcase classname="apps/web/test/empty-start-dom.test.tsx" name="app.empty.03: 이번 달 보기 takes the focus to the month it opens &gt; app.empty.03: after 이번 달 보기 the focus is on the head&apos;s name of this month, not on the page (C-17 of the design review of 2026.12.02-7)" time="0.734753472">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-entry-browser.test.ts" timestamp="2026-12-06T08:39:58.755Z" hostname="forca-forca-92e1ae13" tests="7" failures="0" errors="0" skipped="0" time="29.681612984">
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (0) accepts a photo directly" time="3.66134118">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (-1) accepts a photo directly" time="3.186253915">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the album defaults to today and accepts a photo for a chosen date" time="3.541952513">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: a moment card adds directly to that moment’s day" time="3.603072998">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the photo viewer adds to the day that is being viewed" time="3.800074825">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the month page also accepts a photo for that month" time="2.430543055">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.06: a future date cannot take the place of the selected day" time="5.733413675">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-offline-dom.test.tsx" timestamp="2026-12-06T08:39:58.756Z" hostname="forca-forca-92e1ae13" tests="3" failures="0" errors="0" skipped="0" time="7.537593635">
+        <testcase classname="apps/web/test/photo-offline-dom.test.tsx" name="a card opened with no connection says its photos show when the connection is back, and asks for them again then" time="4.204575026">
+        </testcase>
+        <testcase classname="apps/web/test/photo-offline-dom.test.tsx" name="a picture that could not be opened while the browser still said it was online is asked for again when the connection comes back" time="1.544279581">
+        </testcase>
+        <testcase classname="apps/web/test/photo-offline-dom.test.tsx" name="a written day opens at its card with its pile, though its photos are read later than the day: the diary&apos;s lines are not pushed down when they come (C-1)" time="1.778829825">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-pick-dom.test.tsx" timestamp="2026-12-06T08:39:58.757Z" hostname="forca-forca-92e1ae13" tests="9" failures="0" errors="0" skipped="0" time="23.605126866">
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.01: the picker accepts a camera image outside the old MIME allowlist" time="4.830596495">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry" time="2.775713302">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again" time="2.586239525">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same" time="1.871569738">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on" time="1.407917974">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can" time="1.563646681">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader" time="1.372290051">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does" time="3.896176253">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="the head counts a photo once its upload has failed" time="3.293605565">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-sending-dom.test.tsx" timestamp="2026-12-06T08:39:58.759Z" hostname="forca-forca-92e1ae13" tests="1" failures="0" errors="0" skipped="0" time="0.10125412">
+        <testcase classname="apps/web/test/photo-sending-dom.test.tsx" name="app.design.82: a photo going up shows how far it has gone &gt; app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, and the ring is the same value" time="0.099873374">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-strip-browser.test.ts" timestamp="2026-12-06T08:39:58.759Z" hostname="forca-forca-92e1ae13" tests="2" failures="0" errors="0" skipped="0" time="12.451436129">
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.photo.03: the unreadable photo strip fades in and out without moving the diary" time="5.125292831">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.motion: a decoded thumbnail fades in without moving its photo tile" time="4.630084678">
+        </testcase>
+    </testsuite>
+</testsuites>

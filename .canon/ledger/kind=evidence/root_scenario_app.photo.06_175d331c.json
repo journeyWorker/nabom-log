@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "PhotoEverywhere",
+    "role": "implementer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-06T08:41:17.682691Z",
+  "attachments": [
+    {
+      "case": "app.photo.06: a future date cannot take the place of the selected day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "dd14c5678b747abee3c0bb97bf9541df0de968f5bdcbbd4f5314d1778d6ecb50"
+    }
+  ],
+  "code_tree": "422246bb7764425485bb0b52c6991be71b410cf1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x --no-install vp test run apps/web/test/photo-entry-browser.test.ts --maxWorkers=1"
+  },
+  "evidence_sha": "8c467e17a512ed08252195459348c13ac2ed4d98",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "app.photo.06",
+  "schema": 1,
+  "staging_id": "be350160",
+  "surface_ref": [
+    "apps/web/"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

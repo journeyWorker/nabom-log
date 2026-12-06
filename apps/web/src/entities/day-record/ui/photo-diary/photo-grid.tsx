@@ -92,12 +92,13 @@ export function PhotoGrid({
       ))}
       <li>
         <FilePick
-          accept={["image/jpeg", "image/png", "image/heic", "image/heif"]}
+          accept={["image/*"]}
           multiple
           onFilesChange={onPick}
           render={
             <Pressable
-              className={`${TILE} flex flex-col items-center justify-center gap-1 border-2 border-dashed border-input text-primary-text active:bg-accent`}
+              disabled={reducing > 0}
+              className={`${TILE} flex flex-col items-center justify-center gap-1 border-2 border-dashed border-input text-primary-text enabled:active:bg-accent disabled:opacity-50`}
             />
           }
         >

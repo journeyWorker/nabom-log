@@ -5,10 +5,12 @@ import { PhotoUnreadable, reducePhoto, type UnreadableWhy } from "~/shared/lib/i
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 
-/** A photo that could not be made smaller, with the file (to try it again) and why. */
+type FailedWhy = UnreadableWhy | "storage";
+
+/** A photo that did not make it into the outbox, with its file and reason. */
 interface Failed {
   readonly file: File;
-  readonly why: UnreadableWhy;
+  readonly why: FailedWhy;
 }
 
 export interface AddPhotos {
@@ -17,25 +19,26 @@ export interface AddPhotos {
   /** Of the photos of the last pick: how many are done (made smaller and kept) and how many were picked, for `2/3`. */
   readonly done: number;
   readonly total: number;
-  /** Photos of the last pick that could not be made smaller (the others went on). */
+  /** Photos of the last pick that did not make it into the outbox (the others went on). */
   readonly failed: number;
-  /** Why the failed ones could not be: the reason they have in common, else the one a second try would not change (`whyOf`). */
-  readonly why: UnreadableWhy | undefined;
+  readonly why: FailedWhy | undefined;
   readonly dismissFailed: () => void;
   /**
-   * The photos that failed are made smaller again, as they were picked. There is none when a second try would end the same
-   * (a photo this device cannot open, one too large for it): it is only for what went wrong on the way (`other`).
+   * The photos that failed are tried again when a second try can help (a temporary error or a device write).
+   * A photo that cannot be opened or is too large needs a different file instead.
    */
   readonly retry: (() => void) | undefined;
   readonly pick: (files: ReadonlyArray<File>) => void;
 }
 
-/** The reason the failed ones have in common; for different ones, the one that no second try changes (`other` is only for photos that all failed on the way). */
-const whyOf = (failed: ReadonlyArray<Failed>): UnreadableWhy | undefined => {
+/** When different files have different problems, lead with a reason a second try cannot change. */
+const whyOf = (failed: ReadonlyArray<Failed>): FailedWhy | undefined => {
   const [first] = failed;
   if (first === undefined) return undefined;
   if (failed.every((each) => each.why === first.why)) return first.why;
-  return failed.some((each) => each.why === "format") ? "format" : "size";
+  if (failed.some((each) => each.why === "format")) return "format";
+  if (failed.some((each) => each.why === "size")) return "size";
+  return "storage";
 };
 
 /** What the picks on one day have come to. It belongs to that day: another day starts with none. */
@@ -101,7 +104,8 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
           if (signal.aborted) return;
           let failure: Failed | undefined;
           try {
-            await actions.addPhoto(date, await reducePhoto(file, signal));
+            const reduced = await reducePhoto(file, signal);
+            if (!(await actions.addPhoto(date, reduced))) failure = { file, why: "storage" };
           } catch (error) {
             // given up because the person went on: not a failure to tell of
             if (!signal.aborted) {
@@ -130,7 +134,10 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     failed: work.failed.length,
     why,
     dismissFailed: () => change(date, (now) => ({ ...now, failed: [] })),
-    retry: why === "other" ? () => pick(work.failed.map((each) => each.file)) : undefined,
+    retry:
+      why === "other" || why === "storage"
+        ? () => pick(work.failed.map((each) => each.file))
+        : undefined,
     pick,
   };
 };

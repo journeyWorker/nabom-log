@@ -10,8 +10,7 @@ import { newId } from "~/shared/lib/ids.ts";
 import type { ReducedPhoto } from "~/shared/lib/image/index.ts";
 import { dropPhoto, keepPhoto } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
-import { m } from "~/shared/i18n/index.ts";
-import { showToast } from "~/shared/ui/index.ts";
+import { reportDeviceWriteFailure } from "~/shared/telemetry/index.ts";
 
 export interface RecordActions {
   readonly chooseMood: (day: LocalDate, emotionId: string) => Promise<boolean>;
@@ -60,8 +59,8 @@ export const useRecordActions = (): RecordActions => {
         const id = newId("pho");
         try {
           await keepPhoto(owner, id, files);
-        } catch {
-          showToast({ message: m.errors_device_full() });
+        } catch (error) {
+          reportDeviceWriteFailure("photos.attach", error);
           return false;
         }
         const queued = await write("photos.attach", { id, day, today: todayOf() });

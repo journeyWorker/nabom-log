@@ -20,7 +20,8 @@ import {
   withoutMetadata,
   type UnreadableWhy,
 } from "./jpeg.ts";
-import { seenSizeOfFile } from "./size.ts";
+import { decodeHeif, isHeif } from "./heif.ts";
+import { HEADER_BYTES, seenSizeOf } from "./size.ts";
 
 export interface ReduceRequest {
   readonly file: Blob;
@@ -32,9 +33,11 @@ export type ReduceReply =
 
 /** The picture, at the size it is sent at: asked of the browser at that size when the file says how big it is. */
 const decode = async (file: Blob): Promise<ImageBitmap> => {
-  const seen = await seenSizeOfFile(file);
-  const target = seen === undefined ? undefined : fitWithin(seen.width, seen.height, IMAGE_SIDE);
   try {
+    const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer());
+    if (isHeif(header)) return await decodeHeif(file);
+    const seen = seenSizeOf(header);
+    const target = seen === undefined ? undefined : fitWithin(seen.width, seen.height, IMAGE_SIDE);
     if (target !== undefined && seen !== undefined && target.width < seen.width) {
       const small = await createImageBitmap(file, {
         imageOrientation: "from-image",
@@ -47,6 +50,7 @@ const decode = async (file: Blob): Promise<ImageBitmap> => {
     }
     return await createImageBitmap(file, { imageOrientation: "from-image" });
   } catch (cause) {
+    if (cause instanceof PhotoUnreadable) throw cause;
     throw new PhotoUnreadable(`the browser cannot read the file: ${String(cause)}`, "format");
   }
 };

@@ -118,6 +118,7 @@ const guardBoot = (): Plugin => ({
 });
 
 export default defineConfig({
+  worker: { format: "es" },
   define: {
     "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(posthog?.key ?? ""),
     "import.meta.env.VITE_POSTHOG_API_HOST": JSON.stringify(posthog?.proxy ?? ""),

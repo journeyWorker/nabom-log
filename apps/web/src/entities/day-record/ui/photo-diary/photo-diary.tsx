@@ -16,20 +16,25 @@ import {
 import { useSync } from "~/shared/sync/index.ts";
 import { SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
 import { Collapse, Fade } from "~/shared/ui/motion/index.ts";
-import type { UnreadableWhy } from "~/shared/lib/image/index.ts";
-import { useAddPhotos } from "../../model/use-add-photos.ts";
+import { useAddPhotos, type AddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
 import { PhotoFailure } from "./photo-failure.tsx";
 import { PhotoGrid } from "./photo-grid.tsx";
 import { PhotoViewer } from "./photo-viewer.tsx";
 
-/** Why the photos could not be made smaller, said so that the person knows what to do. */
-const whyLine = (why: UnreadableWhy | undefined): string =>
-  why === "format"
-    ? m.record_photo_why_format()
-    : why === "size"
-      ? m.record_photo_why_size()
-      : m.record_photo_why_other();
+/** Why a picked photo did not make it into the outbox, said so that the person knows what to do. */
+const whyLine = (why: AddPhotos["why"]): string => {
+  switch (why) {
+    case "format":
+      return m.record_photo_why_format();
+    case "size":
+      return m.record_photo_why_size();
+    case "storage":
+      return m.record_photo_why_storage();
+    default:
+      return m.record_photo_why_other();
+  }
+};
 
 /** The places of the photos and of the diary while they are read, the height they will have. */
 function Skeletons() {
@@ -104,8 +109,7 @@ export function PhotoDiary({
         {!ahead && status === "pending" && !unread && <Skeletons />}
         {!ahead && status === "success" && (
           <>
-            {/* the strips that tell a photo did not get on are in the photos' own place, in the height they open: what is under them gives room in 200ms and takes it back (D40) */}
-            <div>
+            <div className="relative">
               <PhotoGrid
                 photos={photos.photos}
                 reducing={add.reducing}
@@ -114,16 +118,17 @@ export function PhotoDiary({
                 onOpen={(photo) => setOpenId(photo.id)}
                 onPick={add.pick}
               />
-              <Collapse show={add.failed > 0} duration="base">
-                <div className="pt-3">
+              {/* Intake can answer late; show it over the photo area without moving the diary. */}
+              <div className="absolute inset-x-0 top-0 z-10">
+                <Fade face={add.reducing === 0 && add.failed > 0 && "intake"}>
                   <PhotoFailure
                     message={m.record_photo_reduce_failed({ count: add.failed })}
                     why={whyLine(add.why)}
                     onRetry={add.retry}
                     onClose={add.dismissFailed}
                   />
-                </div>
-              </Collapse>
+                </Fade>
+              </div>
               <Collapse show={notUp.length > 0} duration="base">
                 <div className="pt-3">
                   <PhotoFailure

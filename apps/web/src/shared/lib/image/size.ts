@@ -90,13 +90,3 @@ export const seenSizeOf = (bytes: Uint8Array): SeenSize | undefined => {
     return pngSize(bytes);
   return undefined;
 };
-
-/** The size a picked file is seen at, reading no more than its first bytes. */
-export const seenSizeOfFile = async (file: Blob): Promise<SeenSize | undefined> => {
-  try {
-    return seenSizeOf(new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer()));
-  } catch {
-    // failure-policy: a file whose start cannot be read has no size to decode to: it is decoded whole, and what cannot be decoded says so there
-    return undefined;
-  }
-};

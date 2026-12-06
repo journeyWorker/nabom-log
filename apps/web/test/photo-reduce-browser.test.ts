@@ -135,15 +135,34 @@ describe("app.photo.01: a photo is made small on a phone's browser, whatever its
 
   test("app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so", async () => {
     await withPage(async (tab) => {
-      const made = await tab.evaluate<Made>("probe.reduceMade(4000, 3000, 6)");
+      const made = await tab.evaluate<Made & { inputBytes: number; topRight: number[] }>(
+        "probe.reduceMade(4000, 3000, 6, true)",
+      );
+      expect(made.inputBytes).toBeGreaterThan(4 * 1024 * 1024);
+      expect(made.inputBytes).toBeLessThan(12 * 1024 * 1024);
       expect(made.ok, JSON.stringify(made)).toBe(true);
       expect([made.width, made.height]).toEqual([1536, 2048]);
       expect(made.thumbnail).toBe("384x512");
+      expect(made.bytes).toBeLessThan(3 * 1024 * 1024);
+      const [red = 0, green = 255, blue = 255] = made.topRight;
+      expect(red - Math.max(green, blue)).toBeGreaterThan(100);
       // a small one is not made larger
       const small = await tab.evaluate<Made>("probe.reduceMade(800, 600, 1)");
       expect([small.width, small.height]).toEqual([800, 600]);
     });
   }, 120_000);
+
+  test("app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type", async () => {
+    await withPage(async (tab) => {
+      for (const type of ["image/heic", "application/octet-stream", ""]) {
+        expect(await tab.evaluate(`probe.reduceHeic(${JSON.stringify(type)})`)).toEqual({
+          ok: true,
+          image: "64x48",
+          thumbnail: "64x48",
+        });
+      }
+    });
+  }, 60_000);
 
   test("app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once", async () => {
     await withPage(async (tab) => {

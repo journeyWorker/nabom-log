@@ -1,7 +1,6 @@
 /**
- * The strip that says a photo did not get on the day, in a real Chrome at the width of a phone (QA 2026-11-30 P2-1, P2-2):
- * it opens under the photos and closes again in about 200ms, and the diary under it moves with it frame by frame (D40),
- * never a jump of its whole height in one frame; a photo this device cannot open has `닫기` and no `다시 해보기`.
+ * A camera file that cannot be read gets a persistent strip that fades in and out without moving the diary (D40, D137).
+ * It offers `닫기`, not a retry that would produce the same result.
  */
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
@@ -16,39 +15,8 @@ afterAll(async () => {
   await lab.quit();
 });
 
-/** Where the diary's field is at each frame from `begin` to `end`, as `[ms, top]`. */
-const SAMPLER = `window.__s = { rows: [], on: false };
-  const loop = () => { if (!window.__s.on) return; const field = document.querySelector("textarea"); window.__s.rows.push([performance.now(), field === null ? null : field.getBoundingClientRect().top]); requestAnimationFrame(loop); };
-  window.__begin = () => { window.__s.rows = []; window.__s.on = true; requestAnimationFrame(loop); };
-  window.__end = () => { window.__s.on = false; return window.__s.rows; };`;
-
 /** What a file chooser gets when a person picks a file the browser cannot open (bytes that are no picture). */
 const PICK_UNREADABLE = `(() => { const input = document.querySelector('input[type=file][multiple]'); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
-
-interface Moved {
-  readonly by: number;
-  readonly frames: number;
-  readonly ms: number;
-  readonly step: number;
-}
-
-/** How far the field went between the first and the last frame it moved, over how many frames, and the biggest step of one frame. */
-const movedIn = (rows: ReadonlyArray<readonly [number, number | null]>): Moved => {
-  const steps: Array<{ at: number; by: number }> = [];
-  for (const [index, [at, top]] of rows.entries()) {
-    const before = rows[index - 1]?.[1];
-    if (top !== null && before !== undefined && before !== null && top !== before)
-      steps.push({ at, by: top - before });
-  }
-  const first = steps[0];
-  const last = steps.at(-1);
-  return {
-    by: steps.reduce((sum, step) => sum + step.by, 0),
-    frames: steps.length,
-    ms: first === undefined || last === undefined ? 0 : last.at - first.at + 17,
-    step: Math.max(0, ...steps.map((step) => Math.abs(step.by))),
-  };
-};
 
 const diaryStep = async (tab: Tab): Promise<void> => {
   await tab.evaluate(
@@ -56,50 +24,55 @@ const diaryStep = async (tab: Tab): Promise<void> => {
   );
   await untilTrue(tab, "document.querySelector('textarea') !== null");
   await new Promise((resolve) => setTimeout(resolve, 800));
-  await tab.evaluate(SAMPLER);
 };
 
-test("app.motion: the unreadable photo strip opens and leaves faster without jumping the diary", async () => {
-  const yesterday = addDays(todayOf(), -1);
+test("app.photo.03: the unreadable photo strip fades in and out without moving the diary", async () => {
   const tab = await lab.openWhen(
-    `/day/${yesterday}/review`,
+    `/day/${addDays(todayOf(), -1)}/review`,
     412,
     731,
     "document.querySelector('[data-slot=day-card]') !== null",
   );
   await diaryStep(tab);
-
-  await tab.evaluate("window.__begin()");
-  await tab.evaluate(PICK_UNREADABLE);
-  await untilTrue(tab, "document.querySelector('[data-slot=alert]') !== null", 30_000);
-  await new Promise((resolve) => setTimeout(resolve, 700));
-  const opened = movedIn(await tab.evaluate("window.__end()"));
-  expect(opened.by).toBeGreaterThan(40);
-  expect(opened.frames).toBeGreaterThanOrEqual(8);
-  expect(opened.ms).toBeGreaterThanOrEqual(150);
-  expect(opened.ms).toBeLessThanOrEqual(320);
-  // The product's ease-enter is steep at the beginning, but no one frame carries half the distance.
-  expect(opened.step).toBeLessThan(opened.by / 2);
-  expect(
-    await tab.evaluate<ReadonlyArray<string>>(
-      "[...document.querySelectorAll('[data-slot=alert] button')].map((button) => button.textContent.trim())",
-    ),
-  ).toEqual(["닫기"]);
-
-  await tab.evaluate("window.__begin()");
-  await tab.evaluate(
-    "[...document.querySelectorAll('[data-slot=alert] button')].find((button) => button.textContent.trim() === '닫기').click()",
-  );
-  await new Promise((resolve) => setTimeout(resolve, 700));
-  const closed = movedIn(await tab.evaluate("window.__end()"));
-  expect(closed.by).toBeLessThan(-40);
-  expect(closed.frames).toBeGreaterThanOrEqual(5);
-  expect(closed.ms).toBeLessThan(opened.ms + 17);
-  expect(closed.step).toBeLessThan(Math.abs(closed.by) / 2);
-  expect(await tab.evaluate<boolean>("document.querySelector('[data-slot=alert]') !== null")).toBe(
-    false,
-  );
-}, 180_000);
+  const seen = await tab.evaluate<{
+    readonly moved: number;
+    readonly entry: number;
+    readonly exit: number;
+    readonly actions: string[];
+  }>(`(async () => {
+    const diary = document.querySelector('textarea');
+    const before = diary.getBoundingClientRect().top;
+    let moved = 0;
+    const frame = async () => {
+      await new Promise(requestAnimationFrame);
+      moved = Math.max(moved, Math.abs(diary.getBoundingClientRect().top - before));
+      return document.querySelector('[data-slot=alert]');
+    };
+    const waitFor = async (read) => {
+      const deadline = performance.now() + 5000;
+      do {
+        const answer = read(await frame());
+        if (answer !== undefined) return answer;
+      } while (performance.now() < deadline);
+      throw new Error('photo alert did not finish its transition');
+    };
+    ${PICK_UNREADABLE};
+    const fade = (alert) => Number(getComputedStyle(alert.parentElement).opacity);
+    const entry = await waitFor((alert) => alert && fade(alert) > 0 && fade(alert) < 1 ? fade(alert) : undefined);
+    const alert = await waitFor((alert) => alert && fade(alert) === 1 ? alert : undefined);
+    const actions = [...alert.querySelectorAll('button')];
+    actions.find((button) => button.textContent.trim() === '닫기').click();
+    const exit = await waitFor((alert) => alert && fade(alert) > 0 && fade(alert) < 1 ? fade(alert) : undefined);
+    await waitFor((alert) => alert === null ? true : undefined);
+    return { moved, entry, exit, actions: actions.map((button) => button.textContent.trim()) };
+  })()`);
+  expect(seen.actions).toEqual(["닫기"]);
+  expect(seen.moved).toBeLessThanOrEqual(1);
+  expect(seen.entry).toBeGreaterThan(0);
+  expect(seen.entry).toBeLessThan(1);
+  expect(seen.exit).toBeGreaterThan(0);
+  expect(seen.exit).toBeLessThan(1);
+}, 60_000);
 
 test("app.motion: a decoded thumbnail fades in without moving its photo tile", async () => {
   const tab = await lab.openWhen(

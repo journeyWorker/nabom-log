@@ -5,21 +5,52 @@
 import { upload } from "~/shared/api/call.ts";
 import { reducePhoto, PhotoUnreadable } from "~/shared/lib/image/index.ts";
 
+// A 64 × 48 red frame encoded by the system HEIC encoder, not a JPEG with a different file name.
+const HEIC = [
+  "AAAAJGZ0eXBoZWljAAAAAG1pZjFNaVBybWlhZk1pSEJoZWljAAABhm1ldGEAAAAAAAAAIWhkbHIA",
+  "AAAAAAAAAHBpY3QAAAAAAAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAA",
+  "AAABAAAADnBpdG0AAAAAAAEAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABodmMxAAAAAOZp",
+  "cHJwAAAAxWlwY28AAAATY29scm5jbHgAAgACAAaAAAAADGNsbGkAywBAAAAAFGlzcGUAAAAAAAAA",
+  "QAAAADAAAAAJaXJvdAAAAAAQcGl4aQAAAAADCAgIAAAAcWh2Y0MBA3AAAACwAAAAAAAe8AD8/fj4",
+  "AAALA6AAAQAXQAEMAf//A3AAAAMAsAAAAwAAAwAecCShAAEAI0IBAQNwAAADALAAAAMAAAMAHqAU",
+  "IEHBjE4h7kWVTcCAgYAgogABAAlEAcBhcshAUyQAAAAZaXBtYQAAAAAAAAABAAEGgQIDBYaEAAAA",
+  "Hmlsb2MAAAAARAAAAQABAAAAAQAAAboAAAA/AAAAAW1kYXQAAAAAAAAATwAAADsoAa+i+kbFf/8U",
+  "+//v0nIewe2M9xE//5hRv/p/X//A1U/p/9AifrEQb//uE//7SAX/AqqtKM1+GSt+MA==",
+].join("");
+
 /** A JPEG of a canvas `width` by `height` with an Exif rotation segment put after the start of the file. */
-const photoOf = async (width: number, height: number, orientation: number): Promise<Blob> => {
+const photoOf = async (
+  width: number,
+  height: number,
+  orientation: number,
+  cameraSize: boolean,
+): Promise<Blob> => {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
   if (context === null) throw new Error("no canvas");
-  const gradient = context.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, "#d33");
-  gradient.addColorStop(1, "#38d");
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, width, height);
-  for (let at = 0; at < 200; at += 1) {
-    context.fillStyle = `hsl(${(at * 37) % 360} 70% 50%)`;
-    context.fillRect((at * 97) % width, (at * 61) % height, width / 20, height / 20);
+  if (cameraSize) {
+    const pixels = context.createImageData(width, height);
+    const words = new Uint32Array(pixels.data.buffer);
+    let random = 1;
+    for (let i = 0; i < words.length; i += 1) {
+      random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
+      words[i] = 0xff000000 | (random >>> 8);
+    }
+    context.putImageData(pixels, 0, 0);
+    context.fillStyle = "#ef1818";
+    context.fillRect(0, 0, width / 4, height / 4);
+  } else {
+    const gradient = context.createLinearGradient(0, 0, width, height);
+    gradient.addColorStop(0, "#d33");
+    gradient.addColorStop(1, "#38d");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, width, height);
+    for (let at = 0; at < 200; at += 1) {
+      context.fillStyle = `hsl(${(at * 37) % 360} 70% 50%)`;
+      context.fillRect((at * 97) % width, (at * 61) % height, width / 20, height / 20);
+    }
   }
   const written = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
@@ -94,12 +125,17 @@ export const probe = {
     await upload("/v1/photos", form, (fraction) => seen.push(fraction));
     return { seen, answered: true };
   },
-  reduceMade: async (width: number, height: number, orientation: number) => {
-    const file = await photoOf(width, height, orientation);
+  reduceMade: async (width: number, height: number, orientation: number, cameraSize = false) => {
+    const file = await photoOf(width, height, orientation, cameraSize);
     const began = performance.now();
     try {
       const made = await reducePhoto(file);
       const bitmap = await createImageBitmap(made.image);
+      const canvas = new OffscreenCanvas(1, 1);
+      const context = canvas.getContext("2d");
+      if (context === null) throw new Error("no canvas");
+      context.drawImage(bitmap, bitmap.width - 32, 32, 1, 1, 0, 0, 1, 1);
+      const corner = context.getImageData(0, 0, 1, 1).data;
       const result = {
         ok: true,
         ms: Math.round(performance.now() - began),
@@ -107,6 +143,8 @@ export const probe = {
         height: bitmap.height,
         thumbnail: await sizeOf(made.thumbnail),
         bytes: made.image.size,
+        inputBytes: file.size,
+        topRight: [corner[0], corner[1], corner[2]],
       };
       bitmap.close();
       return result;
@@ -116,6 +154,21 @@ export const probe = {
         ms: Math.round(performance.now() - began),
         why: error instanceof PhotoUnreadable ? error.why : String(error),
       };
+    }
+  },
+  reduceHeic: async (type: string) => {
+    try {
+      const file = new File(
+        [Uint8Array.from(atob(HEIC), (byte) => byte.charCodeAt(0))],
+        "camera.heic",
+        {
+          type,
+        },
+      );
+      const made = await reducePhoto(file);
+      return { ok: true, image: await sizeOf(made.image), thumbnail: await sizeOf(made.thumbnail) };
+    } catch (error) {
+      return { ok: false, why: error instanceof PhotoUnreadable ? error.why : String(error) };
     }
   },
   reduceGarbage: async () => {

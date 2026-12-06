@@ -11,6 +11,8 @@ import { todayOf } from "~/shared/lib/dates.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import { ok } from "../mocks/envelope.ts";
 import {
+  deviceIsFull,
+  deviceReadsAgain,
   openApp,
   screen,
   serverIs,
@@ -67,6 +69,27 @@ const pickOnDiary = async (
 };
 
 beforeEach(() => reduce.next.mockReset());
+
+test("app.photo.01: the picker accepts a camera image outside the old MIME allowlist", async () => {
+  reduce.next.mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });
+  serverIs({ empty: true });
+  const { user } = await openApp(`/day/${todayOf()}/review`);
+  await toReviewStep(user, "diary");
+  await screen.findByRole("button", { name: m.record_photo_add() });
+  await user.upload(chooser(), new File(["camera"], "camera.webp", { type: "image/webp" }));
+  expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
+});
+
+test("app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  await pickOnDiary([picture("camera.jpg")], deviceIsFull);
+  const alert = await screen.findByRole("alert");
+  expect(alert.textContent).toContain(m.record_photo_reduce_failed({ count: 1 }));
+  expect(alert.textContent).toContain(m.record_photo_why_storage());
+  deviceReadsAgain();
+  fireEvent.click(within(alert).getByRole("button", { name: m.record_photo_retry() }));
+  expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
+});
 
 test("app.photo.03: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again", async () => {
   reduce.next

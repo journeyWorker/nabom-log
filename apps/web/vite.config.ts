@@ -120,7 +120,7 @@ const guardBoot = (): Plugin => ({
 export default defineConfig({
   worker: { format: "es" },
   // The dev scanner does not follow the photo worker. Discovering this import on its first use reloads the open page.
-  optimizeDeps: { include: ["libheif-js/libheif-wasm/libheif-bundle.mjs"] },
+  optimizeDeps: { include: ["libheif-js/libheif-wasm/libheif.js"] },
   define: {
     "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(posthog?.key ?? ""),
     "import.meta.env.VITE_POSTHOG_API_HOST": JSON.stringify(posthog?.proxy ?? ""),
@@ -158,7 +158,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,woff2,webp,png,svg}"],
+        globPatterns: ["**/*.{js,wasm,css,html,woff2,webp,png,svg}"],
         importScripts: ["/push-sw.js"],
         navigateFallbackDenylist: [/^\/v1\//, /^\/api\//, /^\/mcp/],
       },

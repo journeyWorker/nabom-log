@@ -4,7 +4,7 @@
  * is done by a worker made for each photo (`reduce.worker.ts`), which is ended when the photo is done, or when it has had
  * `REDUCE_TIMEOUT_MS` and is not: a photo that is too much for the device does not hold the page or its memory.
  */
-import { PhotoUnreadable } from "./jpeg.ts";
+import { photoErrorName, PhotoUnreadable } from "./jpeg.ts";
 import type { ReduceReply, ReduceRequest } from "./reduce.worker.ts";
 
 export interface ReducedPhoto {
@@ -22,19 +22,40 @@ export const REDUCE_TIMEOUT_MS = 40_000;
 export const reducePhoto = (file: Blob, signal?: AbortSignal): Promise<ReducedPhoto> => {
   if (signal?.aborted === true) return Promise.reject(signal.reason);
   const { promise, resolve, reject } = Promise.withResolvers<ReducedPhoto>();
-  const worker = new Worker(new URL("./reduce.worker.ts", import.meta.url), { type: "module" });
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL("./reduce.worker.ts", import.meta.url), { type: "module" });
+  } catch (error) {
+    return Promise.reject(
+      new PhotoUnreadable("the photo worker did not start", "other", {
+        stage: "worker",
+        errorName: photoErrorName(error),
+      }),
+    );
+  }
   const timer = setTimeout(
-    () => reject(new PhotoUnreadable("the photo took too long to make small", "size")),
+    () =>
+      reject(
+        new PhotoUnreadable("the photo took too long to make small", "size", {
+          stage: "timeout",
+          errorName: "TimeoutError",
+        }),
+      ),
     REDUCE_TIMEOUT_MS,
   );
   worker.onmessage = (event: MessageEvent<ReduceReply>) => {
     const reply = event.data;
     if (reply.ok) resolve({ image: reply.image, thumbnail: reply.thumbnail });
-    else reject(new PhotoUnreadable(reply.message, reply.why));
+    else reject(new PhotoUnreadable("the photo could not be made small", reply.why, reply.failure));
   };
   worker.onerror = (event) => {
     event.preventDefault();
-    reject(new PhotoUnreadable(`the worker failed: ${event.message}`, "other"));
+    reject(
+      new PhotoUnreadable("the photo worker failed", "other", {
+        stage: "worker",
+        errorName: event.error === null ? "WorkerError" : photoErrorName(event.error),
+      }),
+    );
   };
   const stop = (): void => reject(signal?.reason);
   signal?.addEventListener("abort", stop, { once: true });

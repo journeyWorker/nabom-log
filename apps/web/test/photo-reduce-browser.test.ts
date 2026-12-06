@@ -6,7 +6,7 @@
  * with an Exif rotation put in by hand).
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,11 +16,13 @@ import { serveBuild } from "./support/static-server.ts";
 
 const web = new URL("../", import.meta.url);
 let dir = "";
+let dist = "";
 let bundle = "";
 let worker = "";
 
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), "nabom-photo-"));
+  dist = join(dir, "app");
   execFileSync(
     "bun",
     [
@@ -33,22 +35,17 @@ beforeAll(() => {
     ],
     { cwd: fileURLToPath(web), stdio: "pipe" },
   );
-  // the worker file the app starts (`new Worker(new URL("./reduce.worker.ts", import.meta.url))`), made as the build makes it
   execFileSync(
-    "bun",
-    [
-      "build",
-      "src/shared/lib/image/reduce.worker.ts",
-      "--outfile",
-      join(dir, "worker.js"),
-      "--target=browser",
-      "--format=esm",
-    ],
+    fileURLToPath(new URL("../../node_modules/.bin/vp", web)),
+    ["build", "--outDir", dist, "--emptyOutDir"],
     { cwd: fileURLToPath(web), stdio: "pipe" },
   );
+  const asset = readdirSync(join(dist, "assets")).find((name) =>
+    /^reduce\.worker-.*\.js$/.test(name),
+  );
+  if (asset === undefined) throw new Error("The build did not emit the photo worker");
+  worker = `/assets/${asset}`;
   bundle = readFileSync(join(dir, "probe.js"), "utf8");
-  worker = readFileSync(join(dir, "worker.js"), "utf8");
-  writeFileSync(join(dir, "index.html"), "<!doctype html><title>photo</title>");
 }, 120_000);
 afterAll(() => {
   if (dir !== "") rmSync(dir, { recursive: true, force: true });
@@ -64,12 +61,21 @@ interface Made {
   readonly why?: string;
 }
 
-const withPage = async (run: (tab: Tab) => Promise<void>): Promise<void> => {
-  const server = await serveBuild(dir, 0, (request, response) => {
+const withPage = async (
+  run: (tab: Tab, restoreDecoder: () => void) => Promise<void>,
+  blockedAsset?: RegExp,
+): Promise<void> => {
+  let unavailable = blockedAsset;
+  const server = await serveBuild(dist, 0, (request, response) => {
     const path = (request.url ?? "/").split("?")[0];
+    if (path !== undefined && unavailable?.test(path) === true) {
+      response.writeHead(503, { "Cache-Control": "no-store" });
+      response.end();
+      return true;
+    }
     if (path === "/reduce.worker.ts") {
-      response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
-      response.end(worker);
+      response.writeHead(302, { Location: worker });
+      response.end();
       return true;
     }
     if (path === "/probe.js") {
@@ -106,7 +112,9 @@ const withPage = async (run: (tab: Tab) => Promise<void>): Promise<void> => {
       if (await tab.evaluate<boolean>("typeof probe === 'object'").catch(() => false)) break;
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
-    await run(tab);
+    await run(tab, () => {
+      unavailable = undefined;
+    });
   } finally {
     await browser.quit();
     await server.stop();
@@ -163,6 +171,27 @@ describe("app.photo.01: a photo is made small on a phone's browser, whatever its
       }
     });
   }, 60_000);
+
+  test.each([
+    { asset: /^\/assets\/libheif[^/]*\.js$/, stage: "codec_module" },
+    { asset: /^\/assets\/libheif[^/]*\.wasm$/, stage: "codec_wasm" },
+  ])(
+    "app.photo.03: a missing decoder asset ($stage) can be retried",
+    async ({ asset, stage }) => {
+      await withPage(async (tab, restoreDecoder) => {
+        const pick = 'probe.reduceHeic("image/heic")';
+        expect(await tab.evaluate(pick)).toMatchObject({
+          ok: false,
+          why: "other",
+          failure: { stage },
+        });
+        expect((await tab.evaluate<Made>("probe.reduceMade(800, 600, 1)")).ok).toBe(true);
+        restoreDecoder();
+        expect(await tab.evaluate(pick)).toEqual({ ok: true, image: "64x48", thumbnail: "64x48" });
+      }, asset);
+    },
+    60_000,
+  );
 
   test("app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once", async () => {
     await withPage(async (tab) => {

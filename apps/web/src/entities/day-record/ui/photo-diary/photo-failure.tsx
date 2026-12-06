@@ -15,16 +15,21 @@ export function PhotoFailure({
   why,
   onRetry,
   onClose,
+  compact,
 }: {
   readonly message: string;
   readonly why: string;
   readonly onRetry?: (() => void) | undefined;
   readonly onClose: () => void;
+  readonly compact?: boolean | undefined;
 }) {
   return (
     <Alert
       role="alert"
       tone="error"
+      title={message}
+      compact={compact ?? false}
+      className="[background-image:none]"
       action={
         <div className="flex flex-wrap justify-end gap-1">
           {onRetry !== undefined && (
@@ -38,13 +43,18 @@ export function PhotoFailure({
         </div>
       }
     >
-      <span className="block">{message}</span>
-      <span className="block text-caption">{why}</span>
+      {why}
     </Alert>
   );
 }
 
-export function PhotoIntakeFailure({ add }: { readonly add: AddPhotos }) {
+export function PhotoIntakeFailure({
+  add,
+  compact,
+}: {
+  readonly add: AddPhotos;
+  readonly compact?: boolean | undefined;
+}) {
   const why =
     add.why === "format"
       ? m.record_photo_why_format()
@@ -59,6 +69,7 @@ export function PhotoIntakeFailure({ add }: { readonly add: AddPhotos }) {
       why={why}
       onRetry={add.retry}
       onClose={add.dismissFailed}
+      compact={compact}
     />
   );
 }

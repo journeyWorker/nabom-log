@@ -1,4 +1,5 @@
-import { fitWithin, IMAGE_SIDE, PhotoUnreadable } from "./jpeg.ts";
+import wasmUrl from "libheif-js/libheif-wasm/libheif.wasm?url";
+import { fitWithin, IMAGE_SIDE, photoErrorName, PhotoUnreadable } from "./jpeg.ts";
 
 const HEIF_BRANDS: Readonly<Record<string, true>> = {
   heic: true,
@@ -38,11 +39,33 @@ export const isHeif = (header: Uint8Array): boolean => {
   return heif;
 };
 
+const loadHeif = async () => {
+  let stage: "codec_module" | "codec_wasm" = "codec_module";
+  try {
+    // Only HEIF selects this decoder plug-in. A static import loads the code for ordinary JPEGs too.
+    const { default: load } = await import("libheif-js/libheif-wasm/libheif.js");
+    stage = "codec_wasm";
+    return await load({ locateFile: () => wasmUrl });
+  } catch (error) {
+    throw new PhotoUnreadable("HEIF decoder did not load", "other", {
+      stage,
+      errorName: photoErrorName(error),
+    });
+  }
+};
+
 export const decodeHeif = async (file: Blob): Promise<ImageBitmap> => {
-  // The file's format selects this worker decoder plug-in; a static import loads its 2 MB binary for every JPEG.
-  const { default: load } = await import("libheif-js/libheif-wasm/libheif-bundle.mjs");
-  const { HeifDecoder } = await load();
-  const images = new HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()));
+  const { HeifDecoder } = await loadHeif();
+  let bytes: ArrayBuffer;
+  try {
+    bytes = await file.arrayBuffer();
+  } catch (error) {
+    throw new PhotoUnreadable("HEIF file could not be read", "other", {
+      stage: "read",
+      errorName: photoErrorName(error),
+    });
+  }
+  const images = new HeifDecoder().decode(new Uint8Array(bytes));
   try {
     const primary = images.find((image) => image.is_primary());
     if (primary === undefined) throw new PhotoUnreadable("HEIF has no primary image", "format");

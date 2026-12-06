@@ -1,19 +1,16 @@
 /// <reference lib="webworker" />
 /**
- * The work of making a photo small, in a worker of its own (`reduce.ts` starts it and asks): the picture is decoded
- * straight to the size it is sent at (`createImageBitmap` with a size, turned by its rotation), drawn on an
- * `OffscreenCanvas` and written as a JPEG once; the thumbnail is made from that bitmap, so the file is decoded once. The
- * page is not held while a photo of fifty million pixels is worked on, and what is held while it is lives in the worker,
- * which ends with it.
- *
- * The size comes from the file's header (`size.ts`). A file whose header is not read (a format the browser opens and
- * this does not look into) is decoded whole and made to fit by the canvas: that is what it takes to know its size.
+ * The photo is reduced in a dedicated worker. When the header gives its dimensions (`size.ts`), ask the browser for
+ * the fitted, oriented bitmap. Encode it once on an OffscreenCanvas, then use it again for the thumbnail. Decoding
+ * does not block the page, and terminating the worker releases its resources.
  */
 import { PHOTO_MAX_BYTES, THUMBNAIL_MAX_BYTES } from "@nabom/domain";
 import {
   assertServerJpeg,
   fitWithin,
   IMAGE_SIDE,
+  photoErrorName,
+  type PhotoProcessingFailure,
   PhotoUnreadable,
   THUMBNAIL_SIDE,
   withinLimit,
@@ -29,30 +26,40 @@ export interface ReduceRequest {
 
 export type ReduceReply =
   | { readonly ok: true; readonly image: Blob; readonly thumbnail: Blob }
-  | { readonly ok: false; readonly why: UnreadableWhy; readonly message: string };
+  | { readonly ok: false; readonly why: UnreadableWhy; readonly failure: PhotoProcessingFailure };
+
+type PhotoFormat = NonNullable<PhotoProcessingFailure["format"]>;
+
+const formatOf = (header: Uint8Array): PhotoFormat => {
+  if (header[0] === 0xff && header[1] === 0xd8) return "jpeg";
+  if (header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47)
+    return "png";
+  if (isHeif(header)) return "heif";
+  if (header.length >= 12) {
+    const view = new DataView(header.buffer, header.byteOffset, header.byteLength);
+    if (view.getUint32(0) === 0x52494646 && view.getUint32(8) === 0x57454250) return "webp";
+  }
+  return "unknown";
+};
 
 /** The picture, at the size it is sent at: asked of the browser at that size when the file says how big it is. */
-const decode = async (file: Blob): Promise<ImageBitmap> => {
-  try {
-    const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer());
-    if (isHeif(header)) return await decodeHeif(file);
-    const seen = seenSizeOf(header);
-    const target = seen === undefined ? undefined : fitWithin(seen.width, seen.height, IMAGE_SIDE);
-    if (target !== undefined && seen !== undefined && target.width < seen.width) {
-      const small = await createImageBitmap(file, {
-        imageOrientation: "from-image",
-        resizeWidth: target.width,
-        resizeHeight: target.height,
-        resizeQuality: "high",
-      });
-      // a browser that turns the photo after it sizes it (or ignores the size) gives another size: it is used as it is and fitted below
-      return small;
-    }
-    return await createImageBitmap(file, { imageOrientation: "from-image" });
-  } catch (cause) {
-    if (cause instanceof PhotoUnreadable) throw cause;
-    throw new PhotoUnreadable(`the browser cannot read the file: ${String(cause)}`, "format");
+const decode = (file: Blob, header: Uint8Array, format: PhotoFormat): Promise<ImageBitmap> => {
+  if (format === "heif") return decodeHeif(file);
+  const seen = seenSizeOf(header);
+  const target = seen === undefined ? undefined : fitWithin(seen.width, seen.height, IMAGE_SIDE);
+  if (
+    target !== undefined &&
+    seen !== undefined &&
+    (target.width < seen.width || target.height < seen.height)
+  ) {
+    return createImageBitmap(file, {
+      imageOrientation: "from-image",
+      resizeWidth: target.width,
+      resizeHeight: target.height,
+      resizeQuality: "high",
+    });
   }
+  return createImageBitmap(file, { imageOrientation: "from-image" });
 };
 
 /** One JPEG of the bitmap fitted to `side`: drawn on a white matte (a PNG with a clear background would turn black), written, cleaned and checked. */
@@ -78,8 +85,7 @@ const jpegOf = async (source: ImageBitmap, side: number, limit: number): Promise
   }
 };
 
-const reduce = async (file: Blob): Promise<ReduceReply> => {
-  const decoded = await decode(file);
+const encode = async (decoded: ImageBitmap): Promise<ReduceReply> => {
   try {
     const image = await jpegOf(decoded, IMAGE_SIDE, PHOTO_MAX_BYTES);
     const size = fitWithin(decoded.width, decoded.height, THUMBNAIL_SIDE);
@@ -103,14 +109,32 @@ const reduce = async (file: Blob): Promise<ReduceReply> => {
   }
 };
 
+const reduce = async (file: Blob): Promise<ReduceReply> => {
+  let stage: PhotoProcessingFailure["stage"] = "read";
+  let format: PhotoFormat | undefined;
+  try {
+    const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer());
+    format = formatOf(header);
+    stage = "decode";
+    const decoded = await decode(file, header, format);
+    stage = "encode";
+    return await encode(decoded);
+  } catch (error) {
+    const errorName = photoErrorName(error);
+    const known = error instanceof PhotoUnreadable ? error : undefined;
+    const cannotDecode =
+      stage === "decode" &&
+      (errorName === "InvalidStateError" ||
+        errorName === "EncodingError" ||
+        errorName === "NotSupportedError");
+    return {
+      ok: false,
+      why: known?.why ?? (error instanceof RangeError ? "size" : cannotDecode ? "format" : "other"),
+      failure: { stage, errorName, ...known?.failure, format },
+    };
+  }
+};
+
 self.onmessage = (event: MessageEvent<ReduceRequest>): void => {
-  void reduce(event.data.file).then(
-    (reply) => self.postMessage(reply),
-    (error: unknown) =>
-      self.postMessage({
-        ok: false,
-        why: error instanceof PhotoUnreadable ? error.why : "other",
-        message: String(error),
-      } satisfies ReduceReply),
-  );
+  void reduce(event.data.file).then((reply) => self.postMessage(reply));
 };

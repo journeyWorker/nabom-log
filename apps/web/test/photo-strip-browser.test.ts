@@ -18,7 +18,8 @@ afterAll(async () => {
 const DIARY_PICKER = "section:has(textarea) input[type=file][multiple]";
 
 /** What a file chooser gets when a person picks a file the browser cannot open (bytes that are no picture). */
-const PICK_UNREADABLE = `(() => { const input = document.querySelector('${DIARY_PICKER}'); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
+const pickUnreadable = (selector: string) =>
+  `(() => { const input = document.querySelector(${JSON.stringify(selector)}); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
 
 const diaryStep = async (tab: Tab): Promise<void> => {
   await tab.evaluate(
@@ -58,7 +59,7 @@ test("app.photo.03: the unreadable photo strip fades in and out without moving t
       } while (performance.now() < deadline);
       throw new Error('photo alert did not finish its transition');
     };
-    ${PICK_UNREADABLE};
+    ${pickUnreadable(DIARY_PICKER)};
     const fade = (alert) => Number(getComputedStyle(alert.parentElement).opacity);
     const entry = await waitFor((alert) => alert && fade(alert) > 0 && fade(alert) < 1 ? fade(alert) : undefined);
     const alert = await waitFor((alert) => alert && fade(alert) === 1 ? alert : undefined);
@@ -74,6 +75,41 @@ test("app.photo.03: the unreadable photo strip fades in and out without moving t
   expect(seen.entry).toBeLessThan(1);
   expect(seen.exit).toBeGreaterThan(0);
   expect(seen.exit).toBeLessThan(1);
+}, 60_000);
+
+test("app.photo.03: a day photo failure leaves the whole list reachable without moving its top", async () => {
+  const picker = "main input[type=file][multiple]";
+  const tab = await lab.openWhen(
+    `/day/${addDays(todayOf(), -1)}`,
+    393,
+    740,
+    `document.querySelector(${JSON.stringify(picker)}) !== null`,
+  );
+  await tab.evaluate(
+    `Array.from(document.querySelectorAll('button')).find((button) => button.textContent.trim() === '목록').click()`,
+  );
+  await untilTrue(tab, 'document.querySelector("[data-slot=day-list]") !== null');
+  const before = await tab.evaluate<number>(
+    'document.querySelector("[data-slot=day-list]").getBoundingClientRect().top',
+  );
+  await tab.evaluate(pickUnreadable(picker));
+  const alert =
+    'Array.from(document.querySelectorAll("[role=alert]")).find((item) => item.textContent.includes("이 사진은 열리지 않아요"))';
+  await untilTrue(
+    tab,
+    `(${alert}) !== undefined && Number(getComputedStyle((${alert}).parentElement).opacity) === 1`,
+  );
+  const seen = await tab.evaluate<{ top: number; cover: number; background: string }>(`(() => {
+    const alert = ${alert};
+    return {
+      top: document.querySelector('[data-slot=day-list]').getBoundingClientRect().top,
+      cover: document.querySelector('[data-slot=day-scroll]').getBoundingClientRect().bottom - alert.getBoundingClientRect().top,
+      background: getComputedStyle(alert).backgroundImage,
+    };
+  })()`);
+  expect(seen.cover).toBeLessThanOrEqual(1);
+  expect(seen.top).toBeCloseTo(before, 0);
+  expect(seen.background).toBe("none");
 }, 60_000);
 
 test("app.motion: a decoded thumbnail fades in without moving its photo tile", async () => {

@@ -168,7 +168,9 @@ export const probe = {
       const made = await reducePhoto(file);
       return { ok: true, image: await sizeOf(made.image), thumbnail: await sizeOf(made.thumbnail) };
     } catch (error) {
-      return { ok: false, why: error instanceof PhotoUnreadable ? error.why : String(error) };
+      return error instanceof PhotoUnreadable
+        ? { ok: false, why: error.why, failure: error.failure }
+        : { ok: false, why: String(error) };
     }
   },
   reduceGarbage: async () => {

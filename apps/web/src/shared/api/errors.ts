@@ -92,7 +92,7 @@ export const recentErrors = (): ReadonlyArray<{
   readonly requestId: string;
 }> => [...recent];
 
-export const rememberError = (error: ApiError): void => {
+export const rememberError = (error: Pick<ApiError, "code" | "requestId">): void => {
   recent.unshift({ code: error.code, requestId: error.requestId });
   recent.length = Math.min(recent.length, 5);
 };

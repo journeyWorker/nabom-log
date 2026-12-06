@@ -20,10 +20,30 @@ export const THUMBNAIL_SIDE = 512;
  */
 export type UnreadableWhy = "format" | "size" | "other";
 
+export interface PhotoProcessingFailure {
+  readonly stage:
+    | "worker"
+    | "read"
+    | "codec_module"
+    | "codec_wasm"
+    | "decode"
+    | "encode"
+    | "timeout";
+  readonly errorName: string;
+  readonly format?: "jpeg" | "png" | "webp" | "heif" | "unknown" | undefined;
+}
+
+export const photoErrorName = (error: unknown): string =>
+  error instanceof Error || error instanceof DOMException ? error.name : "UnknownError";
+
 /** The file cannot be read as a picture, or cannot be made small enough, or what was written is not a clean JPEG. */
 export class PhotoUnreadable extends Error {
   readonly why: UnreadableWhy;
-  constructor(message: string, why: UnreadableWhy = "other") {
+  constructor(
+    message: string,
+    why: UnreadableWhy = "other",
+    readonly failure?: PhotoProcessingFailure,
+  ) {
     super(message);
     this.name = "PhotoUnreadable";
     this.why = why;

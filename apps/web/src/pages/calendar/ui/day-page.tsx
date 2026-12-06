@@ -108,6 +108,7 @@ export function DayPage({
   useRestoreOpener();
   const [deferKey, setDeferKey] = useState<string | undefined>(undefined);
   const [added, setAdded] = useState(0);
+  const [photoNotice, setPhotoNotice] = useState<HTMLDivElement | null>(null);
   const dayRecord = useDayRecord(date);
   const written = dayRecord.record.mood !== undefined;
   const ask = useEveningAsk(date, { status: dayRecord.status, written });
@@ -287,7 +288,7 @@ export function DayPage({
           view={view}
           onView={setView}
         />
-        {date <= today && <DayPhotoRow date={date} />}
+        {date <= today && <DayPhotoRow date={date} noticeHost={photoNotice} />}
         <WeatherLines date={date} entries={rows} />
         <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
         <motion.div
@@ -343,6 +344,8 @@ export function DayPage({
           </Fade>
         </motion.div>
       </div>
+      {/* The notice takes room from the scroll viewport, not from its rows or from the evening prompt. */}
+      <div ref={setPhotoNotice} inert={scene.text !== undefined} className="shrink-0" />
       {/* at the foot of the day, outside what the evening question floats over: opening it moves no row of the day (D40) */}
       <HeldLine item={placing.held[0]} onCancel={() => placing.setHeld([])} />
       {scene.text !== undefined && (

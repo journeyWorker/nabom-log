@@ -164,6 +164,11 @@ export interface EventProps {
   [Event.PhotoReduceFailed]: {
     readonly error_name: string;
     readonly failure_reason: "format" | "size" | "other";
+    readonly failure_stage?: string | undefined;
+    readonly photo_format?: string | undefined;
+    readonly photo_mime?: string | undefined;
+    readonly photo_bytes?: number | undefined;
+    readonly client_failure_id?: string | undefined;
   };
   [Event.PhotoUploadFailed]: FailureProps;
   [Event.ReadRefreshFailed]: FailureProps & { readonly query_name: string };

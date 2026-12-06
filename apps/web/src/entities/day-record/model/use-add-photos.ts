@@ -121,7 +121,7 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
           } catch (error) {
             // given up because the person went on: not a failure to tell of
             if (!signal.aborted) {
-              reportPhotoFailure(error);
+              reportPhotoFailure(error, file);
               // the photo is kept with why it failed; the others go on
               failure = { file, why: error instanceof PhotoUnreadable ? error.why : "other" };
             }

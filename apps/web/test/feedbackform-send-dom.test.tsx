@@ -21,6 +21,8 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { dateOf, formatShort } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
+import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
+import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 import { deviceOf, rowsInTable } from "./support/device-store.ts";
 import {
   cutConnection,
@@ -185,6 +187,32 @@ describe("app.feedbackform.03: the server refuses a report as invalid", () => {
 });
 
 describe("app.feedbackform.04: what goes along is made only of what the contract takes", () => {
+  test("a photo that could not be opened before upload is included in the sent report", async () => {
+    const { user } = await openApp("/growth");
+    reportPhotoFailure(
+      new PhotoUnreadable("decoder offline", "other", {
+        stage: "codec_wasm",
+        errorName: "RuntimeError",
+        format: "heif",
+      }),
+      new File(["private photo"], "private.heic", { type: "image/heic" }),
+    );
+    await openReportPage(user);
+    const label = contextList().textContent ?? "";
+    const id = /PHOTO_CODEC_WASM_FAILED · ([a-f\d-]+)\b/.exec(label)?.[1];
+    expect(id).toBeDefined();
+    expect(label).not.toContain("private");
+    await user.click(kind(m.feedback_kind_bug));
+    await user.type(field(), "사진을 못 올렸어요");
+    await user.click(send());
+    await waitFor(() =>
+      expect(mine("사진을 못 올렸어요")?.context.failures).toContainEqual({
+        code: "PHOTO_CODEC_WASM_FAILED",
+        requestId: id,
+      }),
+    );
+  });
+
   test("app.feedbackform.04: the device, the failures and the screen are shown and sent as tokens, never as free text or a date", async () => {
     const agent = vi
       .spyOn(navigator, "userAgent", "get")

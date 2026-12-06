@@ -1,8 +1,7 @@
 /**
- * How big a picked photo is, read from its first bytes, before anything is decoded: a JPEG's frame header and the
- * rotation its Exif says, a PNG's header. It is asked so that a photo of a hundred million pixels is decoded straight to
- * the size it is sent at (`createImageBitmap` with a size) and never as a picture of a gigabyte of pixels that a phone
- * cannot hold. A file whose header is not read is `undefined`, and is decoded whole as it was before.
+ * The displayed dimensions from the header, before decoding: a JPEG's frame and Exif orientation, or a PNG's header.
+ * This lets us ask `createImageBitmap` for a bounded output. The browser still decides how much memory decoding needs.
+ * With no readable header, the returned bitmap supplies its own dimensions.
  */
 
 /** A picture as a person sees it: its width and height after the photo is turned by its rotation. */

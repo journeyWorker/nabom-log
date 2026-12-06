@@ -1,4 +1,4 @@
-declare module "libheif-js/libheif-wasm/libheif-bundle.mjs" {
+declare module "libheif-js/libheif-wasm/libheif.js" {
   interface HeifImage {
     is_primary(): boolean;
     get_width(): number;
@@ -7,7 +7,7 @@ declare module "libheif-js/libheif-wasm/libheif-bundle.mjs" {
     free(): void;
   }
 
-  export default function load(): Promise<{
+  export default function load(options: { readonly locateFile: () => string }): Promise<{
     readonly HeifDecoder: new () => { decode(bytes: Uint8Array): ReadonlyArray<HeifImage> };
   }>;
 }

@@ -3,8 +3,8 @@ Feature: app review
 
   # canon: {"schema":1,"at":"2026-11-29T01:43:46Z","actor":{"agent_id":"DayDoorsUI","role":"implementer"}}
   @subject:app
-  @case:happy
-  @flow:evening-review.F1
+  @case:failure
+  @flow:evening-review.F2
   @app.review.01
   Scenario: 스티커가 없는 날의 회고는 감정에서 시작한다
     Given 해낸 것이 없는 날의 회고를 연다
@@ -195,7 +195,40 @@ Feature: app review
   @case:failure
   @flow:evening-review.F1
   @app.review.19
-  Scenario: 돌아보기를 다시 열면 보던 단계와 적던 글이 남는다
+  Scenario: 새로 고쳐도 보던 단계와 적던 글이 남고 앞 단계로 돌아갈 수 있다
     Given 스티커와 감정이 있는 날의 돌아보기에서 한 줄 단계(3/5)에 글을 쓰고 있다
     When 폴드를 펼친 크기로 바꾸고 열려 있던 페이지를 새로 고친다
-    Then 적던 글과 한 줄 단계(3/5)가 그대로이고 머리의 뒤로를 누르면 지나온 감정과 카드로 돌아간다
+    Then 적던 글과 한 줄 단계(3/5)가 그대로이고 화면의 뒤로가기로 감정과 오늘 한 일에 차례로 돌아간다
+
+  # canon: {"schema":1,"at":"2026-12-06T08:26:03Z","actor":{"agent_id":"ReviewBack","role":"implementer","session_id":"review-back"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:evening-review.F1
+  @app.review.20
+  Scenario: 남긴 돌아보기는 기기의 뒤로가기로 앞 단계에 차례로 돌아간다
+    Given 스티커와 감정이 있는 날의 돌아보기를 열어 한 장을 보고 있다
+    When 브라우저나 기기의 뒤로가기를 한 번씩 누른다
+    Then 사진 & 일기, 한 줄, 감정, 오늘 한 일 순으로 돌아가고, 오늘 한 일에서 뒤로가면 닫힌다
+
+  # canon: {"schema":1,"at":"2026-12-06T08:26:08Z","actor":{"agent_id":"ReviewBack","role":"implementer","session_id":"review-back"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F6
+  @app.review.21
+  Scenario: 남긴 돌아보기에서 잘못 넘어가도 돌아가 고칠 수 있다
+    Given 사진, 일기, 한 줄, 감정을 남긴 돌아보기를 다시 열었다
+    When 한 장에서 앞 단계로 돌아가 사진을 떼고 일기, 한 줄, 감정을 고친 뒤 다시 한 장까지 간다
+    Then 고친 내용이 한 장에 보이고 그날 기록에도 남는다
+
+  # canon: {"schema":1,"at":"2026-12-06T08:26:10Z","actor":{"agent_id":"ReviewBack","role":"implementer","session_id":"review-back"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F5
+  @app.review.22
+  Scenario: 사진을 줄이지 못했을 때 다시 해볼 수 있다
+    Given 사진 & 일기에서 고른 사진을 줄이는 중 오류가 났다
+    When 다시 해보기를 누른다
+    Then 같은 사진을 다시 줄여 사진 칸에 붙일 수 있다

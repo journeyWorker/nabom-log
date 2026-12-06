@@ -1,7 +1,9 @@
 import { useRouter, type RouterHistory } from "@tanstack/react-router";
 import { useLayoutEffect, useState } from "react";
-import { useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
+import { REVIEW_OPENER, useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { screenBefore } from "~/shared/lib/history/index.ts";
+import { openerState } from "~/shared/lib/opener-focus.ts";
 import { useDayStickers, type DaySticker } from "./use-day-stickers.ts";
 
 /** The five steps of the look back, in the order they come: what was done, the emotion, the line, the diary with the photos, the day's one card. */
@@ -21,17 +23,19 @@ export interface ReviewFlow {
   readonly fresh: boolean;
   /** The step after this one in the order. */
   readonly next: () => void;
-  /** To a step of the card's choosing (a face, a line, a diary pressed to change it); the way back returns here. */
+  /** Jump back from the card to the requested step. */
   readonly go: (step: Step) => void;
-  /** One step back along the way the person came; false when there is none (the flow's first step: the page is left). */
+  /** Go one step back; false at the first step, where the shell closes the review instead. */
   readonly back: () => boolean;
+  /** Skip the steps to close the review with ×, 닫기 or Esc. */
+  readonly close: () => boolean;
 }
 
-/** Where the flow is: the step and the steps visited before it, for the way back. */
+/** Each step has a browser history entry. The order is fixed for the duration of the visit. */
 interface At {
   readonly step: Step;
-  readonly trail: ReadonlyArray<Step>;
   readonly today: boolean;
+  readonly fresh: boolean;
 }
 
 /** The position belongs to this visit, not to every visit to the same date. */
@@ -39,6 +43,7 @@ const KEPT = "review";
 
 /** The steps in their order; a day with nothing stuck has no first. */
 const STEPS: ReadonlyArray<Step> = ["today", "mood", "line", "diary", "card"];
+const WITHOUT_STICKERS = STEPS.slice(1);
 const isStep = (value: unknown): value is Step =>
   typeof value === "string" && (STEPS as ReadonlyArray<string>).includes(value);
 
@@ -49,29 +54,44 @@ const keptAt = (state: object): At | undefined => {
     typeof kept !== "object" ||
     kept === null ||
     !("step" in kept) ||
-    !("trail" in kept) ||
+    !("fresh" in kept) ||
     !("today" in kept)
   )
     return undefined;
-  const { step, trail, today } = kept;
-  return isStep(step) && Array.isArray(trail) && trail.every(isStep) && typeof today === "boolean"
-    ? { step, trail, today }
+  const { step, today, fresh } = kept;
+  return isStep(step) && typeof today === "boolean" && typeof fresh === "boolean"
+    ? { step, today, fresh }
     : undefined;
 };
 
-function keepAt(history: RouterHistory, at: At): void {
-  const { href, state } = history.location;
-  history.replace(href, { ...state, [KEPT]: at }, { ignoreBlocker: true });
-  // Flush before an immediate reload or a navigation pushes a different entry.
+function keepAt(history: RouterHistory, href: string, at: At, replace = false): void {
+  if (replace)
+    history.replace(href, { ...history.location.state, [KEPT]: at }, { ignoreBlocker: true });
+  else history.push(href, { [KEPT]: at }, { ignoreBlocker: true });
+  // Flush each entry before adding another or allowing an immediate reload.
   history.flush();
 }
 
-/**
- * Where the look back is and how it moves. A day with something stuck on it begins at what was done, a day with nothing
- * stuck at the emotion, and a day whose emotion is already left at its card (the person comes to change it). `next`
- * follows the order; `go` jumps; `back` returns along the steps that were visited, so after a jump from the card the way
- * back is the card, not the step before the jump in the order.
- */
+/** Give a reopened card the same predecessor entries as a card reached by Next. */
+function openAt(history: RouterHistory, order: ReadonlyArray<Step>, first: Step, date: LocalDate) {
+  const { href } = history.location;
+  const hasOpener = screenBefore(history);
+  if (!hasOpener) {
+    history.replace(`/day/${date}`, openerState(REVIEW_OPENER)({}), { ignoreBlocker: true });
+    history.flush();
+  }
+  for (const [index, step] of order.entries()) {
+    keepAt(
+      history,
+      href,
+      { step, today: order[0] === "today", fresh: false },
+      index === 0 && hasOpener,
+    );
+    if (step === first) break;
+  }
+}
+
+/** The header arrow and the device Back traverse the same ordered entries. */
 export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const record = useDayRecord(date, { fresh: true });
   const { pending, stickers } = useDayStickers(date);
@@ -81,53 +101,57 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const { pathname } = router.state.location;
   const [at, setAt] = useState<At | undefined>(() => keptAt(history.location.state));
   const [ready, setReady] = useState(false);
-  const first = record.record.mood !== undefined ? "card" : stickers.length > 0 ? "today" : "mood";
+  const today = at?.today ?? stickers.length > 0;
+  const order = today ? STEPS : WITHOUT_STICKERS;
+  const first = record.record.mood !== undefined ? "card" : today ? "today" : "mood";
   const step = at?.step ?? first;
   const failed = online && record.status === "error";
   // Wait for the day, and for photos only when the card will be drawn first (D40).
   const waiting =
     online && (!record.heard || pending || (step === "card" && photos.status === "pending"));
-  if (!ready && !waiting && !failed) {
-    if (at === undefined) setAt({ step: first, trail: [], today: stickers.length > 0 });
-    setReady(true);
-  }
+  useLayoutEffect(
+    () =>
+      history.subscribe(({ location }) => {
+        if (location.pathname === pathname) setAt(keptAt(location.state));
+      }),
+    [history, pathname],
+  );
   useLayoutEffect(() => {
-    if (
-      ready &&
-      !failed &&
-      at !== undefined &&
-      history.location.pathname === pathname &&
-      keptAt(history.location.state) === undefined
-    )
-      keepAt(history, at);
-  }, [at, failed, ready, history, pathname]);
+    if (ready || waiting || failed || history.location.pathname !== pathname) return;
+    if (keptAt(history.location.state) === undefined) openAt(history, order, first, date);
+    setReady(true);
+  }, [ready, waiting, failed, history, pathname, order, first, date]);
 
-  const order = at?.today === true ? STEPS : STEPS.slice(1);
-  const put = (position: At): void => {
-    if (failed || history.location.pathname !== pathname) return;
-    setAt(position);
-    keepAt(history, position);
-  };
-  const move = (to: Step): void => {
-    if (at !== undefined) put({ ...at, step: to, trail: [...at.trail, at.step] });
-  };
+  const index = order.indexOf(step);
+  const active = (): boolean =>
+    at !== undefined &&
+    history.location.pathname === pathname &&
+    keptAt(history.location.state)?.step === at.step;
   return {
-    ready,
+    ready: ready && at !== undefined,
     failed,
     reload: record.refetch,
     step,
-    position: { of: Math.max(1, order.indexOf(step) + 1), total: order.length },
+    position: { of: index + 1, total: order.length },
     stickers,
-    fresh: step === "card" && at?.trail.at(-1) === "diary",
+    fresh: at?.fresh === true,
     next: () => {
-      const after = order[order.indexOf(step) + 1];
-      if (after !== undefined) move(after);
+      const after = order[index + 1];
+      if (after !== undefined && active())
+        keepAt(history, history.location.href, { step: after, today, fresh: after === "card" });
     },
-    go: move,
+    go: (to) => {
+      const target = order.indexOf(to);
+      if (target >= 0 && target < index && active()) history.go(target - index);
+    },
     back: () => {
-      const before = at?.trail.at(-1);
-      if (at === undefined || before === undefined) return false;
-      put({ ...at, step: before, trail: at.trail.slice(0, -1) });
+      if (index <= 0 || !active()) return false;
+      history.back();
+      return true;
+    },
+    close: () => {
+      if (index < 0 || !active()) return false;
+      history.go(-(index + 1));
       return true;
     },
   };

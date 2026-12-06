@@ -1,4 +1,4 @@
-import { Fade } from "~/shared/ui/motion/index.ts";
+import { Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -31,7 +31,6 @@ import { LineStep } from "./line-step.tsx";
 import { MoodStep } from "./mood-step.tsx";
 import { ReviewPending } from "./review-pending.tsx";
 import { TodayStep } from "./today-step.tsx";
-import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** The way the face flies to the head of the line's step takes this long (the press that starts it is held for it): 160ms. */
 const PRESS_MS = 160;
@@ -68,7 +67,9 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   const [pressed, setPressed] = useState(0);
   const [flying, setFlying] = useState(false);
   const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const { step } = flow;
+  useEffect(() => () => window.clearTimeout(timer.current), [step]);
+  useEffect(() => setFlying(false), [step]);
 
   const mood = day.record.mood;
   /* the choice is the visible emotions; the one the day was given stays even when it is hidden or deleted since, to be taken off */
@@ -93,7 +94,6 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
     );
   };
 
-  const { step } = flow;
   return (
     <>
       <div className="relative flex flex-1 flex-col gap-3">
@@ -123,7 +123,14 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
                   pressed={pressed}
                   onSelect={setPicked}
                   onManage={() => void navigate({ to: "/moods" })}
-                  onClear={mood === undefined ? undefined : () => void actions.clearMood(date)}
+                  onClear={
+                    mood === undefined
+                      ? undefined
+                      : () => {
+                          setPicked(undefined);
+                          void actions.clearMood(date);
+                        }
+                  }
                 />
               ) : emotions.status === "pending" && !unread ? (
                 <ReviewPending />
@@ -241,6 +248,7 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
       /* the emotion's step has no field: it is laid out on the window without the keyboard, which the line's keyboard may still be leaving (D132) */
       keyboardFree={flow.ready && flow.step === "mood"}
       stepBack={flow.back}
+      beforeLeave={flow.close}
       actions={
         <Fade inline face={!(flow.ready && flow.step === "card") && "close"}>
           <CloseButton />

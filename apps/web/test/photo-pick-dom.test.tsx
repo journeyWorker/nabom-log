@@ -13,6 +13,7 @@ import { ok } from "../mocks/envelope.ts";
 import {
   deviceIsFull,
   deviceReadsAgain,
+  mockState,
   openApp,
   screen,
   serverIs,
@@ -91,7 +92,16 @@ test("app.photo.03: when the device cannot keep a photo, the row says so and let
   expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
 });
 
-test("app.photo.03: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again", async () => {
+test("app.review.22: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again", async () => {
+  // The jsdom multipart stub sends only the ID; acknowledge it so the real attach can follow.
+  serverUses(
+    http.post("*/v1/photos", async ({ request }) => {
+      const id = (await request.formData()).get("id");
+      if (typeof id !== "string") return HttpResponse.error();
+      mockState().record.uploads.push(id);
+      return ok({ id });
+    }),
+  );
   reduce.next
     .mockRejectedValueOnce(new PhotoUnreadable("the worker failed", "other"))
     .mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });
@@ -104,8 +114,8 @@ test("app.photo.03: a photo that went wrong on the way says why, in words, and �
 
   fireEvent.click(screen.getByRole("button", { name: m.record_photo_retry() }));
   await stripGone();
-  expect(reduce.next).toHaveBeenCalledTimes(2);
-  // the photo was put on the day
+  expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
+  await waitFor(() => expect(mockState().record.photos.map(({ day }) => day)).toEqual([todayOf()]));
 });
 
 test("app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same", async () => {

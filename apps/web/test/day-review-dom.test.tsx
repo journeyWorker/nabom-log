@@ -8,6 +8,7 @@ import { http, HttpResponse } from "msw";
 import { expect, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
+import { newId } from "~/shared/lib/ids.ts";
 import {
   keptReadsAreOld,
   mockState,
@@ -291,3 +292,59 @@ scenario(
     await waitFor(() => expect(document.activeElement?.textContent).toContain(m.day_review_door()));
   },
 );
+
+scenario("app.review.21", "a reopened review keeps edits made after stepping back", async () => {
+  const photo = newId("pho");
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      state.record.days.push({ day: today, mood: second.id, line: "첫 한 줄", diary: "첫 일기" });
+      state.record.photos.push({ id: photo, day: today, order: 1 });
+      state.record.uploads.push(photo);
+      state.items = [
+        plan(today, "방 정리", { category: "todo", outcome: "done", doneOn: today }),
+      ] as never;
+    },
+  });
+  const { user } = await openApp(review);
+  const diaryField = () => screen.findByRole("textbox", { name: m.record_diary_label() });
+  await region(m.record_step_card());
+  await user.click(back());
+  expect(await diaryField()).toHaveProperty("value", "첫 일기");
+  await user.click(back());
+  expect(await lineField()).toHaveProperty("value", "첫 한 줄");
+  await user.click(back());
+  await region(m.record_step_mood());
+  await user.click(back());
+  expect(within(await region(m.record_step_today())).getAllByRole("listitem")).toHaveLength(1);
+
+  await user.click(await screen.findByRole("button", { name: m.record_next() }));
+  const faces = await screen.findByRole("radiogroup", { name: m.record_mood_group() });
+  expect(
+    within(faces).getByRole("radio", { name: new RegExp(second.name) }).getAttribute("aria-checked"),
+  ).toBe("true");
+  await user.click(within(faces).getByRole("radio", { name: new RegExp(first.name) }));
+  await user.click(screen.getByRole("button", { name: m.record_choose() }));
+  const line = await lineField();
+  await user.clear(line);
+  await user.type(line, "다시 쓴 한 줄");
+  await user.click(screen.getByRole("button", { name: m.record_next() }));
+  const diary = await diaryField();
+  await user.clear(diary);
+  await user.type(diary, "다시 쓴 일기");
+  await user.click(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) }));
+  await user.click(await screen.findByRole("button", { name: m.record_photo_detach() }));
+  await waitFor(() => expect(mockState().record.photos.some(({ id }) => id === photo)).toBe(false));
+  await user.click(screen.getByRole("button", { name: m.record_next() }));
+
+  const card = await region(m.record_step_card());
+  expect(await within(card).findByText("다시 쓴 한 줄")).toBeTruthy();
+  expect(await within(card).findByText("다시 쓴 일기")).toBeTruthy();
+  await waitFor(() =>
+    expect(mockState().record.days.find((each) => each.day === today)).toMatchObject({
+      mood: first.id,
+      line: "다시 쓴 한 줄",
+      diary: "다시 쓴 일기",
+    }),
+  );
+});

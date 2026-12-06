@@ -39,6 +39,32 @@ const headSays = (tab: Tab, step: string): Promise<boolean> =>
     `document.querySelector("${PAGE} h1")?.textContent.includes(${JSON.stringify(` · ${step} · `)}) === true`,
   );
 
+test("app.review.20: device back steps through a reopened review before closing it", async () => {
+  if (lab === undefined) throw new Error("the lab did not start");
+  const tab = await lab.open(384, 854);
+  const day = await todayIn(tab);
+  await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}`);
+  const opener = '[data-opener="face-spot"]';
+  await untilTrue(tab, `document.querySelector(${JSON.stringify(opener)}) !== null`);
+  const door = await tab.evaluate<{ x: number; y: number }>(`(() => {
+    const box = document.querySelector(${JSON.stringify(opener)}).getBoundingClientRect();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  })()`);
+  await tab.click(door.x, door.y);
+  await headSays(tab, m.record_step_name_card());
+  for (const step of [
+    m.record_step_name_diary(),
+    m.record_step_name_line(),
+    m.record_step_name_mood(),
+    m.record_step_name_today(),
+  ]) {
+    await tab.back();
+    await headSays(tab, step);
+  }
+  await tab.back();
+  await untilTrue(tab, `location.pathname === ${JSON.stringify(`/day/${day}`)}`);
+}, 120_000);
+
 describe("app.review.12: the head of the look back is one line on a phone", () => {
   for (const [width, height] of [
     [384, 854],
@@ -112,5 +138,5 @@ test("app.review.19: reloading the open review keeps its step, draft and way bac
   await tab.evaluate(back);
   await headSays(tab, m.record_step_name_mood());
   await tab.evaluate(back);
-  await headSays(tab, m.record_step_name_card());
+  await headSays(tab, m.record_step_name_today());
 }, 120_000);

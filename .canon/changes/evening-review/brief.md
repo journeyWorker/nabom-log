@@ -87,4 +87,4 @@ Source: `docs/design/service-v2/01-service-map.md` S12·S13, `docs/design/servic
 - 감정 관리 화면의 변경, 사진 올리기 규칙(day-photo), 알림과 회고 재촉.
 - 한 장의 이미지 저장과 공유.
 
-Approved: journey 2026-11-27T01:42:41Z — "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (재설계: 승상 지적 33개 docs/research/07-journey-feedback-2026-11-26.md와 D35–D39, 독립 brief 리뷰 2라운드 통과 docs/reviews/briefs-redesign-round-2.json)" (relayed by planner nabom-log-OCO via chat) (code tree d8688306df81726233a83ca191d5cae322012841) (brief sha256:3c8952a168180b5627c168511a6f0c8c204068d9604bc73a534875f94648ac57)
+Approved: journey 2026-12-06T08:26:42Z — "승상 직접 지시(2026-12-06): 회고할때 한번 회고하고나면 다시 이전단계로 돌아갈 수가 없다. 이전단계로 못가니까 한번 잘못하면 뒤로가기기 안되서 수정이 안된다. 유저가 실수할 수 있는 지점에선 관용적으로 해야지." (relayed by orchestrator nabom-owner via chat) (code tree d4f44a9779e1caaa7238cb842a47511da03ee094) (brief sha256:f8e726d3a18fedb9635b34b3651f2e7e37780d7db1d89c0987a24af7cfe03ba9)

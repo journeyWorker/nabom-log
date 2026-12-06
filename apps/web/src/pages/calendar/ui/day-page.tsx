@@ -2,7 +2,7 @@ import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { REVIEW_OPENER, useDayRecord } from "~/entities/day-record/index.ts";
+import { DayPhotoAdd, REVIEW_OPENER, useDayRecord } from "~/entities/day-record/index.ts";
 import {
   countedOn,
   firstSight,
@@ -67,8 +67,7 @@ const NO_ROWS: ReadonlyArray<Entry> = [];
  * every row of the day in the order it was written (a plan at a time with its time under its title), and the line to
  * write one. `시간표`: the band of what has no time (the routines, the plans with no time, the line to write one) over
  * the axis, the 24 hours with the day's plans as blocks, where a press on a free place puts a new block there and writes
- * its title in it (D48). The emotion, the line, the diary and the photos are not on this page: they are written in the
- * look back (`/day/$date/review`), which the face spot, the evening question and the scene of the day's last check open.
+ * its title in it (D48). Photos can be added below the date; the face spot and the evening question open the look back.
  * The tab opens at today; a day chosen on the calendar opens here too, so a day is the same screen from wherever it is
  * reached.
  *
@@ -287,6 +286,11 @@ export function DayPage({
           view={view}
           onView={setView}
         />
+        {date <= today && (
+          <div className="shrink-0 px-page pb-2">
+            <DayPhotoAdd date={date} className="w-28" />
+          </div>
+        )}
         <WeatherLines date={date} entries={rows} />
         <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
         <motion.div

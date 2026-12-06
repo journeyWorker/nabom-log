@@ -40,3 +40,24 @@ Feature: app photo
     Given 사진의 파일이 서버로 올라가고 있다
     When 브라우저가 보낸 만큼을 알려 준다
     Then 사진의 올리는 표시는 0에서 전체까지 앞으로만 차오르고 서버의 답으로 끝난다
+
+  # canon: {"schema":1,"at":"2026-12-06T08:25:15Z","actor":{"agent_id":"PhotoEverywhere","role":"implementer"}}
+  @subject:app
+  @case:happy
+  @flow:day-photo.F7
+  @app.photo.05
+  Scenario: 사진이 보이는 화면에서 그날에 더한다
+    Given 오늘과 지난 날을 열 수 있고 사진첩에 날짜 카드와 이 달의 한 장이 있다
+    When 하루 화면, 사진첩, 날짜 카드, 이 달의 한 장, 사진 크게 보기에서 사진을 고른다
+    Then 하루 화면과 날짜 카드는 그날에 붙고 사진 크게 보기는 보고 있던 날에 붙는다
+    And 사진첩과 이 달의 한 장은 캘린더에서 고른 날짜에 붙고 그 날짜의 사진첩에서 볼 수 있다
+
+  # canon: {"schema":1,"at":"2026-12-06T08:25:21Z","actor":{"agent_id":"PhotoEverywhere","role":"implementer"}}
+  @subject:app
+  @case:failure
+  @flow:day-photo.F7
+  @app.photo.06
+  Scenario: 아직 오지 않은 날로 사진을 추가하지 않는다
+    Given 사진첩에서 사진을 붙일 날짜를 골랐다
+    When 캘린더에서 아직 오지 않은 날을 누른 뒤 사진을 고른다
+    Then 고른 날짜는 바뀌지 않고 사진은 먼저 고른 날에 붙는다

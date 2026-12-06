@@ -4,37 +4,14 @@ import { useRecordActions } from "../../model/use-record-actions.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
-import {
-  clearUploadFailed,
-  dismissUploadFailed,
-  RefusalLines,
-  UnsentMark,
-  useRefusalsAt,
-  useUnsentAt,
-  useUploadFailed,
-} from "~/shared/outbox/index.ts";
-import { useSync } from "~/shared/sync/index.ts";
+import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
 import { SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
 import { Collapse, Fade } from "~/shared/ui/motion/index.ts";
-import { useAddPhotos, type AddPhotos } from "../../model/use-add-photos.ts";
+import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
-import { PhotoFailure } from "./photo-failure.tsx";
+import { PhotoFailure, PhotoIntakeFailure, usePhotoUploadFailure } from "./photo-failure.tsx";
 import { PhotoGrid } from "./photo-grid.tsx";
 import { PhotoViewer } from "./photo-viewer.tsx";
-
-/** Why a picked photo did not make it into the outbox, said so that the person knows what to do. */
-const whyLine = (why: AddPhotos["why"]): string => {
-  switch (why) {
-    case "format":
-      return m.record_photo_why_format();
-    case "size":
-      return m.record_photo_why_size();
-    case "storage":
-      return m.record_photo_why_storage();
-    default:
-      return m.record_photo_why_other();
-  }
-};
 
 /** The places of the photos and of the diary while they are read, the height they will have. */
 function Skeletons() {
@@ -72,8 +49,7 @@ export function PhotoDiary({
   const [openId, setOpenId] = useState<string | undefined>(undefined);
   const ahead = date > todayOf();
   const add = useAddPhotos(date);
-  const sync = useSync();
-  const notUp = useUploadFailed(
+  const upload = usePhotoUploadFailure(
     photos.photos.filter((photo) => photo.waiting === true).map((photo) => photo.id),
   );
   const reads = [photos.status, day.status];
@@ -121,24 +97,16 @@ export function PhotoDiary({
               {/* Intake can answer late; show it over the photo area without moving the diary. */}
               <div className="absolute inset-x-0 top-0 z-10">
                 <Fade face={add.reducing === 0 && add.failed > 0 && "intake"}>
-                  <PhotoFailure
-                    message={m.record_photo_reduce_failed({ count: add.failed })}
-                    why={whyLine(add.why)}
-                    onRetry={add.retry}
-                    onClose={add.dismissFailed}
-                  />
+                  <PhotoIntakeFailure add={add} />
                 </Fade>
               </div>
-              <Collapse show={notUp.length > 0} duration="base">
+              <Collapse show={upload.count > 0} duration="base">
                 <div className="pt-3">
                   <PhotoFailure
-                    message={m.record_photo_upload_failed({ count: notUp.length })}
+                    message={m.record_photo_upload_failed({ count: upload.count })}
                     why={m.record_photo_why_upload()}
-                    onRetry={() => {
-                      for (const id of notUp) clearUploadFailed(id);
-                      sync.sendNow();
-                    }}
-                    onClose={() => dismissUploadFailed(notUp)}
+                    onRetry={upload.retry}
+                    onClose={upload.dismiss}
                   />
                 </div>
               </Collapse>
@@ -149,6 +117,7 @@ export function PhotoDiary({
         )}
       </Fade>
       <PhotoViewer
+        date={date}
         photos={photos.photos}
         openId={openId}
         onOpenId={setOpenId}

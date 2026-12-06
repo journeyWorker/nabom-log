@@ -31,8 +31,8 @@ export interface RecordActions {
   readonly deleteEmotion: (id: string) => Promise<boolean>;
   /** All the emotions of the list, hidden ones too, in the new order. */
   readonly reorderEmotions: (order: ReadonlyArray<string>) => Promise<boolean>;
-  /** Keeps the two JPEGs on the device and queues the photo onto the day; the outbox uploads it first. */
-  readonly addPhoto: (day: LocalDate, files: ReducedPhoto) => Promise<boolean>;
+  /** Keeps the JPEGs and queues the attach; returns the photo ID if the device kept both. */
+  readonly addPhoto: (day: LocalDate, files: ReducedPhoto) => Promise<string | undefined>;
   readonly detachPhoto: (photoId: string) => Promise<boolean>;
   /** Puts a photo that was taken off back on its day, as the toast's 되돌리기 does. */
   readonly attachPhoto: (photoId: string, day: LocalDate) => Promise<boolean>;
@@ -55,18 +55,18 @@ export const useRecordActions = (): RecordActions => {
       deleteEmotion: (id) => write("emotions.delete", { id, today: todayOf() }),
       reorderEmotions: (order) => write("emotions.reorder", { order, today: todayOf() }),
       addPhoto: async (day, files) => {
-        if (owner === undefined) return false;
+        if (owner === undefined) return undefined;
         const id = newId("pho");
         try {
           await keepPhoto(owner, id, files);
         } catch (error) {
           reportDeviceWriteFailure("photos.attach", error);
-          return false;
+          return undefined;
         }
         const queued = await write("photos.attach", { id, day, today: todayOf() });
         // the attach could not be kept: the files have no row that sends them
         if (!queued) await dropPhoto(owner, id);
-        return queued;
+        return queued ? id : undefined;
       },
       detachPhoto: (photoId) => write("photos.detach", { id: photoId, today: todayOf() }),
       attachPhoto: (photoId, day) => write("photos.attach", { id: photoId, day, today: todayOf() }),

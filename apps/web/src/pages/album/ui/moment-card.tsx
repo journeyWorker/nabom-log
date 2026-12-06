@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { MomentCard as Moment } from "@nabom/domain";
-import { EmotionFaceById, PhotoThumb } from "~/entities/day-record/index.ts";
+import { DayPhotoAdd, EmotionFaceById, PhotoThumb } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday } from "~/shared/lib/dates.ts";
 import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
@@ -9,8 +9,7 @@ import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
  * A day with a photo or a diary, one brick of the album's wall (a `Card` on the tile face): the day's photos as a pile
  * (Avara's `memories-card`, the first in front and the next two tilted behind it, `+2` for the rest), and under it the
  * date, its top mood and the first two lines of the diary (or the day's line when it has no diary). The pile opens the
- * photos large (`onView`, the first one shown); the words open the day's page. A day with no photo is the words alone,
- * so the bricks have other heights. Nothing on it judges the day.
+ * photos large (`onView`, the first one shown); the words open the day's page. Even a day with just words can add photos.
  */
 export function MomentCard({
   card,
@@ -51,6 +50,7 @@ export function MomentCard({
           </span>
         ))}
       </Pressable>
+      <DayPhotoAdd date={card.day} alertAlign="stretch" />
     </Card>
   );
 }

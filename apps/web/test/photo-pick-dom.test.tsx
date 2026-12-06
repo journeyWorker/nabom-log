@@ -53,9 +53,11 @@ const stripGone = (): Promise<void> =>
 const picture = (name: string): File =>
   new File([new Uint8Array(1000)], name, { type: "image/jpeg" });
 
-/** The file chooser of `사진 추가`: its input is off the screen, so it is found in the page. */
+/** Use the input of the visible diary action, rather than one on the day beneath the look back. */
 const chooser = (): HTMLInputElement =>
-  document.querySelector<HTMLInputElement>('input[type="file"][multiple]') as HTMLInputElement;
+  within(screen.getByRole("region", { name: m.record_section_diary() })).getByRole("button", {
+    name: m.record_photo_add(),
+  }).nextElementSibling as HTMLInputElement;
 
 const pickOnDiary = async (
   files: ReadonlyArray<File>,

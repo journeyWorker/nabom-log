@@ -1,9 +1,9 @@
 import type { DayPhoto } from "../../model/use-reads.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
 import { m } from "~/shared/i18n/index.ts";
-import { IconPlus } from "~/shared/ui/art/index.ts";
 import { usePhotoProgress } from "~/shared/outbox/index.ts";
-import { FilePick, Pressable, ProgressRing, Spinner } from "~/shared/ui/index.ts";
+import { Pressable, ProgressRing, Spinner } from "~/shared/ui/index.ts";
+import { PhotoAddTile } from "./photo-add-tile.tsx";
 
 const TILE = "relative aspect-square w-full overflow-hidden rounded-chip";
 
@@ -91,20 +91,7 @@ export function PhotoGrid({
         </li>
       ))}
       <li>
-        <FilePick
-          accept={["image/*"]}
-          multiple
-          onFilesChange={onPick}
-          render={
-            <Pressable
-              disabled={reducing > 0}
-              className={`${TILE} flex flex-col items-center justify-center gap-1 border-2 border-dashed border-input text-primary-text enabled:active:bg-accent disabled:opacity-50`}
-            />
-          }
-        >
-          <IconPlus size={24} />
-          <span className="text-caption text-foreground">{m.record_photo_add()}</span>
-        </FilePick>
+        <PhotoAddTile onPick={onPick} pending={reducing > 0} />
       </li>
     </ul>
   );

@@ -92,7 +92,7 @@ export function ImageViewer({
               </span>
             </>
           )}
-          <span className="flex min-w-target justify-end">{actions}</span>
+          <div className="flex min-w-target items-center justify-end gap-1">{actions}</div>
         </div>
         <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-page">
           <motion.div

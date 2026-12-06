@@ -36,6 +36,9 @@ export function DayPending({ date }: { readonly date: LocalDate }) {
           summary={undefined}
           face={<Skeleton aria-hidden className="h-target w-28 shrink-0 rounded-full" />}
         />
+        {date <= today && (
+          <Skeleton aria-hidden className="mx-page mb-2 h-target w-28 rounded-chip" />
+        )}
         <div role="status" aria-label={m.common_loading()} className="min-h-0 flex-1" />
       </main>
     </Columns>

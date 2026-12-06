@@ -11,13 +11,14 @@ import { EmotionFaceById, PhotoThumb, useEmotions } from "~/entities/day-record/
 import { DONE_STICKER } from "~/entities/plan-item/index.ts";
 import { RoutineDot, useMonthRoutineStickers } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { partsOf, type YearMonth } from "~/shared/lib/dates.ts";
+import { lastDayOf, partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { AcornSticker, StickerDisc } from "~/shared/ui/art/index.ts";
 import { AppBar, Card, ErrorState, FullLayer, MemoriesStack, Skeleton } from "~/shared/ui/index.ts";
 import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import type { RoutineColor } from "@nabom/domain";
+import { AlbumPhotoAdd } from "./album-photo-add.tsx";
 
 /** The most stickers the pile draws: a month holds a few dozen, and the pile is a picture, not a count. */
 const PILE = 36;
@@ -207,6 +208,7 @@ function MonthPage({
       />
       <Pile done={doneStickers} bonus={counts.bonus} month={month} />
       <PlanCountLine counts={counts} large className="justify-center px-page" />
+      <AlbumPhotoAdd initialDay={lastDayOf(month)} />
       <MoodAndPhotos month={month} />
       <Pair first={first} />
     </div>

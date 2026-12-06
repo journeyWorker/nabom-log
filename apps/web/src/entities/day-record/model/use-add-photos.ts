@@ -19,6 +19,8 @@ export interface AddPhotos {
   /** Of the photos of the last pick: how many are done (made smaller and kept) and how many were picked, for `2/3`. */
   readonly done: number;
   readonly total: number;
+  /** Queued photo IDs, so the surface where they were picked can offer a retry. */
+  readonly ids: ReadonlyArray<string>;
   /** Photos of the last pick that did not make it into the outbox (the others went on). */
   readonly failed: number;
   readonly why: FailedWhy | undefined;
@@ -47,10 +49,18 @@ interface Work {
   readonly reducing: number;
   readonly done: number;
   readonly total: number;
+  readonly ids: ReadonlyArray<string>;
   readonly failed: ReadonlyArray<Failed>;
 }
 
-const noWork = (date: LocalDate): Work => ({ date, reducing: 0, done: 0, total: 0, failed: [] });
+const noWork = (date: LocalDate): Work => ({
+  date,
+  reducing: 0,
+  done: 0,
+  total: 0,
+  ids: [],
+  failed: [],
+});
 
 /**
  * The photos a person picks, one after another in the order picked: each is made smaller on the device (two JPEGs, no
@@ -103,9 +113,11 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
         for (const file of picked) {
           if (signal.aborted) return;
           let failure: Failed | undefined;
+          let id: string | undefined;
           try {
             const reduced = await reducePhoto(file, signal);
-            if (!(await actions.addPhoto(date, reduced))) failure = { file, why: "storage" };
+            id = await actions.addPhoto(date, reduced);
+            if (id === undefined) failure = { file, why: "storage" };
           } catch (error) {
             // given up because the person went on: not a failure to tell of
             if (!signal.aborted) {
@@ -117,6 +129,7 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
           if (signal.aborted) return;
           change(date, (now) => ({
             ...now,
+            ids: id === undefined ? now.ids : [...now.ids, id],
             failed: failure === undefined ? now.failed : [...now.failed, failure],
             reducing: now.reducing - 1,
             done: now.done + 1,
@@ -131,6 +144,7 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     reducing: work.reducing,
     done: work.done,
     total: work.total,
+    ids: work.ids,
     failed: work.failed.length,
     why,
     dismissFailed: () => change(date, (now) => ({ ...now, failed: [] })),

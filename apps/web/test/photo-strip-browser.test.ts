@@ -15,8 +15,10 @@ afterAll(async () => {
   await lab.quit();
 });
 
+const DIARY_PICKER = "section:has(textarea) input[type=file][multiple]";
+
 /** What a file chooser gets when a person picks a file the browser cannot open (bytes that are no picture). */
-const PICK_UNREADABLE = `(() => { const input = document.querySelector('input[type=file][multiple]'); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
+const PICK_UNREADABLE = `(() => { const input = document.querySelector('${DIARY_PICKER}'); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
 
 const diaryStep = async (tab: Tab): Promise<void> => {
   await tab.evaluate(
@@ -114,7 +116,7 @@ test("app.motion: a decoded thumbnail fades in without moving its photo tile", a
     const bytes = await (await fetch(canvas.toDataURL("image/jpeg"))).blob();
     const picked = new DataTransfer();
     picked.items.add(new File([bytes], "photo.jpg", { type: "image/jpeg" }));
-    const input = document.querySelector('input[type=file][multiple]');
+    const input = document.querySelector('${DIARY_PICKER}');
     input.files = picked.files;
     input.dispatchEvent(new Event("change", { bubbles: true }));
     // Fail when Chrome never emits a transition, rather than delaying a successful run.

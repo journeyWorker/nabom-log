@@ -17,6 +17,7 @@ export { EmotionFace, emotionTint, EmotionFaceById, type FaceSize } from "./ui/e
 export { EmotionName } from "./ui/emotion-name.tsx";
 export { PhotoThumb } from "./ui/photo-thumb.tsx";
 export { LineField } from "./ui/line-field.tsx";
+export { DayPhotoAdd } from "./ui/photo-diary/day-photo-add.tsx";
 export { PhotoDiary } from "./ui/photo-diary/photo-diary.tsx";
 export { PhotoViewer } from "./ui/photo-diary/photo-viewer.tsx";
 export { emotionErrors } from "./model/emotion-validate.ts";

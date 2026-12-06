@@ -8,6 +8,7 @@ import {
   type YearMonth,
 } from "~/shared/lib/dates.ts";
 import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
+import { AlbumPhotoAdd } from "./album-photo-add.tsx";
 import { MomentsSection } from "./moments-section.tsx";
 import { MonthPageDoor } from "./month-page-door.tsx";
 
@@ -36,6 +37,7 @@ export function AlbumPage() {
           />
         }
       />
+      <AlbumPhotoAdd />
       <MonthPageDoor month={month} moments={moments} />
       <MomentsSection key={month} month={month} moments={moments} />
     </main>

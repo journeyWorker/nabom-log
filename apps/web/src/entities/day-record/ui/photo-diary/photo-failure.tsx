@@ -1,5 +1,8 @@
 import { m } from "~/shared/i18n/index.ts";
+import { clearUploadFailed, dismissUploadFailed, useUploadFailed } from "~/shared/outbox/index.ts";
+import { useSync } from "~/shared/sync/index.ts";
 import { Alert, Button } from "~/shared/ui/index.ts";
+import type { AddPhotos } from "../../model/use-add-photos.ts";
 
 /**
  * What a photo that did not get on the day says, whether it could not be made smaller or could not go up: the words and
@@ -23,7 +26,7 @@ export function PhotoFailure({
       role="alert"
       tone="error"
       action={
-        <div className="flex shrink-0 gap-1">
+        <div className="flex flex-wrap justify-end gap-1">
           {onRetry !== undefined && (
             <Button variant="outline" size="touch" onClick={onRetry}>
               {m.record_photo_retry()}
@@ -39,4 +42,36 @@ export function PhotoFailure({
       <span className="block text-caption">{why}</span>
     </Alert>
   );
+}
+
+export function PhotoIntakeFailure({ add }: { readonly add: AddPhotos }) {
+  const why =
+    add.why === "format"
+      ? m.record_photo_why_format()
+      : add.why === "size"
+        ? m.record_photo_why_size()
+        : add.why === "storage"
+          ? m.record_photo_why_storage()
+          : m.record_photo_why_other();
+  return (
+    <PhotoFailure
+      message={m.record_photo_reduce_failed({ count: add.failed })}
+      why={why}
+      onRetry={add.retry}
+      onClose={add.dismissFailed}
+    />
+  );
+}
+
+export function usePhotoUploadFailure(ids: ReadonlyArray<string>) {
+  const failed = useUploadFailed(ids);
+  const sync = useSync();
+  return {
+    count: failed.length,
+    retry: () => {
+      for (const id of failed) clearUploadFailed(id);
+      sync.sendNow();
+    },
+    dismiss: () => dismissUploadFailed(failed),
+  };
 }

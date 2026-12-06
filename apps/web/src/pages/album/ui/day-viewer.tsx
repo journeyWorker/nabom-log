@@ -2,7 +2,7 @@ import type { MomentCard } from "@nabom/domain";
 import { PhotoViewer, useDayPhotos, type DayPhoto } from "~/entities/day-record/index.ts";
 
 /**
- * The photos of a day of the album large, from its pile (the shared viewer, without `떼기`: the album only looks). The
+ * The photos of a day of the album large, from its pile. More can be added without leaving the viewer. The
  * card already knows how many photos the day has (its three and `+2`), so the viewer counts all of them from the first
  * frame; the day's photos are read when it opens, and until they are, the card's are there and the rest are places that
  * wait, of the same size. The read fills the places and changes no number (D40).
@@ -24,6 +24,7 @@ export function DayViewer({
     : card.photos.map((id, order) => ({ id, day: card.day, order }));
   return (
     <PhotoViewer
+      date={card.day}
       photos={photos}
       total={answered ? read.photos.length : card.photos.length + card.morePhotos}
       openId={openId}

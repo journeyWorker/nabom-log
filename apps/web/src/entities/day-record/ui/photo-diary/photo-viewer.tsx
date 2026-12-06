@@ -3,7 +3,10 @@ import { useState } from "react";
 import type { DayPhoto } from "../../model/use-reads.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
 import { m } from "~/shared/i18n/index.ts";
+import type { LocalDate } from "~/shared/lib/dates.ts";
 import { Button, ImageViewer, Skeleton, type ImageViewerLabels } from "~/shared/ui/index.ts";
+import { useAddPhotos } from "../../model/use-add-photos.ts";
+import { PhotoAddControl } from "./day-photo-add.tsx";
 
 /** The viewer's words, for a day's photos. */
 export const photoViewerLabels = (): ImageViewerLabels => ({
@@ -29,6 +32,7 @@ const SLOT = "slot:";
  * yet is a frame of the same size that waits, so nothing changes its number when the read answers (D40).
  */
 export function PhotoViewer({
+  date,
   photos,
   total = photos.length,
   openId,
@@ -36,16 +40,18 @@ export function PhotoViewer({
   onDetach,
   above = true,
 }: {
+  readonly date: LocalDate;
   readonly photos: ReadonlyArray<DayPhoto>;
   readonly total?: number;
   /** The layer is open while it names a photo of the day (or a place of one still read, `slot:<n>`): the one shown. */
   readonly openId: string | undefined;
   readonly onOpenId: (id: string | undefined) => void;
-  /** `떼기`; none when the photos are only looked at (the album). */
+  /** `떼기`; the album does not detach from its viewer. */
   readonly onDetach?: ((photo: DayPhoto) => void) | undefined;
   /** Over a page (`FullLayer` `above`): the look back and the day are pages. */
   readonly above?: boolean;
 }) {
+  const add = useAddPhotos(date);
   const count = Math.max(photos.length, total);
   const at =
     openId?.startsWith(SLOT) === true
@@ -94,17 +100,19 @@ export function PhotoViewer({
       above={above}
       labels={photoViewerLabels()}
       actions={
-        onDetach !== undefined &&
-        shown !== undefined && (
-          <Button
-            variant="ghost"
-            size="touch"
-            className="text-label"
-            onClick={() => onDetach(shown)}
-          >
-            {m.record_photo_detach()}
-          </Button>
-        )
+        <>
+          {onDetach !== undefined && shown !== undefined && (
+            <Button
+              variant="ghost"
+              size="touch"
+              className="text-label"
+              onClick={() => onDetach(shown)}
+            >
+              {m.record_photo_detach()}
+            </Button>
+          )}
+          <PhotoAddControl date={date} add={add} className="w-28" alertAlign="end" />
+        </>
       }
       renderImage={(each) => picture(each, "image")}
       renderThumb={(each) => picture(each, "thumbnail")}

@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "agent_id": "PhotoEverywhere",
+    "role": "implementer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-06T09:46:59.882401Z",
+  "attachments": [
+    {
+      "case": "app.photo.05: the day (0) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "e3ec3dc8f6b55fa81758f4952894549757940067c498a20b8c7b58322ef32836"
+    },
+    {
+      "case": "app.photo.05: the day (-1) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "e3ec3dc8f6b55fa81758f4952894549757940067c498a20b8c7b58322ef32836"
+    },
+    {
+      "case": "app.photo.05: the album defaults to today and accepts a photo for a chosen date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "e3ec3dc8f6b55fa81758f4952894549757940067c498a20b8c7b58322ef32836"
+    },
+    {
+      "case": "app.photo.05: a moment card adds directly to that moment’s day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "e3ec3dc8f6b55fa81758f4952894549757940067c498a20b8c7b58322ef32836"
+    },
+    {
+      "case": "app.photo.05: the photo viewer adds to the day that is being viewed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "e3ec3dc8f6b55fa81758f4952894549757940067c498a20b8c7b58322ef32836"
+    },
+    {
+      "case": "app.photo.05: the month page also accepts a photo for that month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "e3ec3dc8f6b55fa81758f4952894549757940067c498a20b8c7b58322ef32836"
+    }
+  ],
+  "code_tree": "7a98b4ea28a82d19b9e856b51d816406f592b16c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x --no-install vp test run apps/web/test/photo-entry-browser.test.ts --maxWorkers=1"
+  },
+  "evidence_sha": "cbc4324c9ac5c3e840835fc65aded0de3ff45301",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "app.photo.05",
+  "schema": 1,
+  "staging_id": "c8e3629c",
+  "surface_ref": [
+    "apps/web/"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

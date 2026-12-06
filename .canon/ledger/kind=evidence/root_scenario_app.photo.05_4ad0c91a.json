@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "agent_id": "PhotoEverywhere",
+    "role": "implementer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-06T09:04:44.474590Z",
+  "attachments": [
+    {
+      "case": "app.photo.05: the day (0) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "ca2523070ac01b0fd7999fc54e7a2d65d7cd78a41e30377ac2013e11e574e6a0"
+    },
+    {
+      "case": "app.photo.05: the day (-1) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "ca2523070ac01b0fd7999fc54e7a2d65d7cd78a41e30377ac2013e11e574e6a0"
+    },
+    {
+      "case": "app.photo.05: the album defaults to today and accepts a photo for a chosen date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "ca2523070ac01b0fd7999fc54e7a2d65d7cd78a41e30377ac2013e11e574e6a0"
+    },
+    {
+      "case": "app.photo.05: a moment card adds directly to that moment’s day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "ca2523070ac01b0fd7999fc54e7a2d65d7cd78a41e30377ac2013e11e574e6a0"
+    },
+    {
+      "case": "app.photo.05: the photo viewer adds to the day that is being viewed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "ca2523070ac01b0fd7999fc54e7a2d65d7cd78a41e30377ac2013e11e574e6a0"
+    },
+    {
+      "case": "app.photo.05: the month page also accepts a photo for that month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/junit-photo-everywhere.xml",
+      "sha256": "ca2523070ac01b0fd7999fc54e7a2d65d7cd78a41e30377ac2013e11e574e6a0"
+    }
+  ],
+  "code_tree": "994d86c4e3bcdc371cf7cff08b699ebc2fb8eeda",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x --no-install vp test run (photo-related 8 files) --maxWorkers=1"
+  },
+  "evidence_sha": "22860ada086f23edb09db78dc036cf4371babcdd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 12,
+  "scenario_id": "app.photo.05",
+  "schema": 1,
+  "staging_id": "c1f0bf2a",
+  "surface_ref": [
+    "apps/web/"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

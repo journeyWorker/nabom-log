@@ -21,8 +21,6 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { dateOf, formatShort } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
-import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
-import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 import { deviceOf, rowsInTable } from "./support/device-store.ts";
 import {
   cutConnection,
@@ -189,6 +187,9 @@ describe("app.feedbackform.03: the server refuses a report as invalid", () => {
 describe("app.feedbackform.04: what goes along is made only of what the contract takes", () => {
   test("a photo that could not be opened before upload is included in the sent report", async () => {
     const { user } = await openApp("/growth");
+    // openApp starts a fresh module instance, including the in-memory failure ring.
+    const { PhotoUnreadable } = await import("~/shared/lib/image/index.ts");
+    const { reportPhotoFailure } = await import("~/shared/telemetry/index.ts");
     reportPhotoFailure(
       new PhotoUnreadable("decoder offline", "other", {
         stage: "codec_wasm",
@@ -199,8 +200,8 @@ describe("app.feedbackform.04: what goes along is made only of what the contract
     );
     await openReportPage(user);
     const label = contextList().textContent ?? "";
-    const id = /PHOTO_CODEC_WASM_FAILED · ([a-f\d-]+)\b/.exec(label)?.[1];
-    expect(id).toBeDefined();
+    const id = /PHOTO_CODEC_WASM_FAILED · ([a-f\d-]{36})/.exec(label)?.[1];
+    expect(id, label).toBeDefined();
     expect(label).not.toContain("private");
     await user.click(kind(m.feedback_kind_bug));
     await user.type(field(), "사진을 못 올렸어요");
@@ -212,7 +213,6 @@ describe("app.feedbackform.04: what goes along is made only of what the contract
       }),
     );
   });
-
   test("app.feedbackform.04: the device, the failures and the screen are shown and sent as tokens, never as free text or a date", async () => {
     const agent = vi
       .spyOn(navigator, "userAgent", "get")

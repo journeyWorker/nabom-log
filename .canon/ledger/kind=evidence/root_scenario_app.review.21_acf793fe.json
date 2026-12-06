@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ReviewBack",
+    "role": "implementer",
+    "session_id": "review-back"
+  },
+  "at": "2026-12-06T08:34:59.485799Z",
+  "code_tree": "df87cc1b813d8677134779a2525fb396b3fa4f63",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x vp test run apps/web/test/day-review-dom.test.tsx apps/web/test/photo-pick-dom.test.tsx --maxWorkers=1 -t \"app\\.review\\.(21|22)\""
+  },
+  "evidence_note": {
+    "command_result": "2 files, 2 tests passed, 20 skipped",
+    "summary": "Passed its scoped regression in the shared build sandbox."
+  },
+  "evidence_sha": "24ac6eb85d69e5e1f35f939e9360ed3c3817fe0f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 63,
+  "scenario_id": "app.review.21",
+  "schema": 1,
+  "staging_id": "58b49ae1",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

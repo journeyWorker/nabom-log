@@ -321,7 +321,9 @@ scenario("app.review.21", "a reopened review keeps edits made after stepping bac
   await user.click(await screen.findByRole("button", { name: m.record_next() }));
   const faces = await screen.findByRole("radiogroup", { name: m.record_mood_group() });
   expect(
-    within(faces).getByRole("radio", { name: new RegExp(second.name) }).getAttribute("aria-checked"),
+    within(faces)
+      .getByRole("radio", { name: new RegExp(second.name) })
+      .getAttribute("aria-checked"),
   ).toBe("true");
   await user.click(within(faces).getByRole("radio", { name: new RegExp(first.name) }));
   await user.click(screen.getByRole("button", { name: m.record_choose() }));

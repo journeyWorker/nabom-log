@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ReviewBack",
+    "role": "implementer",
+    "session_id": "review-back"
+  },
+  "at": "2026-12-06T08:34:52.451283Z",
+  "code_tree": "df87cc1b813d8677134779a2525fb396b3fa4f63",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun x vp test run apps/web/test/review-head-browser.test.ts --maxWorkers=1 -t \"app\\.review\\.(19|20)\""
+  },
+  "evidence_note": {
+    "command_result": "1 file, 2 tests passed, 2 skipped; Chrome for Testing 142.0.7444.175",
+    "summary": "Passed its scoped regression in the shared build sandbox."
+  },
+  "evidence_sha": "24ac6eb85d69e5e1f35f939e9360ed3c3817fe0f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 61,
+  "scenario_id": "app.review.19",
+  "schema": 1,
+  "staging_id": "8d5d3c97",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

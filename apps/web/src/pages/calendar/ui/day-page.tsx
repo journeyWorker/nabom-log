@@ -2,7 +2,7 @@ import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { DayPhotoAdd, REVIEW_OPENER, useDayRecord } from "~/entities/day-record/index.ts";
+import { REVIEW_OPENER, useDayRecord } from "~/entities/day-record/index.ts";
 import {
   countedOn,
   firstSight,
@@ -38,6 +38,7 @@ import { DayAddLine } from "./day-add-line.tsx";
 import { DateLine } from "./day/date-line.tsx";
 import { DayHead } from "./day/day-head.tsx";
 import { DoneScene } from "./day/done-scene.tsx";
+import { DayPhotoRow } from "./day/day-photo-row.tsx";
 import { DayList } from "./day/day-list.tsx";
 import { EveningAsk, useAskRoom } from "./day/evening-ask.tsx";
 import { NextDay } from "./day/next-day.tsx";
@@ -286,11 +287,7 @@ export function DayPage({
           view={view}
           onView={setView}
         />
-        {date <= today && (
-          <div className="shrink-0 px-page pb-2">
-            <DayPhotoAdd date={date} className="w-28" />
-          </div>
-        )}
+        {date <= today && <DayPhotoRow date={date} />}
         <WeatherLines date={date} entries={rows} />
         <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
         <motion.div

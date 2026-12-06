@@ -33,15 +33,19 @@ export function PhotoAddControl({
   readonly alertAlign?: "start" | "end" | "stretch" | undefined;
 }) {
   const upload = usePhotoUploadFailure(add.ids);
-  const intakeFailed = add.reducing === 0 && add.failed > 0;
+  const reducing = add.reducing > 0 ? m.record_photo_reducing() : undefined;
+  const intakeFailed = reducing === undefined && add.failed > 0;
   return (
     <div className={cx("relative", className)}>
       <PhotoAddTile
         compact
         onPick={add.pick}
-        pending={add.reducing > 0}
+        pending={reducing !== undefined}
         dateLabel={formatFullDate(date)}
       />
+      <span role="status" aria-label={reducing} className="sr-only">
+        {reducing}
+      </span>
       <div
         className={cx(
           "absolute top-full z-20 mt-1",

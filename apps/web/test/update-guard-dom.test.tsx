@@ -43,9 +43,9 @@ const today = todayOf();
 const picture = (name: string): File =>
   new File([new Uint8Array(1000)], name, { type: "image/jpeg" });
 
-/** The file chooser of `사진 추가`: its input is off the screen, so it is found in the page. */
+/** The input opened by the visible action, not a hidden chooser on a covered page. */
 const chooser = (): HTMLInputElement =>
-  document.querySelector<HTMLInputElement>('input[type="file"][multiple]') as HTMLInputElement;
+  screen.getByRole("button", { name: m.record_photo_add() }).nextElementSibling as HTMLInputElement;
 
 const onDiary = async (day = today) => {
   serverIs({ empty: true });
@@ -55,20 +55,28 @@ const onDiary = async (day = today) => {
   return user;
 };
 
-test("app.pwa.13: a newer build that is ready while photos are being made small waits for them, then takes over", async () => {
-  const reduced = Promise.withResolvers<ReducedPhoto>();
-  reduce.next.mockReturnValueOnce(reduced.promise);
-  await onDiary();
-  fireEvent.change(chooser(), { target: { files: [picture("a.jpg")] } });
-  await screen.findByRole("status", { name: m.record_photo_reducing() });
+test.each(["diary", "day"])(
+  "app.pwa.13: a newer build waits for photos being made small from the %s",
+  async (surface) => {
+    const reduced = Promise.withResolvers<ReducedPhoto>();
+    reduce.next.mockReturnValueOnce(reduced.promise);
+    if (surface === "diary") await onDiary();
+    else {
+      serverIs({ empty: true });
+      await openApp("/day");
+      await screen.findByRole("button", { name: m.record_photo_add() });
+    }
+    fireEvent.change(chooser(), { target: { files: [picture("a.jpg")] } });
+    await screen.findByRole("status", { name: m.record_photo_reducing() });
 
-  const build = await aNewBuildIsReady();
-  await settle(50);
-  expect(build.tookOver()).toBe(false);
+    const build = await aNewBuildIsReady();
+    await settle(50);
+    expect(build.tookOver()).toBe(false);
 
-  reduced.resolve({ image: jpeg(), thumbnail: jpeg() });
-  await waitFor(() => expect(build.tookOver()).toBe(true));
-});
+    reduced.resolve({ image: jpeg(), thumbnail: jpeg() });
+    await waitFor(() => expect(build.tookOver()).toBe(true));
+  },
+);
 
 test("app.pwa.14: the server turns the build away while photos are being made small: they are kept first, then the page is drawn again", async () => {
   vi.stubEnv("PROD", true);

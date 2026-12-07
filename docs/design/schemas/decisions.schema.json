@@ -4,12 +4,7 @@
   "title": "나봄로그 설계 결정",
   "description": "나봄로그의 제품·UX·디자인·기술 결정 목록.",
   "type": "object",
-  "required": [
-    "$schema",
-    "schemaVersion",
-    "title",
-    "decisions"
-  ],
+  "required": ["$schema", "schemaVersion", "title", "decisions"],
   "additionalProperties": false,
   "properties": {
     "$schema": {
@@ -27,14 +22,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "code",
-          "topic",
-          "decision",
-          "rationale",
-          "rejected"
-        ],
+        "required": ["id", "code", "topic", "decision", "rationale", "rejected"],
         "additionalProperties": false,
         "properties": {
           "id": {

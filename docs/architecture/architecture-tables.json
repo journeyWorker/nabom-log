@@ -1,0 +1,3653 @@
+{
+  "$schema": "./schemas/architecture-tables.schema.json",
+  "schemaVersion": 1,
+  "title": "나봄로그 아키텍처 표 데이터",
+  "overviewAreas": [
+    {
+      "id": "r01",
+      "area": "구조·lint",
+      "summary": "oqa의 layer package와 검사 장치를 첫 커밋부터 켠다",
+      "basis": "지정",
+      "adr": "[0001](adr/0001-layers-and-lint.md)"
+    },
+    {
+      "id": "r02",
+      "area": "kernel과 plugin",
+      "summary": "작은 kernel 위에 제품 자신의 plugin 일곱 개를 setup에서 골라 꽂는다(better-auth 방식). kernel 계약 여섯 개의 모양은 effectrum에서 가져온다",
+      "basis": "지정(microkernel의 뜻), 제안(계약의 모양)",
+      "adr": "[0002](adr/0002-kernel-and-modules.md)"
+    },
+    {
+      "id": "r03",
+      "area": "계약",
+      "summary": "published port의 spec 하나가 API·CLI·MCP·웹 client의 원천이다. 읽기는 HTTP QUERY와 MongoDB 규격의 `where`, 경로는 `/v1/{collection}`. envelope와 failure code는 atip",
+      "basis": "지정",
+      "adr": "[0003](adr/0003-one-declaration-three-surfaces.md)"
+    },
+    {
+      "id": "r04",
+      "area": "기록",
+      "summary": "append-only journal과 projection. \"모든 변경은 기록\"",
+      "basis": "지정(원칙), 제안(방법)",
+      "adr": "[0004](adr/0004-journal-and-projections.md)"
+    },
+    {
+      "id": "r05",
+      "area": "시간·지표",
+      "summary": "달력 날짜와 기록 시각을 나눈다. 완료율·다시 챙긴 일·보너스 스티커는 순수 함수",
+      "basis": "제안",
+      "adr": "[0005](adr/0005-time-and-metrics.md)"
+    },
+    {
+      "id": "r06",
+      "area": "일정 모델",
+      "summary": "미룸은 상태가 아니라 link다. 반복은 규칙과 회차 override. 언젠가는 명시적 배치",
+      "basis": "지정(원칙), 제안(모델)",
+      "adr": "[0006](adr/0006-plan-model.md)"
+    },
+    {
+      "id": "r07",
+      "area": "저장",
+      "summary": "D1 하나가 기록원본, ORM은 drizzle. Neon + Hyperdrive는 전환 조건이 있는 B안이다. Durable Object는 허용된 선택지이고 지금은 쓸 이유가 없다",
+      "basis": "지정(Cloudflare, drizzle), 제안(D1)",
+      "adr": "[0007](adr/0007-d1-drizzle-storage.md)"
+    },
+    {
+      "id": "r08",
+      "area": "동기화·PWA",
+      "summary": "서버가 권위다. 기기는 command outbox와 조회 캐시만 가진다. 저장소는 Dexie다. iOS와 Android에 같은 코드",
+      "basis": "지정(두 플랫폼, Dexie 허용), 제안(구조)",
+      "adr": "[0008](adr/0008-sync-outbox-pwa.md)"
+    },
+    {
+      "id": "r09",
+      "area": "인증",
+      "summary": "better-auth + Google + 초대 allowlist",
+      "basis": "지정",
+      "adr": "[0009](adr/0009-auth-better-auth.md)"
+    },
+    {
+      "id": "r10",
+      "area": "사진",
+      "summary": "장수 제한 없이 붙인다. 기기에서 줄이고 EXIF를 지운 뒤 R2에 쓴다. Cloudflare Images는 B안",
+      "basis": "지정(제한 없음, 압축), 제안(기기에서)",
+      "adr": "[0010](adr/0010-photo-pipeline.md)"
+    },
+    {
+      "id": "r11",
+      "area": "프런트",
+      "summary": "FSD, TanStack Router/Query, zustand, jotai, motion의 역할 경계",
+      "basis": "지정(도구), 제안(경계)",
+      "adr": "[0011](adr/0011-frontend-state.md)"
+    },
+    {
+      "id": "r12",
+      "area": "durable 실행",
+      "summary": "끝나지 않은 일은 `pending`으로 답하고 Workflows가 끝낸다. 주기 일은 Cron",
+      "basis": "지정(durable의 뜻), 제안(방법)",
+      "adr": "[0012](adr/0012-durable-execution.md)"
+    },
+    {
+      "id": "r13",
+      "area": "제보",
+      "summary": "앱 안 제보가 서버를 거쳐 GitHub issue가 된다",
+      "basis": "지정",
+      "adr": "[0013](adr/0013-feedback-to-github.md)"
+    },
+    {
+      "id": "r14",
+      "area": "내보내기",
+      "summary": "JSON 번들(journal + snapshot)이 정본, iCalendar는 상호운용용",
+      "basis": "제안",
+      "adr": "[0014](adr/0014-backup-export.md)"
+    },
+    {
+      "id": "r15",
+      "area": "관측·비용·개인 자료",
+      "summary": "내용 없는 구조화 로그, 무료 한도, 수집하지 않는 것의 목록",
+      "basis": "지정(원칙), 제안(방법)",
+      "adr": "[0015](adr/0015-observability-cost-privacy.md)"
+    },
+    {
+      "id": "r16",
+      "area": "런타임",
+      "summary": "Workers 하나. Containers와 Vercel Hobby는 전환 조건이 있는 B안",
+      "basis": "지정(Cloudflare), 제안(Workers 하나)",
+      "adr": "[0016](adr/0016-runtime-and-alternatives.md)"
+    }
+  ],
+  "architectureQuotes": [
+    {
+      "id": "r01",
+      "quote": "hexagonal",
+      "meaning": "업무 규칙은 port만 알고 기술은 adapter에 있다. D1, R2, better-auth, GitHub가 바뀌어도 규칙이 남는다",
+      "cost": "port와 옮기는 코드",
+      "section": "3.3"
+    },
+    {
+      "id": "r02",
+      "quote": "microkernel",
+      "meaning": "작은 kernel 위에 제품 자신의 plugin을 setup에서 골라 꽂는다. 기능을 하나씩 더하고 뺀다",
+      "cost": "plugin 계약의 칸은 바꾸기 어렵다",
+      "section": "3.2, 4.1"
+    },
+    {
+      "id": "r03",
+      "quote": "EDA",
+      "meaning": "commit된 event와 사실이 projection, 동기화, 내보내기, 뒤에서 도는 일의 원천이다. 쓰는 쪽은 읽는 쪽을 모른다",
+      "cost": "같은 batch의 projection을 빼면 반응이 늦게 온다",
+      "section": "4.3"
+    },
+    {
+      "id": "r04",
+      "quote": "DDD",
+      "meaning": "plugin이 bounded context이고 aggregate가 불변식의 경계다. 화면의 낱말과 code의 낱말이 같다",
+      "cost": "낱말 표를 지켜야 한다",
+      "section": "4.4"
+    },
+    {
+      "id": "r05",
+      "quote": "effect-ts",
+      "meaning": "위 넷을 type으로 적는 언어다: Schema(계약), `Context.Service`(port), Layer(조립), tagged error(failure)",
+      "cost": "4.13의 검사 장치",
+      "section": "4.2, 4.13"
+    },
+    {
+      "id": "r06",
+      "quote": "rust",
+      "meaning": "계산이 무거운 부분의 언어다. 나봄로그에는 지금 그런 부분이 없어 쓰지 않는다. 옮길 조건을 적었다",
+      "cost": "—",
+      "section": "4.14"
+    }
+  ],
+  "designReportQuotes": [
+    {
+      "id": "r01",
+      "quote": "\"일단 PWA 는 ios, android 둘 다야. 그 나는 ios 지만 또뚱이는 android 를 쓰거든.\"",
+      "design": "코드는 하나다. 두 플랫폼의 차이 표와 시험 절차를 두었다. 확인은 두 기기에서 한다",
+      "basis": "지정",
+      "section": "4.6, 4.7, 4.8, 8장"
+    },
+    {
+      "id": "r02",
+      "quote": "\"그리고 durable 은.. 뭐 너가 해석한게 맞아. durable object 를 써도 되긴하지만.\"",
+      "design": "durable은 \"받은 일을 잃지 않는다\"는 성질이다. Durable Object는 허용된 선택지이고 지금은 쓸 이유가 없다",
+      "basis": "지정",
+      "section": "4.5, 0012, 0016"
+    },
+    {
+      "id": "r03",
+      "quote": "\"첨부할 수 있는 이미지 수는 당장은 제한하지말고. 대신 클라이언트에서 미리 압축해서 주거나 서버에서 압축하는 cloudflare 의 image 관련 기능을 쓰든 해야겠지.\"",
+      "design": "장수 제한이 없다. 기기에서 압축한다. Cloudflare Images는 B안이다",
+      "basis": "지정(제한 없음), 제안(기기에서)",
+      "section": "4.8, 0010"
+    },
+    {
+      "id": "r04",
+      "quote": "\"client server sync 는 linear-sync-engine 분석자료가 있을꺼야. 참고하면 되고.\"",
+      "design": "그 분석과 맞춰 봤다. 구조는 그대로이고 오래된 캐시를 버리는 규칙을 더했다",
+      "basis": "지정(참고), 제안(유지)",
+      "section": "4.6, 0008"
+    },
+    {
+      "id": "r05",
+      "quote": "\"deps-cruiser 최신은 ts 7.1 beta 까지 지원해. deps 최신 상태로 봐야지. 쓰는 라이브러리들을.\"",
+      "design": "버전을 2026-11-25의 npm 기준으로 고정했다. TypeScript는 7.1.0-beta다",
+      "basis": "지정",
+      "section": "4.13, 0001"
+    },
+    {
+      "id": "r06",
+      "quote": "\"cf 에 workers 말고도 container 서비스도 있어.\"",
+      "design": "Workers 하나로 간다. Containers는 B안이다",
+      "basis": "제안",
+      "section": "0016"
+    },
+    {
+      "id": "r07",
+      "quote": "\"그 cli, mcp, http 한 표면은 이미 구현해놓은게 있지 않아 다른데서?\"",
+      "design": "kino `apps/kino`의 구조를 선례로 삼는다. 콜론 경로는 따르지 않는다",
+      "basis": "지정",
+      "section": "4.2, 0003"
+    },
+    {
+      "id": "r08",
+      "quote": "\"내가 http 의 QUERY 메소드를 쓰라고 했는데 가이드 문서가 잘못된듯.\" \"아니 :query 는 안쓰고. QUERY http method 로 하는게 맞지?\" \"쿼리 body 는 mongodb 규격인거 알지?\" \"내가 저거 콜론 쓰지말라고 했던거 같은데.\"",
+      "design": "읽기는 `GET`과 `QUERY`, 조건은 `{ where, sort, include }`, 경로에 콜론이 없다",
+      "basis": "지정",
+      "section": "4.2, 0003"
+    },
+    {
+      "id": "r09",
+      "quote": "\"음.. db 가 확실하지 않으면. neon 을 쓸까해. supabase 는 싫더라. 그냥 pg 가 아니여서.\"",
+      "design": "D1의 불확실은 실험으로 풀렸다. D1을 유지하고 Neon을 B안으로 둔다(Workers에서 닿는 길은 Hyperdrive다). Supabase는 후보가 아니다",
+      "basis": "지정(조건, Supabase 제외), 제안(D1 유지)",
+      "section": "4.5, 0007"
+    },
+    {
+      "id": "r10",
+      "quote": "\"free plan 기준 vercel 로 갈 수도 있고.\"",
+      "design": "B안이다. 전환 조건을 적었다",
+      "basis": "제안",
+      "section": "0016"
+    },
+    {
+      "id": "r11",
+      "quote": "\"https://github.com/lucas-barake/effect-local 뭐 이런것도 있더라.\"와 awesome-effect 목록",
+      "design": "effect-local은 참고만 한다. Cloudflare용 Effect library는 의존에 넣지 않는다",
+      "basis": "제안",
+      "section": "5.2, 5.4"
+    },
+    {
+      "id": "r12",
+      "quote": "\"그리고 처음부터 설계는 나랑 또뚱이 둘만 올 수 있는 구조가 아니라 여러명이 쓸 수 있는 구조는 맞지?\"",
+      "design": "맞다. 사람 수의 상한은 구조에 없다",
+      "basis": "지정",
+      "section": "2.4"
+    },
+    {
+      "id": "r13",
+      "quote": "\"그.. indexedDB. 써도 되는데, dexie 같은거 끼어서 써도 돼. 왠만하면 관리되면 좋으니까.\"",
+      "design": "outbox와 캐시의 저장소는 Dexie다",
+      "basis": "지정(허용), 제안(채택)",
+      "section": "4.6, 0008"
+    }
+  ],
+  "promises": [
+    {
+      "id": "r01",
+      "promise": "적은 기록은 사라지지 않는다",
+      "failureDefinition": "서버가 받았다고 답한 command의 event가 journal에 없다. 기기 outbox에 있던 command가 답 없이 없어진다",
+      "verification": "port conformance suite(쓰기와 commit 사이에 끊김), 두 기기 확인(Android Chrome, iOS Safari)"
+    },
+    {
+      "id": "r02",
+      "promise": "모든 변경은 기록으로 남는다",
+      "failureDefinition": "projection의 행이 journal을 처음부터 접은 결과와 다르다. journal의 행이 고쳐지거나 지워진다",
+      "verification": "주 1회 전체 재생과 비교, DB trigger"
+    },
+    {
+      "id": "r03",
+      "promise": "옮긴 일은 원래 자리에 흔적이 남고, 한 번만 센다",
+      "failureDefinition": "한 옮김 chain에 열린 항목이 둘이다. 같은 일이 원래 날과 목적지 양쪽 분모에 들어간다",
+      "verification": "domain property test, canon scenario"
+    },
+    {
+      "id": "r04",
+      "promise": "쉬는 날과 미룬 일은 완료율을 깎지 않는다",
+      "failureDefinition": "쉬는 날이 분모에 있다. 미룬 일이 원래 날짜의 안함으로 세어진다",
+      "verification": "canon scenario"
+    },
+    {
+      "id": "r05",
+      "promise": "앱은 계획과 기록을 스스로 바꾸지 않는다",
+      "failureDefinition": "또뚱이가 하지 않은 변경이 그의 journal에 있다(자정 자동 이월, 자동 함, 추천 자동 적용)",
+      "verification": "journal의 actor 검사: 모든 event의 actor가 그 사람이거나 그가 승인한 가져오기다"
+    },
+    {
+      "id": "r06",
+      "promise": "다른 사람의 기록은 읽히지 않는다",
+      "failureDefinition": "응답에 요청한 사람의 것이 아닌 행이 있다",
+      "verification": "port마다 conformance suite의 거절 사례"
+    },
+    {
+      "id": "r07",
+      "promise": "개인 자료는 수집하지 않는다",
+      "failureDefinition": "로그, 제보의 자동 첨부, GitHub issue 본문에 제목·일기·한 줄·감정이 들어 있다",
+      "verification": "로그와 자동 첨부의 Schema에 자유 글 필드가 없다(4.12)"
+    },
+    {
+      "id": "r08",
+      "promise": "사진의 위치 정보는 저장되지 않는다",
+      "failureDefinition": "R2 객체에 EXIF가 있다",
+      "verification": "업로드 때 검사해 거절"
+    },
+    {
+      "id": "r09",
+      "promise": "API·CLI·MCP는 같은 method에 같은 답을 한다",
+      "failureDefinition": "한 표면에만 있는 method가 있다. 같은 입력에 envelope이 다르다",
+      "verification": "세 표면이 한 표의 fold(type 검사), parity test"
+    },
+    {
+      "id": "r10",
+      "promise": "화면은 계획을 평가하지 않는다",
+      "failureDefinition": "문구에 연체·실패·놓쳤·깨졌 같은 말이 있다",
+      "verification": "메시지 카탈로그의 금지어 검사"
+    }
+  ],
+  "capacityEstimates": [
+    {
+      "id": "r01",
+      "users": "2",
+      "d1AnnualGrowth": "0.14 GB",
+      "r2AnnualGrowth": "2.6 GB",
+      "firstLimit": "무료 그대로. D1 500 MB에 약 3.5년, R2 10 GB에 약 4년"
+    },
+    {
+      "id": "r02",
+      "users": "10",
+      "d1AnnualGrowth": "0.7 GB",
+      "r2AnnualGrowth": "13 GB",
+      "firstLimit": "첫 해에 D1과 R2의 무료 한도를 넘는다. Workers Paid(월 $5)에서 D1은 DB당 10 GB, R2는 GB-월 $0.015다"
+    },
+    {
+      "id": "r03",
+      "users": "100",
+      "d1AnnualGrowth": "7 GB",
+      "r2AnnualGrowth": "130 GB",
+      "firstLimit": "D1 DB 하나의 10 GB에 1–2년. 저장을 사람별로 나눈다(4.5의 다시 볼 조건). Google 동의 화면의 Testing 상태는 test user 100명까지라 앱을 게시해야 한다(4.7)"
+    }
+  ],
+  "dependencyRules": [
+    {
+      "id": "r01",
+      "rule": "kernel은 `effect`의 stable export만 import한다",
+      "check": "dependency-cruiser `kernel-only-stable-effect`",
+      "origin": "`effectrum/docs/design/kernel.md` \"Form of a contract\""
+    },
+    {
+      "id": "r02",
+      "rule": "domain은 kernel, 자기 자신, `effect`의 data·Schema module만 import한다",
+      "check": "`domain-only-effect`, `domain-no-effect-runtime-modules`",
+      "origin": "`oqa/.dependency-cruiser.cjs`"
+    },
+    {
+      "id": "r03",
+      "rule": "contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다",
+      "check": "`contract-reads-only-domain`, `atip-validate-in-tests-only`",
+      "origin": "같은 파일"
+    },
+    {
+      "id": "r04",
+      "rule": "application은 adapter, `@effect/platform-*`, `node:`, `bun:`, `cloudflare:*`를 import하지 않는다",
+      "check": "`application-uses-ports-only`, `application-no-builtins`",
+      "origin": "같은 파일"
+    },
+    {
+      "id": "r05",
+      "rule": "adapter module은 서로 import하지 않는다",
+      "check": "`adapters-do-not-import-each-other`",
+      "origin": "같은 파일"
+    },
+    {
+      "id": "r06",
+      "rule": "adapter를 import하는 곳은 `apps/api/src/app-layer*.ts`뿐이다. binding(`env`)도 거기서만 읽는다",
+      "check": "`only-composition-root-imports-adapters`, `tools/arch-check` `env-only-at-entry`",
+      "origin": "같은 파일, `oqa/.agent-packs.yaml`의 같은 규칙(팩 없이 직접 구현)"
+    },
+    {
+      "id": "r07",
+      "rule": "`apps/web`과 `apps/cli`는 contract와 domain만 import한다",
+      "check": "`web-talks-http-only`, `cli-talks-http-only`",
+      "origin": "같은 파일"
+    },
+    {
+      "id": "r08",
+      "rule": "순환이 없고, 풀리지 않는 import가 없고, src가 test를 import하지 않는다",
+      "check": "`no-circular`, `no-unresolvable`, `src-imports-no-tests`",
+      "origin": "같은 파일"
+    },
+    {
+      "id": "r09",
+      "rule": "domain module은 다른 module의 폴더를 import하지 않는다. 다른 module은 published port로만 만난다",
+      "check": "`modules-meet-through-ports`",
+      "origin": "`effectrum/docs/design/module.md` \"A module never names another module, only ports\""
+    },
+    {
+      "id": "r10",
+      "rule": "module 코드는 SQL client를 import하지 않는다. 자기 module의 SQL facade만 쓴다",
+      "check": "`module-code-imports-no-sql-client`",
+      "origin": "`effectrum/docs/design/data.md` \"How a module reaches its tables\""
+    },
+    {
+      "id": "r11",
+      "rule": "Effect의 HTTP·AI(MCP) module은 edge만 import한다",
+      "check": "`only-edges-import-transport`",
+      "origin": "`effectrum/docs/design/vocabulary.md` \"Edge\""
+    },
+    {
+      "id": "r12",
+      "rule": "`drizzle-orm`은 `adapters/src/sql-d1`과 `adapters/src/account-better-auth`에만, `better-auth`와 `@better-auth/*`는 `adapters/src/account-better-auth`와 `apps/web/src/shared/auth`에만",
+      "check": "`drizzle-only-in-sql`, `better-auth-only-in-auth`",
+      "origin": "`kino/.dependency-cruiser.cjs`의 `application-does-not-import-adapters`가 drizzle을 막는 것"
+    },
+    {
+      "id": "r13",
+      "rule": "spec의 operation과 구현의 키가 하나씩 짝이다",
+      "check": "tsc(완전성 type test), `tools/arch-check` `port-methods-implemented`",
+      "origin": "`kino/packages/contract/src/operations/table.ts`, `kino/apps/kino/test/operations/completeness.test-d.ts`"
+    },
+    {
+      "id": "r14",
+      "rule": "HTTP route는 spec의 fold로만 생긴다. 읽기는 `GET`·`QUERY`, 쓰기는 `POST`·`PATCH`·`DELETE`이고 경로에 콜론이 없다. collection은 복수 kebab-case다",
+      "check": "`tools/arch-check` `routes-follow-url-rules`(생성한 operation 목록을 검사한다)",
+      "origin": "팀 URL 규칙(`…/2026-11-19-url-design/05-rules.md` 1절)"
+    },
+    {
+      "id": "r15",
+      "rule": "setup의 plugin, 서버와 웹의 `plugins` 배열, CLI가 접는 spec이 같다. event `type`의 첫 마디는 plugin id다. collection과 표는 한 plugin의 것이고 이름이 겹치지 않는다",
+      "check": "tsc(`defineApp`, `defineWeb`의 type), `tools/arch-check` `plugin-owns-its-names`",
+      "origin": "better-auth의 서버 plugin과 client plugin의 짝(https://www.better-auth.com/docs/concepts/plugins)"
+    },
+    {
+      "id": "r16",
+      "rule": "`dexie`는 `apps/web/src/shared/outbox`와 `shared/api`의 캐시 persister만 import한다",
+      "check": "`dexie-only-in-storage`",
+      "origin": "`pixel-forge/vite.config.ts`의 zustand import 제한과 같은 방식"
+    },
+    {
+      "id": "r17",
+      "rule": "source 파일은 600줄, 웹 `ui/*.tsx`는 400줄을 넘지 않는다. 기준선 파일을 두지 않는다",
+      "check": "`tools/arch-check` `max-file-lines`, `max-component-size`",
+      "origin": "`oqa/.agent-packs.yaml`, `kino/tools/arch-check/config.ts`"
+    },
+    {
+      "id": "r18",
+      "rule": "생성물은 생성기로만 만든다",
+      "check": "`bun run gen:check`(바이트 비교)",
+      "origin": "oqa의 후회(Main이 전달), `kino/package.json` `outputs:check`"
+    },
+    {
+      "id": "r19",
+      "rule": "화면 문구는 `apps/web/messages/ko/*.json`에만 있고 Paraglide JS가 컴파일한 메시지 함수(`m.day_add()`)로 읽는다. 금지어가 없다",
+      "check": "tsc(없는 키와 빠진 매개변수는 compile되지 않는다), `bun run i18n:check`(컴파일러가 삼키는 경고, 파일 목록, 중괄호, 안 쓰는 문구), `tools/arch-check` `no-raw-korean`, `copy-denylist`",
+      "origin": "`oqa/tools/arch-check/rules-i18n.ts`, `kino/docs/agents/architecture-frontend.md` §5, `docs/design/system/copy.md`"
+    },
+    {
+      "id": "r20",
+      "rule": "화면의 상호작용은 `apps/web/src/shared/ui`의 component로만 한다. pages, widgets, features, entities, app은 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 `onClick`을 쓰지 않는다",
+      "check": "`tools/arch-check` `interaction-via-shared-ui`",
+      "origin": "`docs/design/decisions.md`의 \"컴포넌트의 바탕\" 결정, `docs/design/system/components.md`"
+    }
+  ],
+  "deployResources": [
+    {
+      "id": "r01",
+      "resource": "Worker",
+      "name": "`nabom-log`(운영. `nabom.chorok.day`), `nabom-log-dev`(dev. workers.dev)",
+      "purpose": "정적 에셋(SPA), `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class",
+      "freeLimit": "하루 100,000 요청, 호출당 CPU 10 ms. 정적 에셋 요청은 무료"
+    },
+    {
+      "id": "r02",
+      "resource": "D1",
+      "name": "`nabom-log`(운영), `nabom-log-dev`(dev)",
+      "purpose": "better-auth 표, journal, idempotency 기록, projection, 초대, 제보",
+      "freeLimit": "DB당 500 MB, 하루 쓰기 100,000행, 호출당 query 50개, Time Travel 7일"
+    },
+    {
+      "id": "r03",
+      "resource": "R2",
+      "name": "`nabom-log-media`(운영), `nabom-log-media-dev`(dev)",
+      "purpose": "사진, 백업, 제보 스크린샷. 공개하지 않는다",
+      "freeLimit": "10 GB-월, egress 무료"
+    },
+    {
+      "id": "r04",
+      "resource": "Workflows",
+      "name": "`FileFeedback`, `BuildExport`, `ApplyImport`, `RebuildProjections`, `PurgeAccount`",
+      "purpose": "`pending`으로 답한 일을 끝낸다",
+      "freeLimit": "하루 3,000 step, 상태 보존 3일"
+    },
+    {
+      "id": "r05",
+      "resource": "Cron Trigger",
+      "name": "하루 1회",
+      "purpose": "붙이지 않은 업로드 정리, 보존 기간이 지난 idempotency 기록 지우기, 끝나지 않은 작업 행(제보, 내보내기, 가져오기, 계정 삭제) 다시 시작, 주간 백업·재생 비교",
+      "freeLimit": "계정당 5개"
+    },
+    {
+      "id": "r06",
+      "resource": "Secret",
+      "name": "`BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OPERATOR_EMAILS`, `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY`, `LINK_SIGNING_KEY`, `LOG_HASH_KEY`",
+      "purpose": "`OPERATOR_EMAILS`는 이메일이라 설정 파일에 적지 않고 secret으로 넣는다",
+      "freeLimit": "코드 배포가 secret을 건드리지 않는다(`eevee/packages/deploy/README.md`)"
+    },
+    {
+      "id": "r07",
+      "resource": "Var",
+      "name": "`PUBLIC_BASE_URL`, `GITHUB_REPO`, `APP_BUILD`",
+      "purpose": "공개 값만. 운영의 `PUBLIC_BASE_URL`은 `https://nabom.chorok.day`다",
+      "freeLimit": "—"
+    }
+  ],
+  "deployEnvironments": [
+    {
+      "id": "r01",
+      "environment": "로컬",
+      "url": "웹 `http://localhost:5173`, API `http://localhost:5175`",
+      "workerAndD1": "`vp dev`가 띄운 workerd와 로컬 D1 `[INFERENCE: 로컬 D1의 자리는 확인하지 않았다]`. 루트 `.env`를 `apps/api/.dev.vars`로 링크해 읽는다",
+      "webApp": "웹 dev server가 `/v1`과 `/api`를 API(5175)로 proxy한다",
+      "command": "`bun run dev`(API), `bun run dev:web`(웹)"
+    },
+    {
+      "id": "r02",
+      "environment": "dev",
+      "url": "`nabom-log-dev.<subdomain>.workers.dev`",
+      "workerAndD1": "`nabom-log-dev`, D1 `nabom-log-dev`",
+      "webApp": "싣지 않는다. 에셋은 `apps/api/public`뿐이다",
+      "command": "`bun run deploy:dev`"
+    },
+    {
+      "id": "r03",
+      "environment": "운영",
+      "url": "`https://nabom.chorok.day`(custom domain. workers.dev는 끈다)",
+      "workerAndD1": "`nabom-log`, D1 `nabom-log`",
+      "webApp": "`apps/web/dist`. SPA fallback이고 `/v1/*`, `/api/*`, `/mcp`는 Worker가 먼저 받는다",
+      "command": "`bun run deploy:prod`"
+    }
+  ],
+  "structureToFeatures": [
+    {
+      "id": "r01",
+      "structure": "journal + projection",
+      "supportedFeatures": "schedule-status(옮김 흔적, 미룸 취소), cloud-sync, backup-export, backup-restore, 전 기능의 \"모든 변경은 기록\""
+    },
+    {
+      "id": "r02",
+      "structure": "옮김 link와 chain",
+      "supportedFeatures": "schedule-status, someday-list, plan-suggest, growth-stats(다시 챙긴 일)"
+    },
+    {
+      "id": "r03",
+      "structure": "반복 규칙 + 회차 override",
+      "supportedFeatures": "monthly-repeat, schedule-status(회차 하나 미루기)"
+    },
+    {
+      "id": "r04",
+      "structure": "루틴 회차(요일 이력)와 쉬는 기간",
+      "supportedFeatures": "routine-check, routine-manage, extra-sticker, growth-stats(루틴 성취)"
+    },
+    {
+      "id": "r05",
+      "structure": "달력 날짜와 기록 시각의 분리",
+      "supportedFeatures": "전 기능의 소급 기록, growth-stats, month-banner"
+    },
+    {
+      "id": "r06",
+      "structure": "command outbox(Dexie) + idempotency key",
+      "supportedFeatures": "cloud-sync, pwa-install(오프라인에서 적기)"
+    },
+    {
+      "id": "r07",
+      "structure": "port의 spec → 세 표면",
+      "supportedFeatures": "전 기능의 API. journey의 CLI·MCP 운영"
+    },
+    {
+      "id": "r08",
+      "structure": "R2 사진 경로",
+      "supportedFeatures": "day-photo, moments-gallery, calendar-month(사진 표시)"
+    },
+    {
+      "id": "r09",
+      "structure": "`pending` outcome + Workflows",
+      "supportedFeatures": "feedback-report, backup-export, backup-restore"
+    },
+    {
+      "id": "r10",
+      "structure": "better-auth + 초대",
+      "supportedFeatures": "google-login"
+    },
+    {
+      "id": "r11",
+      "structure": "service worker + manifest",
+      "supportedFeatures": "pwa-install"
+    },
+    {
+      "id": "r12",
+      "structure": "메시지 카탈로그 + 금지어 검사",
+      "supportedFeatures": "전 화면의 문구, onboarding-empty"
+    },
+    {
+      "id": "r13",
+      "structure": "`shared/ui`: `react-aria-components`의 동작과 stationery token의 모양",
+      "supportedFeatures": "전 화면의 상호작용"
+    }
+  ],
+  "moduleToStructures": [
+    {
+      "id": "r01",
+      "module": "`schedule`",
+      "canonChange": "schedule-crud, monthly-repeat, schedule-status, someday-list, plan-suggest",
+      "supportingStructure": "journal, 옮김 link, 반복 규칙, outbox"
+    },
+    {
+      "id": "r02",
+      "module": "`routine`",
+      "canonChange": "routine-check, routine-manage, extra-sticker",
+      "supportingStructure": "journal, 루틴 회차, 쉬는 기간"
+    },
+    {
+      "id": "r03",
+      "module": "`record`",
+      "canonChange": "day-mood, day-diary, day-photo, calendar-month, empty-entry-rule",
+      "supportingStructure": "journal, R2 사진 경로"
+    },
+    {
+      "id": "r04",
+      "module": "`insight`",
+      "canonChange": "month-banner, growth-stats, moments-gallery",
+      "supportingStructure": "domain 지표 함수, plugin들이 `InsightSources` slot에 내는 사실"
+    },
+    {
+      "id": "r05",
+      "module": "`data`",
+      "canonChange": "backup-export, backup-restore, onboarding-empty",
+      "supportingStructure": "journal 읽기, `Restorers` slot, `pending` outcome, iCalendar adapter"
+    },
+    {
+      "id": "r06",
+      "module": "`account`",
+      "canonChange": "google-login, cloud-sync",
+      "supportingStructure": "better-auth, 초대, 사람마다의 route(기록이 계정에 묶인다). cloud-sync의 pull은 `data`의 `events.summarize`가, push는 웹의 outbox가 한다(4.6)"
+    },
+    {
+      "id": "r07",
+      "module": "`app`",
+      "canonChange": "pwa-install, feedback-report",
+      "supportingStructure": "service worker, GitHub adapter, Workflows"
+    }
+  ],
+  "effectrumAdoption": [
+    {
+      "id": "r01",
+      "topic": "kernel 계약",
+      "adopted": "Ref, Call, Outcome, Event, Failure, Page 여섯 개의 모양과 보장·비보장",
+      "unverified": "effectrum의 kernel은 초안이다. idempotency 규칙과 event 소비 규칙만 Lean 모델과 Postgres에서 확인됐다(`effectrum/docs/design/kernel.md` \"Checked by the trial\")"
+    },
+    {
+      "id": "r02",
+      "topic": "port 선언",
+      "adopted": "Schema로 쓴 method table 하나에서 service type, 설명, failure 목록이 나온다. 모든 method의 첫 인자는 `Call`. 다르게 가는 것: spec(contract)과 service tag(application)를 나눈다(4.2)",
+      "unverified": "effect 4.1.5에서 compile된 spike다(`effectrum/spikes/module-types`). library는 없다"
+    },
+    {
+      "id": "r03",
+      "topic": "module 종류",
+      "adopted": "domain, adapter, bridge, edge",
+      "unverified": "edge의 type 검사는 설계되지 않았다(`effectrum/docs/design/module.md` \"Edge modules\")"
+    },
+    {
+      "id": "r04",
+      "topic": "조립",
+      "adopted": "앱 코드의 값 하나에 module 목록, profile, 선택, commitment를 적는다. 다르게 가는 것: 고른 목록을 setup으로 떼어 서버·웹·CLI가 함께 읽는다",
+      "unverified": "`defineApp`은 없다(`effectrum/docs/design/composition.md` \"Not verified\")"
+    },
+    {
+      "id": "r05",
+      "topic": "트랜잭션",
+      "adopted": "module 둘에 걸친 트랜잭션은 없다. published port는 스스로 commit한다",
+      "unverified": "Saga는 모델만 있다. 나봄로그 v1은 saga를 쓰지 않는다"
+    }
+  ],
+  "kernelContracts": [
+    {
+      "id": "r01",
+      "contract": "Ref",
+      "shape": "id는 `<prefix>_<UUIDv7>`. `EntityRef { kind, id, route }`. `route`는 그 기록의 주인(사람)이다",
+      "guarantees": "id와 route는 바뀌지 않는다. 순서와 원자성은 한 route 안에서 성립한다",
+      "nonGuarantees": "route 사이의 순서"
+    },
+    {
+      "id": "r02",
+      "contract": "Call",
+      "shape": "`{ principal, requestId, idempotencyKey? }`. published port의 모든 method가 첫 인자로 받는다. key는 UUIDv7이고, Workflow가 만든 key만 그 뒤에 `/<suffix>`가 붙는다(4.2)",
+      "guarantees": "같은 principal·port·method·key의 command가 commit됐으면 저장된 결과를 돌려준다. 같은 key에 다른 입력은 거절한다. 보존 기간이 지난 key는 다시 실행하지 않고 거절한다",
+      "nonGuarantees": "역할·권한은 principal에 없다. `Authorizer`가 정한다"
+    },
+    {
+      "id": "r03",
+      "contract": "Outcome",
+      "shape": "`done(value)` 또는 `pending(handle)`",
+      "guarantees": "handle은 보존 기간 동안 읽힌다",
+      "nonGuarantees": "끝나는 시각"
+    },
+    {
+      "id": "r04",
+      "contract": "Event",
+      "shape": "`{ id, type, subject: EntityRef, occurredAt, recordedAt, actor, schemaVersion, data }`. `type`은 `<module>/<Name>`",
+      "guarantees": "command와 같은 트랜잭션에 기록된다. 한 route 안에서 순서가 있다. Schema는 더하기만 한다",
+      "nonGuarantees": "route 사이의 순서"
+    },
+    {
+      "id": "r05",
+      "contract": "Failure",
+      "shape": "code 표 `{ code, condition, retryable, meaning, fix }`와 tagged error → code registry",
+      "guarantees": "예상한 실패는 code 하나에 대응한다. defect는 `INTERNAL`이 되고 원인은 로그에만 남는다",
+      "nonGuarantees": "전송별 status(edge가 정한다)"
+    },
+    {
+      "id": "r06",
+      "contract": "Page",
+      "shape": "`PageRequest { cursor?, limit }`, `Page<A> { items, nextCursor? }`",
+      "guarantees": "cursor는 그것을 만든 query에 묶인다",
+      "nonGuarantees": "정확한 총계"
+    }
+  ],
+  "moduleCatalog": [
+    {
+      "id": "r01",
+      "module": "`schedule`",
+      "kind": "domain",
+      "publishedPort": "`schedule/Schedule`",
+      "needs": "SQL facade, `Authorizer`",
+      "ownedTables": "계획 항목, 반복, 회차 override, 옮김 link"
+    },
+    {
+      "id": "r02",
+      "module": "`routine`",
+      "kind": "domain",
+      "publishedPort": "`routine/Routines`",
+      "needs": "SQL facade, `Authorizer`",
+      "ownedTables": "루틴, 스티커, 쉬는 기간"
+    },
+    {
+      "id": "r03",
+      "module": "`record`",
+      "kind": "domain",
+      "publishedPort": "`record/Days`",
+      "needs": "SQL facade, `Authorizer`, `Blobs`",
+      "ownedTables": "하루 기록, 사진, 감정 목록"
+    },
+    {
+      "id": "r04",
+      "module": "`insight`",
+      "kind": "domain",
+      "publishedPort": "`insight/Insight`",
+      "needs": "`InsightSources` slot(연다)",
+      "ownedTables": "없음"
+    },
+    {
+      "id": "r05",
+      "module": "`data`",
+      "kind": "domain",
+      "publishedPort": "`data/Data`(내보내기, 가져오기, 동기화의 `events.summarize`)",
+      "needs": "`JournalReader`(한 사람의 head와 `seq` 범위 읽기), `Restorers` slot(연다), `Blobs`, `Jobs`, `data/CalendarWriter`",
+      "ownedTables": "내보내기·가져오기 작업"
+    },
+    {
+      "id": "r06",
+      "module": "`account`",
+      "kind": "domain",
+      "publishedPort": "`account/Account`, kernel의 `Authenticator`·`Authorizer`",
+      "needs": "SQL facade, `account/Sessions`",
+      "ownedTables": "초대, 프로필"
+    },
+    {
+      "id": "r07",
+      "module": "`app`",
+      "kind": "domain",
+      "publishedPort": "`app/App`",
+      "needs": "SQL facade, `Blobs`, `Jobs`, `app/IssueTracker`",
+      "ownedTables": "제보"
+    },
+    {
+      "id": "r08",
+      "module": "`sql-d1`",
+      "kind": "adapter(platform)",
+      "publishedPort": "SQL client(읽기는 `drizzle-orm/effect-d1`, 원자적 쓰기는 `@effect/sql-d1`의 `D1Client.batch`), `JournalReader`",
+      "needs": "D1 binding",
+      "ownedTables": "—"
+    },
+    {
+      "id": "r09",
+      "module": "`blobs-r2`",
+      "kind": "adapter(platform)",
+      "publishedPort": "`Blobs`",
+      "needs": "R2 binding",
+      "ownedTables": "—"
+    },
+    {
+      "id": "r10",
+      "module": "`runtime-cloudflare`",
+      "kind": "adapter(platform)",
+      "publishedPort": "`Jobs`, `Scheduler`",
+      "needs": "Workflows binding, Cron",
+      "ownedTables": "—"
+    },
+    {
+      "id": "r11",
+      "module": "`account-better-auth`",
+      "kind": "adapter(`account`을 섬김)",
+      "publishedPort": "`account/Sessions`",
+      "needs": "D1 binding(composition root가 넘긴다. `sql-d1`을 import하지 않는다), 초대 확인 함수",
+      "ownedTables": "`auth_*`"
+    },
+    {
+      "id": "r12",
+      "module": "`app-issues-github`",
+      "kind": "adapter(`app`을 섬김)",
+      "publishedPort": "`app/IssueTracker`",
+      "needs": "fetch",
+      "ownedTables": "—"
+    },
+    {
+      "id": "r13",
+      "module": "`data-ics`",
+      "kind": "adapter(`data`를 섬김)",
+      "publishedPort": "`data/CalendarWriter`",
+      "needs": "—",
+      "ownedTables": "—"
+    },
+    {
+      "id": "r14",
+      "module": "`edge-http`, `edge-mcp`",
+      "kind": "edge",
+      "publishedPort": "—",
+      "needs": "모든 published port, `Authenticator`",
+      "ownedTables": "—"
+    }
+  ],
+  "pluginFields": [
+    {
+      "id": "r01",
+      "field": "`id`, `options`",
+      "pluginProvides": "이름, setup에서 받는 값",
+      "declaredAt": "`application/src/<id>/plugin.ts`. option의 Schema는 contract",
+      "kernelBehavior": "setup의 key와 맞는지 본다"
+    },
+    {
+      "id": "r02",
+      "field": "`ports`",
+      "pluginProvides": "published port의 spec(collection, operation, query registry. 계약의 leaf)과 구현(`prepare`, `body`)",
+      "declaredAt": "spec은 `contract/src/<id>.ts`, 구현은 `application/src/<id>/`",
+      "kernelBehavior": "port wrapper로 감싸 제공한다. edge와 CLI가 spec을 접어 HTTP route, CLI 명령, MCP tool, OpenAPI를 만든다"
+    },
+    {
+      "id": "r03",
+      "field": "`needs`",
+      "pluginProvides": "필요한 하나짜리 port",
+      "declaredAt": "`plugin.ts`",
+      "kernelBehavior": "provider가 정확히 하나인지 본다"
+    },
+    {
+      "id": "r04",
+      "field": "`events`",
+      "pluginProvides": "journal event의 종류와 payload Schema",
+      "declaredAt": "`domain/src/<id>/events.ts`",
+      "kernelBehavior": "event registry에 넣는다. `type`은 `<id>/`로 시작한다"
+    },
+    {
+      "id": "r05",
+      "field": "`projections`",
+      "pluginProvides": "event → 표 변경(`evolve`)",
+      "declaredAt": "규칙은 `domain/src/<id>/`, SQL은 `adapters/src/sql-d1/<id>/`",
+      "kernelBehavior": "commit batch와 재생에서 부른다"
+    },
+    {
+      "id": "r06",
+      "field": "`tables`",
+      "pluginProvides": "소유하는 표의 이름과 사람을 가리키는 열",
+      "declaredAt": "drizzle 정의는 `adapters/src/sql-d1/schema/<id>.ts`",
+      "kernelBehavior": "drizzle의 schema 목록과 migration에 넣는다. 계정 삭제가 지울 범위를 여기서 안다"
+    },
+    {
+      "id": "r07",
+      "field": "`failures`",
+      "pluginProvides": "failure code",
+      "declaredAt": "`contract/src/<id>.ts`",
+      "kernelBehavior": "registry에 넣는다. code → status 표가 빠짐없는지 본다"
+    },
+    {
+      "id": "r08",
+      "field": "`scopes`",
+      "pluginProvides": "동기화 scope, event → scope 대응",
+      "declaredAt": "`contract/src/<id>.ts`",
+      "kernelBehavior": "`events.summarize`가 쓴다"
+    },
+    {
+      "id": "r09",
+      "field": "`jobs`",
+      "pluginProvides": "Workflow와 주기 일",
+      "declaredAt": "`application/src/<id>/jobs/`",
+      "kernelBehavior": "`Jobs`와 `Scheduler`에 건다"
+    },
+    {
+      "id": "r10",
+      "field": "`slots`, `contributes`",
+      "pluginProvides": "여는 slot, 다른 slot에 내는 것",
+      "declaredAt": "slot의 type은 `application/src/ports`",
+      "kernelBehavior": "slot마다 낸 것을 모아 service 하나로 제공한다"
+    },
+    {
+      "id": "r11",
+      "field": "웹 plugin",
+      "pluginProvides": "화면(route), 탭, 하루 sheet의 구역, 달력의 층, 메시지 namespace",
+      "declaredAt": "`apps/web/src/app/plugins.ts`와 그 subject의 FSD slice",
+      "kernelBehavior": "route tree와 화면의 slot을 채운다"
+    }
+  ],
+  "pluginSlots": [
+    {
+      "id": "r01",
+      "slot": "`InsightSources`",
+      "host": "`insight`",
+      "providerPlugin": "`schedule`, `routine`, `record`",
+      "contribution": "기간의 사실: 계획과 결과, 스티커, 하루에 남은 기록. 지표 함수는 사실의 종류만 알고 plugin을 모른다"
+    },
+    {
+      "id": "r02",
+      "slot": "`Restorers`",
+      "host": "`data`",
+      "providerPlugin": "`schedule`, `routine`, `record`",
+      "contribution": "번들에서 자기 event를 다시 넣는 `restore` command"
+    },
+    {
+      "id": "r03",
+      "slot": "하루 sheet의 구역, 달력의 층",
+      "host": "웹의 `shared/plugin`",
+      "providerPlugin": "각 웹 plugin",
+      "contribution": "화면 조각"
+    }
+  ],
+  "pluginCapabilities": [
+    {
+      "id": "r01",
+      "plugin": "`account`",
+      "removable": "못 끈다. kernel이 요구하는 `Authenticator`·`Authorizer`를 낸다",
+      "port": "`account/Account`",
+      "event": "없음",
+      "tables": "`invites`, 프로필",
+      "backgroundWork": "계정 삭제(`PurgeAccount`)",
+      "slot": "—",
+      "screen": "로그인, 초대(운영자), 설정의 계정"
+    },
+    {
+      "id": "r02",
+      "plugin": "`data`",
+      "removable": "못 끈다. 웹의 동기화가 `events.summarize`를 요구한다",
+      "port": "`data/Data`",
+      "event": "`data/BundleImported`",
+      "tables": "`jobs`",
+      "backgroundWork": "`BuildExport`, `ApplyImport`, 주간 백업, `RebuildProjections`",
+      "slot": "`Restorers`를 연다",
+      "screen": "설정의 내보내기·가져오기, 빈 화면의 가져오기"
+    },
+    {
+      "id": "r03",
+      "plugin": "`schedule`",
+      "removable": "끈다",
+      "port": "`schedule/Schedule`",
+      "event": "`schedule/*`",
+      "tables": "`plan_items`, `series`, `occurrence_overrides`, `move_links`",
+      "backgroundWork": "—",
+      "slot": "두 slot에 낸다",
+      "screen": "하루의 일정, 미룸 sheet, 언젠가, 추천 카드"
+    },
+    {
+      "id": "r04",
+      "plugin": "`routine`",
+      "removable": "끈다",
+      "port": "`routine/Routines`",
+      "event": "`routine/*`",
+      "tables": "`routines`, `stickers`, `rest_periods`",
+      "backgroundWork": "—",
+      "slot": "두 slot에 낸다",
+      "screen": "루틴 줄, 루틴 관리, 쉬는 날"
+    },
+    {
+      "id": "r05",
+      "plugin": "`record`",
+      "removable": "끈다",
+      "port": "`record/Days`",
+      "event": "`record/*`",
+      "tables": "`day_entries`, `photos`, `moods`, `uploads`",
+      "backgroundWork": "붙이지 않은 업로드 정리",
+      "slot": "두 slot에 낸다",
+      "screen": "하루 sheet의 감정·한 줄·일기·사진"
+    },
+    {
+      "id": "r06",
+      "plugin": "`insight`",
+      "removable": "끈다",
+      "port": "`insight/Insight`",
+      "event": "없음",
+      "tables": "없음",
+      "backgroundWork": "—",
+      "slot": "`InsightSources`를 연다",
+      "screen": "달 아래 한 줄, 성장, 순간, 이 달의 한 장"
+    },
+    {
+      "id": "r07",
+      "plugin": "`app`",
+      "removable": "끈다",
+      "port": "`app/App`",
+      "event": "없음",
+      "tables": "`feedback`",
+      "backgroundWork": "`FileFeedback`, 끝나지 않은 제보 다시 시작",
+      "slot": "—",
+      "screen": "설치 안내, 제보, 내가 보낸 제안"
+    }
+  ],
+  "routineDisableEffects": [
+    {
+      "id": "r01",
+      "removedItem": "HTTP `/v1/routines`·`/v1/stickers`·`/v1/rest-periods`, CLI `nabom routine …`·`nabom sticker …`·`nabom rest-period …`, MCP tool `routine`, OpenAPI와 `/v1/operations`의 그 항목",
+      "how": "접을 spec이 없다. 생성물을 다시 만든다"
+    },
+    {
+      "id": "r02",
+      "removedItem": "`routine/*` event",
+      "how": "새로 쓰이지 않는다. 이미 쓴 event는 journal에 남고 내보내기에 담긴다. 접지 않는다(4.3)"
+    },
+    {
+      "id": "r03",
+      "removedItem": "`routines`, `stickers`, `rest_periods` 표",
+      "how": "갱신되지 않는다. 지우지 않는다(migration은 더하기만 한다). 처음부터 꺼져 있었으면 표가 없다"
+    },
+    {
+      "id": "r04",
+      "removedItem": "달력의 루틴 스티커, 보너스 `more`, 루틴 성취",
+      "how": "`InsightSources`에 `routine`이 내는 사실이 없다. `insight`의 코드는 바뀌지 않는다"
+    },
+    {
+      "id": "r05",
+      "removedItem": "루틴 줄, 루틴 관리, 쉬는 날 화면",
+      "how": "웹 plugin이 없다. 달력과 하루 sheet의 slot에서 그 조각이 빠진다"
+    },
+    {
+      "id": "r06",
+      "removedItem": "동기화 scope `routine:*`",
+      "how": "`events.summarize`가 내지 않는다"
+    },
+    {
+      "id": "r07",
+      "removedItem": "가져오기",
+      "how": "`Restorers`에 `routine`이 없다. 번들의 routine event는 미리보기에서 \"들어오지 않는 기록\"으로 세고 건너뛴다"
+    },
+    {
+      "id": "r08",
+      "removedItem": "canon",
+      "how": "routine-check, routine-manage, extra-sticker가 이 제품에 없다"
+    }
+  ],
+  "operationHttpMap": [
+    {
+      "id": "r01",
+      "operation": "`list`",
+      "http": "`GET /v1/{collection}?limit=…&cursor=…`. 조건이 있으면 `QUERY`에 같은 URL과 body `{ where, sort, include }`. 답은 둘 다 `{ items, nextCursor? }`"
+    },
+    {
+      "id": "r02",
+      "operation": "`get`",
+      "http": "`GET /v1/{collection}/{id}`"
+    },
+    {
+      "id": "r03",
+      "operation": "`create`, `update`, `delete`",
+      "http": "`POST /v1/{collection}`, `PATCH`와 `DELETE /v1/{collection}/{id}`"
+    },
+    {
+      "id": "r04",
+      "operation": "읽는 action",
+      "http": "body가 있으면 `QUERY /v1/{collection}/{verb}`나 `…/{id}/{verb}`, 없으면 `GET`"
+    },
+    {
+      "id": "r05",
+      "operation": "바꾸는 action",
+      "http": "같은 경로에 `POST`"
+    },
+    {
+      "id": "r06",
+      "operation": "resource가 없는 operation",
+      "http": "뿌리에 둔다: `GET /v1/whoami`, `GET /v1/status`, `QUERY /v1/insights`"
+    }
+  ],
+  "surfaceMapping": [
+    {
+      "id": "r01",
+      "aspect": "이름",
+      "http": "위 표. plugin 이름은 경로에 없다",
+      "cli": "`nabom <noun> <verb>`. 명사는 단수(`nabom plan-item move`)",
+      "mcp": "plugin마다 tool 하나. `{ op: \"plan-items.move\", args }`"
+    },
+    {
+      "id": "r02",
+      "aspect": "item의 id",
+      "http": "경로의 `{id}`",
+      "cli": "operand",
+      "mcp": "`args.id`"
+    },
+    {
+      "id": "r03",
+      "aspect": "조건(`where`, `sort`, `include`)",
+      "http": "QUERY의 JSON body",
+      "cli": "`--filter`, `--sort`, `--include` 또는 `--input` 문서",
+      "mcp": "`args`의 같은 필드"
+    },
+    {
+      "id": "r04",
+      "aspect": "`limit`, `cursor`",
+      "http": "URL parameter. body에 넣지 않는다",
+      "cli": "`--limit`, `--cursor`. `--input`에 넣지 않는다",
+      "mcp": "`args.limit`, `args.cursor`"
+    },
+    {
+      "id": "r05",
+      "aspect": "쓰기의 입력과 key",
+      "http": "JSON body. `Idempotency-Key` header",
+      "cli": "option·operand 또는 `--input`. `--operation`",
+      "mcp": "`args`. `args.idempotencyKey`"
+    },
+    {
+      "id": "r06",
+      "aspect": "출력",
+      "http": "`{ ok, data, meta }`. `meta`는 `requestId`, `schemaVersion`, `next?`, `warnings?`. 목록의 `data`는 `{ items, nextCursor? }`",
+      "cli": "atip envelope 그대로(`contract: \"atip/1\"`, `contractVersion: \"1.6\"`). 다음 page는 `meta.page.nextCursor`",
+      "mcp": "HTTP와 같은 문서"
+    },
+    {
+      "id": "r07",
+      "aspect": "발견",
+      "http": "`/v1/openapi.json`, `/v1/operations`. QUERY 응답의 `Accept-Query`",
+      "cli": "`nabom schema --json`",
+      "mcp": "`server/discover`, `tools/list`"
+    },
+    {
+      "id": "r08",
+      "aspect": "검사",
+      "http": "생성한 OpenAPI와 체크인된 파일 대조",
+      "cli": "`atip check --level L1 --contract 1.6`, 생성한 `docs/cli/nabom.cli.json` 대조",
+      "mcp": "같은 spec의 fold라 두 번째 schema가 없다"
+    }
+  ],
+  "pluginCollections": [
+    {
+      "id": "r01",
+      "plugin": "`schedule`",
+      "collectionsAndOperations": "`plan-items`, `plan-series`, `occurrences`(`/v1/plan-series/{id}/occurrences/{date}`)"
+    },
+    {
+      "id": "r02",
+      "plugin": "`routine`",
+      "collectionsAndOperations": "`routines`, `stickers`, `rest-periods`"
+    },
+    {
+      "id": "r03",
+      "plugin": "`record`",
+      "collectionsAndOperations": "`days`, `photos`, `moods`"
+    },
+    {
+      "id": "r04",
+      "plugin": "`insight`",
+      "collectionsAndOperations": "없음. 뿌리의 `QUERY /v1/insights`"
+    },
+    {
+      "id": "r05",
+      "plugin": "`data`",
+      "collectionsAndOperations": "`events`(동기화의 `summarize`), `exports`, `imports`"
+    },
+    {
+      "id": "r06",
+      "plugin": "`account`",
+      "collectionsAndOperations": "`members`, `invites`, 뿌리의 `GET /v1/whoami`"
+    },
+    {
+      "id": "r07",
+      "plugin": "`app`",
+      "collectionsAndOperations": "`feedback-reports`, 뿌리의 `GET /v1/status`"
+    }
+  ],
+  "failureCodeMap": [
+    {
+      "id": "r01",
+      "effectrumCode": "`invalid_input`",
+      "nabomCode": "`INPUT_INVALID`(400. idempotency key의 형식과 앞선 시각도 여기다), `QUERY_INVALID`(읽기의 조건. 422)",
+      "http": "400, 422",
+      "outboxAction": "반영하지 못한 기록으로 옮긴다. 읽기는 outbox에 없다"
+    },
+    {
+      "id": "r02",
+      "effectrumCode": "`unauthenticated`",
+      "nabomCode": "`AUTH_REQUIRED`, `AUTH_EXPIRED`",
+      "http": "401",
+      "outboxAction": "멈추고 로그인으로 보낸다. 버리지 않는다"
+    },
+    {
+      "id": "r03",
+      "effectrumCode": "`forbidden`",
+      "nabomCode": "`ACCESS_DENIED`, `MEMBER_DENIED`",
+      "http": "403",
+      "outboxAction": "멈춘다"
+    },
+    {
+      "id": "r04",
+      "effectrumCode": "`not_found`",
+      "nabomCode": "`<SUBJECT>_NOT_FOUND`",
+      "http": "404",
+      "outboxAction": "반영하지 못한 기록으로 옮긴다"
+    },
+    {
+      "id": "r05",
+      "effectrumCode": "`conflict`",
+      "nabomCode": "`<SUBJECT>_CONFLICT`",
+      "http": "409",
+      "outboxAction": "반영하지 못한 기록으로 옮기고 조회를 다시 읽는다"
+    },
+    {
+      "id": "r06",
+      "effectrumCode": "`idempotency_mismatch`",
+      "nabomCode": "`OPERATION_REUSED`(atip core)",
+      "http": "409",
+      "outboxAction": "반영하지 못한 기록으로 옮긴다"
+    },
+    {
+      "id": "r07",
+      "effectrumCode": "(없음)",
+      "nabomCode": "`OPERATION_EXPIRED`(보존 기간이 지난 key. condition `EXPIRED`)",
+      "http": "409",
+      "outboxAction": "반영하지 못한 기록으로 옮긴다. 같은 key로 다시 보내지 않는다. 다시 하려면 본인이 새 command로 한다"
+    },
+    {
+      "id": "r08",
+      "effectrumCode": "`rate_limited`, `unavailable`",
+      "nabomCode": "`<SUBJECT>_UNAVAILABLE`(일시 장애. `FEEDBACK_UNAVAILABLE`도 여기다)",
+      "http": "503 + `Retry-After`",
+      "outboxAction": "그대로 두고 다시 보낸다"
+    },
+    {
+      "id": "r09",
+      "effectrumCode": "(없음)",
+      "nabomCode": "`FEEDBACK_COUNT_TOO_LARGE`(한 사람이 하루에 제보 100건을 넘김. 하루는 프로필 시간대의 달력 하루. condition `TOO_LARGE`, retryable 아님)",
+      "http": "429. `Retry-After`를 싣지 않는다",
+      "outboxAction": "반영하지 못한 기록으로 옮긴다. 다시 보내지 않는다"
+    },
+    {
+      "id": "r10",
+      "effectrumCode": "`outcome_unknown`",
+      "nabomCode": "`STORE_FAILED`(retryable)",
+      "http": "500",
+      "outboxAction": "같은 key로 다시 보낸다. 서버가 한 번만 적용한다"
+    },
+    {
+      "id": "r11",
+      "effectrumCode": "`internal`",
+      "nabomCode": "`INTERNAL`",
+      "http": "500",
+      "outboxAction": "그대로 둔다"
+    },
+    {
+      "id": "r12",
+      "effectrumCode": "(없음)",
+      "nabomCode": "`CLIENT_UNSUPPORTED`",
+      "http": "422",
+      "outboxAction": "멈추고 앱 갱신을 안내한다"
+    }
+  ],
+  "idempotencyRules": [
+    {
+      "id": "r01",
+      "item": "누가 만드나",
+      "rule": "command를 만드는 쪽(웹의 outbox, CLI, agent)이 command마다 하나를 만들고 재시도에 그대로 쓴다. 서버가 대신 만들지 않는다",
+      "onViolation": "—"
+    },
+    {
+      "id": "r02",
+      "item": "형식",
+      "rule": "UUIDv7(RFC 9562 `[기억]`)의 소문자 36자. contract의 Schema `IdempotencyKey` 하나가 세 표면에서 검사한다",
+      "onViolation": "없거나 형식이 아니면 `INPUT_INVALID`(400). `field`는 `Idempotency-Key`, `--operation`, `/idempotencyKey`"
+    },
+    {
+      "id": "r03",
+      "item": "앞선 시각",
+      "rule": "key의 앞 48 bit가 만든 시각(ms)이다. port wrapper가 `Clock`과 견준다. 서버보다 24시간 넘게 앞서면 받지 않는다",
+      "onViolation": "`INPUT_INVALID`(400). hint가 기기의 시각을 확인하라고 말한다"
+    },
+    {
+      "id": "r04",
+      "item": "만료",
+      "rule": "저장된 기록이 없고 key의 시각이 89일보다 오래됐으면 실행하지 않는다",
+      "onViolation": "`OPERATION_EXPIRED`(409). 같은 key로 다시 보내지 않는다"
+    },
+    {
+      "id": "r05",
+      "item": "보존",
+      "rule": "기록은 commit부터 90일 둔다. Cron이 지난 것을 지운다(4.5)",
+      "onViolation": "—"
+    },
+    {
+      "id": "r06",
+      "item": "내부 key",
+      "rule": "Workflow의 step은 `<UUIDv7>/<suffix>`를 쓴다(작업 id의 UUIDv7과 step 이름. 가져오기는 `imports.apply`의 key와 plugin id). 표면은 suffix가 붙은 key를 받지 않는다. 시각은 앞 36자에서 읽는다",
+      "onViolation": "표면에서 오면 `INPUT_INVALID`"
+    }
+  ],
+  "journalGuarantees": [
+    {
+      "id": "r01",
+      "item": "순서",
+      "guarantee": "사람별 `seq` 전순서. command 하나가 낸 event는 연속한 `seq`를 받는다"
+    },
+    {
+      "id": "r02",
+      "item": "원자성",
+      "guarantee": "command 하나의 event, idempotency 기록, projection 변경이 D1 batch 하나에 들어간다. D1의 batch는 트랜잭션이다 `[확인: https://developers.cloudflare.com/d1/worker-api/d1-database/]`"
+    },
+    {
+      "id": "r03",
+      "item": "불변",
+      "guarantee": "쓴 event는 바뀌지 않는다. DB trigger가 `UPDATE`와 `DELETE`를 막는다. 예외는 둘이고 둘 다 표에 남긴 표식이 있어야 통과한다: \"완전히 지우기\"가 payload를 비우는 `UPDATE`, 계정 삭제가 그 사람의 행을 지우는 `DELETE`([0004](adr/0004-journal-and-projections.md))"
+    },
+    {
+      "id": "r04",
+      "item": "버전",
+      "guarantee": "`schemaVersion` 정수. 필드는 더하기만 한다. 뜻이 바뀌면 새 `type`을 만든다"
+    },
+    {
+      "id": "r05",
+      "item": "재현",
+      "guarantee": "module마다 \"쓰기 때 적용한 projection = journal 전체를 접은 projection\" test가 있다. 주 1회 실제 data로도 비교한다"
+    }
+  ],
+  "eventReactions": [
+    {
+      "id": "r01",
+      "fact": "journal event",
+      "reaction": "그 plugin의 projection",
+      "subscription": "같은 commit batch",
+      "deliveryAndOrder": "정확히 한 번, `seq` 순",
+      "onFailure": "command 전체가 되돌아간다"
+    },
+    {
+      "id": "r02",
+      "fact": "journal event",
+      "reaction": "다른 기기의 화면",
+      "subscription": "`QUERY /v1/events/summarize`를 기기가 당긴다(마지막으로 본 `seq` 뒤를 scope로 묶은 것). event → scope 대응은 plugin의 `scopes`",
+      "deliveryAndOrder": "at-least-once. 같은 scope를 다시 읽어도 해가 없다",
+      "onFailure": "다음에 당길 때"
+    },
+    {
+      "id": "r03",
+      "fact": "journal event",
+      "reaction": "내보내기, 주간 백업",
+      "subscription": "`JournalReader`로 `seq` 범위를 읽는다",
+      "deliveryAndOrder": "`seq` 순",
+      "onFailure": "Workflow가 다시 한다"
+    },
+    {
+      "id": "r04",
+      "fact": "journal event",
+      "reaction": "재생 비교, `RebuildProjections`",
+      "subscription": "처음부터 다시 접는다",
+      "deliveryAndOrder": "`seq` 순",
+      "onFailure": "Workflow가 다시 한다. 켠 plugin의 모르는 `type`이면 멈춘다"
+    },
+    {
+      "id": "r05",
+      "fact": "journal event",
+      "reaction": "기기의 낙관적 화면",
+      "subscription": "같은 `evolve`를 기기에서 돈다",
+      "deliveryAndOrder": "—",
+      "onFailure": "서버의 답으로 덮는다"
+    },
+    {
+      "id": "r06",
+      "fact": "제보 행",
+      "reaction": "`FileFeedback` → GitHub issue",
+      "subscription": "command가 행을 commit한 뒤 `Jobs.start`. 시작을 놓치면 Cron이 끝나지 않은 행을 다시 시작한다",
+      "deliveryAndOrder": "at-least-once. marker로 한 번만 만든다",
+      "onFailure": "Workflow가 다시 한다. 그래도 안 되면 하루 뒤 Cron"
+    },
+    {
+      "id": "r07",
+      "fact": "내보내기·가져오기·계정 삭제의 작업 행",
+      "reaction": "`BuildExport`, 가져오기 적용, `PurgeAccount`",
+      "subscription": "같다",
+      "deliveryAndOrder": "at-least-once. step마다 idempotency key",
+      "onFailure": "같다"
+    },
+    {
+      "id": "r08",
+      "fact": "업로드 행",
+      "reaction": "붙이지 않은 업로드 정리",
+      "subscription": "Cron이 행을 읽는다",
+      "deliveryAndOrder": "—",
+      "onFailure": "다음 날"
+    }
+  ],
+  "domainAggregates": [
+    {
+      "id": "r01",
+      "context": "`schedule`",
+      "aggregate": "옮김 chain. 옮기지 않은 항목은 길이 1인 chain이다",
+      "key": "`chainRoot`",
+      "invariants": "열린 항목은 끝 하나다. 끝만 함이나 안함이 된다. 미룸 취소는 끝이 안함일 때 chain 전체를 되돌린다. 한 chain은 분모에 한 번만 들어간다",
+      "externalReads": "뿌리가 회차면 그 반복"
+    },
+    {
+      "id": "r02",
+      "context": "`schedule`",
+      "aggregate": "반복(규칙과 회차 override)",
+      "key": "`seriesId`",
+      "invariants": "override의 키는 규칙이 만든 원래 날짜다. 한 회차에 결과는 하나다. 제외한 회차에는 결과도 옮김도 없다. 규칙을 바꿔도 기록된 override는 남는다",
+      "externalReads": "—"
+    },
+    {
+      "id": "r03",
+      "context": "`routine`",
+      "aggregate": "루틴 목록(사람마다 하나)",
+      "key": "사람",
+      "invariants": "이름은 8자 이하다. 순서는 겹치지 않는다. 보관한 루틴의 지난 스티커는 남는다. 요일 변경과 보관은 오늘이나 내일부터만 적용되고 지난 날의 회차는 바뀌지 않는다",
+      "externalReads": "오늘 그 루틴의 스티커"
+    },
+    {
+      "id": "r04",
+      "context": "`routine`",
+      "aggregate": "루틴의 하루",
+      "key": "`(routineId, date)`",
+      "invariants": "스티커는 하나다. 종류는 붙이는 순간에 정해지고 뒤에 바뀌지 않는다: 회차가 있으면 `planned`, 없으면 `more`",
+      "externalReads": "그날에 적용되는 요일, 보관이 시작된 날, 쉬는 기간"
+    },
+    {
+      "id": "r05",
+      "context": "`routine`",
+      "aggregate": "쉬는 기간",
+      "key": "`restId`",
+      "invariants": "`from`은 `to`보다 늦지 않다. 오늘부터만 정하고 스티커가 붙은 날을 포함하지 않는다. 끝을 정하지 않으면 다시 볼 날이 있다. 앱이 스스로 끝내지 않는다",
+      "externalReads": "그 기간의 스티커"
+    },
+    {
+      "id": "r06",
+      "context": "`record`",
+      "aggregate": "하루",
+      "key": "`LocalDate`",
+      "invariants": "대표 감정은 하나다. 사진은 몇 장이든 붙는다. 붙이는 사진은 그 사람이 올린 것이고 한 사진은 한 날에만 붙는다",
+      "externalReads": "감정 목록, 업로드"
+    },
+    {
+      "id": "r07",
+      "context": "`record`",
+      "aggregate": "감정 목록(사람마다 하나)",
+      "key": "사람",
+      "invariants": "감정의 id는 바뀌지 않는다. 숨겨도 지난 기록에서 보인다",
+      "externalReads": "—"
+    },
+    {
+      "id": "r08",
+      "context": "`insight`",
+      "aggregate": "없다(상태가 없다)",
+      "key": "—",
+      "invariants": "같은 사실에서 같은 숫자가 나온다. 한 일이 분모와 보너스에 함께 들지 않는다. 숫자를 저장하지 않고 볼 때마다 계산한다",
+      "externalReads": "`InsightSources`"
+    },
+    {
+      "id": "r09",
+      "context": "`data`",
+      "aggregate": "가져오기 작업",
+      "key": "작업 id",
+      "invariants": "미리보기의 digest와 같을 때만 적용한다. 같은 event id는 한 번만 들어온다",
+      "externalReads": "journal, `Restorers`"
+    },
+    {
+      "id": "r10",
+      "context": "`account`",
+      "aggregate": "초대와 member",
+      "key": "이메일, user id",
+      "invariants": "verified 이메일이 초대에 있거나 `OPERATOR_EMAILS`에 있을 때만 가입한다. 초대도 없고 운영자 목록에도 없으면 다음 요청부터 거절한다(4.7)",
+      "externalReads": "better-auth의 session"
+    },
+    {
+      "id": "r11",
+      "context": "`app`",
+      "aggregate": "제보",
+      "key": "제보 id",
+      "invariants": "제보 하나에 issue 하나다. 사용자에게 보이는 한도는 없고 서버 안전장치만 있다(한 사람 하루 100건. 4.9). 자동 첨부에 자유 글이 없다",
+      "externalReads": "프로필의 시간대"
+    }
+  ],
+  "itemStatusValues": [
+    {
+      "id": "r01",
+      "value": "`LocalDate`",
+      "meaning": "`YYYY-MM-DD`. 시간대 없는 달력 날짜"
+    },
+    {
+      "id": "r02",
+      "value": "`Zone`",
+      "meaning": "IANA 시간대. 프로필의 기본값(`Asia/Seoul`)"
+    },
+    {
+      "id": "r03",
+      "value": "`Instant`",
+      "meaning": "UTC 시각"
+    },
+    {
+      "id": "r04",
+      "value": "`OccurrenceRef`",
+      "meaning": "`{ seriesId, originalDate }`. 회차의 불변 키(iCalendar의 RECURRENCE-ID와 같은 구실)"
+    },
+    {
+      "id": "r05",
+      "value": "`Placement`",
+      "meaning": "`{ kind: \"date\", on }` 또는 `{ kind: \"someday\" }`"
+    }
+  ],
+  "timeFields": [
+    {
+      "id": "r01",
+      "field": "감정",
+      "rule": "하루에 대표 감정 하나. 사람마다 있는 감정 목록의 항목이다"
+    },
+    {
+      "id": "r02",
+      "field": "한 줄, 일기",
+      "rule": "글. 키 입력마다가 아니라 멈춤 1.5초나 닫을 때 command 하나"
+    },
+    {
+      "id": "r03",
+      "field": "사진",
+      "rule": "여러 장. 장수의 한도가 없다(4.8)"
+    }
+  ],
+  "metricDefinitions": [
+    {
+      "id": "r01",
+      "metric": "계획한 일",
+      "definition": "`P`의 크기"
+    },
+    {
+      "id": "r02",
+      "metric": "해냄",
+      "definition": "`P` 중 함의 수"
+    },
+    {
+      "id": "r03",
+      "metric": "완료율",
+      "definition": "해냄 / (해냄 + 안함). 미룬 일은 원래 날짜의 분모에서 빠지고 목적지에서 센다. 언젠가는 어디에도 들어가지 않는다"
+    },
+    {
+      "id": "r04",
+      "metric": "다시 챙긴 일(달 M)",
+      "definition": "`postponed` link가 하나 이상 있는 chain 중 끝 항목이 함이고 `doneOn`이 M에 드는 chain의 수"
+    },
+    {
+      "id": "r05",
+      "metric": "보너스 스티커(달 M)",
+      "definition": "`doneOn`이 M에 드는 `early`의 수 + `on`이 M에 드는 `more`의 수. `P`와 겹치지 않는다"
+    },
+    {
+      "id": "r06",
+      "metric": "루틴 성취",
+      "definition": "`asOf`까지(그날 포함)의 회차 중 `planned` 스티커가 붙은 수 / 같은 범위의 회차 수. 회차는 그날에 적용되던 요일로 센다. 보관한 루틴은 보관 전의 회차까지 센다"
+    },
+    {
+      "id": "r07",
+      "metric": "기록한 날",
+      "definition": "위 규칙을 통과한 날의 수"
+    },
+    {
+      "id": "r08",
+      "metric": "대표 감정",
+      "definition": "최빈값. 감정 기록이 0이면 값도 문구도 없다"
+    }
+  ],
+  "tableGroups": [
+    {
+      "id": "r01",
+      "group": "`auth_*` (user, session, account, verification)",
+      "writer": "better-auth",
+      "drizzleSchema": "better-auth CLI가 생성한 파일(`schema/auth.gen.ts`). 손으로 고치지 않는다",
+      "migration": "`drizzle-kit generate`"
+    },
+    {
+      "id": "r02",
+      "group": "`journal`, `idempotency`, 표식 표 `erasures`와 `purges`",
+      "writer": "port wrapper만. 표식 표는 \"완전히 지우기\"와 계정 삭제만",
+      "drizzleSchema": "손으로 쓴 표 정의. append-only trigger는 사용자 SQL migration",
+      "migration": "`drizzle-kit generate`, trigger는 `generate --custom`"
+    },
+    {
+      "id": "r03",
+      "group": "projection (`plan_items`, `series`, `occurrence_overrides`, `move_links`, `routines`, `stickers`, `rest_periods`, `day_entries`, `photos`, `moods`)",
+      "writer": "각 plugin의 SQL facade",
+      "drizzleSchema": "plugin마다 파일(`schema/<plugin>.ts`). drizzle의 schema 목록은 켠 plugin의 파일이다",
+      "migration": "`drizzle-kit generate`"
+    },
+    {
+      "id": "r04",
+      "group": "운영 표 (`invites`, `feedback`, `uploads`, `jobs`)",
+      "writer": "`account`, `app`, `record`, `data`",
+      "drizzleSchema": "module마다 파일",
+      "migration": "`drizzle-kit generate`"
+    }
+  ],
+  "d1Constraints": [
+    {
+      "id": "r01",
+      "constraint": "문장당 bound parameter",
+      "value": "100",
+      "impact": "한 문장에 넣는 행 수를 제한한다(열 10개면 10행). `ApplyImport`와 `RebuildProjections`가 닿는다"
+    },
+    {
+      "id": "r02",
+      "constraint": "쿼리 시간",
+      "value": "30초(batch 전체)",
+      "impact": "`RebuildProjections`를 chunk로 나눈다"
+    },
+    {
+      "id": "r03",
+      "constraint": "쓰기 행",
+      "value": "무료 하루 100,000. index도 행으로 센다",
+      "impact": "command당 쓰기 행을 index까지 세어 약 15행으로 잡는다(4.12)"
+    },
+    {
+      "id": "r04",
+      "constraint": "행 크기",
+      "value": "2 MB",
+      "impact": "사진은 R2에 있다. 일기 한 편은 닿지 않는다"
+    },
+    {
+      "id": "r05",
+      "constraint": "DB 하나의 처리량",
+      "value": "단일 thread",
+      "impact": "사람 수가 늘면 먼저 닿는 한도가 아니다. 크기가 먼저다(2.4)"
+    }
+  ],
+  "storageComparison": [
+    {
+      "id": "r01",
+      "aspect": "한 command의 원자성",
+      "d1Current": "batch 하나. 읽기는 batch 밖",
+      "neonHyperdrivePlanB": "대화형 트랜잭션과 사람별 advisory lock"
+    },
+    {
+      "id": "r02",
+      "aspect": "append-only",
+      "d1Current": "trigger(안전망)",
+      "neonHyperdrivePlanB": "trigger와 role 권한(경계)"
+    },
+    {
+      "id": "r03",
+      "aspect": "지연과 CPU",
+      "d1Current": "binding 호출. driver가 없다",
+      "neonHyperdrivePlanB": "Worker → Hyperdrive → Neon. APAC region은 싱가포르와 시드니뿐이다. 유휴 5분 뒤 꺼지고 다음 query에 수백 ms가 든다"
+    },
+    {
+      "id": "r04",
+      "aspect": "무료 한도",
+      "d1Current": "DB 500 MB, 쓰기 하루 10만 행",
+      "neonHyperdrivePlanB": "Neon 1 GB와 월 100 CU-hour, Hyperdrive 하루 10만 query"
+    },
+    {
+      "id": "r05",
+      "aspect": "복구",
+      "d1Current": "Time Travel 7일",
+      "neonHyperdrivePlanB": "history 6시간"
+    },
+    {
+      "id": "r06",
+      "aspect": "운영",
+      "d1Current": "Cloudflare 한 곳",
+      "neonHyperdrivePlanB": "두 곳. secret 하나 더"
+    },
+    {
+      "id": "r07",
+      "aspect": "옮길 때 다시 쓰는 것",
+      "d1Current": "—",
+      "neonHyperdrivePlanB": "schema 파일(`sqliteTable` → `pgTable`, JSON 열, 날짜), `sql-d1` adapter를 Postgres adapter로, better-auth의 provider를 `pg`로, journal 옮기기. domain과 application은 그대로다"
+    }
+  ],
+  "syncContracts": [
+    {
+      "id": "r01",
+      "direction": "push",
+      "contract": "outbox가 넣은 순서대로 하나씩 보낸다. 앞 command가 답(성공이나 거절)을 받기 전에 다음을 보내지 않는다. 각 command는 만들 때 정한 idempotency key를 끝까지 쓴다. 여러 개를 한 요청에 싣지 않는다(하루 수백 개라 필요가 없다. 느리다는 측정이 나오면 그때 싣는다)"
+    },
+    {
+      "id": "r02",
+      "direction": "ack",
+      "contract": "성공 envelope의 `meta`에 그 사람의 journal head와 이 command가 건드린 scope가 온다"
+    },
+    {
+      "id": "r03",
+      "direction": "읽기",
+      "contract": "그 사람의 읽기에도 성공 envelope의 `meta.head`가 온다. 서버가 읽기 직전에 읽은 journal head라서, 그 읽기는 head까지의 쓰기를 모두 담는다. 기기는 남겨 둔 읽기를 이 head로 비교하고(시계는 쓰지 않는다), 다시 연 앱은 들은 head보다 뒤처진 읽기만 다시 묻는다"
+    },
+    {
+      "id": "r04",
+      "direction": "pull",
+      "contract": "`QUERY /v1/events/summarize`에 `{ \"where\": { \"seq\": { \"$gt\": <마지막으로 본 seq> } }, \"groupBy\": [\"scope\"] }` → `{ items: [{ scope, count }] }`와 `meta.head`. event의 내용을 내려보내지 않는다. 웹은 scope에 해당하는 query를 다시 읽는다. `events`의 registry는 v1에 이 모양 하나만 허락한다"
+    },
+    {
+      "id": "r05",
+      "direction": "시점",
+      "contract": "앱이 열릴 때, 보일 때, online이 될 때, command 성공 직후. 주기 polling과 WebSocket은 없다"
+    },
+    {
+      "id": "r06",
+      "direction": "scope",
+      "contract": "`schedule:month:YYYY-MM`, `routine:month:YYYY-MM`, `record:month:YYYY-MM`, `schedule:someday`, `routine:list`, `record:moods`, `account:profile`, `app:feedback`"
+    }
+  ],
+  "clientStorageTables": [
+    {
+      "id": "r01",
+      "table": "`outbox`",
+      "stores": "보낼 command(쓴 사람, operation 이름, 입력, idempotency key)",
+      "rule": "넣은 순서로 나간다. `put`은 transaction이 끝난 뒤에만 돌아온다. 로그인한 사람의 DB에 있는 행만 보낸다. 다른 사람은 그 DB를 열지 않는다(4.7의 로그아웃)"
+    },
+    {
+      "id": "r02",
+      "table": "`rejected`",
+      "stores": "거절된 command와 그 failure",
+      "rule": "앱이 오래됐다는 이유로 지우지 않는다. \"반영하지 못한 기록\"으로 또뚱이가 보고 지운다. 로그아웃과 초대 취소에서만 같이 지워진다"
+    },
+    {
+      "id": "r03",
+      "table": "`photos`",
+      "stores": "아직 올리지 못한 사진 bytes",
+      "rule": "올라가면 지운다(4.8)"
+    },
+    {
+      "id": "r04",
+      "table": "`queryCache`",
+      "stores": "TanStack Query의 영속 캐시",
+      "rule": "정본이 아니다. 버려도 된다"
+    }
+  ],
+  "pwaPlatformDiff": [
+    {
+      "id": "r01",
+      "item": "설치",
+      "iosSafari": "공유 → \"홈 화면에 추가\". 설치 event가 없다. iOS 26부터 홈 화면에 추가한 사이트는 web app으로 열린다",
+      "androidChrome": "`beforeinstallprompt`로 자체 설치 버튼을 둘 수 있다",
+      "inNabomLog": "설치 안내만 다르다. Android는 버튼, iOS는 순서 안내"
+    },
+    {
+      "id": "r02",
+      "item": "Background Sync",
+      "iosSafari": "없다",
+      "androidChrome": "있다",
+      "inNabomLog": "어느 쪽에도 쓰지 않는다"
+    },
+    {
+      "id": "r03",
+      "item": "저장소 영속(`persist()`)",
+      "iosSafari": "홈 화면 web app인지 같은 heuristic으로 허락한다",
+      "androidChrome": "사용 이력으로 자동 허락한다",
+      "inNabomLog": "시작할 때 요청한다. `persisted()`의 결과를 제보의 자동 첨부에 넣는다"
+    },
+    {
+      "id": "r04",
+      "item": "저장 한도",
+      "iosSafari": "origin당 디스크의 60%까지",
+      "androidChrome": "같다",
+      "inNabomLog": "가장 큰 것은 올리지 못한 사진이다. 올라가면 지운다"
+    },
+    {
+      "id": "r05",
+      "item": "7일 삭제",
+      "iosSafari": "Safari 탭에만 걸린다. 홈 화면 web app은 자기 사용 일수를 센다",
+      "androidChrome": "해당 없음",
+      "inNabomLog": "설치해서 쓰도록 안내한다"
+    },
+    {
+      "id": "r06",
+      "item": "브라우저와의 저장소",
+      "iosSafari": "홈 화면 앱은 Safari와 분리된 컨테이너다. 추가하는 순간 cookie만 복사된다",
+      "androidChrome": "WebAPK은 Chrome을 껍데기로 쓴다",
+      "inNabomLog": "로그인은 설치한 앱 안에서 확인한다(4.7)"
+    },
+    {
+      "id": "r07",
+      "item": "파일 입력",
+      "iosSafari": "`accept`가 HEIC를 포함하지 않으면 JPEG로 바꿔 넘긴다",
+      "androidChrome": "JPEG가 기본이다",
+      "inNabomLog": "`accept=\"image/jpeg,image/png\"`(4.8)"
+    },
+    {
+      "id": "r08",
+      "item": "백그라운드",
+      "iosSafari": "페이지가 예고 없이 죽을 수 있고 `pagehide`가 오지 않기도 한다",
+      "androidChrome": "—",
+      "inNabomLog": "초안은 닫을 때가 아니라 멈출 때마다 기기에 적는다"
+    }
+  ],
+  "pwaDecisions": [
+    {
+      "id": "r01",
+      "item": "manifest와 icon",
+      "decision": "PNG 192·512·maskable, `apple-touch-icon` 180 PNG. `display: standalone`. manifest를 정적 파일로 둘지 PWA plugin이 만들지는 증분 0에서 정한다",
+      "rationale": "프로토타입 결함 13(blob URL manifest, SVG icon)"
+    },
+    {
+      "id": "r02",
+      "item": "확대",
+      "decision": "`user-scalable=no`를 쓰지 않는다",
+      "rationale": "프로토타입 결함 15"
+    },
+    {
+      "id": "r03",
+      "item": "service worker",
+      "decision": "앱 shell(해시된 정적 파일)과 사진 bytes의 `GET`만 캐시한다. `/v1/*`의 다른 응답은 route로 잡지 않는다",
+      "rationale": "Cache API는 GET만 저장한다. 캐시가 둘이면 어느 것이 최신인지 모른다(4.2)"
+    },
+    {
+      "id": "r04",
+      "item": "저장소",
+      "decision": "`navigator.storage.persist()`를 요청한다",
+      "rationale": "`[확인: https://webkit.org/blog/14403/updates-to-storage-policy/]`"
+    },
+    {
+      "id": "r05",
+      "item": "7일 삭제",
+      "decision": "Safari의 7일 script 저장소 삭제는 Safari 사용 일수로 세고, 홈 화면 web app은 자기 counter를 갖는다",
+      "rationale": "`[확인: https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/]`"
+    },
+    {
+      "id": "r06",
+      "item": "알림",
+      "decision": "없다",
+      "rationale": "`docs/design/decisions.md`의 \"알림\" 결정"
+    },
+    {
+      "id": "r07",
+      "item": "빌드",
+      "decision": "vite-plus 1.8.0, `@cloudflare/vite-plugin` 1.70.1, `vite-plugin-pwa` 2.0.0이 함께 `vp build`를 통과한다",
+      "rationale": "비공개 자료 `05-platform-and-sync` 4.4의 실험"
+    }
+  ],
+  "authDecisions": [
+    {
+      "id": "r01",
+      "item": "DB",
+      "decision": "`account-better-auth`가 composition root에서 받은 D1 binding을 `drizzle-orm/d1`(Promise)로 열어 `@better-auth/drizzle-adapter`의 `drizzleAdapter(db, { provider: \"sqlite\" })`에 넘긴다. 이 instance는 `auth_*` 표만 안다. `sql-d1`의 Effect client와 별개다. better-auth는 `drizzle-orm >=1.0.0-rc.1`을 받는다",
+      "rationale": "https://www.better-auth.com/docs/adapters/drizzle (adapter package 이름), npm `better-auth@1.7.28`의 peerDependencies"
+    },
+    {
+      "id": "r02",
+      "item": "schema",
+      "decision": "better-auth CLI가 생성(`auth generate`), migration은 `drizzle-kit generate`",
+      "rationale": "같은 문서"
+    },
+    {
+      "id": "r03",
+      "item": "Workers",
+      "decision": "`nodejs_compat`(compatibility date 2026-08-04 이후 기본), secret은 `wrangler secret`, client IP는 `cf-connecting-ip`, 뒤 작업은 `waitUntil`. KV는 secondary storage로 쓸 수 없다",
+      "rationale": "https://www.better-auth.com/docs/guides/cloudflare"
+    },
+    {
+      "id": "r04",
+      "item": "base URL",
+      "decision": "`baseURL`을 명시한다. 없으면 Google callback이 어긋난다",
+      "rationale": "https://www.better-auth.com/docs/authentication/google"
+    },
+    {
+      "id": "r05",
+      "item": "초대",
+      "decision": "`databaseHooks.user.create.before`에서 초대 목록에 없거나 `email_verified`가 아니면 거절한다. hook은 composition root가 넘긴 초대 확인 함수(Promise)를 부르고, 그 함수는 entry의 runtime으로 `account` module의 query를 돈다. adapter가 `invites` 표를 직접 읽지 않는다. 예외: `OPERATOR_EMAILS`에 든 인증된 이메일은 초대 없이 가입한다(승인된 brief `.canon/changes/google-login/brief.md`)",
+      "rationale": "https://www.better-auth.com/docs/concepts/database (before hook이 `false`나 `APIError`로 중단)"
+    },
+    {
+      "id": "r06",
+      "item": "초대 취소와 member의 자격",
+      "decision": "매 요청 `Authenticator`가 그 사람의 상태를 본다. 들어올 수 있는 사람은 취소되지 않은 초대로 가입한 사람과 `OPERATOR_EMAILS`에 든 인증된 이메일의 사람이다. 어느 쪽도 아니면 다음 요청부터 `MEMBER_DENIED`다. session cookie cache는 5분 이하",
+      "rationale": "https://www.better-auth.com/docs/concepts/session-management (cookie cache 동안 취소가 늦게 보인다)"
+    },
+    {
+      "id": "r07",
+      "item": "session",
+      "decision": "cookie, 같은 출처. 30일, 쓸 때마다 연장",
+      "rationale": "https://www.better-auth.com/docs/concepts/cookies (Safari ITP 문제는 API가 다른 도메인일 때)"
+    },
+    {
+      "id": "r08",
+      "item": "운영자",
+      "decision": "`OPERATOR_EMAILS`에 든 사람만 초대와 제보 관리 method를 부른다. 목록에서 빠지면 운영자 권한만 잃는다. 초대가 없으면 위 행대로 다음 요청부터 `MEMBER_DENIED`다. `OPERATOR_EMAILS`는 Worker의 secret이다(3.4)",
+      "rationale": "같은 brief"
+    },
+    {
+      "id": "r09",
+      "item": "로그아웃(증분 1)",
+      "decision": "better-auth의 sign-out endpoint로 session을 끝내고 로그인 화면으로 간다. 누르면 먼저 대기 쓰기를 올린다. 모두 올라가면 묻지 않는다. 올리지 못한 쓰기나 거절된 기록이 남으면 그 수와 함께 한 번 묻고, 확인하면 그 사람의 DB와 읽기 캐시와 사진 파일을 모두 지운다. 취소하면 아무것도 지우지 않는다. 초대 취소(403)는 묻지 않고 같이 지운다. 로그인 만료(401)는 읽기만 지우고 쓴 것은 그 사람의 DB에만 남아 그 사람이 다시 로그인하면 올라간다(4.6, ADR 0008 결정 18)",
+      "rationale": "승인된 brief `.canon/changes/google-login/brief.md`, `.canon/changes/cloud-sync/brief.md`, `.canon/changes/offline-cache/brief.md`"
+    },
+    {
+      "id": "r10",
+      "item": "CLI·MCP",
+      "decision": "웹 설정에서 발급한 개인 token. better-auth의 어느 plugin으로 낼지는 구현 때 정한다(bard는 `bearer`를 쓴다)",
+      "rationale": "9장 결정 10"
+    },
+    {
+      "id": "r11",
+      "item": "Google Cloud",
+      "decision": "동의 화면은 External, 게시 상태는 Testing(test user 100명까지). scope는 `openid email profile`뿐",
+      "rationale": "`[확인: https://support.google.com/cloud/answer/15549945]`"
+    }
+  ],
+  "photoStorageEstimates": [
+    {
+      "id": "r01",
+      "dailyPhotos": "1장",
+      "annualGrowth": "0.9 GB",
+      "timeToFreeLimit": "약 11년"
+    },
+    {
+      "id": "r02",
+      "dailyPhotos": "3장",
+      "annualGrowth": "2.6 GB",
+      "timeToFreeLimit": "약 4년"
+    },
+    {
+      "id": "r03",
+      "dailyPhotos": "10장",
+      "annualGrowth": "8.8 GB",
+      "timeToFreeLimit": "약 1년"
+    }
+  ],
+  "photoResizeComparison": [
+    {
+      "id": "r01",
+      "aspect": "원본",
+      "clientResizeCurrent": "서버에 닿지 않는다",
+      "cloudflareImagesPlanB": "Worker가 원본을 받아 Images binding에 넘긴다. 위치 정보가 든 bytes가 서버를 지난다"
+    },
+    {
+      "id": "r02",
+      "aspect": "한도",
+      "clientResizeCurrent": "없다",
+      "cloudflareImagesPlanB": "월 5,000 unique 변환이 무료다. 사진마다 변환 둘이면 월 2,500장이다. 넘으면 과금 없이 새 변환이 오류가 된다"
+    },
+    {
+      "id": "r03",
+      "aspect": "EXIF",
+      "clientResizeCurrent": "다시 인코딩하며 사라지고 서버가 검사한다",
+      "cloudflareImagesPlanB": "binding은 `metadata` parameter를 노출하지 않는다"
+    },
+    {
+      "id": "r04",
+      "aspect": "HEIC",
+      "clientResizeCurrent": "OS가 JPEG로 바꿔 넘긴다",
+      "cloudflareImagesPlanB": "입력으로 받는다"
+    }
+  ],
+  "feedbackPayloadScope": [
+    {
+      "id": "r01",
+      "category": "또뚱이가 쓰는 것",
+      "included": "종류(제안, 불편), 글, 직접 고른 스크린샷(선택)",
+      "excluded": "—"
+    },
+    {
+      "id": "r02",
+      "category": "자동 첨부",
+      "included": "보고 있던 화면의 경로, 앱 build와 계약 버전, 기기 정보(OS 버전, 홈 화면 앱 여부, 화면 크기, 언어, 시간대), 아직 올리지 못한 기록 수, 최근 failure 5개의 code와 request id",
+      "excluded": "일정 제목, 일기, 한 줄, 감정, 사진, 이메일"
+    },
+    {
+      "id": "r03",
+      "category": "보내기 전",
+      "included": "기본 화면에는 함께 가는 정보의 종류와 개수만 보인다. `보낼 내용 보기`를 펼치면 서버로 가는 내용이 그대로 보인다. 화면에 펼쳐 보이는 것과 보내는 것은 같은 값이다(`docs/design/decisions.md`의 \"제안·불편 보내기의 함께 가는 정보\" 결정)",
+      "excluded": "failure code 같은 내부 이름은 펼치기 전의 화면에 나오지 않는다"
+    }
+  ],
+  "backupLayers": [
+    {
+      "id": "r01",
+      "layer": "플랫폼",
+      "what": "D1 Time Travel(DB 전체를 분 단위로 되돌림)",
+      "frequency": "7일(무료) `[확인: https://developers.cloudflare.com/d1/reference/time-travel/]`"
+    },
+    {
+      "id": "r02",
+      "layer": "자체 백업",
+      "what": "주 1회 Cron이 사람마다 journal을 R2 `backups/<owner>/<date>.json`에 쓴다",
+      "frequency": "8주치"
+    },
+    {
+      "id": "r03",
+      "layer": "내보내기",
+      "what": "`POST /v1/exports`가 `pending`으로 답하고 Workflow가 번들을 R2에 만든다. 상태는 `GET /v1/exports/{id}`, 번들은 `GET /v1/exports/{id}/bundle`이다. 사진을 담은 zip은 기기에서 묶는다(Worker CPU를 쓰지 않는다). 가져오기는 `POST /v1/imports`(미리보기)와 `POST /v1/imports/{id}/apply`다",
+      "frequency": "요청할 때"
+    }
+  ],
+  "cloudEventsMapping": [
+    {
+      "id": "r01",
+      "kernelEvent": "—",
+      "cloudEventsAttribute": "`specversion` = `\"1.0\"`",
+      "type": "String"
+    },
+    {
+      "id": "r02",
+      "kernelEvent": "`id`",
+      "cloudEventsAttribute": "`id`",
+      "type": "String"
+    },
+    {
+      "id": "r03",
+      "kernelEvent": "`type`의 module",
+      "cloudEventsAttribute": "`source` = `/nabom-log/<module>`",
+      "type": "URI-reference"
+    },
+    {
+      "id": "r04",
+      "kernelEvent": "`type`",
+      "cloudEventsAttribute": "`type`(그대로. `schedule/ItemMoved`)",
+      "type": "String"
+    },
+    {
+      "id": "r05",
+      "kernelEvent": "`subject.kind`, `subject.id`",
+      "cloudEventsAttribute": "`subject` = `<kind>/<id>`",
+      "type": "String"
+    },
+    {
+      "id": "r06",
+      "kernelEvent": "`subject.route`",
+      "cloudEventsAttribute": "event마다 싣지 않는다. 번들의 `owner` 하나다",
+      "type": "—"
+    },
+    {
+      "id": "r07",
+      "kernelEvent": "`recordedAt`",
+      "cloudEventsAttribute": "`time`",
+      "type": "Timestamp"
+    },
+    {
+      "id": "r08",
+      "kernelEvent": "`data`",
+      "cloudEventsAttribute": "`data`, `datacontenttype` = `application/json`",
+      "type": "—"
+    },
+    {
+      "id": "r09",
+      "kernelEvent": "`seq`",
+      "cloudEventsAttribute": "`nabomseq`",
+      "type": "Integer"
+    },
+    {
+      "id": "r10",
+      "kernelEvent": "`occurredAt`",
+      "cloudEventsAttribute": "`nabomoccurredat`(`YYYY-MM-DD`)",
+      "type": "String"
+    },
+    {
+      "id": "r11",
+      "kernelEvent": "`schemaVersion`",
+      "cloudEventsAttribute": "`nabomschemaversion`",
+      "type": "Integer"
+    },
+    {
+      "id": "r12",
+      "kernelEvent": "`cause`",
+      "cloudEventsAttribute": "`nabomcause`",
+      "type": "String"
+    },
+    {
+      "id": "r13",
+      "kernelEvent": "`actor`",
+      "cloudEventsAttribute": "`nabomactor` = `<kind>/<id>`",
+      "type": "String"
+    }
+  ],
+  "frontendStateOwners": [
+    {
+      "id": "r01",
+      "state": "위치",
+      "owner": "TanStack Router(URL)",
+      "examples": "보는 달, 열린 날짜, 탭, 열린 sheet",
+      "excluded": "초안, 설정"
+    },
+    {
+      "id": "r02",
+      "state": "서버 상태",
+      "owner": "TanStack Query",
+      "examples": "월 보기, 언젠가 목록, 지표, 내 제안. 기기 DB의 `queryCache`에 영속. key는 `[operation, query, page]`",
+      "excluded": "아직 보내지 않은 쓰기"
+    },
+    {
+      "id": "r03",
+      "state": "보내지 않은 쓰기",
+      "owner": "outbox(`shared/outbox`. Dexie의 `outbox`, `rejected`, `photos`)",
+      "examples": "command 대기열, 반영하지 못한 기록, 올리지 못한 사진",
+      "excluded": "조회 결과"
+    },
+    {
+      "id": "r04",
+      "state": "기기의 보기 설정",
+      "owner": "zustand(`shared/prefs` 한 폴더, 동기 setter, 버전 있는 persist key)",
+      "examples": "설치 안내 닫음, 이번 주 추천 카드 닫음, 움직임 줄이기",
+      "excluded": "전이가 있는 값, 서버가 아는 값"
+    },
+    {
+      "id": "r05",
+      "state": "화면 안의 초안과 상호작용",
+      "owner": "jotai(`<slice>/model`의 atom, 화면 `Provider` 범위)",
+      "examples": "일기·한 줄 초안, 미룸 sheet에서 고르는 목적지, 스티커 붙는 움직임의 대기열",
+      "excluded": "새로고침 뒤에도 남아야 하는 값"
+    },
+    {
+      "id": "r06",
+      "state": "한 component의 순간 상태",
+      "owner": "React `useState`",
+      "examples": "popover 열림",
+      "excluded": "두 component가 나누는 값"
+    }
+  ],
+  "loggingScope": [
+    {
+      "id": "r01",
+      "category": "서버 로그",
+      "kept": "request id, operation 이름, 사람의 해시(user id를 `LOG_HASH_KEY`로 HMAC한 앞 8자), failure code, journal `seq`, 걸린 시간, CPU 시간",
+      "notKept": "제목, 일기, 한 줄, 감정, 사진 key, 이메일, cookie, token, 요청 URL(경로의 날짜와 id), `where`의 값"
+    },
+    {
+      "id": "r02",
+      "category": "기기",
+      "kept": "최근 failure 5개의 code와 request id(제보 첨부용, 기기 안에만)",
+      "notKept": "화면 기록, 입력 내용"
+    },
+    {
+      "id": "r03",
+      "category": "밖으로",
+      "kept": "Google: 로그인. GitHub: 제보",
+      "notKept": "분석, 오류 수집 SaaS"
+    }
+  ],
+  "freeTierBudget": [
+    {
+      "id": "r01",
+      "resource": "Worker 요청",
+      "freeLimit": "하루 100,000",
+      "twoUsersEstimate": "하루 약 1,000",
+      "headroom": "100배"
+    },
+    {
+      "id": "r02",
+      "resource": "Worker CPU",
+      "freeLimit": "호출당 10 ms",
+      "twoUsersEstimate": "재지 않았다",
+      "headroom": "**위험**(9장 결정 4)"
+    },
+    {
+      "id": "r03",
+      "resource": "D1 쓰기",
+      "freeLimit": "하루 100,000행. index도 행으로 센다",
+      "twoUsersEstimate": "command 400개 × 약 15행 = 6,000행",
+      "headroom": "약 16배"
+    },
+    {
+      "id": "r04",
+      "resource": "D1 호출당 query",
+      "freeLimit": "50",
+      "twoUsersEstimate": "command당 읽기 3 + batch 1회 = 4. `batch()`는 안의 문장 수와 무관하게 query 1개로 센다",
+      "headroom": "12.5배"
+    },
+    {
+      "id": "r05",
+      "resource": "D1 크기",
+      "freeLimit": "DB당 500 MB",
+      "twoUsersEstimate": "사람당 연 약 70 MB(index와 projection 포함 추정) × 2명 = 연 140 MB",
+      "headroom": "약 3.5년"
+    },
+    {
+      "id": "r06",
+      "resource": "R2",
+      "freeLimit": "10 GB-월",
+      "twoUsersEstimate": "한 사람이 하루 3장이면 연 2.6 GB(4.8의 표)",
+      "headroom": "약 4년"
+    },
+    {
+      "id": "r07",
+      "resource": "Workflows",
+      "freeLimit": "하루 3,000 step",
+      "twoUsersEstimate": "제보 1건에 4 step",
+      "headroom": "충분"
+    },
+    {
+      "id": "r08",
+      "resource": "Workers Logs",
+      "freeLimit": "2026-11-30까지 하루 200,000건, 3일 보존. 2026-12-01부터 하루 0.5 GB 수집, 7일 보존(한도에 닿으면 그날의 수집이 멈춘다)",
+      "twoUsersEstimate": "하루 1,000건, 약 0.5 MB",
+      "headroom": "충분"
+    }
+  ],
+  "checkTools": [
+    {
+      "id": "r01",
+      "layer": "type과 Effect 진단",
+      "tool": "`@effect/tsgo` patch + tsconfig의 language service plugin",
+      "catches": "`floatingEffect`, 서비스 id 형식, domain·application의 전역 시계·난수·fetch·env",
+      "source": "`oqa/tsconfig.json`"
+    },
+    {
+      "id": "r02",
+      "layer": "layer와 의존 방향",
+      "tool": "dependency-cruiser",
+      "catches": "3.3의 표",
+      "source": "`oqa/.dependency-cruiser.cjs`"
+    },
+    {
+      "id": "r03",
+      "layer": "Effect 일반 규칙",
+      "tool": "`tools/arch-check`(팩 없이 직접 구현. 사설 registry에 GitHub Actions가 닿지 못해서다)",
+      "catches": "600줄, cast, tagged error의 tag, entry 밖의 `Effect.run*`과 env, 이유 없는 catch, `Effect.promise`, `JSON.parse`, port method의 `Effect.fn`, 주변 시간, tsconfig의 language service gate",
+      "source": "`pack-effect-ts`의 규칙 13개를 같은 뜻으로 옮겼다"
+    },
+    {
+      "id": "r04",
+      "layer": "이 레포의 규칙",
+      "tool": "`tools/arch-check`",
+      "catches": "route가 URL 규칙을 따르는지(`docs/api/operations.json`), plugin이 자기 이름만 갖는지, 웹 `ui/` 400줄, 한국어 literal, 금지어",
+      "source": "`oqa/tools/arch-check/rules*.ts`"
+    },
+    {
+      "id": "r05",
+      "layer": "CLI 문법",
+      "tool": "`pack-cli-design`, `atip check`",
+      "catches": "동사 목록, option 이름, envelope, exit",
+      "source": "`oqa/.agent-packs.yaml`, `oqa/docs/cli/atip.md`"
+    },
+    {
+      "id": "r06",
+      "layer": "lint와 format",
+      "tool": "`vp lint --deny-warnings`, `vp fmt --check`(oxlint, oxfmt)",
+      "catches": "`vite.config.ts` 한 파일의 `lint { typeAware, typeCheck }`, `fmt`",
+      "source": "`oqa/vite.config.ts`"
+    },
+    {
+      "id": "r07",
+      "layer": "FSD",
+      "tool": "steiger",
+      "catches": "웹의 layer와 slice",
+      "source": "`oqa/docs/agents/architecture-frontend.md`"
+    },
+    {
+      "id": "r08",
+      "layer": "검사의 검사",
+      "tool": "`bun run check:seeded`",
+      "catches": "위 검사마다 위반을 일부러 심어 실제로 실패하는지",
+      "source": "`oqa/tools/seeded-violations.ts`"
+    },
+    {
+      "id": "r09",
+      "layer": "생성물",
+      "tool": "`bun run gen:check`",
+      "catches": "OpenAPI, operation 목록, CLI 문서, auth schema가 생성기 출력과 같은지",
+      "source": "oqa의 후회"
+    }
+  ],
+  "toolchainPins": [
+    {
+      "id": "r01",
+      "item": "TypeScript",
+      "pinned": "7.1.0-beta",
+      "rationale": "dependency-cruiser 18.8+, `@effect/tsgo` 0.73.4, vite-plus 1.8.0이 모두 이 버전을 지원한다. latest인 7.0.2에서는 dependency-cruiser가 native compiler를 쓰지 못한다"
+    },
+    {
+      "id": "r02",
+      "item": "effect와 `@effect/*`",
+      "pinned": "4.1.5",
+      "rationale": "함께 올린다"
+    },
+    {
+      "id": "r03",
+      "item": "`@effect/tsgo`",
+      "pinned": "0.73.4",
+      "rationale": "TypeScript 7.1.0-beta와 Oxlint 1.94까지 지원한다"
+    },
+    {
+      "id": "r04",
+      "item": "vite-plus",
+      "pinned": "1.8.0",
+      "rationale": "oxlint 1.94.0, oxfmt 0.79.0, vitest 5.1.1을 pin한다. 이 셋을 따로 올리지 않는다"
+    },
+    {
+      "id": "r05",
+      "item": "dependency-cruiser",
+      "pinned": "18.9.0",
+      "rationale": "위"
+    },
+    {
+      "id": "r06",
+      "item": "drizzle-orm, drizzle-kit",
+      "pinned": "1.0.0-rc.6",
+      "rationale": "latest인 0.45.4에는 Effect driver가 없다"
+    },
+    {
+      "id": "r07",
+      "item": "better-auth, `@better-auth/drizzle-adapter`",
+      "pinned": "1.7.28",
+      "rationale": "drizzle rc를 peer로 받는다"
+    },
+    {
+      "id": "r08",
+      "item": "`@cloudflare/vite-plugin`, wrangler, miniflare",
+      "pinned": "1.70.1, 4.164.0, 5.20261117.0-beta",
+      "rationale": "셋이 workerd 1.20261117.1 하나를 쓰는 조합이다. vite plugin 1.70.1이 wrangler 4.164.0과 miniflare 5.20261117.0-beta를 정확한 버전으로 의존한다 `[확인: 2026-11-25, npm registry의 manifest]`. wrangler의 latest(4.168.0)는 다른 miniflare를 묶어서 따르지 않는다. miniflare의 `latest` tag(4.x)는 지금의 wrangler가 쓰지 않는다. vite plugin의 2.0은 rc라 쓰지 않는다"
+    },
+    {
+      "id": "r09",
+      "item": "dexie",
+      "pinned": "4.4.7",
+      "rationale": "4.6"
+    }
+  ],
+  "rustCandidates": [
+    {
+      "id": "r01",
+      "candidate": "반복 전개",
+      "size": "한 달 보기에 반복 수십 개 × 31일. 규칙 종류는 `monthly` 하나",
+      "current": "TypeScript",
+      "rationale": "달력 계산 몇 백 번이다 `[INFERENCE]`. 웹도 같은 함수를 쓴다",
+      "moveCondition": "RRULE 전체(RFC 5545)를 지원해야 한다. 그때는 직접 쓰지 않고 검증된 구현을 싣는다"
+    },
+    {
+      "id": "r02",
+      "candidate": "지표",
+      "size": "한 달 수백 행, 한 해 수천 행",
+      "current": "TypeScript",
+      "rationale": "세기와 나누기다. offline의 웹에서도 돈다",
+      "moveCondition": "증분 6에서 잰 계산 시간이 요청 CPU 한도(10 ms)의 반을 넘는다. 여러 해의 통계나 검색을 기기에서 한다"
+    },
+    {
+      "id": "r03",
+      "candidate": "projection 재생",
+      "size": "한 사람 한 해 약 7만 event",
+      "current": "TypeScript",
+      "rationale": "주 1회 Workflow가 나눠서 돈다. 시간은 계산보다 D1 읽기와 쓰기가 쓴다 `[INFERENCE]`",
+      "moveCondition": "한 step(무료 CPU 10 ms)에 접는 event 수가 적어 재생이 하루 3,000 step 안에 끝나지 않는다"
+    },
+    {
+      "id": "r04",
+      "candidate": "사진 줄이기와 EXIF",
+      "size": "사진 한 장씩",
+      "current": "기기의 `createImageBitmap`과 canvas(브라우저의 구현)",
+      "rationale": "서버 CPU를 쓰지 않는다(4.8)",
+      "moveCondition": "두 플랫폼 가운데 하나에서 방향이나 큰 사진을 다루지 못해 codec을 직접 실어야 한다. 그 전에 Cloudflare Images(4.8의 B안)와 견준다"
+    },
+    {
+      "id": "r05",
+      "candidate": "SHA-256, HMAC",
+      "size": "—",
+      "current": "WebCrypto",
+      "rationale": "이미 runtime의 구현이다",
+      "moveCondition": "—"
+    },
+    {
+      "id": "r06",
+      "candidate": "CLI 문법 검사",
+      "size": "—",
+      "current": "Rust(`atip check`)",
+      "rationale": "journey의 Rust 도구를 CI에서 부른다",
+      "moveCondition": "—"
+    }
+  ],
+  "internalPrecedents": [
+    {
+      "id": "r01",
+      "convention": "계약 정의 위치",
+      "inheritedForm": "동작을 한 번 선언하고 표면은 그 fold",
+      "sourceFile": "`kino/packages/contract/src/operations/{spec,catalog,table}.ts`, `apps/kino/src/{operations,http,mcp,app-layer}.ts`, `forca/crates/forca-cli/src/{cli,schema,mcp,docargs}.rs`, `atip/approaches/typescript.md` 3장",
+      "nabomDifference": "선언의 자리가 effectrum식 port의 spec이다. kino의 콜론 경로(`POST …:query`), operation마다의 MCP tool, stdio MCP는 따르지 않는다([0003](adr/0003-one-declaration-three-surfaces.md))"
+    },
+    {
+      "id": "r02",
+      "convention": "URL과 method",
+      "inheritedForm": "`/v1/{collection}`, 다섯 표준 연산, slash 뒤의 동사, 읽기는 `GET`·`QUERY`",
+      "sourceFile": "팀 URL 규칙 `…/agent-memory/2026-11-19-url-design/05-rules.md`",
+      "nabomDifference": "같다"
+    },
+    {
+      "id": "r03",
+      "convention": "읽기 query",
+      "inheritedForm": "MongoDB 규격의 `where`, collection별 registry, server와 client가 같은 parser",
+      "sourceFile": "`oqa/packages/contract/src/{query,query-collections}.ts`, `kino/packages/contract/src/query.ts`",
+      "nabomDifference": "HTTP에서는 QUERY의 body다. oqa의 GET + 문자열 filter와 kino의 `POST …:query`는 팀 규칙 이전의 것이다"
+    },
+    {
+      "id": "r04",
+      "convention": "envelope",
+      "inheritedForm": "`{ ok, data, meta }`, 없는 값은 생략, code는 `<SUBJECT>_<CONDITION>`",
+      "sourceFile": "`atip/spec/atip-1.md` 6–7장, `atip/schema/{envelope,error}.schema.json`, `agent-memory/README.md`의 API 절, `agent-memory/src/http/errors.ts`",
+      "nabomDifference": "CLI는 atip 그대로, HTTP는 agent-memory의 모양"
+    },
+    {
+      "id": "r05",
+      "convention": "atip library",
+      "inheritedForm": "`@journeykit/atip`를 npm에서 정확한 버전으로. 복사본을 두지 않는다",
+      "sourceFile": "`oqa/docs/cli/atip.md`, `oqa/.dependency-cruiser.cjs`의 `atip-validate-in-tests-only`",
+      "nabomDifference": "같다"
+    },
+    {
+      "id": "r06",
+      "convention": "package 경계",
+      "inheritedForm": "layer package와 composition root",
+      "sourceFile": "`oqa/docs/agents/architecture-backend.md` 1절, `oqa/.agent-packs.yaml`의 `layers`",
+      "nabomDifference": "`telemetry` 대신 `kernel`. composition root가 Worker entry"
+    },
+    {
+      "id": "r07",
+      "convention": "kernel과 plugin",
+      "inheritedForm": "kernel 계약, port 선언, module 종류, app 정의, profile",
+      "sourceFile": "`effectrum/docs/design/{kernel,module,composition,scale,vocabulary}.md`",
+      "nabomDifference": "library가 없어 모양만 따른다. plugin을 setup에서 고르는 방식은 better-auth를 따른다(4.1)"
+    },
+    {
+      "id": "r08",
+      "convention": "Effect 결정",
+      "inheritedForm": "`Schema.TaggedError`, port는 application이 모양만 선언, layer 이름 `<Port><Impl>`, `Effect.fn`, `Clock`, 이유 주석 없는 catch 금지",
+      "sourceFile": "`oqa/docs/agents/architecture-backend.md` 2절",
+      "nabomDifference": "같다"
+    },
+    {
+      "id": "r09",
+      "convention": "domain은 값으로 거절",
+      "inheritedForm": "domain은 `Effect`를 돌려주지 않고 `Result`를 쓴다",
+      "sourceFile": "같은 문서 2절 \"Domain and Effect\"",
+      "nabomDifference": "같다"
+    },
+    {
+      "id": "r10",
+      "convention": "종류 registry",
+      "inheritedForm": "작은 interface, 종류마다 파일, registry, 조립자",
+      "sourceFile": "`kino/AGENTS.md` 2절, `kino/docs/agents/architecture-backend.md` 3절",
+      "nabomDifference": "반복 규칙 종류, 내보내기 형식에 쓴다"
+    },
+    {
+      "id": "r11",
+      "convention": "쓰기의 idempotency",
+      "inheritedForm": "같은 key와 입력은 저장된 결과, 다른 입력은 거절",
+      "sourceFile": "`kino/docs/agents/architecture-backend.md` 5절, `effectrum/docs/design/kernel.md`의 Call",
+      "nabomDifference": "key의 이름이 표면의 관례를 따른다"
+    },
+    {
+      "id": "r12",
+      "convention": "append-only 기록",
+      "inheritedForm": "쓰기는 journal 항목, 읽는 표는 fold, 쓰기 때 fold = 전체 재생",
+      "sourceFile": "`agent-memory/src/domain/{journal,projection}.ts`",
+      "nabomDifference": "hash chain과 번호 체계는 가져오지 않는다"
+    },
+    {
+      "id": "r13",
+      "convention": "outbox",
+      "inheritedForm": "먼저 durable하게 쓰고, 순서대로 보내고, 거절은 옆에 둔다",
+      "sourceFile": "`oqa/packages/application/src/ports/state-client.ts`",
+      "nabomDifference": "파일이 아니라 Dexie로 여는 IndexedDB"
+    },
+    {
+      "id": "r14",
+      "convention": "drizzle",
+      "inheritedForm": "adapter 안에만, 표 정의는 domain Schema와 별개, `generate`만",
+      "sourceFile": "`kino/docs/agents/architecture-backend.md` 6절, `kino/packages/adapters/{drizzle.config.ts,src/sqlite/database.ts}`",
+      "nabomDifference": "driver가 D1"
+    },
+    {
+      "id": "r15",
+      "convention": "better-auth",
+      "inheritedForm": "`betterAuth` + `drizzleAdapter` + `bearer`",
+      "sourceFile": "`bard/apps/gateway/src/auth.ts`",
+      "nabomDifference": "Postgres가 아니라 D1, Workers 위"
+    },
+    {
+      "id": "r16",
+      "convention": "GitHub issue",
+      "inheritedForm": "port와 HTTP adapter, token이나 App",
+      "sourceFile": "`oqa/packages/application/src/ports/github.ts`, `oqa/packages/adapters/src/github-http/`",
+      "nabomDifference": "WebCrypto, Worker secret"
+    },
+    {
+      "id": "r17",
+      "convention": "lint, format, 줄 수",
+      "inheritedForm": "4.13",
+      "sourceFile": "4.13의 출처",
+      "nabomDifference": "기준선 없이 시작"
+    },
+    {
+      "id": "r18",
+      "convention": "웹 구조",
+      "inheritedForm": "FSD + steiger, `ui/`는 그리기만",
+      "sourceFile": "`oqa/docs/agents/architecture-frontend.md`",
+      "nabomDifference": "`@vivid/ui`를 쓰지 않는다"
+    },
+    {
+      "id": "r19",
+      "convention": "zustand",
+      "inheritedForm": "기기의 보기 설정에만, 한 폴더, 안쪽 layer는 import 금지",
+      "sourceFile": "`pixel-forge/docs/research/effect-way/state-ownership.md`, `pixel-forge/vite.config.ts`",
+      "nabomDifference": "같다"
+    },
+    {
+      "id": "r20",
+      "convention": "Cloudflare 배포",
+      "inheritedForm": "Workers 정적 에셋 + SPA fallback, secret은 Worker에만, 고정 버전 `wrangler deploy`",
+      "sourceFile": "`eevee/apps/<admin 앱>/wrangler.jsonc`, `eevee/packages/deploy/workers/asc-review-webhook/wrangler.jsonc`",
+      "nabomDifference": "D1, R2 binding, Workflows는 내부 선례가 없다. D1의 동작은 비공개 자료 `05-platform-and-sync` 1.1의 로컬 workerd 실험이 근거다"
+    },
+    {
+      "id": "r21",
+      "convention": "canon",
+      "inheritedForm": "brief, 승인, scenario, 구현, evidence, 다른 세션의 리뷰",
+      "sourceFile": "`nabom-log/AGENTS.md`, `nabom-log/canon.yaml`, `nabom-log/.canon/policy.yaml`",
+      "nabomDifference": "subject가 module 경계다"
+    }
+  ],
+  "externalPrecedents": [
+    {
+      "id": "r01",
+      "precedent": "Cloudflare D1",
+      "versionAndStatus": "—",
+      "problemAndCore": "Workers에 붙는 SQLite. batch가 트랜잭션, Time Travel `[확인]`",
+      "adopted": "기록원본",
+      "discarded": "읽기 복제"
+    },
+    {
+      "id": "r02",
+      "precedent": "Durable Objects + SQLite",
+      "versionAndStatus": "—",
+      "problemAndCore": "사람·문서 단위의 단일 thread 객체에 SQLite. 객체당 10 GB, 30일 복구, 무료 요금제에서도 가능. 공식 문서가 \"per-user SQL state\"를 용도로 든다 `[확인]`",
+      "adopted": "허용된 선택지다. 옮길 조건과 adapter 자리를 적었다",
+      "discarded": "v1 사용"
+    },
+    {
+      "id": "r03",
+      "precedent": "Replicache",
+      "versionAndStatus": "15.3.0, 유지보수 모드 `[확인]`",
+      "problemAndCore": "mutation을 쌓아 push, 서버가 다시 실행, pull은 patch, poke는 힌트",
+      "adopted": "의도 단위 command, 서버 권위, 순서 보장",
+      "discarded": "client의 rebase 엔진, library"
+    },
+    {
+      "id": "r04",
+      "precedent": "Zero",
+      "versionAndStatus": "1.12.0, 2026-03 GA `[확인]`",
+      "problemAndCore": "query 단위 동기화",
+      "adopted": "없음",
+      "discarded": "전체. zero-cache와 Postgres가 필요하다 `[확인]`"
+    },
+    {
+      "id": "r05",
+      "precedent": "Linear sync engine",
+      "versionAndStatus": "—",
+      "problemAndCore": "로컬 DB + 트랜잭션 큐 + 서버가 순번을 매긴 delta. 28일 넘은 로컬 data는 초기화한다",
+      "adopted": "서버가 매기는 단조 순번(`seq`), 낙관적 적용, 오래된 캐시를 버리는 규칙",
+      "discarded": "모델 전체의 로컬 복제, 쓰기 오류에 DB를 지우는 반응"
+    },
+    {
+      "id": "r06",
+      "precedent": "PartyServer",
+      "versionAndStatus": "0.5.10 `[확인]`",
+      "problemAndCore": "Durable Object에 room, WebSocket hibernation",
+      "adopted": "없음. DO로 옮길 때의 후보",
+      "discarded": "v1 사용"
+    },
+    {
+      "id": "r07",
+      "precedent": "LiveStore",
+      "versionAndStatus": "0.5.1 `[확인: 문서 색인]`",
+      "problemAndCore": "event sourcing + SQLite + Cloudflare 동기화. Effect 4",
+      "adopted": "event가 동기화 단위라는 구도",
+      "discarded": "채택. 정본이 기기 쪽이다"
+    },
+    {
+      "id": "r08",
+      "precedent": "TanStack Query",
+      "versionAndStatus": "5.108.4 `[확인]`",
+      "problemAndCore": "paused mutation 저장과 재개, network mode",
+      "adopted": "조회 캐시 영속",
+      "discarded": "쓰기 대기열로 쓰는 것"
+    },
+    {
+      "id": "r09",
+      "precedent": "TanStack DB",
+      "versionAndStatus": "1.0.0-rc.1.5",
+      "problemAndCore": "정규화 collection + live query",
+      "adopted": "없음",
+      "discarded": "v1 채택"
+    },
+    {
+      "id": "r10",
+      "precedent": "Effect `effect/eventlog`",
+      "versionAndStatus": "effect 4.1.5에서도 `@stability unstable`",
+      "problemAndCore": "journal, IndexedDB 구현, 원격 동기화",
+      "adopted": "모양이 같다는 확인",
+      "discarded": "의존. 불안정 API를 기록원본에 쓰지 않는다"
+    },
+    {
+      "id": "r11",
+      "precedent": "better-auth",
+      "versionAndStatus": "1.7.28",
+      "problemAndCore": "인증을 package로, 조립은 앱 코드에서",
+      "adopted": "4.7",
+      "discarded": "—"
+    },
+    {
+      "id": "r12",
+      "precedent": "drizzle",
+      "versionAndStatus": "1.0.0-rc.6(latest tag는 0.45.4) `[확인]`",
+      "problemAndCore": "Effect driver(`effect-d1`, `effect-sqlite-do`)",
+      "adopted": "4.5",
+      "discarded": "`push`"
+    },
+    {
+      "id": "r13",
+      "precedent": "`@effect/sql-d1`",
+      "versionAndStatus": "4.1.5",
+      "problemAndCore": "`D1Client.batch`: 원자적 D1 batch",
+      "adopted": "`commit`(4.5)",
+      "discarded": "SqlClient의 transaction(D1에서 지원하지 않는다)"
+    },
+    {
+      "id": "r14",
+      "precedent": "effect-local",
+      "versionAndStatus": "npm에 없음. pre-v1, peer `effect ~4.0.0`",
+      "problemAndCore": "서버가 순서를 정하는 mutation log를 Effect로",
+      "adopted": "receipt의 보존과 만료, 실패 분류를 한 곳에서, 거절된 command는 순서를 쓰지 않는다",
+      "discarded": "의존. 서버가 SQL 트랜잭션에 기대어 D1에서 돌지 못한다"
+    },
+    {
+      "id": "r15",
+      "precedent": "Dexie",
+      "versionAndStatus": "4.4.7",
+      "problemAndCore": "IndexedDB를 transaction과 schema 버전으로",
+      "adopted": "outbox와 캐시의 저장소",
+      "discarded": "Dexie Cloud"
+    },
+    {
+      "id": "r16",
+      "precedent": "effect-cf",
+      "versionAndStatus": "0.59.0. 한 사람, minor마다 API가 바뀐다",
+      "problemAndCore": "Cloudflare binding을 Effect로 감싼다",
+      "adopted": "Worker에서 `McpServer`를 내는 안내와 outbox 예제를 읽는다",
+      "discarded": "의존"
+    },
+    {
+      "id": "r17",
+      "precedent": "Neon + Hyperdrive",
+      "versionAndStatus": "—",
+      "problemAndCore": "Workers에서 Postgres를 쓴다",
+      "adopted": "B안과 전환 조건(4.5)",
+      "discarded": "지금 채택"
+    },
+    {
+      "id": "r18",
+      "precedent": "Cloudflare Containers",
+      "versionAndStatus": "Workers Paid 전용",
+      "problemAndCore": "Worker가 제어하는 Linux container. cold start 1–3초",
+      "adopted": "B안과 전환 조건([0016](adr/0016-runtime-and-alternatives.md))",
+      "discarded": "지금 채택"
+    },
+    {
+      "id": "r19",
+      "precedent": "Vercel Hobby",
+      "versionAndStatus": "비상업 조건",
+      "problemAndCore": "CPU를 호출당이 아니라 월 4 CPU-hour로 센다",
+      "adopted": "B안과 전환 조건(같은 ADR)",
+      "discarded": "지금 채택"
+    },
+    {
+      "id": "r20",
+      "precedent": "iCalendar, JSCalendar",
+      "versionAndStatus": "RFC 5545, 7529, 8984, 9253",
+      "problemAndCore": "회차 키 = 원래 날짜, override, 말일, FIRST/NEXT",
+      "adopted": "모델의 모양과 내보내기 어휘",
+      "discarded": "RRULE 전체, 참가자"
+    },
+    {
+      "id": "r21",
+      "precedent": "Day One JSON",
+      "versionAndStatus": "—",
+      "problemAndCore": "번들 모양",
+      "adopted": "version, uuid, 미디어 분리",
+      "discarded": "기기·날씨·위치 메타"
+    }
+  ],
+  "externalStandards": [
+    {
+      "id": "r01",
+      "boundary": "CLI",
+      "standardVersion": "atip/1 1.6 (spec 1.6.1)",
+      "decision": "정본. level L1, 나중에 L2. CI에서 `atip check`",
+      "thirdPartyCost": "atip을 아는 호출자는 source 없이 쓴다"
+    },
+    {
+      "id": "r02",
+      "boundary": "HTTP 응답",
+      "standardVersion": "atip envelope의 HTTP 모양",
+      "decision": "정본",
+      "thirdPartyCost": "forca가 읽는 모양과 같다"
+    },
+    {
+      "id": "r03",
+      "boundary": "idempotency",
+      "standardVersion": "`Idempotency-Key` header (draft-ietf-httpapi-idempotency-key-header-09)",
+      "decision": "지원",
+      "thirdPartyCost": "표준 header"
+    },
+    {
+      "id": "r04",
+      "boundary": "HTTP의 읽기",
+      "standardVersion": "HTTP QUERY, RFC 10008(2026-06, Standards Track) `[확인: https://www.rfc-editor.org/rfc/rfc10008.txt]`",
+      "decision": "정본. 조건이 있는 읽기는 QUERY다",
+      "thirdPartyCost": "표준 method다. QUERY를 모르는 proxy를 사이에 넣으면 막힌다"
+    },
+    {
+      "id": "r05",
+      "boundary": "읽기의 조건",
+      "standardVersion": "MongoDB 규격의 `where`(팀 지침)",
+      "decision": "정본. 연산자의 부분집합만 받는다",
+      "thirdPartyCost": "Mongo의 query 문법을 아는 사람과 도구가 읽는다"
+    },
+    {
+      "id": "r06",
+      "boundary": "URL",
+      "standardVersion": "팀 URL 규칙(Google AIP-122·130–136에서 온 것)",
+      "decision": "정본",
+      "thirdPartyCost": "collection의 이름으로 다섯 연산을 안다"
+    },
+    {
+      "id": "r07",
+      "boundary": "API 기술",
+      "standardVersion": "OpenAPI 3.1, JSON Schema 2020-12",
+      "decision": "Effect `HttpApi`가 생성한다. QUERY는 3.1에서 `x-oai-additionalOperations` 아래에 나온다. 3.2의 `query` 키로 옮길지는 증분 0에서 정한다",
+      "thirdPartyCost": "표준 client 생성기. QUERY를 모르는 생성기는 읽기를 놓친다"
+    },
+    {
+      "id": "r08",
+      "boundary": "agent 도구",
+      "standardVersion": "MCP 2026-07-28, Streamable HTTP",
+      "decision": "`/mcp`로 제공. Effect 4.1.5의 `McpServer.layerHttpRequestScoped`",
+      "thirdPartyCost": "MCP client면 붙는다. 인증은 OAuth 2.1 resource server를 요구한다(9장 결정 10)"
+    },
+    {
+      "id": "r09",
+      "boundary": "event",
+      "standardVersion": "CloudEvents 1.0 (읽은 것은 1.0.2. spec 저장소는 1.0.3-wip)",
+      "decision": "내보내기 번들의 event 형식. 대응표는 4.10",
+      "thirdPartyCost": "표준 도구가 읽는다. `nabom*` 확장 attribute는 나봄로그만 안다"
+    },
+    {
+      "id": "r10",
+      "boundary": "로그인",
+      "standardVersion": "OAuth 2.0, OpenID Connect",
+      "decision": "better-auth",
+      "thirdPartyCost": "—"
+    },
+    {
+      "id": "r11",
+      "boundary": "일정 교환",
+      "standardVersion": "iCalendar RFC 5545 + RFC 9253 + RFC 7529",
+      "decision": "가장자리 adapter로 내보내기만",
+      "thirdPartyCost": "표준 캘린더가 읽는다. 미룸의 뜻은 `X-NABOM-*`를 아는 도구만"
+    },
+    {
+      "id": "r12",
+      "boundary": "사진 저장",
+      "standardVersion": "S3 API",
+      "decision": "쓰지 않는다. R2 binding만",
+      "thirdPartyCost": "—"
+    },
+    {
+      "id": "r13",
+      "boundary": "관측",
+      "standardVersion": "OpenTelemetry",
+      "decision": "span 이름만 붙이고 내보내기는 끈다",
+      "thirdPartyCost": "켜면 표준 backend로 간다"
+    }
+  ],
+  "notAdopted": [
+    {
+      "id": "r01",
+      "item": "hash chain, 번호 체계, 분류와 심사",
+      "source": "agent-memory",
+      "rationale": "변조 증명과 사서 업무는 개인 기록에 필요 없다"
+    },
+    {
+      "id": "r02",
+      "item": "224개 dependency-cruiser 규칙",
+      "source": "kino",
+      "rationale": "영역이 커진 결과다. oqa 규모에서 시작한다"
+    },
+    {
+      "id": "r03",
+      "item": "telemetry package, ClickHouse, 파일 서버, Postgres",
+      "source": "oqa",
+      "rationale": "해당 없음"
+    },
+    {
+      "id": "r04",
+      "item": "XState actor, `@effect/atom-react`",
+      "source": "sprix",
+      "rationale": "편집기 수명주기가 없다 `[INFERENCE]`"
+    },
+    {
+      "id": "r05",
+      "item": "`@vivid/ui`",
+      "source": "kino, oqa",
+      "rationale": "4.11"
+    },
+    {
+      "id": "r06",
+      "item": "Saga, bridge module, composite, registry, tracer",
+      "source": "effectrum",
+      "rationale": "v1에 module 둘을 함께 바꾸는 쓰기가 없고, module이 일곱 개다"
+    },
+    {
+      "id": "r07",
+      "item": "사람 전용 command와 위임 기록",
+      "source": "kino",
+      "rationale": "감독과 agent 승인 흐름이 없다"
+    },
+    {
+      "id": "r08",
+      "item": "연체, 감점, 연속 기록, 자동 이월, 행동 추천",
+      "source": "다른 제품들",
+      "rationale": "비공개 자료 `00-synthesis` 4절"
+    },
+    {
+      "id": "r09",
+      "item": "콜론 경로(`POST …:query`), operation마다의 MCP tool, stdio MCP",
+      "source": "kino",
+      "rationale": "이전 방식이다(journey). Worker에는 오래 사는 process가 없다"
+    },
+    {
+      "id": "r10",
+      "item": "Cloudflare용 Effect library(effect-cf 등)",
+      "source": "awesome-effect 목록",
+      "rationale": "core의 `@effect/sql-d1`, `HttpRouter.toWebHandler`, `McpServer`로 된다. 0.x이고 자주 바뀐다(비공개 자료 `04-effect-ecosystem` 4장)"
+    },
+    {
+      "id": "r11",
+      "item": "better-auth-effect",
+      "source": "같은 목록",
+      "rationale": "D1에는 pool도 트랜잭션도 없어 이점이 없다(같은 문서 6장)"
+    },
+    {
+      "id": "r12",
+      "item": "effect-local의 기기 쪽 SQLite 복제본, Cluster 서버",
+      "source": "effect-local",
+      "rationale": "기기가 정본의 복제본을 가지면 정본이 둘로 보인다. 서버가 D1에서 돌지 못한다"
+    }
+  ],
+  "rejectedOptions": [
+    {
+      "id": "r01",
+      "option": "사용자당 Durable Object + SQLite가 기록원본",
+      "current": "지금은 안 씀(허용된 선택지)",
+      "rationale": "저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. journey가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인)",
+      "revisitCondition": "두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 저장이 아니라 hint 채널이 먼저다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다"
+    },
+    {
+      "id": "r02",
+      "option": "Neon(Postgres) + Hyperdrive",
+      "current": "지금은 안 씀(B안)",
+      "rationale": "journey의 조건은 \"db 가 확실하지 않으면\"이다. D1의 불확실은 실험으로 풀렸다. 옮기면 schema 파일과 adapter를 다시 쓰고 운영이 두 곳이 된다",
+      "revisitCondition": "4.5의 전환 조건"
+    },
+    {
+      "id": "r03",
+      "option": "Supabase",
+      "current": "안 씀",
+      "rationale": "journey: \"supabase 는 싫더라. 그냥 pg 가 아니여서.\"",
+      "revisitCondition": "—"
+    },
+    {
+      "id": "r04",
+      "option": "Cloudflare Containers, Vercel Hobby",
+      "current": "지금은 안 씀(B안)",
+      "rationale": "Workers 하나로 된다. Containers는 Workers Paid 전용이고, Vercel은 저장과 실행 엔진을 함께 바꾼다",
+      "revisitCondition": "[0016](adr/0016-runtime-and-alternatives.md)의 전환 조건"
+    },
+    {
+      "id": "r05",
+      "option": "읽기를 `GET`의 URL query나 `POST …:query`로",
+      "current": "안 씀",
+      "rationale": "journey: 읽기는 QUERY method, 콜론을 쓰지 않는다",
+      "revisitCondition": "한 경로에서 QUERY가 막힌다. 그 경로에만 GET을 더한다"
+    },
+    {
+      "id": "r06",
+      "option": "사진 장수의 한도",
+      "current": "안 씀",
+      "rationale": "journey: 당장은 제한하지 않는다. 비용이 한도를 요구하지도 않는다(4.8의 표)",
+      "revisitCondition": "—"
+    },
+    {
+      "id": "r07",
+      "option": "Background Sync(Android에서만)",
+      "current": "안 씀",
+      "rationale": "iOS에 없다. 한쪽에서만 쓰면 outbox를 비우는 길이 둘이 된다",
+      "revisitCondition": "두 플랫폼이 모두 지원한다"
+    },
+    {
+      "id": "r08",
+      "option": "IndexedDB를 직접 쓰거나 Effect의 `IndexedDb*`로",
+      "current": "안 씀",
+      "rationale": "journey가 Dexie를 허용했다. `IndexedDb*`는 unstable이다",
+      "revisitCondition": "`IndexedDb*`가 stable이 된다"
+    },
+    {
+      "id": "r09",
+      "option": "시험용 bun:sqlite driver, `@cloudflare/vitest-pool-workers`, miniflare의 `latest` tag(4.x)",
+      "current": "안 씀",
+      "rationale": "test의 D1은 개발 서버와 같은 workerd에서 돈다. pool은 vitest 5를 받지 못한다. miniflare 4는 지금의 wrangler가 쓰지 않는 판이다",
+      "revisitCondition": "pool이 vitest 5를 받고 같은 workerd를 쓴다"
+    },
+    {
+      "id": "r10",
+      "option": "로컬 우선 동기화 엔진(Zero, Replicache, LiveStore, CRDT)",
+      "current": "안 씀",
+      "rationale": "Zero는 Postgres와 container가 필요하다(Zero 문서). Replicache는 유지보수 모드다(Replicache 홈). LiveStore는 0.x이고 정본이 기기다. 셋 다 \"신뢰가 필요한 쓰기는 서버 use case\"와 맞지 않는다(oqa의 후회)",
+      "revisitCondition": "두 사람 이상이 같은 기록을 함께 고친다"
+    },
+    {
+      "id": "r11",
+      "option": "상태 표 + 변경 이력 표",
+      "current": "안 씀",
+      "rationale": "이력이 부산물이면 빠뜨려도 모른다. 내보내기에 chain을 담으려면 결국 event가 필요하다 `[INFERENCE]`",
+      "revisitCondition": "\"모든 변경은 기록\"이 철회된다"
+    },
+    {
+      "id": "r12",
+      "option": "module마다 package",
+      "current": "지금은 안 씀",
+      "rationale": "oqa의 lint(pack의 `layers`, dependency-cruiser)가 layer package를 전제한다. effectrum도 package를 배포 형태로만 본다",
+      "revisitCondition": "effectrum이 library와 lint를 낸다"
+    },
+    {
+      "id": "r13",
+      "option": "effectrum의 module별 outbox 표",
+      "current": "지금은 안 씀",
+      "rationale": "내보내기와 동기화가 한 사람의 변경을 한 순서로 읽는다. DB가 하나다",
+      "revisitCondition": "module이 자기 DB를 갖는다"
+    },
+    {
+      "id": "r14",
+      "option": "effectrum 초안의 소문자 failure code",
+      "current": "안 씀",
+      "rationale": "atip 1.6이 더 나중이고 journey의 계약이다(팀 관례 조사(비공개 자료)의 \"충돌·불일치\" 표에서 에러 코드 형식 행)",
+      "revisitCondition": "effectrum이 atip을 따르지 않기로 정한다"
+    },
+    {
+      "id": "r15",
+      "option": "Saga",
+      "current": "지금은 안 씀",
+      "rationale": "module 둘을 함께 바꾸는 쓰기가 없다. effectrum의 saga는 모델만 있다",
+      "revisitCondition": "보상이 필요한 module 간 쓰기가 생긴다"
+    },
+    {
+      "id": "r16",
+      "option": "operation마다 MCP tool 하나(kino)",
+      "current": "안 씀",
+      "rationale": "operation 약 60개가 tool 60개가 된다. forca가 영역마다 하나로 한다. 팀 규칙에서는 아직 수정안이다(9장 결정 19)",
+      "revisitCondition": "수정안이 기각된다. agent가 `{ op, args }`에서 자주 틀린다는 측정이 나온다"
+    },
+    {
+      "id": "r17",
+      "option": "Cloudflare Queues",
+      "current": "안 씀",
+      "rationale": "무료 요금제의 message 보존이 24시간이다 `[확인: https://developers.cloudflare.com/queues/platform/pricing/]`. 재시도와 여러 step은 Workflows가 한다. 같은 일을 하는 port는 하나다",
+      "revisitCondition": "초당 여러 건의 fan-out이 생긴다"
+    },
+    {
+      "id": "r18",
+      "option": "Cloudflare Access로 로그인",
+      "current": "안 씀",
+      "rationale": "journey가 better-auth를 지정했다. 로그인 화면과 초대 관리를 우리가 통제하지 못한다",
+      "revisitCondition": "—"
+    },
+    {
+      "id": "r19",
+      "option": "OAuth 직접 구현",
+      "current": "안 씀",
+      "rationale": "이미 있는 것을 다시 만들지 않는다. better-auth가 session, cookie, callback을 갖는다",
+      "revisitCondition": "better-auth가 Workers에서 CPU 한도를 넘는다"
+    },
+    {
+      "id": "r20",
+      "option": "Cloudflare Images 변환",
+      "current": "지금은 안 씀(B안)",
+      "rationale": "쓰기 경로에 넣으면 원본이 서버를 지난다. 무료는 월 5,000 unique 변환이고 사진 수에 한도가 없으면 넘는다 `[확인: https://developers.cloudflare.com/images/pricing/]`",
+      "revisitCondition": "기기 압축이 한 플랫폼에서 서지 않는다(4.8). 여러 크기나 형식이 필요해지면 읽는 쪽에서 쓴다"
+    },
+    {
+      "id": "r21",
+      "option": "R2 presigned URL",
+      "current": "안 씀",
+      "rationale": "R2 binding이 만들지 못하고 S3 자격 증명이 필요하다(R2 문서). 사진은 1.5 MB 이하라 Worker를 거쳐도 된다",
+      "revisitCondition": "수십 MB 파일을 올린다"
+    },
+    {
+      "id": "r22",
+      "option": "GitHub fine-grained personal access token",
+      "current": "안 씀",
+      "rationale": "journey 개인에 묶이고 만료마다 바꿔야 한다. GitHub 문서가 오래 가는 연동에는 App을 권한다. 둘을 함께 받는 fallback은 두지 않는다",
+      "revisitCondition": "App 설치가 저장소 정책에 막힌다"
+    },
+    {
+      "id": "r23",
+      "option": "GitHub webhook으로 상태 받기",
+      "current": "지금은 안 씀",
+      "rationale": "endpoint와 secret이 하나씩 는다. 목록을 열 때 읽으면 된다",
+      "revisitCondition": "제보 상태를 즉시 알려야 한다"
+    },
+    {
+      "id": "r24",
+      "option": "TanStack Query의 mutation 저장을 쓰기 대기열로",
+      "current": "안 씀",
+      "rationale": "저장이 persister의 주기에 달려 \"쓰고 나서 받았다\"를 지키기 어렵다 `[기억]`",
+      "revisitCondition": "—"
+    },
+    {
+      "id": "r25",
+      "option": "`@vivid/ui`",
+      "current": "안 씀",
+      "rationale": "비공개 git 의존, workbench용(팀 관례 조사(비공개 자료)의 프런트 상속 항목)",
+      "revisitCondition": "종이 감성의 theme이 vivid-ui에 생긴다"
+    },
+    {
+      "id": "r26",
+      "option": "trace 내보내기",
+      "current": "안 씀",
+      "rationale": "2026-12-01부터 로그와 수집 한도를 나눠 쓴다. URL에 자격 증명이 섞일 수 있다",
+      "revisitCondition": "로그만으로 원인을 못 찾는 장애가 난다"
+    },
+    {
+      "id": "r27",
+      "option": "제3자 plugin, 런타임 plugin 로딩과 격리",
+      "current": "안 씀",
+      "rationale": "journey의 말은 \"자체 플러그인들을 골라서 셋업\"이다. 고르는 일은 build 때 끝나고 배포가 하나다",
+      "revisitCondition": "남이 만든 plugin을 실어야 한다"
+    },
+    {
+      "id": "r28",
+      "option": "optional service 조회로 꺼진 plugin을 견디기",
+      "current": "안 씀",
+      "rationale": "effectrum이 module 코드에서 금한다(`effectrum/docs/design/module.md`). \"없을 때\"의 가지가 코드 곳곳에 생긴다. slot으로 한다",
+      "revisitCondition": "—"
+    },
+    {
+      "id": "r29",
+      "option": "고르지 않은 전략 후보를 함께 싣고 runtime에 고르기",
+      "current": "안 씀",
+      "rationale": "이중 경로다. setup에서 하나를 고른다",
+      "revisitCondition": "—"
+    },
+    {
+      "id": "r30",
+      "option": "plugin이 다른 plugin의 event를 구독",
+      "current": "지금은 안 씀",
+      "rationale": "v1에 그런 반응이 없다. 읽는 쪽은 slot과 `JournalReader`로 충분하다",
+      "revisitCondition": "한 plugin의 event에 다른 plugin이 써야 한다(예: 알림)"
+    },
+    {
+      "id": "r31",
+      "option": "계산을 Rust(WebAssembly)로",
+      "current": "지금은 안 씀",
+      "rationale": "무거운 계산이 없다(4.14의 표). toolchain과 bundle이 는다",
+      "revisitCondition": "4.14의 조건"
+    }
+  ],
+  "failureModes": [
+    {
+      "id": "r01",
+      "failure": "offline, 요청이나 응답을 잃음",
+      "detection": "fetch 실패",
+      "containment": "command는 outbox에 남는다",
+      "recovery": "같은 idempotency key로 다시 보낸다. 서버가 한 번만 적용한다"
+    },
+    {
+      "id": "r02",
+      "failure": "두 기기가 동시에 씀",
+      "detection": "`(owner, seq)` 유일 제약으로 batch가 되돌아감",
+      "containment": "그 command",
+      "recovery": "wrapper가 idempotency 기록부터 다시 읽고 다시 판단한다(3회). 그래도 안 되면 `STORE_UNAVAILABLE`"
+    },
+    {
+      "id": "r03",
+      "failure": "같은 idempotency key의 요청이 동시에 옴",
+      "detection": "idempotency 기록의 유일 제약으로 뒤의 batch가 되돌아감",
+      "containment": "그 command",
+      "recovery": "wrapper가 idempotency 기록을 다시 읽어 먼저 commit한 결과로 답한다. 한 번만 적용된다"
+    },
+    {
+      "id": "r04",
+      "failure": "다른 기기가 먼저 지운 항목에 command",
+      "detection": "domain의 거절",
+      "containment": "그 command",
+      "recovery": "\"반영하지 못한 기록\"으로 옮기고 조회를 다시 읽는다"
+    },
+    {
+      "id": "r05",
+      "failure": "D1 불가용",
+      "detection": "driver 오류",
+      "containment": "503 + `Retry-After`",
+      "recovery": "outbox가 나중에 다시 보낸다. 읽기는 캐시"
+    },
+    {
+      "id": "r06",
+      "failure": "projection이 journal과 어긋남",
+      "detection": "주 1회 재생 비교",
+      "containment": "읽기만 틀린다",
+      "recovery": "`RebuildProjections`"
+    },
+    {
+      "id": "r07",
+      "failure": "잘못된 배포",
+      "detection": "failure code 비율, 제보",
+      "containment": "Worker 버전",
+      "recovery": "버전을 되돌린다. migration이 더하기뿐이라 옛 코드가 돈다"
+    },
+    {
+      "id": "r08",
+      "failure": "대량 손상",
+      "detection": "재생 비교, 제보",
+      "containment": "—",
+      "recovery": "projection이면 다시 만들고, journal이면 Time Travel과 주간 백업"
+    },
+    {
+      "id": "r09",
+      "failure": "R2 업로드 중단",
+      "detection": "SHA-256 불일치",
+      "containment": "`uploads` 행",
+      "recovery": "같은 `photoId`로 다시 올린다"
+    },
+    {
+      "id": "r10",
+      "failure": "GitHub 불가용, rate limit",
+      "detection": "adapter의 typed failure",
+      "containment": "제보 행은 D1에 있다",
+      "recovery": "Workflow 재시도, Cron이 다시 시작"
+    },
+    {
+      "id": "r11",
+      "failure": "OS가 저장소를 비움(iOS, Android)",
+      "detection": "앱이 열릴 때 캐시가 비어 있음",
+      "containment": "잃는 것은 캐시와 보내지 않은 command",
+      "recovery": "서버에서 다시 받는다. 올리지 못한 수를 늘 보인다"
+    },
+    {
+      "id": "r12",
+      "failure": "기기에 쓰지 못함(저장 공간 부족 등)",
+      "detection": "`outbox`의 `put` 오류",
+      "containment": "그 command",
+      "recovery": "그 자리에서 \"기록하지 못했어요\"를 보인다. DB를 지우지 않는다"
+    },
+    {
+      "id": "r13",
+      "failure": "QUERY가 중간에서 막힘",
+      "detection": "읽기가 400, 405, 501로 온다",
+      "containment": "그 읽기",
+      "recovery": "증분 0의 smoke가 먼저 잡는다. 막히는 경로에만 GET을 더한다"
+    },
+    {
+      "id": "r14",
+      "failure": "session 만료, 초대 취소",
+      "detection": "401, 403",
+      "containment": "outbox를 멈춘다(버리지 않는다)",
+      "recovery": "다시 로그인하면 이어서 보낸다"
+    },
+    {
+      "id": "r15",
+      "failure": "CPU 10 ms 초과",
+      "detection": "로그의 CPU 시간",
+      "containment": "그 요청",
+      "recovery": "유료 요금제(9장 결정 4)"
+    }
+  ],
+  "reversibility": [
+    {
+      "id": "r01",
+      "decision": "event의 종류와 payload의 뜻",
+      "reversibility": "어렵다",
+      "why": "journal은 영구다"
+    },
+    {
+      "id": "r02",
+      "decision": "kernel 계약, port 선언의 모양, plugin 계약의 칸",
+      "reversibility": "어렵다",
+      "why": "모든 plugin이 기댄다"
+    },
+    {
+      "id": "r03",
+      "decision": "operation과 collection의 이름, 입력",
+      "reversibility": "중간",
+      "why": "새 이름으로 바꾸고 옛 client는 거절한다. 그래서 collection의 이름은 증분 1 전에 journey가 본다(9장 결정 21)"
+    },
+    {
+      "id": "r04",
+      "decision": "D1인가 Durable Object인가",
+      "reversibility": "쉽다",
+      "why": "같은 port의 다른 adapter. journal을 옮기고 projection을 다시 만든다"
+    },
+    {
+      "id": "r05",
+      "decision": "D1인가 Neon인가",
+      "reversibility": "중간",
+      "why": "schema 파일과 SQL adapter를 다시 쓰고 journal을 옮긴다. domain과 application은 그대로다"
+    },
+    {
+      "id": "r06",
+      "decision": "Workers인가 다른 런타임인가",
+      "reversibility": "어렵다",
+      "why": "저장, 실행 엔진, 배포가 함께 바뀐다([0016](adr/0016-runtime-and-alternatives.md))"
+    },
+    {
+      "id": "r07",
+      "decision": "better-auth",
+      "reversibility": "중간",
+      "why": "port 뒤에 있지만 사용자 표를 옮겨야 한다"
+    },
+    {
+      "id": "r08",
+      "decision": "projection schema",
+      "reversibility": "쉽다",
+      "why": "버리고 다시 만든다"
+    },
+    {
+      "id": "r09",
+      "decision": "프런트의 상태 library",
+      "reversibility": "쉽다",
+      "why": "경계가 폴더다"
+    }
+  ],
+  "increments": [
+    {
+      "id": "r01",
+      "increment": "0. 뼈대",
+      "deliverables": "모노레포, `bun run check`의 모든 검사, `check:seeded`, CI, 빈 Worker 배포(dev), kernel과 `defineSetup`·`defineApp`, operation 하나(`GET /v1/status`)가 HTTP와 CLI에서 같은 envelope으로 답함, QUERY로 읽는 list 하나, 생성물 대조",
+      "doneCondition": "위반을 심으면 각 검사가 실패한다. `atip check` L1 통과. 대표 요청의 CPU p99를 쟀다. D1 batch 위의 idempotency suite가 로컬과 원격에서 통과한다. trigger가 든 migration이 `--local`과 `--remote`에 적용된다. `curl -X QUERY`가 dev Worker에 닿고 두 기기의 앱 안 `fetch`가 QUERY를 보낸다. test용 plugin을 setup에서 빼면 그 route와 명령이 사라지고, 배열에서만 빼면 compile되지 않는다"
+    },
+    {
+      "id": "r02",
+      "increment": "1. 얇은 한 줄기",
+      "deliverables": "Google 로그인(초대)과 로그아웃, 단건 일정 추가·함·삭제, 월 보기, journal + projection, outbox 뼈대(Dexie), PWA 설치",
+      "doneCondition": "두 기기의 설치한 앱에서 로그인하고 일정을 적고 함으로 바꾼다. 4.7의 절차로 로그인 뒤 session이 남는지 두 기기에서 확인했다. 로그아웃 뒤 다른 계정이 로그인해도 앞 사람의 대기 쓰기가 올라가지 않고 남는다"
+    },
+    {
+      "id": "r03",
+      "increment": "2. 제보",
+      "deliverables": "제보 화면, Workflow, GitHub issue, 내가 보낸 제안",
+      "doneCondition": "또뚱이가 보낸 제보가 issue로 뜬다. GitHub를 끊고 보내도 나중에 뜬다"
+    },
+    {
+      "id": "r04",
+      "increment": "3. 미룸, 언젠가, 반복",
+      "deliverables": "schedule-status, someday-list, monthly-repeat, plan-suggest",
+      "doneCondition": "brief의 흐름대로 된다"
+    },
+    {
+      "id": "r05",
+      "increment": "4. 루틴",
+      "deliverables": "routine-manage, routine-check, 쉬는 날, extra-sticker",
+      "doneCondition": "쉬는 날이 분모에 없다. 요일을 바꾸거나 보관해도 지난 주의 회차 수와 스티커가 그대로다. 오늘 스티커를 붙인 루틴의 요일 변경은 내일부터 적용된다"
+    },
+    {
+      "id": "r06",
+      "increment": "5. 하루 기록",
+      "deliverables": "감정(목록 편집), 한 줄, 일기, 사진 여러 장",
+      "doneCondition": "사진이 EXIF 없이 저장되고 로그인 없이는 열리지 않는다. iPhone에서 고른 HEIC와 큰 사진, Android에서 고른 사진이 줄어서 올라간다"
+    },
+    {
+      "id": "r07",
+      "increment": "6. 성장",
+      "deliverables": "month-banner, growth-stats, moments-gallery, 이 달의 한 장",
+      "doneCondition": "숫자가 domain 함수 하나에서 나온다. 달력 아래 한 줄, 성장 탭, 이 달의 한 장의 숫자가 같다. 오늘 계획한 안함 일정이 분모에 든다"
+    },
+    {
+      "id": "r08",
+      "increment": "7. offline 완성",
+      "deliverables": "조회 캐시 영속, 낙관적 갱신, 반영하지 못한 기록 화면, 오래된 캐시 버리기",
+      "doneCondition": "두 기기에서 비행기 모드로 적고 켜면 올라간다"
+    },
+    {
+      "id": "r09",
+      "increment": "8. data 안전",
+      "deliverables": "내보내기(JSON, `.ics`), 미리보기 뒤 가져오기, 주간 백업, 첫 달의 시작 동작(onboarding-empty)",
+      "doneCondition": "내보낸 번들을 빈 계정에 가져오면 같은 화면이 된다. 충돌하는 기록은 건너뛰고 미리보기와 결과에 이유별 수가 보인다. 새 계정에 샘플 기록이 없다"
+    },
+    {
+      "id": "r10",
+      "increment": "9. CLI와 MCP 넓히기",
+      "deliverables": "CLI level L2, `/mcp`",
+      "doneCondition": "`atip check` L2. MCP client로 일정을 더한다"
+    }
+  ],
+  "openDecisions": [
+    {
+      "id": "r01",
+      "number": "1",
+      "decision": "\"microkernel\"의 뜻. **지정됨(2026-11-25의 원문)**: 작은 kernel 위에 자체 plugin을 setup에서 골라 꽂는다. 남은 확인은 forca 세션의 해석 둘이다(가정): 제3자 plugin은 목표가 아니다, 전략 후보도 setup에서 고른다",
+      "proposal": "이 해석대로",
+      "impactIfDifferent": "제3자 plugin이 목표면 4.1에 격리와 버전 협상이 필요하다"
+    },
+    {
+      "id": "r02",
+      "number": "2",
+      "decision": "\"durable\"의 뜻. **지정됨(2026-11-25)**: \"그리고 durable 은.. 뭐 너가 해석한게 맞아. durable object 를 써도 되긴하지만.\" 남은 결정이 없다",
+      "proposal": "—",
+      "impactIfDifferent": "—"
+    },
+    {
+      "id": "r03",
+      "number": "3",
+      "decision": "나봄로그를 effectrum의 pilot으로 삼나. 지금은 library 없이 모양만 따른다(가정)",
+      "proposal": "모양만",
+      "impactIfDifferent": "`@nabom/kernel`을 effectrum의 package로 바꾸는 시점"
+    },
+    {
+      "id": "r04",
+      "number": "18",
+      "decision": "일찍 해낸 일과 분모. **결정됨(위임)**: 일찍 해낸 일은 계획한 날이 와도 분모에 돌아오지 않는다. 보너스 스티커로만 센다(`docs/design/decisions.md`의 \"일찍 해낸 일과 분모\" 결정). 앞 판에서는 가정이었다",
+      "proposal": "—",
+      "impactIfDifferent": "4.4의 `P`, [0005](adr/0005-time-and-metrics.md)"
+    },
+    {
+      "id": "r05",
+      "number": "4",
+      "decision": "Workers 무료(호출당 CPU 10 ms)로 시작하나, 유료(월 $5)로 시작하나",
+      "proposal": "무료로 시작하고 증분 0에서 잰다. p99가 7 ms를 넘으면 유료. 유료도 쓰지 않겠다면 Vercel Hobby로 옮긴다([0016](adr/0016-runtime-and-alternatives.md))",
+      "impactIfDifferent": "[0015](adr/0015-observability-cost-privacy.md)"
+    },
+    {
+      "id": "r06",
+      "number": "5",
+      "decision": "검사와 CI를 어디서 돌리나. 팀의 `pack-effect-ts`는 사설 registry에 있다",
+      "proposal": "사설 registry에 닿는 runner. 안 되면 팩 없이 dependency-cruiser와 `tools/arch-check`로만(둘 다 두지 않는다)",
+      "impactIfDifferent": "[0001](adr/0001-layers-and-lint.md)"
+    },
+    {
+      "id": "r07",
+      "number": "6",
+      "decision": "운영자가 다른 사람의 기록 내용을 읽을 수 있나",
+      "proposal": "못 읽는다",
+      "impactIfDifferent": "4.2의 audience, 4.7의 `Authorizer`"
+    },
+    {
+      "id": "r08",
+      "number": "7",
+      "decision": "뗀 사진의 bytes와 지운 글을 얼마나 남기나",
+      "proposal": "event는 영구. 뗀 사진 bytes는 30일 뒤 삭제. \"완전히 지우기\"는 별도 command",
+      "impactIfDifferent": "[0004](adr/0004-journal-and-projections.md), [0010](adr/0010-photo-pipeline.md)"
+    },
+    {
+      "id": "r09",
+      "number": "8",
+      "decision": "GitHub 인증",
+      "proposal": "GitHub App",
+      "impactIfDifferent": "[0013](adr/0013-feedback-to-github.md)"
+    },
+    {
+      "id": "r10",
+      "number": "9",
+      "decision": "바꾼 이유를 `change`와 `correction`으로 나누나",
+      "proposal": "나눈다. 화면의 흔적은 `change`만",
+      "impactIfDifferent": "[0004](adr/0004-journal-and-projections.md)"
+    },
+    {
+      "id": "r11",
+      "number": "10",
+      "decision": "CLI와 MCP의 자격 증명을 better-auth의 무엇으로 내나",
+      "proposal": "웹 설정에서 발급하는 개인 token",
+      "impactIfDifferent": "[0009](adr/0009-auth-better-auth.md)"
+    },
+    {
+      "id": "r12",
+      "number": "11",
+      "decision": "내가 보낸 제안에 journey의 답글을 보이나",
+      "proposal": "상태만",
+      "impactIfDifferent": "[0013](adr/0013-feedback-to-github.md)"
+    },
+    {
+      "id": "r13",
+      "number": "12",
+      "decision": "프로토타입 기록 이관. **결정됨(위임)**: 증분 8에 넣지 않는다. 또뚱이의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(`docs/design/decisions.md`의 \"프로토타입 기록 이관\" 결정)",
+      "proposal": "—",
+      "impactIfDifferent": "[0014](adr/0014-backup-export.md)"
+    },
+    {
+      "id": "r14",
+      "number": "13",
+      "decision": "이 달의 한 장과 늦은 기록. **결정됨(위임)**: 뒤늦은 기록을 반영한다. 한 장은 볼 때마다 계산한다(`docs/design/decisions.md`의 \"이 달의 한 장과 늦은 기록\" 결정)",
+      "proposal": "—",
+      "impactIfDifferent": "[0005](adr/0005-time-and-metrics.md)"
+    },
+    {
+      "id": "r15",
+      "number": "14",
+      "decision": "이번 달 숫자의 범위. **결정됨(위임)**: 오늘까지다. 오늘 아직 안함인 일정도 분모에 든다. 달력 아래 한 줄과 성장 탭이 같은 규칙으로 센다(`docs/design/decisions.md`의 \"이번 달 숫자의 범위\" 결정)",
+      "proposal": "—",
+      "impactIfDifferent": "[0005](adr/0005-time-and-metrics.md)"
+    },
+    {
+      "id": "r16",
+      "number": "15",
+      "decision": "반복의 \"전체 삭제\"는 지난 회차의 기록을 남기나",
+      "proposal": "남긴다(어제까지로 끝낸다)",
+      "impactIfDifferent": "[0006](adr/0006-plan-model.md)"
+    },
+    {
+      "id": "r17",
+      "number": "16",
+      "decision": "\"더 해냄\"을 일정에도 기록하나",
+      "proposal": "루틴의 회차 없는 날 스티커로만",
+      "impactIfDifferent": "[0006](adr/0006-plan-model.md)"
+    },
+    {
+      "id": "r18",
+      "number": "17",
+      "decision": "Cloudflare 계정과 도메인, issue 저장소. 계정은 `personal` profile, 도메인은 `nabom.chorok.day`로 정해져 배포됐다(3.4). 남은 것은 issue 저장소다",
+      "proposal": "private 저장소",
+      "impactIfDifferent": "3.4"
+    },
+    {
+      "id": "r19",
+      "number": "19",
+      "decision": "MCP tool의 단위. 승인된 팀 규칙은 operation마다 tool 하나이고 \"영역마다 tool 하나, `op`는 operation 이름\"은 승인을 기다리는 수정안이다",
+      "proposal": "수정안대로(plugin마다 tool 하나)",
+      "impactIfDifferent": "[0003](adr/0003-one-declaration-three-surfaces.md)"
+    },
+    {
+      "id": "r20",
+      "number": "20",
+      "decision": "읽기의 paging을 어디에 두나. Main이 전한 지시는 body에 `page`를 적었고, 승인된 팀 규칙은 `limit`과 `cursor`를 URL에 두고 body에 넣지 않는다",
+      "proposal": "팀 규칙대로(URL)",
+      "impactIfDifferent": "[0003](adr/0003-one-declaration-three-surfaces.md)"
+    },
+    {
+      "id": "r21",
+      "number": "21",
+      "decision": "collection의 이름(`plan-items`, `plan-series`, `feedback-reports`, 뿌리의 `summarize` 등)",
+      "proposal": "4.2의 표",
+      "impactIfDifferent": "[0003](adr/0003-one-declaration-three-surfaces.md)"
+    },
+    {
+      "id": "r22",
+      "number": "22",
+      "decision": "기기 압축이 한 플랫폼에서 서지 않으면 Cloudflare Images로 가나. 원본이 서버를 지나게 된다",
+      "proposal": "증분 5의 기기 확인 뒤에 정한다",
+      "impactIfDifferent": "[0010](adr/0010-photo-pipeline.md)"
+    }
+  ],
+  "risks": [
+    {
+      "id": "r01",
+      "risk": "Workers 무료의 CPU 10 ms 안에 Effect, better-auth, drizzle이 들어가는지 재지 않았다. Workflow step의 무료 CPU는 10 ms다 `[확인]`. DB를 Neon으로 바꿔도 같은 위험이다",
+      "impact": "요청 실패",
+      "mitigation": "증분 0에서 가장 먼저 잰다"
+    },
+    {
+      "id": "r02",
+      "risk": "설치한 앱(iOS, Android)에서 Google로 나갔다 돌아올 때 session이 유지되는지 확인하지 못했다",
+      "impact": "로그인 불가",
+      "mitigation": "증분 1에서 4.7의 절차로 두 기기에서 확인한다. 안 되면 better-auth의 `idToken` 로그인으로 교체한다"
+    },
+    {
+      "id": "r03",
+      "risk": "QUERY가 나봄로그의 workers.dev 주소와 실제 두 기기에서 지나가는지 확인되지 않았다. 다른 층은 조사의 실험이 확인했다",
+      "impact": "읽기 전체",
+      "mitigation": "증분 0의 smoke. 막히는 경로에만 GET을 더한다"
+    },
+    {
+      "id": "r04",
+      "risk": "drizzle의 `toSQL()` 결과를 `D1Client.batch`의 statement로 넘기는 방법을 확인하지 못했다. D1 binding의 `prepare().bind()`와 `batch()`로 넘기는 길은 로컬 실험으로 확인됐다",
+      "impact": "`commit`의 구현",
+      "mitigation": "증분 0에서 하나로 정한다"
+    },
+    {
+      "id": "r05",
+      "risk": "D1 batch 위의 idempotency 순서, trigger, 표식 조건은 로컬 workerd에서 확인됐고 원격 D1에서는 확인되지 않았다",
+      "impact": "중복 적용, append-only",
+      "mitigation": "증분 0의 conformance suite를 원격에도 돌린다. 다르면 4.5의 B안을 연다"
+    },
+    {
+      "id": "r06",
+      "risk": "`wrangler d1 migrations apply`가 여러 줄 trigger(`BEGIN … END;`)를 그대로 적용하는지 확인되지 않았다",
+      "impact": "trigger migration",
+      "mitigation": "증분 0에서 `--local`과 `--remote`로 migration 하나를 적용한다. trigger는 안전망이라 실패해도 쓰기 경로와 suite가 남는다"
+    },
+    {
+      "id": "r07",
+      "risk": "better-auth의 drizzle adapter가 drizzle 1.0.0-rc와 D1에서 도는지, 기본 entry와 `relations-v2` entry 중 무엇을 써야 하는지 확인하지 못했다",
+      "impact": "로그인",
+      "mitigation": "증분 1에서 정한다"
+    },
+    {
+      "id": "r08",
+      "risk": "drizzle 1.0은 rc다(rc.6). TypeScript 7.1은 beta다. kino는 drizzle rc.4에 patch를 댔다(`kino/patches/`)",
+      "impact": "upgrade 비용",
+      "mitigation": "버전을 catalog 한 곳에 고정한다. stable이 나오면 올린다"
+    },
+    {
+      "id": "r09",
+      "risk": "vite-plus + Cloudflare Vite plugin + PWA plugin의 `vp build`는 조사의 실험에서 통과했다. PWA plugin이 Worker 산출물 폴더에도 `registerSW.js`와 manifest를 낸다",
+      "impact": "배포물",
+      "mitigation": "증분 0에서 산출물을 검사해 뺀다"
+    },
+    {
+      "id": "r10",
+      "risk": "고정한 Cloudflare 도구의 묶음(wrangler 4.164.0, miniflare 5.20261117.0-beta)이 조사의 D1 실험(miniflare 4.20260730.0)과 다른 workerd다. miniflare 5는 beta tag다. wrangler는 latest가 아니다",
+      "impact": "로컬 실험의 근거가 한 단계 멀어진다",
+      "mitigation": "증분 0의 conformance suite를 이 판과 원격에서 돈다. `compatibility_date`는 이 workerd의 날짜(2026-11-17)로 둔다. lockfile 검사가 workerd가 하나인지 본다"
+    },
+    {
+      "id": "r11",
+      "risk": "`@journeykit/atip` 0.1.1이 workerd에서 도는지 확인하지 못했다",
+      "impact": "계약 공유",
+      "mitigation": "contract는 Schema와 `defineError`만 쓰고 runner는 CLI(bun)만 쓴다. 증분 0에서 확인"
+    },
+    {
+      "id": "r12",
+      "risk": "MCP의 최신 revision은 서버를 OAuth 2.1 resource server로 본다. 개인 token이 client들과 맞는지 모른다",
+      "impact": "증분 9",
+      "mitigation": "그때 확인한다(결정 10)"
+    },
+    {
+      "id": "r13",
+      "risk": "Effect 4.1.5의 `McpServer`는 unstable 표시가 붙어 있다(비공개 자료 `04-effect-ecosystem` 7장)",
+      "impact": "effect를 올릴 때 `/mcp`가 깨질 수 있다",
+      "mitigation": "`edge-mcp` 하나에 가둔다. 기록원본에 닿지 않는다. effect를 올릴 때 MCP의 smoke를 돈다"
+    },
+    {
+      "id": "r14",
+      "risk": "iPhone의 HEIC 변환과 큰 사진, Android Chrome의 같은 경로를 기기에서 확인하지 못했다",
+      "impact": "사진",
+      "mitigation": "증분 5에서 두 기기로 확인한다. 안 되면 결정 22"
+    },
+    {
+      "id": "r15",
+      "risk": "OS가 보내지 않은 command를 담은 저장소를 비울 수 있다",
+      "impact": "최근 기록 유실",
+      "mitigation": "올리지 못한 수를 늘 보인다. online이면 바로 보낸다"
+    }
+  ],
+  "adrIndex": [
+    {
+      "id": "r01",
+      "number": "[0001](adr/0001-layers-and-lint.md)",
+      "title": "oqa의 layer와 검사 장치를 첫 커밋부터",
+      "basis": "지정"
+    },
+    {
+      "id": "r02",
+      "number": "[0002](adr/0002-kernel-and-modules.md)",
+      "title": "kernel과 plugin: better-auth식 setup, effectrum의 계약",
+      "basis": "지정(뜻), 제안(계약의 모양)"
+    },
+    {
+      "id": "r03",
+      "number": "[0003](adr/0003-one-declaration-three-surfaces.md)",
+      "title": "한 번 선언한 port에서 API·CLI·MCP",
+      "basis": "지정"
+    },
+    {
+      "id": "r04",
+      "number": "[0004](adr/0004-journal-and-projections.md)",
+      "title": "journal과 projection",
+      "basis": "지정(원칙), 제안(방법)"
+    },
+    {
+      "id": "r05",
+      "number": "[0005](adr/0005-time-and-metrics.md)",
+      "title": "달력 날짜와 기록 시각, 지표",
+      "basis": "제안"
+    },
+    {
+      "id": "r06",
+      "number": "[0006](adr/0006-plan-model.md)",
+      "title": "계획 항목, 옮김 link, 반복과 회차 override, 언젠가, 루틴",
+      "basis": "지정(원칙), 제안(모델)"
+    },
+    {
+      "id": "r07",
+      "number": "[0007](adr/0007-d1-drizzle-storage.md)",
+      "title": "D1과 drizzle. Neon은 B안, Durable Object는 허용된 선택지",
+      "basis": "지정, 제안"
+    },
+    {
+      "id": "r08",
+      "number": "[0008](adr/0008-sync-outbox-pwa.md)",
+      "title": "서버 권위, outbox, PWA(iOS와 Android)",
+      "basis": "지정(두 플랫폼, Dexie 허용), 제안(구조)"
+    },
+    {
+      "id": "r09",
+      "number": "[0009](adr/0009-auth-better-auth.md)",
+      "title": "better-auth + Google + 초대",
+      "basis": "지정"
+    },
+    {
+      "id": "r10",
+      "number": "[0010](adr/0010-photo-pipeline.md)",
+      "title": "사진",
+      "basis": "지정(장수 제한 없음), 제안(기기에서 압축)"
+    },
+    {
+      "id": "r11",
+      "number": "[0011](adr/0011-frontend-state.md)",
+      "title": "프런트의 구조와 상태 경계",
+      "basis": "지정(도구), 제안(경계)"
+    },
+    {
+      "id": "r12",
+      "number": "[0012](adr/0012-durable-execution.md)",
+      "title": "durable 실행: `pending`, Workflows, Cron",
+      "basis": "지정(뜻), 제안(방법)"
+    },
+    {
+      "id": "r13",
+      "number": "[0013](adr/0013-feedback-to-github.md)",
+      "title": "제보를 GitHub issue로",
+      "basis": "지정"
+    },
+    {
+      "id": "r14",
+      "number": "[0014](adr/0014-backup-export.md)",
+      "title": "백업과 내보내기",
+      "basis": "제안"
+    },
+    {
+      "id": "r15",
+      "number": "[0015](adr/0015-observability-cost-privacy.md)",
+      "title": "관측, 비용, 개인 자료",
+      "basis": "지정(원칙), 제안(방법)"
+    },
+    {
+      "id": "r16",
+      "number": "[0016](adr/0016-runtime-and-alternatives.md)",
+      "title": "런타임: Workers 하나, B안과 전환 조건",
+      "basis": "지정(Cloudflare), 제안(Workers 하나)"
+    }
+  ]
+}

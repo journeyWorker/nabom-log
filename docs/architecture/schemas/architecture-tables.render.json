@@ -1,0 +1,1279 @@
+{
+  "$schema": "https://github.com/KantoRegion/skills/skills/document-standard/schemas/render.schema.json",
+  "schemaVersion": 1,
+  "kind": "architecture-tables",
+  "tables": [
+    {
+      "id": "area",
+      "title": "1. 영역별 설계 요약",
+      "rows": "$.overviewAreas[*]",
+      "anchor": "area",
+      "columns": [
+        {
+          "title": "영역",
+          "value": "$.area"
+        },
+        {
+          "title": "무엇을 하나",
+          "value": "$.summary"
+        },
+        {
+          "title": "근거",
+          "value": "$.basis"
+        },
+        {
+          "title": "ADR",
+          "value": "$.adr"
+        }
+      ]
+    },
+    {
+      "id": "arch-quote",
+      "title": "1. 아키텍처 방향 원문과 뜻",
+      "rows": "$.architectureQuotes[*]",
+      "anchor": "arch-quote",
+      "columns": [
+        {
+          "title": "journey의 말",
+          "value": "$.quote"
+        },
+        {
+          "title": "이 설계에서의 뜻",
+          "value": "$.meaning"
+        },
+        {
+          "title": "치르는 것",
+          "value": "$.cost"
+        },
+        {
+          "title": "어디",
+          "value": "$.section"
+        }
+      ]
+    },
+    {
+      "id": "design-quote",
+      "title": "1. 설계 보고 원문과 반영",
+      "rows": "$.designReportQuotes[*]",
+      "anchor": "design-quote",
+      "columns": [
+        {
+          "title": "journey의 말",
+          "value": "$.quote"
+        },
+        {
+          "title": "이 설계에서",
+          "value": "$.design"
+        },
+        {
+          "title": "근거",
+          "value": "$.basis"
+        },
+        {
+          "title": "어디",
+          "value": "$.section"
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "title": "2.2 약속과 실패의 정의",
+      "rows": "$.promises[*]",
+      "anchor": "promise",
+      "columns": [
+        {
+          "title": "약속",
+          "value": "$.promise"
+        },
+        {
+          "title": "실패의 정의",
+          "value": "$.failureDefinition"
+        },
+        {
+          "title": "확인",
+          "value": "$.verification"
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "title": "2.4 사용자 규모별 용량 추정",
+      "rows": "$.capacityEstimates[*]",
+      "anchor": "capacity",
+      "columns": [
+        {
+          "title": "사람",
+          "value": "$.users"
+        },
+        {
+          "title": "D1의 연 증가(사람당 약 70 MB. index와 projection 포함 추정)",
+          "value": "$.d1AnnualGrowth"
+        },
+        {
+          "title": "R2의 연 증가(하루 3장, 장당 1.2 MB)",
+          "value": "$.r2AnnualGrowth"
+        },
+        {
+          "title": "먼저 닿는 것",
+          "value": "$.firstLimit"
+        }
+      ]
+    },
+    {
+      "id": "dep-rule",
+      "title": "3.3 패키지와 의존 규칙",
+      "rows": "$.dependencyRules[*]",
+      "anchor": "dep-rule",
+      "columns": [
+        {
+          "title": "규칙",
+          "value": "$.rule"
+        },
+        {
+          "title": "검사",
+          "value": "$.check"
+        },
+        {
+          "title": "어디서 왔나",
+          "value": "$.origin"
+        }
+      ]
+    },
+    {
+      "id": "deploy-resource",
+      "title": "3.4 배포 리소스와 무료 한도",
+      "rows": "$.deployResources[*]",
+      "anchor": "deploy-resource",
+      "columns": [
+        {
+          "title": "리소스",
+          "value": "$.resource"
+        },
+        {
+          "title": "이름",
+          "value": "$.name"
+        },
+        {
+          "title": "쓰임",
+          "value": "$.purpose"
+        },
+        {
+          "title": "한도(2026-11-24 무료 요금제) `[확인]`",
+          "value": "$.freeLimit"
+        }
+      ]
+    },
+    {
+      "id": "deploy-env",
+      "title": "3.4 실행과 배포 환경",
+      "rows": "$.deployEnvironments[*]",
+      "anchor": "deploy-env",
+      "columns": [
+        {
+          "title": "환경",
+          "value": "$.environment"
+        },
+        {
+          "title": "주소",
+          "value": "$.url"
+        },
+        {
+          "title": "Worker와 D1",
+          "value": "$.workerAndD1"
+        },
+        {
+          "title": "웹 앱",
+          "value": "$.webApp"
+        },
+        {
+          "title": "띄우거나 배포하는 명령",
+          "value": "$.command"
+        }
+      ]
+    },
+    {
+      "id": "struct-feat",
+      "title": "3.5 구조별 받치는 기능",
+      "rows": "$.structureToFeatures[*]",
+      "anchor": "struct-feat",
+      "columns": [
+        {
+          "title": "구조",
+          "value": "$.structure"
+        },
+        {
+          "title": "받치는 기능(canon change)",
+          "value": "$.supportedFeatures"
+        }
+      ]
+    },
+    {
+      "id": "mod-struct",
+      "title": "3.5 모듈별 기능과 구조",
+      "rows": "$.moduleToStructures[*]",
+      "anchor": "mod-struct",
+      "columns": [
+        {
+          "title": "module",
+          "value": "$.module"
+        },
+        {
+          "title": "canon change",
+          "value": "$.canonChange"
+        },
+        {
+          "title": "받치는 구조",
+          "value": "$.supportingStructure"
+        }
+      ]
+    },
+    {
+      "id": "effectrum",
+      "title": "4.1 effectrum 채택과 미검증 범위",
+      "rows": "$.effectrumAdoption[*]",
+      "anchor": "effectrum",
+      "columns": [
+        {
+          "title": "구분",
+          "value": "$.topic"
+        },
+        {
+          "title": "effectrum에서 따르는 것",
+          "value": "$.adopted"
+        },
+        {
+          "title": "아직 검증되지 않은 것",
+          "value": "$.unverified"
+        }
+      ]
+    },
+    {
+      "id": "kernel-contract",
+      "title": "4.1 kernel 계약 여섯 개",
+      "rows": "$.kernelContracts[*]",
+      "anchor": "kernel-contract",
+      "columns": [
+        {
+          "title": "계약",
+          "value": "$.contract"
+        },
+        {
+          "title": "모양",
+          "value": "$.shape"
+        },
+        {
+          "title": "보장",
+          "value": "$.guarantees"
+        },
+        {
+          "title": "비보장",
+          "value": "$.nonGuarantees"
+        }
+      ]
+    },
+    {
+      "id": "module",
+      "title": "4.1 모듈 목록과 소유 범위",
+      "rows": "$.moduleCatalog[*]",
+      "anchor": "module",
+      "columns": [
+        {
+          "title": "module",
+          "value": "$.module"
+        },
+        {
+          "title": "종류",
+          "value": "$.kind"
+        },
+        {
+          "title": "published port",
+          "value": "$.publishedPort"
+        },
+        {
+          "title": "필요한 것",
+          "value": "$.needs"
+        },
+        {
+          "title": "소유하는 표",
+          "value": "$.ownedTables"
+        }
+      ]
+    },
+    {
+      "id": "plugin-field",
+      "title": "4.1 plugin 선언 칸",
+      "rows": "$.pluginFields[*]",
+      "anchor": "plugin-field",
+      "columns": [
+        {
+          "title": "칸",
+          "value": "$.field"
+        },
+        {
+          "title": "plugin이 적는 것",
+          "value": "$.pluginProvides"
+        },
+        {
+          "title": "선언하는 곳",
+          "value": "$.declaredAt"
+        },
+        {
+          "title": "조립과 kernel이 하는 일",
+          "value": "$.kernelBehavior"
+        }
+      ]
+    },
+    {
+      "id": "plugin-slot",
+      "title": "4.1 plugin slot 목록",
+      "rows": "$.pluginSlots[*]",
+      "anchor": "plugin-slot",
+      "columns": [
+        {
+          "title": "slot",
+          "value": "$.slot"
+        },
+        {
+          "title": "여는 쪽",
+          "value": "$.host"
+        },
+        {
+          "title": "내는 plugin",
+          "value": "$.providerPlugin"
+        },
+        {
+          "title": "내는 것",
+          "value": "$.contribution"
+        }
+      ]
+    },
+    {
+      "id": "plugin-cap",
+      "title": "4.1 plugin별 구성과 끄기 여부",
+      "rows": "$.pluginCapabilities[*]",
+      "anchor": "plugin-cap",
+      "columns": [
+        {
+          "title": "plugin",
+          "value": "$.plugin"
+        },
+        {
+          "title": "끌 수 있나",
+          "value": "$.removable"
+        },
+        {
+          "title": "port",
+          "value": "$.port"
+        },
+        {
+          "title": "event",
+          "value": "$.event"
+        },
+        {
+          "title": "표",
+          "value": "$.tables"
+        },
+        {
+          "title": "뒤에서 도는 일",
+          "value": "$.backgroundWork"
+        },
+        {
+          "title": "slot",
+          "value": "$.slot"
+        },
+        {
+          "title": "화면",
+          "value": "$.screen"
+        }
+      ]
+    },
+    {
+      "id": "routine-disable",
+      "title": "4.1 routine plugin을 끌 때 빠지는 것",
+      "rows": "$.routineDisableEffects[*]",
+      "anchor": "routine-disable",
+      "columns": [
+        {
+          "title": "빠지는 것",
+          "value": "$.removedItem"
+        },
+        {
+          "title": "어떻게",
+          "value": "$.how"
+        }
+      ]
+    },
+    {
+      "id": "op-http",
+      "title": "4.2 operation과 HTTP 대응",
+      "rows": "$.operationHttpMap[*]",
+      "anchor": "op-http",
+      "columns": [
+        {
+          "title": "operation",
+          "value": "$.operation"
+        },
+        {
+          "title": "HTTP",
+          "value": "$.http"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "4.2 HTTP·CLI·MCP 세 표면 대응",
+      "rows": "$.surfaceMapping[*]",
+      "anchor": "surface",
+      "columns": [
+        {
+          "title": "구분",
+          "value": "$.aspect"
+        },
+        {
+          "title": "HTTP",
+          "value": "$.http"
+        },
+        {
+          "title": "CLI",
+          "value": "$.cli"
+        },
+        {
+          "title": "MCP",
+          "value": "$.mcp"
+        }
+      ]
+    },
+    {
+      "id": "plugin-col",
+      "title": "4.2 plugin별 collection과 operation",
+      "rows": "$.pluginCollections[*]",
+      "anchor": "plugin-col",
+      "columns": [
+        {
+          "title": "plugin",
+          "value": "$.plugin"
+        },
+        {
+          "title": "collection과 뿌리의 operation",
+          "value": "$.collectionsAndOperations"
+        }
+      ]
+    },
+    {
+      "id": "failure-code",
+      "title": "4.2 오류 코드와 HTTP·outbox 대응",
+      "rows": "$.failureCodeMap[*]",
+      "anchor": "failure-code",
+      "columns": [
+        {
+          "title": "effectrum 초안의 kernel code",
+          "value": "$.effectrumCode"
+        },
+        {
+          "title": "나봄로그의 code(atip)",
+          "value": "$.nabomCode"
+        },
+        {
+          "title": "HTTP",
+          "value": "$.http"
+        },
+        {
+          "title": "outbox가 하는 일",
+          "value": "$.outboxAction"
+        }
+      ]
+    },
+    {
+      "id": "idempotency",
+      "title": "4.2 멱등성 키 규칙",
+      "rows": "$.idempotencyRules[*]",
+      "anchor": "idempotency",
+      "columns": [
+        {
+          "title": "항목",
+          "value": "$.item"
+        },
+        {
+          "title": "규칙",
+          "value": "$.rule"
+        },
+        {
+          "title": "어기면",
+          "value": "$.onViolation"
+        }
+      ]
+    },
+    {
+      "id": "journal-guar",
+      "title": "4.3 journal과 projection 보장",
+      "rows": "$.journalGuarantees[*]",
+      "anchor": "journal-guar",
+      "columns": [
+        {
+          "title": "항목",
+          "value": "$.item"
+        },
+        {
+          "title": "보장",
+          "value": "$.guarantee"
+        }
+      ]
+    },
+    {
+      "id": "event-react",
+      "title": "4.3 commit된 사실과 반응",
+      "rows": "$.eventReactions[*]",
+      "anchor": "event-react",
+      "columns": [
+        {
+          "title": "사실",
+          "value": "$.fact"
+        },
+        {
+          "title": "반응",
+          "value": "$.reaction"
+        },
+        {
+          "title": "어떻게 받나",
+          "value": "$.subscription"
+        },
+        {
+          "title": "전달과 순서",
+          "value": "$.deliveryAndOrder"
+        },
+        {
+          "title": "실패하면",
+          "value": "$.onFailure"
+        }
+      ]
+    },
+    {
+      "id": "aggregate",
+      "title": "4.4 도메인 aggregate와 불변식",
+      "rows": "$.domainAggregates[*]",
+      "anchor": "aggregate",
+      "columns": [
+        {
+          "title": "context",
+          "value": "$.context"
+        },
+        {
+          "title": "aggregate",
+          "value": "$.aggregate"
+        },
+        {
+          "title": "키",
+          "value": "$.key"
+        },
+        {
+          "title": "지키는 불변식",
+          "value": "$.invariants"
+        },
+        {
+          "title": "판단할 때 경계 밖에서 읽는 것",
+          "value": "$.externalReads"
+        }
+      ]
+    },
+    {
+      "id": "item-status",
+      "title": "4.4 일정 상태 값",
+      "rows": "$.itemStatusValues[*]",
+      "anchor": "item-status",
+      "columns": [
+        {
+          "title": "값",
+          "value": "$.value"
+        },
+        {
+          "title": "뜻",
+          "value": "$.meaning"
+        }
+      ]
+    },
+    {
+      "id": "time-field",
+      "title": "4.4 날짜와 시각 필드 규칙",
+      "rows": "$.timeFields[*]",
+      "anchor": "time-field",
+      "columns": [
+        {
+          "title": "필드",
+          "value": "$.field"
+        },
+        {
+          "title": "규칙",
+          "value": "$.rule"
+        }
+      ]
+    },
+    {
+      "id": "metric",
+      "title": "4.4 지표 정의",
+      "rows": "$.metricDefinitions[*]",
+      "anchor": "metric",
+      "columns": [
+        {
+          "title": "지표",
+          "value": "$.metric"
+        },
+        {
+          "title": "정의",
+          "value": "$.definition"
+        }
+      ]
+    },
+    {
+      "id": "table-group",
+      "title": "4.5 D1 표 무리와 drizzle schema",
+      "rows": "$.tableGroups[*]",
+      "anchor": "table-group",
+      "columns": [
+        {
+          "title": "표 무리",
+          "value": "$.group"
+        },
+        {
+          "title": "누가 쓰나",
+          "value": "$.writer"
+        },
+        {
+          "title": "drizzle schema",
+          "value": "$.drizzleSchema"
+        },
+        {
+          "title": "migration",
+          "value": "$.migration"
+        }
+      ]
+    },
+    {
+      "id": "d1-limit",
+      "title": "4.5 D1 제약과 닿는 곳",
+      "rows": "$.d1Constraints[*]",
+      "anchor": "d1-limit",
+      "columns": [
+        {
+          "title": "제약",
+          "value": "$.constraint"
+        },
+        {
+          "title": "값",
+          "value": "$.value"
+        },
+        {
+          "title": "닿는 곳",
+          "value": "$.impact"
+        }
+      ]
+    },
+    {
+      "id": "storage-cmp",
+      "title": "4.5 D1과 Neon + Hyperdrive 비교",
+      "rows": "$.storageComparison[*]",
+      "anchor": "storage-cmp",
+      "columns": [
+        {
+          "title": "구분",
+          "value": "$.aspect"
+        },
+        {
+          "title": "D1(지금)",
+          "value": "$.d1Current"
+        },
+        {
+          "title": "Neon + Hyperdrive(B안)",
+          "value": "$.neonHyperdrivePlanB"
+        }
+      ]
+    },
+    {
+      "id": "sync-contract",
+      "title": "4.6 동기화 방향과 계약",
+      "rows": "$.syncContracts[*]",
+      "anchor": "sync-contract",
+      "columns": [
+        {
+          "title": "방향",
+          "value": "$.direction"
+        },
+        {
+          "title": "계약",
+          "value": "$.contract"
+        }
+      ]
+    },
+    {
+      "id": "client-table",
+      "title": "4.6 기기 Dexie 저장소 표",
+      "rows": "$.clientStorageTables[*]",
+      "anchor": "client-table",
+      "columns": [
+        {
+          "title": "표",
+          "value": "$.table"
+        },
+        {
+          "title": "담는 것",
+          "value": "$.stores"
+        },
+        {
+          "title": "규칙",
+          "value": "$.rule"
+        }
+      ]
+    },
+    {
+      "id": "pwa-platform",
+      "title": "4.6 iOS와 Android PWA 차이",
+      "rows": "$.pwaPlatformDiff[*]",
+      "anchor": "pwa-platform",
+      "columns": [
+        {
+          "title": "항목",
+          "value": "$.item"
+        },
+        {
+          "title": "iOS(Safari, 홈 화면 앱). journey",
+          "value": "$.iosSafari"
+        },
+        {
+          "title": "Android(Chrome, WebAPK). 또뚱이",
+          "value": "$.androidChrome"
+        },
+        {
+          "title": "나봄로그에서",
+          "value": "$.inNabomLog"
+        }
+      ]
+    },
+    {
+      "id": "pwa-dec",
+      "title": "4.6 PWA 결정",
+      "rows": "$.pwaDecisions[*]",
+      "anchor": "pwa-dec",
+      "columns": [
+        {
+          "title": "항목",
+          "value": "$.item"
+        },
+        {
+          "title": "결정",
+          "value": "$.decision"
+        },
+        {
+          "title": "근거",
+          "value": "$.rationale"
+        }
+      ]
+    },
+    {
+      "id": "auth-dec",
+      "title": "4.7 인증 결정",
+      "rows": "$.authDecisions[*]",
+      "anchor": "auth-dec",
+      "columns": [
+        {
+          "title": "항목",
+          "value": "$.item"
+        },
+        {
+          "title": "결정",
+          "value": "$.decision"
+        },
+        {
+          "title": "근거 `[확인: better-auth 문서 1.7]`",
+          "value": "$.rationale"
+        }
+      ]
+    },
+    {
+      "id": "photo-cap",
+      "title": "4.8 사진 저장 용량 추정",
+      "rows": "$.photoStorageEstimates[*]",
+      "anchor": "photo-cap",
+      "columns": [
+        {
+          "title": "한 사람이 하루에",
+          "value": "$.dailyPhotos"
+        },
+        {
+          "title": "연 증가",
+          "value": "$.annualGrowth"
+        },
+        {
+          "title": "R2 무료 10 GB까지",
+          "value": "$.timeToFreeLimit"
+        }
+      ]
+    },
+    {
+      "id": "photo-cmp",
+      "title": "4.8 기기 압축과 Cloudflare Images 비교",
+      "rows": "$.photoResizeComparison[*]",
+      "anchor": "photo-cmp",
+      "columns": [
+        {
+          "title": "구분",
+          "value": "$.aspect"
+        },
+        {
+          "title": "기기에서 줄이기(지금)",
+          "value": "$.clientResizeCurrent"
+        },
+        {
+          "title": "Cloudflare Images(B안)",
+          "value": "$.cloudflareImagesPlanB"
+        }
+      ]
+    },
+    {
+      "id": "feedback-scope",
+      "title": "4.9 제보 포함·제외 항목",
+      "rows": "$.feedbackPayloadScope[*]",
+      "anchor": "feedback-scope",
+      "columns": [
+        {
+          "title": "구분",
+          "value": "$.category"
+        },
+        {
+          "title": "들어가는 것",
+          "value": "$.included"
+        },
+        {
+          "title": "들어가지 않는 것",
+          "value": "$.excluded"
+        }
+      ]
+    },
+    {
+      "id": "backup-layer",
+      "title": "4.10 백업 층",
+      "rows": "$.backupLayers[*]",
+      "anchor": "backup-layer",
+      "columns": [
+        {
+          "title": "층",
+          "value": "$.layer"
+        },
+        {
+          "title": "무엇",
+          "value": "$.what"
+        },
+        {
+          "title": "얼마나",
+          "value": "$.frequency"
+        }
+      ]
+    },
+    {
+      "id": "cloudevents",
+      "title": "4.10 kernel Event와 CloudEvents 대응",
+      "rows": "$.cloudEventsMapping[*]",
+      "anchor": "cloudevents",
+      "columns": [
+        {
+          "title": "kernel Event",
+          "value": "$.kernelEvent"
+        },
+        {
+          "title": "CloudEvents attribute",
+          "value": "$.cloudEventsAttribute"
+        },
+        {
+          "title": "type",
+          "value": "$.type"
+        }
+      ]
+    },
+    {
+      "id": "fe-state",
+      "title": "4.11 프런트엔드 상태 주인",
+      "rows": "$.frontendStateOwners[*]",
+      "anchor": "fe-state",
+      "columns": [
+        {
+          "title": "상태",
+          "value": "$.state"
+        },
+        {
+          "title": "주인",
+          "value": "$.owner"
+        },
+        {
+          "title": "예",
+          "value": "$.examples"
+        },
+        {
+          "title": "넣지 않는 것",
+          "value": "$.excluded"
+        }
+      ]
+    },
+    {
+      "id": "log-scope",
+      "title": "4.12 로그 포함·제외 항목",
+      "rows": "$.loggingScope[*]",
+      "anchor": "log-scope",
+      "columns": [
+        {
+          "title": "구분",
+          "value": "$.category"
+        },
+        {
+          "title": "남기는 것",
+          "value": "$.kept"
+        },
+        {
+          "title": "남기지 않는 것",
+          "value": "$.notKept"
+        }
+      ]
+    },
+    {
+      "id": "free-tier",
+      "title": "4.12 무료 한도와 두 사람 예상",
+      "rows": "$.freeTierBudget[*]",
+      "anchor": "free-tier",
+      "columns": [
+        {
+          "title": "자원",
+          "value": "$.resource"
+        },
+        {
+          "title": "무료 한도 `[확인]`",
+          "value": "$.freeLimit"
+        },
+        {
+          "title": "두 사람의 예상",
+          "value": "$.twoUsersEstimate"
+        },
+        {
+          "title": "여유",
+          "value": "$.headroom"
+        }
+      ]
+    },
+    {
+      "id": "check-tool",
+      "title": "4.13 층별 검사 장치",
+      "rows": "$.checkTools[*]",
+      "anchor": "check-tool",
+      "columns": [
+        {
+          "title": "층",
+          "value": "$.layer"
+        },
+        {
+          "title": "장치",
+          "value": "$.tool"
+        },
+        {
+          "title": "잡는 것",
+          "value": "$.catches"
+        },
+        {
+          "title": "출처",
+          "value": "$.source"
+        }
+      ]
+    },
+    {
+      "id": "toolchain",
+      "title": "4.13 도구와 버전 고정",
+      "rows": "$.toolchainPins[*]",
+      "anchor": "toolchain",
+      "columns": [
+        {
+          "title": "무엇",
+          "value": "$.item"
+        },
+        {
+          "title": "고정",
+          "value": "$.pinned"
+        },
+        {
+          "title": "이유",
+          "value": "$.rationale"
+        }
+      ]
+    },
+    {
+      "id": "rust-cand",
+      "title": "4.14 Rust 전환 후보와 조건",
+      "rows": "$.rustCandidates[*]",
+      "anchor": "rust-cand",
+      "columns": [
+        {
+          "title": "후보",
+          "value": "$.candidate"
+        },
+        {
+          "title": "크기",
+          "value": "$.size"
+        },
+        {
+          "title": "지금",
+          "value": "$.current"
+        },
+        {
+          "title": "이유",
+          "value": "$.rationale"
+        },
+        {
+          "title": "Rust로 옮길 조건",
+          "value": "$.moveCondition"
+        }
+      ]
+    },
+    {
+      "id": "int-prec",
+      "title": "5.1 내부 선례 상속",
+      "rows": "$.internalPrecedents[*]",
+      "anchor": "int-prec",
+      "columns": [
+        {
+          "title": "관례",
+          "value": "$.convention"
+        },
+        {
+          "title": "상속하는 모양",
+          "value": "$.inheritedForm"
+        },
+        {
+          "title": "출처 파일",
+          "value": "$.sourceFile"
+        },
+        {
+          "title": "나봄로그에서 달라지는 점",
+          "value": "$.nabomDifference"
+        }
+      ]
+    },
+    {
+      "id": "ext-prec",
+      "title": "5.2 외부 선례",
+      "rows": "$.externalPrecedents[*]",
+      "anchor": "ext-prec",
+      "columns": [
+        {
+          "title": "선례",
+          "value": "$.precedent"
+        },
+        {
+          "title": "버전·상태(2026-11-24. `[확인]`이 없는 것은 2026-11-25의 조사)",
+          "value": "$.versionAndStatus"
+        },
+        {
+          "title": "푼 문제와 핵심",
+          "value": "$.problemAndCore"
+        },
+        {
+          "title": "가져오는 것",
+          "value": "$.adopted"
+        },
+        {
+          "title": "버리는 것",
+          "value": "$.discarded"
+        }
+      ]
+    },
+    {
+      "id": "ext-std",
+      "title": "5.3 외부 표준 결정",
+      "rows": "$.externalStandards[*]",
+      "anchor": "ext-std",
+      "columns": [
+        {
+          "title": "경계",
+          "value": "$.boundary"
+        },
+        {
+          "title": "표준(현재 버전)",
+          "value": "$.standardVersion"
+        },
+        {
+          "title": "결정",
+          "value": "$.decision"
+        },
+        {
+          "title": "제3자가 치르는 비용",
+          "value": "$.thirdPartyCost"
+        }
+      ]
+    },
+    {
+      "id": "not-adopted",
+      "title": "5.4 가져오지 않는 것",
+      "rows": "$.notAdopted[*]",
+      "anchor": "not-adopted",
+      "columns": [
+        {
+          "title": "무엇",
+          "value": "$.item"
+        },
+        {
+          "title": "어디의 것",
+          "value": "$.source"
+        },
+        {
+          "title": "이유",
+          "value": "$.rationale"
+        }
+      ]
+    },
+    {
+      "id": "rejected-opt",
+      "title": "6. 버린 옵션",
+      "rows": "$.rejectedOptions[*]",
+      "anchor": "rejected-opt",
+      "columns": [
+        {
+          "title": "옵션",
+          "value": "$.option"
+        },
+        {
+          "title": "지금",
+          "value": "$.current"
+        },
+        {
+          "title": "이유와 그것이 기대는 근거",
+          "value": "$.rationale"
+        },
+        {
+          "title": "다시 볼 조건",
+          "value": "$.revisitCondition"
+        }
+      ]
+    },
+    {
+      "id": "failure-mode",
+      "title": "7.1 실패와 복구",
+      "rows": "$.failureModes[*]",
+      "anchor": "failure-mode",
+      "columns": [
+        {
+          "title": "실패",
+          "value": "$.failure"
+        },
+        {
+          "title": "알아채는 법",
+          "value": "$.detection"
+        },
+        {
+          "title": "가두기",
+          "value": "$.containment"
+        },
+        {
+          "title": "복구",
+          "value": "$.recovery"
+        }
+      ]
+    },
+    {
+      "id": "reversibility",
+      "title": "7.3 결정의 되돌리기 난이도",
+      "rows": "$.reversibility[*]",
+      "anchor": "reversibility",
+      "columns": [
+        {
+          "title": "결정",
+          "value": "$.decision"
+        },
+        {
+          "title": "되돌리기",
+          "value": "$.reversibility"
+        },
+        {
+          "title": "왜",
+          "value": "$.why"
+        }
+      ]
+    },
+    {
+      "id": "increment",
+      "title": "8. 적용 증분 순서",
+      "rows": "$.increments[*]",
+      "anchor": "increment",
+      "columns": [
+        {
+          "title": "증분",
+          "value": "$.increment"
+        },
+        {
+          "title": "내는 것",
+          "value": "$.deliverables"
+        },
+        {
+          "title": "끝나는 조건",
+          "value": "$.doneCondition"
+        }
+      ]
+    },
+    {
+      "id": "open-dec",
+      "title": "9.1 journey가 정할 결정",
+      "rows": "$.openDecisions[*]",
+      "anchor": "open-dec",
+      "columns": [
+        {
+          "title": "#",
+          "value": "$.number"
+        },
+        {
+          "title": "결정",
+          "value": "$.decision"
+        },
+        {
+          "title": "제안",
+          "value": "$.proposal"
+        },
+        {
+          "title": "답이 다르면 바뀌는 것",
+          "value": "$.impactIfDifferent"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "9.2 위험과 대응",
+      "rows": "$.risks[*]",
+      "anchor": "risk",
+      "columns": [
+        {
+          "title": "위험",
+          "value": "$.risk"
+        },
+        {
+          "title": "영향",
+          "value": "$.impact"
+        },
+        {
+          "title": "대응",
+          "value": "$.mitigation"
+        }
+      ]
+    },
+    {
+      "id": "adr",
+      "title": "10. ADR 색인",
+      "rows": "$.adrIndex[*]",
+      "anchor": "adr",
+      "columns": [
+        {
+          "title": "#",
+          "value": "$.number"
+        },
+        {
+          "title": "제목",
+          "value": "$.title"
+        },
+        {
+          "title": "근거",
+          "value": "$.basis"
+        }
+      ]
+    }
+  ]
+}

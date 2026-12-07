@@ -5,4 +5,5 @@ packs:
     config:
       baseline: .docs-baseline.json
       exclude:
-        - "docs/schemas/**"
+        - "docs/design/schemas/**"
+        - "docs/architecture/schemas/**"

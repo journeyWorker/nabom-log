@@ -1,0 +1,35 @@
+{
+  "$schema": "https://github.com/KantoRegion/skills/skills/document-standard/schemas/render.schema.json",
+  "schemaVersion": 1,
+  "kind": "decisions",
+  "tables": [
+    {
+      "id": "decisions",
+      "title": "결정 목록",
+      "rows": "$.decisions[*]",
+      "anchor": "decision",
+      "columns": [
+        {
+          "title": "#",
+          "value": "$.code"
+        },
+        {
+          "title": "주제",
+          "value": "$.topic"
+        },
+        {
+          "title": "결정",
+          "value": "$.decision"
+        },
+        {
+          "title": "이유",
+          "value": "$.rationale"
+        },
+        {
+          "title": "기각한 안",
+          "value": "$.rejected"
+        }
+      ]
+    }
+  ]
+}

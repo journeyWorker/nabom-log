@@ -434,3 +434,27 @@ Feature: 감정 여섯 개 더
     When 그럭저럭괜찮음이 두 줄로 놓인다
     Then 그럭저럭과 괜찮음 사이에서 줄이 바뀌고 같은 줄에 놓인 카드의 높이는 모두 같다
     And 큰 얼굴 아래와 감정 관리에서도 같은 자리에서 줄을 나눌 수 있다
+
+  # canon: {"schema":1,"at":"2026-12-08T14:45:01Z","actor":{"agent_id":"Emotions88","role":"planner","session_id":"emotions-88"}}
+  @subject:record
+  @lane:behavior
+  @case:happy
+  @flow:emotion-more-2.F7
+  @record.emotions.44
+  Scenario: 무기력과 답답함을 기존 기본 감정처럼 고른다
+    Given 직접 더한 감정이 없는 계정으로 돌아보기의 감정 단계를 연다
+    When 무기력이나 답답함을 고른다
+    Then 두 감정은 그럭저럭괜찮음 뒤에 이 순서로 있고, 고른 감정이 그날에 남는다
+    And 달력과 감정 관리에도 그 표정이 보인다
+
+  # canon: {"schema":1,"at":"2026-12-08T14:45:04Z","actor":{"agent_id":"Emotions88","role":"planner","session_id":"emotions-88"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:emotion-more-2.F7
+  @record.emotions.45
+  Scenario: 직접 더한 감정이 같은 이름이어도 중복과 기록 이동이 없다
+    Given 계정에 또뚱이가 더한 무기력이나 답답함이 있고 그 감정을 남긴 날이 있다
+    When 돌아보기와 감정 관리를 연다
+    Then 그 이름으로 직접 더한 줄만 있고 숨김과 이모지는 그대로다
+    And 직접 더한 감정을 지우면 기본 줄이 보이고 지난 날은 전에 남긴 감정을 가리킨다

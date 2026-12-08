@@ -2,7 +2,9 @@
 
 Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. 원본은 저장소 밖 비공개 자료의 `assets/`(원본 시트 4장, 처리 스크립트 `process_assets.py`(저장소에는 `tools/process_assets.py`)·`make_icons.py`, 결과 `cutouts/`, 글꼴 원본 `fonts/Gaegu-Bold.ttf`)에 있고, 앱이 쓰는 것은 `apps/web/` 안에 복사돼 있다.
 
-## 손으로 만든 SVG (`apps/web/src/shared/ui/art/`)
+## 직접 그린 SVG
+
+파일은 `apps/web/src/shared/ui/art/`에 둔다.
 
 모두 React 컴포넌트다. 색은 `var(--color-*)`로 읽어 token이 바뀌면 같이 바뀐다. 장식이 기본이라 `aria-hidden`이고, 뜻이 있으면 `title`을 준다. 상태, 모션, 한글 문구가 없다.
 
@@ -15,9 +17,11 @@ Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. �
 | `CheckMark` | 손으로 그은 체크 한 획 | |
 | `Icon*` 16종 | 24 격자, stroke 2, 끝 둥글게, `currentColor`: ChevronLeft/Right, Plus, Close, ArrowRight, Calendar(탭), Cloud(탭 `언젠가`), Sprout(탭 `성장 & 사진첩`), More, Repeat, Trash, WifiOff, Share, PlusSquare, Info, Photo | 기본 24 |
 
-탭 `언젠가`의 아이콘은 시계가 아니라 구름이다. 정해진 때가 없기 때문이다(시안의 시계는 뜻과 맞지 않았다).
+탭 `언젠가`의 아이콘은 구름이다. 정해진 때가 없기 때문이다.
 
-## 캐릭터 컷아웃 (`apps/web/src/shared/brand/characters/`)
+## 캐릭터 컷아웃
+
+파일은 `apps/web/src/shared/brand/characters/`에 둔다.
 
 기준 시트(`2026-11-24-design-concepts/assets/*.png`)에서 배경을 걷어 낸 투명 배경 WebP다. `generate_image`로 투명 배경 재생성을 한 번 시도했으나 흰 배경으로 나와 쓰지 않았다. 처리는 `process_assets.py`(PIL, numpy, scipy. 저장소의 `tools/process_assets.py`가 같은 처리를 `face`·`cell`·`cutout`으로 다시 쓸 수 있게 둔 것이다): 가장자리에서 flood fill로 흰 바닥과 바닥 그림자를 걷고, 알파를 3px 부풀려 흰 테두리(종이 위 다이컷)를 두르고, 높이를 256px(@2x 표시용)로 맞췄다. 파일마다 6~14KB다.
 
@@ -32,7 +36,9 @@ Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. �
 
 쓰는 곳: 로그인 화면(또뚱이), 언젠가 빈 화면(똥구리), PWA 아이콘. 화면당 온몸 캐릭터는 하나다. 감정 이름은 사용자가 바꿀 수 있어서 그림에 새기지 않는다.
 
-## PWA 아이콘 (`apps/web/public/icons/`)
+## PWA 아이콘
+
+파일은 `apps/web/public/icons/`에 둔다.
 
 `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`(캐릭터를 80% 원 안에), `apple-touch-icon-180.png`(꽉 찬 배경). 모두 크림 `#FAF8F5` 위에 또뚱이가 앉은 모습이다. 규격은 ADR 0008 결정 16을 따른다.
 

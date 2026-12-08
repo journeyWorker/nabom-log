@@ -1,7 +1,5 @@
 {
   "filler": {
-    "docs/agents/qa.md": 1,
-    "docs/architecture/architecture.md": 1,
     "docs/design/characters/README.md": 1,
     "docs/design/system/components.md": 1,
     "docs/design/visual-v3/00-references.md": 1
@@ -25,7 +23,6 @@
     "docs/design/review-profile.md": 1,
     "docs/design/service-v2/00-audit.md": 5,
     "docs/design/service-v2/03-ux-writing.md": 2,
-    "docs/design/system/assets.md": 3,
     "docs/design/system/components.md": 3,
     "docs/design/system/copy.md": 1,
     "docs/design/system/motion.md": 2,
@@ -36,7 +33,6 @@
   "marks": {
     ".claude/skills/avara-ui/variants.md": 1,
     "docs/agents/tracking-plan.md": 2,
-    "docs/architecture/architecture.md": 28,
     "docs/architecture/measurements/increment-0.md": 21,
     "docs/design/characters/README.md": 1,
     "docs/design/direction.md": 10,
@@ -69,7 +65,7 @@
     "docs/architecture/adr/0013-feedback-to-github.md": 3,
     "docs/architecture/adr/0015-observability-cost-privacy.md": 1,
     "docs/architecture/adr/0016-runtime-and-alternatives.md": 1,
-    "docs/architecture/architecture.md": 14,
+    "docs/architecture/architecture.md": 13,
     "docs/architecture/measurements/cpu-diagnosis.md": 1,
     "docs/architecture/measurements/increment-0.md": 4,
     "docs/architecture/measurements/increment-2.md": 1,
@@ -79,7 +75,6 @@
     "docs/design/ds-v2/README.md": 1,
     "docs/design/ds-v2/tokens.md": 1,
     "docs/design/review-profile.md": 1,
-    "docs/design/system/assets.md": 1,
     "docs/design/system/components.md": 14,
     "docs/design/system/motion.md": 1,
     "docs/design/system/tokens.md": 3,
@@ -96,7 +91,6 @@
     "docs/architecture/adr/0013-feedback-to-github.md": 1,
     "docs/architecture/adr/0015-observability-cost-privacy.md": 4,
     "docs/architecture/adr/0016-runtime-and-alternatives.md": 1,
-    "docs/architecture/architecture.md": 8,
     "docs/architecture/measurements/insights-latency.md": 2,
     "docs/design/direction.md": 1,
     "docs/design/ds-v2/README.md": 1,

@@ -40,7 +40,7 @@ bun run dev:seed-qa --only ttottungi # 하나만
 - 계정마다 먼저 `POST /api/qa/reset`으로 새 시작을 한다: 옛 계정은 주소가 `…+retired-<시각>@…`로 바뀌고 세션과 초대가 지워진다. journal은 append-only(trigger)라서 옛 기록은 옛 계정 id 밑에 남지만 아무도 그 계정으로 들어가지 않는다. 다음 로그인이 빈 새 계정을 만든다. 이미 로그인한 기기는 로그아웃된 것으로 보인다.
 - 기록은 **돌린 날 기준**이다(오늘, 오늘-20일 …). 며칠 지나면 "오늘" 근처가 비니 QA 전에 다시 돌린다.
 - 기록은 앱의 일반 operation으로만 쓴다. 서버는 요청 헤더 `x-qa-now: <epoch ms>`가 있으면 그 시각의 요청으로 답한다(루틴은 만든 날부터, 스티커는 온 날에만 붙으므로 3주를 살려면 필요하다). 헤더는 dev Worker만 읽는다.
-- 사진은 없다. 계정 비밀번호는 코드에 있고(`packages/adapters/src/account-better-auth/qa.ts`) 가짜 자료만 든 dev에서만 의미가 있다.
+- QA 계정에는 사진이 없다. `packages/adapters/src/account-better-auth/qa.ts`의 테스트 비밀번호는 가짜 자료를 사용하는 dev Worker에서만 쓴다.
 
 ## 배포
 

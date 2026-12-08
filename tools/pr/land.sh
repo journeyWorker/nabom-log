@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # land.sh <worktree> <land-branch> <title> <body>: put the worktree's HEAD on the public repository (journeyWorker/nabom-log)
-# as the branch land/<land-branch>, open the PR there, and fast-forward main only when every check passed (ff.sh).
+# as the branch land/<land-branch>, open the PR there, and fast-forward main only when its check buckets allow it (ff.sh).
 # The commits are the worktree's own, by journeyWorker; the PR never carries the private documents.
 set -u
 wt="$1"; b="${2#land/}"; title="$3"; body="$4"

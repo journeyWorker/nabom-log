@@ -28,7 +28,7 @@ interface Pr {
 }
 interface World {
   readonly prs: Array<Pr>;
-  /** The checks of a commit, as `gh pr checks` prints them: name and state. */
+  /** The check names and buckets of a commit. */
   readonly checks: Record<string, ReadonlyArray<readonly [string, string]>>;
 }
 
@@ -79,7 +79,14 @@ if (verb === "create") {
 if (verb === "checks") {
   const pr = pick(positional);
   if (pr === undefined) { console.log("no pull requests found"); process.exit(1); }
-  for (const [name, state] of world.checks[pr.oid] ?? []) console.log(name + "\\t" + state + "\\t1m\\thttps://example.test");
+  const checks = world.checks[pr.oid] ?? [];
+  if (checks.length === 0) { console.error("no checks reported on the branch"); process.exit(1); }
+  if (flag("--json") === undefined) {
+    for (const [name, bucket] of checks) console.log(name + "\\t" + bucket + "\\t1m\\thttps://example.test");
+  } else {
+    const rows = checks.map(([name, bucket]) => ({ name, bucket }));
+    process.stdout.write(spawnSync("jq", ["-r", flag("--jq")], { input: JSON.stringify(rows), encoding: "utf8" }).stdout);
+  }
   process.exit(0);
 }
 process.exit(2);
@@ -196,6 +203,30 @@ test("ff.sh fast-forwards main to the pushed commit once every check of its open
   );
   expect(gh.run("ff.sh", "emotions", LANDED)).toContain("FF-PUSHED");
   expect(gh.main()).toBe(LANDED);
+});
+
+test("ff.sh accepts skipped check buckets, including when all checks skipped", () => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 81, head: "land/emotions", state: "OPEN", oid: LANDED }],
+      checks: { [LANDED]: [["main-failed", "skipping"]] },
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("FF-PUSHED");
+  expect(gh.main()).toBe(LANDED);
+});
+
+test.each(["cancel", "no checks"])("ff.sh does not fast-forward with %s", (state) => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 81, head: "land/emotions", state: "OPEN", oid: LANDED }],
+      checks: { [LANDED]: state === "cancel" ? [["check", "cancel"]] : [] },
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("NOT-MERGED");
+  expect(gh.main()).toBeUndefined();
 });
 
 test("ff.sh does not fast-forward when a check of the pushed commit failed, though the merged PR's passed", () => {

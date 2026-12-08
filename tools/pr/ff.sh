@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ff.sh <land-branch> [sha]: wait for every check of the open PR land/<land-branch> on journeyWorker/nabom-log, and
-# fast-forward main to the commit only when every check's state is `pass` or `skipping` (a job only a release runs), with
-# at least one `pass`. The state column of `gh pr checks` decides, not its exit code; `no checks` and an HTTP 5xx mean wait.
+# fast-forward main only when at least one check is reported and every bucket is `pass` or `skipping`.
+# The JSON buckets decide, not the table's display or the exit code alone. Pending checks and transient reads wait.
 # The PR is the open one whose head is the commit: a branch name also names every closed or merged PR that once had it,
 # and `gh pr checks <branch>` falls back to one of those, whose checks are another commit's (PR #43, merged at d87f88db,
 # let bd46e543 onto main with no CI), and `--head` names a fork's PR of the same branch name too (GitHub takes no owner
@@ -13,7 +13,7 @@ repo=journeyWorker/nabom-log
 cd "$(dirname "$0")/../.." || exit 1
 sha="${2:-$(git rev-parse "public/$b" 2>/dev/null)}"
 [ -n "$sha" ] || { echo NO-SHA; exit 1; }
-transient='no checks|HTTP 5[0-9][0-9]|could not resolve|timeout'
+transient='HTTP 5[0-9][0-9]|could not resolve|timeout'
 
 # sets `pr` to the number of this repository's open PR of the branch on main, once its head is the commit; stops otherwise
 hold_head() {
@@ -31,14 +31,28 @@ hold_head() {
 sleep 30
 hold_head
 while :; do
-  out=$(gh pr checks "$pr" -R "$repo" 2>&1)
-  if grep -qiE "$transient" <<<"$out"; then sleep 30; continue; fi
-  # the state is the second column: pass, fail, pending, skipping, cancel
-  if awk -F'\t' 'NF>=2 && ($2=="pending"||$2=="queued"||$2=="in_progress"){f=1} END{exit !f}' <<<"$out"; then sleep 30; continue; fi
+  if ! out=$(gh pr checks "$pr" -R "$repo" --json name,bucket --jq '.[] | [.name, .bucket] | @tsv' 2>&1); then
+    if grep -qiE "$transient" <<<"$out"; then sleep 30; continue; fi
+    echo "NOT-MERGED: $out"
+    exit 1
+  fi
+  seen=false pending=false failed=false dispatch=false
+  while IFS=$'\t' read -r name bucket; do
+    [ -n "$name" ] || continue
+    seen=true
+    case "$bucket" in
+      pass) ;;
+      skipping) if [ "$name" != main-failed ]; then dispatch=true; fi ;;
+      pending) pending=true ;;
+      fail | cancel) failed=true ;;
+      *) echo "NOT-MERGED: unknown check bucket '$bucket' for $name"; exit 1 ;;
+    esac
+  done <<<"$out"
+  if [ "$pending" = true ]; then sleep 30; continue; fi
   break
 done
 awk -F'\t' 'NF>=2{print $1" "$2}' <<<"$out"
-if awk -F'\t' 'NF>=2{n++; if($2=="pass")p++; else if($2!="skipping")bad=1} END{exit !(p>0 && !bad)}' <<<"$out"; then
+if [ "$seen" = true ] && [ "$failed" = false ]; then
   # a push to the branch while the checks ran makes them another commit's
   hold_head
   git fetch -q public
@@ -46,9 +60,10 @@ if awk -F'\t' 'NF>=2{n++; if($2=="pass")p++; else if($2!="skipping")bad=1} END{e
   # main's push starts no run on this repository (its CI history has no push event), so a PR whose release-only jobs
   # (e2e, web-dawn) were skipping lands with them never run: they run on main now, by hand, as the nightly would.
   # `main-failed` skips on every PR (it only reports a run on main) and says nothing about what ran.
-  if awk -F'\t' 'NF>=2 && $2=="skipping" && $1!="main-failed"{f=1} END{exit !f}' <<<"$out"; then
+  if [ "$dispatch" = true ]; then
     gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1"
   fi
 else
   echo NOT-MERGED
+  exit 1
 fi

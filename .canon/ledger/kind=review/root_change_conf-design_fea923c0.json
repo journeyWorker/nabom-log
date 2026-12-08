@@ -1,0 +1,29 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfDesign",
+    "role": "reviewer",
+    "session_id": "ReviewConfDesign-r1"
+  },
+  "at": "2026-12-08T16:51:39.791958Z",
+  "change_id": "conf-design",
+  "code_tree": "1dd8d3a69813df2bbdb8e5e5f6593d38b6413a49",
+  "kind": "review",
+  "outcome": "indeterminate",
+  "pin": "f4ac6957614ff97f530cf1e94464bb011566fa7b",
+  "pins": {
+    "checks": [],
+    "scenario_digest": "3ddbcb7597c409ec5bf60ee68f6cde05be6b477b4d056a05854a4338e200a4d2",
+    "scenario_digest_scope": "brief"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/conf-design/brief.md"
+  },
+  "review_id": "01M9B92T4FBJ3BQFSK87P0CMTW",
+  "reviewer": "ReviewConfDesign",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "anthropic",
+  "schema": 2,
+  "worktree_dirty": false
+}

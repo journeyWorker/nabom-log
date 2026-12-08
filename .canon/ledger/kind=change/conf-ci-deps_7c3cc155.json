@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-08T15:43:10.613849Z",
+  "change_id": "conf-ci-deps",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "ci-dependencies"
+  ],
+  "summary": "CI와 의존성 표준 맞추기",
+  "title": "conf-ci-deps"
+}

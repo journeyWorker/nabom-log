@@ -242,14 +242,22 @@ describe("record.emotions.42: 감정 빼기 and 감정 관리 can both be reache
       const tab = await lab.open(width, height);
       const day = await todayIn(tab);
       await tab.evaluate(`(async () => {
-        for (let i = 17; i < ${count}; i++) {
-          const key = '01936af8-a123-7abc-8def-0000000000' + i;
-          const response = await fetch('/v1/emotions', {
+        const read = await fetch('/v1/emotions?sort=order');
+        if (!read.ok) throw new Error(await read.text());
+        const shown = (await read.json()).data.items.filter(emotion => !emotion.hidden && !emotion.deleted);
+        const today = ${JSON.stringify(day)};
+        const write = async (path, data) => {
+          const response = await fetch(path, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
-            body: JSON.stringify({ id: 'emo_' + key, name: '테스트' + i, emoji: '🌿', today: ${JSON.stringify(day)} }),
+            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+            body: JSON.stringify({ ...data, today }),
           });
           if (!response.ok) throw new Error(await response.text());
+        };
+        for (const emotion of shown.slice(${count})) await write('/v1/emotions/' + emotion.id + '/hide', {});
+        for (let i = shown.length; i < ${count}; i++) {
+          const id = 'emo_01936af8-a123-7abc-8def-0000000000' + i;
+          await write('/v1/emotions', { id, name: '테스트' + i, emoji: '🌿' });
         }
       })()`);
       await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);

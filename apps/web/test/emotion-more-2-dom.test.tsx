@@ -266,17 +266,15 @@ scenario(
       ),
     );
     // 몽글몽글 is the last row now: deleted by a press
+    const previous = screen.getAllByRole("button", { name: /고치기$/ }).at(-2);
+    expect(previous).toBeDefined();
     await user.click(await rowOf("몽글몽글"));
     await user.click(await deleteButton());
     await user.click(
       within(await question("몽글몽글")).getByRole("button", { name: m.common_delete() }),
     );
     await waitFor(() => expect(stored(SOFT)?.deleted).toBe(true));
-    await waitFor(() =>
-      expect(document.activeElement).toBe(
-        screen.getByRole("button", { name: m.record_emotion_edit({ name: "그럭저럭괜찮음" }) }),
-      ),
-    );
+    await waitFor(() => expect(document.activeElement).toBe(previous));
   },
 );
 

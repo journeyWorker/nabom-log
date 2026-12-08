@@ -29,7 +29,7 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     "packages/domain/src/__seeded_sql.ts":
       'import { SqlClient } from "effect/sql";\nexport const client = SqlClient;\n',
   }),
-  seed("contract-reads-only-domain", {
+  seed("layer-imports-contract", {
     "packages/contract/src/__seeded_inward.ts": use("../../application/src/__seeded_target.ts"),
     "packages/application/src/__seeded_target.ts": TARGET,
   }),
@@ -41,7 +41,7 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     "apps/api/src/__seeded_test_import.ts": use("../test/__seeded_fixture.ts"),
     "apps/api/test/__seeded_fixture.ts": TARGET,
   }),
-  seed("application-uses-ports-only", {
+  seed("layer-imports-application", {
     "packages/application/src/__seeded_adapter.ts": use("../../adapters/src/__seeded_target.ts"),
     "packages/adapters/src/__seeded_target.ts": TARGET,
   }),
@@ -50,29 +50,52 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     "packages/adapters/src/__seeded_a/index.ts": use("../__seeded_b/index.ts"),
     "packages/adapters/src/__seeded_b/index.ts": TARGET,
   }),
-  seed("adapters-do-not-import-apps", {
+  seed("layer-imports-adapters", {
     "packages/adapters/src/__seeded_a/index.ts": use("../../../../apps/api/src/__seeded_target.ts"),
     "apps/api/src/__seeded_target.ts": TARGET,
   }),
-  seed("only-composition-root-imports-adapters", {
+  seed("layer-imports-api", {
     "apps/api/src/edge-http/__seeded_adapter.ts": use(
       "../../../../packages/adapters/src/__seeded_a/index.ts",
     ),
     "packages/adapters/src/__seeded_a/index.ts": TARGET,
   }),
-  seed("web-talks-http-only", {
+  seed("layer-imports-web", {
     "apps/web/src/shared/lib/__seeded_import.ts": use(
       "../../../../../packages/application/src/__seeded_target.ts",
     ),
     "packages/application/src/__seeded_target.ts": TARGET,
   }),
-  seed("cli-talks-http-only", {
+  seed("layer-imports-cli", {
     "apps/cli/src/__seeded_import.ts": use("../../../packages/adapters/src/__seeded_target.ts"),
     "packages/adapters/src/__seeded_target.ts": TARGET,
   }),
-  seed("apps-do-not-import-each-other", {
+  seed("layer-imports-cli", {
     "apps/cli/src/__seeded_peer.ts": use("../../api/src/__seeded_target.ts"),
     "apps/api/src/__seeded_target.ts": TARGET,
+  }),
+  seed("layer-imports-kernel", {
+    "packages/kernel/src/__seeded_domain.ts": use("../../domain/src/__seeded_target.ts"),
+    "packages/domain/src/__seeded_target.ts": TARGET,
+  }),
+  seed("layer-imports-domain", {
+    "packages/domain/src/__seeded_contract.ts": use("../../contract/src/__seeded_target.ts"),
+    "packages/contract/src/__seeded_target.ts": TARGET,
+  }),
+  seed("layer-imports-api-composition", {
+    "apps/api/src/app-layer-seeded.ts": use("../../web/src/__seeded_target.ts"),
+    "apps/web/src/__seeded_target.ts": TARGET,
+  }),
+  seed("layer-imports-track", {
+    "apps/track/src/__seeded_cli.ts": use("../../cli/src/__seeded_target.ts"),
+    "apps/cli/src/__seeded_target.ts": TARGET,
+  }),
+  seed("contract-external-dependencies", {
+    "packages/contract/src/__seeded_node.ts": NODE_FS,
+  }),
+  seed("application-no-platform", {
+    "packages/application/src/__seeded_platform.ts":
+      'import { Database } from "bun:sqlite";\nexport const Sqlite = Database;\n',
   }),
   seed("modules-meet-through-ports", {
     "packages/domain/src/__seeded_a/index.ts": use("../__seeded_b/index.ts"),

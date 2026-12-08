@@ -20,13 +20,13 @@ tools/                검사 장치(arch-check, seeded, check, check-workerd), �
 
 | ID | 규칙 | 검사 |
 |---|---|---|
-| BE-1 | kernel은 자기 자신과 `effect`의 stable module(`effect`, `effect/Schema`처럼 dist 맨 위 파일)만 import한다. `effect/http`, `sql`, `cli`, `rpc`, `ai`, `process` 같은 엔진과 `node:`는 안 된다 | depcruise `kernel-only-stable-effect` |
-| BE-2 | domain은 kernel, 자기 자신, `effect`, 날짜 라이브러리(`date-fns`, `@date-fns/tz`), 반복 규칙 라이브러리(`rrule-temporal`, `temporal-polyfill`: `schedule/recurrence.ts` 한 곳으로만)만 import한다. `effect`의 http·sql·cli·rpc·ai·process 같은 module은 안 된다 | depcruise `domain-only-effect`, `domain-no-effect-runtime-modules` |
-| BE-3 | contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다. `@journeykit/atip/validate`는 src에서 import하지 않는다(test 전용) | depcruise `contract-reads-only-domain`, `atip-validate-in-tests-only` |
-| BE-4 | application은 adapter, apps, `@effect/platform-*`, `node:`, `bun:`, `cloudflare:*`를 import하지 않는다. depcruise는 `node:fs`를 core module `fs`로 풀기 때문에 `application-no-builtins`는 의존 종류로 건다 | depcruise `application-uses-ports-only`, `application-no-builtins`; tsgo `nodeBuiltinImport` |
-| BE-5 | adapter module은 서로 import하지 않는다(공유는 `adapters/src/shared`). adapter는 apps를 import하지 않는다 | depcruise `adapters-do-not-import-each-other`, `adapters-do-not-import-apps` |
-| BE-6 | adapter를 import하는 곳은 `apps/api/src/app-layer.ts`와 `app-layer-*.ts`뿐이다 | depcruise `only-composition-root-imports-adapters` |
-| BE-7 | `apps/web`과 `apps/cli`는 contract와 domain만 import한다. app끼리는 import하지 않는다 | depcruise `web-talks-http-only`, `cli-talks-http-only`, `apps-do-not-import-each-other` |
+| BE-1 | kernel은 자기 자신과 `effect`의 stable module만 import한다. 엔진과 Node 내장 모듈은 안 된다 | `layer-imports-kernel`, `kernel-only-stable-effect` |
+| BE-2 | domain은 kernel, 자기 자신, Effect, 날짜·반복 규칙 라이브러리만 import한다. `temporal-polyfill`은 `schedule/recurrence.ts`에서만 쓰고 Effect 엔진은 쓰지 않는다 | `layer-imports-domain`, `domain-only-effect`, `domain-no-effect-runtime-modules` |
+| BE-3 | contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다. `@journeykit/atip/validate`는 테스트 전용이다 | `layer-imports-contract`, `contract-external-dependencies`, `atip-validate-in-tests-only` |
+| BE-4 | application에서는 adapter, apps, 플랫폼 패키지, Node 내장 모듈, `bun:`, `cloudflare:`를 import하지 않는다 | `layer-imports-application`, `application-no-platform`, `application-no-builtins` |
+| BE-5 | adapter 모듈은 서로 import하지 않는다. 공유 코드는 `adapters/src/shared`에 두고 앱을 import하지 않는다 | `adapters-do-not-import-each-other`, `layer-imports-adapters` |
+| BE-6 | 앱에서 adapter를 import할 수 있는 곳은 API의 `app-layer.ts`와 `app-layer-*.ts`뿐이다 | `layer-imports-api`, `layer-imports-api-composition`과 각 앱의 `layer-imports-*` |
+| BE-7 | web과 CLI에서는 contract와 domain만 import한다. 앱끼리는 import하지 않는다 | `layer-imports-web`, `layer-imports-cli`와 각 앱의 `layer-imports-*` |
 | BE-8 | domain module은 다른 module의 폴더를 import하지 않는다. module은 published port로만 만난다 | depcruise `modules-meet-through-ports` |
 | BE-9 | application은 SQL client·ORM(`drizzle-orm`, `@effect/sql*`, `effect/sql`)을 import하지 않는다 | depcruise `module-code-imports-no-sql-client` |
 | BE-10 | Effect의 HTTP·AI module(`effect/http*`, `effect/ai`)은 `apps/api/src/edge-*`만 import한다 | depcruise `only-edges-import-transport` |
@@ -34,6 +34,8 @@ tools/                검사 장치(arch-check, seeded, check, check-workerd), �
 | BE-12 | `cloudflare:*`는 `apps/api/src/main.ts`와 app-layer 파일에서만 import한다 | depcruise `cloudflare-only-at-entry` |
 | BE-13 | 순환이 없다. 풀리지 않는 import가 없다(`cloudflare:*`만 예외). src는 test와 tools를 import하지 않는다 | depcruise `no-circular`, `no-unresolvable`, `src-imports-no-tests` |
 | BE-14 | 테스트 로그인과 요청 시계(dev Worker 전용)의 코드는 dev 진입(`apps/api/src/main-qa.ts`)과 로그인 화면의 빌드 스위치만 import한다. 운영 진입(`main.ts`)은 닿지 못한다. 묶은 결과는 `tools/test/qa-absent.test.ts`가 본다 | depcruise `qa-only-at-qa-entry` |
+
+계층의 소속과 허용 방향은 `.agent-packs.yaml`에 적는다. `bun run check:arch`를 실행하면 같은 선언에서 dependency-cruiser 규칙을 만든다. 외부 의존과 모듈 내부 경계는 표의 별도 규칙으로 검사한다.
 
 ## 2. Effect 결정
 

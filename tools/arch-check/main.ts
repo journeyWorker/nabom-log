@@ -12,6 +12,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { field } from "../lib/jsonc.ts";
+import { layerCruiseRules } from "./layers.ts";
 import { RULES, type Violation } from "./rules.ts";
 import { loadSources, SourceUnreadable } from "./source.ts";
 
@@ -74,6 +75,12 @@ export function readCruise(stdout: string, stderr: string): Cruise {
 function cruise(root: string): Cruise {
   const targets = ["packages", "apps"].filter((dir) => existsSync(join(root, dir)));
   if (targets.length === 0) throw new CheckUnavailable(`no packages/ or apps/ under ${root}`);
+  let rules: string;
+  try {
+    rules = JSON.stringify(layerCruiseRules(join(REPO, ".agent-packs.yaml")));
+  } catch (cause) {
+    throw new CheckUnavailable(`cannot compile workspace layers: ${String(cause)}`);
+  }
   const result = spawnSync(
     "node",
     [
@@ -84,7 +91,12 @@ function cruise(root: string): Cruise {
       "json",
       ...targets,
     ],
-    { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
+    {
+      cwd: root,
+      encoding: "utf8",
+      maxBuffer: 256 * 1024 * 1024,
+      env: { ...process.env, NABOM_LAYER_RULES: rules },
+    },
   );
   if (result.error !== undefined || (result.status !== 0 && result.stdout.length === 0))
     throw new CheckUnavailable(

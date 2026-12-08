@@ -342,25 +342,25 @@
     {
       "id": "r01",
       "rule": "kernel은 `effect`의 stable export만 import한다",
-      "check": "dependency-cruiser `kernel-only-stable-effect`",
+      "check": "`layer-imports-kernel`, `kernel-only-stable-effect`",
       "origin": "`effectrum/docs/design/kernel.md` \"Form of a contract\""
     },
     {
       "id": "r02",
       "rule": "domain은 kernel, 자기 자신, `effect`의 data·Schema module만 import한다",
-      "check": "`domain-only-effect`, `domain-no-effect-runtime-modules`",
+      "check": "`layer-imports-domain`, `domain-only-effect`, `domain-no-effect-runtime-modules`",
       "origin": "`oqa/.dependency-cruiser.cjs`"
     },
     {
       "id": "r03",
       "rule": "contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다",
-      "check": "`contract-reads-only-domain`, `atip-validate-in-tests-only`",
+      "check": "`layer-imports-contract`, `contract-external-dependencies`, `atip-validate-in-tests-only`",
       "origin": "같은 파일"
     },
     {
       "id": "r04",
       "rule": "application은 adapter, `@effect/platform-*`, `node:`, `bun:`, `cloudflare:*`를 import하지 않는다",
-      "check": "`application-uses-ports-only`, `application-no-builtins`",
+      "check": "`layer-imports-application`, `application-no-platform`, `application-no-builtins`",
       "origin": "같은 파일"
     },
     {
@@ -372,13 +372,13 @@
     {
       "id": "r06",
       "rule": "adapter를 import하는 곳은 `apps/api/src/app-layer*.ts`뿐이다. binding(`env`)도 거기서만 읽는다",
-      "check": "`only-composition-root-imports-adapters`, `tools/arch-check` `env-only-at-entry`",
-      "origin": "같은 파일, `oqa/.agent-packs.yaml`의 같은 규칙(팩 없이 직접 구현)"
+      "check": "`layer-imports-api`, `layer-imports-api-composition`, `env-only-at-entry`",
+      "origin": "`.agent-packs.yaml`와 `tools/arch-check`"
     },
     {
       "id": "r07",
       "rule": "`apps/web`과 `apps/cli`는 contract와 domain만 import한다",
-      "check": "`web-talks-http-only`, `cli-talks-http-only`",
+      "check": "`layer-imports-web`, `layer-imports-cli`",
       "origin": "같은 파일"
     },
     {

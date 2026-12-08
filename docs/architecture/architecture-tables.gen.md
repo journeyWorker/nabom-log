@@ -79,13 +79,13 @@
 
 | 규칙 | 검사 | 어디서 왔나 |
 | --- | --- | --- |
-| <a id="dep-rule-r01"></a>kernel은 `effect`의 stable export만 import한다 | dependency-cruiser `kernel-only-stable-effect` | `effectrum/docs/design/kernel.md` "Form of a contract" |
-| <a id="dep-rule-r02"></a>domain은 kernel, 자기 자신, `effect`의 data·Schema module만 import한다 | `domain-only-effect`, `domain-no-effect-runtime-modules` | `oqa/.dependency-cruiser.cjs` |
-| <a id="dep-rule-r03"></a>contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다 | `contract-reads-only-domain`, `atip-validate-in-tests-only` | 같은 파일 |
-| <a id="dep-rule-r04"></a>application은 adapter, `@effect/platform-*`, `node:`, `bun:`, `cloudflare:*`를 import하지 않는다 | `application-uses-ports-only`, `application-no-builtins` | 같은 파일 |
+| <a id="dep-rule-r01"></a>kernel은 `effect`의 stable export만 import한다 | `layer-imports-kernel`, `kernel-only-stable-effect` | `effectrum/docs/design/kernel.md` "Form of a contract" |
+| <a id="dep-rule-r02"></a>domain은 kernel, 자기 자신, `effect`의 data·Schema module만 import한다 | `layer-imports-domain`, `domain-only-effect`, `domain-no-effect-runtime-modules` | `oqa/.dependency-cruiser.cjs` |
+| <a id="dep-rule-r03"></a>contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다 | `layer-imports-contract`, `contract-external-dependencies`, `atip-validate-in-tests-only` | 같은 파일 |
+| <a id="dep-rule-r04"></a>application은 adapter, `@effect/platform-*`, `node:`, `bun:`, `cloudflare:*`를 import하지 않는다 | `layer-imports-application`, `application-no-platform`, `application-no-builtins` | 같은 파일 |
 | <a id="dep-rule-r05"></a>adapter module은 서로 import하지 않는다 | `adapters-do-not-import-each-other` | 같은 파일 |
-| <a id="dep-rule-r06"></a>adapter를 import하는 곳은 `apps/api/src/app-layer*.ts`뿐이다. binding(`env`)도 거기서만 읽는다 | `only-composition-root-imports-adapters`, `tools/arch-check` `env-only-at-entry` | 같은 파일, `oqa/.agent-packs.yaml`의 같은 규칙(팩 없이 직접 구현) |
-| <a id="dep-rule-r07"></a>`apps/web`과 `apps/cli`는 contract와 domain만 import한다 | `web-talks-http-only`, `cli-talks-http-only` | 같은 파일 |
+| <a id="dep-rule-r06"></a>adapter를 import하는 곳은 `apps/api/src/app-layer*.ts`뿐이다. binding(`env`)도 거기서만 읽는다 | `layer-imports-api`, `layer-imports-api-composition`, `env-only-at-entry` | `.agent-packs.yaml`와 `tools/arch-check` |
+| <a id="dep-rule-r07"></a>`apps/web`과 `apps/cli`는 contract와 domain만 import한다 | `layer-imports-web`, `layer-imports-cli` | 같은 파일 |
 | <a id="dep-rule-r08"></a>순환이 없고, 풀리지 않는 import가 없고, src가 test를 import하지 않는다 | `no-circular`, `no-unresolvable`, `src-imports-no-tests` | 같은 파일 |
 | <a id="dep-rule-r09"></a>domain module은 다른 module의 폴더를 import하지 않는다. 다른 module은 published port로만 만난다 | `modules-meet-through-ports` | `effectrum/docs/design/module.md` "A module never names another module, only ports" |
 | <a id="dep-rule-r10"></a>module 코드는 SQL client를 import하지 않는다. 자기 module의 SQL facade만 쓴다 | `module-code-imports-no-sql-client` | `effectrum/docs/design/data.md` "How a module reaches its tables" |

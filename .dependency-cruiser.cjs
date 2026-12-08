@@ -28,28 +28,34 @@ const effectEngine = (engines) =>
 
 // `src/` of a package or an app: what ships.
 const SRC = "^(packages/[a-z0-9-]+|apps/[a-z0-9-]+)/src/";
-// The composition root of an app, and, with the Worker entry, the only files that may know the platform.
-const APP_LAYER = "^apps/api/src/(app-layer|app-layer-[a-z0-9-]+)\\.ts$";
+// Workspace imports are checked by layerRules; the package allowlists below apply to externals.
+const WORKSPACE = "^(packages|apps)/|^@nabom/";
+// Only the Worker entry and composition root may know the platform.
 const ENTRY = "^apps/api/src/(main|main-qa|worker|app-layer|app-layer-[a-z0-9-]+)\\.ts$";
+
+const layerRulesJson = process.env.NABOM_LAYER_RULES;
+if (!layerRulesJson) throw new Error("Run dependency-cruiser through bun run check:arch");
+const layerRules = JSON.parse(layerRulesJson);
 
 module.exports = {
   forbidden: [
+    ...layerRules,
     {
       name: "kernel-only-stable-effect",
       comment:
-        "kernel is the shared contract of every plugin: it imports itself and the stable modules of effect (the top-level files of its dist/), never an engine (effect/http, sql, cli, rpc, ai, process, ...) and never a node: module.",
+        "Outside the workspace, kernel uses only the stable modules of effect (the top-level files of dist/), never an engine or Node built-in.",
       severity: "error",
       from: { path: "^packages/kernel/src/" },
-      to: { pathNot: `(^packages/kernel/src/|${EFFECT_STABLE})` },
+      to: { pathNot: `(${WORKSPACE}|${EFFECT_STABLE})` },
     },
     {
       name: "domain-only-effect",
       comment:
-        "domain is pure policy and data: it imports kernel, itself, effect, the date library (date-fns, @date-fns/tz) and the repeat-rule library with the Temporal it needs (rrule-temporal, temporal-polyfill: schedule/recurrence.ts is the one door to them), and nothing else (no platform, no node:, no other layer).",
+        "Outside the workspace, domain uses Effect, the date libraries, and the repeat-rule library with its Temporal shim.",
       severity: "error",
       from: { path: "^packages/domain/src/" },
       to: {
-        pathNot: `(^packages/(domain|kernel)/src/|${EFFECT}|${npm("date-fns")}|${npm("@date-fns/tz")}|${npm("rrule-temporal")}|${npm("temporal-polyfill")})`,
+        pathNot: `(${WORKSPACE}|${EFFECT}|${npm("date-fns")}|${npm("@date-fns/tz")}|${npm("rrule-temporal")}|${npm("temporal-polyfill")})`,
       },
     },
     {
@@ -61,13 +67,12 @@ module.exports = {
       to: { path: effectEngine(ENGINES) },
     },
     {
-      name: "contract-reads-only-domain",
-      comment:
-        "contract holds the published ports' specs and the wire schemas: kernel, domain, effect and @journeykit/atip only.",
+      name: "contract-external-dependencies",
+      comment: "Outside the workspace, contract uses only Effect and @journeykit/atip.",
       severity: "error",
       from: { path: "^packages/contract/src/" },
       to: {
-        pathNot: `(^packages/(contract|domain|kernel)/src/|${EFFECT}|${npm("@journeykit/atip")})`,
+        pathNot: `(${WORKSPACE}|${EFFECT}|${npm("@journeykit/atip")})`,
       },
     },
     {
@@ -88,13 +93,12 @@ module.exports = {
       to: { path: "^(packages|apps)/[a-z0-9-]+/(test|e2e)/|^tools/" },
     },
     {
-      name: "application-uses-ports-only",
-      comment:
-        "use cases reach the outside through ports: no adapters, no apps, no platform packages, no bun: or cloudflare: modules.",
+      name: "application-no-platform",
+      comment: "Use cases do not import platform packages or bun:/cloudflare: modules.",
       severity: "error",
       from: { path: "^packages/application/src/" },
       to: {
-        path: `(^packages/adapters/|^apps/|${npm("@effect/platform-[a-z0-9-]+|@types/bun")}|^(bun|cloudflare):)`,
+        path: `(${npm("@effect/platform-[a-z0-9-]+|@types/bun")}|^(bun|cloudflare):)`,
       },
     },
     {
@@ -115,44 +119,6 @@ module.exports = {
         path: "^packages/adapters/src/([^/]+)/",
         pathNot: "^packages/adapters/src/($1|shared)/",
       },
-    },
-    {
-      name: "adapters-do-not-import-apps",
-      comment: "imports go inward: an adapter never reaches into an app.",
-      severity: "error",
-      from: { path: "^packages/adapters/src/" },
-      to: { path: "^apps/" },
-    },
-    {
-      name: "only-composition-root-imports-adapters",
-      comment:
-        "apps/api wires adapters in src/app-layer.ts and src/app-layer-<part>.ts only; edges, commands and the web use ports, use cases and the contract.",
-      severity: "error",
-      from: { path: "^apps/[a-z0-9-]+/src/", pathNot: APP_LAYER },
-      to: { path: "^packages/adapters/" },
-    },
-    {
-      name: "web-talks-http-only",
-      comment:
-        "apps/web reaches nabom over HTTP through the contract (and domain's pure functions): never kernel, application, adapters or another app.",
-      severity: "error",
-      from: { path: "^apps/web/" },
-      to: { path: "^packages/(kernel|application|adapters)/|^apps/(api|cli)/" },
-    },
-    {
-      name: "cli-talks-http-only",
-      comment:
-        "apps/cli folds the contract's specs and calls HTTP (and domain's pure functions): never kernel, application, adapters or another app.",
-      severity: "error",
-      from: { path: "^apps/cli/" },
-      to: { path: "^packages/(kernel|application|adapters)/|^apps/(api|web)/" },
-    },
-    {
-      name: "apps-do-not-import-each-other",
-      comment: "an app is a leaf: it shares code through packages, never through another app.",
-      severity: "error",
-      from: { path: "^apps/([a-z0-9-]+)/" },
-      to: { path: "^apps/([a-z0-9-]+)/", pathNot: "^apps/$1/" },
     },
     {
       name: "modules-meet-through-ports",
@@ -225,10 +191,16 @@ module.exports = {
     {
       name: "headless-base",
       comment:
-        "Radix (`radix-ui`, `@radix-ui/*`) and react-day-picker (shadcn's `calendar`) are imported by apps/web/src/shared/ui only: a screen does not import the headless library.",
+        "Radix (`radix-ui`, `@radix-ui/*`) belongs to apps/web/src/shared/ui. The app uses DayCalendar instead of react-day-picker.",
       severity: "error",
       from: { path: SRC, pathNot: "^apps/web/src/shared/ui/" },
-      to: { path: npm("radix-ui|@radix-ui/[a-z0-9-]+|react-day-picker") },
+      to: { path: npm("radix-ui|@radix-ui/[a-z0-9-]+") },
+    },
+    {
+      name: "headless-base",
+      severity: "error",
+      from: { path: "^apps/web/src/" },
+      to: { path: npm("react-day-picker|react-wheel-picker") },
     },
     {
       name: "headless-base",

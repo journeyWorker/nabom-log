@@ -18,6 +18,7 @@ packs:
       baseline: .writing-baseline.json
   stack-standard:
     version: 1.1.0
+  # Transitive requirement of stack-standard 1.1.0; this repository has no Rust sources.
   rust:
     version: 1.1.1
   cli-design:

@@ -4,23 +4,17 @@
  *   1. `palette.css`: the raw steps (`--green-600`). No theme.
  *   2. this file: the roles, written as references into the palette on `:root` (light) and `.dark` (dark). The shadcn
  *      names keep their shadcn meaning (`secondary` is the surface of a secondary button, `accent` the pressed and
- *      hovered surface); the roles that are the product's own are added after them (`brand`, `selected`, `tile`,
- *      `success`, `warning`, `error`, `info`, `highlight`, `holiday`, `saturday`, `pen`, `scrim`).
+ *      hovered surface). `now` is vivid's progress and live-step colour. Local roles cover the app's own choices,
+ *      including its brand mark, tiles, notices and the translucent stage overlay.
  *   3. `@theme inline`: `--color-x: var(--x)` maps, so a utility reads the variable and the dark block wins.
  * This file writes no colour value except `tile` (both themes) and the light `muted` (greys between two palette steps:
- * they are not steps; the tile, its well and the paper are each a step apart) and the two
- * translucent scrims. Sizes, radius roles, shadows, motion and type are not themed: they are written once in
+ * they are not steps; the tile, its well and the paper are each a step apart) and the two translucent stage
+ * overlays. Sizes, radius roles, shadows, motion and type are not themed: they are written once in
  * `@theme static`. Dark is the `dark` class on <html> (the `.dark` block); `data-theme` is not used. The dark values of
  * the roles v4 adds are the light values until a dark screen is drawn (docs/design/visual-v4/01-tokens-delta.md 6). A
  * screen reads a role, never a palette step (arch rule `no-primitive-color`).
  */
 :root {
-  /* Google's own colours, for its "G" beside the sign-in (its guidelines ask for the mark as it is, in both themes) */
-  --google-blue: #4285f4;
-  --google-red: #ea4335;
-  --google-yellow: #fbbc05;
-  --google-green: #34a853;
-  --google-disc: #ffffff;
   --background: var(--stone-50);
   --foreground: var(--stone-900);
   --card: var(--stone-0);
@@ -54,8 +48,9 @@
   --chart-4: var(--kind-important-mark);
   --chart-5: var(--kind-fixed-mark);
 
-  /* marks that are not text: today, progress, the app icon */
+  /* brand marks that are not text; now is reserved for progress and the current step */
   --brand: var(--green-500);
+  --now: var(--green-500);
   --selected: var(--green-300);
   --selected-foreground: var(--stone-900);
   --success: var(--green-100);
@@ -65,8 +60,8 @@
   --warning-mark: var(--amber-700);
   --error: var(--red-100);
   --error-foreground: var(--red-800);
-  --info: var(--blue-100);
-  --info-foreground: var(--blue-800);
+  --notice: var(--blue-100);
+  --notice-foreground: var(--blue-800);
   /* the marker of a moment that is done, the bonus badge; the text on it is `highlight-foreground` */
   --highlight: var(--honey-300);
   --highlight-foreground: var(--stone-900);
@@ -75,7 +70,7 @@
   --saturday: var(--blue-700);
   /* the pen of the characters' outline and of hand-written marks (arrows, tags) */
   --pen: var(--acorn-900);
-  --scrim: oklch(0.19 0.011 60 / 0.4);
+  --stage-overlay: oklch(0.19 0.011 60 / 0.4);
   /* a tile that means nothing by its colour: a day of the calendar, a pill, a side column; and the one that is pressed */
   --tile: oklch(0.95 0.009 85);
   --tile-pressed: var(--stone-200);
@@ -92,11 +87,6 @@
 }
 
 .dark {
-  --google-blue: #4285f4;
-  --google-red: #ea4335;
-  --google-yellow: #fbbc05;
-  --google-green: #34a853;
-  --google-disc: #ffffff;
   --background: var(--stone-950);
   --foreground: var(--stone-100);
   --card: var(--stone-900);
@@ -125,6 +115,7 @@
   --chart-5: var(--kind-fixed-mark);
 
   --brand: var(--green-500);
+  --now: var(--green-500);
   --selected: var(--green-900);
   --selected-foreground: var(--green-200);
   --success: var(--green-900);
@@ -134,14 +125,14 @@
   --warning-mark: var(--amber-400);
   --error: var(--red-900);
   --error-foreground: var(--red-200);
-  --info: var(--blue-900);
-  --info-foreground: var(--blue-200);
+  --notice: var(--blue-900);
+  --notice-foreground: var(--blue-200);
   --highlight: var(--honey-400);
   --highlight-foreground: var(--stone-950);
   --holiday: var(--red-400);
   --saturday: var(--blue-400);
   --pen: var(--acorn-200);
-  --scrim: oklch(0.1 0.01 60 / 0.55);
+  --stage-overlay: oklch(0.1 0.01 60 / 0.55);
   /* a grey between the card (stone-900) and the well (stone-800), as the light tile is between its paper and its well:
      a track, a skeleton and a hover show on it, and the text that reads on the well reads on it */
   --tile: oklch(0.285 0.0125 63);
@@ -181,6 +172,7 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-brand: var(--brand);
+  --color-now: var(--now);
   --color-selected: var(--selected);
   --color-selected-foreground: var(--selected-foreground);
   --color-success: var(--success);
@@ -190,14 +182,14 @@
   --color-warning-mark: var(--warning-mark);
   --color-error: var(--error);
   --color-error-foreground: var(--error-foreground);
-  --color-info: var(--info);
-  --color-info-foreground: var(--info-foreground);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-holiday: var(--holiday);
   --color-saturday: var(--saturday);
   --color-pen: var(--pen);
-  --color-scrim: var(--scrim);
+  --color-stage-overlay: var(--stage-overlay);
   --shadow-float: var(--float-shadow);
   --color-tile: var(--tile);
   --color-tile-pressed: var(--tile-pressed);
@@ -249,7 +241,7 @@
   --spacing-face-cell: 20px;
   --spacing-row: 48px;
   --spacing-hour: 56px;
-  --spacing-page: 16px;
+  --spacing-margin: 16px;
   --spacing-appbar: 56px;
   --spacing-tabbar: 64px;
   /* from 600px a tab's head stands this far under the window's top, on every tab (the shell keeps it; a screen of columns counts it out of its height) */
@@ -271,6 +263,9 @@
   --shadow-overlay: 0 4px 16px color-mix(in oklch, var(--stone-950) 14%, transparent);
   --shadow-modal: 0 12px 32px color-mix(in oklch, var(--stone-950) 20%, transparent);
   /* motion: one length for a press, a change of state, an entrance, a change of height, one act of a moment */
+  --motion-enter: 200ms;
+  --motion-exit: 150ms;
+  --motion-fade: 150ms;
   --transition-duration-instant: 100ms;
   --transition-duration-fast: 150ms;
   --transition-duration-base: 200ms;

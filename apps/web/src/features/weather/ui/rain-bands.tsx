@@ -52,7 +52,7 @@ export function RainBands({ date }: { readonly date: LocalDate }) {
               top: `${((band.start - start) / DAY_MINUTES) * 100}%`,
               height: `${((band.end - band.start) / DAY_MINUTES) * 100}%`,
             }}
-            className="absolute inset-x-0 rounded-full bg-info-foreground/45"
+            className="absolute inset-x-0 rounded-full bg-notice-foreground/45"
           >
             <span className="sr-only">{saidOf(band)}</span>
           </span>

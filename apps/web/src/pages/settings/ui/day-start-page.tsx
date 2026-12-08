@@ -43,7 +43,7 @@ export function DayStartPage() {
   return (
     <main className="w-full pb-6">
       <AppBar title={m.settings_day_start()} backLabel={m.common_back()} onBack={leave} />
-      <div className="flex flex-col gap-4 px-page pt-4">
+      <div className="flex flex-col gap-4 px-margin pt-4">
         <Fade fit face={failed && "error"} className="-mb-4">
           <div className="pb-4">
             <Alert tone="error" title={m.settings_day_start_error()} />

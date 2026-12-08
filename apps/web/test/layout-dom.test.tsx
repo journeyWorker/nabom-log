@@ -304,7 +304,7 @@ scenario(
       "two:inset-0",
       "expanded:left-rail",
       "two:pl-0",
-      "two:bg-scrim",
+      "two:bg-stage-overlay",
       "two:items-center",
       "two:justify-center",
     ])
@@ -348,7 +348,7 @@ scenario(
     const { user } = await openApp("/routines/new");
     const title = await screen.findByRole("heading", { level: 1, name: m.routine_add() });
     const page = title.closest("[data-scroll-restoration-id=page]") as HTMLElement;
-    expect(page.className).toContain("two:bg-scrim");
+    expect(page.className).toContain("two:bg-stage-overlay");
     expect(page.className).toContain("two:items-center");
     const main = title.closest("main") as HTMLElement;
     for (const name of ["two:max-w-[560px]", "two:max-h-[80dvh]", "two:rounded-sheet"])

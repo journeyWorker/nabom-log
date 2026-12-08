@@ -74,7 +74,7 @@ function Scroller({ children }: { readonly children: ReactNode }) {
   return (
     <div className="h-52 overflow-y-auto overscroll-contain border border-border bg-background">
       {children}
-      <div className="flex flex-col gap-2 px-page py-4 text-label text-muted-foreground">
+      <div className="flex flex-col gap-2 px-margin py-4 text-label text-muted-foreground">
         {Array.from({ length: 14 }, (_, index) => (
           <p key={index}>Scroll this box: the bar stays, a rule shows under it.</p>
         ))}

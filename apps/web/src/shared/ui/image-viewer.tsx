@@ -94,7 +94,7 @@ export function ImageViewer({
           )}
           <div className="flex min-w-target items-center justify-end gap-1">{actions}</div>
         </div>
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-page">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-margin">
           <motion.div
             key={index}
             drag={many ? "x" : false}
@@ -130,7 +130,7 @@ export function ImageViewer({
             </IconButton>
           )}
         </div>
-        <div className="flex min-h-row shrink-0 items-center justify-center px-page pb-[max(env(safe-area-inset-bottom),1rem)]">
+        <div className="flex min-h-row shrink-0 items-center justify-center px-margin pb-[max(env(safe-area-inset-bottom),1rem)]">
           {many && (
             <>
               <span aria-hidden className="flex gap-2 sm:hidden">

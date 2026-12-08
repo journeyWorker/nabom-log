@@ -32,7 +32,7 @@ export function DayHead({
   return (
     <Collapse show={!folded} duration="base">
       <WeekHead date={date} today={today} onGo={onGo} />
-      <InstallGuide className="shrink-0 px-page pt-2" />
+      <InstallGuide className="shrink-0 px-margin pt-2" />
       <WeekStrip date={date} onPick={onGo} over={over} onPlace={onPlace} />
     </Collapse>
   );

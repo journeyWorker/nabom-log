@@ -11,7 +11,7 @@ export function AlbumPending({ month }: { readonly month: YearMonth }) {
         titleLabel={formatMonthTitle(month)}
         actions={<MonthStepsFrame />}
       />
-      <div aria-hidden className="flex h-target items-center gap-2 px-page">
+      <div aria-hidden className="flex h-target items-center gap-2 px-margin">
         <Skeleton className="h-target w-24 rounded-control" />
         <Skeleton className="h-target w-28 rounded-chip" />
       </div>

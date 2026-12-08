@@ -114,14 +114,14 @@ export function V4Sections() {
         }}
       />
       <section aria-label="Kinds" className="flex flex-col gap-3 border-t border-border py-4">
-        <div className="flex flex-col gap-1 px-page">
+        <div className="flex flex-col gap-1 px-margin">
           <SectionTitle>Kinds / soft, mark, ink</SectionTitle>
           <p className="text-caption text-muted-foreground">
             The face of a block or a row, the mark (a dot, a band, a bar) and the ink of a ring or a
             word on the face.
           </p>
         </div>
-        <ul className="flex flex-col gap-1 px-page">
+        <ul className="flex flex-col gap-1 px-margin">
           {KINDS.map((kind) => (
             <li
               key={kind.name}

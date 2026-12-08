@@ -68,21 +68,21 @@ const StatusContext = createContext<StatusView | undefined>(undefined);
 const DISC: Readonly<Record<StatusTone, string>> = {
   error: "bg-error text-error-foreground",
   warning: "bg-warning text-warning-mark",
-  info: "bg-info text-info-foreground",
+  info: "bg-notice text-notice-foreground",
 };
 
 /** The ring that spreads from the disc while writes go up: the mark's own colour of the tone. */
 const RING: Readonly<Record<StatusTone, string>> = {
   error: "border-destructive",
   warning: "border-warning-mark",
-  info: "border-info-foreground",
+  info: "border-notice-foreground",
 };
 
 /** The number on it is the disc turned round: the text colour as the surface and the surface as the text. */
 const COUNT: Readonly<Record<StatusTone, string>> = {
   error: "bg-error-foreground text-error",
   warning: "bg-warning-foreground text-warning",
-  info: "bg-info-foreground text-info",
+  info: "bg-notice-foreground text-notice",
 };
 
 /**

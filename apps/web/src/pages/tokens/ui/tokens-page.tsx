@@ -84,7 +84,7 @@ export function TokensPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: "/settings" })
         }
       />
-      <div className="flex flex-col gap-4 px-page pt-4">
+      <div className="flex flex-col gap-4 px-margin pt-4">
         <p className="text-label text-muted-foreground">{m.tokens_intro()}</p>
         <Fade face={!online ? "offline" : full ? "full" : false} fit className="-mb-4">
           <div className="pb-4">

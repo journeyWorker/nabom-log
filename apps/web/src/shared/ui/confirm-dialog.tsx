@@ -69,7 +69,7 @@ export function ConfirmDialog({
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className={`fixed inset-0 z-50 bg-scrim ${MOVE}`} />
+        <AlertDialog.Overlay className={`fixed inset-0 z-50 bg-stage-overlay ${MOVE}`} />
         <AlertDialog.Content
           ref={panel}
           onOpenAutoFocus={(event) => {
@@ -78,7 +78,7 @@ export function ConfirmDialog({
           }}
           onCloseAutoFocus={giveBack}
           {...(detail === undefined ? { "aria-describedby": undefined } : {})}
-          className={`fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2*var(--spacing-page))] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-surface border border-border bg-popover p-6 text-center text-popover-foreground shadow-modal outline-none data-[state=open]:zoom-in-96 data-[state=closed]:zoom-out-98 ${MOVE}`}
+          className={`fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2*var(--spacing-margin))] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-surface border border-border bg-popover p-6 text-center text-popover-foreground shadow-modal outline-none data-[state=open]:zoom-in-96 data-[state=closed]:zoom-out-98 ${MOVE}`}
         >
           <span
             aria-hidden

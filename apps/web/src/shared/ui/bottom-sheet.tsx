@@ -152,7 +152,7 @@ export function BottomSheet({
             <DialogPrimitive.Overlay forceMount asChild>
               <motion.div
                 data-top-layer=""
-                className="fixed inset-0 z-50 bg-scrim"
+                className="fixed inset-0 z-50 bg-stage-overlay"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: enter }}
                 exit={{ opacity: 0, transition: leave }}
@@ -230,7 +230,7 @@ function SheetBody({
       style={{ height }}
       className="min-h-0 touch-auto overflow-y-auto overscroll-contain"
     >
-      <div ref={content} className="px-page pb-6 two:pt-4">
+      <div ref={content} className="px-margin pb-6 two:pt-4">
         {children}
       </div>
     </motion.div>

@@ -77,7 +77,7 @@ describe("app.design.16: C-401: a status wears the colour role of what it says",
       "var(--warning-mark)",
       "var(--destructive)",
       "var(--brand)",
-      "var(--info-foreground)",
+      "var(--notice-foreground)",
     ]);
     expect(cards.map((card) => card.querySelector("[data-slot=alert-media] svg") !== null)).toEqual(
       [true, true, false, true],
@@ -128,8 +128,8 @@ describe("app.design.16: C-401: a status wears the colour role of what it says",
       await device.startLogout();
     });
     const info = await slotButton(m.sync_logout_waiting());
-    expect(discOf(info)).toContain("bg-info");
-    expect(discOf(info)).toContain("text-info-foreground");
+    expect(discOf(info)).toContain("bg-notice");
+    expect(discOf(info)).toContain("text-notice-foreground");
   });
 
   test("app.design.16: the calendar's last-seen status is warning, and no screen draws a band of its own for it", async () => {
@@ -535,10 +535,10 @@ describe("app.design.25: C-411: a sticker that lands bursts in three pieces and 
 });
 
 describe("app.design.26: C-413: the routine bars of the growth tab are the brand green", () => {
-  test("app.design.26: Progress and the growth tab's bars fill with brand, not primary", async () => {
+  test("app.design.26: Progress and the growth tab's bars use the progress role, not primary", async () => {
     const { container } = render(<Progress value={40} aria-label="p" />);
     expect(container.querySelector("[data-slot=progress-indicator]")?.className).toContain(
-      "bg-brand",
+      "bg-now",
     );
     await openApp(`/growth?m=${monthOf(today)}`);
     const card = (await screen.findByRole("heading", { name: m.growth_card_routines() })).closest(
@@ -551,7 +551,7 @@ describe("app.design.26: C-413: the routine bars of the growth tab are the brand
       return found;
     });
     for (const bar of bars) {
-      expect(classesOf(bar)).toContain("bg-brand");
+      expect(classesOf(bar)).toContain("bg-now");
       expect(classesOf(bar)).not.toContain("bg-primary");
     }
   });

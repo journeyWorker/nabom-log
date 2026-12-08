@@ -44,7 +44,7 @@ export function LoginPage({
     <main
       data-reason={reason}
       className={cx(
-        "relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-page py-10",
+        "relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-margin py-10",
         QaLogin !== undefined && "pb-72",
       )}
     >

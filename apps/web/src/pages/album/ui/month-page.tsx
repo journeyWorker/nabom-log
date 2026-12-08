@@ -59,7 +59,7 @@ function Pile({
   const heaps = useMemo(() => heapsOf(byDay), [byDay]);
   const shown = done.slice(0, PILE);
   return (
-    <div aria-hidden className="flex flex-wrap items-center justify-center px-page">
+    <div aria-hidden className="flex flex-wrap items-center justify-center px-margin">
       {shown.map((each) => (
         <span
           key={each.key}
@@ -105,13 +105,13 @@ function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
         />
       );
     if (insight === undefined)
-      return <Skeleton aria-hidden className="mx-page h-48 rounded-group" />;
+      return <Skeleton aria-hidden className="mx-margin h-48 rounded-group" />;
     const top = insight.topMood;
     const photos = insight.photos ?? [];
     if (top === undefined && photos.length === 0) return null;
     /* the month's face and its latest photos on one card: the face at the left, the photos as a pile at the right */
     return (
-      <Card variant="flat" className="mx-page flex-row items-center justify-center gap-6 p-4">
+      <Card variant="flat" className="mx-margin flex-row items-center justify-center gap-6 p-4">
         {top !== undefined && (
           <div className="flex flex-col items-center gap-1">
             <EmotionFaceById emotionId={top} size={64} />
@@ -168,7 +168,7 @@ function Pair({ first }: { readonly first: boolean }) {
     };
   }, [moving]);
   return (
-    <div className="flex items-center justify-center gap-3 px-page">
+    <div className="flex items-center justify-center gap-3 px-margin">
       <div
         role="img"
         aria-label={m.growth_month_page_pair()}
@@ -207,7 +207,7 @@ function MonthPage({
         onBack={onClose}
       />
       <Pile done={doneStickers} bonus={counts.bonus} month={month} />
-      <PlanCountLine counts={counts} large className="justify-center px-page" />
+      <PlanCountLine counts={counts} large className="justify-center px-margin" />
       <AlbumPhotoAdd initialDay={lastDayOf(month)} />
       <MoodAndPhotos month={month} />
       <Pair first={first} />
@@ -240,7 +240,7 @@ export function MonthPageLayer({
         if (!next) onClose();
       }}
       aria-label={m.growth_month_page_title({ month: partsOf(`${month}-01`).month })}
-      className="h-dvh w-full overflow-y-auto overscroll-contain bg-background outline-none [scroll-padding-top:calc(var(--spacing-appbar)+env(safe-area-inset-top)+var(--spacing-page))]"
+      className="h-dvh w-full overflow-y-auto overscroll-contain bg-background outline-none [scroll-padding-top:calc(var(--spacing-appbar)+env(safe-area-inset-top)+var(--spacing-margin))]"
     >
       <div className="mx-auto min-h-dvh max-w-md outline-none">
         <MonthPage month={month} counts={counts} doneStickers={doneStickers} onClose={onClose} />

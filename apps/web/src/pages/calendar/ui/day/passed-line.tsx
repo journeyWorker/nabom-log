@@ -70,7 +70,7 @@ export function PassedLine({
       <Pressable
         onClick={onPress}
         style={{ height: PASSED_LINE_PX }}
-        className="tabular flex w-full items-center justify-between gap-3 rounded-none border-b border-border bg-tile px-page text-left text-label font-medium text-foreground active:bg-tile-pressed"
+        className="tabular flex w-full items-center justify-between gap-3 rounded-none border-b border-border bg-tile px-margin text-left text-label font-medium text-foreground active:bg-tile-pressed"
       >
         <span className="min-w-0 truncate">
           {left.length > 0

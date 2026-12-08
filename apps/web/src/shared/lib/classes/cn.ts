@@ -21,7 +21,7 @@ export const TOKEN_SCALES = {
     "face-cell",
     "row",
     "hour",
-    "page",
+    "margin",
     "appbar",
     "tabbar",
     "head-room",

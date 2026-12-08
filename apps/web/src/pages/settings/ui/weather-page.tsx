@@ -21,7 +21,7 @@ export function WeatherPage() {
             : void router.navigate({ to: "/settings", replace: true })
         }
       />
-      <div className="flex flex-col gap-4 px-page pt-4">
+      <div className="flex flex-col gap-4 px-margin pt-4">
         <SettingsGroup>
           <SettingsRow
             to="/settings/weather/region"

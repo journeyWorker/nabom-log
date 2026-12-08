@@ -53,7 +53,7 @@ export function HeldLine({
         ref={line}
         role="status"
         data-slot="held-line"
-        className="flex h-11 items-center gap-2 px-page"
+        className="flex h-11 items-center gap-2 px-margin"
       >
         <span className="flex min-w-0 flex-1 gap-1 text-label font-medium">
           <span className="min-w-0 truncate">

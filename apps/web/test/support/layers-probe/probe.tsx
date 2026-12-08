@@ -41,7 +41,7 @@ import { DoneScene } from "~/pages/calendar/ui/day/done-scene.tsx";
 function Home() {
   const router = useRouter();
   return (
-    <main className="flex flex-col gap-3 p-page" data-screen="home">
+    <main className="flex flex-col gap-3 p-margin" data-screen="home">
       <Button size="touch" onClick={() => router.history.push("/layers")}>
         층들
       </Button>
@@ -62,7 +62,7 @@ function Layers() {
   const [undone, setUndone] = useState(0);
   const [scene, setScene] = useState({ wrote: 0, closed: 0 });
   return (
-    <main className="flex flex-col gap-3 p-page" data-screen="layers">
+    <main className="flex flex-col gap-3 p-margin" data-screen="layers">
       {/* what is behind the scene of a done day is inert, as the day puts it */}
       <div className="contents" inert={done}>
         <Button size="touch" onClick={() => setSheet(true)}>

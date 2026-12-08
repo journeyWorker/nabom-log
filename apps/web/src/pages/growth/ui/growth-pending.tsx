@@ -23,7 +23,7 @@ export function GrowthPending({ month }: { readonly month: YearMonth }) {
           </div>
         }
       />
-      <div aria-label={m.common_loading()} className="flex flex-col gap-3 px-page">
+      <div aria-label={m.common_loading()} className="flex flex-col gap-3 px-margin">
         <Card title={m.growth_card_plans()} pending placeholder="h-7" />
         <Card title={m.growth_card_routines()} pending placeholder="h-66" />
         <Card title={m.growth_card_moods()} pending placeholder="h-75" />

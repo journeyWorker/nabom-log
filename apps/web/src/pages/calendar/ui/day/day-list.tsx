@@ -43,7 +43,7 @@ export function DayList({
   readonly onPlaceEnd?: (() => void) | undefined;
 }) {
   return (
-    <div data-slot="day-list" className="px-page pb-6">
+    <div data-slot="day-list" className="px-margin pb-6">
       {routines}
       <ReorderList
         items={rows}

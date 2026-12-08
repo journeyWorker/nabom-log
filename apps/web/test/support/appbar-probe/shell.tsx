@@ -22,7 +22,7 @@ export function ShellScreen() {
   return (
     <div data-shell="">
       <AppBar title="하루" />
-      <main className="flex flex-col gap-3 p-page">
+      <main className="flex flex-col gap-3 p-margin">
         <Accordion type="single" collapsible value={value} onValueChange={setValue}>
           <AccordionItem value="rest">
             <AccordionTrigger>{value === "rest" ? "접기" : "2개 더"}</AccordionTrigger>

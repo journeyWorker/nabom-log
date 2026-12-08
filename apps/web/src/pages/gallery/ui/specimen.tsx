@@ -39,12 +39,12 @@ export function Specimen({
 }) {
   return (
     <section aria-label={name} className="flex flex-col gap-3 border-t border-border py-4">
-      <div className="flex flex-col gap-1 px-page">
+      <div className="flex flex-col gap-1 px-margin">
         <SectionTitle>{name}</SectionTitle>
         {note !== undefined && <p className="text-caption text-muted-foreground">{note}</p>}
       </div>
       <div
-        className={`grid gap-x-3 gap-y-3 px-page ${Object.keys(cells).length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
+        className={`grid gap-x-3 gap-y-3 px-margin ${Object.keys(cells).length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
       >
         {STATES.map((state) =>
           cells[state] === undefined ? null : (
@@ -71,7 +71,7 @@ export function Wide({
 }) {
   return (
     <section aria-label={name} className="flex flex-col gap-3 border-t border-border py-4">
-      <div className="flex flex-col gap-1 px-page">
+      <div className="flex flex-col gap-1 px-margin">
         <SectionTitle>{name}</SectionTitle>
         {note !== undefined && <p className="text-caption text-muted-foreground">{note}</p>}
       </div>
@@ -79,7 +79,7 @@ export function Wide({
         {STATES.map((state) =>
           cells[state] === undefined ? null : (
             <div key={state} className="flex flex-col">
-              <p className="px-page pt-2 text-caption text-muted-foreground">{state}</p>
+              <p className="px-margin pt-2 text-caption text-muted-foreground">{state}</p>
               <div className="border-b border-border">{cells[state]}</div>
             </div>
           ),

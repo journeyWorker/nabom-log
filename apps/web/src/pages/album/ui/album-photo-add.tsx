@@ -13,7 +13,7 @@ export function AlbumPhotoAdd({ initialDay }: { readonly initialDay?: LocalDate 
   const [picking, setPicking] = useState(false);
   const day = chosen ?? initialDay ?? today;
   return (
-    <div data-slot="album-photo-add" className="flex items-center gap-2 px-page">
+    <div data-slot="album-photo-add" className="flex items-center gap-2 px-margin">
       <Button
         variant="ghost"
         size="touch"

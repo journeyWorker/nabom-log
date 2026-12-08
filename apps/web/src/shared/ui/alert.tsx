@@ -11,7 +11,7 @@ import { Button } from "./waiting-button.tsx";
  */
 const TINT = {
   brand: "var(--primary)",
-  info: "var(--info-foreground)",
+  info: "var(--notice-foreground)",
   success: "var(--brand)",
   warning: "var(--warning-mark)",
   error: "var(--destructive)",
@@ -20,7 +20,7 @@ const TINT = {
 /** The mark of a tone, and its colour: a meaning is never in the colour alone, so a warning and an error have a shape. */
 const MARK = {
   brand: { icon: null, text: "text-primary-text" },
-  info: { icon: <IconInfo size={20} />, text: "text-info-foreground" },
+  info: { icon: <IconInfo size={20} />, text: "text-notice-foreground" },
   success: { icon: null, text: "text-primary-text" },
   warning: { icon: <IconAlert size={20} />, text: "text-warning-mark" },
   error: { icon: <IconAlert size={20} />, text: "text-destructive" },

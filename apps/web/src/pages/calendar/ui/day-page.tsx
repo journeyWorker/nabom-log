@@ -327,7 +327,7 @@ export function DayPage({
                 )
               : timetable}
             {unreachable && (
-              <div className="px-page">
+              <div className="px-margin">
                 <ErrorState
                   title={m.errors_load_title()}
                   detail={m.errors_load_detail()}

@@ -111,7 +111,7 @@ export function MonthCards({
       );
 
     return (
-      <div className="flex flex-col gap-3 px-page" aria-busy={!loaded}>
+      <div className="flex flex-col gap-3 px-margin" aria-busy={!loaded}>
         <Fade
           face={(!loaded || (insight !== undefined && hasPlanCounts(insight))) && "plans"}
           fit

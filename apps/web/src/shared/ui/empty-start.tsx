@@ -30,7 +30,7 @@ export function EmptyStart({
           {start.label}
         </Button>
       }
-      className={cn("mx-page my-6 w-auto", className)}
+      className={cn("mx-margin my-6 w-auto", className)}
     />
   );
 }

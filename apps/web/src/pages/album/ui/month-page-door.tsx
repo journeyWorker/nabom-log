@@ -103,7 +103,7 @@ export function MonthPageDoor({
   return (
     <Fade face={numbers !== undefined && month < monthOf(todayOf()) && month} fit>
       {numbers !== undefined && (
-        <div className="flex justify-start px-page">
+        <div className="flex justify-start px-margin">
           {hasPlanCounts(numbers) ? (
             <PageEntry
               month={month}

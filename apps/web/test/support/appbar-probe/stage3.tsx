@@ -68,7 +68,7 @@ export function Stage3Screen() {
   const [extra, setExtra] = useState(false);
   return (
     <MotionConfig reducedMotion="user">
-      <main data-stage3="" className="flex flex-col gap-4 p-page">
+      <main data-stage3="" className="flex flex-col gap-4 p-margin">
         <ReorderList
           items={rows}
           keyOf={(row) => row}

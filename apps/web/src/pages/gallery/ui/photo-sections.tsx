@@ -99,7 +99,7 @@ export function PhotoSections() {
         note="Bricks of other heights fit together; the order runs along the rows (a, b, then c under a)."
         cells={{
           default: (
-            <div className="px-page">
+            <div className="px-margin">
               <MasonryGrid items={BRICKS} keyOf={(brick) => brick.id}>
                 {(brick) => (
                   <Card variant="flat" className="gap-1 p-2">

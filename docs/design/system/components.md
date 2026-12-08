@@ -201,9 +201,9 @@
 | `button.tsx` | `destructive-text` 변형(붉은 글자, 눌림·호버 면은 `muted`)을 더했다 | brief ds-base F3: 위험한 동작은 붉은 글자이고 채우는 것은 확인 창뿐이다 |
 | `button.tsx` | `destructive`를 옅은 면(`bg-destructive/10 text-destructive …`)에서 `bg-destructive text-background hover:bg-destructive/90 focus-visible:ring-destructive/30`의 채운 면으로 바꿨다 | 옅은 면은 dark에서 글자 대비가 모자랐고, 위험한 동작은 확인 창에서만 채운다는 규칙의 면이다 |
 | `toggle.tsx` | `size`에 `touch`(`h-target min-w-target px-3`)를 더했다 | 요일 칩이 `h-9`에 눌려 44×36이었다. `size-target`은 `h-9`를 이기지 못한다 |
-| `progress.tsx` | 막대의 `bg-primary`를 `bg-brand`로 바꿨다 | 진행 막대는 글자가 아닌 표시라서 `brand`다(`primary`는 주 동작의 면) |
+| `progress.tsx` | 막대의 `bg-primary`를 `bg-now`로 바꿨다 | 진행에는 `now`, 주 동작의 면에는 `primary`를 쓴다 |
 | `button.tsx` | `outline`의 `bg-input/30 hover:bg-input/50`을 `bg-card hover:bg-muted`로 바꿨다 | 눌렸거나 꺼진 것처럼 보이는 회색 채움 대신 card 면과 1px 선. 갤러리와 화면의 두 모양이 하나가 된다 |
-| `dialog.tsx`, `alert-dialog.tsx` | 스크림 `bg-black/80`을 `bg-scrim`으로, `supports-backdrop-filter:backdrop-blur-xs`를 뺐다 | 종이 위에 흐림 효과를 쓰지 않는다. 스크림 색은 `tokens.css` |
+| `dialog.tsx`, `alert-dialog.tsx` | 스크림 `bg-black/80`을 `bg-stage-overlay`로 바꾸고 `supports-backdrop-filter:backdrop-blur-xs`를 뺐다 | 종이 위에 흐림 효과를 쓰지 않는다. 스크림 색은 `tokens.css` |
 | `skeleton.tsx` | `bg-muted`를 `bg-accent`로 바꿨다 | 종이 바탕에서 `muted`가 거의 보이지 않았다 |
 | `apps/web/tsconfig.json` | `exactOptionalPropertyTypes: false` | 레지스트리 코드는 이 옵션을 가정하지 않고 쓰였다. 우리 코드의 엄격함은 나머지 옵션이 지킨다 |
 
@@ -217,7 +217,7 @@ shadcn 파일은 고치지 않고 부르는 쪽이 `className`으로 덮는다(`
 |---|---|---|
 | 입력·텍스트영역 `bg-input/30`, `rounded-4xl` | `card` 면, `rounded-md`, `input` 1px 테두리 | `text-field.tsx`의 `SURFACE`, `native-field.tsx` |
 | `AlertDialog`의 `rounded-4xl`과 가로 버튼 | `rounded-lg`, 세로로 쌓은 버튼 | `confirm-dialog.tsx` |
-| `Drawer`의 떠 있는 카드 모양(`rounded-4xl`, `bg-black/80`, 450ms) | 바닥 고정, 위 모서리, `bg-scrim`, 200ms/150ms | `bottom-sheet.tsx` |
+| `Drawer`의 떠 있는 카드 모양(`rounded-4xl`, `bg-black/80`, 450ms) | 바닥 고정, 위 모서리, `bg-stage-overlay`, 200ms/150ms | `bottom-sheet.tsx` |
 | `Calendar`의 날짜 숫자 `text-xs`, `opacity-70/50` | `text-body`, 불투명도 1, 꺼진 날은 보조색만 | `date-picker.tsx` |
 | `Toggle`·`ToggleGroup`의 `h-9`, `hover:bg-muted`, `aria-pressed:bg-muted` | 면 없이 안쪽 표시가 선택을 말한다 | `category-picker.tsx`, `routine-form.tsx` |
 | `Progress`의 트랙 `h-3` | `h-2` | `progress-line.tsx` |

@@ -88,18 +88,19 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 
 | 역할 | light | dark | 쓰는 곳 |
 |---|---|---|---|
-| `brand` | `green-500` | `green-500` | 글자가 아닌 표시: 오늘 표시, 진행 막대, 앱 아이콘 |
+| `brand` | `green-500` | `green-500` | 글자가 아닌 초록 표시와 앱 아이콘 |
+| `now` | `green-500` | `green-500` | 진행 막대와 단계 표시기의 현재 단계 |
 | `selected`(+`-foreground`) | `green-300`, `stone-900` | `green-900`, `green-200` | 선택된 줄·칩, **고른 탭의 알약**, 오늘 날짜의 원, 문장 선택 면 |
 | `success`(+`-foreground`) | `green-100`, `green-800` | `green-900`, `green-200` | 저장됨, 보냄 |
 | `warning`(+`-foreground`) | `amber-100`, `amber-900` | `amber-900`, `amber-200` | 지나갈 수 있는데 길을 막는 것: 연결이 없어 마지막으로 본 모습, 낡은 앱 |
 | `warning-mark` | `amber-700` | `amber-400` | 경고 아이콘 |
 | `error`(+`-foreground`) | `red-100`, `red-800` | `red-900`, `red-200` | 잘못된 것: 반영하지 못한 기록 N개(상태 슬롯의 오류 원), 사진 줄이기·읽기 오류 띠 |
-| `info`(+`-foreground`) | `blue-100`, `blue-800` | `blue-900`, `blue-200` | 사실 하나: 아직 올리지 못한 기록 N개, 로그아웃 대기, 설치 안내 |
+| `notice`(+`-foreground`) | `blue-100`, `blue-800` | `blue-900`, `blue-200` | 사실 하나: 아직 올리지 못한 기록 N개, 로그아웃 대기, 설치 안내 |
 | `highlight`(+`-foreground`) | `honey-300`, `stone-900` | `honey-400`, `stone-950` | 해낸 순간의 형광 표시, 보너스 배지 |
 | `holiday` | `red-700` | `red-400` | 일요일과 공휴일의 날짜 숫자, 월 격자의 `일` 요일 글자. 공휴일의 이름(주 보기와 공휴일 이름 표시는 이 브랜치 밖)은 이 색이다. 오늘은 초록이 이기고, 누르는 동안(`selected` 면)은 `foreground`로 내려간다. 색만으로 말하지 않는다: 공휴일 칸의 이름에 `공휴일 {이름}`이 있다 |
 | `saturday` | `blue-700` | `blue-400` | 토요일의 날짜 숫자, 월 격자의 `토` 요일 글자 |
 | `pen` | `acorn-900` | `acorn-200` | 캐릭터 외곽선, 손으로 쓴 표시(펜 화살표, 꼬리표), 토스트 면, 아이콘 버튼 테두리 |
-| `scrim` | `oklch(0.19 0.011 60 / 0.4)` | `oklch(0.1 0.01 60 / 0.55)` | 시트·대화상자 뒤 |
+| `stage-overlay` | `oklch(0.19 0.011 60 / 0.4)` | `oklch(0.1 0.01 60 / 0.55)` | 시트·대화상자 뒤. 테마와 상관없이 같은 값인 vivid `stage`와 별개다 |
 | `tile`, `tile-pressed` | `oklch(0.95 0.009 85)`, `stone-200` | `oklch(0.285 0.0125 63)`, `stone-700` | 색에 뜻이 없는 타일, 알약 버튼, 옆 단의 면과 그것을 누르고 있는 모습. `tile`은 두 테마 모두 팔레트 단계가 아니라 `tokens.css`에 값이 있다(바탕과 우물 `muted` 사이의 회색) |
 | `selected-outline` | `stone-900` | `stone-100` | 고른 것의 안쪽 2px 선: 고른 날짜, 고른 블록, 적고 있는 줄 |
 | `control-outline` | `stone-500` | `stone-500` | 빈 체크 고리와 꺼진 전환의 가장자리(3:1). 글자색으로 쓰지 않는다 |
@@ -134,7 +135,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `success-foreground` / `success` | 4.5 | 7.97 | 9.26 |
 | `warning-foreground` / `warning` | 4.5 | 9.79 | 8.65 |
 | `error-foreground` / `error` | 4.5 | 7.88 | 8.72 |
-| `info-foreground` / `info` | 4.5 | 8.17 | 9.24 |
+| `notice-foreground` / `notice` | 4.5 | 8.17 | 9.24 |
 | `highlight-foreground` / `highlight` | 4.5 | 11.93 | 12.06 |
 | `destructive` / `background` | 4.5 | 6.58 | 6.95 |
 | `background` / `destructive`(삭제 버튼의 글자) | 4.5 | 6.58 | 6.95 |
@@ -144,7 +145,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `foreground` / `kind-<종류>-soft` 다섯 | 4.5 | 13.0 이상 | 읽지 않는다(어두운 값을 정하지 않았다) |
 | `muted-foreground` / `kind-<종류>-soft` 다섯 | 4.5 | 4.89 이상 | 읽지 않는다 |
 | `kind-<종류>-ink` / `kind-<종류>-soft` | 4.5 | 5.01 이상 | 읽지 않는다 |
-| `brand` / `background` | 3 | 3.02 | 5.85 |
+| `brand`, `now` / `background` | 3 | 3.02 | 5.85 |
 | `input` / `background`, `card` | 3 | 3.79, 3.90 | 4.67, 4.05 |
 | `control-outline` / `tile`, `card` | 3 | 3.42, 3.90 | 3.64, 4.05 |
 | `ring` / `background`, `tile` | 3 | 4.78, 4.31 | 8.79, 6.84 |
@@ -197,7 +198,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `sticker-cell`, `face-cell` | 20px | 달력 칸의 스티커, 점선 자리, 도토리, 감정 얼굴 |
 | `row` | 48px | 하루 페이지·목록의 한 줄(`Item`의 최소 높이) |
 | `hour` | 56px | 시간 격자의 한 시간. 아직 쓰는 화면이 없다 |
-| `page` | 16px | 화면 좌우 여백 |
+| `margin` | 16px | 화면 좌우 여백 |
 | `appbar` | 56px | 머리줄. 위쪽 safe area가 더해진다 |
 | `tabbar` | 64px | 탭 막대의 높이(글자를 키운 기기에서는 이보다 높아진다). 막대 안쪽 여백은 6px |
 | `tabbar-inset` | 12px | 탭 막대와 화면 좌우·아래(safe area 위) 사이 |

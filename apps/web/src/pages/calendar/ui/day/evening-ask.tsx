@@ -28,7 +28,7 @@ function Line({
 }) {
   return (
     /* the room around the card is the wrapper's: `Collapse` cuts what is outside its box, and the card's lift and edge are drawn outside the card's own */
-    <div data-slot="evening-ask" className={floating ? "mx-auto max-w-md" : "px-page pt-1 pb-3"}>
+    <div data-slot="evening-ask" className={floating ? "mx-auto max-w-md" : "px-margin pt-1 pb-3"}>
       <Alert
         tone="brand"
         compact

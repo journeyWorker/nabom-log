@@ -106,7 +106,7 @@ const TEXT_PAIRS: ReadonlyArray<Pair> = [
   ["--success-foreground", "--success", 4.5],
   ["--warning-foreground", "--warning", 4.5],
   ["--error-foreground", "--error", 4.5],
-  ["--info-foreground", "--info", 4.5],
+  ["--notice-foreground", "--notice", 4.5],
   ["--highlight-foreground", "--highlight", 4.5],
   ["--destructive", "--background", 4.5],
   // the text of the destructive button is `text-background`
@@ -135,6 +135,7 @@ const LIGHT_ONLY_PAIRS: ReadonlyArray<Pair> = CATEGORIES.flatMap(
 /** Marks and edges (WCAG 1.4.11): a control's edge, a focus ring, today, the edge of a main act. They need 3:1. */
 const MARK_PAIRS: ReadonlyArray<Pair> = [
   ["--brand", "--background", 3],
+  ["--now", "--background", 3],
   ["--input", "--background", 3],
   ["--input", "--card", 3],
   ["--control-outline", "--tile", 3],

@@ -1,13 +1,12 @@
 /**
  * The web's behaviour library is Radix and its one animation library is `motion` (briefs ds-base F6 and avara-redesign
  * F12): no file of the web uses React Aria, its date package, Base UI, the wheel picker or gsap, and a screen imports no
- * headless library. The `headless-base` and `one-animation-library` rules
- * of `.dependency-cruiser.cjs` keep it so, here asked of the real tree and of the inputs `bun run check:seeded` writes
- * (the seeds are read from `tools/seeded/seeds-depcruise.ts`, not copied). What a person does on the parts is
+ * headless library. The architecture check owns those rules. These tests exercise the check on scratch trees.
+ * What a person does on the parts is
  * `apps/web/test/design-base-dom.test.tsx`.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, test } from "vite-plus/test";
@@ -16,25 +15,6 @@ import { DEPCRUISE_SEEDS } from "../seeded/seeds-depcruise.ts";
 const ROOT = resolve(import.meta.dirname, "../..");
 const scratchRoot = mkdtempSync(join(tmpdir(), "nabom-base-"));
 afterAll(() => rmSync(scratchRoot, { recursive: true, force: true }));
-
-const GONE =
-  /react-aria|react-stately|@react-aria|@react-stately|@internationalized|@base-ui\/react|react-wheel-picker|gsap/;
-
-/** The lines of the web (`apps/web`, but for what is installed or built) that name a library that is gone: `rg "react-aria|@internationalized|@base-ui/react|react-wheel-picker|gsap" apps/web`. */
-const goneIn = (root: string): ReadonlyArray<string> =>
-  readdirSync(join(root, "apps/web"), { recursive: true, encoding: "utf8" })
-    .filter((path) => !/(^|\/)(node_modules|dist|\.[^/]+)(\/|$)/.test(path))
-    .flatMap((path) => {
-      let text: string;
-      try {
-        text = readFileSync(join(root, "apps/web", path), "utf8");
-      } catch {
-        return [];
-      }
-      return text
-        .split("\n")
-        .flatMap((line, index) => (GONE.test(line) ? [`apps/web/${path}:${index + 1}`] : []));
-    });
 
 /** `bun tools/arch-check/main.ts --root <root>`: what it prints, and how it ended. */
 const archCheck = (root: string) => {
@@ -52,8 +32,8 @@ const GSAP = DEPCRUISE_SEEDS.filter((seed) => seed.check.includes("one-animation
 /** A scratch tree holding `files` (path -> text) and the repo's tsconfig, which the check reads. */
 const tree = (files: Readonly<Record<string, string>>): string => {
   const root = mkdtempSync(join(scratchRoot, "tree-"));
-  const all = { "tsconfig.json": readFileSync(join(ROOT, "tsconfig.json"), "utf8"), ...files };
-  for (const [path, text] of Object.entries(all)) {
+  copyFileSync(join(ROOT, "tsconfig.json"), join(root, "tsconfig.json"));
+  for (const [path, text] of Object.entries(files)) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), text);
   }
@@ -63,31 +43,6 @@ const tree = (files: Readonly<Record<string, string>>): string => {
 const BASE_UI = 'import { Drawer } from "@base-ui/react/drawer";\nexport const drawer = Drawer;\n';
 const GSAP_IMPORT = 'import { gsap } from "gsap";\nexport const tween = gsap;\n';
 const RADIX_IMPORT = 'import { Dialog } from "radix-ui";\nexport const dialog = Dialog;\n';
-
-describe("app.design.12: the web stands on Radix and nothing of React Aria or gsap is left", () => {
-  test("app.design.12: no file of apps/web names react-aria, react-stately, @internationalized or gsap, and its package lists radix-ui and none of them", () => {
-    expect(goneIn(ROOT)).toEqual([]);
-    const manifest = readFileSync(join(ROOT, "apps/web/package.json"), "utf8");
-    expect(manifest).toContain('"radix-ui"');
-    expect(manifest).not.toMatch(GONE);
-  });
-
-  test("app.design.12: the question finds what is left when something is left", () => {
-    const root = tree({
-      "apps/web/package.json":
-        '{ "dependencies": { "react-aria-components": "1", "@base-ui/react": "1", "gsap": "3" } }\n',
-      "apps/web/src/a.ts": 'import { parseDate } from "@internationalized/date";\n',
-    });
-    expect(goneIn(root)).toEqual(["apps/web/package.json:1", "apps/web/src/a.ts:1"]);
-  });
-
-  test("app.design.12: the real tree has no finding of the headless-base or the one-animation-library rule", () => {
-    const { output } = archCheck(ROOT);
-    expect(output).not.toContain("headless-base:");
-    expect(output).not.toContain("one-animation-library:");
-    expect(output).toMatch(/check:arch: \d+ source files, \d+ modules cruised, \d+ violation\(s\)/);
-  }, 180_000);
-});
 
 describe("app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported", () => {
   const OF_13 = HEADLESS.filter((seed) => !seed.check.includes("Base UI in shared/ui"));

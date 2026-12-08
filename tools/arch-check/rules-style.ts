@@ -102,3 +102,69 @@ export const radiusRoles: ArchRule = scan(
     return undefined;
   },
 );
+
+// Date colours are reserved for the components that draw dates and weekdays.
+const DATE_FILES: ReadonlyArray<string> = [
+  "apps/web/src/widgets/day-calendar/ui/day-cell.tsx",
+  "apps/web/src/widgets/day-calendar/ui/month-grid.tsx",
+  "apps/web/src/pages/calendar/ui/day/date-line.tsx",
+  "apps/web/src/pages/calendar/ui/day/week-strip.tsx",
+  "apps/web/src/shared/ui/month-tiles.tsx",
+];
+const WEB = /^apps\/web\/src\/.*\.tsx?$/;
+const DAY_COLOUR =
+  /(?<![\w-])(?:[a-z0-9-]+:)*(?:text|bg|border|ring|fill|stroke)-(?:holiday|saturday)(?![\w-])/;
+const ERROR_COLOUR =
+  /(?<![\w-])(?:[a-z0-9-]+:)*(?:text|bg|border|ring|fill|stroke)-(?:destructive|error|error-foreground)(?![\w-/])/;
+const ROWS =
+  /^apps\/web\/src\/(entities\/(plan-item|routine)|pages\/(calendar|routines|someday)\/ui\/(plan|routine|someday|row)[\w-]*)/;
+const FOR_AN_ERROR = /role="(alert|status)"|"refused"|gallery/;
+
+export const dateColourRoles = scan(
+  "date-colour-roles",
+  (path) => WEB.test(path) && !DATE_FILES.includes(path),
+  (text) =>
+    DAY_COLOUR.test(text) ? "reserve date colours for the calendar's date components" : undefined,
+);
+
+export const rowColourRoles = scan(
+  "row-colour-roles",
+  (path) => WEB.test(path) && ROWS.test(path),
+  (text) =>
+    ERROR_COLOUR.test(text) || DAY_COLOUR.test(text)
+      ? "avoid date and error colours in plan and routine rows"
+      : undefined,
+);
+
+export const filledDestructive = scan(
+  "filled-destructive",
+  (path) => WEB.test(path) && path !== "apps/web/src/shared/ui/confirm-dialog.tsx",
+  (text) =>
+    /variant="destructive"/.test(text)
+      ? "reserve the filled destructive style for the confirmation dialog"
+      : undefined,
+);
+
+export const errorColourRoles: ArchRule = {
+  id: "error-colour-roles",
+  run: (_sources, { root }) =>
+    listFiles(
+      root,
+      "apps/web/src",
+      (path) => WEB.test(path) && isStyled(path) && !SHARED_UI.test(path),
+    ).flatMap((path): ReadonlyArray<Violation> => {
+      const lines = codeLines(root, path);
+      return lines.flatMap(({ line, text }, index) =>
+        ERROR_COLOUR.test(text) && !FOR_AN_ERROR.test(`${lines[index - 1]?.text ?? ""} ${text}`)
+          ? [
+              {
+                rule: "error-colour-roles",
+                path,
+                line,
+                message: "use error colours only for an alert, status or refused state",
+              },
+            ]
+          : [],
+      );
+    }),
+};

@@ -282,14 +282,14 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 
 `bun run check:seeded`가 일부러 어긴 입력(`headless-base` 일곱, `one-animation-library`, `token-*`, `no-primitive-color`, `radius-roles`, `interaction-via-shared-ui`의 `<div onClick>`)을 써서 각 규칙이 실제로 실패하는지 본다. 화면의 기울임은 장식으로 쓸 수 있어 막는 검사가 없다(D93).
 
-흐름 F1–F6의 시나리오는 `.canon/specs/kind=feature/area=app/design.feature`(`app.design.01`–`13`)다. 개편(avara-redesign)의 단계 0이 더한 확인은 `app.design.55`–`59`다(`tools/test/design-base.test.ts`, `tools/test/ui-add.test.ts`). 디자인 리뷰 2라운드(`2-critic.json`, C-417~C-423)가 더한 확인은 `app.design.31`–`38`이다(`design-review2-dom.test.tsx`, `save-slot-dom.test.tsx`; 성장 묶음 이름 C-424는 시각 값이라 D41로 미뤘다). 디자인 리뷰 1라운드(비공개 자료의 `1-judge.json`, `1-critic.json`)가 더한 확인은 `app.design.14`–`28`이다(`routines-once-dom.test.tsx`, `design-review1-dom.test.tsx`). 상태 슬롯은 `app.design.29`(밀림 0: `design-appbar-browser.test.ts`, 실제 Chrome)와 `30`(상세·접근성: `status-slot-dom.test.tsx`)이다. 테스트가 그 id로 시작하는 이름을 가진다.
+흐름 F1–F6의 시나리오는 `.canon/specs/kind=feature/area=app/design.feature`(`app.design.01`–`13`)다. 개편(avara-redesign)의 단계 0이 더한 확인은 `app.design.55`–`59`다(`tools/test/design-base.test.ts`, `tools/test/ui-add.test.ts`). 디자인 리뷰 2라운드(`2-critic.json`, C-417~C-423)가 더한 확인은 `app.design.31`–`38`이다(`calendar-status-feedback-dom.test.tsx`, `save-slot-dom.test.tsx`; 성장 묶음 이름 C-424는 시각 값이라 D41로 미뤘다). 디자인 리뷰 1라운드(비공개 자료의 `1-judge.json`, `1-critic.json`)가 더한 확인은 `app.design.14`–`28`이다(`routines-once-dom.test.tsx`, `screen-controls-dom.test.tsx`). 상태 슬롯은 `app.design.29`(밀림 0: `design-appbar-browser.test.ts`, 실제 Chrome)와 `30`(상세·접근성: `status-slot-dom.test.tsx`)이다. 테스트가 그 id로 시작하는 이름을 가진다.
 
 | 흐름 | 테스트 |
 |---|---|
 | F1 앱 바 | `apps/web/test/design-screens-dom.test.tsx`(모든 화면의 머리줄), `design-appbar-browser.test.ts`(실제 Chrome에서 끝까지 스크롤) |
-| F2 기다리는 버튼 | `design-pending-dom.test.tsx`, `pending-button-dom.test.tsx`, `design-review1-dom.test.tsx`(`app.design.22`: 다섯 양식의 잠금) |
-| F3 눈을 끄는 세기 | `design-screens-dom.test.tsx`(모든 화면의 채운 초록), `design-review1-dom.test.tsx`(`app.design.18`, `19`, `23`: 도토리·초록 글자·붉은 글자) |
-| F4 모양과 색 | `tools/test/design-shape-color.test.ts`, `design-review1-dom.test.tsx`(`app.design.16`, `20`, `21`: 상태 슬롯의 역할색, 탭의 선택 면, 요일과 공휴일) |
+| F2 기다리는 버튼 | `design-pending-dom.test.tsx`, `pending-button-dom.test.tsx`, `screen-controls-dom.test.tsx`(`app.design.22`: 다섯 양식의 잠금) |
+| F3 눈을 끄는 세기 | `design-screens-dom.test.tsx`(모든 화면의 채운 초록), `screen-controls-dom.test.tsx`(`app.design.18`, `19`, `23`: 도토리·초록 글자·붉은 글자) |
+| F4 모양과 색 | `tools/test/design-shape-color.test.ts`, `screen-controls-dom.test.tsx`(`app.design.16`, `20`, `21`: 상태 슬롯의 역할색, 탭의 선택 면, 요일과 공휴일) |
 | F5 두 테마 | `tools/test/design-themes.test.ts`, `tools/test/tokens.test.ts`, `design-targets-dom.test.tsx`(누를 곳 44px, 디자인 리뷰 1라운드의 요일 칩·`오늘`) |
 | F6 기반 교체 | `tools/test/design-base.test.ts`, `design-base-dom.test.tsx` |
 

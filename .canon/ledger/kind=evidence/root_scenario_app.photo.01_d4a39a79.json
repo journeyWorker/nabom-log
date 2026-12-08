@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T20:01:18.831781Z",
+  "attachments": [
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf",
+      "sha256": "0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf",
+      "sha256": "0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf",
+      "sha256": "0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: the worker uses libheif for HEIF brands but not AVIF",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf",
+      "sha256": "0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+    }
+  ],
+  "code_tree": "751d9b27d818922a58881e09fab25d0fe4d4f45d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+  },
+  "evidence_sha": "64937b2d96b71ef48f8945db6816d18d1995a8c1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 49,
+  "scenario_id": "app.photo.01",
+  "schema": 1,
+  "staging_id": "6f8cc4ac",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

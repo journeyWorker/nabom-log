@@ -1,0 +1,94 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T18:14:43.844296Z",
+  "attachments": [
+    {
+      "case": "app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: the unreadable photo strip fades in and out without moving the diary",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.03: a day photo failure leaves the whole list reachable without moving its top",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_module) can be retried",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_wasm) can be retried",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a",
+      "sha256": "6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+    }
+  ],
+  "code_tree": "dee69d4f1babeb3e3693e61812b8f5b1a3c21b5a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/6928e1134b9b20787a077f9ec1ffb6a69eaacc92b8edd271892ae6d7c1ea666a"
+  },
+  "evidence_sha": "b706550f74599190fc37026a98da030ff734f736",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 39,
+  "scenario_id": "app.photo.03",
+  "schema": 1,
+  "staging_id": "fd59aab9",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

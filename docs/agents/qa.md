@@ -72,4 +72,4 @@ adb -s <주소> shell am start -a android.intent.action.VIEW \
 - 버튼을 누르면 `/`로 가고 달력이 열린다. 홈 화면에 설치한 앱(PWA)의 모습은 Chrome 메뉴의 `홈 화면에 추가`로 본다. 설치한 앱의 쿠키는 Chrome과 같은 저장소를 쓴다.
 - 검증이 끝나면 잠금을 잡은 셸을 닫는다.
 - 검증을 마치면 기기 페이지의 `리플레이` 탭(`?panel=replay`)에서 해당 순간을 찾는다. `이 순간 링크 복사`로 얻은 `?t=<시각>` 링크를 결과에 붙인다. 중계기 녹화는 NAS에 자동으로 남는다.
-- 리플레이 보관 기간이 지난 뒤에도 저장해야 할 클립만 `forca emulator record <이름> --shared --format mp4 --destination forca-storage/projects/nabom-log/<폴더>/recordings/<클립>`으로 보관한다. [중계기와 리플레이 운영 안내](https://github.com/KantoRegion/forca/blob/main/docs/operator.md)를 참고한다.
+- 리플레이 보관 기간이 지난 뒤에도 남겨야 할 클립만 `forca emulator record <이름> --shared --format mp4`로 저장한다. 녹화기의 기본 저장 위치는 `forca-storage/users/<본인>/recordings/`다. 팀 증거가 필요하면 저장이 끝난 클립을 `projects/nabom-log/<폴더>/recordings/`로 복사한다. 녹화기에는 프로젝트 경로를 직접 넘기지 않는다. [중계기와 리플레이 운영 안내](https://github.com/KantoRegion/forca/blob/main/docs/operator.md)를 참고한다.

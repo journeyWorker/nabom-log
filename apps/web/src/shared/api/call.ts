@@ -6,7 +6,10 @@
  * server took it is sent again with the same key, and the server applies it once.
  */
 import type { ErrorBody, HttpMeta } from "@nabom/contract";
+import type UppyConstructor from "@uppy/core";
 import type { Body } from "@uppy/core";
+import type XhrUploadConstructor from "@uppy/xhr-upload";
+import { Schema } from "effect";
 import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
 import { hearHead } from "./journal-head.ts";
@@ -170,6 +173,8 @@ export const send = async <In>(
   });
 };
 
+const readUploadResponse = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
+
 /** One multipart request per photo, with both JPEG fields bundled together. */
 export const upload = async (
   path: string,
@@ -179,12 +184,13 @@ export const upload = async (
   canSend?: () => boolean,
 ): Promise<unknown> => {
   // Only a photo transfer needs Uppy; keep it out of the ordinary API chunk.
-  const [{ default: Uppy }, { default: XHRUpload }] = await Promise.all([
-    import("@uppy/core"),
-    import("@uppy/xhr-upload"),
-  ]).catch((cause: unknown) => {
+  let libraries: [{ default: typeof UppyConstructor }, { default: typeof XhrUploadConstructor }];
+  try {
+    libraries = await Promise.all([import("@uppy/core"), import("@uppy/xhr-upload")]);
+  } catch (cause) {
     throw new NetworkError({ cause });
-  });
+  }
+  const [{ default: Uppy }, { default: XHRUpload }] = libraries;
   await beforeRequest();
   signal?.throwIfAborted();
   const meta: Record<string, string> = {};
@@ -209,7 +215,7 @@ export const upload = async (
       onAfterResponse: (xhr) => {
         let body: unknown;
         try {
-          body = JSON.parse(xhr.responseText);
+          body = readUploadResponse(xhr.responseText);
         } catch (cause) {
           throw new NetworkError({ cause });
         }

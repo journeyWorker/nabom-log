@@ -1,7 +1,7 @@
 {
   "schema": "agent-packs-lock/1",
   "writer": "forca 0.151.3",
-  "declaration": "sha256:6e11c8da97580420e4988acf949ff2c0e24fef5475364daabbd9fe0b681910a0",
+  "declaration": "sha256:3a1851fc23745bc7d17cca004831e07e9c9818f57d4183c363cdd52ae11e1ce7",
   "harnesses": [],
   "packs": {
     "cli-design": {
@@ -16,58 +16,47 @@
       "skill": "cli-interface-design"
     },
     "docs": {
-      "version": "2.1.1",
-      "artifact": "@kantoregion/pack-docs@2.1.1",
-      "integrity": "sha512-1k9ObFQLUeQ66tqaO8QJL/ZeNbJs2tLi8rCv+xhxYnHKC6DXgdxWk56wD2WG13lbfwQC96K2kccxENeS3qKOZg==",
+      "version": "3.2.0",
+      "artifact": "@kantoregion/pack-docs@3.2.0",
+      "integrity": "sha512-WOhIvOW0Khi0uJy130AzdGzD2wUHfDa8sVZC6hMOtMifp2q39o99teIH3J401m2tsNMKA1XlBsirq66wlHc+cQ==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "9455e82f723a4137ba4dbac3fb420603369521b1"
+        "commit": "da29f25c007790ee74fccdb8b6e22826b33ffd4e"
       },
-      "content": "f052fe60e710770ce508253792a9801d8814727f20c92a68aa9bbbf9fd122477",
+      "content": "b52ee395d70cf70bf65d6a34aa844f6684510ff78297506235f7dc406c3fb862",
       "skill": "document-standard"
     },
     "effect-ts": {
-      "version": "1.1.0",
-      "artifact": "@kantoregion/pack-effect-ts@1.1.0",
-      "integrity": "sha512-SNoZxNt3kJnx2j0iHpJCbFIWXlIxb3HOAye9yTzzW7YvVD8M3MPBq4edc9JSJ5l4zPc0JWhmLuC5qHwKrXsF3w==",
+      "version": "2.0.0",
+      "artifact": "@kantoregion/pack-effect-ts@2.0.0",
+      "integrity": "sha512-LVBPZb6XXzObqC/Z6juNfXVVq/xYjMgcyOcV7NRotQL9IF2Y+mOJdX9mcNrhP5zUXKCiFGGU0uL40W/D6FyaaQ==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "e03011a27d5ff0d33d5d8f9a0838f46d01418fe9"
+        "commit": "70047ae5d83e6d6c2179a37228b61ebf028d4d2a"
       },
-      "content": "1473be05f6f433c82f5dbd397f6d681cb86eedc7fbdc16844f114d2af4470cc6",
+      "content": "500e42a4feedbb989f92c0947dbe2b42643a31f7e2354581f4ad30a45c759d44",
       "skill": "effect-dev-guide"
     },
-    "rust": {
-      "version": "1.1.1",
-      "artifact": "@kantoregion/pack-rust@1.1.1",
-      "integrity": "sha512-owBvwVCUat68EKtMq4MF7wOU5dol+69u2XKa9exu5Yzs+MK4xGL00F3p7pPcLtosc5MGcU7oUzL4sFVapHyV/g==",
-      "source": {
-        "repo": "KantoRegion/agent-catalog",
-        "commit": "54e3452db940b468b786972d7b0299791e72eba8"
-      },
-      "content": "276651184106391f72a63f553a537fd8204bd020960b201e6610407ce895d325",
-      "skill": "rust-dev-guide"
-    },
     "stack-standard": {
-      "version": "1.1.0",
-      "artifact": "@kantoregion/pack-stack-standard@1.1.0",
-      "integrity": "sha512-jlBtNG92+zdh7x6+0FHyxIVx5anPDON8TAwVQqBsAroSgQR/dTDri5ZoU2rxkwwmHwUgQNgotR18eF/KwIP/Zg==",
+      "version": "1.2.0",
+      "artifact": "@kantoregion/pack-stack-standard@1.2.0",
+      "integrity": "sha512-Cb9xG+K1kg6oey4VSQ/QY6l2EKe368niQ88S9AMU3xhbcwsgPQVVMZ/wukHEXCEJ8Iem1z1e6tTqxMcMc7VfHA==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "230a34b3d325b3a5b78d713881a5f2544bf37140"
+        "commit": "d2c25da0bcda6838edb645b0d865a7c6832ca8bf"
       },
-      "content": "c12aac500f1fbaf1cabf35d4781f08672d942b5eec8fffa355c9b26032a990ab",
+      "content": "0d01af9f9203512eb7b641bf518924816edefa54c934ff02c949b986daa36beb",
       "skill": "stack-standard"
     },
     "writing": {
-      "version": "1.1.3",
-      "artifact": "@kantoregion/pack-writing@1.1.3",
-      "integrity": "sha512-T8vgGom+3KmSwCBRWCUTxpjDnbqY132UM53gVQ+nEw02ohzzEYKNpH3nEyPDNn8cSfLxPomb3t0jdrnAh7HhcQ==",
+      "version": "1.2.0",
+      "artifact": "@kantoregion/pack-writing@1.2.0",
+      "integrity": "sha512-cM6Y6n/wOktsHIdRLZT8kUja+D0xwhUV4PEzP0SFK39qeqP5jkgk6UcmK+lUix8NNUCw/esvJ2VaKrw0IFvmgw==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "cc5ccce06a16cbc801f005f0b5036b810f8de1f6"
+        "commit": "ab9324746fed602395f5530aacbfcd619417dd7d"
       },
-      "content": "224d3cf1f72b1f053aea56c9a9ba46b3a8d6cd322b4f311af218e928fe512454",
+      "content": "682098307e1f64cda8a84073fa2a040975d867e6fd1396f872dba8e28e4a000a",
       "skill": "writing-standard"
     }
   },

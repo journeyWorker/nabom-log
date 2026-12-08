@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfDocs",
+    "role": "reviewer"
+  },
+  "at": "2026-12-08T18:29:17.014813Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "213722ca809a8b4c9d082cf01f49605c9ebbe057",
+  "disposition": "open",
+  "file_ref": ".canon/policy.approval.json",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reviewed_sha": "8a4f8651d7bc92ddd00ab14c79c78836b5e7eb73",
+  "reviewer": "ReviewConfDocs",
+  "round": 2,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2: canon gate check exits 1 at 8a4f8651 with stale-evidence on app.photo.05 and app.photo.06 (63 changed paths under declared apps/web/). public/main 3a21f83f is clean, and the branch is 5 commits behind it. Cannot tell whether the stale comes from the branch's own apps/web edits or from being behind main. Fix: rebase onto main, run canon gate check, and if still stale run bun run evidence:refresh as the last commit (CLAUDE.md).",
+  "worktree_dirty": false
+}

@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfDocs",
+    "role": "reviewer"
+  },
+  "at": "2026-12-08T18:29:20.083543Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "213722ca809a8b4c9d082cf01f49605c9ebbe057",
+  "disposition": "open",
+  "file_ref": "apps/web/test/scroll-restoration.test.ts",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reviewed_sha": "8a4f8651d7bc92ddd00ab14c79c78836b5e7eb73",
+  "reviewer": "ReviewConfDocs",
+  "round": 2,
+  "scenario_ids": [
+    "app.calendar.34"
+  ],
+  "schema": 2,
+  "seq": 3,
+  "severity": "note",
+  "summary": "P3: app.calendar.34 lost its check that router.tsx passes scrollRestoration: restoresScroll and that the calendar widget has no onBeforeLoad, useRouter or data-scroll-restoration-id. restoresScroll itself is still tested, but dropping the option from the router would fail nothing. Fix: add a lint or arch rule for it, or accept it as wiring (STD-TEST-3).",
+  "worktree_dirty": false
+}

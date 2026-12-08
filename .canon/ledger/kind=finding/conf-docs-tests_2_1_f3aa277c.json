@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfDocs",
+    "role": "reviewer"
+  },
+  "at": "2026-12-08T18:29:14.062637Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "213722ca809a8b4c9d082cf01f49605c9ebbe057",
+  "disposition": "open",
+  "file_ref": ".canon/specs/kind=feature/area=app/calendar.feature:284",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reviewed_sha": "8a4f8651d7bc92ddd00ab14c79c78836b5e7eb73",
+  "reviewer": "ReviewConfDocs",
+  "round": 2,
+  "scenario_ids": [
+    "app.calendar.23",
+    "app.tabs.27",
+    "record.emotions.21"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "P2: scenarios app.calendar.23, app.tabs.27 and record.emotions.21 have no test that names them at 8a4f8651. Their tests were deleted and the checks moved to arch-check rules (ui-token-consistency, web-headless-dependencies), but the specs were not reworded or unlinked. The next evidence:refresh records them with no case. app.calendar.23 also lost its check that the five old calendar files stay gone. Fix: reword the scenarios to the arch rule, or name them in a tools/test case that runs the rule, and delete the scenarios if the arch rule is the guarantee.",
+  "worktree_dirty": false
+}

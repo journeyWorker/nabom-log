@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfDocs",
+    "role": "reviewer"
+  },
+  "at": "2026-12-08T18:28:57.930325Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "213722ca809a8b4c9d082cf01f49605c9ebbe057",
+  "kind": "review",
+  "pin": "8a4f8651d7bc92ddd00ab14c79c78836b5e7eb73",
+  "pins": {
+    "checks": [],
+    "scenario_digest": "6f607e90d10d511c30f9b766ab2a6c65200128830c62cd8e3d84ca92f3a35137",
+    "scenario_digest_scope": "brief"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/conf-docs-tests/brief.md"
+  },
+  "review_id": "01M9BEMZEA9BKYNTCMYWFJDFYS",
+  "reviewer": "ReviewConfDocs",
+  "schema": 2,
+  "worktree_dirty": false
+}

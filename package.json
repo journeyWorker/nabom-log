@@ -56,16 +56,16 @@
     "vite-plus": "catalog:",
     "wrangler": "catalog:"
   },
-  "packageManager": "bun@1.4.4",
-  "volta": {
-    "node": "26.14.0"
+  "overrides": {
+    "ws": "^8.23.0"
   },
   "engines": {
     "node": ">=22.18.0"
   },
-  "overrides": {
-    "ws": "^8.23.0"
+  "volta": {
+    "node": "26.14.0"
   },
+  "packageManager": "bun@1.4.4",
   "catalog": {
     "typescript": "^7.1.0-beta",
     "effect": "^4.1.5",

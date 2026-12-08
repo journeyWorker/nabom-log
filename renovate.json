@@ -9,7 +9,12 @@
       "groupName": "effect"
     },
     {
-      "matchPackageNames": ["typescript", "@effect/tsgo", "vite-plus", "@voidzero-dev/vite-plus-core"],
+      "matchPackageNames": [
+        "typescript",
+        "@effect/tsgo",
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core"
+      ],
       "groupName": "typescript toolchain"
     }
   ]

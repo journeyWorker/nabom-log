@@ -11,8 +11,8 @@ dev Worker(`https://nabom-log-dev.<subdomain>.workers.dev`)에서 또뚱이처�
 - 그 사람의 목표에서 시작한다. 예: 이번 달 독서 모임 날짜를 잡는다, 승상 생일 여행을 준비한다, 오늘 할 일을 다 끝내고 하루를 돌아본다, 월급날 통장을 나누는 일을 반복으로 건다.
 - 지시나 시나리오 표가 알려 주지 않은 길도 그 사람이라면 해 볼 일이면 해 본다. 막히거나 망설인 곳, 기대와 다른 반응, 느린 곳, 문구가 어색한 곳을 그 사람의 말로 적는다.
 - 시간을 흘린다. 아침 계획, 낮의 체크, 저녁 회고, 다음 날, 다음 주, 다음 달 순서로 쓴다(시드 날짜와 `x-qa-now`를 쓴다).
-- adb로 탭·스와이프·텍스트 입력을 하고, 느리거나 끊긴 연결에서도 써 본다. 흐름마다 화면을 녹화하고 `oqa motion check`를 실행한다(QA-M1). 녹화 옵션과 Chrome·시스템 바 제외 값은 [녹화 절차](https://github.com/KantoRegion/oshiz-qa/blob/qa-standard/v1.2.0/docs/qa-standard/tester.md#3-recording-on-the-remote-android-emulator)에서 확인한다.
-- 녹화, `motion.json`, `motion-<n>.png`, `frame-times.txt`, 조작 시각과 기기·빌드 정보를 `forca-storage`의 `projects/nabom-log/<YYYY-MM-DD-topic>/<flow>/`에 둔다(QA-E1). 증거는 git이나 임시 폴더에 보관하지 않는다.
+- adb로 탭·스와이프·텍스트 입력을 하고, 느리거나 끊긴 연결에서도 써 본다. 기기 페이지를 보는 동안 중계기에서 자동으로 녹화한다. 별도 녹화를 시작하지 않는다.
+- 흐름별 결과에 리플레이 시각 링크를 붙인다. `oqa motion check`로 정밀 판정할 때는 저장된 클립을 사용한다(QA-M1). `motion.json`, `motion-<n>.png`, `frame-times.txt`, 조작 시각과 기기·빌드 정보는 `forca-storage`의 `projects/nabom-log/<YYYY-MM-DD-topic>/<flow>/`에 둔다(QA-E1).
 - 화면이 통과했다고 말하려면 Android 에뮬레이터에서 테스트 계정으로 로그인하고, 기록이 찬 상태로 흐름을 끝까지 돌려야 한다. 돌려 보지 못한 것은 결과에 적는다.
 - 화면 QA는 팀의 QA 담당에게 handoff로 맡길 수 있다. 맡긴 QA의 지적은 이 저장소의 이슈로 돌아온다.
 - 시나리오 표(`docs/design/service-v2/04-persona-qa.md`)와 지난 지적은 놓친 곳이 없는지 마지막에 대조하는 목록으로만 쓴다.
@@ -56,14 +56,20 @@ bun run dev:seed-qa --only ttottungi # 하나만
 ```
 forca emulator list --shared            # 팀 장치와 상태
 forca emulator start --shared <이름>    # adb connect 주소와 console 주소를 보여 준다
-adb connect <그 주소>
+forca emulator view --shared <이름>     # 기기 페이지에서 중계기의 라이브 화면을 연다
+forca emulator lock <이름> --label nabom-qa -- bash
+```
+
+다른 사용자가 표시된 공용 기기는 잠그거나 조작하지 않는다. 잠금을 잡은 셸에서 adb를 연결하고 Chrome을 연다.
+
+```bash
+adb connect <주소>
 adb -s <주소> shell am start -a android.intent.action.VIEW \
   -d https://nabom-log-dev.<subdomain>.workers.dev/login com.android.chrome
-adb -s <주소> exec-out screencap -p > <증거 폴더>/shot.png    # 화면 확인
-forca emulator view --shared <이름>     # 브라우저로 라이브 화면과 조작(웹 콘솔)
-forca emulator stop <이름> --shared    # 끝나면 놓아 준다. 미리보기가 나오고, 그 digest로 --commit --plan-digest <…>를 붙여 다시 부른다
 ```
 
 - Chrome을 처음 열면 알림 안내가 뜬다. `No thanks`를 눌러야 한다(`adb shell input tap`). 번역 안내도 뜰 수 있다.
 - 버튼을 누르면 `/`로 가고 달력이 열린다. 홈 화면에 설치한 앱(PWA)의 모습은 Chrome 메뉴의 `홈 화면에 추가`로 본다. 설치한 앱의 쿠키는 Chrome과 같은 저장소를 쓴다.
-- 팀 장치는 한 사람이 잡고 있다. 쓰고 나면 `stop`으로 놓는다.
+- 검증이 끝나면 잠금을 잡은 셸을 닫는다.
+- 검증을 마치면 기기 페이지의 `리플레이` 탭(`?panel=replay`)에서 해당 순간을 찾는다. `이 순간 링크 복사`로 얻은 `?t=<시각>` 링크를 결과에 붙인다. 중계기 녹화는 NAS에 자동으로 남는다.
+- 리플레이 보관 기간이 지난 뒤에도 저장해야 할 클립만 `forca emulator record <이름> --shared --format mp4 --destination forca-storage/projects/nabom-log/<폴더>/recordings/<클립>`으로 보관한다. [중계기와 리플레이 운영 안내](https://github.com/KantoRegion/forca/blob/main/docs/operator.md)를 참고한다.

@@ -114,7 +114,7 @@ describe("the mood of a day", () => {
 });
 
 describe("the emotions", () => {
-  test("record.mood.06: the sixteen start the list, and one is added, changed, hidden and moved", async () => {
+  test("record.mood.06: the defaults start the list, and one is added, changed, hidden and moved", async () => {
     const p = await person(api, boss, "rd6");
     const start = await emotionsOf(api, p);
     expect(start.map((emotion) => emotion.name)).toEqual([
@@ -134,6 +134,8 @@ describe("the emotions", () => {
       "불안함",
       "기분좋음",
       "그럭저럭괜찮음",
+      "무기력",
+      "답답함",
     ]);
     expect(start.every((emotion) => emotion.face === "builtin" && !emotion.hidden)).toBe(true);
     const added = emotionId();
@@ -147,7 +149,7 @@ describe("the emotions", () => {
       id: added,
       name: "고마움",
       emoji: "🙏",
-      order: 17,
+      order: 19,
       face: "emoji",
     });
     expect(made.body.meta.scopes).toEqual(["record:moods"]);

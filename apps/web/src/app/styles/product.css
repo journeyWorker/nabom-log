@@ -62,6 +62,8 @@
   --emotion-14: oklch(0.932 0.012 290);
   --emotion-15: oklch(0.938 0.039 352);
   --emotion-16: oklch(0.938 0.018 75);
+  --emotion-17: oklch(0.962 0.043 122);
+  --emotion-18: oklch(0.917 0.031 32);
 }
 
 .dark {
@@ -106,6 +108,8 @@
   --emotion-14: oklch(0.32 0.017 290);
   --emotion-15: oklch(0.32 0.045 352);
   --emotion-16: oklch(0.32 0.022 75);
+  --emotion-17: oklch(0.295 0.055 122);
+  --emotion-18: oklch(0.288 0.045 32);
 }
 
 @theme inline {

@@ -33,7 +33,7 @@ const moodOf = () => mockState().record.days.find((each) => each.day === today)?
 const faces = () => screen.findByRole("radiogroup", { name: m.record_mood_group() });
 const joyRadio = async () =>
   within(await faces()).getByRole("radio", {
-    name: m.record_face_option({ name: "즐거움", total: 16, n: 9 }),
+    name: m.record_face_option({ name: "즐거움", total: 18, n: 9 }),
   });
 
 scenario(
@@ -43,7 +43,7 @@ scenario(
     serverIs({ empty: true });
     const { user } = await openApp(`/day/${today}/review`);
     const radios = within(await faces()).getAllByRole("radio");
-    expect(radios).toHaveLength(16);
+    expect(radios).toHaveLength(18);
     // every one of them is a drawn face, none an emoji in a circle
     for (const radio of radios) expect(radio.querySelector("img")).not.toBeNull();
     const joy = await joyRadio();

@@ -32,14 +32,14 @@ const FACE_IN_TILE = "size-[calc(var(--tile)*10/13)]";
  */
 export function MoodStep({
   choices,
-  selectedId,
+  current,
   pressed,
   onSelect,
   onManage,
   onClear,
 }: {
   readonly choices: ReadonlyArray<EmotionState>;
-  readonly selectedId: string;
+  readonly current: EmotionState;
   readonly pressed: number;
   readonly onSelect: (id: string) => void;
   readonly onManage: () => void;
@@ -53,11 +53,7 @@ export function MoodStep({
      big face over the faces (D132) */
   const windowClass = useWindowClass();
   const side = useLandscapeWindow() && windowClass.size === "expanded" && windowClass.columns > 1;
-  const index = Math.max(
-    0,
-    choices.findIndex((emotion) => emotion.id === selectedId),
-  );
-  const current = choices[index];
+  const index = choices.findIndex((emotion) => emotion.id === current.id);
   const [scope, animate] = useAnimate<HTMLSpanElement>();
 
   const first = useRef(true);
@@ -67,7 +63,7 @@ export function MoodStep({
       return;
     }
     navigator.vibrate?.(8);
-  }, [selectedId]);
+  }, [current.id]);
 
   useEffect(() => {
     if (pressed > 0 && !reduce)
@@ -78,7 +74,6 @@ export function MoodStep({
       );
   }, [pressed, reduce, animate, scope]);
 
-  if (current === undefined) return null;
   const clear = (
     <Fade
       inline

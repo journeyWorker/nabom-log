@@ -72,18 +72,28 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   useEffect(() => setFlying(false), [step]);
 
   const mood = day.record.mood;
-  /* the choice is the visible emotions; the one the day was given stays even when it is hidden or deleted since, to be taken off */
-  const choices = emotions.emotions.filter(
-    (emotion) => (!emotion.hidden && emotion.deleted !== true) || emotion.id === mood,
-  );
-  const selectedId = picked ?? mood ?? choices[0]?.id;
+  /* Keep the saved face, but do not add a second choice for a deleted homonym. */
+  const choices = emotions.emotions.filter((emotion) => {
+    if (!emotion.hidden && emotion.deleted !== true) return true;
+    if (emotion.id !== mood) return false;
+    return (
+      emotion.deleted !== true ||
+      !emotions.emotions.some(
+        (other) =>
+          !other.hidden &&
+          other.deleted !== true &&
+          other.name.normalize() === emotion.name.normalize(),
+      )
+    );
+  });
   const chosen = mood === undefined ? undefined : emotions.byId.get(mood);
+  const current = choices.find((emotion) => emotion.id === picked) ?? chosen ?? choices[0];
   const unread = emotions.status === "error" || (emotions.status === "pending" && !online);
 
   const choose = (): void => {
-    if (selectedId === undefined || flying) return;
+    if (current === undefined || flying) return;
     setFlying(true);
-    void actions.chooseMood(date, selectedId);
+    void actions.chooseMood(date, current.id);
     setPressed((count) => count + 1);
     timer.current = window.setTimeout(
       () => {
@@ -108,7 +118,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
           {step === "mood" && (
             <Fade
               face={
-                selectedId !== undefined && choices.length > 0
+                current !== undefined
                   ? "mood"
                   : emotions.status === "pending" && !unread
                     ? "pending"
@@ -116,10 +126,10 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
               }
               className="flex flex-1 [&>div]:flex [&>div]:flex-1 [&>div]:flex-col"
             >
-              {selectedId !== undefined && choices.length > 0 ? (
+              {current !== undefined ? (
                 <MoodStep
                   choices={choices}
-                  selectedId={selectedId}
+                  current={current}
                   pressed={pressed}
                   onSelect={setPicked}
                   onManage={() => void navigate({ to: "/moods" })}
@@ -167,11 +177,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
       <PageFoot>
         <Fade
           face={
-            step === "card"
-              ? "close"
-              : step === "mood" && selectedId !== undefined && choices.length > 0
-                ? "choose"
-                : "next"
+            step === "card" ? "close" : step === "mood" && current !== undefined ? "choose" : "next"
           }
           className="w-full"
         >
@@ -179,7 +185,7 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
             <Button size="primary" className="w-full" onClick={leave}>
               {m.common_close()}
             </Button>
-          ) : step === "mood" && selectedId !== undefined && choices.length > 0 ? (
+          ) : step === "mood" && current !== undefined ? (
             <Button size="primary" className="w-full" disabled={flying} onClick={choose}>
               {m.record_choose()}
             </Button>

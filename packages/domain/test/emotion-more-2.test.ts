@@ -59,6 +59,8 @@ describe("emotion-more-2 F2: a record from before the two, folded again", () => 
       "16 몽글몽글 (deleted)",
       "17 기분좋음",
       "18 그럭저럭괜찮음",
+      "19 무기력",
+      "20 답답함",
     ]);
     expect(folded.success.emotions.get(builtin(15).id)?.order).toBe(17);
   });

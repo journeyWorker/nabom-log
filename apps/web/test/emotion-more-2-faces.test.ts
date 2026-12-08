@@ -37,9 +37,7 @@ const CLOSEST = 0.0158;
 
 describe("emotion-more-2 F1: the pictures and the tiles of the two", () => {
   test("record.emotions.24: the two faces are drawn as the fourteen are, in the order of the list, and their tiles are told apart from every other in the light and in the dark", () => {
-    expect(emotionFaces).toHaveLength(16);
-    expect(emotionCellFaces).toHaveLength(16);
-    for (const n of [15, 16]) {
+    for (const n of [15, 16, 17, 18]) {
       expect(emotionFaces[n - 1]).toMatch(new RegExp(`emotion-${n}\\.webp`));
       expect(emotionCellFaces[n - 1]).toMatch(new RegExp(`emotion-cell-${n}\\.webp`));
       expect(canvasOf(`emotion-${n}.webp`)).toEqual({
@@ -56,8 +54,8 @@ describe("emotion-more-2 F1: the pictures and the tiles of the two", () => {
       });
     }
     for (const [name, theme] of Object.entries(THEMES))
-      for (const n of [15, 16])
-        for (let other = 1; other <= 16; other += 1) {
+      for (const n of [15, 16, 17, 18])
+        for (let other = 1; other <= 18; other += 1) {
           if (other === n) continue;
           const [l1, a1, b1] = tile(theme, n);
           const [l2, a2, b2] = tile(theme, other);

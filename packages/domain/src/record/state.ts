@@ -64,9 +64,11 @@ const builtin = (n: number, name: string, emoji: string): EmotionState => ({
   face: "builtin",
 });
 
+const LISTLESSNESS = builtin(17, "무기력", "😑");
+const FRUSTRATION = builtin(18, "답답함", "😣");
+
 /**
- * Everyone starts with these sixteen: the eight of the first list, then the six Ttottungi asked for (#79), then the two
- * of #81. They are the starting point of the fold, not events: no write is needed to have them, and none is deleted.
+ * The starting point of the fold, not events: no write is needed to have them, and none is deleted.
  */
 export const DEFAULT_EMOTIONS: ReadonlyArray<EmotionState> = [
   builtin(1, "뿌듯함", "😎"),
@@ -85,18 +87,34 @@ export const DEFAULT_EMOTIONS: ReadonlyArray<EmotionState> = [
   builtin(14, "불안함", "😰"),
   builtin(15, "기분좋음", "😊"),
   builtin(16, "그럭저럭괜찮음", "🙂"),
+  LISTLESSNESS,
+  FRUSTRATION,
 ];
 
 export const DEFAULT_EMOTION_MAP: ReadonlyMap<string, EmotionState> = new Map(
   DEFAULT_EMOTIONS.map((emotion) => [emotion.id, emotion]),
 );
 
+/** The two added in #89 yield to a same-named custom emotion, even if it is hidden. Neither row is changed. */
+export const isReplacedBuiltin = (
+  emotion: EmotionState,
+  catalog: Iterable<EmotionState>,
+): boolean => {
+  if (emotion.id !== LISTLESSNESS.id && emotion.id !== FRUSTRATION.id) return false;
+  const name = emotion.name.normalize();
+  for (const entry of catalog) {
+    if (entry.face === "emoji" && entry.deleted !== true && entry.name.normalize() === name)
+      return true;
+  }
+  return false;
+};
+
 /**
  * The place of every emotion of a person, from the places stored for them: an emotion they added (a deleted one too),
  * and one they started with once they changed it (named, hid or ordered it), has its stored place. One they started
  * with and never changed takes, in the order they start in, the first place no other emotion holds. A person's places
- * run 1…n with none missing, so the eight stand where they started and the ones that came after them (the six of #79,
- * the two of #81) stand after every emotion the person had then, the ones they added and the order they gave included;
+ * run 1…n with none missing, so the original eight stand where they started, and newer defaults stand after every
+ * emotion the person had when they arrived, the ones they added and the order they gave included;
  * an emotion added after them has the place after the last one, so it stands after them.
  */
 export const emotionPlaces = (stored: ReadonlyMap<string, number>): ReadonlyMap<string, number> => {

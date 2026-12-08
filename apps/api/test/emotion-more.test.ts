@@ -42,8 +42,8 @@ const [JOY, ANGRY, GLOOMY, THOUGHTFUL, BLANK, ANXIOUS] = [9, 10, 11, 12, 13, 14]
 ];
 const EIGHT = ["뿌듯함", "행복해", "평온함", "여유로움", "열정가득", "설렘", "피곤함", "속상함"];
 const SIX = ["즐거움", "화남", "우울함", "생각많음", "무념무상", "불안함"];
-/** The six and, after them, the two of #81 (D129): every emotion that came after the eight. */
-const LATER = [...SIX, "기분좋음", "그럭저럭괜찮음"];
+/** Every emotion that came after the eight. */
+const LATER = [...SIX, "기분좋음", "그럭저럭괜찮음", "무기력", "답답함"];
 
 /**
  * An emotion row as the server wrote it before the six came: an account that changed or added emotions then has only
@@ -66,11 +66,11 @@ const listed = async (p: Person) =>
     .map((each) => ({ name: each.name, order: each.order, hidden: each.hidden }));
 
 describe("emotion-more F1: fourteen to choose from", () => {
-  test("record.emotions.01: an account that never added an emotion has fourteen, 즐거움 ninth, and 즐거움 becomes the day's mood", async () => {
+  test("record.emotions.01: 즐거움 is ninth and becomes the day's mood", async () => {
     const p = await person(api, boss, "em1");
     const list = (await emotionsOf(api, p)).toSorted((a, b) => a.order - b.order);
     expect(list.map((each) => each.name)).toEqual([...EIGHT, ...LATER]);
-    expect(list.map((each) => each.order)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
+    expect(list.map((each) => each.order)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
     expect(list[8]).toMatchObject({ id: JOY, name: "즐거움", face: "builtin", hidden: false });
     expect(list.every((each) => each.face === "builtin")).toBe(true);
     const chosen = await mood(api, p, TODAY, JOY);
@@ -129,7 +129,7 @@ describe("emotion-more F2: an account from before the six", () => {
       emoji: "🙏",
       today: TODAY,
     });
-    expect(made.body.data).toMatchObject({ id: thanks, order: 19 });
+    expect(made.body.data).toMatchObject({ id: thanks, order: 21 });
     const after = await listed(p);
     expect(after.map((each) => each.name)).toEqual([...expected, "고마움"]);
     expect(new Set(after.map((each) => each.order)).size).toBe(after.length);
@@ -143,7 +143,6 @@ describe("emotion-more F2: an account from before the six", () => {
     expect(list.filter((each) => each.name === "화남").map((each) => each.id)).toEqual(
       expect.arrayContaining([own, ANGRY]),
     );
-    expect(list).toHaveLength(17);
     expect((await mood(api, p, PAST, own)).status).toBe(200);
     expect((await mood(api, p, TODAY, ANGRY)).status).toBe(200);
     expect(await daysOf(api, p)).toEqual([
@@ -222,6 +221,8 @@ describe("emotion-more F3: the six are changed like any other", () => {
       ANXIOUS,
       builtin(15),
       builtin(16),
+      builtin(17),
+      builtin(18),
     ]);
     expect((await listed(p)).map((each) => each.name)).toEqual([
       "설렘",

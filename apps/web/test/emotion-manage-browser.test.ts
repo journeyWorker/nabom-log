@@ -1,6 +1,6 @@
 /**
  * The fourteen emotions where they are managed and chosen, in a real Chrome over the mock server (`support/day-lab.ts`),
- * from the QA of 2026.12.02-7: a list of eight the device kept that becomes the server's sixteen while 감정 관리 is open
+ * from the QA of 2026.12.02-7: a list of eight the device kept that grows to the server's list while 감정 관리 is open
  * moves nothing over anything (P3-1, D40), and `감정 관리` is in sight on the choice of the look back on a phone (P3-2).
  * jsdom has no layout: the boxes are asked here.
  */
@@ -64,7 +64,7 @@ interface Frame {
 }
 
 describe("record.emotions.15: the list of 감정 관리 grows by a read and nothing passes over a row", () => {
-  test("record.emotions.15: at 390×844 the eight kept rows become sixteen and the line that adds an emotion is never over a row", async () => {
+  test("record.emotions.15: at 390×844 the kept rows grow and the line that adds an emotion is never over a row", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
     await lab.fresh();
     const tab = await lab.openWhen(
@@ -98,7 +98,7 @@ describe("record.emotions.16: 감정 관리 is in sight on the choice of the loo
     // an open fold (QA 2026.12.03-9 P2-1): wider than 600px, and as short as a phone
     [859, 870],
   ] as const)
-    test(`record.emotions.16: at ${width}×${height} with sixteen emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on`, async () => {
+    test(`record.emotions.16: at ${width}×${height} with the default emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on`, async () => {
       if (lab === undefined) throw new Error("the lab did not start");
       await lab.fresh();
       const tab = await lab.open(width, height);
@@ -186,7 +186,7 @@ describe("record.emotions.41: in a wide and low window the big face stands left 
     [1280, 744],
     [1440, 900],
   ] as const)
-    test(`record.emotions.41: at ${width}×${height} with sixteen emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로`, async () => {
+    test(`record.emotions.41: at ${width}×${height} with the default emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로`, async () => {
       if (lab === undefined) throw new Error("the lab did not start");
       await lab.fresh();
       const tab = await lab.open(width, height);

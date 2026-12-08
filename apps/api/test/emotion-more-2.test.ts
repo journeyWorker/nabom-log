@@ -41,6 +41,7 @@ const [PROUD, FLUTTER, TIRED, GOOD, SOSO] = [1, 6, 7, 15, 16].map(builtin) as [
 const EIGHT = ["뿌듯함", "행복해", "평온함", "여유로움", "열정가득", "설렘", "피곤함", "속상함"];
 const SIX = ["즐거움", "화남", "우울함", "생각많음", "무념무상", "불안함"];
 const TWO = ["기분좋음", "그럭저럭괜찮음"];
+const DEFAULTS = [...EIGHT, ...SIX, ...TWO, "무기력", "답답함"];
 
 /** An emotion row as the server wrote it before the two came: such an account has these rows and no journal of the two. */
 const storedBefore = (
@@ -76,12 +77,12 @@ const listed = async (p: Person) =>
     .toSorted((a, b) => a.order - b.order)
     .map((each) => ({ name: each.name, order: each.order, hidden: each.hidden }));
 
-describe("emotion-more-2 F1: sixteen to choose from", () => {
-  test("record.emotions.22: an account that never added an emotion has sixteen, 기분좋음 fifteenth and 그럭저럭괜찮음 sixteenth, and 기분좋음 becomes the day's mood", async () => {
+describe("emotion-more-2 F1: the two remain in their places", () => {
+  test("record.emotions.22: 기분좋음 is fifteenth, 그럭저럭괜찮음 sixteenth, and 기분좋음 becomes the day's mood", async () => {
     const p = await person(api, boss, "e2a");
     const list = (await emotionsOf(api, p)).toSorted((a, b) => a.order - b.order);
-    expect(list.map((each) => each.name)).toEqual([...EIGHT, ...SIX, ...TWO]);
-    expect(list.map((each) => each.order)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
+    expect(list.map((each) => each.name)).toEqual(DEFAULTS);
+    expect(list.map((each) => each.order)).toEqual(DEFAULTS.map((_, i) => i + 1));
     expect(list[14]).toEqual({
       id: GOOD,
       name: "기분좋음",
@@ -111,7 +112,7 @@ describe("emotion-more-2 F2: an account from before the two", () => {
       });
     const names = (await listed(kept)).map((each) => each.name);
     expect(names.slice(0, 3)).toEqual(["설렘", "뿌듯", "피곤함"]);
-    expect(names.slice(-2)).toEqual(TWO);
+    expect(names.slice(-4, -2)).toEqual(TWO);
     expect((await listed(kept)).find((each) => each.name === "피곤함")?.hidden).toBe(true);
     expect((await mood(api, kept, TODAY, TIRED)).status).toBe(409);
 
@@ -132,7 +133,7 @@ describe("emotion-more-2 F2: an account from before the two", () => {
       face: "emoji",
     });
     expect(await listed(early)).toEqual(
-      [...EIGHT, "산책", "카페", ...SIX, ...TWO].map((name, index) => ({
+      [...EIGHT, "산책", "카페", ...DEFAULTS.slice(8)].map((name, index) => ({
         name,
         order: index + 1,
         hidden: false,
@@ -149,14 +150,14 @@ describe("emotion-more-2 F2: an account from before the two", () => {
       face: "emoji",
     });
     expect(await listed(late)).toEqual(
-      [...EIGHT, ...SIX, "몽글몽글", ...TWO].map((name, index) => ({
+      [...EIGHT, ...SIX, "몽글몽글", ...DEFAULTS.slice(14)].map((name, index) => ({
         name,
         order: index + 1,
         hidden: false,
       })),
     );
     const next = await add(late, "고마움", "🙏");
-    expect((await emotionsOf(api, late)).find((each) => each.id === next)?.order).toBe(18);
+    expect((await emotionsOf(api, late)).find((each) => each.id === next)?.order).toBe(20);
   });
 
   test("record.emotions.26: an account that had added its own 기분좋음 has two, and either can be chosen", async () => {
@@ -167,10 +168,27 @@ describe("emotion-more-2 F2: an account from before the two", () => {
     expect(list.filter((each) => each.name === "기분좋음").map((each) => each.id)).toEqual(
       expect.arrayContaining([own, GOOD]),
     );
-    expect(list).toHaveLength(17);
     expect((await mood(api, p, PAST, own)).status).toBe(200);
     expect((await mood(api, p, TODAY, GOOD)).status).toBe(200);
   });
+});
+
+test("record.emotions.45: a same-named custom emotion wins, and deleting it never moves the day's mood", async () => {
+  const p = await person(api, boss, "e2collision");
+  const own = await add(p, "무기력", "🫧");
+  const listless = builtin(17);
+  expect((await mood(api, p, PAST, own)).status).toBe(200);
+  expect((await mood(api, p, TODAY, listless)).status).toBe(409);
+  expect(await daysOf(api, p)).toEqual([{ day: PAST, mood: own }]);
+  expect((await remove(p, own)).status).toBe(200);
+  expect((await mood(api, p, TODAY, listless)).status).toBe(200);
+  expect((await daysOf(api, p)).find((day) => day.day === PAST)?.mood).toBe(own);
+  expect((await emotionsOf(api, p)).find((each) => each.id === own)).toMatchObject({
+    name: "무기력",
+    emoji: "🫧",
+    deleted: true,
+  });
+  await expectFoldIsProjection(api, p);
 });
 
 describe("emotion-more-2 F3: the two are changed like any other", () => {
@@ -208,14 +226,14 @@ describe("emotion-more-2 F4: an emotion the person added is deleted", () => {
       id: soft,
       name: "몽글몽글",
       emoji: "🫧",
-      order: 17,
+      order: 19,
       hidden: false,
       face: "emoji",
       deleted: true,
     });
     // the list still reads it, for the days given it; 감정 관리 draws it no more
     expect((await emotionsOf(api, p)).find((each) => each.id === soft)?.deleted).toBe(true);
-    expect((await listed(p)).map((each) => each.name)).toEqual([...EIGHT, ...SIX, ...TWO]);
+    expect((await listed(p)).map((each) => each.name)).toEqual(DEFAULTS);
     expect(await daysOf(api, p)).toEqual([{ day: PAST, mood: soft }]);
     // nothing more is done with it
     const chosen = await mood(api, p, TODAY, soft);
@@ -245,7 +263,7 @@ describe("emotion-more-2 F4: an emotion the person added is deleted", () => {
       expect(refused.status).toBe(409);
       expect(refused.body.error).toMatchObject({ code: "EMOTION_CONFLICT" });
     }
-    expect((await listed(p)).map((each) => each.name)).toEqual([...EIGHT, ...SIX, ...TWO]);
+    expect((await listed(p)).map((each) => each.name)).toEqual(DEFAULTS);
     const hidden = await add(p, "산책", "🚶");
     await as(api, p.cookie).write("POST", `/v1/emotions/${hidden}/hide`, { today: TODAY });
     expect((await remove(p, hidden)).status).toBe(200);
@@ -265,9 +283,13 @@ describe("emotion-more-2 F4: an emotion the person added is deleted", () => {
     expect(await listed(p)).toEqual(before);
     const again = await add(p, "산책", "🚶");
     const after = await listed(p);
-    expect(after.map((each) => each.name)).toEqual([...EIGHT, "카페", ...SIX, ...TWO, "산책"]);
-    // sixteen, the deleted 산책, 카페 and the new 산책: nineteen places, none shared
-    expect(new Set((await emotionsOf(api, p)).map((each) => each.order)).size).toBe(19);
+    expect(after.map((each) => each.name)).toEqual([
+      ...EIGHT,
+      "카페",
+      ...DEFAULTS.slice(8),
+      "산책",
+    ]);
+    expect(new Set((await emotionsOf(api, p)).map((each) => each.order)).size).toBe(21);
     expect(again).not.toBe(walk);
     // the rows were written as an old account has them, with no journal, so the fold is not compared here (record.emotions.26 folds such a journal)
     expect(await daysOf(api, p)).toEqual([{ day: PAST, mood: walk }]);
@@ -297,7 +319,7 @@ describe("emotion-more-2 F5: the days given a deleted emotion", () => {
       emoji: "🫧",
       deleted: true,
     });
-    expect((await listed(target)).map((each) => each.name)).toEqual([...EIGHT, ...SIX, ...TWO]);
+    expect((await listed(target)).map((each) => each.name)).toEqual(DEFAULTS);
     await expectFoldIsProjection(api, target);
   });
 });

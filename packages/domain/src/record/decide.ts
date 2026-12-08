@@ -1,7 +1,12 @@
 import { compareDays } from "../calendar.ts";
 import { arrange, orderRefusal } from "../list-order.ts";
 import type { RecordEvent } from "./events.ts";
-import { DEFAULT_EMOTION_MAP, type EmotionState, type RecordWorld } from "./state.ts";
+import {
+  DEFAULT_EMOTION_MAP,
+  isReplacedBuiltin,
+  type EmotionState,
+  type RecordWorld,
+} from "./state.ts";
 
 /** Why a command is refused. The use case turns each into the failure of its operation. */
 export const RECORD_REFUSALS = [
@@ -85,7 +90,10 @@ const isFuture = (day: string, today: string): boolean => compareDays(day, today
 /** An emotion that is still on the list: a deleted one is no more named, hidden or shown. */
 const liveEmotion = (world: RecordWorld, id: string): EmotionState | undefined => {
   const emotion = world.emotions.get(id);
-  return emotion?.deleted === true ? undefined : emotion;
+  return emotion?.deleted === true ||
+    (emotion !== undefined && isReplacedBuiltin(emotion, world.emotions.values()))
+    ? undefined
+    : emotion;
 };
 
 /**
@@ -103,6 +111,7 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
       if (held === command.emotionId) return done();
       // a deleted emotion stays on the days that had it and is chosen for none more: to a copy that still lists it, it is gone
       if (emotion.deleted === true) return refuse("emotion-missing");
+      if (isReplacedBuiltin(emotion, world.emotions.values())) return refuse("emotion-hidden");
       if (emotion.hidden) return refuse("emotion-hidden");
       return done({
         type: "record/MoodSet",

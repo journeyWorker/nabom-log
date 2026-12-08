@@ -43,15 +43,15 @@ const own = (id: string, name: string, emoji: string, order: number): EmotionSta
   hidden: false,
   face: "emoji",
 });
-/** An account with 몽글몽글 🫧 (17) and 카페 ☕ (18) of its own after the sixteen. */
+/** An account with its own 몽글몽글 🫧 and 카페 ☕. */
 const withOwn = (extra: (state: MockState) => void = () => undefined) =>
   serverIs({
     empty: true,
     seed: (state) => {
       state.record.emotions = [
         ...state.record.emotions,
-        own(SOFT, "몽글몽글", "🫧", 17),
-        own(CAFE, "카페", "☕", 18),
+        own(SOFT, "몽글몽글", "🫧", 19),
+        own(CAFE, "카페", "☕", 20),
       ];
       extra(state);
     },
@@ -68,15 +68,15 @@ const question = (name: string) =>
 
 scenario(
   "record.emotions.23",
-  "the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today's cell",
+  "the choice shows 기분좋음 fifteenth and choosing it gives today's calendar cell its face",
   async () => {
     serverIs({ empty: true });
     const { user } = await openApp(`/day/${today}/review`);
     const radios = within(await faces()).getAllByRole("radio");
-    expect(radios).toHaveLength(16);
+    expect(radios).toHaveLength(18);
     for (const radio of radios) expect(radio.querySelector("img")).not.toBeNull();
     const good = within(await faces()).getByRole("radio", {
-      name: m.record_face_option({ name: "기분좋음", total: 16, n: 15 }),
+      name: m.record_face_option({ name: "기분좋음", total: 18, n: 15 }),
     });
     expect(good.querySelector("img")?.getAttribute("src")).toContain("emotion-15.");
     expect(radios[15]?.querySelector("img")?.getAttribute("src")).toContain("emotion-16.");
@@ -88,6 +88,80 @@ scenario(
     await waitFor(() =>
       expect(cell.querySelector("img")?.getAttribute("src")).toContain("emotion-cell-15."),
     );
+  },
+);
+
+scenario(
+  "record.emotions.44",
+  "무기력 and 답답함 follow the existing faces, can be chosen, and use the same art in the calendar and management",
+  async () => {
+    for (const [name, n] of [
+      ["무기력", 17],
+      ["답답함", 18],
+    ] as const) {
+      serverIs({ empty: true });
+      const { user } = await openApp(`/day/${today}/review`);
+      const group = within(await faces());
+      expect(group.queryByRole("radio", { name: /스트레스/ })).toBeNull();
+      const choice = group.getByRole("radio", {
+        name: m.record_face_option({ name, total: 18, n }),
+      });
+      expect(choice.querySelector("img")?.getAttribute("src")).toContain(`emotion-${n}.`);
+      await user.click(choice);
+      await user.click(screen.getByRole("button", { name: m.record_choose() }));
+      await waitFor(() => expect(moodOf()).toBe(builtin(n)));
+      await openApp("/calendar");
+      const cell = await todayCell();
+      await waitFor(() =>
+        expect(cell.querySelector("img")?.getAttribute("src")).toContain(`emotion-cell-${n}.`),
+      );
+      await openApp("/moods");
+      expect((await rowOf(name)).querySelector("img")?.getAttribute("src")).toContain(
+        `emotion-cell-${n}.`,
+      );
+    }
+  },
+);
+
+scenario(
+  "record.emotions.45",
+  "same-named custom emotions keep their own face and hidden state without duplicating a choice or changing the day",
+  async () => {
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.record.emotions = [
+          ...state.record.emotions,
+          own(SOFT, "무기력", "🫧", 19),
+          { ...own(CAFE, "답답함", "☕", 20), hidden: true },
+        ];
+        state.record.days = [{ day: today, mood: SOFT }];
+      },
+    });
+    const review = await openApp(`/day/${today}/review`);
+    await review.user.click(
+      await screen.findByRole("button", { name: m.record_card_edit_mood({ name: "무기력" }) }),
+    );
+    const group = within(await faces());
+    expect(group.getByRole("radio", { name: /무기력/ }).textContent).toContain("🫧");
+    expect(group.queryByRole("radio", { name: /답답함/ })).toBeNull();
+
+    const { user } = await openApp("/moods");
+    expect((await rowOf("답답함")).textContent).toContain(m.record_hidden());
+    await user.click(await rowOf("무기력"));
+    await user.click(await deleteButton());
+    await user.click(
+      within(await question("무기력")).getByRole("button", { name: m.common_delete() }),
+    );
+    await waitFor(() => expect(stored(SOFT)?.deleted).toBe(true));
+    await waitFor(async () =>
+      expect((await rowOf("무기력")).querySelector("img")?.getAttribute("src")).toContain(
+        "emotion-cell-17.",
+      ),
+    );
+    expect(moodOf()).toBe(SOFT);
+    await openApp("/calendar");
+    await waitFor(async () => expect((await todayCell()).textContent).toContain("🫧"));
   },
 );
 
@@ -133,12 +207,12 @@ scenario(
         screen.getByRole("button", { name: m.record_emotion_edit({ name: "카페" }) }),
       ),
     );
-    // the rows of the list are the sixteen and 카페
+    // the rows of the list are the defaults and 카페
     const rows = screen.getAllByRole("button", { name: /고치기$/ });
-    expect(rows).toHaveLength(17);
+    expect(rows).toHaveLength(19);
     // and the choice of the day has no 몽글몽글
     await openApp(`/day/${today}/review`);
-    expect(within(await faces()).getAllByRole("radio")).toHaveLength(17);
+    expect(within(await faces()).getAllByRole("radio")).toHaveLength(19);
     expect(within(await faces()).queryByRole("radio", { name: /몽글몽글/ })).toBeNull();
   },
 );
@@ -277,12 +351,12 @@ scenario(
     await user.click(
       within(card).getByRole("button", { name: m.record_card_edit_mood({ name: "몽글몽글" }) }),
     );
-    expect(within(await faces()).getAllByRole("radio")).toHaveLength(18);
+    expect(within(await faces()).getAllByRole("radio")).toHaveLength(20);
     expect(within(await faces()).getByRole("radio", { name: /몽글몽글/ })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: m.record_unchoose() }));
     await waitFor(() => expect(moodOf()).toBeUndefined());
     await waitFor(async () => {
-      expect(within(await faces()).getAllByRole("radio")).toHaveLength(17);
+      expect(within(await faces()).getAllByRole("radio")).toHaveLength(19);
       expect(within(await faces()).queryByRole("radio", { name: /몽글몽글/ })).toBeNull();
     });
   },

@@ -45,7 +45,7 @@ export function MoodsPage() {
 
   const nextFocus = useRef<ListFocus>(undefined);
   /* the row that opened the form is gone: the focus goes to the row under it; from the last row, by a key to the line to
-     add on, by a press to the row above (D131). The sixteen the app gives are never deleted, so there is always a row above */
+     add on, by a press to the row above (D131). The default emotions are never deleted, so there is always a row above */
   const deleted = (id: string): void => {
     const rows = emotions.filter((each) => each.deleted !== true);
     const at = rows.findIndex((each) => each.id === id);

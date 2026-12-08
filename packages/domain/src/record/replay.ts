@@ -68,7 +68,7 @@ export const decodeRecordEvent = (fact: JournalFact): Result.Result<RecordEvent,
   }
 };
 
-/** The rows a journal of the record makes when folded from its first event (the sixteen emotions are where it starts). */
+/** The rows a journal of the record makes when folded from its first event, starting from the default emotions. */
 export const replayRecord = (
   facts: ReadonlyArray<JournalFact>,
 ): Result.Result<RecordWorld, string> => {

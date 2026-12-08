@@ -5,7 +5,12 @@
  */
 import { useQuery, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
 import { useMemo } from "react";
-import type { DayState, EmotionState, PhotoState } from "@nabom/domain";
+import {
+  type DayState,
+  type EmotionState,
+  isReplacedBuiltin,
+  type PhotoState,
+} from "@nabom/domain";
 import type { DaySummary } from "~/shared/api/index.ts";
 import {
   call,
@@ -64,8 +69,9 @@ export const useEmotionList = () =>
   });
 
 export interface Emotions extends ReadState {
-  /** The whole list, hidden ones included, first to last. */
+  /** The list in order, excluding built-in duplicates. Hidden and deleted entries stay for existing records. */
   readonly emotions: ReadonlyArray<EmotionState>;
+  /** All identities remain readable for days that already have them. */
   readonly byId: ReadonlyMap<string, EmotionState>;
   /** A read of the list is on its way. */
   readonly fetching: boolean;
@@ -75,16 +81,16 @@ export interface Emotions extends ReadState {
 export const useEmotions = (): Emotions => {
   const read = useEmotionList();
   const writes = useWrites([EMOTIONS_KEY]);
-  const emotions = useMemo(
-    () =>
-      read.data === undefined
-        ? []
-        : [...applyPending({ emotions: read.data }, writes).emotions.values()].toSorted(
-            (a, b) => a.order - b.order,
-          ),
-    [read.data, writes],
-  );
-  const byId = useMemo(() => new Map(emotions.map((emotion) => [emotion.id, emotion])), [emotions]);
+  const { emotions, byId } = useMemo(() => {
+    const emotions: Array<EmotionState> = [];
+    if (read.data === undefined) return { emotions, byId: new Map<string, EmotionState>() };
+    const byId = applyPending({ emotions: read.data }, writes).emotions;
+    for (const emotion of byId.values()) {
+      if (!isReplacedBuiltin(emotion, byId.values())) emotions.push(emotion);
+    }
+    emotions.sort((a, b) => a.order - b.order);
+    return { emotions, byId };
+  }, [read.data, writes]);
   return { emotions, byId, fetching: read.isFetching, ...combine(read) };
 };
 

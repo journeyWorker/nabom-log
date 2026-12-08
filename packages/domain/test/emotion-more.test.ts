@@ -65,6 +65,8 @@ describe("emotion-more F2: a record from before the six, folded again", () => {
       "16 불안함",
       "17 기분좋음",
       "18 그럭저럭괜찮음",
+      "19 무기력",
+      "20 답답함",
     ]);
   });
 });

@@ -7,8 +7,7 @@ import type { AddPhotos } from "../../model/use-add-photos.ts";
 /**
  * What a photo that did not get on the day says, whether it could not be made smaller or could not go up: the words and
  * why, `다시 해보기` and `닫기`, until the person answers. One strip for both, so the same thing is said the same way.
- * `다시 해보기` is only for what a second try may change (the server was busy, the connection broke): a photo this
- * device cannot open comes out the same again, and its strip has `닫기` alone (no `onRetry`).
+ * `다시 해보기` is for a second try that can help, including selecting a fresh copy of a photo that could not be read.
  */
 export function PhotoFailure({
   message,
@@ -62,7 +61,9 @@ export function PhotoIntakeFailure({
         ? m.record_photo_why_size()
         : add.why === "storage"
           ? m.record_photo_why_storage()
-          : m.record_photo_why_other();
+          : add.why === "read"
+            ? m.record_photo_why_read()
+            : m.record_photo_why_other();
   return (
     <PhotoFailure
       message={m.record_photo_reduce_failed({ count: add.failed })}

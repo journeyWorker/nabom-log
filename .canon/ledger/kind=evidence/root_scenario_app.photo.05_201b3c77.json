@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "agent_id": "GalaxyRead",
+    "role": "implementer",
+    "session_id": "galaxy-read-20261209"
+  },
+  "at": "2026-12-08T16:37:05.783602Z",
+  "attachments": [
+    {
+      "case": "app.photo.05: the day (0) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/galaxy-entry-green.xml",
+      "sha256": "6cd7bbb05e3a356dd5242a7ae510f3b4f778187b342290de08977a1ecdce138f"
+    },
+    {
+      "case": "app.photo.05: the day (-1) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/galaxy-entry-green.xml",
+      "sha256": "6cd7bbb05e3a356dd5242a7ae510f3b4f778187b342290de08977a1ecdce138f"
+    },
+    {
+      "case": "app.photo.05: the album defaults to today and accepts a photo for a chosen date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/galaxy-entry-green.xml",
+      "sha256": "6cd7bbb05e3a356dd5242a7ae510f3b4f778187b342290de08977a1ecdce138f"
+    },
+    {
+      "case": "app.photo.05: a moment card adds directly to that moment’s day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/galaxy-entry-green.xml",
+      "sha256": "6cd7bbb05e3a356dd5242a7ae510f3b4f778187b342290de08977a1ecdce138f"
+    },
+    {
+      "case": "app.photo.05: the photo viewer adds to the day that is being viewed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/galaxy-entry-green.xml",
+      "sha256": "6cd7bbb05e3a356dd5242a7ae510f3b4f778187b342290de08977a1ecdce138f"
+    },
+    {
+      "case": "app.photo.05: the month page also accepts a photo for that month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/galaxy-entry-green.xml",
+      "sha256": "6cd7bbb05e3a356dd5242a7ae510f3b4f778187b342290de08977a1ecdce138f"
+    }
+  ],
+  "code_tree": "85f5a7eac568f3b7a8a17d2ff18acba4a4988c89",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test/photo-entry-browser.test.ts --maxWorkers=1"
+  },
+  "evidence_note": {
+    "summary": "Seven browser cases passed on the rebased photo fix."
+  },
+  "evidence_sha": "ba293d9e93e3ee7ff4ce8f6b92030d4bb772b184",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "app.photo.05",
+  "schema": 1,
+  "staging_id": "ae3bdc1d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

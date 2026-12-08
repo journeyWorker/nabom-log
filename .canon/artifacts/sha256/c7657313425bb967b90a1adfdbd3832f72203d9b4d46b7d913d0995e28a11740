@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="17" failures="0" errors="0" time="54.563724309">
+    <testsuite name="apps/web/test/photo-pick-dom.test.tsx" timestamp="2026-12-08T15:40:12.332Z" hostname="forca-forca-0c9e4566" tests="11" failures="0" errors="0" skipped="0" time="37.543581972">
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.01: the picker accepts a camera image outside the old MIME allowlist" time="9.671454104">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry" time="1.969501776">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.review.22: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again" time="2.337240265">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same" time="2.153148997">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.07: a lost photo selection can be picked again without attaching the other photo twice" time="2.688760999">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.07: later picks still attach when the provider drops the file during the first reduction" time="2.923682664">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on" time="2.44770945">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can" time="2.300765164">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader" time="2.106832473">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does" time="5.094687384">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="the head counts a photo once its upload has failed" time="3.838832047">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/update-guard-dom.test.tsx" timestamp="2026-12-08T15:40:12.342Z" hostname="forca-forca-0c9e4566" tests="6" failures="0" errors="0" skipped="0" time="17.020142337">
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a newer build waits for photos being made small from the diary" time="6.594985446">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a newer build waits for photos being made small from the day" time="1.509235448">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.14: the server turns the build away while photos are being made small: they are kept first, then the page is drawn again" time="2.568916356">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a diary that was just typed and left is put on the device before the newer build takes over" time="2.45166272">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it" time="2.90668233">
+        </testcase>
+        <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.design.30: the server turns a build away on a read, and the page was drawn again a moment ago: the line says the app is out of date" time="0.981300717">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -61,3 +61,15 @@ Feature: app photo
     Given 사진첩에서 사진을 붙일 날짜를 골랐다
     When 캘린더에서 아직 오지 않은 날을 누른 뒤 사진을 고른다
     Then 고른 날짜는 바뀌지 않고 사진은 먼저 고른 날에 붙는다
+
+  # canon: {"schema":1,"at":"2026-12-08T15:32:50Z","actor":{"agent_id":"GalaxyRead","role":"implementer","session_id":"galaxy-read-20261209"}}
+  @subject:app
+  @case:failure
+  @flow:day-photo.F1
+  @app.photo.07
+  Scenario: 고른 사진을 읽지 못하면 나머지는 붙고 다시 해보기로 사진을 고를 수 있다
+    Given 사진 여러 장을 골랐는데 기기에서 그중 한 장을 읽을 수 없다
+    When 사진을 더한다
+    Then 읽을 수 있는 사진은 고른 순서대로 올라가고 읽지 못한 사진에는 이유가 보인다
+    And 다시 해보기를 누르면 선택기가 열려 사진을 다시 고를 수 있다
+    And 앞에서 붙인 사진은 다시 붙지 않는다

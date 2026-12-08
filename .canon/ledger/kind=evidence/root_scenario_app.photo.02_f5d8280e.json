@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T18:04:19.043262Z",
+  "attachments": [
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/10eaf7127eb51ec00380c2b0a0370f3dcf9195169c5d383d03fd223d0d1d076f",
+      "sha256": "10eaf7127eb51ec00380c2b0a0370f3dcf9195169c5d383d03fd223d0d1d076f"
+    }
+  ],
+  "code_tree": "1e377577bf2ddb631720947e9095e328e68cbc8c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/10eaf7127eb51ec00380c2b0a0370f3dcf9195169c5d383d03fd223d0d1d076f"
+  },
+  "evidence_sha": "620f9987254fcf7723c8b871fcee354a47f0f082",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "app.photo.02",
+  "schema": 1,
+  "staging_id": "2a928741",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

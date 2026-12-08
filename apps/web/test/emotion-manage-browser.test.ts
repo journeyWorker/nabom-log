@@ -246,10 +246,11 @@ describe("record.emotions.42: 감정 빼기 and 감정 관리 can both be reache
         if (!read.ok) throw new Error(await read.text());
         const shown = (await read.json()).data.items.filter(emotion => !emotion.hidden && !emotion.deleted);
         const today = ${JSON.stringify(day)};
+        let sequence = 0;
         const write = async (path, data) => {
           const response = await fetch(path, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': '01936af8-a123-7abc-8def-' + String(++sequence).padStart(12, '0') },
             body: JSON.stringify({ ...data, today }),
           });
           if (!response.ok) throw new Error(await response.text());

@@ -119,8 +119,10 @@ const guardBoot = (): Plugin => ({
 
 export default defineConfig({
   worker: { format: "es" },
-  // The dev scanner does not follow the photo worker. Discovering this import on its first use reloads the open page.
-  optimizeDeps: { include: ["libheif-js/libheif-wasm/libheif.js"] },
+  // The dev scanner skips workers and lazy chunks. Resolve these before a running page needs them.
+  optimizeDeps: {
+    include: ["@uppy/core", "@uppy/xhr-upload", "exifreader", "libheif-js/libheif-wasm/libheif.js"],
+  },
   define: {
     "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(posthog?.key ?? ""),
     "import.meta.env.VITE_POSTHOG_API_HOST": JSON.stringify(posthog?.proxy ?? ""),

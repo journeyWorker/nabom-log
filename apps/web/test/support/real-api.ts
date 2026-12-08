@@ -14,6 +14,7 @@
  */
 import { afterAll, beforeAll } from "vite-plus/test";
 import { uuidv7 } from "~/shared/lib/ids.ts";
+import { installFetchXhr } from "./fetch-xhr.ts";
 
 /** What a web test uses of the harness's `StartedApi`. */
 export interface RealApi {
@@ -50,6 +51,7 @@ export const serveRealApi = () => {
   let operator: string | undefined;
   let signedInAs: string | undefined;
   const unpatched = globalThis.fetch;
+  let restoreXhr: (() => void) | undefined;
 
   const api = (): RealApi => {
     if (started === undefined) throw new Error("the real API is started in beforeAll");
@@ -70,9 +72,11 @@ export const serveRealApi = () => {
       if (signedInAs !== undefined) headers.set("cookie", signedInAs);
       return unpatched(`${api().url}${input}`, { ...init, headers });
     }) as typeof fetch;
+    restoreXhr = installFetchXhr();
   });
 
   afterAll(async () => {
+    restoreXhr?.();
     globalThis.fetch = unpatched;
     await started?.close();
   });

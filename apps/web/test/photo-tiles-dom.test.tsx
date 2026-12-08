@@ -3,9 +3,10 @@
  * The photos waiting on the device are listed without their files, and a tile reads its own file once (arch-27): putting a
  * fourth photo on the device does not read the three before it again, and no tile makes a new address for a file it drew.
  */
-import { openApp, settle, useApp, waitFor } from "./support/dom.tsx";
+import { goOffline, openApp, settle, useApp, waitFor } from "./support/dom.tsx";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
+import { todayOf } from "~/shared/lib/dates.ts";
 import { afterEach, expect, vi } from "vite-plus/test";
 import { scenario } from "./support/day-world.ts";
 import { SEED_OWNER } from "./support/device-store.ts";
@@ -41,9 +42,20 @@ scenario(
   "app.perf.03",
   "기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다",
   async () => {
+    goOffline();
     const { queryClient } = await import("~/app/query-client.ts");
     await openApp("/settings");
-    const { keepPhoto } = await import("~/shared/outbox/index.ts");
+    const { enqueuePhotos } = await import("~/shared/outbox/index.ts");
+    const day = todayOf();
+    const keep = (ids: ReadonlyArray<string>) =>
+      enqueuePhotos(
+        SEED_OWNER,
+        ids.map((id) => ({
+          input: { id, day, today: day },
+          files: { image: jpeg(2000), thumbnail: jpeg(500) },
+        })),
+        5000,
+      );
     const Tiles = await tilesOf();
     const made = vi.fn((_blob: Blob) => `blob:tile-${made.mock.calls.length}`);
     URL.createObjectURL = made as unknown as typeof URL.createObjectURL;
@@ -53,8 +65,7 @@ scenario(
         <Tiles />
       </QueryClientProvider>,
     );
-    for (const id of ["pht_1", "pht_2", "pht_3"])
-      await keepPhoto(SEED_OWNER, id, { image: jpeg(2000), thumbnail: jpeg(500) });
+    await keep(["pht_1", "pht_2", "pht_3"]);
     await waitFor(() => expect(view.container.querySelectorAll("[data-photo]")).toHaveLength(3));
     await waitFor(() => expect(made).toHaveBeenCalledTimes(3));
     // what is listed names the photos and holds none of their files
@@ -62,7 +73,7 @@ scenario(
       expect(row).not.toHaveProperty("image");
       expect(row).not.toHaveProperty("thumbnail");
     }
-    await keepPhoto(SEED_OWNER, "pht_4", { image: jpeg(2000), thumbnail: jpeg(500) });
+    await keep(["pht_4"]);
     await waitFor(() => expect(view.container.querySelectorAll("[data-photo]")).toHaveLength(4));
     await settle(300);
     expect(made).toHaveBeenCalledTimes(4);

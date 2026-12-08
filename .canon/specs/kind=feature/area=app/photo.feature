@@ -73,3 +73,36 @@ Feature: app photo
     Then 읽을 수 있는 사진은 고른 순서대로 올라가고 읽지 못한 사진에는 이유가 보인다
     And 다시 해보기를 누르면 선택기가 열려 사진을 다시 고를 수 있다
     And 앞에서 붙인 사진은 다시 붙지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-08T16:54:36Z","actor":{"agent_id":"uppy-migrate","role":"implementer","session_id":"uppy-migrate"}}
+  @subject:record
+  @case:normal
+  @flow:photo-upload-batch.F1
+  @app.photo.08
+  Scenario: 여러 사진의 업로드가 동시에 진행된다
+    Given 한 날에 붙일 수 있는 사진이 여러 장 있다
+    When 사진을 한 번에 고른다
+    Then 첫 업로드 응답이 오기 전에 다른 사진의 업로드가 시작된다
+    And 붙은 사진은 고른 날에서 볼 수 있다
+
+  # canon: {"schema":1,"at":"2026-12-08T16:54:39Z","actor":{"agent_id":"uppy-migrate","role":"implementer","session_id":"uppy-migrate"}}
+  @subject:record
+  @case:failure
+  @flow:photo-upload-batch.F1
+  @app.photo.09
+  Scenario: 한 장을 올리지 못해도 나머지는 붙는다
+    Given 여러 장 중 한 장을 서버에서 일시적으로 받지 못한다
+    When 사진을 한 번에 고른다
+    Then 나머지 사진은 해당 날에 붙는다
+    And 다시 해보기로 실패한 사진만 올라간다
+
+  # canon: {"schema":1,"at":"2026-12-08T16:54:42Z","actor":{"agent_id":"uppy-migrate","role":"implementer","session_id":"uppy-migrate"}}
+  @subject:record
+  @case:failure
+  @flow:photo-upload-batch.F2
+  @app.photo.10
+  Scenario: 앱이 종료되어도 대기 사진은 같은 계정에서 복구된다
+    Given 오프라인에서 고른 사진이 기기에 대기 중이다
+    When 앱을 종료하고 다시 연다
+    Then 다른 계정에서는 대기 사진이 보이지 않고 전송되지 않는다
+    And 고른 계정으로 다시 열고 연결하면 각 사진이 원래 날짜에 한 번씩 붙는다

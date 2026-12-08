@@ -11,7 +11,7 @@
 | <a id="area-r03"></a>계약 | published port의 spec 하나가 API·CLI·MCP·웹 client의 원천이다. 읽기는 HTTP QUERY와 MongoDB 규격의 `where`, 경로는 `/v1/{collection}`. envelope와 failure code는 atip | 지정 | [0003](adr/0003-one-declaration-three-surfaces.md) |
 | <a id="area-r04"></a>기록 | append-only journal과 projection. "모든 변경은 기록" | 지정(원칙), 제안(방법) | [0004](adr/0004-journal-and-projections.md) |
 | <a id="area-r05"></a>시간·지표 | 달력 날짜와 기록 시각을 나눈다. 완료율·다시 챙긴 일·보너스 스티커는 순수 함수 | 제안 | [0005](adr/0005-time-and-metrics.md) |
-| <a id="area-r06"></a>일정 모델 | 미룸은 상태가 아니라 link다. 반복은 규칙과 회차 override. 언젠가는 명시적 배치 | 지정(원칙), 제안(모델) | [0006](adr/0006-plan-model.md) |
+| <a id="area-r06"></a>일정 모델 | 미룸은 link로 기록한다. 반복은 규칙과 회차 override. 언젠가는 명시적 배치 | 지정(원칙), 제안(모델) | [0006](adr/0006-plan-model.md) |
 | <a id="area-r07"></a>저장 | D1 하나가 기록원본, ORM은 drizzle. Neon + Hyperdrive는 전환 조건이 있는 B안이다. Durable Object는 허용된 선택지이고 지금은 쓸 이유가 없다 | 지정(Cloudflare, drizzle), 제안(D1) | [0007](adr/0007-d1-drizzle-storage.md) |
 | <a id="area-r08"></a>동기화·PWA | 서버가 권위다. 기기는 command outbox와 조회 캐시만 가진다. 저장소는 Dexie다. iOS와 Android에 같은 코드 | 지정(두 플랫폼, Dexie 허용), 제안(구조) | [0008](adr/0008-sync-outbox-pwa.md) |
 | <a id="area-r09"></a>인증 | better-auth + Google + 초대 allowlist | 지정 | [0009](adr/0009-auth-better-auth.md) |
@@ -263,7 +263,7 @@
 | <a id="surface-r07"></a>발견 | `/v1/openapi.json`, `/v1/operations`. QUERY 응답의 `Accept-Query` | `nabom schema --json` | `server/discover`, `tools/list` |
 | <a id="surface-r08"></a>검사 | 생성한 OpenAPI와 체크인된 파일 대조 | `atip check --level L1 --contract 1.6`, 생성한 `docs/cli/nabom.cli.json` 대조 | 같은 spec의 fold라 두 번째 schema가 없다 |
 
-## 4.2 plugin별 collection과 operation
+## 4.2 plugin의 컬렉션과 연산
 
 | plugin | collection과 뿌리의 operation |
 | --- | --- |
@@ -357,7 +357,7 @@
 | 필드 | 규칙 |
 | --- | --- |
 | <a id="time-field-r01"></a>감정 | 하루에 대표 감정 하나. 사람마다 있는 감정 목록의 항목이다 |
-| <a id="time-field-r02"></a>한 줄, 일기 | 글. 키 입력마다가 아니라 멈춤 1.5초나 닫을 때 command 하나 |
+| <a id="time-field-r02"></a>한 줄, 일기 | 글. 1.5초 동안 입력을 멈추거나 닫으면 command 하나를 보낸다 |
 | <a id="time-field-r03"></a>사진 | 여러 장. 장수의 한도가 없다(4.8) |
 
 ## 4.4 지표 정의
@@ -435,7 +435,7 @@
 | <a id="pwa-platform-r05"></a>7일 삭제 | Safari 탭에만 걸린다. 홈 화면 web app은 자기 사용 일수를 센다 | 해당 없음 | 설치해서 쓰도록 안내한다 |
 | <a id="pwa-platform-r06"></a>브라우저와의 저장소 | 홈 화면 앱은 Safari와 분리된 컨테이너다. 추가하는 순간 cookie만 복사된다 | WebAPK은 Chrome을 껍데기로 쓴다 | 로그인은 설치한 앱 안에서 확인한다(4.7) |
 | <a id="pwa-platform-r07"></a>파일 입력 | `accept`가 HEIC를 포함하지 않으면 JPEG로 바꿔 넘긴다 | JPEG가 기본이다 | `accept="image/jpeg,image/png"`(4.8) |
-| <a id="pwa-platform-r08"></a>백그라운드 | 페이지가 예고 없이 죽을 수 있고 `pagehide`가 오지 않기도 한다 | — | 초안은 닫을 때가 아니라 멈출 때마다 기기에 적는다 |
+| <a id="pwa-platform-r08"></a>백그라운드 | 페이지가 예고 없이 죽을 수 있고 `pagehide`가 오지 않기도 한다 | — | 입력을 멈출 때마다 초안을 기기에 저장한다 |
 
 ## 4.6 PWA 결정
 
@@ -473,7 +473,7 @@
 | <a id="photo-cap-r02"></a>3장 | 2.6 GB | 약 4년 |
 | <a id="photo-cap-r03"></a>10장 | 8.8 GB | 약 1년 |
 
-## 4.8 기기 압축과 Cloudflare Images 비교
+## 4.8 기기 압축·Cloudflare Images
 
 | 구분 | 기기에서 줄이기(지금) | Cloudflare Images(B안) |
 | --- | --- | --- |
@@ -498,11 +498,11 @@
 | <a id="backup-layer-r02"></a>자체 백업 | 주 1회 Cron이 사람마다 journal을 R2 `backups/<owner>/<date>.json`에 쓴다 | 8주치 |
 | <a id="backup-layer-r03"></a>내보내기 | `POST /v1/exports`가 `pending`으로 답하고 Workflow가 번들을 R2에 만든다. 상태는 `GET /v1/exports/{id}`, 번들은 `GET /v1/exports/{id}/bundle`이다. 사진을 담은 zip은 기기에서 묶는다(Worker CPU를 쓰지 않는다). 가져오기는 `POST /v1/imports`(미리보기)와 `POST /v1/imports/{id}/apply`다 | 요청할 때 |
 
-## 4.10 kernel Event와 CloudEvents 대응
+## 4.10 Event와 CloudEvents
 
 | kernel Event | CloudEvents attribute | type |
 | --- | --- | --- |
-| <a id="cloudevents-r01"></a>— | `specversion` = `"1.0"` | String |
+| <a id="cloudevents-r01"></a>해당 없음 | `specversion` = `"1.0"` | String |
 | <a id="cloudevents-r02"></a>`id` | `id` | String |
 | <a id="cloudevents-r03"></a>`type`의 module | `source` = `/nabom-log/<module>` | URI-reference |
 | <a id="cloudevents-r04"></a>`type` | `type`(그대로. `schedule/ItemMoved`) | String |
@@ -603,9 +603,9 @@
 | <a id="int-prec-r10"></a>종류 registry | 작은 interface, 종류마다 파일, registry, 조립자 | `kino/AGENTS.md` 2절, `kino/docs/agents/architecture-backend.md` 3절 | 반복 규칙 종류, 내보내기 형식에 쓴다 |
 | <a id="int-prec-r11"></a>쓰기의 idempotency | 같은 key와 입력은 저장된 결과, 다른 입력은 거절 | `kino/docs/agents/architecture-backend.md` 5절, `effectrum/docs/design/kernel.md`의 Call | key의 이름이 표면의 관례를 따른다 |
 | <a id="int-prec-r12"></a>append-only 기록 | 쓰기는 journal 항목, 읽는 표는 fold, 쓰기 때 fold = 전체 재생 | `agent-memory/src/domain/{journal,projection}.ts` | hash chain과 번호 체계는 가져오지 않는다 |
-| <a id="int-prec-r13"></a>outbox | 먼저 durable하게 쓰고, 순서대로 보내고, 거절은 옆에 둔다 | `oqa/packages/application/src/ports/state-client.ts` | 파일이 아니라 Dexie로 여는 IndexedDB |
+| <a id="int-prec-r13"></a>outbox | 먼저 durable하게 쓰고, 순서대로 보내고, 거절은 옆에 둔다 | `oqa/packages/application/src/ports/state-client.ts` | Dexie로 여는 IndexedDB |
 | <a id="int-prec-r14"></a>drizzle | adapter 안에만, 표 정의는 domain Schema와 별개, `generate`만 | `kino/docs/agents/architecture-backend.md` 6절, `kino/packages/adapters/{drizzle.config.ts,src/sqlite/database.ts}` | driver가 D1 |
-| <a id="int-prec-r15"></a>better-auth | `betterAuth` + `drizzleAdapter` + `bearer` | `bard/apps/gateway/src/auth.ts` | Postgres가 아니라 D1, Workers 위 |
+| <a id="int-prec-r15"></a>better-auth | `betterAuth` + `drizzleAdapter` + `bearer` | `bard/apps/gateway/src/auth.ts` | Workers의 D1 |
 | <a id="int-prec-r16"></a>GitHub issue | port와 HTTP adapter, token이나 App | `oqa/packages/application/src/ports/github.ts`, `oqa/packages/adapters/src/github-http/` | WebCrypto, Worker secret |
 | <a id="int-prec-r17"></a>lint, format, 줄 수 | 4.13 | 4.13의 출처 | 기준선 없이 시작 |
 | <a id="int-prec-r18"></a>웹 구조 | FSD + steiger, `ui/`는 그리기만 | `oqa/docs/agents/architecture-frontend.md` | `@vivid/ui`를 쓰지 않는다 |
@@ -635,7 +635,7 @@
 | <a id="ext-prec-r16"></a>effect-cf | 0.59.0. 한 사람, minor마다 API가 바뀐다 | Cloudflare binding을 Effect로 감싼다 | Worker에서 `McpServer`를 내는 안내와 outbox 예제를 읽는다 | 의존 |
 | <a id="ext-prec-r17"></a>Neon + Hyperdrive | — | Workers에서 Postgres를 쓴다 | B안과 전환 조건(4.5) | 지금 채택 |
 | <a id="ext-prec-r18"></a>Cloudflare Containers | Workers Paid 전용 | Worker가 제어하는 Linux container. cold start 1–3초 | B안과 전환 조건([0016](adr/0016-runtime-and-alternatives.md)) | 지금 채택 |
-| <a id="ext-prec-r19"></a>Vercel Hobby | 비상업 조건 | CPU를 호출당이 아니라 월 4 CPU-hour로 센다 | B안과 전환 조건(같은 ADR) | 지금 채택 |
+| <a id="ext-prec-r19"></a>Vercel Hobby | 비상업 조건 | CPU 사용량을 월 4 CPU-hour로 제한한다 | B안과 전환 조건(같은 ADR) | 지금 채택 |
 | <a id="ext-prec-r20"></a>iCalendar, JSCalendar | RFC 5545, 7529, 8984, 9253 | 회차 키 = 원래 날짜, override, 말일, FIRST/NEXT | 모델의 모양과 내보내기 어휘 | RRULE 전체, 참가자 |
 | <a id="ext-prec-r21"></a>Day One JSON | — | 번들 모양 | version, uuid, 미디어 분리 | 기기·날씨·위치 메타 |
 
@@ -678,7 +678,7 @@
 
 | 옵션 | 지금 | 이유와 그것이 기대는 근거 | 다시 볼 조건 |
 | --- | --- | --- | --- |
-| <a id="rejected-opt-r01"></a>사용자당 Durable Object + SQLite가 기록원본 | 지금은 안 씀(허용된 선택지) | 저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. journey가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인) | 두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 저장이 아니라 hint 채널이 먼저다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다 |
+| <a id="rejected-opt-r01"></a>사용자당 Durable Object + SQLite가 기록원본 | 지금은 안 씀(허용된 선택지) | 저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. journey가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인) | 두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 hint 채널부터 검토한다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다 |
 | <a id="rejected-opt-r02"></a>Neon(Postgres) + Hyperdrive | 지금은 안 씀(B안) | journey의 조건은 "db 가 확실하지 않으면"이다. D1의 불확실은 실험으로 풀렸다. 옮기면 schema 파일과 adapter를 다시 쓰고 운영이 두 곳이 된다 | 4.5의 전환 조건 |
 | <a id="rejected-opt-r03"></a>Supabase | 안 씀 | journey: "supabase 는 싫더라. 그냥 pg 가 아니여서." | — |
 | <a id="rejected-opt-r04"></a>Cloudflare Containers, Vercel Hobby | 지금은 안 씀(B안) | Workers 하나로 된다. Containers는 Workers Paid 전용이고, Vercel은 저장과 실행 엔진을 함께 바꾼다 | [0016](adr/0016-runtime-and-alternatives.md)의 전환 조건 |

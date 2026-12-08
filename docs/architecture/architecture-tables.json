@@ -41,7 +41,7 @@
     {
       "id": "r06",
       "area": "일정 모델",
-      "summary": "미룸은 상태가 아니라 link다. 반복은 규칙과 회차 override. 언젠가는 명시적 배치",
+      "summary": "미룸은 link로 기록한다. 반복은 규칙과 회차 override. 언젠가는 명시적 배치",
       "basis": "지정(원칙), 제안(모델)",
       "adr": "[0006](adr/0006-plan-model.md)"
     },
@@ -1531,7 +1531,7 @@
     {
       "id": "r02",
       "field": "한 줄, 일기",
-      "rule": "글. 키 입력마다가 아니라 멈춤 1.5초나 닫을 때 command 하나"
+      "rule": "글. 1.5초 동안 입력을 멈추거나 닫으면 command 하나를 보낸다"
     },
     {
       "id": "r03",
@@ -1800,7 +1800,7 @@
       "item": "백그라운드",
       "iosSafari": "페이지가 예고 없이 죽을 수 있고 `pagehide`가 오지 않기도 한다",
       "androidChrome": "—",
-      "inNabomLog": "초안은 닫을 때가 아니라 멈출 때마다 기기에 적는다"
+      "inNabomLog": "입력을 멈출 때마다 초안을 기기에 저장한다"
     }
   ],
   "pwaDecisions": [
@@ -2004,7 +2004,7 @@
   "cloudEventsMapping": [
     {
       "id": "r01",
-      "kernelEvent": "—",
+      "kernelEvent": "해당 없음",
       "cloudEventsAttribute": "`specversion` = `\"1.0\"`",
       "type": "String"
     },
@@ -2464,7 +2464,7 @@
       "convention": "outbox",
       "inheritedForm": "먼저 durable하게 쓰고, 순서대로 보내고, 거절은 옆에 둔다",
       "sourceFile": "`oqa/packages/application/src/ports/state-client.ts`",
-      "nabomDifference": "파일이 아니라 Dexie로 여는 IndexedDB"
+      "nabomDifference": "Dexie로 여는 IndexedDB"
     },
     {
       "id": "r14",
@@ -2478,7 +2478,7 @@
       "convention": "better-auth",
       "inheritedForm": "`betterAuth` + `drizzleAdapter` + `bearer`",
       "sourceFile": "`bard/apps/gateway/src/auth.ts`",
-      "nabomDifference": "Postgres가 아니라 D1, Workers 위"
+      "nabomDifference": "Workers의 D1"
     },
     {
       "id": "r16",
@@ -2672,7 +2672,7 @@
       "id": "r19",
       "precedent": "Vercel Hobby",
       "versionAndStatus": "비상업 조건",
-      "problemAndCore": "CPU를 호출당이 아니라 월 4 CPU-hour로 센다",
+      "problemAndCore": "CPU 사용량을 월 4 CPU-hour로 제한한다",
       "adopted": "B안과 전환 조건(같은 ADR)",
       "discarded": "지금 채택"
     },
@@ -2866,7 +2866,7 @@
       "option": "사용자당 Durable Object + SQLite가 기록원본",
       "current": "지금은 안 씀(허용된 선택지)",
       "rationale": "저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. journey가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인)",
-      "revisitCondition": "두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 저장이 아니라 hint 채널이 먼저다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다"
+      "revisitCondition": "두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 hint 채널부터 검토한다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다"
     },
     {
       "id": "r02",

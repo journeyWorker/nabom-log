@@ -445,7 +445,7 @@
     },
     {
       "id": "plugin-col",
-      "title": "4.2 plugin별 collection과 operation",
+      "title": "4.2 plugin의 컬렉션과 연산",
       "rows": "$.pluginCollections[*]",
       "anchor": "plugin-col",
       "columns": [
@@ -809,7 +809,7 @@
     },
     {
       "id": "photo-cmp",
-      "title": "4.8 기기 압축과 Cloudflare Images 비교",
+      "title": "4.8 기기 압축·Cloudflare Images",
       "rows": "$.photoResizeComparison[*]",
       "anchor": "photo-cmp",
       "columns": [
@@ -869,7 +869,7 @@
     },
     {
       "id": "cloudevents",
-      "title": "4.10 kernel Event와 CloudEvents 대응",
+      "title": "4.10 Event와 CloudEvents",
       "rows": "$.cloudEventsMapping[*]",
       "anchor": "cloudevents",
       "columns": [

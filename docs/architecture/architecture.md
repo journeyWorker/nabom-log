@@ -387,7 +387,7 @@ operation에서 HTTP가 나오는 규칙이다.
 
 collection(제안. 전체 표와 action은 [0003](adr/0003-one-declaration-three-surfaces.md)).
 
-표 데이터는 [4.2 plugin별 collection과 operation](architecture-tables.gen.md#plugin-col-r01)(7행)에 있다.
+표 데이터는 [4.2 plugin의 컬렉션과 연산](architecture-tables.gen.md#plugin-col-r01)(7행)에 있다.
 
 읽기 query.
 
@@ -714,7 +714,7 @@ sequenceDiagram
 
 B안: Cloudflare Images(비공개 자료 `05-platform-and-sync` 3.3이 Cloudflare 문서에서 확인).
 
-표 데이터는 [4.8 기기 압축과 Cloudflare Images 비교](architecture-tables.gen.md#photo-cmp-r01)(4행)에 있다.
+표 데이터는 [4.8 기기 압축·Cloudflare Images](architecture-tables.gen.md#photo-cmp-r01)(4행)에 있다.
 
 전환 조건: 두 플랫폼 가운데 하나에서 기기 압축이 서지 않는다(HEIC가 그대로 넘어오거나 큰 사진에서 죽는다). 그때 쓰기 경로를 Images로 바꾸고 기기 경로를 지운다. 둘을 함께 두지 않는다. 원본이 서버를 지나게 되므로 journey의 결정이 필요하다. 여러 크기나 다른 형식이 필요해지는 경우는 다르다. 그때는 R2의 JPEG를 읽는 쪽에서 변환한다.
 
@@ -778,7 +778,7 @@ sequenceDiagram
 - 번들: `{ format: "nabom-log/export/1", exportedAt, zone, owner, events[](CloudEvents), snapshot{…}, photos[{ id, date, sha256, file }] }`.
 - kernel Event → CloudEvents 1.0. 확장 attribute 이름은 소문자와 숫자만 쓴다(spec의 MUST) `[확인: https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md]`.
 
-표 데이터는 [4.10 kernel Event와 CloudEvents 대응](architecture-tables.gen.md#cloudevents-r01)(13행)에 있다.
+표 데이터는 [4.10 Event와 CloudEvents](architecture-tables.gen.md#cloudevents-r01)(13행)에 있다.
 
 - 가져올 때 route는 가져오는 사람이다. `nabomactor`가 번들의 `owner`를 가리키면 가져오는 사람으로 바꾼다. "kernel Event → CloudEvents → kernel Event가 같다"를 property test로 둔다.
 - `.ics`: 계획 항목은 VTODO다. 반복은 `RRULE`(말일은 `BYMONTHDAY=-1`), 회차 override는 `RECURRENCE-ID`, chain은 `RELATED-TO;RELTYPE=NEXT`와 `FIRST`(RFC 9253), 옮김은 `X-NABOM-MOVED-TO`다. 함은 `STATUS:COMPLETED`, 안함은 `NEEDS-ACTION`이다. 안함을 `CANCELLED`로 쓰지 않는다. 언젠가 항목은 별도 파일로 낸다. 표준 도구가 날짜 없는 VTODO를 "매일 오늘에 걸리는 일"로 읽기 때문이다(RFC 5545 3.6.2).

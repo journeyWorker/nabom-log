@@ -1,11 +1,11 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "journey",
-  "approved_at": "2026-12-08T15:01:19Z",
-  "note": "또뚱이 요청(최상단 규칙): #88 \"감정에 스트레스 추가해줘\", #89 \"스트레스라고 감정을 만들지 말고 좀 더 세분화하면 좋겠어. 예를 들면 무기력, 답답함 이런식으로\". 같은 이름 직접 감정이 숨김이면 기본 항목을 보인다.",
+  "approved_at": "2026-12-08T15:43:49Z",
+  "note": "그니까 규격을 6시까지 최종안을 다 뽑고 오너 전원이 병렬로 고쳐서 10시까지 끝내.",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-owner",
-    "tool": "chat"
+    "tool": "buzz"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-08T15:43:14.546576Z",
+  "change_id": "conf-docs-tests",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "conf-docs-tests"
+  ],
+  "summary": "문서·계층·QA·테스트 표준 적용",
+  "title": "conf-docs-tests"
+}

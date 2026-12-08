@@ -72,18 +72,13 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   useEffect(() => setFlying(false), [step]);
 
   const mood = day.record.mood;
-  /* Keep the saved face, but do not add a second choice for a deleted homonym. */
+  /* Keep the saved face, but do not add a second choice for a hidden or deleted homonym. */
   const choices = emotions.emotions.filter((emotion) => {
     if (!emotion.hidden && emotion.deleted !== true) return true;
     if (emotion.id !== mood) return false;
-    return (
-      emotion.deleted !== true ||
-      !emotions.emotions.some(
-        (other) =>
-          !other.hidden &&
-          other.deleted !== true &&
-          other.name.normalize() === emotion.name.normalize(),
-      )
+    const name = emotion.name.normalize();
+    return !emotions.emotions.some(
+      (other) => !other.hidden && other.deleted !== true && other.name.normalize() === name,
     );
   });
   const chosen = mood === undefined ? undefined : emotions.byId.get(mood);

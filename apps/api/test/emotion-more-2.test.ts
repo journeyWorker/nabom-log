@@ -191,6 +191,22 @@ test("record.emotions.45: a same-named custom emotion wins, and deleting it neve
   await expectFoldIsProjection(api, p);
 });
 
+test("record.emotions.45: a hidden same-named emotion keeps the old day but does not block the built-in", async () => {
+  const p = await person(api, boss, "e2hidden");
+  const own = await add(p, "답답함", "😤");
+  expect((await mood(api, p, PAST, own)).status).toBe(200);
+  expect(
+    (await as(api, p.cookie).write("POST", `/v1/emotions/${own}/hide`, { today: TODAY })).status,
+  ).toBe(200);
+  expect((await mood(api, p, TODAY, builtin(18))).status).toBe(200);
+  expect((await daysOf(api, p)).find((day) => day.day === PAST)?.mood).toBe(own);
+  expect((await emotionsOf(api, p)).find((each) => each.id === own)).toMatchObject({
+    hidden: true,
+    emoji: "😤",
+  });
+  await expectFoldIsProjection(api, p);
+});
+
 describe("emotion-more-2 F3: the two are changed like any other", () => {
   test("record.emotions.27: 그럭저럭괜찮음 is hidden and shown, renamed 그럭저럭 on its day too, and a name of nine is not saved", async () => {
     const p = await person(api, boss, "e2f");

@@ -7,7 +7,7 @@ import { expect } from "vite-plus/test";
 import { http } from "msw";
 import type { EmotionState } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
+import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { failure } from "../mocks/envelope.ts";
 import type { MockState } from "../mocks/store.ts";
 import { rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
@@ -124,16 +124,12 @@ for (const [name, n] of [
 
 scenario(
   "record.emotions.45",
-  "same-named custom emotions keep their own face and hidden state without duplicating a choice or changing the day",
+  "a visible same-named custom emotion wins and deleting it keeps the day's saved face",
   async () => {
     serverIs({
       empty: true,
       seed: (state) => {
-        state.record.emotions = [
-          ...state.record.emotions,
-          own(SOFT, "무기력", "🫧", 19),
-          { ...own(CAFE, "답답함", "☕", 20), hidden: true },
-        ];
+        state.record.emotions.push(own(SOFT, "무기력", "🫧", 19));
         state.record.days = [{ day: today, mood: SOFT }];
       },
     });
@@ -143,10 +139,8 @@ scenario(
     );
     const group = within(await faces());
     expect(group.getByRole("radio", { name: /무기력/ }).textContent).toContain("🫧");
-    expect(group.queryByRole("radio", { name: /답답함/ })).toBeNull();
 
     const { user } = await openApp("/moods");
-    expect((await rowOf("답답함")).textContent).toContain(m.record_hidden());
     await user.click(await rowOf("무기력"));
     await user.click(await deleteButton());
     await user.click(
@@ -161,6 +155,42 @@ scenario(
     expect(moodOf()).toBe(SOFT);
     await openApp("/calendar");
     await waitFor(async () => expect((await todayCell()).textContent).toContain("🫧"));
+  },
+);
+
+scenario(
+  "record.emotions.45",
+  "the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review",
+  async () => {
+    serverIs();
+    const past = addDays(today, -6);
+    const saved = mockState().record.days.find((entry) => entry.day === past)?.mood;
+    const { user } = await openApp(`/day/${past}/review`);
+    const edit = await screen.findByRole("button", {
+      name: m.record_card_edit_mood({ name: "답답함" }),
+    });
+    expect(edit.textContent).toContain("😤");
+    await user.click(edit);
+    const group = within(await faces());
+    const builtinChoice = group.getByRole("radio", { name: /답답함/ });
+    expect(builtinChoice.querySelector("img")?.getAttribute("src")).toContain("emotion-18.");
+    expect(screen.getByRole("button", { name: m.record_unchoose() })).toBeTruthy();
+
+    await openApp("/moods");
+    const rows = await screen.findAllByRole("button", {
+      name: m.record_emotion_edit({ name: "답답함" }),
+    });
+    expect(rows).toHaveLength(2);
+    expect(rows.find((row) => row.textContent?.includes("😤"))?.textContent).toContain(
+      m.record_hidden(),
+    );
+    expect(
+      rows
+        .find((row) => row.querySelector("img"))
+        ?.querySelector("img")
+        ?.getAttribute("src"),
+    ).toContain("emotion-cell-18.");
+    expect(mockState().record.days.find((entry) => entry.day === past)?.mood).toBe(saved);
   },
 );
 

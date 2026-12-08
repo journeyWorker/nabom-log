@@ -95,7 +95,7 @@ export const DEFAULT_EMOTION_MAP: ReadonlyMap<string, EmotionState> = new Map(
   DEFAULT_EMOTIONS.map((emotion) => [emotion.id, emotion]),
 );
 
-/** The two added in #89 yield to a same-named custom emotion, even if it is hidden. Neither row is changed. */
+/** The two added in #89 yield to a visible same-named custom emotion. Neither row is changed. */
 export const isReplacedBuiltin = (
   emotion: EmotionState,
   catalog: Iterable<EmotionState>,
@@ -103,7 +103,12 @@ export const isReplacedBuiltin = (
   if (emotion.id !== LISTLESSNESS.id && emotion.id !== FRUSTRATION.id) return false;
   const name = emotion.name.normalize();
   for (const entry of catalog) {
-    if (entry.face === "emoji" && entry.deleted !== true && entry.name.normalize() === name)
+    if (
+      entry.face === "emoji" &&
+      !entry.hidden &&
+      entry.deleted !== true &&
+      entry.name.normalize() === name
+    )
       return true;
   }
   return false;

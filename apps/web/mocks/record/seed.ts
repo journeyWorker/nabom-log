@@ -1,5 +1,5 @@
 /**
- * A record to judge the screens on: the sixteen emotions everyone starts with and two of the person's own (one of them
+ * A record to judge the screens on: the default emotions and two of the person's own (one of them
  * hidden, and a past day keeps its face), days that hold a mood, a line, a diary, photos, or some of them. Relative to
  * `today`. A seeded photo has no bytes: the mock answers its file with a drawing (`files.ts`).
  */

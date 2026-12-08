@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="5.073348958">
+    <testsuite name="apps/api/test/emotion-more-2.test.ts" timestamp="2026-12-08T15:03:04.761Z" hostname="orca-server-0" tests="12" failures="0" errors="0" skipped="10" time="5.073348958">
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F1: the two remain in their places &gt; record.emotions.22: 기분좋음 is fifteenth, 그럭저럭괜찮음 sixteenth, and 기분좋음 becomes the day&apos;s mood" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.25: the order, the hidden 피곤함 and the name 뿌듯 stay; after 산책 and 카페 the two are seventeenth and eighteenth, after 몽글몽글 sixteenth and seventeenth" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.26: an account that had added its own 기분좋음 has two, and either can be chosen" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="record.emotions.45: a same-named custom emotion wins, and deleting it never moves the day&apos;s mood" time="1.027558106">
+            <system-out>
+[15:03:03.330] INFO (#36) http.span=184ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:03.505] INFO (#46) http.span=142ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:03.619] INFO (#56) http.span=109ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:03.676] INFO (#62) http.span=54ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[15:03:03.726] INFO (#66) http.span=46ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:03:03.797] INFO (#72) http.span=66ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-5382-7b6c-8c5d-ff442e48acbb&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:03.895] INFO (#76) http.span=95ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:03.945] INFO (#80) http.span=47ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:03:03.980] INFO (#84) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.029] INFO (#89) http.span=33ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:03:04.063] INFO (#93) http.span=33ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.091] INFO (#94) http.span=27ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.121] INFO (#95) http.span=28ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.154] INFO (#96) http.span=31ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="record.emotions.45: a hidden same-named emotion keeps the old day but does not block the built-in" time="0.521151082">
+            <system-out>
+[15:03:04.220] INFO (#101) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.303] INFO (#105) http.span=59ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.372] INFO (#109) http.span=68ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.435] INFO (#113) http.span=61ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-538a-7018-86dd-2fc35047f2ab/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.502] INFO (#117) http.span=65ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.533] INFO (#121) http.span=29ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:03:04.551] INFO (#125) http.span=17ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.583] INFO (#130) http.span=26ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:03:04.606] INFO (#134) http.span=22ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.628] INFO (#135) http.span=21ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.649] INFO (#136) http.span=19ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:03:04.676] INFO (#137) http.span=25ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F3: the two are changed like any other &gt; record.emotions.27: 그럭저럭괜찮음 is hidden and shown, renamed 그럭저럭 on its day too, and a name of nine is not saved" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.28: a deleted emotion is read with its mark, is chosen, named, hidden or shown no more, and deleting it again changes nothing" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.29: an emotion the app gives is not deleted, and a hidden one the person added is" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.30: deleting 산책 leaves 카페, the six and the two where they stood, and a 산책 added again is a new one at the end" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F5: the days given a deleted emotion &gt; record.emotions.33: the days keep 몽글몽글, the month counts its three days, and a file exported after it was deleted restores it deleted" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.36: a mood a copy chose before 몽글몽글 was deleted, sent after, is refused as an emotion not on the list" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

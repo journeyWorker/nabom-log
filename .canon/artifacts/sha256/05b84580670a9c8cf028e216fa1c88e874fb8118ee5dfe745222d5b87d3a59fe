@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="16.979646118">
+    <testsuite name="apps/web/test/emotion-more-2-dom.test.tsx" timestamp="2026-12-08T15:03:16.215Z" hostname="orca-server-0" tests="13" failures="0" errors="0" skipped="9" time="16.979646118">
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.23: the choice shows 기분좋음 fifteenth and choosing it gives today&apos;s calendar cell its face &gt; record.emotions.23: the choice shows 기분좋음 fifteenth and choosing it gives today&apos;s calendar cell its face" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management &gt; record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management" time="8.419566115">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management &gt; record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management" time="3.303400631">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.45: a visible same-named custom emotion wins and deleting it keeps the day&apos;s saved face &gt; record.emotions.45: a visible same-named custom emotion wins and deleting it keeps the day&apos;s saved face" time="3.092533078">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.45: the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review &gt; record.emotions.45: the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review" time="2.158236555">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved &gt; record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it &gt; record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) &gt; record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were &gt; record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving &gt; record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there &gt; record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting &gt; record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told &gt; record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

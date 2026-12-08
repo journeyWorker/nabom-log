@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "Emotions88",
+    "role": "implementer",
+    "session_id": "emotions-88"
+  },
+  "at": "2026-12-08T15:03:33.442142895Z",
+  "attachments": [
+    {
+      "case": "record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management > record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-dom.xml",
+      "sha256": "05b84580670a9c8cf028e216fa1c88e874fb8118ee5dfe745222d5b87d3a59fe"
+    },
+    {
+      "case": "record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management > record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-dom.xml",
+      "sha256": "05b84580670a9c8cf028e216fa1c88e874fb8118ee5dfe745222d5b87d3a59fe"
+    }
+  ],
+  "code_tree": "34861bb178008e66c53aa2ce11184cce01aebf0c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotions-88/final-dom.xml"
+  },
+  "evidence_note": {
+    "summary": "Clean-account DOM coverage selected both built-ins and saw their figures in the calendar and management."
+  },
+  "evidence_sha": "88cba2db370ebf5462fa0dd3d0cb9ecefb59ee62",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 131,
+  "scenario_id": "record.emotions.44",
+  "schema": 1,
+  "staging_id": "f853528d",
+  "surface_ref": [
+    "apps/web/src/pages/review/ui/review-page.tsx",
+    "packages/domain/src/record/state.ts"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/head-4ddefc3c-bun-run-check.log",
+      "sha256": "656ea38cac2a54ff23dcd79b5b271465e1c85f1d7b335d59089131dd0c311a58"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-browser-photo-offline.log",
+      "sha256": "ac905dc85de2443036cbc00ec710ac2732f6c788b32274917b5030c96a88a619"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-dom-rerun.log",
+      "sha256": "630ae33a2bfab77f22c8694e30b05a1586e527051efffed078577f71fec7b61b"
+    },
+    {
+      "path": "review-scratch/main-3a21f83f-dom-rerun.log",
+      "sha256": "cb0e60469eb313630c97000f231feb89753a0548521a70f3ad4a18341530eb27"
+    }
+  ],
+  "at": "2026-12-08T19:09:19.918513Z",
+  "code_tree": "8188f089590699c4577e22d7b47d7df73ba419c7",
+  "kind": "review",
+  "pin": "4ddefc3cc50abb71c215afa97a349ea845074969",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.04: how much of a photo has gone up > app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server's answer ends the upload"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "5cf79821fb8358750a7768010f2ad33ca5078f8665e29306d28a46a81d64f3fa",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M9BGYWNEHHSV4B4Y2ATVXJRT",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.04",
+  "schema": 2,
+  "worktree_dirty": false
+}

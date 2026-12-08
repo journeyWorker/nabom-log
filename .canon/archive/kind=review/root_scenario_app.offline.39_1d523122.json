@@ -1,0 +1,47 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/head-4ddefc3c-dom-rerun.log",
+      "sha256": "630ae33a2bfab77f22c8694e30b05a1586e527051efffed078577f71fec7b61b"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-bun-run-check.log",
+      "sha256": "656ea38cac2a54ff23dcd79b5b271465e1c85f1d7b335d59089131dd0c311a58"
+    }
+  ],
+  "at": "2026-12-08T19:09:22.653314Z",
+  "code_tree": "8188f089590699c4577e22d7b47d7df73ba419c7",
+  "kind": "review",
+  "pin": "4ddefc3cc50abb71c215afa97a349ea845074969",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.39: the files of a photo wait for the attach > app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device",
+          "junit:app.offline.39: the files of a photo wait for the attach > app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "d4e6980ce6d73f622aeabcf95c942bb688520ee303c1af61efd80dea54435938",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/cloud-sync/brief.md"
+  },
+  "review_id": "01M9BGYZAXZWESENHCGVS0MQ1X",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.offline.39",
+  "schema": 2,
+  "worktree_dirty": false
+}

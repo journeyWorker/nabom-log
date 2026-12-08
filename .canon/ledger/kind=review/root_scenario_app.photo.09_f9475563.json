@@ -1,0 +1,74 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/head-4ddefc3c-bun-run-check.log",
+      "sha256": "656ea38cac2a54ff23dcd79b5b271465e1c85f1d7b335d59089131dd0c311a58"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-browser-photo-offline.log",
+      "sha256": "ac905dc85de2443036cbc00ec710ac2732f6c788b32274917b5030c96a88a619"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-dom-rerun.log",
+      "sha256": "630ae33a2bfab77f22c8694e30b05a1586e527051efffed078577f71fec7b61b"
+    },
+    {
+      "path": "review-scratch/main-3a21f83f-dom-rerun.log",
+      "sha256": "cb0e60469eb313630c97000f231feb89753a0548521a70f3ad4a18341530eb27"
+    },
+    {
+      "path": "review-scratch/mutation-checks.log",
+      "sha256": "abbfab5d147b495b40d991d31f1f7cdd913f4384c39e2bdb0b479586e7ea2468"
+    },
+    {
+      "path": "review-scratch/device-upload-timeline-6-photos.json",
+      "sha256": "57f81522396baa7e8936ad8519efe4762c20686456c87899236e048525b5c0be"
+    },
+    {
+      "path": "review-scratch/15-uploading.png",
+      "sha256": "0e8e9354ae6828c36aac7a194c11c46480effa40c5fd223cc7e8ca5cabe8d5d2"
+    },
+    {
+      "path": "review-scratch/16-offline-picked.png",
+      "sha256": "a263f0de027de573392a5d35a755ef0463b14c8511e2533b1373fd8ee71ce0ab"
+    },
+    {
+      "path": "review-scratch/18-after-restart.png",
+      "sha256": "e68847e587290e01ac61733f3437907c70d8eae5aa1b69289030a37aab5e4619"
+    }
+  ],
+  "at": "2026-12-08T19:08:57.005639Z",
+  "code_tree": "8188f089590699c4577e22d7b47d7df73ba419c7",
+  "kind": "review",
+  "pin": "4ddefc3cc50abb71c215afa97a349ea845074969",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.09: a failed photo leaves its peers attached and only it is sent again"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "f31f4705d9c252e57671b55e60cb9d48249ec1048f8caa0b2d49eb1e67106e1d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/photo-upload-batch/brief.md"
+  },
+  "review_id": "01M9BGY69D22T3J70X0W0THCV0",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.09",
+  "schema": 2,
+  "worktree_dirty": false
+}

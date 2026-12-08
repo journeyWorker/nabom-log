@@ -261,10 +261,12 @@ describe("record.emotions.42: 감정 빼기 and 감정 관리 can both be reache
           await write('/v1/emotions', { id, name: '테스트' + i, emoji: '🌿' });
         }
       })()`);
-      await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
-      await untilTrue(tab, 'document.querySelector("[data-slot=day-card] button") !== null');
       await tab.media({ reduceMotion: true });
-      await tab.evaluate('document.querySelector("[data-slot=day-card] button").click()');
+      await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
+      await untilTrue(
+        tab,
+        '(() => { const button = document.querySelector("[data-slot=day-card] button"); if (!button) return false; button.click(); return true; })()',
+      );
       await untilTrue(tab, `document.querySelectorAll('${PAGE} [role=radio]').length === ${count}`);
       const seen = await tab.evaluate<{
         bar: number;

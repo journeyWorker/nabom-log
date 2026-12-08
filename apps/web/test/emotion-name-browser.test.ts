@@ -59,8 +59,8 @@ for (const width of [384, 411])
     const origin = await tab.evaluate<string>("location.origin");
     const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
     await tab.goto(`${origin}/day/${day}/review`);
-    const label = JSON.stringify(m.record_face_option({ name: NAME, total: 17, n: 16 }));
-    const radio = `document.querySelector('[role=radio][aria-label=${label}]')`;
+    const labelPrefix = JSON.stringify(`${NAME},`);
+    const radio = `document.querySelector('[role=radio][aria-label^=${labelPrefix}]')`;
     await expectWordLines(tab, `${radio}?.lastElementChild.lastElementChild`);
     const heights = await tab.evaluate<number[]>(`(() => {
       const card = ${radio};

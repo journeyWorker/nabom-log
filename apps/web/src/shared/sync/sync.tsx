@@ -57,12 +57,8 @@ interface Sync {
     input: WriteInput<Name>,
     key?: string,
   ) => Promise<boolean>;
-  readonly writePhotos: (
-    photos: ReadonlyArray<{
-      readonly input: WriteInput<"photos.attach">;
-      readonly files: ReducedPhoto;
-    }>,
-  ) => Promise<boolean>;
+  /** Persists one reduced photo. The picker wakes the sender at the end of the selection. */
+  readonly keepPhoto: (input: WriteInput<"photos.attach">, files: ReducedPhoto) => Promise<boolean>;
   /** Sends what waits on the device now (a record was put back among the waiting ones by `다시 보내기`). */
   readonly sendNow: () => void;
   /**
@@ -280,29 +276,31 @@ export function SyncProvider({
         } else void client.invalidateQueries({ queryKey: ["whoami"] });
         return false;
       }
-      void run();
       return true;
     },
-    [owner, run, onWrite, client],
+    [owner, onWrite, client],
   );
 
   const write = useCallback(
-    <Name extends WriteName>(
+    async <Name extends WriteName>(
       operation: Name,
       input: WriteInput<Name>,
       key?: string,
-    ): Promise<boolean> =>
-      keepWrite(operation, async (owner) => {
+    ): Promise<boolean> => {
+      const kept = await keepWrite(operation, async (owner) => {
         await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
         trackWrite(operation, input);
-      }),
-    [keepWrite],
+      });
+      if (kept) void run();
+      return kept;
+    },
+    [keepWrite, run],
   );
-  const writePhotos = useCallback<Sync["writePhotos"]>(
-    (photos) =>
+  const keepPhoto = useCallback<Sync["keepPhoto"]>(
+    (input, files) =>
       keepWrite("photos.attach", async (owner) => {
-        await enqueuePhotos(owner, photos, STORE_ANSWER_MS);
-        for (const { input } of photos) trackWrite("photos.attach", input);
+        await enqueuePhotos(owner, [{ input, files }], STORE_ANSWER_MS);
+        trackWrite("photos.attach", input);
       }),
     [keepWrite],
   );
@@ -313,8 +311,8 @@ export function SyncProvider({
     [flushOnce],
   );
   const value = useMemo(
-    () => ({ write, writePhotos, sendNow, sendAll, unsupported }),
-    [write, writePhotos, sendNow, sendAll, unsupported],
+    () => ({ write, keepPhoto, sendNow, sendAll, unsupported }),
+    [write, keepPhoto, sendNow, sendAll, unsupported],
   );
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;
 }

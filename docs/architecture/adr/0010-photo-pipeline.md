@@ -25,15 +25,15 @@ journey의 말(2026-11-25): "첨부할 수 있는 이미지 수는 당장은 제
 
 1. **장수의 한도가 없다.** 하루에 몇 장이든 붙인다. setup에 장수 option이 없다.
 2. **한 장의 크기에는 상한이 있다(제안).** 올라오는 사진은 장당 3 MB까지다. 넘으면 `PHOTO_TOO_LARGE`다. 기기가 줄인 결과는 그보다 작다. 장수가 아니라 잘못 올라온 큰 파일을 막는다.
-3. **기기가 줄인다.** 웹이 장마다 `createImageBitmap(file, { resizeWidth, resizeQuality: "high", imageOrientation: "from-image" })`로 줄여 긴 변 2048 px 본과 512 px thumbnail을 만든다. 전체 크기의 canvas를 만들지 않는다.
+3. **기기에서 줄인다.** 웹 워커에서 ExifReader로 JPEG·PNG·WebP·HEIC의 헤더를 읽는다. 브라우저 디코더에 크기와 회전을 지정하고, HEIF는 libheif로 디코딩한다. AVIF는 브라우저 디코더로 보낸다. 긴 변 2048 px 본과 512 px 썸네일을 만들며, 전체 크기의 canvas는 만들지 않는다.
 4. **형식은 JPEG 하나다.** 두 플랫폼이 모두 인코딩하는 형식이다.
-5. **파일 입력은 `accept="image/jpeg,image/png"`다.** iOS가 HEIC를 JPEG로 바꿔 넘긴다. Android Chrome이 HEIC를 decode하지 못할 수 있어 이 제한이 더 안전하다.
+5. **파일 입력은 `accept="image/*"`다.** 여러 장을 한 번에 고른다. 파일 공급자가 선택한 파일을 놓기 전에 모든 바이트 읽기를 시작한다. MIME 타입이 비어 있어도 파일 헤더로 판별한다.
 6. **EXIF는 기기에서 지우고 서버가 확인한다.** 다시 인코딩했다고 EXIF가 없어지지는 않는다. WebKit의 canvas JPEG에는 Exif와 IPTC가 실린다. 그래서 웹이 다시 인코딩한 JPEG에서 APP 세그먼트(Exif·IPTC 등)를 잘라 내고 `checkJpeg`로 다시 검사한 뒤 올린다. 서버는 올라온 bytes의 앞부분에서 EXIF segment를 찾고, 있으면 `PHOTO_INVALID`로 거절한다. 서버가 지워 주지 않는다.
-7. **올리기.** `POST /v1/photos`(multipart: `id`, `image`, `thumbnail`, 각 SHA-256). `id`는 기기가 만든다. Worker가 `Blobs.put(key, bytes, { sha256 })`으로 R2에 쓴다. key는 `u/<owner>/p/<photoId>/<variant>.jpg`다. 한 장씩 올린다.
+7. **파일은 최대 세 장씩 동시에 올린다.** 웹에서 Uppy Core와 XHR Upload를 사용한다. 한 장마다 `POST /v1/photos` 한 번으로 multipart의 `id`, `image`, `thumbnail`, 각 SHA-256을 보낸다. 서버는 R2에 파일 두 개(`u/<owner>/p/<photoId>/<variant>.jpg`)를 쓰고 D1의 업로드 표에 한 행을 삽입한다. 이 경로에서는 저널 head를 읽거나 갱신하지 않으므로 [증분 0에서 측정한 command 쓰기 경합](../measurements/increment-0.md)이 발생하는 경로와 다르다.
 8. **붙이기와 떼기는 다른 command다.** `POST /v1/photos/{id}/attach`에 `{ day }`, `POST /v1/photos/{id}/detach`. 이때 `record/PhotoAttached`, `record/PhotoRemoved` event가 생긴다. 이 command들은 outbox를 지난다([0008](0008-sync-outbox-pwa.md)). 한 사진은 한 날에만 붙는다.
 9. **읽기는 Worker가 내보낸다.** `GET /v1/photos/{id}/image`와 `GET /v1/photos/{id}/thumbnail`이 session과 주인을 확인한다. R2 bucket은 공개하지 않는다. 응답은 `Cache-Control: private, immutable`이고 service worker가 캐시한다. 그날의 사진과 순간 모음은 `QUERY /v1/photos`에 `{ "where": { "day": … } }`다([0003](0003-one-declaration-three-surfaces.md)).
 10. **메타를 저장하지 않는다.** 위치, 기기, 찍은 시각, 날씨를 저장하지 않는다. 저장하는 것은 id, 날짜, 순서, 크기, SHA-256이다.
-11. **offline.** 줄인 bytes는 기기 DB의 `photos` 표에 둔다. online이 되면 한 장씩 올리고 지운다. outbox의 "붙이기" command는 그 사진의 올리기가 끝난 뒤에 나간다. 올리지 못한 사진도 "아직 올리지 못한 기록"에 센다.
+11. **오프라인에서도 줄인 사진을 한 장씩 보관한다.** 기기 DB에 두 JPEG의 바이트와 붙이기 command를 한 트랜잭션으로 담는다. 날짜를 떠나면 아직 줄이지 않은 사진은 취소하고 이미 담은 사진은 고른 날짜에 붙인다. 전송할 때는 연속된 사진을 최대 세 장 묶어 파일 업로드 응답을 기다린 뒤, 성공한 사진의 붙이기 command를 대기열 순서대로 하나씩 보낸다. 파일은 붙이기가 반영될 때 지운다. 다시 보낼 사진은 기기에 남긴다.
 12. **정리.** 올렸지만 24시간 안에 붙이지 않은 업로드는 Cron이 지운다.
 13. **제보의 스크린샷도 같은 길을 지난다.** 기기에서 다시 인코딩해 세그먼트를 잘라 내고 서버가 EXIF를 거절한다([0013](0013-feedback-to-github.md)).
 
@@ -54,10 +54,10 @@ B안: Cloudflare Images(비공개 자료 `05-platform-and-sync` 3.3이 Cloudflar
 | 원본 | 서버에 닿지 않는다 | Worker가 원본을 받아 Images binding에 넘긴다. 위치 정보가 든 bytes가 서버를 지난다 |
 | 한도 | 없다 | 월 5,000 unique 변환이 무료다. 사진마다 변환 둘이면 월 2,500장이다. 넘으면 과금 없이 새 변환이 오류가 된다. 유료는 1,000건당 $0.50다 |
 | EXIF | 웹이 다시 인코딩한 JPEG에서 세그먼트를 잘라 내고 `checkJpeg`로 다시 검사하며, 서버가 한 번 더 검사한다 | binding은 `metadata` parameter를 노출하지 않는다. 기본은 copyright 태그만 남긴다 |
-| HEIC | OS가 JPEG로 바꿔 넘긴다 | 입력으로 받는다 |
+| HEIC | 원본이 넘어오면 libheif로 디코딩한다 | 입력으로 받는다 |
 | 경로 | 하나 | 하나. 기기 경로를 지우고 바꾼다 |
 
-전환 조건: 두 플랫폼 가운데 하나에서 기기 압축이 서지 않는다(HEIC가 그대로 넘어오거나 큰 사진에서 죽는다). 원본이 서버를 지나게 되므로 journey가 정한다. 둘을 함께 두지 않는다.
+전환 조건: 한 플랫폼에서 사진을 디코딩하지 못하거나 큰 사진을 줄일 때 앱이 종료된다. 원본이 서버를 거치므로 전환 여부는 journey가 정한다. 두 경로를 함께 두지 않는다.
 
 ## 받치는 기능
 
@@ -76,13 +76,12 @@ day-photo, moments-gallery, calendar-month(사진 표시), backup-export(사진 
 | D1에 사진을 넣기 | 안 씀 | 행 크기가 2 MB까지이고 DB가 500 MB다 | — |
 | 원본을 그대로 보관 | 안 씀 | 위치 정보가 들어 있다 | 본인이 원본 보관을 원한다 |
 | WebP나 AVIF로 인코딩 | 안 씀 | Safari의 canvas가 WebP를 인코딩하지 못한다. 형식이 플랫폼마다 갈린다 | 여러 형식이 필요해진다. 그때는 읽는 쪽에서 변환한다 |
-| `accept="image/*"` | 안 씀 | iOS가 HEIC 원본을 넘길 수 있다 | — |
 
 ## 결과
 
 - 좋아지는 것: 저장이 실패하지 않는다. 위치 정보가 서버에 닿지 않는다. 서버 CPU를 쓰지 않는다. 두 플랫폼에 한 경로다.
 - 치르는 것: 원본 화질을 잃는다. 2048 px면 화면에서는 차이가 없다 `[INFERENCE]`.
-- 치르는 것: 여러 장을 고르면 기기가 한 장씩 줄이고 올린다. 그동안의 진행을 화면이 보여야 한다.
+- 치르는 것: 여러 장을 고르면 기기에서 한 장씩 줄이는 시간이 필요하다. 전송하는 묶음에서는 가장 늦은 업로드가 끝날 때까지 붙이기를 기다린다.
 - 치르는 것: 한 사진이 여러 날에 붙지 않는다.
 
 ## journey가 정할 것
@@ -92,7 +91,7 @@ day-photo, moments-gallery, calendar-month(사진 표시), backup-export(사진 
 
 ## 확인하지 못한 것
 
-- iPhone에서 `accept`를 제한했을 때 HEIC가 JPEG로 오는지, 48 MP 사진이 죽지 않는지. 증분 5에서 journey의 기기로 확인한다.
+- iPhone에서 48 MP 사진을 줄이는 동안 앱이 종료되지 않는지. 증분 5에서 journey의 기기로 확인한다.
 - Android Chrome에서 같은 경로가 도는지. 증분 5에서 또뚱이의 기기로 확인한다.
 - (정정됨) 다시 인코딩한 JPEG에 EXIF가 실리지 않는다는 기억은 WebKit canvas JPEG에서 틀렸다(Exif·IPTC가 실린다). 웹이 세그먼트를 잘라 내고 `checkJpeg`로 다시 검사하며, 서버의 검사가 마지막으로 잡는다.
 - 달력과 "이 달의 한 장"이 여러 장 가운데 어느 사진을 보이는지. 디자인이 정한다.

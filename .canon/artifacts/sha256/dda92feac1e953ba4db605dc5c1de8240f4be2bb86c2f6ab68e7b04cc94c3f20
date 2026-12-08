@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="1" failures="0" errors="0" skipped="0"><testsuite name="apps/web/test/photo-pick-dom.test.tsx" tests="1" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.11: leaving during reduction keeps only the two photos already reduced" time="1.245492875">
+        </testcase>
+    </testsuite></testsuites>

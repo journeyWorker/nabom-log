@@ -4,7 +4,9 @@
  * in this worker to keep large images off the page's main thread and free decoder memory when it is terminated.
  */
 import { PHOTO_MAX_BYTES, THUMBNAIL_MAX_BYTES } from "@nabom/domain";
-import { loadView } from "exifreader";
+import { createReader, tagFilter } from "exifreader/core";
+import { heic, jpeg, png, webp } from "exifreader/formats";
+import { Orientation } from "exifreader/tags/exif";
 import {
   assertServerJpeg,
   fitWithin,
@@ -31,14 +33,53 @@ type PhotoFormat = NonNullable<PhotoProcessingFailure["format"]>;
 
 const HEADER_BYTES = 512 * 1024;
 
+const reader = createReader({ formats: [jpeg, png, webp, heic], tags: [Orientation], tagFilter });
+
+const HEIF_BRANDS: Readonly<Record<string, true>> = {
+  heic: true,
+  heix: true,
+  hevc: true,
+  hevx: true,
+  heim: true,
+  heis: true,
+  hevm: true,
+  hevs: true,
+  mif1: true,
+  msf1: true,
+};
+const brandAt = (header: DataView, offset: number): string =>
+  String.fromCharCode(
+    header.getUint8(offset),
+    header.getUint8(offset + 1),
+    header.getUint8(offset + 2),
+    header.getUint8(offset + 3),
+  );
+
+/** Check the full File Type Box: AVIF shares generic HEIF brands but uses the browser decoder. */
+const isHeif = (header: DataView): boolean => {
+  if (header.byteLength < 16 || brandAt(header, 4) !== "ftyp") return false;
+  const end = Math.min(header.getUint32(0), header.byteLength);
+  if (end < 16) return false;
+  const major = brandAt(header, 8);
+  if (major === "avif" || major === "avis") return false;
+  let heif = Object.hasOwn(HEIF_BRANDS, major);
+  for (let offset = 16; offset + 4 <= end; offset += 4) {
+    const brand = brandAt(header, offset);
+    if (brand === "avif" || brand === "avis") return false;
+    heif ||= Object.hasOwn(HEIF_BRANDS, brand);
+  }
+  return heif;
+};
+
 interface PhotoHeader {
   readonly format: PhotoFormat;
   readonly size?: { readonly width: number; readonly height: number } | undefined;
 }
 
-const photoHeader = (header: DataView): PhotoHeader => {
+const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
+  const heif = isHeif(header);
   try {
-    const { file, exif, png, riff } = loadView(header, {
+    const { file, exif, png, riff } = await reader.load(header, {
       expanded: true,
       includeTags: {
         file: ["FileType", "Image Width", "Image Height"],
@@ -48,12 +89,11 @@ const photoHeader = (header: DataView): PhotoHeader => {
       },
     });
     const kind = file?.FileType?.value;
-    const format: PhotoFormat =
-      kind === "heic"
-        ? "heif"
-        : kind === "jpeg" || kind === "png" || kind === "webp"
-          ? kind
-          : "unknown";
+    const format = heif
+      ? "heif"
+      : kind === "jpeg" || kind === "png" || kind === "webp"
+        ? kind
+        : "unknown";
     const width =
       file?.["Image Width"]?.value ?? png?.["Image Width"]?.value ?? riff?.ImageWidth?.value;
     const height =
@@ -67,8 +107,8 @@ const photoHeader = (header: DataView): PhotoHeader => {
         : undefined;
     return { format, size };
   } catch {
-    // A truncated metadata block helps neither sizing nor format recognition; the browser still validates the pixels.
-    return { format: "unknown" as const, size: undefined };
+    // A truncated metadata block gives no dimensions. The container brand still chooses the decoder.
+    return { format: heif ? "heif" : "unknown" };
   }
 };
 
@@ -142,7 +182,7 @@ const reduce = async (file: Blob): Promise<ReduceReply> => {
   let stage: PhotoProcessingFailure["stage"] = "read";
   let format: PhotoFormat | undefined;
   try {
-    const header = photoHeader(new DataView(await file.slice(0, HEADER_BYTES).arrayBuffer()));
+    const header = await photoHeader(new DataView(await file.slice(0, HEADER_BYTES).arrayBuffer()));
     format = header.format;
     stage = "decode";
     const decoded = await decode(file, header);

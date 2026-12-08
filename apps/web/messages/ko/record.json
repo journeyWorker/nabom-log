@@ -43,6 +43,7 @@
   "record_photo_load_failed": "사진을 열지 못했어요",
   "record_photo_offline": "연결되면 보여요",
   "record_photo_reduce_failed": "사진 {count}장을 못 올렸어요.",
+  "record_photo_why_read": "고른 사진을 불러오지 못했어요. 다시 골라 볼래요?",
   "record_photo_why_format": "이 사진은 열리지 않아요. 다른 사진을 골라 볼래요?",
   "record_photo_why_size": "사진이 너무 커서 시간이 오래 걸렸어요. 작은 사진으로 골라 볼래요?",
   "record_photo_why_other": "사진을 만드는 데 문제가 생겼어요. 다시 해보거나 다른 사진으로 골라 볼래요?",

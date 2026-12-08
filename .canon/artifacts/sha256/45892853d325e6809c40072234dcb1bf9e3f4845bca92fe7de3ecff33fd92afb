@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="5" failures="0" errors="0" skipped="0"><testsuite name="apps/web/test/photo-pick-dom.test.tsx" tests="1" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.01: the picker accepts a camera image outside the old MIME allowlist" time="2.40238875">
+        </testcase>
+        </testsuite><testsuite name="apps/web/test/photo-reduce-browser.test.ts" tests="4" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone's browser, whatever its size &gt; app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes" time="24.709717122">
+            <system-out>
+reducePhoto 4000x3000: 846 ms, 120113 bytes
+
+reducePhoto 8160x6120: 825 ms, 105886 bytes
+
+reducePhoto 12000x9000: 1445 ms, 98792 bytes
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone's browser, whatever its size &gt; app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so" time="19.836558153">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone's browser, whatever its size &gt; app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type" time="28.051839033">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.04: how much of a photo has gone up &gt; app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server's answer ends the upload" time="24.015610857">
+        </testcase>
+    </testsuite></testsuites>

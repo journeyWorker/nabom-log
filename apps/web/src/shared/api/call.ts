@@ -176,6 +176,7 @@ export const upload = async (
   form: FormData,
   onProgress?: (fraction: number) => void,
   signal?: AbortSignal,
+  canSend?: () => boolean,
 ): Promise<unknown> => {
   // Only a photo transfer needs Uppy; keep it out of the ordinary API chunk.
   const [{ default: Uppy }, { default: XHRUpload }] = await Promise.all([
@@ -238,6 +239,7 @@ export const upload = async (
           onProgress(bytesUploaded / bytesTotal);
       });
     }
+    if (canSend?.() === false) throw new NetworkError();
     const sent = await uppy.upload();
     signal?.throwIfAborted();
     if (failure !== undefined) throw failure;

@@ -1,0 +1,121 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/scratch/nabom-review-uppy3[39m
+
+transforming...
+✓ 833 modules transformed.
+[90mstderr[2m | apps/web/test/photo-reduce-browser.test.ts
+[22m[39m
+(!) outDir /scratch/tmp-uppy/nabom-photo-5U2fdY is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+
+rendering chunks...
+computing gzip size...
+[90mstdout[2m | apps/web/test/photo-reduce-browser.test.ts
+[22m[39m../tmp-uppy/nabom-photo-5U2fdY/assets/libheif-BaqHQeXE.js           89.53 kB
+../tmp-uppy/nabom-photo-5U2fdY/assets/reduce.worker-a18sE6IG.js    450.03 kB
+../tmp-uppy/nabom-photo-5U2fdY/assets/libheif-8zO9ZEK4.wasm      1,456.88 kB │ gzip: 498.88 kB
+../tmp-uppy/nabom-photo-5U2fdY/assets/lib-Bgxl2gMj.js               10.62 kB │ gzip:   4.23 kB
+../tmp-uppy/nabom-photo-5U2fdY/assets/lib-PimG2YS6.js               53.95 kB │ gzip:  19.19 kB
+../tmp-uppy/nabom-photo-5U2fdY/probe.js                            413.47 kB │ gzip: 128.14 kB
+
+
+[90mstdout[2m | apps/web/test/photo-reduce-browser.test.ts
+[22m[39m✓ built in 2.99s
+
+[90mstdout[2m | apps/web/test/photo-reduce-browser.test.ts[2m > [22m[2mapp.photo.01: a photo is made small on a phone's browser, whatever its size[2m > [22m[2mapp.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes
+[22m[39mreducePhoto 4000x3000: 460 ms, 120113 bytes
+
+[90mstdout[2m | apps/web/test/photo-reduce-browser.test.ts[2m > [22m[2mapp.photo.01: a photo is made small on a phone's browser, whatever its size[2m > [22m[2mapp.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes
+[22m[39mreducePhoto 8160x6120: 533 ms, 105886 bytes
+
+[90mstdout[2m | apps/web/test/photo-reduce-browser.test.ts[2m > [22m[2mapp.photo.01: a photo is made small on a phone's browser, whatever its size[2m > [22m[2mapp.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes
+[22m[39mreducePhoto 12000x9000: 2241 ms, 98792 bytes
+
+ [32m✓[39m apps/web/test/photo-reduce-browser.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 80045[2mms[22m[39m
+   [32m✓[39m app.photo.01: a photo is made small on a phone's browser, whatever its size [2m(7)[22m
+     [33m[2m✓[22m[39m app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes[33m 17664[2mms[22m[39m
+     [33m[2m✓[22m[39m app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so[33m 8016[2mms[22m[39m
+     [33m[2m✓[22m[39m app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type[33m 10438[2mms[22m[39m
+     [33m[2m✓[22m[39m app.photo.01: the worker uses libheif for HEIF brands but not AVIF[33m 7428[2mms[22m[39m
+     [33m[2m✓[22m[39m app.photo.03: a missing decoder asset (codec_module) can be retried[33m 8176[2mms[22m[39m
+     [33m[2m✓[22m[39m app.photo.03: a missing decoder asset (codec_wasm) can be retried[33m 7723[2mms[22m[39m
+     [33m[2m✓[22m[39m app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once[33m 10892[2mms[22m[39m
+   [32m✓[39m app.photo.04: how much of a photo has gone up [2m(1)[22m
+     [33m[2m✓[22m[39m app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server's answer ends the upload[33m 6585[2mms[22m[39m
+ [32m✓[39m apps/web/test/windows-browser.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 21729[2mms[22m[39m
+   [32m✓[39m app.offline.26: windows of one device in a real browser [2m(1)[22m
+     [33m[2m✓[22m[39m app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost[33m 10641[2mms[22m[39m
+(node:2401233) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m apps/web/test/windows-three-browser.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 123048[2mms[22m[39m
+   [32m✓[39m app.offline.27: a window of the device that does not answer [2m(1)[22m
+     [33m[2m✓[22m[39m app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept[33m 16136[2mms[22m[39m
+   [32m✓[39m app.offline.28: a window behind another tab [2m(1)[22m
+     [33m[2m✓[22m[39m app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again[33m 13079[2mms[22m[39m
+   [32m✓[39m app.offline.29: the window that sends and cannot read the store [2m(1)[22m
+     [33m[2m✓[22m[39m app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers[33m 22723[2mms[22m[39m
+   [32m✓[39m app.offline.30: a window of another build [2m(1)[22m
+     [33m[2m✓[22m[39m app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer[33m 14756[2mms[22m[39m
+   [32m✓[39m app.logout.11: signing out while another window of the device does not answer [2m(2)[22m
+     [33m[2m✓[22m[39m app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it[33m 19345[2mms[22m[39m
+     [33m[2m✓[22m[39m app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again[33m 9826[2mms[22m[39m
+   [32m✓[39m app.logout.12: another window of the device is told [2m(1)[22m
+     [33m[2m✓[22m[39m app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device[33m 10920[2mms[22m[39m
+   [32m✓[39m app.offline.31: three windows write at the same time [2m(1)[22m
+     [33m[2m✓[22m[39m app.offline.31: with an old tab holding the old database, the two tabs and the window write at once, one of them sends, and the server has every write once[33m 16255[2mms[22m[39m
+(node:2401785) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [31m❯[39m apps/web/test/photo-strip-browser.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 92355[2mms[22m[39m
+[31m   [31m×[31m app.photo.03: the unreadable photo strip fades in and out without moving the diary[39m[33m 5150[2mms[22m[39m
+[31m   [31m×[31m app.photo.03: a day photo failure leaves the whole list reachable without moving its top[39m[33m 8812[2mms[22m[39m
+   [33m[2m✓[22m[39m app.motion: a decoded thumbnail fades in without moving its photo tile[33m 32567[2mms[22m[39m
+ [32m✓[39m apps/web/test/pwa-logout-browser.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 59855[2mms[22m[39m
+   [32m✓[39m app.pwa.11: signing out leaves the app's own files and its worker [2m(1)[22m
+     [33m[2m✓[22m[39m app.pwa.11: the sign-out's answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in[33m 28784[2mms[22m[39m
+ [31m❯[39m apps/web/test/photo-entry-browser.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 138082[2mms[22m[39m
+[31m   [31m×[31m app.photo.05: the day (0) accepts a photo directly[39m[33m 44357[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the day (-1) accepts a photo directly[33m 18802[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the album defaults to today and accepts a photo for a chosen date[33m 10275[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: a moment card adds directly to that moment’s day[33m 10234[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the photo viewer adds to the day that is being viewed[33m 12134[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the month page also accepts a photo for that month[33m 11625[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.06: a future date cannot take the place of the selected day[33m 13561[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m apps/web/test/photo-entry-browser.test.ts[2m > [22mapp.photo.05: the day (0) accepts a photo directly
+[41m[1m FAIL [22m[49m apps/web/test/photo-strip-browser.test.ts[2m > [22mapp.photo.03: a day photo failure leaves the whole list reachable without moving its top
+[31m[1mError[22m: Inspected target navigated or closed[39m
+[36m [2m❯[22m WebSocket.<anonymous> apps/web/test/support/browser.ts:[2m278:50[22m[39m
+    [90m276|[39m     [35mconst[39m asked [33m=[39m waiting[33m.[39m[35mget[39m(reply[33m.[39mid)[33m;[39m
+    [90m277|[39m     waiting[33m.[39m[35mdelete[39m(reply[33m.[39mid)[33m;[39m
+    [90m278|[39m     if (reply.error !== undefined) asked?.reject(new Error(reply.error…
+    [90m   |[39m                                                  [31m^[39m
+    [90m279|[39m     [35melse[39m asked[33m?.[39m[34mresolve[39m(reply[33m.[39mresult [33m??[39m {})[33m;[39m
+    [90m280|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/test/photo-strip-browser.test.ts[2m > [22mapp.photo.03: the unreadable photo strip fades in and out without moving the diary
+[31m[1mError[22m: Error: photo alert did not finish its transition
+    at waitFor (<anonymous>:16:13)
+    at async <anonymous>:20:19[39m
+[36m [2m❯[22m Object.evaluate apps/web/test/support/browser.ts:[2m365:17[22m[39m
+    [90m363|[39m         }[33m;[39m
+    [90m364|[39m         [35mif[39m (answer[33m.[39mexceptionDetails [33m!==[39m undefined)
+    [90m365|[39m           [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m                 [31m^[39m
+    [90m366|[39m             answer.exceptionDetails.exception?.description ?? answer.e…
+    [90m367|[39m           )[33m;[39m
+[90m [2m❯[22m apps/web/test/photo-strip-browser.test.ts:[2m42:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m25 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 19:35:43
+[2m   Duration [22m 271.75s[2m (tests 98%, import 1%)[22m
+

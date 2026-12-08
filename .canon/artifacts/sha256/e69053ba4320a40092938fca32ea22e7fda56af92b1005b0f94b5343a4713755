@@ -1,0 +1,45 @@
+$ bun tools/check.ts
+
+> typecheck
+$ bun run i18n:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json
+$ bun tools/i18n-check.ts
+i18n:check: the copy compiles and is whole
+packages/adapters/src/sql-d1/weather-store.ts(135,50): suggestion TS377088: This generator applies the same inline `Effect.mapError(...)` to every yielded effect. Keep that `Effect.mapError(...)` inline and hoist it once to the generator result: `Effect.gen(...).pipe(Effect.mapError(...))`, or `Effect.fn(function*(){ ... }, Effect.mapError(...))`. effect(redundantMapError)
+packages/adapters/src/sql-d1/weather-store.ts(162,44): suggestion TS377088: This generator applies the same inline `Effect.mapError(...)` to every yielded effect. Keep that `Effect.mapError(...)` inline and hoist it once to the generator result: `Effect.gen(...).pipe(Effect.mapError(...))`, or `Effect.fn(function*(){ ... }, Effect.mapError(...))`. effect(redundantMapError)
+
+> lint
+$ vp lint --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.4s on 1368 files with 111 rules using 16 threads.
+
+> fmt:check
+$ vp fmt --check
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 588ms on 1438 files using 16 threads.
+
+> check:arch
+$ bun tools/arch-check/main.ts
+check:arch: 1362 source files, 1333 modules cruised, 0 violation(s)
+
+> check:workerd
+$ bun tools/check-workerd.ts
+check:workerd: one miniflare and one workerd are locked
+
+> check:fsd
+$ cd apps/web && ./node_modules/.bin/steiger ./src
+✔ No problems found!
+
+> gen:check
+$ bun tools/gen.ts --check
+
+check:
+  ok       typecheck (10.3s)
+  ok       lint (2.9s)
+  ok       fmt:check (1.0s)
+  ok       check:arch (7.0s)
+  ok       check:workerd (0.1s)
+  ok       check:fsd (3.9s)
+  ok       gen:check (0.7s)
+check: all 7 checks passed

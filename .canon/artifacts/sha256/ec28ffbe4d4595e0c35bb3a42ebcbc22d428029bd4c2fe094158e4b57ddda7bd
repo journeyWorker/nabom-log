@@ -1,0 +1,26 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/scratch/nabom-review-uppy3[39m
+
+(node:2410132) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2410146) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m apps/web/test/photo-strip-browser.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 76291[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: the unreadable photo strip fades in and out without moving the diary[33m 1444[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: a day photo failure leaves the whole list reachable without moving its top[33m 9739[2mms[22m[39m
+   [33m[2m✓[22m[39m app.motion: a decoded thumbnail fades in without moving its photo tile[33m 13407[2mms[22m[39m
+ [32m✓[39m apps/web/test/photo-entry-browser.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 105525[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the day (0) accepts a photo directly[33m 27731[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the day (-1) accepts a photo directly[33m 10264[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the album defaults to today and accepts a photo for a chosen date[33m 12924[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: a moment card adds directly to that moment’s day[33m 7529[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the photo viewer adds to the day that is being viewed[33m 4122[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.05: the month page also accepts a photo for that month[33m 4440[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.06: a future date cannot take the place of the selected day[33m 13642[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 19:45:46
+[2m   Duration [22m 111.78s[2m (tests 98%, import 2%)[22m
+

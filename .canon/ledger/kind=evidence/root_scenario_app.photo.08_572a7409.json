@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T17:29:32.047208Z",
+  "attachments": [
+    {
+      "case": "app.photo.08: all selected photos reach the server before the first response",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/37bf5fc738c4428a7da4cb2512d271059defd5b550ea65fa82a356e31b6a2dde",
+      "sha256": "37bf5fc738c4428a7da4cb2512d271059defd5b550ea65fa82a356e31b6a2dde"
+    }
+  ],
+  "code_tree": "92a6f6c29c1edde84e0afa69e0660364969f3a81",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/37bf5fc738c4428a7da4cb2512d271059defd5b550ea65fa82a356e31b6a2dde"
+  },
+  "evidence_sha": "356dd292e6134b3e0ca4353ed6fa3aa899305430",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 28,
+  "scenario_id": "app.photo.08",
+  "schema": 1,
+  "staging_id": "b7f4a021",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="2" failures="0" errors="0">
+  <testsuite name="apps/web/test/outbox-audit-dom.test.tsx" tests="2" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.39: the files of a photo wait for the attach &gt; app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device" time="0.036833334">
+        </testcase>
+    <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.39: the files of a photo wait for the attach &gt; app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go" time="0.096174291">
+        </testcase>
+  </testsuite>
+</testsuites>

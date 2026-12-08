@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ff.sh <land-branch> [sha]: wait for every check of the open PR land/<land-branch> on journeyWorker/nabom-log, and
-# fast-forward main only when at least one check is reported and every bucket is `pass` or `skipping`.
-# The JSON buckets decide, not the table's display or the exit code alone. Pending checks and transient reads wait.
+# fast-forward main only when `check` and `atip` pass and every other bucket is `pass` or `skipping`.
+# The JSON buckets decide, not the table's display or the exit code alone. Allow six retries for unreported checks.
 # The PR is the open one whose head is the commit: a branch name also names every closed or merged PR that once had it,
 # and `gh pr checks <branch>` falls back to one of those, whose checks are another commit's (PR #43, merged at d87f88db,
 # let bd46e543 onto main with no CI), and `--head` names a fork's PR of the same branch name too (GitHub takes no owner
@@ -30,18 +30,35 @@ hold_head() {
 
 sleep 30
 hold_head
+empty_retries=0
 while :; do
   if ! out=$(gh pr checks "$pr" -R "$repo" --json name,bucket --jq '.[] | [.name, .bucket] | @tsv' 2>&1); then
-    if grep -qiE "$transient" <<<"$out"; then sleep 30; continue; fi
-    echo "NOT-MERGED: $out"
-    exit 1
+    if [[ "$out" == *"no checks reported"* ]]; then
+      out=
+    elif grep -qiE "$transient" <<<"$out"; then
+      sleep 30
+      continue
+    else
+      echo "NOT-MERGED: $out"
+      exit 1
+    fi
   fi
-  seen=false pending=false failed=false dispatch=false
+  if [ -z "$out" ]; then
+    if [ "$empty_retries" -ge 6 ]; then echo "NOT-MERGED: no checks reported"; exit 1; fi
+    empty_retries=$((empty_retries + 1))
+    sleep 30
+    continue
+  fi
+  check_passed=false atip_passed=false pending=false failed=false dispatch=false
   while IFS=$'\t' read -r name bucket; do
     [ -n "$name" ] || continue
-    seen=true
     case "$bucket" in
-      pass) ;;
+      pass)
+        case "$name" in
+          check) check_passed=true ;;
+          atip) atip_passed=true ;;
+        esac
+        ;;
       skipping) if [ "$name" != main-failed ]; then dispatch=true; fi ;;
       pending) pending=true ;;
       fail | cancel) failed=true ;;
@@ -52,7 +69,7 @@ while :; do
   break
 done
 awk -F'\t' 'NF>=2{print $1" "$2}' <<<"$out"
-if [ "$seen" = true ] && [ "$failed" = false ]; then
+if [ "$check_passed" = true ] && [ "$atip_passed" = true ] && [ "$failed" = false ]; then
   # a push to the branch while the checks ran makes them another commit's
   hold_head
   git fetch -q public

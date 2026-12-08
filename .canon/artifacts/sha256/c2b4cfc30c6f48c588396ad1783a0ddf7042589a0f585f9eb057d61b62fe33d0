@@ -1,0 +1,7 @@
+sandbox, fresh clone at 8126806 (bun install --frozen-lockfile ok, no vite cache), full Chromium 156
+browser files, all six, one run: 6 files / 28 tests passed (h4-browser.log): photo-reduce 8, photo-strip 3, photo-entry 7, windows 1, windows-three 8, pwa-logout 1
+round 2 at ecae9544 with the same cold start: photo-strip and photo-entry failed 2 of 2 files
+DOM: 21 files passed, 1 failed (legacy-held app.offline.18); paired alone: main 814d3ce9 fails then passes, head passes 2 of 2 (p4-*.log)
+bun run check: 7 of 7 ok
+bundle (bun run build): head JS 2,954,880 raw / 975,268 gzip, main 814d3ce9 2,827,028 / 931,422; reduce.worker 377,900/115,104 -> 437,668/134,139; precache 4,958.65 -> 5,076.93 KiB
+package.json vs main 814d3ce9: only @uppy/core, @uppy/xhr-upload, exifreader added and libheif-js ^1.23.7; catalog ranges, overrides and the rest identical. bun.lock vs main: only uppy, exifreader, libheif-js and their dependencies, nanoid 6.0.2 with postcss/nanoid pinned 3.3.20

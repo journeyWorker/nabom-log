@@ -1,0 +1,79 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/h4-check.log",
+      "sha256": "a74a0554a92203175fab48613599841582048373a6bab3d97d3c4dd86ef172bc"
+    },
+    {
+      "path": "review-scratch/h4-dom.log",
+      "sha256": "0e6338d257f5fba7a86068efa85fdf211e36e0b8b2227922e68ec83f33fdd6d6"
+    },
+    {
+      "path": "review-scratch/h4-browser.log",
+      "sha256": "7d7b82f0a67fd4ccd191f8d874b03c02b7f445b225f98a6974f9baee7c100a7a"
+    },
+    {
+      "path": "review-scratch/cold-cache-round3.txt",
+      "sha256": "c2b4cfc30c6f48c588396ad1783a0ddf7042589a0f585f9eb057d61b62fe33d0"
+    },
+    {
+      "path": "review-scratch/p4-nabom-review-uppy4-1.log",
+      "sha256": "6ef0e62c7ebfdea41bb8a33382319a1a5a3fd1d131c229bad604ac54dcc14994"
+    },
+    {
+      "path": "review-scratch/p4-nabom-review-uppy-main4-1.log",
+      "sha256": "6b3b7e3fc3364326a6deeb9132ab7c375f7fea91b91dd12c282765765f336e7f"
+    },
+    {
+      "path": "review-scratch/uppy4-sizes-head.txt",
+      "sha256": "63bdaff6d1b5529818d91f391b5bedd226925e434d6b12596de78bd2d3225cd6"
+    },
+    {
+      "path": "review-scratch/uppy4-sizes-base.txt",
+      "sha256": "23880c3963c73c62efa4af550942938c3551dbae82ff4d57c22edd2290024279"
+    }
+  ],
+  "at": "2026-12-08T20:16:24.494071Z",
+  "code_tree": "69450d77556bee3fa65546bef1a68c5659fd1756",
+  "kind": "review",
+  "pin": "8126806447649874a019cd9ebf0c2d95f97ebaf4",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_module) can be retried",
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_wasm) can be retried",
+          "junit:app.photo.03: a day photo failure leaves the whole list reachable without moving its top",
+          "junit:app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on",
+          "junit:app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can",
+          "junit:app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same",
+          "junit:app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it",
+          "junit:app.photo.03: the unreadable photo strip fades in and out without moving the diary",
+          "junit:app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry",
+          "junit:app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "d291860cf31cf2fd6450f80f9ba3b6dfc534af819314faf443009ac16ae1b2cc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M9BMSPXE07VDDRXBZ2H6WJFK",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

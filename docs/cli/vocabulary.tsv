@@ -1,0 +1,54 @@
+--after	SEQ	Last observed journal position
+--category	CATEGORY	Plan category
+--color	COLOR	Record color
+--commit	-	Apply a reviewed preview
+--confirm-other-account	-	Allow import from another account
+--confirmation	CONFIRMATION	Explicit import confirmation
+--correction	-	Correct an existing record
+--cursor	CURSOR	Page continuation token
+--day-start	DAY_START	Hour that begins a day
+--days	DAYS	Days of the week
+--emoji	EMOJI	Custom emotion symbol
+--emotion	EMOTION	Emotion identifier
+--end	END	End of a range
+--error	CODE	Error code to describe
+--errors	-	List error codes
+--filter	JSON	Collection filter
+--from	FROM	Start of a range
+--full	-	Include the full guide
+--home-region	HOME_REGION	Weather region
+--id	ID	Record identifier
+--include	RELATION	Relation to expand
+--json	-	Emit the JSON report
+--limit	N	Page size
+--list	LIST	List identifier
+--memo	MEMO	Record note
+--name	NAME	Display name
+--new	ID	New record identifier
+--on	DAY	Placement day
+--on	ON	Occurrence day
+--operation	KEY	Idempotency key
+--order	ORDER	Record ordering
+--outdoor	-	Mark an outdoor plan
+--parent	JSON	Parent reference
+--place	JSON	Place reference
+--placement	JSON	Placement to set
+--plan-digest	PLAN_DIGEST	Digest of the reviewed preview
+--review-on	REVIEW_ON	Date to review a rest period
+--routine	ROUTINE	Routine identifier
+--routines	ROUTINES	Routine identifiers
+--rrule	RRULE	Recurrence rule
+--schemas	-	Include command schemas
+--scope	SCOPE	Affected recurrence range
+--series	SERIES	Series identifier
+--someday	-	Place without a scheduled day
+--sort	JSON	Collection sort order
+--start	START	Start of a range
+--text	TEXT	Record text
+--title	TITLE	Plan title
+--to	JSON	Destination placement
+--to	TO	End of a range
+--today	DAY	Current day override
+--warning	CODE	Warning code to describe
+--warnings	-	List warning codes
+--when	JSON	Schedule timing

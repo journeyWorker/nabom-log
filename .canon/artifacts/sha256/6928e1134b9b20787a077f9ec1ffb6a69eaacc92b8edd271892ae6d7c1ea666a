@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="10" failures="0" errors="0" skipped="0"><testsuite name="apps/web/test/photo-pick-dom.test.tsx" tests="5" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry" time="1.232275667">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same" time="1.251537209">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on" time="1.182234875">
+            <system-err>
+[Uppy] [02:49:40] the body is not multipart/form-data
+[Uppy] [02:49:40] the body is not multipart/form-data
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can" time="1.390000083">
+            <system-err>
+[Uppy] [02:49:41] unreachable
+[Uppy] [02:49:41] unreachable
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader" time="1.16893525">
+        </testcase>
+        </testsuite><testsuite name="apps/web/test/update-guard-dom.test.tsx" tests="1" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it" time="1.373157416">
+        </testcase>
+        </testsuite><testsuite name="apps/web/test/photo-strip-browser.test.ts" tests="2" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.photo.03: the unreadable photo strip fades in and out without moving the diary" time="4.015545306">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.photo.03: a day photo failure leaves the whole list reachable without moving its top" time="27.06482348">
+        </testcase>
+        </testsuite><testsuite name="apps/web/test/photo-reduce-browser.test.ts" tests="2" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone's browser, whatever its size &gt; app.photo.03: a missing decoder asset (codec_module) can be retried" time="22.227525064">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone's browser, whatever its size &gt; app.photo.03: a missing decoder asset (codec_wasm) can be retried" time="22.506741781">
+        </testcase>
+        </testsuite></testsuites>

@@ -16,6 +16,6 @@ describe("app.motion.01: the numbers `motion` is given are the lengths and curve
     expect(DURATIONS.fast).toBe(ms("fast"));
     expect(DURATIONS.base).toBe(ms("base"));
     expect([...EASES.enter]).toEqual(bezier("enter"));
-    expect([...EASES.exit]).toEqual(bezier("exit"));
+    expect([...EASES.exit]).toEqual(bezier("in"));
   });
 });

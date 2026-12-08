@@ -5,7 +5,7 @@
  */
 import { PHOTO_MAX_BYTES, THUMBNAIL_MAX_BYTES } from "@nabom/domain";
 import { createReader, tagFilter } from "exifreader/core";
-import { heic, jpeg, png, webp } from "exifreader/formats";
+import { jpeg, png, webp } from "exifreader/formats";
 import { Orientation } from "exifreader/tags/exif";
 import {
   assertServerJpeg,
@@ -33,7 +33,7 @@ type PhotoFormat = NonNullable<PhotoProcessingFailure["format"]>;
 
 const HEADER_BYTES = 512 * 1024;
 
-const reader = createReader({ formats: [jpeg, png, webp, heic], tags: [Orientation], tagFilter });
+const reader = createReader({ formats: [jpeg, png, webp], tags: [Orientation], tagFilter });
 
 const HEIF_BRANDS: Readonly<Record<string, true>> = {
   heic: true,
@@ -77,7 +77,7 @@ interface PhotoHeader {
 }
 
 const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
-  const heif = isHeif(header);
+  if (isHeif(header)) return { format: "heif" };
   try {
     const { file, exif, png, riff } = await reader.load(header, {
       expanded: true,
@@ -89,11 +89,7 @@ const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
       },
     });
     const kind = file?.FileType?.value;
-    const format = heif
-      ? "heif"
-      : kind === "jpeg" || kind === "png" || kind === "webp"
-        ? kind
-        : "unknown";
+    const format = kind === "jpeg" || kind === "png" || kind === "webp" ? kind : "unknown";
     const width =
       file?.["Image Width"]?.value ?? png?.["Image Width"]?.value ?? riff?.ImageWidth?.value;
     const height =
@@ -107,8 +103,8 @@ const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
         : undefined;
     return { format, size };
   } catch {
-    // A truncated metadata block gives no dimensions. The container brand still chooses the decoder.
-    return { format: heif ? "heif" : "unknown" };
+    // Truncated or unsupported metadata gives no dimensions; the browser still validates the pixels.
+    return { format: "unknown" };
   }
 };
 

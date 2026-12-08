@@ -1,6 +1,6 @@
 # 0011. 프런트의 구조와 상태 경계
 
-상태: 제안. 2026-12-09에 결정 6과 10을 D141에 맞춰 고쳤다. vivid-ui를 쓰지 않던 결정을 바꿔, 공개 패키지 발행 전에는 역할 이름과 규칙을 먼저 따르고 발행 후에는 화면과 동작이 같은 부품부터 채택한다.
+상태: 제안. 2026-12-09에 결정 6과 10을 D141에 맞춰 고쳤다. 이번 변경은 vivid 역할 이름을 준비하는 범위다. 공개 패키지를 설치하기 전까지 디자인 적합성 감사 항목은 남는다.
 
 ## 맥락
 
@@ -30,7 +30,7 @@ journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있
 3. **zustand store는 `shared/prefs`에만 있다.** setter는 동기이고 persist key에 버전이 있다. features와 entities는 hook으로만 읽는다.
 4. **jotai atom은 `<slice>/model`에만 있다.** 전역 store를 쓰지 않고 화면의 `Provider` 안에서 산다. 화면이 닫히면 사라진다.
 5. **route는 파일 기반이다.** search는 contract의 Schema로 검증한다. decode되지 않는 값은 버린다.
-6. **화면은 `shared/ui`의 상호작용 부품을 조합한다.** 공개 npm에 `@journeyworker/vivid-ui`가 발행되고 공개 CI의 고정 버전 설치가 가능해지면, 전후 화면과 포커스·키보드·누름·오버레이 동작이 같은 기본 부품부터 그 패키지로 옮긴다. 그전에는 기존 부품을 유지한다. 페이지에서 네이티브 상호작용 요소와 `onClick`을 직접 쓰지 않는 규칙은 `interaction-via-shared-ui`로 검사한다.
+6. **화면은 `shared/ui`의 상호작용 부품을 조합한다.** 공개 npm에 `@journeykit/vivid-ui`가 발행되면 나봄로그에 설치하고 공개 CI에서 고정 버전이 설치되는지 확인한다. 그전에는 기존 부품을 유지한다. 역할 이름 변경만으로 디자인 적합성 감사 항목을 닫지 않는다. 페이지에서 네이티브 상호작용 요소와 `onClick`을 직접 쓰지 않는 규칙은 `interaction-via-shared-ui`로 검사한다.
 7. **움직임은 `shared/ui/motion`의 이름 있는 primitive로만 쓴다.** 스티커 붙기, 화살표 그리기, sheet spring. `motion/react`를 다른 곳에서 import하지 않는다. `useReducedMotion`을 따른다. 움직임은 상태를 갖지 않고 입력을 막지 않는다.
 8. **문구는 `apps/web/messages/ko/`의 JSON에만 있고 Paraglide JS가 컴파일한 메시지 함수로 읽는다.** 승상이 문구를 나중에 바꾸기 쉽게 i18n 도구로 관리하라고 했다("그.. text 문구들 나중에 바꾸기 쉽게 paraglide js 인가 그 i18n 툴 써서 관리하자", 2026-11-27). 이 ADR의 앞 판은 Paraglide를 정했고, 구현이 한때 자체 `t()`로 바꿨다가 이 결정으로 되돌렸다.
    - 카탈로그는 `apps/web/messages/ko/<group>.json`이고 한국어 하나다. 키는 평평한 snake_case이고 파일 이름으로 시작한다(`day.json`의 `day_add`). 매개변수는 `{name}`이다. 파일 목록은 `apps/web/project.inlang/settings.json`에 있고, 컴파일 옵션은 `project.inlang/paraglide.config.ts`에 있다.
@@ -52,7 +52,7 @@ journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있
 
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
-| 사내 배포판 `@vivid/ui`를 공개 앱에 바로 추가 | 안 씀 | 4.59.1의 사내 레지스트리에는 GitHub 호스팅 runner에서 접근할 수 없다 | 공개 npm의 `@journeyworker/vivid-ui` 발행(단두대 #437·#438)과 기존 화면·동작 비교 통과 |
+| 사내 배포판 `@vivid/ui`를 공개 앱에 바로 추가 | 안 씀 | 4.59.1의 사내 레지스트리에는 GitHub 호스팅 runner에서 접근할 수 없다 | 공개 npm의 `@journeykit/vivid-ui` 발행(단두대 #522) 후 설치 |
 | shadcn(Radix)의 component를 모양까지 가져옴 | 안 씀 | 웹 대시보드처럼 보인다(같은 결정). component를 우리 소스로 두는 방식만 같다 | — |
 | zustand 하나로 초안까지 | 안 씀 | 전역 store에 화면의 순간 값이 쌓인다. sprix가 그것을 막으려고 폴더에 가뒀다 | — |
 | jotai 하나로 설정까지 | 안 씀 | sprix의 선례가 zustand다. journey가 둘 다 지정했다 | — |

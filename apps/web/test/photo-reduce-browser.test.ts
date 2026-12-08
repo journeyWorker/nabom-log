@@ -147,6 +147,30 @@ describe("app.photo.01: a photo is made small on a phone's browser, whatever its
     });
   }, 60_000);
 
+  test("app.photo.01: the worker uses libheif for HEIF brands but not AVIF", async () => {
+    await withPage(async (tab) => {
+      for (const [major, compatible, usesHeif] of [
+        ["heic", [], true],
+        ["heix", [], true],
+        ["mif1", ["heic"], true],
+        ["msf1", [], true],
+        ["isom", ["heic"], true],
+        ["avif", ["heic"], false],
+        ["mif1", ["avif"], false],
+        ["mif1", ["avis"], false],
+      ] as const) {
+        const read = await tab.evaluate(
+          `probe.reduceBrand(${JSON.stringify(major)}, ${JSON.stringify(compatible)})`,
+        );
+        expect(read, `${major} / ${compatible.join(", ")}`).toMatchObject(
+          usesHeif
+            ? { ok: false, stage: "codec_module" }
+            : { ok: false, stage: "decode", why: "format" },
+        );
+      }
+    }, /^\/assets\/libheif[^/]*\.js$/);
+  }, 60_000);
+
   test.each([
     { asset: /^\/assets\/libheif[^/]*\.js$/, stage: "codec_module" },
     { asset: /^\/assets\/libheif[^/]*\.wasm$/, stage: "codec_wasm" },

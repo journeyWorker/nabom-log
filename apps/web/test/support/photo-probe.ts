@@ -174,6 +174,20 @@ export const probe = {
         : { ok: false, why: String(error) };
     }
   },
+  reduceBrand: async (major: string, compatible: ReadonlyArray<string>) => {
+    const bytes = new Uint8Array(16 + compatible.length * 4);
+    new DataView(bytes.buffer).setUint32(0, bytes.length);
+    const encoder = new TextEncoder();
+    bytes.set(encoder.encode(`ftyp${major}`), 4);
+    bytes.set(encoder.encode(compatible.join("")), 16);
+    try {
+      await reducePhoto(new Blob([bytes]));
+      return { ok: true };
+    } catch (error) {
+      if (!(error instanceof PhotoUnreadable)) throw error;
+      return { ok: false, stage: error.failure?.stage, why: error.why };
+    }
+  },
   reduceGarbage: async () => {
     const began = performance.now();
     try {

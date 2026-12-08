@@ -106,3 +106,14 @@ Feature: app photo
     When 앱을 종료하고 다시 연다
     Then 다른 계정에서는 대기 사진이 보이지 않고 전송되지 않는다
     And 고른 계정으로 다시 열고 연결하면 각 사진이 원래 날짜에 한 번씩 붙는다
+
+  # canon: {"schema":1,"at":"2026-12-08T19:18:46Z","actor":{"agent_id":"uppy-migrate","role":"implementer","session_id":"uppy-migrate"}}
+  @subject:record
+  @case:failure
+  @flow:photo-upload-batch.F1
+  @app.photo.11
+  Scenario: 사진 네 장 중 두 장을 줄인 뒤 다른 날로 가면 줄인 두 장만 고른 날에 붙는다
+    Given 한 날에서 고른 사진 네 장 중 두 장을 줄였다
+    When 나머지 사진을 줄이는 중에 다른 날로 간다
+    Then 줄인 두 장은 처음 고른 날에 한 번씩 붙는다
+    And 다른 날에는 붙지 않는다

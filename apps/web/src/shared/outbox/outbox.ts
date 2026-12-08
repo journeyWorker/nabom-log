@@ -370,7 +370,7 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
       photos = await answered(owner, Promise.all(batch.map((row) => waitingPhoto(store, row))));
       if (openStoreOf(owner) === undefined) return "signed-out";
       const transfers = await Promise.allSettled(
-        photos.map((photo) => (photo === undefined ? undefined : transferPhoto(photo))),
+        photos.map((photo) => (photo === undefined ? Promise.resolve() : transferPhoto(photo))),
       );
       for (const [index, row] of batch.entries()) {
         if (openStoreOf(owner) === undefined) return "signed-out";

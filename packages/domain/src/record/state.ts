@@ -104,7 +104,7 @@ export const isReplacedBuiltin = (
   const name = emotion.name.normalize();
   for (const entry of catalog) {
     if (
-      entry.face === "emoji" &&
+      !DEFAULT_EMOTION_MAP.has(entry.id) &&
       !entry.hidden &&
       entry.deleted !== true &&
       entry.name.normalize() === name

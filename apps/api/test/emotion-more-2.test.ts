@@ -198,6 +198,11 @@ test("record.emotions.45: a hidden same-named emotion keeps the old day but does
   expect(
     (await as(api, p.cookie).write("POST", `/v1/emotions/${own}/hide`, { today: TODAY })).status,
   ).toBe(200);
+  const edited = await as(api, p.cookie).write("PATCH", `/v1/emotions/${builtin(18)}`, {
+    emoji: "🫠",
+    today: TODAY,
+  });
+  expect(edited.body.data).toMatchObject({ face: "emoji", name: "답답함" });
   expect((await mood(api, p, TODAY, builtin(18))).status).toBe(200);
   expect((await daysOf(api, p)).find((day) => day.day === PAST)?.mood).toBe(own);
   expect((await emotionsOf(api, p)).find((each) => each.id === own)).toMatchObject({

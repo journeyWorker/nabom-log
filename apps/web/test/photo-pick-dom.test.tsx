@@ -7,7 +7,7 @@ import { fireEvent } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
+import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import { ok } from "../mocks/envelope.ts";
 import {
@@ -16,6 +16,7 @@ import {
   mockState,
   goOffline,
   goOnline,
+  goTo,
   openApp,
   screen,
   serverBackToMock,
@@ -358,4 +359,38 @@ test("app.photo.10: reopening the app restores waiting photos only for the accou
     expect(mockState().record.photos.map(({ day }) => day)).toEqual([todayOf(), todayOf()]),
   );
   expect(mockState().record.uploads).toHaveLength(2);
+});
+
+test("app.photo.11: leaving during reduction keeps only the two photos already reduced", async () => {
+  const day = todayOf();
+  const otherDay = addDays(day, -1);
+  const nextReduction = Promise.withResolvers<void>();
+  const reduced = { image: jpeg(), thumbnail: jpeg() };
+  reduce.next
+    .mockResolvedValueOnce(reduced)
+    .mockResolvedValueOnce(reduced)
+    .mockImplementationOnce(
+      (_file: Blob, signal: AbortSignal) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+          nextReduction.resolve();
+        }),
+    );
+
+  await pickOnDiary(
+    [picture("a.jpg"), picture("b.jpg"), picture("c.jpg"), picture("d.jpg")],
+    acceptPhotoUpload,
+  );
+  await nextReduction.promise;
+  try {
+    expect(await waitingWrites()).toHaveLength(2);
+  } finally {
+    await goTo(`/day/${otherDay}/review`);
+  }
+
+  await waitFor(() =>
+    expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day]),
+  );
+  expect(mockState().record.uploads).toHaveLength(2);
+  expect(reduce.next).toHaveBeenCalledTimes(3);
 });

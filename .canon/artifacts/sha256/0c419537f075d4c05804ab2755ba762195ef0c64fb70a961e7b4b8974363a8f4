@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="18" failures="2" errors="0" time="224.443119383">
+    <testsuite name="apps/web/test/photo-entry-browser.test.ts" timestamp="2026-12-08T16:15:27.953Z" hostname="forca-pelago-66cd39de" tests="7" failures="2" errors="0" skipped="0" time="192.294194784">
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (0) accepts a photo directly" time="30.054462118">
+            <failure message="Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;." type="TestTimeoutError">
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;.
+ ❯ apps/web/test/photo-entry-browser.test.ts:78:19
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (-1) accepts a photo directly" time="24.755315109">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the album defaults to today and accepts a photo for a chosen date" time="23.147022266">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: a moment card adds directly to that moment’s day" time="11.465278761">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the photo viewer adds to the day that is being viewed" time="29.452769967">
+            <failure message="Error: never true: Array.from(document.querySelectorAll(&quot;[data-slot=image-viewer] button&quot;)).find((button) =&gt; !button.closest(&apos;[inert]&apos;) &amp;&amp; (button.getAttribute(&apos;aria-label&apos;) ?? button.textContent.trim()) === &quot;다음 사진&quot;) !== undefined
+    at ask (&lt;anonymous&gt;:1:387)" type="Error">
+Error: Error: never true: Array.from(document.querySelectorAll(&quot;[data-slot=image-viewer] button&quot;)).find((button) =&gt; !button.closest(&apos;[inert]&apos;) &amp;&amp; (button.getAttribute(&apos;aria-label&apos;) ?? button.textContent.trim()) === &quot;다음 사진&quot;) !== undefined
+    at ask (&lt;anonymous&gt;:1:387)
+ ❯ Object.evaluate apps/web/test/support/browser.ts:365:17
+ ❯ press apps/web/test/photo-entry-browser.test.ts:24:3
+ ❯ seePhoto apps/web/test/photo-entry-browser.test.ts:66:44
+ ❯ apps/web/test/photo-entry-browser.test.ts:121:3
+            </failure>
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the month page also accepts a photo for that month" time="15.620825664">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.06: a future date cannot take the place of the selected day" time="22.298148415">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-pick-dom.test.tsx" timestamp="2026-12-08T16:15:27.993Z" hostname="forca-pelago-66cd39de" tests="11" failures="0" errors="0" skipped="9" time="32.148924599">
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.01: the picker accepts a camera image outside the old MIME allowlist" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.review.22: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.07: a lost photo selection can be picked again without attaching the other photo twice" time="27.562420626">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.07: later picks still attach when the provider drops the file during the first reduction" time="4.554948183">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="the head counts a photo once its upload has failed" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

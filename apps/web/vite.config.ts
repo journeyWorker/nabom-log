@@ -121,7 +121,14 @@ export default defineConfig({
   worker: { format: "es" },
   // The dev scanner skips workers and lazy chunks. Resolve these before a running page needs them.
   optimizeDeps: {
-    include: ["@uppy/core", "@uppy/xhr-upload", "exifreader", "libheif-js/libheif-wasm/libheif.js"],
+    include: [
+      "@uppy/core",
+      "@uppy/xhr-upload",
+      "exifreader/core",
+      "exifreader/formats",
+      "exifreader/tags/exif",
+      "libheif-js/libheif-wasm/libheif.js",
+    ],
   },
   define: {
     "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(posthog?.key ?? ""),

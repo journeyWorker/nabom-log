@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfCI",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-08T16:55:55.191661Z",
+  "change_id": "conf-ci-deps",
+  "code_tree": "7fe28cc4d0a535b4087f08b8fe3cee8454c29062",
+  "disposition": "open",
+  "file_ref": "tools/pr/ff.sh:39-56",
+  "introduced_by": "be4ae78756e8bb87f8526768796b744d86bcc3cb",
+  "kind": "finding",
+  "reviewed_sha": "c637c21e8c3030ab7da450209b19e3275d27338a",
+  "reviewer": "ReviewConfCI",
+  "round": 1,
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "[ff.sh gate] tools/pr/ff.sh fast-forwards main when every bucket is pass or skipping and no bucket is pass: the old rule required at least one pass, the new rule dropped it and tools/test/pr-land.test.ts:208 pins it. A stub run with only skipping checks (web-dawn, e2e, main-failed) prints FF-PUSHED and main moves to the PR head with no check having run (CLAUDE.md: ff.sh passes only when every check is pass; PR #43 landed bd46e543 with no CI). Fix: count pass buckets and require passed=true (ideally check and atip by name); flip the test to expect NOT-MERGED. Verified: the 3-line patch fails neither of the 6 other gate cases and blocks both skipping-only cases.",
+  "worktree_dirty": false
+}

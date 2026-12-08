@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T20:01:18.831781Z",
+  "attachments": [
+    {
+      "case": "app.photo.06: a future date cannot take the place of the selected day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf",
+      "sha256": "0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+    }
+  ],
+  "code_tree": "751d9b27d818922a58881e09fab25d0fe4d4f45d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/0e182298961b56cfb5243105692339165116a268d162e02b7f8b21734b492bbf"
+  },
+  "evidence_sha": "64937b2d96b71ef48f8945db6816d18d1995a8c1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 52,
+  "scenario_id": "app.photo.06",
+  "schema": 1,
+  "staging_id": "dce8b700",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

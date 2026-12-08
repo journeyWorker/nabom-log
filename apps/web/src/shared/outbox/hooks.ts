@@ -1,14 +1,9 @@
 import type { QueryKey } from "@tanstack/react-query";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
-import {
-  deviceStore,
-  type OutboxRow,
-  type PhotoMeta,
-  type PhotoRow,
-  type RejectedRow,
-} from "./db.ts";
+import { deviceStore, type OutboxRow, type PhotoMeta, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
+import { photoBlob } from "./photos.ts";
 import { useSettlingRows } from "./settling.ts";
 import { useHidden } from "./visibility.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
@@ -106,8 +101,8 @@ export type RecordLists =
       readonly pending: ReadonlyArray<OutboxRow>;
       /** Refused by the server, the latest refusal first. */
       readonly rejected: ReadonlyArray<RejectedRow>;
-      /** The files of the photos waiting, by photo id (a small picture on the line). */
-      readonly photos: ReadonlyMap<string, PhotoRow>;
+      /** The thumbnails of the photos waiting, by photo id (a small picture on the line). */
+      readonly thumbnails: ReadonlyMap<string, Blob>;
     };
 
 /**
@@ -155,7 +150,7 @@ export const useRecordLists = (owner: string | undefined, attempt: number): Reco
           status: "ready",
           pending,
           rejected,
-          photos: new Map(photos.map((photo) => [photo.id, photo])),
+          thumbnails: new Map(photos.map(({ id, thumbnail }) => [id, photoBlob(thumbnail)])),
         };
       } catch {
         drawn.current = { status: "unreadable" };

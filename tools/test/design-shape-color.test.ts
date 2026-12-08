@@ -235,6 +235,6 @@ test("a removed token cannot leave a time-grid inset or a status colour without 
     { path, line: 2, message: expect.stringContaining("inset-x-margin") },
     { path, line: 3, message: expect.stringContaining("bg-notice") },
     { path, line: 4, message: expect.stringContaining("bg-stage-overlay") },
-    { path, line: 5, message: expect.stringContaining("--spacing-margin") },
+    { path, line: 5, message: expect.stringContaining("--space-margin") },
   ]);
 });

@@ -197,6 +197,7 @@
   --color-control-outline: var(--control-outline);
   --color-primary-text: var(--primary-text);
   --color-primary-mark: var(--primary-mark);
+  --spacing-margin: var(--space-margin);
   /* the radius scale of shadcn derives from `--radius`, as shadcn writes it; the received files read it */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -241,7 +242,7 @@
   --spacing-face-cell: 20px;
   --spacing-row: 48px;
   --spacing-hour: 56px;
-  --spacing-margin: 16px;
+  --space-margin: 16px;
   --spacing-appbar: 56px;
   --spacing-tabbar: 64px;
   /* from 600px a tab's head stands this far under the window's top, on every tab (the shell keeps it; a screen of columns counts it out of its height) */
@@ -261,7 +262,7 @@
   /* a surface is flat and parted by a line; a shadow is for what floats. The ink is stone-950. */
   --shadow-raised: 0 1px 2px color-mix(in oklch, var(--stone-950) 10%, transparent);
   --shadow-overlay: 0 4px 16px color-mix(in oklch, var(--stone-950) 14%, transparent);
-  --shadow-modal: 0 12px 32px color-mix(in oklch, var(--stone-950) 20%, transparent);
+  --shadow-xl: 0 12px 32px color-mix(in oklch, var(--stone-950) 20%, transparent);
   /* motion: one length for a press, a change of state, an entrance, a change of height, one act of a moment */
   --motion-enter: 200ms;
   --motion-exit: 150ms;
@@ -272,7 +273,7 @@
   --transition-duration-slow: 300ms;
   --transition-duration-moment: 600ms;
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
   /* what loops while something is waited for (Avara's `skeleton` and `live-pulse-pill`): the light that crosses a skeleton, and the ring that spreads from the status while writes go up. Reduced motion draws neither (the callers hide them) */
   --animate-shimmer: shimmer 1.5s linear infinite;
   --animate-ripple: ripple 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;

@@ -268,7 +268,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 |---|---|---|
 | `shadow-raised` | `0 1px 2px ink/10%` | 붙은 스티커(줄의 표시) |
 | `shadow-overlay` | `0 4px 16px ink/14%` | 토스트 |
-| `shadow-modal` | `0 12px 32px ink/20%` | 정의만 있다. 쓰는 곳이 없다 |
+| `shadow-xl` | `0 12px 32px ink/20%` | 대화상자. vivid 역할 이름에 나봄로그 값을 쓴다 |
 
 ## 모션 길이
 
@@ -279,11 +279,11 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `duration-base` | 200ms | 들어옴, 시트, 층, 페이지 |
 | `duration-slow` | 300ms | 높이·자리 바뀜 |
 | `duration-moment` | 600ms | 순간 한 동작 |
-| `--motion-enter` | 200ms | 페이지 전환 길이. vivid 역할 이름을 쓰고 기본값 250ms 대신 나봄로그의 200ms를 유지한다 |
+| `--motion-enter` | 200ms | 페이지 전환 길이. vivid 구현의 토큰이지만 DTCG ledger에는 없다 |
 | `--motion-exit` | 150ms | 떠나는 페이지의 페이드 |
 | `--motion-fade` | 150ms | 이동을 줄인 페이지와 오버레이의 페이드 |
 | `ease-enter` | `cubic-bezier(0.2, 0, 0, 1)` | 들어옴 |
-| `ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | 나감 |
+| `ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | 나감 |
 
 스프링은 `motion`이 숫자로 받으므로 `shared/ui/motion/tokens.ts`의 `SPRINGS`(`press`, `settle`, `pop`)에 있다. 값은 기기에서 맞출 시작값이다. 넘치는 `pop`은 스티커 붙기 같은 순간만 쓴다. 규칙과 이름 있는 움직임은 [motion.md](motion.md)에 있다.
 

@@ -27,7 +27,7 @@ import { panelClass } from "./panel.ts";
 const DIALOG_BACKDROP =
   "two:fixed two:inset-0 expanded:left-rail two:pl-0 two:z-40 two:flex two:items-center two:justify-center two:bg-stage-overlay two:has-[[data-scrim]]:bg-transparent";
 const DIALOG_PANEL =
-  "two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-modal two:ring-1 two:ring-modal-edge";
+  "two:min-h-0 two:w-[560px] two:max-h-[80dvh] two:max-w-[560px] two:overflow-y-auto two:rounded-sheet two:bg-background two:pb-0 two:shadow-xl two:ring-1 two:ring-modal-edge";
 
 /**
  * A dialog is left with Esc, back to where it was opened from (the first screen of the tab that stands when there is

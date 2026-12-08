@@ -116,7 +116,7 @@ export const kinds = (runs: ReadonlyArray<Run>): ReadonlyArray<string> =>
 /** As the page draws it, and on a runner whose first frame comes 300ms late. */
 export const LATE = [0, 300] as const;
 
-/** `ease-enter` and `ease-exit` (tokens.css) as an animation reports them. */
+/** `ease-enter` and `ease-in` (tokens.css) as an animation reports them. */
 export const ENTER = "cubic-bezier(0.2, 0, 0, 1)";
 export const EXIT = "cubic-bezier(0.4, 0, 1, 1)";
 

@@ -240,7 +240,7 @@ export function MonthPageLayer({
         if (!next) onClose();
       }}
       aria-label={m.growth_month_page_title({ month: partsOf(`${month}-01`).month })}
-      className="h-dvh w-full overflow-y-auto overscroll-contain bg-background outline-none [scroll-padding-top:calc(var(--spacing-appbar)+env(safe-area-inset-top)+var(--spacing-margin))]"
+      className="h-dvh w-full overflow-y-auto overscroll-contain bg-background outline-none [scroll-padding-top:calc(var(--spacing-appbar)+env(safe-area-inset-top)+var(--space-margin))]"
     >
       <div className="mx-auto min-h-dvh max-w-md outline-none">
         <MonthPage month={month} counts={counts} doneStickers={doneStickers} onClose={onClose} />

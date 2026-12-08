@@ -93,6 +93,7 @@ export const noRetiredToken: ArchRule = scan(
     if (retired === null) return undefined;
     const use = retired[0].replace(/^var\(\s*/, "");
     const replacement = use
+      .replace(/^--spacing-page$/, "--space-margin")
       .replace(/page$/, "margin")
       .replace(/info(?=-|$)/, "notice")
       .replace(/scrim$/, "stage-overlay");

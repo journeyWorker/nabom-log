@@ -144,7 +144,6 @@ jobs:
         with:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps webkit
       # the runner's own Google Chrome (/usr/bin/google-chrome, found by apps/web/test/support/browser.ts); one file at a
       # time: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the first (the
       # tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)

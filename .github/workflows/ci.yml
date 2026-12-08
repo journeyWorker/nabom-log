@@ -37,15 +37,29 @@ jobs:
     timeout-minutes: 30
     steps:
       # the whole history of the branch: the step "Seeded" compares the change with its base
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+      - &setup-node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: package.json
-      - uses: oven-sh/setup-bun@v2
+      - &setup-bun
+        id: bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
+      - &cache-dependencies
+        name: Cache Bun dependencies
+        id: bun-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ steps.bun.outputs.bun-version }}-${{ hashFiles('bun.lock') }}
+      - &report-cache
+        name: Report Bun dependency cache hit
+        run: |
+          echo "Bun dependency cache hit: ${{ steps.bun-cache.outputs.cache-hit == 'true' }}"
       - run: bun install --frozen-lockfile
       - run: bun run check
       # a release, the nightly and a manual run: every test; any other pull request: the tests related to its changes
@@ -91,13 +105,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: package.json
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
+      - &checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - *setup-node
+      - *setup-bun
+      - *cache-dependencies
+      - *report-cache
       - run: bun install --frozen-lockfile
       - run: bun tools/check-atip.ts
 
@@ -116,13 +129,11 @@ jobs:
     env:
       NABOM_TEST_NOW: ${{ matrix.now }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: package.json
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *cache-dependencies
+      - *report-cache
       - run: bun install --frozen-lockfile
       - run: bun run test -- apps/web/test
 
@@ -136,20 +147,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: package.json
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *cache-dependencies
+      - *report-cache
       - run: bun install --frozen-lockfile
       # the runner's own Google Chrome (/usr/bin/google-chrome, found by apps/web/test/support/browser.ts); one file at a
       # time: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the first (the
       # tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)
       - run: bun run test:e2e --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
       - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: e2e-junit
           path: test-results/e2e-junit.xml

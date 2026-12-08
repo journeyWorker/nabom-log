@@ -116,7 +116,6 @@
     "**/node_modules/**",
     "tools/arch-check/test/fixtures/**",
     "apps/*/test/fixtures/**",
-    "tools/remote-suite/cloudflare.config.ts",
     "apps/web"
   ]
 }

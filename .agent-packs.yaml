@@ -1,12 +1,16 @@
 schema: agent-packs/1
 packs:
   docs:
-    version: 2.0.0
+    version: 2.1.1
     config:
-      baseline: .docs-baseline.json
       exclude:
         - "docs/design/schemas/**"
         - "docs/architecture/schemas/**"
+        # Protocol artifacts and checker fixtures have their own format and checks.
+        - "docs/api/openapi.json"
+        - "docs/api/operations.json"
+        - "docs/cli/atip-fixture.ci.json"
+        - "docs/cli/nabom.cli.json"
   writing:
     version: 1.1.1
     config:

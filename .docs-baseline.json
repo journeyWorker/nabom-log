@@ -1,8 +1,0 @@
-{
-  "schema": {
-    "docs/api/openapi.json": 2,
-    "docs/api/operations.json": 1,
-    "docs/cli/atip-fixture.ci.json": 2,
-    "docs/cli/nabom.cli.json": 2
-  }
-}

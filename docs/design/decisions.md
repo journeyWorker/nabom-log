@@ -2,7 +2,7 @@
 
 나봄로그의 제품, UX, 디자인, 기술 결정을 기록하는 개요 문서다. Source: 비공개 자료 `00-synthesis`(원칙과 불변식), `docs/reverse-spec/prototype-analysis.md` §7(요구 목록). 2026-11-24에 journey가 세부 질문은 UX와 서비스 디자인 관점에서 정하라고 위임했다. 사용자 시험에서 뒤집힌 결정은 새 결정으로 대체하고 이전 결정은 지우지 않는다.
 
-전체 결정 표는 정본 데이터 [decisions/decisions.json](decisions/decisions.json)에서 생성한 [decisions/decisions.gen.md](decisions/decisions.gen.md)에 있다. 새 결정을 더할 때는 `decisions/decisions.json`을 수정하고 `bunx @kantoregion/pack-docs@2.0.0 render`로 표를 다시 만든다.
+전체 결정 표는 정본 데이터 [decisions/decisions.json](decisions/decisions.json)에서 생성한 [decisions/decisions.gen.md](decisions/decisions.gen.md)에 있다. 결정 추가와 표 생성 명령은 [결정 관리](decisions/README.md)를 참고한다.
 
 ## 영역별 주요 결정
 

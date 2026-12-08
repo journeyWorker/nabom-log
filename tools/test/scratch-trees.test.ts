@@ -57,8 +57,12 @@ test("app.checks.03: a source file of 601 lines fails max-file-lines with its pa
     { length: 601 },
     (_, index) => `export const x${index} = ${index};\n`,
   ).join("");
-  const root = tree({
+  const compiler = {
     "tsconfig.json": readFileSync(join(REPO, "tsconfig.json"), "utf8"),
+    "tsconfig.base.json": readFileSync(join(REPO, "tsconfig.base.json"), "utf8"),
+  };
+  const root = tree({
+    ...compiler,
     "packages/domain/src/long.ts": long,
   });
   const { status, output } = bun("tools/arch-check/main.ts", "--root", root);
@@ -66,7 +70,7 @@ test("app.checks.03: a source file of 601 lines fails max-file-lines with its pa
   expect(status).toBe(1);
   // a file of exactly 600 lines is within the limit
   const within = tree({
-    "tsconfig.json": readFileSync(join(REPO, "tsconfig.json"), "utf8"),
+    ...compiler,
     "packages/domain/src/long.ts": long.split("\n").slice(0, 600).join("\n") + "\n",
   });
   const ok = bun("tools/arch-check/main.ts", "--root", within);

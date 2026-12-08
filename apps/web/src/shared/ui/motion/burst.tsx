@@ -70,7 +70,9 @@ export function Burst({
                     opacity: { duration: FLY_SECONDS, times: [0, 0.6, 1] },
                   }
             }
-            onAnimationComplete={reduce || index === pieces - 1 ? () => setOver(true) : undefined}
+            {...(reduce || index === pieces - 1
+              ? { onAnimationComplete: () => setOver(true) }
+              : {})}
             className={`col-start-1 row-start-1 size-1.5 rounded-full ${PIECES[index % PIECES.length]}`}
           />
         );

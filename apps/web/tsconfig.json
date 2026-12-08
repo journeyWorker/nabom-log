@@ -2,12 +2,8 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "types": ["vite/client", "node"],
-    // the shadcn registry code is not written for this flag (`x?: T` receiving `undefined`)
-    "exactOptionalPropertyTypes": false,
     "paths": { "~/*": ["./src/*"] }
   },
   "include": [

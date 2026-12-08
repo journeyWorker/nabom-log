@@ -61,7 +61,7 @@ export function Alert({
   readonly children?: ReactNode;
   readonly action?: ReactNode;
   readonly role?: "alert" | "status";
-  readonly className?: string;
+  readonly className?: string | undefined;
   readonly compact?: boolean;
 }) {
   const mark = media === undefined ? MARK[tone].icon : media;

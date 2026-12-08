@@ -1,6 +1,6 @@
 import { ImageFade } from "~/shared/ui/motion/index.ts";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
@@ -160,7 +160,10 @@ function useFieldInView(keyboard: boolean, cover: number): void {
  * and `scroll-padding-bottom` as high as the question, so the day scrolls on past it and a row moved or a field focused
  * is scrolled clear of it. Only while it floats; the padding moves no row that is seen when it comes.
  */
-export function useAskRoom(): readonly [CSSProperties | undefined, (px: number) => void] {
+export function useAskRoom(): readonly [
+  { paddingBottom: number; scrollPaddingBottom: number } | undefined,
+  (px: number) => void,
+] {
   const [cover, setCover] = useState(0);
   useFieldInView(useKeyboardUp(), cover);
   return [cover > 0 ? { paddingBottom: cover, scrollPaddingBottom: cover } : undefined, setCover];

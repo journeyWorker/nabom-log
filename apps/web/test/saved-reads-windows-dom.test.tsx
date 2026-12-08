@@ -128,7 +128,7 @@ describe("app.offline.32: windows of one device saving the reads", () => {
     const row = (head: number | undefined, value: string) => ({
       key: "q:day",
       value,
-      head,
+      ...(head === undefined ? {} : { head }),
       at: Date.UTC(2026, 10, 27) - (head ?? 0),
     });
 

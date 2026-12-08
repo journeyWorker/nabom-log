@@ -1,14 +1,6 @@
 import type { NavigateOptions } from "@tanstack/react-router";
-import { motion, useIsPresent } from "motion/react";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { motion, useIsPresent, type MotionStyle } from "motion/react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
@@ -271,6 +263,10 @@ export function PageShell({
   useEscape(ESCAPE_RANK.layer, !inline && present, () => void leave());
 
   const slide = usePageSlide(inline, reduce, leaving, back);
+  const windowStyle: MotionStyle & { "--visible-height": string; "--window-height"?: string } = {
+    "--visible-height": height === undefined ? "100dvh" : `${height}px`,
+    ...(keyboardFree === true && ownHeight > 0 ? { "--window-height": `${ownHeight}px` } : {}),
+  };
 
   return (
     <LeaveContext value={leave}>
@@ -296,14 +292,7 @@ export function PageShell({
             data-scroll-restoration-id="page"
             /* from 600px a page over the window stands on the scrim: a dialog it is opened over lets its own go (C-25) */
             data-scrim={placement === "screen" ? "" : undefined}
-            style={
-              {
-                "--visible-height": height === undefined ? "100dvh" : `${height}px`,
-                ...(keyboardFree === true && ownHeight > 0
-                  ? { "--window-height": `${ownHeight}px` }
-                  : {}),
-              } as CSSProperties
-            }
+            style={windowStyle}
             className={cx(
               "fixed inset-x-0 top-0 rail:left-rail z-40 h-(--visible-height) overflow-x-clip overflow-y-auto overscroll-contain bg-background",
               placement === "side"

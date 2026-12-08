@@ -132,7 +132,8 @@ scenario("app.doors.07", "a day whose emotion is left asks nothing in the evenin
   serverIs({
     empty: true,
     seed: (state) => {
-      state.record.days.push({ day: "2026-12-10", mood: DEFAULT_EMOTIONS[0]?.id });
+      const mood = DEFAULT_EMOTIONS[0]?.id;
+      state.record.days.push({ day: "2026-12-10", ...(mood === undefined ? {} : { mood }) });
     },
   });
   await openApp("/day");

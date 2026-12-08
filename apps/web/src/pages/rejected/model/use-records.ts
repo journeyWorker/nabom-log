@@ -123,7 +123,7 @@ const viewOf = (
   extra: {
     readonly key: string;
     readonly rejected?: RejectedRow;
-    readonly photo?: PhotoRow;
+    readonly photo?: PhotoRow | undefined;
     readonly resending?: boolean;
   },
 ): RecordView => {

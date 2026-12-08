@@ -35,7 +35,7 @@ export function LoginPage({
 }: {
   readonly reason: Reason;
   /** The address the person asked for before they were sent here; they go to it after signing in. */
-  readonly redirect?: string;
+  readonly redirect?: string | undefined;
 }) {
   const { pending, failed, signIn } = useSignIn(redirect);
   const logoutWaiting = useLogoutWaiting();

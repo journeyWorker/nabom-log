@@ -20,7 +20,7 @@ export function MotionRow({
   moves,
   ref,
 }: {
-  readonly ref?: Ref<HTMLLIElement>;
+  readonly ref?: Ref<HTMLLIElement> | undefined;
   readonly children: ReactNode;
   readonly className?: string;
   /** The length of the slide in seconds (the day's rows: 180ms when one is added, 250ms when one goes to its new time). */

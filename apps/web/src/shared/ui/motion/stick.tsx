@@ -95,11 +95,16 @@ export function StickerPresence({ show, children }: { show: boolean; children: R
         <motion.span
           key="sticker"
           className="inline-flex"
-          exit={
-            reduce
-              ? undefined
-              : { rotate: 10, y: -6, opacity: 0, transition: { duration: 0.1, ease: "easeIn" } }
-          }
+          {...(reduce
+            ? {}
+            : {
+                exit: {
+                  rotate: 10,
+                  y: -6,
+                  opacity: 0,
+                  transition: { duration: 0.1, ease: "easeIn" as const },
+                },
+              })}
         >
           {children}
         </motion.span>

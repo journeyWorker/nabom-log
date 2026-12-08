@@ -61,7 +61,11 @@ const send = async (method: string, path: string, body?: object): Promise<Answer
 
 /** `limit` and `cursor` are URL parameters, never body members. */
 const insights = (
-  input: { readonly where?: object; readonly sort?: unknown; readonly include?: unknown },
+  input: {
+    readonly where?: object | undefined;
+    readonly sort?: unknown;
+    readonly include?: unknown;
+  },
   paging = "",
 ) =>
   send("QUERY", `/v1/insights${paging}`, {

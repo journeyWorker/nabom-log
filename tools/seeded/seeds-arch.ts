@@ -23,7 +23,7 @@ const operations = (rows: ReadonlyArray<Record<string, string>>): Seed["files"] 
 const routes = (what: string, rows: ReadonlyArray<Record<string, string>>): Seed => ({
   check: `check:arch: routes-follow-url-rules (${what})`,
   tree: "scratch",
-  copy: ["tsconfig.json"],
+  copy: ["tsconfig.json", "tsconfig.base.json"],
   files: operations(rows),
   command: SCRATCH,
   expect: "routes-follow-url-rules: docs/api/operations.json",
@@ -39,7 +39,7 @@ const tokenSeed = (
 ): Seed => ({
   check: `check:arch: ${rule} (${what})`,
   tree: "scratch",
-  copy: ["tsconfig.json"],
+  copy: ["tsconfig.json", "tsconfig.base.json"],
   files: {
     "packages/domain/src/a.ts": "export const a = 1;\n",
     "apps/web/src/app/styles/palette.css": palette,
@@ -170,7 +170,7 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
   {
     check: "check:arch: no-raw-color (a hex value in a component)",
     tree: "scratch",
-    copy: ["tsconfig.json"],
+    copy: ["tsconfig.json", "tsconfig.base.json"],
     files: {
       "apps/web/src/pages/seeded/ui/__seeded_color.tsx":
         'export const Dot = () => <i style={{ color: "#ff0000" }} />;\n',
@@ -207,7 +207,7 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
   {
     check: "check:arch: routes-follow-url-rules (the generated list is missing)",
     tree: "scratch",
-    copy: ["tsconfig.json"],
+    copy: ["tsconfig.json", "tsconfig.base.json"],
     files: { "packages/domain/src/a.ts": "export const a = 1;\n" },
     command: SCRATCH,
     expect: "routes-follow-url-rules: docs/api/operations.json",

@@ -40,7 +40,7 @@ export function PhotoThumb({
   readonly waiting?: boolean;
   /** What the picture is for a reader; none leaves it to what is beside it. */
   readonly alt?: string;
-  readonly className?: string;
+  readonly className?: string | undefined;
 }) {
   const viewer = useViewer().data?.id;
   const local = usePendingPhotoUrl(

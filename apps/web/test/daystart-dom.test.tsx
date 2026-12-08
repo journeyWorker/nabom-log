@@ -193,7 +193,8 @@ test("app.daystart.12: yesterday's emotion that is already left keeps the questi
   serverIs({
     empty: true,
     seed: (state) => {
-      state.record.days.push({ day: "2026-12-09", mood: DEFAULT_EMOTIONS[0]?.id });
+      const mood = DEFAULT_EMOTIONS[0]?.id;
+      state.record.days.push({ day: "2026-12-09", ...(mood === undefined ? {} : { mood }) });
     },
   });
   await openApp("/day");

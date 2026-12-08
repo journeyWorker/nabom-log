@@ -73,7 +73,8 @@ describe("app.day.15: a plan at a time is a block from its start to its end, one
     expect(block("a", "09:00")).toMatchObject({ start: hm("09:00"), end: hm("10:00") });
     expect(block("a", "09:00", "08:00")).toMatchObject({ start: hm("09:00"), end: hm("10:00") });
     expect(block("a", "23:30")).toMatchObject({ start: hm("23:30"), end: 24 * 60 });
-    expect(blockOf({ ...timed("a", "09:00"), when: undefined })).toBeUndefined();
+    const { when: _when, ...allDay } = timed("a", "09:00");
+    expect(blockOf(allDay)).toBeUndefined();
     expect(
       blockOf({ ...timed("a", "09:00"), when: { kind: "span", to: "2026-11-29" } } as Entry),
     ).toBeUndefined();

@@ -31,7 +31,7 @@ const enter = async (persona: Persona, redirect: string | undefined): Promise<vo
  * The test sign-in of the dev build (docs/agents/qa.md): one button for each test account. It is in the build only when
  * `VITE_QA_LOGIN=1` (`bun run deploy:dev`); the production build has neither this file nor the route it calls.
  */
-export function QaLogin({ redirect }: { readonly redirect?: string }) {
+export function QaLogin({ redirect }: { readonly redirect?: string | undefined }) {
   const [pending, setPending] = useState<Persona | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   return (

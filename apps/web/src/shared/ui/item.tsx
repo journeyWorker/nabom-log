@@ -69,7 +69,7 @@ function Item({
   readonly pending?: boolean;
   /** The element the item is drawn as (a link), in place of a button. */
   readonly render?: ReactElement<{ readonly children?: ReactNode }>;
-  readonly className?: string;
+  readonly className?: string | undefined;
 }) {
   const card = variant === "card";
   const pressed = render !== undefined || onClick !== undefined;

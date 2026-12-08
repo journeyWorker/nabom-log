@@ -196,7 +196,7 @@ describe("the mood", () => {
 
   test("record.mood.10: a day with no mood has no face and no word about one in its cell", () => {
     const emotion = DEFAULT_EMOTIONS[0];
-    expect(emotion).toBeDefined();
+    if (emotion === undefined) throw new Error("Missing built-in mood fixture");
     const withMood = cell(snapshot(), { mood: emotion });
     const without = cell(snapshot());
     expect(withMood.props["aria-label"]).toContain(

@@ -28,12 +28,9 @@ function Visit() {
       ref={scope}
       aria-hidden
       initial={reduce ? { opacity: 0 } : false}
-      animate={
-        reduce
-          ? { opacity: 1, transition: { duration: DURATIONS.fast, ease: EASES.enter } }
-          : undefined
-      }
-      style={reduce ? undefined : { opacity: 0 }}
+      {...(reduce
+        ? { animate: { opacity: 1, transition: { duration: DURATIONS.fast, ease: EASES.enter } } }
+        : { style: { opacity: 0 } })}
       exit={{
         opacity: 0,
         ...(reduce ? {} : { y: 4 }),

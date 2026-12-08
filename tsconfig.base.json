@@ -1,0 +1,109 @@
+{
+  // Source: @kantoregion/pack-effect-ts 2.0.0, tsconfig.base.json (public repository copy).
+  // The shared base of the Effect TypeScript repos: `"extends": "@kantoregion/pack-effect-ts/tsconfig.base.json"`.
+  // A repo adds `include`, `types`, `lib` and the paths it owns; the strict flag set and the Effect language service gate
+  // come from here (ENF-1, ENF-3, ENF-13).
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    // Effect language service (tsgo, `effect-tsgo patch`): its diagnostics fail `tsc`.
+    // `plugins` is not merged by `extends`: a repo that lists its own `plugins` replaces this block whole.
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "includeSuggestionsInTsc": true,
+        "ignoreEffectErrorsInTscExitCode": false,
+        "ignoreEffectWarningsInTscExitCode": false,
+        // service ids are the deterministicKeys default formula (package + path, + class when it differs from the file name)
+        "keyPatterns": [{ "target": "service", "pattern": "default", "skipLeadingPath": ["src/"] }],
+        "diagnosticSeverity": {
+          "deterministicKeys": "error",
+          "outdatedApi": "error",
+          "duplicatePackage": "error",
+          "floatingEffect": "error",
+          "missingEffectContext": "error",
+          "missingEffectError": "error",
+          "missingLayerContext": "error",
+          "missingReturnYieldStar": "error",
+          "missingStarInYieldEffectGen": "error",
+          "runEffectInsideEffect": "error",
+          "tryCatchInEffectGen": "error",
+          "globalErrorInEffectFailure": "error",
+          "globalErrorInEffectCatch": "error",
+          "unknownInEffectCatch": "error",
+          "classSelfMismatch": "error",
+          "unsafeEffectTypeAssertion": "error",
+          "effectFnIife": "error",
+          "lazyPromiseInEffectSync": "error",
+          "effectFnOpportunity": "warning",
+          "leakingRequirements": "warning",
+          "multipleEffectProvide": "warning",
+          "strictEffectProvide": "warning",
+          "catchAllToMapError": "warning",
+          "catchAllTagDispatchToCatchTag": "warning",
+          "catchIfTagToCatchTag": "warning",
+          "promiseInEffectSuccess": "warning",
+          "unstableApiUsage": "off",
+          "experimentalApiUsage": "warning",
+          // Schema.Number admits NaN and ±Infinity, which no wire number may be: Schema.Finite (or Int)
+          "schemaNumber": "error",
+          "preferTypedSchemaDecoder": "error",
+          // every flagged class is a Schema.TaggedError, nominal by its unique literal _tag (the pack's tagged-error-tags)
+          "schemaClassMissingBrand": "off"
+        },
+        "overrides": [
+          {
+            // the pure layers of an app (`apps/<app>/src/{domain,application}`): ambient capabilities are services there
+            "include": ["apps/*/src/domain/**/*.ts", "apps/*/src/application/**/*.ts"],
+            "options": {
+              "diagnosticSeverity": {
+                "asyncFunction": "error",
+                "newPromise": "error",
+                "globalDate": "error",
+                "globalDateInEffect": "error",
+                "globalRandom": "error",
+                "globalRandomInEffect": "error",
+                "globalTimers": "error",
+                "globalTimersInEffect": "error",
+                "globalConsole": "error",
+                "globalConsoleInEffect": "error",
+                "globalFetch": "error",
+                "globalFetchInEffect": "error",
+                "processEnv": "error",
+                "processEnvInEffect": "error",
+                "cryptoRandomUUID": "error",
+                "cryptoRandomUUIDInEffect": "error",
+                "nodeBuiltinImport": "error",
+                "globalJson": "error",
+                "globalJsonInEffect": "error"
+              }
+            }
+          },
+          {
+            // composition roots and tests provide layers by hand
+            "include": ["apps/*/src/main.ts", "apps/*/src/**/app-layer.ts", "**/test/**/*.ts"],
+            "options": {
+              "diagnosticSeverity": {
+                "strictEffectProvide": "off",
+                "multipleEffectProvide": "off",
+                "preferTypedSchemaDecoder": "off"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

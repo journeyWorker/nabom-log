@@ -50,8 +50,7 @@ export function MemoriesStack({
     <motion.span
       initial="rest"
       animate="rest"
-      whileHover={onOpen === undefined ? undefined : "spread"}
-      whileTap={onOpen === undefined ? undefined : { scale: 0.97 }}
+      {...(onOpen === undefined ? {} : { whileHover: "spread", whileTap: { scale: 0.97 } })}
       transition={SPRINGS.settle}
       className="relative block aspect-[4/5] w-full"
     >

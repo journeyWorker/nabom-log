@@ -26,7 +26,10 @@ export function LineStep({
     <section className="flex flex-1 flex-col gap-6 py-2">
       {emotion !== undefined && (
         <div className="flex items-center gap-3">
-          <motion.span layoutId={reduce ? undefined : FACE_LAYOUT} className="block rounded-full">
+          <motion.span
+            {...(reduce ? {} : { layoutId: FACE_LAYOUT })}
+            className="block rounded-full"
+          >
             <EmotionFace emotion={emotion} size={44} decorative />
           </motion.span>
           <p className="min-w-0 text-title font-bold">

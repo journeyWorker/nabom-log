@@ -53,7 +53,7 @@ export function EmotionFace({
   readonly size: FaceSize;
   readonly decorative?: boolean;
   /** Classes of the caller's; a size among them takes the place of the size's own box (`cn`). */
-  readonly className?: string;
+  readonly className?: string | undefined;
 }) {
   const index = builtinIndex(emotion);
   const faces = size <= 28 ? emotionCellFaces : emotionFaces;

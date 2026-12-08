@@ -113,7 +113,7 @@ export function Fade({
   readonly face: string | false;
   readonly children: ReactNode;
   readonly slide?: number;
-  readonly className?: string;
+  readonly className?: string | undefined;
   readonly inline?: boolean;
   readonly fit?: boolean;
   readonly appear?: boolean;

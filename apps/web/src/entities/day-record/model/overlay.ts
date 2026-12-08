@@ -69,9 +69,9 @@ export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
 /** What the server holds, as the rules' rows. A day the server has nothing left for is no row. */
 export interface Held {
   /** Absent while the list is not read: the default emotions stand in. */
-  readonly emotions?: ReadonlyArray<EmotionState>;
-  readonly days?: ReadonlyArray<DayState>;
-  readonly photos?: ReadonlyArray<PhotoState>;
+  readonly emotions?: ReadonlyArray<EmotionState> | undefined;
+  readonly days?: ReadonlyArray<DayState> | undefined;
+  readonly photos?: ReadonlyArray<PhotoState> | undefined;
 }
 
 /** The writes of the record applied over what the server holds. */

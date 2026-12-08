@@ -14,7 +14,7 @@ import { isHidden, onVisibility } from "./visibility.ts";
 interface Place<Row> {
   rows: ReadonlyArray<Row>;
   readonly listeners: Set<() => void>;
-  subscription?: Subscription;
+  subscription?: Subscription | undefined;
 }
 
 export interface Watched<Row> {

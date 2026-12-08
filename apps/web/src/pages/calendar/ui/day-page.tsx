@@ -301,7 +301,7 @@ export function DayPage({
           onTouchMove={scroll.gesture}
           onWheel={scroll.gesture}
           onKeyDown={scroll.gesture}
-          style={askRoom}
+          {...(askRoom === undefined ? {} : { style: askRoom })}
           data-receiving={placing.receiving ? "" : undefined}
           className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${visible ? "" : "invisible"}`}
         >

@@ -1,22 +1,9 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2024",
     "lib": ["ES2024"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "strict": true,
-    "noEmit": true,
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "resolveJsonModule": true,
-    "allowImportingTsExtensions": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
     "types": ["@cloudflare/workers-types", "node"],
-    // Effect language service (tsgo, `effect-tsgo patch`): its diagnostics fail `tsc` (docs/agents/architecture-backend.md).
+    // TypeScript replaces the plugins array; retain the repository's package and tool scopes below.
     "plugins": [
       {
         "name": "@effect/language-service",

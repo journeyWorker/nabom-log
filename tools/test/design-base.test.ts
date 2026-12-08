@@ -32,7 +32,8 @@ const GSAP = DEPCRUISE_SEEDS.filter((seed) => seed.check.includes("one-animation
 /** A scratch tree holding `files` (path -> text) and the repo's tsconfig, which the check reads. */
 const tree = (files: Readonly<Record<string, string>>): string => {
   const root = mkdtempSync(join(scratchRoot, "tree-"));
-  copyFileSync(join(ROOT, "tsconfig.json"), join(root, "tsconfig.json"));
+  for (const config of ["tsconfig.json", "tsconfig.base.json"])
+    copyFileSync(join(ROOT, config), join(root, config));
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), text);

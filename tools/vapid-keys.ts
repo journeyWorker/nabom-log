@@ -16,3 +16,5 @@ const base64Url = btoa(String.fromCharCode(...publicKey))
   .replace(/=+$/, "");
 console.log(`VAPID_PUBLIC_KEY=${base64Url}`);
 console.log(`VAPID_PRIVATE_KEY=${jwk.d}`);
+
+export {};

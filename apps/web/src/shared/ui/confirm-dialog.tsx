@@ -19,7 +19,7 @@ export interface ConfirmDialogProps {
   readonly onOpenChange: (open: boolean) => void;
   readonly title: string;
   /** What is lost, in one sentence. */
-  readonly detail?: string;
+  readonly detail?: string | undefined;
   readonly actions: ReadonlyArray<ConfirmAction>;
   /** The button that drops the choice and keeps things as they are. */
   readonly cancelLabel: string;

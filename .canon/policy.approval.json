@@ -1,7 +1,7 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "journey",
-  "approved_at": "2026-12-08T15:43:49Z",
+  "approved_at": "2026-12-08T15:43:54Z",
   "note": "그니까 규격을 6시까지 최종안을 다 뽑고 오너 전원이 병렬로 고쳐서 10시까지 끝내.",
   "relay": {
     "role": "orchestrator",

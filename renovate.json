@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Uses public built-in presets until journeyWorker/ci publishes its shared preset.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "rangeStrategy": "update-lockfile",
+  "packageRules": [
+    {
+      "matchPackageNames": ["effect", "@effect/**"],
+      "groupName": "effect"
+    },
+    {
+      "matchPackageNames": [
+        "typescript",
+        "@effect/tsgo",
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core"
+      ],
+      "groupName": "typescript toolchain"
+    },
+    {
+      "description": "The measurement CLI must use the same Miniflare version as Wrangler.",
+      "matchPackageNames": ["cf"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["wrangler", "miniflare", "@cloudflare/vite-plugin"],
+      "groupName": "Cloudflare runtime"
+    }
+  ]
+}

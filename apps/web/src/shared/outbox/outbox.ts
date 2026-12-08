@@ -1,30 +1,16 @@
 /**
- * The write queue. `enqueue` returns after the row is on the device; `flush` sends the oldest row of the signed-in
- * person, one at a time, each with the key it was given. What it does with an answer is decided here once.
- *
- * A photo goes through the same line: the row that attaches it to a day (`photos.attach`) is the one that is waiting,
- * and its files wait in the `photos` table under the person who picked them. Just before that row is sent the files
- * are uploaded (`POST /v1/photos`), so the attach is always after the upload, in the order the photos were picked, with
- * the same retry, the same sign-out stop and the same refusal as any other row. The files leave the device when the
- * server has the attach (the same step that lets go of the row), not when it has the upload: an upload the server's
- * clean-up takes away before an attach that could not be sent is sent again with the files that were kept. A refused
- * attach keeps them with the refused record (`rejected.ts` lets them go with it, or sends them again with it).
+ * The write queue. `enqueue` returns after the row is on the device; `flush` sends one person's rows in order.
+ * The file transfers for consecutive photo rows can overlap. Their attach commands still run in order, with the
+ * same account checks and idempotency keys as other writes. Files stay until the attach is applied or discarded.
  */
 import type { Transaction } from "dexie";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
-import { send, upload } from "../api/call.ts";
-import { photoForm } from "../api/files.ts";
-import {
-  clearProgress,
-  clearUploadFailed,
-  noteProgress,
-  noteUploadFailed,
-} from "./photo-progress.ts";
+import { send } from "../api/call.ts";
+import { clearProgress } from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
-import { PHOTO_UPLOAD_PATH } from "../api/operations-record.ts";
 import { uuidv7 } from "../lib/ids.ts";
-import { reportPhotoFailure, telemetry } from "../telemetry/index.ts";
+import { telemetry } from "../telemetry/index.ts";
 import {
   deviceStore,
   openStoreOf,
@@ -36,7 +22,8 @@ import {
 import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, noteWaiting } from "./hooks.ts";
-import { photoBlob } from "./photos.ts";
+import { transferPhoto } from "./photo-transfer.ts";
+import { photoBytes, type PhotoFiles } from "./photos.ts";
 import type { AppliedWrite } from "./settling.ts";
 
 /** `elsewhere`: another window of the device sends this person's writes, so this one did not. `unreadable`: the store did not answer this window, which let go of the lock. */
@@ -129,38 +116,23 @@ export const compact = async (owner: string): Promise<void> => {
   for (const row of taken) noteLeft(row);
 };
 
-/**
- * `key` is given when the write was already sent once with it (straight to the server): a retry carries the same key.
- *
- * `within` is the longest (ms) the store may take to keep the row: the store of a device can fail to answer (a window of
- * the app that holds its database, a browser slow to wake its storage), and a write that waits on it with no end is a
- * button that stays pressed and says nothing. Past it the write is given up (`StoreSilent`): the transaction is aborted
- * where it already waits for its turn, and a transaction the store has not yet begun aborts itself as it begins, so a
- * store that answers later keeps no row of a write that was told to the person as not kept. A row the store is already
- * committing is kept, and is what is returned. Without `within` it waits for as long as the store takes.
- */
-export const enqueue = async <Name extends WriteName>(
+/** A store that did not answer in time must not keep a write it was too late to acknowledge. */
+const keepWithin = async <Kept>(
   owner: string,
-  operation: Name,
-  input: WriteInput<Name>,
-  key: string = uuidv7(),
-  within?: number,
-): Promise<OutboxRow> => {
-  const row: OutboxRow = { key, owner, operation, input, createdAt: Date.now() };
-  const store = deviceStore(owner);
+  within: number | undefined,
+  write: (withinTransaction: (own: Transaction) => Promise<Kept>) => Promise<Kept>,
+  keep: () => Promise<Kept>,
+): Promise<Kept> => {
   let transaction: Transaction | undefined;
   let givenUp = false;
-  let taken: ReadonlyArray<OutboxRow> = [];
   const { promise: silent, reject } = Promise.withResolvers<never>();
-  const keeping = store.transaction("rw", store.outbox, async (own) => {
+  const keeping = write((own) => {
     transaction = own;
     if (givenUp) {
       own.abort();
-      return undefined;
+      throw new StoreSilent(owner);
     }
-    const field = textOfWrite(row)?.key;
-    if (field !== undefined) taken = await takeSuperseded(store, owner, field);
-    return store.outbox.add(row);
+    return keep();
   });
   const timer =
     within === undefined
@@ -176,18 +148,66 @@ export const enqueue = async <Name extends WriteName>(
           }
           reject(new StoreSilent(owner));
         }, within);
-  let seq: number | undefined;
   try {
-    seq = await Promise.race([keeping, silent]);
+    return await Promise.race([keeping, silent]);
   } catch (error) {
     throw givenUp ? new StoreSilent(owner) : error;
   } finally {
     clearTimeout(timer);
   }
-  const kept = seq === undefined ? row : { ...row, seq };
+};
+
+/** `key` is given when the write was already sent once: a retry carries the same key. */
+export const enqueue = async <Name extends WriteName>(
+  owner: string,
+  operation: Name,
+  input: WriteInput<Name>,
+  key: string = uuidv7(),
+  within?: number,
+): Promise<OutboxRow> => {
+  const row: OutboxRow = { key, owner, operation, input, createdAt: Date.now() };
+  const store = deviceStore(owner);
+  let taken: ReadonlyArray<OutboxRow> = [];
+  const seq = await keepWithin(
+    owner,
+    within,
+    (keep) => store.transaction("rw", store.outbox, keep),
+    async () => {
+      const field = textOfWrite(row)?.key;
+      if (field !== undefined) taken = await takeSuperseded(store, owner, field);
+      return store.outbox.add(row);
+    },
+  );
+  const kept = { ...row, seq };
   for (const older of taken) noteLeft(older);
   noteWaiting(kept);
   return kept;
+};
+
+/** A pick becomes visible only after both JPEGs and the attach row for each accepted photo are durable. */
+export const enqueuePhotos = async (
+  owner: string,
+  batch: ReadonlyArray<{ readonly input: WriteInput<"photos.attach">; readonly files: PhotoFiles }>,
+  within: number,
+): Promise<void> => {
+  const store = deviceStore(owner);
+  const createdAt = Date.now();
+  const photos: PhotoRow[] = [];
+  const rows: OutboxRow[] = [];
+  for (const { input, files } of batch) {
+    photos.push({ id: input.id, owner, createdAt, ...(await photoBytes(files)) });
+    rows.push({ key: uuidv7(), owner, operation: "photos.attach", input, createdAt });
+  }
+  const keys = await keepWithin(
+    owner,
+    within,
+    (keep) => store.transaction("rw", store.outbox, store.photos, keep),
+    async () => {
+      await store.photos.bulkAdd(photos);
+      return store.outbox.bulkAdd(rows, { allKeys: true });
+    },
+  );
+  for (const [index, row] of rows.entries()) noteWaiting({ ...row, seq: keys[index] as number });
 };
 
 /** The photo an attach row names; any other row names none. */
@@ -301,52 +321,6 @@ const answered = async <Answer>(owner: string, asked: Promise<Answer>): Promise<
 };
 
 /**
- * The share of a photo's progress its bytes are: the rest is the server keeping the files and the row, so the ring stands
- * short of full while the server answers and the tile is done at once when it has (no `100%` left turning).
- */
-const BYTES_SHARE = 0.95;
-
-/**
- * Uploads the files of a photo (when the row is the attach of one) and sends the row. What the device itself could not do
- * (a file it cannot read, a value it cannot write) is a `LocalFailure`: it is not the network's and not the server's, and
- * the same row would fail the same way every time, so it is told apart from them. The photo's progress is the caller's
- * to take back, once the row has left the device.
- */
-const sendRow = async (
-  operation: (typeof WRITE_OPERATIONS)[WriteName],
-  row: OutboxRow,
-  photo: PhotoRow | undefined,
-): Promise<void> => {
-  try {
-    if (photo !== undefined) {
-      try {
-        const form = await photoForm(photo.id, {
-          image: photoBlob(photo.image),
-          thumbnail: photoBlob(photo.thumbnail),
-        });
-        await upload(PHOTO_UPLOAD_PATH, form, (fraction) =>
-          noteProgress(photo.id, fraction * BYTES_SHARE),
-        );
-        clearUploadFailed(photo.id);
-      } catch (error) {
-        // told to PostHog and to the person (the day says it and offers another try), then handled by the caller as any failure of this row is
-        reportPhotoFailure(error);
-        if (
-          (error instanceof ApiError && error.retryable) ||
-          (error instanceof NetworkError && navigator.onLine)
-        )
-          noteUploadFailed(photo.id);
-        throw error;
-      }
-    }
-    await send(operation as never, row.input as never, row.key);
-  } catch (error) {
-    if (error instanceof NetworkError || error instanceof ApiError) throw error;
-    throw new LocalFailure(error);
-  }
-};
-
-/**
  * Sets a row apart as refused, once: another window may have sent or refused it meanwhile (a lock taken from this one, a
  * browser without locks), so it is refused by whoever finds it still here. True when this call moved it.
  */
@@ -364,57 +338,90 @@ const setApart = async (store: NabomDb, row: OutboxRow, refusal: Refusal): Promi
   return moved;
 };
 
+/** Bounded to keep multipart bodies and decoded previews from building up on a phone. */
+const PHOTO_TRANSFERS = 3;
+
 const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
+  let after: number | undefined;
+  let retryPhotos = false;
   for (;;) {
     const store = deviceStore(owner);
-    const row = await answered(owner, store.outbox.where("owner").equals(owner).first());
-    if (row === undefined) return "idle";
-    const operation = operationOf(row.operation);
-    // a row of an operation this build does not know was written by a newer one (another window not yet updated, or a
-    // build that was rolled back): it is not this build's to send or to give up. It stays, and the line stops until the
-    // app is the build that knows it (D82)
-    if (operation === undefined) return "unsupported";
-    const seq = row.seq;
-    if (seq !== undefined) sending.add(seq);
-    /* the photo of the row, whose progress stands on its tile until the row has left the device or has stopped */
-    let photoId: string | undefined;
+    const queue =
+      after === undefined
+        ? store.outbox.where("owner").equals(owner)
+        : store.outbox
+            .where("seq")
+            .above(after)
+            .and((row) => row.owner === owner);
+    const waiting = await answered(owner, queue.limit(PHOTO_TRANSFERS).toArray());
+    const first = waiting[0];
+    if (first === undefined) return retryPhotos ? "unreachable" : "idle";
+    const batch = [first];
+    if (photoIdOf(first) !== undefined) {
+      for (const row of waiting.slice(1)) {
+        if (photoIdOf(row) === undefined) break;
+        batch.push(row);
+      }
+    } else if (retryPhotos) return "unreachable";
+
+    let photos: ReadonlyArray<PhotoRow | undefined> = [];
+    for (const row of batch) sending.add(row.seq as number);
     try {
-      const photo = await answered(owner, waitingPhoto(store, row));
-      photoId = photo?.id;
-      await sendRow(operation, row, photo);
-      // the answer of the write said how far the journal reached with it: the reads that have it are asked from there on
-      const applied: AppliedWrite = { ...row, head: heardHead() };
-      tellApplied(applied);
-      hooks.applied(applied);
-      // the server has the row: the row and the files it carried leave the device in one step
-      await answered(
-        owner,
-        store.transaction("rw", store.outbox, store.photos, async () => {
-          await store.outbox.delete(row.seq as number);
-          if (photo !== undefined) await store.photos.delete(photo.id);
-        }),
+      photos = await answered(owner, Promise.all(batch.map((row) => waitingPhoto(store, row))));
+      if (openStoreOf(owner) === undefined) return "signed-out";
+      const transfers = await Promise.allSettled(
+        photos.map((photo) => (photo === undefined ? undefined : transferPhoto(photo))),
       );
-      noteLeft(row);
-    } catch (error) {
-      if (error instanceof NetworkError) return "unreachable";
-      if (error instanceof ApiError) {
-        if (endsSession(error.code)) return "signed-out";
-        if (error.code === UNSUPPORTED_CODE) return "unsupported";
-        if (error.retryable) return "unreachable";
-        if (await setApart(store, row, error)) hooks.rejected(row, error);
-        continue;
+      for (const [index, row] of batch.entries()) {
+        if (openStoreOf(owner) === undefined) return "signed-out";
+        const operation = operationOf(row.operation);
+        if (operation === undefined) return "unsupported";
+        const seq = row.seq as number;
+        const photo = photos[index];
+        const transfer = transfers[index];
+        after = seq;
+        try {
+          try {
+            if (transfer?.status === "rejected") throw transfer.reason;
+            await send(operation as never, row.input as never, row.key);
+          } catch (error) {
+            if (error instanceof ApiError || error instanceof NetworkError) throw error;
+            throw new LocalFailure(error);
+          }
+          const applied: AppliedWrite = { ...row, head: heardHead() };
+          tellApplied(applied);
+          hooks.applied(applied);
+          await answered(
+            owner,
+            store.transaction("rw", store.outbox, store.photos, async () => {
+              await store.outbox.delete(seq);
+              if (photo !== undefined) await store.photos.delete(photo.id);
+            }),
+          );
+          noteLeft(row);
+        } catch (error) {
+          if (error instanceof ApiError) {
+            if (endsSession(error.code)) return "signed-out";
+            if (error.code === UNSUPPORTED_CODE) return "unsupported";
+            if (!error.retryable) {
+              if (await setApart(store, row, error)) hooks.rejected(row, error);
+              continue;
+            }
+          }
+          if (error instanceof NetworkError || error instanceof ApiError) {
+            if (photo === undefined) return "unreachable";
+            retryPhotos = true;
+            continue;
+          }
+          if (!(error instanceof LocalFailure)) throw error;
+          telemetry.exception(error.cause ?? error, { failure: "outbox-row" });
+          const refusal = { code: UNREADABLE_CODE, message: error.message };
+          if (await setApart(store, row, refusal)) hooks.rejected(row, refusal);
+        }
       }
-      if (error instanceof LocalFailure) {
-        // this row cannot be made ready here, now or later: it is set apart and the rows behind it go on, not held for ever
-        telemetry.exception(error.cause ?? error, { failure: "outbox-row" });
-        const refusal = { code: UNREADABLE_CODE, message: error.message };
-        if (await setApart(store, row, refusal)) hooks.rejected(row, refusal);
-        continue;
-      }
-      throw error;
     } finally {
-      if (seq !== undefined) sending.delete(seq);
-      if (photoId !== undefined) clearProgress(photoId);
+      for (const row of batch) sending.delete(row.seq as number);
+      for (const photo of photos) if (photo !== undefined) clearProgress(photo.id);
     }
   }
 };

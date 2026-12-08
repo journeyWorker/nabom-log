@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-08T16:53:01.433573Z",
+  "change_id": "photo-upload-batch",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "여러 사진 업로드와 재시작 복구",
+  "title": "photo-upload-batch"
+}

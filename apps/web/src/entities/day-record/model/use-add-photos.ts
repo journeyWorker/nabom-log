@@ -2,7 +2,12 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { readPickedPhoto, type PickedPhoto } from "./read-picked-photo.ts";
 import { useRecordActions } from "./use-record-actions.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { PhotoUnreadable, reducePhoto, type UnreadableWhy } from "~/shared/lib/image/index.ts";
+import {
+  PhotoUnreadable,
+  reducePhoto,
+  type ReducedPhoto,
+  type UnreadableWhy,
+} from "~/shared/lib/image/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 
@@ -65,14 +70,9 @@ const noWork = (date: LocalDate): Work => ({
 });
 
 /**
- * The photos a person picks, one after another in the order picked: each is made smaller on the device (two JPEGs, no
- * metadata), kept there under the person's name and queued onto the day; the outbox uploads it and attaches it. A
- * photo that cannot be made smaller is kept with its reason and the rest go on; the person can try them again
- * (`retry`) when the reason is one a second try may change. A day that has not come has no place to pick from.
- *
- * What is picked belongs to the day it was picked on. When the day changes, or the screen is closed, the photos that are
- * still being made smaller are given up (the worker is ended), the places and the failures of that day are gone, and a
- * `retry` on another day makes only that day's photos again. A photo that was already kept goes up as it was queued.
+ * Read every selected file immediately, reduce one at a time, and keep the accepted photos together so they can
+ * upload in parallel. A reduction failure is shown without stopping the rest of the selection.
+ * Leaving the day abandons any selection not yet queued; photos already kept stay with the day they belong to.
  * While photos are being made smaller the app is not drawn again for an update (`in-flight.ts`).
  */
 export const useAddPhotos = (date: LocalDate): AddPhotos => {
@@ -112,17 +112,15 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     });
     void holdWhile(
       (async () => {
+        const prepared: Array<{ file: Blob; reduced: ReducedPhoto }> = [];
         for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
           if (signal.aborted) return;
           const photo = await next;
           if (signal.aborted) return;
           let failure: Failed | undefined;
-          let id: string | undefined;
           if (photo instanceof Blob) {
             try {
-              const reduced = await reducePhoto(photo, signal);
-              id = await actions.addPhoto(date, reduced);
-              if (id === undefined) failure = { file: photo, why: "storage" };
+              prepared.push({ file: photo, reduced: await reducePhoto(photo, signal) });
             } catch (error) {
               if (signal.aborted) return;
               reportPhotoFailure(error, photo);
@@ -136,12 +134,27 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
           if (signal.aborted) return;
           change(date, (now) => ({
             ...now,
-            ids: id === undefined ? now.ids : [...now.ids, id],
             failed: failure === undefined ? now.failed : [...now.failed, failure],
-            reducing: now.reducing - 1,
-            done: now.done + 1,
+            reducing: now.reducing - (failure === undefined ? 0 : 1),
+            done: now.done + (failure === undefined ? 0 : 1),
           }));
         }
+        if (signal.aborted || prepared.length === 0) return;
+        const ids = await actions.addPhotos(
+          date,
+          prepared.map(({ reduced }) => reduced),
+        );
+        if (signal.aborted) return;
+        change(date, (now) => ({
+          ...now,
+          ids: ids === undefined ? now.ids : [...now.ids, ...ids],
+          failed:
+            ids === undefined
+              ? [...now.failed, ...prepared.map(({ file }) => ({ file, why: "storage" as const }))]
+              : now.failed,
+          reducing: now.reducing - prepared.length,
+          done: now.done + prepared.length,
+        }));
       })(),
     );
   };

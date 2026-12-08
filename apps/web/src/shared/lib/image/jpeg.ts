@@ -1,7 +1,5 @@
 /**
- * What a photo is made of when it leaves the device, apart from the browser's work of drawing it: the sizes, the reasons it
- * can fail, and the bytes of the JPEG that is written. Nothing here touches a browser: the worker that makes the photo
- * small (`reduce.worker.ts`) and the tests use it the same.
+ * Contract limits, reasons that processing can fail, and metadata rules for the JPEGs that leave the device.
  *
  * The encoder's file is not trusted to be bare: WebKit's (ImageIO) writes an Exif segment and a Photoshop one (IPTC) into
  * the JPEG of a canvas, which the server refuses. So the segments that carry metadata are cut out of the bytes

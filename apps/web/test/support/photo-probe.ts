@@ -121,6 +121,7 @@ export const probe = {
     const form = new FormData();
     form.set("id", "pho_test");
     form.set("image", new Blob([new Uint8Array(megabytes * 1024 * 1024)]), "image.jpg");
+    form.set("thumbnail", new Blob([new Uint8Array(8)]), "thumbnail.jpg");
     const seen: Array<number> = [];
     await upload("/v1/photos", form, (fraction) => seen.push(fraction));
     return { seen, answered: true };

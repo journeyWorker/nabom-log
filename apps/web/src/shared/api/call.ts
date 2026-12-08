@@ -6,7 +6,7 @@
  * server took it is sent again with the same key, and the server applies it once.
  */
 import type { ErrorBody, HttpMeta } from "@nabom/contract";
-import { Schema } from "effect";
+import type { Body } from "@uppy/core";
 import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
 import { hearHead } from "./journal-head.ts";
@@ -83,9 +83,6 @@ const request = async (
   }
   return answerOf(status, body, init.signal ?? undefined);
 };
-
-/** The text of an answer read as JSON; text that is not JSON is not an answer. */
-const readJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 
 /**
  * What an answer is: the envelope's data, or the refusal it says (remembered, and heard once when it ends the login or
@@ -173,74 +170,96 @@ export const send = async <In>(
   });
 };
 
-/**
- * A file, sent as multipart (`POST /v1/photos`): the browser writes the boundary into `Content-Type`, so none is set
- * here. The answer is the envelope every route gives.
- */
-export const upload = (
+/** One multipart request per photo, with both JPEG fields bundled together. */
+export const upload = async (
   path: string,
   form: FormData,
   onProgress?: (fraction: number) => void,
   signal?: AbortSignal,
-): Promise<unknown> =>
-  onProgress === undefined
-    ? request(
-        "POST",
-        path,
-        {
-          headers: { Accept: "application/json" },
-          body: form,
-          ...(signal === undefined ? {} : { signal }),
-        },
-        UPLOAD_TIMEOUT_MS,
-      )
-    : uploadWithProgress(path, form, onProgress, signal);
-
-/**
- * The same upload, with how much of it has gone (`fetch` cannot say: only a request of `XMLHttpRequest` reports what its
- * body has sent). It ends as `request` does: the server's answer, or a `NetworkError` when none comes in the time, the
- * connection fails or the answer is not JSON.
- */
-const uploadWithProgress = async (
-  path: string,
-  form: FormData,
-  onProgress: (fraction: number) => void,
-  signal?: AbortSignal,
 ): Promise<unknown> => {
-  await beforeRequest();
-  const { promise, resolve, reject } = Promise.withResolvers<{ status: number; body: unknown }>();
-  const exchange = new XMLHttpRequest();
-  exchange.open("POST", path);
-  exchange.setRequestHeader("Accept", "application/json");
-  /* the same headers as every request of `request`: the contract, the build, the request id, the visit */
-  const tagged = new Headers();
-  clientHeaders(tagged);
-  tagged.forEach((value, name) => exchange.setRequestHeader(name, value));
-  exchange.timeout = UPLOAD_TIMEOUT_MS;
-  exchange.upload.onprogress = (event) => {
-    if (event.lengthComputable && event.total > 0) onProgress(event.loaded / event.total);
-  };
-  exchange.onload = () => {
-    try {
-      resolve({ status: exchange.status, body: readJson(exchange.responseText) });
-    } catch (cause) {
-      reject(cause);
-    }
-  };
-  for (const type of ["error", "timeout", "abort"] as const)
-    exchange.addEventListener(type, () => reject(new Error(`the upload ended: ${type}`)));
-  /* the person's stop ends the request in flight, and is the stop they asked for */
-  const stop = (): void => exchange.abort();
-  if (signal?.aborted === true) stop();
-  else signal?.addEventListener("abort", stop, { once: true });
-  exchange.send(form);
-  let sent: { status: number; body: unknown };
-  try {
-    sent = await promise;
-  } catch (cause) {
+  // Only a photo transfer needs Uppy; keep it out of the ordinary API chunk.
+  const [{ default: Uppy }, { default: XHRUpload }] = await Promise.all([
+    import("@uppy/core"),
+    import("@uppy/xhr-upload"),
+  ]).catch((cause: unknown) => {
     throw new NetworkError({ cause });
+  });
+  await beforeRequest();
+  signal?.throwIfAborted();
+  const meta: Record<string, string> = {};
+  const uppy = new Uppy<Record<string, string>, Body>();
+  const stop = (): void => uppy.cancelAll();
+  signal?.addEventListener("abort", stop, { once: true });
+  let result: unknown;
+  let failure: unknown;
+  try {
+    uppy.use(XHRUpload, {
+      endpoint: path,
+      bundle: true,
+      limit: 1,
+      shouldRetry: () => false,
+      onBeforeRequest: (xhr) => {
+        const headers = new Headers({ Accept: "application/json" });
+        clientHeaders(headers);
+        headers.forEach((value, name) => xhr.setRequestHeader(name, value));
+        xhr.timeout = UPLOAD_TIMEOUT_MS;
+        xhr.ontimeout = xhr.onerror;
+      },
+      onAfterResponse: (xhr) => {
+        let body: unknown;
+        try {
+          body = JSON.parse(xhr.responseText);
+        } catch (cause) {
+          throw new NetworkError({ cause });
+        }
+        result = answerOf(xhr.status, body);
+      },
+      getResponseData: () => ({}),
+    });
+    for (const [field, value] of form) {
+      if (typeof value === "string") {
+        meta[field] = value;
+        continue;
+      }
+      const id = uppy.addFile({ name: value.name, type: value.type, data: value });
+      uppy.setFileState(id, { xhrUpload: { endpoint: path, fieldName: field } });
+    }
+    uppy.setMeta(meta);
+    uppy.on("upload-error", (_file, error) => {
+      failure = error;
+    });
+    if (onProgress !== undefined) {
+      uppy.on("upload-progress", (file, { bytesTotal, bytesUploaded }) => {
+        if (
+          file?.xhrUpload?.fieldName === "image" &&
+          typeof bytesTotal === "number" &&
+          bytesTotal > 0
+        )
+          onProgress(bytesUploaded / bytesTotal);
+      });
+    }
+    const sent = await uppy.upload();
+    signal?.throwIfAborted();
+    if (failure !== undefined) throw failure;
+    if (sent?.successful?.length !== 2) throw new NetworkError();
+    onProgress?.(1);
+    return result;
+  } catch (cause) {
+    if (cause instanceof ApiError || cause instanceof NetworkError) throw cause;
+    // Uppy may wrap the error with the underlying request; the API's reply decides refusal vs retry.
+    if (
+      cause !== null &&
+      typeof cause === "object" &&
+      "cause" in cause &&
+      cause.cause instanceof ApiError
+    )
+      throw cause.cause;
+    signal?.throwIfAborted();
+    throw new NetworkError({ cause });
+  } finally {
+    signal?.removeEventListener("abort", stop);
+    uppy.destroy();
   }
-  return answerOf(sent.status, sent.body);
 };
 
 /** The query key of a read: `[operation, { where, sort, include }, { limit, cursor }]`. */

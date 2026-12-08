@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfCI",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-08T18:05:35.903008Z",
+  "change_id": "conf-ci-deps",
+  "code_tree": "039d9794be4bd455cfa0832b16ee7c201466c03a",
+  "kind": "review",
+  "pin": "626228fcc2194062b9e906ee05071213ae2798f5",
+  "pins": {
+    "checks": [],
+    "scenario_digest": "cfe8e165925d56ea82e30198e469cb34269879d7763530dd00e0e47422a34de9",
+    "scenario_digest_scope": "brief"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "upstream_ref": "round 2: verdict=approve; conf-ci-deps_1_1 fixed; head 626228fc; checks: bun run check 7/7, pr-land 15/15, renovate validate, actionlint"
+  },
+  "review_id": "01M9BDA68Z8FNHRSC1GC5VZYCJ",
+  "reviewer": "ReviewConfCI",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "anthropic",
+  "schema": 2,
+  "worktree_dirty": false
+}

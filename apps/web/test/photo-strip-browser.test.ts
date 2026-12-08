@@ -8,8 +8,16 @@ import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import type { Tab } from "./support/browser.ts";
 
 let lab: DayLab;
+let unreadableDiary: Tab;
 beforeAll(async () => {
   lab = await openDayLab();
+  unreadableDiary = await lab.openWhen(
+    `/day/${addDays(todayOf(), -1)}/review`,
+    412,
+    731,
+    "document.querySelector('[data-slot=day-card]') !== null",
+  );
+  await diaryStep(unreadableDiary);
 }, 120_000);
 afterAll(async () => {
   await lab.quit();
@@ -30,13 +38,7 @@ const diaryStep = async (tab: Tab): Promise<void> => {
 };
 
 test("app.photo.03: the unreadable photo strip fades in and out without moving the diary", async () => {
-  const tab = await lab.openWhen(
-    `/day/${addDays(todayOf(), -1)}/review`,
-    412,
-    731,
-    "document.querySelector('[data-slot=day-card]') !== null",
-  );
-  await diaryStep(tab);
+  const tab = unreadableDiary;
   const seen = await tab.evaluate<{
     readonly moved: number;
     readonly entry: number;

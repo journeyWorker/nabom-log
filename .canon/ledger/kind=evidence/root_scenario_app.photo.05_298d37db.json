@@ -1,0 +1,66 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T18:10:15.915153Z",
+  "attachments": [
+    {
+      "case": "app.photo.05: the day (0) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65",
+      "sha256": "9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+    },
+    {
+      "case": "app.photo.05: the day (-1) accepts a photo directly",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65",
+      "sha256": "9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+    },
+    {
+      "case": "app.photo.05: the album defaults to today and accepts a photo for a chosen date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65",
+      "sha256": "9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+    },
+    {
+      "case": "app.photo.05: a moment card adds directly to that moment’s day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65",
+      "sha256": "9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+    },
+    {
+      "case": "app.photo.05: the photo viewer adds to the day that is being viewed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65",
+      "sha256": "9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+    },
+    {
+      "case": "app.photo.05: the month page also accepts a photo for that month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65",
+      "sha256": "9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+    }
+  ],
+  "code_tree": "dee69d4f1babeb3e3693e61812b8f5b1a3c21b5a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/9a6843276d08d9b25f83f9b9cdd35e7dc7cbc9b72d594f7bd83b0542b765be65"
+  },
+  "evidence_sha": "8418ec4f8a2c03a4607afb0835baef41d7b6e5a5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 36,
+  "scenario_id": "app.photo.05",
+  "schema": 1,
+  "staging_id": "45d3f650",
+  "verdict": "faithful",
+  "worktree_dirty": true
+}

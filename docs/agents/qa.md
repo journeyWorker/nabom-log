@@ -2,6 +2,8 @@
 
 dev Worker(`https://nabom-log-dev.<subdomain>.workers.dev`)에서 또뚱이처럼 앱을 써 보는 방법이다. 운영(`nabom.chorok.day`)에는 이 길이 없다.
 
+화면과 모션은 [QA 표준 1.2.0](https://github.com/KantoRegion/oshiz-qa/tree/qa-standard/v1.2.0/docs/qa-standard)에 따라 원격 Android 에뮬레이터에서 검증한다.
+
 ## 페르소나 플레이
 
 체크리스트를 확인하는 일과 다르다. QA하는 에이전트는 또뚱이(비공개 자료 `06-persona-ttottungi`)가 되어 그 사람의 하루와 한 주를 앱으로 산다.
@@ -9,7 +11,8 @@ dev Worker(`https://nabom-log-dev.<subdomain>.workers.dev`)에서 또뚱이처�
 - 그 사람의 목표에서 시작한다. 예: 이번 달 독서 모임 날짜를 잡는다, 승상 생일 여행을 준비한다, 오늘 할 일을 다 끝내고 하루를 돌아본다, 월급날 통장을 나누는 일을 반복으로 건다.
 - 지시나 시나리오 표가 알려 주지 않은 길도 그 사람이라면 해 볼 일이면 해 본다. 막히거나 망설인 곳, 기대와 다른 반응, 느린 곳, 문구가 어색한 곳을 그 사람의 말로 적는다.
 - 시간을 흘린다. 아침 계획, 낮의 체크, 저녁 회고, 다음 날, 다음 주, 다음 달 순서로 쓴다(시드 날짜와 `x-qa-now`를 쓴다).
-- 실제 손 조작(adb tap·swipe·text)과 실제 연결(느린 연결, 끊긴 연결 포함)로 한다. 화면 녹화를 남기고, 한 프레임 만에 나타나거나 사라지거나 튀는 순간은 녹화의 프레임으로 판정한다. 녹화와 판정 결과는 팀 공유 저장소에 둔다.
+- adb로 탭·스와이프·텍스트 입력을 하고, 느리거나 끊긴 연결에서도 써 본다. 흐름마다 화면을 녹화하고 `oqa motion check`를 실행한다(QA-M1). 녹화 옵션과 Chrome·시스템 바 제외 값은 [녹화 절차](https://github.com/KantoRegion/oshiz-qa/blob/qa-standard/v1.2.0/docs/qa-standard/tester.md#3-recording-on-the-remote-android-emulator)에서 확인한다.
+- 녹화, `motion.json`, `motion-<n>.png`, `frame-times.txt`, 조작 시각과 기기·빌드 정보를 `forca-storage`의 `projects/nabom-log/<YYYY-MM-DD-topic>/<flow>/`에 둔다(QA-E1). 증거는 git이나 임시 폴더에 보관하지 않는다.
 - 화면이 통과했다고 말하려면 Android 에뮬레이터에서 테스트 계정으로 로그인하고, 기록이 찬 상태로 흐름을 끝까지 돌려야 한다. 돌려 보지 못한 것은 결과에 적는다.
 - 화면 QA는 팀의 QA 담당에게 handoff로 맡길 수 있다. 맡긴 QA의 지적은 이 저장소의 이슈로 돌아온다.
 - 시나리오 표(`docs/design/service-v2/04-persona-qa.md`)와 지난 지적은 놓친 곳이 없는지 마지막에 대조하는 목록으로만 쓴다.
@@ -56,7 +59,7 @@ forca emulator start --shared <이름>    # adb connect 주소와 console 주소
 adb connect <그 주소>
 adb -s <주소> shell am start -a android.intent.action.VIEW \
   -d https://nabom-log-dev.<subdomain>.workers.dev/login com.android.chrome
-adb -s <주소> exec-out screencap -p > shot.png    # 화면 확인
+adb -s <주소> exec-out screencap -p > <증거 폴더>/shot.png    # 화면 확인
 forca emulator view --shared <이름>     # 브라우저로 라이브 화면과 조작(웹 콘솔)
 forca emulator stop <이름> --shared    # 끝나면 놓아 준다. 미리보기가 나오고, 그 digest로 --commit --plan-digest <…>를 붙여 다시 부른다
 ```

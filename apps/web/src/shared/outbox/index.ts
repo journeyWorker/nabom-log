@@ -70,6 +70,6 @@ export {
   useUploadFailed,
   useUploadsFailing,
 } from "./photo-progress.ts";
-export type { OutboxRow, PhotoMeta, PhotoRow, RejectedRow } from "./db.ts";
+export type { OutboxRow, PhotoMeta, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";
 export { moveLegacyStore } from "./legacy-store.ts";

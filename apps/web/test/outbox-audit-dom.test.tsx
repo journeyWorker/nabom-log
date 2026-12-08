@@ -17,16 +17,6 @@ import { serverUses, useApp } from "./support/dom.tsx";
 
 useApp();
 
-/** The files of a photo come back from the fake IndexedDB as another realm's Blobs, which jsdom's FormData does not take: the form is the id alone (what is read of a file is the real browser's, `photo-reduce-browser`). */
-vi.mock("~/shared/api/files.ts", async (original) => ({
-  ...(await original<Record<string, unknown>>()),
-  photoForm: async (id: string) => {
-    const form = new FormData();
-    form.set("id", id);
-    return form;
-  },
-}));
-
 const OWNER = SEED_OWNER;
 const today = todayOf();
 
@@ -75,8 +65,8 @@ const pickPhoto = (store: NabomDb, id: string) =>
   store.photos.add({
     id,
     owner: OWNER,
-    image: new Blob(["image"], { type: "image/jpeg" }),
-    thumbnail: new Blob(["thumb"], { type: "image/jpeg" }),
+    image: { data: new TextEncoder().encode("image").buffer, type: "image/jpeg" },
+    thumbnail: { data: new TextEncoder().encode("thumb").buffer, type: "image/jpeg" },
     createdAt: Date.now(),
   });
 

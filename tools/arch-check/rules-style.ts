@@ -3,6 +3,7 @@
  *   - no-primitive-color: `shared/ui` and the screens read a role (`bg-primary`), never a palette step (`bg-green-500`,
  *     `var(--green-500)`), nor Tailwind's `white`/`black`, which the theme does not generate; a step is written only
  *     where a role is defined (the token files);
+ *   - no-retired-token: a utility or var() may not read a removed design token; Tailwind silently drops the utility.
  *   - radius-roles: a screen's corner is `none`, `full` or a role (`chip`, `control`, `surface`, `group`, `sheet`), not a scale step;
  * A comment is not code: block comments are blanked and `//` tails dropped before a line is read.
  */
@@ -75,6 +76,28 @@ export const noPrimitiveColor: ArchRule = scan(
       : PRIMITIVE_CLASS.test(text) || PRIMITIVE_VAR.test(text)
         ? "a palette step (green-500, var(--stone-0)): read a role such as bg-primary or text-muted-foreground"
         : undefined,
+);
+
+const RETIRED_SPACING =
+  /(?<![\w-])-?(?:p[xysetrbl]?|m[xysetrbl]?|inset(?:-[xyse])?|top|right|bottom|left|start|end|gap(?:-[xy])?|space-[xy]|(?:min-|max-)?[wh]|size|basis|translate-[xyz]|scroll-[mp][xysetrbl]?)-page(?![\w-])/;
+const RETIRED_COLOR =
+  /(?<![\w-])(?:bg|text|border(?:-[xysetrbl])?|divide|ring(?:-offset)?|outline|fill|stroke|from|via|to|decoration|caret|accent|placeholder|shadow)-(?:info(?:-foreground)?|scrim)(?![\w-])/;
+const RETIRED_VAR = /var\(\s*--(?:spacing-page|(?:color-)?(?:info(?:-foreground)?|scrim))(?![\w-])/;
+
+export const noRetiredToken: ArchRule = scan(
+  "no-retired-token",
+  () => true,
+  (text) => {
+    const retired =
+      RETIRED_SPACING.exec(text) ?? RETIRED_COLOR.exec(text) ?? RETIRED_VAR.exec(text);
+    if (retired === null) return undefined;
+    const use = retired[0].replace(/^var\(\s*/, "");
+    const replacement = use
+      .replace(/page$/, "margin")
+      .replace(/info(?=-|$)/, "notice")
+      .replace(/scrim$/, "stage-overlay");
+    return `removed design token ${use}: use ${replacement}`;
+  },
 );
 
 const ROLE_SIZES: ReadonlyArray<string> = [

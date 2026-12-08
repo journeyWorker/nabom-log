@@ -147,7 +147,7 @@ export function Toasts() {
         if (!event.currentTarget.contains(event.relatedTarget)) hold(false);
       }}
       style={cover > 0 ? { bottom: cover } : undefined}
-      className={`pointer-events-none fixed inset-x-page z-60 mx-auto mb-2 max-w-md outline-none ${cover > 0 ? "" : "bottom-above-bar"}`}
+      className={`pointer-events-none fixed inset-x-margin z-60 mx-auto mb-2 max-w-md outline-none ${cover > 0 ? "" : "bottom-above-bar"}`}
     >
       <ol className="flex flex-col gap-2">
         <AnimatePresence initial={false}>

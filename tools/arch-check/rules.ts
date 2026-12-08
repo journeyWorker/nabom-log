@@ -23,7 +23,7 @@ import { migrationsOnlyAdd } from "./rules-migrations.ts";
 import { pluginOwnsItsNames } from "./rules-repo.ts";
 import { routesFollowUrlRules } from "./rules-routes.ts";
 import { sharedUiUsed } from "./rules-shared-ui.ts";
-import { noPrimitiveColor, radiusRoles } from "./rules-style.ts";
+import { noPrimitiveColor, noRetiredToken, radiusRoles } from "./rules-style.ts";
 import { noRawColor, tokenContrast, tokenParity, tokenScale } from "./rules-tokens.ts";
 import {
   copyDenylist,
@@ -62,5 +62,6 @@ export const RULES: ReadonlyArray<ArchRule> = [
   tokenScale,
   noRawColor,
   noPrimitiveColor,
+  noRetiredToken,
   radiusRoles,
 ];

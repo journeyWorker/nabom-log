@@ -200,7 +200,7 @@
 }
 ::view-transition-group(root) {
   background: var(--color-background);
-  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-out;
+  animation: var(--motion-enter) var(--ease-enter) both nabom-page-out;
 }
 ::view-transition-old(root) {
   animation: var(--motion-exit) var(--ease-exit) both nabom-page-out;

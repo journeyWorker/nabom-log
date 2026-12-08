@@ -83,7 +83,7 @@ export function DrawerTitle({ className, ...props }: ComponentProps<typeof Dialo
 /**
  * The sheet of this app on the bottom edge: Avara's `ui-sheet` (side bottom) on Radix `Dialog`, with the head and the
  * room of Avara's `drawer` bottom sheet. It is the width of the phone column, round at the top (`sheet`, 28px), with the
- * handle, the safe area and the page's side padding; the scrim is `scrim` with no blur. Many places open one, so the
+ * handle, the safe area and the page's side padding; `stage-overlay` dims the page without blur. Many places open one, so the
  * shape is written once.
  *
  * Radix gives what a modal layer is: the focus goes in and comes back to what had it, it stays inside, Esc and a press on

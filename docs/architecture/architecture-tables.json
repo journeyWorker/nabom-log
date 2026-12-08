@@ -2499,7 +2499,7 @@
       "convention": "웹 구조",
       "inheritedForm": "FSD + steiger, `ui/`는 그리기만",
       "sourceFile": "`oqa/docs/agents/architecture-frontend.md`",
-      "nabomDifference": "`@vivid/ui`를 쓰지 않는다"
+      "nabomDifference": "vivid 역할 이름을 먼저 맞춘다. 공개 `@journeykit/vivid-ui` 설치 전까지 디자인 감사 항목은 남는다(D141)."
     },
     {
       "id": "r19",
@@ -2815,7 +2815,7 @@
       "id": "r05",
       "item": "`@vivid/ui`",
       "source": "kino, oqa",
-      "rationale": "4.11"
+      "rationale": "사내 배포판은 공개 CI에서 설치할 수 없다. 공개 `@journeykit/vivid-ui`가 나오면 설치한다(ADR 0011)."
     },
     {
       "id": "r06",
@@ -3032,9 +3032,9 @@
     {
       "id": "r25",
       "option": "`@vivid/ui`",
-      "current": "안 씀",
-      "rationale": "비공개 git 의존, workbench용(팀 관례 조사(비공개 자료)의 프런트 상속 항목)",
-      "revisitCondition": "종이 감성의 theme이 vivid-ui에 생긴다"
+      "current": "사내 배포판 미설치",
+      "rationale": "공개 CI에서 사내 npm에 접근할 수 없다(ADR 0011).",
+      "revisitCondition": "`@journeykit/vivid-ui` 공개 발행 후 설치하고 공개 CI에서 확인한다(D141)."
     },
     {
       "id": "r26",

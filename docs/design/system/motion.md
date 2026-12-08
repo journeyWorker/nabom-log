@@ -107,7 +107,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 | 항목 | 값 |
 |---|---|
 | 올라옴 | `translateY` 100% → 0, `opacity` 0 → 1, 200ms ease-out (CSS transition) |
-| 배경 | `scrim`의 `opacity`, 들어올 때 150ms ease-out, 나갈 때 100ms ease-in. 끄는 동안은 끈 만큼 옅어진다 |
+| 배경 | `stage-overlay`의 `opacity`, 들어올 때 150ms ease-out, 나갈 때 100ms ease-in. 끄는 동안은 끈 만큼 옅어진다 |
 | 내려감 | 150ms ease-in. 손가락으로 던져 닫을 때는 놓은 속도가 빠를수록 짧아진다(최소 75ms) |
 | 끌어 닫기 | 손잡이에서, 또는 본문이 맨 위일 때 본문에서 아래로 끌면 손가락을 1:1로 따라온다(`motion` drag). 본문이 스크롤돼 있으면 본문이 스크롤되고, 본문 위의 첫 움직임이 위쪽이면 본문이 스크롤된다. 높이의 **50%**를 넘게 끌거나 500px/s를 넘게 튕기면 닫히고, 아니면 튀지 않는 spring(`press`)으로 돌아온다. 시간 칸 위의 끌기는 시트를 끌지 않는다 |
 | 키보드 | 소프트 키보드가 올라오면 시트가 키보드 위로 올라붙고(`translate`, 전환 없음) 높이는 남은 보이는 영역의 90%까지다. 입력은 본문 안에서 보이게 스크롤된다 |

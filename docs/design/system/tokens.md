@@ -32,7 +32,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `stone` | 따뜻한 중립(채도 0.016 이하) | 종이, 글자, 선, 비활성 면 |
 | `red` | 의미: 오류·삭제, 일요일·공휴일 | `destructive`, `error`, `holiday` |
 | `amber` | 의미: 경고 | `warning` |
-| `blue` | 의미: 안내, 토요일 | `info`, `saturday` |
+| `blue` | 의미: 안내, 토요일 | `notice`, `saturday` |
 
 | 단계 | 쓰임 |
 |---|---|
@@ -85,6 +85,8 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `chart-1`~`5` | 종류의 `mark` 색 | 같다 | 할 일, 약속, 기념일, 중요일정, 고정일정 |
 
 ### 제품 역할(`tokens.css`)
+
+`now`는 vivid의 공용 역할이다. `notice`와 `stage-overlay`는 나봄로그 제품 역할이다. vivid의 색상을 그대로 가져오면 기존 안내색과 시트 배경이 달라지므로 현재 값을 유지한다.
 
 | 역할 | light | dark | 쓰는 곳 |
 |---|---|---|---|
@@ -277,6 +279,9 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `duration-base` | 200ms | 들어옴, 시트, 층, 페이지 |
 | `duration-slow` | 300ms | 높이·자리 바뀜 |
 | `duration-moment` | 600ms | 순간 한 동작 |
+| `--motion-enter` | 200ms | 페이지 전환 길이. vivid 역할 이름을 쓰고 기본값 250ms 대신 나봄로그의 200ms를 유지한다 |
+| `--motion-exit` | 150ms | 떠나는 페이지의 페이드 |
+| `--motion-fade` | 150ms | 이동을 줄인 페이지와 오버레이의 페이드 |
 | `ease-enter` | `cubic-bezier(0.2, 0, 0, 1)` | 들어옴 |
 | `ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | 나감 |
 
@@ -294,6 +299,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 |---|---|
 | `token-parity` | `tokens.css`와 `product.css`의 `:root`와 `.dark`에 같은 이름이 있다. `palette.css`는 테마가 없어 대상이 아니다 |
 | `token-contrast` | 위 "대비"의 쌍이 두 테마에서 기준을 넘는다 |
+| `no-retired-token` | `page`, `info`, `scrim`에서 만든 폐기된 Tailwind 클래스와 CSS 변수 참조가 소스에 남지 않는다 |
 | `token-scale` | 색마다 단계가 다 있고, 밝기가 단계 순서로 내려가고, 모든 값이 sRGB 안에 있다 |
 | `no-raw-color` | 세 token 파일 밖의 색 값 금지. 주석은 값이 아니다 |
 | `no-primitive-color` | `shared/ui`와 화면의 클래스·`var()`에서 팔레트 단계와 Tailwind 색 이름 금지 |

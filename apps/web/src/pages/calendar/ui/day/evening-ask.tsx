@@ -113,7 +113,7 @@ function Floating({
         opacity: 0,
         transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
       }}
-      className="absolute inset-x-page bottom-2 z-20"
+      className="absolute inset-x-margin bottom-2 z-20"
     >
       <Line floating onWrite={onWrite} onSkip={onSkip} />
     </motion.div>

@@ -75,7 +75,7 @@ journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 o
 | kino의 자체 `tools/arch-check` 전체와 224개 규칙 | 안 씀 | 일반 규칙은 pack이 가져갔고(oqa가 그렇게 옮겼다), 규칙 수는 영역이 커진 결과다 | 영역마다 registry가 늘면 그 영역의 규칙을 더한다 |
 | 줄 수 규칙 없음(sprix) | 안 씀 | journey가 든 실패 사례가 수천 줄 파일이다. 가장 최근 레포(oqa)가 600이다(팀 관례 조사(비공개 자료)의 "충돌·불일치" 표에서 파일 줄 수 행) | — |
 | 400줄(agent-governance) | 안 씀 | 그 레포의 기준선에 여섯 파일이 걸려 있다(`agent-governance/.effect-ts-baseline.json`). 값이 현실과 맞지 않는다는 신호다 | — |
-| vivid 디자인 lint를 공개 CI의 의존성으로 추가 | 별도 검사 | 사내 패키지를 CI에 추가하지 않고 고정 버전의 `vivid lint`로 디자인 규칙을 점검한다([0011](0011-frontend-state.md)) | 공개 npm의 `@journeykit/vivid-ui` 발행 |
+| vivid 디자인 lint를 공개 CI의 의존성으로 추가 | 수동 검사만 | 감사 때 `vivid lint` 4.59.1을 수동으로 실행했다. 결과는 NAS의 `projects/nabom-log/2026-12-09-conf-design/vivid-rule-counts.json`에 있다([0011](0011-frontend-state.md)). | 공개 npm의 `@journeykit/vivid-ui` 발행 |
 | TypeScript latest(7.0.2) | 안 씀 | JS compiler API가 없어 dependency-cruiser가 읽지 못한다. journey가 7.1 beta를 짚었다 | 7.1이 stable이 된다. 그때 그 버전으로 올린다 |
 | dependency-cruiser에만 TypeScript 5.9(oqa의 우회) | 안 씀 | 18.8이 문제를 풀었다. 한 레포에 TypeScript가 둘이면 검사가 읽는 것과 compile이 읽는 것이 갈릴 수 있다 `[INFERENCE]` | — |
 | `bun test`와 시험용 `bun:sqlite` driver | 안 씀 | 같은 SQL을 두 engine에서 돌리게 된다. D1의 batch와 trigger는 D1에서 확인해야 한다 | — |

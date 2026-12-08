@@ -44,7 +44,7 @@ const MOVE =
  *
  * It is an alert dialog: the focus goes to the card (not to a button that does the act), stays inside and goes back to
  * what had it, Esc, the browser's and the phone's back and the way out close it, and a press outside the card does not
- * (a question that is asked is answered). The scrim is `scrim`, with no blur.
+ * (a question that is asked is answered). `stage-overlay` dims the page without blur.
  */
 export function ConfirmDialog({
   open,

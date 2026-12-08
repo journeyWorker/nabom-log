@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="332.19216123">
+    <testsuite name="apps/web/test/photo-entry-browser.test.ts" timestamp="2026-12-08T16:36:42.648Z" hostname="forca-pelago-66cd39de" tests="7" failures="0" errors="0" skipped="0" time="332.19216123">
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (0) accepts a photo directly" time="93.113990686">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (-1) accepts a photo directly" time="21.883916102">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the album defaults to today and accepts a photo for a chosen date" time="45.343255134">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: a moment card adds directly to that moment’s day" time="31.837227638">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the photo viewer adds to the day that is being viewed" time="27.657795556">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the month page also accepts a photo for that month" time="18.603901694">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.06: a future date cannot take the place of the selected day" time="22.526808028">
+        </testcase>
+    </testsuite>
+</testsuites>

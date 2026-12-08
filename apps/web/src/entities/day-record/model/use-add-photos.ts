@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { readPickedPhoto, type PickedPhoto } from "./read-picked-photo.ts";
 import { useRecordActions } from "./use-record-actions.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { PhotoUnreadable, reducePhoto, type UnreadableWhy } from "~/shared/lib/image/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 
-type FailedWhy = UnreadableWhy | "storage";
+type FailedWhy = UnreadableWhy | "storage" | "read";
 
-/** A photo that did not make it into the outbox, with its file and reason. */
-interface Failed {
-  readonly file: File;
-  readonly why: FailedWhy;
-}
+/** Keep the bytes for a retry, never a stale file from the picker. */
+type Failed =
+  | { readonly why: "read" | "format" | "size" }
+  | { readonly file: Blob; readonly why: "storage" | "other" };
 
 export interface AddPhotos {
   /** Photos being made smaller on this device right now: each is a place in the row that is waiting. */
@@ -26,17 +26,19 @@ export interface AddPhotos {
   readonly why: FailedWhy | undefined;
   readonly dismissFailed: () => void;
   /**
-   * The photos that failed are tried again when a second try can help (a temporary error or a device write).
+   * Retry the photos whose bytes are available, or reopen the chooser when the files could not be read.
    * A photo that cannot be opened or is too large needs a different file instead.
    */
   readonly retry: (() => void) | undefined;
   readonly pick: (files: ReadonlyArray<File>) => void;
+  readonly pickerRef: RefObject<HTMLButtonElement | null>;
 }
 
-/** When different files have different problems, lead with a reason a second try cannot change. */
+/** If the picker lost a file, a fresh selection is needed before it can be tried again. */
 const whyOf = (failed: ReadonlyArray<Failed>): FailedWhy | undefined => {
   const [first] = failed;
   if (first === undefined) return undefined;
+  if (failed.some((each) => each.why === "read")) return "read";
   if (failed.every((each) => each.why === first.why)) return first.why;
   if (failed.some((each) => each.why === "format")) return "format";
   if (failed.some((each) => each.why === "size")) return "size";
@@ -79,6 +81,7 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
   // the day is read from here: the state of another day is none at this render, not one render later
   const work = held.date === date ? held : noWork(date);
   const scope = useRef<AbortController | null>(null);
+  const pickerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const own = new AbortController();
@@ -93,38 +96,42 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
   const change = (day: LocalDate, next: (now: Work) => Work): void =>
     setHeld((now) => (now.date === day ? next(now) : now));
 
-  const pick = (picked: ReadonlyArray<File>): void => {
-    const own = scope.current;
-    if (picked.length === 0 || own === null) return;
-    const { signal } = own;
+  const process = (pending: Array<Blob | Promise<PickedPhoto>>, signal: AbortSignal): void => {
+    const count = pending.length;
+    void pending.reverse();
     setHeld((now) => {
       const at = now.date === date ? now : noWork(date);
       const finished = at.total === at.done;
       return {
         ...at,
         failed: [],
-        reducing: at.reducing + picked.length,
+        reducing: at.reducing + count,
         done: finished ? 0 : at.done,
-        total: (finished ? 0 : at.total) + picked.length,
+        total: (finished ? 0 : at.total) + count,
       };
     });
     void holdWhile(
       (async () => {
-        for (const file of picked) {
+        for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+          if (signal.aborted) return;
+          const photo = await next;
           if (signal.aborted) return;
           let failure: Failed | undefined;
           let id: string | undefined;
-          try {
-            const reduced = await reducePhoto(file, signal);
-            id = await actions.addPhoto(date, reduced);
-            if (id === undefined) failure = { file, why: "storage" };
-          } catch (error) {
-            // given up because the person went on: not a failure to tell of
-            if (!signal.aborted) {
-              reportPhotoFailure(error, file);
-              // the photo is kept with why it failed; the others go on
-              failure = { file, why: error instanceof PhotoUnreadable ? error.why : "other" };
+          if (photo instanceof Blob) {
+            try {
+              const reduced = await reducePhoto(photo, signal);
+              id = await actions.addPhoto(date, reduced);
+              if (id === undefined) failure = { file: photo, why: "storage" };
+            } catch (error) {
+              if (signal.aborted) return;
+              reportPhotoFailure(error, photo);
+              const why = error instanceof PhotoUnreadable ? error.why : "other";
+              failure = why === "other" ? { file: photo, why } : { why };
             }
+          } else {
+            reportPhotoFailure(photo.error, photo.source);
+            failure = { why: "read" };
           }
           if (signal.aborted) return;
           change(date, (now) => ({
@@ -139,6 +146,17 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     );
   };
 
+  const pick = (picked: ReadonlyArray<File>): void => {
+    const signal = scope.current?.signal;
+    if (picked.length === 0 || signal === undefined || signal.aborted) return;
+    // Start every provider read before waiting on any worker or storage write.
+    const reading = AbortSignal.any([signal, AbortSignal.timeout(40_000)]);
+    process(
+      picked.map((file) => readPickedPhoto(file, reading)),
+      signal,
+    );
+  };
+
   const why = whyOf(work.failed);
   return {
     reducing: work.reducing,
@@ -149,9 +167,17 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     why,
     dismissFailed: () => change(date, (now) => ({ ...now, failed: [] })),
     retry:
-      why === "other" || why === "storage"
-        ? () => pick(work.failed.map((each) => each.file))
-        : undefined,
+      why === "read"
+        ? () => pickerRef.current?.click()
+        : why === "other" || why === "storage"
+          ? () => {
+              const signal = scope.current?.signal;
+              if (signal === undefined || signal.aborted) return;
+              const ready = work.failed.flatMap((each) => ("file" in each ? [each.file] : []));
+              process(ready, signal);
+            }
+          : undefined,
     pick,
+    pickerRef,
   };
 };

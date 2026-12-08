@@ -93,6 +93,7 @@ export function PhotoDiary({
                 total={add.total}
                 onOpen={(photo) => setOpenId(photo.id)}
                 onPick={add.pick}
+                pickerRef={add.pickerRef}
               />
               {/* Intake can answer late; show it over the photo area without moving the diary. */}
               <div className="absolute inset-x-0 top-0 z-10">

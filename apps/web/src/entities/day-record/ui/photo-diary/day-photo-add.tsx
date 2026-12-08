@@ -73,6 +73,7 @@ export function PhotoAddControl({
       <PhotoAddTile
         compact
         onPick={add.pick}
+        pickerRef={add.pickerRef}
         pending={reducing !== undefined}
         dateLabel={formatFullDate(date)}
       />

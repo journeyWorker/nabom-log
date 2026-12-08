@@ -28,16 +28,22 @@ import {
   type PhotoRow,
   type RejectedRow,
 } from "./db.ts";
+import { photoBytes } from "./photos.ts";
 
 const LEGACY = "nabom";
 /** The row of the query cache that says whose it is (`auth/persist.ts`); it is the only row there with an owner. */
 const CACHE_META = "nabom-query-meta";
 
+type LegacyPhoto = Omit<PhotoRow, "image" | "thumbnail"> & {
+  readonly image: Blob;
+  readonly thumbnail: Blob;
+};
+
 type LegacyDb = Dexie & {
   outbox: EntityTable<OutboxRow, "seq">;
   rejected: EntityTable<RejectedRow, "id">;
   queryCache: EntityTable<CacheRow, "key">;
-  photos: EntityTable<PhotoRow, "id">;
+  photos: EntityTable<LegacyPhoto, "id">;
   drafts: Table<DraftRow, [string, string]>;
 };
 
@@ -67,7 +73,7 @@ const openLegacy = (): LegacyDb => {
 interface Rows {
   readonly outbox: Array<OutboxRow>;
   readonly rejected: Array<RejectedRow>;
-  readonly photos: Array<PhotoRow>;
+  readonly photos: Array<LegacyPhoto>;
   readonly drafts: Array<DraftRow>;
   readonly queryCache: Array<CacheRow>;
 }
@@ -140,6 +146,8 @@ const notHeld = async <Row, Key>(
 const moveTo = async (owner: string, rows: Rows, giveUp: AbortSignal): Promise<void> => {
   const store = connectStore(owner);
   try {
+    const photos: Array<PhotoRow> = [];
+    for (const row of rows.photos) photos.push({ ...row, ...(await photoBytes(row)) });
     await store.transaction(
       "rw",
       [store.outbox, store.rejected, store.photos, store.drafts, store.queryCache],
@@ -154,7 +162,7 @@ const moveTo = async (owner: string, rows: Rows, giveUp: AbortSignal): Promise<v
         await store.rejected.bulkPut(
           rows.rejected.map((row) => ({ ...row, id: BEFORE_OWN_ROWS + (row.id as number) })),
         );
-        await store.photos.bulkPut(rows.photos);
+        await store.photos.bulkPut(photos);
         await store.drafts.bulkPut(
           await notHeld(store.drafts, rows.drafts, (row): [string, string] => [row.owner, row.key]),
         );

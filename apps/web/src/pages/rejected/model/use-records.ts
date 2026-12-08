@@ -24,7 +24,6 @@ import {
   useRecordLists,
   writtenTextOf,
   type OutboxRow,
-  type PhotoRow,
   type RejectedRow,
 } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
@@ -123,7 +122,7 @@ const viewOf = (
   extra: {
     readonly key: string;
     readonly rejected?: RejectedRow;
-    readonly photo?: PhotoRow | undefined;
+    readonly thumbnail?: Blob | undefined;
     readonly resending?: boolean;
   },
 ): RecordView => {
@@ -161,7 +160,7 @@ const viewOf = (
       : extra.rejected?.code === DAILY_LIMIT_CODE && sentOn === today
         ? "tomorrow"
         : "ready",
-    thumbnail: extra.photo?.thumbnail,
+    thumbnail: extra.thumbnail,
     resending: extra.resending === true,
   };
 };
@@ -189,7 +188,7 @@ export const useRecords = () => {
       waiting: lists.pending.map((row) =>
         viewOf(row, known, today, {
           key: `w${row.seq}`,
-          photo: lists.photos.get(inputIdOf(row) ?? ""),
+          thumbnail: lists.thumbnails.get(inputIdOf(row) ?? ""),
         }),
       ),
       refused: lists.rejected.map((row) =>

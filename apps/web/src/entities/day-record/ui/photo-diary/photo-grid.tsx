@@ -1,4 +1,5 @@
 import type { DayPhoto } from "../../model/use-reads.ts";
+import type { AddPhotos } from "../../model/use-add-photos.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { usePhotoProgress } from "~/shared/outbox/index.ts";
@@ -52,6 +53,7 @@ export function PhotoGrid({
   total,
   onOpen,
   onPick,
+  pickerRef,
 }: {
   readonly photos: ReadonlyArray<DayPhoto>;
   readonly reducing: number;
@@ -59,7 +61,8 @@ export function PhotoGrid({
   readonly done: number;
   readonly total: number;
   readonly onOpen: (photo: DayPhoto) => void;
-  readonly onPick: (files: ReadonlyArray<File>) => void;
+  readonly onPick: AddPhotos["pick"];
+  readonly pickerRef: AddPhotos["pickerRef"];
 }) {
   return (
     <ul className="grid grid-cols-3 gap-2">
@@ -91,7 +94,7 @@ export function PhotoGrid({
         </li>
       ))}
       <li>
-        <PhotoAddTile onPick={onPick} pending={reducing > 0} />
+        <PhotoAddTile onPick={onPick} pickerRef={pickerRef} pending={reducing > 0} />
       </li>
     </ul>
   );

@@ -105,6 +105,32 @@ describe("app.offline.38: a row of an operation this build does not know", () =>
 });
 
 describe("app.offline.39: the files of a photo wait for the attach", () => {
+  test("app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device", async () => {
+    const { store } = await launch();
+    const { keepPhoto, photoBlob } = await import("~/shared/outbox/photos.ts");
+    const id = newId("pho");
+    const image = new Blob([new Uint8Array([255, 0, 127])], { type: "image/jpeg" });
+    const thumbnail = new Blob([new Uint8Array([128, 42])], { type: "image/webp" });
+    await keepPhoto(OWNER, id, { image, thumbnail });
+
+    const stored = await store.photos.get(id);
+    expect(stored).toMatchObject({
+      image: { data: await image.arrayBuffer(), type: image.type },
+      thumbnail: { data: await thumbnail.arrayBuffer(), type: thumbnail.type },
+    });
+    if (stored === undefined) throw new Error("Waiting photo is missing");
+    for (const [saved, picked] of [
+      [stored.image, image],
+      [stored.thumbnail, thumbnail],
+    ] as const) {
+      const restored = photoBlob(saved);
+      expect(restored.type).toBe(picked.type);
+      expect(new Uint8Array(await restored.arrayBuffer())).toEqual(
+        new Uint8Array(await picked.arrayBuffer()),
+      );
+    }
+  });
+
   test("app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go", async () => {
     const photo = newId("pho");
     let attach: "unreachable" | "ok" = "unreachable";

@@ -7,6 +7,7 @@ import "./support/dom-env.ts";
 import type { PhotoState } from "@nabom/domain";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen } from "@testing-library/react";
+import { createRef } from "react";
 import { describe, expect, test } from "vite-plus/test";
 import { PhotoGrid } from "~/entities/day-record/ui/photo-diary/photo-grid.tsx";
 import { m } from "~/shared/i18n/index.ts";
@@ -32,6 +33,7 @@ describe("app.design.82: a photo going up shows how far it has gone", () => {
           total={0}
           onOpen={() => undefined}
           onPick={() => undefined}
+          pickerRef={createRef<HTMLButtonElement>()}
         />
       </QueryClientProvider>,
     );

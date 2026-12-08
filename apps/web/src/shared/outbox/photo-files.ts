@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { openStoreOf } from "./db.ts";
+import { photoBlob } from "./photos.ts";
 
 /**
  * The address of the file of one photo that is waiting on the device (`image` or `thumbnail`), made when the tile that
@@ -25,7 +26,7 @@ export const usePendingPhotoUrl = (
       ?.photos.get(id)
       .then((row) => {
         if (gone || row === undefined) return;
-        made = URL.createObjectURL(row[file]);
+        made = URL.createObjectURL(photoBlob(row[file]));
         setUrl(made);
       })
       .catch(() => undefined);

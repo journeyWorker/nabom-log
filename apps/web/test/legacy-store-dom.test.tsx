@@ -4,6 +4,7 @@
  * file and that one can go). It is seeded here the way the old app left it: version 2 of its schema, the rows of two
  * people mixed in it.
  */
+import { Blob as NodeBlob } from "node:buffer";
 import { describe, expect, test, vi } from "vite-plus/test";
 // after the DOM support: dexie reads the page's IndexedDB when it is first imported
 import {
@@ -84,8 +85,9 @@ const seedLegacy = async (): Promise<void> => {
     {
       id: "pho_waiting",
       owner: FIRST,
-      image: new Blob(["image"]),
-      thumbnail: new Blob(["thumbnail"]),
+      // fake-indexeddb uses Node's structured clone, which does not recognize jsdom's Blob.
+      image: new NodeBlob(["image"], { type: "image/jpeg" }),
+      thumbnail: new NodeBlob(["thumbnail"], { type: "image/jpeg" }),
       createdAt: Date.now(),
     },
   ]);

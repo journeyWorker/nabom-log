@@ -81,7 +81,9 @@ N=5에서 commit된 3개의 seq는 1, 2, 3이고 빈틈과 중복이 없으며 i
 
 **원격이 로컬과 다른가.** batch의 원자성, trigger, migration 모두 다르지 않았다. [0007](../adr/0007-d1-drizzle-storage.md)의 전환 조건 첫째(원격 확인에서 하나가 로컬과 다르다)는 이 측정에서 성립하지 않았다.
 
-**`cf deploy`에 대해.** 이 측정의 임시 Worker를 `cf deploy`로 올리려면 `wrangler.jsonc`가 아니라 `cloudflare.config.ts`가 필요했고(`cf`가 `--experimental-new-config`로 wrangler를 부른다), 그 Worker의 `package.json`에 `cf`와 `wrangler`가 설치돼 있어야 했다(루트로 끌어올린 wrangler는 인정하지 않는다). `tools/remote-suite`는 레포의 workspace가 아니라서 `npm install --no-package-lock`으로 따로 설치한다. 이 설치는 workerd 1.20261117.1 옆에 1.20261123.1도 들인다(`tools/remote-suite/node_modules`만의 일이고 루트 lockfile은 한 판이다). `apps/api`는 같은 길을 쓰지 않는다. `cf deploy`의 자동 설정은 `@cloudflare/vite-plugin` 2.0 beta와 `cloudflare.config.ts`를 들이려 했고, 카탈로그는 1.70.1을 고정한다. 그래서 `apps/api`의 배포는 `bun run deploy:dev`(`tools/deploy-dev.ts`)다. 카탈로그의 wrangler 4.164.0이 `cf`의 personal 프로필 OAuth token으로 `wrangler deploy`를 한다. 그 프로필이 아니면 거절한다.
+이 측정에서 임시 Worker를 `cf deploy`로 올릴 때는 `cloudflare.config.ts` 설정과 `tools/remote-suite`에 설치한 `cf`와 `wrangler`가 필요했다. 당시 별도 설치한 측정 도구에서는 workerd 1.20261123.1, 앱에서는 1.20261117.1을 썼다. 지금은 `tools/remote-suite`도 Bun workspace에 속한다. 루트에서 `bun install --frozen-lockfile`을 실행하면 측정 도구와 앱이 같은 workerd를 쓴다.
+
+`apps/api`에서는 `cf deploy`의 자동 설정이 `@cloudflare/vite-plugin` 2.0 beta를 설치하려 했다. 이 측정에서는 카탈로그의 1.70.1을 유지하고 `bun run deploy:dev`로 배포했다. 이 명령은 `cf`의 personal 프로필에서 인증을 가져와 `wrangler deploy`를 실행한다.
 
 ## dev Worker와 QUERY
 

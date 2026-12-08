@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "GalaxyRead",
+    "role": "implementer",
+    "session_id": "galaxy-read-20261209"
+  },
+  "at": "2026-12-08T15:37:51.547460Z",
+  "attachments": [
+    {
+      "case": "app.photo.07: a lost photo selection can be picked again without attaching the other photo twice",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/galaxy-red.xml",
+      "sha256": "8bb15c7156bf2f0fb2da0e89c76ba98305016f24d74f479dab8aee4f4d32e7ec"
+    },
+    {
+      "case": "app.photo.07: later picks still attach when the provider drops the file during the first reduction",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/galaxy-red.xml",
+      "sha256": "8bb15c7156bf2f0fb2da0e89c76ba98305016f24d74f479dab8aee4f4d32e7ec"
+    }
+  ],
+  "code_tree": "ada4b58c1338231d467a7444f45958b132e73481",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run apps/web/test/photo-pick-dom.test.tsx --maxWorkers=1 -t app.photo.07"
+  },
+  "evidence_sha": "f77d9b8ed02fbd2d791ee14cc325b75f93852eeb",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 18,
+  "scenario_id": "app.photo.07",
+  "schema": 1,
+  "staging_id": "2a2ce5be",
+  "verdict": "divergent",
+  "worktree_dirty": true
+}

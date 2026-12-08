@@ -36,6 +36,7 @@ import {
 import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, noteWaiting } from "./hooks.ts";
+import { photoBlob } from "./photos.ts";
 import type { AppliedWrite } from "./settling.ts";
 
 /** `elsewhere`: another window of the device sends this person's writes, so this one did not. `unreadable`: the store did not answer this window, which let go of the lock. */
@@ -319,7 +320,11 @@ const sendRow = async (
   try {
     if (photo !== undefined) {
       try {
-        await upload(PHOTO_UPLOAD_PATH, await photoForm(photo.id, photo), (fraction) =>
+        const form = await photoForm(photo.id, {
+          image: photoBlob(photo.image),
+          thumbnail: photoBlob(photo.thumbnail),
+        });
+        await upload(PHOTO_UPLOAD_PATH, form, (fraction) =>
           noteProgress(photo.id, fraction * BYTES_SHARE),
         );
         clearUploadFailed(photo.id);

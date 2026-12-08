@@ -35,7 +35,11 @@ export function FilePick({
       <SlotPrimitive.Slot
         onClick={(event: MouseEvent) => {
           // a trigger that waits (`pending`) cancels its click, and opens nothing
-          if (!event.defaultPrevented) input.current?.click();
+          const chooser = input.current;
+          if (event.defaultPrevented || chooser === null) return;
+          // Keep the selection during intake; choosing the same file again must still be a change.
+          chooser.value = "";
+          chooser.click();
         }}
       >
         {cloneElement(render, undefined, children)}
@@ -49,8 +53,6 @@ export function FilePick({
         multiple={multiple}
         onChange={(event) => {
           const chosen = [...(event.currentTarget.files ?? [])];
-          // the same file chosen twice in a row is a change again
-          event.currentTarget.value = "";
           if (chosen.length > 0) onFilesChange(chosen);
         }}
       />

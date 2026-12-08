@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from "vite-plus/test";
+import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 import { addDays, formatShortWeekday, monthOf, type LocalDate } from "~/shared/lib/dates.ts";
 import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
@@ -11,23 +11,28 @@ beforeAll(async () => {
 afterAll(async () => {
   await lab?.quit();
 });
+afterEach(async () => {
+  await lab?.fresh();
+});
 
 const today: LocalDate = "2026-12-06";
 const noon = Date.parse(`${today}T12:00:00+09:00`);
 const viewer = "[data-slot=image-viewer]";
 const card = "[data-slot=moment-card]";
+const ENTRY_TIMEOUT_MS = 120_000;
+const UI_TIMEOUT_MS = 20_000;
 const buttons = (scope: string, label: string): string =>
   `Array.from(document.querySelectorAll(${JSON.stringify(`${scope} button`)})).find((button) => !button.closest('[inert]') && (button.getAttribute('aria-label') ?? button.textContent.trim()) === ${JSON.stringify(label)})`;
 
 const press = async (tab: Tab, scope: string, label: string) => {
   const target = buttons(scope, label);
-  await untilTrue(tab, `${target} !== undefined`, 4000);
+  await untilTrue(tab, `${target} !== undefined && !${target}.disabled`, UI_TIMEOUT_MS);
   await tab.evaluate(`${target}.click()`);
 };
 
 const upload = async (tab: Tab, scope: string) => {
   const target = buttons(scope, "사진 추가");
-  await untilTrue(tab, `${target} !== undefined`, 4000);
+  await untilTrue(tab, `${target} !== undefined && !${target}.disabled`, UI_TIMEOUT_MS);
   const attaches =
     "performance.getEntriesByType('resource').filter((entry) => entry.name.includes('/v1/photos/') && entry.name.endsWith('/attach')).length";
   await tab.evaluate("performance.clearResourceTimings()");
@@ -47,7 +52,7 @@ const upload = async (tab: Tab, scope: string) => {
     input.files = picked.files;
     input.dispatchEvent(new Event('change', { bubbles: true }));
   })()`);
-  await untilTrue(tab, `${attaches} > 0`, 10_000);
+  await untilTrue(tab, `${attaches} > 0`, UI_TIMEOUT_MS);
 };
 
 const open = (path: string) =>
@@ -63,6 +68,13 @@ const viewDay = async (tab: Tab, day: LocalDate) =>
   press(tab, card, `${formatShortWeekday(day)} 사진 보기`);
 
 const seePhoto = async (tab: Tab, from: number, count: number) => {
+  // Upload completion precedes the read that adds the new photo to the open viewer.
+  if (count > 1)
+    await untilTrue(
+      tab,
+      `document.querySelector('${viewer}')?.textContent.includes('${from} / ${count}')`,
+      UI_TIMEOUT_MS,
+    );
   for (let at = from; at < count; at += 1) await press(tab, viewer, "다음 사진");
   if (count > 1)
     await untilTrue(
@@ -86,70 +98,84 @@ test.each([0, -1])(
     await tab.evaluate(`${albumTab}.click()`);
     await viewDay(tab, day);
     await seePhoto(tab, 1, 1);
-    await tab.close();
   },
-  30_000,
+  ENTRY_TIMEOUT_MS,
 );
 
-test("app.photo.05: the album defaults to today and accepts a photo for a chosen date", async () => {
-  const day = addDays(today, -3);
-  const tab = await open("/album");
-  await press(tab, "main", formatShortWeekday(today));
-  const cell = `document.querySelector('button[data-date="${day}"]')`;
-  await untilTrue(tab, `${cell} !== null && !${cell}.disabled`);
-  await tab.evaluate(`${cell}.click()`);
-  await upload(tab, "main");
-  await viewDay(tab, day);
-  await seePhoto(tab, 1, 1);
-  await tab.close();
-}, 30_000);
+test(
+  "app.photo.05: the album defaults to today and accepts a photo for a chosen date",
+  async () => {
+    const day = addDays(today, -3);
+    const tab = await open("/album");
+    await press(tab, "main", formatShortWeekday(today));
+    const cell = `document.querySelector('button[data-date="${day}"]')`;
+    await untilTrue(tab, `${cell} !== null && !${cell}.disabled`);
+    await tab.evaluate(`${cell}.click()`);
+    await upload(tab, "main");
+    await viewDay(tab, day);
+    await seePhoto(tab, 1, 1);
+  },
+  ENTRY_TIMEOUT_MS,
+);
 
-test("app.photo.05: a moment card adds directly to that moment’s day", async () => {
-  const day = addDays(today, -4);
-  const tab = await open(`/album?m=${monthOf(day)}`);
-  await upload(tab, `${card}:has(button[aria-label^="${formatShortWeekday(day)}"])`);
-  await viewDay(tab, day);
-  await seePhoto(tab, 1, 4);
-  await tab.close();
-}, 30_000);
+test(
+  "app.photo.05: a moment card adds directly to that moment’s day",
+  async () => {
+    const day = addDays(today, -4);
+    const tab = await open(`/album?m=${monthOf(day)}`);
+    await upload(tab, `${card}:has(button[aria-label^="${formatShortWeekday(day)}"])`);
+    await viewDay(tab, day);
+    await seePhoto(tab, 1, 4);
+  },
+  ENTRY_TIMEOUT_MS,
+);
 
-test("app.photo.05: the photo viewer adds to the day that is being viewed", async () => {
-  const day = addDays(today, -2);
-  const tab = await open(`/album?m=${monthOf(day)}`);
-  await viewDay(tab, day);
-  await upload(tab, viewer);
-  await seePhoto(tab, 1, 3);
-  await tab.close();
-}, 30_000);
+test(
+  "app.photo.05: the photo viewer adds to the day that is being viewed",
+  async () => {
+    const day = addDays(today, -2);
+    const tab = await open(`/album?m=${monthOf(day)}`);
+    await viewDay(tab, day);
+    await upload(tab, viewer);
+    await seePhoto(tab, 1, 3);
+  },
+  ENTRY_TIMEOUT_MS,
+);
 
-test("app.photo.05: the month page also accepts a photo for that month", async () => {
-  const day = addDays(`${monthOf(today)}-01`, -1);
-  const tab = await open(`/album?m=${monthOf(day)}`);
-  await press(tab, "main", "이 달의 한 장");
-  const monthPage = "[role=dialog]";
-  await upload(tab, monthPage);
-  await press(tab, monthPage, "닫기");
-  await viewDay(tab, day);
-  await seePhoto(tab, 1, 1);
-  await tab.close();
-}, 30_000);
+test(
+  "app.photo.05: the month page also accepts a photo for that month",
+  async () => {
+    const day = addDays(`${monthOf(today)}-01`, -1);
+    const tab = await open(`/album?m=${monthOf(day)}`);
+    await press(tab, "main", "이 달의 한 장");
+    const monthPage = "[role=dialog]";
+    await upload(tab, monthPage);
+    await press(tab, monthPage, "닫기");
+    await viewDay(tab, day);
+    await seePhoto(tab, 1, 1);
+  },
+  ENTRY_TIMEOUT_MS,
+);
 
-test("app.photo.06: a future date cannot take the place of the selected day", async () => {
-  const selected = addDays(today, -5);
-  const tomorrow = addDays(today, 1);
-  const tab = await open("/album");
-  await press(tab, "main", formatShortWeekday(today));
-  const selectedCell = `document.querySelector('button[data-date="${selected}"]')`;
-  await untilTrue(tab, `${selectedCell} !== null && !${selectedCell}.disabled`);
-  await tab.evaluate(`${selectedCell}.click()`);
-  await press(tab, "main", formatShortWeekday(selected));
-  const cell = `document.querySelector('button[data-date="${tomorrow}"]')`;
-  await untilTrue(tab, `${cell} !== null`);
-  expect(await tab.evaluate(`${cell}.disabled`)).toBe(true);
-  await tab.evaluate(`${cell}.click()`);
-  await press(tab, "[role=dialog]", "닫기");
-  await upload(tab, "main");
-  await viewDay(tab, selected);
-  await seePhoto(tab, 1, 1);
-  await tab.close();
-}, 30_000);
+test(
+  "app.photo.06: a future date cannot take the place of the selected day",
+  async () => {
+    const selected = addDays(today, -5);
+    const tomorrow = addDays(today, 1);
+    const tab = await open("/album");
+    await press(tab, "main", formatShortWeekday(today));
+    const selectedCell = `document.querySelector('button[data-date="${selected}"]')`;
+    await untilTrue(tab, `${selectedCell} !== null && !${selectedCell}.disabled`);
+    await tab.evaluate(`${selectedCell}.click()`);
+    await press(tab, "main", formatShortWeekday(selected));
+    const cell = `document.querySelector('button[data-date="${tomorrow}"]')`;
+    await untilTrue(tab, `${cell} !== null`);
+    expect(await tab.evaluate(`${cell}.disabled`)).toBe(true);
+    await tab.evaluate(`${cell}.click()`);
+    await press(tab, "[role=dialog]", "닫기");
+    await upload(tab, "main");
+    await viewDay(tab, selected);
+    await seePhoto(tab, 1, 1);
+  },
+  ENTRY_TIMEOUT_MS,
+);

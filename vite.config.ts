@@ -35,8 +35,7 @@ export default defineConfig({
   resolve: { alias: { "~": new URL("./apps/web/src", import.meta.url).pathname } },
   fmt: { ignorePatterns },
   lint: {
-    // tools/remote-suite is not a workspace: its cf/config types exist only after its own install
-    ignorePatterns: [...ignorePatterns, "tools/remote-suite/cloudflare.config.ts"],
+    ignorePatterns,
     options: { typeAware: true, typeCheck: true },
     plugins: ["typescript", "unicorn", "oxc"],
     categories: { correctness: "error" },

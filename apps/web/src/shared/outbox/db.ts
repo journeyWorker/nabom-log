@@ -57,11 +57,19 @@ export interface PhotoMeta {
   readonly owner: string;
 }
 
+interface PhotoFileBytes {
+  readonly data: ArrayBuffer;
+  readonly type: string;
+}
+
+/** New writes use bytes; a photo already queued by an earlier build may still hold a Blob. */
+export type StoredPhotoFile = PhotoFileBytes | Blob;
+
 export interface PhotoRow {
   readonly id: string;
   readonly owner: string;
-  readonly image: Blob;
-  readonly thumbnail: Blob;
+  readonly image: StoredPhotoFile;
+  readonly thumbnail: StoredPhotoFile;
   readonly createdAt: number;
 }
 

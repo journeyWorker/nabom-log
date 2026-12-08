@@ -91,14 +91,14 @@ scenario(
   },
 );
 
-scenario(
-  "record.emotions.44",
-  "무기력 and 답답함 follow the existing faces, can be chosen, and use the same art in the calendar and management",
-  async () => {
-    for (const [name, n] of [
-      ["무기력", 17],
-      ["답답함", 18],
-    ] as const) {
+for (const [name, n] of [
+  ["무기력", 17],
+  ["답답함", 18],
+] as const)
+  scenario(
+    "record.emotions.44",
+    `${name} follows the existing faces, can be chosen, and uses the same art in the calendar and management`,
+    async () => {
       serverIs({ empty: true });
       const { user } = await openApp(`/day/${today}/review`);
       const group = within(await faces());
@@ -119,9 +119,8 @@ scenario(
       expect((await rowOf(name)).querySelector("img")?.getAttribute("src")).toContain(
         `emotion-cell-${n}.`,
       );
-    }
-  },
-);
+    },
+  );
 
 scenario(
   "record.emotions.45",

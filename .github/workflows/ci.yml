@@ -42,10 +42,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
-          node-version: 26
+          node-version-file: package.json
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run check
       # a release, the nightly and a manual run: every test; any other pull request: the tests related to its changes
@@ -94,10 +94,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 26
+          node-version-file: package.json
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun tools/check-atip.ts
 
@@ -119,10 +119,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 26
+          node-version-file: package.json
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run test -- apps/web/test
 
@@ -139,10 +139,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 26
+          node-version-file: package.json
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version-file: package.json
       - run: bun install --frozen-lockfile
       # the runner's own Google Chrome (/usr/bin/google-chrome, found by apps/web/test/support/browser.ts); one file at a
       # time: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the first (the

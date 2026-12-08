@@ -119,10 +119,6 @@ const TEXT_PAIRS: ReadonlyArray<Pair> = [
   ["--pen", "--background", 4.5],
 ];
 
-/**
- * The kinds of a plan are the same light values in the dark theme until a dark screen is drawn (visual-v4
- * 01-tokens-delta.md 6), so what is read on them is read in the light theme only.
- */
 const LIGHT_ONLY_PAIRS: ReadonlyArray<Pair> = CATEGORIES.flatMap(
   (category): ReadonlyArray<Pair> => [
     ["--foreground", `--kind-${category}-soft`, 4.5],
@@ -131,6 +127,30 @@ const LIGHT_ONLY_PAIRS: ReadonlyArray<Pair> = CATEGORIES.flatMap(
     [`--kind-${category}-ink`, "--card", 3],
   ],
 );
+
+const DARK_ONLY_PAIRS: ReadonlyArray<Pair> = [
+  ["--muted-foreground", "--tile", 4.5],
+  ["--muted-foreground", "--card", 4.5],
+  ...CATEGORIES.flatMap((category): ReadonlyArray<Pair> => {
+    const face = `--kind-${category}-soft`;
+    const mark = `--kind-${category}-mark`;
+    return [
+      ["--foreground", face, 4.5],
+      ["--muted-foreground", face, 4.5],
+      [`--kind-${category}-ink`, face, 4.5],
+      ...["--background", "--tile", "--card", face].map((surface): Pair => [mark, surface, 3]),
+      ["--sticker-edge", face, 3],
+      ["--kind-todo-mark", face, 3],
+    ];
+  }),
+  ...Array.from({ length: 8 }, (_, index): ReadonlyArray<Pair> => {
+    const face = `--emotion-${index + 1}`;
+    return [
+      ["--foreground", face, 4.5],
+      ["--muted-foreground", face, 4.5],
+    ];
+  }).flat(),
+];
 
 /** Marks and edges (WCAG 1.4.11): a control's edge, a focus ring, today, the edge of a main act. They need 3:1. */
 const MARK_PAIRS: ReadonlyArray<Pair> = [
@@ -241,7 +261,7 @@ export const tokenProblems = (
     for (const [fg, bg, ratio] of [
       ...TEXT_PAIRS,
       ...MARK_PAIRS,
-      ...(theme === "light" ? LIGHT_ONLY_PAIRS : []),
+      ...(theme === "light" ? LIGHT_ONLY_PAIRS : DARK_ONLY_PAIRS),
       ...extraPairs,
     ]) {
       const front = color(fg);

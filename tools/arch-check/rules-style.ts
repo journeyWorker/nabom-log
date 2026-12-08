@@ -136,14 +136,38 @@ export const rowColourRoles = scan(
       : undefined,
 );
 
-export const filledDestructive = scan(
+const CONFIRM_DIALOG = "apps/web/src/shared/ui/confirm-dialog.tsx";
+const FILLED_DESTRUCTIVE = /variant="destructive"/;
+const outsideConfirmation = scan(
   "filled-destructive",
-  (path) => WEB.test(path) && path !== "apps/web/src/shared/ui/confirm-dialog.tsx",
+  (path) => WEB.test(path) && path !== CONFIRM_DIALOG,
   (text) =>
-    /variant="destructive"/.test(text)
+    FILLED_DESTRUCTIVE.test(text)
       ? "reserve the filled destructive style for the confirmation dialog"
       : undefined,
 );
+
+export const filledDestructive: ArchRule = {
+  id: outsideConfirmation.id,
+  run: (sources, context) => {
+    const outside = outsideConfirmation.run(sources, context);
+    if (!sources.some(({ path }) => path === CONFIRM_DIALOG)) return outside;
+    const count = codeLines(context.root, CONFIRM_DIALOG).filter(({ text }) =>
+      FILLED_DESTRUCTIVE.test(text),
+    ).length;
+    return count === 1
+      ? outside
+      : [
+          ...outside,
+          {
+            rule: "filled-destructive",
+            path: CONFIRM_DIALOG,
+            line: 1,
+            message: "the confirmation dialog must use the filled destructive style once",
+          },
+        ];
+  },
+};
 
 export const errorColourRoles: ArchRule = {
   id: "error-colour-roles",

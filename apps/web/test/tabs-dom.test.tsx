@@ -1,7 +1,5 @@
 // @vitest-environment jsdom
 import "./support/dom-env.ts";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { act, fireEvent, render } from "@testing-library/react";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { Card } from "~/pages/growth/ui/card.tsx";
@@ -333,13 +331,6 @@ scenario(
   "app.tabs.17",
   "the room under the last line and the bar itself both stand on the phone's safe area",
   async () => {
-    const css = readFileSync(resolve(import.meta.dirname, "../src/app/styles/index.css"), "utf8");
-    const utility = /\.pb-above-bar\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
-    expect(utility).toContain("var(--bar-room");
-    expect(utility).toContain("env(safe-area-inset-bottom)");
-    expect(css).toMatch(
-      /scroll-padding-bottom:[^;]*var\(--bar-room[^;]*env\(safe-area-inset-bottom\)/,
-    );
     await openApp("/day");
     await theDay(today);
     expect(bar().className).toContain("env(safe-area-inset-bottom)");
@@ -379,9 +370,6 @@ scenario(
     expect(window.location.pathname).toBe("/someday");
   },
 );
-
-const cssOf = (file: string): string =>
-  readFileSync(resolve(import.meta.dirname, "../src/app/styles", file), "utf8");
 
 scenario(
   "app.tabs.20",
@@ -550,19 +538,5 @@ scenario(
     const day = links().find((link) => link.textContent === m.common_tab_day());
     expect(day?.querySelector("circle")?.getAttribute("r")).toBe("4");
     expect(day?.querySelectorAll("path")).toHaveLength(1);
-  },
-);
-
-scenario(
-  "app.tabs.27",
-  "in the dark the bar and the side navigation have a light line on their upper edge in place of a shadow that cannot be seen",
-  async () => {
-    const tokens = cssOf("tokens.css");
-    const dark = /\.dark \{[\s\S]*?\n\}/.exec(tokens)?.[0] ?? "";
-    expect(dark).toMatch(/--float-shadow:\s*inset 0 1px 0/);
-    expect(tokens).toMatch(/--shadow-float:\s*var\(--float-shadow\)/);
-    expect(/:root \{[\s\S]*?\n\}/.exec(tokens)?.[0] ?? "").toMatch(
-      /--float-shadow:\s*\n?\s*0 14px 30px/,
-    );
   },
 );

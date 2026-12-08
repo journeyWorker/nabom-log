@@ -24,7 +24,6 @@ vi.mock("@tanstack/react-router", async (original) => ({
 }));
 
 const web = new URL("../", import.meta.url);
-const text = (path: string): string => readFileSync(new URL(path, web), "utf8");
 const IOS_SAFARI =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const ANDROID =
@@ -35,8 +34,6 @@ const sizeOfBytes = (bytes: Buffer): readonly [number, number] => {
   expect([...bytes.subarray(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 };
-const sizeOfPng = (path: string): readonly [number, number] =>
-  sizeOfBytes(readFileSync(new URL(path, web)));
 
 /**
  * The app as `vp build` makes it (what is shipped: its manifest, its page, its service worker), built once for the
@@ -164,13 +161,17 @@ describe("app.pwa.02: no 앱 설치 where the browser has not said it can instal
 });
 
 describe("app.pwa.03: the steps on an iPhone", () => {
+  beforeAll(built, BUILD_MS);
   test("app.pwa.03: Safari on an iPhone is offered the steps, the icon is 180 px, and closing them is kept on the device", async () => {
     const storage = new Map<string, string>();
     expect(await guideWords({ agent: IOS_SAFARI, storage })).toContain(m.install_ios_open());
-    expect(text("index.html")).toContain(
-      `rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png"`,
-    );
-    expect(sizeOfPng("public/icons/apple-touch-icon-180.png")).toEqual([180, 180]);
+    const { window } = new JSDOM(builtFile("index.html").toString("utf8"));
+    const href = window.document
+      .querySelector('link[rel="apple-touch-icon"]')
+      ?.getAttribute("href");
+    window.document.defaultView?.close();
+    expect(href).toBe("/icons/apple-touch-icon-180.png");
+    expect(sizeOfBytes(builtFile("icons/apple-touch-icon-180.png"))).toEqual([180, 180]);
     await onDevice({ agent: IOS_SAFARI, storage }, ({ prefs }) => {
       expect(prefs.getState().installDismissed).toBe(false);
       prefs.getState().dismissInstall();

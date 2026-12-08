@@ -58,6 +58,22 @@ const longComponent = (): string =>
   `export const Big = () => (\n  <ul>\n${Array.from({ length: 397 }, () => "    <li>x</li>\n").join("")}  </ul>\n);\n`;
 
 export const ARCH_SEEDS: ReadonlyArray<Seed> = [
+  seed("date-colour-roles", {
+    "apps/web/src/pages/seeded/ui/holiday.tsx":
+      'export const icon = () => <span className="text-holiday" />;\n',
+  }),
+  seed("row-colour-roles", {
+    "apps/web/src/entities/plan-item/ui/__seeded_colour.tsx":
+      'export const row = () => <span className="text-destructive" />;\n',
+  }),
+  seed("error-colour-roles", {
+    "apps/web/src/pages/seeded/ui/error.tsx":
+      'export const label = () => <p className="text-destructive" />;\n',
+  }),
+  seed("filled-destructive", {
+    "apps/web/src/pages/seeded/ui/confirm.tsx":
+      'export const action = () => <button variant="destructive" />;\n',
+  }),
   seed("no-ambient-time", {
     "packages/domain/src/__seeded_time.ts": "export const now = (): number => Date.now();\n",
   }),

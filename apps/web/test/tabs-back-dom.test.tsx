@@ -1,7 +1,5 @@
 // @vitest-environment jsdom
 import "./support/dom-env.ts";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
@@ -160,8 +158,6 @@ scenario(
     // Tailwind moves with `translate`, not `transform`: the transition names the property that moves, or the bar jumps and only fades
     expect(hidden.className).toContain("transition-[translate]");
     expect(hidden.className).toContain("translate-y-[90px]");
-    const index = readFileSync(resolve(__dirname, "../index.html"), "utf8");
-    expect(index).toContain('<meta name="text-scale" content="scale" />');
     expect(m.common_fold()).toBe("접기");
   },
 );

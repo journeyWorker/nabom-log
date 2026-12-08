@@ -297,5 +297,14 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `no-raw-color` | 세 token 파일 밖의 색 값 금지. 주석은 값이 아니다 |
 | `no-primitive-color` | `shared/ui`와 화면의 클래스·`var()`에서 팔레트 단계와 Tailwind 색 이름 금지 |
 | `radius-roles` | 화면 코드의 모서리는 `none`, `full`, 역할 이름 넷 |
+| `date-colour-roles` | 공휴일·토요일 색은 날짜와 요일을 표시하는 달력 요소에서만 쓴다 |
+| `row-colour-roles` | 일정·루틴 줄에 날짜색과 오류색을 쓰지 않는다 |
+| `error-colour-roles` | 화면의 오류색은 알림, 상태, 거절 표시에만 쓴다 |
+| `filled-destructive` | 채운 삭제색은 공통 확인 창에서만 쓴다 |
+| `ui-token-consistency` | CSS와 모션·클래스 병합의 토큰 이름, 테마별 초록과 탭 바, 감정 칸의 색 차이를 확인한다 |
+
+- `app.design.08`: `radius-roles`, `no-primitive-color`와 날짜·줄·오류·삭제 색 규칙을 적용한다. `design-screens-dom.test.tsx`에서 월 격자·탭·머리줄의 모서리를 확인한다. `design-shape-color.test.ts`는 금지한 입력의 파일과 줄을 확인한다.
+- `app.design.10`: `token-contrast`, `token-parity`, `ui-token-consistency`로 두 테마의 대비와 초록 단계를 확인한다. `design-targets-dom.test.tsx`에서 44px 터치 영역을 확인한다. `design-themes.test.ts`는 대비와 토큰을 일부러 어긴 경우를 확인한다.
+- `app.design.12`: `web-headless-dependencies`, `headless-base`, `one-animation-library`로 Radix 사용과 제외한 라이브러리의 재도입을 검사한다. 사용자가 공통 UI를 조작하는 흐름은 `design-base-dom.test.tsx`에 남겨 뒀다.
 
 주석은 코드가 아니다. 블록 주석은 지우고 `//` 뒤는 버린 줄을 읽는다.

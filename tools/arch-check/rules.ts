@@ -32,6 +32,8 @@ import {
   rowColourRoles,
 } from "./rules-style.ts";
 import { noRawColor, tokenContrast, tokenParity, tokenScale } from "./rules-tokens.ts";
+import { trackingPlan } from "./rules-tracking.ts";
+import { uiTokenConsistency, webHeadlessDependencies } from "./rules-ui-tokens.ts";
 import {
   copyDenylist,
   interactionViaSharedUi,
@@ -74,4 +76,7 @@ export const RULES: ReadonlyArray<ArchRule> = [
   rowColourRoles,
   errorColourRoles,
   filledDestructive,
+  uiTokenConsistency,
+  trackingPlan,
+  webHeadlessDependencies,
 ];

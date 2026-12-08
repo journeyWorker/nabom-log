@@ -18,8 +18,6 @@ import {
 import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
 import { useState } from "react";
 import { expect, test } from "vite-plus/test";
 import { queryClient } from "~/app/query-client.ts";
@@ -305,35 +303,6 @@ for (const [path, name] of [
       expect(screen.queryAllByRole("button", { name: m.common_today() })).toHaveLength(0);
     },
   );
-
-const walk = (dir: string): ReadonlyArray<string> =>
-  readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? walk(path) : [path];
-  });
-
-scenario(
-  "app.calendar.23",
-  "날짜를 고르는 달력이 달력 탭의 달력 하나뿐이고 따로 만든 달력의 파일과 의존이 없다",
-  async () => {
-    const src = join(__dirname, "../src");
-    for (const gone of [
-      "shared/ui/date-picker.tsx",
-      "shared/ui/calendar.tsx",
-      "pages/someday/ui/place-month.tsx",
-      "features/routine-form/ui/month-preview.tsx",
-      "widgets/app-shell/ui/month-frame.tsx",
-    ])
-      expect(existsSync(join(src, gone)), gone).toBe(false);
-    const files = walk(src).filter((file) => /\.(ts|tsx)$/.test(file));
-    const using = files.filter((file) => readFileSync(file, "utf8").includes("react-day-picker"));
-    expect(using).toEqual([]);
-    const pack = JSON.parse(readFileSync(join(__dirname, "../package.json"), "utf8")) as {
-      dependencies: Record<string, string>;
-    };
-    expect(Object.keys(pack.dependencies)).not.toContain("react-day-picker");
-  },
-);
 
 test("a calendar that is chosen from says the month in its head once: that month's own line keeps its room and says nothing", async () => {
   serverIs({ empty: true });

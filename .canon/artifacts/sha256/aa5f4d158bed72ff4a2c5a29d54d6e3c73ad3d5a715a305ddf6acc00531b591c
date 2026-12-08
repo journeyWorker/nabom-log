@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="25" failures="0" errors="0" time="21.99520173">
+    <testsuite name="apps/api/test/emotion-more-2.test.ts" timestamp="2026-12-08T15:09:17.606Z" hostname="orca-server-0" tests="12" failures="0" errors="0" skipped="10" time="6.499909086">
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F1: the two remain in their places &gt; record.emotions.22: 기분좋음 is fifteenth, 그럭저럭괜찮음 sixteenth, and 기분좋음 becomes the day&apos;s mood" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.25: the order, the hidden 피곤함 and the name 뿌듯 stay; after 산책 and 카페 the two are seventeenth and eighteenth, after 몽글몽글 sixteenth and seventeenth" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F2: an account from before the two &gt; record.emotions.26: an account that had added its own 기분좋음 has two, and either can be chosen" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="record.emotions.45: a same-named custom emotion wins, and deleting it never moves the day&apos;s mood" time="1.276037593">
+            <system-out>
+[15:09:15.653] INFO (#36) http.span=248ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:15.864] INFO (#46) http.span=167ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:15.952] INFO (#56) http.span=85ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.010] INFO (#62) http.span=55ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[15:09:16.068] INFO (#66) http.span=54ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:09:16.161] INFO (#72) http.span=90ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-5382-7029-8a46-d5590240488a&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.246] INFO (#76) http.span=81ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.284] INFO (#80) http.span=36ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:09:16.334] INFO (#84) http.span=47ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.411] INFO (#89) http.span=48ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:09:16.509] INFO (#93) http.span=93ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.569] INFO (#94) http.span=57ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.610] INFO (#95) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.652] INFO (#96) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="record.emotions.45: a hidden same-named emotion keeps the old day but does not block the built-in" time="0.913497241">
+            <system-out>
+[15:09:16.755] INFO (#101) http.span=100ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.878] INFO (#105) http.span=88ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:16.981] INFO (#109) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.112] INFO (#113) http.span=128ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_01a210a5-538a-7f0c-86c6-942d774854a6/hide&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.191] INFO (#117) http.span=75ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions/emo_00000000-0000-7000-8000-000000000018&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.256] INFO (#121) http.span=63ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.292] INFO (#125) http.span=35ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:09:17.333] INFO (#129) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.389] INFO (#135) http.span=42ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[15:09:17.429] INFO (#139) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.486] INFO (#140) http.span=55ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.525] INFO (#141) http.span=37ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[15:09:17.566] INFO (#142) http.span=39ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F3: the two are changed like any other &gt; record.emotions.27: 그럭저럭괜찮음 is hidden and shown, renamed 그럭저럭 on its day too, and a name of nine is not saved" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.28: a deleted emotion is read with its mark, is chosen, named, hidden or shown no more, and deleting it again changes nothing" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.29: an emotion the app gives is not deleted, and a hidden one the person added is" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F4: an emotion the person added is deleted &gt; record.emotions.30: deleting 산책 leaves 카페, the six and the two where they stood, and a 산책 added again is a new one at the end" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F5: the days given a deleted emotion &gt; record.emotions.33: the days keep 몽글몽글, the month counts its three days, and a file exported after it was deleted restores it deleted" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.36: a mood a copy chose before 몽글몽글 was deleted, sent after, is refused as an emotion not on the list" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/emotion-more-2.test.ts" name="emotion-more-2 F6: a copy that does not know of the deleting &gt; record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-more-2-dom.test.tsx" timestamp="2026-12-08T15:09:17.611Z" hostname="orca-server-0" tests="13" failures="0" errors="0" skipped="9" time="15.495292644">
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.23: the choice shows 기분좋음 fifteenth and choosing it gives today&apos;s calendar cell its face &gt; record.emotions.23: the choice shows 기분좋음 fifteenth and choosing it gives today&apos;s calendar cell its face" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management &gt; record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management" time="5.682528391">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management &gt; record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management" time="3.514678545">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.45: a visible same-named custom emotion wins and deleting it keeps the day&apos;s saved face &gt; record.emotions.45: a visible same-named custom emotion wins and deleting it keeps the day&apos;s saved face" time="3.633696038">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.45: the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review &gt; record.emotions.45: the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review" time="2.658382256">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved &gt; record.emotions.27: 그럭저럭괜찮음 in 감정 관리 has its name and neither an emoji to type nor 삭제, and a name of nine is not saved" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it &gt; record.emotions.31: 몽글몽글 deleted in 감정 관리 after its question leaves the list and the choice, a toast says so, and the focus is on the row under it" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131) &gt; record.emotions.31: the last row deleted by a key gives the focus to the line to add on, and by a press to the row above it (D131)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were &gt; record.emotions.31: 삭제 that the device does not keep waits busy, then says why and leaves the form, what was typed and 몽글몽글 where they were" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving &gt; record.emotions.32: the question closed by 취소, Esc or back keeps the form and what was typed; deleting while the name is changed asks with the saved name and asks nothing about leaving" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there &gt; record.emotions.34: today given 몽글몽글, deleted since, keeps it in the look back&apos;s choice to take off, and once it is taken off it is not there" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting &gt; record.emotions.35: a month with two days of 몽글몽글, deleted since, has 🫧 and its two days in the growth tab&apos;s moods, and the card does not stay waiting" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/emotion-more-2-dom.test.tsx" name="record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told &gt; record.emotions.36: a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

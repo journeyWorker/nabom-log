@@ -1,0 +1,45 @@
+{
+  "actor": {
+    "agent_id": "Emotions88",
+    "role": "implementer",
+    "session_id": "emotions-88"
+  },
+  "at": "2026-12-08T15:09:35.677794602Z",
+  "attachments": [
+    {
+      "case": "record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management > record.emotions.44: 무기력 follows the existing faces, can be chosen, and uses the same art in the calendar and management",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-identity.xml",
+      "sha256": "aa5f4d158bed72ff4a2c5a29d54d6e3c73ad3d5a715a305ddf6acc00531b591c"
+    },
+    {
+      "case": "record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management > record.emotions.44: 답답함 follows the existing faces, can be chosen, and uses the same art in the calendar and management",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-identity.xml",
+      "sha256": "aa5f4d158bed72ff4a2c5a29d54d6e3c73ad3d5a715a305ddf6acc00531b591c"
+    }
+  ],
+  "code_tree": "9f59d454bed7d268ec5abf73e9fff211ecae2a3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotions-88/final-identity.xml"
+  },
+  "evidence_note": {
+    "summary": "Both new built-ins were chosen and shown with their art in calendar and management in clean accounts."
+  },
+  "evidence_sha": "90773015179eb2d96ef4ab5491113654696f870f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 133,
+  "scenario_id": "record.emotions.44",
+  "schema": 1,
+  "staging_id": "bcac1e0a",
+  "surface_ref": [
+    "apps/web/src/pages/review/ui/review-page.tsx",
+    "packages/domain/src/record/state.ts"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

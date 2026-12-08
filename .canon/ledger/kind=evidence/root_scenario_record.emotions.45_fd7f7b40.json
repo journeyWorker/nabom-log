@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "agent_id": "Emotions88",
+    "role": "implementer",
+    "session_id": "emotions-88"
+  },
+  "at": "2026-12-08T15:09:52.102199179Z",
+  "attachments": [
+    {
+      "case": "record.emotions.45: a same-named custom emotion wins, and deleting it never moves the day's mood",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-identity.xml",
+      "sha256": "aa5f4d158bed72ff4a2c5a29d54d6e3c73ad3d5a715a305ddf6acc00531b591c"
+    },
+    {
+      "case": "record.emotions.45: a hidden same-named emotion keeps the old day but does not block the built-in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-identity.xml",
+      "sha256": "aa5f4d158bed72ff4a2c5a29d54d6e3c73ad3d5a715a305ddf6acc00531b591c"
+    },
+    {
+      "case": "record.emotions.45: a visible same-named custom emotion wins and deleting it keeps the day's saved face > record.emotions.45: a visible same-named custom emotion wins and deleting it keeps the day's saved face",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-identity.xml",
+      "sha256": "aa5f4d158bed72ff4a2c5a29d54d6e3c73ad3d5a715a305ddf6acc00531b591c"
+    },
+    {
+      "case": "record.emotions.45: the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review > record.emotions.45: the seeded hidden 답답함 keeps its history and the built-in 답답함 is offered in review",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/emotions-88/final-identity.xml",
+      "sha256": "aa5f4d158bed72ff4a2c5a29d54d6e3c73ad3d5a715a305ddf6acc00531b591c"
+    }
+  ],
+  "code_tree": "9f59d454bed7d268ec5abf73e9fff211ecae2a3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotions-88/final-identity.xml"
+  },
+  "evidence_note": {
+    "summary": "Visible custom precedence, seeded hidden custom history, and selecting the built-in with its own stable identity passed."
+  },
+  "evidence_sha": "90773015179eb2d96ef4ab5491113654696f870f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 134,
+  "scenario_id": "record.emotions.45",
+  "schema": 1,
+  "staging_id": "d489cc45",
+  "surface_ref": [
+    "apps/web/src/entities/day-record/model/use-reads.ts",
+    "packages/domain/src/record/decide.ts",
+    "packages/domain/src/record/state.ts"
+  ],
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T14:12:49.199909Z",
+  "change_id": "qa-run-email",
+  "code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "disposition": "fixed",
+  "file_ref": "packages/adapters/src/account-better-auth/qa.ts:100-119; apps/api/src/app-layer-qa.ts:59-66; apps/api/test/qa-login.test.ts:148-163",
+  "introduced_by": "01df701acac265efea748326cc13153af22a93f8",
+  "kind": "finding",
+  "resolution_code_tree": "27768bbd54ca19402a61139df35358040a5a5086",
+  "resolution_sha": "cf56e7081ba751463b8d4d06ab1e6a5d2f34fec2",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CZWZMC5RFP5DNE8BQ1JJ20",
+  "reviewed_sha": "70a9ad3301201a14b09c010aabecb73c62bd2ef7",
+  "reviewer": "ReviewQaRun",
+  "round": 5,
+  "scenario_ids": [
+    "account.qa-run.06"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "note",
+  "summary": "[테스트·관측성] 4_5의 서버 쪽 로그는 더해졌지만(dev QA authentication rejected, 상태와 공개 코드만, 이메일 없음) 로그가 나가는지를 지키는 시험이 없다. reportFailure 호출을 지우는 스크래치 변이에서 qa-login.test.ts와 qa-seed.test.ts의 qa-run.06 시험이 그대로 통과했다. 새 시험 'returns only its public error code'는 응답 본문과 쿠키만 본다. 시드 쪽 error 코드 출력은 시험이 지킨다. 고치기: makeQa의 reportFailure를 받는 단위 시험으로 operation·error·upstreamStatus를 확인하거나 로그 출력을 잡는다. 파급: Workers Logs는 observability가 켜져 있어 이 줄이 dev 로그에 남는다.",
+  "worktree_dirty": false
+}

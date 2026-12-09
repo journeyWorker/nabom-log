@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T14:10:25.130190Z",
+  "attachments": [
+    {
+      "case": "the test sign-in of the dev Worker > account.qa-run.06 — a rejected Better Auth sign-in returns only its public error code",
+      "format": "junit",
+      "outcome": "skipped",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    },
+    {
+      "case": "account.qa-run.06 — one refused write keeps that persona unready and fails the run",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    },
+    {
+      "case": "account.qa-run.06 — reports the server's registration error code",
+      "format": "junit",
+      "outcome": "skipped",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    }
+  ],
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-p3-red.xml"
+  },
+  "evidence_sha": "85369aec3d2806cd04fa6b30cd7f430d656725b4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 21,
+  "scenario_id": "account.qa-run.06",
+  "schema": 1,
+  "staging_id": "9c801794",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

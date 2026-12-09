@@ -1,0 +1,58 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T14:10:07.823649Z",
+  "attachments": [
+    {
+      "case": "the test sign-in of the dev Worker > account.qa-run.04 — sign-in never creates an account or opens an unfinished one",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    },
+    {
+      "case": "account.qa-run.04 — 404 QA_PERSONA_NOT_FOUND shows its own guidance without clearing the field",
+      "format": "junit",
+      "outcome": "skipped",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    },
+    {
+      "case": "account.qa-run.04 — 409 QA_PERSONA_NOT_READY shows its own guidance without clearing the field",
+      "format": "junit",
+      "outcome": "skipped",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    },
+    {
+      "case": "account.qa-run.04 — 404 QA_PERSONA_NOT_SELECTED shows its own guidance without clearing the field",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    },
+    {
+      "case": "account.qa-run.04 — 409 QA_PERSONA_FAILED shows its own guidance without clearing the field",
+      "format": "junit",
+      "outcome": "failed",
+      "path": "test-results/qa-p3-red.xml",
+      "sha256": "a0290d4288df40e8964313f9d3a5ca1b11439ac4391d65b7a7288c6e45ecfa3c"
+    }
+  ],
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-p3-red.xml"
+  },
+  "evidence_sha": "85369aec3d2806cd04fa6b30cd7f430d656725b4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 20,
+  "scenario_id": "account.qa-run.04",
+  "schema": 1,
+  "staging_id": "c5ab40de",
+  "verdict": "divergent",
+  "worktree_dirty": false
+}

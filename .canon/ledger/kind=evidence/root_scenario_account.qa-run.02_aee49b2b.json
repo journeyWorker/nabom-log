@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T14:13:02.753881Z",
+  "attachments": [
+    {
+      "case": "the test sign-in of the dev Worker > account.qa-run.02 — rejects invalid ids, outside addresses and competing reservations",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-p3-green.xml",
+      "sha256": "20056c4b32efce157c1cfb30485ab8cdd9ae0de20376e08d34f6585472e56e4d"
+    },
+    {
+      "case": "account.qa-run.02 — the seed requires a run id before connecting",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-p3-green.xml",
+      "sha256": "20056c4b32efce157c1cfb30485ab8cdd9ae0de20376e08d34f6585472e56e4d"
+    }
+  ],
+  "code_tree": "27768bbd54ca19402a61139df35358040a5a5086",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-p3-green.xml,test-results/qa-p3-browser.xml"
+  },
+  "evidence_note": {
+    "command_result": "27 changed-file tests and four Chromium tests passed; bun run check 7/7",
+    "summary": "QA P3 follow-up: four separate refusal states, structured auth reporting, bounded seed diagnostic"
+  },
+  "evidence_sha": "cf56e7081ba751463b8d4d06ab1e6a5d2f34fec2",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 23,
+  "scenario_id": "account.qa-run.02",
+  "schema": 1,
+  "staging_id": "00b08a93",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T14:12:43.831470Z",
+  "change_id": "qa-run-email",
+  "code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "disposition": "fixed",
+  "file_ref": "apps/web/messages/ko/qa.json:6-7; apps/web/src/pages/login/ui/qa-login.tsx:25-26; packages/adapters/src/account-better-auth/qa.ts:193",
+  "introduced_by": "01df701acac265efea748326cc13153af22a93f8",
+  "kind": "finding",
+  "resolution_code_tree": "27768bbd54ca19402a61139df35358040a5a5086",
+  "resolution_sha": "cf56e7081ba751463b8d4d06ab1e6a5d2f34fec2",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CZWZMC5RFP5DNE8BQ1JJ20",
+  "reviewed_sha": "70a9ad3301201a14b09c010aabecb73c62bd2ef7",
+  "reviewer": "ReviewQaRun",
+  "round": 5,
+  "scenario_ids": [
+    "account.qa-run.04"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "note",
+  "summary": "[실패 경로·문구] 4_1은 풀렸다(404와 409가 원인과 다음 행동이 있는 따로 된 문구이고 copy.md 규칙 7·해요체·금지어를 지키며 280px에서 두 줄 이하). 남은 어긋남: 서버가 시드를 못 마친(failed) 페르소나도 409 QA_PERSONA_NOT_READY 하나로 답해 화면이 '시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.'라고 한다. failed는 완료되지 않으니 기다리라는 안내가 틀리고 docs/agents/qa.md는 새 id로 다시 시작하라고 한다. 고르지 않은 페르소나의 404도 'run id를 확인해 주세요.'가 되는데 run id는 맞다. 영향: dev 전용이고 시드 출력이 이미 실패를 말한다. 고치기: failed와 선택 안 됨에 서버 코드를 나누고(예: QA_PERSONA_FAILED, QA_PERSONA_NOT_SELECTED) 문구를 둘 더 둔다(두 줄 안). 파급: qa-absent의 WEB_MARKERS와 DOM·브라우저 시험의 문구 표를 같이 늘린다.",
+  "worktree_dirty": false
+}

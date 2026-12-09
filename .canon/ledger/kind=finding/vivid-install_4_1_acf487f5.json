@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T10:37:37.586054Z",
+  "change_id": "vivid-install",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "disposition": "fixed",
+  "file_ref": ".dependency-cruiser.cjs:191-197",
+  "introduced_by": "d4235c22279cf767fd43e19aefcf20e4dddba95c",
+  "kind": "finding",
+  "reason": "vivid-cli-only now covers ^(packages|apps)/. Clean sandbox check 7/7, seeded 95/95 with public Worker import caught. Receipts: NAS 2026-12-09-vivid-install/followup/.",
+  "resolution_code_tree": "d281d2577950df4431a239468b78b2cb317fcfb1",
+  "resolution_sha": "7591654de4012bec79af259eced2d0240a5c3ab6",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9D3Y6A84EMAKAE1JQAV8Q65",
+  "reviewed_sha": "c78ba92d2f762dff86aea6dce384834be5c0162d",
+  "reviewer": "ReviewVivid",
+  "round": 4,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "P2 구조: vivid-cli-only는 apps/web/src만 막아 \"CLI 전용\"이 서버·package 소스에는 지켜지지 않는다 (spec fidelity + standards): brief 불변식은 @vivid/ui를 CLI 전용 개발 의존성으로 두고, ADR 0001 93행은 @vivid/ui가 Worker bundle에 들어가지 않는다고 적는다. 규칙의 from은 ^apps/web/src/뿐이다. 형제 규칙 headless-base는 SRC(모든 package·app의 src), one-animation-library는 ^(packages|apps)/를 쓴다. 실측(c78ba92d, 격리 worktree, bun tools/arch-check/main.ts): 같은 import를 apps/api/src, apps/cli/src, packages/adapters/src, packages/application/src에 심어도 check:arch가 vivid-cli-only를 내지 않는다(contract와 domain만 자기 허용 목록 규칙으로 걸린다). @vivid/ui는 루트 devDependency라 어느 소스에서도 해석된다. 고침: from.path를 ^(packages|apps)/로 넓히고 seed를 apps/api/src 쪽으로 옮기거나 하나 더한다. 블래스트 반경: Worker 번들이나 CLI가 vivid와 React 계열 peer를 import해도 check, check:seeded, CI가 모두 통과한다. 이 검사가 훑지 않는 경로: apps/web/test, apps/web 루트 파일.",
+  "worktree_dirty": false
+}

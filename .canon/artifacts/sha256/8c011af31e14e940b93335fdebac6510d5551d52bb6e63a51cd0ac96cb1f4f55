@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="34.166049375" skipped="0">
+    <testsuite name="apps/web/test/photo-pick-dom.test.tsx" timestamp="2026-12-08T17:17:58.742Z" hostname="journeyMac16.local" tests="3" failures="0" errors="0" skipped="0" time="26.612122167">
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.08: all selected photos reach the server before the first response" time="1.40004875">
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.09: a failed photo leaves its peers attached and only it is sent again" time="2.386356042">
+            <system-err>
+[Uppy] [02:17:53] unreachable
+[Uppy] [02:17:53] unreachable
+
+            </system-err>
+        </testcase>
+        <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.10: reopening the app restores waiting photos only for the account that picked them" time="3.567497833">
+        </testcase>
+    </testsuite>
+    </testsuites>

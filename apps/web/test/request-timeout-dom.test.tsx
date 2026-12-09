@@ -13,6 +13,7 @@ import { logoutWaiting, settleLogout, startLogout } from "~/shared/auth/device.t
 import { closeDeviceStore, openDeviceStore } from "~/shared/outbox/db.ts";
 import { enqueue, flush } from "~/shared/outbox/outbox.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
+import { installFetchXhr } from "./support/fetch-xhr.ts";
 
 const today = todayOf();
 
@@ -101,19 +102,27 @@ describe("app.offline.21: a request that is never answered", () => {
   });
 
   test("app.offline.21: a photo's files have longer than any other request", async () => {
-    const sending = upload("/v1/photos", new FormData()).then(
-      () => undefined,
-      (error: unknown) => error,
-    );
-    await until(() => asked.length === 1);
-    let ended = false;
-    void sending.then(() => {
-      ended = true;
-    });
-    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
-    expect(ended).toBe(false);
-    await vi.advanceTimersByTimeAsync(UPLOAD_TIMEOUT_MS - REQUEST_TIMEOUT_MS);
-    expect(await sending).toBeInstanceOf(NetworkError);
+    const restoreXhr = installFetchXhr();
+    try {
+      const form = new FormData();
+      form.set("image", new Blob(["image"], { type: "image/jpeg" }), "image.jpg");
+      form.set("thumbnail", new Blob(["thumb"], { type: "image/jpeg" }), "thumbnail.jpg");
+      const sending = upload("/v1/photos", form).then(
+        () => undefined,
+        (error: unknown) => error,
+      );
+      await until(() => asked.length === 1);
+      let ended = false;
+      void sending.then(() => {
+        ended = true;
+      });
+      await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+      expect(ended).toBe(false);
+      await vi.advanceTimersByTimeAsync(UPLOAD_TIMEOUT_MS - REQUEST_TIMEOUT_MS);
+      expect(await sending).toBeInstanceOf(NetworkError);
+    } finally {
+      restoreXhr();
+    }
   });
 
   test("app.offline.21: a sign-out the server does not answer is still waiting after the limit and does not hold the next try", async () => {

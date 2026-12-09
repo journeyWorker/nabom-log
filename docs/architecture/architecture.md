@@ -688,18 +688,18 @@ sequenceDiagram
 
 - 하루에 붙이는 사진의 수에 한도가 없다(지정). 한 장의 크기에는 상한을 둔다(제안): 올라오는 사진은 장당 3 MB까지이고 넘으면 `PHOTO_TOO_LARGE`다. 기기가 줄인 결과는 그보다 작다.
 - 기기에서 줄이고 JPEG 하나로 다시 인코딩한다. Safari의 canvas는 WebP를 인코딩하지 못한다(비공개 자료 `05-platform-and-sync` 3.1의 browser-compat-data).
-- 다시 인코딩한 이미지에는 EXIF가 실리지 않는다 `[기억]`. 서버는 올라온 bytes에 EXIF가 있는지만 확인하고 있으면 거절한다. 서버가 지워 주지 않는다.
-- iOS의 HEIC는 파일 입력의 `accept`로 다룬다. WebKit은 2024-03부터 `accept`가 이미지 형식을 제한하고 HEIC를 포함하지 않을 때만 JPEG로 바꿔 넘긴다(비공개 자료 `05-platform-and-sync` 3.2, https://bugs.webkit.org/show_bug.cgi?id=267277). 그래서 `accept="image/jpeg,image/png"`로 둔다. `image/*`로 두면 HEIC 원본이 넘어올 수 있다.
+- 다시 인코딩한 JPEG에서 EXIF를 비롯한 메타데이터 세그먼트를 제거한다. 서버는 EXIF가 남은 파일을 거절한다.
+- 파일 입력은 `accept="image/*"`로 둔다. HEIC 원본이 넘어오면 웹 워커에서 libheif로 디코딩한다.
 - bytes는 Worker를 거쳐 R2 binding으로 쓴다. presigned URL은 쓰지 않는다. R2 binding은 presigned URL을 만들지 못하고 S3 자격 증명이 따로 필요하다 `[확인: https://developers.cloudflare.com/r2/api/s3/presigned-urls/]`.
 - Cloudflare Images는 B안이다(세부의 표).
 - 위치·기기·날씨 같은 사진 메타는 저장하지 않는다.
 
 **세부.**
 
-1. 사진을 고른다. 여러 장을 한 번에 고를 수 있다. 웹이 장마다 `createImageBitmap(file, { resizeWidth, resizeQuality: "high", imageOrientation: "from-image" })`로 줄여 긴 변 2048 px 본과 512 px thumbnail을 JPEG로 만든다. 전체 크기의 canvas를 만들지 않는다(큰 사진에서 iOS의 메모리를 넘지 않게).
-2. 웹이 bytes를 기기 DB의 `photos` 표에 넣고 한 장씩 `POST /v1/photos`로 올린다(multipart: `id`, `image`, `thumbnail`, 각 SHA-256). `id`는 기기가 만든다.
+1. 사진을 여러 장 고르면 즉시 파일 읽기를 시작한다. 웹 워커에서 ExifReader로 헤더를 읽고 긴 변 2048 px 본과 512 px 썸네일을 JPEG로 만든다. 전체 크기의 canvas는 만들지 않는다.
+2. 사진 한 장을 줄일 때마다 기기 DB에 두 JPEG의 바이트와 붙이기 command를 함께 담는다. 연속된 사진의 파일을 Uppy XHR Upload로 최대 세 장씩 병렬 전송한다. `POST /v1/photos`의 multipart에는 장마다 `id`, `image`, `thumbnail`, 각 SHA-256을 싣는다. 기기에서 `id`를 만든다.
 3. Worker가 크기를 보고, 앞부분에서 EXIF segment를 찾아 있으면 `PHOTO_INVALID`로 거절한다. 없으면 `Blobs.put(key, bytes, { sha256 })`으로 쓴다. key는 `u/<owner>/p/<photoId>/<variant>.jpg`다.
-4. 웹이 `POST /v1/photos/{id}/attach`에 `{ day }`를 보내 그날에 붙인다. 이 command는 outbox를 지나고 `record/PhotoAttached` event가 생긴다. 떼기는 `POST /v1/photos/{id}/detach`다.
+4. 묶음의 파일 업로드가 끝나면 성공한 사진부터 대기열 순서대로 `POST /v1/photos/{id}/attach`에 `{ day }`를 보내 고른 날에 붙인다. 붙이기가 반영되면 `record/PhotoAttached` event를 남기고 기기의 대기 파일을 지운다. 떼기는 `POST /v1/photos/{id}/detach`다. 파일 업로드와 command 쓰기 경합의 차이는 [ADR 0010](adr/0010-photo-pipeline.md)을 따른다.
 5. 읽기는 `GET /v1/photos/{id}/image`와 `GET /v1/photos/{id}/thumbnail`이다. session과 주인을 확인하고 내보낸다. R2 bucket은 공개하지 않는다. 응답은 `Cache-Control: private, immutable`이고 service worker가 캐시한다. 그날의 사진과 순간 모음은 같은 list다: `QUERY /v1/photos`에 `{ "where": { "day": { "$gte": …, "$lte": … } } }`.
 
 - 올렸지만 붙이지 않은 업로드는 24시간 뒤 Cron이 지운다.

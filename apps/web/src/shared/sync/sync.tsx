@@ -22,9 +22,11 @@ import {
 import { lastViewer, useViewer } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/errors.ts";
 import { type WriteInput, type WriteName } from "~/shared/api/index.ts";
+import type { ReducedPhoto } from "~/shared/lib/image/index.ts";
 import {
   compact,
   enqueue,
+  enqueuePhotos,
   flush,
   holdApplied,
   onAppliedElsewhere,
@@ -55,6 +57,8 @@ interface Sync {
     input: WriteInput<Name>,
     key?: string,
   ) => Promise<boolean>;
+  /** Persists one reduced photo. The picker wakes the sender at the end of the selection. */
+  readonly keepPhoto: (input: WriteInput<"photos.attach">, files: ReducedPhoto) => Promise<boolean>;
   /** Sends what waits on the device now (a record was put back among the waiting ones by `다시 보내기`). */
   readonly sendNow: () => void;
   /**
@@ -252,19 +256,14 @@ export function SyncProvider({
     });
   }, [owner, onChange, client]);
 
-  const write = useCallback(
-    async <Name extends WriteName>(
-      operation: Name,
-      input: WriteInput<Name>,
-      key?: string,
-    ): Promise<boolean> => {
+  const keepWrite = useCallback(
+    async (operation: WriteName, keep: (owner: string) => Promise<void>): Promise<boolean> => {
       if (owner === undefined) return false;
       tellPersonMove();
       try {
         // not awaited: a read paused by no connection never settles, and the press must show at once
         void onWrite(operation);
-        await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
-        trackWrite(operation, input);
+        await keep(owner);
       } catch (error) {
         // the person has gone (a sign-out in this or another window, or the server's 403, let their store go and took the mark of who was here; another account signed in): nobody is left to tell, but this window still draws them, so it asks the server who is signed in and hears the login is over. Whoever is still here, with a store that fails or one that is not open yet, is told why this was not kept
         if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner) {
@@ -277,10 +276,33 @@ export function SyncProvider({
         } else void client.invalidateQueries({ queryKey: ["whoami"] });
         return false;
       }
-      void run();
       return true;
     },
-    [owner, run, onWrite, client],
+    [owner, onWrite, client],
+  );
+
+  const write = useCallback(
+    async <Name extends WriteName>(
+      operation: Name,
+      input: WriteInput<Name>,
+      key?: string,
+    ): Promise<boolean> => {
+      const kept = await keepWrite(operation, async (owner) => {
+        await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
+        trackWrite(operation, input);
+      });
+      if (kept) void run();
+      return kept;
+    },
+    [keepWrite, run],
+  );
+  const keepPhoto = useCallback<Sync["keepPhoto"]>(
+    (input, files) =>
+      keepWrite("photos.attach", async (owner) => {
+        await enqueuePhotos(owner, [{ input, files }], STORE_ANSWER_MS);
+        trackWrite("photos.attach", input);
+      }),
+    [keepWrite],
   );
 
   const sendNow = useCallback(() => void run(), [run]);
@@ -289,8 +311,8 @@ export function SyncProvider({
     [flushOnce],
   );
   const value = useMemo(
-    () => ({ write, sendNow, sendAll, unsupported }),
-    [write, sendNow, sendAll, unsupported],
+    () => ({ write, keepPhoto, sendNow, sendAll, unsupported }),
+    [write, keepPhoto, sendNow, sendAll, unsupported],
   );
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;
 }

@@ -7,12 +7,14 @@
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, vi } from "vite-plus/test";
 import { handlers } from "../../mocks/handlers.ts";
+import { installFetchXhr } from "./fetch-xhr.ts";
 
 export const ORIGIN = "http://localhost";
 
 export const serveMock = (): void => {
   const server = setupServer(...handlers);
   const unpatched = globalThis.fetch;
+  let restoreXhr: (() => void) | undefined;
   beforeAll(() => {
     server.listen();
     // the fetch the mock server patched in is the one that answers; it is given an absolute address
@@ -22,11 +24,13 @@ export const serveMock = (): void => {
         typeof input === "string" && input.startsWith("/") ? `${ORIGIN}${input}` : input,
         init,
       )) as typeof fetch;
+    restoreXhr = installFetchXhr();
   });
   afterEach(() => {
     server.resetHandlers();
   });
   afterAll(() => {
+    restoreXhr?.();
     server.close();
     globalThis.fetch = unpatched;
   });

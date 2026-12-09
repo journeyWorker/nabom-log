@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-08T19:53:40.260788Z",
+  "change_id": "photo-upload-batch",
+  "code_tree": "c9faf4cbe6a931143c5208284a3a475eb4c8d65f",
+  "disposition": "open",
+  "file_ref": "apps/web/vite.config.ts:122-125",
+  "introduced_by": "c5a097496199f743919a6643ae92cc9c386f2a07",
+  "kind": "finding",
+  "reviewed_sha": "ecae95449dfd82240a7991a41f21c997a936d559",
+  "reviewer": "ReviewUppy",
+  "round": 2,
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "app.photo.03 and app.photo.05: optimizeDeps.include still names \"exifreader\" but the worker now imports exifreader/core, /formats and /tags/exif (c5a09749). On a cold vite cache the first photo pick reloads the page, and photo-strip-browser (app.photo.03 x2) and photo-entry-browser (app.photo.05 day 0) fail on a fresh checkout. Sandbox: cold cache 2 of 2 files fail; same cache with the include fixed 2 of 2 pass; warm cache 2 of 2 pass. The e2e job runs on a fresh runner for every release and nightly. Fix: list exifreader/core, exifreader/formats and exifreader/tags/exif in optimizeDeps.include.",
+  "worktree_dirty": false
+}

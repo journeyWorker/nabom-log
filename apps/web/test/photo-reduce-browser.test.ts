@@ -5,50 +5,35 @@
  * the app's own `reducePhoto`, built for the browser; the pictures are made in the page (a canvas written as a JPEG,
  * with an Exif rotation put in by hand).
  */
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "vite";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { launchBrowser, type Tab } from "./support/browser.ts";
 import { serveBuild } from "./support/static-server.ts";
 
-const web = new URL("../", import.meta.url);
-let dir = "";
 let dist = "";
-let bundle = "";
-let worker = "";
 
-beforeAll(() => {
-  dir = mkdtempSync(join(tmpdir(), "nabom-photo-"));
-  dist = join(dir, "app");
-  execFileSync(
-    "bun",
-    [
-      "build",
-      "test/support/photo-probe.ts",
-      "--outfile",
-      join(dir, "probe.js"),
-      "--target=browser",
-      "--format=esm",
-    ],
-    { cwd: fileURLToPath(web), stdio: "pipe" },
-  );
-  execFileSync(
-    fileURLToPath(new URL("../../node_modules/.bin/vp", web)),
-    ["build", "--outDir", dist, "--emptyOutDir"],
-    { cwd: fileURLToPath(web), stdio: "pipe" },
-  );
-  const asset = readdirSync(join(dist, "assets")).find((name) =>
-    /^reduce\.worker-.*\.js$/.test(name),
-  );
-  if (asset === undefined) throw new Error("The build did not emit the photo worker");
-  worker = `/assets/${asset}`;
-  bundle = readFileSync(join(dir, "probe.js"), "utf8");
+beforeAll(async () => {
+  dist = mkdtempSync(join(tmpdir(), "nabom-photo-"));
+  // Build the actual Vite worker and its decoder assets without compiling unrelated app screens or a service worker.
+  await build({
+    configFile: false,
+    resolve: { alias: { "~": fileURLToPath(new URL("../src", import.meta.url)) } },
+    worker: { format: "es" },
+    build: {
+      outDir: dist,
+      rolldownOptions: {
+        input: fileURLToPath(new URL("./support/photo-probe.ts", import.meta.url)),
+        output: { entryFileNames: "probe.js" },
+      },
+    },
+  });
 }, 120_000);
 afterAll(() => {
-  if (dir !== "") rmSync(dir, { recursive: true, force: true });
+  if (dist !== "") rmSync(dist, { recursive: true, force: true });
 });
 
 interface Made {
@@ -71,16 +56,6 @@ const withPage = async (
     if (path !== undefined && unavailable?.test(path) === true) {
       response.writeHead(503, { "Cache-Control": "no-store" });
       response.end();
-      return true;
-    }
-    if (path === "/reduce.worker.ts") {
-      response.writeHead(302, { Location: worker });
-      response.end();
-      return true;
-    }
-    if (path === "/probe.js") {
-      response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
-      response.end(bundle);
       return true;
     }
     if (path === "/v1/photos" && request.method === "POST") {
@@ -170,6 +145,30 @@ describe("app.photo.01: a photo is made small on a phone's browser, whatever its
         });
       }
     });
+  }, 60_000);
+
+  test("app.photo.01: the worker uses libheif for HEIF brands but not AVIF", async () => {
+    await withPage(async (tab) => {
+      for (const [major, compatible, usesHeif] of [
+        ["heic", [], true],
+        ["heix", [], true],
+        ["mif1", ["heic"], true],
+        ["msf1", [], true],
+        ["isom", ["heic"], true],
+        ["avif", ["heic"], false],
+        ["mif1", ["avif"], false],
+        ["mif1", ["avis"], false],
+      ] as const) {
+        const read = await tab.evaluate(
+          `probe.reduceBrand(${JSON.stringify(major)}, ${JSON.stringify(compatible)})`,
+        );
+        expect(read, `${major} / ${compatible.join(", ")}`).toMatchObject(
+          usesHeif
+            ? { ok: false, stage: "codec_module" }
+            : { ok: false, stage: "decode", why: "format" },
+        );
+      }
+    }, /^\/assets\/libheif[^/]*\.js$/);
   }, 60_000);
 
   test.each([

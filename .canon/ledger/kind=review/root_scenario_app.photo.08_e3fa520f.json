@@ -1,0 +1,70 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/h4-check.log",
+      "sha256": "a74a0554a92203175fab48613599841582048373a6bab3d97d3c4dd86ef172bc"
+    },
+    {
+      "path": "review-scratch/h4-dom.log",
+      "sha256": "0e6338d257f5fba7a86068efa85fdf211e36e0b8b2227922e68ec83f33fdd6d6"
+    },
+    {
+      "path": "review-scratch/h4-browser.log",
+      "sha256": "7d7b82f0a67fd4ccd191f8d874b03c02b7f445b225f98a6974f9baee7c100a7a"
+    },
+    {
+      "path": "review-scratch/cold-cache-round3.txt",
+      "sha256": "c2b4cfc30c6f48c588396ad1783a0ddf7042589a0f585f9eb057d61b62fe33d0"
+    },
+    {
+      "path": "review-scratch/p4-nabom-review-uppy4-1.log",
+      "sha256": "6ef0e62c7ebfdea41bb8a33382319a1a5a3fd1d131c229bad604ac54dcc14994"
+    },
+    {
+      "path": "review-scratch/p4-nabom-review-uppy-main4-1.log",
+      "sha256": "6b3b7e3fc3364326a6deeb9132ab7c375f7fea91b91dd12c282765765f336e7f"
+    },
+    {
+      "path": "review-scratch/uppy4-sizes-head.txt",
+      "sha256": "63bdaff6d1b5529818d91f391b5bedd226925e434d6b12596de78bd2d3225cd6"
+    },
+    {
+      "path": "review-scratch/uppy4-sizes-base.txt",
+      "sha256": "23880c3963c73c62efa4af550942938c3551dbae82ff4d57c22edd2290024279"
+    }
+  ],
+  "at": "2026-12-08T20:16:07.508961Z",
+  "code_tree": "69450d77556bee3fa65546bef1a68c5659fd1756",
+  "kind": "review",
+  "pin": "8126806447649874a019cd9ebf0c2d95f97ebaf4",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.08: all selected photos reach the server before the first response"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "04b3c0c517df33e76fc27939f124aceb8b82629417223376a84b2d4d261c44eb",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/photo-upload-batch/brief.md"
+  },
+  "review_id": "01M9BMS6AM773SQWCNKT2EZR5R",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.08",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T18:03:49.520907Z",
+  "attachments": [
+    {
+      "case": "app.photo.01: the picker accepts a camera image outside the old MIME allowlist",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb",
+      "sha256": "45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb",
+      "sha256": "45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb",
+      "sha256": "45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb",
+      "sha256": "45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+    }
+  ],
+  "code_tree": "1e377577bf2ddb631720947e9095e328e68cbc8c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+  },
+  "evidence_sha": "620f9987254fcf7723c8b871fcee354a47f0f082",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 33,
+  "scenario_id": "app.photo.01",
+  "schema": 1,
+  "staging_id": "d92eb58d",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

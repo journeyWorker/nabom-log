@@ -133,13 +133,17 @@ describe("what the app tells PostHog", () => {
       upload = { onprogress: undefined as unknown };
       onload: (() => void) | undefined;
       open = () => undefined;
+      abort = () => undefined;
       addEventListener = () => undefined;
       setRequestHeader = (name: string, value: string) => void sent.set(name.toLowerCase(), value);
       send = () => queueMicrotask(() => this.onload?.());
     }
     vi.stubGlobal("XMLHttpRequest", FakeRequest);
     try {
-      await upload("/v1/photos", new FormData(), () => undefined);
+      const form = new FormData();
+      form.set("image", new Blob(["image"], { type: "image/jpeg" }), "image.jpg");
+      form.set("thumbnail", new Blob(["thumb"], { type: "image/jpeg" }), "thumbnail.jpg");
+      await upload("/v1/photos", form, () => undefined);
     } finally {
       vi.unstubAllGlobals();
     }

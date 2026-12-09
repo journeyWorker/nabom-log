@@ -1,0 +1,25 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "planner"
+  },
+  "at": "2026-12-09T06:30:46.163409Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Out of scope(첫 줄), Acceptance, Materials(qa-absent)",
+  "introduced_by": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "kind": "finding",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "af561b4899940ad564660a2c6a0c397b17b9867d",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CQGKNNP1SWMV45ZD6NT40H",
+  "reviewed_sha": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "reviewer": "BriefReviewQa",
+  "round": 1,
+  "schema": 2,
+  "seq": 6,
+  "severity": "should_fix",
+  "summary": "[구조·테스트] 운영 번들 불변 조건은 Out of scope 첫 줄에 있으나 Acceptance에는 없어 시험으로 걸리지 않는다. Materials는 `tools/test/qa-absent.test.ts`를 가리키기만 한다. 그 시험의 MARKERS는 `/api/qa/login`, `qa.nabom.test`, `x-qa-now`, `테스트 계정으로 들어가기` 넷이라, 이 일감이 더하는 경로(run 접수·가입)와 새 문구(run id 입력란, 거절 이유)가 운영 번들에 새어도 초록이다. 새 경로가 `/api/qa/login`과 다른 이름이면 특히 그렇다. 고치기: Acceptance에 '이번에 더한 QA 경로와 문구가 운영 Worker와 운영 웹에 하나도 없고 dev 번들에서는 찾아진다'를 더하고, qa-absent의 MARKERS에 그 표지를 더한다고 적는다. 운영 DB 쪽은 seq 7.",
+  "worktree_dirty": false
+}

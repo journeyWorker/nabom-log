@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="17" failures="0" errors="0" time="21.583371872">
+    <testsuite name="tools/test/design-base.test.ts" timestamp="2026-12-09T11:05:37.346Z" hostname="forca-forca-004c08e2" tests="13" failures="0" errors="0" skipped="0" time="18.118342067">
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: the seeds of headless-base are the inputs of React Aria in shared/ui, @internationalized, Base UI in a screen, Radix in a screen and react-day-picker in a screen" time="0.00316995">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (React Aria, even in shared/ui): the check fails and names the file that imports it" time="1.41052694">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (@internationalized, even in shared/ui): the check fails and names the file that imports it" time="1.464368665">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (Base UI in a screen): the check fails and names the file that imports it" time="1.643975646">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (Radix in a screen): the check fails and names the file that imports it" time="1.458889087">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: headless-base (react-day-picker in a screen): the check fails and names the file that imports it" time="1.573066979">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported &gt; app.design.13: Radix imported from shared/ui, where it belongs, is not reported" time="1.476165841">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: the seed of one-animation-library is gsap in shared/ui" time="0.000332594">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: apps/web/src/shared/ui/__gsap_part.ts imports gsap: the check fails and names it" time="1.730953103">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: apps/web/src/pages/__gsap_screen.ts imports gsap: the check fails and names it" time="1.612239544">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.55: gsap is imported by no file &gt; app.design.55: apps/api/src/__gsap_api.ts imports gsap: the check fails and names it" time="1.582478807">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.56: Base UI is imported by no file, the shared components too &gt; app.design.56: a part file of shared/ui that imports Base UI is reported by name" time="2.234786355">
+        </testcase>
+        <testcase classname="tools/test/design-base.test.ts" name="app.design.56: Base UI is imported by no file, the shared components too &gt; app.design.56: bottom-sheet.tsx, once on the list of the 20, is reported when it imports Base UI" time="1.863032777">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/scratch-trees.test.ts" timestamp="2026-12-09T11:05:37.358Z" hostname="forca-forca-004c08e2" tests="4" failures="0" errors="0" skipped="0" time="3.465029805">
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.checks.02: a check whose script is not configured fails by name and the others still run" time="0.362946759">
+        </testcase>
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.checks.03: a source file of 601 lines fails max-file-lines with its path and line count" time="2.920320576">
+        </testcase>
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.checks.04: a bun.lock with two workerd versions fails and names both" time="0.057975207">
+        </testcase>
+        <testcase classname="tools/test/scratch-trees.test.ts" name="app.seeded.02: a check that does not fail on its seed makes check:seeded fail and name it" time="0.10593728">
+        </testcase>
+    </testsuite>
+</testsuites>

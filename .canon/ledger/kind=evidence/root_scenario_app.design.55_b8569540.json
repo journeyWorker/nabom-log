@@ -1,0 +1,51 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T11:05:47.803169Z",
+  "attachments": [
+    {
+      "case": "app.design.55: gsap is imported by no file > app.design.55: the seed of one-animation-library is gsap in shared/ui",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/d142-unit.xml",
+      "sha256": "182b936902abc891c38e075a4c5a422ac1dccb02c208bdd49cf898c542a4d949"
+    },
+    {
+      "case": "app.design.55: gsap is imported by no file > app.design.55: apps/web/src/shared/ui/__gsap_part.ts imports gsap: the check fails and names it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/d142-unit.xml",
+      "sha256": "182b936902abc891c38e075a4c5a422ac1dccb02c208bdd49cf898c542a4d949"
+    },
+    {
+      "case": "app.design.55: gsap is imported by no file > app.design.55: apps/web/src/pages/__gsap_screen.ts imports gsap: the check fails and names it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/d142-unit.xml",
+      "sha256": "182b936902abc891c38e075a4c5a422ac1dccb02c208bdd49cf898c542a4d949"
+    },
+    {
+      "case": "app.design.55: gsap is imported by no file > app.design.55: apps/api/src/__gsap_api.ts imports gsap: the check fails and names it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/d142-unit.xml",
+      "sha256": "182b936902abc891c38e075a4c5a422ac1dccb02c208bdd49cf898c542a4d949"
+    }
+  ],
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/d142-unit.xml"
+  },
+  "evidence_sha": "b5092210d44b13eb0cc0786e8af09f2e5e4e4906",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 662,
+  "scenario_id": "app.design.55",
+  "schema": 1,
+  "staging_id": "6d0d82e5",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

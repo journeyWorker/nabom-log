@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T11:05:47.803169Z",
+  "attachments": [
+    {
+      "case": "app.design.56: Base UI is imported by no file, the shared components too > app.design.56: a part file of shared/ui that imports Base UI is reported by name",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/d142-unit.xml",
+      "sha256": "182b936902abc891c38e075a4c5a422ac1dccb02c208bdd49cf898c542a4d949"
+    },
+    {
+      "case": "app.design.56: Base UI is imported by no file, the shared components too > app.design.56: bottom-sheet.tsx, once on the list of the 20, is reported when it imports Base UI",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/d142-unit.xml",
+      "sha256": "182b936902abc891c38e075a4c5a422ac1dccb02c208bdd49cf898c542a4d949"
+    }
+  ],
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/d142-unit.xml"
+  },
+  "evidence_sha": "b5092210d44b13eb0cc0786e8af09f2e5e4e4906",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 663,
+  "scenario_id": "app.design.56",
+  "schema": 1,
+  "staging_id": "197873bc",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

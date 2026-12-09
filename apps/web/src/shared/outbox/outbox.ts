@@ -178,7 +178,7 @@ export const enqueue = async <Name extends WriteName>(
       return store.outbox.add(row);
     },
   );
-  const kept = { ...row, seq };
+  const kept = { ...row, seq: seq as number };
   for (const older of taken) noteLeft(older);
   noteWaiting(kept);
   return kept;

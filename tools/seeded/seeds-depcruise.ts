@@ -169,10 +169,14 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     },
     "react-day-picker in a screen",
   ),
-  seed("vivid-cli-only", {
-    "apps/web/src/shared/ui/__seeded_vivid.ts":
-      'import { Button } from "@vivid/ui";\nexport const button = Button;\n',
-  }),
+  seed(
+    "vivid-cli-only",
+    {
+      // This subpath does not resolve through the public package; depcruise keeps the alias specifier.
+      "apps/web/src/shared/ui/__seeded_vivid.ts": 'import "@vivid/ui/cli-only-seed";\n',
+    },
+    "unresolved alias specifier",
+  ),
   seed(
     "vivid-cli-only",
     {

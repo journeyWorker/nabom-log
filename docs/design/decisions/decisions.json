@@ -190,10 +190,10 @@
     {
       "id": "d24",
       "code": "D24",
-      "topic": "컴포넌트의 바탕 (vivid-ui 미채택은 D141이 대체)",
-      "decision": "상호작용 컴포넌트는 `shared/ui`에 소스로 둔다. 동작(포커스, 키보드, 오버레이 격리, 접근성)은 headless `react-aria-components`가 맡고, 모양은 `tokens.css`와 Tailwind가 맡는다. 페이지에서는 생 `<button>`·`<input>`을 쓰지 않는다",
-      "rationale": "journey 지시(2026-11-26): vivid-ui는 사내 어드민 DS라 쓰지 않고 headless를 쓴다. 모양은 stationery 그대로 둔다",
-      "rejected": "vivid-ui 의존: 어드민 문법이다. shadcn(Radix) 모양 차용: 웹 대시보드처럼 보인다"
+      "topic": "컴포넌트의 바탕 (headless는 D38·D92, vivid 도입 범위는 D141·D142)",
+      "decision": "상호작용 컴포넌트는 `shared/ui`에 소스로 둔다. headless 동작에는 D92에 따라 Radix를 쓴다. 모양은 `tokens.css`와 Tailwind로 정한다. 페이지에서는 생 `<button>`·`<input>`을 쓰지 않는다",
+      "rationale": "journey 지시(2026-11-26): 동작에는 검증된 headless 부품을 쓰고 나봄로그의 stationery 테마를 유지한다",
+      "rejected": "vivid-ui 화면 부품 도입 또는 shadcn의 기본 모양 차용: 나봄로그의 기존 화면이 바뀐다"
     },
     {
       "id": "d25",
@@ -1126,10 +1126,18 @@
     {
       "id": "d141",
       "code": "D141",
-      "topic": "vivid 디자인 역할과 공개 패키지 채택 조건 (D24의 vivid-ui 미채택 대체)",
+      "topic": "vivid 디자인 역할과 공개 패키지 채택 조건 (D24의 vivid-ui 미채택 대체, D142가 보강)",
       "decision": "공개 npm의 `@journeykit/vivid-ui` 4.75.0을 `@vivid/ui`라는 CLI용 개발 의존성으로 설치한다. 색상값, 간격, 움직임, 동작과 문구는 유지한다. 공개 CI에서 고정 버전 frozen 설치와 CLI 실행을 확인하고 Android 라이트·다크 전후 비교에서 차이가 0픽셀이면 디자인 감사 항목을 닫는다.",
       "rationale": "단두대 #509에서는 사내 레지스트리만 쓸 수 있다는 이유로 canon의 공개 웹을 면제하자는 안을 반려했다. #522에서 공개 패키지 이름을 정했고 #617에 따라 4.75.0에 맞췄다. 이 버전으로 앱 소스를 검사해 기존 지적 929건을 기록했다. 이번 도입 범위에서는 화면을 바꿔 지적을 없애지 않는다.",
       "rejected": "사내 레지스트리 의존: 공개 CI에서 설치할 수 없다. vivid 기본 테마와 컴포넌트 적용: 또뚱이 화면이 바뀐다."
+    },
+    {
+      "id": "d142",
+      "code": "D142",
+      "topic": "팀 표준 design 칸: 해당 없음(제외)",
+      "decision": "나봄로그는 사내 도구 범위에 속하지 않으므로 vivid 표준의 design 칸은 해당 없음(제외)으로 기록한다. 이 제외는 나봄로그에 대한 승상의 결정이다. vivid-ui는 CLI용 개발 의존성으로만 두고, 앱 소스에는 가져오지 않는다. `vivid lint`로 디자인 lint 결과만 수집하고 CI의 통과 조건으로 삼지 않는다. 웹 테마와 컴포넌트는 D24·D38·D92를 유지한다.",
+      "rationale": "단두대 #630 승상 결정",
+      "rejected": "vivid 테마나 컴포넌트 도입, 디자인 lint 지적을 CI 실패 조건으로 사용"
     }
   ]
 }

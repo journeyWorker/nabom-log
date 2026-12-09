@@ -1,6 +1,6 @@
 # 0011. 프런트의 구조와 상태 경계
 
-상태: 제안. 결정 6과 10은 D141에 따라 공개 vivid-ui 4.75.0의 검사용 도입 범위와 감사 종료 조건을 정한다.
+상태: 제안. 결정 6은 D141·D142의 CLI 도입 범위와 팀 표준 design 칸의 적용 여부를 정한다. 결정 10은 제품 토큰의 역할 대조를 정한다.
 
 ## 맥락
 
@@ -30,7 +30,7 @@ journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있
 3. **zustand store는 `shared/prefs`에만 있다.** setter는 동기이고 persist key에 버전이 있다. features와 entities는 hook으로만 읽는다.
 4. **jotai atom은 `<slice>/model`에만 있다.** 전역 store를 쓰지 않고 화면의 `Provider` 안에서 산다. 화면이 닫히면 사라진다.
 5. **route는 파일 기반이다.** search는 contract의 Schema로 검증한다. decode되지 않는 값은 버린다.
-6. **화면은 `shared/ui`의 상호작용 부품을 조합한다.** 공개 npm의 `@journeykit/vivid-ui` 4.75.0은 CLI용 개발 의존성으로 설치한다. 앱에는 부품이나 CSS를 import하지 않는다. 공개 CI에서 같은 버전의 frozen 설치와 CLI 실행이 통과하고 Android 라이트·다크 전후 비교에서 차이가 0픽셀이면 디자인 감사 항목을 닫는다(D141). 페이지의 네이티브 상호작용 요소와 `onClick` 직접 사용은 `interaction-via-shared-ui`로 검사한다.
+6. **화면은 `shared/ui`의 상호작용 부품을 조합한다.** 팀 vivid 표준의 design 칸에서 나봄로그는 해당 없음(제외)이다(D142). 테마와 컴포넌트는 D24·D38·D92를 유지하고, 앱에서 vivid의 컴포넌트나 CSS를 import하지 않는다. 공개 npm의 `@journeykit/vivid-ui`는 CLI용 개발 의존성으로만 설치한다. 공개 CI에서는 D141대로 frozen 설치와 CLI 실행을 확인한다. `vivid lint`는 [디자인 리뷰](../../agents/review.md#디자인-리뷰-화면)에서 수동으로 실행하고 CI 통과 조건으로 두지 않는다. 페이지의 네이티브 상호작용 요소와 `onClick` 직접 사용은 `interaction-via-shared-ui`로 검사한다.
 7. **움직임은 `shared/ui/motion`의 이름 있는 primitive로만 쓴다.** 스티커 붙기, 화살표 그리기, sheet spring. `motion/react`를 다른 곳에서 import하지 않는다. `useReducedMotion`을 따른다. 움직임은 상태를 갖지 않고 입력을 막지 않는다.
 8. **문구는 `apps/web/messages/ko/`의 JSON에만 있고 Paraglide JS가 컴파일한 메시지 함수로 읽는다.** 승상이 문구를 나중에 바꾸기 쉽게 i18n 도구로 관리하라고 했다("그.. text 문구들 나중에 바꾸기 쉽게 paraglide js 인가 그 i18n 툴 써서 관리하자", 2026-11-27). 이 ADR의 앞 판은 Paraglide를 정했고, 구현이 한때 자체 `t()`로 바꿨다가 이 결정으로 되돌렸다.
    - 카탈로그는 `apps/web/messages/ko/<group>.json`이고 한국어 하나다. 키는 평평한 snake_case이고 파일 이름으로 시작한다(`day.json`의 `day_add`). 매개변수는 `{name}`이다. 파일 목록은 `apps/web/project.inlang/settings.json`에 있고, 컴파일 옵션은 `project.inlang/paraglide.config.ts`에 있다.
@@ -66,7 +66,7 @@ journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있
 
 - 좋아지는 것: 값을 어디서 찾을지가 표 하나로 정해진다. 화면의 초안이 전역을 더럽히지 않는다.
 - 치르는 것: 도구가 넷이다. 작은 앱에는 많다. 그래서 jotai의 자리를 좁게 잡았고, 증분 5 뒤에 쓰는 곳이 셋보다 적으면 뺀다.
-- 공개 패키지가 나오기 전에는 기존 `shared/ui` 부품을 유지하고 색상과 간격, 모션을 디자인 토큰으로 관리한다.
+- 공개 vivid-ui는 CLI로만 쓴다. 화면에는 기존 `shared/ui` 부품과 나봄로그의 색상, 간격, 모션 토큰을 유지한다.
 
 ## 확인하지 못한 것
 

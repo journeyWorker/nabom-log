@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T08:18:43.801706Z",
+  "attachments": [
+    {
+      "case": "account.qa-run.05 — the seed reports the registered addresses and fills only that run",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-followup-green.xml",
+      "sha256": "af23580154dd5fb76e501503b432bee1cd0a80b0ba1c37ba1ef2c6508ae26256"
+    }
+  ],
+  "code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-followup-green.xml,test-results/qa-followup-browser.xml"
+  },
+  "evidence_note": {
+    "command_result": "4 changed files: 24/24; Chromium: 2/2 at 280px; removing the reserved height fails both geometry cases (20px instead of 40px); bun run check: 7/7.",
+    "summary": "QA follow-up: distinct login guidance, unverified operator denial, 502 diagnostics, and Chromium layout stability"
+  },
+  "evidence_sha": "01df701acac265efea748326cc13153af22a93f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 17,
+  "scenario_id": "account.qa-run.05",
+  "schema": 1,
+  "staging_id": "84afee01",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

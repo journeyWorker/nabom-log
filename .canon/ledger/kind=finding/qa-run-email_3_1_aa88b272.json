@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T07:15:56.641474Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Deliverables(마이그레이션, 검사), Acceptance(공통)",
+  "kind": "finding",
+  "resolution_code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "resolution_sha": "5f0ac07c8160aba3276475d7c20f4b196fa0996a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CSDZ38C95KZPDGESNRYZCD",
+  "reviewed_sha": "86ec558056917d2741a5162d6dc476c1b9a475e3",
+  "reviewer": "BriefReviewQa3",
+  "round": 3,
+  "schema": 2,
+  "seq": 1,
+  "severity": "note",
+  "summary": "[갱신·배포·테스트] (3라운드 신규, P3) QA 마이그레이션 설정이 dev D1에만 묶인다는 것을 자동으로 보이는 검사가 없다. 확인한 것: 운영 적용은 deploy-prod.ts 89–104행의 `d1 migrations apply nabom-log --config wrangler.jsonc --env production --remote`이고 migrations_pattern이 `packages/adapters/migrations/*/migration.sql`이라 형제 폴더 `migrations-qa`에 닿지 않는다. 임시 디렉터리에서 wrangler 4.164 `--local`로 같은 모양의 설정(`nabom-log-dev`만 바인딩, `migrations_dir`=QA 폴더, `migrations_table`=qa_migrations)을 돌려, 표 기록이 d1_migrations와 qa_migrations로 따로 남고 `apply nabom-log --config <QA 설정>`은 `Couldn't find a D1 DB`로 거절되는 것을 봤다. 남는 길은 사람의 실수 하나다: QA 설정의 `database_name`을 `nabom-log-dev`로 두고 `database_id`에 운영 id(956a8268…)를 적으면 deploy:dev가 운영 D1에 QA 표를 만들고, Acceptance의 'migrations/만 적용한 D1에 qa_ 없음' 시험은 이것을 보지 못한다. 고치기: Deliverables 검사에 `apps/api/wrangler.qa-migrations.jsonc`를 읽어(tools/lib/jsonc.ts) D1 바인딩이 하나이고 `database_id`가 `wrangler.jsonc` 최상위(dev)의 것과 같으며 `env.production`의 것과 다르고 `migrations_dir`가 `migrations-qa`임을 보는 arch 규칙(tools/arch-check/rules-migrations.ts 곁)이나 시험을 한 줄 더한다. 영향 범위: 이 검사가 없어도 운영 Worker·운영 번들은 바뀌지 않는다.",
+  "worktree_dirty": false
+}

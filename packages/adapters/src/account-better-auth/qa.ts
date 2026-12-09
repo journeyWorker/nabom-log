@@ -6,6 +6,7 @@
  */
 import { betterAuth } from "better-auth";
 import { type AuthConfig, authOptionsOf } from "./index.ts";
+import { qaRuns } from "./qa-runs.ts";
 
 /** Every test account is an address of this domain: nothing else may join through the test sign-in. */
 export const QA_DOMAIN = "qa.nabom.test";
@@ -13,36 +14,21 @@ export const QA_DOMAIN = "qa.nabom.test";
 /** The password of every test account. They hold fake data on a Worker that is not production; the point is that anyone testing can get in. */
 const QA_PASSWORD = "qa-nabom-log-dev";
 
-export const QA_PERSONAS = {
-  ttottungi: {
-    email: `qa-ttottungi@${QA_DOMAIN}`,
-    name: "qa 또뚱이",
-    about: "또뚱이 역: 독서 모임을 여는 사람의 3주치 기록이 있다(bun run dev:seed-qa)",
-    operator: false,
-  },
-  journey: {
-    email: `qa-journey@${QA_DOMAIN}`,
-    name: "qa 승상",
-    about: "승상 역: 운영자라서 초대 메뉴가 있다. 기록은 조금 있다",
-    operator: true,
-  },
-  empty: {
-    email: `qa-empty@${QA_DOMAIN}`,
-    name: "qa 빈 계정",
-    about: "아무 기록도 없는 처음 쓰는 사람",
-    operator: false,
-  },
-} as const;
+export const QA_PERSONA_KEYS = ["ttottungi", "journey", "empty"] as const;
+type QaPersonaKey = (typeof QA_PERSONA_KEYS)[number];
+const NAMES = { ttottungi: "qa 또뚱이", journey: "qa 승상", empty: "qa 빈 계정" } satisfies Record<
+  QaPersonaKey,
+  string
+>;
 
-export type QaPersonaKey = keyof typeof QA_PERSONAS;
+const emailOf = (runId: string, persona: QaPersonaKey): string =>
+  `qa-${persona}+${runId}@${QA_DOMAIN}`;
 
-export const isQaPersona = (key: unknown): key is QaPersonaKey =>
-  typeof key === "string" && Object.hasOwn(QA_PERSONAS, key);
-
-/** The operator emails the DEV Worker adds to its own list: the test account of the operator. */
-export const QA_OPERATOR_EMAILS: ReadonlyArray<string> = Object.values(QA_PERSONAS)
-  .filter((persona) => persona.operator)
-  .map((persona) => persona.email);
+export const qaJson = (status: number, value: unknown, session?: Response): Response => {
+  const headers = new Headers({ "cache-control": "no-store" });
+  for (const cookie of session?.headers.getSetCookie() ?? []) headers.append("set-cookie", cookie);
+  return Response.json(value, { status, headers });
+};
 
 const uuid7 = (at: number): string => {
   const time = at.toString(16).padStart(12, "0");
@@ -76,12 +62,20 @@ const verifyHash = async ({ hash, password }: { hash: string; password: string }
   return salt !== undefined && digest !== undefined && (await digestOf(salt, password)) === digest;
 };
 
+type AuthFailure = {
+  readonly operation: "registration" | "sign-in" | "seed-session";
+  readonly error: "QA_REGISTRATION_FAILED" | "QA_SIGN_IN_FAILED";
+  readonly reason: "auth-response" | "missing-session";
+  readonly upstreamStatus?: number;
+  readonly upstreamCode?: string;
+};
+
 /**
  * The test sign-in over the same database, secret and cookie settings as the Worker's own better-auth, with the email
  * and password way switched on and an address of {@link QA_DOMAIN} the only one that may be made. The cookie it sets
  * is read by the Worker's own better-auth: same secret, same tables.
  */
-export const makeQa = (config: AuthConfig) => {
+export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure) => void) => {
   const auth = betterAuth({
     ...authOptionsOf({
       ...config,
@@ -94,72 +88,111 @@ export const makeQa = (config: AuthConfig) => {
     },
   });
   const { db } = config;
+  const runs = qaRuns(db);
 
-  const userIdOf = async (email: string): Promise<string | undefined> =>
-    (
-      await db
-        .prepare("SELECT id FROM auth_user WHERE email = ?")
-        .bind(email)
-        .first<{ id: string }>()
-    )?.id;
+  const signIn = (email: string, headers: Headers) =>
+    auth.api.signInEmail({
+      body: { email, password: QA_PASSWORD },
+      headers,
+      asResponse: true,
+    });
 
-  /** The account of the persona, made at the first time; always a verified email and (but for an operator) an invite, as a person of the app has. */
-  const ensure = async (key: QaPersonaKey): Promise<void> => {
-    const persona = QA_PERSONAS[key];
-    if ((await userIdOf(persona.email)) === undefined)
-      await auth.api.signUpEmail({
-        body: { email: persona.email, name: persona.name, password: QA_PASSWORD },
+  const rejected = async (operation: AuthFailure["operation"], upstream?: Response) => {
+    const error = operation === "registration" ? "QA_REGISTRATION_FAILED" : "QA_SIGN_IN_FAILED";
+    if (upstream === undefined) {
+      reportFailure({ operation, error, reason: "missing-session" });
+    } else {
+      // failure-policy: record the upstream status even when Better Auth does not return a structured code.
+      const body = await upstream.json<{ code?: unknown }>().catch(() => undefined);
+      const code = body?.code;
+      reportFailure({
+        operation,
+        error,
+        reason: "auth-response",
+        upstreamStatus: upstream.status,
+        ...(typeof code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/u.test(code)
+          ? { upstreamCode: code }
+          : {}),
       });
-    // ambient-time: the dev Worker's own wall clock stamps its test accounts; no use case runs here
-    const now = Date.now();
-    const kept = await hashOf(QA_PASSWORD);
-    await db.batch([
-      // an account made before the fast hash keeps a scrypt one that nothing here can verify: it is rewritten once
-      db
-        .prepare(
-          "UPDATE auth_account SET password = ? WHERE provider_id = 'credential' AND password NOT LIKE 'qa$%' AND user_id = (SELECT id FROM auth_user WHERE email = ?)",
-        )
-        .bind(kept, persona.email),
-      db.prepare("UPDATE auth_user SET email_verified = 1 WHERE email = ?").bind(persona.email),
-      ...(persona.operator
-        ? []
-        : [
-            db
-              .prepare(
-                "INSERT OR IGNORE INTO invites (id, email, invited_by, created_at) VALUES (?, ?, 'qa', ?)",
-              )
-              .bind(`inv_${uuid7(now)}`, persona.email, now),
-          ]),
-    ]);
+    }
+    return qaJson(502, { error });
   };
 
   return {
-    /** Signs the persona in (made first if it is new): the answer carries the session cookie. */
-    login: async (key: QaPersonaKey, headers: Headers): Promise<Response> => {
-      await ensure(key);
-      const persona = QA_PERSONAS[key];
-      return auth.api.signInEmail({
-        body: { email: persona.email, password: QA_PASSWORD },
-        headers,
-        asResponse: true,
-      });
+    reserve: runs.reserve,
+    hasOperator: async (email: string): Promise<boolean> =>
+      email.startsWith("qa-journey+") &&
+      email.endsWith(`@${QA_DOMAIN}`) &&
+      (await runs.hasOperator(email)),
+    join: async (runId: string, persona: QaPersonaKey, headers: Headers): Promise<Response> => {
+      if (!(await runs.claim(runId, persona)))
+        return (await runs.stateOf(runId, persona)) === undefined
+          ? qaJson(404, { error: "QA_PERSONA_NOT_FOUND" })
+          : qaJson(409, { error: "QA_PERSONA_ALREADY_STARTED" });
+      const email = emailOf(runId, persona);
+      let joined = false;
+      try {
+        const signup = await auth.api.signUpEmail({
+          body: { email, name: NAMES[persona], password: QA_PASSWORD },
+          headers,
+          asResponse: true,
+        });
+        if (!signup.ok) return rejected("registration", signup);
+
+        const writes = [
+          db.prepare("UPDATE auth_user SET email_verified = 1 WHERE email = ?").bind(email),
+        ];
+        if (persona !== "journey") {
+          // ambient-time: the dev Worker's wall clock stamps new QA invitations
+          const now = Date.now();
+          writes.push(
+            db
+              .prepare(
+                "INSERT INTO invites (id, email, invited_by, created_at) VALUES (?, ?, 'qa', ?) ON CONFLICT (email) DO NOTHING",
+              )
+              .bind(`inv_${uuid7(now)}`, email, now),
+          );
+        }
+        await db.batch(writes);
+
+        const signedIn = await signIn(email, headers);
+        if (!signedIn.ok) return rejected("sign-in", signedIn);
+        const sessionHeaders = new Headers(headers);
+        sessionHeaders.set(
+          "cookie",
+          signedIn.headers
+            .getSetCookie()
+            .map((line) => line.split(";")[0])
+            .join("; "),
+        );
+        const session = await auth.api.getSession({ headers: sessionHeaders });
+        if (session === null) return rejected("seed-session");
+        await runs.joined(runId, persona, session.user.id, session.session.id);
+        joined = true;
+        return qaJson(201, { runId, email }, signedIn);
+      } finally {
+        if (!joined) await runs.joinFailed(runId, persona);
+      }
     },
-    /**
-     * A new start for the persona: the account that was is let go (its address is changed, its sessions and its invite
-     * are deleted), so the next sign-in makes an empty one. The journal only appends, so what the old account wrote stays
-     * under its old id, which nobody signs in as.
-     */
-    reset: async (key: QaPersonaKey): Promise<void> => {
-      const persona = QA_PERSONAS[key];
-      const id = await userIdOf(persona.email);
-      if (id === undefined) return;
-      // ambient-time: the dev Worker's own wall clock names the retired address
-      const retired = `${persona.email.replace(`@${QA_DOMAIN}`, "")}+retired-${Date.now()}@${QA_DOMAIN}`;
-      await db.batch([
-        db.prepare("DELETE FROM auth_session WHERE user_id = ?").bind(id),
-        db.prepare("DELETE FROM invites WHERE email = ?").bind(persona.email),
-        db.prepare("UPDATE auth_user SET email = ? WHERE id = ?").bind(retired, id),
-      ]);
+    finish: async (
+      runId: string,
+      persona: QaPersonaKey,
+      ready: boolean,
+      headers: Headers,
+    ): Promise<Response> => {
+      const session = await auth.api.getSession({ headers });
+      if (session?.user.email !== emailOf(runId, persona))
+        return qaJson(403, { error: "QA_SEED_SESSION_REQUIRED" });
+      return (await runs.finish(runId, persona, session.session.id, ready))
+        ? new Response(null, { status: 204 })
+        : qaJson(409, { error: "QA_SEED_NOT_IN_PROGRESS" });
+    },
+    login: async (runId: string, persona: QaPersonaKey, headers: Headers): Promise<Response> => {
+      const state = await runs.stateOf(runId, persona);
+      if (state === undefined) return qaJson(404, { error: "QA_PERSONA_NOT_FOUND" });
+      if (state !== "ready") return qaJson(409, { error: "QA_PERSONA_NOT_READY" });
+      const signedIn = await signIn(emailOf(runId, persona), headers);
+      return signedIn.ok ? qaJson(200, { ok: true }, signedIn) : rejected("sign-in", signedIn);
     },
   };
 };

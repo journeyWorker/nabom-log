@@ -1,6 +1,10 @@
 {
   "qa_title": "테스트 계정으로 들어가기",
-  "qa_hint": "이 서버는 시험용이에요. 계정마다 지어낸 기록이 들어 있어요.",
+  "qa_run_label": "run id",
+  "qa_run_required": "run id를 입력해 주세요.",
+  "qa_run_invalid": "영문, 숫자, -로 1~32자를 적어 주세요.",
+  "qa_not_found": "시드한 계정이 없어요. run id를 확인해 주세요.",
+  "qa_not_ready": "시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.",
   "qa_ttottungi": "또뚱이 (3주치 기록)",
   "qa_journey": "승상 (운영자)",
   "qa_empty": "빈 계정 (처음 쓰는 사람)",

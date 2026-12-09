@@ -163,6 +163,8 @@ export const startApi = async (
     readonly port?: number;
     readonly github?: FakeGithub;
     readonly qa?: boolean;
+    /** Replace one response at the test server boundary without changing the app. */
+    readonly intercept?: (request: Request) => Response | undefined;
     /** What answers for the public holiday calendar (Google's, in the deployed Worker). */
     readonly holidayFetch?: FetchCalendar;
     /** What answers for the weather service (data.go.kr, in the deployed Worker). */
@@ -183,7 +185,7 @@ export const startApi = async (
     readonly detachBackground?: boolean;
   } = {},
 ): Promise<StartedApi> => {
-  const d1 = await startD1("api-test");
+  const d1 = await startD1("api-test", { qa: options.qa });
   const { db } = d1;
   const started: Array<StartedRun> = [];
   const background = new Set<Promise<unknown>>();
@@ -233,11 +235,14 @@ export const startApi = async (
           ...(method === "GET" || method === "HEAD" || body.length === 0 ? {} : { body }),
         },
       );
-      void web.handler(request).then(async (response) => {
-        if (options.detachBackground !== true) await idle();
-        outgoing.writeHead(response.status, Object.fromEntries(response.headers));
-        outgoing.end(Buffer.from(await response.arrayBuffer()));
-      });
+      const intercepted = options.intercept?.(request);
+      void (intercepted === undefined ? web.handler(request) : Promise.resolve(intercepted)).then(
+        async (response) => {
+          if (options.detachBackground !== true) await idle();
+          outgoing.writeHead(response.status, Object.fromEntries(response.headers));
+          outgoing.end(Buffer.from(await response.arrayBuffer()));
+        },
+      );
     });
   });
   const listening = Promise.withResolvers<void>();

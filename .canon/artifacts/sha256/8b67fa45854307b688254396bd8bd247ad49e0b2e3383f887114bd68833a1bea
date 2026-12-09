@@ -1,0 +1,105 @@
+qa-run-email code review round 2 evidence
+reviewed commit: 70a9ad3301201a14b09c010aabecb73c62bd2ef7 (public/fix/qa-run-email-followup), code commit 01df701a, parent review commit 6a680343
+baseline for bundle comparison: 06d1551ccf8aa134ae0b2e6f819467a6122a9cdf (public/main)
+reviewer: ReviewQaRun; sandbox forca-forca-0c9e4566, fresh clone (detached HEAD)
+node v26.14.0, bun 1.4.4, Chromium 159 (playwright chromium-1255, full build, CHROME_BIN)
+
+===== bun install --frozen-lockfile (exit 0)
+969 packages installed [2.12s]
+
+Blocked 1 postinstall. Run `bun pm untrusted` for details.
+
+===== bun run check (exit 0)
+$ bun tools/gen.ts --check
+
+check:
+  ok       typecheck (5.0s)
+  ok       lint (2.1s)
+  ok       fmt:check (0.6s)
+  ok       check:arch (8.2s)
+  ok       check:workerd (0.1s)
+  ok       check:fsd (3.5s)
+  ok       gen:check (0.5s)
+check: all 7 checks passed
+
+===== qa tests (exit 0): qa-login.test.ts qa-login-dom.test.tsx qa-absent.test.ts qa-migrations.test.ts qa-seed.test.ts
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Duration [22m 75.43s[2m (tests 81%, transform 10%, import 8%, environment 1%)[22m
+junit testcases: 26, failures/errors: 0, skipped: 0
+<testsuite name="apps/api/test/qa-login.test.ts" tests="7"
+<testsuite name="apps/web/test/qa-login-dom.test.tsx" tests="3"
+<testsuite name="tools/test/qa-absent.test.ts" tests="2"
+<testsuite name="tools/test/qa-migrations.test.ts" tests="2"
+<testsuite name="tools/test/qa-seed.test.ts" tests="12"
+
+===== canon gate check in the sandbox clone (exit 0)
+clean: True violations: 0
+advisory: staleness_unresolvable 1254 (subject, role) cell(s) of passing evidence could not be checked against their base commit (base_missing 1254); first: `account.invite.01`, `account.invite.02`, `account.invite.03`, .... Their ve
+
+===== all *-browser tests with CHROME_BIN (bun run test:e2e), exit 1 under parallel load
+[2m Test Files [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m44 passed[39m[22m[90m (52)[39m
+[2m   Duration [22m 490.34s[2m (tests 99%, import 1%)[22m
+junit testcases: 287, failures: 8
+ [32m✓[39m apps/web/test/qa-login-browser.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 55542[2mms[22m[39m
+failed files in the parallel run (none is a QA file; each passed when the 8 were run alone): day-edge-drop-browser, day-evening-keyboard-browser, day-follow-browser, day-view-browser, emotion-close-focus-browser, motion-day-browser, pwa-logout-browser, stage3-browser (apps/web/test/*.test.ts)
+
+===== the 8 failed browser files run alone (exit 0)
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Duration [22m 96.72s[2m (tests 99%)[22m
+
+===== production web bundle, main 06d1551c vs 70a9ad33: files 135 vs 135, differing lines 22
+CSS rule diff (main -> follow-up):
+652d651
+< .pb-10{padding-bottom:calc(var(--spacing) * 10)
+654d652
+< .pb-72{padding-bottom:calc(var(--spacing) * 72)
+CSS bytes: 107241 -> 107145; .h-10 rule count main/follow-up: 1/1; .min-h-10 in follow-up: 0
+
+===== production Worker bundle: changed lines main -> follow-up: 24 (same 24 lines as round 1: OperatorPolicy wiring)
+
+===== every apps/web/messages/ko/qa.json text and API QA strings: files holding it, prod / dev
+qa_title         prod=0 dev=1 테스트 계정으로 들어가기
+qa_run_label     prod=0 dev=1 run id
+qa_run_required  prod=0 dev=1 run id를 입력해 주세요.
+qa_run_invalid   prod=0 dev=1 영문, 숫자, -로 1~32자를 적어 주세요.
+qa_not_found     prod=0 dev=1 시드한 계정이 없어요. run id를 확인해 주세요.
+qa_not_ready     prod=0 dev=1 시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.
+qa_ttottungi     prod=0 dev=1 또뚱이 (3주치 기록)
+qa_journey       prod=0 dev=1 승상 (운영자)
+qa_empty         prod=0 dev=1 빈 계정 (처음 쓰는 사람)
+qa_failed        prod=0 dev=1 테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요.
+api  dev QA authentication rejected     prod=0
+api  QA_REGISTRATION_FAILED             prod=0
+api  QA_PERSONA_NOT_FOUND               prod=0
+api  QA_PERSONA_NOT_READY               prod=0
+api  seed-session                       prod=0
+api  qa_runs                            prod=0
+api  qa-journey+                        prod=0
+
+===== mutation checks in a scratch copy
+B: drop verified && in additionalOperator: apps/api/test/qa-login.test.ts account.qa-run.03 FAILED (killed; round 1: survived)
+C: replace the reportFailure(...) calls in qa.ts: qa-login.test.ts + qa-seed.test.ts account.qa-run.06 cases 2 files passed (survived)
+A: remove h-10 from the help slot: qa-login-browser.test.ts 404 and 409 cases FAILED, expected 20 to be 40 (killed; round 1 min-h-10 mutation survived)
+
+===== dev login layout, Chromium 159 headless emulated viewport 240/280/360 x 730; tops = h1,google,input,3 buttons (CSS px)
+=== width 240
+blank                  tops 256,316,535,635,687,739 | helpH 40 scrollH 40 lines 1 | run id를 입력해 주세요.
+typed                  tops 256,316,535,635,687,739 | helpH 40 scrollH 40 lines 0 | 
+404 not-found          tops 256,316,535,635,687,739 | helpH 40 scrollH 40 lines 2 | 시드한 계정이 없어요. run id를 확인해 주세요.
+409 not-ready          tops 256,316,535,635,687,739 | helpH 40 scrollH 40 lines 2 | 시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.
+400 invalid            tops 256,316,535,635,687,739 | helpH 40 scrollH 40 lines 2 | 영문, 숫자, -로 1~32자를 적어 주세요.
+500 unavailable        tops 256,316,535,635,687,739 | helpH 40 scrollH 40 lines 2 | 테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요.
+=== width 280
+blank                  tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 1 | run id를 입력해 주세요.
+typed                  tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 0 | 
+404 not-found          tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 2 | 시드한 계정이 없어요. run id를 확인해 주세요.
+409 not-ready          tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 2 | 시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.
+400 invalid            tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 2 | 영문, 숫자, -로 1~32자를 적어 주세요.
+500 unavailable        tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 2 | 테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요.
+=== width 360
+blank                  tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 1 | run id를 입력해 주세요.
+typed                  tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 0 | 
+404 not-found          tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 1 | 시드한 계정이 없어요. run id를 확인해 주세요.
+409 not-ready          tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 2 | 시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.
+400 invalid            tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 1 | 영문, 숫자, -로 1~32자를 적어 주세요.
+500 unavailable        tops 256,316,507,607,659,711 | helpH 40 scrollH 40 lines 2 | 테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요.

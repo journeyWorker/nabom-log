@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:41:31.101059Z",
+  "change_id": "qa-run-email",
+  "kind": "review",
+  "pin": "c60a0ce4b9ea67aee4d8a5bc9dfe054a9235bc5c",
+  "plan": {
+    "digest": "sha256:97ed32034acbd0bc8d311b8314f5685dafd186964bd75ad4ac2d8442424e8078",
+    "round": 2,
+    "verdict": "approve"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/qa-run-email/brief.md"
+  },
+  "review_id": "01M9CRJAEX62APHAPNE62Q0HS2",
+  "reviewer": "BriefReviewQa2",
+  "schema": 2
+}

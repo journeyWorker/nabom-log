@@ -22,11 +22,14 @@ export const migrationFiles = (): ReadonlyArray<MigrationFile> =>
     .sort()
     .map((name) => ({
       name,
-      statements: readFileSync(join(MIGRATIONS, name, "migration.sql"), "utf8")
-        .split("--> statement-breakpoint")
-        .map((statement) => statement.trim())
-        .filter((statement) => statement !== ""),
+      statements: readMigrationStatements(join(MIGRATIONS, name, "migration.sql")),
     }));
 
 export const migrationStatements = (): ReadonlyArray<string> =>
   migrationFiles().flatMap((file) => file.statements);
+
+export const readMigrationStatements = (path: string): ReadonlyArray<string> =>
+  readFileSync(path, "utf8")
+    .split("--> statement-breakpoint")
+    .map((statement) => statement.trim())
+    .filter((statement) => statement !== "");

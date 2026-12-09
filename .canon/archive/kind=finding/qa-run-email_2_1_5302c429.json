@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:42:12.800545Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Deliverables(저장), Questions(넷째 가정)",
+  "introduced_by": "af561b4899940ad564660a2c6a0c397b17b9867d",
+  "kind": "finding",
+  "review_id": "01M9CRJAEX62APHAPNE62Q0HS2",
+  "reviewed_sha": "c60a0ce4b9ea67aee4d8a5bc9dfe054a9235bc5c",
+  "reviewer": "BriefReviewQa2",
+  "round": 2,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[정합성·갱신·배포] (1라운드 7 재제기) dev 전용 `qa_runs`·`qa_run_personas`를 만들 길이 저장소에 없다. dev와 운영 D1이 같은 migrations_dir(wrangler.jsonc 51·103행)를 쓰고 deploy:dev와 시험용 `startD1`도 그 폴더만 적용한다. '공유 마이그레이션에 넣지 않는다'를 지키면 표를 만들 자리가 없고, 어기면 deploy:prod가 운영 D1에 두 표를 만든다(CREATE TABLE은 migration-safety를 통과하고 qa-absent는 번들만 본다). 고치기: 만드는 길 하나와 '운영 마이그레이션 폴더에 qa_ 표 없음' 시험을 적는다.",
+  "worktree_dirty": false
+}

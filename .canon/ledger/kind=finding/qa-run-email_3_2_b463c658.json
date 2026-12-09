@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T07:16:01.425356Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Deliverables(dev 판정, 번들·문구), Out of scope",
+  "kind": "finding",
+  "resolution_code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "resolution_sha": "5f0ac07c8160aba3276475d7c20f4b196fa0996a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CSDZ38C95KZPDGESNRYZCD",
+  "reviewed_sha": "86ec558056917d2741a5162d6dc476c1b9a475e3",
+  "reviewer": "BriefReviewQa3",
+  "round": 3,
+  "schema": 2,
+  "seq": 2,
+  "severity": "note",
+  "summary": "[구조·테스트] (3라운드 신규, P3) 공용 합성 루트에 QA 판정이 새는 형태 일부를 MARKERS와 import 규칙이 보지 못한다. `qa-absent.test.ts` 19행의 MARKERS는 `/api/qa/login`, `qa.nabom.test`, `x-qa-now`, 화면 문구 하나이고 brief가 더하는 것은 `/api/qa/runs`와 입력란·안내·거절 문구다. app-layer.ts나 main.ts에 `startsWith(\"qa-journey+\")` 같은 도메인 없는 접두사나 `qa_runs`를 읽는 SQL이 들어오면 어느 표지에도 걸리지 않고, `qa-only-at-qa-entry`(.dependency-cruiser.cjs 230–249행)는 경로 세 개(main-qa·app-layer-qa, adapters qa.ts, qa-login.tsx)의 import만 막아 새 QA 파일은 그 목록 밖이다. 확인한 것: 지금 공용 쪽 소비처는 app-layer.ts(mayJoin, OperatorEmails 층)와 plugin.ts 두 곳뿐이고 둘 다 같은 판정 포트를 쓰므로 brief의 주입 자리는 운영 동작을 바꾸지 않는다(기존 account.test.ts의 account.login.03(미검증은 목록에 있어도 거절)과 account.invite.02·03이 지킨다). 고치기: MARKERS에 `qa_runs`, `qa_run_personas`, `qa-journey+`를 더하고, dev 판정이나 run 저장 코드를 새 파일에 두면 depcruise 경로 목록에도 더한다(기존 세 파일 안에 두면 변화 없음). 영향 범위: 운영 판정의 결과는 같고 운영 번들에는 일반 훅 코드가 몇 줄 늘 뿐이다.",
+  "worktree_dirty": false
+}

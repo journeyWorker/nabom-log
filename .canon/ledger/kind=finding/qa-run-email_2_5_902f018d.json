@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "planner"
+  },
+  "at": "2026-12-09T06:47:20.580870Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: F1 Step detail(넷째 항목), F2 Step detail(첫째·셋째 항목), Deliverables(제거)",
+  "kind": "finding",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "83c21c89a8049a150074ed3dbcc87b76fe9f5e27",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CRJAEX62APHAPNE62Q0HS2",
+  "reviewed_sha": "c60a0ce4b9ea67aee4d8a5bc9dfe054a9235bc5c",
+  "reviewer": "BriefReviewQa2",
+  "round": 2,
+  "schema": 2,
+  "seq": 5,
+  "severity": "note",
+  "summary": "[흐름·구조] 가입 경로가 `ensure`에서 이어받을 것과 id 정규화 범위가 없다. 제거하는 `ensure`는 가입 뒤 이메일 검증 표시, 운영자 외 초대 행, 빠른 비밀번호 해시를 쓰는데 이것이 없으면 또뚱이·빈 계정이 `mayStay`에서 거절된다. 지금 `autoSignIn: false`라 '가입 응답의 세션'도 바꿔야 한다. F2는 로그인에서도 id를 소문자로 바꿔 찾는지(`/login?run=Run1`)와 `?run=`을 `qa-login.tsx`에서 읽는지(공유 `loginSearch`에 넣으면 운영 웹이 바뀐다)를 적지 않았다.",
+  "worktree_dirty": false
+}

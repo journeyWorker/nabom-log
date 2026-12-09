@@ -20,36 +20,48 @@ dev Worker(`https://nabom-log-dev.<subdomain>.workers.dev`)에서 또뚱이처�
 
 ## 계정
 
-로그인 화면(`/login`)의 `테스트 계정으로 들어가기`에 세 버튼이 있다. Google 없이 들어간다. 서버는 better-auth의 이메일 로그인으로 세션을 발급하므로 이 세션은 다른 세션과 같다(초대·운영자 판정도 그대로 탄다).
+로그인 화면의 `테스트 계정으로 들어가기`에서 시드한 run id를 입력하고 페르소나를 고른다. `/login?run=<run-id>`로 열면 입력란에 미리 채워진다. Google 테스트 계정은 쓰지 않는다.
 
-| 버튼 | 주소 | 역할 |
+| 버튼 | 주소 | 시드 |
 |---|---|---|
-| 또뚱이 | `qa-ttottungi@qa.nabom.test` | 독서 모임을 여는 사람. 루틴 5개, 스티커 수십 개, 감정과 일기, 월 반복 일정 둘, 미룸 체인, 언젠가 5개가 3주치 있다. 기준은 비공개 자료 `06-persona-ttottungi` |
-| 승상 | `qa-journey@qa.nabom.test` | 운영자(초대 메뉴가 보인다). 10일치 기록이 조금 있다 |
-| 빈 계정 | `qa-empty@qa.nabom.test` | 아무것도 없는 처음 쓰는 사람 |
+| 또뚱이 | `qa-ttottungi+<run-id>@qa.nabom.test` | 독서 모임, 루틴 5개, 스티커, 감정과 일기, 월 반복 일정 둘, 미룸과 언젠가 등 3주치 기록 |
+| 승상 | `qa-journey+<run-id>@qa.nabom.test` | 10일치 기록. 이 페르소나만 운영자다 |
+| 빈 계정 | `qa-empty+<run-id>@qa.nabom.test` | 처음 쓰는 사람. 기록은 없다 |
 
-터미널에서는 `curl -s -c jar -X POST $URL/api/qa/login -H 'content-type: application/json' -d '{"persona":"ttottungi"}'`가 쿠키를 `jar`에 둔다. 계정 목록은 `GET /api/qa/personas`다.
+터미널에서는 시드한 run id로 로그인한다. `URL`에는 dev Worker 주소를, `JAR`에는 작업용 쿠키 파일 경로를 넣는다.
 
-## 기록 채우기와 다시 시작
-
+```sh
+curl -fsS -c "$JAR" -X POST "$URL/api/qa/login" \
+  -H 'content-type: application/json' -d '{"runId":"december-reading","persona":"ttottungi"}'
+curl -fsS -b "$JAR" "$URL/v1/whoami"
 ```
-bun run dev:seed-qa                  # 세 계정을 모두 새로 시작하고 채운다(약 3–4분)
-bun run dev:seed-qa --only ttottungi # 하나만
+
+## 새 QA run 시작
+
+run마다 새 id를 정한다. 영문, 숫자, `-`를 1~32자 쓸 수 있다. 서버는 영문을 소문자로 바꿔 접수한다.
+
+```sh
+bun run dev:seed-qa --run december-reading
+bun run dev:seed-qa --run december-routines --only ttottungi,empty
 ```
 
-- 계정마다 먼저 `POST /api/qa/reset`으로 새 시작을 한다: 옛 계정은 주소가 `…+retired-<시각>@…`로 바뀌고 세션과 초대가 지워진다. journal은 append-only(trigger)라서 옛 기록은 옛 계정 id 밑에 남지만 아무도 그 계정으로 들어가지 않는다. 다음 로그인이 빈 새 계정을 만든다. 이미 로그인한 기기는 로그아웃된 것으로 보인다.
-- 기록은 **돌린 날 기준**이다(오늘, 오늘-20일 …). 며칠 지나면 "오늘" 근처가 비니 QA 전에 다시 돌린다.
-- 기록은 앱의 일반 operation으로만 쓴다. 서버는 요청 헤더 `x-qa-now: <epoch ms>`가 있으면 그 시각의 요청으로 답한다(루틴은 만든 날부터, 스티커는 온 날에만 붙으므로 3주를 살려면 필요하다). 헤더는 dev Worker만 읽는다.
-- QA 계정에는 사진이 없다. `packages/adapters/src/account-better-auth/qa.ts`의 테스트 비밀번호는 가짜 자료를 사용하는 dev Worker에서만 쓴다.
+`--only`를 빼면 세 페르소나를 모두 준비한다. 결과에는 서버가 정한 id와 가입 주소, 페르소나별 `준비됨` 또는 `실패`가 나온다. 시드를 마친 계정에만 로그인할 수 있다. 같은 id를 다시 쓰거나 뒤늦게 페르소나를 추가할 수 없다. 실패한 run을 다시 시작할 때도 새 id를 쓴다. 앞 run의 계정과 기록은 그대로 남는다.
+
+시드는 실행일을 기준으로 3주치 기록을 순서대로 채운다. 기준일을 바꿔 시험할 때는 `--now`에 시각을 지정한다. `x-qa-now`는 dev Worker만 읽는다.
+
+## run 기록 남기기
+
+QA-E1의 `forca-storage/projects/nabom-log/<YYYY-MM-DD-topic>/<flow>/notes.md`에 run id, 실제 로그인에 쓴 페르소나별 이메일, 준비 결과와 확인하지 못한 항목을 적는다. 같은 로그인 세션으로 `GET /v1/whoami`를 열어 `data.email`이 시드 출력과 일치하는지 대조한다. 한 페르소나라도 시드를 못 마치면 run이 완료되지 않았다고 표시한다. 연계한 oshiz-qa run id는 따로 적고 쿠키나 비밀번호는 적지 않는다.
 
 ## 배포
 
-`bun run deploy:dev`가 웹(`VITE_QA_LOGIN=1`, `apps/web/dist-qa`)과 dev 진입(`apps/api/src/main-qa.ts`)을 올린다. 운영은 `deploy:prod`가 다른 진입(`main.ts`)과 다른 웹 빌드를 올린다.
+`bun run deploy:dev`는 앱 마이그레이션과 QA 전용 마이그레이션을 dev D1에 적용한 뒤 dev 웹과 Worker를 올린다. `deploy:prod`는 공유 마이그레이션과 운영 빌드만 사용한다.
 
-운영에 없다는 것은 두 겹으로 막는다.
+운영 분리는 세 곳에서 검사한다.
 
-- 구조: arch 규칙 `qa-only-at-qa-entry`(`bun run check:arch`, 시드는 `check:seeded`)가 테스트 로그인 코드를 `main-qa.ts`와 로그인 화면의 빌드 스위치만 import하게 한다.
-- 결과: `tools/test/qa-absent.test.ts`가 운영 Worker와 운영 웹을 `deploy:prod`처럼 묶어서 테스트 로그인의 경로·계정 도메인·헤더·화면 문구가 하나도 없음을 확인한다(dev 묶음에서는 찾아서 검색이 헛돌지 않음을 보인다).
+- `qa-only-at-qa-entry`가 QA 모듈의 import를 dev 진입과 로그인 화면의 빌드 스위치로 제한한다.
+- `tools/test/qa-absent.test.ts`에서 QA 경로·도메인·테이블 이름·문구가 운영 번들에 없는지 확인한다.
+- `tools/test/qa-migrations.test.ts`에서 QA 마이그레이션 대상이 dev D1 하나뿐이고 공유 마이그레이션에 QA 테이블이 없는지 확인한다.
 
 ## Android 에뮬레이터(Chrome)에서
 
@@ -65,11 +77,11 @@ forca emulator lock <이름> --label nabom-qa -- bash
 ```bash
 adb connect <주소>
 adb -s <주소> shell am start -a android.intent.action.VIEW \
-  -d https://nabom-log-dev.<subdomain>.workers.dev/login com.android.chrome
+  -d 'https://nabom-log-dev.<subdomain>.workers.dev/login?run=december-reading' com.android.chrome
 ```
 
 - Chrome을 처음 열면 알림 안내가 뜬다. `No thanks`를 눌러야 한다(`adb shell input tap`). 번역 안내도 뜰 수 있다.
-- 버튼을 누르면 `/`로 가고 달력이 열린다. 홈 화면에 설치한 앱(PWA)의 모습은 Chrome 메뉴의 `홈 화면에 추가`로 본다. 설치한 앱의 쿠키는 Chrome과 같은 저장소를 쓴다.
+- 시드한 run id가 채워져 있는지 확인하고 페르소나 버튼을 누른다. 홈 화면에 설치하려면 Chrome 메뉴의 `홈 화면에 추가`를 쓴다.
 - 검증이 끝나면 잠금을 잡은 셸을 닫는다.
 - 검증을 마치면 기기 페이지의 `리플레이` 탭(`?panel=replay`)에서 해당 순간을 찾는다. `이 순간 링크 복사`로 얻은 `?t=<시각>` 링크를 결과에 붙인다. 중계기 녹화는 NAS에 자동으로 남는다.
 - 리플레이 보관 기간이 지난 뒤에도 남겨야 할 클립만 `forca emulator record <이름> --shared --format mp4`로 저장한다. 녹화기의 기본 저장 위치는 `forca-storage/users/<본인>/recordings/`다. 팀 증거가 필요하면 저장이 끝난 클립을 `projects/nabom-log/<폴더>/recordings/`로 복사한다. 녹화기에는 프로젝트 경로를 직접 넘기지 않는다. [중계기와 리플레이 운영 안내](https://github.com/KantoRegion/forca/blob/main/docs/operator.md)를 참고한다.

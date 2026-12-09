@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T08:18:18.952263Z",
+  "change_id": "qa-run-email",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "disposition": "fixed",
+  "file_ref": "apps/web/messages/ko/qa.json:6; apps/web/src/pages/login/ui/qa-login.tsx:24-25",
+  "introduced_by": "50b84c577a8f99bb0944b69deb6a265da6fe0f58",
+  "kind": "finding",
+  "resolution_code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "resolution_sha": "01df701acac265efea748326cc13153af22a93f8",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CWAT8359T1P6EGK170NGTD",
+  "reviewed_sha": "be0325f8cb1da5195f0b064b2215222893561169",
+  "reviewer": "ReviewQaRun",
+  "round": 4,
+  "scenario_ids": [
+    "account.qa-run.04"
+  ],
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[실패 경로·기획: 문구] F2 실패에서 시드 안 한 run과 고르지 않은 페르소나(404), 시드가 아직 도는 중이거나 끝나지 않은·시드를 못 마친 페르소나(409)가 모두 `qa_not_ready` '다른 run id나 계정을 골라 주세요.' 한 줄이 된다(qa-login.tsx `enter`의 404 또는 409 → not-ready). brief F2는 '이유와 다음 행동'을, copy.md 규칙 7은 '원인과 다음 행동'을 요구하는데 이 문구에는 이유가 없다. 시드가 아직 도는 계정에는 기다리라는 말 대신 다른 계정을 고르라고 해서 잘못 이끌기도 한다. 서버는 이미 QA_PERSONA_NOT_FOUND(404)와 QA_PERSONA_NOT_READY(409)를 구분해 보낸다. 고치기: 404와 409에 문구를 따로 둔다(예: '이 run id로 시드한 계정이 없어요. 시드할 때 쓴 id를 확인해 주세요.' / '시드가 아직 끝나지 않았어요. 끝난 뒤에 다시 눌러 주세요.'). 금지어 `실패`를 쓰지 않고 안내 자리 min-h-10(두 줄) 안에 두며, tools/test/qa-absent.test.ts의 WEB_MARKERS와 apps/web/test/qa-login-dom.test.tsx의 `m.qa_not_ready()` 검사도 함께 고친다. 파급: 이 검토에서 헤드리스 Chrome 280·360·390px로 현재 세 안내와 qa_failed가 40px 자리에 들어감을 쟀다(두 줄 이하). 새 문구도 같은 자리에서 다시 확인해야 한다.",
+  "worktree_dirty": false
+}

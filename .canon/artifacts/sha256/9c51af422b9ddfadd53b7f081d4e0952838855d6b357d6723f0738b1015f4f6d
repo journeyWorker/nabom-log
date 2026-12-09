@@ -1,0 +1,1090 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="0" errors="0" time="108.225323677">
+    <testsuite name="apps/api/test/qa-login.test.ts" timestamp="2026-12-09T07:16:06.105Z" hostname="forca-canon-e77bf8d8" tests="6" failures="0" errors="0" skipped="1" time="16.845141934">
+        <testcase classname="apps/api/test/qa-login.test.ts" name="the test sign-in of the dev Worker &gt; account.qa-run.01 — different runs keep separate data and earlier sessions" time="1.300787473">
+            <system-out>
+[07:15:35.382] INFO (#36) http.span=242ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:35.853] INFO (#47) http.span=78ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:35.898] INFO (#49) http.span=42ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:35.967] INFO (#50) http.span=67ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:36.033] INFO (#55) http.span=62ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/qa-login.test.ts" name="the test sign-in of the dev Worker &gt; account.qa-run.02 — rejects invalid ids, outside addresses and competing reservations" time="0.173341281">
+        </testcase>
+        <testcase classname="apps/api/test/qa-login.test.ts" name="the test sign-in of the dev Worker &gt; account.qa-run.03 — only the registered dev operator gets the role, even before seeding" time="2.104720544">
+            <system-out>
+[07:15:36.567] INFO (#59) http.span=70ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:36.757] INFO (#60) http.span=68ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:37.105] INFO (#61) http.span=108ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:37.417] INFO (#62) http.span=139ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:38.046] INFO (#63) http.span=57ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:38.209] INFO (#64) http.span=50ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:38.311] INFO (#65) http.span=74ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 403 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/qa-login.test.ts" name="the test sign-in of the dev Worker &gt; account.qa-run.04 — sign-in never creates an account or opens an unfinished one" time="1.336790235">
+            <system-out>
+[07:15:38.363] INFO (#66) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/api/qa/reset&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/qa-login.test.ts" name="the test sign-in of the dev Worker &gt; a request that names a moment is answered as of it, and one that does not is answered now" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/api/test/qa-login.test.ts" name="the test sign-in of the dev Worker &gt; the product&apos;s own app has no test sign-in" time="4.777459848">
+            <system-out>
+[07:15:44.077] INFO (#101) http.span=1ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/api/qa/login&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[07:15:44.229] INFO (#102) http.span=73ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 403 }
+
+[07:15:44.372] INFO (#104) http.span=139ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:44.377] INFO (#106) http.span=2ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/qa-login-dom.test.tsx" timestamp="2026-12-09T07:16:06.118Z" hostname="forca-canon-e77bf8d8" tests="2" failures="0" errors="0" skipped="0" time="0.300810604">
+        <testcase classname="apps/web/test/qa-login-dom.test.tsx" name="account.qa-run.03 — an opening address prefills the dev login without submitting" time="0.158677648">
+        </testcase>
+        <testcase classname="apps/web/test/qa-login-dom.test.tsx" name="account.qa-run.04 — empty and pending buttons cannot submit and a rejected id stays in the field" time="0.140158965">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/qa-absent.test.ts" timestamp="2026-12-09T07:16:06.121Z" hostname="forca-canon-e77bf8d8" tests="2" failures="0" errors="0" skipped="0" time="43.796564681">
+        <testcase classname="tools/test/qa-absent.test.ts" name="account.qa-run.07 — the production builds hold no test sign-in markers" time="0.137455673">
+        </testcase>
+        <testcase classname="tools/test/qa-absent.test.ts" name="the dev builds do hold it, so the search above can find it" time="0.131181616">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/qa-migrations.test.ts" timestamp="2026-12-09T07:16:06.123Z" hostname="forca-canon-e77bf8d8" tests="2" failures="0" errors="0" skipped="0" time="8.841976512">
+        <testcase classname="tools/test/qa-migrations.test.ts" name="account.qa-run.07 — the QA migration config names only the dev D1" time="0.007050377">
+        </testcase>
+        <testcase classname="tools/test/qa-migrations.test.ts" name="account.qa-run.07 — only QA fixture databases get QA tables" time="8.83327207">
+        </testcase>
+    </testsuite>
+    <testsuite name="tools/test/qa-seed.test.ts" timestamp="2026-12-09T07:16:06.125Z" hostname="forca-canon-e77bf8d8" tests="11" failures="0" errors="0" skipped="8" time="38.440829946">
+        <testcase classname="tools/test/qa-seed.test.ts" name="account.qa-run.05 — the seed reports the registered addresses and fills only that run" time="24.845518905">
+            <system-out>
+[07:15:35.146] INFO (#36) http.span=9ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:36.416] INFO (#37) http.span=304ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:36.477] INFO (#38) http.span=362ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:36.656] INFO (#61) http.span=216ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:36.729] INFO (#62) http.span=233ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:36.845] INFO (#72) http.span=188ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:36.991] INFO (#90) http.span=132ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:37.031] INFO (#79) http.span=285ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:37.260] INFO (#111) http.span=268ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:37.742] INFO (#112) http.span=695ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:37.867] INFO (#132) http.span=579ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:38.068] INFO (#150) http.span=241ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:38.103] INFO (#151) http.span=215ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:38.271] INFO (#165) http.span=196ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-01/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:38.322] INFO (#166) http.span=207ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-19/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:38.659] INFO (#182) http.span=317ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:38.755] INFO (#181) http.span=478ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:39.091] INFO (#203) http.span=384ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:39.142] INFO (#204) http.span=376ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a22c1c-9380-7cce-80d5-d137be4e5ebe/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:39.588] INFO (#220) http.span=495ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:39.922] INFO (#221) http.span=761ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:40.121] INFO (#236) http.span=501ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:40.373] INFO (#246) http.span=427ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:40.547] INFO (#252) http.span=401ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:40.948] INFO (#267) http.span=375ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-20/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:40.998] INFO (#261) http.span=609ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:41.338] INFO (#281) http.span=358ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:41.418] INFO (#282) http.span=389ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:41.708] INFO (#296) http.span=331ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:41.754] INFO (#297) http.span=322ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-03/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.041] INFO (#314) http.span=328ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.094] INFO (#315) http.span=338ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.248] INFO (#336) http.span=183ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-21/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.372] INFO (#337) http.span=269ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.553] INFO (#349) http.span=289ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.623] INFO (#360) http.span=237ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.828] INFO (#370) http.span=274ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:42.866] INFO (#374) http.span=231ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a23b8f-a780-758c-8f56-5152ad410e98/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.083] INFO (#390) http.span=253ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.112] INFO (#391) http.span=229ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.379] INFO (#407) http.span=295ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.416] INFO (#408) http.span=286ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-05/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.515] INFO (#425) http.span=135ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.638] INFO (#426) http.span=212ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-05/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.728] INFO (#436) http.span=198ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.902] INFO (#444) http.span=253ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:43.993] INFO (#446) http.span=243ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:44.111] INFO (#459) http.span=196ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-06/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:44.201] INFO (#468) http.span=194ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-23/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:44.504] INFO (#477) http.span=389ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:44.523] INFO (#483) http.span=301ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a20846-fe00-7ef1-8d21-d472bf4d119e/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:44.783] INFO (#497) http.span=262ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a24b02-bb80-701f-877b-611c824fc383/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:44.897] INFO (#498) http.span=350ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:45.137] INFO (#512) http.span=340ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:45.229] INFO (#520) http.span=310ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:45.469] INFO (#534) http.span=322ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:45.580] INFO (#538) http.span=328ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:45.732] INFO (#551) http.span=255ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.039] INFO (#561) http.span=441ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-24/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.201] INFO (#573) http.span=455ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.320] INFO (#579) http.span=269ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-24/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.487] INFO (#588) http.span=284ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-08/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.559] INFO (#594) http.span=221ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.729] INFO (#605) http.span=158ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.798] INFO (#604) http.span=298ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:46.989] INFO (#619) http.span=245ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.048] INFO (#625) http.span=240ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.249] INFO (#634) http.span=252ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-25/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.336] INFO (#637) http.span=275ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a23669-4b80-7123-8f87-5abdc842f1a3/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.538] INFO (#647) http.span=267ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.636] INFO (#657) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a212ca-a480-712f-8840-ad62a54b0cb7/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.785] INFO (#661) http.span=147ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:47.924] INFO (#667) http.span=138ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.041] INFO (#673) http.span=116ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-26/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.201] INFO (#677) http.span=158ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.333] INFO (#681) http.span=127ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.486] INFO (#685) http.span=151ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.636] INFO (#691) http.span=149ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a21a4d-4000-713c-8cf1-ee46c444e499/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.793] INFO (#695) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:48.909] INFO (#701) http.span=115ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-27/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.013] INFO (#705) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-27/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.106] INFO (#709) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-27/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.253] INFO (#713) http.span=146ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.423] INFO (#719) http.span=168ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.543] INFO (#725) http.span=116ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-28/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.682] INFO (#729) http.span=138ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.809] INFO (#735) http.span=125ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:49.932] INFO (#739) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.185] INFO (#745) http.span=251ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.280] INFO (#751) http.span=92ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.385] INFO (#755) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a21ce0-6e00-7e39-8361-57895349109f/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.545] INFO (#759) http.span=158ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.687] INFO (#765) http.span=140ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-11-30/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.809] INFO (#769) http.span=120ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:50.953] INFO (#773) http.span=141ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.102] INFO (#779) http.span=147ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.241] INFO (#785) http.span=137ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-01/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.341] INFO (#789) http.span=99ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-01/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.448] INFO (#793) http.span=105ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a1fb9e-0680-73c1-855b-2ff2834722a8/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.571] INFO (#797) http.span=122ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.680] INFO (#803) http.span=107ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.817] INFO (#807) http.span=136ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:51.920] INFO (#813) http.span=98ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-02/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.082] INFO (#817) http.span=160ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/rest-periods&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.186] INFO (#826) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a236d7-2880-7ec0-8baa-1c24cf4773a1/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.351] INFO (#830) http.span=164ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.497] INFO (#836) http.span=144ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.628] INFO (#842) http.span=128ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-03/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.707] INFO (#846) http.span=78ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-03/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.837] INFO (#850) http.span=125ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:52.955] INFO (#854) http.span=116ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.112] INFO (#860) http.span=156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.213] INFO (#866) http.span=99ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a22c6e-f940-798d-8a2c-7f08ea454ab5/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.313] INFO (#870) http.span=98ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-04/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.416] INFO (#874) http.span=101ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-04/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.497] INFO (#878) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.636] INFO (#882) http.span=137ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.762] INFO (#888) http.span=120ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-05/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:53.901] INFO (#892) http.span=132ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a22c53-8200-773d-8a7e-417a78492f8b/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.032] INFO (#896) http.span=129ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a24613-4e00-72e5-8efa-6d5ba641eb99/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.160] INFO (#900) http.span=126ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.307] INFO (#906) http.span=146ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.413] INFO (#910) http.span=104ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.551] INFO (#914) http.span=136ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.646] INFO (#920) http.span=93ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.789] INFO (#924) http.span=141ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-06/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:54.906] INFO (#928) http.span=115ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-06/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.071] INFO (#932) http.span=162ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.216] INFO (#938) http.span=144ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.319] INFO (#944) http.span=102ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.410] INFO (#948) http.span=90ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.541] INFO (#952) http.span=130ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.656] INFO (#958) http.span=114ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-07/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.792] INFO (#962) http.span=134ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-07/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:55.975] INFO (#966) http.span=181ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.101] INFO (#973) http.span=125ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.265] INFO (#979) http.span=163ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.357] INFO (#985) http.span=90ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.447] INFO (#989) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.537] INFO (#993) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.636] INFO (#997) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-08/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.730] INFO (#1001) http.span=93ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-08/line&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.851] INFO (#1005) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a2183a-3e80-7588-84c9-9bf8fd4cffaa/move&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:56.969] INFO (#1009) http.span=112ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items/itm_01a255d8-c7c0-7b80-8f22-b0bc2145d891/complete&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.108] INFO (#1013) http.span=137ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.229] INFO (#1019) http.span=120ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.417] INFO (#1025) http.span=179ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-09/mood&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.538] INFO (#1036) http.span=111ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/days/2026-12-09/diary&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.824] INFO (#1040) http.span=95ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.923] INFO (#1046) http.span=76ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/stickers&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:57.999] INFO (#1051) http.span=72ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:58.091] INFO (#1056) http.span=89ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-series&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:58.163] INFO (#1061) http.span=68ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:58.249] INFO (#1066) http.span=82ms: Sent HTTP response { &apos;http.method&apos;: &apos;QUERY&apos;, &apos;http.url&apos;: &apos;/v1/days&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:58.333] INFO (#1071) http.span=82ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/emotions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:58.502] INFO (#1075) http.span=96ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:58.674] INFO (#1076) http.span=82ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:58.807] INFO (#1077) http.span=65ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:58.957] INFO (#1078) http.span=52ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:15:59.451] INFO (#1082) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[07:15:59.549] INFO (#1083) http.span=72ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="account.qa-run.06 — one refused write keeps that persona unready and fails the run" time="6.069341161">
+            <system-out>
+[07:16:04.394] INFO (#1121) http.span=0ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/status&apos;, &apos;http.status&apos;: 200 }
+
+[07:16:05.301] INFO (#1122) http.span=237ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[07:16:05.596] INFO (#1134) http.span=97ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;QUERY&apos;,
+  &apos;http.url&apos;: &apos;/v1/routines&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="account.qa-run.02 — the seed requires a run id before connecting" time="0.373097592">
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at 00:00 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at 00:30 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at 05:59 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at 06:00 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at 06:00:30 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at 12:00 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed run at the first of the month 00:00 Korean time is taken whole" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="tools/test/qa-seed.test.ts" name="the seed refuses production" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

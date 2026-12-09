@@ -1,21 +1,16 @@
 import { ImageFade } from "~/shared/ui/motion/index.ts";
-import { lazy, Suspense } from "react";
 import { useLogoutWaiting } from "~/shared/auth/index.ts";
 import { characters } from "~/shared/brand/index.ts";
-import { cx } from "~/shared/lib/classes/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { GoogleMark } from "~/shared/ui/art/index.ts";
 import { Alert, Button, Card } from "~/shared/ui/index.ts";
 import { useSignIn } from "../model/use-sign-in.ts";
+import { QaLogin } from "./qa-login.tsx";
 
 /**
- * The test sign-in of the dev build. `import.meta.env.VITE_QA_LOGIN` is replaced by the build: without it the line is
- * `undefined` and the import below is dropped, so the production bundle has no trace of the feature.
+ * The build-time switch drops the QA section, code and copy from the production bundle.
  */
-const QaLogin =
-  import.meta.env.VITE_QA_LOGIN === "1"
-    ? lazy(() => import("./qa-login.tsx").then((m) => ({ default: m.QaLogin })))
-    : undefined;
+const qaLoginEnabled = import.meta.env.VITE_QA_LOGIN === "1";
 
 type Reason = "signed-out" | "denied" | "revoked";
 
@@ -43,10 +38,7 @@ export function LoginPage({
   return (
     <main
       data-reason={reason}
-      className={cx(
-        "relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-margin py-10",
-        QaLogin !== undefined && "pb-72",
-      )}
+      className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-margin py-10"
     >
       {/* a sign-out the server has not heard yet (made with no connection): a line at the top of the screen on a place of its own, taking no height of the centered column, so nothing moves when it comes or goes (the login screen has no head and so no status slot) */}
       {logoutWaiting && (
@@ -77,14 +69,7 @@ export function LoginPage({
           {(reason === "signed-out" ? m.auth_google : m.auth_denied_action)()}
         </Button>
       </Card>
-      {/* the dev build's test accounts hang from the foot of the screen on a room kept for them (`pb-72`) and take no height of the centered column, so the title, the picture and the button keep their place while they load */}
-      {QaLogin !== undefined && (
-        <div className="absolute inset-x-margin bottom-0 pb-10">
-          <Suspense fallback={null}>
-            <QaLogin redirect={redirect} />
-          </Suspense>
-        </div>
-      )}
+      {qaLoginEnabled && <QaLogin redirect={redirect} />}
     </main>
   );
 }

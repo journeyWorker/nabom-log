@@ -1,30 +1,32 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { settleLogout } from "~/shared/auth/index.ts";
-import { m, type Say } from "~/shared/i18n/index.ts";
-import { Button } from "~/shared/ui/index.ts";
+import { m } from "~/shared/i18n/index.ts";
+import { Button, Input } from "~/shared/ui/index.ts";
 import { afterSignIn } from "../model/after-sign-in.ts";
 
 const PERSONAS = ["ttottungi", "journey", "empty"] as const;
 type Persona = (typeof PERSONAS)[number];
 
-const PERSONA_NAMES: Readonly<Record<Persona, Say>> = {
-  ttottungi: m.qa_ttottungi,
-  journey: m.qa_journey,
-  empty: m.qa_empty,
-};
+type Issue = "invalid" | "not-found" | "not-ready" | "unavailable";
 
-/** Signs a test account in through the dev Worker (`POST /api/qa/login`: better-auth's own email sign-in) and opens the address asked for, or the app. */
-const enter = async (persona: Persona, redirect: string | undefined): Promise<void> => {
-  // a sign-out still waiting for the server is finished first, as the sign-in with Google does
-  if (!(await settleLogout())) throw new Error("qa-login");
+const enter = async (
+  runId: string,
+  persona: Persona,
+  redirect: string | undefined,
+): Promise<Issue | undefined> => {
+  if (!(await settleLogout())) return "unavailable";
   const response = await fetch("/api/qa/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ persona }),
+    body: JSON.stringify({ runId, persona }),
     credentials: "same-origin",
   });
-  if (!response.ok) throw new Error("qa-login");
+  if (response.status === 400) return "invalid";
+  if (response.status === 404) return "not-found";
+  if (response.status === 409) return "not-ready";
+  if (!response.ok) return "unavailable";
   window.location.assign(afterSignIn(redirect));
+  return undefined;
 };
 
 /**
@@ -32,19 +34,58 @@ const enter = async (persona: Persona, redirect: string | undefined): Promise<vo
  * `VITE_QA_LOGIN=1` (`bun run deploy:dev`); the production build has neither this file nor the route it calls.
  */
 export function QaLogin({ redirect }: { readonly redirect?: string | undefined }) {
+  const inputId = useId();
+  const helpId = useId();
+  const [runId, setRunId] = useState(() =>
+    (new URLSearchParams(window.location.search).get("run") ?? "").toLowerCase(),
+  );
   const [pending, setPending] = useState<Persona | undefined>(undefined);
-  const [failed, setFailed] = useState(false);
+  const [issue, setIssue] = useState<Issue | undefined>(undefined);
+  let help = "";
+  switch (issue) {
+    case "invalid":
+      help = m.qa_run_invalid();
+      break;
+    case "not-found":
+      help = m.qa_not_found();
+      break;
+    case "not-ready":
+      help = m.qa_not_ready();
+      break;
+    case "unavailable":
+      help = m.qa_failed();
+      break;
+    case undefined:
+      if (runId === "") help = m.qa_run_required();
+      break;
+  }
   return (
     <section aria-labelledby="qa-login-title" className="flex w-full flex-col gap-2 border-t pt-4">
       <h2 id="qa-login-title" className="text-title font-bold">
         {m.qa_title()}
       </h2>
-      <p className="text-label text-muted-foreground">{m.qa_hint()}</p>
-      {failed && (
-        <p role="alert" className="text-label">
-          {m.qa_failed()}
-        </p>
-      )}
+      <label className="text-label" htmlFor={inputId}>
+        {m.qa_run_label()}
+      </label>
+      <Input
+        id={inputId}
+        name="run"
+        value={runId}
+        aria-describedby={helpId}
+        aria-invalid={issue === "invalid"}
+        autoCapitalize="none"
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        disabled={pending !== undefined}
+        onChange={(event) => {
+          setRunId(event.currentTarget.value);
+          setIssue(undefined);
+        }}
+      />
+      <p id={helpId} aria-live="polite" className="h-10 text-label text-muted-foreground">
+        {help}
+      </p>
       {PERSONAS.map((persona) => (
         <Button
           key={persona}
@@ -52,18 +93,26 @@ export function QaLogin({ redirect }: { readonly redirect?: string | undefined }
           size="touch"
           className="w-full"
           pending={pending === persona}
-          disabled={pending !== undefined}
+          type="button"
+          disabled={runId === "" || pending !== undefined}
           onClick={() => {
+            setIssue(undefined);
             setPending(persona);
-            setFailed(false);
-            // failure-policy: the test sign-in failing is shown as the failed line and the buttons are usable again
-            enter(persona, redirect).catch(() => {
-              setFailed(true);
-              setPending(undefined);
-            });
+            // failure-policy: a transport failure uses the existing dev sign-in error message.
+            void enter(runId, persona, redirect)
+              .catch((): Issue => "unavailable")
+              .then((next) => {
+                if (next === undefined) return;
+                setIssue(next);
+                setPending(undefined);
+              });
           }}
         >
-          {PERSONA_NAMES[persona]()}
+          {persona === "ttottungi"
+            ? m.qa_ttottungi()
+            : persona === "journey"
+              ? m.qa_journey()
+              : m.qa_empty()}
         </Button>
       ))}
     </section>

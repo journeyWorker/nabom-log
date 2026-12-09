@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ReviewQaRun",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T08:50:07.352377Z",
+  "change_id": "qa-run-email",
+  "code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "disposition": "open",
+  "file_ref": "tools/qa/seed.ts:95-105,119-121,126",
+  "introduced_by": "01df701acac265efea748326cc13153af22a93f8",
+  "kind": "finding",
+  "review_id": "01M9CZWZMC5RFP5DNE8BQ1JJ20",
+  "reviewed_sha": "70a9ad3301201a14b09c010aabecb73c62bd2ef7",
+  "reviewer": "ReviewQaRun",
+  "round": 5,
+  "scenario_ids": [
+    "account.qa-run.06"
+  ],
+  "schema": 2,
+  "seq": 3,
+  "severity": "note",
+  "summary": "[실패 경로·진단] 시드 도구가 실패한 응답을 `409 (CODE)`나 상태 숫자만 출력한다. 이전에는 쓰기 단계 실패에 응답 본문 300자를 같이 찍었다(`answered 409: seed write refused`). 제품 API의 오류 본문은 {error:{code,message}}라 message(어느 입력이 왜 거절됐는지)가 사라져 시드 쓰기 한 단계가 거절된 이유를 터미널에서 볼 수 없다. 가입 502의 코드 출력(4_5)은 풀렸다. 고치기: responseFailure가 error.message가 문자열이면 길이를 제한해 덧붙인다(코드는 지금처럼 정규식으로 거른다). 파급: qa-seed.test.ts의 두 실패 시험은 상태와 코드만 확인해 이 변경을 잡지 않는다.",
+  "worktree_dirty": false
+}

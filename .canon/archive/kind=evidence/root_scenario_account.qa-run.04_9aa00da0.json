@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T07:16:54.077623Z",
+  "attachments": [
+    {
+      "case": "the test sign-in of the dev Worker > account.qa-run.04 — sign-in never creates an account or opens an unfinished one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-run-email-5f0ac07c.xml",
+      "sha256": "9c51af422b9ddfadd53b7f081d4e0952838855d6b357d6723f0738b1015f4f6d"
+    },
+    {
+      "case": "account.qa-run.04 — empty and pending buttons cannot submit and a rejected id stays in the field",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-run-email-5f0ac07c.xml",
+      "sha256": "9c51af422b9ddfadd53b7f081d4e0952838855d6b357d6723f0738b1015f4f6d"
+    }
+  ],
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-run-email-5f0ac07c.xml"
+  },
+  "evidence_note": {
+    "command_result": "5 files, 14 passed, 9 unrelated clock/baseline cases skipped; exit 0",
+    "summary": "forca sandbox: QA lifecycle, account isolation, dev login and production boundary tests"
+  },
+  "evidence_sha": "5f0ac07c8160aba3276475d7c20f4b196fa0996a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "account.qa-run.04",
+  "schema": 1,
+  "staging_id": "ef742fe0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

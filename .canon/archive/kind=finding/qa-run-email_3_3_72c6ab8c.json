@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:57:28.149331Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Deliverables(문서)",
+  "kind": "finding",
+  "review_id": "01M9CSDZ38C95KZPDGESNRYZCD",
+  "reviewed_sha": "86ec558056917d2741a5162d6dc476c1b9a475e3",
+  "reviewer": "BriefReviewQa3",
+  "round": 3,
+  "schema": 2,
+  "seq": 3,
+  "severity": "note",
+  "summary": "[결정·문서] (3라운드 신규, P3) 문서 항목이 낡는 곳 둘을 부르지 않는다. `.omp/RULES.md` 46행 'QA 계정 시드: `bun run dev:seed-qa`'는 인자 없는 호출을 제거한 뒤 거절되는 명령이고, `docs/agents/qa.md` 47행은 deploy:dev가 올리는 것을 웹과 dev 진입으로만 적는데 QA 마이그레이션 단계가 하나 더 생긴다. 1·2라운드에서 놓쳤던 insights-latency.md와 같은 종류다. 고치기: 문서 항목에 `.omp/RULES.md`의 시드 명령(`--run <run-id>`)과 qa.md 47행의 deploy:dev 설명을 더한다. 영향 범위: 이 문서들은 에이전트가 매 세션 읽는 지침이라 낡으면 인자 없이 시드를 돌려 거절 메시지를 받는 것으로 드러난다.",
+  "worktree_dirty": false
+}

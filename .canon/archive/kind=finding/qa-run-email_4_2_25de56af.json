@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "agent_id": "ReviewQaRun",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T07:48:48.066115Z",
+  "change_id": "qa-run-email",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "disposition": "open",
+  "file_ref": ".canon/specs/kind=feature/area=account/qa-run.feature:25-41; apps/web/test/qa-login-dom.test.tsx:15-47",
+  "introduced_by": "5f0ac07c8160aba3276475d7c20f4b196fa0996a",
+  "kind": "finding",
+  "review_id": "01M9CWAT8359T1P6EGK170NGTD",
+  "reviewed_sha": "be0325f8cb1da5195f0b064b2215222893561169",
+  "reviewer": "ReviewQaRun",
+  "round": 4,
+  "scenario_ids": [
+    "account.qa-run.03",
+    "account.qa-run.04"
+  ],
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[테스트·흐름: 스펙 충실] brief F2의 화면 동작(run id 입력란의 자리, `?run=` 미리 채움, 빈 id와 요청 중 버튼 비활성, 안내 자리 고정 D40)을 말하는 시나리오 문장이 없다. account.qa-run.03·04의 Given/When/Then은 로그인 API와 계정 생성 여부만 말하는데 이 화면을 시험하는 qa-login-dom.test.tsx 두 개가 같은 id를 이름에 달아 그 시나리오의 증거처럼 묶인다. 또 jsdom은 배치를 재지 못해 안내 자리 고정을 지키는 시험이 없다: qa-login.tsx의 `min-h-10`을 지워도 qa-login-dom.test.tsx 두 개가 그대로 통과한다(스크래치 복사본에서 확인). 고치기: F2 화면용 시나리오(성공·실패)를 더하거나 .03·.04의 Then에 화면 동작을 적고, D40 자리는 브라우저 시험(`*-browser.test.ts`)이나 manual-review 증거로 남긴다. 파급: 이 검토에서 헤드리스 Chrome(280·360·390 x 640)으로 입력·요청 중·세 안내 상태의 제목·Google 버튼·입력란·세 버튼 위치가 그대로임을 재 보았다(artifact). 이것은 저장소 시험이 아니고 실제 기기도 아니다.",
+  "worktree_dirty": false
+}

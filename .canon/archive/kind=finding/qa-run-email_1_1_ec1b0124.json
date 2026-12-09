@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:24:52.468559Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: F1 Step detail(둘째·셋째 항목), F2 Step detail, Acceptance F1",
+  "introduced_by": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "kind": "finding",
+  "review_id": "01M9CQGKNNP1SWMV45ZD6NT40H",
+  "reviewed_sha": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "reviewer": "BriefReviewQa",
+  "round": 1,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[흐름·테스트] run id의 형식이 없어 Acceptance F1이 시험으로 쓰이지 않는다. brief는 QA 담당자가 id를 정하고 서버가 `qa-<persona>+<run-id>@qa.nabom.test`로 주소를 만든다고 하지만 문자 집합, 길이, 대소문자 정규화가 없다. 앱은 이메일을 소문자로 다루므로(`normalizeEmail`, qa.ts의 `mayJoin`) `Run1`과 `run1`은 다른 id인데 같은 주소가 될 수 있어서 'id가 다르면 주소와 계정이 다르다'와 '이미 시작한 id는 다시 못 쓴다'의 판정이 어긋난다. `@`, `+`, 공백이 든 id는 서버가 만드는 주소를 깨뜨리고, 주소 길이 한도도 없다. 또 Acceptance F1의 '허용 도메인 밖 주소로 가입을 시도하면 거절'은 서버가 주소를 정하는 한 run id로만 시도할 수 있다. 지금 `apps/api/test/qa-login.test.ts`의 같은 시험은 제품 쪽 `/api/auth/sign-up/email`을 두드리는데, 거기에는 비밀번호 로그인이 없어서 QA 쪽 도메인 검사를 지나지 않는다. 그 거절 규칙이 brief에 없다. F2의 run id는 사람이 Android Chrome에 입력하므로 입력하기 쉬운 문자여야 하고, docs/agents/qa.md가 쓰는 `adb … -d <주소>/login` 열기와 이어지는 길(예: `?run=`)도 정해져 있지 않다. 고치기: run id 형식을 한 줄로 정한다(예: 소문자 영숫자와 `-` 1–32자, 서버가 소문자로 바꾼 값으로 접수하고 비교한다). 형식 밖 id는 가입 전에 거절한다고 Acceptance F1에 쓴다. 로그인 화면이 run id를 받는 길(입력란, 열기 주소를 쓸지)을 F2에 쓴다. 이 저장소가 배포 태그에 쓰는 ChronVer `YYYY.MM.DD-N` 모양을 쓰는 것도 한 방법이다.",
+  "worktree_dirty": false
+}

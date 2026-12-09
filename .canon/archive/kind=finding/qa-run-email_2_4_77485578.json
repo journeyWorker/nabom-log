@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:42:25.810947Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: F2 Step detail(둘째·셋째 항목), Acceptance F2 실패",
+  "kind": "finding",
+  "review_id": "01M9CRJAEX62APHAPNE62Q0HS2",
+  "reviewed_sha": "c60a0ce4b9ea67aee4d8a5bc9dfe054a9235bc5c",
+  "reviewer": "BriefReviewQa2",
+  "round": 2,
+  "schema": 2,
+  "seq": 4,
+  "severity": "note",
+  "summary": "[일관성·문구] 화면 문구가 copy.md와 어긋난다. 'run id를 입력해 줘.'는 해요체가 아니다(규칙 4, 규칙 10의 예 '종류를 골라 주세요'). 실패·미완료 페르소나의 거절 이유를 '실패'로 적으면 `copy-denylist`가 apps/web/messages와 src 전체에서 걸러 `bun run check`가 막는다. 고치기: 문구를 'run id를 입력해 주세요.'로 바꾸고, 화면의 이유는 '실패' 없이 정한다고 적는다(CLI 출력의 `실패`는 해당 없음).",
+  "worktree_dirty": false
+}

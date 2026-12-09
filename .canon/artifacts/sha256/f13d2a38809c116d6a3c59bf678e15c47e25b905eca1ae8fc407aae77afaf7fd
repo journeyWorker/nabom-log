@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="25.144360321">
+    <testsuite name="apps/web/test/qa-login-browser.test.ts" timestamp="2026-12-09T08:16:12.512Z" hostname="forca-forca-0c9e4566" tests="2" failures="0" errors="0" skipped="0" time="25.144360321">
+        <testcase classname="apps/web/test/qa-login-browser.test.ts" name="account.qa-run.04 — on a narrow screen, the 404 guidance fits without moving controls" time="1.472520953">
+        </testcase>
+        <testcase classname="apps/web/test/qa-login-browser.test.ts" name="account.qa-run.04 — on a narrow screen, the 409 guidance fits without moving controls" time="1.257929906">
+        </testcase>
+    </testsuite>
+</testsuites>

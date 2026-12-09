@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T08:18:26.398308Z",
+  "change_id": "qa-run-email",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/pages/login/ui/login-page.tsx:1-14; apps/web/src/pages/login/ui/qa-login.tsx:77",
+  "introduced_by": "50b84c577a8f99bb0944b69deb6a265da6fe0f58",
+  "kind": "finding",
+  "resolution_code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "resolution_sha": "01df701acac265efea748326cc13153af22a93f8",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CWAT8359T1P6EGK170NGTD",
+  "reviewed_sha": "be0325f8cb1da5195f0b064b2215222893561169",
+  "reviewer": "ReviewQaRun",
+  "round": 4,
+  "scenario_ids": [
+    "account.qa-run.07"
+  ],
+  "schema": 2,
+  "seq": 3,
+  "severity": "note",
+  "summary": "[구조·갱신·배포] 운영 웹 번들이 main 06d1551c와 바이트가 같지 않다. 두 커밋을 `deploy:prod`처럼 묶어 비교하니(파일 135개 대 135개) index js·css, login*, index.html, sw.js의 해시가 다르다. 로그인 묶음은 `cx(…, false)` 대신 문자열 하나를 쓰고, CSS는 운영에서 안 쓰게 된 `.pb-10`·`.pb-72`가 빠지는 대신 QA 화면에서만 쓰는 `.min-h-10`이 더해진다(qa-login.tsx의 클래스가 Tailwind의 소스 검색으로 들어온 것으로 본다. QA 문자열은 아니다). QA 표지는 운영 웹·Worker 어디에도 없고(qa-absent 통과, `qa-login-title`·`/api/qa`·`run id`·`테스트 계정` 검색 0건) 운영 Worker 번들의 차이는 OperatorPolicy 연결 24줄뿐이라 동작은 같다. 영향: 다음 `deploy:prod`에서 설치된 앱이 사용자에게 보이는 변화 없이 새 sw.js를 받는다(D82). 고치기(선택): 운영 CSS를 그대로 두려면 `min-h-10` 대신 운영 소스가 이미 쓰는 클래스를 쓰거나, brief의 '번들 불변'을 'QA 표지 없음과 동작 불변'으로 받아들인다.",
+  "worktree_dirty": false
+}

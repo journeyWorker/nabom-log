@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "planner"
+  },
+  "at": "2026-12-09T06:47:23.122916Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Deliverables(전환, 문서); docs/architecture/measurements/insights-latency.md:63",
+  "kind": "finding",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "83c21c89a8049a150074ed3dbcc87b76fe9f5e27",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CRJAEX62APHAPNE62Q0HS2",
+  "reviewed_sha": "c60a0ce4b9ea67aee4d8a5bc9dfe054a9235bc5c",
+  "reviewer": "BriefReviewQa2",
+  "round": 2,
+  "schema": 2,
+  "seq": 6,
+  "severity": "note",
+  "summary": "[결정·문서] 낡는 문서 목록에서 한 곳이 빠졌다. docs/architecture/measurements/insights-latency.md 63행의 `curl … /api/qa/login -d '{\"persona\":\"ttottungi\"}'`는 바뀐 뒤 400을 받는다. brief의 문서 항목은 'QA 문서의 curl 예'라고만 하고 이 파일을 이름으로 부르지 않는다. 고치기: 문서 목록에 이 파일을 더하거나 측정 기록이라 그대로 둔다고 적는다.",
+  "worktree_dirty": false
+}

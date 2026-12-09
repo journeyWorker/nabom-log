@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T08:18:29.684121Z",
+  "change_id": "qa-run-email",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "disposition": "fixed",
+  "file_ref": "apps/api/src/app-layer.ts:171-173; apps/api/test/qa-login.test.ts:123-143",
+  "introduced_by": "50b84c577a8f99bb0944b69deb6a265da6fe0f58",
+  "kind": "finding",
+  "resolution_code_tree": "5a06daeb6162c9bbe82c367707c84da2eaf815b2",
+  "resolution_sha": "01df701acac265efea748326cc13153af22a93f8",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CWAT8359T1P6EGK170NGTD",
+  "reviewed_sha": "be0325f8cb1da5195f0b064b2215222893561169",
+  "reviewer": "ReviewQaRun",
+  "round": 4,
+  "scenario_ids": [
+    "account.qa-run.03"
+  ],
+  "schema": 2,
+  "seq": 4,
+  "severity": "note",
+  "summary": "[테스트] 개발용 운영자 판정의 `verified &&`(app-layer.ts의 checkOperator)를 지워도 apps/api/test/qa-login.test.ts 6개가 모두 통과한다(스크래치 복사본에서 확인). brief는 '검증된' qa-journey+<run> 주소만 추가 운영자로 정한다. 지금은 가입 도중에만 미검증 행이 있고 그때는 세션이 없어 닿지 않지만 이 조건을 지키는 시험이 없다. 고치기: 등록된 run의 승상 행을 email_verified=0으로 두고 whoami가 403인 경우를 .03에 더한다. 파급: account 플러그인의 네 판정 호출과 가입 심사(mayJoin)가 같은 checkOperator를 쓴다.",
+  "worktree_dirty": false
+}

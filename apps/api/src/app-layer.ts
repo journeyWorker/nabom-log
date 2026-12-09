@@ -49,7 +49,8 @@ import {
   sendRainNotices,
   BuildInfo,
   BundleFilesService,
-  OperatorEmails,
+  OperatorPolicy,
+  type OperatorCheck,
   PhotoFiles,
   PhotoFilesService,
   type Refreshed,
@@ -105,6 +106,8 @@ export interface Bindings {
 /** What the app is put together with besides its bindings: a test fixes the clock and puts a fake GitHub in the place of the real one. */
 export interface Options {
   readonly clock?: Clock.Clock;
+  /** Additional operator membership supplied by the entry point, for verified addresses only. */
+  readonly additionalOperator?: OperatorCheck;
   readonly githubFetch?: (input: string, init?: RequestInit) => Promise<Response>;
   /** What takes the public holiday calendar: a test puts a calendar of its own in the place of Google's. */
   readonly holidayFetch?: FetchCalendar;
@@ -160,6 +163,15 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
   options: Options = {},
 ) => {
   const operators = operatorEmailsOf(bindings.OPERATOR_EMAILS);
+  const checkOperator = Effect.fn("OperatorPolicy.isOperator")(function* (
+    email: string,
+    verified: boolean,
+  ) {
+    if (isOperator(email, verified, operators)) return true;
+    return verified && options.additionalOperator !== undefined
+      ? yield* options.additionalOperator(normalizeEmail(email), verified)
+      : false;
+  });
   const invites = AccountStoreD1(bindings.DB);
   const auth = makeAuth({
     db: bindings.DB,
@@ -176,7 +188,7 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
         Effect.gen(function* () {
           const store = yield* AccountStore;
           const invited = yield* store.isInvited(normalizeEmail(email));
-          return mayJoin({ verified, invited, operator: isOperator(email, verified, operators) });
+          return mayJoin({ verified, invited, operator: yield* checkOperator(email, verified) });
         }).pipe(Effect.provide(invites)),
       ),
   });
@@ -267,7 +279,7 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     invites,
     TokenStoreD1(bindings.DB),
     SessionsBetterAuth(auth, bindings.DB),
-    Layer.succeed(OperatorEmails, operators),
+    Layer.succeed(OperatorPolicy, { isOperator: checkOperator }),
     Layer.succeed(BuildInfo, { build: bindings.APP_BUILD }),
   );
   const plugins = Layer.mergeAll(

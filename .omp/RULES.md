@@ -43,7 +43,7 @@ package는 layer이고 의존은 안쪽으로만 간다: `packages/{kernel,domai
 - 생성물(`docs/api/*.json`, `docs/cli/nabom.cli.json`)은 `bun run gen`으로만 갱신한다.
 - `canon gate check`가 evidence stale을 보고할 때만 `bun run evidence:refresh --actor <이름> --session <세션> --role implementer`를 돌려 `.canon/`을 커밋한다.
 - 의존성 버전은 루트 `package.json`의 `catalog` 한 곳에서만 관리한다.
-- 로컬 실행: `bun run dev`(API 5175), `bun run dev:web`(웹 5173), API 없이 화면만 `bun run --cwd apps/web dev:mock`. QA 계정 시드: `bun run dev:seed-qa`.
+- 로컬 실행: `bun run dev`(API 5175), `bun run dev:web`(웹 5173), API 없이 화면만 `bun run --cwd apps/web dev:mock`. dev QA 시작: `bun run dev:seed-qa --run <새-run-id>`(`docs/agents/qa.md`).
 - `cf`·`wrangler`는 이 저장소 루트에서만 실행한다(worktree에서는 401). 회사 계정은 쓰지 않는다.
 - 임시 파일은 저장소 밖 임시 폴더(`TMPDIR`)에 둔다.
 - 커밋은 의미 단위로 로컬에만 한다. push, PR, 배포는 오케스트레이터가 한다.

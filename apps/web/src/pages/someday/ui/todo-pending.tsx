@@ -6,7 +6,7 @@ import { WaitingTiles } from "./read-tiles.tsx";
 import { TileGroup } from "./tile-group.tsx";
 
 /** The list of the 할 일 tab: its room at the sides and between its groups. */
-export const TODO_LIST_FRAME = "flex flex-col gap-group px-page pt-2 pb-6";
+export const TODO_LIST_FRAME = "flex flex-col gap-group px-margin pt-2 pb-6";
 
 /**
  * The 할 일 tab's own paper while the app opens on it: its head, `일정 적기` and the 다가오는 날 group with the places

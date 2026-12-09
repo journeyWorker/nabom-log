@@ -58,7 +58,7 @@ export function SuggestCard({
     <>
       <Collapse show={visible}>
         {/* the room around the card is the section's: `Collapse` cuts what is outside its box */}
-        <section aria-label={m.suggest_title()} className="px-page pt-1 pb-3">
+        <section aria-label={m.suggest_title()} className="px-margin pt-1 pb-3">
           <Alert tone="brand" className="py-1">
             <Accordion
               type="single"

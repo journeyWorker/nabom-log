@@ -266,7 +266,7 @@ describe("app.layout.20: one scrim under the form over 감정 관리", () => {
     await untilTrue(tab, `!document.documentElement.matches(":active-view-transition")`);
     const seen = await tab.evaluate<{ scrims: number; underCovered: boolean }>(`(() => {
       const probe = document.createElement("div");
-      probe.style.background = "var(--scrim)";
+      probe.style.background = "var(--stage-overlay)";
       document.body.append(probe);
       const scrim = getComputedStyle(probe).backgroundColor;
       probe.remove();

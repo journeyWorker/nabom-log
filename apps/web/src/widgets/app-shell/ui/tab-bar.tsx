@@ -143,9 +143,9 @@ function Bar({
         still
           ? "relative"
           : "fixed inset-x-0 bottom-0 px-tabbar-inset pb-[calc(var(--spacing-tabbar-inset)+env(safe-area-inset-bottom))]",
-        // away from a screen that is written on: 90px down and out in 200ms (ease-exit), over the form's paper while it goes; back 100ms after the form is gone (visual-v4 02-motion 5.1)
+        // away from a screen that is written on: 90px down and out in 200ms (ease-in), over the form's paper while it goes; back 100ms after the form is gone (visual-v4 02-motion 5.1)
         hidden && !still
-          ? cx("z-45 duration-fast ease-exit", !reduce && "translate-y-[90px]")
+          ? cx("z-45 duration-fast ease-in", !reduce && "translate-y-[90px]")
           : cx(!still && "z-30", "translate-y-0 delay-100 ease-enter motion-reduce:delay-0"),
       )}
     >

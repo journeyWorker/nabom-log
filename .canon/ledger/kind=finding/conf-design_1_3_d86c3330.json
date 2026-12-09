@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:43:49.049999Z",
+  "change_id": "conf-design",
+  "code_tree": "817c64397cf2c967ba46fef340aca33de65f0eec",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-design/brief.md:28 (docs/design/decisions/decisions.json D141, docs/architecture/adr/0011-frontend-state.md 결정 6)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CEC52TK8AJ06AFBSHQRXE8",
+  "reviewed_sha": "e0504948d9575abe03d51d1ad3012315e73d5670",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 3,
+  "severity": "should_fix",
+  "summary": "P2 빠진 약속: brief의 Out of scope는 '공개 CI에서 같은 버전을 설치할 수 있고 전후 화면이 일치할 때 도입한다'이다. D141과 ADR 0011 결정 6은 '공개 npm 발행 + 공개 CI에서 고정 버전 설치 확인'만 적고 전후 화면 일치 조건이 어디에도 없다(8b914346에서 docs, apps/web/src, tools를 '전후'로 찾아 0건이다). 또 brief는 @vivid/ui라 부르고 문서는 @journeykit/vivid-ui(단두대 #522)라 부른다. 고침: D141과 ADR 결정 6에 '전후 화면 일치(픽셀 차이 0)'를 도입 조건으로 더하고 brief의 패키지 이름을 맞춘다.",
+  "worktree_dirty": false
+}

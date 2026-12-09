@@ -40,7 +40,7 @@ export function SettingsPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: litRoot, replace: true })
         }
       />
-      <div className="flex flex-col gap-4 px-page pt-4">
+      <div className="flex flex-col gap-4 px-margin pt-4">
         {/* the person the settings are of, on top (Avara's profile-page, solid): the name holds its line before it is read, so nothing under it moves when it comes */}
         <Card className="flex-row items-center gap-4 p-5">
           <Avatar name={viewer?.name ?? ""} />

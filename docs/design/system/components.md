@@ -106,7 +106,7 @@
 
 - **탭 막대**(폭 840px 미만): 좌우와 아래(safe area 위)에서 12px 떠 있는 흰 알약(`card`, `shadow-float`)이고 폭은 400px에서 멈춘다. 안쪽 여백 6px, 높이 64px 이상(글자를 키우면 높아진다). 이름은 줄을 바꿀 뿐 잘리지 않는다. 막대는 높이를 재서 `html`의 `--bar-room`에 적는다(높이 + 12px + 16px = 92px). 화면의 바닥 틀(`pb-above-bar`), 토스트(`bottom-above-bar`), `scroll-padding-bottom`이 그 값과 safe area를 쓴다.
 - **옆 내비게이션**(폭 840px 이상, `useWide`): 같은 다섯 탭이 왼쪽 80px 열에 선다(한 칸 64×60px, 위 여백 16px, 흰 면과 `shadow-float`, 맨 아래에 설정의 톱니). 화면은 열 오른쪽(`pl-rail`)에서 시작하고 양식이 열려도 열과 화면의 자리는 그대로다(숨는 것은 아래 막대뿐). 내용보다 먼저 있어 Tab이 먼저 닿는다. 어두운 화면에서는 그림자 대신 위쪽 1px 밝은 선이다(`--float-shadow`). 접고 펼칠 때 어느 쪽이 서는지만 바뀌고 켜진 탭은 바뀌지 않는다. 열의 틀과 단 나누기는 adaptive-layout 일감이다.
-- **막대가 양식에서**: 90px 내려가며 옅어지고(`duration-base`, `ease-exit`; Tailwind의 `translate-y-*`는 `translate` 속성이라 전환도 `translate`를 이름으로 건다) 양식이 닫히면 100ms 늦게 올라온다. 사라진 막대는 눌리지 않고(`inert`) 여백(`--bar-room`)도 없다. 움직임을 줄인 기기에서는 바로 바뀐다.
+- **막대가 양식에서**: 90px 내려가며 옅어지고(`duration-fast`, `ease-in`; Tailwind의 `translate-y-*`는 `translate` 속성이라 전환도 `translate`를 이름으로 건다) 양식이 닫히면 100ms 늦게 올라온다. 사라진 막대는 눌리지 않고(`inert`) 여백(`--bar-room`)도 없다. 움직임을 줄인 기기에서는 바로 바뀐다.
 - **기억**: 탭은 마지막으로 보인 주소(달, 날, 쓰는 화면이 아닌 목록)와 스크롤 위치를 앱이 열려 있는 동안 기억한다(`useTabs`). 새로 열면 하루 탭의 오늘이다. 켜진 탭을 다시 누르면 그 탭의 처음으로 돌아가고(캘린더의 이번 달, 하루의 오늘), 이미 처음이면 맨 위로만 스크롤하며 주소와 기록은 그대로다. 탭을 옮기면 기록에 한 칸이 생겨 뒤로 키가 앞서 있던 탭으로 간다.
 - **돌아온 화면**: 탭이 기억한 화면이 탭의 첫 화면이 아니라 루틴 관리나 설정, 양식 같은 한 겹 위의 화면이면, 그 탭의 첫 화면을 먼저 기록에 올리고 그 위에 그 화면을 올린다. 그래서 돌아온 화면에서 서는 탭은 들어온 탭이고(다녀온 탭이 아니다), 그 탭을 다시 누르면 첫 화면이고, 뒤로도 첫 화면이다. 주소로 바로 연 루틴 관리나 설정의 뒤로(뒤에 기록이 없을 때)는 서 있는 탭의 첫 화면이다(`useLitRoot`).
 - **톱니**: 폭 840px 미만에서 설정은 성장 탭의 것이라 성장이 켜진다. 폭 840px 이상에서는 톱니가 어느 탭에서든 열 수 있는 옆 내비게이션의 것이라 설정과 그 아래 화면에서는 톱니 하나만 켜지고 탭은 켜지지 않는다. 들어온 탭은 기억해 두어 뒤로가 그리로 간다.
@@ -137,7 +137,7 @@
 | 이름 | 어디 | 규칙 |
 |---|---|---|
 | `Columns` | `shared/ui` | 한 단, 두 단(반씩, 840px부터 오른쪽이 360~400px), 1200px부터 세 단(왼쪽 320px). 창 가장자리와 단 사이 24px, 단마다 따로 스크롤, 한 단의 줄은 560px에서 멈춘다. 곁단에 열린 것(`sideOpen`)은 좁은 창에서 한 화면이 되고, 열린 것이 없고 `sideAlways`도 아니면 곁단은 그려지지 않는다. 탭마다 단에 무엇이 오는지는 그 화면의 일감이 정한다 |
-| `PageShell` | `shared/ui` | 600px부터 가운데 대화상자(폭 560px, 높이 창의 80%까지, 뒤는 `scrim`). 같은 요소의 스타일 변경이다 |
+| `PageShell` | `shared/ui` | 600px부터 가운데 대화상자(폭 560px, 높이 창의 80%까지, 뒤는 `stage-overlay`). 같은 요소의 스타일 변경이다 |
 | 탭에서 들어간 화면(설정, 루틴, 감정, 보낸 제안, 반영하지 못한 기록, 초대) | `AppShell` | 600px부터 같은 화면이 가운데 대화상자다(`opensAsDialog`). 뒤의 화면은 눌리지 않는다. 840px 밑에서는 아래 탭 막대도 스크림 아래라 눌리지 않고, 840px부터는 스크림이 옆 내비게이션 오른쪽에서 시작해 옆 내비게이션이 양식 옆에서처럼 눌린다. Esc로 닫으면 연 곳(톱니)으로 초점이 돌아간다. 다른 층(시트, 확인 창)이 떠 있으면 Esc는 그 층의 것이다 |
 | `BottomSheet` | `shared/ui` | 600px부터 폭 360px의 작은 창이고 손잡이가 없다. 누른 것을 가리지 않는 쪽(`placeBeside`: 오른쪽, 없으면 왼쪽, 없으면 가운데. 위쪽 절반이면 위에서 아래로, 아래쪽 절반이면 아래에서 위로)에 서고 창의 가장자리에서 24px 안으로 들어가지 않는다. 창이 바뀌면 다시 놓인다 |
 | 탭 막대와 옆 내비게이션 | `widgets/app-shell` | 바뀔 때 200ms 동안 새로 오는 쪽이 또렷해진다(움직임을 줄이면 바로). 설정의 톱니는 옆 내비게이션 맨 아래에 있고 성장 탭의 머리에는 그리지 않는다 |
@@ -187,7 +187,7 @@
 | 사진 & 일기 | `entities/day-record` | 사진은 기기에서 JPEG로 줄여(긴 변 2048, 썸네일 512, 3MB 이하) 메타데이터 없이 올린다. WebKit의 canvas JPEG에 Exif와 IPTC가 실려 나와 서버가 거절하므로 `shared/lib/image.ts`가 `stripJpegMetadata`로 잘라 낸 뒤 서버 규칙(`checkJpeg`)으로 다시 검사한다. HEIC는 iOS가 JPEG로 바꿔 넘기게 `accept`로 둔다. 일기는 멈추고 1.5초 뒤 저장, 닫을 때도 저장. 앞날은 남길 수 없다는 한 줄 |
 | 이 달의 한 장 | `pages/calendar` | 지난 달부터. 스티커 더미, 숫자 한 줄, 대표 감정, 사진 셋, 맨 아래 `이번 달도 초록해.`(D19). 처음 열릴 때만 한 번 움직인다 |
 | 성장 & 사진첩 | `pages/growth` | 일정 완료 한 줄(달력 아래와 같은 함수), 루틴 성취(요일 있는 루틴은 `N일 중 M일`과 막대, 요일 없는 루틴은 `N일`뿐, 퍼센트 없음), 감정 분포, 다시 챙긴 일, 사진첩(날 카드, 최신순, `더 보기`) |
-| 상태 슬롯 | `shared/ui/status-slot.tsx`(`StatusSlot`, `StatusProvider`, `useStaleMark`), 기기의 상태는 `widgets/app-shell`(`DeviceStatus`) | 머리줄 오른쪽의 고정 44×44 자리. 가장 중요한 상태 하나의 역할색 원(오류 `error` > 연결 없음·마지막으로 본 모습 `warning`(wifi-off) > 올리지 못한 기록 `info` > 로그아웃 대기 `info` > 앱 새로 열기 `warning`)과 수 알약: **수는 순서대로 첫 번째로 수가 있는 상태의 것**(연결 없음 + 대기 3 = wifi-off 경고 원 + `3`), 상태가 둘 이상이면 오른쪽 아래에 작은 점. 접근성 이름은 지금 있는 상태를 순서대로 `·`로 이은 한 문장(`연결이 없어요 · 아직 올리지 못한 기록 3개`). 누르면 `BottomSheet`가 열려 상태마다 한 줄: 연결 없음/마지막으로 본 모습, 올리지 못한 기록 N개·반영하지 못한 기록 N개(`기록 보기` → `/rejected`), 로그아웃 대기(`다시 시도`), 새로 열기. 보이지 않는 live region이 상태 목록이 **바뀔 때 한 번** 알리고(오류는 `role="alert"`) 수만 늘 때는 다시 읽지 않는다. 화면이 "마지막으로 본 모습"을 알릴 때는 `useStaleMark(stale)`(달력·일 보기·일정 상세·성장). 모든 머리줄(층 위의 `PageShell`·일 보기 층 포함)이 같은 슬롯을 갖고, 로그인 화면은 머리줄이 없어 슬롯이 없다(로그아웃 대기는 로그인 화면이 위쪽 한 자리에 직접 말한다). `/rejected` 목록 위에서는 두 개수 줄이 없다 연결이 있을 때 올라가는 중인 사진은 기록이 기다리는 것이 아니라 칸의 고리가 말하는 것이라 수에 들어가지 않고, 올리기가 실패한 뒤부터 센다(연결이 없으면 센다, D88). |
+| 상태 슬롯 | `shared/ui/status-slot.tsx`(`StatusSlot`, `StatusProvider`, `useStaleMark`), 기기의 상태는 `widgets/app-shell`(`DeviceStatus`) | 머리줄 오른쪽의 고정 44×44 자리. 가장 중요한 상태 하나의 역할색 원(오류 `error` > 연결 없음·마지막으로 본 모습 `warning`(wifi-off) > 올리지 못한 기록 `notice` > 로그아웃 대기 `notice` > 앱 새로 열기 `warning`)과 수 알약: **수는 순서대로 첫 번째로 수가 있는 상태의 것**(연결 없음 + 대기 3 = wifi-off 경고 원 + `3`), 상태가 둘 이상이면 오른쪽 아래에 작은 점. 접근성 이름은 지금 있는 상태를 순서대로 `·`로 이은 한 문장(`연결이 없어요 · 아직 올리지 못한 기록 3개`). 누르면 `BottomSheet`가 열려 상태마다 한 줄: 연결 없음/마지막으로 본 모습, 올리지 못한 기록 N개·반영하지 못한 기록 N개(`기록 보기` → `/rejected`), 로그아웃 대기(`다시 시도`), 새로 열기. 보이지 않는 live region이 상태 목록이 **바뀔 때 한 번** 알리고(오류는 `role="alert"`) 수만 늘 때는 다시 읽지 않는다. 화면이 "마지막으로 본 모습"을 알릴 때는 `useStaleMark(stale)`(달력·일 보기·일정 상세·성장). 모든 머리줄(층 위의 `PageShell`·일 보기 층 포함)이 같은 슬롯을 갖고, 로그인 화면은 머리줄이 없어 슬롯이 없다(로그아웃 대기는 로그인 화면이 위쪽 한 자리에 직접 말한다). `/rejected` 목록 위에서는 두 개수 줄이 없다 연결이 있을 때 올라가는 중인 사진은 기록이 기다리는 것이 아니라 칸의 고리가 말하는 것이라 수에 들어가지 않고, 올리기가 실패한 뒤부터 센다(연결이 없으면 센다, D88). |
 | 반영하지 못한 기록 | `pages/rejected` | 맨 위 `아직 올리지 못한 기록 N개`(올라갈 차례, 취소 없음, 사진은 작은 그림), 그 아래 `반영하지 못한 기록 N개`(최근 거절이 위). 줄마다 종류·날짜·글(일기는 두 줄)·이유(원인과 다음 행동)와 `다시 보내기`(기간이 지난 기록과 하루 한도에만), `글 복사`(글이 있을 때), `지우기`(확인 창). 둘 다 없으면 한 줄. 메뉴에서 들어가고 0개이면 메뉴 행이 없다 |
 
 ## 받은 shadcn 파일에 가한 편집
@@ -201,9 +201,9 @@
 | `button.tsx` | `destructive-text` 변형(붉은 글자, 눌림·호버 면은 `muted`)을 더했다 | brief ds-base F3: 위험한 동작은 붉은 글자이고 채우는 것은 확인 창뿐이다 |
 | `button.tsx` | `destructive`를 옅은 면(`bg-destructive/10 text-destructive …`)에서 `bg-destructive text-background hover:bg-destructive/90 focus-visible:ring-destructive/30`의 채운 면으로 바꿨다 | 옅은 면은 dark에서 글자 대비가 모자랐고, 위험한 동작은 확인 창에서만 채운다는 규칙의 면이다 |
 | `toggle.tsx` | `size`에 `touch`(`h-target min-w-target px-3`)를 더했다 | 요일 칩이 `h-9`에 눌려 44×36이었다. `size-target`은 `h-9`를 이기지 못한다 |
-| `progress.tsx` | 막대의 `bg-primary`를 `bg-brand`로 바꿨다 | 진행 막대는 글자가 아닌 표시라서 `brand`다(`primary`는 주 동작의 면) |
+| `progress.tsx` | 막대의 `bg-primary`를 `bg-now`로 바꿨다 | 진행에는 `now`, 주 동작의 면에는 `primary`를 쓴다 |
 | `button.tsx` | `outline`의 `bg-input/30 hover:bg-input/50`을 `bg-card hover:bg-muted`로 바꿨다 | 눌렸거나 꺼진 것처럼 보이는 회색 채움 대신 card 면과 1px 선. 갤러리와 화면의 두 모양이 하나가 된다 |
-| `dialog.tsx`, `alert-dialog.tsx` | 스크림 `bg-black/80`을 `bg-scrim`으로, `supports-backdrop-filter:backdrop-blur-xs`를 뺐다 | 종이 위에 흐림 효과를 쓰지 않는다. 스크림 색은 `tokens.css` |
+| `dialog.tsx`, `alert-dialog.tsx` | 스크림 `bg-black/80`을 `bg-stage-overlay`로 바꾸고 `supports-backdrop-filter:backdrop-blur-xs`를 뺐다 | 종이 위에 흐림 효과를 쓰지 않는다. 스크림 색은 `tokens.css` |
 | `skeleton.tsx` | `bg-muted`를 `bg-accent`로 바꿨다 | 종이 바탕에서 `muted`가 거의 보이지 않았다 |
 | `apps/web/tsconfig.json` | `exactOptionalPropertyTypes: false` | 레지스트리 코드는 이 옵션을 가정하지 않고 쓰였다. 우리 코드의 엄격함은 나머지 옵션이 지킨다 |
 
@@ -217,7 +217,7 @@ shadcn 파일은 고치지 않고 부르는 쪽이 `className`으로 덮는다(`
 |---|---|---|
 | 입력·텍스트영역 `bg-input/30`, `rounded-4xl` | `card` 면, `rounded-md`, `input` 1px 테두리 | `text-field.tsx`의 `SURFACE`, `native-field.tsx` |
 | `AlertDialog`의 `rounded-4xl`과 가로 버튼 | `rounded-lg`, 세로로 쌓은 버튼 | `confirm-dialog.tsx` |
-| `Drawer`의 떠 있는 카드 모양(`rounded-4xl`, `bg-black/80`, 450ms) | 바닥 고정, 위 모서리, `bg-scrim`, 200ms/150ms | `bottom-sheet.tsx` |
+| `Drawer`의 떠 있는 카드 모양(`rounded-4xl`, `bg-black/80`, 450ms) | 바닥 고정, 위 모서리, `bg-stage-overlay`, 200ms/150ms | `bottom-sheet.tsx` |
 | `Calendar`의 날짜 숫자 `text-xs`, `opacity-70/50` | `text-body`, 불투명도 1, 꺼진 날은 보조색만 | `date-picker.tsx` |
 | `Toggle`·`ToggleGroup`의 `h-9`, `hover:bg-muted`, `aria-pressed:bg-muted` | 면 없이 안쪽 표시가 선택을 말한다 | `category-picker.tsx`, `routine-form.tsx` |
 | `Progress`의 트랙 `h-3` | `h-2` | `progress-line.tsx` |
@@ -321,7 +321,7 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 - **`shared/ui`의 만든 부품이 shadcn의 모서리 눈금**(`rounded-md` 12.8px, `rounded-lg` 16px, `rounded-t-2xl`, `rounded-4xl`)을 쓰는 곳이 있다. `radius-roles`는 화면 코드만 본다. 역할 값(12px, 16px, 28px)과 비슷하지만 같지 않다.
 - **붉은 글자(`destructive-text`)는 위험한 동작이 하나뿐인 화면에만 있다**(일정 상세의 `삭제`). 목록의 줄마다 있는 `폐기`, 초대 `취소`, 거절된 기록의 `지우기`는 `ghost`다.
 - **양식의 잠금은 `Button pending`이 건다**(`lib/form-lock.ts`). 잠기는 것은 그 버튼의 `<form>`(또는 `data-form-scope`) 안에 이미 있는 칸과 버튼이다. 기다리는 동안 새로 그려지는 칸은 잠기지 않는다. 일정 추가·루틴 추가·접근 키 만들기·제안 보내기·가져오기에서 걸린다. 일정·루틴 추가의 버튼은 기기가 쓰기를 받는 동안(대개 몇 ms)만 기다리므로 잠김도 그만큼이다.
-- `shadow-modal`과 `hour`는 쓰는 곳이 없다. 공휴일의 이름 표시와 주 보기, `holiday`·`saturday`가 읽는 공휴일 데이터의 다른 쓰임은 이 브랜치 밖이다(별도 change). 이 브랜치는 요일 글자와 날짜 숫자, 공휴일 칸의 읽는 이름(`공휴일 {이름}`)까지만 한다.
+- 공휴일의 이름 표시와 주 보기, `holiday`·`saturday`가 읽는 공휴일 데이터의 다른 쓰임은 이 브랜치 밖이다(별도 change). 이 브랜치는 요일 글자와 날짜 숫자, 공휴일 칸의 읽는 이름(`holiday`)까지만 한다.
 - 3.4–3.9(공휴일, 시간 격자, 피커, 반복 규칙, 축하)는 이 브랜치의 범위가 아니다. 화면이 쓰기 전까지 만들지 않는다.
 
 ## 할 일 탭의 묶음 (`pages/someday`)

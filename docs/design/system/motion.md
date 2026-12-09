@@ -4,7 +4,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 
 ## 규칙
 
-- 길이는 token에서 고른다: `duration-instant` 100ms, `duration-fast` 150ms, `duration-base` 200ms, `duration-slow` 300ms(높이·자리 바뀜), `duration-moment` 600ms(순간 한 동작). 값은 [tokens.md](tokens.md)에 있다. 들어올 때 `ease-out`(`ease-enter`), 나갈 때 `ease-in`(`ease-exit`)이고 나가는 쪽이 더 짧다. 선형과 `ease-in-out`을 쓰지 않는다.
+- 길이는 token에서 고른다: `duration-instant` 100ms, `duration-fast` 150ms, `duration-base` 200ms, `duration-slow` 300ms(높이·자리 바뀜), `duration-moment` 600ms(순간 한 동작). 값은 [tokens.md](tokens.md)에 있다. 페이지는 들어올 때 `ease-enter`, 나갈 때 `ease-in`을 쓰고, 나가는 쪽이 더 짧다. 선형과 `ease-in-out`을 쓰지 않는다.
 - 움직이는 속성은 보통 `transform`과 `opacity`뿐이다. 내용을 담을 자리를 미리 정할 수 없는 칸은 둘레가 한 번에 밀리지 않도록 높이도 움직인다(D40·D137). 그림자와 `clip-path`는 직접 움직이지 않는다.
 - 뜻 없는 반복이나 처음부터 있는 내용의 일괄 등장을 두지 않는다. 화면이나 상태가 바뀌면 들어옴과 나감을 한 쌍으로 둔다(D137). 여러 개가 이어질 때 간격은 항목당 40ms 이하(달력의 스티커는 30ms)다.
 - **예외 셋**: 스티커 붙기(spring 약 220ms), 펜 화살표 그리기(화살대 420ms), 캐릭터 기뻐 뛰기(400ms, 보너스 스티커가 붙을 때와 이 달의 한 장이 열릴 때. 이번 증분에는 없다). 앞의 둘은 누른 것과 결과를 잇고 셋째는 보상이다.
@@ -107,7 +107,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 | 항목 | 값 |
 |---|---|
 | 올라옴 | `translateY` 100% → 0, `opacity` 0 → 1, 200ms ease-out (CSS transition) |
-| 배경 | `scrim`의 `opacity`, 들어올 때 150ms ease-out, 나갈 때 100ms ease-in. 끄는 동안은 끈 만큼 옅어진다 |
+| 배경 | `stage-overlay`의 `opacity`, 들어올 때 150ms ease-out, 나갈 때 100ms ease-in. 끄는 동안은 끈 만큼 옅어진다 |
 | 내려감 | 150ms ease-in. 손가락으로 던져 닫을 때는 놓은 속도가 빠를수록 짧아진다(최소 75ms) |
 | 끌어 닫기 | 손잡이에서, 또는 본문이 맨 위일 때 본문에서 아래로 끌면 손가락을 1:1로 따라온다(`motion` drag). 본문이 스크롤돼 있으면 본문이 스크롤되고, 본문 위의 첫 움직임이 위쪽이면 본문이 스크롤된다. 높이의 **50%**를 넘게 끌거나 500px/s를 넘게 튕기면 닫히고, 아니면 튀지 않는 spring(`press`)으로 돌아온다. 시간 칸 위의 끌기는 시트를 끌지 않는다 |
 | 키보드 | 소프트 키보드가 올라오면 시트가 키보드 위로 올라붙고(`translate`, 전환 없음) 높이는 남은 보이는 영역의 90%까지다. 입력은 본문 안에서 보이게 스크롤된다 |
@@ -130,7 +130,7 @@ Source: `docs/design/direction.md` §8, 비공개 자료 `00-vivid-ui-lessons` �
 
 ### 들어옴과 나감 (D137)
 
-| 요소 | 들어옴 (`ease-enter`) | 나감 (`ease-exit`) | 움직임 줄이기 |
+| 요소 | 들어옴 (`ease-enter`) | 나감 (`ease-in`) | 움직임 줄이기 |
 |---|---|---|---|
 | 페이지·탭 | 새 화면 페이드 200ms | 이전 화면 페이드 150ms | 이동 없이 150ms / 100ms 페이드 |
 | 바닥 시트 | 올라옴 200ms | 내려감 150ms | 150ms / 100ms 페이드 |

@@ -51,7 +51,7 @@ export function DateLine({
 }) {
   const reduce = useReducedMotion();
   return (
-    <div className="shrink-0 px-page pt-1 pb-2">
+    <div className="shrink-0 px-margin pt-1 pb-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="min-w-0 truncate text-title font-bold">{formatFullDate(date)}</h2>
         {face}

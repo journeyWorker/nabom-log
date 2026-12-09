@@ -1,0 +1,15 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-08T15:43:42.207371Z",
+  "change_id": "conf-design",
+  "kind": "change",
+  "schema": 2,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "나봄로그 디자인 표준 정리",
+  "title": "conf-design"
+}

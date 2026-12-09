@@ -299,10 +299,10 @@ export function PageShell({
                 ? "two:static two:z-auto two:flex two:h-auto two:flex-1 two:flex-col two:overflow-x-clip two:overflow-y-visible two:bg-transparent"
                 : placement === "window"
                   ? ""
-                  : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-scrim",
+                  : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-stage-overlay",
               foot === true
-                ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--spacing-page)+env(safe-area-inset-bottom))]"
-                : "[scroll-padding-bottom:calc(var(--spacing-page)+env(safe-area-inset-bottom))]",
+                ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--space-margin)+env(safe-area-inset-bottom))]"
+                : "[scroll-padding-bottom:calc(var(--space-margin)+env(safe-area-inset-bottom))]",
               leaving && "pointer-events-none",
             )}
           >
@@ -323,7 +323,7 @@ export function PageShell({
                   ? "two:flex-1"
                   : placement === "window"
                     ? ""
-                    : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-modal two:ring-1 two:ring-modal-edge",
+                    : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-xl two:ring-1 two:ring-modal-edge",
                 foot === true
                   ? cx(
                       "flex flex-col",
@@ -332,7 +332,7 @@ export function PageShell({
                         : "min-h-(--visible-height)",
                       placement !== "window" && "two:min-h-0",
                     )
-                  : "pb-[calc(var(--spacing-page)*2+env(safe-area-inset-bottom))]",
+                  : "pb-[calc(var(--space-margin)*2+env(safe-area-inset-bottom))]",
               )}
             >
               <AppBar
@@ -349,7 +349,7 @@ export function PageShell({
                 data-form-scope=""
                 style={slide}
                 className={cx(
-                  "flex flex-col gap-4 px-page pt-formtop",
+                  "flex flex-col gap-4 px-margin pt-formtop",
                   foot === true && "flex-1 pb-6",
                   className,
                 )}
@@ -360,7 +360,7 @@ export function PageShell({
                 <motion.div
                   style={slide}
                   ref={setBar}
-                  className="sticky bottom-0 z-10 border-t border-border bg-background px-page pt-2 pb-[calc(var(--spacing-page)+env(safe-area-inset-bottom))] empty:hidden"
+                  className="sticky bottom-0 z-10 border-t border-border bg-background px-margin pt-2 pb-[calc(var(--space-margin)+env(safe-area-inset-bottom))] empty:hidden"
                 />
               )}
             </Page>

@@ -12,7 +12,7 @@ import { MomentCard } from "./moment-card.tsx";
 /** The frames of the cards while they are read: two bricks of a card's height, side by side as the wall stands. */
 export function MomentsPending() {
   return (
-    <div aria-hidden className="grid grid-cols-2 gap-3 px-page sm:grid-cols-3">
+    <div aria-hidden className="grid grid-cols-2 gap-3 px-margin sm:grid-cols-3">
       <Skeleton className="h-64 w-full rounded-group" />
       <Skeleton className="h-64 w-full rounded-group" />
     </div>
@@ -86,7 +86,7 @@ function MomentsContent({
     setBefore(before + 1);
   };
   return (
-    <section className="flex flex-col gap-3 px-page">
+    <section className="flex flex-col gap-3 px-margin">
       <h2 className="sr-only">{m.growth_moments_title()}</h2>
       <Fade fit face={own === 0 && "no-month"} className="-mb-3">
         <p className="pb-3 text-label text-muted-foreground">{m.growth_moments_none()}</p>

@@ -54,7 +54,7 @@
     color-scheme: light;
     /* the app bar (and the bands under it: `AppBar` keeps this up to date) stays at the top and the tab bar at the foot: what takes the focus scrolls to between them, not behind them (WCAG 2.4.11) */
     scroll-padding-top: calc(
-      var(--spacing-appbar) + env(safe-area-inset-top) + var(--spacing-page)
+      var(--spacing-appbar) + env(safe-area-inset-top) + var(--space-margin)
     );
     scroll-padding-bottom: calc(var(--bar-room, 0px) + env(safe-area-inset-bottom));
   }
@@ -174,10 +174,10 @@
     transition-duration: var(--transition-duration-instant) !important;
   }
   .reduce-fade[data-state="open"] {
-    animation: var(--transition-duration-fast) var(--ease-enter) both nabom-page-in !important;
+    animation: var(--motion-fade) var(--ease-enter) both nabom-page-in !important;
   }
   .reduce-fade[data-state="closed"] {
-    animation: var(--transition-duration-instant) var(--ease-exit) both nabom-page-out !important;
+    animation: var(--transition-duration-instant) var(--ease-in) both nabom-page-out !important;
   }
 }
 
@@ -186,9 +186,9 @@
   view-transition-name: none;
 }
 :root:active-view-transition-type(page):not([data-page-capture]) #root {
-  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-in;
+  animation: var(--motion-enter) var(--ease-enter) both nabom-page-in;
   @media (prefers-reduced-motion: reduce) {
-    animation-duration: var(--transition-duration-fast) !important;
+    animation-duration: var(--motion-fade) !important;
   }
 }
 ::view-transition,
@@ -200,10 +200,10 @@
 }
 ::view-transition-group(root) {
   background: var(--color-background);
-  animation: var(--transition-duration-base) var(--ease-enter) both nabom-page-out;
+  animation: var(--motion-enter) var(--ease-enter) both nabom-page-out;
 }
 ::view-transition-old(root) {
-  animation: var(--transition-duration-fast) var(--ease-exit) both nabom-page-out;
+  animation: var(--motion-exit) var(--ease-in) both nabom-page-out;
   mix-blend-mode: normal;
 }
 @keyframes nabom-page-out {
@@ -221,6 +221,6 @@
     animation-duration: var(--transition-duration-instant);
   }
   ::view-transition-group(root) {
-    animation-duration: var(--transition-duration-fast);
+    animation-duration: var(--motion-fade);
   }
 }

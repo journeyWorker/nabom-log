@@ -37,7 +37,7 @@ export function StepperDots({
         className="absolute inset-x-1 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-muted"
       >
         <span
-          className="block h-full w-full origin-left rounded-full bg-brand"
+          className="block h-full w-full origin-left rounded-full bg-now"
           style={{ transform: `scaleX(${share})` }}
         />
       </span>
@@ -48,7 +48,7 @@ export function StepperDots({
           data-current={step === at ? "" : undefined}
           className={cn(
             "relative rounded-full",
-            step === at ? "size-3 bg-brand ring-4 ring-brand/20" : "size-2",
+            step === at ? "size-3 bg-now ring-4 ring-now/20" : "size-2",
             step < at && "bg-brand",
             step > at && "bg-muted-foreground/40",
           )}

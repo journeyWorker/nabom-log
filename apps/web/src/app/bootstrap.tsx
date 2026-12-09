@@ -22,7 +22,7 @@ export function Providers({ start = "ready" }: { readonly start?: DeviceStart })
       <MotionConfig reducedMotion="user">
         {start === "held" && (
           <div className="pt-safe">
-            <div className="mx-auto max-w-md px-page pt-2">
+            <div className="mx-auto max-w-md px-margin pt-2">
               <Alert tone="warning" role="status">
                 {m.sync_store_held()}
               </Alert>

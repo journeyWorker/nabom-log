@@ -31,7 +31,7 @@ function Progress({
       >
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
-          className="block h-full w-full rounded-full bg-brand"
+          className="block h-full w-full rounded-full bg-now"
           style={{ transform: `translateX(-${(1 - share) * 100}%)` }}
         />
       </span>
@@ -76,7 +76,7 @@ function ProgressRing({
           strokeLinecap="round"
           strokeDasharray={RING_LENGTH}
           strokeDashoffset={RING_LENGTH * (1 - share)}
-          className="stroke-brand"
+          className="stroke-now"
         />
       </svg>
     </ProgressPrimitive.Root>

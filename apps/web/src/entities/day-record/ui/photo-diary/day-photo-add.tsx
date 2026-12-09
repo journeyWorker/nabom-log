@@ -53,7 +53,7 @@ export function PhotoAddControl({
     <Fade
       fit
       face={intakeFailed ? "intake" : upload.count > 0 && "upload"}
-      className={docked ? "[&>div]:px-page [&>div]:pt-1 [&>div]:pb-2" : undefined}
+      className={docked ? "[&>div]:px-margin [&>div]:pt-1 [&>div]:pb-2" : undefined}
     >
       {intakeFailed ? (
         <PhotoIntakeFailure add={add} compact={docked} />

@@ -108,7 +108,7 @@ describe("app.design.30: the status slot says the most important status, with it
     slotIsEmpty();
     await act(() => vi.advanceTimersByTimeAsync(1000));
     const button = await slotButton(pending(1));
-    expect(discOf(button)).toContain("bg-info");
+    expect(discOf(button)).toContain("bg-notice");
     expect(button.querySelector("[data-slot=status-more]")).toBeNull();
     // with a connection they are going up: the pill pulses (app.design.73)
     expect(button.querySelector("[data-slot=status-pulse]")).not.toBeNull();

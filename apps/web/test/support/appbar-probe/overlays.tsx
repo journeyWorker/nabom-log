@@ -19,7 +19,7 @@ export function OverlaysScreen() {
   const [asking, setAsking] = useState(false);
   const [undone, setUndone] = useState(0);
   return (
-    <main className="flex flex-col gap-3 p-page" data-overlays="">
+    <main className="flex flex-col gap-3 p-margin" data-overlays="">
       {["첫 줄", "둘째 줄"].map((name) => (
         <Button key={name} variant="outline" size="touch" data-behind="">
           {name}

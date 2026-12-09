@@ -199,9 +199,9 @@ export function SidePlace({
       data-slot="side-place"
       className="flex flex-col gap-2 pb-6 pt-2"
     >
-      <SectionTitle className="px-page">{m.plan_side_title()}</SectionTitle>
+      <SectionTitle className="px-margin">{m.plan_side_title()}</SectionTitle>
       {failed && (
-        <div className="flex flex-col items-start gap-1 px-page">
+        <div className="flex flex-col items-start gap-1 px-margin">
           <p className="text-label text-muted-foreground">{m.plan_side_unread()}</p>
           <Button variant="outline" size="touch" onClick={onRetry}>
             {m.day_reload()}
@@ -210,7 +210,7 @@ export function SidePlace({
       )}
       {/* the rows and the line under them come together once the list is read: the line drawn first would be pushed down by the rows that come (D40) */}
       {(loose !== undefined || failed) && (
-        <div className="flex flex-col px-page">
+        <div className="flex flex-col px-margin">
           {loose !== undefined && loose.length > 0 && (
             <PartList list={SOMEDAY_LIST} rows={loose} whole={someday} ctx={ctx} />
           )}

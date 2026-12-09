@@ -9,7 +9,7 @@ import { cn, TOKEN_SCALES } from "~/shared/lib/classes/index.ts";
 
 describe("app.design.77: the web's class merge knows the scales of tokens.css", () => {
   test("app.design.77: a later class of a scale replaces the token before it, and a text size stays beside a text colour", () => {
-    for (const name of TOKEN_SCALES.shadow)
+    for (const name of [...TOKEN_SCALES.shadow, "xl"])
       expect(cn(`shadow-${name}`, "shadow-none")).toBe("shadow-none");
     for (const name of TOKEN_SCALES.radius)
       expect(cn(`rounded-${name}`, "rounded-none")).toBe("rounded-none");

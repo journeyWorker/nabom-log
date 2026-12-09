@@ -112,7 +112,7 @@ export function RoutinesPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: "/day", replace: true })
         }
       />
-      <Fade face={status} fit className="px-page pt-4 [&>div]:flex [&>div]:flex-col">
+      <Fade face={status} fit className="px-margin pt-4 [&>div]:flex [&>div]:flex-col">
         {status === "pending" && <Skeleton className="h-24 w-full" />}
         {status === "error" && (
           <ErrorState

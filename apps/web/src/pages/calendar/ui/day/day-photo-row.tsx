@@ -21,7 +21,7 @@ export function DayPhotoRow({
       )}
     >
       <div className={cx("min-h-0", typing && "overflow-clip")}>
-        <DayPhotoAdd date={date} className="mx-page mb-2 w-28" noticeHost={noticeHost} />
+        <DayPhotoAdd date={date} className="mx-margin mb-2 w-28" noticeHost={noticeHost} />
       </div>
     </div>
   );

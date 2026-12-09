@@ -96,7 +96,7 @@ export function AppPending() {
             backLabel={m.common_back()}
             onBack={() => router.history.back()}
           />
-          <div aria-hidden className="flex flex-col gap-4 px-page pt-4">
+          <div aria-hidden className="flex flex-col gap-4 px-margin pt-4">
             {(SHAPES[pathname.replace(/\/$/, "")] ?? ["h-24"]).map((shape, place) => (
               <Skeleton key={place} className={`${shape} w-full rounded-group`} />
             ))}

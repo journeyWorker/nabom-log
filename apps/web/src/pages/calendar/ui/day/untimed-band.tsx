@@ -79,7 +79,7 @@ export function UntimedBand({
     />
   );
   return (
-    <div ref={present ? ref : undefined} data-slot="untimed-band" className="px-page pb-2">
+    <div ref={present ? ref : undefined} data-slot="untimed-band" className="px-margin pb-2">
       {routines}
       {/* a plan over several days heads the rows: it is in the list's order, and here it is the day's frame */}
       {spans.length > 0 && (

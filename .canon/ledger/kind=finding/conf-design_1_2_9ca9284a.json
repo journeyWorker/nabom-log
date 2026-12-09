@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:43:45.631654Z",
+  "change_id": "conf-design",
+  "code_tree": "817c64397cf2c967ba46fef340aca33de65f0eec",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-design/brief.md:7-9,26-28 (docs/design/decisions/decisions.json D24·D141, docs/architecture/adr/0011-frontend-state.md 결정 6)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CEC52TK8AJ06AFBSHQRXE8",
+  "reviewed_sha": "e0504948d9575abe03d51d1ad3012315e73d5670",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 결정: brief는 '부품 도입 조건'을 적겠다고만 하고 D24를 말하지 않는다. D24의 rationale은 'journey 지시(2026-11-26): vivid-ui는 사내 어드민 DS라 쓰지 않고 headless를 쓴다'이고 rejected에 'vivid-ui 의존'이 있다. 브랜치는 D24의 topic에 'vivid-ui 미채택은 D141이 대체'를 붙이고 D141을 더하며 ADR 0011의 결정 6과 옵션 표에서 그 지시의 인용을 지운다. 승상의 이전 지시를 뒤집는 일인데 brief에 D24도 그 원문도 없다. 고침: brief(또는 PR 본문)에 D24와 승상 원문, D141이 대체하는 부분(미채택 → 공개 패키지 발행 뒤 도입)을 적는다.",
+  "worktree_dirty": false
+}

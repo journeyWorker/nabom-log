@@ -141,7 +141,7 @@ function LayerCell() {
         aria-label="A layer"
         className="h-dvh w-full bg-background"
       >
-        <div className="mx-auto flex max-w-md items-center justify-between p-page">
+        <div className="mx-auto flex max-w-md items-center justify-between p-margin">
           <IconButton label="close" variant="ghost" onClick={() => setOpen(false)}>
             ×
           </IconButton>

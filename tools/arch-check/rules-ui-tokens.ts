@@ -75,19 +75,36 @@ export const uiTokenConsistency: ArchRule = {
       )
         report(`${scale}: class merge names must match the declared CSS scale`);
     }
-    for (const name of ["instant", "fast", "base"] as const) {
-      const ms = new RegExp(`--transition-duration-${name}: (\\d+)ms`).exec(css)?.[1];
-      if (Number(ms) / 1000 !== DURATIONS[name])
-        report(`duration ${name}: CSS and motion values differ`);
+    const lengths = [
+      ["transition-duration-instant", DURATIONS.instant],
+      ["transition-duration-fast", DURATIONS.fast],
+      ["transition-duration-base", DURATIONS.base],
+      ["motion-enter", DURATIONS.base],
+      ["motion-exit", DURATIONS.fast],
+      ["motion-fade", DURATIONS.fast],
+    ] as const;
+    for (const [name, seconds] of lengths) {
+      const ms = new RegExp(`--${name}:\\s*(\\d+)ms\\s*;`).exec(css)?.[1];
+      if (Number(ms) / 1000 !== seconds) report(`--${name}: CSS and motion values differ`);
     }
-    for (const name of ["enter", "exit"] as const) {
-      const points = new RegExp(`--ease-${name}: cubic-bezier\\(([^)]+)\\)`)
+    for (const [name, curve] of [
+      ["enter", EASES.enter],
+      ["in", EASES.exit],
+    ] as const) {
+      const points = new RegExp(`--ease-${name}:\\s*cubic-bezier\\(([^)]+)\\)`)
         .exec(css)?.[1]
         ?.split(",")
         .map(Number);
-      if (points?.length !== 4 || EASES[name].some((value, at) => points[at] !== value))
-        report(`ease ${name}: CSS and motion curves differ`);
+      if (points?.length !== 4 || curve.some((value, at) => points[at] !== value))
+        report(`--ease-${name}: CSS and motion curves differ`);
     }
+    if (
+      !/--space-margin:\s*[1-9]\d*px\s*;/.test(css) ||
+      !/--spacing-margin:\s*var\(--space-margin\)\s*;/.test(css)
+    )
+      report("the margin utility must read the vivid --space-margin role");
+    if (!/--shadow-xl:\s*0\s+[^;]+;/.test(css))
+      report("dialogs must have the vivid --shadow-xl token");
     if (!blockOf(css, ".dark").get("--float-shadow")?.startsWith("inset 0 1px 0"))
       report("dark floating surfaces need an inset 1px top edge");
     if (!/--shadow-float:\s*var\(--float-shadow\)/.test(css))

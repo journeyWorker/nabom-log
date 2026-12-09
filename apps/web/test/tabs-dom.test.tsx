@@ -126,7 +126,7 @@ scenario(
       const away = screen.getByRole("navigation", { name: m.common_tab_bar(), hidden: true });
       expect(away.hasAttribute("inert"), path).toBe(true);
       expect(away.className, path).toContain("translate-y-[90px]");
-      expect(away.className, path).toContain("ease-exit");
+      expect(away.className, path).toContain("ease-in");
       expect(barRoom(), path).toBe("");
     }
   },

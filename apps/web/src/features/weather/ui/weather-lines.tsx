@@ -22,7 +22,7 @@ import { useMoveNotice } from "../model/use-move-notice.ts";
 function LineCard({ children }: { readonly children: ReactNode }) {
   return (
     <div className="relative z-20 h-0 shrink-0">
-      <div className="absolute inset-x-page top-1">{children}</div>
+      <div className="absolute inset-x-margin top-1">{children}</div>
     </div>
   );
 }

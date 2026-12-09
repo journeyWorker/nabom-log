@@ -121,7 +121,7 @@ function TightHead({ title = "2026년 11월" }: { readonly title?: string }) {
           </div>
         }
       />
-      <div data-first-line className="h-11 border-b border-border px-page">
+      <div data-first-line className="h-11 border-b border-border px-margin">
         첫 줄
       </div>
       <div className="h-[1200px]" />
@@ -134,7 +134,7 @@ function DayHead() {
   return (
     <main className="flex flex-1 flex-col pb-4">
       <AppBar title="11월 27일 금요일" backLabel="뒤로" onBack={() => undefined} />
-      <div data-first-line className="flex flex-col px-page pt-4">
+      <div data-first-line className="flex flex-col px-margin pt-4">
         <p className="h-5 truncate text-label font-medium text-holiday">공휴일</p>
         <p className="pb-2 text-title font-bold">일정 · 4개 중 2개 해냄 · 미룸 1</p>
       </div>
@@ -150,7 +150,7 @@ function SaveForm({ gap }: { readonly gap: 4 | 5 }) {
     Object.assign(window, { setChanged });
   }, []);
   return (
-    <main className="flex flex-1 flex-col px-page pt-4">
+    <main className="flex flex-1 flex-col px-margin pt-4">
       <form
         noValidate
         data-form
@@ -250,7 +250,7 @@ function SummaryScreen() {
     });
   }, []);
   return (
-    <main className="px-page pt-4">
+    <main className="px-margin pt-4">
       <h2 className="text-title font-bold">11월 30일 월요일</h2>
       <div data-line className="flex h-5 min-w-0 items-baseline">
         <span className="min-w-0">

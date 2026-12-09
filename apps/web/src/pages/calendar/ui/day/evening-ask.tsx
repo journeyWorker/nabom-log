@@ -28,7 +28,7 @@ function Line({
 }) {
   return (
     /* the room around the card is the wrapper's: `Collapse` cuts what is outside its box, and the card's lift and edge are drawn outside the card's own */
-    <div data-slot="evening-ask" className={floating ? "mx-auto max-w-md" : "px-page pt-1 pb-3"}>
+    <div data-slot="evening-ask" className={floating ? "mx-auto max-w-md" : "px-margin pt-1 pb-3"}>
       <Alert
         tone="brand"
         compact
@@ -113,7 +113,7 @@ function Floating({
         opacity: 0,
         transition: { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit },
       }}
-      className="absolute inset-x-page bottom-2 z-20"
+      className="absolute inset-x-margin bottom-2 z-20"
     >
       <Line floating onWrite={onWrite} onSkip={onSkip} />
     </motion.div>

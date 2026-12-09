@@ -16,6 +16,7 @@ import {
   errorColourRoles,
   filledDestructive,
   noPrimitiveColor,
+  noRetiredToken,
   radiusRoles,
   rowColourRoles,
 } from "../arch-check/rules-style.ts";
@@ -118,4 +119,27 @@ describe("app.design.58: a palette step left in a file that was brought in is re
       found(noPrimitiveColor, brought).map(({ rule, path, line }) => `${rule} ${path}:${line}`),
     ).toEqual(["no-primitive-color apps/web/src/shared/ui/avara/card.tsx:2"]);
   });
+});
+
+test("a removed token cannot leave a time-grid inset or a status colour without CSS", () => {
+  const path = "apps/web/src/pages/seeded/ui/timetable.tsx";
+  const screen = tree({
+    [path]: [
+      'export const time = "absolute right-page inset-y-0";',
+      'export const footer = "sm:inset-x-page bottom-0";',
+      'export const status = "hover:bg-info/45";',
+      'export const layer = "bg-scrim";',
+      'export const offset = "[right:var(--spacing-page)]";',
+      'export const valid = "right-margin inset-x-margin bg-notice bg-stage-overlay";',
+      'export const identifier = "time-page data-scrim";',
+      "// left-page is retired.",
+    ].join("\n"),
+  });
+  expect(found(noRetiredToken, screen)).toMatchObject([
+    { path, line: 1, message: expect.stringContaining("right-margin") },
+    { path, line: 2, message: expect.stringContaining("inset-x-margin") },
+    { path, line: 3, message: expect.stringContaining("bg-notice") },
+    { path, line: 4, message: expect.stringContaining("bg-stage-overlay") },
+    { path, line: 5, message: expect.stringContaining("--space-margin") },
+  ]);
 });

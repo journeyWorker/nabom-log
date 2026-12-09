@@ -83,7 +83,7 @@ export function DrawerTitle({ className, ...props }: ComponentProps<typeof Dialo
 /**
  * The sheet of this app on the bottom edge: Avara's `ui-sheet` (side bottom) on Radix `Dialog`, with the head and the
  * room of Avara's `drawer` bottom sheet. It is the width of the phone column, round at the top (`sheet`, 28px), with the
- * handle, the safe area and the page's side padding; the scrim is `scrim` with no blur. Many places open one, so the
+ * handle, the safe area and the page's side padding; `stage-overlay` dims the page without blur. Many places open one, so the
  * shape is written once.
  *
  * Radix gives what a modal layer is: the focus goes in and comes back to what had it, it stays inside, Esc and a press on
@@ -152,7 +152,7 @@ export function BottomSheet({
             <DialogPrimitive.Overlay forceMount asChild>
               <motion.div
                 data-top-layer=""
-                className="fixed inset-0 z-50 bg-scrim"
+                className="fixed inset-0 z-50 bg-stage-overlay"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: enter }}
                 exit={{ opacity: 0, transition: leave }}
@@ -230,7 +230,7 @@ function SheetBody({
       style={{ height }}
       className="min-h-0 touch-auto overflow-y-auto overscroll-contain"
     >
-      <div ref={content} className="px-page pb-6 two:pt-4">
+      <div ref={content} className="px-margin pb-6 two:pt-4">
         {children}
       </div>
     </motion.div>

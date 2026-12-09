@@ -20,7 +20,7 @@ export function NextDay({
     <Pressable
       data-slot="next-day"
       onClick={() => onGo(next)}
-      className="mx-page flex h-row items-center justify-between gap-2 rounded-chip px-2 text-label font-medium text-muted-foreground"
+      className="mx-margin flex h-row items-center justify-between gap-2 rounded-chip px-2 text-label font-medium text-muted-foreground"
     >
       <span>{m.day_next_day()}</span>
       <span className="tabular flex items-center gap-1">

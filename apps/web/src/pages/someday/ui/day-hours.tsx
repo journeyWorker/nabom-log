@@ -47,7 +47,7 @@ export function DayHours({
       faded
       onPress={(hour) => onPick(makeTime(hour % 24, 0))}
     >
-      <ul className="absolute inset-y-0 right-page left-14">
+      <ul className="absolute inset-y-0 right-margin left-14">
         {busy.map((block) => {
           const { start, end } = spanOf(block.start, block.end);
           return (

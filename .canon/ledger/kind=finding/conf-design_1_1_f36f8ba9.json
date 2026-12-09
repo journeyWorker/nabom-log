@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "agent_id": "ReviewConfDesign",
+    "role": "reviewer",
+    "session_id": "ReviewConfDesign-r3"
+  },
+  "at": "2026-12-08T19:00:25.944223Z",
+  "change_id": "conf-design",
+  "code_tree": "1dd8d3a69813df2bbdb8e5e5f6593d38b6413a49",
+  "disposition": "fixed",
+  "file_ref": "apps/web/src/pages/calendar/ui/day/time-axis.tsx:115",
+  "introduced_by": "872e6a18a4e4a0e97878f0ca7c5fb87b99ce572c",
+  "kind": "finding",
+  "reason": "12곳을 right-margin·inset-x-margin으로 고쳤다(d3156bd0). no-retired-token 검사가 되심은 12곳을 모두 잡는다. 시간표는 main과 0px 차이(inset 16px, 폭 339px). 3라운드에서 새로 생긴 cn-tokens·motion-tokens 실패는 8b914346에서 고쳐졌다.",
+  "resolution_code_tree": "bacef8cbadf9c66e7699795034debc5b44851ba5",
+  "resolution_sha": "8b9143462f11556338d31d330aeff0c17764a56d",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9B92T4FBJ3BQFSK87P0CMTW",
+  "reviewed_sha": "f4ac6957614ff97f530cf1e94464bb011566fa7b",
+  "reviewer": "ReviewConfDesign",
+  "round": 1,
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "화면 변화 없음 위반(P1): --spacing-page를 --spacing-margin으로 바꾸면서 클래스 12곳이 옛 이름으로 남았다. Tailwind가 right-page·inset-x-page 규칙을 만들지 않아 빌드 CSS에서 main에는 있는 .right-page와 .inset-x-page가 이 브랜치에는 없다. 하루 탭의 시간표(411px, 헤드리스 Chromium 156)에서 시간 칸이 right:16px·폭 339px에서 right:355px·폭 0~20px로 접혀 사라진다(달라진 픽셀 94276). 같은 이름을 쓰는 곳: entities/plan-item/ui/hour-axis.tsx:121,133; pages/calendar/ui/day/time-axis.tsx:115,156,166; pages/someday/ui/day-hours.tsx:50; pages/someday/ui/place-axis.tsx:181,212; features/weather/ui/weather-lines.tsx:25; pages/calendar/ui/day/evening-ask.tsx:116; pages/login/ui/login-page.tsx:82; shared/ui/toast.tsx:150. 고침: 12곳을 right-margin·inset-x-margin으로 바꾸고, 옛 역할 이름(page, info, scrim)이 클래스에 남지 않았는지 보는 검사를 더한다. 전후 캡처에 시간표를 넣는다.",
+  "worktree_dirty": false
+}

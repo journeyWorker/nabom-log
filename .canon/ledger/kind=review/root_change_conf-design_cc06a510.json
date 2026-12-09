@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:43:23.226299Z",
+  "change_id": "conf-design",
+  "kind": "review",
+  "pin": "e0504948d9575abe03d51d1ad3012315e73d5670",
+  "plan": {
+    "digest": "sha256:3ddbcb7597c409ec5bf60ee68f6cde05be6b477b4d056a05854a4338e200a4d2",
+    "round": 1,
+    "verdict": "approve"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/conf-design/brief.md"
+  },
+  "review_id": "01M9CEC52TK8AJ06AFBSHQRXE8",
+  "reviewer": "BriefReview3",
+  "schema": 2
+}

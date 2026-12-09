@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:44:16.409974Z",
+  "change_id": "conf-design",
+  "code_tree": "817c64397cf2c967ba46fef340aca33de65f0eec",
+  "disposition": "rejected",
+  "file_ref": ".canon/changes/conf-design/brief.md:17-24 (docs/architecture/adr/0011-frontend-state.md 결정 6)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "react-aria 주장이 틀렸다: D38이 react-aria-components를 걷어 냈고 D92가 Radix로 대체했으므로 ADR 결정 6의 삭제는 맞다. 핵심 문장 지적만 conf-design_1_7로 다시 적는다.",
+  "review_id": "01M9CEC52TK8AJ06AFBSHQRXE8",
+  "reviewed_sha": "e0504948d9575abe03d51d1ad3012315e73d5670",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 6,
+  "severity": "note",
+  "summary": "P3 문서 일관성: ADR 0011 결정 6의 새 문장은 '동작은 headless react-aria-components가 맡는다'를 뺐는데 D24 본문과 D26·D38은 여전히 그것을 말한다. 이름만 맞추는 변경의 범위를 넘는 삭제다. canon briefs check는 Invariants와 Checks에 핵심 문장 표시(==**…**==)가 없다고도 알린다. 고침: 결정 6에 react-aria 문장을 되살리거나 뺀 까닭을 적고 brief의 핵심 문장을 표시한다.",
+  "worktree_dirty": false
+}

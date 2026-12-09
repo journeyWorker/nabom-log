@@ -34,7 +34,7 @@ export function GalleryPage() {
   return (
     <main className="mx-auto w-full max-w-md pb-16">
       <AppBar title="Gallery" />
-      <div className="px-page pb-4">
+      <div className="px-margin pb-4">
         <Segmented options={THEMES} value={theme} onValueChange={choose} aria-label="theme" />
       </div>
       <PressSections />

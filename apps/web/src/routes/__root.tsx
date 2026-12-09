@@ -11,7 +11,7 @@ export const Route = createRootRouteWithContext<{ readonly queryClient: QueryCli
     </>
   ),
   notFoundComponent: () => (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-page text-center">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-margin text-center">
       <p className="text-title font-bold">{m.errors_not_found_title()}</p>
       <p className="text-label text-muted-foreground">{m.errors_not_found_detail()}</p>
       <Link

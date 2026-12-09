@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:44:20.786057Z",
+  "change_id": "conf-design",
+  "code_tree": "817c64397cf2c967ba46fef340aca33de65f0eec",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-design/brief.md:17-24",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CEC52TK8AJ06AFBSHQRXE8",
+  "reviewed_sha": "2677a1c8414282fce43f421a4bded0ea3c3d86e7",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 7,
+  "severity": "note",
+  "summary": "P3 brief 형식: canon briefs check가 Invariants(17행)와 Checks(22행)에 핵심 문장 표시(==**…**==)가 없다고 알린다(advisory prose.key-sentence 둘). 고침: 읽는 이가 놓치면 안 되는 한 문장을 표시한다.",
+  "worktree_dirty": false
+}

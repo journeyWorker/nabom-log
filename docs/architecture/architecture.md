@@ -796,7 +796,7 @@ sequenceDiagram
 
 - 구조는 FSD다(app, pages, widgets, features, entities, shared). `ui/`는 그리기만 하고 조회와 command는 `model/` hook이 한다(`oqa/docs/agents/architecture-frontend.md`, `kino/docs/agents/architecture-frontend.md`).
 - 상호작용 component는 `apps/web/src/shared/ui`에 소스로 둔다. 동작(포커스, 키보드, overlay 격리, 접근성)은 headless `react-aria-components`가 맡고, 모양은 stationery token(`apps/web/src/app/styles/tokens.css`)과 Tailwind가 맡는다(`docs/design/decisions.md`의 "컴포넌트의 바탕" 결정, `docs/design/system/components.md`). 화면 layer는 생 `<button>`, `<input>`과 `onClick`을 쓰지 않고 `shared/ui`의 component를 쓴다. `tools/arch-check`의 `interaction-via-shared-ui`가 이것을 검사한다(3.3).
-- `@vivid/ui`는 쓰지 않는다. 사내 어드민용 design system이라 종이 다이어리 감성과 맞지 않고 비공개 git 의존이다(같은 결정에 적힌 journey의 2026-11-26 지시. 팀 관례 조사(비공개 자료)의 "나봄로그가 상속할 관례" 프런트 항목도 같은 이유로 재검토를 권했다). shadcn의 모양도 가져오지 않는다. 컴포넌트를 저장소에 두고 관리하는 방식만 가져온다.
+- vivid 역할 이름을 먼저 맞춘다. 공개 npm에 `@journeykit/vivid-ui`가 발행되면 설치한다([ADR 0011](adr/0011-frontend-state.md), D141). 그 전까지는 `shared/ui`에 부품 소스를 두고 관리한다. 역할 이름을 맞추는 것만으로는 디자인 적합성 검사를 통과할 수 없다.
 - 상태 library는 전역을 오염시키지 않는 범위에서 쓴다.
 
 **세부.**

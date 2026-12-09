@@ -18,7 +18,7 @@ export function RouteError({ reset }: ErrorComponentProps) {
     reset();
   };
   return (
-    <div className="px-page py-8">
+    <div className="px-margin py-8">
       <Alert
         tone="error"
         title={m.errors_render_title()}

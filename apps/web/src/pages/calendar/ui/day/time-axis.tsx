@@ -112,7 +112,7 @@ export function TimeAxis({
         if (event.key === "Escape" && selected !== undefined) setSelected(undefined);
       }}
     >
-      <ul className="absolute inset-y-0 right-page left-14">
+      <ul className="absolute inset-y-0 right-margin left-14">
         {clusters.flatMap((cluster) =>
           cluster.placed.map((placed) => {
             const { key } = placed.block.entry;
@@ -153,7 +153,7 @@ export function TimeAxis({
           </Pressable>
         ))}
       {outline !== undefined && (
-        <div className="absolute inset-y-0 right-page left-14">
+        <div className="absolute inset-y-0 right-margin left-14">
           <DropGhost
             start={outline.start}
             end={outline.end}
@@ -163,7 +163,7 @@ export function TimeAxis({
         </div>
       )}
       {draft !== undefined && (
-        <div className="absolute inset-y-0 right-page left-14">
+        <div className="absolute inset-y-0 right-margin left-14">
           <NewBlock
             start={draft.start}
             end={draft.end}

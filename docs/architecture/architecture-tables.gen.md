@@ -608,7 +608,7 @@
 | <a id="int-prec-r15"></a>better-auth | `betterAuth` + `drizzleAdapter` + `bearer` | `bard/apps/gateway/src/auth.ts` | Workers의 D1 |
 | <a id="int-prec-r16"></a>GitHub issue | port와 HTTP adapter, token이나 App | `oqa/packages/application/src/ports/github.ts`, `oqa/packages/adapters/src/github-http/` | WebCrypto, Worker secret |
 | <a id="int-prec-r17"></a>lint, format, 줄 수 | 4.13 | 4.13의 출처 | 기준선 없이 시작 |
-| <a id="int-prec-r18"></a>웹 구조 | FSD + steiger, `ui/`는 그리기만 | `oqa/docs/agents/architecture-frontend.md` | `@vivid/ui`를 쓰지 않는다 |
+| <a id="int-prec-r18"></a>웹 구조 | FSD + steiger, `ui/`는 그리기만 | `oqa/docs/agents/architecture-frontend.md` | vivid 역할 이름을 먼저 맞춘다. 공개 `@journeykit/vivid-ui` 설치 전까지 디자인 감사 항목은 남는다(D141). |
 | <a id="int-prec-r19"></a>zustand | 기기의 보기 설정에만, 한 폴더, 안쪽 layer는 import 금지 | `pixel-forge/docs/research/effect-way/state-ownership.md`, `pixel-forge/vite.config.ts` | 같다 |
 | <a id="int-prec-r20"></a>Cloudflare 배포 | Workers 정적 에셋 + SPA fallback, secret은 Worker에만, 고정 버전 `wrangler deploy` | `eevee/apps/<admin 앱>/wrangler.jsonc`, `eevee/packages/deploy/workers/asc-review-webhook/wrangler.jsonc` | D1, R2 binding, Workflows는 내부 선례가 없다. D1의 동작은 비공개 자료 `05-platform-and-sync` 1.1의 로컬 workerd 실험이 근거다 |
 | <a id="int-prec-r21"></a>canon | brief, 승인, scenario, 구현, evidence, 다른 세션의 리뷰 | `nabom-log/AGENTS.md`, `nabom-log/canon.yaml`, `nabom-log/.canon/policy.yaml` | subject가 module 경계다 |
@@ -665,7 +665,7 @@
 | <a id="not-adopted-r02"></a>224개 dependency-cruiser 규칙 | kino | 영역이 커진 결과다. oqa 규모에서 시작한다 |
 | <a id="not-adopted-r03"></a>telemetry package, ClickHouse, 파일 서버, Postgres | oqa | 해당 없음 |
 | <a id="not-adopted-r04"></a>XState actor, `@effect/atom-react` | sprix | 편집기 수명주기가 없다 `[INFERENCE]` |
-| <a id="not-adopted-r05"></a>`@vivid/ui` | kino, oqa | 4.11 |
+| <a id="not-adopted-r05"></a>`@vivid/ui` | kino, oqa | 사내 배포판은 공개 CI에서 설치할 수 없다. 공개 `@journeykit/vivid-ui`가 나오면 설치한다(ADR 0011). |
 | <a id="not-adopted-r06"></a>Saga, bridge module, composite, registry, tracer | effectrum | v1에 module 둘을 함께 바꾸는 쓰기가 없고, module이 일곱 개다 |
 | <a id="not-adopted-r07"></a>사람 전용 command와 위임 기록 | kino | 감독과 agent 승인 흐름이 없다 |
 | <a id="not-adopted-r08"></a>연체, 감점, 연속 기록, 자동 이월, 행동 추천 | 다른 제품들 | 비공개 자료 `00-synthesis` 4절 |
@@ -702,7 +702,7 @@
 | <a id="rejected-opt-r22"></a>GitHub fine-grained personal access token | 안 씀 | journey 개인에 묶이고 만료마다 바꿔야 한다. GitHub 문서가 오래 가는 연동에는 App을 권한다. 둘을 함께 받는 fallback은 두지 않는다 | App 설치가 저장소 정책에 막힌다 |
 | <a id="rejected-opt-r23"></a>GitHub webhook으로 상태 받기 | 지금은 안 씀 | endpoint와 secret이 하나씩 는다. 목록을 열 때 읽으면 된다 | 제보 상태를 즉시 알려야 한다 |
 | <a id="rejected-opt-r24"></a>TanStack Query의 mutation 저장을 쓰기 대기열로 | 안 씀 | 저장이 persister의 주기에 달려 "쓰고 나서 받았다"를 지키기 어렵다 `[기억]` | — |
-| <a id="rejected-opt-r25"></a>`@vivid/ui` | 안 씀 | 비공개 git 의존, workbench용(팀 관례 조사(비공개 자료)의 프런트 상속 항목) | 종이 감성의 theme이 vivid-ui에 생긴다 |
+| <a id="rejected-opt-r25"></a>`@vivid/ui` | 사내 배포판 미설치 | 공개 CI에서 사내 npm에 접근할 수 없다(ADR 0011). | `@journeykit/vivid-ui` 공개 발행 후 설치하고 공개 CI에서 확인한다(D141). |
 | <a id="rejected-opt-r26"></a>trace 내보내기 | 안 씀 | 2026-12-01부터 로그와 수집 한도를 나눠 쓴다. URL에 자격 증명이 섞일 수 있다 | 로그만으로 원인을 못 찾는 장애가 난다 |
 | <a id="rejected-opt-r27"></a>제3자 plugin, 런타임 plugin 로딩과 격리 | 안 씀 | journey의 말은 "자체 플러그인들을 골라서 셋업"이다. 고르는 일은 build 때 끝나고 배포가 하나다 | 남이 만든 plugin을 실어야 한다 |
 | <a id="rejected-opt-r28"></a>optional service 조회로 꺼진 plugin을 견디기 | 안 씀 | effectrum이 module 코드에서 금한다(`effectrum/docs/design/module.md`). "없을 때"의 가지가 코드 곳곳에 생긴다. slot으로 한다 | — |

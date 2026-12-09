@@ -73,7 +73,7 @@ export function DoneScene({
         if (event.key === "Escape") leave(onClose);
       }}
       className={cn(
-        "absolute inset-0 z-40 flex items-center justify-center bg-background px-page",
+        "absolute inset-0 z-40 flex items-center justify-center bg-background px-margin",
         leaving && "pointer-events-none",
       )}
     >

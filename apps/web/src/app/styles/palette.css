@@ -8,6 +8,13 @@
 :root {
   --white: oklch(1 0 0);
 
+  /* Google sign-in mark, expressed in OKLCH from the specified sRGB colours. */
+  --google-blue: oklch(0.6303861505 0.1800273582 259.95600246);
+  --google-red: oklch(0.6257308417 0.2058410678 29.07725983);
+  --google-yellow: oklch(0.830437537 0.1698101529 83.99272285);
+  --google-green: oklch(0.6475493001 0.1602772111 148.49546091);
+  --google-disc: var(--white);
+
   /* green: the brand */
   --green-50: oklch(0.975 0.022 135);
   --green-100: oklch(0.945 0.05 135);

@@ -237,10 +237,10 @@ export function PlacePane({
   if (ids.length === 0)
     return (
       <div data-slot="place-pane" className="flex flex-1 flex-col pb-6">
-        <div className="flex min-h-14 items-center px-page">
+        <div className="flex min-h-14 items-center px-margin">
           <h2 className="font-sans text-title">{m.plan_sheet_title()}</h2>
         </div>
-        <div className="flex flex-col gap-3 px-page pt-2">
+        <div className="flex flex-col gap-3 px-margin pt-2">
           {/* nothing is in hand: the column says what it waits for (C-630) */}
           <p className="text-body text-muted-foreground">{m.plan_place_pick()}</p>
           <PlaceBody

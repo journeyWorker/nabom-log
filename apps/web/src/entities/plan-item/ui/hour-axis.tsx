@@ -118,7 +118,7 @@ export function HourAxis({
           {/* the hour's soft band, drawn inside the hour (2px off its top and bottom): the hour keeps its 56px, so no place and no px of the axis moves */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-y-0.5 right-page left-14 rounded-control bg-tile transition-colors duration-instant group-active:bg-tile-pressed motion-reduce:transition-none"
+            className="pointer-events-none absolute inset-y-0.5 right-margin left-14 rounded-control bg-tile transition-colors duration-instant group-active:bg-tile-pressed motion-reduce:transition-none"
           />
           <span
             aria-hidden
@@ -130,7 +130,7 @@ export function HourAxis({
           <span
             aria-hidden
             className={cx(
-              "pointer-events-none absolute inset-y-0.5 right-page left-14 flex items-center justify-center gap-1 rounded-control text-label text-muted-foreground transition-opacity duration-75 motion-reduce:transition-none",
+              "pointer-events-none absolute inset-y-0.5 right-margin left-14 flex items-center justify-center gap-1 rounded-control text-label text-muted-foreground transition-opacity duration-75 motion-reduce:transition-none",
               hour === hint ? "opacity-100" : "opacity-0",
             )}
           >

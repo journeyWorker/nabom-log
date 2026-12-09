@@ -178,7 +178,7 @@ export function PlaceAxis({
         onOver={place.onOver}
         onPress={(hour) => onPress(place.slotAt(hour))}
       >
-        <ul className="absolute inset-y-0 right-page left-14">
+        <ul className="absolute inset-y-0 right-margin left-14">
           {clusters.flatMap((cluster) =>
             cluster.placed.map(({ block, col, cols }) =>
               block.entry.key === placed ? (
@@ -209,7 +209,7 @@ export function PlaceAxis({
           )}
         </ul>
         {outline !== undefined && (
-          <div className="absolute inset-y-0 right-page left-14">
+          <div className="absolute inset-y-0 right-margin left-14">
             <DropGhost
               start={outline.start}
               end={outline.end}

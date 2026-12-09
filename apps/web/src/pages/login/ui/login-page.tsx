@@ -44,7 +44,7 @@ export function LoginPage({
     <main
       data-reason={reason}
       className={cx(
-        "relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-page py-10",
+        "relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 px-margin py-10",
         QaLogin !== undefined && "pb-72",
       )}
     >
@@ -79,7 +79,7 @@ export function LoginPage({
       </Card>
       {/* the dev build's test accounts hang from the foot of the screen on a room kept for them (`pb-72`) and take no height of the centered column, so the title, the picture and the button keep their place while they load */}
       {QaLogin !== undefined && (
-        <div className="absolute inset-x-page bottom-0 pb-10">
+        <div className="absolute inset-x-margin bottom-0 pb-10">
           <Suspense fallback={null}>
             <QaLogin redirect={redirect} />
           </Suspense>

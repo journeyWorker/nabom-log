@@ -15,9 +15,8 @@ export const SPRINGS = {
 
 /**
  * The lengths (seconds) that script takes as numbers (`motion`, and Web Animations, which the compositor plays), and the
- * curves below, which are `--transition-duration-*` and `--ease-*` of `app/styles/tokens.css` (a test holds the two
- * together). `arrive` is script's only: how long a row that was put on the day stays lit (`useFollowPlaced`), a length to
- * be read and not a transition.
+ * curves below. The UI token lint compares them with the duration and vivid motion roles in `app/styles/tokens.css`.
+ * `arrive` is script-only: how long a row placed on the day stays lit (`useFollowPlaced`).
  */
 export const DURATIONS = { instant: 0.1, fast: 0.15, base: 0.2, arrive: 1.6 } as const;
 export const EASES = { enter: [0.2, 0, 0, 1], exit: [0.4, 0, 1, 1] } as const;

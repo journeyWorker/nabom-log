@@ -167,10 +167,16 @@ describe("the test sign-in of the dev Worker", () => {
     expect((await post(runs, { runId, personas: ["empty", "ttottungi"] })).status).toBe(201);
     expect((await post("/api/qa/login", { persona: "empty" })).status).toBe(400);
     expect((await post("/api/qa/reset", { persona: "empty" })).ok).toBe(false);
-    expect((await login("no-run", "empty")).status).toBe(404);
-    expect((await login(runId, "journey")).status).toBe(404);
+    const missing = await login("no-run", "empty");
+    expect(missing.status).toBe(404);
+    expect(await missing.json()).toEqual({ error: "QA_PERSONA_NOT_FOUND" });
+    const unselected = await login(runId, "journey");
+    expect(unselected.status).toBe(404);
+    expect(await unselected.json()).toEqual({ error: "QA_PERSONA_NOT_SELECTED" });
+    expect(cookieOf(unselected)).toBe("");
     const before = await login(runId, "empty");
     expect(before.status).toBe(409);
+    expect(await before.json()).toEqual({ error: "QA_PERSONA_NOT_READY" });
     expect(cookieOf(before)).toBe("");
     expect(
       await api.db
@@ -186,7 +192,10 @@ describe("the test sign-in of the dev Worker", () => {
     expect((await finish(runId, "empty", tt)).status).toBe(403);
     expect((await finish(runId, "ttottungi", tt, false)).status).toBe(204);
     expect((await finish(runId, "ttottungi", tt)).status).toBe(409);
-    expect((await login(runId, "ttottungi")).status).toBe(409);
+    const failed = await login(runId, "ttottungi");
+    expect(failed.status).toBe(409);
+    expect(await failed.json()).toEqual({ error: "QA_PERSONA_FAILED" });
+    expect(cookieOf(failed)).toBe("");
     expect((await finish(runId, "empty", cookie)).status).toBe(204);
     expect((await login(runId, "empty")).status).toBe(200);
   });

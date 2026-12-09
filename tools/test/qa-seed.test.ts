@@ -115,6 +115,7 @@ test("account.qa-run.05 — the seed reports the registered addresses and fills 
 
 test("account.qa-run.06 — one refused write keeps that persona unready and fails the run", async () => {
   let writes = 0;
+  const message = `seed write refused\n${"x".repeat(200)}`;
   const broken = await startApi({
     qa: true,
     intercept(request) {
@@ -123,7 +124,7 @@ test("account.qa-run.06 — one refused write keeps that persona unready and fai
         new URL(request.url).pathname.startsWith("/v1/") &&
         ++writes === 2
       )
-        return new Response("seed write refused", { status: 409 });
+        return Response.json({ error: { code: "SEED_WRITE_REFUSED", message } }, { status: 409 });
       return undefined;
     },
   });
@@ -132,6 +133,8 @@ test("account.qa-run.06 — one refused write keeps that persona unready and fai
     expect(ran.status).not.toBe(0);
     expect(ran.stdout).toContain("ttottungi: qa-ttottungi+failed@qa.nabom.test 실패");
     expect(ran.stdout).toContain("empty: qa-empty+failed@qa.nabom.test 준비됨");
+    const diagnostic = ran.stderr.split("409 (SEED_WRITE_REFUSED): ")[1]?.split("\n")[0];
+    expect(diagnostic).toBe(message.replace("\n", " ").slice(0, 160));
     expect(await login("failed", "ttottungi", 409, broken.url)).toBe("");
     const ready = await login("failed", "empty", 200, broken.url);
     expect(await items(ready, "/v1/routines", {}, broken.url)).toEqual([]);

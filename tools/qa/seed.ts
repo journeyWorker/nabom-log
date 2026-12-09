@@ -95,13 +95,22 @@ const cookieOf = (response: Response): string =>
 const responseFailure = async (response: Response): Promise<string> => {
   // failure-policy: non-JSON error responses still report their HTTP status.
   const body = await response
-    .json<{ error?: string | { code?: unknown } }>()
+    .json<{ error?: string | { code?: unknown; message?: unknown } }>()
     .catch(() => undefined);
   const error = body?.error;
   const code = typeof error === "string" ? error : error?.code;
-  return typeof code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/u.test(code)
-    ? `${response.status} (${code})`
-    : String(response.status);
+  const status =
+    typeof code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/u.test(code)
+      ? `${response.status} (${code})`
+      : String(response.status);
+  const message =
+    typeof error === "object" && typeof error?.message === "string"
+      ? error.message
+          .replace(/[\p{Cc}\s]+/gu, " ")
+          .trim()
+          .slice(0, 160)
+      : "";
+  return message === "" ? status : `${status}: ${message}`;
 };
 
 const send = async (cookie: string, step: Step): Promise<void> => {

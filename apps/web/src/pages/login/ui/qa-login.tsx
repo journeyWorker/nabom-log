@@ -7,7 +7,7 @@ import { afterSignIn } from "../model/after-sign-in.ts";
 const PERSONAS = ["ttottungi", "journey", "empty"] as const;
 type Persona = (typeof PERSONAS)[number];
 
-type Issue = "invalid" | "not-found" | "not-ready" | "unavailable";
+type Issue = "invalid" | "not-found" | "not-selected" | "not-ready" | "seed-failed" | "unavailable";
 
 const enter = async (
   runId: string,
@@ -22,8 +22,21 @@ const enter = async (
     credentials: "same-origin",
   });
   if (response.status === 400) return "invalid";
-  if (response.status === 404) return "not-found";
-  if (response.status === 409) return "not-ready";
+  if (response.status === 404 || response.status === 409) {
+    const body: unknown = await response.json();
+    const code =
+      typeof body === "object" && body !== null && "error" in body ? body.error : undefined;
+    switch (code) {
+      case "QA_PERSONA_NOT_FOUND":
+        return "not-found";
+      case "QA_PERSONA_NOT_SELECTED":
+        return "not-selected";
+      case "QA_PERSONA_NOT_READY":
+        return "not-ready";
+      case "QA_PERSONA_FAILED":
+        return "seed-failed";
+    }
+  }
   if (!response.ok) return "unavailable";
   window.location.assign(afterSignIn(redirect));
   return undefined;
@@ -49,8 +62,14 @@ export function QaLogin({ redirect }: { readonly redirect?: string | undefined }
     case "not-found":
       help = m.qa_not_found();
       break;
+    case "not-selected":
+      help = m.qa_not_selected();
+      break;
     case "not-ready":
       help = m.qa_not_ready();
+      break;
+    case "seed-failed":
+      help = m.qa_seed_failed();
       break;
     case "unavailable":
       help = m.qa_failed();

@@ -2,12 +2,15 @@ type State = "selected" | "joining" | "joined" | "ready" | "failed";
 
 /** All writes stay in the dev D1. Reservations survive even when no account could be made. */
 export const qaRuns = (db: D1Database) => {
-  const stateOf = async (runId: string, persona: string): Promise<State | undefined> =>
+  // One lookup: no run is undefined; an existing run that did not select the persona has a null state.
+  const stateOf = async (runId: string, persona: string): Promise<State | null | undefined> =>
     (
       await db
-        .prepare("SELECT state FROM qa_run_personas WHERE run_id = ? AND persona = ?")
-        .bind(runId, persona)
-        .first<{ state: State }>()
+        .prepare(
+          "SELECT p.state FROM qa_runs AS r LEFT JOIN qa_run_personas AS p ON p.run_id = r.id AND p.persona = ? WHERE r.id = ?",
+        )
+        .bind(persona, runId)
+        .first<{ state: State | null }>()
     )?.state;
 
   return {

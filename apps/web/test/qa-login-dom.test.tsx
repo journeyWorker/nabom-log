@@ -24,8 +24,10 @@ test("account.qa-run.03 — an opening address prefills the dev login without su
 test.each([
   [404, "QA_PERSONA_NOT_FOUND", "시드한 계정이 없어요. run id를 확인해 주세요."],
   [409, "QA_PERSONA_NOT_READY", "시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요."],
+  [404, "QA_PERSONA_NOT_SELECTED", "고르지 않은 계정이에요. 다른 계정을 골라 주세요."],
+  [409, "QA_PERSONA_FAILED", "시드를 마치지 못했어요. 새 run id로 시작해 주세요."],
 ] as const)(
-  "account.qa-run.04 — %i shows its own guidance without clearing the field",
+  "account.qa-run.04 — %i %s shows its own guidance without clearing the field",
   async (status, code, message) => {
     const response = Promise.withResolvers<Response>();
     const fetch = vi.spyOn(globalThis, "fetch").mockReturnValue(response.promise);

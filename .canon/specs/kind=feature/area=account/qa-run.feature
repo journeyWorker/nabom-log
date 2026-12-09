@@ -42,7 +42,8 @@ Feature: account qa-run
     When QA 로그인 또는 옛 재설정 요청을 보낸다
     Then 계정과 세션을 만들지 않는다
     And id가 비었거나 요청 중이면 페르소나 버튼을 누를 수 없다
-    And 계정 없음과 시드 미완료는 다른 안내를 표시하고 입력한 id를 유지한다
+    And 없는 run, 고르지 않은 계정, 진행 중인 시드와 끝내지 못한 시드는 다른 안내를 표시한다
+    And 끝내지 못한 시드는 새 run id로 시작하라고 안내하고 입력한 id는 유지한다
     And 안내가 뜨거나 사라져도 고정된 두 줄 자리와 조작 요소의 위치가 바뀌지 않는다
 
   # canon: {"schema":1,"at":"2026-12-09T07:00:46Z","actor":{"agent_id":"QaRunEmail","role":"implementer"}}
@@ -63,6 +64,8 @@ Feature: account qa-run
     Given dev 계정이 가입했으나 시드 쓰기를 거절했거나 준비 결과를 아직 받지 않았다
     When 그 페르소나로 화면 로그인을 요청한다
     Then 로그인할 수 없고 쓰기를 거절한 시드 도구는 0이 아닌 코드로 끝난다
+    And 시드 도구는 서버 오류 코드와 제한된 설명을 출력한다
+    And 인증 서비스의 거절 상태는 dev 로그에서 확인할 수 있고 응답에는 공개 오류 코드만 담긴다
 
   # canon: {"schema":1,"at":"2026-12-09T07:00:52Z","actor":{"agent_id":"QaRunEmail","role":"implementer"}}
   @subject:account

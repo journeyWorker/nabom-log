@@ -5,6 +5,8 @@
   "qa_run_invalid": "영문, 숫자, -로 1~32자를 적어 주세요.",
   "qa_not_found": "시드한 계정이 없어요. run id를 확인해 주세요.",
   "qa_not_ready": "시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요.",
+  "qa_not_selected": "고르지 않은 계정이에요. 다른 계정을 골라 주세요.",
+  "qa_seed_failed": "시드를 마치지 못했어요. 새 run id로 시작해 주세요.",
   "qa_ttottungi": "또뚱이 (3주치 기록)",
   "qa_journey": "승상 (운영자)",
   "qa_empty": "빈 계정 (처음 쓰는 사람)",

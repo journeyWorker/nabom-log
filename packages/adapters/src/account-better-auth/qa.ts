@@ -125,10 +125,12 @@ export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure)
       email.endsWith(`@${QA_DOMAIN}`) &&
       (await runs.hasOperator(email)),
     join: async (runId: string, persona: QaPersonaKey, headers: Headers): Promise<Response> => {
-      if (!(await runs.claim(runId, persona)))
-        return (await runs.stateOf(runId, persona)) === undefined
-          ? qaJson(404, { error: "QA_PERSONA_NOT_FOUND" })
-          : qaJson(409, { error: "QA_PERSONA_ALREADY_STARTED" });
+      if (!(await runs.claim(runId, persona))) {
+        const state = await runs.stateOf(runId, persona);
+        if (state === undefined) return qaJson(404, { error: "QA_PERSONA_NOT_FOUND" });
+        if (state === null) return qaJson(404, { error: "QA_PERSONA_NOT_SELECTED" });
+        return qaJson(409, { error: "QA_PERSONA_ALREADY_STARTED" });
+      }
       const email = emailOf(runId, persona);
       let joined = false;
       try {
@@ -190,6 +192,8 @@ export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure)
     login: async (runId: string, persona: QaPersonaKey, headers: Headers): Promise<Response> => {
       const state = await runs.stateOf(runId, persona);
       if (state === undefined) return qaJson(404, { error: "QA_PERSONA_NOT_FOUND" });
+      if (state === null) return qaJson(404, { error: "QA_PERSONA_NOT_SELECTED" });
+      if (state === "failed") return qaJson(409, { error: "QA_PERSONA_FAILED" });
       if (state !== "ready") return qaJson(409, { error: "QA_PERSONA_NOT_READY" });
       const signedIn = await signIn(emailOf(runId, persona), headers);
       return signedIn.ok ? qaJson(200, { ok: true }, signedIn) : rejected("sign-in", signedIn);

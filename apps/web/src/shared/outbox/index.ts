@@ -25,7 +25,6 @@ export {
 export {
   compact,
   enqueue,
-  enqueuePhotos,
   flush,
   photoIdOf,
   sendDirect,
@@ -33,6 +32,13 @@ export {
   type FlushStop,
   type Sent,
 } from "./outbox.ts";
+export {
+  pickPhotoIntake,
+  resumePhotoIntake,
+  type PhotoIntakeFailure,
+  type PhotoIntakeResult,
+  type PhotoRetry,
+} from "./photo-intake.ts";
 export {
   clearDraft,
   keepSessionDraft,

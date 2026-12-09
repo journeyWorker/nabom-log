@@ -45,17 +45,28 @@ scenario(
     goOffline();
     const { queryClient } = await import("~/app/query-client.ts");
     await openApp("/settings");
-    const { enqueuePhotos } = await import("~/shared/outbox/index.ts");
+    const { deviceStore } = await import("~/shared/outbox/db.ts");
+    const { enqueueReducedPhoto } = await import("~/shared/outbox/outbox.ts");
+    const store = deviceStore(SEED_OWNER);
     const day = todayOf();
-    const keep = (ids: ReadonlyArray<string>) =>
-      enqueuePhotos(
-        SEED_OWNER,
-        ids.map((id) => ({
+    const keep = async (ids: ReadonlyArray<string>) => {
+      for (const id of ids) {
+        const image = jpeg(2000);
+        const original = {
+          id,
           input: { id, day, today: day },
-          files: { image: jpeg(2000), thumbnail: jpeg(500) },
-        })),
-        5000,
-      );
+          file: { data: await image.arrayBuffer(), type: image.type },
+        };
+        await store.photoIntake.add(original);
+        await enqueueReducedPhoto(
+          store,
+          SEED_OWNER,
+          original,
+          { image, thumbnail: jpeg(500) },
+          5000,
+        );
+      }
+    };
     const Tiles = await tilesOf();
     const made = vi.fn((_blob: Blob) => `blob:tile-${made.mock.calls.length}`);
     URL.createObjectURL = made as unknown as typeof URL.createObjectURL;

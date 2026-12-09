@@ -112,8 +112,19 @@ Feature: app photo
   @case:failure
   @flow:photo-upload-batch.F1
   @app.photo.11
-  Scenario: 사진 네 장 중 두 장을 줄인 뒤 다른 날로 가면 줄인 두 장만 고른 날에 붙는다
-    Given 한 날에서 고른 사진 네 장 중 두 장을 줄였다
-    When 나머지 사진을 줄이는 중에 다른 날로 간다
-    Then 줄인 두 장은 처음 고른 날에 한 번씩 붙는다
-    And 다른 날에는 붙지 않는다
+  Scenario: 사진을 고른 직후 다른 날로 가도 모두 처음 고른 날에 붙는다
+    Given 한 날에서 사진 네 장을 골랐다
+    When 사진이 다 줄어들기 전에 다른 날로 간다
+    Then 네 장 모두 처음 고른 날에 한 번씩 붙는다
+    And 이동한 날에는 붙지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-09T14:47:07Z","actor":{"agent_id":"uppy-migrate","role":"implementer","session_id":"uppy-migrate"}}
+  @subject:record
+  @case:failure
+  @flow:photo-upload-batch.F1
+  @app.photo.12
+  Scenario: 날짜를 떠난 뒤 읽을 수 없는 사진은 안내하고 나머지는 고른 날에 붙인다
+    Given 한 날에서 열 수 없는 사진과 열 수 있는 사진을 함께 골랐다
+    When 줄이기가 끝나기 전에 다른 날로 간다
+    Then 사진을 올리지 못했다는 안내를 지금 보고 있는 화면에서 확인한다
+    And 열 수 있는 사진만 처음 고른 날에 붙는다

@@ -121,13 +121,24 @@ const readLists = (owner: string) => {
 };
 
 /**
- * How many records of this person the device would lose with its store, counted as the list of records counts them
- * (`/rejected`): the writes still to go and the writes the server refused. A photo waiting to go is the write that
- * attaches it, so it is one record there and one here. Drafts are not records.
+ * How many records this person would lose with the store. Count each photo once whether it still has original bytes
+ * or is ready to attach. Drafts are not records.
  */
 export const countLeftOnDevice = async (owner: string): Promise<number> => {
-  const [pending, rejected] = await readLists(owner);
-  return recordsOf(pending) + rejected.length;
+  const store = deviceStore(owner);
+  const [pending, rejected, originals] = await store.transaction(
+    "r",
+    store.outbox,
+    store.rejected,
+    store.photoIntake,
+    () =>
+      Promise.all([
+        store.outbox.where("owner").equals(owner).sortBy("seq"),
+        store.rejected.where("owner").equals(owner).count(),
+        store.photoIntake.count(),
+      ]),
+  );
+  return recordsOf(pending) + rejected + originals;
 };
 
 /**

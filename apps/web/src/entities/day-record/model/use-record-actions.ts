@@ -6,7 +6,6 @@
 import { useMemo } from "react";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
-import type { ReducedPhoto } from "~/shared/lib/image/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 
 export interface RecordActions {
@@ -28,15 +27,13 @@ export interface RecordActions {
   readonly deleteEmotion: (id: string) => Promise<boolean>;
   /** All the emotions of the list, hidden ones too, in the new order. */
   readonly reorderEmotions: (order: ReadonlyArray<string>) => Promise<boolean>;
-  /** Keeps both JPEGs and the attach row in one transaction. */
-  readonly keepPhoto: (day: LocalDate, files: ReducedPhoto) => Promise<string | undefined>;
   readonly detachPhoto: (photoId: string) => Promise<boolean>;
   /** Puts a photo that was taken off back on its day, as the toast's 되돌리기 does. */
   readonly attachPhoto: (photoId: string, day: LocalDate) => Promise<boolean>;
 }
 
 export const useRecordActions = (): RecordActions => {
-  const { write, keepPhoto } = useSync();
+  const { write } = useSync();
   return useMemo(
     () => ({
       chooseMood: (day, emotionId) => write("days.mood", { id: day, emotionId, today: todayOf() }),
@@ -50,13 +47,9 @@ export const useRecordActions = (): RecordActions => {
       showEmotion: (id) => write("emotions.show", { id, today: todayOf() }),
       deleteEmotion: (id) => write("emotions.delete", { id, today: todayOf() }),
       reorderEmotions: (order) => write("emotions.reorder", { order, today: todayOf() }),
-      keepPhoto: async (day, files) => {
-        const id = newId("pho");
-        return (await keepPhoto({ id, day, today: todayOf() }, files)) ? id : undefined;
-      },
       detachPhoto: (photoId) => write("photos.detach", { id: photoId, today: todayOf() }),
       attachPhoto: (photoId, day) => write("photos.attach", { id: photoId, day, today: todayOf() }),
     }),
-    [write, keepPhoto],
+    [write],
   );
 };

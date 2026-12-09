@@ -14,6 +14,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -22,22 +23,25 @@ import {
 import { lastViewer, useViewer } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/errors.ts";
 import { type WriteInput, type WriteName } from "~/shared/api/index.ts";
-import type { ReducedPhoto } from "~/shared/lib/image/index.ts";
+import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import {
   compact,
   enqueue,
-  enqueuePhotos,
   flush,
   holdApplied,
   onAppliedElsewhere,
   openStoreOf,
+  pickPhotoIntake,
   releaseApplied,
+  resumePhotoIntake,
   StoreClosed,
   StoreSilent,
   type FlushStop,
+  type PhotoIntakeResult,
+  type PhotoRetry,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { onUpdateHeld } from "~/shared/pwa/index.ts";
+import { holdWhile, onUpdateHeld } from "~/shared/pwa/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { tellPersonMove } from "~/shared/ui/motion/index.ts";
 import { reportDeviceWriteFailure, trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
@@ -57,8 +61,12 @@ interface Sync {
     input: WriteInput<Name>,
     key?: string,
   ) => Promise<boolean>;
-  /** Persists one reduced photo. The picker wakes the sender at the end of the selection. */
-  readonly keepPhoto: (input: WriteInput<"photos.attach">, files: ReducedPhoto) => Promise<boolean>;
+  /** Starts the provider reads in this event. Storage and reduction belong to the signed-in account. */
+  readonly pickPhotos: (
+    day: LocalDate,
+    files: ReadonlyArray<File | PhotoRetry>,
+    shown: (result: PhotoIntakeResult) => boolean,
+  ) => void;
   /** Sends what waits on the device now (a record was put back among the waiting ones by `다시 보내기`). */
   readonly sendNow: () => void;
   /**
@@ -113,6 +121,7 @@ export function SyncProvider({
   const refreshing = useRef<Promise<void>>(Promise.resolve());
   /* since when another window has been sending this person's writes with this one not having its turn */
   const busySince = useRef<number | undefined>(undefined);
+  const photoScope = useRef<AbortController | null>(null);
 
   /* what the server applied is drawn for the person who made it: another person, or nobody, has none of it. What was kept
      for the person is not let go when this is drawn again for them: the page brought it back from the device (`persist.ts`) */
@@ -296,13 +305,77 @@ export function SyncProvider({
     },
     [keepWrite, run],
   );
-  const keepPhoto = useCallback<Sync["keepPhoto"]>(
-    (input, files) =>
-      keepWrite("photos.attach", async (owner) => {
-        await enqueuePhotos(owner, [{ input, files }], STORE_ANSWER_MS);
-        trackWrite("photos.attach", input);
-      }),
-    [keepWrite],
+  const afterPhotos = useCallback(
+    async (
+      signal: AbortSignal,
+      work: (outcome: (result: PhotoIntakeResult) => void) => Promise<void>,
+      shown?: (result: PhotoIntakeResult) => boolean,
+    ): Promise<void> => {
+      let kept = false;
+      let missed = 0;
+      try {
+        await work((result) => {
+          if ("input" in result) {
+            kept = true;
+            trackWrite("photos.attach", result.input);
+          }
+          if (!shown?.(result) && "why" in result) missed += 1;
+        });
+      } finally {
+        if (!signal.aborted && owner !== undefined && openStoreOf(owner) !== undefined) {
+          if (missed > 0) showToast({ message: m.record_photo_reduce_failed({ count: missed }) });
+          if (kept) {
+            // A running flush may have read an empty queue just before the final intake transaction committed.
+            const active = running.current;
+            if (active === undefined) void run();
+            else
+              void active.then((stop) => {
+                if (stop === "idle" && !signal.aborted) void run();
+              });
+          }
+        }
+      }
+    },
+    [owner, run],
+  );
+  const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
+    void holdWhile(
+      afterPhotos(signal, (outcome) => resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome)),
+    );
+  });
+  useEffect(() => {
+    if (owner === undefined) return;
+    const scope = new AbortController();
+    photoScope.current = scope;
+    resumePhotos(owner, scope.signal);
+    return () => {
+      photoScope.current = null;
+      scope.abort();
+    };
+  }, [owner]);
+  const pickPhotos = useCallback<Sync["pickPhotos"]>(
+    (day, files, shown) => {
+      const signal = photoScope.current?.signal;
+      if (owner === undefined || signal === undefined) return;
+      tellPersonMove();
+      void onWrite("photos.attach");
+      void holdWhile(
+        afterPhotos(
+          signal,
+          (outcome) =>
+            pickPhotoIntake(
+              owner,
+              { day, today: todayOf() },
+              files,
+              STORE_ANSWER_MS,
+              signal,
+              outcome,
+            ),
+          shown,
+        ),
+      );
+    },
+    [owner, onWrite, afterPhotos],
   );
 
   const sendNow = useCallback(() => void run(), [run]);
@@ -311,8 +384,8 @@ export function SyncProvider({
     [flushOnce],
   );
   const value = useMemo(
-    () => ({ write, keepPhoto, sendNow, sendAll, unsupported }),
-    [write, keepPhoto, sendNow, sendAll, unsupported],
+    () => ({ write, pickPhotos, sendNow, sendAll, unsupported }),
+    [write, pickPhotos, sendNow, sendAll, unsupported],
   );
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;
 }

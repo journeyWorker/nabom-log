@@ -3,7 +3,6 @@
  * The file transfers for consecutive photo rows can overlap. Their attach commands still run in order, with the
  * same account checks and idempotency keys as other writes. Files stay until the attach is applied or discarded.
  */
-import type { Transaction } from "dexie";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
 import { send } from "../api/call.ts";
@@ -18,10 +17,12 @@ import {
   type NabomDb,
   type OutboxRow,
   type PhotoRow,
+  type PhotoIntakeRow,
 } from "./db.ts";
 import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, noteWaiting } from "./hooks.ts";
+import { keepWithin } from "./keep-within.ts";
 import { transferPhoto } from "./photo-transfer.ts";
 import { photoBytes, type PhotoFiles } from "./photos.ts";
 import type { AppliedWrite } from "./settling.ts";
@@ -116,47 +117,6 @@ export const compact = async (owner: string): Promise<void> => {
   for (const row of taken) noteLeft(row);
 };
 
-/** A store that did not answer in time must not keep a write it was too late to acknowledge. */
-const keepWithin = async <Kept>(
-  owner: string,
-  within: number | undefined,
-  write: (withinTransaction: (own: Transaction) => Promise<Kept>) => Promise<Kept>,
-  keep: () => Promise<Kept>,
-): Promise<Kept> => {
-  let transaction: Transaction | undefined;
-  let givenUp = false;
-  const { promise: silent, reject } = Promise.withResolvers<never>();
-  const keeping = write((own) => {
-    transaction = own;
-    if (givenUp) {
-      own.abort();
-      throw new StoreSilent(owner);
-    }
-    return keep();
-  });
-  const timer =
-    within === undefined
-      ? undefined
-      : setTimeout(() => {
-          givenUp = true;
-          try {
-            transaction?.abort();
-          } catch {
-            // the store is already committing the row: it is kept, and `keeping` says so
-            givenUp = false;
-            return;
-          }
-          reject(new StoreSilent(owner));
-        }, within);
-  try {
-    return await Promise.race([keeping, silent]);
-  } catch (error) {
-    throw givenUp ? new StoreSilent(owner) : error;
-  } finally {
-    clearTimeout(timer);
-  }
-};
-
 /** `key` is given when the write was already sent once: a retry carries the same key. */
 export const enqueue = async <Name extends WriteName>(
   owner: string,
@@ -184,30 +144,33 @@ export const enqueue = async <Name extends WriteName>(
   return kept;
 };
 
-/** A pick becomes visible only after both JPEGs and the attach row for each accepted photo are durable. */
-export const enqueuePhotos = async (
+/** Replace a saved original with its two JPEGs and the attach command in one transaction. */
+export const enqueueReducedPhoto = async (
+  store: NabomDb,
   owner: string,
-  batch: ReadonlyArray<{ readonly input: WriteInput<"photos.attach">; readonly files: PhotoFiles }>,
+  original: PhotoIntakeRow,
+  files: PhotoFiles,
   within: number,
-): Promise<void> => {
-  const store = deviceStore(owner);
+): Promise<boolean> => {
+  const { id, input } = original;
   const createdAt = Date.now();
-  const photos: PhotoRow[] = [];
-  const rows: OutboxRow[] = [];
-  for (const { input, files } of batch) {
-    photos.push({ id: input.id, owner, createdAt, ...(await photoBytes(files)) });
-    rows.push({ key: uuidv7(), owner, operation: "photos.attach", input, createdAt });
-  }
-  const keys = await keepWithin(
+  const photo = { id, owner, createdAt, ...(await photoBytes(files)) };
+  const row: OutboxRow = { key: uuidv7(), owner, operation: "photos.attach", input, createdAt };
+  if (openStoreOf(owner) !== store) return false;
+  const seq = await keepWithin(
     owner,
     within,
-    (keep) => store.transaction("rw", store.outbox, store.photos, keep),
+    (keep) => store.transaction("rw", store.outbox, store.photos, store.photoIntake, keep),
     async () => {
-      await store.photos.bulkAdd(photos);
-      return store.outbox.bulkAdd(rows, { allKeys: true });
+      if ((await store.photoIntake.where("id").equals(id).count()) === 0) return undefined;
+      await store.photoIntake.delete(id);
+      await store.photos.add(photo);
+      return store.outbox.add(row);
     },
   );
-  for (const [index, row] of rows.entries()) noteWaiting({ ...row, seq: keys[index] as number });
+  if (seq === undefined) return false;
+  noteWaiting({ ...row, seq });
+  return true;
 };
 
 /** The photo an attach row names; any other row names none. */

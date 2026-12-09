@@ -12,10 +12,10 @@ import { connectStore } from "~/shared/outbox/db.ts";
 
 const OWNER = "usr_version";
 
-/** The database as the first build with a store for each person made it (Dexie's version 1 is the browser's 10), with raw IndexedDB: nothing of the app's code made it. */
-const installedAsShipped = (): Promise<void> => {
+/** A person's database made with raw IndexedDB, without the app declaring its tables. */
+const installedAsShipped = (version: 10 | 20): Promise<void> => {
   const { promise, resolve, reject } = Promise.withResolvers<void>();
-  const asked = indexedDB.open(storeNameOf(OWNER), 10);
+  const asked = indexedDB.open(storeNameOf(OWNER), version);
   asked.onupgradeneeded = () => {
     const db = asked.result;
     const outbox = db.createObjectStore("outbox", { keyPath: "seq", autoIncrement: true });
@@ -26,6 +26,7 @@ const installedAsShipped = (): Promise<void> => {
     const photos = db.createObjectStore("photos", { keyPath: "id" });
     photos.createIndex("owner", "owner");
     db.createObjectStore("drafts", { keyPath: ["owner", "key"] });
+    if (version === 20) db.createObjectStore("photoIntake", { keyPath: "id" });
   };
   asked.onsuccess = () => {
     asked.result.close();
@@ -41,14 +42,14 @@ const versionOnDevice = async (): Promise<number | undefined> =>
 describe("app.offline.30: the version of a person's database", () => {
   test("app.offline.30: a database made as shipped opens, in as many connections as there are windows, with no new version and nothing said by Dexie of its shape", async () => {
     await deleteAllDatabases();
-    await installedAsShipped();
+    await installedAsShipped(20);
     const warned = vi.spyOn(console, "warn");
 
     const windows = [connectStore(OWNER), connectStore(OWNER), connectStore(OWNER)];
     try {
       await Promise.all(windows.map((each) => each.open()));
       for (const each of windows) expect(await each.outbox.count()).toBe(0);
-      expect(await versionOnDevice()).toBe(10);
+      expect(await versionOnDevice()).toBe(20);
       expect(warned.mock.calls.flat().join(" ")).not.toContain("SchemaDiff");
     } finally {
       for (const each of windows) each.close();
@@ -61,9 +62,34 @@ describe("app.offline.30: the version of a person's database", () => {
     const windows = [connectStore(OWNER), connectStore(OWNER), connectStore(OWNER)];
     try {
       await Promise.all(windows.map((each) => each.open()));
-      expect(await versionOnDevice()).toBe(10);
+      expect(await versionOnDevice()).toBe(20);
     } finally {
       for (const each of windows) each.close();
+    }
+  });
+
+  test("app.offline.30: upgrading the first schema preserves waiting writes and opens the photo intake", async () => {
+    await deleteAllDatabases();
+    await installedAsShipped(10);
+    const first = await new Promise<IDBDatabase>((resolve, reject) => {
+      const asked = indexedDB.open(storeNameOf(OWNER));
+      asked.onsuccess = () => resolve(asked.result);
+      asked.onerror = () => reject(asked.error);
+    });
+    await new Promise<void>((resolve, reject) => {
+      const writing = first.transaction("outbox", "readwrite");
+      writing.oncomplete = () => resolve();
+      writing.onerror = () => reject(writing.error);
+      writing.objectStore("outbox").add({ owner: OWNER, key: "waiting" });
+    });
+    first.close();
+    const store = connectStore(OWNER);
+    try {
+      expect(await store.outbox.get(1)).toMatchObject({ owner: OWNER, key: "waiting" });
+      expect(await store.photoIntake.count()).toBe(0);
+      expect(await versionOnDevice()).toBe(20);
+    } finally {
+      store.close();
     }
   });
 });

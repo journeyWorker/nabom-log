@@ -33,7 +33,7 @@ journey의 말(2026-11-25): "첨부할 수 있는 이미지 수는 당장은 제
 8. **붙이기와 떼기는 다른 command다.** `POST /v1/photos/{id}/attach`에 `{ day }`, `POST /v1/photos/{id}/detach`. 이때 `record/PhotoAttached`, `record/PhotoRemoved` event가 생긴다. 이 command들은 outbox를 지난다([0008](0008-sync-outbox-pwa.md)). 한 사진은 한 날에만 붙는다.
 9. **읽기는 Worker가 내보낸다.** `GET /v1/photos/{id}/image`와 `GET /v1/photos/{id}/thumbnail`이 session과 주인을 확인한다. R2 bucket은 공개하지 않는다. 응답은 `Cache-Control: private, immutable`이고 service worker가 캐시한다. 그날의 사진과 순간 모음은 `QUERY /v1/photos`에 `{ "where": { "day": … } }`다([0003](0003-one-declaration-three-surfaces.md)).
 10. **메타를 저장하지 않는다.** 위치, 기기, 찍은 시각, 날씨를 저장하지 않는다. 저장하는 것은 id, 날짜, 순서, 크기, SHA-256이다.
-11. **오프라인에서도 줄인 사진을 한 장씩 보관한다.** 기기 DB에 두 JPEG의 바이트와 붙이기 command를 한 트랜잭션으로 담는다. 날짜를 떠나면 아직 줄이지 않은 사진은 취소하고 이미 담은 사진은 고른 날짜에 붙인다. 전송할 때는 연속된 사진을 최대 세 장 묶어 파일 업로드 응답을 기다린 뒤, 성공한 사진의 붙이기 command를 대기열 순서대로 하나씩 보낸다. 파일은 붙이기가 반영될 때 지운다. 다시 보낼 사진은 기기에 남긴다.
+11. **원본 바이트를 줄이기 전에 계정별 기기 DB에 담는다.** 고른 날짜도 함께 저장한다. 다른 날짜나 화면으로 가도 줄이기를 계속하고, 앱을 다시 열면 같은 계정의 남은 파일을 이어서 처리한다. 사진을 다 줄이면 원본을 지우면서 두 JPEG와 붙이기 command를 한 트랜잭션으로 담는다. 연속된 사진은 최대 세 장씩 파일을 전송하고, 묶음의 응답이 끝나면 성공한 사진의 붙이기 command를 순서대로 보낸다. 붙이기가 반영되기 전까지 줄인 파일을 기기에 남긴다.
 12. **정리.** 올렸지만 24시간 안에 붙이지 않은 업로드는 Cron이 지운다.
 13. **제보의 스크린샷도 같은 길을 지난다.** 기기에서 다시 인코딩해 세그먼트를 잘라 내고 서버가 EXIF를 거절한다([0013](0013-feedback-to-github.md)).
 

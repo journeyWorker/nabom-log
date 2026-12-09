@@ -30,6 +30,7 @@ import {
   waitingWrites,
   within,
 } from "./support/dom.tsx";
+import { rowsInTable } from "./support/device-store.ts";
 import { slotButton, slotIsEmpty } from "./support/status.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
@@ -361,36 +362,78 @@ test("app.photo.10: reopening the app restores waiting photos only for the accou
   expect(mockState().record.uploads).toHaveLength(2);
 });
 
-test("app.photo.11: leaving during reduction keeps only the two photos already reduced", async () => {
+test.each([0, 500, 1000])(
+  "app.photo.11: changing days %i ms after the pick keeps all four on the original day",
+  async (delay) => {
+    const day = todayOf();
+    const otherDay = addDays(day, -1);
+    const reduction = Promise.withResolvers<{ image: Blob; thumbnail: Blob }>();
+    reduce.next.mockReturnValue(reduction.promise);
+    await pickOnDiary(
+      [picture("a.jpg"), picture("b.jpg"), picture("c.jpg"), picture("d.jpg")],
+      acceptPhotoUpload,
+    );
+    if (delay > 0) await settle(delay);
+    try {
+      await goTo(`/day/${otherDay}/review`);
+    } finally {
+      reduction.resolve({ image: jpeg(), thumbnail: jpeg() });
+    }
+    await waitFor(() =>
+      expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day, day, day]),
+    );
+    expect(new Set(mockState().record.uploads).size).toBe(4);
+  },
+);
+
+test("app.photo.12: a failure after leaving is announced and the other photo still attaches to the pick day", async () => {
   const day = todayOf();
-  const otherDay = addDays(day, -1);
-  const nextReduction = Promise.withResolvers<void>();
+  const corrupt = Promise.withResolvers<{ image: Blob; thumbnail: Blob }>();
+  reduce.next
+    .mockReturnValueOnce(corrupt.promise)
+    .mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });
+  await pickOnDiary([picture("corrupt.jpg"), picture("camera.jpg")], acceptPhotoUpload);
+  await waitFor(async () => expect(await rowsInTable("photoIntake")).toHaveLength(2));
+  try {
+    await goTo(`/day/${addDays(day, -1)}/review`);
+  } finally {
+    corrupt.reject(new PhotoUnreadable("cannot open", "format"));
+  }
+  expect(await screen.findByText(m.record_photo_reduce_failed({ count: 1 }))).toBeTruthy();
+  await waitFor(() => expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day]));
+  expect(await rowsInTable("photoIntake")).toEqual([]);
+});
+
+test("app.photo.10: restarting mid-reduction restores the originals only for their owner", async () => {
+  const day = todayOf();
+  const began = Promise.withResolvers<void>();
   const reduced = { image: jpeg(), thumbnail: jpeg() };
   reduce.next
-    .mockResolvedValueOnce(reduced)
-    .mockResolvedValueOnce(reduced)
     .mockImplementationOnce(
-      (_file: Blob, signal: AbortSignal) =>
+      (_file, signal: AbortSignal) =>
         new Promise((_resolve, reject) => {
           signal.addEventListener("abort", () => reject(signal.reason), { once: true });
-          nextReduction.resolve();
+          began.resolve();
         }),
-    );
+    )
+    .mockResolvedValue(reduced);
+  await pickOnDiary([picture("a.jpg"), picture("b.jpg")], goOffline);
+  await began.promise;
+  expect(await rowsInTable("photoIntake")).toHaveLength(2);
 
-  await pickOnDiary(
-    [picture("a.jpg"), picture("b.jpg"), picture("c.jpg"), picture("d.jpg")],
-    acceptPhotoUpload,
-  );
-  await nextReduction.promise;
-  try {
-    expect(await waitingWrites()).toHaveLength(2);
-  } finally {
-    await goTo(`/day/${otherDay}/review`);
-  }
+  serverSaysViewerIs({ id: "usr_other", name: "봄이" });
+  await openApp("/day");
+  goOnline();
+  const other = await import("~/shared/outbox/index.ts");
+  await waitFor(() => expect(other.openStoreOf("usr_other")).toBeDefined());
+  expect(await rowsInTable("photoIntake")).toHaveLength(2);
+  expect(mockState().record.uploads).toEqual([]);
 
+  serverBackToMock();
+  acceptPhotoUpload();
+  await openApp("/day");
   await waitFor(() =>
     expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day]),
   );
-  expect(mockState().record.uploads).toHaveLength(2);
-  expect(reduce.next).toHaveBeenCalledTimes(3);
+  expect(await rowsInTable("photoIntake")).toEqual([]);
 });

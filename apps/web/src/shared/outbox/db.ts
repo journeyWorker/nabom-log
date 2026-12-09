@@ -57,7 +57,7 @@ export interface PhotoMeta {
   readonly owner: string;
 }
 
-interface PhotoFileBytes {
+export interface PhotoFileBytes {
   readonly data: ArrayBuffer;
   readonly type: string;
 }
@@ -71,6 +71,13 @@ export interface PhotoRow {
   readonly image: StoredPhotoFile;
   readonly thumbnail: StoredPhotoFile;
   readonly createdAt: number;
+}
+
+/** A picked file before reduction. The destination and original bytes belong to this account. */
+export interface PhotoIntakeRow {
+  readonly id: string;
+  readonly input: { readonly id: string; readonly day: string; readonly today: string };
+  readonly file: PhotoFileBytes;
 }
 
 /**
@@ -91,6 +98,7 @@ export type NabomDb = Dexie & {
   rejected: EntityTable<RejectedRow, "id">;
   queryCache: EntityTable<CacheRow, "key">;
   photos: EntityTable<PhotoRow, "id">;
+  photoIntake: EntityTable<PhotoIntakeRow, "id">;
   drafts: Table<DraftRow, [string, string]>;
 };
 
@@ -117,10 +125,9 @@ let open: Open | undefined;
  * A new connection to the database of `owner` (made if the device has none): whoever asks closes it. The app itself
  * goes through `openDeviceStore`; a move of rows between databases (`legacy-store.ts`) and a test ask for their own.
  *
- * The app never asks the browser for another version of the database: the shape is declared once, as `version(1)`, and
- * a database made so opens as it is. A change of shape is a new `version(…)` here, which is the one thing that asks the
- * windows holding the database to let go (Dexie closes a connection that is asked, and opens it again at the next
- * query); a window that cannot answer, because the browser froze it, would keep every other window waiting behind it.
+ * The app never asks for a version based on the database it finds. Declare each schema change explicitly below so a
+ * store made by this build opens at the same version in every window. Dexie closes connections when asked to upgrade;
+ * a window that cannot answer (for example, a frozen window) would keep every connection behind that request waiting.
  */
 export const connectStore = (owner: string): NabomDb => {
   const store = new Dexie(storeNameOf(owner)) as NabomDb;
@@ -131,6 +138,7 @@ export const connectStore = (owner: string): NabomDb => {
     photos: "id, owner",
     drafts: "[owner+key]",
   });
+  store.version(2).stores({ photoIntake: "id" });
   // another connection (a second tab signing out) deletes this database: this one is let go for good, and the window has
   // no store of that person any more. Dexie's own answer closes it too, but lets the next query open it again, which would
   // make an empty database in the place of the deleted one; its subscribers run last first, so this one runs before it and

@@ -24,4 +24,4 @@ refactor
 
 `package.json`, CI workflow, 사진 읽기 경로, PR 생성과 배포는 범위에 넣지 않는다.
 
-Approved: journey 2026-12-08T15:43:49Z — "그니까 규격을 6시까지 최종안을 다 뽑고 오너 전원이 병렬로 고쳐서 10시까지 끝내." (relayed by orchestrator nabom-owner via buzz) (code tree 60cd8a034dcef6000e11b7e64cef485291fc2121) (brief sha256:6f607e90d10d511c30f9b766ab2a6c65200128830c62cd8e3d84ca92f3a35137)
+Approved: journey 2026-12-09T03:46:33Z — "clean plan review: round 1 approve, no open blocker (review 01M9CE9VYRA9CKMW9RY88047R0)" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01M9CE9VYRA9CKMW9RY88047R0) (code tree 55783d36816cc660df7a32e99855c39ce9597482) (brief sha256:6f607e90d10d511c30f9b766ab2a6c65200128830c62cd8e3d84ca92f3a35137)

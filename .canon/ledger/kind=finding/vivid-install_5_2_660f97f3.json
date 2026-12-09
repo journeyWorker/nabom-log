@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "ReviewVivid",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T11:41:45.195805106Z",
+  "change_id": "vivid-install",
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "disposition": "open",
+  "file_ref": "docs/design/decisions/decisions.json (D142, D141), docs/architecture/architecture.md:799, docs/architecture/architecture-tables.json:3037",
+  "introduced_by": "b5092210d44b13eb0cc0786e8af09f2e5e4e4906",
+  "kind": "finding",
+  "review_id": "01M9D9PZASDQB7VJ1SG7EX06DA",
+  "reviewed_sha": "7c19a253175b47791e238d79d219a26125e14706",
+  "reviewer": "ReviewVivid",
+  "round": 5,
+  "schema": 2,
+  "seq": 2,
+  "severity": "note",
+  "summary": "P3 문서 정합: D142에 #630 선택지에 없는 문장이 있고 이웃 문서가 D142와 어긋난다 (spec fidelity): #630에서 승인된 선택은 \"나봄은 vivid 예외\"이고 내용은 D24·D38·D92 그대로 유지, vivid CLI로 lint만 사용, design 칸은 예외다. D142의 design 칸 제외, CLI 개발 의존성, 웹 유지, 나봄로그 한정은 이와 맞고 승상 원문은 공개 저장소(트리와 .canon 포함)에서 찾을 수 없었다. 그러나 \"CI의 통과 조건으로 삼지 않는다\"와 기각안 \"디자인 lint 지적을 CI 실패 조건으로 사용\"은 #630에 없는 추가 결정이다. 또 D141 본문, architecture.md:799, architecture-tables의 @vivid/ui 행(revisitCondition)은 CI 설치와 0픽셀 확인으로 \"디자인 감사 항목을 닫는다\"고 적어, design 칸을 제외한다는 D142와 ADR 0011 결정 6과 한 문서 묶음 안에서 두 말이 된다. 고침(선택): CI 비차단 문장을 승상에게 확인받거나 D142에서 파생 결정이라고 밝히고, 세 곳의 \"감사 항목을 닫는다\"를 D142에 맞춰 고친다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "ReviewVivid",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T11:41:42.330358459Z",
+  "change_id": "vivid-install",
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "disposition": "open",
+  "file_ref": "docs/design/decisions/decisions.gen.md (전체), AGENTS.md:10",
+  "introduced_by": "b5092210d44b13eb0cc0786e8af09f2e5e4e4906",
+  "kind": "finding",
+  "review_id": "01M9D9PZASDQB7VJ1SG7EX06DA",
+  "reviewed_sha": "7c19a253175b47791e238d79d219a26125e14706",
+  "reviewer": "ReviewVivid",
+  "round": 5,
+  "schema": 2,
+  "seq": 1,
+  "severity": "blocker",
+  "summary": "P1 구조: decisions.gen.md가 저장소가 고정한 pack-docs 3.2.0이 아니라 2.0.0으로 다시 만들어져 표 형식과 앵커가 바뀌고 문서 링크 69곳이 끊긴다 (standards): b5092210의 재생성 결과는 머리가 \"## title\"과 \"## decisions\"이고 열 머리가 영문(id, code, topic, decision, rationale, rejected)이며 앵커가 id=\"decisions-d1\", 첫 열이 소문자 d1이다. main은 \"## 결정 목록\", 한글 열 머리, 앵커 id=\"decision-d1\"이다. docs/design/decisions.md와 docs/design/decisions/README.md가 decisions.gen.md#decision-dN을 69곳 가리키는데 새 파일에는 그 앵커가 0개다(main 141개). 원인: AGENTS.md 10행이 아직 pack-docs@2.0.0을 적고, .agent-packs.lock과 decisions/README.md는 3.2.0이다. finding 4_5 종결 메모도 pack-docs 2.0.0을 적는다. 실측(7c19a253 worktree, bunx @kantoregion/pack-docs@3.2.0 render): 같은 decisions.json에서 main과 5줄만 다른 파일(D24 수정, D141 제목, D142 추가)이 나온다. gen:check와 CI는 이 파일을 검사하지 않아 통과한다. 고침: decisions.gen.md를 3.2.0으로 다시 render해 커밋하고 AGENTS.md 10행을 3.2.0으로 맞춘다. 블래스트 반경: 결정 142건의 읽는 표와 두 문서의 결정 링크 전부.",
+  "worktree_dirty": false
+}

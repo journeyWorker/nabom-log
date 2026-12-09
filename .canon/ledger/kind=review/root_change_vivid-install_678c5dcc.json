@@ -1,0 +1,28 @@
+{
+  "actor": {
+    "agent_id": "ReviewVivid",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T11:41:09.337526613Z",
+  "change_id": "vivid-install",
+  "code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "kind": "review",
+  "pin": "7c19a253175b47791e238d79d219a26125e14706",
+  "pins": {
+    "checks": [],
+    "scenario_digest": "bf262bf47f269aeed6f217098c2e03554f75cecb72bdb96c087c756ba6e81851",
+    "scenario_digest_scope": "brief"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/vivid-install/brief.md"
+  },
+  "review_id": "01M9D9PZASDQB7VJ1SG7EX06DA",
+  "reviewer": "ReviewVivid",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "schema": 2,
+  "worktree_dirty": false
+}

@@ -339,8 +339,8 @@ export function SyncProvider({
     [owner, run],
   );
   const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
-    void holdWhile(
-      afterPhotos(signal, (outcome) => resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome)),
+    void afterPhotos(signal, (outcome) =>
+      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome),
     );
   });
   useEffect(() => {

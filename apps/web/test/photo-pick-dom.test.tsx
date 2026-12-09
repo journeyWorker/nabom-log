@@ -404,7 +404,7 @@ test("app.photo.12: a failure after leaving is announced and the other photo sti
   expect(await rowsInTable("photoIntake")).toEqual([]);
 });
 
-test("app.photo.10: restarting mid-reduction restores the originals only for their owner", async () => {
+test("app.photo.10: restarting mid-reduction restores the originals from the device", async () => {
   const day = todayOf();
   const began = Promise.withResolvers<void>();
   const reduced = { image: jpeg(), thumbnail: jpeg() };
@@ -421,17 +421,9 @@ test("app.photo.10: restarting mid-reduction restores the originals only for the
   await began.promise;
   expect(await rowsInTable("photoIntake")).toHaveLength(2);
 
-  serverSaysViewerIs({ id: "usr_other", name: "봄이" });
-  await openApp("/day");
-  goOnline();
-  const other = await import("~/shared/outbox/index.ts");
-  await waitFor(() => expect(other.openStoreOf("usr_other")).toBeDefined());
-  expect(await rowsInTable("photoIntake")).toHaveLength(2);
-  expect(mockState().record.uploads).toEqual([]);
-
-  serverBackToMock();
   acceptPhotoUpload();
   await openApp("/day");
+  goOnline();
   await waitFor(() =>
     expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day]),
   );

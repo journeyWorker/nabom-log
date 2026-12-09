@@ -313,7 +313,8 @@ export const probe = {
    */
   patchSchema: (): Promise<Timed> => {
     const other = new Dexie(storeNameOf(OWNER));
-    other.version(1).stores({ ...SHAPE, outbox: "++seq, owner, createdAt" });
+    other.version(1).stores(SHAPE);
+    other.version(2).stores({ photoIntake: "id", outbox: "++seq, owner, createdAt" });
     others.push(other);
     return timed(() => other.open(), 30_000);
   },
@@ -322,7 +323,8 @@ export const probe = {
   upgradeSchema: (): Promise<Timed> => {
     const other = new Dexie(storeNameOf(OWNER));
     other.version(1).stores(SHAPE);
-    other.version(2).stores({ later: "++id" });
+    other.version(2).stores({ photoIntake: "id" });
+    other.version(3).stores({ later: "++id" });
     others.push(other);
     return timed(() => other.open(), 30_000);
   },

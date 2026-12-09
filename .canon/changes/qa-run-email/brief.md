@@ -95,3 +95,5 @@ dev QA는 옛 계정 주소를 바꿔 같은 주소로 다시 가입한다. run 
 - forca memory의 `QA 계정`, `테스트 이메일`, `run id`, `QA-D1`: 원격 Android 지침 `MEM-VIV-2612-0940-2`. 관련 주소 발급·리셋 기록은 없다.
 - lost-tech `G1`: 저장소 중복 방지. `I8`: 기존 에이전트 계정 선택. 둘 다 이메일 발급 사례는 아니다.
 - 승상 발화 코퍼스, 지시 인덱스, bibliotheca `catalog`·`views`, Inside 져니·고고학 검색에 관련 사례가 없다. 팀 위키 검색은 `WIKI_DENIED`였다.
+
+Approved: journey 2026-12-09T06:58:58Z — "clean plan review: round 3 approve, no open blocker (review 01M9CSDZ38C95KZPDGESNRYZCD)" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01M9CSDZ38C95KZPDGESNRYZCD) (code tree c5f30e84eb494d0f0a5f397035ac4ae93b0c196e) (brief sha256:3345f34036d14a69451b2b3e6f919ece9904b669838a425200591f43166a7a4c)

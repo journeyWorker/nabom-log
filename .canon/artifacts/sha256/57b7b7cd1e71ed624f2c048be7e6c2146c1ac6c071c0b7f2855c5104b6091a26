@@ -1,0 +1,36 @@
+Probes that are not committed (scratch tests in the sandbox clone, removed after the run)
+-- DOM: enqueueReducedPhoto atomicity, old build window against the version 2 store, rollback (probe.log)
+ ✓ apps/web/test/zz-review-probe-dom.test.ts (5 tests) 35ms
+      Tests  5 passed (5)
+-- DOM: logout with unreduced originals (probe-logout2.log)
+ ✓ apps/web/test/zz-review-logout-dom.test.tsx (1 test) 2344ms
+   ✓ review probe: logout with photos that are still originals (1)
+     ✓ the question counts them, 취소 keeps them, the answer takes them off the device 2339ms
+      Tests  1 passed (1)
+-- real Chrome: pick 4 x 6MP, CPU x4, leave the day at 0/500/1000 ms, b3009d94 (probe-day-switch.log)
+ ✓ apps/web/test/zz-review-day-switch-browser.test.ts (5 tests | 2 skipped) 20371ms
+   ✓ probe: leave the day 0 ms after the pick, all four attach to the picked day (real Chrome, CPU x4) 5654ms
+   ✓ probe: leave the day 500 ms after the pick, all four attach to the picked day (real Chrome, CPU x4) 5250ms
+   ✓ probe: leave the day 1000 ms after the pick, all four attach to the picked day (real Chrome, CPU x4) 6478ms
+      Tests  3 passed | 2 skipped (5)
+-- same probe with apps/web/src of 63ac2319 (probe-day-switch-OLD.log): the picked day never shows a photo
+   × probe: leave the day 0 ms after the pick, all four attach to the picked day (real Chrome, CPU x4) 33912ms
+   × probe: leave the day 500 ms after the pick, all four attach to the picked day (real Chrome, CPU x4) 33862ms
+   × probe: leave the day 1000 ms after the pick, all four attach to the picked day (real Chrome, CPU x4) 36413ms
+      Tests  3 failed | 2 skipped (5)
+-- first run of the reload probe (probe-browser.log): reload 400 ms failed once (album card not seen in 30 s), 900 ms passed; not reproduced in 21 later runs (5 + 4 + 12)
+   × probe: reload 400 ms after the pick, the originals resume and all four attach 41600ms
+   ✓ probe: reload 900 ms after the pick, the originals resume and all four attach 8194ms
+-- real Chrome: reload at 200/400/400/600/900 ms (probe-reload.log)
+ ✓ apps/web/test/zz-review-reload-browser.test.ts (5 tests) 66691ms
+   ✓ probe: reload 200 ms after the pick 14235ms
+   ✓ probe: reload 400 ms after the pick 16763ms
+   ✓ probe: reload 400 ms after the pick 11860ms
+   ✓ probe: reload 600 ms after the pick 10963ms
+   ✓ probe: reload 900 ms after the pick 8597ms
+      Tests  5 passed (5)
+-- real Chrome: reload at 400 ms, cold vite cache, 4 runs of 1 and 2 runs of 6 (probe-reload-cold*.log)
+      Tests  6 passed (6)
+      Tests  6 passed (6)
+      Tests  1 passed (1)
+      Tests  1 passed (1)

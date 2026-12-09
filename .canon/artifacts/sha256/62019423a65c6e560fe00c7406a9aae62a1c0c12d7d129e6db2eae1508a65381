@@ -1,0 +1,19 @@
+Mutations of app.photo.11 (scratch copy of the clone, tests of b3009d94 kept, files restored by git checkout)
+M1 apps/web/src back to 63ac2319 (the build before the fix):
+   × app.photo.11: changing days 0 ms after the pick keeps all four on the original day 7330ms
+   × app.photo.11: changing days 500 ms after the pick keeps all four on the original day 7554ms
+   × app.photo.11: changing days 1000 ms after the pick keeps all four on the original day 8715ms
+   × app.photo.12: a failure after leaving is announced and the other photo still attaches to the pick day 7510ms
+   × app.photo.10: restarting mid-reduction restores the originals from the device 2483ms
+      Tests  5 failed | 14 passed (19)
+M2 leaving the day aborts the rest of the pick (sync.tsx pickPhotos scoped to the surface):
+   × app.photo.11: changing days 0 ms after the pick keeps all four on the original day 6395ms
+   × app.photo.11: changing days 500 ms after the pick keeps all four on the original day 7060ms
+   × app.photo.11: changing days 1000 ms after the pick keeps all four on the original day 7322ms
+   × app.photo.12: a failure after leaving is announced and the other photo still attaches to the pick day 6333ms
+      Tests  4 failed | 15 passed (19)
+M3 no resume of stored originals when the app opens (resumePhotos call removed):
+   × app.photo.10: restarting mid-reduction restores the originals from the device 7506ms
+      Tests  1 failed | 18 passed (19)
+M4 countLeftOnDevice without the originals (logout question):
+      Tests  38 passed (38)

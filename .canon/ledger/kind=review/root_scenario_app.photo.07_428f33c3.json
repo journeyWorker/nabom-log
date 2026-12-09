@@ -1,0 +1,51 @@
+{
+  "actor": {
+    "agent_id": "ReviewDaySwitch",
+    "role": "reviewer",
+    "session_id": "01a25b59-84de-73f1-805d-7fb74788b969"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/review-checks.txt",
+      "sha256": "dae152b3c4ee421714f9d85d4c36fb8d4010373759820c3f73aa981a70ab5533"
+    },
+    {
+      "path": "review-scratch/mutations-summary.txt",
+      "sha256": "62019423a65c6e560fe00c7406a9aae62a1c0c12d7d129e6db2eae1508a65381"
+    },
+    {
+      "path": "review-scratch/probes-summary.txt",
+      "sha256": "57b7b7cd1e71ed624f2c048be7e6c2146c1ac6c071c0b7f2855c5104b6091a26"
+    }
+  ],
+  "at": "2026-12-09T15:51:34.265499716Z",
+  "code_tree": "45eb7930dba1cc735bf2c5c6f7ba99dd4df66542",
+  "kind": "review",
+  "pin": "b3009d947922a01a35cac3b252cb3281828306f7",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.07: a lost photo selection can be picked again without attaching the other photo twice",
+          "junit:app.photo.07: later picks still attach when the provider drops the file during the first reduction"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "c06e0006c0ad86e3279349b5889566df9441191cfda68114580b0d6e0ae74eef",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/photo-upload-batch/brief.md"
+  },
+  "review_id": "01M9DR1G3S3GNTX6VX68WW4W3J",
+  "reviewer": "ReviewDaySwitch",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.07",
+  "schema": 2,
+  "worktree_dirty": true
+}

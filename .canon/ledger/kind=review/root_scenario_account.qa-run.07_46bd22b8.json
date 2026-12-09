@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ReviewQaRun",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "test-results/review-qa-run-email-be0325f8.txt",
+      "sha256": "c9075cdd337976ec15a364393f6c857a99a03b4e248c15c23f482f6249998fb4"
+    }
+  ],
+  "at": "2026-12-09T07:47:19.427014Z",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "kind": "review",
+  "pin": "be0325f8cb1da5195f0b064b2215222893561169",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.qa-run.07 — only QA fixture databases get QA tables",
+          "junit:account.qa-run.07 — the QA migration config names only the dev D1",
+          "junit:account.qa-run.07 — the production builds hold no test sign-in markers"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "325454ac8a869047d7aa644d194db43d0a56a76461785e6e7e5c519daac4eee6",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/qa-run-email/brief.md"
+  },
+  "review_id": "01M9CWAT8359T1P6EGK170NGTD",
+  "reviewer": "ReviewQaRun",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "account.qa-run.07",
+  "schema": 2,
+  "worktree_dirty": false
+}

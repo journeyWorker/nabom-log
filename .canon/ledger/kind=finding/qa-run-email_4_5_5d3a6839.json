@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ReviewQaRun",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T07:48:57.044730Z",
+  "change_id": "qa-run-email",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "disposition": "open",
+  "file_ref": "packages/adapters/src/account-better-auth/qa.ts:111,130,140,168; tools/qa/seed.ts:127",
+  "introduced_by": "50b84c577a8f99bb0944b69deb6a265da6fe0f58",
+  "kind": "finding",
+  "review_id": "01M9CWAT8359T1P6EGK170NGTD",
+  "reviewed_sha": "be0325f8cb1da5195f0b064b2215222893561169",
+  "reviewer": "ReviewQaRun",
+  "round": 4,
+  "scenario_ids": [
+    "account.qa-run.06"
+  ],
+  "schema": 2,
+  "seq": 5,
+  "severity": "note",
+  "summary": "[관측성·실패 경로] 가입이나 로그인이 502(QA_REGISTRATION_FAILED, QA_SIGN_IN_FAILED)로 끝나는 원인(better-auth의 상태와 본문)이 로그에도 응답에도 남지 않고, 시드 도구는 응답 본문을 읽지 않고 `registration answered 502`만 출력한다. QA 담당자가 한 페르소나의 가입이 왜 안 됐는지 알 길이 상태 숫자 하나뿐이다. 영향: dev 전용이고 run은 새 id로 다시 시작하면 되어 막히지는 않는다. 고치기: 시드 출력에 응답의 error 코드를 같이 쓰고 두 502 분기에서 원인을 구조화 로그로 남긴다. 파급: qa-run.06은 시드가 쓰기를 거절당한 경로만 시험하고 가입이나 로그인이 502가 되는 경로는 시험하지 않는다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,156 @@
+qa-run-email code review evidence
+reviewed commit: be0325f8cb1da5195f0b064b2215222893561169 (public/feat/qa-run-email)
+baseline for bundle comparison: 06d1551ccf8aa134ae0b2e6f819467a6122a9cdf (public/main)
+reviewer: ReviewQaRun; sandbox forca-forca-0c9e4566, fresh clone at /scratch/review-qa-run-email/repo (detached HEAD)
+node v26.14.0, bun 1.4.4
+
+===== bun install --frozen-lockfile (exit code of bun itself; log tail)
+$ bun tools/i18n-check.ts --compile
+i18n:compile: compiled
+
+Checked 988 installs across 1200 packages (no changes) [1.69s]
+(first run: 969 packages installed, Blocked 1 postinstall, exit 0; this tail is the second run: no changes; git status clean afterwards)
+
+===== bun run check (exit 0)
+$ bun tools/gen.ts --check
+
+check:
+  ok       typecheck (8.9s)
+  ok       lint (2.8s)
+  ok       fmt:check (0.9s)
+  ok       check:arch (10.6s)
+  ok       check:workerd (0.1s)
+  ok       check:fsd (2.3s)
+  ok       gen:check (0.5s)
+check: all 7 checks passed
+check exit=0
+
+===== tests: apps/api/test/qa-login.test.ts apps/web/test/qa-login-dom.test.tsx tools/test/qa-absent.test.ts tools/test/qa-migrations.test.ts tools/test/qa-seed.test.ts (exit 0)
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Duration [22m 118.85s[2m (tests 79%, import 11%, transform 9%, environment 1%)[22m
+junit testcases: 23, failures/errors: 0, skipped: 0
+
+===== canon gate check (exit 0)
+clean: True violations: 0
+advisory: staleness_unresolvable 1254 (subject, role) cell(s) of passing evidence could not be checked against their base commit (base_missing 1254); first: `account.invite.01`, `account.invite.02`, `account.invite.03`, .... Their verdicts are unchanged.
+
+===== full bun run test (exit 1): summary
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m293 passed[39m[22m[90m (296)[39m
+[2m   Duration [22m 831.78s[2m (tests 77%, import 16%, environment 6%, transform 1%)[22m
+
+===== the 3 failed files run alone (exit 0)
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Duration [22m 29.96s[2m (tests 93%, import 4%, environment 2%, transform 1%)[22m
+
+===== production web bundle, main vs be0325f8: file hashes that differ (same file count: 135 vs 135)
+70,71c70,71
+< ac042d50de4b227326270963bca83a589d48bc0de344d74be5fb8a443c286e5d  ./assets/index-C7TbLfQ6.js
+< 258b926bf0ed1a32780c70011eca3431e22bdbbe99ebea473be5fbfd83780d01  ./assets/index-DXN1eWkE.css
+---
+> aad9b74701adf65caf594d2a011a8f31dd4671b11402bc3546823bbed1904ed8  ./assets/index-Cp3Vf3Rr.css
+> 0c73b031e799181f269f8625a8bf4bde8a4433cc39cfd4ec836b6b63fc8d378a  ./assets/index-CxQVhvA1.js
+83,89c83,89
+< 7cf13441a0c445fac25aab3ad3549d51c9f9b9971b114945fc8c2ac635478043  ./assets/login-rjBjtR9I.js
+< 9af235f595cb3b04f55752c1232e03fb68f42ce0f4ff5672cf55cf03603f51a3  ./assets/login.denied-C0lKxFGI.js
+< 8b9c517c3ce756ad3fd16452a93b8b6e5015b8336277d71100ef83afcdb23827  ./assets/login.denied-D5xAM6mN.js
+< 3c6a0fe960911f15efa5d123ba457d52165bbdb5cada5e1230350758cc281882  ./assets/login.index-C00CVote.js
+< d2c8e3849da51d241321718c0f2af673bc79e5d4dc1ac7ffc0c2d69895560b3c  ./assets/login.index-XcI4325Q.js
+< 1548df8117d20d02a1fffac3306428b430ba76e4bddd407406acc8e61e994c3a  ./assets/login.revoked-CeHOUSk2.js
+< 8116af0edb4dde95c31252de3d0face40e3605d1ceaed331e65a8fc5a20776c3  ./assets/login.revoked-Cg4IM1az.js
+---
+> 6f9997818bf49b7f0ac8db60fafd29a15ce3e796e592dc575b3650b29bfea4e6  ./assets/login-DmoJ0QSy.js
+> 0bb7da5995c6702a8b14dab7fc7a9bb07af058b4ba76e4ef01f5ee8e682417f0  ./assets/login.denied-Ca2_R4-b.js
+> e1b0c07e1a7fb178ca0aa5e14d1b39f4a33259102251fd7fb110f93ca2fa66a8  ./assets/login.denied-bCyDOB9P.js
+> ad5b3a5b8d2d216cdf639b5c162e1e559148b7e3fcf111ef8d9f39c4aaa31eca  ./assets/login.index-Cy6EdCyJ.js
+> d165b60c2d2b3bd43ef60d52f905df6c7248d53a4007024b7f7d454e261b4045  ./assets/login.index-zSQkQAbQ.js
+> 3d3dcfbc1829fade77d2f0260298950066e32964fccfbaf845e2b2b71793bd15  ./assets/login.revoked-BP0mm-M_.js
+> 74b8553cea23186d84b6f5983a86a8967138caf496e457e61baf2ebe67daf882  ./assets/login.revoked-DzQsbA5d.js
+131c131
+< c547a768e784ef4d4bdeaa085ac3f042975035758722937c11dfda98e6398b3b  ./index.html
+---
+> 8c758ffe9647b4fee0440486c7702aa59a9ad68a7e3d98fffbdef5f7cb5d3ce8  ./index.html
+134c134
+< 37fe30ffd4fcce153e7785569cb8ae946cbbb389cc5794cbb62ccc12fdf92703  ./sw.js
+---
+> f681581156298f476397dea852c535e1553be5455d80d04e191bb0ae04eb1716  ./sw.js
+
+===== production web bundle: CSS rule diff (main -> be0325f8)
+297a298
+> .min-h-10{min-height:calc(var(--spacing) * 10)
+652d652
+< .pb-10{padding-bottom:calc(var(--spacing) * 10)
+654d653
+< .pb-72{padding-bottom:calc(var(--spacing) * 72)
+
+===== production web bundle: QA remnants (files that hold the string) prod / dev
+qa-login-title prod=0 dev=1
+api/qa         prod=0 dev=1
+qa_run         prod=0 dev=0
+x-qa           prod=0 dev=0
+qa.nabom       prod=0 dev=0
+run id         prod=0 dev=1
+테스트 계정 prod=0 dev=1
+
+===== production Worker bundle (wrangler deploy --env production --dry-run): changed lines main -> be0325f8
+< var OperatorEmails = class extends Context_exports.Service()(
+<   "@nabom/application/ports/operator-emails/OperatorEmails"
+< ) {
+> var OperatorPolicy = class extends Context_exports.Service()("@nabom/application/ports/operator-emails/OperatorPolicy") {
+<     __name(this, "OperatorEmails");
+>     __name(this, "OperatorPolicy");
+<       const operators2 = yield* OperatorEmails;
+>       const operators2 = yield* OperatorPolicy;
+<               operator: isOperator(owner.email, owner.emailVerified, operators2)
+>               operator: yield* operators2.isOperator(owner.email, owner.emailVerified)
+<           const operator2 = isOperator(user.email, user.emailVerified, operators2);
+>           const operator2 = yield* operators2.isOperator(user.email, user.emailVerified);
+<         if (user === void 0 || !isOperator(user.email, user.emailVerified, operators2))
+>         if (user === void 0 || !(yield* operators2.isOperator(user.email, user.emailVerified)))
+<             operator: call.principal.token === void 0 && isOperator(user.email, user.emailVerified, operators2)
+>             operator: call.principal.token === void 0 && (yield* operators2.isOperator(user.email, user.emailVerified))
+>   const checkOperator = Effect_exports.fn("OperatorPolicy.isOperator")(function* (email3, verified) {
+>     if (isOperator(email3, verified, operators2)) return true;
+>     return verified && options.additionalOperator !== void 0 ? yield* options.additionalOperator(normalizeEmail(email3), verified) : false;
+>   });
+<         return mayJoin({ verified, invited, operator: isOperator(email3, verified, operators2) });
+>         return mayJoin({ verified, invited, operator: yield* checkOperator(email3, verified) });
+<     Layer_exports.succeed(OperatorEmails, operators2),
+>     Layer_exports.succeed(OperatorPolicy, { isOperator: checkOperator }),
+
+===== real wrangler, local only: QA migration applies to the dev D1 id only
+shared apply (default config) then qa apply (--config wrangler.qa-migrations.jsonc) on nabom-log-dev: 0001_qa_runs.sql ok; tables d1_migrations, qa_migrations, qa_run_personas, qa_runs
+apply nabom-log --config wrangler.qa-migrations.jsonc: ERROR No migrations present (nothing applied)
+apply DB --env production --config wrangler.qa-migrations.jsonc: applied to the dev D1 binding (config has no env)
+
+===== mutation checks in a scratch copy
+B: drop the verified && guard in additionalOperator (apps/api/src/app-layer.ts): apps/api/test/qa-login.test.ts 6 passed (mutation survived)
+A: login ignores readiness (packages/adapters/src/account-better-auth/qa.ts): account.qa-run.04 failed (mutation killed)
+
+===== dev login layout, chrome-headless-shell 156 emulated viewport 280/360/390 x 640 (positions in CSS px; x = disabled; the docH column is the document height 795 immediately followed by the window width, so 795280 is 795 at width 280; lines=2 only means the help slot (min-h-10) is 40px, i.e. at most two lines)
+=== width 280
+0 empty id | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "run id를 입력해 주세요." | btns 607x,659x,711x | docH 795280 lines=2 | inputDisabled false 14px/20px
+1 typed abc | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607,659,711 | docH 795280 lines=2 | inputDisabled false 14px/20px
+2a pending | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607x,659x,711x | docH 795280 lines=2 | inputDisabled true 14px/20px
+2b not-ready (409) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "다른 run id나 계정을 골라 주세요." | btns 607,659,711 | docH 795280 lines=2 | inputDisabled false 14px/20px
+3 invalid (400) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "영문, 숫자, -로 1~32자를 적어 주세요." | btns 607,659,711 | docH 795280 lines=2 | inputDisabled false 14px/20px
+4 unavailable (500) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요." | btns 607,659,711 | docH 795280 lines=2 | inputDisabled false 14px/20px
+5 opened with ?run=MiXeD-1 | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607,659,711 | docH 795280 lines=2 | inputDisabled false 14px/20px
+5 value mixed-1
+=== width 360
+0 empty id | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "run id를 입력해 주세요." | btns 607x,659x,711x | docH 795360 lines=2 | inputDisabled false 14px/20px
+1 typed abc | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607,659,711 | docH 795360 lines=2 | inputDisabled false 14px/20px
+2a pending | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607x,659x,711x | docH 795360 lines=2 | inputDisabled true 14px/20px
+2b not-ready (409) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "다른 run id나 계정을 골라 주세요." | btns 607,659,711 | docH 795360 lines=2 | inputDisabled false 14px/20px
+3 invalid (400) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "영문, 숫자, -로 1~32자를 적어 주세요." | btns 607,659,711 | docH 795360 lines=2 | inputDisabled false 14px/20px
+4 unavailable (500) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요." | btns 607,659,711 | docH 795360 lines=2 | inputDisabled false 14px/20px
+5 opened with ?run=MiXeD-1 | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607,659,711 | docH 795360 lines=2 | inputDisabled false 14px/20px
+5 value mixed-1
+=== width 390
+0 empty id | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "run id를 입력해 주세요." | btns 607x,659x,711x | docH 795390 lines=2 | inputDisabled false 14px/20px
+1 typed abc | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607,659,711 | docH 795390 lines=2 | inputDisabled false 14px/20px
+2a pending | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607x,659x,711x | docH 795390 lines=2 | inputDisabled true 14px/20px
+2b not-ready (409) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "다른 run id나 계정을 골라 주세요." | btns 607,659,711 | docH 795390 lines=2 | inputDisabled false 14px/20px
+3 invalid (400) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "영문, 숫자, -로 1~32자를 적어 주세요." | btns 607,659,711 | docH 795390 lines=2 | inputDisabled false 14px/20px
+4 unavailable (500) | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "테스트 계정으로 들어가지 못했어요. 다시 눌러 주세요." | btns 607,659,711 | docH 795390 lines=2 | inputDisabled false 14px/20px
+5 opened with ?run=MiXeD-1 | h1 256 | google 316 | section 426 | input 507 44 | help 559 h= 40 "" | btns 607,659,711 | docH 795390 lines=2 | inputDisabled false 14px/20px
+5 value mixed-1

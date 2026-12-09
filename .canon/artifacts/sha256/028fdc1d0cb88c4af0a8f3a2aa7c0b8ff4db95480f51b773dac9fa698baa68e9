@@ -1,0 +1,25 @@
+qa-run-email review round 3 (round key 6)
+reviewed e28ff3fa0b17c700df6fc857a8356967b78e393b (public/fix/qa-run-email-p3); base main 85369aec3d2806cd04fa6b30cd7f430d656725b4
+sandbox forca-forca-0c9e4566 fresh clone; Chromium 159 full (playwright chromium-1255)
+== install exit 0; bun run check exit 0 (7/7)
+check:
+  ok       typecheck (3.3s)
+  ok       lint (1.1s)
+  ok       fmt:check (0.4s)
+  ok       check:arch (4.5s)
+  ok       check:workerd (0.0s)
+  ok       check:fsd (1.8s)
+  ok       gen:check (0.3s)
+check: all 7 checks passed
+== canon gate check exit 0, clean, 0 violations
+== qa tests exit 0
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+testcases 29 fail 0 skipped 0 (qa-login 7, qa-login-dom 5, qa-absent 2, qa-auth 1, qa-migrations 2, qa-seed 12)
+== qa-login-browser exit 0
+ [32m✓[39m apps/web/test/qa-login-browser.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 9686[2mms[22m[39m
+   [33m[2m✓[22m[39m account.qa-run.04 — on a narrow screen, 404 QA_PERSONA_NOT_FOUND fits without moving controls[33m 453[2mms[22m[39m
+   [33m[2m✓[22m[39m account.qa-run.04 — on a narrow screen, 409 QA_PERSONA_NOT_READY fits without moving controls[33m 394[2mms[22m[39m
+   [33m[2m✓[22m[39m account.qa-run.04 — on a narrow screen, 409 QA_PERSONA_FAILED fits without moving controls[33m 383[2mms[22m[39m
+== prod bundles main vs p3: CSS rule diff empty; Worker bundle diff lines 0
+== new strings absent from prod web and Worker: both messages, QA_PERSONA_FAILED, QA_PERSONA_NOT_SELECTED, qa_run_personas, qa-journey+, api/qa: 0 hits
+== mutation: remove reportFailure calls in qa.ts -> tools/test/qa-auth.test.ts FAILED (killed)

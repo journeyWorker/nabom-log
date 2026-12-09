@@ -1,0 +1,43 @@
+{
+  "actor": {
+    "agent_id": "ReviewQaRun",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "test-results/review-qa-run-email-e28ff3fa.txt",
+      "sha256": "028fdc1d0cb88c4af0a8f3a2aa7c0b8ff4db95480f51b773dac9fa698baa68e9"
+    }
+  ],
+  "at": "2026-12-09T14:19:42.325790Z",
+  "code_tree": "27768bbd54ca19402a61139df35358040a5a5086",
+  "kind": "review",
+  "pin": "e28ff3fa0b17c700df6fc857a8356967b78e393b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.qa-run.02 — the seed requires a run id before connecting",
+          "junit:the test sign-in of the dev Worker > account.qa-run.02 — rejects invalid ids, outside addresses and competing reservations"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "492f572981d4722ede3a5bb4c1e368bdb0e5f7908566d8a72a1b204ece5bb21c",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/qa-run-email/brief.md"
+  },
+  "review_id": "01M9DJS9BN0FMT6K12GSDVAS3P",
+  "reviewer": "ReviewQaRun",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "account.qa-run.02",
+  "schema": 2,
+  "worktree_dirty": false
+}

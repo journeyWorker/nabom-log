@@ -97,7 +97,7 @@ describe("the test sign-in of the dev Worker", () => {
       post(runs, { runId: "Mixed-ID", personas: ["ttottungi"] }),
       post(runs, { runId: "mixed-id", personas: ["journey"] }),
     ]);
-    expect(results.map((response) => response.status).sort()).toEqual([201, 409]);
+    expect(results.map((response) => response.status).sort((a, b) => a - b)).toEqual([201, 409]);
     const selected = results[0]?.status === 201 ? "ttottungi" : "journey";
     const other = selected === "journey" ? "ttottungi" : "journey";
     expect((await post(path("mixed-id", selected), { email: "someone@example.com" })).status).toBe(

@@ -163,12 +163,15 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
   options: Options = {},
 ) => {
   const operators = operatorEmailsOf(bindings.OPERATOR_EMAILS);
-  const checkOperator: OperatorCheck = (email, verified) => {
-    if (isOperator(email, verified, operators)) return Effect.succeed(true);
+  const checkOperator = Effect.fn("OperatorPolicy.isOperator")(function* (
+    email: string,
+    verified: boolean,
+  ) {
+    if (isOperator(email, verified, operators)) return true;
     return verified && options.additionalOperator !== undefined
-      ? options.additionalOperator(normalizeEmail(email), verified)
-      : Effect.succeed(false);
-  };
+      ? yield* options.additionalOperator(normalizeEmail(email), verified)
+      : false;
+  });
   const invites = AccountStoreD1(bindings.DB);
   const auth = makeAuth({
     db: bindings.DB,

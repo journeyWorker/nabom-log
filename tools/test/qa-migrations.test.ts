@@ -30,16 +30,16 @@ test("account.qa-run.07 — the QA migration config names only the dev D1", () =
 
 test("account.qa-run.07 — only QA fixture databases get QA tables", async () => {
   for (const qa of [false, true]) {
-    const { db, dispose } = await startD1(`qa-migration-boundary-${qa}`, { qa });
+    const fixture = await startD1(`qa-migration-boundary-${qa}`, { qa });
     try {
-      const { results } = await db
+      const { results } = await fixture.db
         .prepare(
           "SELECT name FROM sqlite_schema WHERE type = 'table' AND name GLOB 'qa_*' ORDER BY name",
         )
         .all<{ name: string }>();
       expect(results.map(({ name }) => name)).toEqual(qa ? ["qa_run_personas", "qa_runs"] : []);
     } finally {
-      await dispose();
+      await fixture.dispose();
     }
   }
 });

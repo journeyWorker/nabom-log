@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-09T15:07:27.405436Z",
+  "attachments": [
+    {
+      "case": "app.offline.30: the version of a person's database > app.offline.30: a database made as shipped opens, in as many connections as there are windows, with no new version and nothing said by Dexie of its shape",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.offline.30: the version of a person's database > app.offline.30: a database that does not exist yet is made at that same version by whichever window opens it first, and the others open it as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.offline.30: the version of a person's database > app.offline.30: upgrading the first schema preserves waiting writes and opens the photo intake",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.offline.30: a window of another build > app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    }
+  ],
+  "code_tree": "e2718c6c79e02efe1b6f378d7947593d4105aceb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+  },
+  "evidence_sha": "e834408d2466386a37698a8a6836ab9f65e35de7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 323,
+  "scenario_id": "app.offline.30",
+  "schema": 1,
+  "staging_id": "17efdbeb",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

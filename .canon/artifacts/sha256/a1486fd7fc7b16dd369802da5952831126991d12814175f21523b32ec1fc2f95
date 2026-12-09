@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites failures="0" errors="0" tests="39">
+  <testsuite name="apps/web/test/outbox-audit-dom.test.tsx" tests="4" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.38: a row of an operation this build does not know &gt; app.offline.38: it is kept, nothing is told as applied, and the flush stops as unsupported so a newer build sends it" time="0.056742082">
+        </testcase>
+    <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.39: the files of a photo wait for the attach &gt; app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device" time="0.041217627">
+        </testcase>
+    <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.39: the files of a photo wait for the attach &gt; app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go" time="0.109431231">
+        </testcase>
+    <testcase classname="apps/web/test/outbox-audit-dom.test.tsx" name="app.offline.40: a refused attach keeps the files of the photo with the refused record &gt; app.offline.40: the refused record has its files; sending it again attaches them, and clearing it lets them go" time="0.049680617">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/photo-pick-dom.test.tsx" tests="16" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.01: the picker accepts a camera image outside the old MIME allowlist" time="2.576173606">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry" time="1.227316854">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same" time="1.28646962">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.07: a lost photo selection can be picked again without attaching the other photo twice" time="1.486627768">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.07: later picks still attach when the provider drops the file during the first reduction" time="1.369694346">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on" time="1.150162282">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can" time="2.224515377">
+      <system-err>
+[Uppy] [15:06:25] unreachable
+[Uppy] [15:06:25] unreachable
+
+            </system-err>
+    </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader" time="1.189883778">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.08: all selected photos reach the server before the first response" time="1.3887938">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.09: a failed photo leaves its peers attached and only it is sent again" time="2.672146014">
+      <system-err>
+[Uppy] [15:06:37] unreachable
+[Uppy] [15:06:37] unreachable
+
+            </system-err>
+    </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.10: reopening the app restores waiting photos only for the account that picked them" time="3.796183397">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.11: changing days 0 ms after the pick keeps all four on the original day" time="1.641107031">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.11: changing days 500 ms after the pick keeps all four on the original day" time="2.105843427">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.11: changing days 1000 ms after the pick keeps all four on the original day" time="2.590614922">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.12: a failure after leaving is announced and the other photo still attaches to the pick day" time="1.342218275">
+        </testcase>
+    <testcase classname="apps/web/test/photo-pick-dom.test.tsx" name="app.photo.10: restarting mid-reduction restores the originals from the device" time="2.058062948">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/photo-tiles-dom.test.tsx" tests="1" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/photo-tiles-dom.test.tsx" name="app.perf.03: 기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다 &gt; app.perf.03: 기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다" time="2.903894361">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/store-version-dom.test.ts" tests="3" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/store-version-dom.test.ts" name="app.offline.30: the version of a person's database &gt; app.offline.30: a database made as shipped opens, in as many connections as there are windows, with no new version and nothing said by Dexie of its shape" time="0.01137472">
+        </testcase>
+    <testcase classname="apps/web/test/store-version-dom.test.ts" name="app.offline.30: the version of a person's database &gt; app.offline.30: a database that does not exist yet is made at that same version by whichever window opens it first, and the others open it as it is" time="0.003475624">
+        </testcase>
+    <testcase classname="apps/web/test/store-version-dom.test.ts" name="app.offline.30: the version of a person's database &gt; app.offline.30: upgrading the first schema preserves waiting writes and opens the photo intake" time="0.00365117">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/update-guard-dom.test.tsx" tests="5" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a newer build waits for photos being made small from the diary" time="2.194323522">
+        </testcase>
+    <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a newer build waits for photos being made small from the day" time="0.878963204">
+      <system-err>
+[Uppy] [15:06:46] the body is not multipart/form-data
+[Uppy] [15:06:46] the body is not multipart/form-data
+
+            </system-err>
+    </testcase>
+    <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.14: the server turns the build away while photos are being made small: they are kept first, then the page is drawn again" time="1.323360646">
+        </testcase>
+    <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.pwa.13: a diary that was just typed and left is put on the device before the newer build takes over" time="1.537784341">
+        </testcase>
+    <testcase classname="apps/web/test/update-guard-dom.test.tsx" name="app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it" time="1.359918631">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/photo-strip-browser.test.ts" tests="2" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.photo.03: the unreadable photo strip fades in and out without moving the diary" time="0.71892296">
+        </testcase>
+    <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.photo.03: a day photo failure leaves the whole list reachable without moving its top" time="1.990694927">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/photo-entry-browser.test.ts" tests="7" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (0) accepts a photo directly" time="3.266650876">
+        </testcase>
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (-1) accepts a photo directly" time="2.115104743">
+        </testcase>
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the album defaults to today and accepts a photo for a chosen date" time="2.489559522">
+        </testcase>
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: a moment card adds directly to that moment’s day" time="1.873196189">
+        </testcase>
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the photo viewer adds to the day that is being viewed" time="1.874649762">
+        </testcase>
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the month page also accepts a photo for that month" time="1.98112663">
+        </testcase>
+    <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.06: a future date cannot take the place of the selected day" time="2.562207273">
+        </testcase>
+  </testsuite>
+  <testsuite name="apps/web/test/windows-three-browser.test.ts" tests="1" failures="0" errors="0" skipped="0">
+    <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.30: a window of another build &gt; app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer" time="2.289183958">
+        </testcase>
+  </testsuite>
+</testsuites>

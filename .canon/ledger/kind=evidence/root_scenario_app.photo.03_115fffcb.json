@@ -1,0 +1,80 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-09T15:07:27.405436Z",
+  "attachments": [
+    {
+      "case": "app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: the unreadable photo strip fades in and out without moving the diary",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.03: a day photo failure leaves the whole list reachable without moving its top",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    }
+  ],
+  "code_tree": "e2718c6c79e02efe1b6f378d7947593d4105aceb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+  },
+  "evidence_sha": "e834408d2466386a37698a8a6836ab9f65e35de7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 63,
+  "scenario_id": "app.photo.03",
+  "schema": 1,
+  "staging_id": "dfa4a041",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

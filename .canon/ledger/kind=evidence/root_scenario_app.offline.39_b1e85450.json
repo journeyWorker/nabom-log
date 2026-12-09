@@ -1,0 +1,38 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-09T15:07:27.405436Z",
+  "attachments": [
+    {
+      "case": "app.offline.39: the files of a photo wait for the attach > app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.offline.39: the files of a photo wait for the attach > app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    }
+  ],
+  "code_tree": "e2718c6c79e02efe1b6f378d7947593d4105aceb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+  },
+  "evidence_sha": "e834408d2466386a37698a8a6836ab9f65e35de7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 325,
+  "scenario_id": "app.offline.39",
+  "schema": 1,
+  "staging_id": "87432d27",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:42:37.310147Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "4ed9aa02d9f8dcd0385e2a76d0cc4274a0310799",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-docs-tests/brief.md:15-21 (apps/web/test/{cn-tokens,kind-dark-contrast,motion-tokens,emotion-tiles,tracking-plan}.test.ts, day-calendar-dom, tabs-dom, tabs-back-dom, tools/arch-check/rules-*.ts)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE9VYRA9CKMW9RY88047R0",
+  "reviewed_sha": "703b6023ab39fc04ebf167f7a03f16f85a08e2fa",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 불변 조건과 검사: '사용자가 확인할 수 있는 동작을 검증하는 테스트는 유지한다'는 어떤 테스트가 lint로 옮겨 가도 되는지 말하지 않는다. 이 브랜치는 위 테스트들을 지우거나 줄이고 CSS와 소스 글자를 읽던 검증을 arch-check 규칙(rules-tokens, rules-ui-tokens, rules-style, rules-tracking)으로 옮겼다. 대비 4.5:1은 rules-tokens에 남았지만(kind-*-soft, --emotion-N 쌍 확인) 시나리오 app.calendar.23, app.tabs.27, record.emotions.21은 이름을 붙인 테스트가 없는데 ledger에 통과 evidence가 그대로다(canon gate check는 clean이다). brief의 Checks에는 옮긴 보장을 규칙을 꺼 보아 실패하는지 확인하라는 줄도, 시나리오를 다시 쓰거나 해제하라는 줄도 없다. 고침: Checks에 '옮긴 보장마다 규칙을 일부러 어겨 bun run check가 실패함을 보이고, 이름 붙은 테스트가 없어진 시나리오는 규칙 이름으로 다시 쓰거나 해제한다'를 적는다.",
+  "worktree_dirty": false
+}

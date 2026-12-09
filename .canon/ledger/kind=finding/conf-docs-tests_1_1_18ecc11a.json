@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:42:33.546493Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "4ed9aa02d9f8dcd0385e2a76d0cc4274a0310799",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-docs-tests/brief.md:7-25 (tsconfig.base.json, tsconfig.json, apps/web/tsconfig.json, apps/web/src 22개 파일)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE9VYRA9CKMW9RY88047R0",
+  "reviewed_sha": "703b6023ab39fc04ebf167f7a03f16f85a08e2fa",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "P2 범위: brief가 한 일을 다 말하지 않는다. Intent는 계층, 팩, 데이터 문서, 글쓰기, CLI, QA, 테스트를 꼽지만 8a4f8651(refactor(ts): adopt the canonical public compiler base)의 TypeScript 컴파일러 기준(tsconfig.base.json 신설, tsconfig.json extends, apps/web/tsconfig.json의 exactOptionalPropertyTypes:false 제거)이 없다. 이 옵션이 켜져 apps/web/src의 22개 제품 파일이 바뀌었다(| undefined 추가, motion props를 조건부 spread로 바꿈, page-shell의 style 값을 변수로 뺌). 내가 읽은 범위에서는 타입 맞춤이고 런타임 동작은 같다. 그러나 Out of scope는 package.json과 CI만 말하고 apps/web/src와 tsconfig를 안 말해 '앱 동작 불변' 불변 조건이 제품 코드 수정을 허용하는지 brief로는 알 수 없다. 고침: Intent에 'TypeScript 컴파일러 기준을 공개 base로 맞춘다'를 더하고 Invariants에 'apps/web/src 변경은 타입 맞춤뿐이고 런타임 출력은 같다'를 적는다. 이미 승인된 brief라 고치면 새 승인이 필요하니 PR 본문에 적어도 된다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:42:43.736955Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "4ed9aa02d9f8dcd0385e2a76d0cc4274a0310799",
+  "disposition": "open",
+  "file_ref": "docs/design/system/components.md:208 (apps/web/tsconfig.json 행)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE9VYRA9CKMW9RY88047R0",
+  "reviewed_sha": "703b6023ab39fc04ebf167f7a03f16f85a08e2fa",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 4,
+  "severity": "should_fix",
+  "summary": "P2 거짓 문서: 이 브랜치가 apps/web/tsconfig.json의 exactOptionalPropertyTypes:false를 지웠고 tsconfig.base.json:13이 true다. 그런데 components.md:208의 '받은 shadcn 파일에 가한 편집' 표는 여전히 apps/web/tsconfig.json | exactOptionalPropertyTypes: false라고 적는다. 지금 코드와 맞지 않는 문장이 브랜치에 남는다. 고침: 그 행을 지우거나 base가 true이고 받은 파일에 맞춰 | undefined를 더했다는 사실로 바꾼다.",
+  "worktree_dirty": false
+}

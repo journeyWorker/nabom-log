@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:42:40.495458Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "4ed9aa02d9f8dcd0385e2a76d0cc4274a0310799",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-docs-tests/brief.md:19-21",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE9VYRA9CKMW9RY88047R0",
+  "reviewed_sha": "703b6023ab39fc04ebf167f7a03f16f85a08e2fa",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 3,
+  "severity": "should_fix",
+  "summary": "P2 검사: Checks에 통과 기준이 없다. '팩 검사'는 명령 이름이 없고, canon gate check는 종료 코드 요구 없이 '공개 main에 이미 있던 지적과 이번 변경에서 생긴 지적을 구분한다'로 끝나서 빨간 결과를 남겨도 이 brief를 지킨 셈이 된다. 선행 리뷰(conf-docs-tests_2_2)가 8a4f8651에서 gate가 stale-evidence로 exit 1이라고 적었다. 병합한 HEAD 703b6023에서 내가 돌린 canon gate check는 0 violations였다. 고침: 팩 검사 명령을 이름으로 적고 'canon gate check는 종료 코드 0이어야 하고 stale이면 bun run evidence:refresh로 맨 끝 커밋에서 갱신한다'를 적는다.",
+  "worktree_dirty": false
+}

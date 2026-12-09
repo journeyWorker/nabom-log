@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:43:09.039559Z",
+  "change_id": "conf-docs-tests",
+  "code_tree": "4ed9aa02d9f8dcd0385e2a76d0cc4274a0310799",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-docs-tests/brief.md:23-25 (apps/web/src/entities/day-record/ui/photo-thumb.tsx, entities/day-record/model/overlay.ts, shared/outbox/watched.ts, pages/rejected/model/use-records.ts)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE9VYRA9CKMW9RY88047R0",
+  "reviewed_sha": "096ca2293548dfe0057e8d2a5d80e005678d7840",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 6,
+  "severity": "note",
+  "summary": "P3 범위 밖: Out of scope의 '사진 읽기 경로'가 경로로 정해져 있지 않다. 브랜치는 photo-thumb.tsx, overlay.ts(photos 타입), shared/outbox/watched.ts, pages/rejected/model/use-records.ts(PhotoRow)를 타입만 고쳐 건드린다. 이 파일들이 사진 읽기 경로에 드는지 brief만으로는 가를 수 없다. 고침: Out of scope에 건드리지 않을 경로를 적거나 위 파일을 이번 범위로 인정한다.",
+  "worktree_dirty": false
+}

@@ -56,3 +56,5 @@ Source: 같은 NAS 폴더에 원본 PNG, 캡처 로그, `pixel-diff.json`, `same
 ## Out of scope
 
 - vivid 기본 테마나 UI 컴포넌트로 교체, 기존 lint·audit 지적에 대한 화면 변경, 배포. 승인 전에 구현하거나 Canon evidence를 기록하지 않는다.
+
+Approved: journey 2026-12-09T08:46:13Z — "clean plan review: round 3 approve, no open blocker (review 01M9CZGHB3KN3G2VCRHS9DBNG4)" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01M9CZGHB3KN3G2VCRHS9DBNG4) (code tree c5f30e84eb494d0f0a5f397035ac4ae93b0c196e) (brief sha256:bf262bf47f269aeed6f217098c2e03554f75cecb72bdb96c087c756ba6e81851)

@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:42:17.160404Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Deliverables(운영자), Out of scope(첫 줄), Questions(다섯째 가정)",
+  "introduced_by": "af561b4899940ad564660a2c6a0c397b17b9867d",
+  "kind": "finding",
+  "review_id": "01M9CRJAEX62APHAPNE62Q0HS2",
+  "reviewed_sha": "c60a0ce4b9ea67aee4d8a5bc9dfe054a9235bc5c",
+  "reviewer": "BriefReviewQa2",
+  "round": 2,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[흐름·구조] (1라운드 8 재제기) 운영자 판정을 dev에서만 넓히는 자리가 공용 코드에 없다. `webHandlerOf`가 시작할 때 `OperatorEmails` 목록을 한 번 만들고(app-layer.ts 162·270행) account 플러그인은 요청마다 그 목록으로 동기 `isOperator`를 부르는데(plugin.ts 80·93·106·132행), `QA_OPERATOR_EMAILS`를 없애면 `qaBindings`가 더할 주소가 없고 '등록된 journey'는 D1 조회가 필요하다. 주입 자리가 Deliverables에 없고 Out of scope는 운영 Worker를 바꾸지 않는다고 한다. 고치기: 자리와 모양, '등록'의 시점(시드 중에도 운영자)을 적는다.",
+  "worktree_dirty": false
+}

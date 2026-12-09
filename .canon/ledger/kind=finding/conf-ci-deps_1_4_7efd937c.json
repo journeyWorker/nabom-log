@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:41:40.507085Z",
+  "change_id": "conf-ci-deps",
+  "code_tree": "69450d77556bee3fa65546bef1a68c5659fd1756",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-ci-deps/brief.md:21-24 (.github/workflows/ci.yml 'Audit dependencies')",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE84TW95GJ82SCMMBCM48B",
+  "reviewed_sha": "f73faccba41a1b654ca29e6af44258f3cd488cc5",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 4,
+  "severity": "note",
+  "summary": "P3 검사: brief는 '의존성 취약점 검사를 둔다'만 말한다. 구현은 bun audit --audit-level=high라 moderate는 통과하며, ci.yml 주석이 glob 11과 minimatch 10의 알려진 moderate 4건(GHSA-3g3m-2fjr-6pw4, GHSA-c6wh-w8c3-cv3g, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4)을 받아들인 이유를 적는다. canon briefs check는 Invariants와 Checks에 핵심 문장 표시(==**…**==)가 없다고 알린다. 고침: 차단 수준(high 이상)과 받아들인 moderate 목록을 Checks에 적고 핵심 문장을 표시한다.",
+  "worktree_dirty": false
+}

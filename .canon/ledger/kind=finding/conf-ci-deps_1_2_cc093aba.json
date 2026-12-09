@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:41:32.931280Z",
+  "change_id": "conf-ci-deps",
+  "code_tree": "69450d77556bee3fa65546bef1a68c5659fd1756",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-ci-deps/brief.md:7-19 (package.json workspaces/overrides, tsconfig.json, vite.config.ts, docs/architecture/measurements/increment-0.md)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE84TW95GJ82SCMMBCM48B",
+  "reviewed_sha": "f73faccba41a1b654ca29e6af44258f3cd488cc5",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 범위: brief가 검사 범위와 의존 구조의 변경을 말하지 않는다. tools/remote-suite가 루트 Bun workspace가 되고(package.json workspaces), overrides ws가 생기며, tsconfig.json과 vite.config.ts가 tools/remote-suite/cloudflare.config.ts의 제외를 뺐다. 그래서 bun run check가 보는 파일이 늘었다. 측정 문서 increment-0.md도 다시 썼다. brief는 '설정만 맞춘다'로 읽힌다. 고침: Intent나 Invariants에 'tools/remote-suite를 workspace로 넣고 그 설정 파일을 타입·lint 검사에 포함한다'와 문서 갱신을 적는다.",
+  "worktree_dirty": false
+}

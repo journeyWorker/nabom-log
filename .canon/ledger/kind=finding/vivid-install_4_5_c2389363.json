@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T11:11:27.580629Z",
+  "change_id": "vivid-install",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "disposition": "fixed",
+  "file_ref": "docs/design/system/components.md:5, docs/architecture/architecture.md:798",
+  "introduced_by": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "finding",
+  "reason": "Aligned D24 with D38/D92 Radix usage, recorded D142 and regenerated the decisions table with scoped pack-docs 2.0.0.",
+  "resolution_code_tree": "ebc5fb60845ec76e408e8e7b11579d091e85ece6",
+  "resolution_sha": "b5092210d44b13eb0cc0786e8af09f2e5e4e4906",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9D3Y6A84EMAKAE1JQAV8Q65",
+  "reviewed_sha": "c78ba92d2f762dff86aea6dce384834be5c0162d",
+  "reviewer": "ReviewVivid",
+  "round": 4,
+  "schema": 2,
+  "seq": 5,
+  "severity": "note",
+  "summary": "P3 문서 범위: components.md 첫 문단과 architecture.md 첫 불릿이 brief 목록보다 넓게 고쳐졌다 (spec fidelity): brief의 문서 목록은 ADR 0001, architecture.md 본문과 표, tables gen, review-profile, ADR 0011, D141, headless-base 문서다. components.md 첫 문단은 react-day-picker를 DayCalendar로 바꾸고 radix-maia·components.json·bun run ui:add 안내를 뺐고, architecture.md 798행은 react-aria-components를 Radix로 바꾸고 decisions.md와 components.md 참조를 뺐다. 고친 내용은 D92·D63과 맞고 ui:add 안내는 .omp/RULES.md에 남아 정보 손실은 없다. 다만 D24(decisions.json, decisions.gen.md)는 여전히 react-aria-components가 동작을 맡는다고 적어 문서끼리 어긋나는데, 이 어긋남은 변경 전부터 있었다. 나머지 문서 갱신은 brief대로이고 gen:check가 통과한다. 고침(선택): D24 문구를 같이 고치거나 두 문단을 brief 범위로 되돌린다.",
+  "worktree_dirty": false
+}

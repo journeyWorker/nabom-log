@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.perf.01: 달력을 한 달 넘기면 새로 들어온 달의 날짜 칸만 다시 그리고, 이미 그려 둔 달의 칸은 다시 그리지 않는다 > app.perf.01: 달력을 한 달 넘기면 새로 들어온 달의 날짜 칸만 다시 그리고, 이미 그려 둔 달의 칸은 다시 그리지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "app.perf.01",
+  "schema": 1,
+  "staging_id": "97a99404",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

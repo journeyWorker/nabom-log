@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.calendar.05: a month that cannot be read > app.calendar.05: it is not drawn as an empty month: the reason and 다시 불러오기 take the grid's place, and the head can still turn the month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.calendar.05: a month that cannot be read > app.calendar.05: a month whose day records (the moods, the photos) cannot be read is not waited for: the reason and 다시 불러오기 take its grid's place, and the grid is not left busy",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 263,
+  "scenario_id": "app.calendar.05",
+  "schema": 1,
+  "staging_id": "e94543b2",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

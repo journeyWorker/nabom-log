@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 > app.calendar.31: 일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 > app.calendar.31: 이벤트 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달 > app.calendar.31: 루틴 만들기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 280,
+  "scenario_id": "app.calendar.31",
+  "schema": 1,
+  "staging_id": "4010e27a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

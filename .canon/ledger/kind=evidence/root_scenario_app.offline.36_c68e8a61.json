@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.offline.36: a text typed and not yet written is kept as one draft on the device: the app closed and opened again has it back > app.offline.36: a text typed and not yet written is kept as one draft on the device: the app closed and opened again has it back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 311,
+  "scenario_id": "app.offline.36",
+  "schema": 1,
+  "staging_id": "b669d1d6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

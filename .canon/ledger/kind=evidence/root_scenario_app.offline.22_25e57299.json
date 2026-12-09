@@ -1,0 +1,58 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with the lock, one window sends, the other waits its turn, and every write goes once in the order written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with no lock (a browser without it) every window sends, and every write still reaches the server and none is refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a window that never finishes loses the lock to the one that takes it, which sends the same key",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a write the server refuses is kept as refused once, though two windows sent it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: the window that does not send hears what the other sent: its waiting rows empty, and it is told which were applied",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 301,
+  "scenario_id": "app.offline.22",
+  "schema": 1,
+  "staging_id": "72cce438",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

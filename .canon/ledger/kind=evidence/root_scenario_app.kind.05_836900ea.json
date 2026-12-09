@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.kind.05: 달력 칸의 일정 표시는 종류의 면과 링뿐인 20px 동그라미이고 해낸 것에는 그 위에 초록 스티커가 붙는다 > app.kind.05: 달력 칸의 일정 표시는 종류의 면과 링뿐인 20px 동그라미이고 해낸 것에는 그 위에 초록 스티커가 붙는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 24,
+  "scenario_id": "app.kind.05",
+  "schema": 1,
+  "staging_id": "63d0f9cc",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

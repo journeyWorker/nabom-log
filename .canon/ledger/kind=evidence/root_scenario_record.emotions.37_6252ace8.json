@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F6: a copy that does not know of the deleting > record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "emotion-more-2 F6: the reads a device kept before contract 13 > record.emotions.37: the device's copy of its reads is of contract 13, and a copy of 12 is dropped and read again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 165,
+  "scenario_id": "record.emotions.37",
+  "schema": 1,
+  "staging_id": "e77f6838",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

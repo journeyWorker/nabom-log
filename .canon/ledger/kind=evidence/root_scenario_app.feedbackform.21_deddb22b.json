@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.21: the card of a report the day's limit turned away > app.feedbackform.21: its kind line says what was sent and on which day, and 다시 보내기 is off, with the day to wait for, until the device's day is over",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 196,
+  "scenario_id": "app.feedbackform.21",
+  "schema": 1,
+  "staging_id": "65023101",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

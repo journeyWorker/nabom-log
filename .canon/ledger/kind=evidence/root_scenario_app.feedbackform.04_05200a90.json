@@ -1,0 +1,58 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.04: what goes along is made only of what the contract takes > a photo that could not be opened before upload is included in the sent report",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: the device, the failures and the screen are shown and sent as tokens, never as free text or a date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: the screen is the one the person came from, as the router's pattern, and the menu when the page was opened by its address",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: the page left and opened again from the menu names itself, not its address",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.feedbackform.04: what goes along is made only of what the contract takes > app.feedbackform.04: every screen a person can be on has a name, so no address is ever what is read; the value sent is still the pattern",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 179,
+  "scenario_id": "app.feedbackform.04",
+  "schema": 1,
+  "staging_id": "36f74d0b",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

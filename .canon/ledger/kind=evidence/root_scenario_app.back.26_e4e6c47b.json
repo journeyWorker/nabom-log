@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.back.26: 첫 프레임부터 열린 층은 엄격 모드에서도 항목이 하나다 > app.back.26: 엄격 모드로 두 번 그려지는 앱의 첫 프레임에 열린 층은 규칙이 자식보다 늦게 서도 항목을 하나 올리고 뒤로가기에 닫힌다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 161,
+  "scenario_id": "app.back.26",
+  "schema": 1,
+  "staging_id": "1a3ef435",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

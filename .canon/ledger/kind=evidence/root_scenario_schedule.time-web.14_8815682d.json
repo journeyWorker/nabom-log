@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.14: a plan whose day is past keeps its day and can be postponed > schedule.time-web.14: the date line is locked and says so, 미루기 is on, 저장 is off while nothing is changed, and the three are in their places",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "schedule.time-web.14: a plan whose day is past keeps its day and can be postponed > schedule.time-web.14: a refused change of the day says the same sentence where the day shows what was refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "schedule.time-web.14: what the server refused of the new fields is said where it was pressed > schedule.time-web.14: date-locked is the sentence of the locked date, an end before the start and a last day before the first are theirs",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 168,
+  "scenario_id": "schedule.time-web.14",
+  "schema": 1,
+  "staging_id": "b6b47e4c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

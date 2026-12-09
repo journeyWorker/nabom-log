@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.82: the album's wall reads its days along the rows, the latest first, and a photo going up shows how far it has gone > app.design.82: the bricks are in the order of the days in a grid placed along its rows, not columns that run down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.82: a photo going up shows how far it has gone > app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, and the ring is the same value",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 653,
+  "scenario_id": "app.design.82",
+  "schema": 1,
+  "staging_id": "4ffe9719",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,107 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: with a connection a write that goes up as it is pressed never makes a status",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a screen that draws what was last seen says it in the sheet, once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: an app out of date is a line with 새로 열기",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the slot is a press target of 44px at least, a button that opens a dialog",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: a reader is told once when the status changes, and not again while it stays > app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.30: the server turns a build away on a read, and the page was drawn again a moment ago: the line says the app is out of date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 614,
+  "scenario_id": "app.design.30",
+  "schema": 1,
+  "staging_id": "5924fbe7",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.49: 하루의 날짜 줄은 공휴일이 아닌 날 요약이 날짜와 같은 왼쪽에서 시작하게 빈 이름 자리가 폭을 안 가진다 > app.design.49: 하루의 날짜 줄은 공휴일이 아닌 날 요약이 날짜와 같은 왼쪽에서 시작하게 빈 이름 자리가 폭을 안 가진다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 633,
+  "scenario_id": "app.design.49",
+  "schema": 1,
+  "staging_id": "08ddcdd1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

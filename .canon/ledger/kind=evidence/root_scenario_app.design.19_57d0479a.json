@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.19: C-404: the way to another screen from a group's title is quiet text; green is for the line that adds > app.design.19: 감정 관리 and 바꾸기 on the day's review are in the muted colour, the day's 루틴 is not green, and 일정 추가 is the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 603,
+  "scenario_id": "app.design.19",
+  "schema": 1,
+  "staging_id": "54a2bc24",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

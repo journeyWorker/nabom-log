@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.reads.21: 달력을 빠르게 넘기는 동안에는 지나가는 달을 읽지 않고, 멈춘 뒤 창에 있는 달만 읽는다 > app.reads.21: 달력을 빠르게 넘기는 동안에는 지나가는 달을 읽지 않고, 멈춘 뒤 창에 있는 달만 읽는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "app.reads.21",
+  "schema": 1,
+  "staging_id": "6af0e0be",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

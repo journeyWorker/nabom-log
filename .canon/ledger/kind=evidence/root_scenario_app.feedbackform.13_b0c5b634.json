@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.13: sending a refused report again is the person's choice > app.feedbackform.13: 다시 보내기 on the day's limit is off the day it was sent, asks the server again the day after, which still says no and keeps the words, and takes it once there is room",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 188,
+  "scenario_id": "app.feedbackform.13",
+  "schema": 1,
+  "staging_id": "71ce4abb",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

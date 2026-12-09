@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.04: a time is read as a person writes it > schedule.time-web.04: 오전 9:00, 오후 7:30 – 9:30, and the end keeps its 오전·오후 only when it is not the start's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "schedule.time-web.04: a time is read as a person writes it > schedule.time-web.04: an end that was just turned on is an hour after the start, and never past midnight",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "schedule.time-web.04: a time is read as a person writes it > schedule.time-web.04: the day's rows: no time first, the timed by their start, one head for one time",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 158,
+  "scenario_id": "schedule.time-web.04",
+  "schema": 1,
+  "staging_id": "0a96e99c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

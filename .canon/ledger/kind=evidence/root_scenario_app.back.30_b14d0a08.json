@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.back.30: 파이프에 답하지 않는 시험 브라우저는 시험을 그 까닭으로 곧바로 실패시킨다 > app.back.30: 파이프로 묻는 동안 시험 브라우저가 끝나거나 답이 없으면 시험은 기다리지 않고 그 까닭을 대며 실패한다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 164,
+  "scenario_id": "app.back.30",
+  "schema": 1,
+  "staging_id": "87d957fd",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

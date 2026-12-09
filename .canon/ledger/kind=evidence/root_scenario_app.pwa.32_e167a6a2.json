@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device's saved reads again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 171,
+  "scenario_id": "app.pwa.32",
+  "schema": 1,
+  "staging_id": "3ea1b31a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

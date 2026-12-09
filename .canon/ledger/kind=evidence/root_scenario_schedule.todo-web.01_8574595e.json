@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: it stays the same item on the list with no day, and the screen and the server draw the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: on today's page, where the to-do was never read, nothing is drawn: it has no day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: what hangs on the to-do stays hanging where it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 22,
+  "scenario_id": "schedule.todo-web.01",
+  "schema": 1,
+  "staging_id": "0397e2f6",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

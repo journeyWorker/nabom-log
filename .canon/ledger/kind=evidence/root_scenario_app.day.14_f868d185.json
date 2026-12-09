@@ -1,0 +1,51 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.day.14: a press on a free place puts a new block at the half hour before it, an hour long > app.day.14: 2:10 pm begins at 2:00 and ends at 3:00, 2:40 pm at 2:30",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.day.14: a press on a free place puts a new block at the half hour before it, an hour long > app.day.14: the block ends where the next plan begins, when that is sooner than an hour",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.day.14: a press on a free place puts a new block at the half hour before it, an hour long > app.day.14: a plan that is on the half hour moves the block to the plan's end",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.day.14: a press on a free place puts a new block at the half hour before it, an hour long > app.day.14: a block is a quarter of an hour at least, and does not pass the day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 343,
+  "scenario_id": "app.day.14",
+  "schema": 1,
+  "staging_id": "6129889c",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

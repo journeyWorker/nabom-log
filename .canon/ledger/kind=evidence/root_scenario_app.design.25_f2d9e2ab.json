@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: Burst is twelve pieces by default, three for a sticker, aria-hidden, takes no press, and is gone within 1.2s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: StickerStick that lands has a burst of three; one that does not, and a calendar cell's, has none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.25: C-411: a sticker that lands bursts in three pieces and the press has no grey face > app.design.25: the circle that is pressed to stick has no grey face round it, on the day's plans and on the routines",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 609,
+  "scenario_id": "app.design.25",
+  "schema": 1,
+  "staging_id": "ceee5864",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

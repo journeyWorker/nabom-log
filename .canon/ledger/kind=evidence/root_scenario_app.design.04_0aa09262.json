@@ -1,0 +1,37 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.04: a button that is waited for goes faint, turns a mark and takes no second press > app.design.04: the faint fill and label at 40%, the turning mark beside the label that is not moved, aria-busy, and no press while it waits",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.design.04: a button that is waited for goes faint, turns a mark and takes no second press > app.design.04: pressing 보내기 on the report's page twice in one pass is one request; the button is faint and busy while it goes, and the page leaves when the server has the report",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 588,
+  "scenario_id": "app.design.04",
+  "schema": 1,
+  "staging_id": "9cc4a435",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

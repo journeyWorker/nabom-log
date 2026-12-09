@@ -1,0 +1,30 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.design.47: 일정 적기의 시간 없이 이 날에는 아래 막대의 주 단추이고, 제목이 없으면 옅고 눌리지 않으며 그 위 한 줄이 빠진 것을 말한다 > app.design.47: 일정 적기의 시간 없이 이 날에는 아래 막대의 주 단추이고, 제목이 없으면 옅고 눌리지 않으며 그 위 한 줄이 빠진 것을 말한다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 631,
+  "scenario_id": "app.design.47",
+  "schema": 1,
+  "staging_id": "260cf4b1",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,44 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.offline.32: windows of one device saving the reads > app.offline.32: a window that holds an older read saves after the one that read the write, and a closed app opened with no connection shows the write",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.32: windows of one device saving the reads > the rows a save keeps > app.offline.32: of a read the one asked last is kept whichever window saved it, the one being saved when they were asked at the same point of the journal, and a row with no point is replaced",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.32: windows of one device saving the reads > the rows a save keeps > app.offline.32: a row older than the time reads are kept for is let go at the next open, and the copy of before (one row) is split into rows",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 307,
+  "scenario_id": "app.offline.32",
+  "schema": 1,
+  "staging_id": "e0141d5a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

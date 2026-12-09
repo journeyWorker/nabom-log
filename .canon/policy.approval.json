@@ -1,11 +1,11 @@
 {
   "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
   "approved_by": "journey",
-  "approved_at": "2026-12-08T16:54:01Z",
-  "note": "단두대 #528 가승인(비서실 22827bee). 승상 원문: 나봄로그도 이미지첨부 여러장되게하고. 아이폰 테스트보다 갤락시 태스트 위주로. 갤럳시 카메라로 찍은사진을 왜 못올리는지 이해가 안감. 이미지 업로드 처리하는걸 또 다 손으로 구현한건지..",
+  "approved_at": "2026-12-09T01:59:45Z",
+  "note": "단두대 #528 승인. 승상: 진짜.. 이럴줄알았다. 검증된 라이브러리들 쓰라고 몇번을 말했냐 내가",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-owner",
-    "tool": "buzz"
+    "tool": "guillotine"
   }
 }

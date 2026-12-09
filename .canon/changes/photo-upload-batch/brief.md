@@ -47,4 +47,4 @@ journey (단두대 #528): "나봄로그도 이미지첨부 여러장되게하고
 
 - 서버의 사진 규격과 API 변경, 사진을 고르는 화면의 변경, 사진 외 파일 첨부.
 
-Approved: journey 2026-12-08T16:54:01Z — "단두대 #528 가승인(비서실 22827bee). 승상 원문: 나봄로그도 이미지첨부 여러장되게하고. 아이폰 테스트보다 갤락시 태스트 위주로. 갤럳시 카메라로 찍은사진을 왜 못올리는지 이해가 안감. 이미지 업로드 처리하는걸 또 다 손으로 구현한건지.." (relayed by orchestrator nabom-owner via buzz) (code tree 85f5a7eac568f3b7a8a17d2ff18acba4a4988c89) (brief sha256:7fae457cbef0cde51337e11638a474877fed469c170bd2163a062322fcc451dd)
+Approved: journey 2026-12-09T01:59:45Z — "단두대 #528 승인. 승상: 진짜.. 이럴줄알았다. 검증된 라이브러리들 쓰라고 몇번을 말했냐 내가" (relayed by orchestrator nabom-owner via guillotine) (code tree 69450d77556bee3fa65546bef1a68c5659fd1756) (brief sha256:7fae457cbef0cde51337e11638a474877fed469c170bd2163a062322fcc451dd)

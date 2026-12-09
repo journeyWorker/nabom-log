@@ -27,4 +27,4 @@ refactor
 
 - `@vivid/ui` 런타임 의존성 도입과 컴포넌트 재설계. 공개 CI에서 같은 버전을 설치할 수 있고 전후 화면이 일치할 때 도입한다.
 
-Approved: journey 2026-12-08T15:45:02Z — "그니까 규격을 6시까지 최종안을 다 뽑고 오너 전원이 병렬로 고쳐서 10시까지 끝내." (relayed by orchestrator nabom-owner via buzz) (code tree ecbed93b9f171796db567718333b094b46c0938a) (brief sha256:3ddbcb7597c409ec5bf60ee68f6cde05be6b477b4d056a05854a4338e200a4d2)
+Approved: journey 2026-12-09T03:46:42Z — "clean plan review: round 1 approve, no open blocker (review 01M9CEC52TK8AJ06AFBSHQRXE8)" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01M9CEC52TK8AJ06AFBSHQRXE8) (code tree dd2bb7cde701123b6359fd0af2b49a2e364413cb) (brief sha256:3ddbcb7597c409ec5bf60ee68f6cde05be6b477b4d056a05854a4338e200a4d2)

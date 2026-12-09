@@ -16,7 +16,23 @@ const work = mkdtempSync(join(process.env["TMPDIR"] ?? tmpdir(), "qa-absent-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 /** What only the test sign-in has: its route, its accounts, its request clock, its screen. */
-const MARKERS = ["/api/qa/login", "qa.nabom.test", "x-qa-now", "테스트 계정으로 들어가기"];
+const API_MARKERS = [
+  "/api/qa/login",
+  "/api/qa/runs",
+  "qa.nabom.test",
+  "qa-journey+",
+  "qa_runs",
+  "qa_run_personas",
+  "x-qa-now",
+];
+const WEB_MARKERS = [
+  "/api/qa/login",
+  "테스트 계정으로 들어가기",
+  "run id를 입력해 주세요.",
+  "영문, 숫자, -로 1~32자를 적어 주세요.",
+  "다른 run id나 계정을 골라 주세요.",
+];
+const MARKERS = [...API_MARKERS, ...WEB_MARKERS];
 
 const run = (cwd: string, command: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv) => {
   const ran = spawnSync(command, [...args], {
@@ -105,15 +121,12 @@ beforeAll(() => {
   );
 }, 240_000);
 
-test("the production web build and the production Worker hold nothing of the test sign-in", () => {
+test("account.qa-run.07 — the production builds hold no test sign-in markers", () => {
   expect(found(dirs.webProd)).toEqual([]);
   expect(found(dirs.apiProd)).toEqual([]);
 });
 
 test("the dev builds do hold it, so the search above can find it", () => {
-  expect(found(dirs.webDev)).toContain("/api/qa/login");
-  expect(found(dirs.webDev)).toContain("테스트 계정으로 들어가기");
-  expect(found(dirs.apiDev)).toEqual(
-    expect.arrayContaining(["/api/qa/login", "qa.nabom.test", "x-qa-now"]),
-  );
+  expect(found(dirs.webDev)).toEqual(expect.arrayContaining(WEB_MARKERS));
+  expect(found(dirs.apiDev)).toEqual(expect.arrayContaining(API_MARKERS));
 });

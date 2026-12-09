@@ -2,16 +2,16 @@
  * The DEV Worker's own composition root (docs/agents/qa.md): the product's app, plus what only a place for testing has.
  * Imported by `main-qa.ts` and by nothing else; the production Worker (`main.ts`) never reaches this file.
  *
- * - `POST /api/qa/login {persona}`: signs a test account in with better-auth's own email sign-in and answers with its
- *   session cookie; `POST /api/qa/reset {persona}`: a new start for one; `GET /api/qa/personas`: who they are.
+ * - Owns reservation, registration, seed completion and sign-in for dev QA runs.
  * - `x-qa-now: <epoch ms>` on any request: the app answers it as if it were that moment, so the seed can live three weeks
  *   in a minute through the app's own operations (a routine can only be made today, a sticker only for a day that has come).
  *   The clock of one request is that value; every other request sees the real one.
- * - the test account of the operator is on the operator list.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
-import { QA_OPERATOR_EMAILS, QA_PERSONAS, isQaPersona, makeQa } from "@nabom/adapters/qa";
+import { QA_PERSONA_KEYS, makeQa, qaJson } from "@nabom/adapters/qa";
+import { StoreFailed } from "@nabom/kernel";
 import { Clock, Effect } from "effect";
+import { z } from "zod";
 import { type Bindings, type Options, webHandler } from "./app-layer.ts";
 
 const NOW_HEADER = "x-qa-now";
@@ -31,63 +31,70 @@ const clock: Clock.Clock = {
   sleep: (duration) => real.sleep(duration),
 };
 
-const json = (status: number, body: unknown): Response =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
-  });
+const RUNS = "/api/qa/runs";
+const personaPath = /^\/api\/qa\/runs\/([^/]+)\/personas\/([^/]+)$/u;
+const runId = z
+  .string()
+  .regex(/^[A-Za-z0-9-]{1,32}$/u)
+  .transform((value) => value.toLowerCase());
+const persona = z.enum(QA_PERSONA_KEYS);
+const reserveInput = z
+  .strictObject({ runId, personas: z.array(persona).min(1).max(3) })
+  .refine(({ personas }) => new Set(personas).size === personas.length);
+const loginInput = z.strictObject({ runId, persona });
+const joinInput = z.strictObject({});
+const finishInput = z.strictObject({ ready: z.boolean() });
 
-const personaOf = async (request: Request) => {
-  // failure-policy: a body that is not JSON is a request with no persona, which the caller answers with 400
-  const body: unknown = await request.json().catch(() => undefined);
-  const key = typeof body === "object" && body !== null ? Reflect.get(body, "persona") : undefined;
-  return isQaPersona(key) ? key : undefined;
-};
-
-/** The bindings of the dev Worker with the test account of the operator on its operator list. */
-export const qaBindings = (bindings: Bindings): Bindings => ({
-  ...bindings,
-  OPERATOR_EMAILS: [bindings.OPERATOR_EMAILS, ...QA_OPERATOR_EMAILS]
-    .filter((list) => list !== "")
-    .join(","),
-});
+// failure-policy: malformed JSON is an invalid QA request, before any database writes
+const bodyOf = (request: Request): Promise<unknown> => request.json().catch(() => undefined);
 
 /** The app of the dev Worker: the product's app, the test routes, and the request clock. */
 export const qaWebHandler = (bindings: Bindings, options: Options = {}) => {
-  const own = qaBindings(bindings);
-  const web = webHandler(own, { ...options, clock });
   const qa = makeQa({
-    db: own.DB,
-    baseURL: own.PUBLIC_BASE_URL,
-    secret: own.BETTER_AUTH_SECRET,
-    google: { clientId: own.GOOGLE_CLIENT_ID, clientSecret: own.GOOGLE_CLIENT_SECRET },
+    db: bindings.DB,
+    baseURL: bindings.PUBLIC_BASE_URL,
+    secret: bindings.BETTER_AUTH_SECRET,
+    google: { clientId: bindings.GOOGLE_CLIENT_ID, clientSecret: bindings.GOOGLE_CLIENT_SECRET },
     trustedOrigins: [],
     mayJoin: () => Promise.resolve(false),
   });
+  const web = webHandler(bindings, {
+    ...options,
+    clock,
+    additionalOperator: (email) =>
+      Effect.tryPromise({
+        try: () => qa.hasOperator(email),
+        catch: (cause) =>
+          new StoreFailed({ message: `read operator membership: ${String(cause)}` }),
+      }),
+  });
   const handler = async (request: Request): Promise<Response> => {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/qa/personas" && request.method === "GET")
-      return json(
-        200,
-        Object.entries(QA_PERSONAS).map(([persona, who]) => ({
-          persona,
-          email: who.email,
-          about: who.about,
-          operator: who.operator,
-        })),
-      );
-    if (pathname === "/api/qa/login" && request.method === "POST") {
-      const persona = await personaOf(request);
-      return persona === undefined
-        ? json(400, { error: `persona is one of ${Object.keys(QA_PERSONAS).join(", ")}` })
-        : qa.login(persona, request.headers);
+    if (pathname === RUNS && request.method === "POST") {
+      const input = reserveInput.safeParse(await bodyOf(request));
+      if (!input.success) return qaJson(400, { error: "QA_RUN_INVALID" });
+      return (await qa.reserve(input.data.runId, input.data.personas))
+        ? qaJson(201, { runId: input.data.runId })
+        : qaJson(409, { error: "QA_RUN_EXISTS" });
     }
-    if (pathname === "/api/qa/reset" && request.method === "POST") {
-      const persona = await personaOf(request);
-      if (persona === undefined)
-        return json(400, { error: `persona is one of ${Object.keys(QA_PERSONAS).join(", ")}` });
-      await qa.reset(persona);
-      return json(200, { ok: true });
+    const match = personaPath.exec(pathname);
+    if (match !== null && (request.method === "POST" || request.method === "PATCH")) {
+      const input = loginInput.safeParse({ runId: match[1], persona: match[2] });
+      if (!input.success) return qaJson(400, { error: "QA_PERSONA_INVALID" });
+      if (request.method === "POST") {
+        if (!joinInput.safeParse(await bodyOf(request)).success)
+          return qaJson(400, { error: "QA_PERSONA_INVALID" });
+        return qa.join(input.data.runId, input.data.persona, request.headers);
+      }
+      const result = finishInput.safeParse(await bodyOf(request));
+      if (!result.success) return qaJson(400, { error: "QA_RESULT_INVALID" });
+      return qa.finish(input.data.runId, input.data.persona, result.data.ready, request.headers);
+    }
+    if (pathname === "/api/qa/login" && request.method === "POST") {
+      const input = loginInput.safeParse(await bodyOf(request));
+      return input.success
+        ? qa.login(input.data.runId, input.data.persona, request.headers)
+        : qaJson(400, { error: "QA_LOGIN_INVALID" });
     }
     const named = Number(request.headers.get(NOW_HEADER));
     return Number.isFinite(named) && named > 0

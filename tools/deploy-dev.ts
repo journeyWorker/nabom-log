@@ -47,6 +47,19 @@ run(
   ["d1", "migrations", "apply", "nabom-log-dev", "--remote"],
   env,
 );
+run(
+  "../../node_modules/.bin/wrangler",
+  [
+    "d1",
+    "migrations",
+    "apply",
+    "nabom-log-dev",
+    "--remote",
+    "--config",
+    "wrangler.qa-migrations.jsonc",
+  ],
+  env,
+);
 // `--config wrangler.jsonc` is explicit (a `vp build` of the Worker leaves a redirect to its own build); the entry and the assets are the dev ones
 run(
   "../../node_modules/.bin/wrangler",

@@ -32,20 +32,26 @@ const run = (args: ReadonlyArray<string>): Promise<Ran> => {
 };
 const seed = (...args: ReadonlyArray<string>) => run(["--url", api.url, ...args]);
 
-const login = async (persona: string): Promise<string> => {
-  const response = await fetch(`${api.url}/api/qa/login`, {
+const login = async (
+  runId: string,
+  persona: string,
+  expected = 200,
+  url = api.url,
+): Promise<string> => {
+  const response = await fetch(`${url}/api/qa/login`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ persona }),
+    body: JSON.stringify({ runId, persona }),
   });
+  expect(response.status).toBe(expected);
   return response.headers
     .getSetCookie()
     .map((line) => line.split(";")[0] ?? "")
     .join("; ");
 };
 
-const items = async (cookie: string, path: string, where: unknown = {}) => {
-  const response = await fetch(`${api.url}${path}`, {
+const items = async (cookie: string, path: string, where: unknown = {}, url = api.url) => {
+  const response = await fetch(`${url}${path}`, {
     method: "QUERY",
     headers: { cookie, "content-type": "application/json" },
     body: JSON.stringify({ where }),
@@ -53,11 +59,11 @@ const items = async (cookie: string, path: string, where: unknown = {}) => {
   return (await response.json<{ data: { items: Array<Record<string, any>> } }>()).data.items;
 };
 
-test("the seed gives 또뚱이 three weeks she lives in, 승상 ten days and the empty account nothing, and a second run starts over", async () => {
-  const ran = await seed();
+test("account.qa-run.05 — the seed reports the registered addresses and fills only that run", async () => {
+  const ran = await seed("--run", "Evidence");
   expect(ran.status, `${ran.stdout}\n${ran.stderr}`).toBe(0);
 
-  const tt = await login("ttottungi");
+  const tt = await login("evidence", "ttottungi");
   const routines = await items(tt, "/v1/routines");
   expect(routines.map((routine) => routine.name).toSorted((a, b) => a.localeCompare(b))).toEqual(
     ["물 마시기", "시 한 편 쓰기", "아침 스트레칭", "책 읽기", "필사"].toSorted((a, b) =>
@@ -86,13 +92,15 @@ test("the seed gives 또뚱이 three weeks she lives in, 승상 ten days and the
     true,
   );
 
-  const who = await (
-    await fetch(`${api.url}/v1/whoami`, { headers: { cookie: await login("journey") } })
-  ).json<{
-    data: { operator: boolean };
-  }>();
-  expect(who.data.operator).toBe(true);
-  expect(await items(await login("empty"), "/v1/routines")).toEqual([]);
+  for (const persona of ["journey", "empty", "ttottungi"]) {
+    const who = await (
+      await fetch(`${api.url}/v1/whoami`, { headers: { cookie: await login("evidence", persona) } })
+    ).json<{ data: { email: string; operator: boolean } }>();
+    expect(who.data.operator).toBe(persona === "journey");
+    expect(who.data.email).toBe(`qa-${persona}+evidence@qa.nabom.test`);
+    expect(ran.stdout).toContain(`${persona}: ${who.data.email} 준비됨`);
+  }
+  expect(await items(await login("evidence", "empty"), "/v1/routines")).toEqual([]);
 
   // the history is dated by the days it was lived, not by the day it was seeded
   const oldest = await api.db
@@ -100,10 +108,43 @@ test("the seed gives 또뚱이 three weeks she lives in, 승상 ten days and the
     .first<{ at: number }>();
   expect(Date.now() - (oldest?.at ?? Date.now())).toBeGreaterThan(19 * 24 * 60 * 60 * 1000);
 
-  const again = await seed("--only", "ttottungi");
-  expect(again.status, `${again.stdout}\n${again.stderr}`).toBe(0);
-  expect((await items(await login("ttottungi"), "/v1/routines")).length).toBe(5);
+  const again = await seed("--run", "EVIDENCE", "--only", "ttottungi");
+  expect(again.status).not.toBe(0);
+  expect((await items(tt, "/v1/routines")).length).toBe(5);
 }, 240_000);
+
+test("account.qa-run.06 — one refused write keeps that persona unready and fails the run", async () => {
+  let writes = 0;
+  const broken = await startApi({
+    qa: true,
+    intercept(request) {
+      if (
+        request.method === "POST" &&
+        new URL(request.url).pathname.startsWith("/v1/") &&
+        ++writes === 2
+      )
+        return new Response("seed write refused", { status: 409 });
+      return undefined;
+    },
+  });
+  try {
+    const ran = await run(["--url", broken.url, "--run", "failed", "--only", "ttottungi,empty"]);
+    expect(ran.status).not.toBe(0);
+    expect(ran.stdout).toContain("ttottungi: qa-ttottungi+failed@qa.nabom.test 실패");
+    expect(ran.stdout).toContain("empty: qa-empty+failed@qa.nabom.test 준비됨");
+    expect(await login("failed", "ttottungi", 409, broken.url)).toBe("");
+    const ready = await login("failed", "empty", 200, broken.url);
+    expect(await items(ready, "/v1/routines", {}, broken.url)).toEqual([]);
+  } finally {
+    await broken.close();
+  }
+});
+
+test("account.qa-run.02 — the seed requires a run id before connecting", async () => {
+  const ran = await run(["--url", "http://127.0.0.1:1"]);
+  expect(ran.status).toBe(2);
+  expect(ran.stderr).toContain("--run");
+});
 
 // the person's day changes at six, not at midnight (D65): a seed run between them wrote for a day the server said had not come
 test.each([
@@ -117,15 +158,16 @@ test.each([
 ])(
   "the seed run at %s Korean time is taken whole",
   async (_, at) => {
-    const ran = await seed("--now", at);
+    const id = `clock-${at.replace(/\D/g, "")}`;
+    const ran = await seed("--run", id, "--only", "ttottungi", "--now", at);
     expect(ran.status, `${ran.stdout}\n${ran.stderr}`).toBe(0);
-    expect((await items(await login("ttottungi"), "/v1/routines")).length).toBe(5);
+    expect((await items(await login(id, "ttottungi"), "/v1/routines")).length).toBe(5);
   },
   240_000,
 );
 
 test("the seed refuses production", async () => {
-  const production = await run(["--url", "https://nabom.chorok.day"]);
+  const production = await run(["--run", "do-not-create", "--url", "https://nabom.chorok.day"]);
   expect(production.status).toBe(2);
   expect(production.stderr).toContain("refuses");
 });

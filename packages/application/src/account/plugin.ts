@@ -9,14 +9,14 @@ import {
   parseQuery,
   type Scalar,
 } from "@nabom/contract";
-import { isOperator, mayStay, normalizeEmail, todayIn } from "@nabom/domain";
+import { mayStay, normalizeEmail, todayIn } from "@nabom/domain";
 import type { Call, Plugin } from "@nabom/kernel";
 import { Clock, Context, Effect, Layer } from "effect";
 import { Account } from "../ports/account.ts";
 import { AccountStore } from "../ports/account-store.ts";
 import { Authenticator } from "../ports/authenticator.ts";
 import { keyOf } from "../ports/key.ts";
-import { OperatorEmails } from "../ports/operator-emails.ts";
+import { OperatorPolicy } from "../ports/operator-emails.ts";
 import { Sessions } from "../ports/sessions.ts";
 import { TokenStore } from "../ports/token-store.ts";
 import {
@@ -43,7 +43,7 @@ const WHERE_TO_MAKE = "make a token in the settings of the app, signed in with G
 export const account = (): Plugin<
   "account",
   Account | Authenticator,
-  Sessions | AccountStore | OperatorEmails | TokenStore
+  Sessions | AccountStore | OperatorPolicy | TokenStore
 > => ({
   id: "account",
   ports: [{ spec: AccountSpec, tag: Account }],
@@ -51,7 +51,7 @@ export const account = (): Plugin<
     Effect.gen(function* () {
       const sessions = yield* Sessions;
       const store = yield* AccountStore;
-      const operators = yield* OperatorEmails;
+      const operators = yield* OperatorPolicy;
       const tokens = yield* TokenStore;
 
       const authenticator = Authenticator.of({
@@ -77,7 +77,7 @@ export const account = (): Plugin<
               });
             const allowed = mayStay({
               invited: yield* store.isInvited(normalizeEmail(owner.email)),
-              operator: isOperator(owner.email, owner.emailVerified, operators),
+              operator: yield* operators.isOperator(owner.email, owner.emailVerified),
             });
             if (!allowed)
               return yield* new MemberDenied({
@@ -90,7 +90,7 @@ export const account = (): Plugin<
             return { id: owner.id, operator: false, token: { id: row.id, mode: row.mode } };
           }
           const user = yield* sessions.resolve(headers);
-          const operator = isOperator(user.email, user.emailVerified, operators);
+          const operator = yield* operators.isOperator(user.email, user.emailVerified);
           const invited = yield* store.isInvited(normalizeEmail(user.email));
           if (!mayStay({ invited, operator }))
             return yield* new MemberDenied({
@@ -103,7 +103,7 @@ export const account = (): Plugin<
       /** Only an operator manages invites. The edge checks the audience; the rule is kept here as well. */
       const requireOperator = Effect.fn("Account.requireOperator")(function* (id: string) {
         const user = yield* sessions.profile(id);
-        if (user === undefined || !isOperator(user.email, user.emailVerified, operators))
+        if (user === undefined || !(yield* operators.isOperator(user.email, user.emailVerified)))
           return yield* new AccessDenied({ message: "only an operator manages invites" });
       });
 
@@ -129,7 +129,7 @@ export const account = (): Plugin<
             // a token is never an operator's
             operator:
               call.principal.token === undefined &&
-              isOperator(user.email, user.emailVerified, operators),
+              (yield* operators.isOperator(user.email, user.emailVerified)),
           };
         }),
         "tokens.list": Effect.fn("Account.listTokens")(function* (call, input) {

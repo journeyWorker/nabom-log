@@ -311,8 +311,8 @@
       "id": "d39",
       "code": "D39",
       "topic": "QA 계정",
-      "decision": "QA는 dev Worker 전용 테스트 계정(qa-ttottungi, qa-journey, qa-empty)과 시드로 한다. Google 테스트 계정은 만들지 않는다",
-      "rationale": "승상: \"어차피 게스트 계정이랑 똑같은디 구글연동일뿐인거자녀\" (2026-11-26). 실제 Google 왕복은 두 사람의 실기기 로그인으로 확인한다",
+      "decision": "dev Worker에서 QA run마다 qa-<persona>+<run-id>@qa.nabom.test 주소로 가입하고 시드한다. 쓴 주소를 run 기록에 적는다. Google 테스트 계정은 만들지 않는다",
+      "rationale": "승상: \"qa 할때 애들 이메일좀 다르게 해라. 매번 같은거 쓰지말고.\" (Buzz 7a04c733). 실제 Google 왕복은 두 사람의 실기기 로그인으로 확인한다",
       "rejected": "운영 게스트 로그인: 두 사람만 쓰는 앱의 접근 면이 넓어진다. Google 테스트 계정: dev 테스트 계정과 확인하는 것이 같다"
     },
     {

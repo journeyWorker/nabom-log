@@ -1,0 +1,11 @@
+{
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nabom-log-dev",
+      "database_id": "964b357b-b054-4d94-808a-61a90febbca5",
+      "migrations_dir": "../../packages/adapters/migrations-qa",
+      "migrations_table": "qa_migrations",
+    },
+  ],
+}

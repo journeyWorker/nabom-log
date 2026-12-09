@@ -229,20 +229,21 @@ module.exports = {
     {
       name: "qa-only-at-qa-entry",
       comment:
-        "the test sign-in and the request clock exist on the DEV Worker only: the code of them (apps/api/src/app-layer-qa.ts, packages/adapters/src/account-better-auth/qa.ts, apps/web/src/pages/login/ui/qa-login.tsx) is imported by the dev entry (apps/api/src/main-qa.ts) and by the login page's build-time switch, and by nothing else, so the production entry cannot reach it.",
+        "dev-only QA run enrollment, sign-in, registry and request clock are reachable only through the dev Worker entry and the web login build switch.",
       severity: "error",
       from: {
         path: "^(packages|apps)/",
         pathNot: [
           "^apps/api/src/(main-qa|app-layer-qa)\\.ts$",
-          "^packages/adapters/src/account-better-auth/qa\\.ts$",
+          "^packages/adapters/src/account-better-auth/qa(-runs)?\\.ts$",
           "^apps/web/src/pages/login/ui/(qa-login|login-page)\\.tsx$",
         ],
       },
       to: {
         path: [
           "^apps/api/src/(main-qa|app-layer-qa)\\.ts$",
-          "^packages/adapters/src/account-better-auth/qa\\.ts$",
+          "^packages/adapters/src/account-better-auth/qa(-runs)?\\.ts$",
+          "^packages/adapters/migrations-qa/",
           "^apps/web/src/pages/login/ui/qa-login\\.tsx$",
         ],
       },

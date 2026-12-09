@@ -60,6 +60,9 @@
 
 ```sh
 node tools/perf/count-queries.ts                  # D1 호출 수 (성장 탭의 두 요청 포함)
-curl -s -c jar -X POST $URL/api/qa/login -H 'content-type: application/json' -d '{"persona":"ttottungi"}'
-# 쿠키 jar로 `QUERY $URL/v1/insights?limit=1`을 7번 재고 중앙값을 본다. `cf-placement` 응답 머리가 Worker가 어디서 돌았는지 말한다.
+bun run dev:seed-qa --run insight-benchmark --only ttottungi
+curl -fsS -c "$JAR" -X POST "$URL/api/qa/login" -H 'content-type: application/json' \
+  -d '{"runId":"insight-benchmark","persona":"ttottungi"}'
+# JAR은 작업용 쿠키 파일이다. 새로 잴 때는 새 run id를 사용한다.
+# 해당 쿠키로 `QUERY $URL/v1/insights?limit=1`을 7번 재고 중앙값과 `cf-placement`를 확인한다.
 ```

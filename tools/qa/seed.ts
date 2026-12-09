@@ -1,11 +1,11 @@
 /**
- * `bun run dev:seed-qa [--url <dev Worker>] [--only ttottungi,journey,empty]`: gives each test account of the dev Worker a
- * new start and the days it lives through (docs/agents/qa.md). Each account is reset (`/api/qa/reset`), signed in
- * (`/api/qa/login`: better-auth's own email sign-in) and then written to with the app's own operations, each sent with
- * the moment it happened (`x-qa-now`) and a key made then. Nothing is written but through the API.
+ * `bun run dev:seed-qa --run <id> [--url <dev Worker>] [--only ttottungi,journey,empty]`.
+ * Reserves a new dev QA run, registers the selected personas and seeds through the application's usual writes.
+ * Each write names the time it happened (`x-qa-now`) and an idempotency key made then.
  *
  * Dev only: it refuses the production host and any build that is not "dev" (the tests run it against the app in process, whose build is "test"). It prints what it did, never a cookie.
  */
+import { parseArgs } from "node:util";
 import { journey } from "./journey.ts";
 import { Life, type Step, uuid7 } from "./script.ts";
 import { ttottungi } from "./ttottungi.ts";
@@ -18,32 +18,51 @@ const PERSONAS: Readonly<Record<string, (life: Life) => void>> = {
   empty: () => undefined,
 };
 
-const option = (name: string): string | undefined => {
-  const at = process.argv.indexOf(`--${name}`);
-  return at === -1 ? undefined : process.argv[at + 1];
-};
-
-const base = (option("url") ?? DEV_WORKER).replace(/\/$/, "");
+// failure-policy: report CLI argument typos before the tool contacts a server
+const options = (() => {
+  try {
+    return parseArgs({
+      options: {
+        run: { type: "string" },
+        url: { type: "string" },
+        now: { type: "string" },
+        only: { type: "string" },
+      },
+    }).values;
+  } catch (error) {
+    console.error(String(error));
+    process.exit(2);
+  }
+})();
+const inputRun = options.run;
+if (inputRun === undefined || !/^[A-Za-z0-9-]{1,32}$/u.test(inputRun)) {
+  console.error("dev:seed-qa requires --run <id>: 1–32 ASCII letters, digits or hyphens");
+  process.exit(2);
+}
+const base = (options.url ?? DEV_WORKER).replace(/\/$/, "");
 if (new URL(base).hostname.endsWith("chorok.day")) {
   console.error(
     `dev:seed-qa refuses ${base}: it makes people and writes their days; it is for the dev Worker only`,
   );
   process.exit(2);
 }
-const moment = option("now") === undefined ? Date.now() : Date.parse(option("now") ?? "");
+const moment = options.now === undefined ? Date.now() : Date.parse(options.now);
 if (Number.isNaN(moment)) {
   console.error("dev:seed-qa: --now is a moment like 2026-11-30T00:30:00+09:00");
   process.exit(2);
 }
-const only = (option("only") ?? Object.keys(PERSONAS).join(","))
+const only = (options.only ?? Object.keys(PERSONAS).join(","))
   .split(",")
-  .map((name) => name.trim())
-  .filter((name) => name !== "");
-const unknown = only.filter((name) => PERSONAS[name] === undefined);
+  .map((name) => name.trim());
+const unknown = only.filter((name) => !Object.hasOwn(PERSONAS, name));
 if (unknown.length > 0) {
   console.error(
     `dev:seed-qa: no such account: ${unknown.join(", ")} (one of ${Object.keys(PERSONAS).join(", ")})`,
   );
+  process.exit(2);
+}
+if (new Set(only).size !== only.length) {
+  console.error("dev:seed-qa: --only must not repeat a persona");
   process.exit(2);
 }
 
@@ -59,9 +78,9 @@ if (build !== "dev" && build !== "test") {
   process.exit(2);
 }
 
-const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
+const post = (path: string, body: unknown, headers: Record<string, string> = {}, method = "POST") =>
   fetch(`${base}${path}`, {
-    method: "POST",
+    method,
     headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify(body),
   });
@@ -90,33 +109,45 @@ const send = async (cookie: string, step: Step): Promise<void> => {
     );
 };
 
-const seed = async (name: string): Promise<number> => {
-  const reset = await post("/api/qa/reset", { persona: name });
-  if (!reset.ok) throw new Error(`${name}: reset answered ${reset.status}`);
-  const login = await post("/api/qa/login", { persona: name });
-  if (!login.ok) throw new Error(`${name}: login answered ${login.status}`);
-  const cookie = cookieOf(login);
-  const life = new Life(moment);
-  PERSONAS[name]?.(life);
-  const { steps } = life.script();
-  let done = 0;
-  for (const step of steps) {
-    await send(cookie, step);
-    done += 1;
-    if (done % 25 === 0) console.log(`${name}: ${done} of ${steps.length}`);
+const reserved = await post("/api/qa/runs", { runId: inputRun, personas: only });
+if (!reserved.ok) {
+  console.error(
+    `dev:seed-qa: cannot reserve ${inputRun}: ${reserved.status} ${await reserved.text()}`,
+  );
+  process.exit(1);
+}
+const { runId } = await reserved.json<{ runId: string }>();
+console.log(`run: ${runId}`);
+
+const seed = async (name: string): Promise<boolean> => {
+  const path = `/api/qa/runs/${runId}/personas/${name}`;
+  let email: string | undefined;
+  try {
+    const joined = await post(path, {});
+    if (!joined.ok) throw new Error(`registration answered ${joined.status}`);
+    ({ email } = await joined.json<{ email: string }>());
+    const cookie = cookieOf(joined);
+    const life = new Life(moment);
+    PERSONAS[name]?.(life);
+    const { steps } = life.script();
+    // failure-policy: on a refused operation report an unsuccessful seed to the same run before returning the error.
+    try {
+      for (const step of steps) await send(cookie, step);
+    } catch (error) {
+      const failed = await post(path, { ready: false }, { cookie }, "PATCH");
+      if (!failed.ok) console.error(`${name}: recording the seed result answered ${failed.status}`);
+      throw error;
+    }
+    const ready = await post(path, { ready: true }, { cookie }, "PATCH");
+    if (!ready.ok) throw new Error(`recording the seed result answered ${ready.status}`);
+    console.log(`${name}: ${email} 준비됨 (${steps.length})`);
+    return true;
+  } catch (error) {
+    console.log(`${name}: ${email === undefined ? "" : `${email} `}실패`);
+    console.error(`${name}: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
   }
-  return steps.length;
 };
 
-const started = Date.now();
-const results = await Promise.allSettled(only.map((name) => seed(name)));
-results.forEach((result, index) => {
-  const name = only[index] ?? "?";
-  if (result.status === "fulfilled") console.log(`${name}: ${result.value} operations`);
-  else
-    console.error(
-      `${name}: FAILED ${result.reason instanceof Error ? result.reason.message : String(result.reason)}`,
-    );
-});
-console.log(`done in ${Math.round((Date.now() - started) / 1000)} s on ${base}`);
-process.exit(results.some((result) => result.status === "rejected") ? 1 : 0);
+const results = await Promise.all(only.map(seed));
+process.exit(results.every(Boolean) ? 0 : 1);

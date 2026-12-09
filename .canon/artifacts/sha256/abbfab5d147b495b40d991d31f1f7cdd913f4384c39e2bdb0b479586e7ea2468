@@ -1,0 +1,7 @@
+# mutation checks on 4ddefc3c (sandbox forca-pelago-66cd39de, /scratch/nabom-review-uppy2, files restored by git checkout after each run)
+### M1 PHOTO_TRANSFERS 3 -> 1 in apps/web/src/shared/outbox/outbox.ts
+  x app.photo.08: all selected photos reach the server before the first response 17695ms   (test fails: the scenario detects serial upload)
+### M2 a retryable photo failure ends the flush pass (as before the change) in outbox.ts
+  x app.photo.09: a failed photo leaves its peers attached and only it is sent again 16395ms   (test fails: the scenario detects a failure that blocks its peers)
+### M3 remove the `canSend` owner check before uppy.upload() in apps/web/src/shared/api/call.ts
+  v app.photo.10: reopening the app restores waiting photos only for the account that picked them 17079ms   (test still passes: the guard is not pinned by a scenario; other layers (per-owner store, waitingPhoto owner check) carry it)

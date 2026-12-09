@@ -1,0 +1,382 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/scratch/nabom-review-uppy3[39m
+
+ [32m✓[39m apps/web/test/legacy-store-dom.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 14891[2mms[22m[39m
+   [32m✓[39m app.logout.06: the old single database [2m(2)[22m
+     [33m[2m✓[22m[39m app.logout.06: each person's rows go to their own store, the old one is gone, and the first person's write goes up when they sign in[33m 14166[2mms[22m[39m
+   [32m✓[39m app.logout.08: a tab of the old build holds the old database [2m(1)[22m
+     [33m[2m✓[22m[39m app.logout.08: the screen is drawn at once, the old rows stay where they are, and they are moved on the next open[33m 471[2mms[22m[39m
+ [32m✓[39m apps/web/test/outbox-audit-dom.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 907[2mms[22m[39m
+   [32m✓[39m app.offline.39: the files of a photo wait for the attach [2m(2)[22m
+     [33m[2m✓[22m[39m app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go[33m 356[2mms[22m[39m
+ [32m✓[39m apps/web/test/telemetry.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+[90mstderr[2m | apps/web/test/photo-pick-dom.test.tsx[2m > [22m[2mapp.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can
+[22m[39m[Uppy] [19:33:45] unreachable
+[Uppy] [19:33:45] unreachable
+
+[90mstderr[2m | apps/web/test/rejected-flow-dom.test.tsx[2m > [22m[2mapp.rejected.06: another account[2m > [22m[2mapp.rejected.06: signing out asks, then the first account's records are off the device, so the second never sees them and the first does not get them back
+[22m[39mDexie.delete('nabom:usr_seed001') was blocked
+
+[90mstderr[2m | apps/web/test/photo-pick-dom.test.tsx[2m > [22m[2mthe head counts a photo once its upload has failed
+[22m[39m[Uppy] [19:33:53] the body is not multipart/form-data
+[Uppy] [19:33:53] the body is not multipart/form-data
+
+ [32m✓[39m apps/web/test/day-review-dom.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 43886[2mms[22m[39m
+   [32m✓[39m app.review.19: retrying the initial read opens the completed day's card at 5/5 [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.19: retrying the initial read opens the completed day's card at 5/5[33m 13695[2mms[22m[39m
+   [32m✓[39m app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done[33m 1252[2mms[22m[39m
+   [32m✓[39m app.review.02: a day with a plan that was done begins at what was done, and the next step is the emotion [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.02: a day with a plan that was done begins at what was done, and the next step is the emotion[33m 1894[2mms[22m[39m
+   [32m✓[39m app.review.03: the face in the middle is chosen with the row's radios, `이 감정으로` saves it and the line's step comes with its face [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.03: the face in the middle is chosen with the row's radios, `이 감정으로` saves it and the line's step comes with its face[33m 2414[2mms[22m[39m
+   [32m✓[39m app.review.04: the head's back goes to the step before and from the first step leaves the look back [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.04: the head's back goes to the step before and from the first step leaves the look back[33m 2889[2mms[22m[39m
+   [32m✓[39m app.review.05: the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.05: the line can be left empty: next goes to the photos and the diary, and from there to a card that says it was made[33m 2622[2mms[22m[39m
+   [32m✓[39m app.review.06: a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.06: a day whose emotion is left opens at its card, the face goes to the emotion and `감정 빼기` takes it off[33m 2158[2mms[22m[39m
+   [32m✓[39m app.review.07: the line takes 100 characters and no more, and its count is said only past nine tenths of that [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.07: the line takes 100 characters and no more, and its count is said only past nine tenths of that[33m 3093[2mms[22m[39m
+   [32m✓[39m app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer[33m 1822[2mms[22m[39m
+   [32m✓[39m app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.09: a day whose emotion is left, opened by its address with nothing kept, ends at its card after the placeholder[33m 1723[2mms[22m[39m
+   [32m✓[39m app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.10: the look back opened again after the emotion was taken back elsewhere begins at the emotion, never at the card the device kept[33m 3914[2mms[22m[39m
+   [32m✓[39m app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.11: Esc closes the look back as its × does, from any step, and the focus is back on the door that opened it[33m 1973[2mms[22m[39m
+   [32m✓[39m app.review.21: a reopened review keeps edits made after stepping back [2m(1)[22m
+     [33m[2m✓[22m[39m app.review.21: a reopened review keeps edits made after stepping back[33m 4422[2mms[22m[39m
+[90mstderr[2m | apps/web/test/photo-pick-dom.test.tsx[2m > [22m[2mthe head counts a photo once its upload has failed
+[22m[39m[Uppy] [19:33:55] unreachable
+[Uppy] [19:33:55] unreachable
+
+[90mstderr[2m | apps/web/test/photo-pick-dom.test.tsx[2m > [22m[2mthe head counts a photo once its upload has failed
+[22m[39m[Uppy] [19:33:56] unreachable
+[Uppy] [19:33:56] unreachable
+
+[90mstderr[2m | apps/web/test/photo-pick-dom.test.tsx[2m > [22m[2mapp.photo.09: a failed photo leaves its peers attached and only it is sent again
+[22m[39m[Uppy] [19:34:03] unreachable
+[Uppy] [19:34:03] unreachable
+
+ [32m✓[39m apps/web/test/moments-dom.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 24548[2mms[22m[39m
+   [32m✓[39m insight.moments.06: a photo that cannot be read [2m(1)[22m
+     [33m[2m✓[22m[39m insight.moments.06: the place of that photo says why and the card stays, and the card still opens its day[33m 4854[2mms[22m[39m
+   [32m✓[39m insight.moments.07: what is taken away from a day [2m(1)[22m
+     [33m[2m✓[22m[39m insight.moments.07: a day whose only photo was taken off and a day whose diary was emptied have no card any more[33m 10250[2mms[22m[39m
+   [32m✓[39m insight.moments.08: a day that kept only a feeling [2m(1)[22m
+     [33m[2m✓[22m[39m insight.moments.08: it has a place in the calendar and none among the cards[33m 2957[2mms[22m[39m
+   [32m✓[39m insight.moments.09: what the server did not let be taken away [2m(1)[22m
+     [33m[2m✓[22m[39m insight.moments.09: a diary that was emptied but whose emptying the server refused still has its card[33m 6476[2mms[22m[39m
+ [32m✓[39m apps/web/test/rejected-flow-dom.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 58855[2mms[22m[39m
+   [32m✓[39m app.rejected.01: the records the server refused [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.01: two refused plans are counted, and the list says the kind, the day, the words and a reason with no code[33m 18537[2mms[22m[39m
+   [32m✓[39m app.rejected.02: sending a refused record again [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.02: a report over the day's limit goes up with 다시 보내기 and leaves the list[33m 3831[2mms[22m[39m
+   [32m✓[39m app.rejected.04: the records that wait to go [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.04: three writes made with no connection are listed in the order they go, and a line leaves when it has gone up[33m 6032[2mms[22m[39m
+   [32m✓[39m app.rejected.05: a record kept too long [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.05: a write made 90 days ago is refused with a reason and 다시 보내기, and pressing it sends a new write[33m 6304[2mms[22m[39m
+   [32m✓[39m app.rejected.06: another account [2m(2)[22m
+     [33m[2m✓[22m[39m app.rejected.06: signing out asks, then the first account's records are off the device, so the second never sees them and the first does not get them back[33m 3353[2mms[22m[39m
+     [33m[2m✓[22m[39m app.rejected.06: when the login lapses the first account's records stay in its own store, the second never sees them, and they are back when the first signs in again[33m 2898[2mms[22m[39m
+   [32m✓[39m app.rejected.07: a record the server will not take again [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.07: a plan that is gone has only 지우기, and a record sent again and refused returns with its new reason[33m 940[2mms[22m[39m
+   [32m✓[39m app.rejected.08: 취소 in the question about deleting [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.08: the record and the count stay[33m 882[2mms[22m[39m
+   [32m✓[39m app.rejected.09: a write the server refuses as it goes up [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.09: the waiting section is gone and the refused ones show with their reason[33m 4816[2mms[22m[39m
+   [32m✓[39m app.rejected.10: the app does not send a refused record by itself [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.10: opened again, and the connection gone and back, the record stays and nothing is sent[33m 8482[2mms[22m[39m
+   [32m✓[39m app.rejected.11: another account tries to delete [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.11: the record is not deleted and stays on the device[33m 1153[2mms[22m[39m
+   [32m✓[39m app.rejected.12: a device that cannot read its records [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.12: the reason and 다시 시도 show, and the list opens when the device answers[33m 1617[2mms[22m[39m
+[90mstderr[2m | apps/web/test/request-timeout-dom.test.tsx[2m > [22m[2mapp.offline.21: a request that is never answered[2m > [22m[2mapp.offline.21: a photo's files have longer than any other request
+[22m[39m[Uppy] [19:34:21] This looks like a network error, the endpoint might be blocked by an internet provider or a firewall.
+[Uppy] [19:34:21] This looks like a network error, the endpoint might be blocked by an internet provider or a firewall.
+
+ [32m✓[39m apps/web/test/request-timeout-dom.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+ [32m✓[39m apps/web/test/photo-pick-dom.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[33m 73000[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.01: the picker accepts a camera image outside the old MIME allowlist[33m 13703[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry[33m 2839[2mms[22m[39m
+   [33m[2m✓[22m[39m app.review.22: a photo that went wrong on the way says why, in words, and 다시 해보기 makes it again[33m 3697[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same[33m 2825[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.07: a lost photo selection can be picked again without attaching the other photo twice[33m 3187[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.07: later picks still attach when the provider drops the file during the first reduction[33m 2932[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on[33m 2538[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can[33m 3445[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader[33m 2417[2mms[22m[39m
+   [33m[2m✓[22m[39m with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does[33m 4684[2mms[22m[39m
+   [33m[2m✓[22m[39m the head counts a photo once its upload has failed[33m 3927[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.08: all selected photos reach the server before the first response[33m 3047[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.09: a failed photo leaves its peers attached and only it is sent again[33m 4785[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.10: reopening the app restores waiting photos only for the account that picked them[33m 14118[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.11: leaving during reduction keeps only the two photos already reduced[33m 4838[2mms[22m[39m
+ [32m✓[39m apps/web/test/update-guard-dom.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 27086[2mms[22m[39m
+   [33m[2m✓[22m[39m app.pwa.13: a newer build waits for photos being made small from the diary[33m 7467[2mms[22m[39m
+   [33m[2m✓[22m[39m app.pwa.13: a newer build waits for photos being made small from the day[33m 2576[2mms[22m[39m
+   [33m[2m✓[22m[39m app.pwa.14: the server turns the build away while photos are being made small: they are kept first, then the page is drawn again[33m 5583[2mms[22m[39m
+   [33m[2m✓[22m[39m app.pwa.13: a diary that was just typed and left is put on the device before the newer build takes over[33m 4787[2mms[22m[39m
+   [33m[2m✓[22m[39m app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it[33m 4655[2mms[22m[39m
+   [33m[2m✓[22m[39m app.design.30: the server turns a build away on a read, and the page was drawn again a moment ago: the line says the app is out of date[33m 1998[2mms[22m[39m
+(node:2395525) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m apps/web/test/photo-tiles-dom.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 11486[2mms[22m[39m
+   [32m✓[39m app.perf.03: 기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다 [2m(1)[22m
+     [33m[2m✓[22m[39m app.perf.03: 기기에 올라가길 기다리는 사진을 한 장 더 담아도 앞의 사진 파일을 다시 읽지 않고, 주소도 다시 만들지 않는다[33m 9651[2mms[22m[39m
+   [32m✓[39m app.perf.04: 기기에서 이미 사라진 사진의 파일은 주소를 만들지 않고 타일은 자리를 지킨다 [2m(1)[22m
+     [33m[2m✓[22m[39m app.perf.04: 기기에서 이미 사라진 사진의 파일은 주소를 만들지 않고 타일은 자리를 지킨다[33m 1784[2mms[22m[39m
+ [32m✓[39m apps/web/test/photo-offline-dom.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 21053[2mms[22m[39m
+   [33m[2m✓[22m[39m a card opened with no connection says its photos show when the connection is back, and asks for them again then[33m 15841[2mms[22m[39m
+   [33m[2m✓[22m[39m a picture that could not be opened while the browser still said it was online is asked for again when the connection comes back[33m 2343[2mms[22m[39m
+   [33m[2m✓[22m[39m a written day opens at its card with its pile, though its photos are read later than the day: the diary's lines are not pushed down when they come (C-1)[33m 2842[2mms[22m[39m
+ [32m✓[39m apps/web/test/files-timeout.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 252[2mms[22m[39m
+ [32m✓[39m apps/web/test/rejected-dom.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 18339[2mms[22m[39m
+   [32m✓[39m app.rejected.03: deleting a refused record [2m(1)[22m
+     [33m[2m✓[22m[39m app.rejected.03: a refused sticker names its day and leads to it; 지우기 asks, then the row is gone and the count is one less[33m 12518[2mms[22m[39m
+   [32m✓[39m 반영하지 못한 기록: a row can open its day and goes with a fold [2m(2)[22m
+     [33m[2m✓[22m[39m a refused 함으로 바꾸기 says the day of the item it was about, read from the calendar[33m 4206[2mms[22m[39m
+     [33m[2m✓[22m[39m a refused text has 글 복사 as an outline button (the card's face and a line: the acorn is for a bonus) next to 지우기 in the body's colour, not red (review ds-base C-403, C-409)[33m 1570[2mms[22m[39m
+ [32m✓[39m apps/web/test/sync-schedule.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:03.807] INFO (#36) http.span=450ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/invites'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:04.191] INFO (#46) http.span=284ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/invites'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:05.579] INFO (#50) http.span=584ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:06.075] INFO (#55) http.span=470ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos/pho_01a210a5-5380-7bd3-a293-fa702bbb7d6d/attach'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:06.316] INFO (#67) http.span=215ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:06.600] INFO (#71) http.span=263ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos/pho_01a210a5-5380-7c82-a47f-e74c80a4e373/attach'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:06.842] INFO (#75) http.span=236ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/exports'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:08.078] INFO (#171) http.span=263ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'GET'[39m,
+  [32m'http.url'[39m: [32m'/v1/exports/exp_01a210a5-5380-7f0f-b317-00ba7fec179f/bundle'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:08.472] INFO (#172) http.span=352ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/imports'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:08.649] INFO (#187) http.span=170ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/imports/imp_01a210a5-5380-7fbe-affb-bead9e70bc45/apply'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:09.749] INFO (#278) http.span=138ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'GET'[39m,
+  [32m'http.url'[39m: [32m'/v1/imports/imp_01a210a5-5380-7fbe-affb-bead9e70bc45'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:09.901] INFO (#280) http.span=139ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'QUERY'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:10.029] INFO (#285) http.span=102ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'QUERY'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:10.289] INFO (#289) http.span=233ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.10: the photos of a pack go up one at a time[2m > [22m[2mdata.restore.10: two photos the records name go up, and the result says two were uploaded and none are left
+[22m[39m[19:35:10.539] INFO (#293) http.span=233ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:11.077] INFO (#297) http.span=360ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/invites'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:11.349] INFO (#301) http.span=188ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/invites'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:11.600] INFO (#305) http.span=184ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:11.896] INFO (#309) http.span=284ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos/pho_01a210a5-5380-7073-a3a1-ecffe4d2ae61/attach'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:12.089] INFO (#313) http.span=184ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:12.341] INFO (#317) http.span=242ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos/pho_01a210a5-5380-7d62-92cd-d6286dc24a9a/attach'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:12.546] INFO (#321) http.span=196ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/exports'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:13.634] INFO (#415) http.span=145ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'GET'[39m,
+  [32m'http.url'[39m: [32m'/v1/exports/exp_01a210a5-5380-70a2-99a4-77227240d514/bundle'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:14.017] INFO (#416) http.span=371ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/imports'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:14.182] INFO (#429) http.span=158ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'POST'[39m,
+  [32m'http.url'[39m: [32m'/v1/imports/imp_01a210a5-5380-7745-a794-fb02d36bce7b/apply'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:15.063] INFO (#519) http.span=107ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'GET'[39m,
+  [32m'http.url'[39m: [32m'/v1/imports/imp_01a210a5-5380-7745-a794-fb02d36bce7b'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:15.189] INFO (#520) http.span=115ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'QUERY'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:15.254] INFO (#524) http.span=55ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m422[39m }
+
+[90mstderr[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[Uppy] [19:35:15] the image carries metadata (Exif, XMP or IPTC): re-encode it on the device
+[Uppy] [19:35:15] the image carries metadata (Exif, XMP or IPTC): re-encode it on the device
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:15.451] INFO (#528) http.span=176ms: Sent HTTP response { [32m'http.method'[39m: [32m'POST'[39m, [32m'http.url'[39m: [32m'/v1/photos'[39m, [32m'http.status'[39m: [33m200[39m }
+
+[90mstdout[2m | apps/web/test/data-restore.test.ts[2m > [22m[2mdata.restore.11: a photo that carries a place[2m > [22m[2mdata.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand
+[22m[39m[19:35:15.624] INFO (#532) http.span=132ms: Sent HTTP response {
+  [32m'http.method'[39m: [32m'QUERY'[39m,
+  [32m'http.url'[39m: [32m'/v1/photos'[39m,
+  [32m'http.status'[39m: [33m200[39m
+}
+
+ [32m✓[39m apps/web/test/data-restore.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 36530[2mms[22m[39m
+   [32m✓[39m data.restore.10: the photos of a pack go up one at a time [2m(1)[22m
+     [33m[2m✓[22m[39m data.restore.10: two photos the records name go up, and the result says two were uploaded and none are left[33m 7386[2mms[22m[39m
+   [32m✓[39m data.restore.11: a photo that carries a place [2m(1)[22m
+     [33m[2m✓[22m[39m data.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand[33m 4935[2mms[22m[39m
+ [32m✓[39m apps/web/test/photo-pack-resume.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 290[2mms[22m[39m
+ [32m✓[39m apps/web/test/use-photo-pack-cancel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m apps/web/test/restore-photos-stop.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m apps/web/test/unsent.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m apps/web/test/photo-sending-dom.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 168[2mms[22m[39m
+ [31m❯[39m apps/web/test/legacy-held-dom.test.tsx [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 20139[2mms[22m[39m
+   [31m❯[39m app.offline.18: a tab of the old build holds the old database [2m(1)[22m
+[31m     [31m×[31m app.offline.18: the second window opened has the person's store, and what is written in it goes to the store and stays there[39m[33m 20120[2mms[22m[39m
+[90mstderr[2m | apps/web/test/cloud-sync-dom.test.tsx[2m > [22m[2mapp.offline.17: another person signs in while a write waits to go[2m > [22m[2mapp.offline.17: after the first person's login ran out their write is not sent for the second, stays in their own store and is not counted or shown to anyone else, and goes up when the first person signs in again
+[22m[39mDexie.delete('nabom:usr_other') was blocked
+
+ [31m❯[39m apps/web/test/cloud-sync-dom.test.tsx [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 26139[2mms[22m[39m
+   [31m❯[39m app.offline.17: another person signs in while a write waits to go [2m(1)[22m
+[31m     [31m×[31m app.offline.17: after the first person's login ran out their write is not sent for the second, stays in their own store and is not counted or shown to anyone else, and goes up when the first person signs in again[39m[33m 26097[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m apps/web/test/cloud-sync-dom.test.tsx[2m > [22mapp.offline.17: another person signs in while a write waits to go[2m > [22mapp.offline.17: after the first person's login ran out their write is not sent for the second, stays in their own store and is not counted or shown to anyone else, and goes up when the first person signs in again
+[31m[1mError[22m: the status slot says 아직 올리지 못한 기록 1개[39m
+[36m [2m❯[22m slotIsEmpty apps/web/test/support/status.ts:[2m52:11[22m[39m
+    [90m 50|[39m   const said = [...scope.querySelectorAll("[data-slot=status-slot] but…
+    [90m 51|[39m   [35mif[39m (said[33m.[39mlength [33m>[39m [34m0[39m)
+    [90m 52|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m           [31m^[39m
+    [90m 53|[39m       `the status slot says ${said.map((b) => b.getAttribute("aria-lab…
+    [90m 54|[39m     )[33m;[39m
+[90m [2m❯[22m apps/web/test/cloud-sync-dom.test.tsx:[2m83:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/test/legacy-held-dom.test.tsx[2m > [22mapp.offline.18: a tab of the old build holds the old database[2m > [22mapp.offline.18: the second window opened has the person's store, and what is written in it goes to the store and stays there
+[31m[1mTestTimeoutError[22m: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m apps/web/test/legacy-held-dom.test.tsx:[2m44:3[22m[39m
+    [90m 42|[39m
+    [90m 43|[39m describe("app.offline.18: a tab of the old build holds the old databas…
+    [90m 44|[39m   test("app.offline.18: the second window opened has the person's stor…
+    [90m   |[39m   [31m^[39m
+    [90m 45|[39m     [35mawait[39m [34musedOnce[39m()[33m;[39m
+    [90m 46|[39m     [35mawait[39m [34mcreateLegacyDatabase[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m20 passed[39m[22m[90m (22)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m100 passed[39m[22m[90m (102)[39m
+[2m   Start at [22m 19:33:05
+[2m   Duration [22m 156.59s[2m (tests 65%, import 20%, environment 11%, transform 4%)[22m
+
+[2m    Isolate [22m [33m22 workers spawned[39m[2m · ~3.60s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~16.20s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

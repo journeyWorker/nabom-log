@@ -1,0 +1,63 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/head-4ddefc3c-bun-run-check.log",
+      "sha256": "656ea38cac2a54ff23dcd79b5b271465e1c85f1d7b335d59089131dd0c311a58"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-browser-photo-offline.log",
+      "sha256": "ac905dc85de2443036cbc00ec710ac2732f6c788b32274917b5030c96a88a619"
+    },
+    {
+      "path": "review-scratch/head-4ddefc3c-dom-rerun.log",
+      "sha256": "630ae33a2bfab77f22c8694e30b05a1586e527051efffed078577f71fec7b61b"
+    },
+    {
+      "path": "review-scratch/main-3a21f83f-dom-rerun.log",
+      "sha256": "cb0e60469eb313630c97000f231feb89753a0548521a70f3ad4a18341530eb27"
+    }
+  ],
+  "at": "2026-12-08T19:09:19.918513Z",
+  "code_tree": "8188f089590699c4577e22d7b47d7df73ba419c7",
+  "kind": "review",
+  "pin": "4ddefc3cc50abb71c215afa97a349ea845074969",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_module) can be retried",
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_wasm) can be retried",
+          "junit:app.photo.03: a day photo failure leaves the whole list reachable without moving its top",
+          "junit:app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on",
+          "junit:app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can",
+          "junit:app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same",
+          "junit:app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it",
+          "junit:app.photo.03: the unreadable photo strip fades in and out without moving the diary",
+          "junit:app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry",
+          "junit:app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "d291860cf31cf2fd6450f80f9ba3b6dfc534af819314faf443009ac16ae1b2cc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M9BGYWNEHHSV4B4Y2ATVXJRT",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.03",
+  "schema": 2,
+  "worktree_dirty": false
+}

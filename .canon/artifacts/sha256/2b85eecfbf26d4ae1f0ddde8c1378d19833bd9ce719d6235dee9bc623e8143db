@@ -1,0 +1,6 @@
+Remote Android 17 emulator desk-journey-emu-phone-bab4, Chrome 149, mock mode, ecae9544.
+4 JPEGs of 10000x7500 picked in the native picker, Done tapped, day 7 tapped as soon as the first photo was kept (outbox=1, +3 s).
+mock store before: uploads 7. After 25 s: uploads 8, one photo attached to 2026-12-08 (the day it was picked on), none on 2026-12-07.
+IndexedDB nabom:usr_seed001 after: outbox 0, photos 0, rejected 0.
+Earlier tries: with the dev server's optimizeDeps stale (exifreader/core, /formats, /tags/exif discovered on first use) the page reloaded on the first pick and the pick was lost (dev only).
+Full pick without leaving (?mock=slow): 4 photos, uploads 7 -> 11, all on 2026-12-08; 3 POST /v1/photos started at t=20204 before the first response at t=21706, the 4th at t=26945.

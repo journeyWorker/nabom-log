@@ -17,16 +17,6 @@ import { serverUses, useApp } from "./support/dom.tsx";
 
 useApp();
 
-/** The files of a photo come back from the fake IndexedDB as another realm's Blobs, which jsdom's FormData does not take: the form is the id alone (what is read of a file is the real browser's, `photo-reduce-browser`). */
-vi.mock("~/shared/api/files.ts", async (original) => ({
-  ...(await original<Record<string, unknown>>()),
-  photoForm: async (id: string) => {
-    const form = new FormData();
-    form.set("id", id);
-    return form;
-  },
-}));
-
 const OWNER = SEED_OWNER;
 const today = todayOf();
 
@@ -75,8 +65,8 @@ const pickPhoto = (store: NabomDb, id: string) =>
   store.photos.add({
     id,
     owner: OWNER,
-    image: new Blob(["image"], { type: "image/jpeg" }),
-    thumbnail: new Blob(["thumb"], { type: "image/jpeg" }),
+    image: { data: new TextEncoder().encode("image").buffer, type: "image/jpeg" },
+    thumbnail: { data: new TextEncoder().encode("thumb").buffer, type: "image/jpeg" },
     createdAt: Date.now(),
   });
 
@@ -106,12 +96,16 @@ describe("app.offline.38: a row of an operation this build does not know", () =>
 
 describe("app.offline.39: the files of a photo wait for the attach", () => {
   test("app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device", async () => {
-    const { store } = await launch();
-    const { keepPhoto, photoBlob } = await import("~/shared/outbox/photos.ts");
+    const { store, outbox } = await launch();
+    const { photoBlob } = await import("~/shared/outbox/photos.ts");
     const id = newId("pho");
     const image = new Blob([new Uint8Array([255, 0, 127])], { type: "image/jpeg" });
     const thumbnail = new Blob([new Uint8Array([128, 42])], { type: "image/webp" });
-    await keepPhoto(OWNER, id, { image, thumbnail });
+    await outbox.enqueuePhotos(
+      OWNER,
+      [{ input: { id, day: today, today }, files: { image, thumbnail } }],
+      5000,
+    );
 
     const stored = await store.photos.get(id);
     expect(stored).toMatchObject({

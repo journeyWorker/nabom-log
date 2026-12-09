@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="1" failures="0" errors="0" skipped="0"><testsuite name="apps/web/test/photo-reduce-browser.test.ts" tests="1" failures="0" errors="0" skipped="0"><testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone's browser, whatever its size &gt; app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once" time="24.047814712">
+        </testcase>
+        </testsuite></testsuites>

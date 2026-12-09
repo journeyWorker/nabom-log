@@ -7,21 +7,27 @@ import { fireEvent } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
+import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import { ok } from "../mocks/envelope.ts";
 import {
   deviceIsFull,
   deviceReadsAgain,
   mockState,
+  goOffline,
+  goOnline,
+  goTo,
   openApp,
   screen,
+  serverBackToMock,
+  serverSaysViewerIs,
   serverIs,
   serverTakesTime,
   serverUses,
   settle,
   useApp,
   waitFor,
+  waitingWrites,
   within,
 } from "./support/dom.tsx";
 import { slotButton, slotIsEmpty } from "./support/status.ts";
@@ -34,16 +40,6 @@ vi.mock("~/shared/lib/image/index.ts", async (original) => ({
   reducePhoto: reduce.next,
 }));
 
-/** The files of a photo come back from the fake IndexedDB as another realm's Blobs, which jsdom's FormData does not take: the form is the id alone (what is read of a file is the real browser's, `photo-reduce-browser`). */
-vi.mock("~/shared/api/files.ts", async (original) => ({
-  ...(await original<Record<string, unknown>>()),
-  photoForm: async (id: string) => {
-    const form = new FormData();
-    form.set("id", id);
-    return form;
-  },
-}));
-
 useApp();
 
 /** The strip that says a photo did not get on (the status line of the head, which is also an alert to a reader, is another thing). */
@@ -53,11 +49,15 @@ const stripGone = (): Promise<void> =>
 const picture = (name: string): File =>
   new File([new Uint8Array(1000)], name, { type: "image/jpeg" });
 
+// This DOM suite only needs the ID. Browser and API suites exercise the multipart JPEG payloads and hashes.
+const photoIdIn = (body: string): string | undefined =>
+  /name="id"\r\n\r\n([^\r\n]+)/.exec(body)?.[1];
+
 const acceptPhotoUpload = () =>
   serverUses(
     http.post("*/v1/photos", async ({ request }) => {
-      const id = (await request.formData()).get("id");
-      if (typeof id !== "string") return HttpResponse.error();
+      const id = photoIdIn(await request.text());
+      if (id === undefined) return HttpResponse.error();
       mockState().record.uploads.push(id);
       return ok({ id });
     }),
@@ -261,4 +261,136 @@ test("the head counts a photo once its upload has failed", async () => {
     { timeout: 5000 },
   );
   await slotButton(m.sync_pending({ count: 1 }));
+});
+
+test("app.photo.08: all selected photos reach the server before the first response", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  const started = new Set<string>();
+  const release = Promise.withResolvers<void>();
+  try {
+    await pickOnDiary([picture("a.jpg"), picture("b.jpg"), picture("c.jpg")], () => {
+      serverUses(
+        http.post("*/v1/photos", async ({ request }) => {
+          const body = await request.text();
+          const id = photoIdIn(body);
+          if (
+            id === undefined ||
+            !body.includes('name="image"; filename="image.jpg"') ||
+            !body.includes('name="thumbnail"; filename="thumbnail.jpg"')
+          )
+            return HttpResponse.error();
+          started.add(id);
+          await release.promise;
+          mockState().record.uploads.push(id);
+          return ok({ id });
+        }),
+      );
+    });
+    await waitFor(() => expect(started.size).toBe(3));
+  } finally {
+    release.resolve();
+  }
+  await waitFor(() =>
+    expect(mockState().record.photos.map(({ day }) => day)).toEqual([
+      todayOf(),
+      todayOf(),
+      todayOf(),
+    ]),
+  );
+});
+
+test("app.photo.09: a failed photo leaves its peers attached and only it is sent again", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  const takes: string[] = [];
+  let failed: string | undefined;
+  let canRetry = false;
+  await pickOnDiary([picture("a.jpg"), picture("b.jpg"), picture("c.jpg")], () => {
+    serverUses(
+      http.post("*/v1/photos", async ({ request }) => {
+        const id = photoIdIn(await request.text());
+        if (id === undefined) return HttpResponse.error();
+        failed ??= id;
+        if (id === failed && !canRetry) return new HttpResponse("bad gateway", { status: 500 });
+        takes.push(id);
+        mockState().record.uploads.push(id);
+        return ok({ id });
+      }),
+    );
+  });
+  const alert = await screen.findByText(m.record_photo_upload_failed({ count: 1 }));
+  await waitFor(() => expect(mockState().record.photos).toHaveLength(2));
+  canRetry = true;
+  fireEvent.click(
+    within(alert.closest("[role=alert]") as HTMLElement).getByRole("button", {
+      name: m.record_photo_retry(),
+    }),
+  );
+  await waitFor(() => expect(mockState().record.photos).toHaveLength(3));
+  expect(takes).toHaveLength(3);
+  expect(takes.at(-1)).toBe(failed);
+});
+
+test("app.photo.10: reopening the app restores waiting photos only for the account that picked them", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  const url = `/day/${todayOf()}/review`;
+  await pickOnDiary([picture("a.jpg"), picture("b.jpg")], goOffline);
+  await screen.findByRole("button", { name: m.record_photo_open({ n: 2 }) });
+  expect(mockState().record.uploads).toEqual([]);
+  expect(await waitingWrites()).toHaveLength(2);
+
+  serverSaysViewerIs({ id: "usr_other", name: "봄이" });
+  const other = await openApp(url);
+  await toReviewStep(other.user, "diary");
+  expect(screen.queryByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeNull();
+  goOnline();
+  const { openStoreOf } = await import("~/shared/outbox/index.ts");
+  await waitFor(() => expect(openStoreOf("usr_other")).toBeDefined());
+  expect(await waitingWrites()).toHaveLength(2);
+  expect(mockState().record.uploads).toEqual([]);
+
+  goOffline();
+  serverBackToMock();
+  acceptPhotoUpload();
+  const own = await openApp(url);
+  await toReviewStep(own.user, "diary");
+  await screen.findByRole("button", { name: m.record_photo_open({ n: 2 }) });
+  goOnline();
+  await waitFor(() =>
+    expect(mockState().record.photos.map(({ day }) => day)).toEqual([todayOf(), todayOf()]),
+  );
+  expect(mockState().record.uploads).toHaveLength(2);
+});
+
+test("app.photo.11: leaving during reduction keeps only the two photos already reduced", async () => {
+  const day = todayOf();
+  const otherDay = addDays(day, -1);
+  const nextReduction = Promise.withResolvers<void>();
+  const reduced = { image: jpeg(), thumbnail: jpeg() };
+  reduce.next
+    .mockResolvedValueOnce(reduced)
+    .mockResolvedValueOnce(reduced)
+    .mockImplementationOnce(
+      (_file: Blob, signal: AbortSignal) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+          nextReduction.resolve();
+        }),
+    );
+
+  await pickOnDiary(
+    [picture("a.jpg"), picture("b.jpg"), picture("c.jpg"), picture("d.jpg")],
+    acceptPhotoUpload,
+  );
+  await nextReduction.promise;
+  try {
+    expect(await waitingWrites()).toHaveLength(2);
+  } finally {
+    await goTo(`/day/${otherDay}/review`);
+  }
+
+  await waitFor(() =>
+    expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day]),
+  );
+  expect(mockState().record.uploads).toHaveLength(2);
+  expect(reduce.next).toHaveBeenCalledTimes(3);
 });

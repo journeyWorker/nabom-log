@@ -1,0 +1,80 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T19:28:05.539842Z",
+  "attachments": [
+    {
+      "case": "app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.03: a photo that takes too long says so with 닫기 alone, and the photos that are fine go on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_module) can be retried",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_wasm) can be retried",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42",
+      "sha256": "179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+    }
+  ],
+  "code_tree": "c9faf4cbe6a931143c5208284a3a475eb4c8d65f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/179df5a666bf6afd44421ed2bac1906323db4571e473c539e79476930bcd5b42"
+  },
+  "evidence_sha": "c5a097496199f743919a6643ae92cc9c386f2a07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 48,
+  "scenario_id": "app.photo.03",
+  "schema": 1,
+  "staging_id": "639b1103",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

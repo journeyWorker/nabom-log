@@ -25,6 +25,7 @@ export {
 export {
   compact,
   enqueue,
+  enqueuePhotos,
   flush,
   photoIdOf,
   sendDirect,
@@ -61,7 +62,6 @@ export {
 } from "./records.ts";
 export { UnsentMark, useUnsentAt } from "./unsent.tsx";
 export { RefusalLines } from "./refusal-lines.tsx";
-export { dropPhoto, keepPhoto } from "./photos.ts";
 export { usePendingPhotoUrl } from "./photo-files.ts";
 export {
   clearUploadFailed,

@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T18:03:49.520907Z",
+  "attachments": [
+    {
+      "case": "app.photo.04: how much of a photo has gone up > app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server's answer ends the upload",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb",
+      "sha256": "45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+    }
+  ],
+  "code_tree": "1e377577bf2ddb631720947e9095e328e68cbc8c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/45892853d325e6809c40072234dcb1bf9e3f4845bca92fe7de3ecff33fd92afb"
+  },
+  "evidence_sha": "620f9987254fcf7723c8b871fcee354a47f0f082",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 34,
+  "scenario_id": "app.photo.04",
+  "schema": 1,
+  "staging_id": "e34d357a",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

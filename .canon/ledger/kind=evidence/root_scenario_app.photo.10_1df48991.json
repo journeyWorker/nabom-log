@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T19:27:58.237506Z",
+  "attachments": [
+    {
+      "case": "app.photo.10: reopening the app restores waiting photos only for the account that picked them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/b6c4834f9a7465a11c3e68e6b17c82007916da98d095b5c16dea46842afb8e27",
+      "sha256": "b6c4834f9a7465a11c3e68e6b17c82007916da98d095b5c16dea46842afb8e27"
+    }
+  ],
+  "code_tree": "c9faf4cbe6a931143c5208284a3a475eb4c8d65f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/b6c4834f9a7465a11c3e68e6b17c82007916da98d095b5c16dea46842afb8e27"
+  },
+  "evidence_sha": "c5a097496199f743919a6643ae92cc9c386f2a07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 46,
+  "scenario_id": "app.photo.10",
+  "schema": 1,
+  "staging_id": "be7f0cf0",
+  "verdict": "faithful",
+  "worktree_dirty": false
+}

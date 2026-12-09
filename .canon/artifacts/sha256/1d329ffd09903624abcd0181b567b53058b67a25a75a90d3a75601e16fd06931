@@ -1,0 +1,6 @@
+sandbox, fresh clone at ecae9544, photo-strip-browser + photo-entry-browser, full Chromium 156
+first run (cold vite cache): 2 files failed (h3-browser.log: app.photo.03 x2 "photo alert did not finish its transition" / "Inspected target navigated or closed"; app.photo.05 day (0) 44 s)
+A  warm cache, config unchanged:                    2 passed (h3-A.log)
+E  cold cache, config unchanged:                    2 failed (h3-E.log)
+C  cold cache, optimizeDeps.include "exifreader" -> "exifreader/core","exifreader/formats","exifreader/tags/exif": 2 passed (h3-C.log)
+dev server log of the device run: "dependencies optimized: exifreader/core, exifreader/formats, exifreader/tags/exif; optimized dependencies changed. reloading"

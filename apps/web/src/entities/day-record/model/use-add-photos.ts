@@ -4,6 +4,7 @@ import { useRecordActions } from "./use-record-actions.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { PhotoUnreadable, reducePhoto, type UnreadableWhy } from "~/shared/lib/image/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
+import { useSync } from "~/shared/sync/index.ts";
 import { reportPhotoFailure } from "~/shared/telemetry/index.ts";
 
 type FailedWhy = UnreadableWhy | "storage" | "read";
@@ -65,18 +66,13 @@ const noWork = (date: LocalDate): Work => ({
 });
 
 /**
- * The photos a person picks, one after another in the order picked: each is made smaller on the device (two JPEGs, no
- * metadata), kept there under the person's name and queued onto the day; the outbox uploads it and attaches it. A
- * photo that cannot be made smaller is kept with its reason and the rest go on; the person can try them again
- * (`retry`) when the reason is one a second try may change. A day that has not come has no place to pick from.
- *
- * What is picked belongs to the day it was picked on. When the day changes, or the screen is closed, the photos that are
- * still being made smaller are given up (the worker is ended), the places and the failures of that day are gone, and a
- * `retry` on another day makes only that day's photos again. A photo that was already kept goes up as it was queued.
+ * Read every selected file immediately and save each photo as soon as it is reduced. Wake the sender when this
+ * pick ends, even when leaving the day cancels the remaining reductions. A failed photo does not stop the pick.
  * While photos are being made smaller the app is not drawn again for an update (`in-flight.ts`).
  */
 export const useAddPhotos = (date: LocalDate): AddPhotos => {
   const actions = useRecordActions();
+  const { sendNow } = useSync();
   const [held, setHeld] = useState<Work>(() => noWork(date));
   // the day is read from here: the state of another day is none at this render, not one render later
   const work = held.date === date ? held : noWork(date);
@@ -112,35 +108,41 @@ export const useAddPhotos = (date: LocalDate): AddPhotos => {
     });
     void holdWhile(
       (async () => {
-        for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
-          if (signal.aborted) return;
-          const photo = await next;
-          if (signal.aborted) return;
-          let failure: Failed | undefined;
-          let id: string | undefined;
-          if (photo instanceof Blob) {
-            try {
-              const reduced = await reducePhoto(photo, signal);
-              id = await actions.addPhoto(date, reduced);
-              if (id === undefined) failure = { file: photo, why: "storage" };
-            } catch (error) {
-              if (signal.aborted) return;
-              reportPhotoFailure(error, photo);
-              const why = error instanceof PhotoUnreadable ? error.why : "other";
-              failure = why === "other" ? { file: photo, why } : { why };
+        let kept = false;
+        try {
+          for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+            if (signal.aborted) return;
+            const photo = await next;
+            if (signal.aborted) return;
+            let id: string | undefined;
+            let failure: Failed | undefined;
+            if (photo instanceof Blob) {
+              try {
+                const reduced = await reducePhoto(photo, signal);
+                id = await actions.keepPhoto(date, reduced);
+                if (id === undefined) failure = { file: photo, why: "storage" };
+                else kept = true;
+              } catch (error) {
+                if (signal.aborted) return;
+                reportPhotoFailure(error, photo);
+                const why = error instanceof PhotoUnreadable ? error.why : "other";
+                failure = why === "other" ? { file: photo, why } : { why };
+              }
+            } else {
+              reportPhotoFailure(photo.error, photo.source);
+              failure = { why: "read" };
             }
-          } else {
-            reportPhotoFailure(photo.error, photo.source);
-            failure = { why: "read" };
+            if (signal.aborted) return;
+            change(date, (now) => ({
+              ...now,
+              ids: id === undefined ? now.ids : [...now.ids, id],
+              failed: failure === undefined ? now.failed : [...now.failed, failure],
+              reducing: now.reducing - 1,
+              done: now.done + 1,
+            }));
           }
-          if (signal.aborted) return;
-          change(date, (now) => ({
-            ...now,
-            ids: id === undefined ? now.ids : [...now.ids, id],
-            failed: failure === undefined ? now.failed : [...now.failed, failure],
-            reducing: now.reducing - 1,
-            done: now.done + 1,
-          }));
+        } finally {
+          if (kept) sendNow();
         }
       })(),
     );

@@ -1,0 +1,78 @@
+{
+  "actor": {
+    "agent_id": "ReviewUppy",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "artifacts": [
+    {
+      "path": "review-scratch/h3-check.log",
+      "sha256": "e69053ba4320a40092938fca32ea22e7fda56af92b1005b0f94b5343a4713755"
+    },
+    {
+      "path": "review-scratch/h3-dom.log",
+      "sha256": "0f3b0ab999a9134c707489dfff4f2733008aded4610a6e4c0e333b5df54175ac"
+    },
+    {
+      "path": "review-scratch/h3-browser.log",
+      "sha256": "46b944ea3ffb8c61bf4bb6124d28ee031649d641c128e5356017246a128516f5"
+    },
+    {
+      "path": "review-scratch/h3-A.log",
+      "sha256": "9479674caa1ef8272569010ef2c3255b1a4c5bf2cfa8c6cac9522dd1223f06fb"
+    },
+    {
+      "path": "review-scratch/h3-C.log",
+      "sha256": "ec28ffbe4d4595e0c35bb3a42ebcbc22d428029bd4c2fe094158e4b57ddda7bd"
+    },
+    {
+      "path": "review-scratch/h3-E.log",
+      "sha256": "22ae3d663eb08bf2dbbe757695f3ce564431e56d114129bd2910c235fe2141a1"
+    },
+    {
+      "path": "review-scratch/cold-cache-control.txt",
+      "sha256": "1d329ffd09903624abcd0181b567b53058b67a25a75a90d3a75601e16fd06931"
+    },
+    {
+      "path": "review-scratch/uppy3-sizes-head.txt",
+      "sha256": "f94698f4df14c67384acd986e4c476cfcccbe2ec9acc77e921df75387d1bf36d"
+    },
+    {
+      "path": "review-scratch/uppy3-sizes-base.txt",
+      "sha256": "152f23d95028efec25c57431033dbb999c9a8156e774dacd9646b7067d6a4f03"
+    }
+  ],
+  "at": "2026-12-08T19:54:08.695700Z",
+  "code_tree": "c9faf4cbe6a931143c5208284a3a475eb4c8d65f",
+  "kind": "review",
+  "pin": "ecae95449dfd82240a7991a41f21c997a936d559",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes",
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so",
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type",
+          "junit:app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: the worker uses libheif for HEIF brands but not AVIF",
+          "junit:app.photo.01: the picker accepts a camera image outside the old MIME allowlist"
+        ],
+        "role": "implementer",
+        "verdict": "faithful"
+      }
+    ],
+    "scenario_digest": "1d07b44b3a58aeaf053771e4affb78ac8449a9c5f244f82cba830455bb28db8f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M9BKGYDQV9NCC7B4A1C97ZPB",
+  "reviewer": "ReviewUppy",
+  "reviewer_harness": "omp",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewer_provider": "a4z-claude",
+  "scenario_id": "app.photo.01",
+  "schema": 2,
+  "worktree_dirty": false
+}

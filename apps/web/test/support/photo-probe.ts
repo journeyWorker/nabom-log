@@ -121,6 +121,7 @@ export const probe = {
     const form = new FormData();
     form.set("id", "pho_test");
     form.set("image", new Blob([new Uint8Array(megabytes * 1024 * 1024)]), "image.jpg");
+    form.set("thumbnail", new Blob([new Uint8Array(8)]), "thumbnail.jpg");
     const seen: Array<number> = [];
     await upload("/v1/photos", form, (fraction) => seen.push(fraction));
     return { seen, answered: true };
@@ -171,6 +172,20 @@ export const probe = {
       return error instanceof PhotoUnreadable
         ? { ok: false, why: error.why, failure: error.failure }
         : { ok: false, why: String(error) };
+    }
+  },
+  reduceBrand: async (major: string, compatible: ReadonlyArray<string>) => {
+    const bytes = new Uint8Array(16 + compatible.length * 4);
+    new DataView(bytes.buffer).setUint32(0, bytes.length);
+    const encoder = new TextEncoder();
+    bytes.set(encoder.encode(`ftyp${major}`), 4);
+    bytes.set(encoder.encode(compatible.join("")), 16);
+    try {
+      await reducePhoto(new Blob([bytes]));
+      return { ok: true };
+    } catch (error) {
+      if (!(error instanceof PhotoUnreadable)) throw error;
+      return { ok: false, stage: error.failure?.stage, why: error.why };
     }
   },
   reduceGarbage: async () => {

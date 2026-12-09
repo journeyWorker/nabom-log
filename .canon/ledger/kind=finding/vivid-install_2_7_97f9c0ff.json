@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:34:40.015670Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md:20-21,30",
+  "introduced_by": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "kind": "finding",
+  "reason": "Specified D141 lint count and DTCG report counts",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "616ca9fbe3b3852a172b5ec6aaceef9be2bdcc0a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewed_sha": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "reviewer": "BriefReviewVivid2",
+  "round": 2,
+  "schema": 2,
+  "seq": 7,
+  "severity": "note",
+  "summary": "P3 라운드 1의 1_6과 1_9가 남긴 기록 자리: ① D141의 감사 칸 문장에 남은 lint 지적 수와 audit 실행 여부를 적으라는 1_6의 고침은 brief에 없다(결정 6에 적는 것은 세 조건뿐이다). ② 1_9의 'REF 교체 뒤 수동 실행 결과를 기록한다'도 없다. 스크립트는 새 REF(2424aa77)로 돈다(실측, scratch에서 REF만 바꿔 `bun tools/arch-check/compare-vivid-tokens.ts`: matched 41, nabomOnly 70, vividOnly 52, vividPaths 199). 고침: D141 또는 ADR 0011 결정 10에 lint 건수와 이 네 숫자를 한 줄 적는다.",
+  "worktree_dirty": false
+}

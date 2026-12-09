@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:34:19.255598Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md:32",
+  "introduced_by": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "kind": "finding",
+  "reason": "Defined same-build control, repaint rule, entry log and strict pixel gate",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "616ca9fbe3b3852a172b5ec6aaceef9be2bdcc0a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewed_sha": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "reviewer": "BriefReviewVivid2",
+  "round": 2,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 허용 오차 0의 0픽셀 검사에 같은 빌드 대조와 예열 규칙이 없다: brief는 12쌍에서 '허용 오차 0, 차이 0픽셀을 확인한다'만 적고, 옛 brief의 '재촬영에서도 차이가 남으면 수치를 남기고 통과로 처리하지 않는다'는 빠졌다. 같은 기기 desk-journey-emu-phone-4c49의 선례(NAS 2026-12-09-conf-design/review-ledger-f4195224/album-same-build-control.json, album-control-overlap.txt)는 같은 빌드를 두 번 찍은 사진첩이 라이트 20픽셀(채널 차이 최대 46), 다크 30픽셀 다르다고 적는다(첫 촬영과 재촬영 사이. 재촬영과 후보 사이는 4와 0). 위치는 한 줄 텍스트(y 899~915)다. 그래서 이 기기에서 tolerance 0은 사진첩에서 같은 코드로도 실패할 수 있고, 실패했을 때 brief는 재촬영 횟수도 통과 조건도 정하지 않아 통과할 때까지 다시 찍는 쪽으로 기운다. 또 brief는 pixel-diff.json의 필드와 판정식을 적지 않는다(선례의 baseline·candidate·device·clock·tolerance·screens[].differentPixels). 고침: ① 같은 빌드 대조(기준 쪽을 두 번, 예열 뒤 한 번 더)를 pixel-diff.json에 남기고 대조가 0일 때만 비교가 유효하다고 적는다. ② 선례의 `BUILD <진입 에셋 이름>` 줄처럼 캡처마다 서빙한 빌드의 진입 청크 이름을 남겨 PNG를 빌드에 묶는다(이름은 빌드마다 다르다). ③ 판정식을 적는다: tolerance==0, screens 12개, crop==[0,0,1080,1857], 모든 differentPixels==0, 두 SHA는 40자.",
+  "worktree_dirty": false
+}

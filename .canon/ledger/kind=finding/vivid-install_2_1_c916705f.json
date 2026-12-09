@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:34:12.864611Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": "apps/web/vite.config.ts:136; .canon/changes/vivid-install/brief.md:29",
+  "introduced_by": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "kind": "finding",
+  "reason": "Defined the web build hash and build ID normalization gate",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "616ca9fbe3b3852a172b5ec6aaceef9be2bdcc0a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewed_sha": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "reviewer": "BriefReviewVivid2",
+  "round": 2,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "P2 전후 빌드 해시 비교는 통과 기준이 없고 쓰인 대로면 항상 다르다: brief는 '전후 빌드 산출물을 상대 경로별 SHA-256으로 비교한다'만 적는다. 그런데 apps/web/vite.config.ts:136이 `VITE_APP_BUILD`에 `git rev-parse --short HEAD`(tools/lib/posthog-env.ts buildId)를 define하고 apps/web/src/app/telemetry.ts:42가 읽어 진입 청크에 `VITE_APP_BUILD:`<short sha>``로 들어간다. 실측(scratch, bun 1.4.4): 같은 커밋을 두 번 빌드하면 135개 파일 해시 차이 0이고, 이 변경과 같은 devDependency(+bun.lock) 한 커밋만 더한 빌드는 4곳이 다르다(assets/index-*.js가 이름과 내용 모두, index.html, sw.js). 진입 청크는 7자 SHA를 치환하면 바이트까지 같고 index.html은 청크 이름을 치환하면 같다. 그래서 build-hashes.json은 어느 구현에서도 '다름'을 내고 brief는 그 값이 통과인지 말하지 않아, 사람이 판단해야 하는 말뿐인 기준이 된다. 고침: 통과 규칙을 적는다(예: 다른 경로는 진입 청크·index.html·sw.js뿐이고 진입 청크는 빌드 ID 치환 뒤 같다, 나머지 경로는 바이트가 같다). 이 결과를 라운드 1의 1_4가 말한 '앞선 증거'로 쓰려면 기계가 읽는 형식(build-hashes.json의 차이 목록)을 정한다.",
+  "worktree_dirty": false
+}

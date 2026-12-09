@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:34:27.439148Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md:19 (.dependency-cruiser.cjs)",
+  "introduced_by": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "kind": "finding",
+  "reason": "Added an app CSS import ban and its seed",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "616ca9fbe3b3852a172b5ec6aaceef9be2bdcc0a",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewed_sha": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "reviewer": "BriefReviewVivid2",
+  "round": 2,
+  "schema": 2,
+  "seq": 4,
+  "severity": "note",
+  "summary": "P3 CSS `@import`는 새 규칙이 보지 못한다: 규칙은 `from: SRC`의 TS import만 본다. 실측(scratch)에서 규칙을 더한 채 apps/web/src/app/styles/index.css 첫 줄에 `@import \"@vivid/ui/vivid.css\";`를 넣어도 check:arch는 '0 violation(s)'였다(depcruise가 CSS를 읽지 않는다). apps/*/test, e2e도 SRC 밖이다. brief의 'CLI 전용' 불변식 중 스타일 경로는 기계로 막히지 않는다. 고침: tools/arch-check에 apps/**/*.css의 `@vivid/ui`·`@journeykit/vivid-ui` 문자열 규칙을 하나 더하거나, 규칙의 범위(TS import만)를 headless-base 문서에 적는다.",
+  "worktree_dirty": false
+}

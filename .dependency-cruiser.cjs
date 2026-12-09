@@ -190,9 +190,9 @@ module.exports = {
     },
     {
       name: "vivid-cli-only",
-      comment: "The public vivid package is installed for the CLI, not imported by the web app.",
+      comment: "The public vivid package is installed for root CLI tooling only.",
       severity: "error",
-      from: { path: "^apps/web/src/" },
+      from: { path: "^(packages|apps)/" },
       to: { path: npm("@vivid/ui|@journeykit/vivid-ui") },
     },
     {

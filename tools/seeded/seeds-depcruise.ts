@@ -173,6 +173,14 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     "apps/web/src/shared/ui/__seeded_vivid.ts":
       'import { Button } from "@vivid/ui";\nexport const button = Button;\n',
   }),
+  seed(
+    "vivid-cli-only",
+    {
+      "apps/api/src/__seeded_vivid.ts":
+        'import { Button } from "@journeykit/vivid-ui";\nexport const button = Button;\n',
+    },
+    "public package in the Worker",
+  ),
   seed("one-animation-library", {
     "apps/web/src/shared/ui/__seeded_gsap.ts":
       'import { gsap } from "gsap";\nexport const tween = gsap;\n',

@@ -62,6 +62,9 @@ export const ARCH_SEEDS: ReadonlyArray<Seed> = [
     "apps/web/src/app/styles/__seeded_vivid.css":
       '@import\n  url("@journeykit/vivid-ui/vivid.css");\n',
   }),
+  seed("no-vivid-css-import", {
+    "apps/web/src/app/styles/__seeded_vivid_alias.css": '@import "@vivid/ui/vivid.css";\n',
+  }),
   seed("date-colour-roles", {
     "apps/web/src/pages/seeded/ui/holiday.tsx":
       'export const icon = () => <span className="text-holiday" />;\n',

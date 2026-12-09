@@ -179,7 +179,7 @@ module.exports = {
     {
       name: "headless-base",
       comment:
-        "the web's behaviour library is Radix (`radix-ui`, decision D92; Avara UI stands on it) and it stays inside apps/web/src/shared/ui: a screen gets behaviour through a shared/ui component, so the library can change without the screens. React Aria and the internationalized date package are gone and stay gone, anywhere.",
+        "Radix stays inside shared/ui (D92). App and package source do not import React Aria or its date helpers; these may be installed as peers of the vivid CLI.",
       severity: "error",
       from: { path: SRC },
       to: {
@@ -187,6 +187,13 @@ module.exports = {
           "react-aria[a-z0-9-]*|react-stately|@react-aria/[a-z0-9-]+|@react-stately/[a-z0-9-]+|@react-types/[a-z0-9-]+|@internationalized/[a-z0-9-]+",
         ),
       },
+    },
+    {
+      name: "vivid-cli-only",
+      comment: "The public vivid package is installed for the CLI, not imported by the web app.",
+      severity: "error",
+      from: { path: "^apps/web/src/" },
+      to: { path: npm("@vivid/ui|@journeykit/vivid-ui") },
     },
     {
       name: "headless-base",

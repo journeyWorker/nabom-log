@@ -169,6 +169,10 @@ export const DEPCRUISE_SEEDS: ReadonlyArray<Seed> = [
     },
     "react-day-picker in a screen",
   ),
+  seed("vivid-cli-only", {
+    "apps/web/src/shared/ui/__seeded_vivid.ts":
+      'import { Button } from "@vivid/ui";\nexport const button = Button;\n',
+  }),
   seed("one-animation-library", {
     "apps/web/src/shared/ui/__seeded_gsap.ts":
       'import { gsap } from "gsap";\nexport const tween = gsap;\n',

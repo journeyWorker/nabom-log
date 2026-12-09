@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { URL } from "node:url";
 import { blockOf } from "./rules-tokens.ts";
 
-const REF = "daf289f1399351aa86ab419a4de8e66309788cc8";
+const REF = "2424aa770087a4d76fbfc80a59b3c28f1b1d1375";
 const LEDGER = "repos/KantoRegion/vivid-ui/contents/docs/tokens/ledger.tokens.json";
 const EXTENSION = "io.github.journeyworker.vivid-ui";
 const TOKENS = new URL("../../apps/web/src/app/styles/tokens.css", import.meta.url);

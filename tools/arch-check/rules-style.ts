@@ -18,6 +18,9 @@ const SHARED_UI = /^apps\/web\/src\/shared\/ui\//;
 const isStyled = (path: string): boolean =>
   /\.(tsx?|css)$/.test(path) && !path.endsWith(".gen.ts") && !/\.(test|spec)\./.test(path);
 
+const blankBlockComments = (text: string): string =>
+  text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
+
 /** The code lines of a file with their numbers; comments are left out. */
 const codeLines = (
   root: string,
@@ -29,7 +32,7 @@ const codeLines = (
   } catch {
     return [];
   }
-  const blanked = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
+  const blanked = blankBlockComments(text);
   return blanked
     .split("\n")
     .map((each, index) => ({ line: index + 1, text: each.replace(/(^|\s)\/\/.*$/, "$1") }));
@@ -49,6 +52,23 @@ const scan = (
       }),
     ),
 });
+
+const VIVID_CSS_IMPORT =
+  /@import\s+(?:url\(\s*)?["']?@(?:vivid\/ui|journeykit\/vivid-ui)(?=[/"'\s);])/gi;
+
+export const noVividCssImport: ArchRule = {
+  id: "no-vivid-css-import",
+  run: (_sources, { root }) =>
+    listFiles(root, "apps/web/src", (path) => path.endsWith(".css")).flatMap((path) => {
+      const css = blankBlockComments(readFileSync(join(root, path), "utf8"));
+      return Array.from(css.matchAll(VIVID_CSS_IMPORT), (match) => ({
+        rule: "no-vivid-css-import",
+        path,
+        line: css.slice(0, match.index).split("\n").length,
+        message: "vivid is installed for its CLI only; do not import its CSS in the app",
+      }));
+    }),
+};
 
 const PALETTE = "green|acorn|honey|stone|red|amber|blue";
 /** Tailwind's own colour names stay out too: a screen has no colour of its own choosing. */

@@ -58,6 +58,10 @@ const longComponent = (): string =>
   `export const Big = () => (\n  <ul>\n${Array.from({ length: 397 }, () => "    <li>x</li>\n").join("")}  </ul>\n);\n`;
 
 export const ARCH_SEEDS: ReadonlyArray<Seed> = [
+  seed("no-vivid-css-import", {
+    "apps/web/src/app/styles/__seeded_vivid.css":
+      '@import\n  url("@journeykit/vivid-ui/vivid.css");\n',
+  }),
   seed("date-colour-roles", {
     "apps/web/src/pages/seeded/ui/holiday.tsx":
       'export const icon = () => <span className="text-holiday" />;\n',

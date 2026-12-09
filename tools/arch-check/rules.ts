@@ -29,6 +29,7 @@ import {
   filledDestructive,
   noPrimitiveColor,
   noRetiredToken,
+  noVividCssImport,
   radiusRoles,
   rowColourRoles,
 } from "./rules-style.ts";
@@ -73,6 +74,7 @@ export const RULES: ReadonlyArray<ArchRule> = [
   noRawColor,
   noPrimitiveColor,
   noRetiredToken,
+  noVividCssImport,
   radiusRoles,
   dateColourRoles,
   rowColourRoles,

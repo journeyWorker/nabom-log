@@ -50,14 +50,20 @@ const bodyOf = (request: Request): Promise<unknown> => request.json().catch(() =
 
 /** The app of the dev Worker: the product's app, the test routes, and the request clock. */
 export const qaWebHandler = (bindings: Bindings, options: Options = {}) => {
-  const qa = makeQa({
-    db: bindings.DB,
-    baseURL: bindings.PUBLIC_BASE_URL,
-    secret: bindings.BETTER_AUTH_SECRET,
-    google: { clientId: bindings.GOOGLE_CLIENT_ID, clientSecret: bindings.GOOGLE_CLIENT_SECRET },
-    trustedOrigins: [],
-    mayJoin: () => Promise.resolve(false),
-  });
+  const qa = makeQa(
+    {
+      db: bindings.DB,
+      baseURL: bindings.PUBLIC_BASE_URL,
+      secret: bindings.BETTER_AUTH_SECRET,
+      google: { clientId: bindings.GOOGLE_CLIENT_ID, clientSecret: bindings.GOOGLE_CLIENT_SECRET },
+      trustedOrigins: [],
+      mayJoin: () => Promise.resolve(false),
+    },
+    (failure) =>
+      Effect.runSync(
+        Effect.logError("dev QA authentication rejected").pipe(Effect.annotateLogs(failure)),
+      ),
+  );
   const web = webHandler(bindings, {
     ...options,
     clock,

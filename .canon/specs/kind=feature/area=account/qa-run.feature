@@ -29,6 +29,8 @@ Feature: account qa-run
     Given 같은 dev run에 세 페르소나가 가입했다
     When 가입 세션으로 시드를 마치고 그 run으로 다시 로그인한다
     Then 같은 계정으로 로그인하고 같은 run의 승상만 운영자다
+    And 로그인 화면의 ?run=에 대문자가 섞인 id를 넘기면 소문자로 채우고 자동으로 요청을 보내지 않는다
+    And 등록된 승상이라도 이메일이 검증되지 않으면 계정 정보를 읽을 수 없다
 
   # canon: {"schema":1,"at":"2026-12-09T07:00:44Z","actor":{"agent_id":"QaRunEmail","role":"implementer"}}
   @subject:account
@@ -39,6 +41,9 @@ Feature: account qa-run
     Given run이 없거나 고른 페르소나가 없거나 아직 준비되지 않았다
     When QA 로그인 또는 옛 재설정 요청을 보낸다
     Then 계정과 세션을 만들지 않는다
+    And id가 비었거나 요청 중이면 페르소나 버튼을 누를 수 없다
+    And 계정 없음과 시드 미완료는 다른 안내를 표시하고 입력한 id를 유지한다
+    And 안내가 뜨거나 사라져도 고정된 두 줄 자리와 조작 요소의 위치가 바뀌지 않는다
 
   # canon: {"schema":1,"at":"2026-12-09T07:00:46Z","actor":{"agent_id":"QaRunEmail","role":"implementer"}}
   @subject:account

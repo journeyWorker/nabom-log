@@ -130,12 +130,36 @@ describe("the test sign-in of the dev Worker", () => {
       const response = await login("ROLES", persona);
       expect(response.status, persona).toBe(200);
       expect((await whoami(cookieOf(response))).body.data?.id).toBe(seedIdentity.body.data?.id);
+      if (persona === "journey") {
+        await api.db
+          .prepare("UPDATE auth_user SET email_verified = 0 WHERE email = ?")
+          .bind("qa-journey+roles@qa.nabom.test")
+          .run();
+        expect((await whoami(cookieOf(response))).status).toBe(403);
+      }
     }
     const unregistered = await signInAs(api.db, {
       id: "qa-imitation",
       email: "qa-journey+unregistered@qa.nabom.test",
     });
     expect((await whoami(unregistered)).status).toBe(403);
+  });
+
+  test("account.qa-run.06 — a rejected Better Auth sign-in returns only its public error code", async () => {
+    const runId = "auth-refusal";
+    expect((await post(runs, { runId, personas: ["empty"] })).status).toBe(201);
+    const cookie = await join(runId, "empty");
+    expect((await finish(runId, "empty", cookie)).status).toBe(204);
+    await api.db
+      .prepare(
+        "UPDATE auth_account SET password = ? WHERE user_id = (SELECT id FROM auth_user WHERE email = ?)",
+      )
+      .bind("invalid-test-digest", `qa-empty+${runId}@qa.nabom.test`)
+      .run();
+    const refused = await login(runId, "empty");
+    expect(refused.status).toBe(502);
+    expect(await refused.json()).toEqual({ error: "QA_SIGN_IN_FAILED" });
+    expect(cookieOf(refused)).toBe("");
   });
 
   test("account.qa-run.04 — sign-in never creates an account or opens an unfinished one", async () => {

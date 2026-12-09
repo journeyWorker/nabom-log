@@ -21,27 +21,33 @@ test("account.qa-run.03 — an opening address prefills the dev login without su
   expect(fetch).not.toHaveBeenCalled();
 });
 
-test("account.qa-run.04 — empty and pending buttons cannot submit and a rejected id stays in the field", async () => {
-  const response = Promise.withResolvers<Response>();
-  const fetch = vi.spyOn(globalThis, "fetch").mockReturnValue(response.promise);
-  render(<LoginPage reason="signed-out" />);
-  const input = screen.getByRole("textbox", { name: "run id" });
-  const button = screen.getByRole("button", { name: m.qa_ttottungi() });
-  expect(button).toHaveProperty("disabled", true);
-  expect(screen.getByText(m.qa_run_required())).toBeTruthy();
-  fireEvent.change(input, { target: { value: "not-ready" } });
-  fireEvent.click(button);
-  await waitFor(() =>
-    expect(fetch).toHaveBeenCalledWith(
-      "/api/qa/login",
-      expect.objectContaining({
-        body: JSON.stringify({ runId: "not-ready", persona: "ttottungi" }),
-      }),
-    ),
-  );
-  expect(screen.getByRole("button", { name: m.qa_journey() })).toHaveProperty("disabled", true);
-  response.resolve(new Response(null, { status: 409 }));
-  await screen.findByText(m.qa_not_ready());
-  expect(button).toHaveProperty("disabled", false);
-  expect(input).toHaveProperty("value", "not-ready");
-});
+test.each([
+  [404, "QA_PERSONA_NOT_FOUND", "시드한 계정이 없어요. run id를 확인해 주세요."],
+  [409, "QA_PERSONA_NOT_READY", "시드가 끝나지 않았어요. 완료 후 다시 눌러 주세요."],
+] as const)(
+  "account.qa-run.04 — %i shows its own guidance without clearing the field",
+  async (status, code, message) => {
+    const response = Promise.withResolvers<Response>();
+    const fetch = vi.spyOn(globalThis, "fetch").mockReturnValue(response.promise);
+    render(<LoginPage reason="signed-out" />);
+    const input = screen.getByRole("textbox", { name: "run id" });
+    const button = screen.getByRole("button", { name: m.qa_ttottungi() });
+    expect(button).toHaveProperty("disabled", true);
+    expect(screen.getByText(m.qa_run_required())).toBeTruthy();
+    fireEvent.change(input, { target: { value: "not-ready" } });
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(fetch).toHaveBeenCalledWith(
+        "/api/qa/login",
+        expect.objectContaining({
+          body: JSON.stringify({ runId: "not-ready", persona: "ttottungi" }),
+        }),
+      ),
+    );
+    expect(screen.getByRole("button", { name: m.qa_journey() })).toHaveProperty("disabled", true);
+    response.resolve(Response.json({ error: code }, { status }));
+    await screen.findByText(message);
+    expect(button).toHaveProperty("disabled", false);
+    expect(input).toHaveProperty("value", "not-ready");
+  },
+);

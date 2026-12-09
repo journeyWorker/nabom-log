@@ -7,7 +7,7 @@ import { afterSignIn } from "../model/after-sign-in.ts";
 const PERSONAS = ["ttottungi", "journey", "empty"] as const;
 type Persona = (typeof PERSONAS)[number];
 
-type Issue = "invalid" | "not-ready" | "unavailable";
+type Issue = "invalid" | "not-found" | "not-ready" | "unavailable";
 
 const enter = async (
   runId: string,
@@ -22,7 +22,8 @@ const enter = async (
     credentials: "same-origin",
   });
   if (response.status === 400) return "invalid";
-  if (response.status === 404 || response.status === 409) return "not-ready";
+  if (response.status === 404) return "not-found";
+  if (response.status === 409) return "not-ready";
   if (!response.ok) return "unavailable";
   window.location.assign(afterSignIn(redirect));
   return undefined;
@@ -40,16 +41,24 @@ export function QaLogin({ redirect }: { readonly redirect?: string | undefined }
   );
   const [pending, setPending] = useState<Persona | undefined>(undefined);
   const [issue, setIssue] = useState<Issue | undefined>(undefined);
-  const help =
-    issue === "invalid"
-      ? m.qa_run_invalid()
-      : issue === "not-ready"
-        ? m.qa_not_ready()
-        : issue === "unavailable"
-          ? m.qa_failed()
-          : runId === ""
-            ? m.qa_run_required()
-            : "";
+  let help = "";
+  switch (issue) {
+    case "invalid":
+      help = m.qa_run_invalid();
+      break;
+    case "not-found":
+      help = m.qa_not_found();
+      break;
+    case "not-ready":
+      help = m.qa_not_ready();
+      break;
+    case "unavailable":
+      help = m.qa_failed();
+      break;
+    case undefined:
+      if (runId === "") help = m.qa_run_required();
+      break;
+  }
   return (
     <section aria-labelledby="qa-login-title" className="flex w-full flex-col gap-2 border-t pt-4">
       <h2 id="qa-login-title" className="text-title font-bold">
@@ -74,7 +83,7 @@ export function QaLogin({ redirect }: { readonly redirect?: string | undefined }
           setIssue(undefined);
         }}
       />
-      <p id={helpId} aria-live="polite" className="min-h-10 text-label text-muted-foreground">
+      <p id={helpId} aria-live="polite" className="h-10 text-label text-muted-foreground">
         {help}
       </p>
       {PERSONAS.map((persona) => (

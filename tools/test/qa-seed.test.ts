@@ -140,6 +140,24 @@ test("account.qa-run.06 — one refused write keeps that persona unready and fai
   }
 });
 
+test("account.qa-run.06 — reports the server's registration error code", async () => {
+  const blocked = await startApi({
+    qa: true,
+    intercept: (request) =>
+      request.method === "POST" && new URL(request.url).pathname.endsWith("/personas/empty")
+        ? Response.json({ error: "QA_REGISTRATION_FAILED" }, { status: 502 })
+        : undefined,
+  });
+  try {
+    const ran = await run(["--url", blocked.url, "--run", "blocked", "--only", "empty"]);
+    expect(ran.status).toBe(1);
+    expect(ran.stdout).toContain("empty: 실패");
+    expect(ran.stderr).toContain("502 (QA_REGISTRATION_FAILED)");
+  } finally {
+    await blocked.close();
+  }
+});
+
 test("account.qa-run.02 — the seed requires a run id before connecting", async () => {
   const ran = await run(["--url", "http://127.0.0.1:1"]);
   expect(ran.status).toBe(2);

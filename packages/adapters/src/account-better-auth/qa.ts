@@ -62,12 +62,20 @@ const verifyHash = async ({ hash, password }: { hash: string; password: string }
   return salt !== undefined && digest !== undefined && (await digestOf(salt, password)) === digest;
 };
 
+type AuthFailure = {
+  readonly operation: "registration" | "sign-in" | "seed-session";
+  readonly error: "QA_REGISTRATION_FAILED" | "QA_SIGN_IN_FAILED";
+  readonly reason: "auth-response" | "missing-session";
+  readonly upstreamStatus?: number;
+  readonly upstreamCode?: string;
+};
+
 /**
  * The test sign-in over the same database, secret and cookie settings as the Worker's own better-auth, with the email
  * and password way switched on and an address of {@link QA_DOMAIN} the only one that may be made. The cookie it sets
  * is read by the Worker's own better-auth: same secret, same tables.
  */
-export const makeQa = (config: AuthConfig) => {
+export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure) => void) => {
   const auth = betterAuth({
     ...authOptionsOf({
       ...config,
@@ -89,6 +97,27 @@ export const makeQa = (config: AuthConfig) => {
       asResponse: true,
     });
 
+  const rejected = async (operation: AuthFailure["operation"], upstream?: Response) => {
+    const error = operation === "registration" ? "QA_REGISTRATION_FAILED" : "QA_SIGN_IN_FAILED";
+    if (upstream === undefined) {
+      reportFailure({ operation, error, reason: "missing-session" });
+    } else {
+      // failure-policy: record the upstream status even when Better Auth does not return a structured code.
+      const body = await upstream.json<{ code?: unknown }>().catch(() => undefined);
+      const code = body?.code;
+      reportFailure({
+        operation,
+        error,
+        reason: "auth-response",
+        upstreamStatus: upstream.status,
+        ...(typeof code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/u.test(code)
+          ? { upstreamCode: code }
+          : {}),
+      });
+    }
+    return qaJson(502, { error });
+  };
+
   return {
     reserve: runs.reserve,
     hasOperator: async (email: string): Promise<boolean> =>
@@ -108,7 +137,7 @@ export const makeQa = (config: AuthConfig) => {
           headers,
           asResponse: true,
         });
-        if (!signup.ok) return qaJson(502, { error: "QA_REGISTRATION_FAILED" });
+        if (!signup.ok) return rejected("registration", signup);
 
         const writes = [
           db.prepare("UPDATE auth_user SET email_verified = 1 WHERE email = ?").bind(email),
@@ -127,7 +156,7 @@ export const makeQa = (config: AuthConfig) => {
         await db.batch(writes);
 
         const signedIn = await signIn(email, headers);
-        if (!signedIn.ok) return qaJson(502, { error: "QA_SIGN_IN_FAILED" });
+        if (!signedIn.ok) return rejected("sign-in", signedIn);
         const sessionHeaders = new Headers(headers);
         sessionHeaders.set(
           "cookie",
@@ -137,7 +166,7 @@ export const makeQa = (config: AuthConfig) => {
             .join("; "),
         );
         const session = await auth.api.getSession({ headers: sessionHeaders });
-        if (session === null) return qaJson(502, { error: "QA_SIGN_IN_FAILED" });
+        if (session === null) return rejected("seed-session");
         await runs.joined(runId, persona, session.user.id, session.session.id);
         joined = true;
         return qaJson(201, { runId, email }, signedIn);
@@ -163,9 +192,7 @@ export const makeQa = (config: AuthConfig) => {
       if (state === undefined) return qaJson(404, { error: "QA_PERSONA_NOT_FOUND" });
       if (state !== "ready") return qaJson(409, { error: "QA_PERSONA_NOT_READY" });
       const signedIn = await signIn(emailOf(runId, persona), headers);
-      return signedIn.ok
-        ? qaJson(200, { ok: true }, signedIn)
-        : qaJson(502, { error: "QA_SIGN_IN_FAILED" });
+      return signedIn.ok ? qaJson(200, { ok: true }, signedIn) : rejected("sign-in", signedIn);
     },
   };
 };

@@ -92,6 +92,18 @@ const cookieOf = (response: Response): string =>
     .map((line) => line.split(";")[0] ?? "")
     .join("; ");
 
+const responseFailure = async (response: Response): Promise<string> => {
+  // failure-policy: non-JSON error responses still report their HTTP status.
+  const body = await response
+    .json<{ error?: string | { code?: unknown } }>()
+    .catch(() => undefined);
+  const error = body?.error;
+  const code = typeof error === "string" ? error : error?.code;
+  return typeof code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/u.test(code)
+    ? `${response.status} (${code})`
+    : String(response.status);
+};
+
 const send = async (cookie: string, step: Step): Promise<void> => {
   const response = await fetch(`${base}${step.path}`, {
     method: step.method,
@@ -105,15 +117,13 @@ const send = async (cookie: string, step: Step): Promise<void> => {
   });
   if (!response.ok)
     throw new Error(
-      `${step.label}: ${step.method} ${step.path} answered ${response.status}: ${(await response.text()).slice(0, 300)}`,
+      `${step.label}: ${step.method} ${step.path} answered ${await responseFailure(response)}`,
     );
 };
 
 const reserved = await post("/api/qa/runs", { runId: inputRun, personas: only });
 if (!reserved.ok) {
-  console.error(
-    `dev:seed-qa: cannot reserve ${inputRun}: ${reserved.status} ${await reserved.text()}`,
-  );
+  console.error(`dev:seed-qa: cannot reserve ${inputRun}: ${await responseFailure(reserved)}`);
   process.exit(1);
 }
 const { runId } = await reserved.json<{ runId: string }>();
@@ -124,7 +134,7 @@ const seed = async (name: string): Promise<boolean> => {
   let email: string | undefined;
   try {
     const joined = await post(path, {});
-    if (!joined.ok) throw new Error(`registration answered ${joined.status}`);
+    if (!joined.ok) throw new Error(`registration answered ${await responseFailure(joined)}`);
     ({ email } = await joined.json<{ email: string }>());
     const cookie = cookieOf(joined);
     const life = new Life(moment);
@@ -135,11 +145,15 @@ const seed = async (name: string): Promise<boolean> => {
       for (const step of steps) await send(cookie, step);
     } catch (error) {
       const failed = await post(path, { ready: false }, { cookie }, "PATCH");
-      if (!failed.ok) console.error(`${name}: recording the seed result answered ${failed.status}`);
+      if (!failed.ok)
+        console.error(
+          `${name}: recording the seed result answered ${await responseFailure(failed)}`,
+        );
       throw error;
     }
     const ready = await post(path, { ready: true }, { cookie }, "PATCH");
-    if (!ready.ok) throw new Error(`recording the seed result answered ${ready.status}`);
+    if (!ready.ok)
+      throw new Error(`recording the seed result answered ${await responseFailure(ready)}`);
     console.log(`${name}: ${email} 준비됨 (${steps.length})`);
     return true;
   } catch (error) {

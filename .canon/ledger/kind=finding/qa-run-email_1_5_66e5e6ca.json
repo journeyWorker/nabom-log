@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:25:07.432641Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Materials(나봄로그 D39)",
+  "introduced_by": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "kind": "finding",
+  "review_id": "01M9CQGKNNP1SWMV45ZD6NT40H",
+  "reviewed_sha": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "reviewer": "BriefReviewQa",
+  "round": 1,
+  "schema": 2,
+  "seq": 5,
+  "severity": "should_fix",
+  "summary": "[결정] 이 일감이 D39의 문장을 바꾸는데 brief는 고칠 일로 적지 않았다. D39는 'QA는 dev Worker 전용 테스트 계정(qa-ttottungi, qa-journey, qa-empty)과 시드로 한다'이고 brief는 Materials에서 'dev 전용 원칙을 유지한다'고만 한다. 이대로 만들면 D39 행이 실제 동작과 달라져 기획 리뷰 표의 '결정' 항목(decisions.md와 어긋남)에 걸린다. 고정 주소가 적힌 문서도 같이 낡는다: docs/agents/qa.md(계정 표, curl, '기록 채우기와 다시 시작'), docs/design/service-v2/01-service-map.md S24, 03-ux-writing.md 576행, 04-persona-qa.md. 고치기: Step detail이나 Materials에 'D39의 계정 이름을 run별 주소로 고치고 고친 행에 승상 원문(Buzz 7a04c733)을 적는다'와 갱신할 문서 네 곳을 적는다.",
+  "worktree_dirty": false
+}

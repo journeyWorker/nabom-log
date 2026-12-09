@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:25:27.172387Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: Questions and assumptions, F1 Step detail(첫째·셋째 항목)",
+  "introduced_by": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "kind": "finding",
+  "review_id": "01M9CQGKNNP1SWMV45ZD6NT40H",
+  "reviewed_sha": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "reviewer": "BriefReviewQa",
+  "round": 1,
+  "schema": 2,
+  "seq": 10,
+  "severity": "note",
+  "summary": "[결정] 원문에 없던 결정이 Step detail에 들어 있고, Questions의 두 줄은 가정으로 표시되지 않아 canon이 `clarify`로 '두 줄 열림'이라 센다(`canon briefs get --json`). 가정으로 옮길 것: (1) run id를 사람이 정하고 서버가 발급하지 않는다(서버 발급이면 형식과 중복 문제가 줄지만 기기에 옮겨 입력해야 한다). (2) 한 번 접수한 id에는 페르소나를 나중에 더할 수 없다. 지금 `--only`는 쉼표 목록(`--only a,b`)을 받는데 brief는 '하나만'이라고 해서 둘만 고르는 경우가 비어 있다. (3) 시드는 '돌린 날 기준'이라 며칠 지나면 같은 run의 '오늘 근처'가 비는데, run이 하루인지 한 흐름인지 정하지 않았다. (4) 과거 run의 계정이 쌓이기만 한다. Out of scope에 있으나 보존은 정책이라 질문이다. 고치기: 각 줄 앞에 '가정:'을 달고 위 네 가지를 옮긴다.",
+  "worktree_dirty": false
+}

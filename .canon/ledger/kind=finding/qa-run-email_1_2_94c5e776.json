@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:24:56.219960Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: F3 Step detail, Questions and assumptions 첫째 줄, Materials(oshiz-qa)",
+  "introduced_by": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "kind": "finding",
+  "review_id": "01M9CQGKNNP1SWMV45ZD6NT40H",
+  "reviewed_sha": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "reviewer": "BriefReviewQa",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "[목적·흐름] 'run 기록'이 어디이고 run id가 거기에 어떻게 이어지는지 없다. Questions는 '기존 QA 결과를 남기는 곳'이라고만 한다. docs/agents/qa.md가 정한 곳은 forca-storage `projects/nabom-log/<YYYY-MM-DD-topic>/<flow>/`(QA-E1)인데 그 폴더에는 run id가 없다. oshiz-qa에는 이미 ChronVer run id `YYYY.MM.DD.N`(`RUN_ID_PATTERN`, `runs/<run-id>/report.json`, `oqa run start`가 서버에서 접수)이 있고 persona는 그 run의 필드다. brief의 Materials는 tester.md §2·§4만 읽었고 이 run id를 쓰는지 안 쓰는지 밝히지 않았다. 그래서 HIR 규칙 '쓴 주소를 run 기록에 남긴다'가 '사람이 옮겨 적는다'로만 남고, 기록을 읽는 사람이 id로 계정을 찾을 길과, 기록하라고 시키는 자리(docs/agents/qa.md)가 없다. 고치기: 기록 위치와 필드를 한 줄로 정한다(예: QA-E1 폴더의 notes.md에 run id와 페르소나별 주소). run id를 그 폴더 이름이나 oqa의 run id에서 따오는지 따로 정하는지와 그 이유를 가정으로 쓴다. docs/agents/qa.md에 기록 지침을 더하는 것을 이 일감의 산출물로 적는다.",
+  "worktree_dirty": false
+}

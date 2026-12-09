@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewQa",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T06:25:18.671562Z",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/qa-run-email/brief.md: F2 Step detail(셋째 항목), Acceptance F2",
+  "introduced_by": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "kind": "finding",
+  "review_id": "01M9CQGKNNP1SWMV45ZD6NT40H",
+  "reviewed_sha": "3f7dd4845fc03eb264ed27c400e80beb96a40bbf",
+  "reviewer": "BriefReviewQa",
+  "round": 1,
+  "schema": 2,
+  "seq": 8,
+  "severity": "should_fix",
+  "summary": "[흐름·구조] '승상 페르소나의 운영자 권한은 유지한다'만 있고 방법이 없는데, run마다 주소가 새로 생기면 지금 방식으로는 판정할 수 없다. 운영자 판정은 배포 변수 `OPERATOR_EMAILS`의 주소와 정확히 같은지 보는 것(`isOperator`)이고, `webHandlerOf`가 시작할 때 한 번 목록을 만든다. dev 진입은 고정 주소 `qa-journey@…`를 그 목록에 미리 붙여 둔다(`qaBindings`). run마다 새로 생기는 주소는 시작 때 알 수 없다. 공용 `isOperator`에 `qa-journey+`나 `qa.nabom.test`를 아는 규칙을 넣으면 운영 번들에 QA 도메인이 들어가 불변 조건과 부딪히고, dev 진입에서만 판정을 넓히려면 공용 앱에 주입 자리가 있어야 한다. brief가 이 충돌을 다루지 않아 구현이 어느 쪽으로 갈지 정해져 있지 않다. 고치기: 가정 한 줄(예: 운영자 판정은 dev 진입에서만 넓히고 공용 `isOperator`는 QA 주소를 모른다)과, Acceptance F2에 '같은 run의 승상은 운영자이고 또뚱이와 빈 계정은 아니다'를 쓴다.",
+  "worktree_dirty": false
+}

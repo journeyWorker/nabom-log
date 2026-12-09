@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:31:17.368786Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:31",
+  "introduced_by": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "kind": "finding",
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewed_sha": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "reviewer": "BriefReviewVivid2",
+  "round": 2,
+  "schema": 2,
+  "seq": 6,
+  "severity": "note",
+  "summary": "P3 audit 대상 URL 5개가 적혀 있지 않다: brief는 'dev URL 5개를 phone 라이트·다크에서 vivid audit'이라고만 적는다. vivid audit은 `--context phone`, `--scheme light|dark`, `--json`을 받고(`vivid audit --help` 확인) Playwright가 제품에 있어야 한다. 5개 주소(또는 주소 목록 파일의 출처)가 없으면 vivid-audit.json의 '미검사 경로'를 정할 수 없고, 막혔을 때 기록할 목록도 비어 있다. 막힌 원인과 미검사 경로를 남기면 충족한다는 탈출 조건은 라운드 1의 1_2가 허용한 길이라 받아들인다. 고침: 다섯 주소와 `--context phone --scheme all --json`을 적는다.",
+  "worktree_dirty": false
+}

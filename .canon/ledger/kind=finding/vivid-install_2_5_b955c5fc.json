@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:31:12.129805Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:28 (.github/workflows/ci.yml check job)",
+  "introduced_by": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "kind": "finding",
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewed_sha": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "reviewer": "BriefReviewVivid2",
+  "round": 2,
+  "schema": 2,
+  "seq": 5,
+  "severity": "note",
+  "summary": "P3 CI step의 실행 형태와 비교식이 비어 있다: 공개 CI에서 도는지는 확인했다. ci.yml의 check job은 ubuntu-latest이고 setup-node가 package.json의 volta 26.14.0을 읽으며, `env -i`와 빈 HOME에서 `bun install`이 @journeykit/vivid-ui 4.75.0과 peer를 인증 없이 받고(35 packages) lock에 registry.npmjs.org 밖 URL이 0이다. `bun audit --audit-level=high`는 설치 뒤 'No vulnerabilities found'이고, `vivid --version`은 'vivid 4.75.0', `vivid lint --self-test`는 'self-test: 43 detectors, 328 must-catch, 97 must-pass: ok' 종료 코드 0이다. 다만 깨끗한 셸에서 `command -v vivid`는 비어 있다(node_modules/.bin이 PATH에 없다). `bun run vivid --version`과 `./node_modules/.bin/vivid --version`은 동작한다. brief의 '로컬 `vivid --version`'은 어느 형태인지, 무엇과 비교하는지 정하지 않아 step을 `run: vivid --version`으로 쓰면 실패한다. 고침: 형태(`bun run vivid …` 또는 `./node_modules/.bin/vivid`)와 `test \"$(…)\" = \"vivid 4.75.0\"`을 적는다.",
+  "worktree_dirty": false
+}

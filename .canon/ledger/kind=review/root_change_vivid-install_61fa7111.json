@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid2",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:29:13.197574Z",
+  "change_id": "vivid-install",
+  "kind": "review",
+  "pin": "ac363ad3e157624eaeb7de28b74bc0f585a117ae",
+  "plan": {
+    "digest": "sha256:71fff7bd502ce816e13f4a5b4c9a62899ad43418208d5677e36c5f2490e86fa5",
+    "round": 2,
+    "verdict": "approve"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/vivid-install/brief.md"
+  },
+  "review_id": "01M9CYQH3DD68XAYHEXKRVDW3G",
+  "reviewer": "BriefReviewVivid2",
+  "schema": 2
+}

@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid3",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T08:44:07.681303Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md (Checks, 임시 Playwright audit 줄)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CZGHB3KN3G2VCRHS9DBNG4",
+  "reviewed_sha": "5de8e47464452872cc787a599228278e853ea970",
+  "reviewer": "BriefReviewVivid3",
+  "round": 3,
+  "schema": 2,
+  "seq": 4,
+  "severity": "note",
+  "summary": "P3 audit 대상 5개는 로그인 뒤 화면인데 어느 dev 서버인지 정하지 않았다 (spec fidelity): apps/web/src/routes/_app.tsx의 beforeLoad는 viewer를 읽지 못하면 /login으로 redirect하고, `/someday`·`/day`·`/calendar`·`/album`·`/settings`는 모두 `/_app` 아래에 있다(라우트 파일 확인). brief는 'dev 서버'만 적어, 세션 없이 Playwright로 열면 다섯 주소가 모두 로그인 화면을 audit한다. 막힌 원인과 미검사 경로를 남기면 충족한다는 탈출 조건 때문에 통과는 가능하다. 고침: 쓸 서버(`bun run --cwd apps/web dev:mock` 또는 QA 시드 세션)를 적고, 각 audit의 최종 URL이 요청한 경로인지(redirect 아님)를 vivid-audit.json에 남긴다. 블래스트 반경: 설치 확인과 무관하며 audit 증거의 의미에만 닿는다.",
+  "worktree_dirty": false
+}

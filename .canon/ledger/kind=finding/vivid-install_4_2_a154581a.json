@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "ReviewVivid",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T10:01:56.772327198Z",
+  "change_id": "vivid-install",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "disposition": "open",
+  "file_ref": "NAS projects/nabom-log/2026-12-09-vivid-install/pixel-diff.json (crop, baseline/, candidate/, control/ PNG)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9D3Y6A84EMAKAE1JQAV8Q65",
+  "reviewed_sha": "c78ba92d2f762dff86aea6dce384834be5c0162d",
+  "reviewer": "ReviewVivid",
+  "round": 4,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 테스트: pixel-diff.json의 crop이 비교한 영역을 설명하지 않고, 비교한 PNG를 저장된 원본에서 다시 만들 수 없다 (standards): 12쌍·tolerance 0·서로 다른 40자 SHA·BUILD 일치·crop 값·0픽셀을 저장된 36개 crop PNG에서 다시 계산하면 모두 통과한다(baseline 대 candidate, baseline 대 control 각 12쌍 0픽셀). 그러나 crop PNG(1080x1857)는 같은 폴더 native PNG(1080x1920)의 부분 창이 아니다. crop의 r행이 native의 r+210행과 일치하고, crop 1710~1856행(147행, 7.9%)은 배경색 한 가지다. native에는 상태줄과 주소창이 있고 본 baseline light-schedule에는 'Translate page?' 팝업이 페이지 위쪽을 덮는데 crop에는 없다(이동한 native와 다른 픽셀: 시간표 둘은 6,068개, 나머지 열 화면은 약 19만~21만 개). 캡처와 crop을 만든 명령이나 스크립트가 NAS 폴더에 없고(verify-adoption.py는 crop끼리만 비교한다) deviations.txt도 이 차이를 적지 않는다. 승인 기기 4c49 대신 f080으로 바꾸면서 brief의 crop [0,0,1080,1857]이 f080 화면을 147행 넘어 배경으로 채워졌다고 본다 [INFERENCE]. 빌드 바이트 비교는 내가 다시 빌드해 일치를 확인했으므로 동작 불변은 따로 받쳐지고, 블래스트 반경은 증거를 나중에 다시 감사할 수 있는지에 한정된다. 고침: 캡처·crop 명령(또는 스크립트)과 crop의 실제 변환(세로 오프셋 210, 아래 채움)을 증거 폴더와 pixel-diff.json에 적는다.",
+  "worktree_dirty": false
+}

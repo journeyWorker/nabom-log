@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "ReviewVivid",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T10:02:01.834789772Z",
+  "change_id": "vivid-install",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "disposition": "open",
+  "file_ref": ".github/workflows/ci.yml:64-69, package.json:127",
+  "introduced_by": "d4235c22279cf767fd43e19aefcf20e4dddba95c",
+  "kind": "finding",
+  "review_id": "01M9D3Y6A84EMAKAE1JQAV8Q65",
+  "reviewed_sha": "c78ba92d2f762dff86aea6dce384834be5c0162d",
+  "reviewer": "ReviewVivid",
+  "round": 4,
+  "schema": 2,
+  "seq": 4,
+  "severity": "note",
+  "summary": "P3 구조: 버전이 catalog 한 곳에만 있지 않다 (spec fidelity): 불변식은 catalog 한 곳을 말하는데 ci.yml의 test \"$version\" = 'vivid 4.75.0'이 정확한 버전을 한 번 더 적고(catalog는 ^4.75.0), 문서 8곳도 4.75.0을 적는다. 같은 brief의 Checks가 이 문자열을 요구하므로 의도한 이중이고 CI가 어긋나면 큰 소리로 실패한다. 공개 CI는 c78ba92d에서 이 step을 통과했다(run 48270028076, vivid 4.75.0, self-test ok). 버전을 올릴 때는 catalog, ci.yml, 문서를 함께 고쳐야 하고, 범위 안의 lock 갱신만으로도 step이 실패한다 [INFERENCE]. 고침(선택): 기대 버전을 bun.lock이나 catalog에서 읽어 오거나 catalog를 정확히 4.75.0으로 고정한다.",
+  "worktree_dirty": false
+}

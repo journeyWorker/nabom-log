@@ -1,0 +1,23 @@
+{
+  "actor": {
+    "agent_id": "ReviewVivid",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T10:01:59.224089032Z",
+  "change_id": "vivid-install",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "disposition": "open",
+  "file_ref": "tools/arch-check/rules-style.ts:56-71, tools/seeded/seeds-arch.ts:61-64, tools/seeded/seeds-depcruise.ts:172-175",
+  "introduced_by": "d4235c22279cf767fd43e19aefcf20e4dddba95c",
+  "kind": "finding",
+  "review_id": "01M9D3Y6A84EMAKAE1JQAV8Q65",
+  "reviewed_sha": "c78ba92d2f762dff86aea6dce384834be5c0162d",
+  "reviewer": "ReviewVivid",
+  "round": 4,
+  "schema": 2,
+  "seq": 3,
+  "severity": "note",
+  "summary": "P3 테스트: no-vivid-css-import는 @import의 패키지 이름만 보고, 두 seed는 별칭 하나씩만 시험한다 (standards): brief가 정한 @import 금지와 seed는 갖췄고, 직접 심은 18가지 CSS 형태 가운데 따옴표·url()·여러 줄·대문자·같은 줄 둘째 import 등 열 가지가 잡히고 주석 처리된 import와 @vivid/uix 같은 이웃 이름은 정상으로 통과했다. 통과하는 것: node_modules 상대 경로의 @import, @plugin, @reference, @source, apps/web/public의 css, src의 .scss. CSS seed는 @journeykit/vivid-ui만 쓰므로 정규식에서 vivid/ui 가지를 깨뜨려도 check:seeded가 통과한다(변이 확인). depcruise seed는 @vivid/ui만 쓰는데 해석된 경로가 journeykit/vivid-ui를 담아, 규칙에서 @vivid/ui 가지를 깨뜨려도 통과한다. 반대쪽 가지를 깨뜨리면 두 seed 모두 MISS라 규칙 자체는 시험된다. 고침(선택): 별칭 둘을 각각 쓰는 seed를 더하고, 필요하면 @reference·@plugin 이름도 정규식에 넣는다.",
+  "worktree_dirty": false
+}

@@ -316,6 +316,7 @@ export function SyncProvider({
       try {
         await work((result) => {
           if ("input" in result) {
+            void onWrite("photos.attach");
             kept = true;
             trackWrite("photos.attach", result.input);
           }
@@ -336,7 +337,7 @@ export function SyncProvider({
         }
       }
     },
-    [owner, run],
+    [owner, onWrite, run],
   );
   const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
     void afterPhotos(signal, (outcome) =>
@@ -358,7 +359,6 @@ export function SyncProvider({
       const signal = photoScope.current?.signal;
       if (owner === undefined || signal === undefined) return;
       tellPersonMove();
-      void onWrite("photos.attach");
       void holdWhile(
         afterPhotos(
           signal,
@@ -375,7 +375,7 @@ export function SyncProvider({
         ),
       );
     },
-    [owner, onWrite, afterPhotos],
+    [owner, afterPhotos],
   );
 
   const sendNow = useCallback(() => void run(), [run]);

@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:13:36.902089Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:20 (tools/arch-check/compare-vivid-tokens.ts:6)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 9,
+  "severity": "note",
+  "summary": "P3 수동 대조의 ledger 고정: brief는 수동 스크립트가 '4.75.0 태그 커밋의 ledger'를 읽는다고 하지만 그 커밋 2424aa77은 Source 링크에만 있고 스크립트의 REF는 아직 daf289f1(4.59.1 시기)이며 ADR 0011 결정 10의 링크도 같은 값이다. 확인한 것: 태그 v4.75.0은 tag 객체 baf28101을 거쳐 커밋 2424aa770087a4d76fbfc80a59b3c28f1b1d1375를 가리키고 npm의 gitHead와 같으며, 인증한 gh api로 그 커밋에 docs/tokens/ledger.tokens.json이 있고 확장 키 io.github.journeyworker.vivid-ui도 같다. 인증 없이는 저장소가 404라 공개 CI는 읽을 수 없다(brief의 분리가 맞다). 이 REF로 compare 스크립트를 실행해 보지는 않았다. 고침: brief에 'compare-vivid-tokens.ts의 REF와 ADR 0011 결정 10 링크를 2424aa77로 함께 바꾸고 수동 실행 결과 수를 기록한다'를 적는다.",
+  "worktree_dirty": false
+}

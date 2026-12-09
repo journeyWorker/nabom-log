@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:13:07.481331Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:18 (.dependency-cruiser.cjs headless-base, tools/arch-check/rules-ui-tokens.ts web-headless-dependencies)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 3,
+  "severity": "should_fix",
+  "summary": "P2 peer와 D92: @journeykit/vivid-ui 4.75.0은 필수 peer로 react-aria, react-stately, react-aria-components, @internationalized/date, react-resizable-panels를 요구하고 bun이 자동 설치한다. 실측(scratch): bun.lock에 17개 항목이 더해진다(@vivid/ui 포함. react-aria 3.54.0, react-aria-components 1.23.0, react-stately 3.52.0, @internationalized/date 3.12.4, react-resizable-panels 4.27.2, @react-types/shared, @internationalized/number·string, @swc/helpers, client-only, yaml, interlude-ui, es-hangul, @pierre/words·highlights, intel-one-mono 글꼴). 기존 항목의 수정·삭제는 0이고 integrity는 npm의 sha512와 같고 npmjs 밖의 URL은 0이며 `bun audit --audit-level=high`는 통과했다. 그러나 `.dependency-cruiser.cjs`의 headless-base는 'React Aria and the internationalized date package are gone and stay gone, anywhere'라고 적고(D92), brief는 그 패키지가 lock에 들어온다는 사실도, 소스 import 금지만으로 규칙을 유지한다는 판단도 적지 않았다. 고침: Invariants에 'lock 차이는 추가뿐이고 기존 패키지 버전은 바뀌지 않는다', 'peer로 들어온 패키지는 소스에서 import하지 않는다(headless-base는 import 기준)'를 적고 D141·ADR 결정 6에 그 사실을 한 줄로 남긴다.",
+  "worktree_dirty": false
+}

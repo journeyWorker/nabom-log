@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:13:22.115636Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:29",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 6,
+  "severity": "note",
+  "summary": "P3 lint 범위와 기록 자리: 실측으로 저장소 루트의 `vivid lint`는 기본 경로 `src`가 없어 종료 코드 2('no such file or directory: src')이고, `vivid lint apps/web/src`는 594 files, 926 findings, 종료 코드 1이다. 4.59.1 결과(NAS vivid-rule-counts.json, 593 files)와 견주려면 같은 경로를 써야 한다. brief는 경로와 기록 위치(conf-design 리뷰 1_5와 같은 질문)를 적지 않고, 종료 코드 1과 지적 926건이 '기록하되 고치지 않는' 기대 결과이며 그래서 CI에는 self-test만 넣는다는 설명도 없다. 고침: 경로 `apps/web/src`, `--json` 출력 파일과 위치, 기대 종료 코드 1을 적는다. 감사 칸을 닫는다는 D141 문장에는 남은 지적 수와 audit 미실행 여부를 함께 적는다.",
+  "worktree_dirty": false
+}

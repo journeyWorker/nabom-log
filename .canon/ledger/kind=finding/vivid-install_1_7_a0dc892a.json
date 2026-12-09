@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:13:27.070627Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:27-29",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 7,
+  "severity": "note",
+  "summary": "P3 고정 버전과 chore 증거: D141은 '고정 버전의 설치를 확인'하라는데 `vivid lint --self-test`의 출력에는 버전이 없다. 설치한 bin의 `vivid --version`은 'vivid 4.75.0'을 내므로 같은 CI step에서 그 값을 대조하면 고정이 증명된다. 또 chore의 Checks는 `bun run check`만 두고 `bun run test`, `bun audit --audit-level=high`(ci.yml에 있고 scratch에서 통과), `bun run --cwd apps/web build`를 적지 않았다. 고침: Checks에 그 명령들과 `vivid --version` = 4.75.0을 더한다.",
+  "worktree_dirty": false
+}

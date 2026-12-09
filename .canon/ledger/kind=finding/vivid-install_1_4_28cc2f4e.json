@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReviewVivid",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T08:13:12.037522Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "open",
+  "file_ref": ".canon/changes/vivid-install/brief.md:30-32",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 4,
+  "severity": "should_fix",
+  "summary": "P2 전후 비교의 기준과 저장 자리: '잠근 원격 Android Chrome', '고정 시각'만 적고 기기, 시각, 전(baseline)·후(candidate) 커밋, 캡처 크기, 허용 오차, 결과 파일을 정하지 않아 0픽셀을 기계적으로 검사할 수 없다. conf-design의 NAS pixel-diff.json은 baseline fe3556ed, device desk-journey-emu-phone-bab4, clock 2026-12-09T01:00:00+09:00, crop 1080x1857, tolerance 0을 적었다. brief는 결과를 `2026-12-09-conf-design/`에 두라고 하는데 그 폴더에는 이미 before/, after/, pixel-diff.json이 있어 다른 변경의 증거를 덮어쓰거나 섞는다. 고침: 이 변경의 새 폴더(`forca folder create`)를 쓰고, 기기·시각·두 커밋·크기·tolerance 0·결과 파일 이름을 brief에 적는다. 이 변경은 devDependency 하나라서 `bun run --cwd apps/web build` 산출물의 해시 비교를 앞선 증거로 더하는 것도 싸다.",
+  "worktree_dirty": false
+}

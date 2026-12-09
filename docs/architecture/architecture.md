@@ -795,8 +795,8 @@ sequenceDiagram
 **전략.**
 
 - 구조는 FSD다(app, pages, widgets, features, entities, shared). `ui/`는 그리기만 하고 조회와 command는 `model/` hook이 한다(`oqa/docs/agents/architecture-frontend.md`, `kino/docs/agents/architecture-frontend.md`).
-- 상호작용 component는 `apps/web/src/shared/ui`에 소스로 둔다. 동작(포커스, 키보드, overlay 격리, 접근성)은 headless `react-aria-components`가 맡고, 모양은 stationery token(`apps/web/src/app/styles/tokens.css`)과 Tailwind가 맡는다(`docs/design/decisions.md`의 "컴포넌트의 바탕" 결정, `docs/design/system/components.md`). 화면 layer는 생 `<button>`, `<input>`과 `onClick`을 쓰지 않고 `shared/ui`의 component를 쓴다. `tools/arch-check`의 `interaction-via-shared-ui`가 이것을 검사한다(3.3).
-- vivid 역할 이름을 먼저 맞춘다. 공개 npm에 `@journeykit/vivid-ui`가 발행되면 설치한다([ADR 0011](adr/0011-frontend-state.md), D141). 그 전까지는 `shared/ui`에 부품 소스를 두고 관리한다. 역할 이름을 맞추는 것만으로는 디자인 적합성 검사를 통과할 수 없다.
+- 상호작용 부품은 `shared/ui`에 둔다. 포커스, 키보드, 오버레이 격리는 Radix가 맡고 모양은 제품 토큰과 Tailwind로 정한다. 화면에서는 생 `<button>`, `<input>`과 `onClick` 대신 `shared/ui` 부품을 쓴다. `interaction-via-shared-ui`로 검사한다(3.3).
+- 공개 npm의 `@journeykit/vivid-ui` 4.75.0을 CLI 검사에 쓴다([ADR 0011](adr/0011-frontend-state.md), D141). 화면 부품은 `shared/ui`에 두고 제품 토큰의 값을 유지한다. 감사 항목은 공개 CI의 고정 버전 설치·CLI 실행과 Android 전후 0픽셀 차이를 확인한 뒤 닫는다.
 - 상태 library는 전역을 오염시키지 않는 범위에서 쓴다.
 
 **세부.**

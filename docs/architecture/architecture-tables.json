@@ -2499,7 +2499,7 @@
       "convention": "웹 구조",
       "inheritedForm": "FSD + steiger, `ui/`는 그리기만",
       "sourceFile": "`oqa/docs/agents/architecture-frontend.md`",
-      "nabomDifference": "vivid 역할 이름을 먼저 맞춘다. 공개 `@journeykit/vivid-ui` 설치 전까지 디자인 감사 항목은 남는다(D141)."
+      "nabomDifference": "공개 vivid 4.75.0의 CLI를 검사에 쓰고 부품 소스와 제품 토큰은 유지한다(D141)."
     },
     {
       "id": "r19",
@@ -2815,7 +2815,7 @@
       "id": "r05",
       "item": "`@vivid/ui`",
       "source": "kino, oqa",
-      "rationale": "사내 배포판은 공개 CI에서 설치할 수 없다. 공개 `@journeykit/vivid-ui`가 나오면 설치한다(ADR 0011)."
+      "rationale": "vivid 기본 테마와 부품은 앱에서 쓰지 않는다. 공개 패키지는 CLI용 개발 의존성이다(ADR 0011)."
     },
     {
       "id": "r06",
@@ -3032,9 +3032,9 @@
     {
       "id": "r25",
       "option": "`@vivid/ui`",
-      "current": "사내 배포판 미설치",
-      "rationale": "공개 CI에서 사내 npm에 접근할 수 없다(ADR 0011).",
-      "revisitCondition": "`@journeykit/vivid-ui` 공개 발행 후 설치하고 공개 CI에서 확인한다(D141)."
+      "current": "공개 배포판 4.75.0을 CLI로만 설치",
+      "rationale": "기존 부품과 테마를 유지한다(ADR 0011).",
+      "revisitCondition": "공개 CI 설치·CLI 실행과 Android 전후 0픽셀 차이를 확인하면 감사 항목을 닫는다(D141)."
     },
     {
       "id": "r26",

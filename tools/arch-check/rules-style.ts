@@ -54,7 +54,7 @@ const scan = (
 });
 
 const VIVID_CSS_IMPORT =
-  /@import\s+(?:url\(\s*)?["']?@(?:vivid\/ui|journeykit\/vivid-ui)(?=[/"'\s);])/gi;
+  /@import\b\s*(?:url\(\s*)?["']?@(?:vivid\/ui|journeykit\/vivid-ui)(?=[/"'\s);])/gi;
 
 export const noVividCssImport: ArchRule = {
   id: "no-vivid-css-import",

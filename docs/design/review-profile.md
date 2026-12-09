@@ -8,7 +8,7 @@
 
 ## 제품의 디자인 시스템 (J12와 critic의 "시스템과 완성도"가 읽을 기준)
 
-나봄로그는 vivid-ui를 쓰지 않는다. 시스템 밖 값인지는 아래 문서로 판단한다.
+디자인 검사에는 공개 vivid-ui 4.75.0 CLI를 쓴다. 앱 화면에는 vivid-ui 부품이나 CSS를 넣지 않는다. 제품 고유 값은 아래 문서에서 확인한다.
 
 - 토큰: `docs/design/system/tokens.md` (값의 원본 `apps/web/src/app/styles/tokens.css`)
 - 컴포넌트와 상태: `docs/design/system/components.md`

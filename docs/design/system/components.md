@@ -2,7 +2,7 @@
 
 이 문서를 읽으면 화면을 만들 때 쓸 부품과 그 상태를 찾고, 받은 shadcn 파일을 갱신할 때 다시 입힐 편집과 부품 사이의 약속, 검사가 막는 것을 안다. 설계의 근거는 `docs/design/ds-v2/`에 있다.
 
-**부품의 바탕은 Avara UI이고 동작은 Radix 하나다**(D92). shadcn/ui의 Radix 계열(`radix-maia`, `apps/web/components.json`)과 Avara UI(`@avara-ui`)에서 `bun run ui:add`한 파일을 `apps/web/src/shared/ui/`에 두고, 그 위에 제품 부품을 만든다. 동작과 접근성(포커스 가둠, 오버레이 밖 숨김, 키보드)은 `radix-ui`가 준다. `@base-ui/react`는 쓰지 않는다(`headless-base`). 날짜 격자는 `react-day-picker`(shadcn `calendar`)가 준다. React Aria와 `@internationalized/date`는 쓰지 않는다(`headless-base`). 애니메이션 라이브러리는 `motion` 하나다(`one-animation-library`, D97).
+**부품의 바탕은 Avara UI이고 동작은 Radix 하나다**(D92). shadcn/ui의 Radix 계열과 Avara UI에서 받은 파일을 `shared/ui`에 두고 제품 부품으로 쓴다. 포커스, 오버레이 격리, 키보드는 Radix가 맡고 날짜 격자는 `DayCalendar`를 쓴다. 앱에서 React Aria, `@internationalized/date`, Base UI를 import하지 않는다. vivid CLI의 peer 설치는 허용한다. 애니메이션 라이브러리는 `motion` 하나다(D97).
 
 - 화면(pages, widgets, features, entities, app, routes)은 `radix-ui`와 `react-day-picker`를 직접 import하지 않는다. `shared/ui`의 부품을 쓴다. 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 DOM 요소의 `onClick`도 쓰지 않는다(`interaction-via-shared-ui`). 부품의 `onClick`은 된다. `ui/*.tsx`는 파일당 400줄 이하다.
 - 부품의 props는 DOM과 Radix의 이름이다: `onClick`, `disabled`, `open`, `onOpenChange`, `checked`, `onCheckedChange`, `onValueChange`, `pending`. 옛 이름(`onPress`, `isDisabled`, `isOpen`)을 받아 주는 어댑터는 없다.
@@ -270,7 +270,8 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 
 | 규칙 | 어디서 | 막는 것 |
 |---|---|---|
-| `headless-base` | `.dependency-cruiser.cjs` | `react-aria*`, `react-stately`, `@react-aria/*`, `@react-stately/*`, `@react-types/*`, `@internationalized/*`는 어디서든. `radix-ui`, `@radix-ui/*`, `react-day-picker`는 `apps/web/src/shared/ui` 밖에서. `@base-ui/react`는 목록에 든 스무 `shared/ui` 파일 밖에서(Avara 항목으로 바꾸면 목록이 줄고 끝에 없어진다). `@ncdai/react-wheel-picker`는 `apps/web/src/shared/ui/wheel-picker.tsx` 밖에서 |
+| `headless-base` | `.dependency-cruiser.cjs` | 앱과 package 소스의 React Aria 계열, `@internationalized/*`, Base UI import. Radix는 `shared/ui`에서만 쓴다. 웹 소스에서 별도 날짜·휠 피커를 쓰지 않는다 |
+| `vivid-cli-only`, `no-vivid-css-import` | dependency-cruiser, `rules-style.ts` | 웹 소스의 vivid 패키지 import와 앱 CSS의 vivid `@import`. 공개 CLI 설치는 허용 |
 | `one-animation-library` | `.dependency-cruiser.cjs` | `gsap`과 `@gsap/*`는 어디서든(D97). 애니메이션 라이브러리는 `motion` 하나다 |
 | `interaction-via-shared-ui` | `tools/arch-check/rules-web.ts` | 화면의 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 소문자 DOM 요소(`<div onClick>`)의 `onClick`. 부품의 `onClick`은 허용 |
 | `max-component-size` | `rules-web.ts` | `ui/*.tsx` 400줄 초과 |

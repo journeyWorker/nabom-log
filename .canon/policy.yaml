@@ -22,3 +22,9 @@ spec_coverage:
 # PR here lands as a fast-forward of about 7 commits, so 400 is about 50 PRs.
 staleness:
   max_commits_behind: 400
+# Brief approval delegated by journey on guillotine #558 (2026-12-09).
+delegation:
+  - approver: journey
+    to: orchestrator
+    acts: [brief-approve]
+    requires: clean-plan-review

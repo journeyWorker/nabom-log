@@ -1,8 +1,8 @@
 {
-  "policy_digest": "sha256:4806478b0d57c24c6ae8784ac3a8e9c3f67c25e3d6b592498f28a704938ea920",
+  "policy_digest": "sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
   "approved_by": "journey",
-  "approved_at": "2026-12-09T01:59:45Z",
-  "note": "단두대 #528 승인. 승상: 진짜.. 이럴줄알았다. 검증된 라이브러리들 쓰라고 몇번을 말했냐 내가",
+  "approved_at": "2026-12-09T03:35:28Z",
+  "note": "단두대 #558 승인: 나봄로그 canon brief 승인을 위임한다(독립 brief 리뷰 approve, blocker 없음일 때 오케스트레이터 기록)",
   "relay": {
     "role": "orchestrator",
     "actor": "nabom-owner",

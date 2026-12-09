@@ -28,4 +28,4 @@ ci
 - 공개 전인 `journeyWorker/ci` 공용 워크플로와 Renovate preset은 연결하지 않는다. 로컬 Renovate 설정은 쓸 수 있는 공개 preset만 참조한다.
 - PR 개설, 머지, 배포는 오케스트레이터가 맡는다.
 
-Approved: journey 2026-12-08T15:43:54Z — "그니까 규격을 6시까지 최종안을 다 뽑고 오너 전원이 병렬로 고쳐서 10시까지 끝내." (relayed by orchestrator nabom-owner via buzz) (code tree 9f59d454bed7d268ec5abf73e9fff211ecae2a3b) (brief sha256:cfe8e165925d56ea82e30198e469cb34269879d7763530dd00e0e47422a34de9)
+Approved: journey 2026-12-09T03:45:49Z — "clean plan review: round 1 approve, no open blocker (review 01M9CE84TW95GJ82SCMMBCM48B)" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01M9CE84TW95GJ82SCMMBCM48B) (code tree 69450d77556bee3fa65546bef1a68c5659fd1756) (brief sha256:cfe8e165925d56ea82e30198e469cb34269879d7763530dd00e0e47422a34de9)

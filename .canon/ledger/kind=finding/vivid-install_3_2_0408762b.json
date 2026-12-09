@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:21:29.378225Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md (전후 비교 증거 > Android 화면)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "Verified all twelve captures against distinct SHA and matching build entries",
+  "resolution_code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "resolution_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CZGHB3KN3G2VCRHS9DBNG4",
+  "reviewed_sha": "5de8e47464452872cc787a599228278e853ea970",
+  "reviewer": "BriefReviewVivid3",
+  "round": 3,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 0픽셀 규칙이 두 쪽이 서로 다른 빌드라는 것을 묶지 않는다 (spec fidelity): 통과 조건은 tolerance 0, 화면·테마가 중복되지 않는 12쌍, crop [0,0,1080,1857], 쌍마다 differentPixels 0, baseline·candidate 각각 40자리 SHA다. 이 조건을 pixel-diff.json에 글자 그대로 적용하는 검사기를 scratch에 써서 NAS 2026-12-09-conf-design의 pixel-diff.json 두 개와 변형 파일에 돌렸다. 선례 두 파일은 사진첩 차이(70963·70966, 24·30), 14쌍, 8자리 baseline 때문에 옳게 실패한다. 그러나 baseline과 candidate가 같은 SHA이고 12쌍이 모두 0이면 통과한다. 같은 빌드를 두 번 찍은 대조군이 전후 비교로 낼 수 있다는 뜻이다. brief는 두 SHA가 서로 달라야 한다는 것, baseline이 변경의 기준(main 쪽) 커밋이고 candidate가 증거를 낸 커밋이어야 한다는 것, 캡처마다 남긴 `BUILD <asset>`이 build-hashes.json의 같은 쪽 진입 청크 이름과 같아야 한다는 것을 적지 않는다. 그래서 PNG가 그 두 빌드의 것이라는 연결을 기계로 볼 수 없다. 고침: '`baseline`과 `candidate`는 서로 다르고 baseline은 변경의 기준 커밋, candidate는 증거를 낸 커밋이다. 각 캡처의 `BUILD <asset>`은 build-hashes.json의 같은 쪽 진입 청크와 같아야 한다'를 더한다. 블래스트 반경: 이 연결이 없으면 12쌍 0픽셀 증거가 전후 비교인지 같은 빌드 비교인지 파일만으로 알 수 없다.",
+  "worktree_dirty": false
+}

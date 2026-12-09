@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:21:23.018996Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md (전후 비교 증거 > 웹 빌드)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "Verified sw.js matches after entry and index MD5 normalization; mutation rejected",
+  "resolution_code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "resolution_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CZGHB3KN3G2VCRHS9DBNG4",
+  "reviewed_sha": "5de8e47464452872cc787a599228278e853ea970",
+  "reviewer": "BriefReviewVivid3",
+  "round": 3,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "P2 sw.js는 달라도 된다고만 적고 바이트 규칙이 없어 내용이 바뀌어도 통과한다 (spec fidelity): brief는 달라도 되는 경로를 진입 청크·HTML 진입점·서비스 워커로 정하고 앞의 둘에만 치환 규칙을 준다. 실측(scratch, bun 1.4.4): 기준 5de8e474, 후보는 같은 커밋에 `@vivid/ui` devDependency와 bun.lock만 더한 3713abf8이고 둘 다 `bun run --cwd apps/web build`로 만들었다. 두 빌드는 각 135개 파일이고 해시가 다른 경로는 진입 청크(index-CePo5bcY.js와 index-DEkOaDTS.js), index.html, sw.js 셋뿐이다. 진입 청크는 VITE_APP_BUILD(8자 5de8e474와 3713abf8, 청크에 4곳)를 같은 문자열로 치환하면 바이트까지 같고, index.html은 청크 파일 이름을 치환하면 같다. 나머지 132개는 정규화 없이 같다. 규칙이 차이를 거르는지도 대조했다: 지연 청크에 1바이트를 더하면 비교에서 그 경로가 잡히고, 진입 청크에서 build ID 밖의 한 글자를 바꾸면 치환 뒤에도 다르다. 그러나 sw.js는 길이가 같고(8475자) 진입 청크 파일 이름과 `{url:\"index.html\",revision:\"<index.html의 md5>\"}`의 revision 두 곳만 다르며, 둘을 치환하면 일치한다. brief에는 이 규칙이 없어 precache 항목 하나를 지운 sw.js(136개에서 135개)도 brief의 규칙으로는 걸리지 않는다(scratch에서 확인). 고침: 'sw.js는 각 빌드의 진입 청크 파일 이름과 index.html precache revision 값만 같은 문자열로 치환해 바이트 일치를 확인한다'를 한 문장 더하고, 치환 뒤 결과도 build-hashes.json에 남긴다. 블래스트 반경: sw.js의 push-sw 연결이나 precache 목록이 이 변경으로 바뀌어도 지금 규칙은 알리지 않는다.",
+  "worktree_dirty": false
+}

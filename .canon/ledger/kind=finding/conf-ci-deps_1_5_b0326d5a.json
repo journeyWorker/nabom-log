@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "BriefReview3",
+    "role": "reviewer"
+  },
+  "at": "2026-12-09T03:41:56.912069Z",
+  "change_id": "conf-ci-deps",
+  "code_tree": "69450d77556bee3fa65546bef1a68c5659fd1756",
+  "disposition": "open",
+  "file_ref": ".canon/changes/conf-ci-deps/brief.md:15-29 (tools/pr/ff.sh, tools/pr/land.sh, tools/test/pr-land.test.ts, AGENTS.md)",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01M9CE84TW95GJ82SCMMBCM48B",
+  "reviewed_sha": "f73faccba41a1b654ca29e6af44258f3cd488cc5",
+  "reviewer": "BriefReview3",
+  "round": 1,
+  "schema": 2,
+  "seq": 5,
+  "severity": "should_fix",
+  "summary": "P2 범위: brief가 머지 게이트 변경을 말하지 않는다. 626228fc까지 tools/pr/ff.sh는 check와 atip가 pass일 때만 main을 옮기고, fail·cancel이 하나라도 있거나 모든 체크가 skipping이면 NOT-MERGED로 끝내며(exit 1), 체크가 안 보이면 6번 다시 본 뒤 멈춘다. pr-land.test.ts와 AGENTS.md도 바뀌었다. Intent, Invariants, Checks, Out of scope 어디에도 없고 Out of scope는 머지를 오케스트레이터 몫이라고만 적는다. Checks에 pr-land.test.ts가 없다. 고침: Invariants에 'ff.sh는 check와 atip가 pass이고 실패·취소가 없을 때만 main을 옮긴다. 모두 skipping이면 옮기지 않는다'를 더하고 Checks에 'bun run test -- tools/test/pr-land.test.ts'를 적는다. 이미 승인된 brief라 고치면 새 승인이 필요하니 PR 본문에 적어도 된다.",
+  "worktree_dirty": false
+}

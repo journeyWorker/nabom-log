@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:17:22.091272Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md:18-19",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "Named root devDependency and frozen CI CLI step",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "P2 설치를 쓰는 곳: brief는 '루트 catalog에 추가한다'만 적고 catalog를 읽을 manifest와 CLI를 돌릴 CI 자리를 정하지 않았다. 실측(빈 HOME의 scratch 복사본, bun 1.4.4): catalog에 `@vivid/ui`만 더하고 `devDependencies`에 `\"@vivid/ui\": \"catalog:\"`가 없으면 `bun install --lockfile-only`가 lock의 catalogs 줄만 더하고 패키지를 설치하지 않는다(`vivid` bin이 없다). 루트 devDependencies에 더하면 frozen 설치가 통과하고 `node_modules/.bin/vivid`가 생긴다. 또 `vivid lint --self-test`를 ci.yml의 어느 job에 두는지(`check` 안, `atip`처럼 별도 job) 그리고 `tools/check.ts`의 STEPS(= `bun run check`의 단계)에 넣는지 말하지 않았다. 설치한 bin의 self-test는 node 26.14.0에서 'self-test: 43 detectors, 328 must-catch, 97 must-pass: ok', exit 0, 약 3초였다. 고침: Invariants에 '루트 package.json devDependencies에 catalog:로 더한다', '.github/workflows/ci.yml의 <job>에서 같은 frozen 설치 뒤 설치된 bin으로 `vivid --version`과 `vivid lint --self-test`를 실행한다. `bun run check` 단계에는 넣지 않는다'를 적는다.",
+  "worktree_dirty": false
+}

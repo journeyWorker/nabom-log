@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:18:15.243198Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md:18",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "Specified public registry and no-auth invariants",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 8,
+  "severity": "note",
+  "summary": "P3 .npmrc 문장: '사내 레지스트리 설정이 있으면 제거한다'는 조건문인데 저장소에는 .npmrc도 bunfig.toml도 없고(`git ls-files`, `git log -S npmrc`로 이력에도 없다), 4.75.0 README도 범위 줄과 토큰이 필요 없다고 적는다. 그래서 동작은 맞고 문장만 비어 있다. 실측: 빈 HOME에서 받은 lock에 npmjs 밖 URL은 0이고 비공개 범위(@kantoregion)는 `@journeykit`와 다르다. 고침: 수락 기준을 '저장소에 .npmrc·bunfig.toml의 레지스트리·토큰 줄이 없고 bun.lock에 registry.npmjs.org 밖 URL이 없다'로 바꾼다. 개발 기기의 사용자 npmrc는 인증이 있을 수 있어 로컬 설치는 '인증 없이'의 증거가 아니고, GitHub-hosted runner의 CI 로그가 증거라고 적는다.",
+  "worktree_dirty": false
+}

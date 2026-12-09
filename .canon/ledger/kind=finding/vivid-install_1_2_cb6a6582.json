@@ -1,0 +1,26 @@
+{
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "planner"
+  },
+  "at": "2026-12-09T08:17:28.051845Z",
+  "change_id": "vivid-install",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/vivid-install/brief.md:29",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "Defined temporary Playwright and audit acceptance",
+  "resolution_code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "resolution_sha": "ad868f95186418e9bc7d7c3eaf754ce039696875",
+  "resolution_worktree_dirty": false,
+  "review_id": "01M9CXPSTS04H9CNEREM2456YS",
+  "reviewed_sha": "9ac8e331127822b501bc272070f0f26019cd6c26",
+  "reviewer": "BriefReviewVivid",
+  "round": 1,
+  "schema": 2,
+  "seq": 2,
+  "severity": "should_fix",
+  "summary": "P2 audit 실행 조건: brief는 설치한 `vivid audit`을 실행해 종료 코드와 미검사 항목을 기록하라고 하지만 실행할 수 없는 상태다. 4.75.0의 `vivid audit`은 Playwright가 있어야 하고(`@playwright/test`는 optional peer) 이 저장소의 bun.lock에는 playwright가 없다. 설치 직후 scratch에서 `vivid audit --self-test`와 `vivid audit http://localhost:5173/` 모두 'Playwright is not installed here', 종료 코드 2였다. 브랜치는 Playwright를 어디서 얻는지와 대상 URL(dev:mock, QA 시드)을 정하지 않아, 구현자가 `@playwright/test`를 저장소 의존성으로 더하면 이 brief가 스스로 금지한 '쓰지 않는 의존성'이 된다. 고침: audit은 저장소 manifest를 바꾸지 않고 임시 설치(저장소 밖)에서 돌린다고 적고 대상 URL·`--context`·`--scheme`을 정하거나, 돌리지 않으면 종료 코드 2와 사유를 미검사 항목으로 기록하는 것을 수락으로 정한다.",
+  "worktree_dirty": false
+}

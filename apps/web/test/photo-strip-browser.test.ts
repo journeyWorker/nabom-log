@@ -2,8 +2,9 @@
  * A camera file that cannot be read gets a persistent strip that fades in and out without moving the diary (D40, D137).
  * It offers `닫기`, not a retry that would produce the same result.
  */
-import { afterAll, beforeAll, expect, test } from "vite-plus/test";
+import { afterAll, beforeAll, expect, onTestFinished, test } from "vite-plus/test";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
+import { storeNameOf } from "~/shared/outbox/db.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import type { Tab } from "./support/browser.ts";
 
@@ -112,6 +113,64 @@ test("app.photo.03: a day photo failure leaves the whole list reachable without 
   expect(seen.cover).toBeLessThanOrEqual(1);
   expect(seen.top).toBeCloseTo(before, 0);
   expect(seen.background).toBe("none");
+}, 60_000);
+
+/** The mock's person (`mocks/data/journal.ts`): the reducer of their photos and their store on the device. */
+const OWNER = "usr_seed001";
+const REDUCER = `nabom-photos:${OWNER}`;
+const STORE = storeNameOf(OWNER);
+
+/** Resolves once a picked photo is kept on the device, before it is made smaller: asked again at each frame. */
+const untilKept = `(async () => {
+  const kept = () => {
+    const { promise, resolve, reject } = Promise.withResolvers();
+    const open = indexedDB.open(${JSON.stringify(STORE)});
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const count = db.transaction("photoIntake").objectStore("photoIntake").count();
+      count.onsuccess = () => { db.close(); resolve(count.result); };
+      count.onerror = () => { db.close(); reject(count.error); };
+    };
+    return promise;
+  };
+  const end = Date.now() + 10000;
+  while ((await kept()) === 0) {
+    if (Date.now() > end) throw new Error("the picked photo was not kept");
+    await new Promise(requestAnimationFrame);
+  }
+})()`;
+
+test("app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked", async () => {
+  // the diary's window of the same person holds the reducer, as a long pick there does, until it lets go below
+  await unreadableDiary.evaluate(
+    `(() => { const { promise: held, resolve } = Promise.withResolvers(); navigator.locks.request(${JSON.stringify(REDUCER)}, () => { resolve(); const { promise: done, resolve: letGo } = Promise.withResolvers(); window.nabomReducerDone = letGo; return done; }); return held; })()`,
+  );
+  // a failing step lets go too, or the tests after this one would wait behind it
+  onTestFinished(async () => {
+    await unreadableDiary.evaluate("window.nabomReducerDone()");
+  });
+  const picker = "main input[type=file][multiple]";
+  const tab = await lab.openWhen(
+    `/day/${addDays(todayOf(), -1)}`,
+    393,
+    740,
+    `document.querySelector(${JSON.stringify(picker)}) !== null`,
+  );
+  await tab.evaluate(pickUnreadable(picker));
+  // the photo waits for the reducer behind this window's look for photos an earlier window left
+  await tab.evaluate(untilKept);
+  const waiting = await tab.evaluate<string[]>(
+    "navigator.locks.query().then((locks) => locks.pending.map((lock) => lock.name))",
+  );
+  expect(waiting).toContain(REDUCER);
+  await unreadableDiary.evaluate("window.nabomReducerDone()");
+  const alert =
+    'Array.from(document.querySelectorAll("[role=alert]")).find((item) => item.textContent.includes("이 사진은 열리지 않아요"))';
+  await untilTrue(
+    tab,
+    `(${alert}) !== undefined && Number(getComputedStyle((${alert}).parentElement).opacity) === 1`,
+  );
 }, 60_000);
 
 test("app.motion: a decoded thumbnail fades in without moving its photo tile", async () => {

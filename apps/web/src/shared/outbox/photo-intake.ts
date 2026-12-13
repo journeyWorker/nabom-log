@@ -36,6 +36,27 @@ async function readPickedPhoto(file: File, signal: AbortSignal): Promise<PhotoFi
   }
 }
 
+/** The lock a pick holds on a row of its own while it lasts: a resume leaves that row to the pick, which shows how it ended. */
+const rowLock = (id: string): string => `nabom-photo-row:${id}`;
+
+/**
+ * The rows of one pick. Each is held from before it is kept until the pick's drain ends (or its window closes), so a
+ * resume that gets the reducer first, in this window or another, takes only rows no pick owns.
+ */
+function pickRows(): { readonly own: (id: string) => Promise<void>; readonly release: () => void } {
+  const { promise: done, resolve: release } = Promise.withResolvers<void>();
+  const own = (id: string): Promise<void> => {
+    if (typeof navigator.locks === "undefined") return Promise.resolve();
+    const { promise: held, resolve } = Promise.withResolvers<void>();
+    void navigator.locks.request(rowLock(id), () => {
+      resolve();
+      return done;
+    });
+    return held;
+  };
+  return { own, release: () => release() };
+}
+
 async function stage(
   store: NabomDb,
   owner: string,
@@ -44,8 +65,12 @@ async function stage(
   within: number,
   signal: AbortSignal,
   reading: AbortSignal,
+  own: (id: string) => Promise<void>,
 ): Promise<string | PhotoIntakeFailure | undefined> {
-  if ("saved" in source) return source.saved;
+  if ("saved" in source) {
+    await own(source.saved);
+    return source.saved;
+  }
   const id = newId("pho");
   let file: PhotoFileBytes;
   try {
@@ -61,6 +86,7 @@ async function stage(
     );
     return { why: "read" };
   }
+  await own(id);
   if (signal.aborted || openStoreOf(owner) !== store) return undefined;
   try {
     await keepWithin(
@@ -124,10 +150,26 @@ async function drain(
 ): Promise<void> {
   const run = async (): Promise<void> => {
     if (!current(store, owner, signal)) return;
-    const ids = picks ?? (await store.photoIntake.toCollection().primaryKeys());
-    for (const id of ids) {
+    if (picks !== undefined) {
+      for (const id of picks) {
+        if (!current(store, owner, signal)) return;
+        outcome(await finish(store, owner, id, within, signal));
+      }
+      return;
+    }
+    // A resume takes a row only when no pick holds it, and holds it while it works on it. A row a pick makes is kept only
+    // once the pick holds its lock, and the keys are read before the row is claimed, so a free row is one whose pick is
+    // gone (its window closed, or the person went on). A retried row (`saved`) existed before its new pick asked for it:
+    // a resume that claimed it first ends it, and the retry finds it gone.
+    for (const id of await store.photoIntake.toCollection().primaryKeys()) {
       if (!current(store, owner, signal)) return;
-      outcome(await finish(store, owner, id, within, signal));
+      const result =
+        typeof navigator.locks === "undefined"
+          ? await finish(store, owner, id, within, signal)
+          : await navigator.locks.request(rowLock(id), { ifAvailable: true }, (lock) =>
+              lock === null ? undefined : finish(store, owner, id, within, signal),
+            );
+      if (result !== undefined) outcome(result);
     }
   };
   try {
@@ -152,17 +194,22 @@ export async function pickPhotoIntake(
   const store = openStoreOf(owner);
   if (store === undefined || signal.aborted) return;
   const reading = AbortSignal.any([signal, AbortSignal.timeout(40_000)]);
-  // Start every read now. Each successful read goes straight to IndexedDB before any worker runs.
-  const staged = await Promise.all(
-    files.map((source) => stage(store, owner, date, source, within, signal, reading)),
-  );
-  if (!current(store, owner, signal)) return;
-  const ids: string[] = [];
-  for (const result of staged) {
-    if (typeof result === "string") ids.push(result);
-    else if (result !== undefined) outcome(result);
+  const rows = pickRows();
+  try {
+    // Start every read now. Each successful read goes straight to IndexedDB before any worker runs.
+    const staged = await Promise.all(
+      files.map((source) => stage(store, owner, date, source, within, signal, reading, rows.own)),
+    );
+    if (!current(store, owner, signal)) return;
+    const ids: string[] = [];
+    for (const result of staged) {
+      if (typeof result === "string") ids.push(result);
+      else if (result !== undefined) outcome(result);
+    }
+    if (ids.length > 0) await drain(store, owner, ids, within, signal, outcome);
+  } finally {
+    rows.release();
   }
-  if (ids.length > 0) await drain(store, owner, ids, within, signal, outcome);
 }
 
 export async function resumePhotoIntake(

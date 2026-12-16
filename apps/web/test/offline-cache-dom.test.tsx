@@ -149,8 +149,10 @@ describe("app.offline.03: a month the device never saw", () => {
 
     restoreConnection();
     await retryAll(user);
+    // the seeded day may hold a plan of its own besides this one: a seed repeated every month falls on the 15th when
+    // today is the 14th (nightly run 49240947570)
     const cell = await screen.findByRole("button", {
-      name: new RegExp(`^${Number(next.slice(5))}월 15일, 일정 1개`),
+      name: new RegExp(`^${Number(next.slice(5))}월 15일, 일정 [1-9]\\d*개`),
     });
     expect(cell).toBeTruthy();
     expect(screen.queryByText(m.calendar_load_title())).toBeNull();

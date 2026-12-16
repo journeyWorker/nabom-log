@@ -24,6 +24,7 @@ import { queryClient } from "~/app/query-client.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { DayCalendar, type Picked } from "~/widgets/day-calendar/index.ts";
+import { HOLIDAYS } from "../mocks/holiday/index.ts";
 import { plan, scenario } from "./support/day-world.ts";
 
 useApp();
@@ -233,7 +234,14 @@ scenario(
   "app.calendar.22",
   "다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다",
   async () => {
-    const soon = addDays(today, 10);
+    // a public holiday is an upcoming day too: the day is put before the next one, or the button counts to the holiday
+    // (a run on 12-16 found 성탄절 at D-9); with a holiday tomorrow the day is put on it, as near as anything can be
+    const red = new Set(HOLIDAYS.map((holiday) => holiday.on));
+    const tomorrowRed = red.has(addDays(today, 1));
+    let ahead = 1;
+    while (!tomorrowRed && ahead < 10 && !red.has(addDays(today, ahead + 1))) ahead += 1;
+    const soon = addDays(today, ahead);
+    const near = ahead === 1 ? m.calendar_upcoming_tomorrow() : `D-${ahead}`;
     serverIs({
       empty: true,
       seed: (state) => {
@@ -245,7 +253,7 @@ scenario(
     const button = await screen.findByRole("button", {
       name: new RegExp(`^${m.calendar_upcoming_title()}`),
     });
-    await waitFor(() => expect(button.textContent).toContain("D-10"));
+    await waitFor(() => expect(button.textContent).toContain(near));
     await user.click(button);
     const sheet = await screen.findByRole("dialog");
     expect(await within(sheet).findByText("제주 여행")).toBeTruthy();

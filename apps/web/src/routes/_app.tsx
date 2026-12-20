@@ -28,6 +28,8 @@ export const Route = createFileRoute("/_app")({
   },
   /* while the person is being read, `AppPending` draws their frame when the device knows who they are, and the bare paper when it does not: it is drawn from the first moment (a wait with nothing on the paper is not a place to put the frame of a screen) */
   pendingMs: 0,
+  /* the router keeps a pending screen up for 500 ms by default once it is drawn; the frame here is the screen's own, so the screen replaces it the moment the person is read */
+  pendingMinMs: 0,
   pendingComponent: AppPending,
   component: AppShell,
 });

@@ -27,12 +27,18 @@ interface Frame {
   /** The tab dialog's top and height, and its title's top. */
   readonly panel: readonly [number, number] | null;
   readonly title: number | null;
+  /** How long the body's fade runs (ms), while one runs. */
+  readonly fade: number | null;
 }
 
-/** Runs before the app's script at every opening of the tab: what each frame of the first two seconds shows. */
+/**
+ * Runs before the app's script at every opening of the tab: what each frame shows, until the screen has come and has
+ * stood still for 20 frames (no frame, no fade running, nothing that changed): then `__framesDone`.
+ */
 const FRAMES = `(() => {
-  const start = performance.now();
   const frames = (window.__frames = []);
+  const key = (each) => JSON.stringify([each.frame, each.body, each.head, each.tabs, each.panel, each.title, each.fade]);
+  let still = 0;
   const seen = (element) => { const box = element.getBoundingClientRect(); return box.width > 0 && box.height > 0; };
   const opacity = (element) => { let value = 1; for (let at = element; at !== null; at = at.parentElement) value *= Number(getComputedStyle(at).opacity); return value; };
   const least = (selector) => { const all = [...document.querySelectorAll(selector)].filter(seen); return all.length === 0 ? null : Math.min(...all.map(opacity)); };
@@ -46,18 +52,31 @@ const FRAMES = `(() => {
       tabs: least("nav"),
       panel: panel === undefined ? null : [panel.getBoundingClientRect().top, panel.getBoundingClientRect().height],
       title: title === null ? null : title.getBoundingClientRect().top,
+      fade: document.getAnimations().find((each) => each.animationName === "nabom-arrive")?.effect.getComputedTiming().duration ?? null,
     });
-    if (performance.now() - start < 2000) requestAnimationFrame(look);
+    const now = frames.at(-1);
+    const before = frames.at(-2);
+    still = !now.frame && now.body !== null && now.fade === null && before !== undefined && key(before) === key(now) ? still + 1 : 0;
+    if (still >= 20) window.__framesDone = true;
+    else requestAnimationFrame(look);
   };
   requestAnimationFrame(look);
 })();`;
 
-/** The frames of opening `path` again on a device that now knows the person (`ready`: the screen is drawn). */
-const reopen = async (tab: Tab): Promise<ReadonlyArray<Frame>> => {
-  await tab.reload();
-  await new Promise((resolve) => setTimeout(resolve, 2500));
+/** The frames of an opening of the tab, once the screen has come and stands still (`FRAMES`). */
+const framesOf = async (tab: Tab): Promise<ReadonlyArray<Frame>> => {
+  await untilTrue(tab, "window.__framesDone === true", 60_000);
   return tab.evaluate<ReadonlyArray<Frame>>("window.__frames");
 };
+
+/** The frames of opening the tab's address again on a device that now knows the person. */
+const reopen = async (tab: Tab): Promise<ReadonlyArray<Frame>> => {
+  await tab.reload();
+  return framesOf(tab);
+};
+
+/** The device keeps who is signed in (`nabom.lastViewer`): the next opening draws that person's frame. */
+const KNOWN = "localStorage.getItem('nabom.lastViewer') !== null";
 
 /** What each screen has once it is drawn. */
 const READY: Readonly<Record<string, string>> = {
@@ -76,8 +95,7 @@ describe("the open frame's empty body", () => {
     if (lab === undefined) throw new Error("the lab did not start");
     for (const [path, ready] of Object.entries(READY)) {
       const tab = await lab.openWhen(path, 390, 844, ready);
-      // what is read is kept on the device, and the person with it
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      await untilTrue(tab, KNOWN);
       await tab.beforeLoad(FRAMES);
       const frames = await reopen(tab);
       const first = frames.findIndex((each) => !each.frame && each.body !== null);
@@ -85,6 +103,8 @@ describe("the open frame's empty body", () => {
       // the body comes in from nothing, and is whole
       expect(frames[first]?.body ?? 1, path).toBeLessThan(0.6);
       expect(frames.at(-1)?.body, path).toBe(1);
+      // as a new screen fades in (D137)
+      expect(frames.find((each) => each.fade !== null)?.fade, path).toBe(200);
       // the head and the tabs the frame drew are whole in every frame
       for (const each of frames) {
         if (each.head !== null) expect(each.head, `${path}: head`).toBe(1);
@@ -93,6 +113,19 @@ describe("the open frame's empty body", () => {
       await tab.close();
     }
   }, 300_000);
+
+  test("with reduced motion the body still fades in, over 150 ms", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openWhen("/settings", 390, 844, READY["/settings"] ?? "true");
+    await tab.media({ reduceMotion: true });
+    await untilTrue(tab, KNOWN);
+    await tab.beforeLoad(FRAMES);
+    const frames = await reopen(tab);
+    const first = frames.findIndex((each) => !each.frame && each.body !== null);
+    expect(frames[first]?.body ?? 1).toBeLessThan(0.6);
+    expect(frames.find((each) => each.fade !== null)?.fade).toBe(150);
+    await tab.close();
+  }, 120_000);
 });
 
 describe("the tab dialog of the open frame at 1280×800", () => {
@@ -101,13 +134,15 @@ describe("the tab dialog of the open frame at 1280×800", () => {
     await lab.fresh();
     // the device comes to know the person on the day, and has not shown the settings' dialog
     const tab = await lab.openWhen("/day", 1280, 800, READY["/day"] ?? "true");
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await untilTrue(tab, KNOWN);
     await tab.beforeLoad(FRAMES);
     await tab.goto(`${new URL(await tab.address()).origin}/settings`);
     await untilTrue(tab, READY["/settings"] ?? "true");
-    await new Promise((resolve) => setTimeout(resolve, 2500));
-    const first = (await tab.evaluate<ReadonlyArray<Frame>>("window.__frames")).filter(
-      (each) => each.panel !== null,
+    const first = (await framesOf(tab)).filter((each) => each.panel !== null);
+    // the height the dialog stood at is kept on the device before it is opened again
+    await untilTrue(
+      tab,
+      `JSON.parse(localStorage.getItem("nabom.dialog-heights.v1") ?? "{}")["/settings"] === Math.round(${first.at(-1)?.panel?.[1] ?? -1})`,
     );
     const reopened = (await reopen(tab)).filter((each) => each.panel !== null);
     for (const frames of [first, reopened]) {

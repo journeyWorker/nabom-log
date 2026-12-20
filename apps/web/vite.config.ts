@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
+import { parseColor } from "../../tools/arch-check/rules-tokens.ts";
 import { buildId, posthogEnv } from "../../tools/lib/posthog-env.ts";
 import {
   bootGuard,
@@ -103,6 +104,7 @@ const guardBoot = (): Plugin => ({
   transformIndexHtml: (html) => {
     const guard: BootGuard = {
       key: RELOADED_KEY,
+      sheet: APP_SHEET,
       gap: RELOAD_GAP_MS,
       title: word("errors", "errors_boot_title"),
       detail: word("errors", "errors_boot_detail"),
@@ -124,10 +126,28 @@ const guardBoot = (): Plugin => ({
 });
 
 /**
+ * A token's colour as `#rrggbb`, for what reads no oklch: the browser's bar (`theme-color`) and the installed app's
+ * splash (the manifest's `background_color`).
+ */
+const hexOf = (value: string): string => {
+  const colour = parseColor(value);
+  if (colour === undefined) throw new Error(`the paper needs an oklch colour, not ${value}`);
+  const byte = (linear: number): string =>
+    Math.round(255 * (linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${colour.rgb.map(byte).join("")}`;
+};
+
+/** The paper of each theme (`--background`): one source for the head, the browser's bar and the manifest. */
+const PAPER = { light: rolesOf(":root")("background"), dark: rolesOf(".dark")("background") };
+
+/**
  * The page's paper from its first byte, before the style sheet and the app (C-7): the head says the colour of the
  * paper (`--background`) and of the nameless spinner `index.html` shows when the app is slow to come (`.boot-wait`,
- * `--muted-foreground`; C-10), as the tokens give them, in the light or dark the device asks for. The device's setting
- * is the only theme the app has (tokens.md), so a media query says it before any script runs. Dev and build alike.
+ * `--muted-foreground`; C-10), as the tokens give them, in the light or dark the device asks for, and the browser's bar
+ * is the paper too (`theme-color`). The device's setting is the only theme the app has (tokens.md), so a media query
+ * says it before any script runs. Dev and build alike.
  */
 const paperFirst = (): Plugin => ({
   name: "nabom-paper-first",
@@ -135,11 +155,13 @@ const paperFirst = (): Plugin => ({
     const [light, dark] = [rolesOf(":root"), rolesOf(".dark")];
     const paper = (role: (name: string) => string): string =>
       `html{background:${role("background")}}.boot-wait{color:${role("muted-foreground")}}`;
+    const bar = (theme: "light" | "dark"): string =>
+      `<meta name="theme-color" content="${hexOf(PAPER[theme])}" media="(prefers-color-scheme: ${theme})" />`;
     if (!html.includes(CHARSET)) throw new Error(`the paper needs the page's ${CHARSET}`);
     return html.replace(
       CHARSET,
       () =>
-        `${CHARSET}\n    <style>${paper(light)}@media (prefers-color-scheme: dark){${paper(dark)}}</style>`,
+        `${CHARSET}\n    <style>${paper(light)}@media (prefers-color-scheme: dark){${paper(dark)}}</style>\n    ${bar("light")}\n    ${bar("dark")}`,
     );
   },
 });
@@ -151,8 +173,8 @@ const SHEET_LINK = /<link rel="stylesheet" crossorigin href="([^"]+\.css)">/g;
  * The app's style sheet does not hold the first paint (J-16 of the design review of #120): a stylesheet link holds every
  * paint until the sheet has come, and the paper and the spinner `paperFirst` puts in the head were not painted before
  * it. It is linked as a preload that becomes the stylesheet when it has come (the loadCSS way: fetched first, with the
- * page's own priority), with a `noscript` stylesheet for a browser that runs no script; `main.tsx` draws the app only
- * once it is on (`appSheetOn`), so no frame of the app is unstyled.
+ * page's own priority); `main.tsx` draws the app only once it is on (`appSheetOn`), so no frame of the app is unstyled,
+ * and the boot guard hears a sheet that cannot be had (`guardBoot`).
  */
 const sheetAfterPaper = (): Plugin => ({
   name: "nabom-sheet-after-paper",
@@ -164,7 +186,7 @@ const sheetAfterPaper = (): Plugin => ({
     return html.replace(
       SHEET_LINK,
       (_, href: string) =>
-        `<link rel="preload" as="style" crossorigin href="${href}" ${APP_SHEET} onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="${href}"></noscript>`,
+        `<link rel="preload" as="style" crossorigin href="${href}" ${APP_SHEET} onload="this.onload=null;this.rel='stylesheet'">`,
     );
   },
 });
@@ -207,7 +229,7 @@ export default defineConfig({
         start_url: "/",
         scope: "/",
         display: "standalone",
-        background_color: "#FAF8F5",
+        background_color: hexOf(PAPER.light),
         theme_color: "#437A37",
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -3,8 +3,10 @@ import { m } from "../i18n/index.ts";
 
 /**
  * Avara's `loader` (spinner) in the product's tokens: a thin ring in the colour of the text around it with one bright arc
- * that turns. It is for a press that is waited for (inside a button, at the end of a line) and a file going up; a screen
- * that is read is held by its skeleton. It stands still with reduced motion.
+ * that turns. It is for a press that is waited for (inside a button, at the end of a line), a file going up, and the
+ * nameless sign of a long wait while the app opens (`WaitMark`, over the empty body of `PendingBody`; `index.html` draws
+ * the same ring before the app's script has come). What a screen reads waits in its own place, not under it. It stands
+ * still with reduced motion.
  */
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (

@@ -3,7 +3,9 @@
  * build (a tab opened before a deploy, an HTML a cache kept) names files the server does not have any more: the server
  * keeps only the files of the build it serves, and answers a name it does not have with the app's page, so the app's
  * first script is not run and nothing else would say why. `vite:preloadError` (`auto-update.ts`) is only for a part
- * the app asks for later; this is for the first one, before any of the app has run.
+ * the app asks for later; this is for the first one, before any of the app has run. The app's style sheet is one of
+ * the first files too: the page draws nothing of the app before it is on (`app-sheet.ts`), so a sheet that cannot be had
+ * goes the same way as a first script that cannot (A242-01 of the review of #120).
  *
  * It runs as a plain script at the head of the page (`vite.config.ts` writes it there), so it needs nothing of the build:
  * the first script of the page not run is read again once, and the newer build opens. Read again a moment ago and still
@@ -47,6 +49,8 @@ export interface BootColours {
 export interface BootGuard {
   readonly key: string;
   readonly gap: number;
+  /** The mark of the app's style sheet link (`APP_SHEET`). */
+  readonly sheet: string;
   /** The words of a page that could not open (`errors_boot_title`, `errors_boot_detail`, `common_retry`). */
   readonly title: string;
   readonly detail: string;
@@ -166,15 +170,18 @@ export function bootGuard(guard: BootGuard): void {
     if (document.body === null) addEventListener("DOMContentLoaded", show, { once: true });
     else show();
   };
-  // the page's first script, or a file it imports, not had: its `error` does not bubble, so it is heard on the way down
+  // the page's first script, or a file it imports, or the app's style sheet, not had: its `error` does not bubble, so it is heard on the way down
   addEventListener(
     "error",
     (event) => {
       const target = event.target;
       if (
-        target instanceof HTMLScriptElement &&
-        target.type === "module" &&
-        target.src.startsWith(`${location.origin}/`)
+        (target instanceof HTMLScriptElement &&
+          target.type === "module" &&
+          target.src.startsWith(`${location.origin}/`)) ||
+        (target instanceof HTMLLinkElement &&
+          target.hasAttribute(guard.sheet) &&
+          target.href.startsWith(`${location.origin}/`))
       )
         fail();
     },

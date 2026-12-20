@@ -124,6 +124,52 @@ describe("app.pwa.19: the page of an older build after a deploy", () => {
   }, 60_000);
 });
 
+describe("the app's style sheet cannot be had (A242-01 of the review of #120)", () => {
+  /** Kept by the page across its reloads: a frame drew the app's markup while its sheet was not on. */
+  const WATCH_UNSTYLED = `(() => {
+    const look = () => {
+      const root = document.getElementById("root");
+      const link = document.querySelector("link[data-app-sheet]");
+      const app = root !== null && [...root.children].some((child) => child.getAttribute("data-slot") !== "boot-wait");
+      if (app && !(link !== null && link.rel === "stylesheet" && link.sheet !== null)) sessionStorage.setItem("test.unstyled", "1");
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  })();`;
+
+  test("the page is read again once, then says it could not open with 다시 시도: never the app unstyled, never a spinner for ever", async () => {
+    let opened = 0;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      const path = (request.url ?? "").split("?")[0] ?? "";
+      if (request.headers["sec-fetch-mode"] === "navigate") opened += 1;
+      if (!path.endsWith(".css")) return false;
+      response.writeHead(404, { "Content-Type": "application/json" });
+      response.end('{"ok":false}');
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.beforeLoad(WATCH_UNSTYLED);
+      await tab.goto(`${server.origin}/`);
+      await until(tab, SAYS_FAILED, "못 불러왔어요 and 다시 시도");
+      expect(opened).toBe(2);
+      // the card stands in place of the page: no spinner is left waiting behind it, and no frame drew the app
+      expect(
+        await tab.evaluate<boolean>(
+          "document.querySelector('[data-slot=boot-wait], [data-slot=wait-mark], #root') === null",
+        ),
+      ).toBe(true);
+      expect(
+        await tab.evaluate<string | null>("sessionStorage.getItem('test.unstyled')"),
+      ).toBeNull();
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 60_000);
+});
+
 /** The files the build's service worker keeps before it is installed (`self.__WB_MANIFEST` as `generateSW` writes it into `sw.js`). */
 const precached = (): ReadonlyArray<string> =>
   [...readFileSync(join(dist, "sw.js"), "utf8").matchAll(/url:"([^"]+)"/g)].map(

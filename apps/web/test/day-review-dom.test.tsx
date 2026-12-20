@@ -18,6 +18,7 @@ import {
   serverUses,
   serverTakesTime,
   settle,
+  untilReadsHaveLanded,
   useApp,
   waitFor,
   waitUntilSaved,
@@ -282,6 +283,8 @@ scenario(
   async () => {
     serverIs({ empty: true });
     const { user } = await openApp(`/day/${today}`);
+    // the device's reads draw the day first; the server's answer can put the evening question up, whose 돌아보기 is then the day's door
+    await untilReadsHaveLanded();
     const [door] = await screen.findAllByRole("button", { name: m.day_review_door() });
     if (door === undefined) throw new Error("the day has no 돌아보기");
     await user.click(door);

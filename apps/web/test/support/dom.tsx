@@ -449,10 +449,10 @@ export const leaveApp = async (): Promise<void> => {
  * One launch of the app at `path`: what was open is left as a person leaves it (`leaveApp`: what it read is saved, as a
  * closed app shows the last copy that was saved) and closed first. A test that means time passed between two launches
  * says so (`keptReadsAreOld`): a read the device kept from a moment ago is fresh, and is not asked again. It returns
- * when the first screen is the screen: the router has done its first load, so the frame drawn while the app opens (it
- * stays at least `pendingMinMs`, half a second, on purpose) is gone. A test's own clocks (the second a `findBy…`
- * waits) start here, not half a second in, and a test that clicks a cell is not clicking a place the screen is about
- * to replace. A test of that frame itself says `{ frame: true }` and gets the launch as it begins.
+ * when the router has done its first load, so the frame drawn while the app opens is gone (the frame goes the moment the
+ * person is read: `pendingMinMs: 0`). A test's own clocks (the second a `findBy…` waits) start here. What the device kept
+ * is drawn at once and the server's answers can still redraw a part of it: a test that clicks what an answer may replace
+ * waits for them first (`untilReadsHaveLanded`). A test of that frame itself says `{ frame: true }` and gets the launch as it begins.
  */
 export const openApp = async (
   path = "/",

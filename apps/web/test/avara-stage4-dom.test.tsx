@@ -8,6 +8,7 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { DEFAULT_DAY_START, setDayStart } from "~/shared/lib/day/index.ts";
 import {
+  lastOpenedDaysAgo,
   mockState,
   openApp,
   screen,
@@ -16,6 +17,7 @@ import {
   settle,
   useApp,
   waitFor,
+  waitUntilSaved,
   within,
 } from "./support/dom.tsx";
 
@@ -164,8 +166,11 @@ describe("app.design.89: the settings' frame while the app opens, and the steps 
     serverIs();
     await openApp("/settings");
     await screen.findByRole("heading", { name: m.settings_title() });
+    // the reads are let go after 31 days and the mark of who was signed in is kept: the app opens on the server's answer, in that person's frame
+    await waitUntilSaved("whoami");
+    await lastOpenedDaysAgo(31);
     serverTakesTime(1_500);
-    void openApp("/settings");
+    await openApp("/settings", { frame: true });
     await waitFor(() => expect(document.querySelector("main[aria-busy]")).not.toBeNull());
     const frames = document.querySelectorAll("main[aria-busy] [data-slot=skeleton]");
     expect(frames.length).toBe(6);

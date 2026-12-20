@@ -22,8 +22,8 @@ import { waitIn } from "./wait-mark.tsx";
 
 /**
  * The body of the paper while the app opens, left empty: nothing whose size is not known yet is drawn where the screen's
- * own content will come. It is the place a long wait is shown in: when the answer takes long a spinner with no name
- * stands in its middle (`WaitMark`), so a wait is not read as a blank page. The bare paper of a person the device does
+ * own content will come. While it stands the app is waited for: when the answer takes long a spinner with no name
+ * stands in the middle of the window, inside this body (`WaitMark`), so a wait is not read as a blank page. The bare paper of a person the device does
  * not know is this body alone; a frame puts it under the screen's head.
  */
 export function PendingBody() {

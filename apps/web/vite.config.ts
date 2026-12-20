@@ -17,6 +17,7 @@ import {
   type BootColours,
   type BootGuard,
 } from "./src/shared/pwa/boot-guard.ts";
+import { APP_SHEET } from "./src/shared/pwa/app-sheet.ts";
 
 const require = createRequire(import.meta.url);
 
@@ -143,6 +144,31 @@ const paperFirst = (): Plugin => ({
   },
 });
 
+/** The stylesheet link the build writes for the app's style sheet (`toStyleSheetLinkTag` of Vite's build-html). */
+const SHEET_LINK = /<link rel="stylesheet" crossorigin href="([^"]+\.css)">/g;
+
+/**
+ * The app's style sheet does not hold the first paint (J-16 of the design review of #120): a stylesheet link holds every
+ * paint until the sheet has come, and the paper and the spinner `paperFirst` puts in the head were not painted before
+ * it. It is linked as a preload that becomes the stylesheet when it has come (the loadCSS way: fetched first, with the
+ * page's own priority), with a `noscript` stylesheet for a browser that runs no script; `main.tsx` draws the app only
+ * once it is on (`appSheetOn`), so no frame of the app is unstyled.
+ */
+const sheetAfterPaper = (): Plugin => ({
+  name: "nabom-sheet-after-paper",
+  apply: "build",
+  transformIndexHtml: (html) => {
+    const links = [...html.matchAll(SHEET_LINK)];
+    if (links.length !== 1)
+      throw new Error(`the page should link one style sheet, not ${links.length}`);
+    return html.replace(
+      SHEET_LINK,
+      (_, href: string) =>
+        `<link rel="preload" as="style" crossorigin href="${href}" ${APP_SHEET} onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="${href}"></noscript>`,
+    );
+  },
+});
+
 export default defineConfig({
   worker: { format: "es" },
   // The dev scanner skips workers and lazy chunks. Resolve these before a running page needs them.
@@ -170,6 +196,7 @@ export default defineConfig({
     mockWorker(),
     guardBoot(),
     paperFirst(),
+    sheetAfterPaper(),
     VitePWA({
       registerType: "prompt",
       injectRegister: false,

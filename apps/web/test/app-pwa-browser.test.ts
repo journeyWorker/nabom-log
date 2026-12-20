@@ -170,3 +170,69 @@ describe("app.pwa.15: the built app is drawn again from a newer build by itself"
     }
   }, 120_000);
 });
+
+describe("the built page paints the paper before its style sheet comes, and draws nothing of the app without it", () => {
+  beforeAll(built, BUILD_MS);
+
+  /** What each frame of the page shows: whether the app's markup is in it, whether its sheet is on, the paper, the spinner of `index.html`. */
+  const FRAMES = `(() => {
+    const frames = (window.__frames = []);
+    const look = () => {
+      const root = document.getElementById("root");
+      const link = document.querySelector("link[data-app-sheet]");
+      const boot = document.querySelector("[data-slot=boot-wait]");
+      frames.push({
+        at: performance.now(),
+        app: root !== null && [...root.children].some((child) => child.getAttribute("data-slot") !== "boot-wait"),
+        sheet: link !== null && link.rel === "stylesheet" && link.sheet !== null,
+        paper: getComputedStyle(document.documentElement).backgroundColor,
+        waiting: boot !== null && Number(getComputedStyle(boot).opacity) > 0,
+      });
+      if (performance.now() < 8000) requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  })();`;
+
+  interface Frame {
+    readonly at: number;
+    readonly app: boolean;
+    readonly sheet: boolean;
+    readonly paper: string;
+    readonly waiting: boolean;
+  }
+
+  test("with the style sheet 2 s late and the script at once: the paper and the spinner come first, and the app only with its sheet on (J-16 of the design review of #120)", async () => {
+    // the style sheet is slow to come (a slow first visit); everything else comes at once
+    const server = await serveBuild(dist, 0, (request, response) => {
+      const path = (request.url ?? "").split("?")[0] ?? "";
+      if (!path.endsWith(".css")) return false;
+      setTimeout(() => {
+        response.writeHead(200, { "Content-Type": "text/css; charset=utf-8" });
+        response.end(builtFile(path.slice(1)));
+      }, 2000);
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.media({ dark: false });
+      await tab.beforeLoad(FRAMES);
+      await tab.goto(`${server.origin}/`);
+      // a real browser's clock, on purpose: the sheet comes in the browser's own time
+      await new Promise((resolve) => setTimeout(resolve, 4500));
+      const frames = await tab.evaluate<ReadonlyArray<Frame>>("window.__frames");
+      const sheetOn = frames.find((frame) => frame.sheet)?.at ?? Infinity;
+      // the first frame is painted long before the sheet, and it is the paper (`--background`), not the browser's white
+      expect(frames[0]?.at ?? Infinity).toBeLessThan(sheetOn - 1000);
+      expect(frames[0]?.paper).toBe("oklch(0.985 0.004 80)");
+      // the spinner of a long wait is seen before the sheet
+      expect(frames.find((frame) => frame.waiting)?.at ?? Infinity).toBeLessThan(sheetOn);
+      // the app is drawn, and never in a frame without its sheet
+      expect(frames.some((frame) => frame.app)).toBe(true);
+      expect(frames.filter((frame) => frame.app && !frame.sheet)).toEqual([]);
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 60_000);
+});

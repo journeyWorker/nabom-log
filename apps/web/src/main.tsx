@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { registerServiceWorker } from "~/shared/pwa/index.ts";
+import { appSheetOn, registerServiceWorker } from "~/shared/pwa/index.ts";
 import { watchWindowHeight } from "~/shared/lib/window/index.ts";
 import { readBootWait } from "~/widgets/app-shell/index.ts";
 import { startDevice } from "./app/start-device.ts";
@@ -38,6 +38,8 @@ const start = await startDevice();
 startSession();
 /* PostHog is told what the app does; it loads after the first screen and the app does not wait for it */
 startTelemetry(router, queryClient);
+/* nothing of the app is drawn before its style sheet is on: the page links it so that it does not hold the paper's first paint */
+await appSheetOn();
 createRoot(root).render(
   <StrictMode>
     <Providers start={start} />

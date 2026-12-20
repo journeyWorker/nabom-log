@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { cx } from "~/shared/lib/classes/index.ts";
 import { Spinner } from "~/shared/ui/index.ts";
 import { DURATIONS, EASES } from "~/shared/ui/motion/index.ts";
 
@@ -9,7 +8,7 @@ const SPINNER_AFTER_MS = 800;
 /** Once the spinner is seen it stays this long at the least, so an answer that comes just after it does not make it blink (J-7). */
 const SPINNER_HELD_MS = 300;
 
-/** The body of the paper that is waited on (`PendingBody`), while it stands. */
+/** The body of the paper that is waited on (`PendingBody`), while it stands: while there is one, the app is waited for. */
 let place: HTMLElement | null = null;
 const listeners = new Set<() => void>();
 const tell = (next: HTMLElement | null): void => {
@@ -21,21 +20,13 @@ const subscribe = (listener: () => void): (() => void) => {
   return () => listeners.delete(listener);
 };
 
-/** `PendingBody`'s element is the place the wait is shown in, while it is drawn. */
+/** `PendingBody`'s element says the app is waited for, while it is drawn. */
 export const waitIn = (element: HTMLElement | null): (() => void) => {
   tell(element);
   return () => {
     if (place === element) tell(null);
   };
 };
-
-/** Where the body waited on stands in the window. */
-interface Box {
-  readonly left: number;
-  readonly top: number;
-  readonly width: number;
-  readonly height: number;
-}
 
 interface Seen {
   /** When it began to be seen (`performance.now()`). */
@@ -68,8 +59,10 @@ const bootSeen = (): Seen | undefined => {
 };
 
 /**
- * The sign that the app is waited for: a spinner with no name in the middle of the paper's empty body (`PendingBody`)
- * when the wait has lasted 800ms. It comes in over 200ms, stays 300ms at the least once seen, and goes over 150ms
+ * The sign that the app is waited for: a spinner with no name in the middle of the window when the wait has lasted
+ * 800ms, where `index.html`'s stands (`.boot-wait`), for its whole life: the head that a frame draws, a dialog or the
+ * screen coming do not move it (J-15 of the design review of #120). The middle of the window is inside the empty body of
+ * every frame and inside the dialog. It comes in over 200ms, stays 300ms at the least once seen, and goes over 150ms
  * (J-7, C-8 of the design review of #118): it stands over the paper in a layer of its own, so it can stay and fade out
  * though the frame it was in is replaced by the screen at once (D143). It only fades: with reduced motion it does not
  * turn (`Spinner`). Nothing reads it: the head and `aria-busy` of the frame say that the screen is coming.
@@ -81,8 +74,6 @@ export function WaitMark() {
     () => null,
   );
   const [seen, setSeen] = useState(bootSeen);
-  /* the whole window until a body is waited on: where `index.html`'s spinner stood */
-  const [box, setBox] = useState<Box>();
   /** When the wait that is not seen yet began: `index.html`'s, until the first wait of the app is over. */
   const since = useRef(bootSince);
 
@@ -114,23 +105,6 @@ export function WaitMark() {
     return () => clearTimeout(timer);
   }, [waited, seen]);
 
-  /* it stands in the middle of the body waited on, and fades out where it stood when that body is gone */
-  useLayoutEffect(() => {
-    if (waited === null) return undefined;
-    const measure = (): void => {
-      const { left, top, width, height } = waited.getBoundingClientRect();
-      setBox({ left, top, width, height });
-    };
-    measure();
-    const watch = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
-    watch?.observe(waited);
-    window.addEventListener("resize", measure);
-    return () => {
-      watch?.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [waited]);
-
   return (
     <AnimatePresence>
       {seen !== undefined && (
@@ -138,11 +112,7 @@ export function WaitMark() {
           key="wait"
           aria-hidden
           data-slot="wait-mark"
-          className={cx(
-            "pointer-events-none fixed z-50 flex items-center justify-center",
-            box === undefined && "inset-0",
-          )}
-          {...(box === undefined ? {} : { style: box })}
+          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center"
           initial={{ opacity: seen.from }}
           animate={{
             opacity: 1,

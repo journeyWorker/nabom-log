@@ -57,8 +57,9 @@ export const emptyFrameStanding = (): boolean => emptyFrame;
  * The paper's frame while the app opens: the shell's paper (`panelClass`), the room for the tabs, and the tabs. Each screen puts
  * its own frame inside; a screen that lays out its own columns (`fills`: the calendar, the day, 할 일) has the whole
  * window, as the shell gives it. It is said by the frame drawn, not read from the address: `/` is the day's. A screen that
- * stands as a dialog from 600px (`opensAsDialog`) is framed in the shell's dialog over the scrim, at its full height. A frame that draws the screen's body too (`drawsBody`: the calendar's weeks) says so: the body of the
- * others is empty and the screen's comes into it with a fade.
+ * stands as a dialog from 600px (`opensAsDialog`) is framed in the shell's dialog over the scrim, whose top is where the
+ * screen's will be (D144). A frame that draws the screen's body too (`drawsBody`: the calendar's weeks) says so: the body
+ * of the others is empty and the screen's comes into it with a fade.
  */
 export function PendingFrame({
   fills = false,
@@ -83,14 +84,7 @@ export function PendingFrame({
     <>
       <Navigation tabs={tabs} wide={wide} where="side" />
       <div className={cx(wide && "pl-rail", tabs.dialog && DIALOG_BACKDROP)}>
-        <div
-          className={cx(
-            panelClass(fills, tabs.dialog),
-            tabs.dialog && DIALOG_PANEL,
-            /* the dialog is held at its full height: how tall the screen will be is not known yet, and at the full height its head is where every screen that reaches it puts its own (the settings') */
-            tabs.dialog && "two:h-[80dvh]",
-          )}
-        >
+        <div className={cx(panelClass(fills, tabs.dialog), tabs.dialog && DIALOG_PANEL)}>
           {children}
         </div>
       </div>

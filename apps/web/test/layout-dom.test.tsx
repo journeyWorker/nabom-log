@@ -305,7 +305,8 @@ scenario(
       "expanded:left-rail",
       "two:pl-0",
       "two:bg-stage-overlay",
-      "two:items-center",
+      "two:items-start",
+      "two:pt-[10dvh]",
       "two:justify-center",
     ])
       expect(backdrop.className, name).toContain(name);

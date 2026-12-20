@@ -12,4 +12,4 @@
 - 디자인 시스템과 바탕 컴포넌트: [D38](decisions.gen.md#decision-d38), [D55](decisions.gen.md#decision-d55), [D92](decisions.gen.md#decision-d92)
 - 달력과 하루 보기: [D42](decisions.gen.md#decision-d42), [D45](decisions.gen.md#decision-d45), [D63](decisions.gen.md#decision-d63), [D65](decisions.gen.md#decision-d65), [D100](decisions.gen.md#decision-d100)
 - 감정과 돌아보기: [D129](decisions.gen.md#decision-d129), [D130](decisions.gen.md#decision-d130), [D138](decisions.gen.md#decision-d138)
-- 최신 결정: [D143 앱을 열 때의 틀](decisions.gen.md#decision-d143)
+- 최신 결정: [D144 탭에서 들어간 다이얼로그는 창 위쪽에 선다](decisions.gen.md#decision-d144)

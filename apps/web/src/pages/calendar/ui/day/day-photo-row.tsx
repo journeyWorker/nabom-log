@@ -14,6 +14,7 @@ export function DayPhotoRow({
   const typing = useKeyboardUp();
   return (
     <div
+      data-arrive
       inert={typing}
       className={cx(
         "grid shrink-0 transition-[grid-template-rows,opacity] duration-base ease-enter motion-reduce:transition-none",

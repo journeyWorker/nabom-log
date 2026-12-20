@@ -347,6 +347,7 @@ export function PageShell({
               />
               <motion.div
                 data-form-scope=""
+                data-arrive
                 style={slide}
                 className={cx(
                   "flex flex-col gap-4 px-margin pt-formtop",
@@ -358,6 +359,7 @@ export function PageShell({
               </motion.div>
               {foot === true && (
                 <motion.div
+                  data-arrive
                   style={slide}
                   ref={setBar}
                   className="sticky bottom-0 z-10 border-t border-border bg-background px-margin pt-2 pb-[calc(var(--space-margin)+env(safe-area-inset-bottom))] empty:hidden"

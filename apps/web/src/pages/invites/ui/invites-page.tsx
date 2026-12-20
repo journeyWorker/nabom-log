@@ -45,47 +45,49 @@ export function InvitesPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: "/settings" })
         }
       />
-      <Fade
-        face={invites !== undefined ? "list" : isError ? "error" : "pending"}
-        fit
-        className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
-      >
-        {invites === undefined && !isError && <Skeleton className="h-16" />}
-        {invites === undefined && isError && (
-          <ErrorState
-            title={m.errors_load_title()}
-            detail={m.errors_load_detail()}
-            onRetry={retry}
-          />
-        )}
-        {invites !== undefined && (
-          <Card className="p-1.5">
-            <ul className="flex flex-col gap-0.5">
-              {invites.map((invite) => (
-                <li key={invite.id}>
-                  <Item
-                    title={invite.email}
-                    className="pr-1"
-                    actions={
-                      <Button variant="ghost" size="touch" onClick={() => void revoke(invite.id)}>
-                        {m.auth_invite_revoke()}
-                      </Button>
-                    }
-                  />
-                </li>
-              ))}
-              <AddLine
-                label={m.auth_invite_email()}
-                draft={writing}
-                rows={invites.length}
-                error={error}
-                onType={() => setError(undefined)}
-                onAdd={submit}
-              />
-            </ul>
-          </Card>
-        )}
-      </Fade>
+      <div data-arrive>
+        <Fade
+          face={invites !== undefined ? "list" : isError ? "error" : "pending"}
+          fit
+          className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+        >
+          {invites === undefined && !isError && <Skeleton className="h-16" />}
+          {invites === undefined && isError && (
+            <ErrorState
+              title={m.errors_load_title()}
+              detail={m.errors_load_detail()}
+              onRetry={retry}
+            />
+          )}
+          {invites !== undefined && (
+            <Card className="p-1.5">
+              <ul className="flex flex-col gap-0.5">
+                {invites.map((invite) => (
+                  <li key={invite.id}>
+                    <Item
+                      title={invite.email}
+                      className="pr-1"
+                      actions={
+                        <Button variant="ghost" size="touch" onClick={() => void revoke(invite.id)}>
+                          {m.auth_invite_revoke()}
+                        </Button>
+                      }
+                    />
+                  </li>
+                ))}
+                <AddLine
+                  label={m.auth_invite_email()}
+                  draft={writing}
+                  rows={invites.length}
+                  error={error}
+                  onType={() => setError(undefined)}
+                  onAdd={submit}
+                />
+              </ul>
+            </Card>
+          )}
+        </Fade>
+      </div>
     </main>
   );
 }

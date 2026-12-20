@@ -10,6 +10,47 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1A1511" media="(prefers-color-scheme: dark)" />
+    <!--
+      When the app has not come in 800ms, the nameless spinner the app shows while it waits (`WaitMark`: 24px, one turn a
+      second, still with reduced motion), in the middle of the paper; the app replaces it as it is first drawn (C-10).
+      Its colour and the paper's are the tokens', written into the head by the build (`paperFirst`, vite.config.ts).
+    -->
+    <style>
+      .boot-wait {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        opacity: 0;
+        animation: boot-wait 200ms cubic-bezier(0.2, 0, 0, 1) 800ms both;
+      }
+      .boot-wait svg {
+        width: 24px;
+        height: 24px;
+        animation: boot-spin 1s linear infinite;
+      }
+      @keyframes boot-wait {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        /* it does not turn; it still fades in, as the app's does (over the app's global reduced-motion rule once that loads) */
+        .boot-wait {
+          animation-duration: 200ms !important;
+        }
+        .boot-wait svg {
+          animation: none;
+        }
+      }
+    </style>
     <!-- Follows the device's light/dark setting. It runs before the first paint (no flash) and keeps listening. -->
     <script>
       (() => {
@@ -34,7 +75,19 @@
     <title>나봄로그</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-wait" data-slot="boot-wait" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25" />
+          <path
+            d="M22 12a10 10 0 0 0-10-10"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

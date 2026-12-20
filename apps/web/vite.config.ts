@@ -66,15 +66,20 @@ const declared = (file: string, selector: string): ReadonlyMap<string, string> =
   );
 };
 
-/** The guard's roles in one theme, as the values the palette gives them (a role reads a step: `var(--stone-50)`). */
-const colours = (selector: ":root" | ".dark"): BootColours => {
+/** A theme's roles, as the values the palette gives them (a role reads a step: `var(--stone-50)`). */
+const rolesOf = (selector: ":root" | ".dark"): ((role: string) => string) => {
   const palette = declared("palette", ":root");
   const roles = declared("tokens", selector);
-  const value = (role: string): string => {
+  return (role) => {
     const given = needed(roles.get(role), `the role --${role} in ${selector}`);
     const step = /^var\(--([\w-]+)\)$/.exec(given)?.[1];
     return step === undefined ? given : needed(palette.get(step), `the step --${step}`);
   };
+};
+
+/** The guard's roles in one theme. */
+const colours = (selector: ":root" | ".dark"): BootColours => {
+  const value = rolesOf(selector);
   return {
     background: value("background"),
     card: value("card"),
@@ -117,6 +122,27 @@ const guardBoot = (): Plugin => ({
   },
 });
 
+/**
+ * The page's paper from its first byte, before the style sheet and the app (C-7): the head says the colour of the
+ * paper (`--background`) and of the nameless spinner `index.html` shows when the app is slow to come (`.boot-wait`,
+ * `--muted-foreground`; C-10), as the tokens give them, in the light or dark the device asks for. The device's setting
+ * is the only theme the app has (tokens.md), so a media query says it before any script runs. Dev and build alike.
+ */
+const paperFirst = (): Plugin => ({
+  name: "nabom-paper-first",
+  transformIndexHtml: (html) => {
+    const [light, dark] = [rolesOf(":root"), rolesOf(".dark")];
+    const paper = (role: (name: string) => string): string =>
+      `html{background:${role("background")}}.boot-wait{color:${role("muted-foreground")}}`;
+    if (!html.includes(CHARSET)) throw new Error(`the paper needs the page's ${CHARSET}`);
+    return html.replace(
+      CHARSET,
+      () =>
+        `${CHARSET}\n    <style>${paper(light)}@media (prefers-color-scheme: dark){${paper(dark)}}</style>`,
+    );
+  },
+});
+
 export default defineConfig({
   worker: { format: "es" },
   // The dev scanner skips workers and lazy chunks. Resolve these before a running page needs them.
@@ -143,6 +169,7 @@ export default defineConfig({
     tailwindcss(),
     mockWorker(),
     guardBoot(),
+    paperFirst(),
     VitePWA({
       registerType: "prompt",
       injectRegister: false,

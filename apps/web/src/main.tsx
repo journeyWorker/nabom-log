@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { registerServiceWorker } from "~/shared/pwa/index.ts";
 import { watchWindowHeight } from "~/shared/lib/window/index.ts";
+import { readBootWait } from "~/widgets/app-shell/index.ts";
 import { startDevice } from "./app/start-device.ts";
 import { queryClient } from "./app/query-client.ts";
 import { router } from "./app/router.tsx";
@@ -22,6 +23,8 @@ const startMocks = async (): Promise<void> => {
 configureBuild();
 /* the window's own height (not what the soft keyboard leaves) is on the root before the first screen, for the layout's CSS */
 watchWindowHeight();
+/* the spinner the page shows while the app loads is read before the app replaces it: the app's own goes on from it */
+readBootWait();
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("#root is missing");

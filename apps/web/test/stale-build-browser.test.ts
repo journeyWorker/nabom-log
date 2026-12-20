@@ -68,7 +68,7 @@ const until = async (tab: Tab, condition: string, what: string): Promise<void> =
 };
 
 const SAYS_FAILED = `document.body.textContent.includes(${JSON.stringify(m.errors_boot_title())}) && document.body.textContent.includes(${JSON.stringify(m.errors_boot_detail())}) && [...document.querySelectorAll("button")].some((button) => button.textContent.trim() === ${JSON.stringify(m.common_retry())})`;
-const APP_DRAWN = `(document.getElementById("root")?.childElementCount ?? 0) > 0 && !(${SAYS_FAILED})`;
+const APP_DRAWN = `document.querySelector("#root > :not([data-slot=boot-wait])") !== null && !(${SAYS_FAILED})`;
 
 describe("app.pwa.19: the page of an older build after a deploy", () => {
   test("app.pwa.19: the build's page says its charset in its first 1024 bytes, and its guard stands before its first script", () => {

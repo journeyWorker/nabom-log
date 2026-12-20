@@ -221,12 +221,14 @@ export function WeatherLines({
         ? false
         : "outdoor";
   return (
-    <Fade face={mode}>
-      {mode === "notice" ? (
-        <NoticeLine notices={notices} />
-      ) : (
-        <OutdoorLine date={date} entries={entries} />
-      )}
-    </Fade>
+    <div data-arrive>
+      <Fade face={mode}>
+        {mode === "notice" ? (
+          <NoticeLine notices={notices} />
+        ) : (
+          <OutdoorLine date={date} entries={entries} />
+        )}
+      </Fade>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 export { AppShell } from "./ui/app-shell.tsx";
 export { AppFrame, PendingBody, PendingFrame } from "./ui/app-frame.tsx";
+export { readBootWait, WaitMark } from "./ui/wait-mark.tsx";
 export { SettingsLink } from "./ui/settings-link.tsx";
 export { DeviceStatus } from "./ui/device-status.tsx";
 export { useOnline } from "~/shared/lib/window/index.ts";

@@ -112,72 +112,74 @@ export function RoutinesPage() {
           canGoBack ? router.history.back() : void router.navigate({ to: "/day", replace: true })
         }
       />
-      <Fade face={status} fit className="px-margin pt-4 [&>div]:flex [&>div]:flex-col">
-        {status === "pending" && <Skeleton className="h-24 w-full" />}
-        {status === "error" && (
-          <ErrorState
-            title={m.errors_load_title()}
-            detail={m.errors_load_detail()}
-            onRetry={refetch}
-          />
-        )}
-        {status === "success" && (
-          <>
-            {listed.length > 0 && (
-              <ReorderList
-                items={listed}
-                keyOf={(routine) => routine.id}
-                nameOf={(routine) => routine.name}
-                onReorder={(order) => actions.reorder(order)}
-                rowClassName="border-b border-border"
-              >
-                {(routine) => (
-                  <RoutineListRow
-                    routine={routine}
-                    onOpen={() =>
-                      open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
-                    }
-                  />
-                )}
-              </ReorderList>
-            )}
-            {/* the list's last line: a name typed there opens the form that adds the routine with it (D70) */}
-            {/* the line under the list's last line is the list's, straight to its ends (the line's own face is rounded for its focus) */}
-            <ul className="border-b border-border">
-              <AddLine
-                label={m.someday_routine_line()}
-                draft={writing}
-                rows={listed.length}
-                maxLength={NAME_MAX}
-                onAdd={(name) => {
-                  open({ to: "/routines/new", search: { name } }, "add");
-                  return true;
-                }}
-              />
-            </ul>
-            {/* the last rest folds shut with its title: a list that is unmounted with its last row has no fold */}
-            <Collapse show={groups.length > 0}>
-              <div className="flex flex-col gap-2 pt-4">
-                <SectionTitle>{m.routine_rest()}</SectionTitle>
-                <RestList groups={groups} today={today} onEnd={endRest} onMore={setAsking} />
-              </div>
-            </Collapse>
-            {/* the way to the form that rests routines: a line that opens a screen, with the arrow of the settings' lines (D44), not a `+` (it adds to no list here) */}
-            {listed.length > 0 && (
-              <Item
-                {...openerProps("rest")}
-                onClick={() =>
-                  open({ to: "/routines/rest", search: { routine: undefined } }, "rest")
-                }
-                title={m.routine_rest()}
-                actions={<IconArrowRight size={20} className="shrink-0" />}
-                className="mt-2"
-              />
-            )}
-            {archived.length > 0 && <ArchivedList routines={archived} />}
-          </>
-        )}
-      </Fade>
+      <div data-arrive>
+        <Fade face={status} fit className="px-margin pt-4 [&>div]:flex [&>div]:flex-col">
+          {status === "pending" && <Skeleton className="h-24 w-full" />}
+          {status === "error" && (
+            <ErrorState
+              title={m.errors_load_title()}
+              detail={m.errors_load_detail()}
+              onRetry={refetch}
+            />
+          )}
+          {status === "success" && (
+            <>
+              {listed.length > 0 && (
+                <ReorderList
+                  items={listed}
+                  keyOf={(routine) => routine.id}
+                  nameOf={(routine) => routine.name}
+                  onReorder={(order) => actions.reorder(order)}
+                  rowClassName="border-b border-border"
+                >
+                  {(routine) => (
+                    <RoutineListRow
+                      routine={routine}
+                      onOpen={() =>
+                        open({ to: "/routines/$id", params: { id: routine.id } }, routine.id)
+                      }
+                    />
+                  )}
+                </ReorderList>
+              )}
+              {/* the list's last line: a name typed there opens the form that adds the routine with it (D70) */}
+              {/* the line under the list's last line is the list's, straight to its ends (the line's own face is rounded for its focus) */}
+              <ul className="border-b border-border">
+                <AddLine
+                  label={m.someday_routine_line()}
+                  draft={writing}
+                  rows={listed.length}
+                  maxLength={NAME_MAX}
+                  onAdd={(name) => {
+                    open({ to: "/routines/new", search: { name } }, "add");
+                    return true;
+                  }}
+                />
+              </ul>
+              {/* the last rest folds shut with its title: a list that is unmounted with its last row has no fold */}
+              <Collapse show={groups.length > 0}>
+                <div className="flex flex-col gap-2 pt-4">
+                  <SectionTitle>{m.routine_rest()}</SectionTitle>
+                  <RestList groups={groups} today={today} onEnd={endRest} onMore={setAsking} />
+                </div>
+              </Collapse>
+              {/* the way to the form that rests routines: a line that opens a screen, with the arrow of the settings' lines (D44), not a `+` (it adds to no list here) */}
+              {listed.length > 0 && (
+                <Item
+                  {...openerProps("rest")}
+                  onClick={() =>
+                    open({ to: "/routines/rest", search: { routine: undefined } }, "rest")
+                  }
+                  title={m.routine_rest()}
+                  actions={<IconArrowRight size={20} className="shrink-0" />}
+                  className="mt-2"
+                />
+              )}
+              {archived.length > 0 && <ArchivedList routines={archived} />}
+            </>
+          )}
+        </Fade>
+      </div>
 
       <BottomSheet
         open={asking !== undefined}

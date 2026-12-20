@@ -195,7 +195,7 @@ export function EveningAsk({
 }) {
   const keyboard = useKeyboardUp();
   return (
-    <>
+    <div data-arrive>
       <Collapse show={state === "inline" && !keyboard} duration="base">
         <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
       </Collapse>
@@ -204,6 +204,6 @@ export function EveningAsk({
           <Floating key="float" onWrite={onWrite} onSkip={onSkip} onCover={onCover} />
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

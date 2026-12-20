@@ -55,9 +55,12 @@ export function DateLine({
     <div className="shrink-0 px-margin pt-1 pb-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="min-w-0 truncate text-title font-bold">{formatFullDate(date)}</h2>
-        {face}
+        {/* the date is the frame's and stands; the places beside and under it are the day's body and come with it (`data-arrive`) */}
+        <div data-arrive className="flex shrink-0">
+          {face}
+        </div>
       </div>
-      <div className="flex h-5 min-w-0 items-baseline">
+      <div data-arrive className="flex h-5 min-w-0 items-baseline">
         {/* the summary stands at the date's left and the holiday's name at the right end of the same line: each place is its own, so what is read later (the holidays, the plans) moves nothing that is already there (D40, C-635) */}
         <Fade face={summary !== undefined && date} className="min-w-0 [&>[inert]]:w-max">
           {summary !== undefined && <DaySummaryLine summary={summary} ahead={date > todayOf()} />}
@@ -90,7 +93,7 @@ export function DateLine({
           </AnimatePresence>
         </p>
       </div>
-      <div className="mt-1 flex items-center gap-3">
+      <div data-arrive className="mt-1 flex items-center gap-3">
         {/* the weather's line holds its own height beside the choice; the weather has no width of its own while it is nothing, so the way to choose the place of it begins where the summary and the date do (C-656) */}
         <div className="flex h-6 min-w-0 flex-1 items-center">
           <div

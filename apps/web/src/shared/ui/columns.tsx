@@ -118,7 +118,11 @@ export function Columns({
             sideShown ? at.sideShown : at.sideHidden,
           )}
         >
-          <div className={cx("mx-auto flex w-full max-w-md flex-1 flex-col", at.sideInner)}>
+          {/* the side column is the screen's body: the app's open frame holds it empty, and what comes into it fades in once (`data-arrive`, `index.css`) */}
+          <div
+            data-arrive
+            className={cx("mx-auto flex w-full max-w-md flex-1 flex-col", at.sideInner)}
+          >
             {side}
           </div>
         </div>

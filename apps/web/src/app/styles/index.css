@@ -181,10 +181,14 @@
   }
 }
 
-/* the first screen after an open frame that left its body empty (`AppShell`'s `data-arriving`): what comes under the
-   screen's head fades into that body, once. The head, the tabs and the dialog were drawn by the frame and stand. With
-   reduced motion the fade stays as it is: it moves nothing (`motion.md`, a page's fade under reduced motion) */
-[data-arriving] main > [data-slot="app-bar"] ~ * {
+/* the first screen after an open frame that left its body empty (`AppShell`'s `data-arriving`): the screen's body fades
+   into that body, once, 150ms (D143). The body is what each screen marks `data-arrive`: the part under its head (on the
+   day, the date line's places and what is under it), and the side column (`Columns`). The head, the tabs and the dialog
+   were drawn by the frame and stand. A body inside a body is not faded twice. With reduced motion the fade stays as it
+   is (`motion.md`: a page fades under reduced motion; opacity moves nothing): the `!important` lifts it over the global
+   reduced-motion rule above (`animation-duration: 0.01ms !important` on `*`), which it beats by its specificity, so
+   without it the body would come at once */
+[data-arriving] [data-arrive]:not([data-arrive] [data-arrive]) {
   animation: var(--transition-duration-fast) var(--ease-enter) both nabom-arrive;
   @media (prefers-reduced-motion: reduce) {
     animation-duration: var(--transition-duration-fast) !important;

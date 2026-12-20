@@ -42,77 +42,79 @@ export function SentReportsPage() {
   return (
     <main className="w-full pb-6">
       <AppBar title={m.feedback_sent_list()} backLabel={m.common_back()} onBack={leave} />
-      <Fade
-        face={
-          reports !== undefined
-            ? reports.length > 0
-              ? "list"
-              : "empty"
-            : isError
-              ? "error"
-              : "pending"
-        }
-        fit
-        className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
-      >
-        {isPending && (
-          <div aria-label={m.common_loading()} className="flex flex-col gap-3">
-            <Skeleton className="h-16" />
-            <Skeleton className="h-16" />
-            <Skeleton className="h-16" />
-          </div>
-        )}
-        {reports === undefined && isError && (
-          <ErrorState
-            title={m.feedback_state_load_title()}
-            detail={m.errors_load_detail()}
-            onRetry={retry}
-          />
-        )}
-        {/* one line of what could not be read, with the way to try again when the read itself failed */}
-        {reports !== undefined && isError && (
-          <Alert
-            role="alert"
-            tone="error"
-            title={m.feedback_state_load_title()}
-            action={
-              <Button variant="outline" size="touch" onClick={retry}>
-                {m.common_retry()}
-              </Button>
-            }
-          >
-            {m.feedback_state_load_detail()}
-          </Alert>
-        )}
-        {unread && !isError && (
-          <div className="flex flex-wrap items-center gap-x-3">
-            <p role="status" className="text-label text-muted-foreground">
-              {m.feedback_unread_note()}
-            </p>
-            {/* a way to read again, in words and not a band: off while it is being read (really off, and busy as every waiting button is) */}
-            <Button
-              variant="ghost"
-              size="touch"
-              className="px-2 text-muted-foreground"
-              disabled={reading}
-              pending={reading}
-              onClick={retry}
+      <div data-arrive>
+        <Fade
+          face={
+            reports !== undefined
+              ? reports.length > 0
+                ? "list"
+                : "empty"
+              : isError
+                ? "error"
+                : "pending"
+          }
+          fit
+          className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+        >
+          {isPending && (
+            <div aria-label={m.common_loading()} className="flex flex-col gap-3">
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
+              <Skeleton className="h-16" />
+            </div>
+          )}
+          {reports === undefined && isError && (
+            <ErrorState
+              title={m.feedback_state_load_title()}
+              detail={m.errors_load_detail()}
+              onRetry={retry}
+            />
+          )}
+          {/* one line of what could not be read, with the way to try again when the read itself failed */}
+          {reports !== undefined && isError && (
+            <Alert
+              role="alert"
+              tone="error"
+              title={m.feedback_state_load_title()}
+              action={
+                <Button variant="outline" size="touch" onClick={retry}>
+                  {m.common_retry()}
+                </Button>
+              }
             >
-              {m.feedback_reread()}
-            </Button>
-          </div>
-        )}
-        {reports !== undefined && reports.length === 0 && (
-          <Item variant="card" title={m.feedback_sent_empty()} actions={<SendLine />} />
-        )}
-        {reports !== undefined && reports.length > 0 && (
-          <ul className="flex flex-col">
-            {reports.map((report) => (
-              <SentReportRow key={report.id} report={report} />
-            ))}
-          </ul>
-        )}
-      </Fade>
+              {m.feedback_state_load_detail()}
+            </Alert>
+          )}
+          {unread && !isError && (
+            <div className="flex flex-wrap items-center gap-x-3">
+              <p role="status" className="text-label text-muted-foreground">
+                {m.feedback_unread_note()}
+              </p>
+              {/* a way to read again, in words and not a band: off while it is being read (really off, and busy as every waiting button is) */}
+              <Button
+                variant="ghost"
+                size="touch"
+                className="px-2 text-muted-foreground"
+                disabled={reading}
+                pending={reading}
+                onClick={retry}
+              >
+                {m.feedback_reread()}
+              </Button>
+            </div>
+          )}
+          {reports !== undefined && reports.length === 0 && (
+            <Item variant="card" title={m.feedback_sent_empty()} actions={<SendLine />} />
+          )}
+          {reports !== undefined && reports.length > 0 && (
+            <ul className="flex flex-col">
+              {reports.map((report) => (
+                <SentReportRow key={report.id} report={report} />
+              ))}
+            </ul>
+          )}
+        </Fade>
+      </div>
     </main>
   );
 }

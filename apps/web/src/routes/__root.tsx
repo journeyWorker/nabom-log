@@ -2,11 +2,14 @@ import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Link, Outlet } from "@tanstack/react-router";
 import { m } from "~/shared/i18n/index.ts";
 import { Toasts } from "~/shared/ui/index.ts";
+import { WaitMark } from "~/widgets/app-shell/index.ts";
 
 export const Route = createRootRouteWithContext<{ readonly queryClient: QueryClient }>()({
   component: () => (
     <>
       <Outlet />
+      {/* the sign of a long wait while the app opens: it outlasts the frame it is shown in, so it can fade out */}
+      <WaitMark />
       <Toasts />
     </>
   ),

@@ -1,4 +1,3 @@
-import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
@@ -23,7 +22,7 @@ import { usePrefs } from "~/shared/prefs/index.ts";
 import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
-import { Follow } from "~/shared/ui/motion/index.ts";
+import { Fade, Follow } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayLines } from "../model/use-day-lines.ts";
@@ -295,6 +294,7 @@ export function DayPage({
           ref={scroll.ref}
           layoutScroll /* motion measures what moves into place in here inside this scroll (the rows, the line that adds) */
           data-slot="day-scroll"
+          data-arrive
           aria-busy={!visible}
           onScroll={scroll.onScroll}
           onPointerDown={scroll.gesture}

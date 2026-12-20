@@ -110,7 +110,7 @@ export function TodoList({
   const eventsRead = cards !== undefined || events.isError || !online;
   const somedayRead = (lines !== undefined && order.settled) || waiting.isError || !online;
   return (
-    <div className={TODO_LIST_FRAME}>
+    <div data-arrive className={TODO_LIST_FRAME}>
       <div className="flex flex-wrap gap-2">
         <Button
           {...openerProps(WRITE_SCHEDULE_OPENER)}

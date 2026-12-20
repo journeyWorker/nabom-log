@@ -47,7 +47,9 @@ export function GrowthPage() {
           </div>
         }
       />
-      <MonthCards month={month} cards={cards} moments={moments} />
+      <div data-arrive>
+        <MonthCards month={month} cards={cards} moments={moments} />
+      </div>
     </main>
   );
 }

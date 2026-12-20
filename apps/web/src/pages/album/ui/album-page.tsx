@@ -37,9 +37,11 @@ export function AlbumPage() {
           />
         }
       />
-      <AlbumPhotoAdd />
-      <MonthPageDoor month={month} moments={moments} />
-      <MomentsSection key={month} month={month} moments={moments} />
+      <div data-arrive className="flex flex-col gap-4">
+        <AlbumPhotoAdd />
+        <MonthPageDoor month={month} moments={moments} />
+        <MomentsSection key={month} month={month} moments={moments} />
+      </div>
     </main>
   );
 }

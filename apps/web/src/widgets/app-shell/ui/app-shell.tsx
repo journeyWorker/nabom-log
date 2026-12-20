@@ -11,7 +11,8 @@ import { TABS } from "../model/tabs.ts";
 import { useTabs } from "../model/use-tabs.ts";
 import { DeviceStatus } from "./device-status.tsx";
 import { Navigation } from "./tab-bar.tsx";
-import { emptyFrameStanding } from "./app-frame.tsx";
+import { useDialogHeight } from "../model/dialog-height.ts";
+import { emptyFrameStanding, standingFrameHeight } from "./app-frame.tsx";
 import { DIALOG_BACKDROP, DIALOG_PANEL, panelClass } from "./panel.ts";
 
 /**
@@ -85,6 +86,9 @@ export function AppShell() {
   );
   if (arrival !== undefined && (arrival.pathname !== pathname || arrival.dayStart !== dayStart))
     setArrival(undefined);
+  /* the dialog of that frame, as tall as it stood: the screen's dialog opens from there to its own height */
+  const [opensFrom] = useState(() => (asDialog ? standingFrameHeight() : undefined));
+  useDialogHeight(asDialog, pathname, panel, opensFrom);
   return (
     <SyncProvider onChange={invalidate} onWrite={cancel}>
       <DeviceStatus>

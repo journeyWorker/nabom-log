@@ -95,7 +95,7 @@ describe("app.pwa.10: a real browser installs the build and opens it with no con
         await until(
           () =>
             offline.evaluate<boolean>(
-              `document.title === ${JSON.stringify(m.common_app_name())} && (document.getElementById('root')?.childElementCount ?? 0) > 0`,
+              `document.title === ${JSON.stringify(m.common_app_name())} && document.querySelector('#root > :not([data-slot=boot-wait])') !== null`,
             ),
           `${path} with no network: the app drawn`,
         );

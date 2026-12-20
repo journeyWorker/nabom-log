@@ -10,12 +10,14 @@ import {
   openApp,
   screen,
   serverIs,
+  serverUses,
   settle,
   useApp,
   waitFor,
   within,
 } from "./support/dom.tsx";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { http } from "msw";
 import { fireEvent, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
@@ -24,7 +26,7 @@ import { queryClient } from "~/app/query-client.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { DayCalendar, type Picked } from "~/widgets/day-calendar/index.ts";
-import { HOLIDAYS } from "../mocks/holiday/index.ts";
+import { ok } from "../mocks/envelope.ts";
 import { plan, scenario } from "./support/day-world.ts";
 
 useApp();
@@ -32,6 +34,17 @@ useApp();
 const today = todayOf();
 const cellOf = (date: string): HTMLElement =>
   document.querySelector(`[data-date="${date}"]`) as HTMLElement;
+
+/**
+ * The server knows no public holidays. A holiday is an upcoming day too, so the head's button would count to whichever is
+ * nearer than the plans a test puts down (성탄절 at D-9 on 12-16, 오늘 on 12-25).
+ */
+const serverHasNoHolidays = (): void =>
+  serverUses(
+    http.all("*/v1/holidays", ({ request }) =>
+      request.method === "QUERY" ? ok({ items: [] }) : undefined,
+    ),
+  );
 
 function RangeProbe({ min }: { readonly min?: string }) {
   const [picked, setPicked] = useState<Picked | undefined>(undefined);
@@ -234,14 +247,8 @@ scenario(
   "app.calendar.22",
   "다가오는 날은 머리의 글자 단추가 여는 시트이고 단추에 가장 가까운 것의 D-n이 붙는다",
   async () => {
-    // a public holiday is an upcoming day too: the day is put before the next one, or the button counts to the holiday
-    // (a run on 12-16 found 성탄절 at D-9); with a holiday tomorrow the day is put on it, as near as anything can be
-    const red = new Set(HOLIDAYS.map((holiday) => holiday.on));
-    const tomorrowRed = red.has(addDays(today, 1));
-    let ahead = 1;
-    while (!tomorrowRed && ahead < 10 && !red.has(addDays(today, ahead + 1))) ahead += 1;
-    const soon = addDays(today, ahead);
-    const near = ahead === 1 ? m.calendar_upcoming_tomorrow() : `D-${ahead}`;
+    serverHasNoHolidays();
+    const soon = addDays(today, 10);
     serverIs({
       empty: true,
       seed: (state) => {
@@ -253,7 +260,7 @@ scenario(
     const button = await screen.findByRole("button", {
       name: new RegExp(`^${m.calendar_upcoming_title()}`),
     });
-    await waitFor(() => expect(button.textContent).toContain(near));
+    await waitFor(() => expect(button.textContent).toContain("D-10"));
     await user.click(button);
     const sheet = await screen.findByRole("dialog");
     expect(await within(sheet).findByText("제주 여행")).toBeTruthy();
@@ -262,6 +269,7 @@ scenario(
 
 scenario("app.calendar.28", "머리 단추의 거리는 시트 첫 줄의 거리와 같은 말이다", async () => {
   const tomorrow = addDays(today, 1);
+  serverHasNoHolidays();
   const later = addDays(today, 20);
   serverIs({
     empty: true,

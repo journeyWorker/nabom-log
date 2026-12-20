@@ -6,7 +6,7 @@
  * by side.
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
-import { formatMonthHead, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
+import { addDays, formatMonthHead, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 
@@ -280,9 +280,16 @@ describe("app.calendar.14: a day is chosen from the same calendar", () => {
   }, 120_000);
 });
 
+/**
+ * The month that holds the seed's crowded days. The routine stickers are on the 45 days before today and four of them
+ * meet only after the youngest routine began, 30 days back (`mocks/routine/seed.ts`); the month of 15 days ago always
+ * has two weeks of those, whatever day the test runs on.
+ */
+const CROWDED = monthOf(addDays(todayOf(), -15));
+
 /** What the tiles with four or more routines show of their dots: those cut at the tile's edge and those that were not drawn and not counted. */
-const DOTS = `(() => {
-        const cells = [...${group(2026, 11)}.querySelectorAll("button")];
+const dotsOf = (month: string): string => `(() => {
+        const cells = [...${month}.querySelectorAll("button")];
         const crowded = cells.filter((cell) => /루틴 스티커 ([4-9]|1\\d)개/.test(cell.getAttribute("aria-label") ?? ""));
         const cut = [];
         const rest = [];
@@ -314,19 +321,30 @@ describe("app.calendar.27: the routine dots stay inside the tile", () => {
       if (lab === undefined) throw new Error("the lab did not start");
       const tab =
         page === undefined
-          ? await lab.openCalendar(width, height, "2026-11")
+          ? await lab.openCalendar(width, height, CROWDED)
           : await lab.openPage(page, width, height);
+      // the calendar that is chosen from opens on this month: in the first half of a month the crowded days are in the one before
+      if (page !== undefined && CROWDED !== monthOf(todayOf())) {
+        await tab.evaluate(
+          `[...document.querySelectorAll("button[aria-label='이전 달']")].find((each) => each.offsetParent !== null).click()`,
+        );
+        await untilTrue(
+          tab,
+          `Math.abs(${seenGroup(CROWDED)}.getBoundingClientRect().top - ${SCROLLER}.getBoundingClientRect().top) < 2`,
+        );
+      }
+      const dots = dotsOf(page === undefined ? groupOf(CROWDED) : seenGroup(CROWDED));
       // a frame or two go by between a tile's width being read and its dots being drawn to it: the state that is asked about is the one that stands
       await untilTrue(
         tab,
-        `(() => { const seen = ${DOTS}; return seen.crowded > 0 && seen.cut.length === 0 && seen.rest.length === 0; })()`,
+        `(() => { const seen = ${dots}; return seen.crowded > 0 && seen.cut.length === 0 && seen.rest.length === 0; })()`,
         8000,
       ).catch(() => undefined);
       const seen = await tab.evaluate<{
         crowded: number;
         cut: ReadonlyArray<string>;
         rest: ReadonlyArray<string>;
-      }>(DOTS);
+      }>(dots);
       // the seed has days with four, five and six routines
       expect(seen.crowded).toBeGreaterThan(0);
       expect(seen.cut).toEqual([]);

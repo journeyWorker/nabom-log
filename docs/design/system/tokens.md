@@ -168,7 +168,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 
 ### 테마
 
-기기의 밝게/어둡게 설정을 따른다. `apps/web/index.html`의 작은 스크립트가 첫 그림 전에 `prefers-color-scheme: dark`를 읽어 `<html class="dark">`를 켜고 설정이 바뀌면 다시 맞춘다(깜빡임 없음). 사용자가 고르는 설정 화면은 없다. 종이색(`background`)은 빌드가 토큰 값 그대로 `<head>`에 넣어 CSS가 오기 전 첫 바이트부터 칠한다. 앱의 스타일시트는 preload로 받아 첫 그림을 붙잡지 않고, 앱은 스타일시트가 적용된 뒤에 그린다(D143). 주소창 색은 `theme-color` 메타 둘이 `media`로 가른다(`#FAF8F5`/`#1A1511`). dark는 반전이 아니라 따로 정했다: 같은 역할이 어두운 쪽 단계로 바뀐다(`primary-text`는 `green-700`에서 `green-400`으로, `background`는 `stone-50`에서 `stone-950`으로). 시각 방향 v4가 더한 역할(`tile`, 종류의 색 열다섯)은 어두운 화면을 그린 적이 없어 값을 꾸며 정하지 않았다: 종류의 색은 밝은 값 그대로이고 그 위의 대비는 밝은 테마에서만 읽는다. 면이 밝을수록 위로 올라온다(`background` → `card`). `/dev/gallery`가 두 테마를 나란히 볼 수 있게 한다.
+기기의 밝게/어둡게 설정을 따른다. `apps/web/index.html`의 작은 스크립트가 첫 그림 전에 `prefers-color-scheme: dark`를 읽어 `<html class="dark">`를 켜고 설정이 바뀌면 다시 맞춘다(깜빡임 없음). 사용자가 고르는 설정 화면은 없다. 종이색(`background`)은 빌드가 토큰 값 그대로 `<head>`에 넣어 CSS가 오기 전 첫 바이트부터 칠한다. 앱의 스타일시트는 preload로 받아 첫 그림을 붙잡지 않고, 앱은 스타일시트가 적용된 뒤에 그린다(D143). 주소창 색은 `theme-color` 메타 둘이 `media`로 가르고, 빌드가 종이 토큰을 hex로 바꿔 넣는다(`#fbfaf7`/`#18130f`, manifest의 `background_color`도 같다). dark는 반전이 아니라 따로 정했다: 같은 역할이 어두운 쪽 단계로 바뀐다(`primary-text`는 `green-700`에서 `green-400`으로, `background`는 `stone-50`에서 `stone-950`으로). 시각 방향 v4가 더한 역할(`tile`, 종류의 색 열다섯)은 어두운 화면을 그린 적이 없어 값을 꾸며 정하지 않았다: 종류의 색은 밝은 값 그대로이고 그 위의 대비는 밝은 테마에서만 읽는다. 면이 밝을수록 위로 올라온다(`background` → `card`). `/dev/gallery`가 두 테마를 나란히 볼 수 있게 한다.
 
 ## 글자
 

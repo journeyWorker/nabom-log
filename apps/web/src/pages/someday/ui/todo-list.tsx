@@ -21,10 +21,12 @@ import { DoneFold } from "./done-fold.tsx";
 import { ReadFailedTile, WaitingTiles } from "./read-tiles.tsx";
 import { SomedayRow } from "./someday-row.tsx";
 import { TILE, TILE_ROWS, TileGroup } from "./tile-group.tsx";
-import { TODO_LIST_FRAME } from "./todo-pending.tsx";
 
 /** What names the button that writes a plan with a day, for the focus to come back to. */
 export const WRITE_SCHEDULE_OPENER = "write-schedule";
+
+/** The list of the 할 일 tab: its room at the sides and between its groups. */
+const TODO_LIST_FRAME = "flex flex-col gap-group px-margin pt-2 pb-6";
 
 /**
  * The list of the 할 일 tab, in the order of what is done with it: the way to write a plan with a day, the 다가오는 날
@@ -103,7 +105,7 @@ export function TodoList({
   const cards = events.cards;
   const shownCards = cards?.slice(0, UPCOMING_ROWS);
 
-  /* a group is drawn once the groups over it are read, could not be read, or cannot be asked now (no connection: a read that waits for it does not hold back what the device has): its place is under lines whose number is known, so a read that lands moves nothing that is seen (D40); the first group's place stands from the first frame (`TodoPending`) */
+  /* a group is drawn once the groups over it are read, could not be read, or cannot be asked now (no connection: a read that waits for it does not hold back what the device has): its place is under lines whose number is known, so a read that lands moves nothing that is seen (D40); the first group's place stands from the list's first frame */
   const online = useOnline();
   const eventsRead = cards !== undefined || events.isError || !online;
   const somedayRead = (lines !== undefined && order.settled) || waiting.isError || !online;

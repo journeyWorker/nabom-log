@@ -4,7 +4,7 @@ import type { DaySummary } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
-import { Segmented, Skeleton } from "~/shared/ui/index.ts";
+import { Segmented } from "~/shared/ui/index.ts";
 import { DURATIONS, EASES, Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { DaySummaryLine } from "../day-summary.tsx";
 
@@ -23,7 +23,8 @@ const VIEW_PLACE = "h-13 w-34 shrink-0";
  * of the weather when none is chosen) with the choice of how the day is shown (`목록`, `시간표`, D100) at its right end,
  * which is about the whole day as the date is. The weather is not beside the door, so nothing there reads as the door's
  * own. The places are held whether or not there is anything in them, so what is read later moves nothing; the choice is
- * held too while the day is being opened (`view` not given), so it comes where its place was.
+ * held too while the day is being opened (`view` not given: the app's first frame), empty, so it comes where its place
+ * was and nothing stands there for a moment before it.
  */
 export function DateLine({
   date,
@@ -101,13 +102,8 @@ export function DateLine({
           </div>
           {pick}
         </div>
-        <Fade
-          face={view === undefined || onView === undefined ? "pending" : "control"}
-          className={VIEW_PLACE}
-        >
-          {view === undefined || onView === undefined ? (
-            <Skeleton aria-hidden className={`${VIEW_PLACE} rounded-full`} />
-          ) : (
+        <Fade face={view !== undefined && onView !== undefined && "control"} className={VIEW_PLACE}>
+          {view !== undefined && onView !== undefined && (
             <Segmented
               options={VIEWS}
               value={view}

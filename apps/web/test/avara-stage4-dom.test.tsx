@@ -162,7 +162,7 @@ describe("app.design.88: the copy button of a new key", () => {
 });
 
 describe("app.design.89: the settings' frame while the app opens, and the steps of 가져오기", () => {
-  test("app.design.89: a slow answer opens the settings on the frame of its cards", async () => {
+  test("app.design.89: a slow answer opens the settings on its head, with no shape of a card under it", async () => {
     serverIs();
     await openApp("/settings");
     await screen.findByRole("heading", { name: m.settings_title() });
@@ -172,8 +172,9 @@ describe("app.design.89: the settings' frame while the app opens, and the steps 
     serverTakesTime(1_500);
     await openApp("/settings", { frame: true });
     await waitFor(() => expect(document.querySelector("main[aria-busy]")).not.toBeNull());
-    const frames = document.querySelectorAll("main[aria-busy] [data-slot=skeleton]");
-    expect(frames.length).toBe(6);
+    const frame = document.querySelector("main[aria-busy]") as HTMLElement;
+    expect(within(frame).getByRole("heading", { name: m.settings_title() })).toBeTruthy();
+    expect(frame.querySelector("[data-slot=skeleton]")).toBeNull();
     await settle(1_600);
   });
 

@@ -181,6 +181,21 @@
   }
 }
 
+/* the first screen after an open frame that left its body empty (`AppShell`'s `data-arriving`): what comes under the
+   screen's head fades into that body, once. The head, the tabs and the dialog were drawn by the frame and stand. With
+   reduced motion the fade stays as it is: it moves nothing (`motion.md`, a page's fade under reduced motion) */
+[data-arriving] main > [data-slot="app-bar"] ~ * {
+  animation: var(--transition-duration-fast) var(--ease-enter) both nabom-arrive;
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: var(--transition-duration-fast) !important;
+  }
+}
+@keyframes nabom-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Keep the arrival live for input; only the outgoing page is captured. */
 :root:not([data-page-capture]) {
   view-transition-name: none;

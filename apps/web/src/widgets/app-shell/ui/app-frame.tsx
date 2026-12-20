@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AppBar,
   CELL_FACE,
@@ -8,36 +8,93 @@ import {
   MonthTiles,
   WeekdayRow,
   MonthTitle,
+  Spinner,
 } from "~/shared/ui/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatMonthTitle, monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { useTabs } from "../model/use-tabs.ts";
-import { panelClass } from "./panel.ts";
+import { DIALOG_BACKDROP, DIALOG_PANEL, panelClass } from "./panel.ts";
 import { Navigation } from "./tab-bar.tsx";
+
+/** How long the paper waits for the server's answer before it shows that it is waiting. */
+const SPINNER_AFTER_MS = 800;
+
+/**
+ * The body of the paper while the app opens, left empty: nothing whose size is not known yet is drawn where the screen's
+ * own content will come. Only when the answer takes long a spinner with no name stands in its middle, so a wait is not
+ * read as a blank page. The bare paper of a person the device does not know is this body alone; a frame puts it under
+ * the screen's head.
+ */
+export function PendingBody() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SPINNER_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <div className="flex min-h-0 flex-1 items-center justify-center">
+      {slow && (
+        <Spinner
+          aria-hidden
+          role="presentation"
+          aria-label={undefined}
+          className="size-6 text-muted-foreground"
+        />
+      )}
+    </div>
+  );
+}
+
+/** Whether the paper now stands on a frame that left the screen's body empty (`PendingFrame`): read by the shell as it replaces it. */
+let emptyFrame = false;
+
+/** Whether the open frame the shell replaces left the screen's body empty: what comes there then fades in once (`AppShell`). */
+export const emptyFrameStanding = (): boolean => emptyFrame;
 
 /**
  * The paper's frame while the app opens: the shell's paper (`panelClass`), the room for the tabs, and the tabs. Each screen puts
  * its own frame inside; a screen that lays out its own columns (`fills`: the calendar, the day, 할 일) has the whole
- * window, as the shell gives it. It is said by the frame drawn, not read from the address: `/` is the day's.
+ * window, as the shell gives it. It is said by the frame drawn, not read from the address: `/` is the day's. A screen that
+ * stands as a dialog from 600px (`opensAsDialog`) is framed in the shell's dialog over the scrim, at its full height. A frame that draws the screen's body too (`drawsBody`: the calendar's weeks) says so: the body of the
+ * others is empty and the screen's comes into it with a fade.
  */
 export function PendingFrame({
   fills = false,
+  drawsBody = false,
   children,
 }: {
   readonly fills?: boolean;
+  readonly drawsBody?: boolean;
   readonly children: ReactNode;
 }) {
   const tabs = useTabs();
-  const wide = useWindowClass().nav === "rail";
+  const { nav, columns } = useWindowClass();
+  const wide = nav === "rail";
+  useEffect(() => {
+    if (drawsBody) return undefined;
+    emptyFrame = true;
+    return () => {
+      emptyFrame = false;
+    };
+  }, [drawsBody]);
   return (
     <>
       <Navigation tabs={tabs} wide={wide} where="side" />
-      <div className={cx(wide && "pl-rail")}>
-        <div className={panelClass(fills)}>{children}</div>
+      <div className={cx(wide && "pl-rail", tabs.dialog && DIALOG_BACKDROP)}>
+        <div
+          className={cx(
+            panelClass(fills, tabs.dialog),
+            tabs.dialog && DIALOG_PANEL,
+            /* the dialog is held at its full height: how tall the screen will be is not known yet, and at the full height its head is where every screen that reaches it puts its own (the settings') */
+            tabs.dialog && "two:h-[80dvh]",
+          )}
+        >
+          {children}
+        </div>
       </div>
-      <Navigation tabs={tabs} wide={wide} where="under" />
+      <Navigation tabs={tabs} wide={wide} where="under" covered={tabs.dialog && columns >= 2} />
     </>
   );
 }
@@ -61,7 +118,7 @@ export function AppFrame({
   /* the same reading of the window as the calendar's (`CalendarPage`): the day stands beside it from 840px */
   const beside = useWindowClass().size === "expanded";
   return (
-    <PendingFrame fills>
+    <PendingFrame fills drawsBody>
       <Columns wide side={beside ? <div aria-hidden className="flex-1" /> : undefined}>
         <main aria-busy className="flex flex-col">
           <AppBar

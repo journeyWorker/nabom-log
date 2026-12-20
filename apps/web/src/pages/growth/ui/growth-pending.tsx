@@ -1,16 +1,15 @@
 import { formatMonthTitle, type YearMonth } from "~/shared/lib/dates.ts";
-import { m } from "~/shared/i18n/index.ts";
 import { IconSettings } from "~/shared/ui/art/index.ts";
 import { AppBar, MonthStepsFrame, MonthTitle } from "~/shared/ui/index.ts";
-import { Card } from "./card.tsx";
+import { PendingBody } from "~/widgets/app-shell/index.ts";
 
 /**
- * The growth tab's own paper while the app opens on it: its head and the frames of its cards, in the
- * places the tab will put them, so the calendar's grid is not drawn for a moment first.
+ * The growth tab's own paper while the app opens on it: its head with the places of its steps and its gear, where the
+ * tab will put them, so the calendar's grid is not drawn for a moment first. Its cards come into the body under it.
  */
 export function GrowthPending({ month }: { readonly month: YearMonth }) {
   return (
-    <main aria-busy className="flex w-full flex-col gap-4 pb-6">
+    <main aria-busy className="flex w-full flex-1 flex-col">
       <AppBar
         title={<MonthTitle month={month} />}
         titleLabel={formatMonthTitle(month)}
@@ -23,11 +22,7 @@ export function GrowthPending({ month }: { readonly month: YearMonth }) {
           </div>
         }
       />
-      <div aria-label={m.common_loading()} className="flex flex-col gap-3 px-margin">
-        <Card title={m.growth_card_plans()} pending placeholder="h-7" />
-        <Card title={m.growth_card_routines()} pending placeholder="h-66" />
-        <Card title={m.growth_card_moods()} pending placeholder="h-75" />
-      </div>
+      <PendingBody />
     </main>
   );
 }

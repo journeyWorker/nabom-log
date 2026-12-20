@@ -19,6 +19,7 @@ import {
   screen,
   serverTakesTime,
   settle,
+  untilReadsHaveLanded,
   untilSettled,
   useApp,
   waitFor,
@@ -227,6 +228,9 @@ describe("a plan put in 언젠가", () => {
   test("the row is there at the press and is not gone while the server and the reads catch up", async () => {
     const { user } = await openApp("/someday");
     await screen.findByText("옷장 정리");
+    // the launch's reads have landed and no group shows its waiting lines any more, not even as they fade out: the lines counted are the list's own, as a person sees it once it is read
+    await untilReadsHaveLanded();
+    await waitFor(() => expect(screen.queryAllByLabelText(m.common_loading())).toHaveLength(0));
     await user.type(await screen.findByRole("textbox", { name: m.someday_add() }), "새 언젠가 일");
     serverTakesTime(120);
     const row = watchPlace(withWords("li", "새 언젠가 일"));

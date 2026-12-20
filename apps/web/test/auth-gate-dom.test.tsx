@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { http } from "msw";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import {
@@ -7,11 +8,13 @@ import {
   screen,
   serverDoes,
   serverIs,
+  serverUses,
   settle,
   waitUntilSaved,
   useApp,
   waitFor,
 } from "./support/dom.tsx";
+import { SEED_OWNER } from "./support/device-store.ts";
 import { todayCell } from "./support/flows.tsx";
 
 useApp();
@@ -60,6 +63,35 @@ describe("the screen's frame before the app knows who is there", () => {
     expect(screen.queryByRole("navigation", TAB_BAR)).toBeNull();
     expect(screen.queryByRole("heading")).toBeNull();
     await screen.findByRole("button", { name: m.auth_google() }, { timeout: 4000 });
+  });
+
+  test("a first visit stays on the bare paper until the screen comes, though the device comes to know the person while it waits", async () => {
+    // nobody is known to the device, and the server's answer to who it is is held
+    const answer = Promise.withResolvers<void>();
+    serverUses(
+      http.get("*/v1/whoami", async () => {
+        await answer.promise;
+        return undefined;
+      }),
+    );
+    await openApp("/settings", { frame: true });
+    await settle(100);
+    expect(screen.queryByRole("heading")).toBeNull();
+    // meanwhile the device comes to know the person (the mark the answer puts as it is taken in), and the router's state moves while it still waits (as it does while it loads the screen's code): the paper is drawn again
+    localStorage.setItem(
+      "nabom.lastViewer",
+      JSON.stringify({ id: SEED_OWNER, name: "또뚱이", operator: false }),
+    );
+    // dynamic on purpose, as `openApp`'s are: this launch's router
+    const { router } = await import("~/app/router.tsx");
+    void router.invalidate();
+    await settle(300);
+    // the paper stays bare: no frame of the settings comes up in the middle of the wait
+    expect(screen.queryByRole("navigation", TAB_BAR)).toBeNull();
+    expect(screen.queryByRole("heading")).toBeNull();
+    answer.resolve();
+    expect(await screen.findByRole("heading", { name: m.settings_title() })).toBeTruthy();
+    expect(screen.getByRole("navigation", TAB_BAR)).toBeTruthy();
   });
 
   test("a device that knows who was signed in draws that person's frame at once while the server answers", async () => {

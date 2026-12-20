@@ -1,21 +1,17 @@
 import { formatMonthTitle, type YearMonth } from "~/shared/lib/dates.ts";
-import { AppBar, MonthStepsFrame, MonthTitle, Skeleton } from "~/shared/ui/index.ts";
-import { MomentsPending } from "./moments-section.tsx";
+import { AppBar, MonthStepsFrame, MonthTitle } from "~/shared/ui/index.ts";
+import { PendingBody } from "~/widgets/app-shell/index.ts";
 
-/** The album's own paper while the app opens on it: its head and the places of two days. */
+/** The album's own paper while the app opens on it: its head with the place of its steps. Its days come into the body under it. */
 export function AlbumPending({ month }: { readonly month: YearMonth }) {
   return (
-    <main aria-busy className="flex w-full flex-col gap-4 pb-6">
+    <main aria-busy className="flex w-full flex-1 flex-col">
       <AppBar
         title={<MonthTitle month={month} />}
         titleLabel={formatMonthTitle(month)}
         actions={<MonthStepsFrame />}
       />
-      <div aria-hidden className="flex h-target items-center gap-2 px-margin">
-        <Skeleton className="h-target w-24 rounded-control" />
-        <Skeleton className="h-target w-28 rounded-chip" />
-      </div>
-      <MomentsPending />
+      <PendingBody />
     </main>
   );
 }

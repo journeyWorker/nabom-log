@@ -77,7 +77,10 @@
         "traces": { "enabled": true, "head_sampling_rate": 1 },
         "logs": { "destinations": ["posthog-logs"] },
       },
-      "placement": { "region": "aws:ap-southeast-1" },
+      // Next to the production D1, not the dev one: its primary was served from ICN and, since 2026-12-15, from KIX
+      // (Osaka), never from SIN in the logs kept; each D1 call from SIN cost ~0.11 s and a request asks D1 4–6 times
+      // (docs/architecture/measurements/placement-latency.md). Re-check `served_by_colo` of a D1 span if D1 moves again.
+      "placement": { "region": "aws:ap-northeast-3" },
       "vars": {
         "APP_BUILD": "production",
         "PUBLIC_BASE_URL": "https://nabom.chorok.day",

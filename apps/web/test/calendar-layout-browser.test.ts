@@ -430,7 +430,7 @@ describe("app.calendar.30: a refresh stands on the month of the address", () => 
       for (let turn = 0; turn < 4; turn += 1) {
         const before = await tab.evaluate<number>("performance.timeOrigin");
         await tab.evaluate("location.reload()");
-        // the screen of the new document: not the old one that is still there until the reload is committed, not the frame the app opens in (it has the cells, and stays half a second after the load is done), and its head drawn
+        // the screen of the new document: not the old one that is still there until the reload is committed, not the frame the app opens in (it has the cells), and its head drawn
         await untilReloaded(
           tab,
           before,

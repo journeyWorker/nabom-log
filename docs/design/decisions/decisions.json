@@ -1138,6 +1138,14 @@
       "decision": "나봄로그는 사내 도구 범위에 속하지 않으므로 vivid 표준의 design 칸은 해당 없음(제외)으로 기록한다. 이 제외는 나봄로그에 대한 승상의 결정이다. vivid-ui는 CLI용 개발 의존성으로만 두고, 앱 소스에는 가져오지 않는다. `vivid lint`로 디자인 lint 결과만 수집하고 CI의 통과 조건으로 삼지 않는다. 웹 테마와 컴포넌트는 D24·D38·D92를 유지한다.",
       "rationale": "단두대 #630 승상 결정",
       "rejected": "vivid 테마나 컴포넌트 도입, 디자인 lint 지적을 CI 실패 조건으로 사용"
+    },
+    {
+      "id": "d143",
+      "code": "D143",
+      "topic": "앱을 열 때의 틀은 사람을 읽는 동안만 선다",
+      "decision": "앱을 열 때 그리는 틀(`AppPending`)은 그 사람을 읽는 동안만 선다(`/_app`의 `pendingMs: 0`, `pendingMinMs: 0`). 기기에 남은 읽기로 사람을 바로 알면 틀은 곧바로 화면으로 바뀐다. 틀과 화면은 같은 자리에 같은 크기로 그려 바뀔 때 아무것도 밀리지 않는다(D40, D122). 틀을 일정 시간 붙잡아 두지 않는다.",
+      "rationale": "지시 242항, 승상 원문: \"아 나봄로그오너 띄워서 그 이슈 체크한번 해보라고해. 그.. 요새 사이트 로딩이 느리다고 하네.\" TanStack Router의 기본값(`defaultPendingMinMs` 500 ms) 때문에 다시 열 때마다 첫 목록이 0.5초 늦게 그려졌다(dev:mock 643→193 ms, Android 에뮬레이터 136 ms, CLS 0, docs/architecture/measurements/placement-latency.md).",
+      "rejected": "틀을 500 ms 붙잡아 깜빡임을 가리기(틀과 화면이 같은 자리라 가릴 깜빡임이 없다), 틀을 늦게 띄우기(`pendingMs`를 키우면 처음 여는 열기에 빈 화면이 선다)"
     }
   ]
 }

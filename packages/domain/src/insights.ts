@@ -2,7 +2,7 @@ import { Schema } from "effect";
 import { bonusCount } from "./bonus.ts";
 import { compareDays, monthBounds, monthOfDay } from "./calendar.ts";
 import { Day, Month } from "./day.ts";
-import type { DayState, PhotoState } from "./record/state.ts";
+import { byPlace, type DayState, type PhotoState } from "./record/state.ts";
 import { EmotionId, PhotoId } from "./record/values.ts";
 import { doneDays, routineAchievement } from "./routine/metrics.ts";
 import type { RestRow, RoutineState, StickerState } from "./routine/state.ts";
@@ -150,7 +150,7 @@ export const recentPhotos = (
   count: number,
 ): ReadonlyArray<PhotoPlace> =>
   photos
-    .toSorted((a, b) => compareDays(b.day, a.day) || b.order - a.order)
+    .toSorted((a, b) => compareDays(b.day, a.day) || byPlace(b, a))
     .slice(0, count)
     .map((photo) => ({ id: photo.id, day: photo.day }));
 
@@ -198,7 +198,7 @@ export const momentCards = (
   for (const day of all) {
     const state = dayStates.get(day);
     const lines = state?.diary === undefined ? [] : leadOf(state.diary);
-    const own = (photosByDay.get(day) ?? []).toSorted((a, b) => a.order - b.order);
+    const own = (photosByDay.get(day) ?? []).toSorted(byPlace);
     if (own.length === 0 && lines.length === 0) continue;
     cards.push({
       day,

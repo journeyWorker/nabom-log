@@ -3,11 +3,12 @@ import {
   Day,
   decideRecord,
   type EmotionState,
+  PHOTO_ORDER_AHEAD_MS,
   type RecordCommand,
   summaryOfDay,
 } from "@nabom/domain";
 import { InputInvalid, type Plugin } from "@nabom/kernel";
-import { Effect, Layer, Result, Schema } from "effect";
+import { Clock, Effect, Layer, Result, Schema } from "effect";
 import { AckSink } from "../ports/ack.ts";
 import { keyOf, viaOf } from "../ports/key.ts";
 import { Record } from "../ports/record.ts";
@@ -277,11 +278,15 @@ export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => (
           ]);
         }),
         "photos.attach": Effect.fn("Record.attachPhoto")(function* (call, input) {
+          const now = yield* Clock.currentTimeMillis;
+          // an order past the reach of the clock is taken as none, never refused: the photo is not lost to it
+          const placed = input.order !== undefined && input.order <= now + PHOTO_ORDER_AHEAD_MS;
           const written = yield* run(call, "photos.attach", input, {
             kind: "attach-photo",
             id: input.id,
             day: input.day,
             today: input.today,
+            ...(placed ? { order: input.order } : {}),
           }).pipe(
             Effect.catchTag("RecordRefused", (refused) =>
               Effect.fail(photoFailureOf(refused.reason, input.id)),

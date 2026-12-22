@@ -5,6 +5,7 @@
  * change nothing there; one the server refuses leaves the outbox and the view returns to the server's answer.
  */
 import {
+  byPlace,
   DEFAULT_EMOTION_MAP,
   decideRecord,
   evolveRecord,
@@ -57,8 +58,17 @@ export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
       return { kind: "delete-emotion", id: text("id"), today };
     case "emotions.reorder":
       return { kind: "reorder-emotions", order: input["order"] as ReadonlyArray<string>, today };
-    case "photos.attach":
-      return { kind: "attach-photo", id: text("id"), day: text("day"), today };
+    case "photos.attach": {
+      const order = input["order"];
+      return {
+        kind: "attach-photo",
+        id: text("id"),
+        day: text("day"),
+        today,
+        // the place the device gave at the pick, so the photo stands where the server will put it
+        ...(typeof order === "number" ? { order } : {}),
+      };
+    }
     case "photos.detach":
       return { kind: "detach-photo", id: text("id"), today };
     default:
@@ -124,5 +134,5 @@ export const photosAfter = (
   rows: ReadonlyArray<OutboxRow>,
 ): ReadonlyArray<PhotoState> =>
   [...applyPending(held, rows).photos.values()].toSorted(
-    (a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0) || a.order - b.order,
+    (a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0) || byPlace(a, b),
   );

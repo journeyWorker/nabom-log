@@ -1162,7 +1162,7 @@
     "plugin": "record",
     "port": "record/Record",
     "effect": "read",
-    "summary": "List the photos that are on days, with conditions; each has its day and its place on it",
+    "summary": "List the photos that are on days, with conditions; each has its day and an order that only says which comes first on it",
     "audience": [
       "member"
     ],
@@ -1190,7 +1190,7 @@
     "plugin": "record",
     "port": "record/Record",
     "effect": "read",
-    "summary": "List the photos that are on days, with conditions; each has its day and its place on it",
+    "summary": "List the photos that are on days, with conditions; each has its day and an order that only says which comes first on it",
     "audience": [
       "member"
     ],

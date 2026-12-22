@@ -75,6 +75,8 @@ export type RecordCommand =
       readonly id: string;
       readonly day: string;
       readonly today: string;
+      /** Where the device that picked it puts it on the day; none: after what is there. */
+      readonly order?: number;
     }
   | { readonly kind: "detach-photo"; readonly id: string; readonly today: string };
 
@@ -255,6 +257,7 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
       const on = world.photos.get(command.id);
       if (on !== undefined) return on.day === command.day ? done() : refuse("photo-elsewhere");
       const order =
+        command.order ??
         Math.max(
           0,
           ...[...world.photos.values()]

@@ -18,6 +18,7 @@ import {
 import {
   decideRecord,
   evolveRecord,
+  PHOTO_ORDER_AHEAD_MS,
   recordEventScopes,
   spanDays,
   summaryOfDay,
@@ -301,17 +302,26 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
       parsed(photoRegistry, input),
     ),
   })),
-  "photos.attach": impl((state, input: DayWrite & { readonly day: string }) => {
-    const written = run(
-      state,
-      { kind: "attach-photo", id: input.id, day: input.day, today: input.today },
-      input.id,
-      "/day",
-    );
-    const photo = written.world.photos.get(input.id);
-    if (photo === undefined) throw new Error(`the write left no photo ${input.id}`);
-    return { data: photo, scopes: written.scopes };
-  }),
+  "photos.attach": impl(
+    (state, input: DayWrite & { readonly day: string; readonly order?: number }) => {
+      const placed = input.order !== undefined && input.order <= Date.now() + PHOTO_ORDER_AHEAD_MS;
+      const written = run(
+        state,
+        {
+          kind: "attach-photo",
+          id: input.id,
+          day: input.day,
+          today: input.today,
+          ...(placed ? { order: input.order } : {}),
+        },
+        input.id,
+        "/day",
+      );
+      const photo = written.world.photos.get(input.id);
+      if (photo === undefined) throw new Error(`the write left no photo ${input.id}`);
+      return { data: photo, scopes: written.scopes };
+    },
+  ),
   "photos.detach": impl((state, input: DayWrite) => ({
     data: { id: input.id },
     scopes: run(state, { kind: "detach-photo", id: input.id, today: input.today }, input.id, "/id")

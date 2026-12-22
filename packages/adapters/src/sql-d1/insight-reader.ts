@@ -170,7 +170,7 @@ export const InsightReaderD1 = (db: D1Database): Layer.Layer<InsightReader> =>
                       .select()
                       .from(photos)
                       .where(and(eq(photos.owner, owner), between(photos.day, from, to)))
-                      .orderBy(desc(photos.day), desc(photos.position))
+                      .orderBy(desc(photos.day), desc(photos.position), desc(photos.id))
                       .limit(CARD_PHOTOS),
                   )
                 : undefined,
@@ -188,7 +188,7 @@ export const InsightReaderD1 = (db: D1Database): Layer.Layer<InsightReader> =>
                       .select()
                       .from(photos)
                       .where(and(eq(photos.owner, owner), between(photos.day, from, to)))
-                      .orderBy(asc(photos.day), asc(photos.position)),
+                      .orderBy(asc(photos.day), asc(photos.position), asc(photos.id)),
                   )
                 : undefined,
             };

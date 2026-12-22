@@ -19,7 +19,7 @@ export const REQUEST_ID_HEADER = "X-Request-Id";
 export const SESSION_HEADER = "X-Nabom-Session";
 
 /** The contract version this build of the API and of its clients speaks. */
-export const CONTRACT_VERSION = 13;
+export const CONTRACT_VERSION = 14;
 
 /**
  * The versions that broke the apps before them: an old app would write what the server now refuses or reads as another
@@ -98,4 +98,8 @@ export const MIN_CLIENT_CONTRACT: number = BREAKING_CONTRACTS[BREAKING_CONTRACTS
  * 13: an emotion a person added can be deleted (`emotions.delete`, D130): the list still answers it, for the days that were
  * given it, with `deleted: true`, and it is no more chosen, named, hidden or shown. An app of version 12 does not know the
  * mark and would draw a deleted emotion in the choice and in 감정 관리 as one to use, so it is asked to open again.
+ */
+/*
+ * 14: `photos.attach` takes `order`, where the photo stands among the ones of its day. Only added: a server of version 13
+ * refuses a field it does not know, so it answers that it cannot take a write of version 14 yet and the app waits.
  */

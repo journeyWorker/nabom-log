@@ -107,7 +107,11 @@ export const RECORD_WRITES = {
     "photos.attach",
     "POST",
     (input) => `${photo(input)}/attach`,
-    ({ day: on, today }) => ({ day: on, today }),
+    ({ day: on, today, order }) => ({
+      day: on,
+      today,
+      ...(order === undefined ? {} : { order }),
+    }),
   ),
   "photos.detach": write<Input<typeof PhotoDetach>>(
     "photos.detach",

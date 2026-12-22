@@ -1,3 +1,4 @@
+import { byPlace, momentCards, recentPhotos } from "@nabom/domain";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import {
   FIXED_NOW,
@@ -6,6 +7,7 @@ import {
   startApi,
   type StartedApi,
 } from "../../../tools/test-support/api.ts";
+import { monthOf } from "./insight-support.ts";
 import {
   cleanJpeg,
   expectFoldIsProjection,
@@ -32,8 +34,12 @@ afterAll(async () => {
 
 type Who = Awaited<ReturnType<typeof person>>;
 
-const attach = (p: Who, id: string, day: string, today = TODAY) =>
-  as(api, p.cookie).write("POST", `/v1/photos/${id}/attach`, { day, today });
+const attach = (p: Who, id: string, day: string, today = TODAY, order?: number) =>
+  as(api, p.cookie).write("POST", `/v1/photos/${id}/attach`, {
+    day,
+    today,
+    ...(order === undefined ? {} : { order }),
+  });
 
 const filesOf = async (owner: string): Promise<Array<string>> =>
   (await api.media.list({ prefix: `u/${owner}/` })).objects.map((object) => object.key).toSorted();
@@ -245,6 +251,70 @@ describe("photos", () => {
     setNow(FIXED_NOW);
     expect((await fetchPhoto(api, p.cookie, fresh)).status).toBe(404);
     expect((await fetchPhoto(api, p.cookie, taken)).status).toBe(200);
+  });
+
+  test("record.photo.13: photos sent with where they stand are on the day in that order, whatever order they arrive in, and one sent without goes last", async () => {
+    const p = await person(api, boss, "ph13");
+    const [first, second, third, older] = [photoId(), photoId(), photoId(), photoId()];
+    for (const id of [first, second, third, older])
+      await upload(api, p.cookie, id, { image: cleanJpeg() });
+    // the second file went up last, as after a failed upload
+    for (const [id, order] of [
+      [third, FIXED_NOW + 2],
+      [first, FIXED_NOW],
+      [second, FIXED_NOW + 1],
+    ] as const)
+      expect((await attach(p, id, TODAY, TODAY, order)).status).toBe(200);
+    // an app of the version before sends no place: after what is there
+    const before = await as(api, p.cookie, { "nabom-contract": "13" }).write(
+      "POST",
+      `/v1/photos/${older}/attach`,
+      { day: TODAY, today: TODAY },
+    );
+    expect(before.status).toBe(200);
+    expect(before.body.data.order).toBe(FIXED_NOW + 3);
+    expect((await photosOf(api, p)).toSorted(byPlace).map((each) => each.id)).toEqual([
+      first,
+      second,
+      third,
+      older,
+    ]);
+    const month = await monthOf(api, p, "2026-11", ["moments", "photos"]);
+    expect(month.moments).toEqual([{ day: TODAY, photos: [first, second, third], morePhotos: 1 }]);
+    expect(month.photos?.map((each) => each.id)).toEqual([older, third, second]);
+    // the same place twice (two devices in one millisecond): the id says which comes first, everywhere
+    const tied = [photoId(), photoId(), photoId(), photoId()].toSorted();
+    for (const id of tied.toReversed()) {
+      await upload(api, p.cookie, id, { image: cleanJpeg() });
+      await attach(p, id, PAST, TODAY, FIXED_NOW);
+    }
+    const after = await monthOf(api, p, "2026-11", ["moments"]);
+    expect(after.moments?.find((card) => card.day === PAST)?.photos).toEqual(tied.slice(0, 3));
+    // whatever order the rows come in, the id decides: the cards and the month's latest
+    const rows = tied.toReversed().map((id) => ({ id, day: PAST, order: FIXED_NOW }));
+    expect(momentCards([], rows)[0]?.photos).toEqual(tied.slice(0, 3));
+    expect(recentPhotos(rows, 2).map((each) => each.id)).toEqual([tied[3], tied[2]]);
+    await expectFoldIsProjection(api, p);
+  });
+
+  test("record.photo.14: a place more than a day ahead of the server's clock is not refused, the photo goes after what is there", async () => {
+    const p = await person(api, boss, "ph14");
+    const day = 24 * 60 * 60 * 1000;
+    const put = async (order?: number): Promise<number> => {
+      const id = photoId();
+      await upload(api, p.cookie, id, { image: cleanJpeg() });
+      const got = await attach(p, id, TODAY, TODAY, order);
+      expect(got.status).toBe(200);
+      return got.body.data.order;
+    };
+    expect(await put()).toBe(1);
+    expect(await put(FIXED_NOW + day + 1)).toBe(2);
+    // the end of the safe integers would leave the day no next place
+    expect(await put(Number.MAX_SAFE_INTEGER)).toBe(3);
+    expect(await put()).toBe(4);
+    // as far ahead as the key check lets a clock be is still taken
+    expect(await put(FIXED_NOW + day)).toBe(FIXED_NOW + day);
+    expect(await put()).toBe(FIXED_NOW + day + 1);
   });
 });
 

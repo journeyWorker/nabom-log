@@ -132,3 +132,34 @@ Feature: record photo
     Given 사진이 한 장 있는 날이 있다
     When 그 사진을 뗀다
     Then 그 날의 칸에서 사진 표시가 사라진다
+
+  # canon: {"schema":1,"at":"2026-12-22T15:48:53Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @case:happy
+  @flow:photo-pick-order.F1
+  @record.photo.13
+  Scenario: 자리 값을 보낸 사진은 도착 순서와 무관하게 그 순서로 놓이고 값 없는 사진은 맨 뒤에 붙으며 값이 같으면 id 순서다
+    Given 올린 사진 여러 장과 고른 순서를 뜻하는 자리 값이 있다
+    When 고른 순서와 다른 순서로 도착하게 붙이고 갱신 전 앱처럼 값 없이 한 장을 더 붙인다
+    Then 날의 사진과 사진첩 카드가 자리 값 순서이고 값 없는 사진은 맨 뒤이며 같은 값의 사진은 id 순서다
+
+  # canon: {"schema":1,"at":"2026-12-22T15:49:18Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @case:failure
+  @flow:photo-pick-order.F1
+  @record.photo.14
+  Scenario: 서버 시각보다 하루 넘게 앞선 자리 값은 거절하지 않고 그날의 맨 뒤에 붙인다
+    Given 올린 사진들이 있고 서버에는 그날에 붙은 사진이 있거나 없다
+    When 서버 시각보다 하루 넘게 앞선 값이나 안전 정수의 끝 값을 보내거나 값 없이 붙인다
+    Then 어느 것도 거절되지 않고 그날의 가장 큰 값 다음에 놓이며 하루 앞까지의 값은 그대로 받는다
+
+  # canon: {"schema":1,"at":"2026-12-22T21:01:16Z","actor":{"agent_id":"PhotoLogic","role":"implementer","session_id":"photo-logic-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F1
+  @record.photo.33
+  Scenario: 기기에 남은 붙이기의 자리 값은 요청에 실리고 값 없는 붙이기는 값 없이 간다
+    Given 자리 값이 있는 붙이기와 없는 붙이기가 기기에 남아 있다
+    When 앱이 두 붙이기를 서버에 보낸다
+    Then 첫 요청 본문에는 자리 값이 있고 둘째 요청 본문에는 없다

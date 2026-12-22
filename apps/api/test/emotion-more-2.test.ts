@@ -3,7 +3,7 @@
  * D129, D130): every account has the two after everything it had before them; an emotion the person added leaves the
  * list for good and the days given it keep it, and the server keeps that so.
  */
-import { CONTRACT_VERSION, MIN_CLIENT_CONTRACT } from "@nabom/contract";
+import { MIN_CLIENT_CONTRACT } from "@nabom/contract";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
 import { exported, restored } from "./data-support.ts";
@@ -357,7 +357,6 @@ describe("emotion-more-2 F6: a copy that does not know of the deleting", () => {
   });
 
   test("record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions", async () => {
-    expect(CONTRACT_VERSION).toBe(13);
     expect(MIN_CLIENT_CONTRACT).toBe(13);
     const p = await person(api, boss, "e2m");
     const soft = await add(p, "몽글몽글", "🫧");

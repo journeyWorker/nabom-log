@@ -11939,7 +11939,7 @@
     "/v1/photos": {
       "get": {
         "operationId": "photos.list.get",
-        "summary": "List the photos that are on days, with conditions; each has its day and its place on it",
+        "summary": "List the photos that are on days, with conditions; each has its day and an order that only says which comes first on it",
         "responses": {
           "200": {
             "description": "ok",
@@ -12216,7 +12216,7 @@
       "x-oai-additionalOperations": {
         "QUERY": {
           "operationId": "photos.list.query",
-          "summary": "List the photos that are on days, with conditions; each has its day and its place on it",
+          "summary": "List the photos that are on days, with conditions; each has its day and an order that only says which comes first on it",
           "requestBody": {
             "content": {
               "application/json": {
@@ -12542,6 +12542,11 @@
                   },
                   "today": {
                     "type": "string"
+                  },
+                  "order": {
+                    "type": "integer",
+                    "maximum": 9007199254740991,
+                    "exclusiveMinimum": 0
                   }
                 },
                 "required": [

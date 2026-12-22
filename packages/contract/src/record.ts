@@ -9,6 +9,7 @@ import {
   Emoji,
   Line,
   PhotoId,
+  PhotoOrder,
   PhotoState,
 } from "@nabom/domain";
 import { definePort, InputInvalid, StoreFailed } from "@nabom/kernel";
@@ -63,7 +64,16 @@ export const EmotionRef = Schema.Struct({ id: EmotionId, today: Day });
  */
 export const ReorderEmotions = Schema.Struct({ order: Schema.Array(EmotionId), today: Day });
 
-export const PhotoAttach = Schema.Struct({ id: PhotoId, day: Day, today: Day });
+/**
+ * `order` puts the photo among the ones of its day (only which is before which). Without one, or with one more than a day
+ * ahead of the server's clock, it goes after the ones that are there.
+ */
+export const PhotoAttach = Schema.Struct({
+  id: PhotoId,
+  day: Day,
+  today: Day,
+  order: Schema.optionalKey(PhotoOrder),
+});
 export const PhotoDetach = Schema.Struct({ id: PhotoId, today: Day });
 export const PhotoRef = Schema.Struct({ id: PhotoId });
 
@@ -268,7 +278,7 @@ export const RecordSpec = definePort("record/Record", {
           ...read,
           surfaces: ["http", "mcp"],
           summary:
-            "List the photos that are on days, with conditions; each has its day and its place on it",
+            "List the photos that are on days, with conditions; each has its day and an order that only says which comes first on it",
           errors: [...AUTH_ERRORS, QueryInvalid, StoreFailed],
           examples: [],
         },

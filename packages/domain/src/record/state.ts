@@ -43,9 +43,15 @@ export const summaryOfDay = (state: DayState): DaySummary => ({
   ...(state.diary === undefined ? {} : { diaryLength: state.diary.length }),
 });
 
-/** A photo that is on a day, in the order it was put there. */
+/** A photo that is on a day. `order` says nothing but which photo of the day stands before which (`byPlace`). */
 export const PhotoState = Schema.Struct({ id: PhotoId, day: Day, order: Schema.Int });
 export type PhotoState = typeof PhotoState.Type;
+
+/** The photos of one day first to last: by `order`, and equal ones (two devices in one millisecond) by id. */
+export const byPlace = (
+  a: Pick<PhotoState, "id" | "order">,
+  b: Pick<PhotoState, "id" | "order">,
+): number => a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 /** The rows a command decides on. `uploads` holds the ids of the photos this person has uploaded. */
 export interface RecordWorld {

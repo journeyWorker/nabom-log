@@ -59,12 +59,17 @@ export const watchedRows = <Row>(read: (owner: string) => Promise<Row[]>): Watch
     });
   };
 
+  /* ends the subscription: nothing a read begun on it still has to say is heard */
+  const unfollow = (place: Place<Row>): void => {
+    place.subscription?.unsubscribe();
+    place.subscription = undefined;
+  };
+
   /* the window went behind another (it reads nothing and keeps the rows it has) or came to the front (it reads, and draws what it finds) */
   const behindOrInFront = (): void => {
     for (const [owner, place] of places) {
       if (isHidden()) {
-        place.subscription?.unsubscribe();
-        place.subscription = undefined;
+        unfollow(place);
       } else follow(owner, place);
     }
   };
@@ -80,6 +85,12 @@ export const watchedRows = <Row>(read: (owner: string) => Promise<Row[]>): Watch
       const place = places.get(owner);
       if (place === undefined) return;
       place.rows = update(place.rows);
+      // a read begun before this change may still answer without it, and would take it back: it is let go and the store is
+      // asked again, so what the store says from then on is what is drawn
+      if (place.subscription !== undefined) {
+        unfollow(place);
+        follow(owner, place);
+      }
       for (const each of place.listeners) each();
     },
     watch: (owner, listener) => {
@@ -106,8 +117,7 @@ export const watchedRows = <Row>(read: (owner: string) => Promise<Row[]>): Watch
     forget: () => {
       forgotten += 1;
       for (const place of places.values()) {
-        place.subscription?.unsubscribe();
-        place.subscription = undefined;
+        unfollow(place);
         place.rows = none;
         const listening = [...place.listeners];
         place.listeners.clear();

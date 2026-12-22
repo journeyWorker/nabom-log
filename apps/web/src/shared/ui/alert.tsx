@@ -41,6 +41,10 @@ const SOFT =
  * `action` stays beside the words on a phone too when it is `compact` (one row of 64px or so: a picture, one sentence and
  * its buttons, for a question that stands over a screen and should take as little of it as it can).
  *
+ * The words are never squeezed for the buttons: where the column the card stands in (not the window) cannot keep 9rem
+ * for the mark and the words beside them, the buttons stand under the words, at the end of their row. The 9rem is of the
+ * two together, so a picture that has not loaded yet does not decide where the buttons are (D40).
+ *
  * It has no entrance of its own: a card that comes because the person did something opens in its place (the caller's
  * `Collapse`); one that comes on its own (a late read, the connection) is not drawn in the flow at all (D40). `role`:
  * an error is an `alert`; a band that says a state that changes is a `status`; a question is neither.
@@ -72,45 +76,53 @@ export function Alert({
       data-tone={tone}
       style={{ "--alert-tone": TINT[tone] } as CSSProperties}
       className={cn(
-        "flex w-full gap-3 rounded-surface bg-card text-card-foreground shadow-raised ring-1 ring-border",
-        compact ? "items-center p-3" : "flex-wrap items-start p-4 sm:flex-nowrap",
+        "flex w-full flex-wrap gap-3 rounded-surface bg-card text-card-foreground shadow-raised ring-1 ring-border",
+        compact ? "items-center p-3" : "items-start p-4",
         SOFT,
         className,
       )}
     >
-      {mark !== null && (
-        <span
-          aria-hidden
-          data-slot="alert-media"
-          className={cn("flex shrink-0 items-center justify-center", MARK[tone].text)}
-        >
-          {mark}
-        </span>
-      )}
-      <div className="min-w-0 flex-1">
-        {title !== undefined && (
-          <p data-slot="alert-title" className="text-body font-bold text-foreground">
-            {title}
-          </p>
+      {/* the mark and the words are one item of the row: the buttons go under both, never under the mark alone */}
+      <div
+        className={cn(
+          "flex min-w-0 flex-[1_1_9rem] gap-3",
+          compact ? "items-center" : "items-start",
         )}
-        {children !== undefined && (
-          <div
-            data-slot="alert-description"
-            className={cn(
-              "text-foreground",
-              title === undefined ? "text-body font-medium" : "text-label text-foreground/80",
-            )}
+      >
+        {mark !== null && (
+          <span
+            aria-hidden
+            data-slot="alert-media"
+            className={cn("flex shrink-0 items-center justify-center", MARK[tone].text)}
           >
-            {children}
-          </div>
+            {mark}
+          </span>
         )}
+        <div className="min-w-0 flex-1">
+          {title !== undefined && (
+            <p data-slot="alert-title" className="text-body font-bold text-foreground">
+              {title}
+            </p>
+          )}
+          {children !== undefined && (
+            <div
+              data-slot="alert-description"
+              className={cn(
+                "text-foreground",
+                title === undefined ? "text-body font-medium" : "text-label text-foreground/80",
+              )}
+            >
+              {children}
+            </div>
+          )}
+        </div>
       </div>
       {action !== undefined && (
         <div
           data-slot="alert-action"
           className={cn(
-            "flex shrink-0 items-center gap-2",
-            compact ? "" : "max-sm:order-last max-sm:w-full max-sm:justify-end sm:self-center",
+            "ms-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2",
+            compact ? "" : "max-sm:w-full sm:self-center",
           )}
         >
           {action}

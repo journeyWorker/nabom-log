@@ -38,6 +38,7 @@ import { tellPersonMove } from "~/shared/ui/motion/index.ts";
 import type { TabId } from "~/widgets/app-shell/model/tabs.ts";
 import type { TabState } from "~/widgets/app-shell/model/use-tabs.ts";
 import { Navigation } from "~/widgets/app-shell/ui/tab-bar.tsx";
+import { AlertsScreen } from "./alerts.tsx";
 import { OverlaysScreen } from "./overlays.tsx";
 import { ShellScreen } from "./shell.tsx";
 import { Stage3Screen } from "./stage3.tsx";
@@ -317,6 +318,7 @@ const own = [
   createRoute({ getParentRoute: () => root, path: "/overlays", component: OverlaysScreen }),
   createRoute({ getParentRoute: () => root, path: "/shell", component: ShellScreen }),
   createRoute({ getParentRoute: () => root, path: "/stage3", component: Stage3Screen }),
+  createRoute({ getParentRoute: () => root, path: "/alerts", component: AlertsScreen }),
 ];
 
 const asked = new URLSearchParams(location.search).get("screen") ?? "";
@@ -333,6 +335,7 @@ const screen = [
   "overlays",
   "shell",
   "stage3",
+  "alerts",
 ].includes(asked)
   ? `/${asked}`
   : "/";

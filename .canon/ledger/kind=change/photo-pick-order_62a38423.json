@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-22T15:08:21.727882Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-pick-order",
+  "digest": "sha256:dcdf4ca1be9cc2bfaabd13081de5ffa64b8b2d5105b58eb26dced1dcc3323f7e",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "고른 사진의 순서와 자리 지키기",
+  "title": "photo-pick-order"
+}

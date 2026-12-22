@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "PhotoBriefFinal",
+    "role": "reviewer",
+    "session_id": "01a29e64-eb4f-727f-ba07-69a989a980f1"
+  },
+  "at": "2026-12-22T15:37:52.927421Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-pick-order",
+  "code_tree": "3918ab5423dfd99e5afa46210a60ebb66b205db5",
+  "digest": "sha256:3e690755ac632c15eed32cef01be8bea4ab8b3012b84527827d2a71134995b42",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MAF6D0NT78JQQBPMPB2S4YX5",
+  "reviewed_sha": "1730d43833c8aad8553af2deecba6bf23369eb18",
+  "reviewer": "PhotoBriefFinal",
+  "round": 3,
+  "schema": 3,
+  "seq": 1,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "BR-17 (P3) F1: brief의 '새로 고른 사진은 기기가 아는 그날의 사진보다 뒤다'에 예외가 빠졌다. design §3은 기기 시계가 24시간 넘게 느리면 맞는 order도 known에서 빠져 앞에 설 수 있다고 적는다. 예외를 brief에 적거나 남는 위험으로 둔다.",
+  "worktree_dirty": false
+}

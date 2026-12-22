@@ -1,0 +1,27 @@
+{
+  "activity": "plan-review",
+  "actor": {
+    "agent_id": "PhotoBriefFinal",
+    "role": "reviewer",
+    "session_id": "01a29e64-eb4f-727f-ba07-69a989a980f1"
+  },
+  "at": "2026-12-22T15:37:27.994423Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-pick-order",
+  "digest": "sha256:43ae27b5f539a507ea189ab88fc2f93fb41ae5082882215c71ee810ba4b63a1c",
+  "kind": "review",
+  "pin": "1730d43833c8aad8553af2deecba6bf23369eb18",
+  "plan": {
+    "digest": "sha256:9ad6c18f4f20ee4eda672349c1773abd2e73b5494a459aefebb244555e188735",
+    "round": 3,
+    "verdict": "approve"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/photo-pick-order/brief.md"
+  },
+  "review_id": "01MAF6D0NT78JQQBPMPB2S4YX5",
+  "reviewer": "PhotoBriefFinal",
+  "reviewer_harness": "omp",
+  "schema": 3
+}

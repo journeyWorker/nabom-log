@@ -1,0 +1,27 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "PhotoBriefReview",
+    "role": "reviewer",
+    "session_id": "01a29e51-e826-7056-883b-df3f49b93be9"
+  },
+  "at": "2026-12-22T15:20:07.556045Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-pick-order",
+  "code_tree": "3918ab5423dfd99e5afa46210a60ebb66b205db5",
+  "digest": "sha256:30a8210360c6a87e84df94f8e6dfcb6cce4429760429c190bc769dcaef3d60d0",
+  "disposition": "open",
+  "file_ref": ".canon/changes/photo-pick-order/brief.md F2",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MAF5BPK68A5XKVHTXWB7WA96",
+  "reviewed_sha": "1730d43833c8aad8553af2deecba6bf23369eb18",
+  "reviewer": "PhotoBriefReview",
+  "round": 1,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "BR-1 (P1) F2: 고른 직후의 실패 안내가 격자 위를 덮고(photo-diary.tsx:98-103) 걷는 길이 '닫기'뿐인데, 문서는 '닫기'가 안내가 말하는 자리를 모두 지우고 남긴 원본도 지우게 한다. 자리를 보려면 지워야 하고, 채택한 흐름(지우기는 따로, 한 번 묻는다)과 copy.md:11 '닫기는 바뀐 것 없이 닫는 것'에 어긋난다. 안내 닫기와 자리 지우기를 나눈다.",
+  "worktree_dirty": false
+}

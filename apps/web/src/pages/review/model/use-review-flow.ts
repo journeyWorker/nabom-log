@@ -1,8 +1,8 @@
 import { useRouter, type RouterHistory } from "@tanstack/react-router";
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { REVIEW_OPENER, useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { screenBefore } from "~/shared/lib/history/index.ts";
+import { screenBefore, screenIndex } from "~/shared/lib/history/index.ts";
 import { openerState } from "~/shared/lib/opener-focus.ts";
 import { useDayStickers, type DaySticker } from "./use-day-stickers.ts";
 
@@ -36,6 +36,22 @@ interface At {
   readonly step: Step;
   readonly today: boolean;
   readonly fresh: boolean;
+}
+
+/**
+ * A close that was asked for, by the places of the screens in the history (`screenIndex`: a layer over the step, a photo
+ * large, may have its entry there still): the step it was asked on and the screen it goes to, the one the look back was
+ * opened from.
+ */
+interface Closing {
+  readonly from: number;
+  readonly to: number;
+  /** The history has left the step the close was asked on. */
+  moved: boolean;
+  /** A move past `to` was just refused: the history is where it was before that move. */
+  refused: boolean;
+  /** Takes the refusal off the history. */
+  readonly letGo: () => void;
 }
 
 /** The position belongs to this visit, not to every visit to the same date. */
@@ -100,6 +116,9 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const { history } = router;
   const { pathname } = router.state.location;
   const [at, setAt] = useState<At | undefined>(() => keptAt(history.location.state));
+  /* kept for as long as the look back is drawn */
+  const closing = useRef<Closing | undefined>(undefined);
+  useLayoutEffect(() => () => closing.current?.letGo(), []);
   const [ready, setReady] = useState(false);
   const today = at?.today ?? stickers.length > 0;
   const order = today ? STEPS : WITHOUT_STICKERS;
@@ -112,6 +131,15 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   useLayoutEffect(
     () =>
       history.subscribe(({ location }) => {
+        const asked = closing.current;
+        if (asked !== undefined) {
+          const here = screenIndex(location);
+          if (here !== asked.from) asked.moved = true;
+          if (asked.refused) {
+            asked.refused = false;
+            if (here > asked.to) history.go(asked.to - here);
+          }
+        }
         if (location.pathname === pathname) setAt(keptAt(location.state));
       }),
     [history, pathname],
@@ -123,8 +151,10 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   }, [ready, waiting, failed, history, pathname, order, first, date]);
 
   const index = order.indexOf(step);
+  /* nothing more is asked of the history while a close is on its way */
   const active = (): boolean =>
     at !== undefined &&
+    closing.current?.moved !== false &&
     history.location.pathname === pathname &&
     keptAt(history.location.state)?.step === at.step;
   return {
@@ -150,7 +180,32 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
       return true;
     },
     close: () => {
+      /* the history has left the look back already, or is about to: a second press takes no second way out */
+      if (
+        at !== undefined &&
+        (closing.current?.moved === false || keptAt(history.location.state) === undefined)
+      )
+        return true;
       if (index < 0 || !active()) return false;
+      closing.current?.letGo();
+      const from = screenIndex(history.location);
+      const asked: Closing = {
+        from,
+        to: from - (index + 1),
+        moved: false,
+        refused: false,
+        /* the phone's back pressed with the close, or while the look back is still drawn after it, is the same way out: the
+           two together go no further than one. The move past `to` is refused before the router reads it, so the screen
+           before is never drawn */
+        letGo: history.block({
+          enableBeforeUnload: false,
+          blockerFn: ({ nextLocation }) => {
+            asked.refused = screenIndex(nextLocation) < asked.to;
+            return asked.refused;
+          },
+        }),
+      };
+      closing.current = asked;
       history.go(-(index + 1));
       return true;
     },

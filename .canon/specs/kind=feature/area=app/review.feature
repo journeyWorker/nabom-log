@@ -233,6 +233,17 @@ Feature: app review
     When 다시 해보기를 누른다
     Then 같은 사진을 다시 줄여 사진 칸에 붙일 수 있다
 
+  # canon: {"schema":1,"at":"2026-12-22T23:05:17Z","actor":{"agent_id":"ReviewClose","role":"implementer"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.23
+  Scenario: 닫기를 두 번 누르거나 닫으면서 뒤로가기를 눌러도 연 화면에서 멈춘다
+    Given 성장과 캘린더를 지나 온 하루 화면에서 돌아보기를 열어 감정 단계에 있다
+    When Esc나 ×를 두 번 누르거나 ×와 기기의 뒤로가기를 함께 누른다
+    Then 돌아보기를 연 하루 화면에서 멈추고 그 앞의 캘린더나 성장으로 가지 않는다
+
   # canon: {"schema":1,"at":"2026-12-22T23:48:35Z","actor":{"agent_id":"FaceFade","role":"implementer","session_id":"mood-face-fade"}}
   @subject:app
   @lane:behavior

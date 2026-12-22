@@ -85,8 +85,8 @@ const withLayers = <State extends object>(state: State, layers: ReadonlyArray<st
   return (layers.length === 0 ? rest : { ...rest, [KEY]: layers }) as State;
 };
 
-/** Where the screen the history is on stands: the entries of its layers over it are not counted. */
-const screenIndex = (location: HistoryLocation): number =>
+/** Where the screen of an entry stands in the history: the entries of its layers over it are not counted. */
+export const screenIndex = (location: HistoryLocation): number =>
   location.state.__TSR_index - layersAt(location).length;
 
 /** Whether a screen stands before this one in the history, past the entries of this screen's layers. */

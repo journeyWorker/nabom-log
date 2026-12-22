@@ -1,22 +1,30 @@
-import { createRouter } from "@tanstack/react-router";
+import { createRouter, type ParsedLocation } from "@tanstack/react-router";
 import { telemetry } from "~/shared/telemetry/index.ts";
 import { queryClient } from "./query-client.ts";
 import { RouteError } from "./route-error.tsx";
 import { restoresScroll } from "./scroll-restoration.ts";
 import { routeTree } from "../routeTree.gen.ts";
 
+/**
+ * The address of the screen that is drawn. It is not the router's `resolvedLocation`, which is the last move that ran to
+ * its end: the look back adds its steps' entries as it is first drawn, so the move that drew it is overtaken before its
+ * end and `resolvedLocation` still says the day for a while. Asked by that one, opening it started a second page
+ * transition over the first, and closing it in that while was a move from the day to the day, with no transition.
+ */
+let drawn: ParsedLocation | undefined;
+
 export const router = createRouter({
   routeTree,
   context: { queryClient },
   defaultPreload: "intent",
   defaultViewTransition: {
-    types: ({ fromLocation, toLocation, pathChanged }) => {
-      if (fromLocation === undefined) return false;
+    types: ({ toLocation }) => {
+      if (drawn === undefined) return false;
       // The calendar's visible month is driven by its own scrolling surface, not route navigation.
       const changedMonth =
         (toLocation.pathname === "/album" || toLocation.pathname === "/growth") &&
-        fromLocation.searchStr !== toLocation.searchStr;
-      if (!pathChanged && !changedMonth) return false;
+        drawn.searchStr !== toLocation.searchStr;
+      if (drawn.pathname === toLocation.pathname && !changedMonth) return false;
       document.documentElement.setAttribute("data-page-capture", "");
       return ["page"];
     },
@@ -32,7 +40,8 @@ export const router = createRouter({
 
 // This fires inside the transition update, between its old and new captures. The incoming page
 // must paint and receive input as live DOM, not as a view-transition snapshot.
-router.subscribe("onBeforeRouteMount", () => {
+router.subscribe("onBeforeRouteMount", ({ toLocation }) => {
+  drawn = toLocation;
   document.documentElement.removeAttribute("data-page-capture");
 });
 

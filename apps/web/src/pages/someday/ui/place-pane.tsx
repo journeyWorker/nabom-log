@@ -1,4 +1,5 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
+import { useRouter } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
   datedEntries,
@@ -13,6 +14,7 @@ import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { minutesNow } from "~/shared/lib/day/index.ts";
+import { holdScreen } from "~/shared/lib/history/index.ts";
 import { Button, ErrorState, PageShell, Skeleton, usePageBack } from "~/shared/ui/index.ts";
 import { useHeldItems } from "../model/use-held-items.ts";
 import { relationOf } from "../model/relation.ts";
@@ -57,6 +59,7 @@ function PlaceBody({
 }) {
   const held = useHeldItems(ids, parent, from);
   const put = usePutOnDay();
+  const router = useRouter();
   /* the to-dos are read once: one that is put leaves the list it was read from, and is still the one in hand */
   const [items, setItems] = useState<ReadonlyArray<PlanItem> | undefined>(undefined);
   if (items === undefined && held.status === "ready") setItems(held.items);
@@ -85,6 +88,8 @@ function PlaceBody({
   const putAt = async (span: Span | undefined): Promise<void> => {
     if (item === undefined || items === undefined || waiting) return;
     setWaiting(true);
+    /* asked before the write: after the last one the screen is left, but not one the person has gone to meanwhile */
+    const stayed = holdScreen(router.history);
     const at =
       span === undefined ? undefined : { start: toTime(span.start), end: toTime(span.end) };
     try {
@@ -94,8 +99,8 @@ function PlaceBody({
       }
       const id = await put.place(item, day, at, from !== undefined);
       if (id === undefined) return;
-      if (items.length > 1) advance();
-      else setPlaced({ id, day, span });
+      if (items.length === 1) setPlaced({ id, day, span });
+      else if (stayed()) advance();
     } finally {
       setWaiting(false);
     }

@@ -38,7 +38,9 @@ export function TodoPane({ pane }: { readonly pane: Exclude<Pane, { readonly kin
       );
     case "routine-new":
       return (
+        /* another name typed on the group's last line is another form: drawn anew, it opens with that name */
         <PageShell
+          key={name}
           title={m.routine_add()}
           fallback={{ to: "/someday" }}
           placement="side"

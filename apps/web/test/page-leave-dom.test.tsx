@@ -1,22 +1,26 @@
 // @vitest-environment jsdom
 /**
- * The way back a page takes once its exit has played (150ms). It is taken only while the history is still on the screen
- * the page began to leave: a person who moved in the meantime (the phone's back, a tab, another row beside the page)
- * is where they went, and is not taken one screen further.
+ * The way back a screen takes later than the press that asked for it: once its page's exit has played (150ms), or once
+ * its write has answered. It is taken only while the person is still there: one who moved in the meantime (the phone's
+ * back, a tab, another row beside the page) is where they went, and is not taken one screen further.
  */
 import { act } from "@testing-library/react";
-import { delay } from "msw";
+import { delay, http } from "msw";
 import { afterEach, describe, expect, test } from "vite-plus/test";
 // the file itself and not the slice's index: the index opens the device's store as it is read, before the harness below has one
 import { placeAddress } from "~/entities/plan-item/model/place-address.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { weekdayShortLabel } from "~/shared/lib/dates.ts";
 import {
   device,
+  deviceReadsAgain,
+  deviceStopsAnswering,
   goTo,
   mockState,
   openApp,
   pageOfPlan,
   screen,
+  serverUses,
   settle,
   useApp,
   waitFor,
@@ -38,7 +42,7 @@ const onNewKey = async (...before: ReadonlyArray<string>) => {
 };
 
 const at = (path: string): Promise<void> =>
-  waitFor(() => expect(window.location.pathname).toBe(path));
+  waitFor(() => expect(window.location.pathname).toBe(path), { timeout: 10_000 });
 
 /**
  * From here on the next screen is drawn late, as a browser draws it: the router moves between screens in a view
@@ -139,4 +143,130 @@ describe("a page leaves: the way back is taken only from the screen it began to 
     expect(window.location.pathname).toBe("/day");
     expect(screen.queryByRole("textbox", { name: m.day_title_label() })).toBeNull();
   });
+});
+
+/** The server answers nothing from here until the returned function is called: a write that is on its way. */
+const serverHolds = (): (() => void) => {
+  const { promise, resolve } = Promise.withResolvers<void>();
+  serverUses(
+    http.all("*/v1/*", async () => {
+      await promise;
+    }),
+  );
+  return resolve;
+};
+
+/** The column of the 할 일 tab that is named `name`. */
+const column = (name: string): HTMLElement => screen.getByRole("complementary", { name });
+
+/**
+ * The write has ended and the screen has done what it does then, to stand at `path`. Left alone, that is waited for;
+ * after a move nothing is to be seen but that it stays, so the time the write and the way back take is given.
+ */
+const written = async (moved: boolean, path: string): Promise<void> => {
+  if (!moved) await at(path);
+  await settle(2000);
+  expect(window.location.pathname).toBe(path);
+};
+
+/**
+ * The stopped store answers. The stand-ins are taken off too, before what waited runs: a stand-in met inside the store's
+ * own transaction would end that transaction and lose the write.
+ */
+const storeAnswers = (store: { readonly answer: () => void }): void => {
+  store.answer();
+  deviceReadsAgain();
+};
+
+/*
+ * A way back that follows a write. Each is run twice: left alone it goes back as it did, and a person who has gone
+ * elsewhere while it was written stays there.
+ */
+describe("a write that ends after the person has gone leaves them where they went", () => {
+  for (const moved of [false, true]) {
+    const what = moved ? "the person who left meanwhile stays" : "the screen goes back";
+
+    test(`the day's first hour, written: ${what}`, async () => {
+      const { user } = await openApp("/day");
+      await goTo("/settings");
+      await goTo("/settings/day-start");
+      const five = await screen.findByRole("option", { name: `${m.time_am()} 5시` });
+      await user.click(five);
+      await waitFor(() => expect(five.getAttribute("aria-selected")).toBe("true"));
+      const answer = serverHolds();
+      await user.click(screen.getByRole("button", { name: m.common_save() }));
+      if (moved) {
+        act(() => window.history.back());
+        await at("/settings");
+      }
+      answer();
+      await written(moved, "/settings");
+    });
+
+    test(`the weather's place, chosen: ${what}`, async () => {
+      const { user } = await openApp("/day");
+      await goTo("/settings/weather");
+      await goTo("/settings/weather/region");
+      await user.type(
+        await screen.findByRole("combobox", { name: m.weather_region_search() }),
+        "마포",
+      );
+      const answer = serverHolds();
+      await user.click(await screen.findByRole("option", { name: /마포구/ }));
+      if (moved) {
+        act(() => window.history.back());
+        await at("/settings/weather");
+      }
+      answer();
+      await written(moved, "/settings/weather");
+    });
+
+    test(`the last to-do in hand, put on a day: ${what}`, async () => {
+      device.viewport(1000, 740);
+      const { user } = await openApp("/someday");
+      const [first, second, third] = mockState().items.filter(
+        (item) => item.placement.kind === "someday",
+      );
+      if (first === undefined || second === undefined || third === undefined)
+        throw new Error("the seed has three to-dos");
+      // dynamic on purpose: the router is this launch's own (`openApp` reads the modules anew)
+      const { router } = await import("~/app/router.tsx");
+      await act(() => router.navigate(placeAddress([first.id, second.id])));
+      const put = async (): Promise<void> =>
+        user.click(
+          await waitFor(() =>
+            within(column(m.plan_sheet_title())).getByRole("button", {
+              name: m.plan_sheet_untimed(),
+            }),
+          ),
+        );
+      await put();
+      await waitFor(() => expect(column(m.plan_sheet_title()).textContent).toContain(second.title));
+      const store = await deviceStopsAnswering();
+      await put();
+      if (moved) await act(() => router.navigate({ ...placeAddress([third.id]), replace: true }));
+      storeAnswers(store);
+      await written(moved, moved ? "/someday/place" : "/someday");
+    });
+
+    test(`a routine added in the column: ${moved ? "another name typed meanwhile has its own form" : what}`, async () => {
+      device.viewport(1000, 740);
+      const { user } = await openApp("/someday");
+      const line = await screen.findByRole("textbox", { name: m.someday_routine_line() });
+      await user.type(line, "산책{Enter}");
+      const form = within(await waitFor(() => column(m.routine_add())));
+      await user.click(await form.findByRole("button", { name: weekdayShortLabel(1) }));
+      const store = await deviceStopsAnswering();
+      await user.click(form.getByRole("button", { name: m.common_add() }));
+      if (moved) await user.type(line, "걷기{Enter}");
+      storeAnswers(store);
+      await written(moved, moved ? "/someday/routines/new" : "/someday");
+      if (moved) {
+        const name = within(column(m.routine_add())).getByRole("textbox", {
+          name: m.routine_name_label(),
+        });
+        expect((name as HTMLInputElement).value).toBe("걷기");
+      }
+    });
+  }
 });

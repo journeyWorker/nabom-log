@@ -9,6 +9,7 @@ import { RoutineForm, type RoutineMonthSlot } from "./routine-form.tsx";
 /**
  * The body of a page that adds a routine (its name, color and weekdays), in a `PageShell`: the page of `/routines/new`
  * and the column of the 할 일 tab (`name`: a name typed on the 루틴 group's last line, which the form opens with). Saving puts it last in the list and goes back to where the page was opened from.
+ * A name is read as the form opens: a host that can be handed another one draws it anew (the column, keyed by it).
  */
 export function RoutineAddPanel({
   name,

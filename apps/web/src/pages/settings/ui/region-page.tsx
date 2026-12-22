@@ -3,6 +3,7 @@ import { useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { RegionList, useHomeRegion } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { holdScreen } from "~/shared/lib/history/index.ts";
 import { Alert, AppBar } from "~/shared/ui/index.ts";
 
 /** Choosing the city, county or district the weather is read for. A choice saves and goes back to where the screen was opened from. */
@@ -29,12 +30,14 @@ export function RegionPage() {
           selected={region?.code}
           disabled={pending}
           onChoose={(code) => {
+            /* the server answers later: the way back is taken then only if the person has not gone elsewhere meanwhile */
+            const stayed = holdScreen(router.history);
             setPending(true);
             setFailed(false);
             void choose(code).then((saved) => {
               setPending(false);
-              if (saved) leave();
-              else setFailed(true);
+              if (!saved) setFailed(true);
+              else if (stayed()) leave();
             });
           }}
         />

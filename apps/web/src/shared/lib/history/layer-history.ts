@@ -95,12 +95,32 @@ export function screenBefore(history: RouterHistory): boolean {
 }
 
 /**
- * Which screen the history is on: the same on the screen's own entry and on the entries of its layers, another after
- * any move to a screen (on, back, or another address in this one's place). What is to be done to a screen later, after
- * an exit has played, is done only while this is what it was.
+ * Which screen a location is on: the same on the screen's own entry and on the entries of its layers, another after any
+ * move to a screen (on, back, or another address in this one's place).
  */
-export function screenAt(history: RouterHistory): string {
-  return `${screenIndex(history.location)} ${history.location.href}`;
+const screenOf = (location: HistoryLocation): string => `${screenIndex(location)} ${location.href}`;
+
+/**
+ * For what is done to a screen later than the press that asks for it: the way back once its page's exit has played, or
+ * once its write has answered. Called at the press, it returns the question to ask then, once: whether the person has
+ * stayed. They have not when the history has been on another screen since (the phone's back, a tab, another row), even
+ * if they are at the same address again; going back then would take them from where they went. It is the history that is
+ * watched and not the part that asked, which may be drawn anew while they stay (the screens when the day's first hour
+ * changes).
+ */
+export function holdScreen(history: RouterHistory): () => boolean {
+  const held = screenOf(history.location);
+  let stayed = true;
+  /* over at the first move, or when asked */
+  const stop = history.subscribe(({ location }) => {
+    if (screenOf(location) === held) return;
+    stayed = false;
+    stop();
+  });
+  return () => {
+    stop();
+    return stayed;
+  };
 }
 
 /**

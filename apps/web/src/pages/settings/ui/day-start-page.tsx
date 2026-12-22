@@ -4,6 +4,7 @@ import { useState } from "react";
 import { hourName } from "~/entities/plan-item/index.ts";
 import { useChosenDayStart } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { holdScreen } from "~/shared/lib/history/index.ts";
 import { Alert, AppBar, Button, Card, TimeColumn, TimeColumns } from "~/shared/ui/index.ts";
 
 /** The hours a day can begin at: from midnight to eleven in the morning, the way a day is said to begin (D65). */
@@ -29,15 +30,16 @@ export function DayStartPage() {
     canGoBack ? router.history.back() : void router.navigate({ to: "/settings", replace: true });
   const save = (): void => {
     if (chosen === hour) return leave();
+    /* the server answers later: the way back is taken then only if the person has not gone elsewhere meanwhile */
+    const stayed = holdScreen(router.history);
     setPending(true);
     setFailed(false);
     void choose(chosen).then((saved) => {
       setPending(false);
-      if (saved) leave();
-      else {
+      if (!saved) {
         setFailed(true);
         setChosen(hour);
-      }
+      } else if (stayed()) leave();
     });
   };
   return (

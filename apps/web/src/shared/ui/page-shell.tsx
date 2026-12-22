@@ -11,7 +11,7 @@ import {
   useWindowClass,
   useWindowHeight,
 } from "../lib/window/index.ts";
-import { screenAt, useBackTo } from "../lib/history/index.ts";
+import { holdScreen, useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
 import { DURATIONS, EASES, useReducedMotion } from "./motion/index.ts";
@@ -210,9 +210,9 @@ export function PageShell({
   const inline = placement === "side" && columns >= 2;
   /* a page beside the screen's own is not the window's main one: it is what that is about. The element stays the same when the window folds or unfolds, so what was typed in it is kept: only its role changes */
   const Page = placement === "side" ? "div" : "main";
-  /* the screen the page was on when it began to leave (`screenAt`); none while it stays */
-  const [leftFrom, setLeftFrom] = useState<string>();
-  const leaving = leftFrom !== undefined;
+  /* set when the page began to leave: whether the person has stayed since (`holdScreen`); none while it stays */
+  const [left, setLeft] = useState<{ readonly stayed: () => boolean }>();
+  const leaving = left !== undefined;
   const page = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState<HTMLElement | null>(null);
@@ -220,17 +220,16 @@ export function PageShell({
 
   const leave = (): boolean => {
     if (ask.current?.() === true || beforeLeave?.() === true) return false;
-    const here = screenAt(router.history);
-    setLeftFrom((from) => from ?? here);
+    const stayed = holdScreen(router.history);
+    setLeft((was) => was ?? { stayed });
     return true;
   };
 
-  /* the exit has played: the way back is taken only while the history is still on the screen it began to leave. A person
-     who has moved since (the phone's back, a tab, another row) is where they went; a page that is still there after it
-     (one in a column, drawn over the next row) comes back */
+  /* the exit has played: the way back is taken only if the person has stayed. One who has moved since is where they
+     went; a page that is still drawn after it comes back */
   const gone = (): void => {
-    if (screenAt(router.history) === leftFrom) back();
-    else if (present) setLeftFrom(undefined);
+    if (left?.stayed() === true) back();
+    else if (present) setLeft(undefined);
   };
 
   /* A page taking over the window restores its opener; a side page does not trap focus. */

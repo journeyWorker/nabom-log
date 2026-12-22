@@ -5,12 +5,13 @@
  * back, a tab, another row beside the page) is where they went, and is not taken one screen further.
  */
 import { act } from "@testing-library/react";
-import { delay, http } from "msw";
-import { afterEach, describe, expect, test } from "vite-plus/test";
+import { http } from "msw";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 // the file itself and not the slice's index: the index opens the device's store as it is read, before the harness below has one
 import { placeAddress } from "~/entities/plan-item/model/place-address.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { weekdayShortLabel } from "~/shared/lib/dates.ts";
+import type * as PageSlide from "~/shared/ui/motion/page-slide.ts";
 import {
   device,
   deviceReadsAgain,
@@ -27,6 +28,21 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
+
+/** While `held`, the end of a page's exit animation does nothing: `end` is the leaving page's latest callback. */
+const exit = vi.hoisted((): { held: boolean; end: (() => void) | undefined } => ({
+  held: false,
+  end: undefined,
+}));
+
+vi.mock("~/shared/ui/motion/page-slide.ts", async (original) => {
+  const real = await original<typeof PageSlide>();
+  const usePageSlide: typeof PageSlide.usePageSlide = (inline, reduce, leaving, onLeft) => {
+    if (exit.held && leaving) exit.end = onLeft;
+    return real.usePageSlide(inline, reduce, leaving, exit.held ? () => {} : onLeft);
+  };
+  return { usePageSlide };
+});
 
 useApp();
 
@@ -46,22 +62,50 @@ const at = (path: string): Promise<void> =>
   waitFor(() => expect(window.location.pathname).toBe(path), { timeout: 10_000 });
 
 /**
+ * From here on a leaving page's exit ends when the test says and not 150ms after the press, so what the test does in
+ * between is in between on any machine. The returned function ends it and says which moves of the history that asked for.
+ */
+const holdExit = async (): Promise<() => ReadonlyArray<string>> => {
+  // dynamic on purpose: this launch's router
+  const { router } = await import("~/app/router.tsx");
+  exit.held = true;
+  return () => {
+    const end = exit.end;
+    if (end === undefined) throw new Error("no page is leaving");
+    // the two moves of a way back: back, or the fallback in the page's place
+    const back = vi.spyOn(router.history, "back");
+    const replace = vi.spyOn(router.history, "replace");
+    act(() => end());
+    const moves = [
+      ...back.mock.calls.map(() => "back"),
+      ...replace.mock.calls.map(() => "replace"),
+    ];
+    back.mockRestore();
+    replace.mockRestore();
+    return moves;
+  };
+};
+
+/**
  * From here on the next screen is drawn late, as a browser draws it: the router moves between screens in a view
  * transition, whose update runs once the old screen is captured, so the page that is left is still there a while. jsdom
- * has no view transition and draws at once.
+ * has no view transition and draws at once. Here it is drawn when the returned function is called.
  */
-const drawsLate = (): void => {
+const drawsLate = (): (() => void) => {
+  const { promise, resolve } = Promise.withResolvers<void>();
   Object.defineProperty(document, "startViewTransition", {
     configurable: true,
     value: (asked: (() => Promise<void>) | { readonly update: () => Promise<void> }) => {
-      // longer than a page's exit (150ms): the exit ends with the page still drawn
-      const drawn = delay(400).then(typeof asked === "function" ? asked : asked.update);
+      const drawn = promise.then(typeof asked === "function" ? asked : asked.update);
       return { ready: drawn, finished: drawn, updateCallbackDone: drawn, skipTransition: () => {} };
     },
   });
+  return resolve;
 };
 
 afterEach(() => {
+  exit.held = false;
+  exit.end = undefined;
   Reflect.deleteProperty(document, "startViewTransition");
 });
 
@@ -80,22 +124,38 @@ describe("a page leaves: the way back is taken only from the screen it began to 
 
   test("the phone's back while the page leaves goes back one screen, not two", async () => {
     const { user } = await onNewKey("/settings", "/settings/tokens");
-    drawsLate();
+    const draw = drawsLate();
+    const exitEnds = await holdExit();
     await user.click(screen.getByRole("button", { name: m.common_back() }));
     act(() => window.history.back());
     await at("/settings/tokens");
-    await settle(800);
+    expect(exitEnds()).toEqual([]);
+    await act(async () => draw());
     expect(window.location.pathname).toBe("/settings/tokens");
   });
 
   test("a screen gone to while the page leaves stays, with a screen before the page and without", async () => {
     for (const before of [["/settings/tokens"], []]) {
+      exit.held = false;
+      exit.end = undefined;
       Reflect.deleteProperty(document, "startViewTransition");
       const { user } = await onNewKey(...before);
-      drawsLate();
+      const draw = drawsLate();
+      const exitEnds = await holdExit();
       await user.click(screen.getByRole("button", { name: m.common_back() }));
-      await goTo("/growth");
-      await settle(800);
+      // not waited for: it is over once the screen is drawn
+      // dynamic on purpose: this launch's router
+      const { router } = await import("~/app/router.tsx");
+      let going: Promise<void> | undefined;
+      act(() => {
+        going = router.navigate({ to: "/growth" });
+      });
+      await at("/growth");
+      expect(exitEnds()).toEqual([]);
+      await act(async () => {
+        draw();
+        await going;
+      });
       expect(window.location.pathname).toBe("/growth");
     }
   });
@@ -113,15 +173,18 @@ describe("a page leaves: the way back is taken only from the screen it began to 
       within(column()).getByRole("button", { name: m.common_close() }),
     );
     await settle();
+    const exitEnds = await holdExit();
     act(() => close.click());
+    // the body of the column, which starts out
+    const body = () => column().querySelector("header")?.nextElementSibling as HTMLElement;
+    await waitFor(() => expect(body().style.transform).toContain("100%"));
     // the other row's `날짜에 놓기`: its place takes this one's, as the list opens it
     await act(() => router.navigate({ ...placeAddress([second.id]), replace: true }));
-    await settle();
+    expect(exitEnds()).toEqual([]);
     expect(window.location.pathname).toBe("/someday/place");
     expect(decodeURIComponent(window.location.search)).toContain(second.id);
     // the body that had started out is in the column again
-    const body = column().querySelector("header")?.nextElementSibling as HTMLElement;
-    await waitFor(() => expect(body.style.transform).not.toContain("100%"));
+    await waitFor(() => expect(body().style.transform).not.toContain("100%"));
   });
 
   test("a plan saved goes back to the day it was opened from", async () => {

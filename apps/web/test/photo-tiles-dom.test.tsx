@@ -5,7 +5,8 @@
  */
 import { goOffline, openApp, settle, useApp, waitFor } from "./support/dom.tsx";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
+import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { afterEach, expect, vi } from "vite-plus/test";
 import { scenario } from "./support/day-world.ts";
@@ -113,6 +114,78 @@ scenario(
     expect(view.container.querySelector("img")).toBeNull();
     // a place held for it, not a picture that failed to open
     expect(view.container.querySelector("[role=img]")).toBeNull();
+    view.unmount();
+    await settle(100);
+  },
+);
+
+scenario(
+  "app.photo.04",
+  "올라간 사진의 타일은 서버의 그림이 올 때까지 보이던 그림을 그대로 보이고, 다른 사진의 타일이 되면 옛 그림을 남기지 않는다",
+  async () => {
+    goOffline();
+    const { queryClient } = await import("~/app/query-client.ts");
+    await openApp("/settings");
+    const { deviceStore } = await import("~/shared/outbox/db.ts");
+    const { enqueueReducedPhoto } = await import("~/shared/outbox/outbox.ts");
+    const { PhotoThumb } = await import("~/entities/day-record/index.ts");
+    const store = deviceStore(SEED_OWNER);
+    const day = todayOf();
+    const image = jpeg(2000);
+    const original = {
+      id: "pht_1",
+      input: { id: "pht_1", day, today: day },
+      file: { data: await image.arrayBuffer(), type: image.type },
+    };
+    await store.photoIntake.add(original);
+    await enqueueReducedPhoto(store, SEED_OWNER, original, { image, thumbnail: jpeg(500) }, 5000);
+    URL.createObjectURL = vi.fn(() => "blob:from-device");
+    URL.revokeObjectURL = vi.fn();
+    const tile = (photoId: string, waiting: boolean) => (
+      <QueryClientProvider client={queryClient}>
+        <PhotoThumb photoId={photoId} size="fill" waiting={waiting} />
+      </QueryClientProvider>
+    );
+    const view = render(tile("pht_1", true));
+    const picture = () => view.container.querySelector("img");
+    await waitFor(() => expect(picture()?.getAttribute("src")).toBe("blob:from-device"));
+    fireEvent.load(picture() as HTMLImageElement);
+    await waitFor(() => expect(picture()?.classList).toContain("opacity-100"));
+    const drawn = picture();
+
+    // the server's picture takes its time
+    const served = Promise.withResolvers<void>();
+    vi.spyOn(HTMLImageElement.prototype, "decode").mockImplementation(function (
+      this: HTMLImageElement,
+    ) {
+      return this.src.includes("/v1/photos/") ? served.promise : Promise.resolve();
+    });
+
+    // it has gone up: until the server's picture has come, the tile is as it was (no other address, not blanked)
+    view.rerender(tile("pht_1", false));
+    await settle(50);
+    expect(picture()).toBe(drawn);
+    expect(picture()?.getAttribute("src")).toBe("blob:from-device");
+    expect(picture()?.classList).not.toContain("opacity-0");
+
+    served.resolve();
+    await waitFor(() =>
+      expect(picture()?.getAttribute("src")).toContain("/v1/photos/pht_1/thumbnail"),
+    );
+    expect(picture()).toBe(drawn);
+    expect(picture()?.classList).not.toContain("opacity-0");
+
+    // another photo: nothing of the one before is left to be seen
+    view.rerender(tile("pht_2", false));
+    expect(picture()).not.toBe(drawn);
+    expect(picture()?.classList).toContain("opacity-0");
+
+    // the server's picture that cannot be opened is said so (the device here has no connection)
+    view.rerender(tile("pht_1", false));
+    fireEvent.error(picture() as HTMLImageElement);
+    await waitFor(() =>
+      expect(view.getByRole("img", { name: m.record_photo_offline() })).toBeDefined(),
+    );
     view.unmount();
     await settle(100);
   },

@@ -1,5 +1,5 @@
 import { Fade, ImageFade } from "~/shared/ui/motion/index.ts";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { photoFileUrl } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
@@ -25,6 +25,8 @@ interface Unread {
  * a new element: the browser does not ask again for one that failed. `size` is a circle-sized
  * square from the list of sizes, `fill` for the width of what holds it, or `natural` for the big picture as large as
  * what holds it lets it be, with the small one under it until the big one has come (the way a picture comes in steps).
+ * When a waiting photo has gone up, the picture from the device stays until the server's has come; another photo has
+ * elements of its own, so nothing of the one before stays.
  */
 export function PhotoThumb({
   photoId,
@@ -90,13 +92,13 @@ export function PhotoThumb({
             )}
           </span>
         ) : (
-          <>
+          /* no `decoding="async"` on either: it would let the frame that changes the picture be painted with neither */
+          <Fragment key={photoId}>
             {under !== undefined && (
               <ImageFade
                 src={under}
                 alt=""
                 aria-hidden
-                decoding="async"
                 draggable={false}
                 className="absolute inset-0 size-full object-contain"
               />
@@ -105,7 +107,6 @@ export function PhotoThumb({
               src={src}
               alt={alt ?? ""}
               loading={size === "natural" ? "eager" : "lazy"}
-              decoding="async"
               draggable={false}
               onLoad={() => setUnread(undefined)}
               onError={() => setUnread({ src, offline: !navigator.onLine, returns })}
@@ -114,7 +115,7 @@ export function PhotoThumb({
                 size === "natural" ? "absolute inset-0 object-contain" : "object-cover",
               )}
             />
-          </>
+          </Fragment>
         )}
       </Fade>
     </span>

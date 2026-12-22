@@ -52,7 +52,7 @@ for (const { command } of RUNS) {
 }
 
 const recorded = spawnSync(
-  "canon",
+  join(ROOT, "node_modules/.bin/canon"),
   [
     "evidence",
     "add-all",

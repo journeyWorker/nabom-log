@@ -17,6 +17,7 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
+import { watchPlace } from "./support/flicker.ts";
 
 useApp();
 
@@ -203,10 +204,15 @@ scenario(
     await screen.findByRole("navigation", { name: m.common_tab_bar() });
     expect(litTabs()).toEqual([m.common_tab_todo()]);
     expect(nav().style.opacity).toBe("1");
+    // watched from before the turn: a starved process can be past the 200ms by the time it is asked how clear the bar is
+    const bar = watchPlace(
+      () => document.querySelector("nav:not([data-side-nav])"),
+      (element) => (element as HTMLElement).style.opacity,
+    );
     await act(async () => device.viewport(768, 1024));
     expect(nav().className).toContain("fixed inset-x-0 bottom-0");
-    expect(Number(nav().style.opacity)).toBeLessThan(1);
     await waitFor(() => expect(nav().style.opacity).toBe("1"));
+    expect(bar.looks().slice(0, 2)).toEqual([null, "0"]);
     expect(litTabs()).toEqual([m.common_tab_todo()]);
     expect(window.location.pathname).toBe("/someday");
   },

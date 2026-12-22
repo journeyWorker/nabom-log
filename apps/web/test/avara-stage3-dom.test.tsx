@@ -189,6 +189,8 @@ describe("app.design.84: a day of five photos is counted five from the first fra
     const pile = await screen.findByRole("button", {
       name: m.growth_moments_photos({ date: formatShortWeekday(FIVE) }),
     });
+    /* the tag on the pile says what the two are */
+    expect(pile.textContent).toContain("+2장");
     /* the day's photos answer late: what the viewer draws before is watched */
     serverTakesTime(1500);
     await user.click(pile);

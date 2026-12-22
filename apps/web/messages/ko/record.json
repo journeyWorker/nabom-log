@@ -38,6 +38,7 @@
   "record_photo_prev": "이전 사진",
   "record_photo_next": "다음 사진",
   "record_photo_position": "{total}장 중 {n}번째",
+  "record_photo_more": "+{count}장",
   "record_photo_reducing": "사진 줄이는 중",
   "record_photo_uploading": "올리는 중",
   "record_photo_not_up": "못 올렸어요",

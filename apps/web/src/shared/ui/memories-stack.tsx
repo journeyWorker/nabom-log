@@ -1,5 +1,6 @@
 import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
+import { m } from "../i18n/index.ts";
 import { cn } from "../lib/classes/index.ts";
 import { Pressable } from "./button.tsx";
 import { SPRINGS } from "./motion/tokens.ts";
@@ -75,7 +76,7 @@ export function MemoriesStack({
           aria-hidden
           className="tabular absolute right-2 bottom-2 rounded-full bg-card px-2 py-0.5 text-caption font-bold text-foreground shadow-raised"
         >
-          +{more}
+          {m.record_photo_more({ count: more })}
         </span>
       )}
     </motion.span>

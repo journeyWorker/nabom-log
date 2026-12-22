@@ -27,7 +27,7 @@ const SLOT = "slot:";
  * and goes in 150ms, as the day does over the calendar; the photo stays drawn while the layer leaves. `떼기` takes the
  * photo shown off the day with no question; the screen offers 되돌리기.
  *
- * `total` is how many photos the day has when that is known before they are all read (the album's card says `+2`): the
+ * `total` is how many photos the day has when that is known before they are all read (the album's card says `+2장`): the
  * viewer counts them all from the first frame (`1 / 5`, five dots, five thumbnails), and a place whose photo has not come
  * yet is a frame of the same size that waits, so nothing changes its number when the read answers (D40).
  */

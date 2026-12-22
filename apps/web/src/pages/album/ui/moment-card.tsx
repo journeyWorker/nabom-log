@@ -7,7 +7,7 @@ import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
 
 /**
  * A day with a photo or a diary, one brick of the album's wall (a `Card` on the tile face): the day's photos as a pile
- * (Avara's `memories-card`, the first in front and the next two tilted behind it, `+2` for the rest), and under it the
+ * (Avara's `memories-card`, the first in front and the next two tilted behind it, `+2장` for the rest), and under it the
  * date, its top mood and the first two lines of the diary (or the day's line when it has no diary). The pile opens the
  * photos large (`onView`, the first one shown); the words open the day's page. Even a day with just words can add photos.
  */

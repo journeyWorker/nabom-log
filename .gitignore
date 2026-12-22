@@ -46,3 +46,5 @@ apps/web/project.inlang/cache/
 # TanStack Router's scratch files -- local, never committed.
 apps/web/.tanstack/
 .deploy-bookmarks.log
+# canon's crash-safe migration journal and pre-migration backups -- local, never committed.
+.canon/migrate/

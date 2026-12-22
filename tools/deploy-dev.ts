@@ -10,7 +10,8 @@
  * in `.deploy-bookmarks.log` (`lib/deploy-guards.ts`); it does not start when it cannot read it, and it does not deploy
  * while a migration is still waiting.
  *
- * Rollback of a bad deploy, data untouched (NOT YET TRIED): the command printed before the deploy.
+ * Rollback of a bad deploy, data untouched: the command printed before the deploy (tried on this Worker, back and forward
+ * again, 2026-12-22).
  */
 import { resolve } from "node:path";
 import { personalCf } from "./lib/cf-profile.ts";

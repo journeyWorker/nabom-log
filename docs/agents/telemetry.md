@@ -89,5 +89,5 @@ dev Worker의 웹 빌드도 PostHog에 보낸다. 같은 프로젝트에서 `is_
 
 - 로그 목적지(`posthog-logs`)로 로그가 실제로 들어오는지는 보지 못했다.
 - Workers Observability의 쿼리 빌더에서 JSON 로그의 필드 이름이 어떻게 보이는지(접두사가 붙는지)는 배포 뒤에 확인한다. 위 조회 예는 필드 이름이 줄의 키 그대로라고 가정한다.
-- `cf observability tail`이 내보내는 이벤트의 모양(`source`, `$workers.cpuTimeMs`)은 Cloudflare 문서에서 읽었다. 배포한 Worker에서 받아 보지는 않았다. 위 명령과 `tools/perf/tail-*.py`가 이 모양에 기댄다.
+- `cf observability tail`이 내보내는 이벤트의 모양(`source`, `$workers.cpuTimeMs`)은 dev Worker의 요청과 cron에서 받아 보았다(2026-12-22). 운영 Worker에서는 아직 받아 보지 않았다. 위 명령과 `tools/perf/tail-*.py`가 이 모양에 기댄다.
 - 서버 예외의 `$exception`이 PostHog Error tracking에서 스택 줄(minify된 번들의 위치)을 어떻게 보여 주는지는 보지 못했다.

@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { liveVersionIn } from "../lib/deploy-guards.ts";
+import { liveVersionIn, waitingIn } from "../lib/deploy-guards.ts";
 
 const deployed = (...deployments: ReadonlyArray<Readonly<Record<string, number>>>): string =>
   JSON.stringify({
@@ -22,4 +22,10 @@ test.each([
   ["the traffic is split", deployed({ a: 60, b: 40 }), /split \(a 60%, b 40%\)/],
 ])("a deploy has no version to go back to when %s", (_, printed, why) => {
   expect(liveVersionIn(printed)).toEqual({ refused: expect.stringMatching(why) });
+});
+
+test("what is not cf's list of waiting migrations is not read as none waiting", () => {
+  expect(waitingIn("Aborted.")).toBeUndefined();
+  expect(waitingIn('{"Name":"0001"}')).toBeUndefined();
+  expect(waitingIn("[]")).toEqual([]);
 });

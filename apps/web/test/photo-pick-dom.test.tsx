@@ -331,6 +331,29 @@ test("app.photo.09: a failed photo leaves its peers attached and only it is sent
   expect(takes.at(-1)).toBe(failed);
 });
 
+test("app.photo.09: a photo that failed says on its tile that it did not go up while the one beside it is still going up", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  const release = Promise.withResolvers<void>();
+  let failed: string | undefined;
+  try {
+    await pickOnDiary([picture("a.jpg"), picture("b.jpg")], () => {
+      serverUses(
+        http.post("*/v1/photos", async ({ request }) => {
+          const id = photoIdIn(await request.text());
+          failed ??= id;
+          if (id === failed) return new HttpResponse("bad gateway", { status: 500 });
+          await release.promise;
+          return ok({ id });
+        }),
+      );
+    });
+    expect(await screen.findByText(m.record_photo_not_up())).toBeTruthy();
+    expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+  } finally {
+    release.resolve();
+  }
+});
+
 test("app.photo.10: reopening the app restores waiting photos only for the account that picked them", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
   const url = `/day/${todayOf()}/review`;

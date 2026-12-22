@@ -40,6 +40,7 @@
   "record_photo_position": "{total}장 중 {n}번째",
   "record_photo_reducing": "사진 줄이는 중",
   "record_photo_uploading": "올리는 중",
+  "record_photo_not_up": "못 올렸어요",
   "record_photo_load_failed": "사진을 열지 못했어요",
   "record_photo_offline": "연결되면 보여요",
   "record_photo_reduce_failed": "사진 {count}장을 못 올렸어요.",

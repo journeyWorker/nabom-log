@@ -4,7 +4,12 @@ import { photoForm } from "../api/files.ts";
 import { PHOTO_UPLOAD_PATH } from "../api/operations-record.ts";
 import { reportPhotoFailure } from "../telemetry/index.ts";
 import { openStoreOf, type PhotoRow } from "./db.ts";
-import { clearUploadFailed, noteProgress, noteUploadFailed } from "./photo-progress.ts";
+import {
+  clearProgress,
+  clearUploadFailed,
+  noteProgress,
+  noteUploadFailed,
+} from "./photo-progress.ts";
 import { photoBlob } from "./photos.ts";
 
 // Keep the ring shy of full until the server has also applied the attach.
@@ -26,6 +31,8 @@ export const transferPhoto = async (photo: PhotoRow): Promise<void> => {
     );
     clearUploadFailed(photo.id);
   } catch (error) {
+    // it is not being sent any more, though the photos sent beside it may still be
+    clearProgress(photo.id);
     if (openStoreOf(photo.owner) === undefined) throw error;
     reportPhotoFailure(error);
     if (

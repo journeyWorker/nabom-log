@@ -1,0 +1,82 @@
+/**
+ * What a deploy makes sure of on the account: before it changes anything, which version of the Worker to go back to; before
+ * it puts the new one up, that no migration is left waiting.
+ */
+import { appendFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { Option, Schema } from "effect";
+import type { PersonalCf } from "./cf-profile.ts";
+import { pendingMigrationCommands, type Database } from "./d1.ts";
+import { ROOT } from "./run.ts";
+
+/** What `cf workers deployments list` prints: the first deployment is the one that takes the traffic now. */
+const Deployments = Schema.fromJsonString(
+  Schema.Struct({
+    deployments: Schema.Array(
+      Schema.Struct({
+        versions: Schema.Array(
+          Schema.Struct({ version_id: Schema.NonEmptyString, percentage: Schema.Number }),
+        ),
+      }),
+    ),
+  }),
+);
+
+/** What `cf d1 migrations list` prints: the migrations the database has not taken. */
+const Waiting = Schema.fromJsonString(Schema.Array(Schema.Struct({ Name: Schema.String })));
+
+/** The names in what `cf d1 migrations list` printed; nothing when that is not its list. */
+export const waitingIn = (printed: string): ReadonlyArray<string> | undefined =>
+  Option.getOrUndefined(Schema.decodeUnknownOption(Waiting)(printed))?.map(({ Name }) => Name);
+
+const stop: (why: string) => never = (why) => {
+  console.error(why);
+  process.exit(1);
+};
+
+/**
+ * Reads the version of `worker` that takes all the traffic, keeps it in `.deploy-bookmarks.log` (with the D1 `bookmark`,
+ * where the deploy takes one) next to the command that gives it all the traffic again, and prints the same. A deploy that
+ * cannot name that version does not start: it was not read, there is none, or the traffic is split between several.
+ */
+export const keepWayBack = (
+  cf: PersonalCf,
+  who: string,
+  worker: string,
+  bookmark?: string,
+): void => {
+  const printed = cf.read(["workers", "deployments", "list", "--worker", worker]);
+  const refused = `${who} stops before it changes anything:`;
+  const listed = Schema.decodeUnknownOption(Deployments)(printed);
+  if (Option.isNone(listed))
+    stop(`${refused} the version of ${worker} that runs now was not read\n${printed}`);
+  const serving =
+    listed.value.deployments[0]?.versions.filter(({ percentage }) => percentage > 0) ?? [];
+  const [live, ...others] = serving;
+  if (live === undefined) stop(`${refused} ${worker} has no version that takes traffic`);
+  if (others.length > 0)
+    stop(
+      `${refused} the traffic of ${worker} is split (${serving.map((v) => `${v.version_id} ${v.percentage}%`).join(", ")}): give one version all of it first`,
+    );
+
+  const versions = JSON.stringify([{ version_id: live.version_id, percentage: 100 }]);
+  const kept = `${new Date().toISOString()} ${worker} version ${live.version_id}${bookmark === undefined ? "" : ` ${bookmark}`}
+  back: node_modules/.bin/cf workers deployments create --worker ${worker} --strategy percentage --versions '${versions}' --profile personal
+`;
+  appendFileSync(resolve(ROOT, ".deploy-bookmarks.log"), kept);
+  console.log(`before this deploy (kept in .deploy-bookmarks.log):\n${kept}`);
+};
+
+/** `cf d1 migrations apply` ends with 0 also when its question is answered no: nothing is deployed while a migration waits. */
+export const refuseWaitingMigrations = (cf: PersonalCf, who: string, database: Database): void => {
+  for (const command of pendingMigrationCommands(database)) {
+    const printed = cf.read(command);
+    const waiting = waitingIn(printed);
+    if (waiting === undefined)
+      stop(
+        `${who} does not deploy: the waiting migrations of ${database.name} were not read\n${printed}`,
+      );
+    if (waiting.length > 0)
+      stop(`${who} does not deploy: ${database.name} has not taken ${waiting.join(", ")}`);
+  }
+};

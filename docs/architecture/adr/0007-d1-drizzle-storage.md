@@ -55,6 +55,7 @@ journey의 조건은 "db가 확실하지 않으면"이다. 불확실이 로컬�
 
 12. **용량 추정은 구조의 제한이 아니다.** 사람당 연 약 70 MB(index와 projection 포함 추정)다. 2명이면 무료 500 MB에 약 3.5년, 10명이면 첫 해에 무료 한도를 넘어 Workers Paid가 필요하고, 100명이면 DB 하나의 10 GB에 1–2년이다. 그때 저장을 사람별로 나눈다(아래 버린 옵션의 조건).
 13. **migration.** `drizzle-kit generate`만 쓴다. trigger 같은 사용자 SQL은 `generate --custom`이다. `push`를 쓰지 않는다. 적용된 migration을 고치지 않는다. 더하기만 한다(표와 열 추가). 적용은 `wrangler d1 migrations apply`다.
+    - **갱신(2026-12-22).** 배포와 build를 `cf`로 옮기고 wrangler를 뺐다([0001](0001-layers-and-lint.md) 결정 8의 갱신). 원격 적용은 `cf d1 migrations apply`다. 명령의 인자는 `tools/lib/d1.ts` 한 곳에 있고, 배포 script는 적용한 뒤 `cf d1 migrations list`가 빈 목록일 때만 배포한다(`tools/lib/deploy-guards.ts`). 이 ADR의 다른 `wrangler` 서술은 그 전의 것이다.
 14. **배포에서는 in-memory adapter를 거절한다.** profile T1의 뜻이다([0012](0012-durable-execution.md)).
 
 B안: Neon(Postgres) + Hyperdrive. 수치는 비공개 자료 `05-platform-and-sync` 1.2–1.3이 Neon과 Cloudflare의 문서에서 확인했다. 이 세션에서 다시 읽지 않았다.

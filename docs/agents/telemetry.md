@@ -83,7 +83,7 @@ PostHog에서는:
 
 dev Worker의 웹 빌드도 PostHog에 보낸다. 같은 프로젝트에서 `is_dev = true`로 거른다(별도 프로젝트는 만들지 않았다). 로컬 개발 서버(`vp dev`)와 테스트는 보내지 않는다.
 
-롤백: 프록시는 앞 버전에 트래픽을 다시 100% 주거나(`tools/deploy-track.ts`의 머리 주석에 명령이 있다) Worker를 지워서 끈다(앱은 이벤트만 잃고 그대로 돈다). 운영 Worker의 PostHog 로그 전송은 `apps/api/cloudflare.config.ts`의 `logs.destinations`를 지우고 배포한다.
+롤백: 프록시는 앞 버전에 트래픽을 다시 100% 주거나(`bun run deploy:track`이 올리기 전에 그 명령을 출력하고 `.deploy-bookmarks.log`에 적는다) Worker를 지워서 끈다(앱은 이벤트만 잃고 그대로 돈다). 운영 Worker의 PostHog 로그 전송은 `apps/api/cloudflare.config.ts`의 `logs.destinations`를 지우고 배포한다.
 
 ## 확인되지 않은 것
 

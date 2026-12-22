@@ -36,6 +36,14 @@ export const DATABASES = {
   },
 } as const satisfies Record<string, Database>;
 
+const migrationsCommands = (
+  verb: "apply" | "list",
+  database: Database,
+): ReadonlyArray<ReadonlyArray<string>> =>
+  database.migrations.map((options) => ["d1", "migrations", verb, database.id, ...options]);
+
 /** The `cf` commands that bring a database up to date, in order. They change the remote one unless `--local` is added. */
-export const migrationCommands = (database: Database): ReadonlyArray<ReadonlyArray<string>> =>
-  database.migrations.map((options) => ["d1", "migrations", "apply", database.id, ...options]);
+export const migrationCommands = (database: Database) => migrationsCommands("apply", database);
+
+/** The `cf` commands that print what the database has not taken yet. */
+export const pendingMigrationCommands = (database: Database) => migrationsCommands("list", database);

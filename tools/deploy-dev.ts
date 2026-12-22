@@ -6,18 +6,21 @@
  * `deploy-prod.ts`: another mode (`apps/api/cloudflare.config.ts`), so another entry (`src/main.ts`) and another web build,
  * neither of which has the test sign-in (docs/agents/qa.md). The secrets of the Worker stay as they are.
  *
- * Rollback of a bad deploy, data untouched (NOT YET TRIED): find the version that was good, then give it all the traffic.
- *   node_modules/.bin/cf workers versions list --worker nabom-log-dev --profile personal
- *   node_modules/.bin/cf workers deployments create --worker nabom-log-dev --strategy percentage \
- *     --versions '[{"version_id":"<version id>","percentage":100}]' --profile personal
+ * Before anything changes it keeps the version that takes the traffic, with the command that gives it all the traffic again,
+ * in `.deploy-bookmarks.log` (`lib/deploy-guards.ts`); it does not start when it cannot read it, and it does not deploy
+ * while a migration is still waiting.
+ *
+ * Rollback of a bad deploy, data untouched (NOT YET TRIED): the command printed before the deploy.
  */
 import { resolve } from "node:path";
 import { personalCf } from "./lib/cf-profile.ts";
 import { DATABASES, migrationCommands } from "./lib/d1.ts";
+import { keepWayBack, refuseWaitingMigrations } from "./lib/deploy-guards.ts";
 import { bin, ROOT, run } from "./lib/run.ts";
 
 const API = resolve(ROOT, "apps/api");
 const cf = personalCf("deploy:dev");
+keepWayBack(cf, "deploy:dev", "nabom-log-dev");
 
 run(bin("vp"), ["build", "--outDir", "dist-qa", "--emptyOutDir"], {
   cwd: resolve(ROOT, "apps/web"),
@@ -26,5 +29,6 @@ run(bin("vp"), ["build", "--outDir", "dist-qa", "--emptyOutDir"], {
 cf.run(["build", "--mode", "dev"], { cwd: API });
 // the migrations only add: the Worker that runs now keeps running on the new schema until the deploy below replaces it
 for (const command of migrationCommands(DATABASES.dev)) cf.run(command);
+refuseWaitingMigrations(cf, "deploy:dev", DATABASES.dev);
 // `--prebuilt` with the mode: what was built above, and `cf` refuses a build of another mode
 cf.run(["deploy", "--prebuilt", "--mode", "dev"], { cwd: API });

@@ -134,8 +134,16 @@ const subscribe = (listener: () => void): (() => void) => {
   };
 };
 
+/** A sign-out made in this window is being asked of the server for the first time: whether it has to wait is not known yet. */
+let asking = false;
+
+/** Whether the screens say that a sign-out waits: the server was asked for it and has not heard it. One that is only on its way is not said, so with a connection nothing is drawn for the moment the answer takes. */
 export const useLogoutWaiting = (): boolean =>
-  useSyncExternalStore(subscribe, logoutWaiting, () => false);
+  useSyncExternalStore(
+    subscribe,
+    () => logoutWaiting() && !asking,
+    () => false,
+  );
 
 /**
  * The server's own sign-out. It is done when the server answered at all but for a failure of its own. It waits for the
@@ -182,6 +190,12 @@ export const settleLogout = async (): Promise<boolean> => {
  * other request goes out in between. `pending` is a sign-out the server has not heard yet.
  */
 export const startLogout = async (): Promise<"done" | "pending"> => {
+  asking = true;
   setLogoutWaiting(true);
-  return (await settleLogout()) ? "done" : "pending";
+  try {
+    return (await settleLogout()) ? "done" : "pending";
+  } finally {
+    asking = false;
+    notify();
+  }
 };

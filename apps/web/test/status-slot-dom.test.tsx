@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
 import { describe, expect, onTestFinished, test, vi } from "vite-plus/test";
 import {
   goOffline,
@@ -7,6 +8,7 @@ import {
   openApp,
   screen,
   serverDoes,
+  serverUses,
   settle,
   useApp,
   waitFor,
@@ -14,6 +16,7 @@ import {
   within,
   theDay,
 } from "./support/dom.tsx";
+import { watchPlace } from "./support/flicker.ts";
 import { openStatus, said, slotButton, slotIsEmpty, slotPlace } from "./support/status.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf } from "~/shared/lib/dates.ts";
@@ -190,6 +193,48 @@ describe("app.design.30: pressed, the slot opens a sheet with a line for each st
     goOnline();
     await user.click(within(sheet).getByRole("button", { name: m.common_retry() }));
     await waitFor(() => expect(device.logoutWaiting()).toBe(false), { timeout: 5000 });
+  });
+
+  test("app.design.30: a sign-out the server is hearing is not said to wait: with a connection nothing of it is drawn while the answer is on its way", async () => {
+    let answer = (): void => undefined;
+    const held = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+    let heard = false;
+    serverUses(
+      http.post("*/api/auth/sign-out", async () => {
+        heard = true;
+        await held;
+        return HttpResponse.json({ success: true });
+      }),
+    );
+    await openApp("/settings");
+    await screen.findByRole("button", { name: m.auth_logout() });
+    const device = await import("~/shared/auth/device.ts");
+    // any place that would say it: the row of the settings, the slot of the head
+    const saying = watchPlace(
+      () => document.body,
+      (body) =>
+        String(
+          (body.textContent ?? "").includes(m.sync_logout_waiting()) ||
+            body.querySelector(`[aria-label*="${m.sync_logout_waiting()}"]`) !== null,
+        ),
+    );
+    // an act of its own for the press: what it changes is drawn when it ends, while the answer is still held
+    let leaving: Promise<"done" | "pending"> | undefined;
+    await act(async () => {
+      leaving = device.startLogout();
+    });
+    await waitFor(() => expect(heard).toBe(true));
+    await settle(50);
+    // no other request may leave meanwhile, whatever the screens say
+    expect(device.logoutWaiting()).toBe(true);
+    answer();
+    await act(async () => {
+      expect(await leaving).toBe("done");
+    });
+    expect(device.logoutWaiting()).toBe(false);
+    expect(saying.looks()).toEqual(["false"]);
   });
 
   test("app.design.30: an app out of date is a line with 새로 열기", async () => {

@@ -4,9 +4,11 @@
  * and the scene that covers the day when its last plan is checked. The clock is the device's, so each test sets the hour.
  */
 import { DEFAULT_EMOTIONS } from "@nabom/domain";
+import { fireEvent } from "@testing-library/react";
 import { vi } from "vite-plus/test";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import { formatFullDate } from "~/shared/lib/dates.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import {
   openApp,
@@ -158,5 +160,50 @@ scenario(
     await waitFor(() => expect(screen.queryByText(m.day_evening_ask())).toBeNull());
     await waitFor(() => expect(day.querySelector("[data-slot=face-slot]")).not.toBeNull());
     expect(within(day).getAllByRole("button", { name: m.day_face_add() })).toHaveLength(1);
+  },
+);
+
+scenario(
+  "app.doors.01",
+  "moving to a day with another emotion never shows the face of the day before beside its name",
+  async () => {
+    at(12);
+    const [before, after] = DEFAULT_EMOTIONS;
+    if (before === undefined || after === undefined) throw new Error("two emotions");
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.record.days.push(
+          { day: "2026-12-10", mood: before.id },
+          { day: "2026-12-09", mood: after.id },
+        );
+      },
+    });
+    const { user } = await openApp("/day");
+    await theDayAsDrawn();
+    const door = (name: string) => screen.findByRole("button", { name: m.day_face_open({ name }) });
+    const goTo = (day: string, name: string) =>
+      user.click(
+        screen.getByRole("button", {
+          name: m.day_week_mood({ date: formatFullDate(day), name }),
+        }),
+      );
+    // both days have been looked at, so each is there at once when it is gone back to
+    await door(before.name);
+    await goTo("2026-12-09", after.name);
+    await door(after.name);
+    await goTo("2026-12-10", before.name);
+    const first = (await door(before.name)).querySelector("img") as HTMLImageElement;
+    const firstFace = first.getAttribute("src");
+    fireEvent.load(first);
+    await waitFor(() => expect(first.classList).toContain("opacity-100"));
+    // the next face takes its time
+    const decode = vi
+      .spyOn(HTMLImageElement.prototype, "decode")
+      .mockReturnValue(Promise.withResolvers<void>().promise);
+    await goTo("2026-12-09", after.name);
+    const next = (await door(after.name)).querySelector("img");
+    expect(next?.getAttribute("src")).not.toBe(firstFace);
+    decode.mockRestore();
   },
 );

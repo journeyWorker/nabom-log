@@ -60,7 +60,9 @@ export function EmotionFace({
   const face = index < 0 ? undefined : faces[index];
   if (face !== undefined)
     return (
+      /* another emotion is another element: the face before is never left beside this one's name */
       <ImageFade
+        key={emotion.id}
         src={face}
         alt={decorative ? "" : emotion.name}
         draggable={false}

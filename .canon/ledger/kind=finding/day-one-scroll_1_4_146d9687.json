@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "DayBriefReview",
+    "role": "reviewer",
+    "session_id": "01a29fee-ea76-74c8-b9c5-b0f6dd6d3dde"
+  },
+  "at": "2026-12-22T22:50:40.644322Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "digest": "sha256:36d7b11092490cc3006384b326beab9ca4293ca5e5843ec695b03fd5db52f9ca",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/day-one-scroll/brief.md:78,85-94",
+  "kind": "finding",
+  "resolution_code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "resolution_sha": "8b570a75894e15f1dceb8c3f3f07624ad61fb161",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAFZ18RR3VTJW30DVSQNFYPS",
+  "reviewed_sha": "8b570a75894e15f1dceb8c3f3f07624ad61fb161",
+  "reviewer": "DayBriefReview",
+  "round": 1,
+  "schema": 3,
+  "seq": 4,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] F3·F4: '떠난 자리'에 시간표의 접힘·펼침이 드는지 없다. 다른 탭에서 돌아와 접힘이 초기화되면 또뚱이가 보던 시각이 어긋난다. 고칠 문장: '떠난 자리에는 접힌 줄을 펼쳤는지도 든다.'",
+  "worktree_dirty": false
+}

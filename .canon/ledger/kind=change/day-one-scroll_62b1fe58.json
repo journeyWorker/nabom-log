@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-22T22:38:58.204188Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "digest": "sha256:7e361eb4d21ec5921d753c1e9fa2fb3952b8b8b83df38ba6b875acee8e02d1d5",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "하루 화면을 앱 바 아래 한 스크롤로",
+  "title": "day-one-scroll"
+}

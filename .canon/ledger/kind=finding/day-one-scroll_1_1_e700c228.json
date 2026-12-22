@@ -1,0 +1,30 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "DayBriefReview",
+    "role": "reviewer",
+    "session_id": "01a29fee-ea76-74c8-b9c5-b0f6dd6d3dde"
+  },
+  "at": "2026-12-22T22:50:32.177188Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "digest": "sha256:71ea3572bc71b7044ad392b6f479745464b9a0f4424fd44103883118aef9c6b3",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/day-one-scroll/brief.md:51-64,111-112,185",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "resolution_sha": "8b570a75894e15f1dceb8c3f3f07624ad61fb161",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAFZ18RR3VTJW30DVSQNFYPS",
+  "reviewed_sha": "8b570a75894e15f1dceb8c3f3f07624ad61fb161",
+  "reviewer": "DayBriefReview",
+  "round": 1,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] F1 순서표·F6·Out of scope: 지금 하루 화면 아래(스크롤 상자 밖)에 뜨는 사진 실패 줄('사진 N장을 못 올렸어요'·다시 해보기·닫기, 못 줄임/못 읽음 안내, D88)을 어디 둘지 없다. '상태 자리는 비워 둔다'와 '앱 바와 탭 막대만 남는다'를 읽은 구현자는 지우거나, 스크롤 안 사진 줄 아래로 옮겨 늦은 실패에 목록을 밀 수 있다. 또뚱이는 Android에서 올리기가 실패해도 모르거나 다시 할 길이 없다. 고칠 문장(F6): '사진 실패 줄은 지금처럼 하루의 스크롤 밖, 탭 막대 위에 둔다. 다시 해보기와 닫기도 그대로다. 뜨고 사라질 때 스크롤 자리는 바꾸지 않는다. F1의 \"앱 바와 탭 막대만 남는다\"는 이 줄이 없을 때의 기준이다.'",
+  "worktree_dirty": false
+}

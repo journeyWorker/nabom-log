@@ -1,0 +1,46 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-12-22T22:38:58.204188Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_ids": [
+    "schedule-crud",
+    "monthly-repeat",
+    "schedule-status",
+    "someday-list",
+    "plan-suggest",
+    "plan-time",
+    "recurrence-rules",
+    "kr-holidays",
+    "someday-detail",
+    "carryover-sheet",
+    "day-timeline",
+    "todo-tab",
+    "place-on-date",
+    "plan-todos",
+    "plan-place",
+    "actual-time",
+    "day-list-order",
+    "day-one-scroll"
+  ],
+  "digest": "sha256:320a531a5ce8afc96fcdbd00faad7c4d9e1a7b2b8052dd433664bdd503f56373",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "building",
+  "status_reason": {
+    "actor": {
+      "agent_id": "nabom-log-OCO",
+      "role": "orchestrator",
+      "session_id": "ses_6e602c835779288ea420c8ef"
+    },
+    "reason": "증분 1 서버·contract 독립 리뷰 2라운드 승인(docs/reviews/code/increment-1-round-2.json); 화면 연동과 디자인 리뷰가 남음"
+  },
+  "subject_id": "schedule",
+  "summary": "",
+  "title": "일정"
+}

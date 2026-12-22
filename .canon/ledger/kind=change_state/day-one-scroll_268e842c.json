@@ -1,0 +1,21 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator"
+  },
+  "approver": "journey",
+  "at": "2026-12-22T22:50:57.381418Z",
+  "authority": "delegation:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881#orchestrator",
+  "brief_digest": "sha256:4fa0503595fadb67ac08f19958a50baafef664da59b7d60272ae38e673b17246",
+  "change_id": "day-one-scroll",
+  "code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "digest": "sha256:adf0b290f6dbcef6d13cbf576e2d8eed36ef67d53ac9338c4b9fa441d6a444df",
+  "kind": "change_state",
+  "meaning": "approval",
+  "reason": "clean plan review: round 2 approve, no open blocker (review 01MAFZ6AE5G15S1TX5F01ECSH9)",
+  "review_id": "01MAFZ6AE5G15S1TX5F01ECSH9",
+  "schema": 3,
+  "state": "approved",
+  "words": "clean plan review: round 2 approve, no open blocker (review 01MAFZ6AE5G15S1TX5F01ECSH9)"
+}

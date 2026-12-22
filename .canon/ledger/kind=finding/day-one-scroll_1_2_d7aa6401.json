@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "DayBriefReview",
+    "role": "reviewer",
+    "session_id": "01a29fee-ea76-74c8-b9c5-b0f6dd6d3dde"
+  },
+  "at": "2026-12-22T22:50:35.001215Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "digest": "sha256:6eccefb53202567bbf243da504d0d7cb02a29556994235ae2041de0719bd2872",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "| 여는 길 | 목록 | 시간표 |\n| --- | --- | --- |\n| 주 띠, 쓸기, `‹ ›`, `다음 날 보기`로 날을 바꿈 | 맨 위 | 시각 일정이 있으면 축 자리, 없으면 맨 위 |\n| 앱 켜기, `오늘`, 달력이나 다른 화면에서 날을 누름 | 맨 위 | 위와 같음 |\n| 일정 닫기, 돌아보기나 다른 탭에서 돌아옴 | 떠난 자리, 같은 보기 | 떠난 자리, 같은 보기 |",
+    "prefix": "께 있어도 제목은 한 줄이다.\n\n### F3 여는 자리\n\n",
+    "suffix": "\n\n- 축 자리는 머리 부분이 지나간 채 오늘은 지금 1시"
+  },
+  "file_ref": ".canon/changes/day-one-scroll/brief.md:74-78",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5d37c49c4abd2ce88122c81fa1595b5d4c8b3560",
+  "resolution_sha": "8b570a75894e15f1dceb8c3f3f07624ad61fb161",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAFZ18RR3VTJW30DVSQNFYPS",
+  "reviewed_sha": "8b570a75894e15f1dceb8c3f3f07624ad61fb161",
+  "reviewer": "DayBriefReview",
+  "round": 1,
+  "schema": 3,
+  "seq": 2,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F3 여는 자리 표: 켜진 '하루' 탭을 다시 누르는 길이 없다. 또뚱이가 내려 둔 채 하루 탭을 눌렀을 때 오늘이면 그대로인지 맨 위인지, 다른 날이면 오늘의 맨 위인지 구현자가 추측한다(지금 use-tabs는 창 스크롤만 올린다). 고칠 문장: 'F3 둘째 행에 \"켜진 하루 탭 다시 누름\"을 더한다. 다른 날이면 오늘을 새로 열고, 오늘이면 맨 위로 간다.'",
+  "worktree_dirty": false
+}

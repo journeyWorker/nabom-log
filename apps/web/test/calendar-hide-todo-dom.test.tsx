@@ -238,7 +238,7 @@ describe("schedule.month.15: the growth tab's numbers", () => {
   });
 });
 
-/** On the page of a plan: its category is turned to `to` and saved. */
+/** On the page of a plan: its category is turned to `to` and saved, and the page has gone back by itself (its way back would undo a move made before it). */
 const turnCategory = async (
   user: Opened["user"],
   item: PlanItemState,
@@ -248,6 +248,7 @@ const turnCategory = async (
   await goTo(`/day/${item.placement.on}/items/${item.id}`);
   await user.click(await screen.findByRole("radio", { name: to }));
   await user.click(await screen.findByRole("button", { name: m.common_save() }));
+  await waitFor(() => expect(window.location.pathname).not.toContain("/items/"));
 };
 
 describe("schedule.month.16: the category is changed", () => {

@@ -26,7 +26,9 @@ export interface PhotoProcessingFailure {
     | "codec_wasm"
     | "decode"
     | "encode"
-    | "timeout";
+    | "timeout"
+    /* the app closed before the picked file was kept: found when it opens again */
+    | "resume";
   readonly errorName: string;
   readonly format?: "jpeg" | "png" | "webp" | "heif" | "unknown" | undefined;
 }

@@ -6,6 +6,7 @@ import { textOfWrite } from "./drafts.ts";
 import { photoBlob } from "./photos.ts";
 import { useSettlingRows } from "./settling.ts";
 import { useHidden } from "./visibility.ts";
+import { photoSlotRows } from "./photo-slots.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
 
 /* what the screens draw of the device's store is kept in memory (`watched.ts`): a screen opened while a write waits draws it at once */
@@ -31,7 +32,12 @@ export const warmDeviceRows = async (owner: string): Promise<void> => {
   const timer = setTimeout(resolve, WARM_MS);
   try {
     await Promise.race([
-      Promise.all([waiting.warm(owner), refused.warm(owner), picked.warm(owner)]),
+      Promise.all([
+        waiting.warm(owner),
+        refused.warm(owner),
+        picked.warm(owner),
+        photoSlotRows.warm(owner),
+      ]),
       late,
     ]);
   } finally {
@@ -44,12 +50,25 @@ export const forgetWatchedRows = (): void => {
   waiting.forget();
   refused.forget();
   picked.forget();
+  photoSlotRows.forget();
 };
+
+/** The writes waiting to go as far as the screens hold them now, without asking the store. */
+export const waitingRowsOf = (owner: string): ReadonlyArray<OutboxRow> => waiting.rowsOf(owner);
 
 /** A write was put on the device: the screens that draw the waiting writes draw it now, not when the store has been asked again. */
 export const noteWaiting = (row: OutboxRow): void =>
   waiting.change(row.owner, (rows) =>
     rows.some((each) => each.key === row.key) ? rows : [...rows, row],
+  );
+
+/**
+ * A picked photo's files were put on the device with its write: told in the same moment as the write, so the tile that
+ * appears is drawn from the device and never asks the server for a photo it does not have.
+ */
+export const notePicked = ({ id, owner }: PhotoMeta): void =>
+  picked.change(owner, (rows) =>
+    rows.some((each) => each.id === id) ? rows : [...rows, { id, owner }],
   );
 
 /** A write left the device (the server has it, or refused it): the screens stop drawing it as waiting now. */

@@ -153,6 +153,204 @@ Feature: record photo
     When 서버 시각보다 하루 넘게 앞선 값이나 안전 정수의 끝 값을 보내거나 값 없이 붙인다
     Then 어느 것도 거절되지 않고 그날의 가장 큰 값 다음에 놓이며 하루 앞까지의 값은 그대로 받는다
 
+  # canon: {"schema":1,"at":"2026-12-22T17:57:17Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:happy
+  @flow:photo-pick-order.F1
+  @record.photo.15
+  Scenario: 다섯 장 중 둘째 업로드가 한 번 실패해도 다시 보낸 뒤 고른 순서다
+    Given 다섯 장을 골랐는데 둘째 사진의 업로드가 실패한다
+    When 실패 안내에서 다시 해본다
+    Then 서버와 화면의 다섯 장이 고른 순서다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:25Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F1
+  @record.photo.16
+  Scenario: 첫 묶음이 줄이는 중일 때 고른 둘째 묶음은 뒤에 있고 다시 켠 뒤와 서버에서도 같다
+    Given 연결 없이 고른 첫 묶음의 첫 장이 아직 줄이는 중이다
+    When 그날로 다시 들어와 둘째 묶음을 고르고 앱을 다시 켠 뒤 연결한다
+    Then 서버의 순서가 첫 묶음 다음 둘째 묶음이다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:31Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F1
+  @record.photo.17
+  Scenario: 시계가 느린 기기에서 고른 사진도 그날에 이미 있는 사진 뒤에 선다
+    Given 다른 기기가 이 기기 시계보다 앞선 순서 값으로 붙인 사진이 있다
+    When 이 기기에서 두 장을 고른다
+    Then 서버와 화면에서 있던 사진 다음에 고른 순서로 놓인다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:38Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F1
+  @record.photo.18
+  Scenario: 하루 넘게 앞선 사진이 있어도 뒤에 고른 사진끼리의 순서는 도착 순서가 되지 않는다
+    Given 그날에 순서 값이 하루 넘게 앞선 사진이 있다
+    When 두 장을 골랐는데 첫 장의 업로드가 실패하고 다시 해본다
+    Then 고른 두 장은 고른 순서다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:42Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:happy
+  @flow:photo-pick-order.F1
+  @record.photo.19
+  Scenario: 떼고 바로 되돌리기를 누른 사진은 떼기 전 자리로 돌아간다
+    Given 세 장이 고른 순서로 붙어 있다
+    When 가운데 사진을 떼고 되돌리기를 누른다
+    Then 서버와 화면에서 가운데 자리에 있다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:47Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.20
+  Scenario: 기기가 자리를 적지 못해도 사진은 고른 순서로 올라간다
+    Given 기기 저장소가 자리를 받지 않는다
+    When 세 장을 고르고 실패한 업로드를 다시 해본다
+    Then 세 장이 고른 순서로 붙고 자리 저장 실패가 운영 지표에 남는다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:50Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.21
+  Scenario: 한 장의 원본 저장에 실패해도 나머지는 올라가고 다시 하면 제자리에 들어간다
+    Given 가운데 사진의 원본을 기기가 저장하지 못한다
+    When 세 장을 고르고 안내에서 다시 해본다
+    Then 먼저 두 장이 올라가고 가운데에 표시가 남았다가 다시 한 사진이 그 자리에 들어간다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:53Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.22
+  Scenario: 읽지 못한 사진은 다시 켠 뒤에도 그 자리에 남고 다시 고른 사진이 그 칸에 들어간다
+    Given 세 장 중 가운데를 읽지 못했다
+    When 띠를 닫고 앱을 다시 켠 뒤 칸을 눌러 다시 고른다
+    Then 첫 사진은 그 칸에 남는 사진은 맨 뒤에 들어가고, 사진을 줄이는 동안의 다시 해보기 단추는 눌리지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:57:58Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F2
+  @record.photo.23
+  Scenario: 고르기를 취소한 뒤 사진 추가로 고른 사진은 맨 뒤에 붙고 자리는 남는다
+    Given 읽지 못한 자리가 있다
+    When 다시 해보기로 연 고르기를 취소하고 사진 추가로 고른다
+    Then 새 사진은 맨 뒤이고 읽지 못한 자리는 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:02Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.24
+  Scenario: 원인이 섞인 띠의 다시 해보기는 다시 해서 될 사진만 다시 한다
+    Given 못 읽은 사진과 열 수 없는 사진 또는 원본이 남은 사진이 함께 실패했다
+    When 띠의 다시 해보기를 누른다
+    Then 원본이 남은 사진은 다시 줄이고 못 읽은 칸은 고른 사진으로 채우며 열 수 없는 칸에는 다시 해보기가 없다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:05Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:happy
+  @flow:photo-pick-order.F2
+  @record.photo.25
+  Scenario: 닫기는 칸을 남기고 지우기는 한 번 묻고 확인해야 없앤다
+    Given 줄이지 못한 자리가 있다
+    When 닫기를 누르고, 지우기를 눌러 취소한 뒤 다시 확인한다
+    Then 닫기와 취소에는 칸이 남고 확인하면 다시 켠 뒤에도 없다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:09Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.26
+  Scenario: 읽는 중에 닫았다 켜면 담지 못한 장수만큼 칸과 알림이 나온다
+    Given 파일을 다 읽기 전에 앱이 닫힌다
+    When 앱을 다시 켠다
+    Then 담지 못한 자리가 못 읽음 칸이 되고 알림이 한 번 뜨며, 원본을 다시 줄이는 것을 기다리지 않고, 다른 창이 읽는 중인 자리는 건드리지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:12Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.27
+  Scenario: 원본이 남은 실패는 다시 켠 뒤에 다시 해보기로만 제자리에서 다시 줄인다
+    Given 줄이는 중 알 수 없는 문제로 한 장이 실패했다
+    When 앱을 다시 켜고 칸을 눌러 다시 해본다
+    Then 저절로 다시 줄이지 않고, 누르면 새로 고르지 않고 그 자리에 붙는다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:17Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-pick-order.F2
+  @record.photo.28
+  Scenario: 다른 계정에는 자리 칸이 안 보이고 올라가지 않는다
+    Given 한 계정에 읽지 못한 자리와 대기 중인 사진이 있다
+    When 다른 계정이 같은 기기에서 앱을 연다
+    Then 자리 칸이 안 보이고 올라가지 않으며 원래 계정으로 돌아오면 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:24Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F2
+  @record.photo.29
+  Scenario: 다시 켠 뒤 자리 칸은 사진 칸과 한 번에 그려져 칸과 일기가 옮겨 가지 않는다
+    Given 실패한 자리와 붙은 사진이 있는 날이다
+    When 그날을 다시 열거나 저장소가 자리를 늦게 답한다
+    Then 자리 없는 화면이 먼저 그려졌다가 바뀌지 않고, 늦게 온 자리는 그 방문에 끼워 넣지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:30Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F2
+  @record.photo.30
+  Scenario: 이전 판이 원본을 처리한 뒤 다시 열면 알림도 유령 자리도 없다
+    Given 원본이 남은 실패 자리를 이전 판이 올렸거나 다시 실패해 지웠다
+    When 새 판을 다시 열고 그 사진을 뗀다
+    Then 알림과 실패 칸이 없고 남은 자리 기록도 없다
+
+  # canon: {"schema":1,"at":"2026-12-22T17:58:35Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F2
+  @record.photo.31
+  Scenario: 자리를 담는 저장소는 이전 판의 원본을 그대로 열고 이전 판 선언으로도 열린다
+    Given 이전 판이 만든 저장소와 새 판이 만든 저장소가 있다
+    When 서로 다른 판의 선언으로 연다
+    Then 원본과 자리가 남고 열려 있던 이전 창도 이어서 일한다
+
+  # canon: {"schema":1,"at":"2026-12-22T19:49:35Z","actor":{"agent_id":"PhotoOrderBuild","role":"implementer","session_id":"photo-order-build-20261223"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-pick-order.F2
+  @record.photo.32
+  Scenario: 연결 없이 더한 한 장은 줄이기가 끝나도 칸 수가 늘었다 줄지 않는다
+    Given 연결이 없는 날에 사진 칸이 비어 있다
+    When 한 장을 더해 줄이기가 끝난다
+    Then 줄이는 칸 하나가 기기의 사진 칸 하나로 바뀌고 서버에 사진을 묻지 않는다
+
   # canon: {"schema":1,"at":"2026-12-22T21:01:16Z","actor":{"agent_id":"PhotoLogic","role":"implementer","session_id":"photo-logic-20261223"}}
   @subject:record
   @lane:behavior

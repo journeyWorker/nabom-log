@@ -8,7 +8,7 @@
  * session the server ended stops it without losing anything (what the device lets go of is `app/session.ts`'s);
  * an out-of-date app stops it and asks for a new open.
  */
-import { onlineManager, useQueryClient } from "@tanstack/react-query";
+import { onlineManager, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import {
   createContext,
   useCallback,
@@ -22,11 +22,19 @@ import {
 } from "react";
 import { lastViewer, useViewer } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/errors.ts";
-import { type WriteInput, type WriteName } from "~/shared/api/index.ts";
+import {
+  photosList,
+  type Page,
+  type Photo,
+  type WriteInput,
+  type WriteName,
+} from "~/shared/api/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import {
+  appliedRows,
   compact,
   enqueue,
+  erasePhotoSlot,
   flush,
   holdApplied,
   onAppliedElsewhere,
@@ -36,7 +44,10 @@ import {
   resumePhotoIntake,
   StoreClosed,
   StoreSilent,
+  waitingRowsOf,
+  watchPhotoSlots,
   type FlushStop,
+  type PhotoFill,
   type PhotoIntakeResult,
   type PhotoRetry,
 } from "~/shared/outbox/index.ts";
@@ -61,12 +72,18 @@ interface Sync {
     input: WriteInput<Name>,
     key?: string,
   ) => Promise<boolean>;
-  /** Starts the provider reads in this event. Storage and reduction belong to the signed-in account. */
+  /**
+   * Starts the provider reads in this event. Storage and reduction belong to the signed-in account. The first files take
+   * the places of `fill`, the others go after the day's photos.
+   */
   readonly pickPhotos: (
     day: LocalDate,
     files: ReadonlyArray<File | PhotoRetry>,
     shown: (result: PhotoIntakeResult) => boolean,
+    fill?: ReadonlyArray<PhotoFill>,
   ) => void;
+  /** The person erases a picked photo's place. The person is told when the device could not. */
+  readonly erasePhoto: (id: string) => Promise<void>;
   /** Sends what waits on the device now (a record was put back among the waiting ones by `다시 보내기`). */
   readonly sendNow: () => void;
   /**
@@ -78,6 +95,20 @@ interface Sync {
 }
 
 const SyncContext = createContext<Sync | undefined>(undefined);
+
+/**
+ * The orders of a day's photos as far as this page holds them, with nothing asked: the reads, the attaches the server
+ * took that a read may lack, and the ones still waiting on the device.
+ */
+const knownOrders = (client: QueryClient, owner: string, day: LocalDate): number[] =>
+  [
+    ...client
+      .getQueriesData<Page<Photo>>({ queryKey: [photosList.name] })
+      .flatMap(([, page]) => page?.items ?? []),
+    ...[...appliedRows(), ...waitingRowsOf(owner)]
+      .filter((row) => row.operation === "photos.attach")
+      .map((row) => row.input as Partial<Photo>),
+  ].flatMap((photo) => (photo.day === day && typeof photo.order === "number" ? [photo.order] : []));
 
 const FIRST_WAIT = 1000;
 const LONGEST_WAIT = 30_000;
@@ -308,11 +339,23 @@ export function SyncProvider({
   const afterPhotos = useCallback(
     async (
       signal: AbortSignal,
-      work: (outcome: (result: PhotoIntakeResult) => void) => Promise<void>,
+      work: (
+        outcome: (result: PhotoIntakeResult) => void,
+        /* says at once how many of the outcomes so far did not get on; what comes after is told apart */
+        tell: () => void,
+      ) => Promise<void>,
       shown?: (result: PhotoIntakeResult) => boolean,
     ): Promise<void> => {
       let kept = false;
       let missed = 0;
+      /* there is still somebody to tell, and writes to send for */
+      const here = (): boolean =>
+        !signal.aborted && owner !== undefined && openStoreOf(owner) !== undefined;
+      const tell = (): void => {
+        if (missed === 0 || !here()) return;
+        showToast({ message: m.record_photo_reduce_failed({ count: missed }) });
+        missed = 0;
+      };
       try {
         await work((result) => {
           if ("input" in result) {
@@ -321,27 +364,25 @@ export function SyncProvider({
             trackWrite("photos.attach", result.input);
           }
           if (!shown?.(result) && "why" in result) missed += 1;
-        });
+        }, tell);
       } finally {
-        if (!signal.aborted && owner !== undefined && openStoreOf(owner) !== undefined) {
-          if (missed > 0) showToast({ message: m.record_photo_reduce_failed({ count: missed }) });
-          if (kept) {
-            // A running flush may have read an empty queue just before the final intake transaction committed.
-            const active = running.current;
-            if (active === undefined) void run();
-            else
-              void active.then((stop) => {
-                if (stop === "idle" && !signal.aborted) void run();
-              });
-          }
+        tell();
+        if (kept && here()) {
+          // A running flush may have read an empty queue just before the final intake transaction committed.
+          const active = running.current;
+          if (active === undefined) void run();
+          else
+            void active.then((stop) => {
+              if (stop === "idle" && !signal.aborted) void run();
+            });
         }
       }
     },
     [owner, onWrite, run],
   );
   const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
-    void afterPhotos(signal, (outcome) =>
-      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome),
+    void afterPhotos(signal, (outcome, tell) =>
+      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome, tell),
     );
   });
   useEffect(() => {
@@ -354,8 +395,10 @@ export function SyncProvider({
       scope.abort();
     };
   }, [owner]);
+  /* the places of picked photos are read from the app's opening on: a day draws them with its photos at once */
+  useEffect(() => (owner === undefined ? undefined : watchPhotoSlots(owner)), [owner]);
   const pickPhotos = useCallback<Sync["pickPhotos"]>(
-    (day, files, shown) => {
+    (day, files, shown, fill) => {
       const signal = photoScope.current?.signal;
       if (owner === undefined || signal === undefined) return;
       tellPersonMove();
@@ -365,8 +408,12 @@ export function SyncProvider({
           (outcome) =>
             pickPhotoIntake(
               owner,
-              { day, today: todayOf() },
-              files,
+              {
+                date: { day, today: todayOf() },
+                files,
+                known: knownOrders(client, owner, day),
+                ...(fill === undefined ? {} : { fill }),
+              },
               STORE_ANSWER_MS,
               signal,
               outcome,
@@ -375,17 +422,35 @@ export function SyncProvider({
         ),
       );
     },
-    [owner, afterPhotos],
+    [owner, client, afterPhotos],
   );
 
+  const erasePhoto = useCallback(
+    async (id: string): Promise<void> => {
+      if (owner === undefined) return;
+      tellPersonMove();
+      try {
+        await erasePhotoSlot(owner, id, STORE_ANSWER_MS);
+      } catch (error) {
+        if (openStoreOf(owner) === undefined) return;
+        showToast({
+          message: (error instanceof StoreSilent || error instanceof StoreClosed
+            ? m.errors_store_silent
+            : m.errors_device_full)(),
+        });
+        reportDeviceWriteFailure("photos.slot", error);
+      }
+    },
+    [owner],
+  );
   const sendNow = useCallback(() => void run(), [run]);
   const sendAll = useCallback(
     (limit: number): Promise<void> => sendAllWithin(flushOnce, limit, ELSEWHERE_RECHECK_MS),
     [flushOnce],
   );
   const value = useMemo(
-    () => ({ write, pickPhotos, sendNow, sendAll, unsupported }),
-    [write, pickPhotos, sendNow, sendAll, unsupported],
+    () => ({ write, pickPhotos, erasePhoto, sendNow, sendAll, unsupported }),
+    [write, pickPhotos, erasePhoto, sendNow, sendAll, unsupported],
   );
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;
 }

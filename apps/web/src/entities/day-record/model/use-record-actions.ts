@@ -4,8 +4,10 @@
  * the server. Every write carries `today`, the profile's day, as the contract asks.
  */
 import { useMemo } from "react";
+import { useViewer } from "~/shared/auth/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
+import { dropPhotoSlots } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 
 export interface RecordActions {
@@ -27,13 +29,15 @@ export interface RecordActions {
   readonly deleteEmotion: (id: string) => Promise<boolean>;
   /** All the emotions of the list, hidden ones too, in the new order. */
   readonly reorderEmotions: (order: ReadonlyArray<string>) => Promise<boolean>;
+  /** Takes the photo off its day; a place left of its picking goes with it. */
   readonly detachPhoto: (photoId: string) => Promise<boolean>;
-  /** Puts a photo that was taken off back on its day, as the toast's 되돌리기 does. */
-  readonly attachPhoto: (photoId: string, day: LocalDate) => Promise<boolean>;
+  /** Puts a photo that was taken off back on its day, where it stood (`order`), as the toast's 되돌리기 does. */
+  readonly attachPhoto: (photoId: string, day: LocalDate, order: number) => Promise<boolean>;
 }
 
 export const useRecordActions = (): RecordActions => {
   const { write } = useSync();
+  const owner = useViewer().data?.id;
   return useMemo(
     () => ({
       chooseMood: (day, emotionId) => write("days.mood", { id: day, emotionId, today: todayOf() }),
@@ -47,9 +51,13 @@ export const useRecordActions = (): RecordActions => {
       showEmotion: (id) => write("emotions.show", { id, today: todayOf() }),
       deleteEmotion: (id) => write("emotions.delete", { id, today: todayOf() }),
       reorderEmotions: (order) => write("emotions.reorder", { order, today: todayOf() }),
-      detachPhoto: (photoId) => write("photos.detach", { id: photoId, today: todayOf() }),
-      attachPhoto: (photoId, day) => write("photos.attach", { id: photoId, day, today: todayOf() }),
+      detachPhoto: (photoId) => {
+        if (owner !== undefined) dropPhotoSlots(owner, [photoId]);
+        return write("photos.detach", { id: photoId, today: todayOf() });
+      },
+      attachPhoto: (photoId, day, order) =>
+        write("photos.attach", { id: photoId, day, today: todayOf(), order }),
     }),
-    [write],
+    [write, owner],
   );
 };

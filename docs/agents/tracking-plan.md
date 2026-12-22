@@ -114,10 +114,10 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 | 이벤트 | 언제 | 속성 |
 |---|---|---|
 | `Sync Write Rejected` | 서버가 기기에 담아 둔 쓰기를 거절했을 때 | `write_operation`, `error_code`, `http_status`, `server_request_id` |
-| `Photo Reduce Failed` | 사진을 줄이지 못했을 때 | `error_name`, `failure_reason`(`format` 열 수 없는 형식, `size` 시간·크기 초과, `other` 그 밖 — 화면 배너와 같은 구분) |
+| `Photo Reduce Failed` | 사진을 줄이지 못했을 때. 고른 파일을 담기 전에 앱이 닫혀 다음에 열 때 못 읽은 자리가 될 때도(`failure_stage: resume`, 파일 속성 없음) | `error_name`, `failure_reason`(`format` 열 수 없는 형식, `size` 시간·크기 초과, `other` 그 밖 — 화면 배너와 같은 구분), `failure_stage` |
 | `Photo Upload Failed` | 사진이 올라가지 못했을 때(연결 없음은 브라우저가 온라인이라고 할 때만) | `error_code`, `http_status`, `server_request_id` |
 | `Read Refresh Failed` | 읽기가 서버의 5xx나 기기의 오류로 실패했을 때(연결 없음은 아니다) | `query_name`, `error_code`, `http_status`, `server_request_id` |
-| `Device Write Failed` | 기기 저장소가 쓰기를 담지 못했을 때(저장소가 닫혔거나 답하지 않거나 자리가 없을 때) | `write_operation`, `error_name`(`StoreSilent`, `StoreClosed`, `QuotaExceededError`) |
+| `Device Write Failed` | 기기 저장소가 쓰기를 담지 못했을 때(저장소가 닫혔거나 답하지 않거나 자리가 없을 때). 고른 사진의 자리를 적지 못하거나 지우지 못한 것은 `write_operation: photos.slot` | `write_operation`, `error_name`(`StoreSilent`, `StoreClosed`, `QuotaExceededError`) |
 
 `error_code`는 서버의 실패 코드이고, 연결 없음은 `network`, 기기 안의 오류는 `client`이다. `server_request_id`는 서버 응답의 `meta.requestId`여서 Workers Logs의 그 요청 줄로 바로 간다(`telemetry.md`).
 

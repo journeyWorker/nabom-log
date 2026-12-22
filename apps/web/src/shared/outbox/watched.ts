@@ -19,6 +19,8 @@ interface Place<Row> {
 
 export interface Watched<Row> {
   readonly rowsOf: (owner: string | undefined) => ReadonlyArray<Row>;
+  /** The store has said the rows of `owner` (none is an answer too): what `rowsOf` gives is what it holds. */
+  readonly answered: (owner: string) => boolean;
   readonly watch: (owner: string, listener: () => void) => () => void;
   /** What this tab did to the table is told at once, not when the store has been asked again: the screens that listen draw it in the same moment. */
   readonly change: (
@@ -81,6 +83,7 @@ export const watchedRows = <Row>(read: (owner: string) => Promise<Row[]>): Watch
 
   return {
     rowsOf: (owner) => (owner === undefined ? none : (places.get(owner)?.rows ?? none)),
+    answered: (owner) => (places.get(owner)?.rows ?? none) !== none,
     change: (owner, update) => {
       const place = places.get(owner);
       if (place === undefined) return;

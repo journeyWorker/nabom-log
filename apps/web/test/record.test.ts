@@ -158,6 +158,21 @@ describe("what a writer sees before the server has it", () => {
     ]);
     expect(back.map((photo) => photo.id)).toEqual([OTHER, PHOTO]);
   });
+
+  test("a photo waiting to be attached stands at the place it was picked, not after what the server holds", () => {
+    const server: ReadonlyArray<PhotoState> = [{ id: OTHER, day: DAY, order: 500 }];
+    const rows = [row("photos.attach", { id: PHOTO, day: DAY, order: 400 })];
+    expect(photosAfter({ photos: server }, rows)).toEqual([
+      { id: PHOTO, day: DAY, order: 400 },
+      { id: OTHER, day: DAY, order: 500 },
+    ]);
+  });
+
+  test("two photos of one place stand by id, whichever of them the server holds", () => {
+    const server: ReadonlyArray<PhotoState> = [{ id: OTHER, day: DAY, order: 500 }];
+    const rows = [row("photos.attach", { id: PHOTO, day: DAY, order: 500 })];
+    expect(photosAfter({ photos: server }, rows).map((photo) => photo.id)).toEqual([PHOTO, OTHER]);
+  });
 });
 
 describe("a text that saves itself", () => {

@@ -6,6 +6,7 @@ export {
   useRecordLists,
   useRejectedRows,
   useShownWrites,
+  waitingRowsOf,
   warmDeviceRows,
   type RecordLists,
 } from "./hooks.ts";
@@ -39,6 +40,14 @@ export {
   type PhotoIntakeResult,
   type PhotoRetry,
 } from "./photo-intake.ts";
+export {
+  dropPhotoSlots,
+  erasePhotoSlot,
+  holdsOriginal,
+  usePhotoSlots,
+  watchPhotoSlots,
+  type PhotoFill,
+} from "./photo-slots.ts";
 export {
   clearDraft,
   keepSessionDraft,
@@ -76,6 +85,6 @@ export {
   useUploadFailed,
   useUploadsFailing,
 } from "./photo-progress.ts";
-export type { OutboxRow, PhotoMeta, RejectedRow } from "./db.ts";
+export type { OutboxRow, PhotoMeta, PhotoSlotFailure, PhotoSlotRow, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";
 export { moveLegacyStore } from "./legacy-store.ts";

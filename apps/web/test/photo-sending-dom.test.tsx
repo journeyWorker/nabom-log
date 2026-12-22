@@ -64,15 +64,20 @@ describe("app.design.82: a photo going up shows how far it has gone", () => {
     render(
       <QueryClientProvider client={new QueryClient()}>
         <PhotoGrid
+          listRef={null}
           photos={[
             { ...sending, waiting: true },
             { ...queued, waiting: true },
           ]}
-          reducing={0}
+          places={[]}
+          pending={false}
           done={0}
           total={0}
+          earlier={new Set()}
           onOpen={() => undefined}
+          onOpenPlace={() => undefined}
           onPick={() => undefined}
+          onPress={() => undefined}
           pickerRef={createRef<HTMLButtonElement>()}
         />
       </QueryClientProvider>,
@@ -95,12 +100,17 @@ describe("app.design.82: a photo going up shows how far it has gone", () => {
     render(
       <QueryClientProvider client={new QueryClient()}>
         <PhotoGrid
+          listRef={null}
           photos={[{ ...photo, waiting: true }]}
-          reducing={0}
+          places={[]}
+          pending={false}
           done={0}
           total={0}
+          earlier={new Set()}
           onOpen={() => undefined}
+          onOpenPlace={() => undefined}
           onPick={() => undefined}
+          onPress={() => undefined}
           pickerRef={createRef<HTMLButtonElement>()}
         />
       </QueryClientProvider>,

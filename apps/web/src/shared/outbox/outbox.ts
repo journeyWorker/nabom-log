@@ -21,7 +21,7 @@ import {
 } from "./db.ts";
 import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
-import { noteLeft, noteWaiting } from "./hooks.ts";
+import { noteLeft, notePicked, noteWaiting } from "./hooks.ts";
 import { keepWithin } from "./keep-within.ts";
 import { notePhotoStopped, transferPhoto } from "./photo-transfer.ts";
 import { photoBytes, type PhotoFiles } from "./photos.ts";
@@ -144,33 +144,48 @@ export const enqueue = async <Name extends WriteName>(
   return kept;
 };
 
-/** Replace a saved original with its two JPEGs and the attach command in one transaction. */
+/**
+ * Replace a saved original with its two JPEGs and the attach command, and let go of its place, in one transaction. The
+ * command takes the order of the place (`heldOrder`: of a place the store would not keep). Gives the command's input, or
+ * nothing when the original was done with meanwhile.
+ */
 export const enqueueReducedPhoto = async (
   store: NabomDb,
   owner: string,
   original: PhotoIntakeRow,
   files: PhotoFiles,
   within: number,
-): Promise<boolean> => {
-  const { id, input } = original;
+  heldOrder?: number,
+): Promise<(PhotoIntakeRow["input"] & { readonly order?: number }) | undefined> => {
+  const { id } = original;
   const createdAt = Date.now();
   const photo = { id, owner, createdAt, ...(await photoBytes(files)) };
-  const row: OutboxRow = { key: uuidv7(), owner, operation: "photos.attach", input, createdAt };
-  if (openStoreOf(owner) !== store) return false;
-  const seq = await keepWithin(
+  const key = uuidv7();
+  if (openStoreOf(owner) !== store) return undefined;
+  const kept = await keepWithin(
     owner,
     within,
-    (keep) => store.transaction("rw", store.outbox, store.photos, store.photoIntake, keep),
+    (keep) =>
+      store.transaction(
+        "rw",
+        [store.outbox, store.photos, store.photoIntake, store.photoSlots],
+        keep,
+      ),
     async () => {
       if ((await store.photoIntake.where("id").equals(id).count()) === 0) return undefined;
+      const order = (await store.photoSlots.get(id))?.order ?? heldOrder;
+      const input = order === undefined ? original.input : { ...original.input, order };
+      const row: OutboxRow = { key, owner, operation: "photos.attach", input, createdAt };
       await store.photoIntake.delete(id);
+      await store.photoSlots.delete(id);
       await store.photos.add(photo);
-      return store.outbox.add(row);
+      return { input, row, seq: await store.outbox.add(row) };
     },
   );
-  if (seq === undefined) return false;
-  noteWaiting({ ...row, seq });
-  return true;
+  if (kept?.seq === undefined) return undefined;
+  notePicked(photo);
+  noteWaiting({ ...kept.row, seq: kept.seq });
+  return kept.input;
 };
 
 /** The photo an attach row names; any other row names none. */

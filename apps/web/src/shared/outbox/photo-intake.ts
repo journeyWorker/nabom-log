@@ -1,22 +1,59 @@
 import { newId } from "../lib/ids.ts";
-import { photoErrorName, PhotoUnreadable, reducePhoto } from "../lib/image/index.ts";
+import {
+  photoErrorName,
+  PhotoUnreadable,
+  reducePhoto,
+  type ReducedPhoto,
+} from "../lib/image/index.ts";
 import { reportDeviceWriteFailure, reportPhotoFailure } from "../telemetry/index.ts";
-import { openStoreOf, type NabomDb, type PhotoFileBytes, type PhotoIntakeRow } from "./db.ts";
+import {
+  openStoreOf,
+  type NabomDb,
+  type PhotoFileBytes,
+  type PhotoIntakeRow,
+  type PhotoSlotFailure,
+} from "./db.ts";
 import { keepWithin } from "./keep-within.ts";
-import { enqueueReducedPhoto } from "./outbox.ts";
+import { enqueueReducedPhoto, photoIdOf } from "./outbox.ts";
+import {
+  drawPlace,
+  forgetPlaces,
+  heldPlaces,
+  keepPlaces,
+  markPlace,
+  orderOfPlace,
+  unfailed,
+  type PhotoFill,
+} from "./photo-slots.ts";
 import { photoBlob } from "./photos.ts";
 
-export type PhotoRetry = PhotoFileBytes | { readonly saved: string };
-export type PhotoIntakeFailure =
-  | { readonly why: "read" | "format" | "size" }
-  | { readonly why: "storage" | "other"; readonly retry: PhotoRetry };
+/** A photo whose original the device still has, to be made again. */
+export interface PhotoRetry {
+  readonly id: string;
+}
+/** A picked photo that did not get on: its place, and why. `order` is missing for a photo kept without a place. */
+export interface PhotoIntakeFailure {
+  readonly why: PhotoSlotFailure;
+  readonly id: string;
+  readonly order?: number | undefined;
+}
 export type PhotoIntakeResult =
-  | { readonly input: PhotoIntakeRow["input"] }
+  | { readonly input: PhotoIntakeRow["input"] & { readonly order?: number } }
   | PhotoIntakeFailure
   | { readonly skipped: true };
 
 type Outcome = (result: PhotoIntakeResult) => void;
 type DateFields = Omit<PhotoIntakeRow["input"], "id">;
+
+/** What a pick is made of besides its files. */
+export interface PhotoPick {
+  readonly date: DateFields;
+  readonly files: ReadonlyArray<File | PhotoRetry>;
+  /** The places of photos that could not be read: the first files take them over, in turn. */
+  readonly fill?: ReadonlyArray<PhotoFill>;
+  /** The orders of the day's photos as far as the reads on the screen know them. */
+  readonly known: ReadonlyArray<number>;
+}
 
 /** Read the provider once, synchronously starting the read on the picker event. */
 async function readPickedPhoto(file: File, signal: AbortSignal): Promise<PhotoFileBytes> {
@@ -57,148 +94,340 @@ function pickRows(): { readonly own: (id: string) => Promise<void>; readonly rel
   return { own, release: () => release() };
 }
 
-async function stage(
-  store: NabomDb,
-  owner: string,
+const current = (store: NabomDb, owner: string, signal: AbortSignal): boolean =>
+  !signal.aborted && openStoreOf(owner) === store;
+
+/** What one stage of a pick has to work with. */
+interface Stage {
+  readonly store: NabomDb;
+  readonly owner: string;
+  readonly within: number;
+  readonly signal: AbortSignal;
+}
+
+const failureAt = (
+  { store, owner }: Stage,
+  id: string,
+  why: PhotoSlotFailure,
+): PhotoIntakeFailure => ({ why, id, order: orderOfPlace(store, owner, id) });
+
+/** A file picked now: its read has begun, its place is being written. Keeps the original once both have ended. */
+async function stagePicked(
+  stage: Stage,
   date: DateFields,
-  source: File | PhotoRetry,
-  within: number,
-  signal: AbortSignal,
-  reading: AbortSignal,
-  own: (id: string) => Promise<void>,
+  id: string,
+  source: File,
+  reading: Promise<{ readonly file: PhotoFileBytes } | { readonly error: unknown }>,
+  owned: Promise<void>,
+  placed: Promise<void>,
 ): Promise<string | PhotoIntakeFailure | undefined> {
-  if ("saved" in source) {
-    await own(source.saved);
-    return source.saved;
-  }
-  const id = newId("pho");
-  let file: PhotoFileBytes;
-  try {
-    file = source instanceof File ? await readPickedPhoto(source, reading) : source;
-  } catch (error) {
+  const { store, owner, within, signal } = stage;
+  const read = await reading;
+  await placed;
+  if ("error" in read) {
     if (signal.aborted) return undefined;
     reportPhotoFailure(
       new PhotoUnreadable("the picked photo could not be read", "other", {
         stage: "read",
-        errorName: photoErrorName(error),
+        errorName: photoErrorName(read.error),
       }),
-      source instanceof File ? source : undefined,
+      source,
     );
-    return { why: "read" };
+    await markPlace(store, owner, id, "read", within);
+    return failureAt(stage, id, "read");
   }
-  await own(id);
-  if (signal.aborted || openStoreOf(owner) !== store) return undefined;
+  await owned;
+  if (!current(store, owner, signal)) return undefined;
+  const { file } = read;
   try {
     await keepWithin(
       owner,
       within,
-      (keep) => store.transaction("rw", store.photoIntake, keep),
-      () => store.photoIntake.add({ id, input: { ...date, id }, file }),
+      (keep) => store.transaction("rw", store.photoIntake, store.photoSlots, keep),
+      async () => {
+        await store.photoIntake.add({ id, input: { ...date, id }, file });
+        const slot = await store.photoSlots.get(id);
+        if (slot !== undefined) await store.photoSlots.put({ ...unfailed(slot), original: true });
+      },
     );
+    drawPlace(store, owner, id, (row) => ({ ...row, original: true }));
     return id;
   } catch (error) {
-    if (signal.aborted || openStoreOf(owner) !== store) return undefined;
+    if (!current(store, owner, signal)) return undefined;
     reportDeviceWriteFailure("photos.attach", error);
-    return { why: "storage", retry: file };
+    const place = heldPlaces(store).get(id);
+    if (place !== undefined) place.original = file;
+    await markPlace(store, owner, id, "storage", within);
+    return failureAt(stage, id, "storage");
   }
 }
 
-const current = (store: NabomDb, owner: string, signal: AbortSignal): boolean =>
-  !signal.aborted && openStoreOf(owner) === store;
+/** A photo asked for again, from the original the device or this page still has. */
+async function stageAgain(
+  stage: Stage,
+  date: DateFields,
+  id: string,
+  owned: Promise<void>,
+): Promise<string | PhotoIntakeResult | undefined> {
+  const { store, owner, within, signal } = stage;
+  await owned;
+  if (!current(store, owner, signal)) return undefined;
+  const place = heldPlaces(store).get(id);
+  try {
+    const found = await keepWithin(
+      owner,
+      within,
+      (keep) => store.transaction("rw", store.photoIntake, store.photoSlots, keep),
+      async () => {
+        const kept = (await store.photoIntake.where("id").equals(id).count()) > 0;
+        if (!kept) {
+          if (place?.original === undefined) return false;
+          await store.photoIntake.add({ id, input: { ...date, id }, file: place.original });
+        }
+        const slot = await store.photoSlots.get(id);
+        if (slot !== undefined) await store.photoSlots.put({ ...unfailed(slot), original: true });
+        return true;
+      },
+    );
+    // done with meanwhile: another window made it, or the person erased it
+    if (!found) return { skipped: true };
+    if (place !== undefined) {
+      delete place.original;
+      delete place.failed;
+    }
+    drawPlace(store, owner, id, (row) => ({ ...unfailed(row), original: true }));
+    return id;
+  } catch (error) {
+    if (!current(store, owner, signal)) return undefined;
+    reportDeviceWriteFailure("photos.attach", error);
+    await markPlace(store, owner, id, "storage", within);
+    return failureAt(stage, id, "storage");
+  }
+}
 
-/** When a reduction succeeds, commit the new files and the attach together before forgetting the original. */
-async function finish(
+/**
+ * Says on the place that the photo could not be made small. The original stays beside a place only when a second try
+ * may help and there is a place to ask for it from; a photo kept without one is held by this page, as before.
+ */
+async function failReduction(
   store: NabomDb,
   owner: string,
-  id: string,
+  row: PhotoIntakeRow,
+  why: PhotoSlotFailure,
   within: number,
-  signal: AbortSignal,
-): Promise<PhotoIntakeResult> {
+): Promise<void> {
+  const { id } = row;
+  const original = await keepWithin(
+    owner,
+    within,
+    (keep) => store.transaction("rw", store.photoIntake, store.photoSlots, keep),
+    async () => {
+      const slot = await store.photoSlots.get(id);
+      const stays = why === "other" && slot !== undefined;
+      if (!stays) await store.photoIntake.delete(id);
+      if (slot !== undefined) await store.photoSlots.put({ ...slot, failed: why, original: stays });
+      return stays;
+    },
+  );
+  if (why === "other" && !original) {
+    const places = heldPlaces(store);
+    places.set(id, { ...places.get(id), original: row.file });
+  }
+  drawPlace(store, owner, id, (slot) => ({ ...slot, failed: why, original }));
+}
+
+/** When a reduction succeeds, commit the new files and the attach together before forgetting the original. */
+async function finish(stage: Stage, id: string): Promise<PhotoIntakeResult> {
+  const { store, owner, within, signal } = stage;
   try {
     const row = await store.photoIntake.get(id);
     if (row === undefined || !current(store, owner, signal)) return { skipped: true };
     const file = photoBlob(row.file);
-    let reduced: Awaited<ReturnType<typeof reducePhoto>>;
+    let reduced: ReducedPhoto;
     try {
       reduced = await reducePhoto(file, signal);
     } catch (error) {
       if (!current(store, owner, signal)) return { skipped: true };
       reportPhotoFailure(error, file);
-      await store.photoIntake.delete(id);
       const why = error instanceof PhotoUnreadable ? error.why : "other";
-      return why === "other" ? { why, retry: row.file } : { why };
+      await failReduction(store, owner, row, why, within);
+      return failureAt(stage, id, why);
     }
     if (!current(store, owner, signal)) return { skipped: true };
-    return (await enqueueReducedPhoto(store, owner, row, reduced, within))
-      ? { input: row.input }
-      : { skipped: true };
+    const input = await enqueueReducedPhoto(
+      store,
+      owner,
+      row,
+      reduced,
+      within,
+      heldPlaces(store).get(id)?.order,
+    );
+    if (input === undefined) return { skipped: true };
+    forgetPlaces(store, owner, [id]);
+    return { input };
   } catch (error) {
     if (!current(store, owner, signal)) return { skipped: true };
     reportDeviceWriteFailure("photos.attach", error);
-    return { why: "storage", retry: { saved: id } };
+    await markPlace(store, owner, id, "storage", within);
+    return failureAt(stage, id, "storage");
+  }
+}
+
+/** A row that a resume may work on: under its own lock, so never one a pick holds. */
+const unheld = async <Result>(
+  id: string,
+  work: () => Promise<Result>,
+): Promise<Result | undefined> =>
+  typeof navigator.locks === "undefined"
+    ? work()
+    : navigator.locks.request(rowLock(id), { ifAvailable: true }, (lock) =>
+        lock === null ? undefined : work(),
+      );
+
+/**
+ * What a launch finds of the places an earlier one left. A place whose photo is already on its way, or whose original
+ * another version of the app took care of, is done with. A place that was never filled, held by no pick, is one the app
+ * closed on before it kept the file: it says so. Each row is judged under its own lock, so this waits for no reducer.
+ */
+async function judgePlaces(stage: Stage, outcome: Outcome): Promise<void> {
+  const { store, owner, signal } = stage;
+  if (!current(store, owner, signal)) return;
+  await store.transaction(
+    "rw",
+    [store.photoSlots, store.outbox, store.photos, store.photoIntake],
+    async () => {
+      const [slots, waiting, photos, originals] = await Promise.all([
+        store.photoSlots.toArray(),
+        store.outbox.where("owner").equals(owner).toArray(),
+        store.photos.toCollection().primaryKeys(),
+        store.photoIntake.toCollection().primaryKeys(),
+      ]);
+      const going = new Set<string>(photos);
+      for (const row of waiting) {
+        const id = photoIdOf(row);
+        if (id !== undefined) going.add(id);
+      }
+      const left = new Set<string>(originals);
+      await store.photoSlots.bulkDelete(
+        slots
+          .filter((slot) => going.has(slot.id) || (slot.original && !left.has(slot.id)))
+          .map((slot) => slot.id),
+      );
+    },
+  );
+  for (const { id, original, failed } of await store.photoSlots.toArray()) {
+    if (!current(store, owner, signal)) return;
+    // nothing to judge, and a lock held on it here would make another window's resume pass its original over
+    if (original || failed !== undefined) continue;
+    // without locks, a row of a pick of this page is told apart by what the page holds of it
+    if (typeof navigator.locks === "undefined" && heldPlaces(store).has(id)) continue;
+    const lost = await unheld(id, () =>
+      store.transaction("rw", store.photoSlots, async () => {
+        const slot = await store.photoSlots.get(id);
+        if (slot === undefined || slot.original || slot.failed !== undefined) return undefined;
+        await store.photoSlots.put({ ...slot, failed: "read" });
+        return slot;
+      }),
+    );
+    if (lost === undefined) continue;
+    reportPhotoFailure(
+      new PhotoUnreadable("the app closed before the picked photo was kept", "other", {
+        stage: "resume",
+        errorName: "PageClosed",
+      }),
+    );
+    outcome({ why: "read", id, order: lost.order });
+  }
+}
+
+/** Makes the kept originals small: one with no failure; a failed one waits for the person. */
+async function resume(stage: Stage, outcome: Outcome): Promise<void> {
+  const { store, owner, signal } = stage;
+  for (const id of await store.photoIntake.toCollection().primaryKeys()) {
+    if (!current(store, owner, signal)) return;
+    const result = await unheld(id, async () =>
+      (await store.photoSlots.get(id))?.failed === undefined ? finish(stage, id) : undefined,
+    );
+    if (result !== undefined) outcome(result);
   }
 }
 
 /** One reducer per account across tabs. A closed tab releases the lock; the next launch resumes from IndexedDB. */
 async function drain(
-  store: NabomDb,
-  owner: string,
+  stage: Stage,
   picks: ReadonlyArray<string> | undefined,
-  within: number,
-  signal: AbortSignal,
   outcome: Outcome,
+  /* done first, before the reducer's turn is waited for */
+  first?: () => Promise<void>,
 ): Promise<void> {
+  const { store, owner, signal } = stage;
   const run = async (): Promise<void> => {
     if (!current(store, owner, signal)) return;
-    if (picks !== undefined) {
-      for (const id of picks) {
-        if (!current(store, owner, signal)) return;
-        outcome(await finish(store, owner, id, within, signal));
-      }
-      return;
-    }
     // A resume takes a row only when no pick holds it, and holds it while it works on it. A row a pick makes is kept only
     // once the pick holds its lock, and the keys are read before the row is claimed, so a free row is one whose pick is
-    // gone (its window closed, or the person went on). A retried row (`saved`) existed before its new pick asked for it:
-    // a resume that claimed it first ends it, and the retry finds it gone.
-    for (const id of await store.photoIntake.toCollection().primaryKeys()) {
+    // gone (its window closed, or the person went on). A retried row existed before its new pick asked for it: a resume
+    // that claimed it first ends it, and the retry finds it gone.
+    if (picks === undefined) return resume(stage, outcome);
+    for (const id of picks) {
       if (!current(store, owner, signal)) return;
-      const result =
-        typeof navigator.locks === "undefined"
-          ? await finish(store, owner, id, within, signal)
-          : await navigator.locks.request(rowLock(id), { ifAvailable: true }, (lock) =>
-              lock === null ? undefined : finish(store, owner, id, within, signal),
-            );
-      if (result !== undefined) outcome(result);
+      outcome(await finish(stage, id));
     }
   };
   try {
+    await first?.();
     if (typeof navigator.locks === "undefined") await run();
     else await navigator.locks.request(`nabom-photos:${owner}`, { signal }, run);
   } catch (error) {
     if (!current(store, owner, signal)) return;
     reportDeviceWriteFailure("photos.attach", error);
-    if (picks !== undefined)
-      for (const id of picks) outcome({ why: "storage", retry: { saved: id } });
+    for (const id of picks ?? []) outcome(failureAt(stage, id, "storage"));
   }
 }
 
 export async function pickPhotoIntake(
   owner: string,
-  date: DateFields,
-  files: ReadonlyArray<File | PhotoRetry>,
+  pick: PhotoPick,
   within: number,
   signal: AbortSignal,
   outcome: Outcome,
 ): Promise<void> {
   const store = openStoreOf(owner);
   if (store === undefined || signal.aborted) return;
-  const reading = AbortSignal.any([signal, AbortSignal.timeout(40_000)]);
+  const { date, files, fill = [], known } = pick;
+  const stage: Stage = { store, owner, within, signal };
   const rows = pickRows();
   try {
+    // In this order, and waiting for none: the locks of the rows, the places, the reads. A read that begins late can
+    // fail on some devices, so the places are not waited for before it.
+    const items = files.map((source) => {
+      const id = source instanceof File ? newId("pho") : source.id;
+      return { id, source, owned: rows.own(id) };
+    });
+    const picked = items.filter((item) => item.source instanceof File).map((item) => item.id);
+    const placed =
+      picked.length === 0
+        ? Promise.resolve()
+        : keepPlaces(store, owner, date.day, picked, fill, known, within);
+    const reading = AbortSignal.any([signal, AbortSignal.timeout(40_000)]);
     // Start every read now. Each successful read goes straight to IndexedDB before any worker runs.
     const staged = await Promise.all(
-      files.map((source) => stage(store, owner, date, source, within, signal, reading, rows.own)),
+      items.map(({ id, source, owned }) =>
+        source instanceof File
+          ? stagePicked(
+              stage,
+              date,
+              id,
+              source,
+              readPickedPhoto(source, reading).then(
+                (file) => ({ file }),
+                // failure-policy: told once the place is written, where the photo's failure is kept
+                (error: unknown) => ({ error }),
+              ),
+              owned,
+              placed,
+            )
+          : stageAgain(stage, date, id, owned),
+      ),
     );
     if (!current(store, owner, signal)) return;
     const ids: string[] = [];
@@ -206,7 +435,7 @@ export async function pickPhotoIntake(
       if (typeof result === "string") ids.push(result);
       else if (result !== undefined) outcome(result);
     }
-    if (ids.length > 0) await drain(store, owner, ids, within, signal, outcome);
+    if (ids.length > 0) await drain(stage, ids, outcome);
   } finally {
     rows.release();
   }
@@ -217,7 +446,15 @@ export async function resumePhotoIntake(
   within: number,
   signal: AbortSignal,
   outcome: Outcome,
+  /* the places the app closed on have been told to `outcome`: the originals are made small only after this */
+  placesJudged: () => void,
 ): Promise<void> {
   const store = openStoreOf(owner);
-  if (store !== undefined) await drain(store, owner, undefined, within, signal, outcome);
+  if (store === undefined) return;
+  const stage: Stage = { store, owner, within, signal };
+  // judged before the reducer's turn: while another window makes photos small, a lost place must not go on turning
+  await drain(stage, undefined, outcome, async () => {
+    await judgePlaces(stage, outcome);
+    placesJudged();
+  });
 }

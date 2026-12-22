@@ -80,6 +80,24 @@ export interface PhotoIntakeRow {
   readonly file: PhotoFileBytes;
 }
 
+/** Why a picked photo did not get on: not read, a format the device cannot open, too long to make small, not kept, or unknown. */
+export type PhotoSlotFailure = "read" | "format" | "size" | "storage" | "other";
+
+/**
+ * A picked photo's place on its day, from the pick until the photo is on its way there or the person erases it
+ * (`photo-slots.ts`).
+ */
+export interface PhotoSlotRow {
+  /** The photo's id. */
+  readonly id: string;
+  readonly day: string;
+  /** Where it stands among the photos of the day (`PhotoState.order`). */
+  readonly order: number;
+  /** The original is in `photoIntake`: the two are always changed together, in one transaction. */
+  readonly original: boolean;
+  readonly failed?: PhotoSlotFailure;
+}
+
 /**
  * What a person was typing and the app has not turned into a write yet; written at every pause, under their name. A
  * text the server refused is kept here too, `refused`: it stays on the device as what the person wrote, and is not
@@ -99,6 +117,7 @@ export type NabomDb = Dexie & {
   queryCache: EntityTable<CacheRow, "key">;
   photos: EntityTable<PhotoRow, "id">;
   photoIntake: EntityTable<PhotoIntakeRow, "id">;
+  photoSlots: EntityTable<PhotoSlotRow, "id">;
   drafts: Table<DraftRow, [string, string]>;
 };
 
@@ -139,6 +158,7 @@ export const connectStore = (owner: string): NabomDb => {
     drafts: "[owner+key]",
   });
   store.version(2).stores({ photoIntake: "id" });
+  store.version(3).stores({ photoSlots: "id" });
   // another connection (a second tab signing out) deletes this database: this one is let go for good, and the window has
   // no store of that person any more. Dexie's own answer closes it too, but lets the next query open it again, which would
   // make an empty database in the place of the deleted one; its subscribers run last first, so this one runs before it and

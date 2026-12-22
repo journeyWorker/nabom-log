@@ -426,6 +426,8 @@ scenario(
     const { user } = await openApp(`/day/${today}/review`);
     await user.click(within(await faces()).getByRole("radio", { name: /몽글몽글/ }));
     await user.click(screen.getByRole("button", { name: m.record_choose() }));
+    // the look back goes on a moment after the press, with a history entry of its own: a list opened before that is left again
+    await screen.findByRole("textbox", { name: m.record_line_label() });
     await waitFor(async () => expect(await refusedWrites()).toHaveLength(1), { timeout: 4000 });
     await goToList(user, m.sync_rejected({ count: 1 }));
     expect(await screen.findByText(m.record_rejected_emotion_missing())).toBeTruthy();

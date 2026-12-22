@@ -72,6 +72,8 @@ scenario(
     const { user } = await openApp(`/day/${today}/review`);
     await user.click(await joyRadio());
     await user.click(screen.getByRole("button", { name: m.record_choose() }));
+    // the look back goes on a moment after the press, with a history entry of its own: a list opened before that is left again
+    await screen.findByRole("textbox", { name: m.record_line_label() });
     await waitFor(async () => expect(await refusedWrites()).toHaveLength(1), { timeout: 4000 });
     // the slot of the head says one did not get on, and its list says why
     await goToList(user, m.sync_rejected({ count: 1 }));

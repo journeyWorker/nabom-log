@@ -5,6 +5,7 @@ import { PHOTO_UPLOAD_PATH } from "../api/operations-record.ts";
 import { reportPhotoFailure } from "../telemetry/index.ts";
 import { openStoreOf, type PhotoRow } from "./db.ts";
 import {
+  askedAgain,
   clearProgress,
   noteProgress,
   noteUploadFailed,
@@ -15,9 +16,11 @@ import { photoBlob } from "./photos.ts";
 // Keep the ring shy of full until the server has also applied the attach.
 const BYTES_SHARE = 0.95;
 
-/** The photo is not on its way any more, whether its files or its attach stopped: its tile says so. With no connection it only waits, and the tile reads that from the browser. */
+/** The photo is not on its way any more, whether its files or its attach stopped, or the line stopped before it: its tile says so. With no connection it only waits, and the tile reads that from the browser. */
 export const notePhotoStopped = (id: string, error: unknown): void => {
   clearProgress(id);
+  // asked for again since that try: the next one answers
+  if (askedAgain(id)) return;
   if (
     error instanceof NetworkError ? navigator.onLine : error instanceof ApiError && error.retryable
   )

@@ -6,7 +6,7 @@
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
 import { send } from "../api/call.ts";
-import { clearProgress, clearUploadFailed } from "./photo-progress.ts";
+import { anyAskedAgain, clearProgress, forgetAsked, forgetUploadFailed } from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
 import { uuidv7 } from "../lib/ids.ts";
 import { telemetry } from "../telemetry/index.ts";
@@ -286,7 +286,7 @@ const answered = async <Answer>(owner: string, asked: Promise<Answer>): Promise<
 /** The row waits no more (it was applied, or set apart): a photo it held has no failure left to tell of. */
 const left = (row: OutboxRow): void => {
   const photo = photoIdOf(row);
-  if (photo !== undefined) clearUploadFailed(photo);
+  if (photo !== undefined) forgetUploadFailed(photo);
   noteLeft(row);
 };
 
@@ -311,9 +311,27 @@ const setApart = async (store: NabomDb, row: OutboxRow, refusal: Refusal): Promi
 /** Bounded to keep multipart bodies and decoded previews from building up on a phone. */
 const PHOTO_TRANSFERS = 3;
 
-const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
+/**
+ * The line stops at a write that cannot be taken now: the photos still on the device are not going up either, and their
+ * tiles say so.
+ */
+const stopAt = async (
+  store: NabomDb,
+  owner: string,
+  error: ApiError | NetworkError,
+): Promise<"unreachable"> => {
+  const rows = await answered(owner, store.outbox.where("owner").equals(owner).toArray());
+  for (const row of rows) {
+    const photo = photoIdOf(row);
+    if (photo !== undefined) notePhotoStopped(photo, error);
+  }
+  return "unreachable";
+};
+
+const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
   let after: number | undefined;
-  let retryPhotos = false;
+  /* the last photo that could not be taken now: the line goes on with the photos behind it, and stops at another write */
+  let photoError: ApiError | NetworkError | undefined;
   for (;;) {
     const store = deviceStore(owner);
     const queue =
@@ -325,14 +343,14 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
             .and((row) => row.owner === owner);
     const waiting = await answered(owner, queue.limit(PHOTO_TRANSFERS).toArray());
     const first = waiting[0];
-    if (first === undefined) return retryPhotos ? "unreachable" : "idle";
+    if (first === undefined) return photoError === undefined ? "idle" : "unreachable";
     const batch = [first];
     if (photoIdOf(first) !== undefined) {
       for (const row of waiting.slice(1)) {
         if (photoIdOf(row) === undefined) break;
         batch.push(row);
       }
-    } else if (retryPhotos) return "unreachable";
+    } else if (photoError !== undefined) return stopAt(store, owner, photoError);
 
     let photos: ReadonlyArray<PhotoRow | undefined> = [];
     for (const row of batch) sending.add(row.seq as number);
@@ -379,9 +397,9 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
             }
           }
           if (error instanceof NetworkError || error instanceof ApiError) {
-            if (photo === undefined) return "unreachable";
+            if (photo === undefined) return stopAt(store, owner, error);
             notePhotoStopped(photo.id, error);
-            retryPhotos = true;
+            photoError = error;
             continue;
           }
           if (!(error instanceof LocalFailure)) throw error;
@@ -395,6 +413,19 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
       for (const photo of photos) if (photo !== undefined) clearProgress(photo.id);
     }
   }
+};
+
+/**
+ * Sends the line, and once more when the person asked for a photo again while a try that stopped was running: it had
+ * decided that photo before the press.
+ */
+const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
+  let stop: FlushStop;
+  do {
+    forgetAsked();
+    stop = await sendLine(owner, hooks);
+  } while (stop === "unreachable" && anyAskedAgain());
+  return stop;
 };
 
 /** What the device failed at, told to PostHog once for each kind in a visit (a flush that is tried again does not tell it again). */

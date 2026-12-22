@@ -31,6 +31,14 @@ import {
   within,
 } from "./support/dom.tsx";
 import { rowsInTable } from "./support/device-store.ts";
+import {
+  acceptPhotoUpload,
+  chooser,
+  photoIdIn,
+  pickOnDiary,
+  picture,
+  stripGone,
+} from "./support/photo-pick.ts";
 import { slotButton, slotIsEmpty } from "./support/status.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
@@ -42,45 +50,6 @@ vi.mock("~/shared/lib/image/index.ts", async (original) => ({
 }));
 
 useApp();
-
-/** The strip that says a photo did not get on (the status line of the head, which is also an alert to a reader, is another thing). */
-const stripGone = (): Promise<void> =>
-  waitFor(() => expect(document.querySelector("[data-slot=alert]")).toBeNull(), { timeout: 5000 });
-
-const picture = (name: string): File =>
-  new File([new Uint8Array(1000)], name, { type: "image/jpeg" });
-
-// This DOM suite only needs the ID. Browser and API suites exercise the multipart JPEG payloads and hashes.
-const photoIdIn = (body: string): string | undefined =>
-  /name="id"\r\n\r\n([^\r\n]+)/.exec(body)?.[1];
-
-const acceptPhotoUpload = () =>
-  serverUses(
-    http.post("*/v1/photos", async ({ request }) => {
-      const id = photoIdIn(await request.text());
-      if (id === undefined) return HttpResponse.error();
-      mockState().record.uploads.push(id);
-      return ok({ id });
-    }),
-  );
-
-/** Use the input of the visible diary action, rather than one on the day beneath the look back. */
-const chooser = (): HTMLInputElement =>
-  within(screen.getByRole("region", { name: m.record_section_diary() })).getByRole("button", {
-    name: m.record_photo_add(),
-  }).nextElementSibling as HTMLInputElement;
-
-const pickOnDiary = async (
-  files: ReadonlyArray<File>,
-  beforePick: () => void = () => undefined,
-) => {
-  serverIs({ empty: true });
-  const { user } = await openApp(`/day/${todayOf()}/review`);
-  await toReviewStep(user, "diary");
-  await screen.findByRole("button", { name: m.record_photo_add() });
-  beforePick();
-  fireEvent.change(chooser(), { target: { files } });
-};
 
 beforeEach(() => reduce.next.mockReset());
 
@@ -300,12 +269,6 @@ test("app.photo.08: all selected photos reach the server before the first respon
   );
 });
 
-/** What the tile of each photo that has not gone up says now, in their order. */
-const tileWords = (): ReadonlyArray<string | null> =>
-  [...document.querySelectorAll("[data-slot=photo-sending] [data-fade-active]")].map(
-    (face) => face.textContent,
-  );
-
 test("app.photo.09: a failed photo leaves its peers attached and only it is sent again", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
   const takes: string[] = [];
@@ -335,53 +298,6 @@ test("app.photo.09: a failed photo leaves its peers attached and only it is sent
   await waitFor(() => expect(mockState().record.photos).toHaveLength(3));
   expect(takes).toHaveLength(3);
   expect(takes.at(-1)).toBe(failed);
-});
-
-test("app.photo.09: a photo that failed says on its tile that it did not go up while the one beside it is still going up", async () => {
-  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  const release = Promise.withResolvers<void>();
-  let failed: string | undefined;
-  try {
-    await pickOnDiary([picture("a.jpg"), picture("b.jpg")], () => {
-      serverUses(
-        http.post("*/v1/photos", async ({ request }) => {
-          const id = photoIdIn(await request.text());
-          failed ??= id;
-          if (id === failed) return new HttpResponse("bad gateway", { status: 500 });
-          await release.promise;
-          return ok({ id });
-        }),
-      );
-    });
-    // each tile's own words now, not those of a face that is leaving
-    await waitFor(() =>
-      expect(tileWords()).toEqual([
-        m.record_photo_not_up(),
-        expect.stringContaining(m.record_photo_uploading()),
-      ]),
-    );
-  } finally {
-    release.resolve();
-  }
-});
-
-test("app.photo.09: a photo whose files went up and whose attach did not says so, and does not go on turning", async () => {
-  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  await pickOnDiary([picture("a.jpg")], () => {
-    acceptPhotoUpload();
-    serverUses(
-      http.post("*/v1/photos/:id/attach", () => new HttpResponse("bad gateway", { status: 500 })),
-    );
-  });
-  expect(await screen.findByText(m.record_photo_upload_failed({ count: 1 }))).toBeTruthy();
-  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_not_up()]));
-});
-
-test("app.photo.10: with no connection a waiting photo stands still and says it goes up when there is one", async () => {
-  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  await pickOnDiary([picture("a.jpg")], goOffline);
-  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_goes_later()]));
-  expect(screen.queryByRole("status", { name: m.record_photo_uploading() })).toBeNull();
 });
 
 test("app.photo.10: reopening the app restores waiting photos only for the account that picked them", async () => {

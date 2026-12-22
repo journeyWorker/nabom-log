@@ -13,6 +13,8 @@ const changed = (): void => {
 };
 
 export const noteProgress = (id: string, fraction: number): void => {
+  // a try is on its way: whatever the person asked for this photo is being done
+  asked.delete(id);
   sent.set(id, Math.min(1, Math.max(0, fraction)));
   changed();
 };
@@ -45,6 +47,17 @@ export const usePhotoProgress = (id: string): number | undefined =>
 const failures = new Map<string, "failed" | "dismissed" | "refused">();
 let failureVersion = 0;
 
+/**
+ * The photos the person asked to send again that no try has started for since. A flush that is running may be past such a
+ * photo, or hold the answer of the try before the press: that answer is not told again, and the flush goes once more.
+ */
+const asked = new Set<string>();
+
+export const askedAgain = (id: string): boolean => asked.has(id);
+export const anyAskedAgain = (): boolean => asked.size > 0;
+/** A flush that starts now answers every press made before it. */
+export const forgetAsked = (): void => asked.clear();
+
 const failureChanged = (): void => {
   failureVersion += 1;
   changed();
@@ -62,8 +75,15 @@ export const noteUploadRefused = (id: string): void => {
   failureChanged();
 };
 
-/** The photo is on the day or waits no more, or the person asked for it again: it has no failure to tell of. */
+/** The photo is on the day or waits no more: it has no failure to tell of. */
+export const forgetUploadFailed = (id: string): void => {
+  asked.delete(id);
+  if (failures.delete(id)) failureChanged();
+};
+
+/** The person asked for the photo again: it has no failure to tell of until a new try says so. */
 export const clearUploadFailed = (id: string): void => {
+  asked.add(id);
   if (failures.delete(id)) failureChanged();
 };
 

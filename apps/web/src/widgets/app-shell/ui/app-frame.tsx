@@ -60,8 +60,8 @@ const useArriving = (what: Arriving | undefined): void => {
 /**
  * The paper and nothing on it, for a person the device does not know (a first visit, a first sign-in, or one the device
  * let go): who they are, and so whether any screen is theirs, is the server's to say. Only when the answer takes long a
- * spinner with no name appears (`PendingBody`), so a wait is not read as a blank page. The screen that comes, its head
- * and tabs too, fades in over it.
+ * spinner with no name appears (`PendingBody`), so a wait is not read as a blank page. When it is a signed-in person's
+ * screen that comes, its head and tabs too, it fades in over it; the login screens are not in the shell and do not.
  */
 export function BarePaper() {
   useArriving("screen");

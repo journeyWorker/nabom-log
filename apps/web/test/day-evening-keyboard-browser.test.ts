@@ -105,9 +105,16 @@ describe("the evening question's picture", () => {
     const address = `http://127.0.0.1:${(server.address() as AddressInfo).port}/wave.webp`;
     try {
       const tab = await openEvening(lab!, 390, 844, "float");
-      // from the next opening the picture of the question is asked of that server
+      // from the next opening the picture of the question is asked of that server, both ways React names it: the attribute,
+      // and the property it sets again once the picture is in the page
       await tab.beforeLoad(
-        `{ const set = Element.prototype.setAttribute; Element.prototype.setAttribute = function (name, value) { set.call(this, name, name === "src" && this instanceof HTMLImageElement && String(value).includes("ttottungi-wave") ? ${JSON.stringify(address)} : value); }; }`,
+        `{
+          const asked = (value) => String(value).includes("ttottungi-wave") ? ${JSON.stringify(address)} : value;
+          const set = Element.prototype.setAttribute;
+          Element.prototype.setAttribute = function (name, value) { set.call(this, name, name === "src" && this instanceof HTMLImageElement ? asked(value) : value); };
+          const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+          Object.defineProperty(HTMLImageElement.prototype, "src", { ...src, set(value) { src.set.call(this, asked(value)); } });
+        }`,
       );
       await tab.goto(await tab.evaluate<string>("location.href"));
       await untilTrue(tab, `${PICTURE}.src === ${JSON.stringify(address)}`);

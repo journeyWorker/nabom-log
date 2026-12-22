@@ -3,8 +3,13 @@
  * line of the day in the evening presses its writing line, the keyboard comes up and takes most of the window; the
  * question (`오늘 하루 어땠어요?`) neither covers the line nor leaves the list no room. What a desktop Chrome cannot say is
  * the keyboard itself: it is a window made lower at the same width with the focus in the field (`support/evening.ts`).
+ * And the question's words do not move when its picture comes (J-5 of the motion review).
  */
-import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { readFileSync } from "node:fs";
+import { createServer, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vite-plus/test";
+import { m } from "~/shared/i18n/index.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import { openEvening, raiseKeyboard } from "./support/evening.ts";
 import { boxOf, centre, keep, rest, wait } from "./support/list-order.ts";
@@ -83,4 +88,46 @@ describe("the evening question and the keyboard", () => {
       await tab.close();
     }, 120_000);
   }
+});
+
+const PICTURE = `document.querySelector("[data-slot=evening-ask] img")`;
+/** Where the question's words start, from the window's left edge. */
+const WORDS_LEFT = `[...document.querySelector("[data-slot=evening-ask]").querySelectorAll("*")].find((each) => each.childElementCount === 0 && each.textContent === ${JSON.stringify(m.day_evening_ask())}).getBoundingClientRect().left`;
+
+describe("the evening question's picture", () => {
+  test("J-5: the words of the question stand, while its picture is waited for, where they stand once it has come", async () => {
+    /* a server of the test's own, which gives the picture when the test says so */
+    const held: Array<ServerResponse> = [];
+    const server = createServer((_, response) => void held.push(response));
+    const listening = Promise.withResolvers<void>();
+    server.listen(0, "127.0.0.1", listening.resolve);
+    await listening.promise;
+    const address = `http://127.0.0.1:${(server.address() as AddressInfo).port}/wave.webp`;
+    try {
+      const tab = await openEvening(lab!, 390, 844, "float");
+      // from the next opening the picture of the question is asked of that server
+      await tab.beforeLoad(
+        `{ const set = Element.prototype.setAttribute; Element.prototype.setAttribute = function (name, value) { set.call(this, name, name === "src" && this instanceof HTMLImageElement && String(value).includes("ttottungi-wave") ? ${JSON.stringify(address)} : value); }; }`,
+      );
+      await tab.goto(await tab.evaluate<string>("location.href"));
+      await untilTrue(tab, `${PICTURE}.src === ${JSON.stringify(address)}`);
+      await vi.waitFor(() => expect(held.length).toBeGreaterThan(0), 10_000);
+      expect(await tab.evaluate(`${PICTURE}.complete`)).toBe(false);
+      const waiting = await tab.evaluate<number>(WORDS_LEFT);
+
+      const picture = readFileSync(
+        new URL("../src/shared/brand/characters/ttottungi-wave.webp", import.meta.url),
+      );
+      for (const response of held) {
+        response.writeHead(200, { "content-type": "image/webp", "cache-control": "no-store" });
+        response.end(picture);
+      }
+      await untilTrue(tab, `${PICTURE}.complete && ${PICTURE}.naturalWidth > 0`);
+      expect(await tab.evaluate(WORDS_LEFT)).toBe(waiting);
+      await tab.close();
+    } finally {
+      server.closeAllConnections();
+      server.close();
+    }
+  }, 180_000);
 });

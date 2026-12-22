@@ -174,10 +174,19 @@ function Pair({ first }: { readonly first: boolean }) {
         aria-label={m.growth_month_page_pair()}
         className="flex shrink-0 items-end gap-1"
       >
-        <ImageFade src={characters.ttottungi.sit} alt="" className="h-16 w-auto" />
+        {/* the files' own sizes hold their places, so neither the two nor the words beside them move as they come */}
+        <ImageFade
+          src={characters.ttottungi.sit}
+          width={250}
+          height={256}
+          alt=""
+          className="h-16 w-auto"
+        />
         <ImageFade
           ref={jumper}
           src={jumping ? characters.ttongguri.jump : characters.ttongguri.sit}
+          width={jumping ? 260 : 235}
+          height={256}
           alt=""
           className="h-16 w-auto"
         />

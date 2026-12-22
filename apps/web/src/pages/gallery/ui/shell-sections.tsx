@@ -79,6 +79,8 @@ export function ShellSections() {
                 media={
                   <ImageFade
                     src={characters.ttottungi.wave}
+                    width={267}
+                    height={256}
                     alt=""
                     draggable={false}
                     className="h-10 w-auto"

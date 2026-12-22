@@ -35,6 +35,9 @@ function Line({
         media={
           <ImageFade
             src={characters.ttottungi.wave}
+            /* the file's own size: the picture's place is held before it is loaded, so the words beside it do not move when it comes */
+            width={267}
+            height={256}
             alt=""
             draggable={false}
             className="h-10 w-auto"

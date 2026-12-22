@@ -55,6 +55,9 @@ export function CardStep({
         <div className="flex w-full items-center gap-2">
           <ImageFade
             src={characters.ttottungi.sit}
+            /* the file's own size holds its place, so the words beside it do not move when it comes */
+            width={250}
+            height={256}
             alt=""
             draggable={false}
             className="h-12 w-auto"

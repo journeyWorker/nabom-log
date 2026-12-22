@@ -10,14 +10,19 @@ afterAll(() => {
   for (const root of roots) rmSync(root, { recursive: true, force: true });
 });
 
-/** A dependency of the fixture, published with or without its licence file. */
-const dependency = (name: string, licenceFile: boolean): Record<string, string> => ({
+/** A dependency of the fixture; `manifest` overrides its `package.json` (`undefined` drops a field). */
+const dependency = (
+  name: string,
+  licenceFile: boolean,
+  manifest: Record<string, string | undefined> = {},
+): Record<string, string> => ({
   [`node_modules/${name}/package.json`]: JSON.stringify({
     name,
     version: "1.0.0",
     type: "module",
     license: "MIT",
     repository: `github:example/${name}`,
+    ...manifest,
   }),
   [`node_modules/${name}/index.js`]: `export default ${JSON.stringify(name)};`,
   ...(licenceFile ? { [`node_modules/${name}/LICENSE`]: `the licence of ${name}\n` } : {}),
@@ -76,5 +81,40 @@ describe("the third-party notices of a web build", () => {
         ...dependency("no-text", false),
       }),
     ).rejects.toThrow(/no-text@1\.0\.0: no full licence text/);
+  });
+
+  it("name what notices.json lists and no bundle shows", async () => {
+    const notices = await built({
+      "main.js": "console.log(1);",
+      "notices/notices.json": JSON.stringify({
+        installed: [{ package: "style-only" }],
+        written: [
+          {
+            name: "A Font",
+            version: "1.00",
+            license: "OFL-1.1",
+            source: "https://example.com/font",
+            textFile: "licenses/font.txt",
+          },
+        ],
+        missingTexts: {},
+      }),
+      "notices/licenses/font.txt": "the licence of the font\n",
+      ...dependency("style-only", true),
+    });
+    expect(notices.map(({ name, text }) => [name, text])).toEqual([
+      ["A Font", "the licence of the font"],
+      ["style-only", "the licence of style-only"],
+    ]);
+  });
+
+  it("stop the build for a package with no licence identifier or no source", async () => {
+    const failed = built({
+      "main.js": `import a from "unlicensed"; import b from "unsourced"; console.log(a, b);`,
+      ...dependency("unlicensed", true, { license: undefined }),
+      ...dependency("unsourced", true, { repository: undefined }),
+    });
+    await expect(failed).rejects.toThrow(/unlicensed@1\.0\.0: no licence identifier/);
+    await expect(failed).rejects.toThrow(/unsourced@1\.0\.0: no source URL/);
   });
 });

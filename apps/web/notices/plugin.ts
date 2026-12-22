@@ -118,15 +118,20 @@ const sourceUrl = (repository: unknown, homepage: unknown): string | undefined =
   );
 };
 
+/** The folder of the installed package a module belongs to. */
+const PACKAGE_DIR = /^\0?(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//;
+
 /** Every entry of the file, and what is wrong with the ones that cannot be written. */
 const gather = (
   appRoot: string,
   bundled: Iterable<Dependency>,
+  shipped: Iterable<string>,
 ): { readonly notices: ReadonlyArray<Notice>; readonly problems: ReadonlyArray<string> } => {
   const listDir = join(appRoot, "notices");
   const listed = JSON.parse(readFileSync(join(listDir, "notices.json"), "utf8")) as Listed;
   const textOf = (file: string): string => readFileSync(join(listDir, file), "utf8");
   const notices = new Map<string, Notice>();
+  const seen = new Set<string>();
   const problems: Array<string> = [];
 
   const add = (entry: {
@@ -138,6 +143,7 @@ const gather = (
   }): void => {
     const { name, version, source, text } = entry;
     const key = version === undefined ? name : `${name}@${version}`;
+    seen.add(key);
     const identifier =
       typeof entry.license === "string" && !/^(UNLICENSED$|SEE |$)/.test(entry.license)
         ? entry.license
@@ -228,6 +234,18 @@ const gather = (
     });
   }
 
+  // rollup-plugin-license skips a private or a nameless package without a word: every package whose code is in a chunk
+  // must have been met above (the workspace's own `@nabom/*` are ours)
+  for (const dir of shipped) {
+    const { name, version } = manifestOf(dir);
+    if (!name || !version)
+      problems.push(`${dir}: its code ships and its package.json has no name and version`);
+    else if (!name.startsWith("@nabom/") && !seen.has(`${name}@${version}`))
+      problems.push(
+        `${name}@${version}: its code ships and it has no notice (private: true?); list it under written in notices.json`,
+      );
+  }
+
   return {
     notices: [...notices.entries()]
       .sort(([a], [b]) => (a < b ? -1 : 1))
@@ -239,8 +257,9 @@ const gather = (
 /** The notices of the app at `appRoot`, which holds `notices/notices.json` and `package.json`. */
 export const thirdPartyNotices = (appRoot: string): Array<Plugin> => {
   const bundled = new Map<string, Dependency>();
-  const scan = (): Plugin =>
-    ({
+  const shipped = new Set<string>();
+  const scan = (): Array<Plugin> => [
+    {
       ...license({
         cwd: appRoot,
         sourcemap: false,
@@ -254,19 +273,31 @@ export const thirdPartyNotices = (appRoot: string): Array<Plugin> => {
       }),
       apply: "build",
       // written against Rollup's types; Rolldown runs the same hooks
-    }) as unknown as Plugin;
+    } as unknown as Plugin,
+    {
+      name: "nabom-notices-shipped",
+      apply: "build",
+      renderChunk(_code, chunk) {
+        for (const [id, module] of Object.entries(chunk.modules)) {
+          const dir = PACKAGE_DIR.exec(id)?.[1];
+          if (dir !== undefined && module.renderedLength > 0) shipped.add(dir);
+        }
+        return null;
+      },
+    },
+  ];
 
   return [
-    scan(),
+    ...scan(),
     {
       name: "nabom-third-party-notices",
       apply: "build",
       // a worker is a build of its own, with plugins of its own; it is done before the page's bundle is written
-      config: () => ({ worker: { plugins: () => [scan()] } }),
+      config: () => ({ worker: { plugins: scan } }),
       generateBundle: {
         order: "post",
         handler() {
-          const { notices, problems } = gather(appRoot, bundled.values());
+          const { notices, problems } = gather(appRoot, bundled.values(), shipped);
           if (problems.length > 0)
             this.error(`the third-party notices are incomplete:\n${problems.join("\n")}`);
           this.emitFile({

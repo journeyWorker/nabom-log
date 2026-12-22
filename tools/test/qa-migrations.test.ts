@@ -3,7 +3,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
-import { DATABASES, migrationCommands, pendingMigrationCommands, type Database } from "../lib/d1.ts";
+import {
+  DATABASES,
+  migrationCommands,
+  pendingMigrationCommands,
+  type Database,
+} from "../lib/d1.ts";
 import { waitingIn } from "../lib/deploy-guards.ts";
 import { bin, ROOT } from "../lib/run.ts";
 import { startD1 } from "../test-support/d1.ts";

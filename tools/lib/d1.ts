@@ -46,4 +46,5 @@ const migrationsCommands = (
 export const migrationCommands = (database: Database) => migrationsCommands("apply", database);
 
 /** The `cf` commands that print what the database has not taken yet. */
-export const pendingMigrationCommands = (database: Database) => migrationsCommands("list", database);
+export const pendingMigrationCommands = (database: Database) =>
+  migrationsCommands("list", database);

@@ -15,12 +15,33 @@ const Deployments = Schema.fromJsonString(
     deployments: Schema.Array(
       Schema.Struct({
         versions: Schema.Array(
-          Schema.Struct({ version_id: Schema.NonEmptyString, percentage: Schema.Number }),
+          Schema.Struct({ version_id: Schema.NonEmptyString, percentage: Schema.Finite }),
         ),
       }),
     ),
   }),
 );
+
+/**
+ * The version that takes all the traffic, in what `cf workers deployments list` printed; or why there is no one version
+ * to go back to.
+ */
+export const liveVersionIn = (
+  printed: string,
+): { readonly version: string } | { readonly refused: string } => {
+  const listed = Schema.decodeUnknownOption(Deployments)(printed);
+  if (Option.isNone(listed))
+    return { refused: `the version that runs now was not read\n${printed}` };
+  const serving =
+    listed.value.deployments[0]?.versions.filter(({ percentage }) => percentage > 0) ?? [];
+  const [live, ...others] = serving;
+  if (live === undefined) return { refused: "no version takes traffic" };
+  if (others.length > 0)
+    return {
+      refused: `the traffic is split (${serving.map((v) => `${v.version_id} ${v.percentage}%`).join(", ")}): give one version all of it first`,
+    };
+  return { version: live.version_id };
+};
 
 /** What `cf d1 migrations list` prints: the migrations the database has not taken. */
 const Waiting = Schema.fromJsonString(Schema.Array(Schema.Struct({ Name: Schema.String })));
@@ -45,22 +66,12 @@ export const keepWayBack = (
   worker: string,
   bookmark?: string,
 ): void => {
-  const printed = cf.read(["workers", "deployments", "list", "--worker", worker]);
-  const refused = `${who} stops before it changes anything:`;
-  const listed = Schema.decodeUnknownOption(Deployments)(printed);
-  if (Option.isNone(listed))
-    stop(`${refused} the version of ${worker} that runs now was not read\n${printed}`);
-  const serving =
-    listed.value.deployments[0]?.versions.filter(({ percentage }) => percentage > 0) ?? [];
-  const [live, ...others] = serving;
-  if (live === undefined) stop(`${refused} ${worker} has no version that takes traffic`);
-  if (others.length > 0)
-    stop(
-      `${refused} the traffic of ${worker} is split (${serving.map((v) => `${v.version_id} ${v.percentage}%`).join(", ")}): give one version all of it first`,
-    );
+  const live = liveVersionIn(cf.read(["workers", "deployments", "list", "--worker", worker]));
+  if ("refused" in live)
+    stop(`${who} stops before it changes anything: ${worker}: ${live.refused}`);
 
-  const versions = JSON.stringify([{ version_id: live.version_id, percentage: 100 }]);
-  const kept = `${new Date().toISOString()} ${worker} version ${live.version_id}${bookmark === undefined ? "" : ` ${bookmark}`}
+  const versions = JSON.stringify([{ version_id: live.version, percentage: 100 }]);
+  const kept = `${new Date().toISOString()} ${worker} version ${live.version}${bookmark === undefined ? "" : ` ${bookmark}`}
   back: node_modules/.bin/cf workers deployments create --worker ${worker} --strategy percentage --versions '${versions}' --profile personal
 `;
   appendFileSync(resolve(ROOT, ".deploy-bookmarks.log"), kept);

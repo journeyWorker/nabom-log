@@ -17,7 +17,7 @@
 - 운영 먼저, 리뷰는 뒤에: 화면 일감은 `bun run check`를 통과하면 운영에 먼저 올리고 코드·디자인 리뷰와 QA를 뒤에 붙인다. 진짜 또뚱이가 기기에서 써 보며 확인하기 때문이다. 승상 원문: "하나씩 리뷰가 아니라 일단 운영에 넣고 리뷰지. 패르소나 또뚱이말고 진짜 또뚱이도 해볼꺼니까". 운영에 올리기 전에는 D1 백업과 롤백 버전 기록만 한다.
 - 운영 배포는 공개 저장소 main에 머지된 커밋에서만 하고, 그 커밋에 ChronVer 태그를 단다. 형식은 `YYYY.MM.DD-N`(같은 날 N번째, 1부터)이고 마지막 구분자를 `.` 대신 `-`로 써서 세 자리 버전 도구와 맞춘다. 승상 원문: "운영은.. main 에 머지하면 찍어.. chronver 인데 마지막을 . 대신 -로 해. 그래야 세자리 버전하고 호환되니".
 - 승인된 범위 안의 세부 UX 선택은 스스로 정해 `docs/design/decisions/decisions.json`에 적는다. 요구사항 충돌, 비용·계정 변경은 승상에게 묻는다.
-- 새 범위의 brief 승인은 위임받았다(2026-11-29). 작성자는 `bun run canon briefs attribute <slug> --actor <id> --session <id>`로 자기를 남기고, 독립 리뷰어(`reviewer`)가 brief를 리뷰해 `bun run canon reviews brief`로 적는다(최대 3라운드, P0/P1 없으면 통과). 통과하면 오케스트레이터가 `bun run canon briefs approve <slug> --as orchestrator --actor <id> --session <id> --delegated`로 기록하고 진행한다(`.canon/policy.yaml`의 `delegation:`). 승상 원문: "나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해".
+- 새 범위의 brief 승인은 위임받았다(2026-11-29). 작성자는 `bun run canon briefs attribute <slug> --actor <id> --session <id>`로 자기를 남기고, 독립 리뷰어(`reviewer`)가 brief를 리뷰해 `bun run canon reviews brief`로 적는다(최대 3라운드, P0/P1 없으면 통과). 통과하면 오케스트레이터가 `bun run canon briefs approve <slug> --as orchestrator --actor <id> --session <id> --delegated --digest <slug>=<읽은 digest>`로 기록하고 진행한다(`.canon/policy.yaml`의 `delegation:`). 승상 원문: "나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해".
 
 
 <!-- canon:begin -->

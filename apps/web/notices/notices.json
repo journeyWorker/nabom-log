@@ -1,0 +1,71 @@
+{
+  "installed": [
+    { "package": "tailwindcss" },
+    { "package": "tw-animate-css" },
+    { "package": "@inlang/paraglide-js" },
+    { "package": "workbox-core", "from": "workbox-build" },
+    { "package": "workbox-precaching", "from": "workbox-build" },
+    { "package": "workbox-routing", "from": "workbox-build" },
+    { "package": "workbox-strategies", "from": "workbox-build" }
+  ],
+  "written": [
+    {
+      "name": "Gaegu",
+      "version": "1.00",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/gaegu",
+      "textFile": "licenses/gaegu.txt"
+    },
+    {
+      "name": "libheif",
+      "versionFrom": { "package": "libheif-js" },
+      "license": "LGPL-3.0-or-later",
+      "source": "https://github.com/strukturag/libheif/tree/v{version}",
+      "textFile": "licenses/libheif.txt",
+      "inFile": { "package": "libheif-js", "path": "libheif-wasm/libheif.wasm" }
+    },
+    {
+      "name": "libde265",
+      "version": "1.0.15",
+      "license": "LGPL-3.0-or-later",
+      "source": "https://github.com/strukturag/libde265/tree/v{version}",
+      "textFile": "licenses/libde265.txt",
+      "inFile": { "package": "libheif-js", "path": "libheif-wasm/libheif.wasm" }
+    },
+    {
+      "name": "vite",
+      "versionFrom": { "package": "vite", "field": "bundledVersions.vite" },
+      "license": "MIT",
+      "source": "https://github.com/vitejs/vite/tree/v{version}",
+      "textFile": "licenses/vite.txt"
+    },
+    {
+      "name": "rolldown",
+      "versionFrom": { "package": "vite", "field": "bundledVersions.rolldown" },
+      "license": "MIT",
+      "source": "https://github.com/rolldown/rolldown/tree/v{version}",
+      "textFile": "licenses/rolldown.txt"
+    },
+    {
+      "name": "shadcn/ui",
+      "license": "MIT",
+      "source": "https://github.com/shadcn-ui/ui",
+      "textFile": "licenses/shadcn-ui.txt"
+    },
+    {
+      "name": "Avara UI",
+      "license": "MIT",
+      "source": "https://github.com/AlgorizeTech/Avara-UI",
+      "textFile": "licenses/avara-ui.txt"
+    }
+  ],
+  "missingTexts": {
+    "@journeykit/atip": { "license": "MIT", "textFile": "licenses/journeykit-atip.txt" },
+    "mime-match": { "license": "ISC", "textFile": "licenses/mime-match.txt" },
+    "react-remove-scroll-bar": {
+      "license": "MIT",
+      "textFile": "licenses/react-remove-scroll-bar.txt"
+    },
+    "wildcard": { "license": "MIT", "textFile": "licenses/wildcard.txt" }
+  }
+}

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
@@ -18,6 +19,7 @@ import {
   type BootColours,
   type BootGuard,
 } from "./src/shared/pwa/boot-guard.ts";
+import { thirdPartyNotices } from "./notices/plugin.ts";
 import { APP_SHEET } from "./src/shared/pwa/app-sheet.ts";
 
 const require = createRequire(import.meta.url);
@@ -219,6 +221,7 @@ export default defineConfig({
     guardBoot(),
     paperFirst(),
     sheetAfterPaper(),
+    thirdPartyNotices(fileURLToPath(new URL(".", import.meta.url))),
     VitePWA({
       registerType: "prompt",
       injectRegister: false,

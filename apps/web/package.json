@@ -53,6 +53,7 @@
     "fake-indexeddb": "catalog:",
     "jsdom": "catalog:",
     "msw": "catalog:",
+    "rollup-plugin-license": "catalog:",
     "shadcn": "catalog:",
     "steiger": "catalog:",
     "tailwindcss": "catalog:",

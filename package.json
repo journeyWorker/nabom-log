@@ -125,6 +125,7 @@
     "vite-plugin-pwa": "^2.0.0",
     "workbox-window": "^7.4.1",
     "workbox-build": "^7.4.1",
+    "rollup-plugin-license": "^3.8.0",
     "@journeykit/atip": "^0.1.1",
     "@monotide/canon": "0.61.1",
     "@vivid/ui": "npm:@journeykit/vivid-ui@^4.75.0",

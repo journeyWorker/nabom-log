@@ -144,11 +144,95 @@ describe("app.review.17: the focus is handed to 돌아보기 once", () => {
   }, 120_000);
 });
 
+/** A face in the tile: its picture's address or its emoji, how strongly it is drawn, and its `img`'s own opacity. */
+type TileFace = readonly [string, number, number];
+type TileFrame = ReadonlyArray<TileFace>;
+/** One press of another emotion: the face that stood before it, and the tile at each frame after it. */
+interface Press {
+  readonly before: string;
+  readonly frames: ReadonlyArray<TileFrame>;
+}
+
 /**
- * Another emotion pressed on the emotion step of today's look back at 390×844, with reduced motion asked for `before` the
- * look back is opened or `while` the step is open: the faces crossfade without leaving the fixed tile.
+ * What a test holds in the page of the emotion step, as `window.tile`: when a picture's `decode` answers (`hold`,
+ * `answer`) and the clock of the big face's deadline (`pass`), so that neither is raced against how fast the runner is.
+ * `read` is the tile at this frame; `press` chooses the emotion at a place of the choice; `until` waits frame by frame
+ * and gives up after 8s, leaving what is there to be asked about.
  */
-const pressedFaceCrossfades = async (asked: "before" | "while"): Promise<void> => {
+const TILE_CONTROLS = `window.tile = (() => {
+  const tile = () => document.querySelector("[data-slot=mood-tile]");
+  /* each face in the tile, with how strongly it is drawn: the product of the opacities from it up to the tile */
+  const read = () => [...tile().querySelector(".grid").children].map((face) => {
+    const img = face.querySelector("img");
+    let strength = 1;
+    for (let node = img ?? face; node !== tile(); node = node.parentElement) strength *= Number(getComputedStyle(node).opacity);
+    return [img?.getAttribute("src") ?? face.textContent, strength, img === null ? 1 : Number(getComputedStyle(img).opacity)];
+  });
+  /* the big face's deadline (500ms) runs on the test's clock */
+  const due = new Map();
+  let now = 0;
+  let ids = 0;
+  const { setTimeout: later, clearTimeout: drop } = window;
+  window.setTimeout = (run, ms, ...rest) => {
+    if (ms !== 500) return later(run, ms, ...rest);
+    ids -= 1;
+    due.set(ids, [now + ms, run]);
+    return ids;
+  };
+  window.clearTimeout = (id) => { if (!due.delete(id)) drop(id); };
+  const decode = HTMLImageElement.prototype.decode;
+  const held = [];
+  let holding = false;
+  HTMLImageElement.prototype.decode = function () {
+    if (!holding) return decode.call(this);
+    const { promise, resolve } = Promise.withResolvers();
+    held.push(() => resolve(decode.call(this)));
+    return promise;
+  };
+  const radios = () => [...document.querySelectorAll(${JSON.stringify(`[aria-label="${m.record_mood_group()}"] [role=radio]`)})];
+  const until = (condition) => {
+    const { promise, resolve } = Promise.withResolvers();
+    const started = performance.now();
+    const ask = () => condition() || performance.now() - started > 8000 ? resolve() : requestAnimationFrame(ask);
+    requestAnimationFrame(ask);
+    return promise;
+  };
+  return {
+    read,
+    radios,
+    until,
+    frames: (count) => { let left = count; return until(() => (left -= 1) < 0); },
+    press: (place) => radios()[place].click(),
+    /* the places of the choice that are not the chosen one */
+    others: () => radios().flatMap((radio, place) => radio.dataset.state === "checked" ? [] : [place]),
+    checked: () => radios().findIndex((radio) => radio.dataset.state === "checked"),
+    hold: (on) => { holding = on; },
+    asked: () => held.length,
+    answer: () => { for (const release of held.splice(0)) release(); },
+    waits: () => due.size,
+    pass: (ms) => {
+      now += ms;
+      for (const [id, [at, run]] of due) if (at <= now) { due.delete(id); run(); }
+    },
+  };
+})()`;
+
+/**
+ * A write to the mock server's emotions as the app sends one, as an expression of the page: `path` (after
+ * `/v1/emotions`) and `data` are expressions of the page too.
+ */
+const writing = (today: string, path: string, data: string): string =>
+  `fetch("/v1/emotions" + ${path}, { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": "01936af8-a123-7abc-8def-000000000001" }, body: JSON.stringify({ ...${data}, today: "${today}" }) }).then(async (response) => { if (!response.ok) throw new Error(await response.text()); })`;
+
+/**
+ * The emotion step of today's look back at 390×844, its big face drawn, with `TILE_CONTROLS` in the page: with motion as
+ * usual (`never`), or with reduced motion asked for `before` the look back is opened or `while` the step is open.
+ * `write` is run in the page of the day before the look back is opened.
+ */
+const openMoodStep = async (
+  asked: "never" | "before" | "while",
+  write?: (today: string) => string,
+): Promise<Tab> => {
   await theLab().fresh();
   const tab = await theLab().openWhen(
     "/day",
@@ -158,6 +242,7 @@ const pressedFaceCrossfades = async (asked: "before" | "while"): Promise<void> =
   );
   if (asked === "before") await tab.media({ reduceMotion: true });
   const today = await todayIn(tab);
+  if (write !== undefined) await tab.evaluate(write(today));
   await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${today}/review`);
   const head = `document.querySelector("${PAGE} h1")?.textContent ?? ""`;
   await untilTrue(tab, `(${head}).includes(" · ")`, 90_000);
@@ -180,44 +265,97 @@ const pressedFaceCrossfades = async (asked: "before" | "while"): Promise<void> =
   );
   // the setting turned on while the step is open (C-28 of the design review of 2026.12.02-7, round 3)
   if (asked === "while") await tab.media({ reduceMotion: true });
-  const frames = await tab.evaluate<
-    ReadonlyArray<ReadonlyArray<readonly [string, number]>>
-  >(`(async () => {
-      /* each face in the tile, with how strongly it is drawn: the product of the opacities from it up to the tile */
-      const read = () => [...document.querySelectorAll("[data-slot=mood-tile] img")].map((img) => {
-        let strength = 1;
-        for (let node = img; node !== null && node.getAttribute("data-slot") !== "mood-tile"; node = node.parentElement)
-          strength *= Number(getComputedStyle(node).opacity);
-        return [img.getAttribute("src"), strength];
-      });
-      const before = read()[0][0];
-      document.querySelector(${JSON.stringify(`[aria-label="${m.record_mood_group()}"] [role=radio]:not([data-state=checked])`)}).click();
-      const frames = [];
-      const started = performance.now();
-      await new Promise((done) => {
-        const frame = () => {
-          frames.push(read());
-          if (performance.now() - started < 400) requestAnimationFrame(frame); else done();
-        };
-        requestAnimationFrame(frame);
-      });
-      return [[[before, 1]], ...frames];
-    })()`);
-  const [[before] = [], ...after] = frames;
-  expect(
-    after.some(
-      (frame) =>
-        frame.length === 2 &&
-        frame.some(([src, strength]) => src === before?.[0] && strength > 0 && strength < 0.99),
-    ),
-    JSON.stringify({ before, first: after.slice(0, 6), final: after.at(-1) }),
-  ).toBe(true);
-  const final = after.at(-1);
-  expect(final).toHaveLength(1);
-  const [src, strength] = final?.[0] ?? ["", 0];
-  expect(src).not.toBe(before?.[0]);
-  expect(strength).toBeGreaterThan(0.99);
+  await tab.evaluate(TILE_CONTROLS);
+  return tab;
 };
+
+/**
+ * Other emotions pressed on the emotion step. The first press has the new picture's `decode` answer only after a face
+ * would long have left (a busy phone): the face before stays whole until the new picture is drawn, so the tile is not
+ * left empty. The second runs the tile's fades at a tenth of their speed, so that a long frame still lands inside them:
+ * the two faces cross. The third is a picture whose `decode` never answers: the face before stands until its time is up
+ * and does not stay beside another emotion's name.
+ */
+const pressedFaceCrossfades = async (asked: "never" | "before" | "while"): Promise<void> => {
+  const tab = await openMoodStep(asked);
+  const [late, slowed, standing, unanswered] = await tab.evaluate<
+    readonly [Press, Press, TileFrame, Press]
+  >(`(async () => {
+      const { read, until, press, others, hold, asked, answer, pass } = window.tile;
+      /* another emotion pressed, \`meanwhile\`, and the tile at each frame until another face stands alone */
+      const pressed = async (drawn, meanwhile) => {
+        const before = read()[0][0];
+        const frames = [];
+        let done = false;
+        press(others()[0]);
+        const seen = until(() => {
+          const faces = read();
+          frames.push(faces);
+          return done && faces.length === 1 && faces[0][0] !== before && (!drawn || faces[0][1] > 0.99);
+        });
+        await meanwhile();
+        done = true;
+        await seen;
+        return { before, frames };
+      };
+      hold(true);
+      const late = await pressed(true, async () => {
+        await until(() => asked() > 0);
+        // longer than any face takes to leave; a slower runner only waits longer
+        const from = performance.now();
+        await until(() => performance.now() - from > 400);
+        answer();
+      });
+      hold(false);
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (...args) {
+        const animation = animate.apply(this, args);
+        if (document.querySelector("[data-slot=mood-tile]").contains(this)) animation.playbackRate = 0.1;
+        return animation;
+      };
+      const slowed = await pressed(true, async () => {});
+      Element.prototype.animate = animate;
+      hold(true);
+      let standing = [];
+      const unanswered = await pressed(false, async () => {
+        await until(() => asked() > 0 && window.tile.waits() > 0);
+        standing = read();
+        pass(500);
+      });
+      return [late, slowed, standing, unanswered];
+    })()`);
+  const leftEarly = late.frames.filter(
+    (frame) =>
+      !frame.some(([src, strength, own]) => (src === late.before ? strength > 0.99 : own > 0.99)),
+  );
+  expect(leftEarly.slice(0, 6), "the face before left while the new picture was not drawn").toEqual(
+    [],
+  );
+  expect(
+    slowed.frames.some(
+      (frame) =>
+        frame.length === 2 && frame.every(([, strength]) => strength > 0 && strength < 0.99),
+    ),
+    JSON.stringify({ before: slowed.before, first: slowed.frames.slice(0, 12) }),
+  ).toBe(true);
+  for (const { before, frames } of [late, slowed]) {
+    expect(frames.at(-1)).toHaveLength(1);
+    const [src, strength] = frames.at(-1)?.[0] ?? ["", 0];
+    expect(src).not.toBe(before);
+    expect(strength).toBeGreaterThan(0.99);
+  }
+  expect(standing.map(([src]) => src)).toContain(unanswered.before);
+  expect(unanswered.frames.at(-1)).toHaveLength(1);
+  expect(unanswered.frames.at(-1)?.[0]?.[0]).not.toBe(unanswered.before);
+};
+
+describe("the big face of the emotion step, with motion as usual", () => {
+  test(
+    "at 390×844 another emotion fades in as the previous face fades out, the tile never empty",
+    () => pressedFaceCrossfades("never"),
+    120_000,
+  );
+});
 
 describe("app.review.16: with reduced motion the big face crossfades in place", () => {
   test(
@@ -233,6 +371,116 @@ describe("app.review.18: reduced motion turned on while the emotion step is open
     () => pressedFaceCrossfades("while"),
     120_000,
   );
+});
+
+describe("the big face of the emotion step: what the face before waits for", () => {
+  test("its time runs from when the wait began, however fast the slow ones are pressed past", async () => {
+    const tab = await openMoodStep("never");
+    const seen = await tab.evaluate<{
+      before: string;
+      next: string;
+      faces: TileFrame;
+    }>(`(async () => {
+      const { read, until, frames, press, others, hold, pass, waits } = window.tile;
+      const before = read()[0][0];
+      const [b, c] = others();
+      hold(true);
+      press(b);
+      await until(() => waits() > 0);
+      pass(300);
+      const known = read().map(([src]) => src);
+      press(c);
+      const added = () => read().find(([src]) => !known.includes(src));
+      await until(() => added() !== undefined);
+      const next = added()[0];
+      await frames(3);
+      pass(300);
+      await until(() => read().length === 1);
+      return { before, next, faces: read() };
+    })()`);
+    expect(seen.faces.map(([src]) => src)).toEqual([seen.next]);
+    expect(seen.next).not.toBe(seen.before);
+  }, 120_000);
+
+  test("pressed back to the face that stands, the ones waited for do not take its place", async () => {
+    const tab = await openMoodStep("never");
+    const seen = await tab.evaluate<{
+      before: string;
+      faces: TileFrame;
+      waits: number;
+    }>(`(async () => {
+      const { read, until, frames, press, others, checked, hold, asked, answer, waits } = window.tile;
+      const before = read()[0][0];
+      const a = checked();
+      const [b, c] = others();
+      hold(true);
+      press(b);
+      await until(() => asked() > 0);
+      press(c);
+      await frames(3);
+      press(a);
+      await frames(3);
+      answer();
+      await until(() => read().length === 1 && read()[0][1] > 0.99);
+      await frames(20);
+      return { before, faces: read(), waits: waits() };
+    })()`);
+    expect(seen.faces).toEqual([[seen.before, 1, 1]]);
+    expect(seen.waits).toBe(0);
+  }, 120_000);
+
+  test("an emoji has no picture to wait for and takes the place at once", async () => {
+    const tab = await openMoodStep("never", (today) =>
+      writing(
+        today,
+        '""',
+        "{ id: 'emo_01936af8-a123-7abc-8def-000000000002', name: '새싹', emoji: '🌿' }",
+      ),
+    );
+    const faces = await tab.evaluate<TileFrame>(`(async () => {
+      const { read, until, press, radios, hold } = window.tile;
+      hold(true);
+      press(radios().length - 1);
+      await until(() => read().length === 1 && read()[0][0] === "🌿" && read()[0][1] > 0.99);
+      return read();
+    })()`);
+    expect(faces.map(([name]) => name)).toEqual(["🌿"]);
+    expect(faces[0]?.[1]).toBeGreaterThan(0.99);
+  }, 120_000);
+
+  test("with the emotion that stood gone from the list, the next face is not held back", async () => {
+    const tab = await openMoodStep("never");
+    const today = await todayIn(tab);
+    const seen = await tab.evaluate<{
+      gone: string;
+      faces: ReadonlyArray<readonly [string, number]>;
+    }>(
+      `(async () => {
+      const { read, until, press, others, radios, hold } = window.tile;
+      const place = others()[0];
+      press(place);
+      await until(() => read().length === 1 && read()[0][1] > 0.99 && radios()[place].dataset.state === "checked");
+      const gone = read()[0][0];
+      const count = radios().length;
+      hold(true);
+      /* another device puts that emotion away, and the app reads the list again as it is looked at once more */
+      const listed = await (await fetch("/v1/emotions?sort=order")).json();
+      const shown = listed.data.items.filter((emotion) => !emotion.hidden && !emotion.deleted);
+      await ${writing(today, '"/" + shown[place].id + "/hide"', "{}")};
+      const now = Date.now;
+      Date.now = () => now() + 60_000;
+      window.dispatchEvent(new Event("visibilitychange"));
+      await until(() => radios().length === count - 1);
+      /* the face's own box: its picture is not answered for, so what is asked is that nothing holds it unseen */
+      const boxes = () => [...document.querySelector("[data-slot=mood-tile] .grid").children];
+      await until(() => boxes().length === 1 && Number(getComputedStyle(boxes()[0]).opacity) > 0.99);
+      return { gone, faces: boxes().map((face) => [face.querySelector("img").getAttribute("src"), Number(getComputedStyle(face).opacity)]) };
+    })()`,
+    );
+    expect(seen.faces).toHaveLength(1);
+    expect(seen.faces[0]?.[0]).not.toBe(seen.gone);
+    expect(seen.faces[0]?.[1]).toBeGreaterThan(0.99);
+  }, 120_000);
 });
 
 describe("app.layout.21: in the dark the frames of the dialogs have an edge", () => {

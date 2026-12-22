@@ -1,19 +1,17 @@
 import type { EmotionState } from "@nabom/domain";
-import { AnimatePresence, motion, useAnimate } from "motion/react";
+import { motion, useAnimate } from "motion/react";
 import { useEffect, useRef } from "react";
 import { EmotionFace, EmotionName, emotionTint } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconPen } from "~/shared/ui/art/index.ts";
 import { useLandscapeWindow, useWindowClass } from "~/shared/lib/window/index.ts";
 import { Button, ChoiceCard, ChoiceGroup, Pressable } from "~/shared/ui/index.ts";
+import { BigFace } from "./big-face.tsx";
 import { FACE_LAYOUT } from "./face-layout.ts";
-import { DURATIONS, EASES, Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
+import { Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** How far the big face is dragged sideways, in px, before the next or the one before comes. */
 const DRAG_TURN = 48;
-
-/** The big face in its tile: 160 of the tile's 208px, whatever height the tile has (D132). */
-const FACE_IN_TILE = "size-[calc(var(--tile)*10/13)]";
 
 /**
  * The emotion's step: one big face in its colour with its name, and under it every emotion as a card with its face and
@@ -135,53 +133,7 @@ export function MoodStep({
             <motion.span layoutId={FACE_LAYOUT} className="block rounded-full">
               {/* Keep both faces in the same grid cell until the older face has faded. */}
               <span ref={scope} className="grid">
-                <AnimatePresence initial={false} custom={reduce}>
-                  <motion.span
-                    key={current.id}
-                    initial={reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0 }}
-                    animate={{
-                      ...(reduce ? {} : { scale: 1 }),
-                      opacity: 1,
-                      transition: {
-                        ...(reduce
-                          ? {}
-                          : { scale: { type: "spring", stiffness: 420, damping: 22 } }),
-                        opacity: {
-                          duration: reduce ? DURATIONS.fast : DURATIONS.base,
-                          ease: EASES.enter,
-                        },
-                      },
-                    }}
-                    variants={{
-                      leave: (reduced: boolean) => ({
-                        opacity: 0,
-                        transition: {
-                          duration: reduced ? DURATIONS.instant : DURATIONS.fast,
-                          ease: EASES.exit,
-                        },
-                      }),
-                    }}
-                    exit="leave"
-                    className="col-start-1 row-start-1 block"
-                  >
-                    <motion.span
-                      animate={reduce ? { scale: 1 } : { scale: [1, 1.04, 1] }}
-                      transition={
-                        reduce
-                          ? { duration: 0 }
-                          : { duration: 4, repeat: Infinity, ease: "easeInOut" }
-                      }
-                      className="block"
-                    >
-                      <EmotionFace
-                        emotion={current}
-                        size={160}
-                        decorative
-                        className={FACE_IN_TILE}
-                      />
-                    </motion.span>
-                  </motion.span>
-                </AnimatePresence>
+                <BigFace choices={choices} current={current} />
               </span>
             </motion.span>
           </div>

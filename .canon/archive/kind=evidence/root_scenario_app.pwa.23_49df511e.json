@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T15:25:54.313894Z",
+  "attachments": [
+    {
+      "case": "app.pwa.23: a write the server took is drawn from the first frame of the page drawn again > app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/qa9/e2e-full.xml",
+      "sha256": "826fabff70ff38beb453bf3b40286bf2deefbe1a12e2c476aa72236968f77784"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "6a137555c98a63a342ab307d2721729de42be483",
+  "digest": "sha256:5d4e0ad7f3b1deca23a14e90a2234d42b3f2d8e51c541e7ed949847fee0437f5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/qa9/e2e-full.xml"
+  },
+  "evidence_sha": "486dc3186b61600e71be809677e22f549b340f5c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 81,
+  "scenario_id": "app.pwa.23",
+  "schema": 3,
+  "staging_id": "66f01dc9",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

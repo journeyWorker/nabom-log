@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:06.309097Z",
+  "authority": "unrecorded",
+  "change_id": "routines-tab",
+  "digest": "sha256:522c27b1cfd077f7302150b8013c0d12347525253d3883bcbbc3d8e984bc66b1",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "루틴 탭과 캘린더의 루틴 고리, 일 보기에서 쉬기",
+  "title": "routines-tab"
+}

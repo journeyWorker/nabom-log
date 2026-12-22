@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Brief81",
+    "role": "implementer"
+  },
+  "at": "2026-12-03T07:43:01.401497Z",
+  "attachments": [
+    {
+      "case": "record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today's cell > record.emotions.23: the choice has sixteen drawn faces, 기분좋음 fifteenth, and 기분좋음 chosen is the face of today's cell",
+      "format": "junit",
+      "outcome": "failed",
+      "path": ".evidence/emotion-more-2/emotion-more-2-red.xml",
+      "sha256": "4311036afa81aba9107bcb6bab75282ad2f2c5c0cf97236acacf54627c4afe04"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "5a235de78071b18799db16b6ae191bc95aa2f363",
+  "digest": "sha256:b8a6b64e0b9c3399a7ca5f19d9a313ade6d635f5da44d6ae2ab748cbb6e19572",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/emotion-more-2/emotion-more-2-red.xml"
+  },
+  "evidence_note": {
+    "summary": "red: the new tests run against approved base f501819d before the implementation (emotion-more-2)"
+  },
+  "evidence_sha": "f501819d74a9b0a0fc601741bc373af7d05db0fd",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 38,
+  "scenario_id": "record.emotions.23",
+  "schema": 3,
+  "staging_id": "62d6ec77",
+  "verification": "divergent",
+  "worktree_dirty": false
+}

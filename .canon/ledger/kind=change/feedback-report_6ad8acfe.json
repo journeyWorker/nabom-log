@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T14:36:51.381541Z",
+  "authority": "unrecorded",
+  "change_id": "feedback-report",
+  "digest": "sha256:a8447eee6bf3904d7978b11f32ea0ed1b6a8b5229af3f1569e7fcd1c4597faff",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "기능 요구·제보 메뉴 → GitHub 이슈",
+  "title": "feedback-report"
+}

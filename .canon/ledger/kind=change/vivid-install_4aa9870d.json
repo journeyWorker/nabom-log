@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-09T08:01:07.240677Z",
+  "authority": "unrecorded",
+  "change_id": "vivid-install",
+  "digest": "sha256:f9110bd23fb7342b27902de69f370a82e103a260063c43bf657ac327b8566561",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "vivid-ui 공개 패키지 도입",
+  "title": "vivid-install"
+}

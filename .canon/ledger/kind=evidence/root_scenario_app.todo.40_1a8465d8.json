@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "이벤트 적기 > app.todo.40: the days chosen are written over the calendar, and with several days the note is under the faded repeat and time",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:454c4b60810ca40a9ed1edf37c702fd208dcce5270e29a39e0e58589067fc773",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 476,
+  "scenario_id": "app.todo.40",
+  "schema": 3,
+  "staging_id": "dcea747c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

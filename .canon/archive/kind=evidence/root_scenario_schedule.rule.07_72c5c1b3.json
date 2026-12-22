@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-27T02:21:42.025006Z",
+  "attachments": [
+    {
+      "case": "a plan made to repeat > schedule.rule.07: the plan's day is the first occurrence, and its title, time and memo are the repeat's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/recurrence-rules/junit.xml",
+      "sha256": "bca06e33943761c737de2e0a88bf1da4d89b9f85ecb371297550b3063bae5441"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "5a46ba32cb3433cd187e7b3fcc59f4db9c1382c9",
+  "digest": "sha256:e92f906b0df3a65a782d6bed45e0d675c563b825b44ce1f5596eb44367658db6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/recurrence-rules/junit.xml"
+  },
+  "evidence_note": {
+    "summary": "recurrence-rules: the tests of the scenario pass (rrule-temporal + temporal-polyfill, workerd checked); whole suite 823 passed"
+  },
+  "evidence_sha": "16e51db518eb633c02c848d1a13bc3d472a35100",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 7,
+  "scenario_id": "schedule.rule.07",
+  "schema": 3,
+  "staging_id": "270b66ae",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:21:32.740513Z",
+  "attachments": [
+    {
+      "case": "record.empty.09: the plan is turned back on a day that has a sticker > record.empty.09: the day is still a recorded day by its routine sticker, though no plan of it is done",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "digest": "sha256:baa92c74f525e46d5ab916eff22d71d09ce0a492093b8fb5d1b4c88c62346d66",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 44,
+  "scenario_id": "record.empty.09",
+  "schema": 3,
+  "staging_id": "cce8725f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

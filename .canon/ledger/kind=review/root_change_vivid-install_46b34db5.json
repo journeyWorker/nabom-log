@@ -1,0 +1,26 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "BriefReviewVivid3",
+    "role": "reviewer",
+    "session_id": "ses_7c0e291280dbe8b0a100b6db"
+  },
+  "at": "2026-12-09T08:42:52.643112Z",
+  "authority": "unrecorded",
+  "change_id": "vivid-install",
+  "digest": "sha256:d6bfc7a09a884dc92c4e5b47d144dc0c8731cdffae7cb73781ab9d5cea01d6e1",
+  "kind": "review",
+  "pin": "5de8e47464452872cc787a599228278e853ea970",
+  "plan": {
+    "digest": "sha256:bf262bf47f269aeed6f217098c2e03554f75cecb72bdb96c087c756ba6e81851",
+    "round": 3,
+    "verdict": "approve"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/vivid-install/brief.md"
+  },
+  "review_id": "01M9CZGHB3KN3G2VCRHS9DBNG4",
+  "reviewer": "BriefReviewVivid3",
+  "schema": 3
+}

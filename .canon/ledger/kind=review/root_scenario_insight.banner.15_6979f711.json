@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:21.026552Z",
+  "authority": "unrecorded",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "digest": "sha256:6150422280d880877402a1371f14b5a0e8b9fbe24a7aa579e7d2da64a1f84f13",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.banner.15: a month's page opened again > insight.banner.15: ttongguri does not jump when the same month's page is opened again, nor after the app is closed and opened again, and jumps for a month never opened"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "e1f35ec3e78cf4ba7617da90701b2d34aba408d3c313424ba0cd09a3dbb696e8",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/month-banner/brief.md"
+  },
+  "review_id": "01M8ASHF52GJ5A68PSDR52AV8E",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "insight.banner.15",
+  "schema": 3,
+  "worktree_dirty": false
+}

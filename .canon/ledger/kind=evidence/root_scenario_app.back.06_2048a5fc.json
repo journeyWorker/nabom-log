@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.back.06: 다른 길로 닫은 시트는 기록을 남기지 않는다 > app.back.06: Esc나 바깥 누르기로 시트를 닫은 뒤 뒤로가기 한 번이 앞 화면으로 가고 앞으로가기는 시트를 열지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "3d54fbbb7e939045c3a060ffef2f3c40e441006f6d93e6077136dab0cfdbc337"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "digest": "sha256:816504d3eb0603e81bf62ba5e231d06c8f86b760ca30b6222ab8f2563917fe21",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 134,
+  "scenario_id": "app.back.06",
+  "schema": 3,
+  "staging_id": "1653cb30",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

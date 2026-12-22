@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "the to-do tab: a to-do with no day > schedule.todo.07: undoing the check opens the same line where it was, and the day and the numbers have nothing of it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:494337eb49b0dc621987696e90a0d1072b826200c657fef57d5ff564eb410b87",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 39,
+  "scenario_id": "schedule.todo.07",
+  "schema": 3,
+  "staging_id": "23394828",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan's page > app.day.05: a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "digest": "sha256:425dea253f2f6d6533fac3f957c7a93233ba9d9ea10dd58efb61b80918006290",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 270,
+  "scenario_id": "app.day.05",
+  "schema": 3,
+  "staging_id": "348e8678",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

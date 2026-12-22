@@ -1,0 +1,24 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:25:07.328042Z",
+  "authority": "unrecorded",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "digest": "sha256:cb9f24c61d88d27c81327a06e4d0afe14430dac797fe74d57f285d330eb6296b",
+  "disposition": "open",
+  "file_ref": "packages/adapters/.evidence/junit.xml:1-53",
+  "kind": "finding",
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "schema": 3,
+  "seq": 5,
+  "severity": "note",
+  "summary": "[Standards] Throwaway test-run artifact packages/adapters/.evidence/junit.xml is tracked in git; temporary/evidence files should live under /Volumes/External/tmp/nabom/ or .canon/artifacts, not inside package source trees.",
+  "worktree_dirty": false
+}

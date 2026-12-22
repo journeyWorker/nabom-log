@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:47.244689Z",
+  "authority": "unrecorded",
+  "change_id": "plan-place",
+  "digest": "sha256:804aceaf5cf0b1c217d91823f13ed7030279fc934d9fe818c749ba30706119b5",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "일정의 장소와 야외",
+  "title": "plan-place"
+}

@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.day.28: the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with the word 펼치기 > app.day.28: the line over the axis counts as the date line does: a bonus sticker is in neither the total nor the done, and the line is drawn as a button with the word 펼치기",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:2defea54ffb67c9e0191189a80a160087cd53f0ee0cc30b7c46440033eff7597",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 356,
+  "scenario_id": "app.day.28",
+  "schema": 3,
+  "staging_id": "6d4ea9b4",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

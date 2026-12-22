@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator"
+  },
+  "approver": "journey",
+  "at": "2026-12-09T01:59:45Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:7fae457cbef0cde51337e11638a474877fed469c170bd2163a062322fcc451dd",
+  "change_id": "photo-upload-batch",
+  "code_tree": "69450d77556bee3fa65546bef1a68c5659fd1756",
+  "digest": "sha256:9cba2a9e7985be20709b3b1e8aee040ee88f34310321431b6735ae9d9e4c7462",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-12-09T01:59:45Z — \"단두대 #528 승인. 승상: 진짜.. 이럴줄알았다. 검증된 라이브러리들 쓰라고 몇번을 말했냐 내가\" (relayed by orchestrator nabom-owner via guillotine) (code tree 69450d77556bee3fa65546bef1a68c5659fd1756) (brief sha256:7fae457cbef0cde51337e11638a474877fed469c170bd2163a062322fcc451dd)",
+  "meaning": "approval",
+  "reason": "단두대 #528 승인. 승상: 진짜.. 이럴줄알았다. 검증된 라이브러리들 쓰라고 몇번을 말했냐 내가",
+  "relay": {
+    "actor": "nabom-owner",
+    "role": "orchestrator",
+    "tool": "guillotine"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "단두대 #528 승인. 승상: 진짜.. 이럴줄알았다. 검증된 라이브러리들 쓰라고 몇번을 말했냐 내가"
+}

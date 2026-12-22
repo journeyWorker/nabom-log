@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T14:36:51.381541Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "pwa-install",
+    "feedback-report"
+  ],
+  "digest": "sha256:7d9c5703d2aeee78d859ea27c296378665bc170a9dae9171c3113f4d7b8f203a",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "app",
+  "summary": "",
+  "title": "앱(PWA)"
+}

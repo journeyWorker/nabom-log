@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:00:21.108558Z",
+  "attachments": [
+    {
+      "case": "app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own > app.day.12: the line of now is on today alone, behind the blocks, and its label is at its right end over them; the names of the hours stay, and the end of the day has its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/now-junit.xml",
+      "sha256": "4ff2570ac2d3c777bba86a20e9ab832866ddeff7dac33d2d639b81c7d3bc3072"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "50c3b24465d16906da53a573706f93ac2c9829e0",
+  "digest": "sha256:d6bc4e3806d43ea390f62e0ebfb8d07928742499982f3025819a5d19ee76d034",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (day-timeline-dom, day-layout-browser)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "7991fa05673b6174b0b0665f169c22a4e2ffdb61",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 202,
+  "scenario_id": "app.day.12",
+  "schema": 3,
+  "staging_id": "3aab695a",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

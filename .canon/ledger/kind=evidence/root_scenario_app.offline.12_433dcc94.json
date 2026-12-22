@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.offline.12: the server had already deleted the plan > app.offline.12: the day returns to the server's lines and the write is kept as one the server did not take",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:1b0d847f404afeb15eb63c35aadbdb579d22e3f84a2a7df48193b2686b42da2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 291,
+  "scenario_id": "app.offline.12",
+  "schema": 3,
+  "staging_id": "f9d7f348",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "holiday: the red days of South Korea > schedule.holiday.03: names are tidied by the server and the rest are the calendar's own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "holiday calendar > schedule.holiday.03: the name tidy-up is the two rules and nothing else",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:1cd971caaa5ccab3857dbd6c4b6f7c7184fa47a343ec94a5c95328dddaf9bbbe",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 41,
+  "scenario_id": "schedule.holiday.03",
+  "schema": 3,
+  "staging_id": "2ce1cb20",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

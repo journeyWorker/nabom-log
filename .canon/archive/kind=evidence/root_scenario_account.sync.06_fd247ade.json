@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:27.992126Z",
+  "attachments": [
+    {
+      "case": "account.sync.06: a device that cannot keep a write > account.sync.06: the write is not taken, the reason is said, and nothing is sent",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:8ac11cbdf8516593bd86c9b0bc4112bd61015c39757aebc37dc74e14e69bb279",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "account.sync.06",
+  "schema": 3,
+  "staging_id": "bcf80a15",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

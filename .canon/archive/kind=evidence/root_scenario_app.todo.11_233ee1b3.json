@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "the 할 일 tab in a window of two columns > app.todo.11: at 802px the list stays and a routine's form stands beside it, with the tabs under",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "digest": "sha256:0944d6c21c18809e78ee02cee4aa4b8af363d50752f3fe730ea0f56c26f96e7c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 247,
+  "scenario_id": "app.todo.11",
+  "schema": 3,
+  "staging_id": "faf4e503",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

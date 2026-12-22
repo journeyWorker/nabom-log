@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-12-01T05:37:28Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:2e19533fd7ba3a7385448edddaa13407e1f9e628336c73ecd24a053ab8af387e",
+  "change_id": "day-list-order",
+  "code_tree": "dcb61cde1d180a13ae2fe6f6c58dfcd442062a92",
+  "digest": "sha256:15a733ca5171855d97de2159971dd02b66e7eeee2250e08c0059f8c3326fd54e",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-12-01T05:37:28Z — \"위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: 또뚱이 #78 \"시간 상관없이 할 일이 나열되었으면 좋겠어. 추가로 할 일 생성된 순서를 변경할 수 있었으면 좋겠어\", 승상 \"리스트로 있는곳들은 다 순서를 바꿀 수 있어야지. 내가 일관되게 작동하라고 했잖아\", 기본 보기 목록 선택(2026-12-01 폼) (brief 리뷰 docs/reviews/briefs/day-list-order-brief-review-round-2.json, approve)\" (relayed by orchestrator nabom-log-OCO via ask) (code tree dcb61cde1d180a13ae2fe6f6c58dfcd442062a92) (brief sha256:2e19533fd7ba3a7385448edddaa13407e1f9e628336c73ecd24a053ab8af387e)",
+  "meaning": "approval",
+  "reason": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: 또뚱이 #78 \"시간 상관없이 할 일이 나열되었으면 좋겠어. 추가로 할 일 생성된 순서를 변경할 수 있었으면 좋겠어\", 승상 \"리스트로 있는곳들은 다 순서를 바꿀 수 있어야지. 내가 일관되게 작동하라고 했잖아\", 기본 보기 목록 선택(2026-12-01 폼) (brief 리뷰 docs/reviews/briefs/day-list-order-brief-review-round-2.json, approve)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: 또뚱이 #78 \"시간 상관없이 할 일이 나열되었으면 좋겠어. 추가로 할 일 생성된 순서를 변경할 수 있었으면 좋겠어\", 승상 \"리스트로 있는곳들은 다 순서를 바꿀 수 있어야지. 내가 일관되게 작동하라고 했잖아\", 기본 보기 목록 선택(2026-12-01 폼) (brief 리뷰 docs/reviews/briefs/day-list-order-brief-review-round-2.json, approve)"
+}

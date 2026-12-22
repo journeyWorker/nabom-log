@@ -1,0 +1,33 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-29T07:23:51.978689Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "routine-check",
+    "routine-manage",
+    "extra-sticker",
+    "routine-row",
+    "routine-anyday"
+  ],
+  "digest": "sha256:c0b9077aed93e97dc5afe885693dfb431dec94ca77e98bd4ef6c4ba1a4ab0432",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "building",
+  "status_reason": {
+    "actor": {
+      "agent_id": "nabom-log-OCO",
+      "role": "orchestrator",
+      "session_id": "ses_6e602c835779288ea420c8ef"
+    },
+    "reason": "서버 증분 구현·독립 리뷰 승인 후 main 병합과 운영 배포 완료; 화면 흐름 시나리오와 기기 확인이 남음"
+  },
+  "subject_id": "routine",
+  "summary": "",
+  "title": "루틴"
+}

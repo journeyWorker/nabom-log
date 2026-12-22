@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:09.533642Z",
+  "attachments": [
+    {
+      "case": "the diary > record.diary.08: blanks are not a text: a day without a diary stays without, and a day with one loses it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:b3cf504e0504c44f981a6022b273c49616cdf16ccb4f3df48d8eaed34c8d8f1c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 13,
+  "scenario_id": "record.diary.08",
+  "schema": 3,
+  "staging_id": "b58f799f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

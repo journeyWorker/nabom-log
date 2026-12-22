@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T04:05:11.685574Z",
+  "attachments": [
+    {
+      "case": "app.rejected.07: a record the server will not take again > app.rejected.07: a plan that is gone has only 지우기, and a record sent again and refused returns with its new reason",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "3210b1cac050527b5c140528e60a5025504b0f3c865635919384f40a659c5a3e"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "4afbd4ffd8bb01e8a0fcf869d1c324f0358e2716",
+  "digest": "sha256:1bc1c3de3ba7d4bbf417291d9f1c099b06cc05118e7819ae8200ba5fb6ae1d45",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "e3116e9f57361d35863808b87a2201293e9140c1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 16,
+  "scenario_id": "app.rejected.07",
+  "schema": 3,
+  "staging_id": "b033479b",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

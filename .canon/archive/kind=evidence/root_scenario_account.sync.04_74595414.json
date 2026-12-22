@@ -1,0 +1,28 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T17:25:24.750945Z",
+  "authority": "unrecorded",
+  "code_tree": "df644f5cccf3baf145c3c044b9969f1f3d8c7905",
+  "digest": "sha256:08a75c1ac487b121176c04dc550a39740271277af88f8cb6c1c8146f41183b41",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test"
+  },
+  "evidence_note": {
+    "summary": "passed: account.sync.04"
+  },
+  "evidence_sha": "3645f3272a49d4ce3172fbaf65b58056845be098",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "account.sync.04",
+  "schema": 3,
+  "staging_id": "d4388f41",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

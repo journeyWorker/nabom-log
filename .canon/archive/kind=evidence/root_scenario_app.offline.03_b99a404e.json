@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:08:11.843316Z",
+  "attachments": [
+    {
+      "case": "app.offline.03: a month the device never saw > app.offline.03: the reason and 다시 시도 show instead of an empty month, and the month opens when the connection is back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "digest": "sha256:a155b66f56297977275318188022cb647bb28d38c3136b8fe1815ca74b2bad58",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 141,
+  "scenario_id": "app.offline.03",
+  "schema": 3,
+  "staging_id": "c76a55d8",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

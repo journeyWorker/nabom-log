@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T07:59:16.017668Z",
+  "attachments": [
+    {
+      "case": "app.daystart.12: yesterday's emotion that is already left keeps the question away in the small hours",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "b66a36cf8e37158bfdd1d1710db97fafa53ad60fc02e1de4887f6a222924b9ae"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "c1431b743b2ff2ae16fca9c9e3d282fc9d527208",
+  "digest": "sha256:39c5166bf8061ab2d4a35a18d9ffb18724205c86cc3ba5ee1df0d16d7aa85aca",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "2a409665c1c2b192227b064941d884a3e91cca85",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 12,
+  "scenario_id": "app.daystart.12",
+  "schema": 3,
+  "staging_id": "b0e2a44c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

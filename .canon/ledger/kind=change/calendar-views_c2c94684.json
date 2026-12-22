@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:00.484205Z",
+  "authority": "unrecorded",
+  "change_id": "calendar-views",
+  "digest": "sha256:eb9c8518245005957bec6d948f28cea7b3ffe3c9b590e71e505b1901810ed687",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "캘린더 월·주·일 보기와 이동",
+  "title": "calendar-views"
+}

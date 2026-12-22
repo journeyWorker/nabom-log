@@ -1,0 +1,47 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.offline.33: the app goes to the back or away > app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (pagehide), not a second later",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.33: the app goes to the back or away > app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (hidden), not a second later",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.offline.33: the app goes to the back or away > app.offline.33: a calendar seen and left at once is on the device: the next open with no connection draws the month, not the reason it could not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:848c73bf8e676d087cae68a5f74b61931b4e768caea67651a85bfe62a6c37efb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 308,
+  "scenario_id": "app.offline.33",
+  "schema": 3,
+  "staging_id": "0e2add16",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

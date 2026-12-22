@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T02:36:02.983547Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.02: a report with no kind or no words cannot go > app.feedbackform.02: before a kind is chosen the send is off and a line beside it says to choose one; with no words the press says what to write and nothing is sent",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "fd8ed7de80f1f9e76ee5e33f563f9606a8e6467b3c3e23e4dcbdb03ee11775fd"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "e27b111a7390913271d9dfbe53b9fa377f5941b7",
+  "digest": "sha256:1ba7dccdb661d953116c4416c276cc29a128f3cd842859c32ef4a9c9ec89d8d1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "fae1a98a78b6ee24170ae84289cdf39d5481cbc0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.feedbackform.02",
+  "schema": 3,
+  "staging_id": "41cd5b51",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

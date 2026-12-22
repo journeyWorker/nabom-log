@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:35:01.808774Z",
+  "attachments": [
+    {
+      "case": "app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there > app.day.30: a day with no plan says `일정 넣기` once, at the next free hour, and a day with a plan says nothing there",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "469b006dca8a3fb68f21dbd8a10cc01aa1b31709ec2e0c33d46a2ee4e921ebd9"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "98550d8b769e6ba98b8c43bf587de36d912341f2",
+  "digest": "sha256:240aad7dd049ad61c66068ba5a134d3033a1cc78f1efe890e59b6ec6abf0efa2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "7e89a8135a25b11ae4bba99092357ba7640c6960",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 121,
+  "scenario_id": "app.day.30",
+  "schema": 3,
+  "staging_id": "9332ea2a",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

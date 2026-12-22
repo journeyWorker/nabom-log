@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:21.467843Z",
+  "authority": "unrecorded",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "digest": "sha256:e35c8216cd644f41f62e3a1a15dca3e54279f5ca5db91ad2a27683926029c80d",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.15: a login the device did not hear ended > app.offline.15: the calendar is seen with no connection, and the connection brings the login screen and empties it"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "cc431bc4d3022bc52e3fd48e431f12b81dbe282ec283e3021131035d8cc62ba1",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8ASHFJVKJNXYTMCBSPEVDWC",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.15",
+  "schema": 3,
+  "worktree_dirty": false
+}

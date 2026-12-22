@@ -1,0 +1,31 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:30:47.481325Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "pwa-install",
+    "feedback-report",
+    "skeleton"
+  ],
+  "digest": "sha256:17cd4d65e58ec71dcfebb7e6f4ba5d84cc9a462eb061e7c036272993228eb59d",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "specced",
+  "status_reason": {
+    "actor": {
+      "agent_id": "nabom-log-OCO",
+      "role": "orchestrator",
+      "session_id": "ses_6e602c835779288ea420c8ef"
+    },
+    "reason": "skeleton scenarios specced"
+  },
+  "subject_id": "app",
+  "summary": "",
+  "title": "앱(PWA)"
+}

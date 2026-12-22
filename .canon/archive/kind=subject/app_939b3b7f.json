@@ -1,0 +1,40 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-27T11:42:58.175223Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "pwa-install",
+    "feedback-report",
+    "skeleton",
+    "offline-cache",
+    "cli-records",
+    "mcp-records",
+    "ds-base",
+    "nav-ia",
+    "ux-copy",
+    "ui-stability",
+    "tabs-five",
+    "voice-ttongguri"
+  ],
+  "digest": "sha256:6c8ae356bb60d58c82e77a49c8357afc8978cc691de090475f74e6244dcd2ae8",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "building",
+  "status_reason": {
+    "actor": {
+      "agent_id": "nabom-log-OCO",
+      "role": "orchestrator",
+      "session_id": "ses_6e602c835779288ea420c8ef"
+    },
+    "reason": "increment 0 implemented, evidenced and reviewed; pwa-install and feedback-report next"
+  },
+  "subject_id": "app",
+  "summary": "",
+  "title": "앱(PWA)"
+}

@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "이벤트 적기 > app.todo.22: every year from a day that has passed is a repeat that begins on that day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "digest": "sha256:b18b64d995bb1a58ca3ad632fd73aca45209b1814c54ae32513265c3f86040d4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 258,
+  "scenario_id": "app.todo.22",
+  "schema": 3,
+  "staging_id": "342ed1b9",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

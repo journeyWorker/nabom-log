@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.066567Z",
+  "authority": "unrecorded",
+  "change_id": "moments-gallery",
+  "digest": "sha256:1f92da772026676270839933e210c1853cabb92a1250a7c61493cc267bb800e1",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "insight"
+  ],
+  "summary": "순간들 (사진·일기 모아보기)",
+  "title": "moments-gallery"
+}

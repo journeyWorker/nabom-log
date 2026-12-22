@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다 > app.place.09: 일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:f1cea063a8541a1f16b651c8a7d6b34fbca6b25eeb7aa96ec6ffd3b9c908f71a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 92,
+  "scenario_id": "app.place.09",
+  "schema": 3,
+  "staging_id": "f81d52c6",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

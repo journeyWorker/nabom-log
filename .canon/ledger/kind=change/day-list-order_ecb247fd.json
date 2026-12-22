@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-01T05:37:21.870391Z",
+  "authority": "unrecorded",
+  "change_id": "day-list-order",
+  "digest": "sha256:7a2c24f832c40afbfda3dba1283929899b644e19c75c2edc9ad1bc32c7d21ff9",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "하루 목록 보기와 모든 목록의 순서",
+  "title": "day-list-order"
+}

@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "the line to write on, at the end of every list that can take one > app.todo.34: the preparing of an event is written on its page's last line, hanging on the event",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "digest": "sha256:2a0c8e29e50df5c9a9aa519e76a2befe6dbd409455a211b9e0e9e56efdbc0a6b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 270,
+  "scenario_id": "app.todo.34",
+  "schema": 3,
+  "staging_id": "f17b3cef",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

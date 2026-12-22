@@ -1,0 +1,41 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-09T15:07:27.405436Z",
+  "attachments": [
+    {
+      "case": "app.photo.10: reopening the app restores waiting photos only for the account that picked them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    },
+    {
+      "case": "app.photo.10: restarting mid-reduction restores the originals from the device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "e2718c6c79e02efe1b6f378d7947593d4105aceb",
+  "digest": "sha256:40a33b03ae11acf9a1387bdc71856b1a81c8efcfb5aa211a06200f7cd0ddaa46",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+  },
+  "evidence_sha": "e834408d2466386a37698a8a6836ab9f65e35de7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 69,
+  "scenario_id": "app.photo.10",
+  "schema": 3,
+  "staging_id": "113a1bf8",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

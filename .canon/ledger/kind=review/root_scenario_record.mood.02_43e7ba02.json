@@ -1,0 +1,34 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:19:16.544878Z",
+  "authority": "unrecorded",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "digest": "sha256:8d5139720fb8762f6cf0fe343a1b8a21e8578f67422dd7507c4515f8c2d750ae",
+  "kind": "review",
+  "pin": "6fc39ce444438d022aa90fcdf667ea5d75a0e57b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "8d03ad4d6f91a1825ec6d5eddb045c2e045d9a1800c3284b5147d336fb89656a",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-mood/brief.md"
+  },
+  "review_id": "01M89R25E09P7DSA5VVNEV0DYF",
+  "reviewer": "Review5",
+  "scenario_id": "record.mood.02",
+  "schema": 3,
+  "worktree_dirty": false
+}

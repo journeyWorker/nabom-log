@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:15.205345Z",
+  "authority": "unrecorded",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "digest": "sha256:ee2bec1f9ecb4dfb917bbf19efbfbaf00552a4bc6ae17550d48db1bb55183233",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:data.restore.11: a photo that carries a place > data.restore.11: the server refuses it, it is counted with its reason, the clean one goes up and the restored records stand"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "3ef7b4d44a93e46b17dbc7b1a5eaf344fc3e7f799bcef409cdf1aac8079e28bc",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/backup-restore/brief.md"
+  },
+  "review_id": "01M8ASH9F5Z4PVDKQ426CT9Y21",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "data.restore.11",
+  "schema": 3,
+  "worktree_dirty": false
+}

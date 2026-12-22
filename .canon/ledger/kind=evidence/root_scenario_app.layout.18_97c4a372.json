@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar > app.layout.18: the home screen is offered on the first screen, the day tab, and not on the calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:880dd21bdd49b21a43636456b37d8995e48a919de09a72980900b309bb363379",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 133,
+  "scenario_id": "app.layout.18",
+  "schema": 3,
+  "staging_id": "c48103ff",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

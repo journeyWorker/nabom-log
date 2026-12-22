@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "schedule.someday.10: a plan put off to someday leaves its day's count > schedule.someday.10: the day counts one plan less, the list has the plan, and the month counts it nowhere",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "digest": "sha256:fda5606e6778b80a0e3f606052e9f5034d9dcc02ef6caafaf8348d0e69421d6d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 43,
+  "scenario_id": "schedule.someday.10",
+  "schema": 3,
+  "staging_id": "5e3a3f17",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

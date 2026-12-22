@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:40.651423Z",
+  "authority": "unrecorded",
+  "change_id": "todo-tab",
+  "digest": "sha256:798892157b6ea49973094b67c10ef8a37d4cb8c91ba8c624717b14f2173afa0a",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "할 일 탭: 날짜 없이 적고 체크하기",
+  "title": "todo-tab"
+}

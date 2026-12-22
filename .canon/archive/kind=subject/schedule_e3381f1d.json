@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:36.639969Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "schedule-crud",
+    "monthly-repeat"
+  ],
+  "digest": "sha256:032ba3c32c2479863333ee5db011bd5e1a2303cd0ebf43ce46e88254bee7f538",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "schedule",
+  "summary": "",
+  "title": "일정"
+}

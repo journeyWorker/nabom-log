@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under > app.layout.03: a window 802px wide is two columns of one half each, 24px from the edge and from each other, and the tabs stay under",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:27cfcd044ce25f83ce0d150cbea5c3232368e08e528c7b64932a0486f393429d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 118,
+  "scenario_id": "app.layout.03",
+  "schema": 3,
+  "staging_id": "d034764d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:08:25.817699Z",
+  "attachments": [
+    {
+      "case": "app.offline.09: a month the device does not have > app.offline.09: the reason and 다시 시도 are there, and no grid of a month with nothing in it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "digest": "sha256:7ebd024e24f38a92e55fa89e4812b694acdb6a27ed890d49402a090b7895dc7f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 147,
+  "scenario_id": "app.offline.09",
+  "schema": 3,
+  "staging_id": "36a1cd2f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

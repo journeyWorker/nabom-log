@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:31:31.694518Z",
+  "attachments": [
+    {
+      "case": "app.logout.03: 취소 in the question > app.logout.03: nothing is taken off the device and the person is still signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "ee47bc596fb930d94d5ce0610685714627974fd33e9b38eb6e1d294bc21a7810"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "694d3a4927ed909437dbac83371e7e2394ba9955",
+  "digest": "sha256:01d9c6c87c07e0c5b6aeff03c5c1b83aa60624aa6f4e8b42f29f857806e7d18e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run --exclude **/*-browser.test.ts --reporter=junit --outputFile=test-results/unit-junit.xml && bunx vp test run browser.test.ts --maxWorkers=1 --reporter=junit --outputFile=test-results/e2e-junit.xml"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "b08ec19afdb907836a4f3e5b418fd02adf176d6e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 100,
+  "scenario_id": "app.logout.03",
+  "schema": 3,
+  "staging_id": "885ae18c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

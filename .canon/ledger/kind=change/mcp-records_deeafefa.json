@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:27.915822Z",
+  "authority": "unrecorded",
+  "change_id": "mcp-records",
+  "digest": "sha256:5e741a04fee27ff0bb5620f2a9ed1d9600724f1f415a4e3ddee1067684000d0e",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "MCP로 자기 기록 읽고 쓰기",
+  "title": "mcp-records"
+}

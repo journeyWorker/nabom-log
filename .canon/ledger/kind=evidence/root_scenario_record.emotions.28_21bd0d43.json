@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F4: an emotion the person added is deleted > record.emotions.28: a deleted emotion is read with its mark, is chosen, named, hidden or shown no more, and deleting it again changes nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:54d350bb93f8bd0764bfd16944bcac0e201a9a8b1d31481ec4209fedcf683691",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 156,
+  "scenario_id": "record.emotions.28",
+  "schema": 3,
+  "staging_id": "9bdfac6d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T15:05:23.355530Z",
+  "attachments": [
+    {
+      "case": "app.design.28: C-414: the places under 44px found by the sweep > app.design.28: the weekday chips and 오늘 are written 44px (the sweep of the real app found no other)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/main-junit.xml",
+      "sha256": "1930e9f3bd55f9f19b31e5de499f675937713fcb0dff1c81001bafa545ff94ff"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "digest": "sha256:2a880393b37869b081bd0105d66fa13c042ed7e003f8dd2386e049df8f6f47ef",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run (main part)"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite after the move to Paraglide"
+  },
+  "evidence_sha": "7d0afba97cb314c299397556404245434d88dbb5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 85,
+  "scenario_id": "app.design.28",
+  "schema": 3,
+  "staging_id": "020c2497",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

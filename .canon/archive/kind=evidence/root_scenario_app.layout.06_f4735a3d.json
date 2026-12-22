@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T10:31:06.524872Z",
+  "attachments": [
+    {
+      "case": "app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge > app.layout.06: from 840px the tabs are a column beside the screen and there is no bar, the screen starts at its edge",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel9/rel9.xml",
+      "sha256": "492b99baf0d222276c2fed85bf669fe72407779d6067733f253bc828ad7ca3df"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "cfae011acab4e1da23bb678315cfe19b440f6f39",
+  "digest": "sha256:0441583131ef4a0022880c7211b0104359ead8d610a45c6fefc0617dbbd4b3f2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel9/rel9.xml"
+  },
+  "evidence_sha": "ba56e5987c7e23dedb0eae9310877e5484664925",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 24,
+  "scenario_id": "app.layout.06",
+  "schema": 3,
+  "staging_id": "80495293",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

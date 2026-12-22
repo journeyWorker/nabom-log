@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-27T05:43:58.141007Z",
+  "attachments": [
+    {
+      "case": "app.design.20: C-405: the chosen tab is the selected face, not the filled green > app.design.20: the lit tab's pill is bg-selected with the selected text, and no tab is filled with primary",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "614c57c470ae5fb0edb37215134b6e71ddd643022d23c65b3ffc91284045f948"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "b06590ed3f2ee44bf2e11fdb47d25894160dc476",
+  "digest": "sha256:6d6ea3bc6cf59846bbb8650e71d1414393948089153b0652765ec9ecab71b11d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "136a1d4f4ba75b9b8582aef1e9c0a6f82cb79229",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 33,
+  "scenario_id": "app.design.20",
+  "schema": 3,
+  "staging_id": "321ddf03",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

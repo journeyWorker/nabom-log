@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:49.385050Z",
+  "authority": "unrecorded",
+  "change_id": "actual-time",
+  "digest": "sha256:fc1e44e181458f50e5e9207d58b29aa010f2056d028c6b86ff5c41654c4175e2",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "블록을 끌어 계획을 고치고 실제 걸린 시간 맞추기",
+  "title": "actual-time"
+}

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.985073Z",
+  "authority": "unrecorded",
+  "change_id": "growth-stats",
+  "digest": "sha256:0e61428640f58adcadacbc85cfae57c425559de484de46a62589f236cb832393",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "insight"
+  ],
+  "summary": "루틴 성취·일정 완료율·감정 분포",
+  "title": "growth-stats"
+}

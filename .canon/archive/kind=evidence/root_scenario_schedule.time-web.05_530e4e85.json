@@ -1,0 +1,50 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:21:38.269137Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.05: an end that is not after the start is not saved > schedule.time-web.05: the sentence is under the end, 저장 is off, and nothing is written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    },
+    {
+      "case": "schedule.time-web.05: the fields of the page and what the rule would refuse > schedule.time-web.05: an end that is not after the start, and a last day that is not after the first, are problems; an empty end is none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    },
+    {
+      "case": "schedule.time-web.05: the fields of the page and what the rule would refuse > schedule.time-web.05: the fields say a time, several days or all day, and a change says only what was changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "b620912d2066d00aa6d0694c9f5fed09acc774997e538b96cf9f36eb2f5f8293"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "9b458a3d81e521db50a1fe0ace755f76c78fd4bc",
+  "digest": "sha256:741d66b60148ee1726ff4c5ba7a91323eb87b1b10b6b5bc951cd70fb4e95180b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "86c598408e58d1bf127077caacb62e1ea3eda2c4",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 97,
+  "scenario_id": "schedule.time-web.05",
+  "schema": 3,
+  "staging_id": "ac556df4",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

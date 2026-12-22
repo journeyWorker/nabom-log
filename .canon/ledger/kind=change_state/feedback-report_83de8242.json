@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "planner"
+  },
+  "approver": "journey",
+  "at": "2026-11-25T13:05:28Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:cfd5722315c3248695fd18395c1ce25d423487889bc489cd784865f7ccb753b8",
+  "change_id": "feedback-report",
+  "code_tree": "2263cc0ce79f6cae255976b607f49b70b4f1a1f7",
+  "digest": "sha256:7e861da850679052f797ebd25acb6011bd33dad272b241bedfb754faea178445",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-11-25T13:05:28Z — \"위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (재승인: 거절 코드 이름만 atip condition 규칙에 맞춰 FEEDBACK_COUNT_TOO_LARGE로 바꿈, 동작 변경 없음)\" (relayed by planner nabom-log-OCO via chat) (code tree 2263cc0ce79f6cae255976b607f49b70b4f1a1f7) (brief sha256:cfd5722315c3248695fd18395c1ce25d423487889bc489cd784865f7ccb753b8)",
+  "meaning": "approval",
+  "reason": "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (재승인: 거절 코드 이름만 atip condition 규칙에 맞춰 FEEDBACK_COUNT_TOO_LARGE로 바꿈, 동작 변경 없음)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "planner",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (재승인: 거절 코드 이름만 atip condition 규칙에 맞춰 FEEDBACK_COUNT_TOO_LARGE로 바꿈, 동작 변경 없음)"
+}

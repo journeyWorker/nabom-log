@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:36.389204Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "calendar-month",
+    "day-mood",
+    "day-diary",
+    "day-photo"
+  ],
+  "digest": "sha256:9e1780935b4a1eae8f39f64a4e0f8d57b90dd242024ed32d7e63f63e42d8f47b",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "record",
+  "summary": "",
+  "title": "일별 기록·캘린더"
+}

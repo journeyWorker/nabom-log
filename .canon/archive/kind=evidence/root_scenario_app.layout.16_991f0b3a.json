@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "order-review"
+  },
+  "at": "2026-12-01T10:53:12.234499Z",
+  "attachments": [
+    {
+      "case": "app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open > app.layout.16: what was opened on the side is the whole screen when folded, and the side column is not drawn when nothing is open",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/order-review/green-unit.xml",
+      "sha256": "0828f01b2ffd11508a430290850eb5b13a5a75476706bfb87297354d42b07ba9"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "6a8ecfd99b68db4cc7c137203303d176861b7a5e",
+  "digest": "sha256:eab0ab39a8f97a781c5ae7921c1161f4a7007dce91844110a70d7918fa69b7bb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/order-review/green-unit.xml,.canon/reports/order-review/green-browser.xml"
+  },
+  "evidence_sha": "906c0cf1a85b0e0063e982efb99b07568ef98c5b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 88,
+  "scenario_id": "app.layout.16",
+  "schema": 3,
+  "staging_id": "30eac2fb",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

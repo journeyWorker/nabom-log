@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "to-dos that hang on a plan or an event > schedule.child.08: postponing a plan takes its to-dos with it, and a to-do can hang on the postponed plan by any of its ids",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:de3ee61a33cc1cc24872b0d3bafedda1f685b70ec999534395d28be68e82f3ab",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 35,
+  "scenario_id": "schedule.child.08",
+  "schema": 3,
+  "staging_id": "dc2d38f9",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

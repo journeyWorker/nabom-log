@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ListOrder2",
+    "role": "implementer",
+    "session_id": "list-order-step2"
+  },
+  "at": "2026-12-01T08:14:09.415497Z",
+  "attachments": [
+    {
+      "case": "managing > routine.manage.03: new weekdays begin today and the past occurrences stay as they were",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/list-order/unit.xml",
+      "sha256": "b5da5984d6ae1d652f9da267f8cff4030ee8fb5ac9776009d8e33b3cb22ed91f"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "726c2fd79c2fd27c2b06a1719bd9f1b8a238ba12",
+  "digest": "sha256:a447fe7657c3fe0e5fbd5ef4d2e11c0469aaf8ef93d7ca4a06415bc44300e518",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/list-order/unit.xml,.canon/reports/list-order/browser.xml"
+  },
+  "evidence_sha": "ed220e263ef459179785f5f748c94bb23156653f",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 59,
+  "scenario_id": "routine.manage.03",
+  "schema": 3,
+  "staging_id": "5a54d593",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:58.175223Z",
+  "authority": "unrecorded",
+  "change_id": "voice-ttongguri",
+  "digest": "sha256:5913b0e3f5f5b6427320e3107dd32fd654029d43b8b56c800824d8221b46e42a",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "문구를 똥구리의 목소리로",
+  "title": "voice-ttongguri"
+}

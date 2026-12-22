@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-29T07:16:08.602159Z",
+  "authority": "unrecorded",
+  "change_id": "day-start",
+  "digest": "sha256:cac4cd29b24ed051dff579988735aaae8f3e0488aa40999a7859adf614a5af2d",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "day-start"
+  ],
+  "summary": "하루 시작 시각",
+  "title": "day-start"
+}

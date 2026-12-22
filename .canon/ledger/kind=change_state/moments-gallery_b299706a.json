@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "planner"
+  },
+  "approver": "journey",
+  "at": "2026-11-25T15:04:25Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:ac531540d56ebda50947e26c2a5193f2f43200af09ea1429407596882dab363d",
+  "change_id": "moments-gallery",
+  "code_tree": "4fd3fc510e33fc583e5cdb3457a3d25948668da1",
+  "digest": "sha256:1f509c401d02ca74c90ea8db079f9e2d3431c518fee122d04a48e4ed25b44c62",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-11-25T15:04:25Z — \"위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (독립 brief 리뷰 3라운드 통과: docs/reviews/briefs-increment-6-8-round-3.json; 열린 질문은 decisions D17–D23)\" (relayed by planner nabom-log-OCO via chat) (code tree 4fd3fc510e33fc583e5cdb3457a3d25948668da1) (brief sha256:ac531540d56ebda50947e26c2a5193f2f43200af09ea1429407596882dab363d)",
+  "meaning": "approval",
+  "reason": "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (독립 brief 리뷰 3라운드 통과: docs/reviews/briefs-increment-6-8-round-3.json; 열린 질문은 decisions D17–D23)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "planner",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (독립 brief 리뷰 3라운드 통과: docs/reviews/briefs-increment-6-8-round-3.json; 열린 질문은 decisions D17–D23)"
+}

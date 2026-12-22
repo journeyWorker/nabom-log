@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:36.729746Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "routine-check"
+  ],
+  "digest": "sha256:c8ad268bb02c8df3f8ce3a57d1f00651bb32fad5d697dee8c978a69b4a502735",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "routine",
+  "summary": "",
+  "title": "루틴"
+}

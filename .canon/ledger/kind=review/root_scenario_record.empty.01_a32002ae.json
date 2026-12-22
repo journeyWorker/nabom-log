@@ -1,0 +1,34 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:19:15.986347Z",
+  "authority": "unrecorded",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "digest": "sha256:2788c6aa4b01327b36d87e915a676ad354575aa130a63ff29429940e55a461e8",
+  "kind": "review",
+  "pin": "6fc39ce444438d022aa90fcdf667ea5d75a0e57b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "cb37d64a585b72a197d652da177938fa9c9dae26f2d28dbc6a3592bc4654fa41",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/empty-entry-rule/brief.md"
+  },
+  "review_id": "01M89R24WJ22B588SMAT5P1CC5",
+  "reviewer": "Review5",
+  "scenario_id": "record.empty.01",
+  "schema": 3,
+  "worktree_dirty": false
+}

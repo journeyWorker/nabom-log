@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T07:53:17.133059Z",
+  "attachments": [
+    {
+      "case": "the guard > app.feedback.12: the 101st report of a day is refused for good, the next day of the person (it begins at six, D65) takes it, and other people are not touched",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/day-start/feedback.xml",
+      "sha256": "ce3bf0c93f17e0aeaa4ddd5af2c8ca0dfd82dbec86b6db064b52211ce2e1624a"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "a19daaa745bb4d31097c8c1584524d7066d29e4c",
+  "digest": "sha256:9824872f1acdb15a8719bfeb05a0b1aee8074746d8b5392a6d487114080e2209",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/reports/day-start/feedback.xml"
+  },
+  "evidence_note": {
+    "summary": "vp test run feedback.test.ts: the day limit follows the person's day (D65)"
+  },
+  "evidence_sha": "f772f9a47a181b07e368d2b6405341cf09e58486",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 28,
+  "scenario_id": "app.feedback.12",
+  "schema": 3,
+  "staging_id": "3905b330",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-29T07:16:56Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:910b74de054e5b69fe9ea62115ee22c9768ed0a86e39abe9bfbdb060487c5ad1",
+  "change_id": "calendar-one",
+  "code_tree": "50c3b24465d16906da53a573706f93ac2c9829e0",
+  "digest": "sha256:e56a0e700396317d3b8d9140cc6f66a31e12dad8a118ea4b0b1e30411a4c51d6",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-29T07:16:56Z — \"달력 UX 가 통일감이 없어. 달력뷰에서 쓰는 걸 그대로 쓰면서 가야지. 게다가 스크롤로 쭉 이어서 달을 다 볼 수 있게 해야지 스와이프도 안되고 (2026-11-29 폼 승인: 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 50c3b24465d16906da53a573706f93ac2c9829e0) (brief sha256:910b74de054e5b69fe9ea62115ee22c9768ed0a86e39abe9bfbdb060487c5ad1)",
+  "meaning": "approval",
+  "reason": "달력 UX 가 통일감이 없어. 달력뷰에서 쓰는 걸 그대로 쓰면서 가야지. 게다가 스크롤로 쭉 이어서 달을 다 볼 수 있게 해야지 스와이프도 안되고 (2026-11-29 폼 승인: 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "달력 UX 가 통일감이 없어. 달력뷰에서 쓰는 걸 그대로 쓰면서 가야지. 게다가 스크롤로 쭉 이어서 달을 다 볼 수 있게 해야지 스와이프도 안되고 (2026-11-29 폼 승인: 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')"
+}

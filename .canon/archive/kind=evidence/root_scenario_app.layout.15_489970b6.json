@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:36:35.560044Z",
+  "attachments": [
+    {
+      "case": "app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element > app.layout.15: unfolding while a form is being written keeps the words and the cursor: the field is the same element",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "d1be785b4dfc403aacc01a08132c72374ff3f46a1b3b51e154457c8ec1cef339"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "65af09172598b1c43c082a8042a7b9666756a8a7",
+  "digest": "sha256:d612d2c323b6d69a5e6474d3ceb5d6dc4e593abb590f82e2beeadd4665d35125",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "c2d8b7c5bd4d1169f11a1859e4598db818d2ab83",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 13,
+  "scenario_id": "app.layout.15",
+  "schema": 3,
+  "staging_id": "11a32755",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

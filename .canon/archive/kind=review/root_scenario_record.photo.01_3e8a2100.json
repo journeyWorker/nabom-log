@@ -1,0 +1,34 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review5",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-25T16:19:17.323823Z",
+  "authority": "unrecorded",
+  "code_tree": "b919209dfdbdb9925f3d873e8b00a23b98acd4ab",
+  "digest": "sha256:c2f945f10c1b4ba403bf270b02641cc26f6643d75b00e0ffed15b1797311861c",
+  "kind": "review",
+  "pin": "6fc39ce444438d022aa90fcdf667ea5d75a0e57b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "c4ca242dc27d0ebc0b6e95bf3185eb919740719fdebeb69b0d2f4fb7693c9ebb",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-photo/brief.md"
+  },
+  "review_id": "01M89R266B9J630ZKYR4BH5F48",
+  "reviewer": "Review5",
+  "scenario_id": "record.photo.01",
+  "schema": 3,
+  "worktree_dirty": false
+}

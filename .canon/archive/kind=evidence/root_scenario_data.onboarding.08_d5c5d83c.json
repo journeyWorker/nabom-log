@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:18:33.177758Z",
+  "attachments": [
+    {
+      "case": "the routine section of an account with no routine > data.onboarding.08: a routine of today makes its line appear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:1220f451cead77c3619d32b1537ab9e8b665bda8e9c46d773d1e3e26a0877b39",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "data.onboarding.08",
+  "schema": 3,
+  "staging_id": "c5308d54",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

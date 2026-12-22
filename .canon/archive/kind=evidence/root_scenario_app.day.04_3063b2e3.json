@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WeatherUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:00:27.038323Z",
+  "attachments": [
+    {
+      "case": "app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing > app.day.04: the lower half of an hour begins the block at the half hour, and a block with no title that is left, or Esc, goes away and says nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/weather-web-junit.xml",
+      "sha256": "48773a9b94f156c8be9b6e352eccb851f2029db74fe15575a99dfc374dbe850c"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "1aaf24d1476a00c2aecfdbc197a3777a0e2cb420",
+  "digest": "sha256:c9e4f0795b6d57219b68aa6153ce003d31114e485f435cf5cd163d0dc0e280e8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test -- apps/web/test/weather-dom.test.tsx apps/web/test/push-sw.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed in jsdom"
+  },
+  "evidence_sha": "f88b859f7a7c0fcab22582ecc1db1d13e788589a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 123,
+  "scenario_id": "app.day.04",
+  "schema": 3,
+  "staging_id": "75bce4df",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

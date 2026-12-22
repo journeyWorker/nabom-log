@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:16.638875Z",
+  "authority": "unrecorded",
+  "change_id": "login-gate",
+  "digest": "sha256:81b3c5dd4a5bcb837dc0865ae4f3e5a3577ab9b61613c2bb71e39e390f2b5c71",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "로그인 전 화면, 보던 주소로 돌아가기, 테스트 계정",
+  "title": "login-gate"
+}

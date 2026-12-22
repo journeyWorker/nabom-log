@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-08T19:27:10.497289Z",
+  "attachments": [
+    {
+      "case": "app.photo.11: leaving during reduction keeps only the two photos already reduced",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/dda92feac1e953ba4db605dc5c1de8240f4be2bb86c2f6ab68e7b04cc94c3f20",
+      "sha256": "dda92feac1e953ba4db605dc5c1de8240f4be2bb86c2f6ab68e7b04cc94c3f20"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "c9faf4cbe6a931143c5208284a3a475eb4c8d65f",
+  "digest": "sha256:090fd824e92257c3e4ecefe84d09914b68dadf5ecee5da34475b7a69e8cffaa7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/dda92feac1e953ba4db605dc5c1de8240f4be2bb86c2f6ab68e7b04cc94c3f20"
+  },
+  "evidence_sha": "c5a097496199f743919a6643ae92cc9c386f2a07",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 40,
+  "scenario_id": "app.photo.11",
+  "schema": 3,
+  "staging_id": "4c9a1927",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

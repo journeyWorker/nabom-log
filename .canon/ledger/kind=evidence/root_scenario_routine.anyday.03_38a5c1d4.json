@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "a routine with no weekday (D68) > routine.anyday.03: a routine with weekdays is stuck only on its occurrences, and not before it was made",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:6d4c9abd4f63a0e1fedc0b1d79b94602d037f76a16f418254d23a8f646ecb6f0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 110,
+  "scenario_id": "routine.anyday.03",
+  "schema": 3,
+  "staging_id": "75fb8ee7",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

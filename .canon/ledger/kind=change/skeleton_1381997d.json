@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T08:39:56.709152Z",
+  "authority": "unrecorded",
+  "change_id": "skeleton",
+  "digest": "sha256:9ffe535395acc62b6614c45c81d6f4332cacd11a746b8b74d7aad8acec408731",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "뼈대: 모노레포, 검사 장치, 빈 Worker, 첫 계약 method",
+  "title": "skeleton"
+}

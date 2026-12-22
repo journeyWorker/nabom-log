@@ -1,0 +1,28 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_b315add516d25f44ce0d8676"
+  },
+  "at": "2026-11-25T15:33:38.037370Z",
+  "authority": "unrecorded",
+  "code_tree": "72f91539d02cc8d06370bc6cc3407248d0da1aed",
+  "digest": "sha256:96f7cbc06707bb63f2f7391e3166d7da6c7f74a540cbb2deb3f879b602a3d9ca",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (104 passed at 319a25a)"
+  },
+  "evidence_note": {
+    "summary": "re-run at HEAD: app.commit.02"
+  },
+  "evidence_sha": "319a25ada038e0693fd1933d701f7b1b97dcabd5",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "app.commit.02",
+  "schema": 3,
+  "staging_id": "d81e69c4",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

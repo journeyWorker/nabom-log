@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T10:03:52.520703Z",
+  "attachments": [
+    {
+      "case": "app.day.13: a day that cannot be read has one error with a way to try again, and the week's strip still opens another day > app.day.13: a day that cannot be read has one error with a way to try again, and the week's strip still opens another day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/related-junit.xml",
+      "sha256": "3bfd59d97176ecc4a9dcc26bcd5da35c79ac585490f7db2e087c49c810855d21"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "828bd57157ce1803b630a0fc11767d61e63937bd",
+  "digest": "sha256:db97d1e1fb9eee8a1faef2f338b900a17c2f736b7038dbd3e55bf390372c93ae",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the related suites"
+  },
+  "evidence_sha": "827e6e13c2c248d2ee9fc149b9ce69506018944e",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 96,
+  "scenario_id": "app.day.13",
+  "schema": 3,
+  "staging_id": "f26894fb",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

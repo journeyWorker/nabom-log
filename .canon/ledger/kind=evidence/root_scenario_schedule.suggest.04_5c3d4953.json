@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "schedule.suggest.04: the same week opened again > schedule.suggest.04: a card that was shown and closed does not come back on the next open of the same week, and comes back where nothing was kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:12ae0162acf1fbdb4315c4ffa69310601164c29bca0a2cb5a8073fce5e130457",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 55,
+  "scenario_id": "schedule.suggest.04",
+  "schema": 3,
+  "staging_id": "ce0bc535",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

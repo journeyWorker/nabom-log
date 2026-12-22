@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.06: a report sent with no connection > app.feedbackform.06: the form and the toast say it waits on the device, the list says 올리는 중, and it goes up once the connection is back, once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:5518bb13c03291f937aeb294519b6d2165067b7a8775e363a9394945ee227dae",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 181,
+  "scenario_id": "app.feedbackform.06",
+  "schema": 3,
+  "staging_id": "d98658a7",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

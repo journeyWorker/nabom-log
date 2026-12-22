@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl0.D1Commit",
+    "role": "implementer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T13:19:49.379322Z",
+  "attachments": [
+    {
+      "case": "app.commit.04: 다른 key의 동시 요청은 재시도로 모두 적용되고 seq가 빈틈없다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "packages/adapters/.evidence/junit.xml",
+      "sha256": "aaee1d3a59159c6461c105af1a7f1e1d62e16ef6dd7ffb149e19461977349c63"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "ef8134a51eeefcb77e0fd6bdebd6d149c1ad2a9f",
+  "digest": "sha256:a6bdde9b8f084f37db2ec9900d1f841413ed8ab9ba75ae93eb3cc08d30e2ceb7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "packages/adapters/.evidence/junit.xml"
+  },
+  "evidence_sha": "6f43474858f452e806115a4a27bbb641179536ec",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 4,
+  "scenario_id": "app.commit.04",
+  "schema": 3,
+  "staging_id": "4208ee85",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

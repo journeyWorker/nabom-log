@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:37.148483Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "google-login"
+  ],
+  "digest": "sha256:813fd181a92a37be85f6f56a5ba548159e9584053ec9bcb7967c0ef1318bf8d3",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "account",
+  "summary": "",
+  "title": "계정·동기화"
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "DayDoorsUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T02:34:25.416770Z",
+  "attachments": [
+    {
+      "case": "app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done > app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "469b006dca8a3fb68f21dbd8a10cc01aa1b31709ec2e0c33d46a2ee4e921ebd9"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "98550d8b769e6ba98b8c43bf587de36d912341f2",
+  "digest": "sha256:20ac96ece3095240f7ae260704c2e2383813966b73174170ff9a861d263d948b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test (full)"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "7e89a8135a25b11ae4bba99092357ba7640c6960",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 1,
+  "scenario_id": "app.review.01",
+  "schema": 3,
+  "staging_id": "10d6162f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

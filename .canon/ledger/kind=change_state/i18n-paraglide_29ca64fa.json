@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-27T14:54:12Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:68879bbe031bc59c41758ab75f04d1545bab3c2e2c5ce3e16d291d4974ebbf59",
+  "change_id": "i18n-paraglide",
+  "code_tree": "d19d28470a441ee90673732b77d188af2299fc3b",
+  "digest": "sha256:0e1bf867607e724c5116c76594e0b6f2ae644af7488bedf3eb9042562a95645b",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-27T14:54:12Z — \"승인 (2026-11-27, ask)\" (relayed by orchestrator nabom-log-OCO via ask) (code tree d19d28470a441ee90673732b77d188af2299fc3b) (brief sha256:68879bbe031bc59c41758ab75f04d1545bab3c2e2c5ce3e16d291d4974ebbf59)",
+  "meaning": "approval",
+  "reason": "승인 (2026-11-27, ask)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "승인 (2026-11-27, ask)"
+}

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:36.282786Z",
+  "authority": "unrecorded",
+  "change_id": "calendar-month-only",
+  "digest": "sha256:ba2553f5621ff601dab2d69e54500809b71de0173c45bc7f6ae068d209d3035a",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "캘린더는 한 달",
+  "title": "calendar-month-only"
+}

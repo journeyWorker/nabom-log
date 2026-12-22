@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:18:20.155815Z",
+  "attachments": [
+    {
+      "case": "data.export.12: no connection > data.export.12: the button is off and says why, and a request that does not get through ends as a connection error",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:deab40a46c1286ecb040ad1bfc3dbeaa1444f6512b2136173c9bdfbd43014a4d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 18,
+  "scenario_id": "data.export.12",
+  "schema": 3,
+  "staging_id": "fe9c5890",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T09:52:54.616131Z",
+  "attachments": [
+    {
+      "case": "app.day.10: folding and unfolding the window keeps the day's elements, what was typed and where the axis was > app.day.10: folding and unfolding the window keeps the day's elements, what was typed and where the axis was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full-junit.xml",
+      "sha256": "8d39c56569e9dc8ddd5ffde4125b076a30691f9bb3d40848d757af7ddb5db9de"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "86d039b275fee94d230ad9931547c809399af391",
+  "digest": "sha256:1ae7426b6aa0c978e03882fe8ba03ec3363881c241b6ff963f10ec34345297c5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "63a38edee0e895f1d62cbd21e47fa7595bc5396c",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 72,
+  "scenario_id": "app.day.10",
+  "schema": 3,
+  "staging_id": "71b9616f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

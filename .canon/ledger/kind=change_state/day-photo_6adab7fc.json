@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator"
+  },
+  "approver": "journey",
+  "at": "2026-12-06T08:28:34Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:f1fb7dce55d5418c9822025553a6ebb7cac4d3e9c1eb168e2334bef2e82ff80a",
+  "change_id": "day-photo",
+  "code_tree": "ea0184eed0f96cd7608705a1a5bf0a1466ac33c4",
+  "digest": "sha256:db54f9aa422f38ae68b98d558ecd60c377496f61f846ab80569c11b3e6137c27",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-12-06T08:28:34Z — \"승상 직접 지시(2026-12-06): 사진첨부를 할 수 있는곳이 너무없다 좀. 기능좀 막지말고 일관되게 열어놔라 쫌. 너가 사진을 다시 올려달라고 부탁해도 올릴곳이 없다 이놈아\" (relayed by orchestrator nabom-owner via chat) (code tree ea0184eed0f96cd7608705a1a5bf0a1466ac33c4) (brief sha256:f1fb7dce55d5418c9822025553a6ebb7cac4d3e9c1eb168e2334bef2e82ff80a)",
+  "meaning": "approval",
+  "reason": "승상 직접 지시(2026-12-06): 사진첨부를 할 수 있는곳이 너무없다 좀. 기능좀 막지말고 일관되게 열어놔라 쫌. 너가 사진을 다시 올려달라고 부탁해도 올릴곳이 없다 이놈아",
+  "relay": {
+    "actor": "nabom-owner",
+    "role": "orchestrator",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "승상 직접 지시(2026-12-06): 사진첨부를 할 수 있는곳이 너무없다 좀. 기능좀 막지말고 일관되게 열어놔라 쫌. 너가 사진을 다시 올려달라고 부탁해도 올릴곳이 없다 이놈아"
+}

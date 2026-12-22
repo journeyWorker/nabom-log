@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.tabs.16: the last line of a screen keeps the bar's height, its distance from the foot and 16px clear > app.tabs.16: the last line of a screen keeps the bar's height, its distance from the foot and 16px clear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:5ab1db5cb9285427754c697a0d666119d2c47d748e2ea55696421cf38fc531ad",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 282,
+  "scenario_id": "app.tabs.16",
+  "schema": 3,
+  "staging_id": "5760c201",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

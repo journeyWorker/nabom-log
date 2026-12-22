@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "FinalFixes",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-12-01T04:21:42.871085Z",
+  "attachments": [
+    {
+      "case": "app.layout.04: a window under 480px tall is one column whatever its width > app.layout.04: a window under 480px tall is one column whatever its width",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-fixes-junit.xml",
+      "sha256": "97cea0262a5cf7ba1e373d3da68a13e44f4a0aac208dff57f8896c4396f83535"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "f90df1c192b583c433400183139a139fc74a2892",
+  "digest": "sha256:d87fd25d30d6c15743d7c7c4bf10b90bb051dc2361786ff14caa33865bc497d3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run (changed test files: QA and C-14 fixes)"
+  },
+  "evidence_note": {
+    "summary": "passed: the changed test files of the QA fixes"
+  },
+  "evidence_sha": "0ce624f8e32a4d6305637b7842f1712f7935f419",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 58,
+  "scenario_id": "app.layout.04",
+  "schema": 3,
+  "staging_id": "04f35a41",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

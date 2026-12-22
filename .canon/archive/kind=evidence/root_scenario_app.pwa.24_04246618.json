@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "QA9Fix",
+    "role": "implementer",
+    "session_id": "qa9-fix"
+  },
+  "at": "2026-12-03T19:10:18.200337Z",
+  "attachments": [
+    {
+      "case": "app.pwa.24: the words on a writing line are the words of that list > app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/r041/green-1.xml",
+      "sha256": "1288325917808689709c4782d6e05dcfa0855fefd15e9ef04d5a569b8d0fb942"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "f2706540521dca5e6c75f7d112fa24fe4cd36ffa",
+  "digest": "sha256:946f757b238b47c00b52179f48f6957782b5069041d152ef3fe0f064c3e48a99",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/r041/green-1.xml"
+  },
+  "evidence_sha": "a7c1ea6d5a60c487b3be1b4858449303649f8d32",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 89,
+  "scenario_id": "app.pwa.24",
+  "schema": 3,
+  "staging_id": "731b85e1",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-26T16:34:46.353822Z",
+  "attachments": [
+    {
+      "case": "app.logout.05: the invite is withdrawn > app.logout.05: nothing is asked and everything of the person is taken off the device, writes and all",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "35ea9fa2e68789690affb0b8faae60c155ed9ae2f894b92d6c35651f4641aac4"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "eab2c32be6cb2bb3ba8d1ad3bdcf469fbc9d26cb",
+  "digest": "sha256:d9a4958cf994e4bfd5817d84814a45901298d0ba567be65850a45678370fdec2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "0a701e1a9d068af2bd0f68f42fcb3565b1a7392a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 5,
+  "scenario_id": "app.logout.05",
+  "schema": 3,
+  "staging_id": "591cb425",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

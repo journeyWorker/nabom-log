@@ -1,0 +1,22 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:37.400373Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "backup-export",
+    "backup-restore"
+  ],
+  "digest": "sha256:ef9572f0d2ff9af743c04e49833bf178e4a297c728409a5c895635dc40b8c519",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "data",
+  "summary": "",
+  "title": "데이터 안전"
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:07:58.190082Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.18: the arrow keys choose the kind > app.feedbackform.18: Tab enters the kinds once, an arrow key moves the focus and chooses, and the other arrow goes back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "digest": "sha256:d241f6419e2f637ef8da2c0134b3bef067663e1f6dc7956247239cbc7806ebe6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 134,
+  "scenario_id": "app.feedbackform.18",
+  "schema": 3,
+  "staging_id": "db48a306",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

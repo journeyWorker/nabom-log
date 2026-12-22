@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:21.467843Z",
+  "authority": "unrecorded",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "digest": "sha256:a5f904f01f0724463961acaea85da348be3c7716f52a66e52ab4801afb87729f",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.offline.01: the app opened with no connection > app.offline.01: the calendar last seen is there with the no-connection band, and the day opens"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "bf74a1d3a71dab316db3d91299fa760955921243fba8b6185ad4279bc8a2eb83",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/offline-cache/brief.md"
+  },
+  "review_id": "01M8ASHFJVKJNXYTMCBSPEVDWC",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "app.offline.01",
+  "schema": 3,
+  "worktree_dirty": false
+}

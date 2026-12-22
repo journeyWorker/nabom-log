@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator"
+  },
+  "approver": "journey",
+  "at": "2026-12-06T08:26:42Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:f8e726d3a18fedb9635b34b3651f2e7e37780d7db1d89c0987a24af7cfe03ba9",
+  "change_id": "evening-review",
+  "code_tree": "d4f44a9779e1caaa7238cb842a47511da03ee094",
+  "digest": "sha256:81e3e3a101d99d0e0ed6bc67a090561138f4ecb7919690908999431a3431ac7b",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-12-06T08:26:42Z — \"승상 직접 지시(2026-12-06): 회고할때 한번 회고하고나면 다시 이전단계로 돌아갈 수가 없다. 이전단계로 못가니까 한번 잘못하면 뒤로가기기 안되서 수정이 안된다. 유저가 실수할 수 있는 지점에선 관용적으로 해야지.\" (relayed by orchestrator nabom-owner via chat) (code tree d4f44a9779e1caaa7238cb842a47511da03ee094) (brief sha256:f8e726d3a18fedb9635b34b3651f2e7e37780d7db1d89c0987a24af7cfe03ba9)",
+  "meaning": "approval",
+  "reason": "승상 직접 지시(2026-12-06): 회고할때 한번 회고하고나면 다시 이전단계로 돌아갈 수가 없다. 이전단계로 못가니까 한번 잘못하면 뒤로가기기 안되서 수정이 안된다. 유저가 실수할 수 있는 지점에선 관용적으로 해야지.",
+  "relay": {
+    "actor": "nabom-owner",
+    "role": "orchestrator",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "승상 직접 지시(2026-12-06): 회고할때 한번 회고하고나면 다시 이전단계로 돌아갈 수가 없다. 이전단계로 못가니까 한번 잘못하면 뒤로가기기 안되서 수정이 안된다. 유저가 실수할 수 있는 지점에선 관용적으로 해야지."
+}

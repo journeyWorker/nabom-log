@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "evidence-refresh-2026-12-05"
+  },
+  "at": "2026-12-05T09:38:52.732254Z",
+  "attachments": [
+    {
+      "case": "insight.banner.14: with reduced motion the page opens and Ttongguri stays seated",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/album-month-page-junit.xml",
+      "sha256": "53cb2ee2385af2d6be8d17896d0ff89bc7208f998f571707b8c875ce61c0d0ab"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "6748c70b67c8975875f892c1eed99bae9d62530c",
+  "digest": "sha256:f2b23407f38982d6247dbe40d8a70fa58552dd67f7329f743d79b60ae7ffe45d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/album-month-page-junit.xml"
+  },
+  "evidence_sha": "8a5bd633acadadc45d5e96d75ebba8ed66d8b263",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 85,
+  "scenario_id": "insight.banner.14",
+  "schema": 3,
+  "staging_id": "c2f8eb86",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

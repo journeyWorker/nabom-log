@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "when a forecast is taken, and when a notice may go > weather.schedule.01: the issue to ask for is the last one ten minutes old: the 05:00 short-term at 05:15 KST, the day before's 23:00 at 01:00",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:77a82923a6b6ede358f5d859358183f1e6f6c9eca4da69c581f8d875de05bd7d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "weather.schedule.01",
+  "schema": 3,
+  "staging_id": "b5a31535",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

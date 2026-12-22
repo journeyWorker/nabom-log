@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer > app.review.08: the look back opened by its address with nothing kept draws a placeholder at once, and the step comes when the reads answer",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "digest": "sha256:6a4dba5770860524ac292a6d4f6594707c2bf5c6e86ada6d62328e4322c50964",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 18,
+  "scenario_id": "app.review.08",
+  "schema": 3,
+  "staging_id": "7b211a3b",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-29T07:17:35Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:8f7b67b2e050270c2f23f3d6df76641d600040c16ec06c33c6e8e153a553f5b4",
+  "change_id": "day-start",
+  "code_tree": "50c3b24465d16906da53a573706f93ac2c9829e0",
+  "digest": "sha256:f497fb75edc47a847fa67913c4ed7cfdd9e415181409bb6187eadf8c44a16ff4",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-29T07:17:35Z — \"하루를 계획할때 오전0시가 아니라 오전 5시나 오전 6시 등 하루 시작시간을 정할수 있게해주고 거기부터 보야주던가 해야지 / 그 하루보기는 넘기지말고.. 일단 그날에만..? (2026-11-29 폼: 오늘도 그 시각에 바뀜, 기본 오전 6시, 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 50c3b24465d16906da53a573706f93ac2c9829e0) (brief sha256:8f7b67b2e050270c2f23f3d6df76641d600040c16ec06c33c6e8e153a553f5b4)",
+  "meaning": "approval",
+  "reason": "하루를 계획할때 오전0시가 아니라 오전 5시나 오전 6시 등 하루 시작시간을 정할수 있게해주고 거기부터 보야주던가 해야지 / 그 하루보기는 넘기지말고.. 일단 그날에만..? (2026-11-29 폼: 오늘도 그 시각에 바뀜, 기본 오전 6시, 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "하루를 계획할때 오전0시가 아니라 오전 5시나 오전 6시 등 하루 시작시간을 정할수 있게해주고 거기부터 보야주던가 해야지 / 그 하루보기는 넘기지말고.. 일단 그날에만..? (2026-11-29 폼: 오늘도 그 시각에 바뀜, 기본 오전 6시, 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')"
+}

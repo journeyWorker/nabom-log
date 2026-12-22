@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-02T23:25:21.385555Z",
+  "authority": "unrecorded",
+  "change_id": "emotion-more-2",
+  "digest": "sha256:fad54f135df1027506009010d59578f6792f24621183578b28f7f0fac0233a60",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "감정 두 개 더와 더한 감정 삭제",
+  "title": "emotion-more-2"
+}

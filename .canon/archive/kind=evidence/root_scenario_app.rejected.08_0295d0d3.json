@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T03:26:12.688423Z",
+  "attachments": [
+    {
+      "case": "app.rejected.08: 취소 in the question about deleting > app.rejected.08: the record and the count stay",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "14cb0ed37cd2a0c3e8bd8d36bd3940a340f3fdc0debe7186759b9bfe48082204"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "125a9a1abe8f54fd1ebf8f68bf6b8b7edbf25dc9",
+  "digest": "sha256:5e46d46136df2370b2b84c01602912d88fb9f16319ba30f21e0d2262d91d79fe",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "a11777e278a83ecbf982bcadf6a38c38f63c9099",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 49,
+  "scenario_id": "app.rejected.08",
+  "schema": 3,
+  "staging_id": "8966b8dc",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

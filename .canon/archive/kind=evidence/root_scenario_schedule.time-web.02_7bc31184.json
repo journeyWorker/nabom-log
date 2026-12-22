@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:10:07.995837Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.02: an empty title and Enter do nothing > schedule.time-web.02: no write, no line, no sentence about the title; blanks are the same as nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "digest": "sha256:f482c377198c9106ced323145365ece2ec1c9e93be4ed15478f0e66551b4030e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 78,
+  "scenario_id": "schedule.time-web.02",
+  "schema": 3,
+  "staging_id": "5f369580",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

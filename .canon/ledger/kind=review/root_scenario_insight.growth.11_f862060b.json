@@ -1,0 +1,39 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review027",
+    "role": "reviewer",
+    "session_id": "review-027-r1-review027"
+  },
+  "at": "2026-12-02T12:03:12.334307Z",
+  "authority": "unrecorded",
+  "code_tree": "4a149bef1a5ea5757db37b69935f7e133e698fa7",
+  "digest": "sha256:30ac3e7460b2c5b8d0ca971fe9ef3190c2cd0d37afcd17f55d407abf843642c2",
+  "kind": "review",
+  "pin": "7926968f336e786ae1455a165ba6875aeb70dab8",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.growth.11: an empty month of an account that has records > insight.growth.11: the same card as the first month, what gathers here and one start: 이번 달 보기 from another month, 오늘 일정 추가 this month; nothing that points at the month"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "cf8b0bfde2e19d5eec87aa5e4bf140ee7f116a88a3354aad63b1bd8fa4c123b5",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=insight/growth.feature"
+  },
+  "review_id": "01M8VA6AAE12PASV49SQA3Y1C3",
+  "reviewer": "Review027",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "insight.growth.11",
+  "schema": 3,
+  "worktree_dirty": false
+}

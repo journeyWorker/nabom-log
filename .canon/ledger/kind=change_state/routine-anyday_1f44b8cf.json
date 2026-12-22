@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-29T07:31:30Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:6001626568a101ec524241e8df4316c90f36a073060b5d3f084386d5cd8b985a",
+  "change_id": "routine-anyday",
+  "code_tree": "50c3b24465d16906da53a573706f93ac2c9829e0",
+  "digest": "sha256:27e63b1c4e47543bb0bc2bcf073160e52d91f1969fa82ddf84ed227d19809b83",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-29T07:31:30Z — \"위임: 나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해 / 이대로 brief로 쓰고 만들어 올림 (2026-11-29, 또뚱이 제보 #77; brief 리뷰 docs/reviews/briefs/routine-anyday-round-2.json approved)\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 50c3b24465d16906da53a573706f93ac2c9829e0) (brief sha256:6001626568a101ec524241e8df4316c90f36a073060b5d3f084386d5cd8b985a)",
+  "meaning": "approval",
+  "reason": "위임: 나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해 / 이대로 brief로 쓰고 만들어 올림 (2026-11-29, 또뚱이 제보 #77; brief 리뷰 docs/reviews/briefs/routine-anyday-round-2.json approved)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: 나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해 / 이대로 brief로 쓰고 만들어 올림 (2026-11-29, 또뚱이 제보 #77; brief 리뷰 docs/reviews/briefs/routine-anyday-round-2.json approved)"
+}

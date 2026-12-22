@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:27.358534Z",
+  "authority": "unrecorded",
+  "change_id": "access-token",
+  "digest": "sha256:be1784ab0caf7866a1c50c36925506eec0257dea0a25f1751a065389178a349b",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "개인 token 발급·폐기 (CLI·MCP 인증)",
+  "title": "access-token"
+}

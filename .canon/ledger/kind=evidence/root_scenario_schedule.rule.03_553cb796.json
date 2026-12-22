@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "the rule of a repeat > schedule.rule.03: the 31st is on the last day of a short month, the last day is every month's, and the 30th keeps its day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:a9045fb3fc2fb67d390a778e4f0ed88c3f6d5cd65b7c58ca6f1f2c6f1a7b9b6b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 62,
+  "scenario_id": "schedule.rule.03",
+  "schema": 3,
+  "staging_id": "15928d09",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

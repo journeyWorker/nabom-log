@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:03.351099Z",
+  "authority": "unrecorded",
+  "change_id": "recurrence-rules",
+  "digest": "sha256:ea9523af8292b473c6fc7a1be66c80e35cc856ee1c027d0718c3f7ca156c81a6",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "반복 규칙: 매주, 매월 n번째 요일, 매년, 끝 조건, 고치는 범위",
+  "title": "recurrence-rules"
+}

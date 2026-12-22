@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.304776Z",
+  "authority": "unrecorded",
+  "change_id": "day-diary",
+  "digest": "sha256:883169de322a69629a6fb6d06f834be7eec44d2029f43bbe0467e28c49fee3c4",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "회고 일기",
+  "title": "day-diary"
+}

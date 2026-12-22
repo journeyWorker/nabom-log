@@ -1,0 +1,22 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator"
+  },
+  "approver": "journey",
+  "at": "2026-12-09T06:58:58Z",
+  "authority": "delegation:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881#orchestrator",
+  "brief_digest": "sha256:3345f34036d14a69451b2b3e6f919ece9904b669838a425200591f43166a7a4c",
+  "change_id": "qa-run-email",
+  "code_tree": "c5f30e84eb494d0f0a5f397035ac4ae93b0c196e",
+  "digest": "sha256:6ca48d03e75b15d10d8f72d586a357ac8245273f782c1d81f8f47f7d67f5c073",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-12-09T06:58:58Z — \"clean plan review: round 3 approve, no open blocker (review 01M9CSDZ38C95KZPDGESNRYZCD)\" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01M9CSDZ38C95KZPDGESNRYZCD) (code tree c5f30e84eb494d0f0a5f397035ac4ae93b0c196e) (brief sha256:3345f34036d14a69451b2b3e6f919ece9904b669838a425200591f43166a7a4c)",
+  "meaning": "approval",
+  "reason": "clean plan review: round 3 approve, no open blocker (review 01M9CSDZ38C95KZPDGESNRYZCD)",
+  "review_id": "01M9CSDZ38C95KZPDGESNRYZCD",
+  "schema": 3,
+  "state": "approved",
+  "words": "clean plan review: round 3 approve, no open blocker (review 01M9CSDZ38C95KZPDGESNRYZCD)"
+}

@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "FinalFixes",
+    "role": "implementer",
+    "session_id": "ses_374a36e68f46cc8a282aa6b0"
+  },
+  "at": "2026-11-30T18:51:41.152544Z",
+  "attachments": [
+    {
+      "case": "app.layout.17: folding and unfolding keeps the chosen day: the day's screen is the same element and the tab the same > app.layout.17: folding and unfolding keeps the chosen day: the day's screen is the same element and the tab the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/final-fixes-junit.xml",
+      "sha256": "04bbb5c3c13567810573041d671c849bd1d1261a40dea9b32c0bcd7f4dc425c8"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "edf196b363ff5ec755f75a4581c5df7a5a74bef3",
+  "digest": "sha256:f797d02a4eec2f878f7d547f9608d1d7a83eb54cb17bb49d8680322bd34eb0e9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "vp test run (changed test files of fix/final-review)"
+  },
+  "evidence_note": {
+    "summary": "passed: the changed test files of the final review fixes"
+  },
+  "evidence_sha": "41f4a32fdf81557a752f755ae530819195c96599",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 53,
+  "scenario_id": "app.layout.17",
+  "schema": 3,
+  "staging_id": "753dc12f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

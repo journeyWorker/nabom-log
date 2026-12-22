@@ -1,0 +1,28 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-25T14:25:06.391361Z",
+  "authority": "unrecorded",
+  "change_id": "skeleton",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "digest": "sha256:11bec601d1d7c65ea86f7acdeac4f649edc6bffd07cce5677d15539bfee7fe50",
+  "disposition": "open",
+  "file_ref": "apps/api/test/plugins.test.ts:18-30",
+  "introduced_by": "2b492883e196887176ada12fa98cc7563391c05d",
+  "kind": "finding",
+  "reviewed_sha": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "reviewer": "Review0",
+  "round": 1,
+  "scenario_ids": [
+    "app.plugins.01"
+  ],
+  "schema": 3,
+  "seq": 1,
+  "severity": "should_fix",
+  "summary": "[Spec fidelity] app.plugins.01 test checks HTTP 404 and contractOperations(specsOf(smaller)), but skips the Then step that the CLI command disappears (buildTool(smaller) is never asserted). Blast radius: apps/cli/src/tool.ts folds specsOf(setup) without a test pinning command removal.",
+  "worktree_dirty": false
+}

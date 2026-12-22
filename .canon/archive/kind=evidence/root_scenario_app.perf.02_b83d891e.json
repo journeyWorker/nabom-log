@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T14:07:38.511667Z",
+  "attachments": [
+    {
+      "case": "app.perf.02: a row carried and held still > app.perf.02: a row held still for two seconds is told to the screen once, and the scroller is measured once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/full.xml",
+      "sha256": "f26cf888eedb7d198f984ef1692a28be1e2a4146c7607caf6490be5acdf76de0"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "7447527740b82652ab70d1bfe31dfed051de307a",
+  "digest": "sha256:747e4d0d776b19bbb643ca5e3d97d0ef84f7206fc89d185c2c67468b8a0fdfc1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "7959bd63640ced1905ad8c6ef335b24ba78eaa11",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 2,
+  "scenario_id": "app.perf.02",
+  "schema": 3,
+  "staging_id": "066c9bed",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

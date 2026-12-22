@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:18:21.820191Z",
+  "attachments": [
+    {
+      "case": "data.restore.10: the photos of a pack go up one at a time > data.restore.10: two photos the records name go up, and the result says two were uploaded and none are left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:49bed10058fad5a5071474a26645337212e36dcfecd4f49e24caf0dd8ddff818",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 10,
+  "scenario_id": "data.restore.10",
+  "schema": 3,
+  "staging_id": "e818d800",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

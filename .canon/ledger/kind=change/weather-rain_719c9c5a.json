@@ -1,0 +1,18 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-28T09:30:24.459900Z",
+  "authority": "unrecorded",
+  "change_id": "weather-rain",
+  "digest": "sha256:d8ab7ca91ca6108041c44fea9d5b4099f0197d3dcbac1e87fb27571201921cd6",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record",
+    "weather"
+  ],
+  "summary": "오늘의 날씨와 야외 일정의 비·눈 소식",
+  "title": "weather-rain"
+}

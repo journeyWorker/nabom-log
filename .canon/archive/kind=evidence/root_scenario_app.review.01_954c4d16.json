@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done > app.review.01: a day with nothing stuck begins at the emotion, a day with stickers begins at what was done",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "digest": "sha256:984b169f0313384419355df44b1938dd37bb5049233428bfffa8095bbc531393",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "app.review.01",
+  "schema": 3,
+  "staging_id": "8e347805",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.814089Z",
+  "authority": "unrecorded",
+  "change_id": "routine-manage",
+  "digest": "sha256:d4790ca73c52041a874205329ac456cf7da5b47031bd55dfd251934581f3041d",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "routine"
+  ],
+  "summary": "루틴 추가·수정·보관·순서",
+  "title": "routine-manage"
+}

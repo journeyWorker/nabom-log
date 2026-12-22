@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "DayList1",
+    "role": "implementer"
+  },
+  "at": "2026-12-01T06:15:29.367026Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.04: 달력 옆의 하루도 같은 목록이다 > schedule.day-list.04: 달력 옆의 하루도 같은 목록이다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/day-list-dom.xml",
+      "sha256": "3b771a96bccac21ee9144aa40fd64be00eeee243cdd01145353a435eb8fd2fb6"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "f904b5826586f61613b07548c3a7b71724fe2f54",
+  "digest": "sha256:6e87e631137591a66f85ad57ed86f64a9b879cba18050852f15be0f2c1667136",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/day-list-dom.xml,test-results/day-view-browser.xml"
+  },
+  "evidence_sha": "4d6945ec410f2c0b2ec65f9cd18d6c50ca95df67",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "schedule.day-list.04",
+  "schema": 3,
+  "staging_id": "38a0a0ad",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

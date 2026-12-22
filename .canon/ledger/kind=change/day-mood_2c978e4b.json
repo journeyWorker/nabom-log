@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:36.219223Z",
+  "authority": "unrecorded",
+  "change_id": "day-mood",
+  "digest": "sha256:c213fd9808a75cc9afb629197b9d6debf79c8a2741b4ca7d92b6145f8d966766",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "감정 8종 + 한 줄 메모",
+  "title": "day-mood"
+}

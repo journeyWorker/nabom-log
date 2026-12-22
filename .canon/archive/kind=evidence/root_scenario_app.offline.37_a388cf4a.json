@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T12:28:46.427343Z",
+  "attachments": [
+    {
+      "case": "app.offline.37: the focus leaving the line writes it at once, without waiting for the typing to rest > app.offline.37: the focus leaving the line writes it at once, without waiting for the typing to rest",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-dw/dw.xml",
+      "sha256": "bf65f01753a14bc87d71cbd130a9e32ed84334e7785045f7ed059a8edc07023b"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "7283fa8dbe153145870d8c2ad2317c370833800c",
+  "digest": "sha256:0668642f3fbd56ef69caa851e1fad4e23762fa8a8540232e82d8ece6de9c0762",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-dw/dw.xml"
+  },
+  "evidence_sha": "0ca8d6075a9deb4935a71a7df976ab8914eb9f3b",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 200,
+  "scenario_id": "app.offline.37",
+  "schema": 3,
+  "staging_id": "271bbc57",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

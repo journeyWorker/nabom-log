@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-29T07:16:40Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:67daee358deec8f51d9f71662c9dccdf4869464ca1d3980c93c0d9fd01a4d1d9",
+  "change_id": "event-write",
+  "code_tree": "50c3b24465d16906da53a573706f93ac2c9829e0",
+  "digest": "sha256:18c25b19f2250aed3da925a4b4990f818acbf6c96ac5a86c251acfd767bf5f85",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-29T07:16:40Z — \"이벤트도 이상해 왜 이벤트 만들기 할때 날짜만 고를 수 있는데다가 달력 UX 가 통일감이 없어 (2026-11-29 폼: 반복·여러 날·시간·지난 날 고르기, 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 50c3b24465d16906da53a573706f93ac2c9829e0) (brief sha256:67daee358deec8f51d9f71662c9dccdf4869464ca1d3980c93c0d9fd01a4d1d9)",
+  "meaning": "approval",
+  "reason": "이벤트도 이상해 왜 이벤트 만들기 할때 날짜만 고를 수 있는데다가 달력 UX 가 통일감이 없어 (2026-11-29 폼: 반복·여러 날·시간·지난 날 고르기, 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "이벤트도 이상해 왜 이벤트 만들기 할때 날짜만 고를 수 있는데다가 달력 UX 가 통일감이 없어 (2026-11-29 폼: 반복·여러 날·시간·지난 날 고르기, 'A, B, C를 이대로 brief로 쓰고 바로 만들어 운영에 올려도 좋음')"
+}

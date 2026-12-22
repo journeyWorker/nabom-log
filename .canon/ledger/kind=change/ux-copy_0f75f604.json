@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:13.652446Z",
+  "authority": "unrecorded",
+  "change_id": "ux-copy",
+  "digest": "sha256:fc26fd2a28724fb0e155292c19132baf0f6b7cb0696b554e05841deded09d94b",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "화면 문구 교체와 금지어 검사",
+  "title": "ux-copy"
+}

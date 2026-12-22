@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-28T02:03:08Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:4973695c418a3e8a43d70d15817a6f826eec7cb5585100eef515578b7659e812",
+  "change_id": "routine-row",
+  "code_tree": "cfafb2c27739bc1f79bece6b3043a52c4e27c6d0",
+  "digest": "sha256:5d3fa572d28fe6fded75d60d83942dc1b873cb9318f7850a52aa9a38462c024b",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-28T02:03:08Z — \"할 일 탭 루틴 묶음 추가 승인 (2026-11-28, ask). 원문: 그리고 루틴관리도 할 일쪽에 루틴 설정하고 추가하고 하는게 있어야겠다\" (relayed by orchestrator nabom-log-OCO via ask) (code tree cfafb2c27739bc1f79bece6b3043a52c4e27c6d0) (brief sha256:4973695c418a3e8a43d70d15817a6f826eec7cb5585100eef515578b7659e812)",
+  "meaning": "approval",
+  "reason": "할 일 탭 루틴 묶음 추가 승인 (2026-11-28, ask). 원문: 그리고 루틴관리도 할 일쪽에 루틴 설정하고 추가하고 하는게 있어야겠다",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "할 일 탭 루틴 묶음 추가 승인 (2026-11-28, ask). 원문: 그리고 루틴관리도 할 일쪽에 루틴 설정하고 추가하고 하는게 있어야겠다"
+}

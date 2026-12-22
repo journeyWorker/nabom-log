@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-09T06:12:29.835243Z",
+  "authority": "unrecorded",
+  "change_id": "qa-run-email",
+  "digest": "sha256:2dab6dc08c19051389a5cbd4c1f69d5cb648657a4705849fa51a9bc99478e8f2",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "QA run마다 새 테스트 이메일 쓰기",
+  "title": "qa-run-email"
+}

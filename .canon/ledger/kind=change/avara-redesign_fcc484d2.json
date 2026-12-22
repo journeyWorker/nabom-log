@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-30T12:35:49.072036Z",
+  "authority": "unrecorded",
+  "change_id": "avara-redesign",
+  "digest": "sha256:2ac257cdc5b27cbcb9172e99a1c7c8c700ad954c1c17069a6d348e8404f62da1",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "Avara UI로 화면 바탕 개편",
+  "title": "avara-redesign"
+}

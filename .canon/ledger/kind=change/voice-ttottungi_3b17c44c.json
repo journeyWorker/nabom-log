@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:46:07.749406Z",
+  "authority": "unrecorded",
+  "change_id": "voice-ttottungi",
+  "digest": "sha256:06c101541ba4734a8915c67f084d03897168721dd66cab9b4804d1be6a79811a",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "문구를 또뚱이의 목소리로",
+  "title": "voice-ttottungi"
+}

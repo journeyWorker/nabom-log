@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "planner"
+  },
+  "approver": "journey",
+  "at": "2026-11-26T15:04:23Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:2c5366b39845f391cc267ce464663ed3704d22f3290ff7ada9fefe1e609c9b17",
+  "change_id": "rejected-records",
+  "code_tree": "74772082c095b69d5c6e52a3244f8a5de0d18d06",
+  "digest": "sha256:c34d0cec2fba200d49930cedc3bbf52561b0d913545ed63493fe9a1ee7ae228c",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-11-26T15:04:23Z — \"위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (승상 지시 2026-11-27: \"로그아웃할때 오프라인 기록 지우는건 기본중에 기본인디. 설령 안지우더라도 오프라인 디비에서도 계정별로 두는게 정석인디 ... 지금은 지우기만이라도 잘하자.\")\" (relayed by planner nabom-log-OCO via chat) (code tree 74772082c095b69d5c6e52a3244f8a5de0d18d06) (brief sha256:2c5366b39845f391cc267ce464663ed3704d22f3290ff7ada9fefe1e609c9b17)",
+  "meaning": "approval",
+  "reason": "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (승상 지시 2026-11-27: \"로그아웃할때 오프라인 기록 지우는건 기본중에 기본인디. 설령 안지우더라도 오프라인 디비에서도 계정별로 두는게 정석인디 ... 지금은 지우기만이라도 잘하자.\")",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "planner",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: 그.. 중간중간 확인안해도 되니 그.. 증분쭉쭉 개발하면돼. 승인도 위임할게 앞으로 (승상 지시 2026-11-27: \"로그아웃할때 오프라인 기록 지우는건 기본중에 기본인디. 설령 안지우더라도 오프라인 디비에서도 계정별로 두는게 정석인디 ... 지금은 지우기만이라도 잘하자.\")"
+}

@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_e047ddf687d7d8368aca6053"
+  },
+  "at": "2026-11-25T14:27:03.876066Z",
+  "authority": "unrecorded",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "digest": "sha256:327d11f654dce48a8c7deed7b85425f699f99cd42663a134041e2eacd90c01c9",
+  "kind": "review",
+  "pin": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.seeded.02: a check that does not fail on its seed makes check:seeded fail and name it"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "b51b8197d37a0ab579db6754b00fdc2a28fb713e155cc630fd6cc07cd1b76e6b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M89HMPJ4VPGAMJ1WE61JYA86",
+  "reviewer": "Review0",
+  "scenario_id": "app.seeded.02",
+  "schema": 3,
+  "worktree_dirty": false
+}

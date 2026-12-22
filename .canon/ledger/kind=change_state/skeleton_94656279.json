@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "planner"
+  },
+  "approver": "journey",
+  "at": "2026-11-25T12:43:07Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:e7fc3c409ce70a4705e6a24417fee0a6e362bf714ad284afe9fcebec1e657cf0",
+  "change_id": "skeleton",
+  "code_tree": "519930df7233a46000ea419d56b7bcb316ce0d08",
+  "digest": "sha256:43c1cd40e7785405341d8d15d24c6cb3abe89054b51b79e4977b38f6da0eddd8",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-11-25T12:43:07Z — \"그 쭉 해.. 그 mcp 표면 줄이는건 하면 돼 그 프론트 컴포넌트 크기는 너무 타이트하게 잡진마. 너무 루즈하게도 하지말고\" (relayed by planner nabom-log-OCO via chat) (code tree 519930df7233a46000ea419d56b7bcb316ce0d08) (brief sha256:e7fc3c409ce70a4705e6a24417fee0a6e362bf714ad284afe9fcebec1e657cf0)",
+  "meaning": "approval",
+  "reason": "그 쭉 해.. 그 mcp 표면 줄이는건 하면 돼 그 프론트 컴포넌트 크기는 너무 타이트하게 잡진마. 너무 루즈하게도 하지말고",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "planner",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "그 쭉 해.. 그 mcp 표면 줄이는건 하면 돼 그 프론트 컴포넌트 크기는 너무 타이트하게 잡진마. 너무 루즈하게도 하지말고"
+}

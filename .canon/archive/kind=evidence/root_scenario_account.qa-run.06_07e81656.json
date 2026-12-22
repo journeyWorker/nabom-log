@@ -1,0 +1,37 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "QaRunEmail",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T07:16:54.077623Z",
+  "attachments": [
+    {
+      "case": "account.qa-run.06 — one refused write keeps that persona unready and fails the run",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/qa-run-email-5f0ac07c.xml",
+      "sha256": "9c51af422b9ddfadd53b7f081d4e0952838855d6b357d6723f0738b1015f4f6d"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "397e470bc91d5c450ac2c7544f154c7694274740",
+  "digest": "sha256:a3f39df9f1521cbb896460f5d2bc2003c9cee12c99c531f7bf6c4618cd1cd6bf",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/qa-run-email-5f0ac07c.xml"
+  },
+  "evidence_note": {
+    "command_result": "5 files, 14 passed, 9 unrelated clock/baseline cases skipped; exit 0",
+    "summary": "forca sandbox: QA lifecycle, account isolation, dev login and production boundary tests"
+  },
+  "evidence_sha": "5f0ac07c8160aba3276475d7c20f4b196fa0996a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 6,
+  "scenario_id": "account.qa-run.06",
+  "schema": 3,
+  "staging_id": "4708a986",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

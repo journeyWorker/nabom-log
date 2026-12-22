@@ -1,0 +1,18 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:36.063655Z",
+  "authority": "unrecorded",
+  "digest": "sha256:bf387470f5c312e96255601597dfcc47c0b86f787d82ec587fa2431dd23fa945",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "app",
+  "summary": "",
+  "title": "앱(PWA)"
+}

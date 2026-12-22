@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-25T15:26:27.643055Z",
+  "authority": "unrecorded",
+  "change_id": "cli-records",
+  "digest": "sha256:07a0b67f138f4d32997a855c68c96096e859b3bc068e04f2145065e5b17b56bf",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "CLI로 자기 기록 읽고 쓰기",
+  "title": "cli-records"
+}

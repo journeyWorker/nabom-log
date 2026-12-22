@@ -1,0 +1,28 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T16:49:25.842067Z",
+  "authority": "unrecorded",
+  "code_tree": "fc3a1642e6f232aadce31caa477a0f80124a14c0",
+  "digest": "sha256:1071ffa9c206f6ffcc73659dcfea5db63a26e9734150c8ee4eb70dabc6664fe5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/insight-growth.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed"
+  },
+  "evidence_sha": "c08894c62e81449a1ded4c10d7050de52eb47d56",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "insight.growth.07",
+  "schema": 3,
+  "staging_id": "2b640cb9",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:19.604054Z",
+  "attachments": [
+    {
+      "case": "the mark of a photo on the calendar > record.photo.12: once the only photo is taken off its day is not a day with a photo",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:07a3abcbb629f344bebe5719268db61390cd047977fe6d0483ab46ed9ffeabcb",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 18,
+  "scenario_id": "record.photo.12",
+  "schema": 3,
+  "staging_id": "c4f5a82b",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

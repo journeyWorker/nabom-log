@@ -1,0 +1,20 @@
+{
+  "actor": {
+    "agent_id": "conf-ci",
+    "role": "planner"
+  },
+  "at": "2026-12-08T15:43:10.613849Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "conf-ci-deps"
+  ],
+  "digest": "sha256:c7c64a149ce2364737ab5fdd5e1c264fab3958baf54416fbc504d416c5118f2d",
+  "domain": "engineering",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "ci-dependencies",
+  "summary": "",
+  "title": "CI와 의존성 표준 적합성"
+}

@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "oco",
+    "role": "planner",
+    "session_id": "ses_6e602c835779288ea420c8ef"
+  },
+  "at": "2026-11-24T11:00:36.898586Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "month-banner"
+  ],
+  "digest": "sha256:20e35cccc94a06a96927b1277fc86c5ff5d8536430ed43a4dc6ebe89b235171f",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "insight",
+  "summary": "",
+  "title": "성장·인사이트"
+}

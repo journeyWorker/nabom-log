@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "ConfDocs",
+    "role": "implementer"
+  },
+  "at": "2026-12-08T15:43:06.875444Z",
+  "authority": "unrecorded",
+  "digest": "sha256:d464281a5d3525c7c0614bca1e2df7d4c798438d2fb8e70066b16d27adda13d9",
+  "domain": "repository",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "conf-docs-tests",
+  "summary": "",
+  "title": "문서·계층·QA·테스트 표준 적용"
+}

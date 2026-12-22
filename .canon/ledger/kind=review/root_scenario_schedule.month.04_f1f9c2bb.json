@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:06.016177Z",
+  "authority": "unrecorded",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "digest": "sha256:94a56ca80dd83770ab5e053f13f9eacc0f82896ec09d6ea84e60d7a99e23c546",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the month is in the address > schedule.month.04: what does not read as a month is dropped, so this month opens"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "983634a0ef54e558b9e5d80822e4aa5b7eeef8c040bc6e3afe7ea6a189698ddf",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/calendar-month/brief.md"
+  },
+  "review_id": "01M8AMNC10B0N1XS4MG2QKVXZ4",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "schedule.month.04",
+  "schema": 3,
+  "worktree_dirty": false
+}

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:18.095277Z",
+  "authority": "unrecorded",
+  "change_id": "carryover-sheet",
+  "digest": "sha256:318701cd0997e5cc6020b8e6a62ada33fc7e545c1bdad5319d689e34cfc0de64",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "지난 날에 남은 일 시트",
+  "title": "carryover-sheet"
+}

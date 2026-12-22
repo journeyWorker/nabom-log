@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WeatherUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T04:46:55.729562Z",
+  "attachments": [
+    {
+      "case": "the weather of the day > weather.web.03: 옮기기 opens the place screen holding the plan, on the day of the rain",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/weather-web-junit.xml",
+      "sha256": "9bf94cccf90ddda21b67314748ba6752c75ca14c853786bf53c62a162573252e"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "3d491e64624d6c08cca5f057f5de0a64457d20e7",
+  "digest": "sha256:a06b276f2ef5776372b1b8f74e7865437c9300b5d026507101b0d085b59bd46c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bun run test -- apps/web/test/weather-dom.test.tsx"
+  },
+  "evidence_note": {
+    "summary": "passed in jsdom"
+  },
+  "evidence_sha": "72559610f2206075a603441d4cf01baeb9cadd39",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 57,
+  "scenario_id": "weather.web.03",
+  "schema": 3,
+  "staging_id": "f5b692b6",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,37 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewGaps",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T02:04:19.657962Z",
+  "authority": "unrecorded",
+  "code_tree": "af6fbc65fe03f6bdfd87939084dd1d8b52005d9c",
+  "digest": "sha256:6fd49cd6befa33d28d01e1cded053b422696348d0e39a9404fae548abd50c63c",
+  "kind": "review",
+  "pin": "1a7be61fbe68a5fb888c64400b5f2348932f471b",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:routine.more.10: ttongguri beside a bonus sticker > routine.more.10: the moment a plan of a day to come is done early ttongguri comes beside its acorn",
+          "junit:routine.more.10: ttongguri beside a bonus sticker > routine.more.10: the moment an acorn is stuck from 더 해냄 붙이기 ttongguri comes beside it and leaves, and the acorns that were there when the page opened bring none"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "7b4dafb21411f42d3bdae41dcfe05094acd5f7a9a55eb3b51cb5539ad46e12c2",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/extra-sticker/brief.md"
+  },
+  "review_id": "01M8ASHDT93P1HAW42280FK9MZ",
+  "reviewer": "ReviewGaps",
+  "scenario_id": "routine.more.10",
+  "schema": 3,
+  "worktree_dirty": false
+}

@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:28:58.651415Z",
+  "authority": "unrecorded",
+  "change_id": "ds-base",
+  "digest": "sha256:3d8985933b4e44bf94e2c0f3fed3c8c11ab751e74ffe976db2b7706a0ec581c1",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "디자인 시스템 재수립: Base UI 기반, 색 팔레트, 모양 규칙, 고정 앱 바",
+  "title": "ds-base"
+}

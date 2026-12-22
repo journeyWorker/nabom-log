@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-12-02T06:38:34Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:19f060642db308bfa5dcd88127f3b36334125dd8996cdf70c5a8c835982c1274",
+  "change_id": "calendar-hide-todo",
+  "code_tree": "3c87930e11a6276a092573eb7159f1831c32ae9b",
+  "digest": "sha256:8ad4bc31880af970e0a6f35523d4f236b2dc664f79322b98032071eba134ccc8",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-12-02T06:38:34Z — \"승상 답(2026-12-02, ask): D71·D1·D11 충돌을 보고 \"또뚱이 요청대로 할 일을 달력 칸에서 모두 뺀다\"를 고름. 최상단 규칙 \"또뚱이 요청이 최우선이다\". brief 리뷰 docs/reviews/brief/calendar-hide-todo-round-1.json approved P0/P1 0, P2(F5 실패 조건) 반영\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 3c87930e11a6276a092573eb7159f1831c32ae9b) (brief sha256:19f060642db308bfa5dcd88127f3b36334125dd8996cdf70c5a8c835982c1274)",
+  "meaning": "approval",
+  "reason": "승상 답(2026-12-02, ask): D71·D1·D11 충돌을 보고 \"또뚱이 요청대로 할 일을 달력 칸에서 모두 뺀다\"를 고름. 최상단 규칙 \"또뚱이 요청이 최우선이다\". brief 리뷰 docs/reviews/brief/calendar-hide-todo-round-1.json approved P0/P1 0, P2(F5 실패 조건) 반영",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "승상 답(2026-12-02, ask): D71·D1·D11 충돌을 보고 \"또뚱이 요청대로 할 일을 달력 칸에서 모두 뺀다\"를 고름. 최상단 규칙 \"또뚱이 요청이 최우선이다\". brief 리뷰 docs/reviews/brief/calendar-hide-todo-round-1.json approved P0/P1 0, P2(F5 실패 조건) 반영"
+}

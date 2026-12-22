@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:16.191815Z",
+  "authority": "unrecorded",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "digest": "sha256:03eff098952c2292dcac0f82de4e343b8f27c3e2c19b1ff80f5fefed231f8755",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:insight.growth.11: an empty month of an account that has records > insight.growth.11: no card, no sentence and no start"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "bd13df90318d76d01521bc054d8c7d1758c9e673e57137067df8df85ab5c47da",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/growth-stats/brief.md"
+  },
+  "review_id": "01M8AMNNYZS8SB8YDAQPM20SRF",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "insight.growth.11",
+  "schema": 3,
+  "worktree_dirty": false
+}

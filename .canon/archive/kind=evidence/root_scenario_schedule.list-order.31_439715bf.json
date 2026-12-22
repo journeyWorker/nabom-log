@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "SheetBack2",
+    "role": "implementer",
+    "session_id": "review-7"
+  },
+  "at": "2026-12-01T16:44:57.012248Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.31: what a read brings slides nothing > schedule.list-order.31: at 384px the line that adds stands still from the first frame the day is seen, and when another day is opened by the week strip (another page, then the same page) or by a swipe of it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".evidence/review7/browser-3.xml",
+      "sha256": "b225ce4adaf494c514673a5fb2ef608dfc93ec4685084830935da248d07886b0"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "a3ef48027e118f4f7a6b32203396e20515227cbd",
+  "digest": "sha256:b42c2a401522cd8e7983e5af6684d0b2d7a4917aa06444fb1958509bc3a0e626",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".evidence/review7/browser-3.xml,.evidence/review7/dom-3.xml,.evidence/review7/green-qa-0020.xml"
+  },
+  "evidence_sha": "8ae7c1a388ad2b1293d5dd5b80e9309e367fccf1",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 156,
+  "scenario_id": "schedule.list-order.31",
+  "schema": 3,
+  "staging_id": "3734a315",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-30T09:46:00Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:0f2501db8c15606c6c408fcda9301bff0f70404a741f2d693fabdc9435d15bbb",
+  "change_id": "avara-motion",
+  "code_tree": "75bb762689d867470719d1638722477eb61ad878",
+  "digest": "sha256:57ebd3e460f7479960782e92f20f448e637f9582e622f9f15f84272152044268",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-30T09:46:00Z — \"위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: \"avaraui… 모션이나 애니메이션이나… 하이 퀄리티로. 셋업해줘\", \"그래서 avaraui 쪽은?\" (brief 리뷰 docs/reviews/briefs/avara-adopt-brief-review-round-2.json, approved)\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 75bb762689d867470719d1638722477eb61ad878) (brief sha256:0f2501db8c15606c6c408fcda9301bff0f70404a741f2d693fabdc9435d15bbb)",
+  "meaning": "approval",
+  "reason": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: \"avaraui… 모션이나 애니메이션이나… 하이 퀄리티로. 셋업해줘\", \"그래서 avaraui 쪽은?\" (brief 리뷰 docs/reviews/briefs/avara-adopt-brief-review-round-2.json, approved)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 범위 원문: \"avaraui… 모션이나 애니메이션이나… 하이 퀄리티로. 셋업해줘\", \"그래서 avaraui 쪽은?\" (brief 리뷰 docs/reviews/briefs/avara-adopt-brief-review-round-2.json, approved)"
+}

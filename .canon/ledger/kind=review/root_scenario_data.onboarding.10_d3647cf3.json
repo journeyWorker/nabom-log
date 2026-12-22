@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewWeb",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-26T00:39:20.561715Z",
+  "authority": "unrecorded",
+  "code_tree": "242532b919d09137c9cd0419d0b788dfe075f136",
+  "digest": "sha256:fd10146a50b3e6c76c10e778282994ff7046f25ffa2ae398aef49316ce5dfb9a",
+  "kind": "review",
+  "pin": "bcc9501fab29d982b19a3a59fba4fadb7ac918d6",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:data.onboarding.10: the quiet of an empty month > data.onboarding.10: a past month with no plan says nothing in the calendar or on the growth tab"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "bae62549a4441eed5f35b84e497add9602b1291002f513d2088d1ea5ab20246d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/onboarding-empty/brief.md"
+  },
+  "review_id": "01M8AMNT7HE60EMSADS6VX2DZ8",
+  "reviewer": "ReviewWeb",
+  "scenario_id": "data.onboarding.10",
+  "schema": 3,
+  "worktree_dirty": false
+}

@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "uppy-migrate",
+    "role": "implementer",
+    "session_id": "uppy-migrate"
+  },
+  "at": "2026-12-09T15:07:27.405436Z",
+  "attachments": [
+    {
+      "case": "app.pwa.14: the server turns the build away while photos are being made small: they are kept first, then the page is drawn again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95",
+      "sha256": "a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "e2718c6c79e02efe1b6f378d7947593d4105aceb",
+  "digest": "sha256:b073819eb93f09c2d1ed4632ae19d65d9a2ff53a4e985b380d8eb4a035a1fcfa",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/artifacts/sha256/a1486fd7fc7b16dd369802da5952831126991d12814175f21523b32ec1fc2f95"
+  },
+  "evidence_sha": "e834408d2466386a37698a8a6836ab9f65e35de7",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 173,
+  "scenario_id": "app.pwa.14",
+  "schema": 3,
+  "staging_id": "5922b5f4",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

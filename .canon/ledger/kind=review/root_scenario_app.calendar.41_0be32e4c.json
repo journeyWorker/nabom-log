@@ -1,0 +1,39 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ScenarioReview",
+    "role": "reviewer",
+    "session_id": "scenario-review-2026-12-03-r1"
+  },
+  "at": "2026-12-02T22:30:25.339188Z",
+  "authority": "unrecorded",
+  "code_tree": "aaa588447436c0028033c79ceafd52df998f088a",
+  "digest": "sha256:08005cab8022ee6dd1ed862a6718d9cd5bee4967ad63130b49605c543c1b081a",
+  "kind": "review",
+  "pin": "f6244422cf9d7680cf95dee03dbe13c4420f9ddd",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.calendar.41: the date line of a day ahead counts what is planned > app.calendar.41: a day ahead with two plans says 계획한 일 2개 and nothing of what was done"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "05820c97206492b997c019432dfd2ebd451a7034ec78de4872a52df59de7b1e5",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/specs/kind=feature/area=app/calendar.feature"
+  },
+  "review_id": "01M8WE2S9VGNB6FRQ01FG35CPE",
+  "reviewer": "ScenarioReview",
+  "reviewer_harness": "omp",
+  "reviewer_model": "google/gemini-4-neon",
+  "reviewer_provider": "a4z-gemini-api",
+  "scenario_id": "app.calendar.41",
+  "schema": 3,
+  "worktree_dirty": false
+}

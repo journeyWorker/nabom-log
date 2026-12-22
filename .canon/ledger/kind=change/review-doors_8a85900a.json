@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T11:42:53.758596Z",
+  "authority": "unrecorded",
+  "change_id": "review-doors",
+  "digest": "sha256:1294806ff2000af6d5fe923c6c2db3e9672c969b16b8305f4d76c1c5bc64c84a",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "저녁 회고로 들어가는 문",
+  "title": "review-doors"
+}

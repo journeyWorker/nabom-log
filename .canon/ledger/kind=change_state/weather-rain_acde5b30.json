@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-29T02:09:32Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:dff9df0f1ea71f3d94007963d75532e3594b5bc511552a3f367f874b60898284",
+  "change_id": "weather-rain",
+  "code_tree": "bf1e9f9975b3fe7bc4e90b35d42d666eccc528fb",
+  "digest": "sha256:68950edda342f8b6e7af44c77c97929ed61c6f52f00ba06d41d0b33a7ff172bd",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-29T02:09:32Z — \"날씨.. 정보를 자주 보고 갱신해줘야지.. 허허\" (relayed by orchestrator nabom-log-OCO via chat) (code tree bf1e9f9975b3fe7bc4e90b35d42d666eccc528fb) (brief sha256:dff9df0f1ea71f3d94007963d75532e3594b5bc511552a3f367f874b60898284)",
+  "meaning": "approval",
+  "reason": "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "날씨.. 정보를 자주 보고 갱신해줘야지.. 허허"
+}

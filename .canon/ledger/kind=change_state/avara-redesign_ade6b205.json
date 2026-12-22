@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-30T14:53:13Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:d89d552888729ec7537b04d0b9dda8d1f88047061e92c7707a448c23feecfaa6",
+  "change_id": "avara-redesign",
+  "code_tree": "b0d4c4896d8340e1277f65cb5e9c77375cddcd64",
+  "digest": "sha256:cab6f9ae05d6f102aaed6d4cfde670942d59eafe64cb82c37a29bdf4d3aeb86a",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-30T14:53:13Z — \"위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 승인 뒤 수정: 언젠가 순서는 서버·계약에 없어 범위 밖, F7은 루틴·감정 관리로 (brief 리뷰 docs/reviews/briefs/avara-redesign-brief-review-round-3.json, pass)\" (relayed by orchestrator nabom-log-OCO via ask) (code tree b0d4c4896d8340e1277f65cb5e9c77375cddcd64) (brief sha256:d89d552888729ec7537b04d0b9dda8d1f88047061e92c7707a448c23feecfaa6)",
+  "meaning": "approval",
+  "reason": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 승인 뒤 수정: 언젠가 순서는 서버·계약에 없어 범위 밖, F7은 루틴·감정 관리로 (brief 리뷰 docs/reviews/briefs/avara-redesign-brief-review-round-3.json, pass)",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "위임: \"나이제 다른거해야하니까 위임할테니까 리뷰어한테 브리프 리뷰받으면서 통과하면 승인위임처리하고 진행해\" / 승인 뒤 수정: 언젠가 순서는 서버·계약에 없어 범위 밖, F7은 루틴·감정 관리로 (brief 리뷰 docs/reviews/briefs/avara-redesign-brief-review-round-3.json, pass)"
+}

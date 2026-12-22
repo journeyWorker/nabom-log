@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review3",
+    "role": "reviewer",
+    "session_id": "Review3"
+  },
+  "at": "2026-11-30T15:38:19.275473Z",
+  "authority": "unrecorded",
+  "code_tree": "fa4b7dd276a8f26df337b8a06eb888d1e07c152d",
+  "digest": "sha256:32e26dcdcbcc0df2973b159e20ef1fa3cec92aa258c5f87d68fc46b7e57b1b52",
+  "kind": "review",
+  "pin": "4fc6e82a70b8140b9430d8be7416c5f4d4715352",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:app.design.80: 다음 brings the next step in from the right and 뒤로 the one before from the left > app.design.80: in 200ms by 24px at most, while the dots and the buttons under it stand still"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "fd60296643a70afa370729e875b4b1ba04b6dae24d828ba96d135000471555d0",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/avara-redesign/brief.md"
+  },
+  "review_id": "01M8PHPRRBNKNBCK4AB88PBAHS",
+  "reviewer": "Review3",
+  "scenario_id": "app.design.80",
+  "schema": 3,
+  "worktree_dirty": false
+}

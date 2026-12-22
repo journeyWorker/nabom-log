@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-24T11:00:37.148483Z",
+  "authority": "unrecorded",
+  "change_id": "google-login",
+  "digest": "sha256:540294614469624107476eb275e63c03a03a6bea3d93234b86f852fbd3bfa9f5",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "Google 로그인 (초대 사용자 전용)",
+  "title": "google-login"
+}

@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.calendar.27: the routine dots that fit the tile > app.calendar.27: all of them when they fit, and when they do not the room of +N개 is kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    },
+    {
+      "case": "app.calendar.27: the routine dots that fit the tile > app.calendar.27: what is drawn and what is +N are every dot between them, never more than the line is wide",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:eb0423c3b9d535cca0bd9a17baa232f7c02c51e6a0b59ddbf64ca0e20f8df9b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 278,
+  "scenario_id": "app.calendar.27",
+  "schema": 3,
+  "staging_id": "fda49bf1",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

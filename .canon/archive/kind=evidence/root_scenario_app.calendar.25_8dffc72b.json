@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:50:39.757083Z",
+  "attachments": [
+    {
+      "case": "app.calendar.25: a move that is more down than across does not turn the month > app.calendar.25: a move that is more down than across does not turn the month",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "8808cc825488e6e085ef27801121eb8c732a16038d69bc2f107659427bcdf9ae"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "a1a7763ec42c0079d06d5bff3d61274f8881b2af",
+  "digest": "sha256:db0f3bcb03456673b7eebf4eb98a0ddb8f9386ec205e23a8cd9491cc8a35277a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "a83647618f74c9b7f1416138c88f44fa91f28a9a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 88,
+  "scenario_id": "app.calendar.25",
+  "schema": 3,
+  "staging_id": "b958778f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

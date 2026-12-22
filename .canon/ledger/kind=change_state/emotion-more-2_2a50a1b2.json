@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator"
+  },
+  "approver": "journey",
+  "at": "2026-12-08T15:01:19Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:b3ef56da5dfbb115428dd15acb33f9ff9acea8f7c538f0e61a61947c42dc9c8b",
+  "change_id": "emotion-more-2",
+  "code_tree": "e6e0a07837f8bcf54a130185ddefd50d4540fdd2",
+  "digest": "sha256:9d0a343f9c9eb9cfff2a1975dae27de20a5fb5d4de39f0903613b1af5e1252a4",
+  "kind": "change_state",
+  "legacy_line": "journey 2026-12-08T15:01:19Z — \"또뚱이 요청(최상단 규칙): #88 \"감정에 스트레스 추가해줘\", #89 \"스트레스라고 감정을 만들지 말고 좀 더 세분화하면 좋겠어. 예를 들면 무기력, 답답함 이런식으로\". 같은 이름 직접 감정이 숨김이면 기본 항목을 보인다.\" (relayed by orchestrator nabom-owner via chat) (code tree e6e0a07837f8bcf54a130185ddefd50d4540fdd2) (brief sha256:b3ef56da5dfbb115428dd15acb33f9ff9acea8f7c538f0e61a61947c42dc9c8b)",
+  "meaning": "approval",
+  "reason": "또뚱이 요청(최상단 규칙): #88 \"감정에 스트레스 추가해줘\", #89 \"스트레스라고 감정을 만들지 말고 좀 더 세분화하면 좋겠어. 예를 들면 무기력, 답답함 이런식으로\". 같은 이름 직접 감정이 숨김이면 기본 항목을 보인다.",
+  "relay": {
+    "actor": "nabom-owner",
+    "role": "orchestrator",
+    "tool": "chat"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "또뚱이 요청(최상단 규칙): #88 \"감정에 스트레스 추가해줘\", #89 \"스트레스라고 감정을 만들지 말고 좀 더 세분화하면 좋겠어. 예를 들면 무기력, 답답함 이런식으로\". 같은 이름 직접 감정이 숨김이면 기본 항목을 보인다."
+}

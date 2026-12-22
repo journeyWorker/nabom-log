@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:18:39.742714Z",
+  "attachments": [
+    {
+      "case": "data.onboarding.12: a month that could not be read > data.onboarding.12: the reason and 다시 시도 are there, the starts are not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:7a4c4ed02167be5f2c71cec5bbfb752165eafe82c37ce8e5896d5ad3a08c00d8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 14,
+  "scenario_id": "data.onboarding.12",
+  "schema": 3,
+  "staging_id": "53d7f544",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

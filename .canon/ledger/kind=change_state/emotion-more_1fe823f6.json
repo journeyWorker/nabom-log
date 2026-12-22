@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-12-02T06:44:21Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:0df6a12d92f17cf40160a9716e4787f03ccb86b09c9e7475e5a13e20f1962e6a",
+  "change_id": "emotion-more",
+  "code_tree": "3c87930e11a6276a092573eb7159f1831c32ae9b",
+  "digest": "sha256:3d5411d9392e795a17df015bab8d130a1c31d3b656d5c53f18262ea7d0bfa99d",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-12-02T06:44:21Z — \"승상 답(2026-12-02, ask): D3 충돌을 보고 \"여섯을 기본에 더해 14종\". 승상 지시 \"이모티콘이 아니라 generate_image 로 기존 감정들처럼 만들어라\". 최상단 규칙(또뚱이 요청 최우선). brief 리뷰 docs/reviews/brief/emotion-more-round-1.json(P1 3), round-2.json approved P0/P1 0, P2(그림 처리 규칙) 반영\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 3c87930e11a6276a092573eb7159f1831c32ae9b) (brief sha256:0df6a12d92f17cf40160a9716e4787f03ccb86b09c9e7475e5a13e20f1962e6a)",
+  "meaning": "approval",
+  "reason": "승상 답(2026-12-02, ask): D3 충돌을 보고 \"여섯을 기본에 더해 14종\". 승상 지시 \"이모티콘이 아니라 generate_image 로 기존 감정들처럼 만들어라\". 최상단 규칙(또뚱이 요청 최우선). brief 리뷰 docs/reviews/brief/emotion-more-round-1.json(P1 3), round-2.json approved P0/P1 0, P2(그림 처리 규칙) 반영",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "승상 답(2026-12-02, ask): D3 충돌을 보고 \"여섯을 기본에 더해 14종\". 승상 지시 \"이모티콘이 아니라 generate_image 로 기존 감정들처럼 만들어라\". 최상단 규칙(또뚱이 요청 최우선). brief 리뷰 docs/reviews/brief/emotion-more-round-1.json(P1 3), round-2.json approved P0/P1 0, P2(그림 처리 규칙) 반영"
+}

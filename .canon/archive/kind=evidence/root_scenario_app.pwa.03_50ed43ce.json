@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "canon",
+    "role": "implementer"
+  },
+  "at": "2026-11-25T22:19:34.786502Z",
+  "attachments": [
+    {
+      "case": "app.pwa.03: the steps on an iPhone > app.pwa.03: Safari on an iPhone is offered the steps, the icon is 180 px, and closing them is kept on the device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/reports/web-flow/junit.xml",
+      "sha256": "38cee8559eb5a67542eca2bd584db3e632585039c13bb6e8cbc2c06d5d323a81"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "904e9a30a930b1ba0e2ee48246074bcef2cf1fe3",
+  "digest": "sha256:74cfe5a40c14fa9504d44270a4ed02051f55d19f052686d29d00ec60af1a9da9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/web"
+  },
+  "evidence_sha": "b8ef251d3939956c7b2592fcc26fcaa5926a1192",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 3,
+  "scenario_id": "app.pwa.03",
+  "schema": 3,
+  "staging_id": "2ec249e8",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

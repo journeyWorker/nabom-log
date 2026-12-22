@@ -1,0 +1,28 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T16:24:57.196225Z",
+  "authority": "unrecorded",
+  "code_tree": "2b21708b01ab50c8536c97f0315f681ae2c25777",
+  "digest": "sha256:39c189dd57908152ff0f19febaab76a708fbbe8d8741b4eaa7475b53db9be3ed",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run packages/domain/test/recorded-days.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: record.empty.04"
+  },
+  "evidence_sha": "53766df13612ef1664906d5ff2a95e9f38825931",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 9,
+  "scenario_id": "record.empty.04",
+  "schema": 3,
+  "staging_id": "af755279",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

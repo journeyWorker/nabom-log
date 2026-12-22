@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "ReviewPlanTime",
+    "role": "reviewer",
+    "session_id": "ses_74e9fb1413ec8f6887696787"
+  },
+  "at": "2026-11-27T02:04:56.872422Z",
+  "authority": "unrecorded",
+  "code_tree": "3d4d61ba419e80572eaad0f299605b251ca66d93",
+  "digest": "sha256:90f22a3e39cc954a2218f1836504d4f0590e29fbb278de2e21fef5228c2ad5b8",
+  "kind": "review",
+  "pin": "b135408e038471098d8a5221f6823cad94ca6ee2",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the time of a plan > schedule.time.01: a title alone writes an all-day plan with no time and no memo"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "0ba99f85079a17fe41e123672c763d3d809520f5139b435539eb77bccd4cbe0f",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/plan-time/brief.md"
+  },
+  "review_id": "01M8DBZ958RZG9VQQ5616600MC",
+  "reviewer": "ReviewPlanTime",
+  "scenario_id": "schedule.time.01",
+  "schema": 3,
+  "worktree_dirty": false
+}

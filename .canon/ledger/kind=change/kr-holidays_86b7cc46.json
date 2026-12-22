@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-11-27T01:29:04.833424Z",
+  "authority": "unrecorded",
+  "change_id": "kr-holidays",
+  "digest": "sha256:bdf820d6e278e264cfa985fed8be6a49a3f6144bd23f12e1e5bc9b2a7f7a0b88",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "schedule"
+  ],
+  "summary": "대한민국 공휴일 빨간 날",
+  "title": "kr-holidays"
+}

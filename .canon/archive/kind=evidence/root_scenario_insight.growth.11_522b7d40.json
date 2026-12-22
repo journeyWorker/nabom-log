@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T09:44:46.879511Z",
+  "attachments": [
+    {
+      "case": "insight.growth.11: an empty month of an account that has records > insight.growth.11: no card, no sentence and no start",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-rel8/rel8.xml",
+      "sha256": "b7107628c0cde7605c10a7d3961ad67704828fc7dff7790459e69943ac17bddf"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "3761ce46a55fac2b4bb227efea2f321b25db8fdb",
+  "digest": "sha256:7746ff96664a657406ca8fd2bc010bc657f1008d8ae433c0ce4bb4a4a03e7349",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-rel8/rel8.xml"
+  },
+  "evidence_sha": "5bee04bcd0ff6aae0cbee6b755cdccce5b5ef969",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 56,
+  "scenario_id": "insight.growth.11",
+  "schema": 3,
+  "staging_id": "bddd4fba",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "routine.anyday.21: a line with more circles than the width has > routine.anyday.21: the end that has more behind it fades, a line that fits has no fade, and the line keeps its size",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:91ce71f832186fb6d85adc2f6d2f555d79b2570488fd0d69a06a9e94978109cf",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 128,
+  "scenario_id": "routine.anyday.21",
+  "schema": 3,
+  "staging_id": "625e18a2",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

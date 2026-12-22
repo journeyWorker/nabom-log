@@ -1,0 +1,34 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "PlaceScreenUI",
+    "role": "implementer",
+    "session_id": "PlaceScreenUI"
+  },
+  "at": "2026-11-29T02:38:28.147928Z",
+  "attachments": [
+    {
+      "case": "app.day.17: the axis begins an hour before now today, before the first plan another day, and at 8 in the morning when there is none > app.day.17: first sight",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "junit-place.xml",
+      "sha256": "1c796fdd41392e7b69f9ae3ae9c0e760347abac1da6e0c81e889b6bbac050486"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "580d3588f215f198770563ecdf8794ca7d68aa2b",
+  "digest": "sha256:018e2473d0fd3bbb55a4c100e7288d75ab397487a82c0ce0a459419ec5683fca",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "junit-place.xml"
+  },
+  "evidence_sha": "cd905d5d265976fd8a28527c95b9fec1596b1892",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 123,
+  "scenario_id": "app.day.17",
+  "schema": 3,
+  "staging_id": "59014298",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

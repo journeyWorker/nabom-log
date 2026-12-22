@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again > app.day.07: from the fourth plan with no time the rest is N개 더, which opens them, and 접기 folds them again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:5f4efe9f75fce8128e15f88475269c9e6d1eb0a0a85d8e3d13d0cf7da54cfaf6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 336,
+  "scenario_id": "app.day.07",
+  "schema": 3,
+  "staging_id": "931f84a9",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

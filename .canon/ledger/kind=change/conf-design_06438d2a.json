@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-08T15:43:42.207371Z",
+  "authority": "unrecorded",
+  "change_id": "conf-design",
+  "digest": "sha256:a993d238a908058da89916f1c71019f56b7715595a5005d8455786a3d116a9f0",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "나봄로그 디자인 표준 정리",
+  "title": "conf-design"
+}

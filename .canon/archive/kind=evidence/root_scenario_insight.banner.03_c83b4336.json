@@ -1,0 +1,28 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-25T16:48:06.674471Z",
+  "authority": "unrecorded",
+  "code_tree": "fc3a1642e6f232aadce31caa477a0f80124a14c0",
+  "digest": "sha256:3b2cd365ecff11236f72cfaed09fbc03259dd13c0196c25ddf7a7de99452dc3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run apps/api/test/insight.test.ts"
+  },
+  "evidence_note": {
+    "summary": "passed: insight.banner.03"
+  },
+  "evidence_sha": "c08894c62e81449a1ded4c10d7050de52eb47d56",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 11,
+  "scenario_id": "insight.banner.03",
+  "schema": 3,
+  "staging_id": "34d849b0",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

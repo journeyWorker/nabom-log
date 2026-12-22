@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-28T05:08:59.429618Z",
+  "attachments": [
+    {
+      "case": "app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab > app.tabs.05: a tab keeps what it showed: another day on the day tab is still open after a visit to the growth tab",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/all-junit.xml",
+      "sha256": "1ff84b1cab65da3388809719762c9f4a19bcada2b440bea111edd3fa540aab4f"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "465a3d4fcf9010819441c5d7650df712486d646d",
+  "digest": "sha256:2855cdb09d80973b8f5809c27ccb402626b8b8aede2893e444473b30513fd571",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the full suite"
+  },
+  "evidence_sha": "9ec5e49b11626d006dd33cbc10661c38f97a287a",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 83,
+  "scenario_id": "app.tabs.05",
+  "schema": 3,
+  "staging_id": "dadf5f74",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

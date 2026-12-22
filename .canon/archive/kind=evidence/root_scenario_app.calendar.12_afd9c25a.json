@@ -1,0 +1,36 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "WebUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T08:27:58.495129Z",
+  "attachments": [
+    {
+      "case": "app.calendar.12: the months are one scroll > app.calendar.12: scrolling down to the next month names it in the head and in the address, and nothing is empty on the way",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/chrome.xml",
+      "sha256": "4e9c2540328039261f95dbbad4598c923f6504e1c52a203ba368c4d4955d37fa"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "7ab22aa098e53eb868903c6b9726ab87d58fb68f",
+  "digest": "sha256:558d94679a9ee3349c7f8d8699f603d4fd182e5699986bd7f3ac668ad0ae297e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "bunx vp test run"
+  },
+  "evidence_note": {
+    "summary": "passed in the real-browser run alone"
+  },
+  "evidence_sha": "8312a67eec209c29b4f1058e4fd1199dccdb21ed",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 38,
+  "scenario_id": "app.calendar.12",
+  "schema": 3,
+  "staging_id": "7687e64c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

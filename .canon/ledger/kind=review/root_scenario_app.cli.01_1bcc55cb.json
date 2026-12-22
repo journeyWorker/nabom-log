@@ -1,0 +1,36 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "Review0",
+    "role": "reviewer",
+    "session_id": "ses_e047ddf687d7d8368aca6053"
+  },
+  "at": "2026-11-25T14:27:03.876066Z",
+  "authority": "unrecorded",
+  "code_tree": "cc481df6b2108aa945b7acaaf69ae7c011bbe5dc",
+  "digest": "sha256:57484b1e58c864e186f74a9fe79491dcf779921af07a0b0eab69b6f9c82b5a95",
+  "kind": "review",
+  "pin": "74065a66df0784da2124ece1c8acefbfbd15e751",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:nabom status > app.cli.01: nabom status --json answers the data of GET /v1/status in an atip envelope, exit 0"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "4117f3c5016c6bd21d1240daa1ba9a4d22794bb7dc462a39bc1195fec70c3bc7",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/skeleton/brief.md"
+  },
+  "review_id": "01M89HMPJ4VPGAMJ1WE61JYA86",
+  "reviewer": "Review0",
+  "scenario_id": "app.cli.01",
+  "schema": 3,
+  "worktree_dirty": false
+}

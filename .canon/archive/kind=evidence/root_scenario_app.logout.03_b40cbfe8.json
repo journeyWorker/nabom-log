@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "TodoTabUI",
+    "role": "implementer"
+  },
+  "at": "2026-11-29T13:34:48.833369Z",
+  "attachments": [
+    {
+      "case": "app.logout.03: 취소 in the question > app.logout.03: nothing is taken off the device and the person is still signed in",
+      "format": "junit",
+      "outcome": "passed",
+      "path": ".canon/tmp-ao/ao.xml",
+      "sha256": "2a7dc2782f4785b32bf1f7d32cbe105158255110dcb26eb6e78e74587150e098"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "1c996a0fd0d9a2f04ed26299e866f9425804a142",
+  "digest": "sha256:428431c67f23adce7bee4dcdee86d97abd13f156c51a07bf1727d973e8296145",
+  "evidence": {
+    "kind": "test-run",
+    "ref": ".canon/tmp-ao/ao.xml"
+  },
+  "evidence_sha": "26b8b3f093c924494a75beee4638c8e56ba659e0",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 64,
+  "scenario_id": "app.logout.03",
+  "schema": 3,
+  "staging_id": "4097c56b",
+  "verification": "faithful",
+  "worktree_dirty": true
+}

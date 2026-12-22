@@ -1,0 +1,21 @@
+{
+  "actor": {
+    "agent_id": "Impl1",
+    "role": "implementer",
+    "session_id": "ses_ad8c514fc0ffcc6596fd1412"
+  },
+  "at": "2026-11-29T07:16:08.602159Z",
+  "authority": "unrecorded",
+  "change_ids": [
+    "day-start"
+  ],
+  "digest": "sha256:d323196690419566822f691db39131e2a82ec31f9e257ba7b0a77df2d68da681",
+  "domain": "product",
+  "kind": "subject",
+  "owner_role": "implementer",
+  "schema": 2,
+  "status": "proposed",
+  "subject_id": "day-start",
+  "summary": "하루가 시작하는 시각을 정하고 오늘이 그 시각에 바뀐다",
+  "title": "하루 시작 시각"
+}

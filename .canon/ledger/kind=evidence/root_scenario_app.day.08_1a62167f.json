@@ -1,0 +1,33 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "ConfDesign",
+    "role": "implementer"
+  },
+  "at": "2026-12-09T09:19:42.131915Z",
+  "attachments": [
+    {
+      "case": "app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out > app.day.08: plans at the same time stand side by side, and a third is +1 that opens the three out",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/vivid-install-unit.xml",
+      "sha256": "495283024304a75861934d54923f287390051ac4f96bdd9ff559ba3cea47d4e2"
+    }
+  ],
+  "authority": "unrecorded",
+  "code_tree": "d91684cfdc0b672e067482909a54fd6003596a2c",
+  "digest": "sha256:a9570435d90038c93a80974a4327e60623c6d95e9ffc5a8bb38eec56a96aa095",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "test-results/vivid-install-unit.xml"
+  },
+  "evidence_sha": "f6aff67840135a03b24719abad489d59eb7e73f8",
+  "kind": "evidence",
+  "project_id": "root",
+  "run_seq": 337,
+  "scenario_id": "app.day.08",
+  "schema": 3,
+  "staging_id": "9bee690d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

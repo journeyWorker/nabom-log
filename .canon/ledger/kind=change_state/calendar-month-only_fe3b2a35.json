@@ -1,0 +1,26 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "nabom-log-OCO",
+    "role": "orchestrator"
+  },
+  "approver": "승상",
+  "at": "2026-11-27T14:06:00Z",
+  "authority": "unrecorded",
+  "brief_digest": "sha256:0c7020d529dcdfbc961f15e9a33b92c671c0122b36f88531e3ee8885ce916988",
+  "change_id": "calendar-month-only",
+  "code_tree": "499c210d1e8e87ebe2aa27ade98fe02fa77a4892",
+  "digest": "sha256:a97a7003048d21b24cdb4bf66501f6ef5fea0530f7a8972b05f4ddf10b872355",
+  "kind": "change_state",
+  "legacy_line": "승상 2026-11-27T14:06:00Z — \"13개 모두 승인 (2026-11-27). 메모: 그.. text 문구들 나중에 바꾸기 쉽게 paraglide js 인가 그 i18n 툴 써서 관리하자\" (relayed by orchestrator nabom-log-OCO via ask) (code tree 499c210d1e8e87ebe2aa27ade98fe02fa77a4892) (brief sha256:0c7020d529dcdfbc961f15e9a33b92c671c0122b36f88531e3ee8885ce916988)",
+  "meaning": "approval",
+  "reason": "13개 모두 승인 (2026-11-27). 메모: 그.. text 문구들 나중에 바꾸기 쉽게 paraglide js 인가 그 i18n 툴 써서 관리하자",
+  "relay": {
+    "actor": "nabom-log-OCO",
+    "role": "orchestrator",
+    "tool": "ask"
+  },
+  "schema": 3,
+  "state": "approved",
+  "words": "13개 모두 승인 (2026-11-27). 메모: 그.. text 문구들 나중에 바꾸기 쉽게 paraglide js 인가 그 i18n 툴 써서 관리하자"
+}

@@ -1,6 +1,6 @@
 /**
  * `bun tools/perf/cdp-profile.ts <status|whoami|write|query|mcp-list|mcp-call|preview|restore|export> <out.cpuprofile> <cookie file> [bundle file]`: a V8 CPU
- * profile of the Worker running in workerd under `wrangler dev --port 18911 --inspector-port 9229` (the local one: its
+ * profile of the Worker running in workerd as `tools/perf/restart-local.sh` starts it (port 18911, inspector 9229; its
  * D1 and R2 are local files, so what the profile shows is the Worker's own code, not the network). The profile is taken
  * through the inspector (the DevTools protocol) while the scenario runs; read it with `tools/perf/profile-report.py`
  * or open it in DevTools.

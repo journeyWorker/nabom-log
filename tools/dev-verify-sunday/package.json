@@ -1,0 +1,14 @@
+{
+  "name": "@nabom/dev-verify-sunday",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Worker that runs the app's Cron work at a chosen instant on the dev D1 and R2 (worker.ts); never deployed.",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "catalog:",
+    "cf": "catalog:",
+    "effect": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

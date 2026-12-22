@@ -27,6 +27,7 @@ dist/
 dist-qa/
 .vite/
 .vite-plus/
+# what an older checkout's wrangler left behind; nothing writes it any more
 .wrangler/
 *.tsbuildinfo
 # local secrets: copy .env.example to .env and fill it; never committed

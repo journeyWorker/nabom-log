@@ -1,6 +1,6 @@
 /**
  * `bun tools/perf/dev-run.ts <dev url> <cookie-a> <cookie-b> <bundle file>`: the jobs of the data plugin on the DEV
- * Worker, with a bundle of a known size, for `wrangler tail` to measure: person B previews the bundle (one request),
+ * Worker, with a bundle of a known size, for `cf observability tail` to measure: person B previews the bundle (one request),
  * restores it (a Workflow instance) and person A... both then export (a Workflow instance each). It prints the wall time
  * of each and never a secret. Refuses anything that is not the dev Worker.
  */

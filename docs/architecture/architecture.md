@@ -189,7 +189,7 @@ flowchart TB
 
 표 데이터는 [3.4 배포 리소스와 무료 한도](architecture-tables.gen.md#deploy-resource-r01)(7행)에 있다.
 
-- 지금 `apps/api/wrangler.jsonc`에 선언된 것은 Worker, D1, R2(`MEDIA`, 증분 5)다 `[확인: 2026-11-26]`. R2 bucket은 `cf --profile personal r2 buckets create`로 만든다. Workflows, Cron은 그것을 쓰는 증분에서 선언한다. 구현하지 않은 것을 미리 선언하지 않는다([0016](adr/0016-runtime-and-alternatives.md) 결정 5).
+- Worker의 설정은 `apps/api/cloudflare.config.ts` 하나다. mode가 Worker를 고른다: `prod`는 운영, `dev`는 dev Worker, `development`는 로컬이다. mode를 말하지 않은 build는 Vite의 기본값 `production`이 되고, 그 이름의 Worker가 없어 거절된다. 선언된 것은 Worker, D1, R2(`MEDIA`), Workflow(`JOBS`), Cron이다. D1의 id와 migration 폴더는 `tools/lib/d1.ts` 한 곳에 있다. R2 bucket은 `cf --profile personal r2 buckets create`로 만든다. 구현하지 않은 것을 미리 선언하지 않는다([0016](adr/0016-runtime-and-alternatives.md) 결정 5).
 - 출처가 하나다. SPA와 API가 같은 도메인이라 cookie가 1st-party이고 CORS가 없다. 로컬에서도 같다(아래 표의 proxy).
 - 환경은 셋이다. 저장소(D1, R2)는 환경마다 따로다.
 
@@ -197,10 +197,11 @@ flowchart TB
 
 - 로컬의 두 port는 고정이다(`--strictPort`). 5173은 Google에 등록한 redirect 주소(`http://localhost:5173/api/auth/callback/google`)의 port다. port가 쓰이고 있으면 다른 port로 옮기지 않고 실패한다.
 - 로컬의 proxy는 `apps/web/vite.config.ts`에 있다. `VITE_API_PROXY`가 가리키는 주소로 `/v1`과 `/api`를 넘기고, 값이 없으면 proxy하지 않는다. 로컬 API를 쓸 때 그 값은 `http://localhost:5175`다. `/mcp`는 proxy하지 않는다. 이 proxy 덕분에 로컬에서도 웹과 API가 같은 출처이고 session cookie가 1st-party다.
-- `bun run deploy:prod`(`tools/deploy-prod.ts`)는 세 단계를 차례로 한다. 웹을 build하고(`apps/web/dist`), 운영 D1에 migration을 적용하고(`wrangler d1 migrations apply nabom-log --env production --remote`), Worker를 배포한다(`wrangler deploy --config wrangler.jsonc --env production`). `--config`를 명시하는 이유는 Worker를 `vp build`하면 dev build를 가리키는 redirect가 남아 `wrangler deploy`가 그것을 따라가기 때문이다.
-- 배포 뒤의 확인은 `curl https://nabom.chorok.day/v1/status`다. 되돌리기는 `apps/api`에서 `wrangler rollback --config wrangler.jsonc --env production`이다. migration은 더하기만 하므로(표와 열 추가) 바로 앞 버전의 Worker가 새 schema에서 돈다. data는 Worker를 되돌려도 돌아가지 않고, Time Travel(DB 전체, 마지막 수단)로만 되돌린다.
-- `bun run deploy:dev`(`tools/deploy-dev.ts`)는 Worker를 build해 `nabom-log-dev`로 배포한다. 이 script에는 migration 단계가 없다.
-- 두 배포 script는 `cf`의 `personal` profile에서만 돈다(`tools/lib/cf-profile.ts`). 다른 profile이면 거절한다. secret은 건드리지 않는다. CI는 배포하지 않고 사람이 손으로 돌린다.
+- 로컬 Worker는 `apps/api/.dev.vars`(루트 `.env`의 링크)에 있는 이름을 모두 binding으로 받고, 같은 이름이면 설정의 값보다 앞선다. 로컬 D1과 R2는 `apps/api/.cloudflare/state`에 있다. 로컬 D1에 migration을 넣을 때는 `apps/api`에서 `cf d1 migrations apply <dev D1의 id> --local --dir ../../packages/adapters/migrations --pattern '../../packages/adapters/migrations/*/migration.sql'`을 돌린다.
+- `bun run deploy:prod`(`tools/deploy-prod.ts`)는 차례로 한다. 더하기만 하지 않는 migration을 거절하고, D1 Time Travel bookmark를 `.deploy-bookmarks.log`에 적고, 웹(`apps/web/dist`)과 Worker(`cf build --mode prod`)를 build하고, 운영 D1에 migration을 적용하고(`cf d1 migrations apply`), build한 것을 배포한다(`cf deploy --prebuilt --mode prod`). build가 실패하면 운영은 바뀌지 않는다.
+- 배포 뒤의 확인은 `curl https://nabom.chorok.day/v1/status`다. 되돌리기는 앞 버전에 트래픽을 다시 100% 주는 `cf workers deployments create`이고, 명령은 `tools/deploy-prod.ts`의 머리 주석에 있다(아직 돌려 보지 않았다). migration은 더하기만 하므로(표와 열 추가) 바로 앞 버전의 Worker가 새 schema에서 돈다. data는 Worker를 되돌려도 돌아가지 않고, Time Travel(DB 전체, 마지막 수단)로만 되돌린다.
+- `bun run deploy:dev`(`tools/deploy-dev.ts`)는 테스트 로그인이 든 웹(`apps/web/dist-qa`)과 Worker를 build하고, dev D1에 migration(QA 전용 표 포함)을 적용하고, `nabom-log-dev`로 배포한다.
+- 배포 script는 `cf`의 `personal` profile에서만 돈다(`tools/lib/cf-profile.ts`). 다른 profile이나 환경의 API token이면 거절한다. secret은 건드리지 않는다: 배포는 Worker에 있는 secret을 그대로 두고, 설정에 선언한 필수 secret이 Worker에 없으면 멈춘다. CI는 배포하지 않고 사람이 손으로 돌린다.
 - 빌드는 Cloudflare의 빌드 서비스가 아니라 위의 배포 script가 로컬에서 한다. 사설 package는 검사에만 쓰는 devDependency라 배포 산출물에 들어가지 않는다([0001](adr/0001-layers-and-lint.md)).
 - 런타임은 Workers 하나다. Containers와 Vercel Hobby는 B안이고 전환 조건은 [0016](adr/0016-runtime-and-alternatives.md)에 있다. Worker의 `compatibility_date`는 test가 쓰는 workerd가 받는 날짜에 맞춘다(4.13).
 
@@ -583,7 +584,7 @@ drizzle schema와 journal·projection의 관계.
 - event의 payload는 JSON text 열이다. 쓸 때 domain Schema로 encode하고 읽을 때 `Schema.fromJsonString`으로 decode한다. 표의 열은 찾는 데 쓰는 것만 둔다(`owner`, `seq`, `module`, `type`, `occurred_at`, `recorded_at`).
 - projection 표는 버려도 된다. journal에서 다시 만든다.
 - 도메인 표는 `auth_user.id`를 값으로만 들고 foreign key를 걸지 않는다. 인증을 바꿔도 도메인 표를 옮기지 않는다.
-- driver는 하나다: D1(`drizzle-orm/effect-d1`, drizzle 1.0.0-rc.6). test도 workerd의 D1에서 돈다. `vp dev`와 `wrangler dev`가 쓰는 것과 같은 workerd다(4.13). 앞 판의 시험용 bun:sqlite driver는 두지 않는다. 같은 SQL을 두 engine에서 돌릴 이유가 없어졌다. Durable Object로 옮기게 되면 `drizzle-orm/effect-sqlite-do`가 그때의 driver다.
+- driver는 하나다: D1(`drizzle-orm/effect-d1`, drizzle 1.0.0-rc.6). test도 workerd의 D1에서 돈다. `vp dev`가 쓰는 것과 같은 workerd다(4.13). 앞 판의 시험용 bun:sqlite driver는 두지 않는다. 같은 SQL을 두 engine에서 돌릴 이유가 없어졌다. Durable Object로 옮기게 되면 `drizzle-orm/effect-sqlite-do`가 그때의 driver다.
 - "여러 문장을 한 번에 원자적으로"는 adapter 안의 함수 하나(`commit`)에 있다. drizzle의 `effect-d1`에는 `batch`가 없고 그 `transaction`은 D1이 지원하지 않는 `withTransaction`을 부른다. `@effect/sql-d1` 4.1.5의 `D1Client.batch(statements)`가 원자적 D1 batch를 낸다(비공개 자료 `04-effect-ecosystem` 5장, `05-platform-and-sync` 1.1이 package 소스에서 확인). `commit`은 그것을 쓴다(제안). drizzle의 `toSQL()`이 낸 `{ sql, params }`를 `D1Client.batch`의 statement로 넘기는 방법은 확인되지 않았다. 안 되면 `commit`이 D1 binding의 `prepare(sql).bind(...params)`와 `batch()`를 직접 부른다. 이 길은 실험으로 확인됐다. 둘 중 하나만 둔다.
 - D1의 제약 가운데 설계에 닿는 것(비공개 자료 `05-platform-and-sync` 1.1의 표와 실험).
 
@@ -849,8 +850,8 @@ sequenceDiagram
 
 표 데이터는 [4.13 도구와 버전 고정](architecture-tables.gen.md#toolchain-r01)(9행)에 있다.
 
-- 로컬의 workerd는 하나다(제안). `vp dev`, `wrangler dev`, test가 같은 판에서 돈다. `bun run check`의 한 단계가 lockfile에서 `miniflare`와 `workerd`가 한 판씩인지 본다. vite plugin의 새 판이 더 새 wrangler를 묶으면 셋을 함께 올린다([0001](adr/0001-layers-and-lint.md) 결정 8).
-- Worker의 `compatibility_date`는 2026-11-17로 둔다(제안). workerd 1.20261117.1의 날짜다. 조사의 실험에서 workerd 1.20260730.1은 2026-08-06까지 받고 더 뒤의 날짜를 거절했다(비공개 자료 `05-platform-and-sync` 7.1). 그래서 workerd의 날짜를 넘지 않게 둔다 `[INFERENCE: 이 판에서 돌려 보지 않았다]`. 위 묶음을 올릴 때 함께 올린다.
+- 로컬의 workerd는 하나다(제안). `vp dev`, `cf`의 `--local`, test가 같은 판에서 돈다. `bun run check`의 한 단계가 lockfile에서 `miniflare`와 `workerd`가 한 판씩인지 본다. `cf`, `@cloudflare/vite-plugin`, `miniflare`는 함께 올린다([0001](adr/0001-layers-and-lint.md) 결정 8).
+- Worker의 `compatibility_date`는 2026-11-17로 둔다(제안). workerd가 받는 날짜(지금 판은 1.20261217.1)를 넘지 않게 둔다. 조사의 실험에서 workerd 1.20260730.1은 2026-08-06까지 받고 더 뒤의 날짜를 거절했다(비공개 자료 `05-platform-and-sync` 7.1). 도구를 올렸다고 함께 올리지 않는다. 날짜는 운영 Worker의 동작을 바꾸므로 그것이 필요한 변경에서 따로 올린다.
 
 ### 4.14 계산과 Rust
 

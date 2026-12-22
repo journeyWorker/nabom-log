@@ -5,6 +5,7 @@
   "workspaces": [
     "packages/*",
     "apps/*",
+    "tools/dev-verify-sunday",
     "tools/remote-suite"
   ],
   "type": "module",
@@ -51,19 +52,19 @@
     "@nabom/kernel": "workspace:*",
     "@types/node": "catalog:",
     "@vivid/ui": "catalog:",
+    "cf": "catalog:",
     "dependency-cruiser": "catalog:",
     "effect": "catalog:",
     "miniflare": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "wrangler": "catalog:"
+    "vite-plus": "catalog:"
   },
   "overrides": {
     "ws": "^8.23.0"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=22.19.0"
   },
   "volta": {
     "node": "26.14.0"
@@ -97,10 +98,9 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7",
     "@better-auth/drizzle-adapter": "^1.7.28",
-    "@cloudflare/vite-plugin": "^1.70.1",
-    "cf": "1.0.0-rc.2",
-    "wrangler": "^4.164.0",
-    "miniflare": "^5.20261117.0-beta",
+    "@cloudflare/vite-plugin": "^2.2.2",
+    "cf": "^1.3.0",
+    "miniflare": "^5.20261217.1",
     "@cloudflare/workers-types": "^5.20261125.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

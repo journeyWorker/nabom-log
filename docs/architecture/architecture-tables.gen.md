@@ -455,7 +455,7 @@
 | --- | --- | --- |
 | <a id="auth-dec-r01"></a>DB | `account-better-auth`가 composition root에서 받은 D1 binding을 `drizzle-orm/d1`(Promise)로 열어 `@better-auth/drizzle-adapter`의 `drizzleAdapter(db, { provider: "sqlite" })`에 넘긴다. 이 instance는 `auth_*` 표만 안다. `sql-d1`의 Effect client와 별개다. better-auth는 `drizzle-orm >=1.0.0-rc.1`을 받는다 | https://www.better-auth.com/docs/adapters/drizzle (adapter package 이름), npm `better-auth@1.7.28`의 peerDependencies |
 | <a id="auth-dec-r02"></a>schema | better-auth CLI가 생성(`auth generate`), migration은 `drizzle-kit generate` | 같은 문서 |
-| <a id="auth-dec-r03"></a>Workers | `nodejs_compat`(compatibility date 2026-08-04 이후 기본), secret은 `wrangler secret`, client IP는 `cf-connecting-ip`, 뒤 작업은 `waitUntil`. KV는 secondary storage로 쓸 수 없다 | https://www.better-auth.com/docs/guides/cloudflare |
+| <a id="auth-dec-r03"></a>Workers | `nodejs_compat`(compatibility date 2026-08-04 이후 기본), secret은 `cf workers secrets`, client IP는 `cf-connecting-ip`, 뒤 작업은 `waitUntil`. KV는 secondary storage로 쓸 수 없다 | https://www.better-auth.com/docs/guides/cloudflare |
 | <a id="auth-dec-r04"></a>base URL | `baseURL`을 명시한다. 없으면 Google callback이 어긋난다 | https://www.better-auth.com/docs/authentication/google |
 | <a id="auth-dec-r05"></a>초대 | `databaseHooks.user.create.before`에서 초대 목록에 없거나 `email_verified`가 아니면 거절한다. hook은 composition root가 넘긴 초대 확인 함수(Promise)를 부르고, 그 함수는 entry의 runtime으로 `account` module의 query를 돈다. adapter가 `invites` 표를 직접 읽지 않는다. 예외: `OPERATOR_EMAILS`에 든 인증된 이메일은 초대 없이 가입한다(승인된 brief `.canon/changes/google-login/brief.md`) | https://www.better-auth.com/docs/concepts/database (before hook이 `false`나 `APIError`로 중단) |
 | <a id="auth-dec-r06"></a>초대 취소와 member의 자격 | 매 요청 `Authenticator`가 그 사람의 상태를 본다. 들어올 수 있는 사람은 취소되지 않은 초대로 가입한 사람과 `OPERATOR_EMAILS`에 든 인증된 이메일의 사람이다. 어느 쪽도 아니면 다음 요청부터 `MEMBER_DENIED`다. session cookie cache는 5분 이하 | https://www.better-auth.com/docs/concepts/session-management (cookie cache 동안 취소가 늦게 보인다) |
@@ -573,7 +573,7 @@
 | <a id="toolchain-r05"></a>dependency-cruiser | 18.9.0 | 위 |
 | <a id="toolchain-r06"></a>drizzle-orm, drizzle-kit | 1.0.0-rc.6 | latest인 0.45.4에는 Effect driver가 없다 |
 | <a id="toolchain-r07"></a>better-auth, `@better-auth/drizzle-adapter` | 1.7.28 | drizzle rc를 peer로 받는다 |
-| <a id="toolchain-r08"></a>`@cloudflare/vite-plugin`, wrangler, miniflare | 1.70.1, 4.164.0, 5.20261117.0-beta | 셋이 workerd 1.20261117.1 하나를 쓰는 조합이다. vite plugin 1.70.1이 wrangler 4.164.0과 miniflare 5.20261117.0-beta를 정확한 버전으로 의존한다 `[확인: 2026-11-25, npm registry의 manifest]`. wrangler의 latest(4.168.0)는 다른 miniflare를 묶어서 따르지 않는다. miniflare의 `latest` tag(4.x)는 지금의 wrangler가 쓰지 않는다. vite plugin의 2.0은 rc라 쓰지 않는다 |
+| <a id="toolchain-r08"></a>`cf`, `@cloudflare/vite-plugin`, miniflare | 1.3.0, 2.2.2, 5.20261217.1 | 셋이 workerd 1.20261217.1 하나를 쓰는 조합이다. vite plugin 2.2.2가 miniflare 5.20261217.1을 정확한 버전으로 의존하고, cf 1.3.0은 `^5.20261207.0`을 받는다 `[확인: 2026-12-22, npm registry의 manifest]`. 셋은 함께 올린다. vite plugin 2는 wrangler에 의존하지 않는다 |
 | <a id="toolchain-r09"></a>dexie | 4.4.7 | 4.6 |
 
 ## 4.14 Rust 전환 후보와 조건
@@ -686,7 +686,7 @@
 | <a id="rejected-opt-r06"></a>사진 장수의 한도 | 안 씀 | journey: 당장은 제한하지 않는다. 비용이 한도를 요구하지도 않는다(4.8의 표) | — |
 | <a id="rejected-opt-r07"></a>Background Sync(Android에서만) | 안 씀 | iOS에 없다. 한쪽에서만 쓰면 outbox를 비우는 길이 둘이 된다 | 두 플랫폼이 모두 지원한다 |
 | <a id="rejected-opt-r08"></a>IndexedDB를 직접 쓰거나 Effect의 `IndexedDb*`로 | 안 씀 | journey가 Dexie를 허용했다. `IndexedDb*`는 unstable이다 | `IndexedDb*`가 stable이 된다 |
-| <a id="rejected-opt-r09"></a>시험용 bun:sqlite driver, `@cloudflare/vitest-pool-workers`, miniflare의 `latest` tag(4.x) | 안 씀 | test의 D1은 개발 서버와 같은 workerd에서 돈다. pool은 vitest 5를 받지 못한다. miniflare 4는 지금의 wrangler가 쓰지 않는 판이다 | pool이 vitest 5를 받고 같은 workerd를 쓴다 |
+| <a id="rejected-opt-r09"></a>시험용 bun:sqlite driver, `@cloudflare/vitest-pool-workers`, miniflare의 `latest` tag(4.x) | 안 씀 | test의 D1은 개발 서버와 같은 workerd에서 돈다. pool은 vitest 5를 받지 못한다. miniflare 4는 지금의 도구가 쓰지 않는 판이다 | pool이 vitest 5를 받고 같은 workerd를 쓴다 |
 | <a id="rejected-opt-r10"></a>로컬 우선 동기화 엔진(Zero, Replicache, LiveStore, CRDT) | 안 씀 | Zero는 Postgres와 container가 필요하다(Zero 문서). Replicache는 유지보수 모드다(Replicache 홈). LiveStore는 0.x이고 정본이 기기다. 셋 다 "신뢰가 필요한 쓰기는 서버 use case"와 맞지 않는다(oqa의 후회) | 두 사람 이상이 같은 기록을 함께 고친다 |
 | <a id="rejected-opt-r11"></a>상태 표 + 변경 이력 표 | 안 씀 | 이력이 부산물이면 빠뜨려도 모른다. 내보내기에 chain을 담으려면 결국 event가 필요하다 `[INFERENCE]` | "모든 변경은 기록"이 철회된다 |
 | <a id="rejected-opt-r12"></a>module마다 package | 지금은 안 씀 | oqa의 lint(pack의 `layers`, dependency-cruiser)가 layer package를 전제한다. effectrum도 package를 배포 형태로만 본다 | effectrum이 library와 lint를 낸다 |
@@ -795,11 +795,11 @@
 | <a id="risk-r03"></a>QUERY가 나봄로그의 workers.dev 주소와 실제 두 기기에서 지나가는지 확인되지 않았다. 다른 층은 조사의 실험이 확인했다 | 읽기 전체 | 증분 0의 smoke. 막히는 경로에만 GET을 더한다 |
 | <a id="risk-r04"></a>drizzle의 `toSQL()` 결과를 `D1Client.batch`의 statement로 넘기는 방법을 확인하지 못했다. D1 binding의 `prepare().bind()`와 `batch()`로 넘기는 길은 로컬 실험으로 확인됐다 | `commit`의 구현 | 증분 0에서 하나로 정한다 |
 | <a id="risk-r05"></a>D1 batch 위의 idempotency 순서, trigger, 표식 조건은 로컬 workerd에서 확인됐고 원격 D1에서는 확인되지 않았다 | 중복 적용, append-only | 증분 0의 conformance suite를 원격에도 돌린다. 다르면 4.5의 B안을 연다 |
-| <a id="risk-r06"></a>`wrangler d1 migrations apply`가 여러 줄 trigger(`BEGIN … END;`)를 그대로 적용하는지 확인되지 않았다 | trigger migration | 증분 0에서 `--local`과 `--remote`로 migration 하나를 적용한다. trigger는 안전망이라 실패해도 쓰기 경로와 suite가 남는다 |
+| <a id="risk-r06"></a>`cf d1 migrations apply`가 여러 줄 trigger(`BEGIN … END;`)를 원격에 그대로 적용하는지 확인되지 않았다(`--local`에서는 적용된다 `[확인: 2026-12-22]`) | trigger migration | 증분 0에서 `--local`과 `--remote`로 migration 하나를 적용한다. trigger는 안전망이라 실패해도 쓰기 경로와 suite가 남는다 |
 | <a id="risk-r07"></a>better-auth의 drizzle adapter가 drizzle 1.0.0-rc와 D1에서 도는지, 기본 entry와 `relations-v2` entry 중 무엇을 써야 하는지 확인하지 못했다 | 로그인 | 증분 1에서 정한다 |
 | <a id="risk-r08"></a>drizzle 1.0은 rc다(rc.6). TypeScript 7.1은 beta다. kino는 drizzle rc.4에 patch를 댔다(`kino/patches/`) | upgrade 비용 | 버전을 catalog 한 곳에 고정한다. stable이 나오면 올린다 |
 | <a id="risk-r09"></a>vite-plus + Cloudflare Vite plugin + PWA plugin의 `vp build`는 조사의 실험에서 통과했다. PWA plugin이 Worker 산출물 폴더에도 `registerSW.js`와 manifest를 낸다 | 배포물 | 증분 0에서 산출물을 검사해 뺀다 |
-| <a id="risk-r10"></a>고정한 Cloudflare 도구의 묶음(wrangler 4.164.0, miniflare 5.20261117.0-beta)이 조사의 D1 실험(miniflare 4.20260730.0)과 다른 workerd다. miniflare 5는 beta tag다. wrangler는 latest가 아니다 | 로컬 실험의 근거가 한 단계 멀어진다 | 증분 0의 conformance suite를 이 판과 원격에서 돈다. `compatibility_date`는 이 workerd의 날짜(2026-11-17)로 둔다. lockfile 검사가 workerd가 하나인지 본다 |
+| <a id="risk-r10"></a>고정한 Cloudflare 도구의 묶음(cf 1.3.0, vite plugin 2.2.2, miniflare 5.20261217.1)이 조사의 D1 실험(miniflare 4.20260730.0)과 다른 workerd다 | 로컬 실험의 근거가 한 단계 멀어진다 | 증분 0의 conformance suite를 이 판과 원격에서 돈다. `compatibility_date`는 2026-11-17로 둔다. lockfile 검사가 workerd가 하나인지 본다 |
 | <a id="risk-r11"></a>`@journeykit/atip` 0.1.1이 workerd에서 도는지 확인하지 못했다 | 계약 공유 | contract는 Schema와 `defineError`만 쓰고 runner는 CLI(bun)만 쓴다. 증분 0에서 확인 |
 | <a id="risk-r12"></a>MCP의 최신 revision은 서버를 OAuth 2.1 resource server로 본다. 개인 token이 client들과 맞는지 모른다 | 증분 9 | 그때 확인한다(결정 10) |
 | <a id="risk-r13"></a>Effect 4.1.5의 `McpServer`는 unstable 표시가 붙어 있다(비공개 자료 `04-effect-ecosystem` 7장) | effect를 올릴 때 `/mcp`가 깨질 수 있다 | `edge-mcp` 하나에 가둔다. 기록원본에 닿지 않는다. effect를 올릴 때 MCP의 smoke를 돈다 |

@@ -80,9 +80,9 @@ test("app.checks.03: a source file of 601 lines fails max-file-lines with its pa
 
 test("app.checks.04: a bun.lock with two workerd versions fails and names both", () => {
   const entry = (key: string, id: string) => `    "${key}": ["${id}", "", {}, "sha512-x"],\n`;
-  const lock = `{\n  "lockfileVersion": 1,\n  "packages": {\n${entry("miniflare", "miniflare@5.20261117.0-beta")}${entry("workerd", "workerd@1.20261117.1")}${entry("wrangler/workerd", "workerd@1.20260730.1")}  },\n}\n`;
+  const lock = `{\n  "lockfileVersion": 1,\n  "packages": {\n${entry("miniflare", "miniflare@5.20261217.1")}${entry("workerd", "workerd@1.20261217.1")}${entry("cf/workerd", "workerd@1.20260730.1")}  },\n}\n`;
   const { status, output } = bun("tools/check-workerd.ts", "--root", tree({ "bun.lock": lock }));
-  expect(output).toContain("1.20261117.1");
+  expect(output).toContain("1.20261217.1");
   expect(output).toContain("1.20260730.1");
   expect(status).toBe(1);
 });

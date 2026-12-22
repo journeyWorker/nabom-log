@@ -1,32 +1,39 @@
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
-import { field, parseJsonc } from "../lib/jsonc.ts";
+import { DATABASES, migrationCommands, type Database } from "../lib/d1.ts";
+import { bin, ROOT } from "../lib/run.ts";
 import { startD1 } from "../test-support/d1.ts";
 
-const config = (name: string) =>
-  parseJsonc(readFileSync(join(import.meta.dirname, "../../apps/api", name), "utf8"));
+/** The tables a database holds after the commands a deploy runs on it, on a local D1 of the test's own (`--local`). */
+const tablesAfterDeploy = (database: Database): string => {
+  const state = mkdtempSync(join(tmpdir(), "nabom-d1-"));
+  const cf = (args: ReadonlyArray<string>): string => {
+    const ran = spawnSync(bin("cf"), [...args, "--local", "--persist-to", state], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    if (ran.status !== 0) throw new Error(`cf ${args.join(" ")}:\n${ran.stdout}${ran.stderr}`);
+    return ran.stdout;
+  };
+  try {
+    for (const command of migrationCommands(database)) cf(command);
+    return cf(["d1", "raw", database.id, "--sql", "SELECT name FROM sqlite_schema"]);
+  } finally {
+    rmSync(state, { recursive: true, force: true });
+  }
+};
 
-test("account.qa-run.07 — the QA migration config names only the dev D1", () => {
-  const worker = config("wrangler.jsonc");
-  const qa = config("wrangler.qa-migrations.jsonc");
-  const dev = field(worker, "d1_databases");
-  const production = field(field(field(worker, "env"), "production"), "d1_databases");
-  const target = field(qa, "d1_databases");
-  expect(Array.isArray(dev) && dev.length).toBe(1);
-  expect(Array.isArray(production) && production.length).toBe(1);
-  expect(Array.isArray(target) && target.length).toBe(1);
-  const devBinding: unknown = Array.isArray(dev) ? dev[0] : undefined;
-  const prodBinding: unknown = Array.isArray(production) ? production[0] : undefined;
-  const qaBinding: unknown = Array.isArray(target) ? target[0] : undefined;
-  expect(field(qaBinding, "database_name")).toBe("nabom-log-dev");
-  expect(field(qaBinding, "database_id")).toBe(field(devBinding, "database_id"));
-  expect(field(qaBinding, "database_id")).not.toBe(field(prodBinding, "database_id"));
-  expect(field(qaBinding, "database_name")).not.toBe(field(prodBinding, "database_name"));
-  expect(field(qaBinding, "migrations_table")).toBe("qa_migrations");
-  expect(field(qaBinding, "migrations_dir")).toBe("../../packages/adapters/migrations-qa");
-  expect(field(qa, "env")).toBeUndefined();
-});
+test("account.qa-run.07 — a deploy puts the QA tables on the dev D1 only", () => {
+  expect(DATABASES.dev.id).not.toBe(DATABASES.production.id);
+  const dev = tablesAfterDeploy(DATABASES.dev);
+  const production = tablesAfterDeploy(DATABASES.production);
+  for (const tables of [dev, production]) expect(tables).toContain('"auth_user"');
+  expect(dev).toContain('"qa_runs"');
+  expect(production).not.toContain("qa_");
+}, 120_000);
 
 test("account.qa-run.07 — only QA fixture databases get QA tables", async () => {
   for (const qa of [false, true]) {

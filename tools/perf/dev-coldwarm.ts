@@ -1,7 +1,7 @@
 /**
  * `bun tools/perf/dev-coldwarm.ts <dev url> <cookie file> [idle seconds]`: the same few requests asked in a fixed order,
- * first on a cold Worker (right after a deploy, or after `idle seconds` of nothing), then repeated warm, for `wrangler
- * tail` to measure (`tools/perf/tail-sequence.py` prints them in order). Refuses anything that is not the dev Worker.
+ * first on a cold Worker (right after a deploy, or after `idle seconds` of nothing), then repeated warm, for `cf
+ * observability tail` to measure (`tools/perf/tail-sequence.py` prints them in order). Refuses anything that is not the dev Worker.
  */
 import { readFileSync } from "node:fs";
 

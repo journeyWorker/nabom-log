@@ -1,19 +1,18 @@
 /**
- * The test sign-in is on the dev Worker only, and this proves it where it matters: in what is built. The production
- * Worker (`src/main.ts`, `--env production`) and the production web build are bundled as `deploy:prod` bundles them and
- * searched for what only the test sign-in has; the dev builds are searched too, so that a search that finds nothing is not
+ * The test sign-in is on the dev Worker only, and this proves it where it matters: in what is built. The production web
+ * build and the production Worker over it (`cf build --mode prod`: what `deploy:prod` uploads, files and all) are searched
+ * for what only the test sign-in has; the dev builds are searched too, so that a search that finds nothing is not
  * a search that cannot find. The import rule `qa-only-at-qa-entry` (`bun run check:arch`) is the structure; this is the result.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
+import { bin, ROOT } from "../lib/run.ts";
+import { workerTree } from "../test-support/worker-tree.ts";
 
-const ROOT = join(import.meta.dirname, "../..");
-const BIN = join(ROOT, "node_modules/.bin");
-const work = mkdtempSync(join(process.env["TMPDIR"] ?? tmpdir(), "qa-absent-"));
-afterAll(() => rmSync(work, { recursive: true, force: true }));
+const tree = workerTree();
+afterAll(() => tree.remove());
 
 /** What only the test sign-in has: its route, its accounts, its request clock, its screen. */
 const API_MARKERS = [
@@ -37,15 +36,14 @@ const WEB_MARKERS = [
 ];
 const MARKERS = [...API_MARKERS, ...WEB_MARKERS];
 
-const run = (cwd: string, command: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv) => {
-  const ran = spawnSync(command, [...args], {
-    cwd,
+const buildWeb = (outDir: string, env: NodeJS.ProcessEnv) => {
+  const ran = spawnSync(bin("vp"), ["build", "--outDir", outDir, "--emptyOutDir"], {
+    cwd: join(ROOT, "apps/web"),
     env,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
-  if (ran.status !== 0)
-    throw new Error(`${command} ${args.join(" ")}:\n${ran.stdout}${ran.stderr}`);
+  if (ran.status !== 0) throw new Error(`the web build:\n${ran.stdout}${ran.stderr}`);
 };
 
 const filesUnder = (dir: string): ReadonlyArray<string> =>
@@ -63,73 +61,30 @@ const found = (dir: string): ReadonlyArray<string> => {
   return MARKERS.filter((marker) => text.includes(marker));
 };
 
-const without = (key: string): NodeJS.ProcessEnv => {
-  const { [key]: _dropped, ...rest } = process.env;
-  return rest;
+const holds: Record<"webProd" | "webDev" | "workerProd" | "workerDev", ReadonlyArray<string>> = {
+  webProd: MARKERS,
+  webDev: [],
+  workerProd: MARKERS,
+  workerDev: [],
 };
 
-const dirs = { webProd: "", webDev: "", apiProd: "", apiDev: "" };
-
 beforeAll(() => {
-  const web = join(ROOT, "apps/web");
-  const api = join(ROOT, "apps/api");
-  for (const name of Object.keys(dirs)) mkdirSync(join(work, name));
-  dirs.webProd = join(work, "webProd");
-  dirs.webDev = join(work, "webDev");
-  dirs.apiProd = join(work, "apiProd");
-  dirs.apiDev = join(work, "apiDev");
-  run(
-    web,
-    join(BIN, "vp"),
-    ["build", "--outDir", dirs.webProd, "--emptyOutDir"],
-    without("VITE_QA_LOGIN"),
-  );
-  run(web, join(BIN, "vp"), ["build", "--outDir", dirs.webDev, "--emptyOutDir"], {
-    ...process.env,
-    VITE_QA_LOGIN: "1",
-  });
-  // the production Worker as `deploy:prod` bundles it; the dev Worker as `deploy:dev` does
-  run(
-    api,
-    join(BIN, "wrangler"),
-    [
-      "deploy",
-      "--config",
-      "wrangler.jsonc",
-      "--env",
-      "production",
-      "--dry-run",
-      "--outdir",
-      dirs.apiProd,
-      "--assets",
-      dirs.webProd,
-    ],
-    process.env,
-  );
-  run(
-    api,
-    join(BIN, "wrangler"),
-    [
-      "deploy",
-      "src/main-qa.ts",
-      "--config",
-      "wrangler.jsonc",
-      "--dry-run",
-      "--outdir",
-      dirs.apiDev,
-      "--assets",
-      dirs.webDev,
-    ],
-    process.env,
-  );
+  const { VITE_QA_LOGIN: _qa, ...env } = process.env;
+  buildWeb(tree.web.prod, env);
+  buildWeb(tree.web.dev, { ...env, VITE_QA_LOGIN: "1" });
+  holds.webProd = found(tree.web.prod);
+  holds.webDev = found(tree.web.dev);
+  // one after the other: a build replaces the one before it
+  holds.workerProd = found(tree.build("prod"));
+  holds.workerDev = found(join(tree.build("dev"), "workers"));
 }, 240_000);
 
 test("account.qa-run.07 — the production builds hold no test sign-in markers", () => {
-  expect(found(dirs.webProd)).toEqual([]);
-  expect(found(dirs.apiProd)).toEqual([]);
+  expect(holds.webProd).toEqual([]);
+  expect(holds.workerProd).toEqual([]);
 });
 
 test("the dev builds do hold it, so the search above can find it", () => {
-  expect(found(dirs.webDev)).toEqual(expect.arrayContaining(WEB_MARKERS));
-  expect(found(dirs.apiDev)).toEqual(expect.arrayContaining(API_MARKERS));
+  expect(holds.webDev).toEqual(expect.arrayContaining(WEB_MARKERS));
+  expect(holds.workerDev).toEqual(expect.arrayContaining(API_MARKERS));
 });

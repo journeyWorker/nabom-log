@@ -1,26 +1,20 @@
-"""python3 tools/perf/tail-sequence.py <tail.jsonl> [group size]: the requests of a `wrangler tail --format json` capture in the order they arrived, with their CPU, and per kind: the first, and the median/max of the rest."""
+"""python3 tools/perf/tail-sequence.py <tail.jsonl>: the requests of a `cf observability tail` capture in the order they arrived, with their CPU, and per kind: the first, and the median/max of the rest."""
 import collections, json, re, sys
 
-text = open(sys.argv[1]).read()
-decoder, i, events = json.JSONDecoder(), 0, []
-while True:
-    m = re.search(r"\S", text[i:])
-    if not m:
-        break
-    i += m.start()
-    try:
-        value, i = decoder.raw_decode(text, i)
-    except Exception:
-        break
-    events.append(value)
-events.sort(key=lambda e: e.get("eventTimestamp", 0))
+events = [
+    event
+    for event in map(json.loads, filter(str.strip, open(sys.argv[1])))
+    if "cpuTimeMs" in event.get("$workers", {})
+]
+events.sort(key=lambda event: event.get("timestamp", 0))
 kinds = collections.defaultdict(list)
-for e in events:
-    request = (e.get("event") or {}).get("request")
+for event in events:
+    call = event["$workers"]
+    request = (call.get("event") or {}).get("request")
     if not request:
         continue
     path = re.sub(r"(exp|imp|tok|itm)_[0-9a-f-]+", r"\1_*", request["url"].split("workers.dev")[1].split("?")[0])
-    kinds[f'{request["method"]} {path}'].append(e.get("cpuTime", 0))
+    kinds[f'{request["method"]} {path}'].append(call["cpuTimeMs"])
 for kind, values in kinds.items():
     rest = sorted(values[1:])
     med = rest[len(rest) // 2] if rest else None

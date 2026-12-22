@@ -4,7 +4,7 @@ import { Miniflare } from "miniflare";
 import { cases, runCase } from "./cases.ts";
 import { migrationStatements } from "./migrations.ts";
 
-// The cases run on the D1 of a miniflare 5 (workerd 1.20261117.1) with the repo's own migration files applied.
+// The cases run on the D1 of miniflare (the workerd the catalog pins) with the repo's own migration files applied.
 let mf: Miniflare;
 let db: D1Database;
 

@@ -1,7 +1,7 @@
 /**
  * `bun run check:workerd`: the locked `miniflare` and `workerd` (with its `@cloudflare/workerd-<platform>` binaries)
- * are one version each. `vp dev`, `wrangler dev` and the tests must run on the same workerd (ADR 0001 decision 8);
- * a wrangler or miniflare bump that drags a second one in stops here.
+ * are one version each. `vp dev`, `cf build` and the tests must run on the same workerd (ADR 0001 decision 8);
+ * a bump of cf, the vite plugin or miniflare that drags a second one in stops here.
  *
  *   bun run check:workerd               # this repo's bun.lock
  *   bun run check:workerd --root <dir>  # another tree's bun.lock
@@ -94,7 +94,7 @@ if (import.meta.main) {
   if (report.problems.length > 0) {
     console.log(report.problems.join("\n"));
     console.log(
-      "check:workerd: the local workerd is not one version: align wrangler, miniflare and workerd",
+      "check:workerd: the local workerd is not one version: align cf, @cloudflare/vite-plugin and miniflare",
     );
     process.exit(1);
   }

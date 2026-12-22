@@ -5,7 +5,9 @@
   "description": "A throwaway Worker that runs the app.commit cases on the real dev D1 (src/worker.ts).",
   "type": "module",
   "devDependencies": {
+    "@cloudflare/vite-plugin": "catalog:",
     "cf": "catalog:",
-    "wrangler": "catalog:"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

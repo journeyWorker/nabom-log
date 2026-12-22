@@ -31,7 +31,6 @@ const SKIP_DIRS: Readonly<Record<string, true>> = {
   dist: true,
   "dist-qa": true,
   fixtures: true,
-  ".wrangler": true,
   ".cloudflare": true,
   ".vite": true,
   ".vite-plus": true,

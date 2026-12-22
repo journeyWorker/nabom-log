@@ -174,7 +174,7 @@
 1. [공공데이터포털](https://www.data.go.kr)에 가입하고 로그인한다.
 2. [기상청_단기예보 조회서비스](https://www.data.go.kr/data/15084084/openapi.do)의 `활용신청`을 누른다. 활용 목적을 적고 신청한다. 개발계정은 자동 승인이다.
 3. 마이페이지의 인증키 발급 현황에서 `일반 인증키(Decoding)`를 복사한다.
-4. 키를 Worker secret `KMA_SERVICE_KEY`로 dev와 production에 넣는다. `apps/api`에서 `wrangler secret put KMA_SERVICE_KEY`와 `wrangler secret put KMA_SERVICE_KEY --env production`이다. 값은 저장소와 대화에 적지 않는다.
+4. 키를 Worker secret `KMA_SERVICE_KEY`로 dev와 production에 넣는다. `cf workers secrets update KMA_SERVICE_KEY --worker nabom-log-dev --profile personal`과 `cf workers secrets update KMA_SERVICE_KEY --worker nabom-log --profile personal`이다. 값은 저장소와 대화에 적지 않는다.
 
 키에는 활용 기간이 있다. 기한이 지나면 `31`(기한 만료)이 돌아오므로 그 전에 포털에서 연장한다. 기간이 얼마인지는 확인하지 못했다.
 

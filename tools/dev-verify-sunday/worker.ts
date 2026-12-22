@@ -1,6 +1,6 @@
 /**
- * A one-off Worker for `wrangler dev --remote` (never deployed): the app's Cron work (`runDaily`) and the job runner
- * (`advanceAll`) on Cloudflare's workerd with the DEV D1 and R2, at an instant of the caller's choosing. Sunday's weekly
+ * A one-off Worker for `cf dev --profile personal` in this folder (never deployed): the app's Cron work (`runDaily`) and the
+ * job runner (`advanceAll`) in this machine's workerd over the real DEV D1 and R2, at an instant of the caller's choosing. Sunday's weekly
  * copy cannot be waited for, so `GET /run?at=<epoch ms>` runs the same code as the Cron with the clock at that instant, and `GET /purge?prefix=…` takes
  * away what the check left in the dev bucket.
  * The Workflow binding is a stub: the runner is called here instead, as the Cron's resume does.

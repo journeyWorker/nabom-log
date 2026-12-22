@@ -283,7 +283,7 @@ module.exports = {
     doNotFollow: { path: "node_modules" },
     // Fixtures are data; build outputs are not source.
     exclude: {
-      path: "(^|/)(test|e2e)/fixtures/|^(packages|apps)/[a-z0-9-]+/(dist|dist-qa|\\.wrangler)/",
+      path: "(^|/)(test|e2e)/fixtures/|^(packages|apps)/[a-z0-9-]+/(dist|dist-qa|\\.cloudflare)/",
     },
     tsPreCompilationDeps: true,
     // Scratch trees of the tests have no tsconfig: the repo resolves through tsconfig.depcruise.json (the root one plus

@@ -4,7 +4,7 @@ import { join } from "node:path";
 const MIGRATIONS = join(import.meta.dirname, "..", "..", "migrations");
 
 /**
- * The statements of the repo's migration files, in the order `wrangler d1 migrations apply` runs them (the folder
+ * The statements of the repo's migration files, in the order `cf d1 migrations apply` runs them (the folder
  * names start with the time drizzle-kit made them at). A file is split at drizzle-kit's `--> statement-breakpoint`
  * comments; the two triggers of the custom migration carry one between them, and each is one statement with its own
  * `BEGIN … END;`. These are the same files the remote D1 gets.

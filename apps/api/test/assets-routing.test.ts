@@ -1,48 +1,26 @@
 /**
- * What the deployed Worker answers for a path that is not one of its server's (QA 2026.12.03-9 P1-1): the Worker of
- * `wrangler.jsonc` as wrangler runs it on this machine (its routing of static assets, `run_worker_first`, the entry),
- * over a folder of a build of two files. A file the build does not have is `404`, whoever asks for it: a service worker
+ * What the deployed Worker answers for a path that is not one of its server's (QA 2026.12.03-9 P1-1): what `cf build` makes
+ * of the Worker, run on this machine (its routing of static assets, `runWorkerFirst`, the entry), over a web build of two
+ * files. A file the build does not have is `404`, whoever asks for it: a service worker
  * filling its cache with a script that is gone must fail, not keep the app's page under the script's name. The app's
  * page is what a navigation to one of its screens gets, and the server's paths are the server's, navigation or not.
  */
 import { request } from "node:http";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { unstable_startWorker } from "wrangler";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { TEST_OPERATORS, TEST_SECRET } from "../../../tools/test-support/api.ts";
+import { workerTree } from "../../../tools/test-support/worker-tree.ts";
 
-const CONFIG = resolve(import.meta.dirname, "../wrangler.jsonc");
 const PAGE = "<!doctype html><title>나봄로그</title>";
 
-let assets = "";
-beforeAll(() => {
-  assets = mkdtempSync(join(tmpdir(), "nabom-assets-"));
-  mkdirSync(join(assets, "assets"));
-  writeFileSync(join(assets, "index.html"), PAGE);
-  writeFileSync(join(assets, "assets", "index-a1b2.js"), "export {};");
-});
-afterAll(() => {
-  if (assets !== "") rmSync(assets, { recursive: true, force: true });
-});
-
 /** The secrets the app reads as it starts (`cf` sets them on the deployed Workers). */
-const secrets = Object.fromEntries(
-  Object.entries({
-    BETTER_AUTH_SECRET: TEST_SECRET,
-    GOOGLE_CLIENT_ID: "test-client",
-    GOOGLE_CLIENT_SECRET: "test-client-secret",
-    OPERATOR_EMAILS: TEST_OPERATORS,
-  }).map(([name, value]) => [name, { type: "plain_text" as const, value }]),
-);
-
-/** What the test uses of the Worker wrangler runs (wrangler does not export the type by name). */
-interface RunningWorker {
-  readonly ready: Promise<void>;
-  readonly url: Promise<URL>;
-  dispose(): Promise<void>;
-}
+const SECRETS = `BETTER_AUTH_SECRET=${TEST_SECRET}
+GOOGLE_CLIENT_ID=test-client
+GOOGLE_CLIENT_SECRET=test-client-secret
+OPERATOR_EMAILS=${TEST_OPERATORS}
+`;
 
 /**
  * How a browser asks: a page opened by its address (`navigate`), a script a page or a service worker loads, a `fetch`;
@@ -50,31 +28,34 @@ interface RunningWorker {
  */
 type Mode = "navigate" | "no-cors" | "cors" | "none";
 
-for (const [name, entry, env] of [
-  ["the dev Worker", "src/main-qa.ts", undefined],
-  ["the production Worker", "src/main.ts", "production"],
+for (const [name, mode] of [
+  ["the dev Worker", "dev"],
+  ["the production Worker", "prod"],
 ] as const)
   describe(`${name}: the build's files, the app's page and the server's paths`, () => {
-    let worker: RunningWorker | undefined;
+    const tree = workerTree();
+    let server: PreviewServer | undefined;
+    let origin = "";
     beforeAll(async () => {
-      worker = await unstable_startWorker({
-        config: CONFIG,
-        ...(env === undefined ? {} : { env }),
-        entrypoint: resolve(import.meta.dirname, "..", entry),
-        assets,
-        bindings: secrets,
-        dev: {
-          server: { hostname: "127.0.0.1", port: 0 },
-          inspector: false,
-          persist: false,
-          watch: false,
-          logLevel: "none",
-        },
+      const web = tree.web[mode];
+      mkdirSync(join(web, "assets"));
+      writeFileSync(join(web, "index.html"), PAGE);
+      writeFileSync(join(web, "assets", "index-a1b2.js"), "export {};");
+      writeFileSync(join(tree.api, ".dev.vars"), SECRETS);
+      tree.build(mode);
+      server = await preview({
+        root: tree.api,
+        logLevel: "silent",
+        preview: { host: "127.0.0.1", port: 0 },
       });
-      await worker.ready;
-    }, 60_000);
+      const address = server.httpServer.address();
+      if (address === null || typeof address === "string")
+        throw new Error("the Worker has no port");
+      origin = `http://127.0.0.1:${address.port}`;
+    }, 120_000);
     afterAll(async () => {
-      await worker?.dispose();
+      await server?.close();
+      tree.remove();
     });
 
     /* `fetch` sets `Sec-Fetch-Mode` itself (`cors`), as a browser does for a script's `fetch`: the browser's other requests are written out as it sends them */
@@ -83,8 +64,7 @@ for (const [name, entry, env] of [
       mode: Mode,
       { method = "GET", accept = mode === "navigate" ? "text/html" : "*/*" } = {},
     ) => {
-      if (worker === undefined) throw new Error("the Worker did not start");
-      const url = new URL(path, await worker.url).href;
+      const url = new URL(path, origin).href;
       return new Promise<{ status: number; type: string; body: string }>((done, fail) => {
         const asked = request(
           url,

@@ -7,13 +7,9 @@
  * Dev only: the database is `nabom-log-dev` and nothing else, and the secret is the dev Worker's, read from the file named
  * by `NABOM_DEV_SECRET_FILE`. It has no production mode and there is no flag to give it one.
  */
-import { spawnSync } from "node:child_process";
 import { chmodSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { personalEnv } from "./lib/cf-profile.ts";
-
-const API = resolve(import.meta.dirname, "../apps/api");
-const DEV_DATABASE = "nabom-log-dev";
+import { personalCf } from "./lib/cf-profile.ts";
+import { DATABASES } from "./lib/d1.ts";
 
 const option = (name: string, fallback?: string): string => {
   const at = process.argv.indexOf(`--${name}`);
@@ -49,14 +45,7 @@ const sql = [
   `INSERT INTO auth_session (id, expires_at, token, created_at, updated_at, user_id) VALUES ('ses_${token}', ${now + 86_400_000}, '${token}', ${now}, ${now}, '${id}');`,
 ].join(" ");
 
-const env =
-  process.env["CLOUDFLARE_API_TOKEN"] === undefined ? personalEnv("dev-session") : process.env;
-const ran = spawnSync(
-  resolve(API, "../../node_modules/.bin/wrangler"),
-  ["d1", "execute", DEV_DATABASE, "--remote", "--command", sql],
-  { cwd: API, env, stdio: ["ignore", "ignore", "inherit"] },
-);
-if (ran.status !== 0) process.exit(ran.status ?? 1);
+personalCf("dev-session").read(["d1", "raw", DATABASES.dev.id, "--sql", sql]);
 
 const key = await crypto.subtle.importKey(
   "raw",

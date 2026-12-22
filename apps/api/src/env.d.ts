@@ -1,8 +1,8 @@
-// The Worker's bindings, as wrangler.jsonc declares them. The secrets are set with `cf`, not declared there.
+// The Worker's bindings, as cloudflare.config.ts declares them, and the secrets set on the Worker with `cf` (the optional ones are not declared there).
 declare namespace Cloudflare {
   interface Env {
     DB: D1Database;
-    // the build's static files (`assets.binding`): the Worker hands a screen opened by its address the app's page (`app-page.ts`)
+    // the build's static files (`bindings.assets()`): the Worker hands a screen opened by its address the app's page (`app-page.ts`)
     ASSETS: Fetcher;
     MEDIA: R2Bucket;
     JOBS: Workflow<{

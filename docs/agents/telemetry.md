@@ -39,7 +39,7 @@ PostHog는 OTLP 로그는 받지만 OTLP 트레이스는 받지 않는다(Cloudf
 
 ### 요청 로그 줄
 
-Worker는 요청마다 한 줄을 남긴다. 개인정보는 없다: IP, 이메일, 쿠키, UA 원문, 쿼리 문자열을 쓰지 않는다(쿼리는 `observability.redact_query_string`으로도 자른다).
+Worker는 요청마다 한 줄을 남긴다. 개인정보는 없다: IP, 이메일, 쿠키, UA 원문, 쿼리 문자열을 쓰지 않는다(쿼리는 `observability.redactQueryString`으로도 자른다).
 
 ```json
 {"message":"request","method":"POST","path":"/v1/plan-items","status":200,"duration_ms":41,
@@ -58,11 +58,11 @@ Cloudflare Workers Observability(대시보드 → Query builder)에서 필터를
 - 느린 요청: `duration_ms`의 p95를 `path`로 묶는다.
 - 옛 앱이 남아 있는가: `status = 422`를 `client_contract`로 묶는다(`CLIENT_UNSUPPORTED`).
 
-터미널에서는 `wrangler tail`을 쓴다(레포 루트의 personal 프로필, 운영 Worker 이름 `nabom-log`):
+터미널에서는 `cf observability tail`을 쓴다(personal 프로필, 운영 Worker 이름 `nabom-log`). 이벤트가 한 줄에 하나씩 나오고, 로그 줄의 필드는 `source`에 있다:
 
 ```
-cd apps/api && ../../node_modules/.bin/wrangler tail --env production --format json \
-  | jq -c '.logs[].message[0] | select(type == "object" and .message == "request" and .status >= 500)'
+node_modules/.bin/cf observability tail --worker nabom-log --profile personal \
+  | jq -c '.source | select(type == "object" and .message == "request" and .status >= 500)'
 ```
 
 PostHog에서는:
@@ -78,15 +78,16 @@ PostHog에서는:
 값은 PostHog 프로젝트(776077, US)의 공개 값 셋이다: `POSTHOG_KEY`(ingest 키), `POSTHOG_HOST`(`https://us.i.posthog.com`), `POSTHOG_PROXY`(`https://track.chorok.day`). 환경 변수나 레포 루트 `.env`(워크트리에서는 메인 체크아웃의 `.env`)에서 읽는다(`tools/lib/posthog-env.ts`). 키가 없으면 텔레메트리가 꺼진다: 웹 빌드는 아무것도 보내지 않고, Worker는 예외를 보고하지 않는다.
 
 1. 프록시: `bun run deploy:track`. `track.chorok.day`를 custom domain으로 만든다(`apps/track`). 확인: `curl -s -o /dev/null -w '%{http_code}\n' https://track.chorok.day/static/array.js`가 200, `curl -s -X POST 'https://track.chorok.day/flags/?v=2' -d '{"api_key":"<키>","distinct_id":"x"}'`가 PostHog의 JSON을 돌려준다.
-2. 로그 목적지(한 번): `bun run setup:posthog-logs`가 Cloudflare Observability 목적지 `posthog-logs`(OTLP, 키는 `Authorization` 헤더)를 만든다. 운영 Worker의 `wrangler.jsonc`가 이 이름을 쓰므로 `deploy:prod` 전에 있어야 한다.
-3. 웹과 Worker: `bun run deploy:dev`, `bun run deploy:prod`. 웹 빌드가 키·프록시 주소·빌드(커밋)를 번들에 넣고, Worker 배포가 `POSTHOG_KEY`·`POSTHOG_HOST`를 `--var`로 넣는다.
+2. 로그 목적지(한 번): `bun run setup:posthog-logs`가 Cloudflare Observability 목적지 `posthog-logs`(OTLP, 키는 `Authorization` 헤더)를 만든다. 운영 Worker의 설정(`apps/api/cloudflare.config.ts`)이 이 이름을 쓰므로 `deploy:prod` 전에 있어야 한다.
+3. 웹과 Worker: `bun run deploy:dev`, `bun run deploy:prod`. 웹 빌드가 키·프록시 주소·빌드(커밋)를 번들에 넣고, Worker 빌드가 같은 곳에서 읽은 `POSTHOG_KEY`·`POSTHOG_HOST`를 Worker의 변수로 넣는다(`apps/api/cloudflare.config.ts`).
 
 dev Worker의 웹 빌드도 PostHog에 보낸다. 같은 프로젝트에서 `is_dev = true`로 거른다(별도 프로젝트는 만들지 않았다). 로컬 개발 서버(`vp dev`)와 테스트는 보내지 않는다.
 
-롤백: 프록시는 `wrangler rollback`이나 Worker 삭제로 끈다(앱은 이벤트만 잃고 그대로 돈다). 운영 Worker의 PostHog 로그 전송은 `wrangler.jsonc`의 `logs.destinations`를 지우고 배포한다.
+롤백: 프록시는 앞 버전에 트래픽을 다시 100% 주거나(`tools/deploy-track.ts`의 머리 주석에 명령이 있다) Worker를 지워서 끈다(앱은 이벤트만 잃고 그대로 돈다). 운영 Worker의 PostHog 로그 전송은 `apps/api/cloudflare.config.ts`의 `logs.destinations`를 지우고 배포한다.
 
 ## 확인되지 않은 것
 
 - 프록시와 로그 목적지는 배포 전이라 실제 트래픽으로 보지 못했다.
 - Workers Observability의 쿼리 빌더에서 JSON 로그의 필드 이름이 어떻게 보이는지(접두사가 붙는지)는 배포 뒤에 확인한다. 위 조회 예는 필드 이름이 줄의 키 그대로라고 가정한다.
+- `cf observability tail`이 내보내는 이벤트의 모양(`source`, `$workers.cpuTimeMs`)은 Cloudflare 문서에서 읽었다. 배포한 Worker에서 받아 보지는 않았다. 위 명령과 `tools/perf/tail-*.py`가 이 모양에 기댄다.
 - 서버 예외의 `$exception`이 PostHog Error tracking에서 스택 줄(minify된 번들의 위치)을 어떻게 보여 주는지는 보지 못했다.

@@ -1,6 +1,6 @@
 /**
  * The app's page for a screen opened by its address (QA 2026.12.03-9 P1-1, D133). The Worker's static assets answer the
- * files of the build; a path they do not have comes here (`not_found_handling: "none"` in `wrangler.jsonc`). A browser
+ * files of the build; a path they do not have comes here (`notFoundHandling: "none"` in `cloudflare.config.ts`). A browser
  * opening a screen (`/day/2026-12-03`) gets the app's page, which draws that screen. Anything else is the server's to
  * answer, and a path the server does not have is its `404`: a script or a file of a build that is gone is never answered
  * with the page, so a service worker filling its cache with it fails instead of keeping HTML under the script's name, and
@@ -12,11 +12,11 @@
  * Fetch Metadata were told apart. A browser that says another mode (a script, a `fetch`, a service worker's cache) never
  * gets the page (code review 2026.12.04-1 arch-041-04).
  *
- * `run_worker_first` sends the server's own paths here before the assets; a navigation to one (Google sending the browser
+ * `runWorkerFirst` sends the server's own paths here before the assets; a navigation to one (Google sending the browser
  * back to the sign-in's callback, a file the server hands out) is the server's too.
  */
 
-/** The server's own paths: the same as `run_worker_first` of `wrangler.jsonc`. */
+/** The server's own paths: the same as `runWorkerFirst` of `cloudflare.config.ts`. */
 const SERVER_PATH = /^\/(?:v1|api|mcp)(?:\/|$)/;
 /** A path whose last segment has an extension names a file, not a screen. */
 const FILE_PATH = /\.[^/]*$/;

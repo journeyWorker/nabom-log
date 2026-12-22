@@ -60,6 +60,7 @@ journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 o
    - `bun run check`의 한 단계가 lockfile을 읽어 `miniflare`와 `workerd`가 한 판씩인지 본다. wrangler만 올리면 여기서 멈춘다.
    - Worker의 `compatibility_date`는 2026-11-17로 둔다. workerd 1.20261117.1의 날짜다. 조사의 실험에서 workerd 1.20260730.1은 2026-08-06까지 받았고 더 뒤의 날짜는 거절했다(비공개 자료 `05-platform-and-sync` 7.1). 그래서 workerd의 날짜를 넘지 않게 둔다 `[INFERENCE: 이 판에서 돌려 보지 않았다]`. 이 묶음을 올릴 때 함께 올린다.
    - 올리는 때: vite plugin의 새 판이 더 새 wrangler를 묶으면 셋을 함께 올린다.
+   - **갱신(2026-12-22).** 배포와 build를 `cf`로 옮기고 wrangler를 뺐다. 위 표와 결정 5의 Cloudflare 행은 그 전의 판이다. 지금의 조합은 `cf` 1.3.0(miniflare `^5.20261207.0`), `@cloudflare/vite-plugin` 2.2.2(miniflare 5.20261217.1), `miniflare` 5.20261217.1(workerd 1.20261217.1)이다 `[확인: 2026-12-22, registry.npmjs.org의 version별 manifest]`. 규칙은 그대로다: workerd는 한 판이고 셋을 함께 올린다. `compatibility_date`는 2026-11-17 그대로 둔다. 새 날짜가 필요한 것이 없고, 날짜는 운영 Worker의 동작을 바꾼다.
 9. fmt와 lint에서 `.canon/**`, `.omp/**`, `.claude/**`, `canon.yaml`, `AGENTS.md`, 생성물을 뺀다(`agent-memory/vite.config.ts`의 이유: formatter가 고치면 canon이 drift로 읽는다).
 10. 이 검사들은 증분 0의 첫 커밋에 들어간다. 기능 코드는 그 뒤다.
 

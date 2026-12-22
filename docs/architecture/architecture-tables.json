@@ -1863,7 +1863,7 @@
     {
       "id": "r03",
       "item": "Workers",
-      "decision": "`nodejs_compat`(compatibility date 2026-08-04 이후 기본), secret은 `wrangler secret`, client IP는 `cf-connecting-ip`, 뒤 작업은 `waitUntil`. KV는 secondary storage로 쓸 수 없다",
+      "decision": "`nodejs_compat`(compatibility date 2026-08-04 이후 기본), secret은 `cf workers secrets`, client IP는 `cf-connecting-ip`, 뒤 작업은 `waitUntil`. KV는 secondary storage로 쓸 수 없다",
       "rationale": "https://www.better-auth.com/docs/guides/cloudflare"
     },
     {
@@ -2313,9 +2313,9 @@
     },
     {
       "id": "r08",
-      "item": "`@cloudflare/vite-plugin`, wrangler, miniflare",
-      "pinned": "1.70.1, 4.164.0, 5.20261117.0-beta",
-      "rationale": "셋이 workerd 1.20261117.1 하나를 쓰는 조합이다. vite plugin 1.70.1이 wrangler 4.164.0과 miniflare 5.20261117.0-beta를 정확한 버전으로 의존한다 `[확인: 2026-11-25, npm registry의 manifest]`. wrangler의 latest(4.168.0)는 다른 miniflare를 묶어서 따르지 않는다. miniflare의 `latest` tag(4.x)는 지금의 wrangler가 쓰지 않는다. vite plugin의 2.0은 rc라 쓰지 않는다"
+      "item": "`cf`, `@cloudflare/vite-plugin`, miniflare",
+      "pinned": "1.3.0, 2.2.2, 5.20261217.1",
+      "rationale": "셋이 workerd 1.20261217.1 하나를 쓰는 조합이다. vite plugin 2.2.2가 miniflare 5.20261217.1을 정확한 버전으로 의존하고, cf 1.3.0은 `^5.20261207.0`을 받는다 `[확인: 2026-12-22, npm registry의 manifest]`. 셋은 함께 올린다. vite plugin 2는 wrangler에 의존하지 않는다"
     },
     {
       "id": "r09",
@@ -2921,7 +2921,7 @@
       "id": "r09",
       "option": "시험용 bun:sqlite driver, `@cloudflare/vitest-pool-workers`, miniflare의 `latest` tag(4.x)",
       "current": "안 씀",
-      "rationale": "test의 D1은 개발 서버와 같은 workerd에서 돈다. pool은 vitest 5를 받지 못한다. miniflare 4는 지금의 wrangler가 쓰지 않는 판이다",
+      "rationale": "test의 D1은 개발 서버와 같은 workerd에서 돈다. pool은 vitest 5를 받지 못한다. miniflare 4는 지금의 도구가 쓰지 않는 판이다",
       "revisitCondition": "pool이 vitest 5를 받고 같은 workerd를 쓴다"
     },
     {
@@ -3493,7 +3493,7 @@
     },
     {
       "id": "r06",
-      "risk": "`wrangler d1 migrations apply`가 여러 줄 trigger(`BEGIN … END;`)를 그대로 적용하는지 확인되지 않았다",
+      "risk": "`cf d1 migrations apply`가 여러 줄 trigger(`BEGIN … END;`)를 원격에 그대로 적용하는지 확인되지 않았다(`--local`에서는 적용된다 `[확인: 2026-12-22]`)",
       "impact": "trigger migration",
       "mitigation": "증분 0에서 `--local`과 `--remote`로 migration 하나를 적용한다. trigger는 안전망이라 실패해도 쓰기 경로와 suite가 남는다"
     },
@@ -3517,9 +3517,9 @@
     },
     {
       "id": "r10",
-      "risk": "고정한 Cloudflare 도구의 묶음(wrangler 4.164.0, miniflare 5.20261117.0-beta)이 조사의 D1 실험(miniflare 4.20260730.0)과 다른 workerd다. miniflare 5는 beta tag다. wrangler는 latest가 아니다",
+      "risk": "고정한 Cloudflare 도구의 묶음(cf 1.3.0, vite plugin 2.2.2, miniflare 5.20261217.1)이 조사의 D1 실험(miniflare 4.20260730.0)과 다른 workerd다",
       "impact": "로컬 실험의 근거가 한 단계 멀어진다",
-      "mitigation": "증분 0의 conformance suite를 이 판과 원격에서 돈다. `compatibility_date`는 이 workerd의 날짜(2026-11-17)로 둔다. lockfile 검사가 workerd가 하나인지 본다"
+      "mitigation": "증분 0의 conformance suite를 이 판과 원격에서 돈다. `compatibility_date`는 2026-11-17로 둔다. lockfile 검사가 workerd가 하나인지 본다"
     },
     {
       "id": "r11",

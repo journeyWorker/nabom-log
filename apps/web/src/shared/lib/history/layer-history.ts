@@ -85,10 +85,22 @@ const withLayers = <State extends object>(state: State, layers: ReadonlyArray<st
   return (layers.length === 0 ? rest : { ...rest, [KEY]: layers }) as State;
 };
 
+/** Where the screen the history is on stands: the entries of its layers over it are not counted. */
+const screenIndex = (location: HistoryLocation): number =>
+  location.state.__TSR_index - layersAt(location).length;
+
 /** Whether a screen stands before this one in the history, past the entries of this screen's layers. */
 export function screenBefore(history: RouterHistory): boolean {
-  const { location } = history;
-  return location.state.__TSR_index - layersAt(location).length > 0;
+  return screenIndex(history.location) > 0;
+}
+
+/**
+ * Which screen the history is on: the same on the screen's own entry and on the entries of its layers, another after
+ * any move to a screen (on, back, or another address in this one's place). What is to be done to a screen later, after
+ * an exit has played, is done only while this is what it was.
+ */
+export function screenAt(history: RouterHistory): string {
+  return `${screenIndex(history.location)} ${history.location.href}`;
 }
 
 /**

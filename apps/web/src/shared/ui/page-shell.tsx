@@ -1,4 +1,4 @@
-import type { NavigateOptions } from "@tanstack/react-router";
+import { useRouter, type NavigateOptions } from "@tanstack/react-router";
 import { motion, useIsPresent, type MotionStyle } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -11,7 +11,7 @@ import {
   useWindowClass,
   useWindowHeight,
 } from "../lib/window/index.ts";
-import { useBackTo } from "../lib/history/index.ts";
+import { screenAt, useBackTo } from "../lib/history/index.ts";
 import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
 import { DURATIONS, EASES, useReducedMotion } from "./motion/index.ts";
@@ -202,6 +202,7 @@ export function PageShell({
 }) {
   const reduce = useReducedMotion();
   const present = useIsPresent();
+  const router = useRouter();
   const back = useBackTo(fallback);
   const { columns } = useWindowClass();
   const { height } = useVisibleArea();
@@ -209,7 +210,9 @@ export function PageShell({
   const inline = placement === "side" && columns >= 2;
   /* a page beside the screen's own is not the window's main one: it is what that is about. The element stays the same when the window folds or unfolds, so what was typed in it is kept: only its role changes */
   const Page = placement === "side" ? "div" : "main";
-  const [leaving, setLeaving] = useState(false);
+  /* the screen the page was on when it began to leave (`screenAt`); none while it stays */
+  const [leftFrom, setLeftFrom] = useState<string>();
+  const leaving = leftFrom !== undefined;
   const page = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState<HTMLElement | null>(null);
@@ -217,8 +220,17 @@ export function PageShell({
 
   const leave = (): boolean => {
     if (ask.current?.() === true || beforeLeave?.() === true) return false;
-    setLeaving(true);
+    const here = screenAt(router.history);
+    setLeftFrom((from) => from ?? here);
     return true;
+  };
+
+  /* the exit has played: the way back is taken only while the history is still on the screen it began to leave. A person
+     who has moved since (the phone's back, a tab, another row) is where they went; a page that is still there after it
+     (one in a column, drawn over the next row) comes back */
+  const gone = (): void => {
+    if (screenAt(router.history) === leftFrom) back();
+    else if (present) setLeftFrom(undefined);
   };
 
   /* A page taking over the window restores its opener; a side page does not trap focus. */
@@ -262,7 +274,7 @@ export function PageShell({
      J-7 of the design review of 2026.12.02-7 round 2, D107) */
   useEscape(ESCAPE_RANK.layer, !inline && present, () => void leave());
 
-  const slide = usePageSlide(inline, reduce, leaving, back);
+  const slide = usePageSlide(inline, reduce, leaving, gone);
   const windowStyle: MotionStyle & { "--visible-height": string; "--window-height"?: string } = {
     "--visible-height": height === undefined ? "100dvh" : `${height}px`,
     ...(keyboardFree === true && ownHeight > 0 ? { "--window-height": `${ownHeight}px` } : {}),

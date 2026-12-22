@@ -80,12 +80,15 @@ export function AppShell() {
   const panel = useRef<HTMLDivElement>(null);
   useDialogEscape(asDialog, TABS.find((tab) => tab.id === tabs.lit)?.root ?? "/day");
   useDialogFocus(asDialog, pathname, panel);
-  /* the first screen after what stood while the app opened fades in once where that had nothing of it (`data-arriving`, `index.css`): under a frame that left its body empty, what comes under the screen's head (its head and the tabs were drawn by the frame and stand); over the bare paper, all of it. Another screen, or the same drawn again for a new hour the day begins at, comes as it always does */
+  /* the first screen after what stood while the app opened fades in once where that had nothing of it (`data-arriving`, `index.css`): under a frame that left its body empty, what comes under the screen's head (its head and the tabs were drawn by the frame and stand); over the bare paper, all of it. Another screen comes as it always does, and so does a body drawn again for a new hour the day begins at; the whole of it goes on fading in when that hour is read meanwhile, as its box is not drawn again */
   const [arrival, setArrival] = useState(() => {
     const what = arrivingNow();
     return what === undefined ? undefined : { what, pathname, dayStart };
   });
-  if (arrival !== undefined && (arrival.pathname !== pathname || arrival.dayStart !== dayStart))
+  if (
+    arrival !== undefined &&
+    (arrival.pathname !== pathname || (arrival.what === "body" && arrival.dayStart !== dayStart))
+  )
     setArrival(undefined);
   /* the dialog of that frame, as tall as it stood: the screen's dialog opens from there to its own height */
   const [opensFrom] = useState(() => (asDialog ? standingFrameHeight() : undefined));

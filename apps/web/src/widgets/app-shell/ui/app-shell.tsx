@@ -12,7 +12,7 @@ import { useTabs } from "../model/use-tabs.ts";
 import { DeviceStatus } from "./device-status.tsx";
 import { Navigation } from "./tab-bar.tsx";
 import { useDialogHeight } from "../model/dialog-height.ts";
-import { emptyFrameStanding, standingFrameHeight } from "./app-frame.tsx";
+import { arrivingNow, standingFrameHeight } from "./app-frame.tsx";
 import { DIALOG_BACKDROP, DIALOG_PANEL, panelClass } from "./panel.ts";
 
 /**
@@ -80,10 +80,11 @@ export function AppShell() {
   const panel = useRef<HTMLDivElement>(null);
   useDialogEscape(asDialog, TABS.find((tab) => tab.id === tabs.lit)?.root ?? "/day");
   useDialogFocus(asDialog, pathname, panel);
-  /* the first screen after an open frame that left its body empty: what comes under the screen's head fades in, once (`data-arriving`, `index.css`); its head and the tabs were drawn by the frame and stand. Another screen, or the same drawn again for a new hour the day begins at, comes as it always does */
-  const [arrival, setArrival] = useState(() =>
-    emptyFrameStanding() ? { pathname, dayStart } : undefined,
-  );
+  /* the first screen after what stood while the app opened fades in once where that had nothing of it (`data-arriving`, `index.css`): under a frame that left its body empty, what comes under the screen's head (its head and the tabs were drawn by the frame and stand); over the bare paper, all of it. Another screen, or the same drawn again for a new hour the day begins at, comes as it always does */
+  const [arrival, setArrival] = useState(() => {
+    const what = arrivingNow();
+    return what === undefined ? undefined : { what, pathname, dayStart };
+  });
   if (arrival !== undefined && (arrival.pathname !== pathname || arrival.dayStart !== dayStart))
     setArrival(undefined);
   /* the dialog of that frame, as tall as it stood: the screen's dialog opens from there to its own height */
@@ -92,21 +93,25 @@ export function AppShell() {
   return (
     <SyncProvider onChange={invalidate} onWrite={cancel}>
       <DeviceStatus>
-        <Navigation tabs={tabs} wide={wide} where="side" />
-        <div className={cx(wide && "pl-rail", tabs.dialog && DIALOG_BACKDROP)}>
-          <div
-            ref={panel}
-            data-arriving={arrival === undefined ? undefined : ""}
-            onAnimationEnd={(event) => {
-              if (event.animationName === "nabom-arrive") setArrival(undefined);
-            }}
-            className={cx(panelClass(tabs.fills, tabs.dialog), tabs.dialog && DIALOG_PANEL)}
-          >
-            {/* the hour the day begins at changed (chosen here or on another device): every screen is drawn for the new today */}
-            <Outlet key={dayStart} />
+        {/* one box round the tabs and the screen, so the whole of it can come in as one (it has no look of its own) */}
+        <div
+          data-arriving={arrival?.what}
+          onAnimationEnd={(event) => {
+            if (event.animationName === "nabom-arrive") setArrival(undefined);
+          }}
+        >
+          <Navigation tabs={tabs} wide={wide} where="side" />
+          <div className={cx(wide && "pl-rail", tabs.dialog && DIALOG_BACKDROP)}>
+            <div
+              ref={panel}
+              className={cx(panelClass(tabs.fills, tabs.dialog), tabs.dialog && DIALOG_PANEL)}
+            >
+              {/* the hour the day begins at changed (chosen here or on another device): every screen is drawn for the new today */}
+              <Outlet key={dayStart} />
+            </div>
           </div>
+          <Navigation tabs={tabs} wide={wide} where="under" covered={asDialog} />
         </div>
-        <Navigation tabs={tabs} wide={wide} where="under" covered={asDialog} />
       </DeviceStatus>
     </SyncProvider>
   );

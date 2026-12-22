@@ -181,14 +181,17 @@
   }
 }
 
-/* the first screen after an open frame that left its body empty (`AppShell`'s `data-arriving`): the screen's body fades
-   into that body, once, 200ms as a new screen does (D137, D143). The body is what each screen marks `data-arrive`: the part under its head (on the
-   day, the date line's places and what is under it), and the side column (`Columns`). The head, the tabs and the dialog
-   were drawn by the frame and stand. A body inside a body is not faded twice. With reduced motion it still fades, 150ms
+/* the first screen after what stood while the app opened (`AppShell`'s `data-arriving`) fades in once, 200ms as a new
+   screen does (D137, D143). `body`: an open frame left the screen's body empty, and only that body fades in, which is what
+   each screen marks `data-arrive`: the part under its head (on the day, the date line's places and what is under it), and
+   the side column (`Columns`); the head, the tabs and the dialog were drawn by the frame and stand, and a body inside a
+   body is not faded twice. `screen`: the bare paper had nothing of the screen (a device that does not know the person:
+   the first opening after a sign-in), and all of it fades in, tabs and dialog too. With reduced motion it still fades, 150ms
    (`motion.md`: a page fades 150ms under reduced motion; opacity moves nothing): the `!important` lifts it over the
    global reduced-motion rule above (`animation-duration: 0.01ms !important` on `*`), which it beats by its specificity,
    so without it the body would come at once */
-[data-arriving] [data-arrive]:not([data-arrive] [data-arrive]) {
+[data-arriving="body"] [data-arrive]:not([data-arrive] [data-arrive]),
+[data-arriving="screen"] {
   animation: var(--transition-duration-base) var(--ease-enter) both nabom-arrive;
   @media (prefers-reduced-motion: reduce) {
     animation-duration: var(--transition-duration-fast) !important;

@@ -24,22 +24,53 @@ import { waitIn } from "./wait-mark.tsx";
  * The body of the paper while the app opens, left empty: nothing whose size is not known yet is drawn where the screen's
  * own content will come. While it stands the app is waited for: when the answer takes long a spinner with no name
  * stands in the middle of the window, inside this body (`WaitMark`), so a wait is not read as a blank page. The bare paper of a person the device does
- * not know is this body alone; a frame puts it under the screen's head.
+ * not know is this body alone (`BarePaper`); a frame puts it under the screen's head.
  */
 export function PendingBody() {
   return <div ref={waitIn} data-slot="pending-body" className="min-h-0 flex-1" />;
 }
 
-/** Whether the paper now stands on a frame that left the screen's body empty (`PendingFrame`): read by the shell as it replaces it. */
-let emptyFrame = false;
+/**
+ * What of the screen is not on the paper while the app opens, and so fades in as the shell puts it there: the screen's
+ * body under a frame that drew the rest (`PendingFrame`), or the whole screen over the bare paper (`BarePaper`).
+ */
+export type Arriving = "body" | "screen";
+
+let arriving: Arriving | undefined;
 /** How tall that frame's paper stands (px), as it was last laid out: its element may be gone when the shell reads it. */
 let emptyFrameHeight: number | undefined;
 
-/** Whether the open frame the shell replaces left the screen's body empty: what comes there then fades in once (`AppShell`). */
-export const emptyFrameStanding = (): boolean => emptyFrame;
+/** What fades in once as the shell replaces what stands while the app opens (`AppShell`): read as it is first drawn. */
+export const arrivingNow = (): Arriving | undefined => arriving;
 
 /** How tall the paper of that frame stood (px): the height the screen's dialog opens from (`useDialogHeight`). */
 export const standingFrameHeight = (): number | undefined => emptyFrameHeight;
+
+/** Says, for as long as the caller stands, what of the screen that replaces it fades in. */
+const useArriving = (what: Arriving | undefined): void => {
+  useEffect(() => {
+    if (what === undefined) return undefined;
+    arriving = what;
+    return () => {
+      arriving = undefined;
+    };
+  }, [what]);
+};
+
+/**
+ * The paper and nothing on it, for a person the device does not know (a first visit, a first sign-in, or one the device
+ * let go): who they are, and so whether any screen is theirs, is the server's to say. Only when the answer takes long a
+ * spinner with no name appears (`PendingBody`), so a wait is not read as a blank page. The screen that comes, its head
+ * and tabs too, fades in over it.
+ */
+export function BarePaper() {
+  useArriving("screen");
+  return (
+    <div className="flex min-h-dvh flex-col bg-background">
+      <PendingBody />
+    </div>
+  );
+}
 
 /**
  * The paper's frame while the app opens: the shell's paper (`panelClass`), the room for the tabs, and the tabs. Each screen puts
@@ -66,11 +97,10 @@ export function PendingFrame({
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const held = tabs.dialog && columns >= 2 ? lastDialogHeight(pathname) : undefined;
   const paper = useRef<HTMLDivElement>(null);
+  useArriving(drawsBody ? undefined : "body");
   useEffect(() => {
     if (drawsBody) return undefined;
-    emptyFrame = true;
     return () => {
-      emptyFrame = false;
       emptyFrameHeight = undefined;
     };
   }, [drawsBody]);

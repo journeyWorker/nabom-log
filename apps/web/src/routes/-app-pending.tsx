@@ -9,7 +9,7 @@ import { isLocalDate, isYearMonth, monthOf, todayOf } from "~/shared/lib/dates.t
 import { knownViewer } from "~/shared/auth/index.ts";
 import { AppBar } from "~/shared/ui/index.ts";
 import { TodoPending } from "~/pages/someday/index.ts";
-import { AppFrame, PendingBody, PendingFrame } from "~/widgets/app-shell/index.ts";
+import { AppFrame, BarePaper, PendingBody, PendingFrame } from "~/widgets/app-shell/index.ts";
 
 /** The screens that open as a page under a header of their own: what the header says while the app opens, as the screen's own head says it. */
 const PAGE_TITLES: Readonly<Record<string, Say>> = {
@@ -28,19 +28,6 @@ const PAGE_TITLES: Readonly<Record<string, Say>> = {
   "/feedback": m.feedback_title,
   "/feedback-sent": m.feedback_sent_list,
 };
-
-/**
- * The paper and nothing on it, for a person the device does not know (a first visit, or one the device let go): who
- * they are, and so whether any screen is theirs, is the server's to say. Only when the answer takes long a spinner with
- * no name appears (`PendingBody`), so a wait is not read as a blank page.
- */
-function BarePaper() {
-  return (
-    <div className="flex min-h-dvh flex-col bg-background">
-      <PendingBody />
-    </div>
-  );
-}
 
 /**
  * What stands while the app opens and the person is being read. When the device knows who is signed in (the read of

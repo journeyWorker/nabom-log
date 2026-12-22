@@ -22,6 +22,7 @@ import {
   screen,
   serverUses,
   settle,
+  untilSettled,
   useApp,
   waitFor,
   within,
@@ -132,7 +133,7 @@ describe("a page leaves: the way back is taken only from the screen it began to 
     await at("/day");
   });
 
-  test("a plan deleted from its question goes back: the question's entry over the page is not another screen", async () => {
+  test("a plan deleted from its question goes back to the day", async () => {
     const { user } = await openApp("/day");
     await goTo(pageOfPlan());
     await user.click(await screen.findByRole("button", { name: m.common_delete() }));
@@ -160,13 +161,14 @@ const serverHolds = (): (() => void) => {
 const column = (name: string): HTMLElement => screen.getByRole("complementary", { name });
 
 /**
- * The write has ended and the screen has done what it does then, to stand at `path`. Left alone, that is waited for;
- * after a move nothing is to be seen but that it stays, so the time the write and the way back take is given.
+ * The write has ended (the server has it: `kept`) and the screen has done what it does then, to stand at `path`. That
+ * the person stays shows nothing of its own, so the write is what is waited for, however slow the machine is, and then
+ * more than a page's exit (150ms), after which the way back would have been taken.
  */
-const written = async (moved: boolean, path: string): Promise<void> => {
-  if (!moved) await at(path);
-  await settle(2000);
-  expect(window.location.pathname).toBe(path);
+const written = async (path: string, kept: () => boolean): Promise<void> => {
+  await waitFor(() => expect(kept()).toBe(true), { timeout: 20_000 });
+  await untilSettled();
+  await at(path);
 };
 
 /**
@@ -200,7 +202,7 @@ describe("a write that ends after the person has gone leaves them where they wen
         await at("/settings");
       }
       answer();
-      await written(moved, "/settings");
+      await written("/settings", () => mockState().weather.dayStart === 5);
     });
 
     test(`the weather's place, chosen: ${what}`, async () => {
@@ -211,6 +213,7 @@ describe("a write that ends after the person has gone leaves them where they wen
         await screen.findByRole("combobox", { name: m.weather_region_search() }),
         "마포",
       );
+      const before = mockState().weather.homeRegion;
       const answer = serverHolds();
       await user.click(await screen.findByRole("option", { name: /마포구/ }));
       if (moved) {
@@ -218,7 +221,7 @@ describe("a write that ends after the person has gone leaves them where they wen
         await at("/settings/weather");
       }
       answer();
-      await written(moved, "/settings/weather");
+      await written("/settings/weather", () => mockState().weather.homeRegion !== before);
     });
 
     test(`the last to-do in hand, put on a day: ${what}`, async () => {
@@ -246,7 +249,11 @@ describe("a write that ends after the person has gone leaves them where they wen
       await put();
       if (moved) await act(() => router.navigate({ ...placeAddress([third.id]), replace: true }));
       storeAnswers(store);
-      await written(moved, moved ? "/someday/place" : "/someday");
+      await written(moved ? "/someday/place" : "/someday", () =>
+        mockState().items.some(
+          (item) => item.title === second.title && item.placement.kind !== "someday",
+        ),
+      );
     });
 
     test(`a routine added in the column: ${moved ? "another name typed meanwhile has its own form" : what}`, async () => {
@@ -260,7 +267,9 @@ describe("a write that ends after the person has gone leaves them where they wen
       await user.click(form.getByRole("button", { name: m.common_add() }));
       if (moved) await user.type(line, "걷기{Enter}");
       storeAnswers(store);
-      await written(moved, moved ? "/someday/routines/new" : "/someday");
+      await written(moved ? "/someday/routines/new" : "/someday", () =>
+        mockState().routine.routines.some((routine) => routine.name === "산책"),
+      );
       if (moved) {
         const name = within(column(m.routine_add())).getByRole("textbox", {
           name: m.routine_name_label(),

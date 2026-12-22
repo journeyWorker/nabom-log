@@ -55,6 +55,15 @@ describe("an alert's buttons go under its words where the column cannot keep bot
     }
   }, 60_000);
 
+  test("on a phone 384 or 402 wide the failed photo's words are not squeezed beside its two buttons", async () => {
+    // the day's column is the window less 16px on each side
+    for (const window of [384, 402]) {
+      const found = await placed(await open(window), "compact", window - 32);
+      expect(found).toMatchObject({ buttons: "under", whole: true });
+      expect(found.words).toBeGreaterThan(280);
+    }
+  }, 60_000);
+
   test("a window from 640px does not keep the buttons beside words in a narrow box", async () => {
     const tab = await open(900);
     // 208px: the notice under the album's add button

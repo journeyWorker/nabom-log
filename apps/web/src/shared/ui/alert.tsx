@@ -38,12 +38,14 @@ const SOFT =
  * (`children`), and what can be done (`action`: one or two 44px buttons), which stands beside the words from 640px and
  * under them on a phone. Every band, question, notice and failed read of the app is this card: the same grammar.
  *
- * `action` stays beside the words on a phone too when it is `compact` (one row of 64px or so: a picture, one sentence and
- * its buttons, for a question that stands over a screen and should take as little of it as it can).
+ * `action` stays beside the words on a phone too, where the column has room for it, when it is `compact` (one row of 64px
+ * or so: a picture, one sentence and its buttons, for a question that stands over a screen and should take as little of it
+ * as it can).
  *
  * The words are never squeezed for the buttons: where the column the card stands in (not the window) cannot keep 9rem
- * for the mark and the words beside them, the buttons stand under the words, at the end of their row. The 9rem is of the
- * two together, so a picture that has not loaded yet does not decide where the buttons are (D40).
+ * for the mark and the words beside them (13rem for a title with a sentence under it, which is more to read), the buttons
+ * stand under the words, at the end of their row. The width is of the two together, so a picture that has not loaded yet
+ * does not decide where the buttons are (D40).
  *
  * It has no entrance of its own: a card that comes because the person did something opens in its place (the caller's
  * `Collapse`); one that comes on its own (a late read, the connection) is not drawn in the flow at all (D40). `role`:
@@ -85,7 +87,8 @@ export function Alert({
       {/* the mark and the words are one item of the row: the buttons go under both, never under the mark alone */}
       <div
         className={cn(
-          "flex min-w-0 flex-[1_1_9rem] gap-3",
+          "flex min-w-0 gap-3",
+          title !== undefined && children !== undefined ? "flex-[1_1_13rem]" : "flex-[1_1_9rem]",
           compact ? "items-center" : "items-start",
         )}
       >

@@ -6,7 +6,9 @@
     { "package": "workbox-core", "from": "workbox-build" },
     { "package": "workbox-precaching", "from": "workbox-build" },
     { "package": "workbox-routing", "from": "workbox-build" },
-    { "package": "workbox-strategies", "from": "workbox-build" }
+    { "package": "workbox-strategies", "from": "workbox-build" },
+    { "package": "workbox-build" },
+    { "package": "@trickfilm400/rollup-plugin-off-main-thread", "from": "workbox-build" }
   ],
   "written": [
     {

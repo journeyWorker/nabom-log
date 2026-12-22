@@ -69,7 +69,10 @@ const holds: Record<"webProd" | "webDev" | "workerProd" | "workerDev", ReadonlyA
 };
 
 beforeAll(() => {
-  const { VITE_QA_LOGIN: _qa, ...env } = process.env;
+  // a deploy builds with no NODE_ENV of its own, which is production. Vitest hands its children NODE_ENV=test, under which
+  // a build keeps the development-only code (the mock server among it): not what is shipped
+  const { VITE_QA_LOGIN: _qa, ...inherited } = process.env;
+  const env = { ...inherited, NODE_ENV: "production" };
   buildWeb(tree.web.prod, env);
   buildWeb(tree.web.dev, { ...env, VITE_QA_LOGIN: "1" });
   holds.webProd = found(tree.web.prod);

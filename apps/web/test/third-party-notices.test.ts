@@ -14,7 +14,7 @@ afterAll(() => {
 const dependency = (
   name: string,
   licenceFile: boolean,
-  manifest: Record<string, string | undefined> = {},
+  manifest: Record<string, unknown> = {},
 ): Record<string, string> => ({
   [`node_modules/${name}/package.json`]: JSON.stringify({
     name,
@@ -116,5 +116,15 @@ describe("the third-party notices of a web build", () => {
     });
     await expect(failed).rejects.toThrow(/unlicensed@1\.0\.0: no licence identifier/);
     await expect(failed).rejects.toThrow(/unsourced@1\.0\.0: no source URL/);
+  });
+
+  it("stop the build for a package whose code ships and that has no notice", async () => {
+    // a private package is one the scan leaves out without a word
+    await expect(
+      built({
+        "main.js": `import hidden from "hidden"; console.log(hidden);`,
+        ...dependency("hidden", true, { private: true }),
+      }),
+    ).rejects.toThrow(/hidden@1\.0\.0: its code ships and it has no notice/);
   });
 });

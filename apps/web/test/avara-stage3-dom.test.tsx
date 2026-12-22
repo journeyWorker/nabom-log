@@ -148,6 +148,23 @@ describe("app.design.81: a day's pile opens its photos large, and a slide or ‹
     expect(screen.queryByRole("button", { name: m.record_photo_prev() })).toBeNull();
     expect(single.textContent).not.toContain(m.record_photo_position({ n: 1, total: 1 }));
   }, 30_000);
+
+  test("app.design.81: a press on a pile brings the viewer in, the first time for each day, not in one frame", async () => {
+    withDays();
+    const { user } = await openApp(`/album?m=${MONTH}`);
+    for (const day of [THREE, ONE]) {
+      await user.click(
+        await screen.findByRole("button", {
+          name: m.growth_moments_photos({ date: formatShortWeekday(day) }),
+        }),
+      );
+      const viewer = await screen.findByRole("dialog", { name: m.record_photo_viewer() });
+      expect(viewer.classList).not.toContain("animate-none");
+      expect(viewer.classList).toContain("data-[state=open]:animate-in");
+      await user.click(within(viewer).getByRole("button", { name: m.common_close() }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    }
+  }, 30_000);
 });
 
 const FIVE = `${MONTH}-24`;

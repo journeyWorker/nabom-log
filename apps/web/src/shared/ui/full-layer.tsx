@@ -16,8 +16,9 @@ import { useFocusReturn } from "./focus-return.ts";
  * It is as tall as what the person sees (VisualViewport: iOS Safari leaves a layer fixed to the foot behind the soft
  * keyboard). It stands above the tab bar (`z-35`) and under a page (`z-40`, `PageShell`) unless it is `above`, opened from
  * a page (a photo large over the look back). It comes in from the right in 200ms ease-out and leaves to the right in
- * 150ms ease-in (Radix's `data-state` with `tw-animate-css`), at once when motion is reduced. A layer that is open when
- * it is drawn (a reload, back from a page) is simply there.
+ * 150ms ease-in (Radix's `data-state` with `tw-animate-css`), faded when motion is reduced. A layer that is open when
+ * it is drawn (a reload, back from a page) is simply there, so a caller that mounts its layer because of a press draws it
+ * closed first.
  */
 export function FullLayer({
   open,

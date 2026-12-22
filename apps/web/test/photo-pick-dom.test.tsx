@@ -300,6 +300,12 @@ test("app.photo.08: all selected photos reach the server before the first respon
   );
 });
 
+/** What the tile of each photo that has not gone up says now, in their order. */
+const tileWords = (): ReadonlyArray<string | null> =>
+  [...document.querySelectorAll("[data-slot=photo-sending] [data-fade-active]")].map(
+    (face) => face.textContent,
+  );
+
 test("app.photo.09: a failed photo leaves its peers attached and only it is sent again", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
   const takes: string[] = [];
@@ -347,11 +353,35 @@ test("app.photo.09: a photo that failed says on its tile that it did not go up w
         }),
       );
     });
-    expect(await screen.findByText(m.record_photo_not_up())).toBeTruthy();
-    expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+    // each tile's own words now, not those of a face that is leaving
+    await waitFor(() =>
+      expect(tileWords()).toEqual([
+        m.record_photo_not_up(),
+        expect.stringContaining(m.record_photo_uploading()),
+      ]),
+    );
   } finally {
     release.resolve();
   }
+});
+
+test("app.photo.09: a photo whose files went up and whose attach did not says so, and does not go on turning", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  await pickOnDiary([picture("a.jpg")], () => {
+    acceptPhotoUpload();
+    serverUses(
+      http.post("*/v1/photos/:id/attach", () => new HttpResponse("bad gateway", { status: 500 })),
+    );
+  });
+  expect(await screen.findByText(m.record_photo_upload_failed({ count: 1 }))).toBeTruthy();
+  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_not_up()]));
+});
+
+test("app.photo.10: with no connection a waiting photo stands still and says it goes up when there is one", async () => {
+  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
+  await pickOnDiary([picture("a.jpg")], goOffline);
+  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_goes_later()]));
+  expect(screen.queryByRole("status", { name: m.record_photo_uploading() })).toBeNull();
 });
 
 test("app.photo.10: reopening the app restores waiting photos only for the account that picked them", async () => {

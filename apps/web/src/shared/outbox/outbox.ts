@@ -6,7 +6,7 @@
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
 import { send } from "../api/call.ts";
-import { clearProgress } from "./photo-progress.ts";
+import { clearProgress, clearUploadFailed } from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
 import { uuidv7 } from "../lib/ids.ts";
 import { telemetry } from "../telemetry/index.ts";
@@ -23,7 +23,7 @@ import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, noteWaiting } from "./hooks.ts";
 import { keepWithin } from "./keep-within.ts";
-import { transferPhoto } from "./photo-transfer.ts";
+import { notePhotoStopped, transferPhoto } from "./photo-transfer.ts";
 import { photoBytes, type PhotoFiles } from "./photos.ts";
 import type { AppliedWrite } from "./settling.ts";
 
@@ -283,6 +283,13 @@ const answered = async <Answer>(owner: string, asked: Promise<Answer>): Promise<
   }
 };
 
+/** The row waits no more (it was applied, or set apart): a photo it held has no failure left to tell of. */
+const left = (row: OutboxRow): void => {
+  const photo = photoIdOf(row);
+  if (photo !== undefined) clearUploadFailed(photo);
+  noteLeft(row);
+};
+
 /**
  * Sets a row apart as refused, once: another window may have sent or refused it meanwhile (a lock taken from this one, a
  * browser without locks), so it is refused by whoever finds it still here. True when this call moved it.
@@ -297,7 +304,7 @@ const setApart = async (store: NabomDb, row: OutboxRow, refusal: Refusal): Promi
       return true;
     }),
   );
-  noteLeft(row);
+  left(row);
   return moved;
 };
 
@@ -361,7 +368,7 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
               if (photo !== undefined) await store.photos.delete(photo.id);
             }),
           );
-          noteLeft(row);
+          left(row);
         } catch (error) {
           if (error instanceof ApiError) {
             if (endsSession(error.code)) return "signed-out";
@@ -373,6 +380,7 @@ const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
           }
           if (error instanceof NetworkError || error instanceof ApiError) {
             if (photo === undefined) return "unreachable";
+            notePhotoStopped(photo.id, error);
             retryPhotos = true;
             continue;
           }

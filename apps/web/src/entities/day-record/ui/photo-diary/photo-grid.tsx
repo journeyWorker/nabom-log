@@ -3,7 +3,8 @@ import type { AddPhotos } from "../../model/use-add-photos.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { usePhotoProgress, useUploadsFailing } from "~/shared/outbox/index.ts";
-import { IconAlert } from "~/shared/ui/art/index.ts";
+import { useOnline } from "~/shared/lib/window/index.ts";
+import { IconAlert, IconWifiOff } from "~/shared/ui/art/index.ts";
 import { Pressable, ProgressRing, Spinner } from "~/shared/ui/index.ts";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { PhotoAddTile } from "./photo-add-tile.tsx";
@@ -14,21 +15,24 @@ const TILE = "relative aspect-square w-full overflow-hidden rounded-chip";
  * The mark over a photo that has not gone up, Avara's `upload` item on the photo's own tile: it waits its turn (a turning
  * mark), then a ring of Avara's `progress` (circular) fills as its files go, with the percent under it; the value is the
  * one the sending has (D83), not one made up to look busy. The bytes take it to 95% and the ring stands there while the
- * server keeps the photo; the mark is gone at once when it has. A photo whose upload failed says that it did not go up
- * until it is being sent again: nothing turns on it while nothing is on its way.
+ * server keeps the photo; the mark is gone at once when it has. Nothing turns while nothing is on its way: with no
+ * connection the mark stands still and says the photo goes up when there is one, and a photo whose upload failed says
+ * that it did not go up until it is sent again.
  */
 function Sending({ id }: { readonly id: string }) {
   const progress = usePhotoProgress(id);
   const failing = useUploadsFailing([id]).length > 0;
+  const online = useOnline();
   const percent = progress === undefined ? undefined : Math.round(progress * 100);
-  const failed = percent === undefined && failing;
+  const still =
+    percent !== undefined ? undefined : !online ? "offline" : failing ? "failed" : undefined;
   return (
     <span data-slot="photo-sending" className="absolute inset-0 bg-background/40">
-      <Fade inline face={failed ? "failed" : "sending"} className="size-full [&>span]:size-full">
+      <Fade inline face={still ?? "sending"} className="size-full [&>span]:size-full">
         <span className="flex size-full flex-col items-center justify-center gap-1">
-          {failed ? (
+          {still !== undefined ? (
             <span className="rounded-full bg-background/85 p-0.5 text-foreground">
-              <IconAlert size={20} />
+              {still === "offline" ? <IconWifiOff size={20} /> : <IconAlert size={20} />}
             </span>
           ) : percent === undefined ? (
             <Spinner aria-label={m.record_photo_uploading()} className="size-6 text-foreground" />
@@ -44,11 +48,13 @@ function Sending({ id }: { readonly id: string }) {
             aria-hidden
             className="tabular rounded-full bg-background/85 px-2 py-0.5 text-caption text-foreground"
           >
-            {failed
-              ? m.record_photo_not_up()
-              : percent === undefined
-                ? m.record_photo_uploading()
-                : m.record_photo_percent({ percent })}
+            {still === "offline"
+              ? m.record_photo_goes_later()
+              : still === "failed"
+                ? m.record_photo_not_up()
+                : percent === undefined
+                  ? m.record_photo_uploading()
+                  : m.record_photo_percent({ percent })}
           </span>
         </span>
       </Fade>

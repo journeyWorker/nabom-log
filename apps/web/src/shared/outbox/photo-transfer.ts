@@ -6,14 +6,24 @@ import { reportPhotoFailure } from "../telemetry/index.ts";
 import { openStoreOf, type PhotoRow } from "./db.ts";
 import {
   clearProgress,
-  clearUploadFailed,
   noteProgress,
   noteUploadFailed,
+  noteUploadRefused,
 } from "./photo-progress.ts";
 import { photoBlob } from "./photos.ts";
 
 // Keep the ring shy of full until the server has also applied the attach.
 const BYTES_SHARE = 0.95;
+
+/** The photo is not on its way any more, whether its files or its attach stopped: its tile says so. With no connection it only waits, and the tile reads that from the browser. */
+export const notePhotoStopped = (id: string, error: unknown): void => {
+  clearProgress(id);
+  if (
+    error instanceof NetworkError ? navigator.onLine : error instanceof ApiError && error.retryable
+  )
+    noteUploadFailed(id);
+  else if (!(error instanceof NetworkError)) noteUploadRefused(id);
+};
 
 export const transferPhoto = async (photo: PhotoRow): Promise<void> => {
   noteProgress(photo.id, 0);
@@ -29,18 +39,11 @@ export const transferPhoto = async (photo: PhotoRow): Promise<void> => {
       undefined,
       () => openStoreOf(photo.owner) !== undefined,
     );
-    clearUploadFailed(photo.id);
   } catch (error) {
-    // it is not being sent any more, though the photos sent beside it may still be
-    clearProgress(photo.id);
     if (openStoreOf(photo.owner) === undefined) throw error;
     reportPhotoFailure(error);
-    if (
-      (error instanceof ApiError && error.retryable) ||
-      (error instanceof NetworkError && navigator.onLine)
-    ) {
-      noteUploadFailed(photo.id);
-    }
+    // said now: the photos sent beside it may be on their way for a while yet
+    notePhotoStopped(photo.id, error);
     throw error;
   }
 };

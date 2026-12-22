@@ -23,6 +23,8 @@ export const router = createRouter({
   },
   // the router puts a scroll back at every navigation but on the calendar tab, which stands on the month of its address (`restoresScroll`)
   scrollRestoration: restoresScroll,
+  // from 600px the shell's dialog scrolls inside a panel that stays while the screens in it change (`AppShell`): a screen newly opened there starts at its top
+  scrollToTopSelectors: ['[data-scroll-restoration-id="panel"]'],
   // a screen that threw: the app says so in its own words (`RouteError`), and PostHog hears which error it was
   defaultErrorComponent: RouteError,
   defaultOnCatch: (error) => telemetry.exception(error, { failure: "render" }),

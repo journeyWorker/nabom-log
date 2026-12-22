@@ -104,6 +104,7 @@ export function AppShell() {
           <div className={cx(wide && "pl-rail", tabs.dialog && DIALOG_BACKDROP)}>
             <div
               ref={panel}
+              data-scroll-restoration-id="panel"
               className={cx(panelClass(tabs.fills, tabs.dialog), tabs.dialog && DIALOG_PANEL)}
             >
               {/* the hour the day begins at changed (chosen here or on another device): every screen is drawn for the new today */}

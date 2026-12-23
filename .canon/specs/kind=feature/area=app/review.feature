@@ -287,3 +287,69 @@ Feature: app review
     Given 390×844 창에서 다른 감정을 누른 뒤 새 얼굴의 그림을 기다리는 중이다
     When 기기의 동작 줄이기를 켜고 그 그림이 준비된다
     Then 새 얼굴은 큰 칸 안에 줄어들지 않은 제 크기로 선다
+
+  # canon: {"schema":1,"at":"2026-12-23T04:24:14Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.28
+  Scenario: × 를 빠르게 두 번 눌러도 돌아보기를 연 하루에서 멈춘다
+    Given 12/22 하루에서 돌아보기를 열어 머리에 ×가 있다
+    When ×를 손가락으로 0.12초 간격으로 두 번 눌러 둘째 누름이 하루 화면의 `다음 주` 자리에 닿는다
+    Then 하루 12/22에 머물고 다음 주가 열리지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-23T04:24:42Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:evening-review.F1
+  @app.review.29
+  Scenario: 주 넘기기를 빠르게 여러 번 누르면 누른 만큼 넘어간다
+    Given 돌아보기를 닫고 하루 화면에 있다
+    When `다음 주`를 손가락으로 0.12초 간격으로 세 번 누른다
+    Then 누를 때마다 한 주씩 넘어가 세 주 뒤가 열린다
+
+  # canon: {"schema":1,"at":"2026-12-23T04:25:02Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:evening-review.F1
+  @app.review.30
+  Scenario: 동그라미를 빠르게 이어 누르면 누를 때마다 바뀐다
+    Given 하루에 아직 안 한 계획이 있다
+    When 그 계획의 동그라미를 손가락으로 0.12초 간격으로 두 번 누른다
+    Then 함으로 바뀌었다가 안 함으로 돌아온다
+
+  # canon: {"schema":1,"at":"2026-12-23T04:25:13Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:evening-review.F3
+  @app.review.31
+  Scenario: 감정을 빠르게 이어 누르면 마지막에 누른 감정이 골라진다
+    Given 돌아보기의 감정 단계를 열었다
+    When 감정 하나를 누르고 0.12초 뒤 다른 감정을 누른다
+    Then 마지막에 누른 감정이 골라져 있다
+
+  # canon: {"schema":1,"at":"2026-12-23T04:25:20Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.32
+  Scenario: 닫은 바로 뒤의 키보드와 낭독기 누름은 그대로 눌린다
+    Given 돌아보기의 ×를 손가락으로 눌러 하루로 돌아왔다
+    When 0.12초 뒤 ×가 있던 자리의 `다음 주`를 키보드의 Enter나 낭독기가 보내는 누름으로 누른다
+    Then 거르지 않고 다음 주가 열린다
+
+  # canon: {"schema":1,"at":"2026-12-23T04:25:25Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:happy
+  @flow:evening-review.F1
+  @app.review.33
+  Scenario: 닫은 바로 뒤에 새 화면의 다른 자리를 누르면 바로 눌린다
+    Given 돌아보기를 열어 머리에 ×가 있다
+    When ×를 손가락으로 누르고 0.12초 뒤 새 화면의 다른 자리에 있는 날짜를 누른다
+    Then 전환 중에도 바로 눌려 그 날짜가 열린다

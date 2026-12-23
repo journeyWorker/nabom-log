@@ -65,16 +65,17 @@ export interface Tab {
   readonly throttleCpu: (rate: number) => Promise<void>;
   /** The page has no connection (`navigator.onLine` false, `offline` said) until it is given one back (`online` said). */
   readonly offline: (off: boolean) => Promise<void>;
-  /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. */
+  /** One step of a finger as the touch panel sends it (the page gets touch and pointer events): it goes down, moves, and is lifted. `at` (ms of the machine's clock) is the time the page is told it happened (`event.timeStamp`), whenever it is sent. */
   readonly touch: (
     type: "touchStart" | "touchMove" | "touchEnd",
     x: number,
     y: number,
+    at?: number,
   ) => Promise<void>;
   /** A key pressed and let go, as the keyboard sends it (`Tab`, `Escape`, `Enter`): the browser does what the key does (Tab moves the focus, Enter presses the button that has it). */
   readonly key: (key: "Tab" | "Escape" | "Enter") => Promise<void>;
-  /** A press of the mouse's main button at `x`, `y` (CSS pixels of the window): down, then up. */
-  readonly click: (x: number, y: number) => Promise<void>;
+  /** A press of the mouse's main button at `x`, `y` (CSS pixels of the window): down, then up. `at`: as `touch`'s. */
+  readonly click: (x: number, y: number, at?: number) => Promise<void>;
   /** One step of the mouse with its main button: pressed, moved while it is held, or let go. */
   readonly mouse: (
     type: "mousePressed" | "mouseMoved" | "mouseReleased",
@@ -405,11 +406,15 @@ export const launchBrowser = async (): Promise<Browser> => {
             sessionId,
           );
         },
-        touch: async (type, x, y) => {
+        touch: async (type, x, y, at) => {
           await send("Emulation.setTouchEmulationEnabled", { enabled: true }, sessionId);
           await send(
             "Input.dispatchTouchEvent",
-            { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] },
+            {
+              type,
+              touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }],
+              ...(at === undefined ? {} : { timestamp: at / 1000 }),
+            },
             sessionId,
           );
         },
@@ -431,7 +436,7 @@ export const launchBrowser = async (): Promise<Browser> => {
               sessionId,
             );
         },
-        click: async (x, y) => {
+        click: async (x, y, at) => {
           for (const type of ["mousePressed", "mouseReleased"] as const)
             await send(
               "Input.dispatchMouseEvent",
@@ -442,6 +447,7 @@ export const launchBrowser = async (): Promise<Browser> => {
                 button: "left",
                 buttons: type === "mousePressed" ? 1 : 0,
                 clickCount: 1,
+                ...(at === undefined ? {} : { timestamp: at / 1000 }),
               },
               sessionId,
             );

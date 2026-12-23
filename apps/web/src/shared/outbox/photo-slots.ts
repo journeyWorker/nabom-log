@@ -54,6 +54,8 @@ export interface HeldPlace {
   order?: number | undefined;
   /** The original the store would not take, or that has no row of its own: a second try makes the photo from it. */
   original?: PhotoFileBytes | undefined;
+  /** The store took the place's row: one that is gone from it since was taken off by someone. */
+  written?: boolean | undefined;
   /** The failure the store would not take the mark of. */
   failed?: PhotoSlotFailure | undefined;
 }
@@ -217,7 +219,7 @@ export const keepPlaces = async (
     reportDeviceWriteFailure("photos.slot", error);
     made = rows(count === 0 ? 0 : giveOrders(count, known));
   }
-  for (const row of made) places.set(row.id, { order: row.order });
+  for (const row of made) places.set(row.id, { order: row.order, written: kept });
   const mine = new Set(ids);
   const others = (before: ReadonlyArray<PhotoSlotRow>) => before.filter((row) => !mine.has(row.id));
   if (kept && photoSlotRows.answered(owner)) {
@@ -302,6 +304,8 @@ export const watchPhotoSlots = (owner: string): (() => void) =>
  */
 export const watchOthersPlaces = (owner: string, turnedUp: () => void): (() => void) => {
   const seen = new Set<string>();
+  /* seen marked failed: whichever page picked it, that pick has ended, and another window may try it again */
+  const ended = new Set<string>();
   return photoSlotRows.watch(owner, () => {
     const store = openStoreOf(owner);
     if (store === undefined) return;
@@ -310,9 +314,10 @@ export const watchOthersPlaces = (owner: string, turnedUp: () => void): (() => v
     for (const { id, failed } of photoSlotRows.rowsOf(owner)) {
       if (failed !== undefined) {
         seen.delete(id);
+        ended.add(id);
         continue;
       }
-      if (seen.has(id) || mine.has(id)) continue;
+      if (seen.has(id) || (mine.has(id) && !ended.has(id))) continue;
       seen.add(id);
       others = true;
     }

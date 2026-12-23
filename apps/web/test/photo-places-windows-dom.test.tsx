@@ -11,6 +11,7 @@ import type * as ImageModule from "~/shared/lib/image/index.ts";
 import type * as TelemetryModule from "~/shared/telemetry/index.ts";
 import { useApp, waitFor } from "./support/dom.tsx";
 import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
+import { stripGone } from "./support/photo-pick.ts";
 import { holdLock, installLocks, removeLocks } from "./support/locks.ts";
 import {
   made,
@@ -18,6 +19,7 @@ import {
   openDiary,
   openStoreOfApp,
   pick,
+  press,
   reducingOn,
   startDiary,
   strip,
@@ -370,4 +372,91 @@ test("record.photo.27: a photo kept without a place, said not to have got on, is
   await waitFor(() => expect(onServer()).toEqual(["z"]), PICK_WAIT);
   expect(asked).toEqual(["x", "z"]);
   expect(notices()).toBe(1);
+});
+
+test("record.photo.26: a judging the store never answers does not stop the next one", async () => {
+  installLocks();
+  try {
+    await startDiary();
+    const store = await openStoreOfApp();
+    if (store === undefined) throw new Error("the store is not open");
+    const real = store.transaction.bind(store);
+    let hung = false;
+    // the judging is the one transaction over four tables: the store takes the first and says nothing
+    const spy = vi.spyOn(store, "transaction").mockImplementation(((...asked: unknown[]) => {
+      if (!hung && Array.isArray(asked[1]) && asked[1].length === 4) {
+        hung = true;
+        return new Promise(() => undefined);
+      }
+      return (real as (...each: unknown[]) => unknown)(...asked);
+    }) as typeof store.transaction);
+    onTestFinished(() => spy.mockRestore());
+    await addPlace(FIRST);
+    await waitFor(() => expect(hung).toBe(true), PICK_WAIT);
+    comeToFront();
+    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.26: a closed window's place is judged while another window goes on picking", async () => {
+  installLocks();
+  try {
+    await startDiary();
+    const closed = await holdLock(`nabom-photo-row:${FIRST}`);
+    await holdLock(`nabom-photo-row:${SECOND}`);
+    await addPlace(FIRST);
+    await addPlace(SECOND);
+    await waitFor(() => expect(tiles()).toEqual(["turning", "turning"]), PICK_WAIT);
+    await act(async () => closed.release());
+    await waitFor(() => expect(tiles()).toEqual(["failed", "turning"]), PICK_WAIT);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.27: a place this window picked, tried again in another window that closes, is made here", async () => {
+  installLocks();
+  try {
+    reducing({ b: "other" });
+    await startDiary();
+    takeUploads();
+    pick("b");
+    await strip(1);
+    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+    reducing();
+    const store = await openStoreOfApp();
+    const [slot] = (await store?.photoSlots.toArray()) ?? [];
+    if (slot === undefined) throw new Error("the place was not kept");
+    const { failed: _, ...turning } = slot;
+    const other = await holdLock(`nabom-photo-row:${slot.id}`);
+    await store?.photoSlots.put(turning);
+    await waitFor(() => expect(tiles()).toEqual(["turning"]), PICK_WAIT);
+    await act(async () => other.release());
+    await waitFor(() => expect(onServer()).toEqual(["b"]), PICK_WAIT);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.22: a photo this window holds, erased in another window, does not come back on a second try", async () => {
+  await startDiary();
+  takeUploads();
+  // the device refuses the original and takes the mark on the place: only this page has the photo
+  const originals = refuse("add", "photoIntake");
+  pick("b");
+  const alert = await strip(1);
+  originals.mockRestore();
+  await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+  const store = await openStoreOfApp();
+  // what 지우기 in another window does to the device
+  await store?.photoSlots.clear();
+  await waitFor(() => expect(tiles()).toEqual([]), PICK_WAIT);
+  press(alert, m.record_photo_retry());
+  await stripGone();
+  // a photo picked after the second try goes up after whatever that one sent
+  pick("c");
+  await waitFor(() => expect(onServer()).toContain("c"), PICK_WAIT);
+  expect(onServer()).toEqual(["c"]);
 });

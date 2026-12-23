@@ -12,6 +12,7 @@ import {
   type PhotoFileBytes,
   type PhotoIntakeRow,
   type PhotoSlotFailure,
+  type PhotoSlotRow,
 } from "./db.ts";
 import { keepWithin } from "./keep-within.ts";
 import { enqueueReducedPhoto, photoIdOf } from "./outbox.ts";
@@ -187,6 +188,9 @@ async function stageAgain(
         const kept = (await store.photoIntake.where("id").equals(id).count()) > 0;
         if (!kept) {
           if (place?.original === undefined) return false;
+          // a row the store took and no longer has was erased, or chosen for again, in another window: it stays gone
+          if (place.written === true && (await store.photoSlots.get(id)) === undefined)
+            return false;
           await store.photoIntake.add({ id, input: { ...date, id }, file: place.original });
         }
         const slot = await store.photoSlots.get(id);
@@ -196,7 +200,10 @@ async function stageAgain(
       },
     );
     // done with meanwhile: another window made it, or the person erased it
-    if (!found) return { skipped: true };
+    if (!found) {
+      forgetPlaces(store, owner, [id]);
+      return { skipped: true };
+    }
     if (place !== undefined) {
       delete place.original;
       delete place.failed;
@@ -293,19 +300,29 @@ const unheld = async <Result>(
         return undefined;
       });
 
+/* the rows this page is waiting on, each once however often a resume finds it held */
+const awaited = new Set<string>();
+
 /**
- * Calls `again` once every one of `rows` is let go. A window that has just been closed may still hold its locks when the
- * one beside it comes to the front; they go together, so what it left is judged, and said, at once.
+ * Calls `again` as each of `rows` is let go, so what a closed window left does not wait for a pick that goes on. A window
+ * that has just been closed may still hold its locks when the one beside it comes to the front; they go together, so the
+ * first look finds all of them free and says them at once.
  */
 const whenLetGo = (rows: ReadonlyArray<string>, signal: AbortSignal, again: () => void): void => {
-  if (rows.length === 0) return;
-  void Promise.all(
-    rows.map((id) => navigator.locks.request(rowLock(id), { signal }, () => undefined)),
-  ).then(
-    again,
-    // failure-policy: the wait ends with the person's scope, and nobody is left to look for
-    () => undefined,
-  );
+  for (const id of rows) {
+    if (awaited.has(id)) continue;
+    awaited.add(id);
+    void navigator.locks
+      .request(rowLock(id), { signal }, () => undefined)
+      .then(
+        () => {
+          awaited.delete(id);
+          again();
+        },
+        // failure-policy: the wait ends with the person's scope, and nobody is left to look for
+        () => void awaited.delete(id),
+      );
+  }
 };
 
 /**
@@ -326,11 +343,18 @@ const leftToPage = (store: NabomDb, id: string): boolean => {
  * under its own lock, so this waits for no reducer.
  */
 async function judgePlaces(stage: Stage, outcome: Outcome): Promise<void> {
-  const { store, owner, signal } = stage;
+  const { store, owner, within, signal } = stage;
   if (!current(store, owner, signal)) return;
-  await store.transaction(
-    "rw",
-    [store.photoSlots, store.outbox, store.photos, store.photoIntake],
+  // a store that does not answer ends this judging, so the ones waiting their turn are made
+  const places = await keepWithin(
+    owner,
+    within,
+    (keep) =>
+      store.transaction(
+        "rw",
+        [store.photoSlots, store.outbox, store.photos, store.photoIntake],
+        keep,
+      ),
     async () => {
       const [slots, waiting, photos, originals] = await Promise.all([
         store.photoSlots.toArray(),
@@ -344,24 +368,28 @@ async function judgePlaces(stage: Stage, outcome: Outcome): Promise<void> {
         if (id !== undefined) going.add(id);
       }
       const left = new Set<string>(originals);
-      await store.photoSlots.bulkDelete(
-        slots
-          .filter((slot) => going.has(slot.id) || (slot.original && !left.has(slot.id)))
-          .map((slot) => slot.id),
-      );
+      const done = (slot: PhotoSlotRow): boolean =>
+        going.has(slot.id) || (slot.original && !left.has(slot.id));
+      await store.photoSlots.bulkDelete(slots.filter(done).map((slot) => slot.id));
+      return slots.filter((slot) => !done(slot));
     },
   );
-  for (const { id, original, failed } of await store.photoSlots.toArray()) {
+  for (const { id, original, failed } of places) {
     if (!current(store, owner, signal)) return;
     // nothing to judge, and a lock held on it here would make another window's resume pass its original over
     if (original || failed !== undefined || leftToPage(store, id)) continue;
     const lost = await unheld(stage, id, () =>
-      store.transaction("rw", store.photoSlots, async () => {
-        const slot = await store.photoSlots.get(id);
-        if (slot === undefined || slot.original || slot.failed !== undefined) return undefined;
-        await store.photoSlots.put({ ...slot, failed: "read" });
-        return slot;
-      }),
+      keepWithin(
+        owner,
+        within,
+        (keep) => store.transaction("rw", store.photoSlots, keep),
+        async () => {
+          const slot = await store.photoSlots.get(id);
+          if (slot === undefined || slot.original || slot.failed !== undefined) return undefined;
+          await store.photoSlots.put({ ...slot, failed: "read" });
+          return slot;
+        },
+      ),
     );
     if (lost === undefined) continue;
     reportPhotoFailure(

@@ -203,6 +203,18 @@ describe("app.day.27: a band after a fade still keeps the hour in place", () => 
           return { width: wide - top, height: scroll.scrollTop - wide, grew: band.offsetHeight - height };
         })()`);
         expect(movement).toEqual({ width: 0, height: 32, grew: 32 });
+        /* the face that left detached after this band was attached: the line over the axis still knows its band, which it
+         * says once the band has gone by and not while it is seen */
+        const scrollTo = (top: string) =>
+          tab.evaluate(
+            `(() => { const band = ${band}; const scroll = band.closest('[data-slot=day-scroll]'); scroll.scrollTop = ${top}; scroll.dispatchEvent(new Event('scroll')); })()`,
+          );
+        await scrollTo("0");
+        await untilTrue(tab, `document.querySelector("[data-slot=passed-line]") === null`);
+        await scrollTo(
+          "Math.ceil(band.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top + scroll.scrollTop)",
+        );
+        await untilTrue(tab, `document.querySelector("[data-slot=passed-line]") !== null`);
       } finally {
         await lab.fresh();
       }

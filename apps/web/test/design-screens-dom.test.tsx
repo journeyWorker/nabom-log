@@ -13,7 +13,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, partsOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { AppBar, Button, IconButton, Item, Pressable } from "~/shared/ui/index.ts";
-import { screen, useApp } from "./support/dom.tsx";
+import { goOffline, screen, useApp } from "./support/dom.tsx";
 import {
   SCREENS,
   filledGreen,
@@ -21,6 +21,7 @@ import {
   openScreen,
   openSignedOut,
 } from "./support/design-screens.tsx";
+import { slotButton } from "./support/status.ts";
 
 useApp();
 
@@ -117,6 +118,11 @@ describe("app.design.01: the head of every screen is a fixed, square bar with a 
             `under 44px: ${press.tagName} ${press.textContent?.trim() || press.getAttribute("aria-label")}: ${press.getAttribute("class")}`,
           );
     }
+    // the status slot holds a press only while there is a status, which no screen above has
+    goOffline();
+    await openScreen("/settings");
+    const status = await slotButton(m.sync_offline());
+    if (!tall(status)) wrong.push(`the status slot: under 44px: ${status.getAttribute("class")}`);
     expect(wrong).toEqual([]);
   });
 });

@@ -3,10 +3,12 @@
  * The 할 일 tab as a person uses it: to-dos written one after another on the last line with no day asked, a to-do
  * checked into today, an event written from the tab, and a routine added from the 루틴 group.
  */
+import { http } from "msw";
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { addDays, todayOf, weekdayShortLabel } from "~/shared/lib/dates.ts";
+import { ok } from "../mocks/envelope.ts";
 import {
   device,
   mockState,
@@ -16,6 +18,7 @@ import {
   goTo,
   serverIs,
   serverTakesTime,
+  serverUses,
   theDay,
   untilSettled,
   isDisabled,
@@ -358,11 +361,13 @@ describe("a to-do done where it is (D69)", () => {
 });
 
 describe("다가오는 날 group, 이벤트 적기 and the lines that write", () => {
-  const manyEvents = (): void => {
+  const manyEvents = (
+    titles: ReadonlyArray<string> = ["가을 소풍", "나들이", "다과회", "라면 파티", "마라톤"],
+  ): void => {
     serverIs({
       empty: true,
       seed: (state) => {
-        ["가을 소풍", "나들이", "다과회", "라면 파티", "마라톤"].forEach((title, at) => {
+        titles.forEach((title, at) => {
           const id = newId("itm");
           state.items.push({
             id,
@@ -397,8 +402,17 @@ describe("다가오는 날 group, 이벤트 적기 and the lines that write", ()
   });
 
   test("app.todo.39: the same job is one line: no 이벤트 적기 pill and no 루틴 추가 button, only the lines at the end, and the routine line stops at 8", async () => {
+    // three days that are coming, and no red day, which would be one more: nothing to see all of (app.todo.38)
+    serverUses(
+      http.all("*/v1/holidays", ({ request }) =>
+        request.method === "QUERY" ? ok({ items: [] }) : undefined,
+      ),
+    );
+    manyEvents(["가을 소풍", "나들이", "다과회"]);
     await openApp("/someday");
     const routine = await screen.findByRole("textbox", { name: m.someday_routine_line() });
+    await screen.findByRole("button", { name: m.someday_event_open({ title: "다과회" }) });
+    expect(screen.queryByRole("button", { name: m.someday_events_all() })).toBeNull();
     expect(screen.queryByRole("button", { name: m.someday_write_event() })).toBeNull();
     expect(screen.queryByRole("button", { name: m.routine_add() })).toBeNull();
     expect(screen.getByRole("textbox", { name: m.someday_event_line() })).toBeDefined();

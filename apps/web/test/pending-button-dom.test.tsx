@@ -37,7 +37,7 @@ const writesTo = (path: RegExp): ReadonlyArray<string> =>
   requestsSent().filter((request) => !/^(GET|QUERY) /.test(request) && path.test(request));
 
 describe("a press that is waited for goes to the server once", () => {
-  test("a key made twice in one pass (two Enters) is one key", async () => {
+  test("app.design.22: a key made twice in one pass (two Enters) is one key, and its name is locked while it waits", async () => {
     const { user } = await openApp("/settings/tokens/new");
     const name = await screen.findByRole("textbox", { name: m.tokens_form_name() });
     await user.type(name, "한 번만");
@@ -49,6 +49,9 @@ describe("a press that is waited for goes to the server once", () => {
       fireEvent.submit(form);
       fireEvent.submit(form);
     });
+    await waitFor(() => expect(form.getAttribute("aria-busy")).toBe("true"));
+    expect((name as HTMLInputElement).readOnly).toBe(true);
+    expect((name as HTMLInputElement).value).toBe("한 번만");
     await screen.findByText(m.tokens_issued_title());
     expect(writesTo(/\/v1\/tokens$/)).toHaveLength(1);
     expect(mockState().account.tokens.filter((token) => token.name === "한 번만")).toHaveLength(1);

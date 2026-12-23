@@ -80,8 +80,8 @@ test("account.qa-run.05 — the seed reports the registered addresses and fills 
   ).toBe(true);
   const series = await items(a, "/v1/plan-series");
   expect(series.map((each) => each.title).toSorted((a, b) => a.localeCompare(b))).toEqual([
-    "정기 점검",
     "관리비 이체 하기",
+    "정기 점검",
   ]);
   const someday = await items(a, "/v1/plan-items", { placement: "someday" });
   expect(someday.map((plan) => plan.title)).toContain("자전거 배우기");

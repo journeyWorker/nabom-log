@@ -32,9 +32,9 @@ const standing = (
   way: "nextElementSibling" | "previousElementSibling",
 ): Element | null => (tile?.hasAttribute("inert") === true ? standing(tile[way], way) : tile);
 
-/** The tile's button; its list item while it has none that takes a press (a turning place, a waiting `사진 추가`). */
+/** The tile's button; its list item while it has none (a turning place). */
 const give = (tile: Element | null): void =>
-  (tile?.querySelector<HTMLElement>("button:enabled") ?? (tile as HTMLElement | null))?.focus({
+  (tile?.querySelector<HTMLElement>("button") ?? (tile as HTMLElement | null))?.focus({
     preventScroll: true,
   });
 

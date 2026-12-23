@@ -79,6 +79,14 @@ export const refusedRowsOf = (owner: string): ReadonlyArray<RejectedRow> => refu
 /** The photos whose files wait on the device as far as the screens hold them now. */
 export const pickedRowsOf = (owner: string): ReadonlyArray<PhotoMeta> => picked.rowsOf(owner);
 
+/** The store has said what waits, what was refused and which photos wait: a write in none of them is not on the device. */
+export const deviceRowsAnswered = (owner: string): boolean =>
+  waiting.answered(owner) && refused.answered(owner) && picked.answered(owner);
+
+/** `listener` is told as the writes that wait change, by this window or another. Returns the way to stop. */
+export const watchWaitingRows = (owner: string, listener: () => void): (() => void) =>
+  waiting.watch(owner, listener);
+
 /** A write was put on the device: the screens that draw the waiting writes draw it now, not when the store has been asked again. */
 export const noteWaiting = (row: OutboxRow): void =>
   waiting.change(row.owner, (rows) =>

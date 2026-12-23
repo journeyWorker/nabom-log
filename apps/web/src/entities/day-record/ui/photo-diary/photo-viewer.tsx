@@ -53,6 +53,7 @@ export function PhotoViewer({
   readonly above?: boolean;
 }) {
   const add = useAddPhotos(date);
+  const reducing = add.reducing > 0 ? m.record_photo_reducing() : undefined;
   const count = Math.max(photos.length, total);
   const at =
     openId?.startsWith(SLOT) === true
@@ -115,6 +116,10 @@ export function PhotoViewer({
             </Button>
           )}
           <PhotoAddControl date={date} add={add} className="w-28" />
+          {/* this layer has no status cell, so the making small of a pick is read here */}
+          <span role="status" aria-label={reducing} className="sr-only">
+            {reducing}
+          </span>
         </>
       }
       renderImage={(each) => picture(each, "image")}

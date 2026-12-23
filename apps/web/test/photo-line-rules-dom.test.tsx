@@ -4,10 +4,17 @@
  * what the server is sent, and that no other photo or record is lost or held up by it.
  */
 import { http, HttpResponse } from "msw";
-import { describe, expect, test } from "vite-plus/test";
-import { failure } from "../mocks/envelope.ts";
+import { describe, expect, onTestFinished, test, vi } from "vite-plus/test";
+import { failure, ok } from "../mocks/envelope.ts";
 import { newId } from "~/shared/lib/ids.ts";
-import { forgetSentRequests, requestsSent, serverIs, serverUses, useApp } from "./support/dom.tsx";
+import {
+  forgetSentRequests,
+  mockState,
+  requestsSent,
+  serverIs,
+  serverUses,
+  useApp,
+} from "./support/dom.tsx";
 import {
   attachRow,
   launch,
@@ -20,6 +27,7 @@ import {
   today,
   WITHIN,
 } from "./support/photo-line.ts";
+import { photoIdIn } from "./support/photo-pick.ts";
 
 useApp();
 
@@ -255,6 +263,52 @@ describe("record.photo-status.35: a photo that cannot go now holds up only itsel
     expect(await flush()).toBe("idle");
     expect(onServer()).toEqual([failing, fresh]);
   });
+
+  test("record.photo-status.35: with twenty waiting and a server that is down, a try sends the files of three, each try others, and all are on the day in order once it is back", async () => {
+    const { store, flush } = await start();
+    const ids: string[] = [];
+    for (let order = 1; order <= 20; order += 1) ids.push(await onLine(store, order));
+    let sent: string[] = [];
+    let down = new Set(ids);
+    serverUses(
+      http.post("*/v1/photos", async ({ request }) => {
+        const id = photoIdIn(await request.text()) ?? "";
+        sent.push(id);
+        if (down.has(id)) return new HttpResponse("unavailable", { status: 503 });
+        mockState().record.uploads.push(id);
+        return ok({ id });
+      }),
+    );
+    expect(await flush()).toBe("unreachable");
+    expect(sent.toSorted()).toEqual(ids.slice(0, 3).toSorted());
+    sent = [];
+    expect(await flush()).toBe("unreachable");
+    expect(sent.toSorted()).toEqual(ids.slice(3, 6).toSorted());
+
+    // it is these three alone now: they keep none of the others
+    down = new Set(ids.slice(0, 3));
+    expect(await flush()).toBe("unreachable");
+    expect(onServer()).toEqual(ids.slice(3));
+    down = new Set();
+    expect(await flush()).toBe("idle");
+    expect(onServer()).toEqual(ids);
+  });
+});
+
+test("record.photo-status.27: a photo picked here that another window takes off is counted no more with the next one", async () => {
+  const { store, outbox } = await start();
+  onTestFinished(outbox.watchCounted(OWNER));
+  const erased = await onLine(store, 1);
+  const kept = await onLine(store, 2);
+  outbox.goTogether(today, [erased, kept]);
+  await vi.waitFor(() => expect(outbox.waitingRowsOf(OWNER)).toHaveLength(2));
+  // what 지우기 in another window does to the device: nobody tells this one
+  const [row] = await store.outbox.toArray();
+  await store.outbox.delete(row?.seq ?? 0);
+  await vi.waitFor(() => expect(outbox.workOf(today)?.line).toEqual(new Set([kept])));
+  const next = await onLine(store, 3);
+  outbox.goTogether(today, [next]);
+  expect(outbox.workOf(today)?.line).toEqual(new Set([kept, next]));
 });
 
 describe("record.photo-status.39: what a build before this one left of photos taken off before they went up", () => {

@@ -24,21 +24,24 @@ const UI_TIMEOUT_MS = 20_000;
 const buttons = (scope: string, label: string): string =>
   `Array.from(document.querySelectorAll(${JSON.stringify(`${scope} button`)})).find((button) => !button.closest('[inert]') && (button.getAttribute('aria-label') ?? button.textContent.trim()) === ${JSON.stringify(label)})`;
 
+/** It takes a press: a button that waits is `aria-disabled` and keeps the focus, the others are `disabled`. */
+const ready = (target: string): string => `!${target}.matches(':disabled, [aria-disabled=true]')`;
+
 const press = async (tab: Tab, scope: string, label: string) => {
   const target = buttons(scope, label);
-  await untilTrue(tab, `${target} !== undefined && !${target}.disabled`, UI_TIMEOUT_MS);
+  await untilTrue(tab, `${target} !== undefined && ${ready(target)}`, UI_TIMEOUT_MS);
   await tab.evaluate(`${target}.click()`);
 };
 
 const upload = async (tab: Tab, scope: string) => {
   const target = buttons(scope, "사진 추가");
-  await untilTrue(tab, `${target} !== undefined && !${target}.disabled`, UI_TIMEOUT_MS);
+  await untilTrue(tab, `${target} !== undefined && ${ready(target)}`, UI_TIMEOUT_MS);
   const attaches =
     "performance.getEntriesByType('resource').filter((entry) => entry.name.includes('/v1/photos/') && entry.name.endsWith('/attach')).length";
   await tab.evaluate("performance.clearResourceTimings()");
   await tab.evaluate(`(async () => {
     const button = ${target};
-    if (button.disabled) throw new Error('photo chooser is disabled');
+    if (!(${ready("button")})) throw new Error('photo chooser is disabled');
     const input = button.nextElementSibling;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 192;

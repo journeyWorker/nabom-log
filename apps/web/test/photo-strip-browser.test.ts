@@ -1,13 +1,15 @@
 /**
  * The status cell of a day's photos in a real Chrome over the mock server: whatever it says, what stands under the
  * photos stays where it is (D40), on the day's screen and in the look back, at the base text and at 150%, with no word
- * cut. And a small picture fades in without moving its tile.
+ * cut; the album's cards and the lines of `반영하지 못한 기록` keep their heights and places in every state. And a small
+ * picture fades in without moving its tile.
  */
 import { afterAll, beforeAll, describe, expect, onTestFinished, test } from "vite-plus/test";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { storeNameOf } from "~/shared/outbox/db.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import type { Tab } from "./support/browser.ts";
+import { clockShim } from "./support/test-clock.ts";
 
 let lab: DayLab;
 beforeAll(async () => {
@@ -146,6 +148,128 @@ const walk = async (
   expect(await tab.evaluate<number>(top)).toBe(at);
 };
 
+/** Resolves once the person's store on the device has a row in `table`: asked again at each frame. */
+const untilStored = (table: string) => `(async () => {
+  const count = () => {
+    const { promise, resolve, reject } = Promise.withResolvers();
+    const open = indexedDB.open(${JSON.stringify(STORE)});
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const rows = db.transaction(${JSON.stringify(table)}).objectStore(${JSON.stringify(table)}).count();
+      rows.onsuccess = () => { db.close(); resolve(rows.result); };
+      rows.onerror = () => { db.close(); reject(rows.error); };
+    };
+    return promise;
+  };
+  const end = Date.now() + 10000;
+  while ((await count()) === 0) {
+    if (Date.now() > end) throw new Error("no row in ${table}");
+    await new Promise(requestAnimationFrame);
+  }
+})()`;
+
+/** Holds the files being sent until `nabomSend()`: a photo stays `올리는 중` meanwhile. */
+const HOLD_UPLOADS = `(() => { const send = XMLHttpRequest.prototype.send; const { promise, resolve } = Promise.withResolvers(); XMLHttpRequest.prototype.send = function (body) { promise.then(() => send.call(this, body)); }; window.nabomSend = () => { XMLHttpRequest.prototype.send = send; resolve(); }; })()`;
+/** What the mock server does from here on (`mocks/scenario.ts`). */
+const serverDoes = (scenario: "default" | "offline" | "reject") =>
+  `localStorage.setItem("nabom.mock.scenario", "${scenario}")`;
+const BACK_ONLINE = 'window.dispatchEvent(new Event("online"))';
+const goTo = (path: string) => `history.pushState(null, "", "${path}")`;
+
+const CARDS = "[data-slot=moment-card]";
+const CARD = `${CARDS}:has([data-slot=memories-stack])`;
+const CARD_PICKER = `${CARD} input[type=file][multiple]`;
+const LINES = "[data-line]";
+
+/** Where each of `selector` begins on the page, and how tall it is. */
+const boxes = (tab: Tab, selector: string) =>
+  tab.evaluate<ReadonlyArray<readonly [number, number]>>(
+    `[...document.querySelectorAll(${JSON.stringify(selector)})].map((each) => { const box = each.getBoundingClientRect(); return [box.top + scrollY, box.height]; })`,
+  );
+
+/** Where each of `selector` stands once none of them has moved for ten frames. */
+const atRest = async (tab: Tab, selector: string) => {
+  await tab.evaluate(`(async () => {
+    let last;
+    for (let same = 0; same < 10; ) {
+      await new Promise(requestAnimationFrame);
+      const now = JSON.stringify([...document.querySelectorAll(${JSON.stringify(selector)})].map((each) => each.getBoundingClientRect()));
+      same = now === last ? same + 1 : 0;
+      last = now;
+    }
+  })()`);
+  return boxes(tab, selector);
+};
+
+/** Resolves once what `found` (a JavaScript expression) holds says `words` and its fades are over. */
+const untilSays = (tab: Tab, found: string, words: string) =>
+  untilTrue(
+    tab,
+    `${found}.textContent.includes(${JSON.stringify(words)}) && ${found}.querySelectorAll('[data-fade-leaving]').length === 0`,
+  );
+
+/**
+ * The states of one day's photos on its card of the album, then on the lines of `반영하지 못한 기록`: no card and no line
+ * changes its height or its place.
+ */
+const walkAlbum = async (tab: Tab, large: boolean): Promise<void> => {
+  const cell = `document.querySelector('${CARD} [data-slot=photo-status]')`;
+  // the list's screen is read before the connection goes
+  await tab.evaluate(goTo("/rejected"));
+  await untilTrue(tab, "document.querySelector('[data-slot=moment-card]') === null");
+  await tab.evaluate("history.back()");
+  await untilTrue(tab, `${cell} !== null`);
+  const cards = await atRest(tab, CARDS);
+  const cardStays = async (words: string): Promise<void> => {
+    await untilSays(tab, cell, words);
+    expect({ words, cards: await boxes(tab, CARDS) }).toEqual({ words, cards });
+  };
+
+  await tab.offline(true);
+  await tab.evaluate(pickGood(CARD_PICKER));
+  await cardStays("연결되면 1장 올려요");
+  await tab.evaluate(HOLD_UPLOADS);
+  await tab.offline(false);
+  await cardStays("1장 올리는 중");
+  await tab.evaluate("window.nabomSend()");
+  await cardStays("1장 올렸어요");
+  await tab.evaluate(serverDoes("offline"));
+  await tab.evaluate(pickGood(CARD_PICKER));
+  await cardStays("1장 ›");
+  await tab.evaluate(serverDoes("reject"));
+  await tab.evaluate(BACK_ONLINE);
+  await tab.evaluate(untilStored("rejected"));
+  await cardStays(large ? "1장 ›" : "1장은 못 올렸어요");
+
+  // a second photo waits beside the refused one, and both have their lines
+  await tab.evaluate(serverDoes("default"));
+  await tab.offline(true);
+  await tab.evaluate(pickGood(CARD_PICKER));
+  await untilSays(tab, cell, "연결되면 1장 올려요");
+  await tab.evaluate(goTo("/rejected"));
+  await untilTrue(tab, `document.querySelectorAll('${LINES}').length === 2`);
+  const waiting = `document.querySelector('${LINES}')`;
+  await untilSays(tab, waiting, "연결되면 올려요");
+  const lines = await atRest(tab, LINES);
+  if (!large) expect(lines.map(([, height]) => height)).toEqual([90, 90]);
+  const lineStays = async (words: string): Promise<void> => {
+    await untilSays(tab, waiting, words);
+    expect({ words, lines: await boxes(tab, LINES) }).toEqual({ words, lines });
+  };
+  await tab.evaluate(HOLD_UPLOADS);
+  await tab.offline(false);
+  await lineStays("올리는 중");
+  await tab.evaluate(serverDoes("offline"));
+  await tab.evaluate("window.nabomSend()");
+  await lineStays("못 올렸어요");
+  await tab.evaluate(serverDoes("default"));
+  await tab.evaluate(BACK_ONLINE);
+  // `못 올렸어요` holds `올렸어요`: the line that went up takes no press
+  await untilTrue(tab, `${waiting}.querySelector('[data-press]') === null`);
+  await lineStays("올렸어요");
+};
+
 describe("record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut", () => {
   for (const [width, text, before] of [
     [384, "16px", undefined],
@@ -179,29 +303,22 @@ describe("record.photo-status.04 record.photo-status.05: what the cell says move
       const section = "section:has(textarea)";
       await walk(tab, section, `${section} ul`, "textarea", DIARY_PICKER);
     }, 120_000);
+
+    test(`record.photo-status.22 record.photo-status.30: the album's cards and the record lines stand still at ${width}px with ${text} text`, async () => {
+      await lab.fresh();
+      // the seeded month has its cards from a few days in
+      const clock = clockShim(Date.parse("2026-12-06T12:00:00+09:00") - Date.now());
+      const tab = await lab.openWhen(
+        "/album",
+        width,
+        778,
+        `document.querySelector(${JSON.stringify(CARD_PICKER)}) !== null`,
+        `${clock};${before ?? ""}`,
+      );
+      await walkAlbum(tab, before !== undefined);
+    }, 120_000);
   }
 });
-
-/** Resolves once a picked photo is kept on the device, before it is made smaller: asked again at each frame. */
-const untilKept = `(async () => {
-  const kept = () => {
-    const { promise, resolve, reject } = Promise.withResolvers();
-    const open = indexedDB.open(${JSON.stringify(STORE)});
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => {
-      const db = open.result;
-      const count = db.transaction("photoIntake").objectStore("photoIntake").count();
-      count.onsuccess = () => { db.close(); resolve(count.result); };
-      count.onerror = () => { db.close(); reject(count.error); };
-    };
-    return promise;
-  };
-  const end = Date.now() + 10000;
-  while ((await kept()) === 0) {
-    if (Date.now() > end) throw new Error("the picked photo was not kept");
-    await new Promise(requestAnimationFrame);
-  }
-})()`;
 
 test("app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked", async () => {
   await lab.fresh();
@@ -224,8 +341,8 @@ test("app.photo.03: a photo picked while another window makes photos smaller tel
     `document.querySelector(${JSON.stringify(DAY_PICKER)}) !== null`,
   );
   await tab.evaluate(pickUnreadable(DAY_PICKER));
-  // the photo waits for the reducer behind this window's look for photos an earlier window left
-  await tab.evaluate(untilKept);
+  // the photo is kept before it is made small: it waits for the reducer behind this window's look for photos an earlier window left
+  await tab.evaluate(untilStored("photoIntake"));
   const waiting = await tab.evaluate<string[]>(
     "navigator.locks.query().then((locks) => locks.pending.map((lock) => lock.name))",
   );

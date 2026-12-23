@@ -8,25 +8,30 @@ import { useViewer } from "../auth/index.ts";
 import type { LocalDate } from "../lib/dates.ts";
 import { useOnline } from "../lib/window/index.ts";
 import {
+  deviceRowsAnswered,
   pickedRowsOf,
   refusedRowsOf,
   usePendingPhotos,
   usePendingRows,
   useRejectedRows,
   waitingRowsOf,
+  watchWaitingRows,
 } from "./hooks.ts";
-import { onWork, workOf } from "./photo-batches.ts";
+import { dropGone, onWork, workOf } from "./photo-batches.ts";
 import { photoIdOf, placeOfAttach } from "./photo-line.ts";
 import { onUploads, progressOf, uploadFailureOf } from "./photo-progress.ts";
-import { holdsOriginal, placesOf, usePhotoSlots, usePlaces } from "./photo-slots.ts";
+import { holdsOriginal, photoSlotRows, placesOf, usePhotoSlots, usePlaces } from "./photo-slots.ts";
+import { useSettlingRows } from "./settling.ts";
 import {
   failuresOf,
   placesOfDay,
+  statusOfPhoto,
   summaryOf,
   type DayPhotoStatus,
   type PhotoActions,
   type PhotoFacts,
   type PhotoFailureAt,
+  type PhotoStatus,
 } from "./photo-status.ts";
 
 /** What this window knows of the photos that are on their way, which no row of the device says. */
@@ -94,6 +99,62 @@ export const useDayPhotoStatus = (date: LocalDate): DayPhotoStatus => {
     return { ready, places, summary: summaryOf(facts, date, places) };
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- `moved` and `work` are what the facts read of this window
   }, [known, slots, ready, date, moved, work]);
+};
+
+/**
+ * What one photo is doing, for a line that is of it alone. `sent` as long as the screens draw the write the server took;
+ * after that, and for one another window took off, the device has nothing of it: `gone`. `undefined` until the device has
+ * said what it has.
+ */
+export const usePhotoStatus = ({
+  id,
+  day,
+}: {
+  readonly id: string;
+  readonly day: LocalDate;
+}): PhotoStatus | { readonly kind: "gone" } | undefined => {
+  const owner = useViewer().data?.id;
+  const known = usePhotoRows();
+  const { ready, rows: slots } = usePhotoSlots(owner);
+  const taken = useSettlingRows(owner).some((row) => photoIdOf(row) === id);
+  const moved = useSyncExternalStore(
+    onUploads,
+    () => `${uploadFailureOf(id)?.kind ?? ""}${progressOf(id) ?? ""}`,
+    () => "",
+  );
+  const work = useSyncExternalStore(
+    onWork,
+    () => workOf(day),
+    () => undefined,
+  );
+  return useMemo(() => {
+    const status = statusOfPhoto({ ...known, slots }, day, id);
+    if (status !== undefined) return status;
+    if (taken) return { kind: "sent" };
+    return ready && owner !== undefined && deviceRowsAnswered(owner) ? { kind: "gone" } : undefined;
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `moved` and `work` are what the facts read of this window
+  }, [known, slots, ready, owner, day, id, taken, moved, work]);
+};
+
+/**
+ * Counts no more, among the photos that go together, the ones another window took off or dealt with: their rows were on
+ * the device and are not any more. Ends with the call it gives back.
+ */
+export const watchCounted = (owner: string): (() => void) => {
+  const seen = new Set<string>();
+  const look = (): void => {
+    const there = new Set([
+      ...[...waitingRowsOf(owner), ...refusedRowsOf(owner)].flatMap((row) => photoIdOf(row) ?? []),
+      ...placesOf(owner).map((slot) => slot.id),
+    ]);
+    for (const id of there) seen.add(id);
+    dropGone((id) => seen.has(id) && !there.has(id));
+  };
+  const stops = [watchWaitingRows(owner, look), photoSlotRows.watch(owner, look)];
+  look();
+  return () => {
+    for (const stop of stops) stop();
+  };
 };
 
 /** Every day's photos that did not get on: what the app bar counts. */

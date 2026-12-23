@@ -76,7 +76,7 @@ test("record.photo.15: five photos whose second upload fails once are on the day
   await waitFor(() => expect(tiles()).toEqual(["a", "b", "c", "d", "e"]), PICK_WAIT);
 });
 
-test("record.photo.16: a second pick made while the first is still being made small stays behind it, after a restart and on the server", async () => {
+test("record.photo.16 record.photo-status.23: a second pick made while the first is still being made small stays behind it, after a restart and on the server", async () => {
   const user = await startDiary();
   takeUploads();
   const slow = Promise.withResolvers<void>();

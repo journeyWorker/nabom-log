@@ -93,6 +93,36 @@ function Gone({
 }
 
 /**
+ * The day, and where the photo stands among the day's. Before the day's photos are read the number is not known and is
+ * not said; its room is kept all the same, so the sheet is as tall when it is.
+ */
+function SheetPlace({
+  date,
+  n,
+  known,
+}: {
+  readonly date: string;
+  readonly n: number;
+  readonly known: boolean;
+}) {
+  const whole = m.record_photo_sheet_place({ date, n });
+  return (
+    <p className="tabular relative text-caption text-muted-foreground">
+      {known ? (
+        whole
+      ) : (
+        <>
+          <span aria-hidden className="invisible">
+            {whole}
+          </span>
+          <span className="absolute inset-0">{date}</span>
+        </>
+      )}
+    </p>
+  );
+}
+
+/**
  * Why one photo did not get on, and what can be done with it. The first thing that can help is the green button: another
  * try where one can (`다시 해보기`, or `다시 보내기` for what the server will take again), else another photo in the same
  * place. `지우기` asks once more. When the day has more failures the last line goes to the next, and it stays where it is
@@ -108,7 +138,7 @@ export function PhotoSheet({
   onActed,
 }: PhotoSheetProps) {
   const { places } = useDayPhotoStatus(date);
-  const { photos } = useDayPhotos(date);
+  const { photos, known } = useDayPhotos(date);
   const actions = usePhotoActions();
   const add = useAddPhotos(date);
   const [asking, setAsking] = useState(false);
@@ -235,9 +265,7 @@ export function PhotoSheet({
             <DrawerTitle className="text-title font-bold break-keep">
               {m.record_photo_sheet_title()}
             </DrawerTitle>
-            <p className="tabular text-caption text-muted-foreground">
-              {m.record_photo_sheet_place({ date: formatFullDate(date), n: shown.n })}
-            </p>
+            <SheetPlace date={formatFullDate(date)} n={shown.n} known={known} />
             <p className="text-body break-keep">
               {shown.why === "refused" && shown.reason !== undefined
                 ? shown.reason

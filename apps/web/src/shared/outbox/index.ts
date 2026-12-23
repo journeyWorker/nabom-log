@@ -99,6 +99,8 @@ export {
   useDayPhotoStatus,
   usePhotoActions,
   usePhotoFailures,
+  usePhotoStatus,
+  watchCounted,
 } from "./use-photo-status.ts";
 export {
   placesOfDay,

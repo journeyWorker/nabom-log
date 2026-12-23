@@ -1,4 +1,3 @@
-import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
 import { useAddPhotos, type AddPhotos } from "../../model/use-add-photos.ts";
 import { PhotoAddTile } from "./photo-add-tile.tsx";
@@ -25,19 +24,15 @@ export function PhotoAddControl({
   readonly add: AddPhotos;
   readonly className?: string | undefined;
 }) {
-  const reducing = add.reducing > 0 ? m.record_photo_reducing() : undefined;
   return (
     <div className={className}>
       <PhotoAddTile
         compact
         onPick={add.pick}
         pickerRef={add.pickerRef}
-        pending={reducing !== undefined}
+        pending={add.reducing > 0}
         dateLabel={formatFullDate(date)}
       />
-      <span role="status" aria-label={reducing} className="sr-only">
-        {reducing}
-      </span>
     </div>
   );
 }

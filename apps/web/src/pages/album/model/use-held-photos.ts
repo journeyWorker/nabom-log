@@ -1,7 +1,8 @@
 /**
  * What photos the album shows during a visit (decisions D40): the first answer that may be drawn is kept until the
  * visit ends, so nothing that lands or goes up meanwhile changes a card's size, adds a card or moves what is under it.
- * A visit ends with the screen, with another month, or when 이 달의 한 장 is closed.
+ * A visit ends with the screen, with another month, when 이 달의 한 장 is closed, or when another account signs in:
+ * what was held is one person's.
  */
 import { onlineManager } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -11,6 +12,7 @@ import {
   type MomentsResult,
   type MonthInsightResult,
 } from "~/entities/insight/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
 import type { YearMonth } from "~/shared/lib/dates.ts";
 
 interface Read<Answer> {
@@ -24,8 +26,9 @@ interface Read<Answer> {
   readonly refetch: () => void;
 }
 
-/** The answer the visit `visit` draws: none until one may be drawn, and then that one for as long as it lasts. */
-function useArrival<Answer>(visit: string, read: Read<Answer>): Answer | undefined {
+/** The answer a visit to `month` draws: none until one may be drawn, and then that one for as long as it lasts. */
+function useArrival<Answer>(month: YearMonth, read: Read<Answer>): Answer | undefined {
+  const visit = `${useViewer().data?.id} ${month}`;
   const online = onlineManager.isOnline();
   /* an old answer is what there is to show when it cannot be read again now */
   const drawable = !read.outdated || (online && !read.failed) ? read.current : read.answer;

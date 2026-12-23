@@ -96,7 +96,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `success`(+`-foreground`) | `green-100`, `green-800` | `green-900`, `green-200` | 저장됨, 보냄 |
 | `warning`(+`-foreground`) | `amber-100`, `amber-900` | `amber-900`, `amber-200` | 지나갈 수 있는데 길을 막는 것: 연결이 없어 마지막으로 본 모습, 낡은 앱 |
 | `warning-mark` | `amber-700` | `amber-400` | 경고 아이콘 |
-| `error`(+`-foreground`) | `red-100`, `red-800` | `red-900`, `red-200` | 잘못된 것: 반영하지 못한 기록 N개(상태 슬롯의 오류 원), 사진 줄이기·읽기 오류 띠 |
+| `error`(+`-foreground`) | `red-100`, `red-800` | `red-900`, `red-200` | 잘못된 것: 반영하지 못한 기록 N개(상태 슬롯의 오류 원), 못 올린 사진의 표시와 상태 칸 |
 | `notice`(+`-foreground`) | `blue-100`, `blue-800` | `blue-900`, `blue-200` | 사실 하나: 아직 올리지 못한 기록 N개, 로그아웃 대기, 설치 안내 |
 | `highlight`(+`-foreground`) | `honey-300`, `stone-900` | `honey-400`, `stone-950` | 해낸 순간의 형광 표시, 보너스 배지 |
 | `holiday` | `red-700` | `red-400` | 일요일과 공휴일의 날짜 숫자, 월 격자의 `일` 요일 글자. 공휴일의 이름(주 보기와 공휴일 이름 표시는 이 브랜치 밖)은 이 색이다. 오늘은 초록이 이기고, 누르는 동안(`selected` 면)은 `foreground`로 내려간다. 색만으로 말하지 않는다: 공휴일 칸의 이름에 `공휴일 {이름}`이 있다 |

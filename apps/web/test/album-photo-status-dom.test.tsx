@@ -9,16 +9,19 @@ import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, lastDayOf, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
+import { ok } from "../mocks/envelope.ts";
 import { plan } from "./support/day-world.ts";
 import {
   cutConnection,
   forgetSentRequests,
+  goOnline,
   goTo,
   mockState,
   openApp,
   requestsSent,
   screen,
   serverIs,
+  serverSaysViewerIs,
   serverUses,
   untilReadsHaveLanded,
   useApp,
@@ -135,6 +138,13 @@ describe("record.photo-status.22 .41: a card while the album is on screen", () =
     await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
     await user.click(screen.getByRole("link", { name: m.common_tab_album() }));
     await waitFor(() => expect(pictures(card())).toBe(2));
+    // what the visit held is one person's: another account that signs in while the album is open has none of it
+    serverSaysViewerIs({ id: "usr_01890000000070008000000000000002", name: "다른 사람" });
+    serverUses(http.all("*/v1/insights", () => ok({ items: [] })));
+    goOnline();
+    await waitFor(() => expect(screen.queryByRole("button", { name: cardName })).toBeNull(), {
+      timeout: 5000,
+    });
   });
 });
 

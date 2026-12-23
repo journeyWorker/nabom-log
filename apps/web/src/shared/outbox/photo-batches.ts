@@ -246,18 +246,32 @@ export const failedOnWay = (id: string): void => {
 
 /** The person took the photo off, or another stands in its place: it is counted no more. */
 export const takenOffWay = (id: string): void => {
-  // one that had just gone up is not on the day to say so any more
-  for (const [on, work] of works)
-    if (work.taken.has(id))
+  for (const [on, work] of works) {
+    // one that did not get on is counted with those it went with until they are over
+    const missed = work.line.has(id) && !work.going.has(id) && !work.sent.has(id);
+    // one that had just gone up is not on the day to say so any more
+    if (missed || work.taken.has(id))
       change(on, (now) => ({
         ...now,
+        line: missed ? less(now.line, id) : now.line,
         taken: new Map([...now.taken].filter(([each]) => each !== id)),
       }));
+  }
   const day = dayGoing(id);
   if (day === undefined) return;
   endMaking(day, id, "gone");
   if (works.get(day)?.going.has(id) === true)
     over(day, (work) => ({ ...work, going: less(work.going, id), line: less(work.line, id) }));
+};
+
+/** What another window did with the photos counted here: the ones that `isGone` says the device has no more are counted no more. */
+export const dropGone = (isGone: (id: string) => boolean): void => {
+  const counted = [...works.values()].flatMap((work) =>
+    [...new Set([...work.going, ...work.line])].filter(
+      (id) => !work.making.has(id) && !work.sent.has(id),
+    ),
+  );
+  for (const id of counted) if (isGone(id)) takenOffWay(id);
 };
 
 /** The line has stopped, with some that go together perhaps behind what stopped it: what did not get on is told now. */

@@ -205,6 +205,21 @@ export const placesOfDay = (facts: PhotoFacts, day: LocalDate): ReadonlyArray<Ph
   return [...places.values()].toSorted(byPlace);
 };
 
+/**
+ * What the one photo `id` of `day` is doing, also when it is no place of its day's: the attach of one that had gone up
+ * before (`되돌리기`) has no files here, and goes as the others do. Nothing when no row of the device names it.
+ */
+export const statusOfPhoto = (
+  facts: PhotoFacts,
+  day: LocalDate,
+  id: string,
+): PhotoStatus | undefined => {
+  const place = placesOfDay(facts, day).find((each) => each.id === id);
+  if (place !== undefined) return place.status;
+  const attach = facts.rows.find((row) => photoIdOf(row) === id);
+  return attach === undefined ? undefined : statusOfAttach(attach, id, facts);
+};
+
 /** The one thing the day's cell says of `places` (`PhotoSummary`: the first of the ranks that holds). */
 export const summaryOf = (
   facts: PhotoFacts,

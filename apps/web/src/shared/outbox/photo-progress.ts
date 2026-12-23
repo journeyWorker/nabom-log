@@ -83,8 +83,23 @@ export const noteUploadRefused = (id: string, refusal: ApiError | undefined): vo
 export const forgetUploadFailed = (id: string): void => {
   asked.delete(id);
   tried.delete(id);
+  passed.delete(id);
   if (failures.delete(id)) changed();
 };
+
+/* the photos that could not be taken, in the order of their last try */
+const passed = new Map<string, number>();
+let turns = 0;
+
+/** The photo could not be taken now: the ones not tried since it go before it. One asked for again keeps its turn. */
+export const passOver = (id: string): void => {
+  if (asked.has(id)) return;
+  turns += 1;
+  passed.set(id, turns);
+};
+
+/** Where the photo stands among the ones to be tried: 0 for one that was never passed over, then by its last try. */
+export const turnOf = (id: string): number => passed.get(id) ?? 0;
 
 /** The connection has gone: the photos that failed wait for it as the others do, and fail anew only when a try after it does. */
 export const forgetFailedSends = (): void => {
@@ -96,5 +111,6 @@ export const forgetFailedSends = (): void => {
 /** The person asked for the photo again: it has no failure to tell of until a new try says so. */
 export const clearUploadFailed = (id: string): void => {
   asked.add(id);
+  passed.delete(id);
   if (failures.delete(id)) changed();
 };

@@ -53,6 +53,7 @@ import {
   StoreSilent,
   sweepDropped,
   waitingRowsOf,
+  watchCounted,
   watchOthersPlaces,
   watchPhotoSlots,
   wentUp,
@@ -433,6 +434,8 @@ export function SyncProvider({
   }, [owner]);
   /* the places of picked photos are read from the app's opening on: a day draws them with its photos at once */
   useEffect(() => (owner === undefined ? undefined : watchPhotoSlots(owner)), [owner]);
+  /* what another window did with photos picked here is not counted among the ones that go up */
+  useEffect(() => (owner === undefined ? undefined : watchCounted(owner)), [owner]);
   const send = useCallback(
     (operation: WriteName): void => {
       void onWrite(operation);

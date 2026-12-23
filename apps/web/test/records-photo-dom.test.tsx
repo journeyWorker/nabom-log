@@ -2,8 +2,10 @@
 /** `반영하지 못한 기록`: the lines of the photos, which stay where the list showed them and open the sheet of their day. */
 import { fireEvent } from "@testing-library/react";
 import { http } from "msw";
+import { act } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import type { RejectedRow } from "~/shared/outbox/db.ts";
 import { formatShortWeekday, todayOf } from "~/shared/lib/dates.ts";
 import { failure } from "../mocks/envelope.ts";
 import {
@@ -23,6 +25,7 @@ import {
   within,
 } from "./support/dom.tsx";
 import { acceptPhotoUpload, chooser, picture } from "./support/photo-pick.ts";
+import { rowsInTable } from "./support/device-store.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
 
@@ -126,8 +129,19 @@ describe("record.photo-status.30 .44: a photo's line holds its place", () => {
   });
 });
 
+/** Another window of the device erases the refused photo of `line`: this page is told nothing but by the store. */
+const eraseElsewhere = async (line: HTMLElement): Promise<void> => {
+  const id = line.dataset["line"]?.slice("p:".length);
+  const row = ((await rowsInTable("rejected")) as ReadonlyArray<RejectedRow>).find(
+    (each) => (each.input as { readonly id: string }).id === id,
+  );
+  // dynamic on purpose, as `openApp`'s are: the store is the open launch's own
+  const { deleteRejected } = await import("~/shared/outbox/index.ts");
+  await act(async () => void (await deleteRejected(row?.owner ?? "", row?.id ?? 0)));
+};
+
 describe("record.photo-status.19 .20: a photo the server refused", () => {
-  test("record.photo-status.19 record.photo-status.20: it is still listed after the app is opened again, is sent again from its sheet, and another account never sees it", async () => {
+  test("record.photo-status.19 record.photo-status.20: it is still listed after the app is opened again, is sent again from its sheet, says nothing once erased elsewhere, and another account never sees it", async () => {
     await twoWaiting();
     serverDoes("expired");
     goOnline();
@@ -136,22 +150,23 @@ describe("record.photo-status.19 .20: a photo the server refused", () => {
     const { user } = await openApp("/rejected");
     serverDoes("default");
     await waitFor(() => expect(lines().filter(saysFailed)).toHaveLength(2));
+    // erased in another window: its line stays where it is, says nothing and takes no press
+    const order = keys();
+    const erased = lines()[1] as HTMLElement;
+    await eraseElsewhere(erased);
+    await waitFor(() => expect(saysFailed(erased)).toBe(false), { timeout: 5000 });
+    expect(pressOf(erased)).toBeNull();
+    expect(keys()).toEqual(order);
     await user.click(pressOf(lines()[0] as HTMLElement) as HTMLElement);
     const sheet = await screen.findByRole("dialog", { name: m.record_photo_sheet_title() });
     await user.click(within(sheet).getByRole("button", { name: m.rejected_resend() }));
-    // the words that leave are still drawn while the new ones come in
-    await waitFor(
-      () => {
-        expect(lines().filter(saysSent)).toHaveLength(1);
-        expect(lines().filter(saysFailed)).toHaveLength(1);
-      },
-      { timeout: 8000 },
-    );
-    expect(lines()).toHaveLength(2);
+    await waitFor(() => expect(lines().filter(saysSent)).toHaveLength(1), { timeout: 8000 });
+    expect(keys()).toEqual(order);
 
+    // another account signs in while the list is open: not one line of the last person's is left on it
     serverSaysViewerIs({ id: "usr_01890000000070008000000000000002", name: "다른 사람" });
-    await openApp("/rejected");
+    goOnline();
     expect(await screen.findByText(m.rejected_empty(), {}, { timeout: 5000 })).toBeTruthy();
-    expect(lines()).toHaveLength(0);
+    await waitFor(() => expect(lines()).toHaveLength(0), { timeout: 5000 });
   });
 });

@@ -7,7 +7,7 @@ import { fireEvent } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { todayOf } from "~/shared/lib/dates.ts";
+import { formatShortWeekday, todayOf } from "~/shared/lib/dates.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
 import { ok } from "../mocks/envelope.ts";
 import {
@@ -37,6 +37,7 @@ import {
   refuseReads,
   startDiary,
   tagOfId,
+  textOf,
   tiles,
   PICK_WAIT,
 } from "./support/photo-order.ts";
@@ -297,4 +298,48 @@ test("record.photo-status.26: several chosen for one unread place fill the unrea
   } finally {
     reads.mockRestore();
   }
+}, 30_000);
+
+test("record.photo-status.25: another photo chosen from a card's sheet leaves the focus on the card's 사진 추가, which takes no press while the photo is made small", async () => {
+  const slow = Promise.withResolvers<void>();
+  reducing({ a: "size" });
+  const failing = reduce.next.getMockImplementation() as (photo: Blob) => Promise<unknown>;
+  reduce.next.mockImplementation(async (photo: Blob) => {
+    if ((await textOf(photo)) === "again") await slow.promise;
+    return failing(photo);
+  });
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      state.record.days = [{ day: todayOf(), diary: "처음 적은 일기" }];
+    },
+  });
+  uploads();
+  await openApp("/album");
+  const name = m.growth_moments_open({ date: formatShortWeekday(todayOf()) });
+  const card = (await screen.findByRole("button", { name }, PICK_WAIT)).closest(
+    "[data-slot=moment-card]",
+  ) as HTMLElement;
+  const add = within(card).getByRole("button", { name: m.record_photo_add() });
+  const input = add.nextElementSibling as HTMLInputElement;
+  fireEvent.change(input, {
+    target: { files: [new File(["a"], "a.jpg", { type: "image/jpeg" })] },
+  });
+  fireEvent.click(
+    await within(card).findByRole(
+      "button",
+      { name: m.record_photo_status_name_on({ date: formatShortWeekday(todayOf()), count: 1 }) },
+      PICK_WAIT,
+    ),
+  );
+  chooseFor(await sheet(), "again");
+  await sheetGone();
+  await waitFor(() => expect(document.activeElement).toBe(add), PICK_WAIT);
+  expect(add.getAttribute("aria-disabled")).toBe("true");
+  const chooser = vi.spyOn(input, "click");
+  fireEvent.click(add);
+  expect(chooser).not.toHaveBeenCalled();
+  slow.resolve();
+  await waitFor(() => expect(add.getAttribute("aria-disabled")).toBeNull(), PICK_WAIT);
+  expect(document.activeElement).toBe(add);
 }, 30_000);

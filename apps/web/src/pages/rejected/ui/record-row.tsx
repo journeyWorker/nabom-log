@@ -2,16 +2,10 @@ import { Fade, ImageFade } from "~/shared/ui/motion/index.ts";
 import type { Ref } from "react";
 import { useEffect, useState } from "react";
 import { PhotoStatusMark, PhotoThumb, useLargeText } from "~/entities/day-record/index.ts";
-import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
-import {
-  inputIdOf,
-  useDayPhotoStatus,
-  useSettlingRows,
-  type PhotoStatus,
-} from "~/shared/outbox/index.ts";
+import { usePhotoStatus, type PhotoStatus } from "~/shared/outbox/index.ts";
 import { IconCheck } from "~/shared/ui/art/index.ts";
 import { Badge, Button, Pressable } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
@@ -35,10 +29,7 @@ function Thumbnail({ blob }: { readonly blob: Blob }) {
   );
 }
 
-/** What a photo's line says of it: where its tile on the day stands, or that it has gone up. */
-type LineState = Exclude<PhotoStatus, { readonly kind: "sent" }> | { readonly kind: "sent" };
-
-const wordsOf = (state: LineState): string => {
+const wordsOf = (state: PhotoStatus): string => {
   switch (state.kind) {
     case "reducing":
       return m.record_photo_line_reducing();
@@ -58,7 +49,8 @@ const wordsOf = (state: LineState): string => {
 /**
  * The line of a photo to add: its small picture with the mark it has on its day, and where it stands in the same words.
  * One that did not get on is one press, the whole card but `{날짜} 보기`, which opens the sheet every other place opens:
- * sending it again and erasing it are done there. The line is as tall in every state.
+ * sending it again and erasing it are done there. The line is as tall in every state. One whose photo another window
+ * erased stays where it is, faded and saying nothing, until the list is opened again.
  */
 export function PhotoRecordRow({
   view,
@@ -74,22 +66,19 @@ export function PhotoRecordRow({
   readonly onOpenDay: (day: string) => void;
 }) {
   const large = useLargeText();
-  const owner = useViewer().data?.id;
-  const status = useDayPhotoStatus(photo.day).places.find((each) => each.id === photo.id)?.status;
-  /* the server took it: said by the day for 3 seconds, or by the write the screens still draw */
-  const took = useSettlingRows(owner).some(
-    (row) => row.operation === "photos.attach" && inputIdOf(row) === photo.id,
-  );
-  const [gone, setGone] = useState<string>();
-  if (gone !== photo.id && (took || status?.kind === "sent")) setGone(photo.id);
-  const sent = gone === photo.id || took || status?.kind === "sent";
-  const state: LineState = sent
+  const status = usePhotoStatus(photo);
+  /* the server's answer is drawn for a while only, and the device has nothing of the photo after: a line that saw it keeps saying so */
+  const [sentId, setSentId] = useState<string>();
+  if (sentId !== photo.id && status?.kind === "sent") setSentId(photo.id);
+  const sent = sentId === photo.id || status?.kind === "sent";
+  const gone = !sent && status?.kind === "gone";
+  /* nothing is said before the device has answered, nor of a photo that is gone */
+  const state: PhotoStatus | undefined = sent
     ? { kind: "sent" }
-    : (status ??
-      (view.rejectedId === undefined
-        ? { kind: "sending", progress: undefined }
-        : { kind: "failed", why: "refused", retryable: false }));
-  const failed = state.kind === "failed";
+    : status?.kind === "gone"
+      ? undefined
+      : status;
+  const failed = state?.kind === "failed";
   return (
     <MotionRow ref={ref}>
       <div className="pb-3">
@@ -104,43 +93,54 @@ export function PhotoRecordRow({
           {/* said by the press over it when there is one */}
           <div aria-hidden={failed || undefined} className="flex min-w-0 flex-1 items-center gap-3">
             <span className="relative block size-14 shrink-0 overflow-hidden rounded-chip bg-muted">
-              <PhotoThumb photoId={photo.id} size="fill" waiting={!sent} />
-              <PhotoStatusMark status={status} size="line" />
+              <PhotoThumb
+                photoId={photo.id}
+                size="fill"
+                waiting={!sent}
+                className={cx(
+                  "transition-opacity duration-fast motion-reduce:transition-none",
+                  gone && "opacity-0",
+                )}
+              />
+              <PhotoStatusMark status={state} size="line" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="text-caption break-keep text-muted-foreground">
-                <span className="font-medium text-foreground">{view.kind}</span>
+                <span className={cx("font-medium", !gone && "text-foreground")}>{view.kind}</span>
                 {view.date !== undefined && (
                   <span className="tabular whitespace-nowrap"> · {view.date}</span>
                 )}
               </span>
-              <Fade inline face={state.kind}>
-                {failed ? (
-                  <Badge variant="error-text" className="gap-0.5 py-0 text-label">
-                    {wordsOf(state)}
-                  </Badge>
-                ) : (
-                  <span
-                    className={cx(
-                      "tabular flex items-center gap-0.5 text-label whitespace-nowrap",
-                      state.kind === "sent"
-                        ? "font-bold text-primary-text"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {state.kind === "sent" && <IconCheck size={16} className="shrink-0" />}
-                    {/* the number changes too often to be read */}
-                    {state.kind === "sending" && state.progress !== undefined ? (
-                      <>
-                        <span aria-hidden>{wordsOf(state)}</span>
-                        <span className="sr-only">{m.record_photo_uploading()}</span>
-                      </>
-                    ) : (
-                      wordsOf(state)
-                    )}
-                  </span>
-                )}
-              </Fade>
+              {/* the line of words is kept when it says nothing, so no line changes its height */}
+              <span className="flex min-h-[1lh] text-label">
+                <Fade inline face={state?.kind ?? false}>
+                  {state === undefined ? null : failed ? (
+                    <Badge variant="error-text" className="gap-0.5 py-0 text-label">
+                      {wordsOf(state)}
+                    </Badge>
+                  ) : (
+                    <span
+                      className={cx(
+                        "tabular flex items-center gap-0.5 text-label whitespace-nowrap",
+                        state.kind === "sent"
+                          ? "font-bold text-primary-text"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      {state.kind === "sent" && <IconCheck size={16} className="shrink-0" />}
+                      {/* the number changes too often to be read */}
+                      {state.kind === "sending" && state.progress !== undefined ? (
+                        <>
+                          <span aria-hidden>{wordsOf(state)}</span>
+                          <span className="sr-only">{m.record_photo_uploading()}</span>
+                        </>
+                      ) : (
+                        wordsOf(state)
+                      )}
+                    </span>
+                  )}
+                </Fade>
+              </span>
             </span>
           </div>
           {failed && (

@@ -247,23 +247,31 @@ export const useRecords = () => {
   const once = useSingleFlight();
   const lists = useRecordLists(owner, attempt);
   const today = useToday();
-  /* what the list holds of the photos' lines, and what the person did to them */
-  const held = useRef<Lines>(undefined);
-  const erased = useRef(new Set<string>());
-  const swapped = useRef(new Set<string>());
+  /* what the list holds of the photos' lines, and what the person did to them: all of one person's, and let go with them */
+  const kept = useRef<{
+    readonly owner: string | undefined;
+    lines: Lines | undefined;
+    readonly erased: Set<string>;
+    readonly replaced: Set<string>;
+  }>(undefined);
+  if (kept.current === undefined || kept.current.owner !== owner)
+    kept.current = { owner, lines: undefined, erased: new Set(), replaced: new Set() };
+  const held = kept.current;
   const [edited, setEdited] = useState(0);
 
   const views = useMemo(() => {
     if (lists.status !== "ready") return undefined;
     const known = namesRead(client);
+    /* for a moment after another account signs in the store's answer is still the last person's: none of it is theirs */
+    const own = (row: OutboxRow | RejectedRow): boolean => row.owner === owner;
     return {
-      waiting: lists.pending.map((row) =>
+      waiting: lists.pending.filter(own).map((row) =>
         viewOf(row, known, today, {
           key: `w${row.seq}`,
           thumbnail: lists.thumbnails.get(inputIdOf(row) ?? ""),
         }),
       ),
-      refused: lists.rejected.map((row) =>
+      refused: lists.rejected.filter(own).map((row) =>
         viewOf(row, known, today, {
           key: `r${row.id}`,
           rejected: row,
@@ -271,16 +279,13 @@ export const useRecords = () => {
         }),
       ),
     };
-  }, [lists, client, today, resending]);
+  }, [lists, client, owner, today, resending]);
   const lines = useMemo(() => {
     if (views === undefined) return undefined;
-    held.current = linesOver(held.current, views, {
-      erased: erased.current,
-      replaced: swapped.current,
-    });
-    return held.current;
+    held.lines = linesOver(held.lines, views, held);
+    return held.lines;
     // `edited`: a line was told what the person did with it
-  }, [views, edited]);
+  }, [views, held, edited]);
 
   return {
     status: lists.status,
@@ -288,26 +293,20 @@ export const useRecords = () => {
     refused: lines?.refused ?? [],
     /** The person erases the photo `id`: its line folds once the device has let it go. */
     erasing: (id: string) => {
-      erased.current.add(id);
+      held.erased.add(id);
       setEdited((count) => count + 1);
     },
     /** `to` stands where the photo `from` stood: so does its line. */
     replaced: (from: string, to: string) => {
-      swapped.current.add(from);
+      held.replaced.add(from);
       const swap = (part: ReadonlyArray<RecordView>): ReadonlyArray<RecordView> =>
         part
           .filter((view) => view.photo?.id !== to)
           .map((view) =>
-            view.photo?.id === from
-              ? // the refusal was the old picture's
-                { ...view, rejectedId: undefined, photo: { ...view.photo, id: to } }
-              : view,
+            view.photo?.id === from ? { ...view, photo: { ...view.photo, id: to } } : view,
           );
-      if (held.current !== undefined)
-        held.current = {
-          waiting: swap(held.current.waiting),
-          refused: swap(held.current.refused),
-        };
+      if (held.lines !== undefined)
+        held.lines = { waiting: swap(held.lines.waiting), refused: swap(held.lines.refused) };
       setEdited((count) => count + 1);
     },
     retry: () => setAttempt((count) => count + 1),

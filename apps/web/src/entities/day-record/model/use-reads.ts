@@ -198,6 +198,8 @@ export interface DayPhoto extends PhotoState {
 
 export interface DayPhotos extends ReadState {
   readonly photos: ReadonlyArray<DayPhoto>;
+  /** This day's own read has answered: until then where a picked photo stands among the day's is not known. */
+  readonly known: boolean;
 }
 
 /** The photos on one day in the order they were put there, the ones still waiting to go included. */
@@ -220,5 +222,5 @@ export const useDayPhotos = (day: LocalDate): DayPhotos => {
         return files.has(photo.id) ? { ...photo, waiting: true } : photo;
       });
   }, [read.data, writes, waiting, day]);
-  return { photos, ...combine(read) };
+  return { photos, known: read.data !== undefined && !read.isPlaceholderData, ...combine(read) };
 };

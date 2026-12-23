@@ -79,7 +79,7 @@ beforeEach(() => {
   reducing();
 });
 
-test("record.photo.26: photos the app closed on before they were read come back as places the cell counts", async () => {
+test("record.photo.26 record.photo-status.23: photos the app closed on before they were read come back as places the cell counts", async () => {
   await startDiary();
   const reads = refuseReads(["b", "c"], true);
   try {

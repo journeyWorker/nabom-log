@@ -21,6 +21,7 @@ import type { UploadFailure } from "~/shared/outbox/photo-progress.ts";
 import {
   failuresOf,
   placesOfDay,
+  statusOfPhoto,
   summaryOf,
   type PhotoFacts,
 } from "~/shared/outbox/photo-status.ts";
@@ -180,6 +181,18 @@ describe("record.photo-status.28: a photo that failed", () => {
     const ids = (each: PhotoFacts) => failuresOf(each).map(({ date, id }) => `${date} ${id}`);
     expect(ids(facts(known))).toEqual([`${OTHER} failing`, `${DAY} bad`, `${DAY} full`]);
     expect(ids(facts({ ...known, online: false }))).toEqual([`${DAY} bad`, `${DAY} full`]);
+  });
+
+  test("record.photo-status.30: a photo put back on its day after it had gone up waits for the connection too, and one no row names is nowhere", () => {
+    const known = { rows: [attach("back", 1)], files: new Set<string>() };
+    expect(statusOfPhoto(facts({ ...known, online: false }), DAY, "back")).toEqual({
+      kind: "waiting",
+    });
+    expect(statusOfPhoto(facts(known), DAY, "back")).toEqual({
+      kind: "sending",
+      progress: undefined,
+    });
+    expect(statusOfPhoto(facts(known), DAY, "erased")).toBeUndefined();
   });
 });
 

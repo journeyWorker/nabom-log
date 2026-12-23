@@ -12,6 +12,7 @@ import {
   clearProgress,
   forgetAsked,
   forgetUploadFailed,
+  passOver,
   wasTried,
 } from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
@@ -31,6 +32,7 @@ import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
 import { noteLeft, notePicked, noteRefused, noteWaiting } from "./hooks.ts";
 import { keepWithin } from "./keep-within.ts";
+import { nextOnLine } from "./next-on-line.ts";
 import { failedOnWay, wentUp } from "./photo-batches.ts";
 import { readyLine } from "./photo-erase.ts";
 import { lineIdOf, photoIdOf, placeOfAttach } from "./photo-line.ts";
@@ -362,7 +364,10 @@ const beginSending = (store: NabomDb, row: OutboxRow): Promise<boolean> =>
     }),
   );
 
-/** Bounded to keep multipart bodies and decoded previews from building up on a phone. */
+/**
+ * Bounded to keep multipart bodies and decoded previews from building up on a phone. As many photos in a row that cannot
+ * be taken end the try: it is the server or the connection then, and the files of the others are not sent for nothing.
+ */
 const PHOTO_TRANSFERS = 3;
 
 /**
@@ -383,31 +388,32 @@ const stopAt = async (
 };
 
 const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
+  /* the last row the line has come to */
   let after: number | undefined;
+  /* what is left of the photos up to the next other write, or that write */
+  let run: ReadonlyArray<OutboxRow> = [];
   /* the last photo that could not be taken now: the line goes on with the photos behind it, and stops at another write */
   let photoError: ApiError | NetworkError | undefined;
+  let failedInARow = 0;
   /* the photos of the rows that could not: what is behind them of the same photo (its detach) waits */
   const stuck = new Set<string>();
   await answered(owner, readyLine(deviceStore(owner), owner));
   for (;;) {
     const store = deviceStore(owner);
-    const queue =
-      after === undefined
-        ? store.outbox.where("owner").equals(owner)
-        : store.outbox
-            .where("seq")
-            .above(after)
-            .and((row) => row.owner === owner);
-    const waiting = await answered(owner, queue.limit(PHOTO_TRANSFERS).toArray());
-    const first = waiting[0];
-    if (first === undefined) return photoError === undefined ? "idle" : "unreachable";
-    const batch = [first];
-    if (lineIdOf(first) !== undefined) {
-      for (const row of waiting.slice(1)) {
-        if (lineIdOf(row) === undefined) break;
-        batch.push(row);
-      }
-    } else if (photoError !== undefined) return stopAt(store, owner, photoError);
+    if (run.length === 0) {
+      run = await answered(owner, nextOnLine(store, owner, after));
+      if (run.length === 0) return photoError === undefined ? "idle" : "unreachable";
+      after = Math.max(...run.map((row) => row.seq as number));
+    }
+    // asked for again: the person may have taken one off since the run was read
+    const next = run.slice(0, PHOTO_TRANSFERS).map((row) => row.seq as number);
+    run = run.slice(PHOTO_TRANSFERS);
+    const found = await answered(owner, store.outbox.bulkGet(next));
+    const batch = found.filter((row) => row !== undefined);
+    const [first] = batch;
+    if (first === undefined) continue;
+    if (photoError !== undefined && lineIdOf(first) === undefined)
+      return stopAt(store, owner, photoError);
 
     let photos: ReadonlyArray<PhotoRow | undefined> = [];
     for (const row of batch) sending.add(row.seq as number);
@@ -425,7 +431,6 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
         const photo = photos[index];
         const transfer = transfers[index];
         const line = lineIdOf(row);
-        after = seq;
         if (line !== undefined && stuck.has(line)) continue;
         try {
           if (
@@ -443,6 +448,7 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
             if (error instanceof ApiError || error instanceof NetworkError) throw error;
             throw new LocalFailure(error);
           }
+          failedInARow = 0;
           const applied: AppliedWrite = { ...row, head: heardHead() };
           tellApplied(applied);
           hooks.applied(applied);
@@ -464,6 +470,7 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
             if (endsSession(error.code)) return "signed-out";
             if (error.code === UNSUPPORTED_CODE) return "unsupported";
             if (!error.retryable) {
+              failedInARow = 0;
               if (row.ignoreMissing === true) {
                 // nothing the person did is refused: the server never had the photo, or keeps it, and then it is read again
                 await answered(owner, store.outbox.delete(seq));
@@ -479,6 +486,8 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
             if (line === undefined) return stopAt(store, owner, error);
             if (photo !== undefined) notePhotoStopped(photo.id, error);
             stuck.add(line);
+            passOver(line);
+            failedInARow += 1;
             photoError = error;
             continue;
           }
@@ -488,6 +497,8 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
           if (await setApart(store, row, refusal)) hooks.rejected(row, refusal);
         }
       }
+      if (photoError !== undefined && failedInARow >= PHOTO_TRANSFERS)
+        return stopAt(store, owner, photoError);
     } finally {
       for (const row of batch) sending.delete(row.seq as number);
       for (const photo of photos) if (photo !== undefined) clearProgress(photo.id);

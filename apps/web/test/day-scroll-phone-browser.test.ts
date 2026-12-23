@@ -208,7 +208,7 @@ describe("schedule.day-scroll.04: the head's name is one line beside `오늘` on
         right: number;
         steps: number;
       }>(
-        `(() => { const words = document.querySelector("main h1 button span span"); const press = document.querySelector("main h1 button").getBoundingClientRect(); const today = [...document.querySelectorAll("main [data-slot=app-bar] button")].find((each) => each.textContent.trim() === "오늘"); return { text: words.textContent, whole: words.scrollWidth <= words.clientWidth, height: words.getBoundingClientRect().height, right: press.right, steps: today.parentElement.getBoundingClientRect().left }; })()`,
+        `(() => { const words = document.querySelector("main h1 button span span"); const press = document.querySelector("main h1 button").getBoundingClientRect(); const today = [...document.querySelectorAll("main [data-slot=app-bar] button")].find((each) => each.textContent.trim() === "오늘"); return { text: words.textContent, whole: words.scrollWidth <= words.clientWidth, height: words.getBoundingClientRect().height, right: press.right, steps: today.closest("[data-slot=month-steps]").getBoundingClientRect().left }; })()`,
       );
       expect(name.text).toBe("다섯째 주 · 28일 월");
       expect(name.whole, JSON.stringify(name)).toBe(true);

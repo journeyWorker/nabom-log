@@ -79,6 +79,8 @@ export function UntimedBand({
     />
   );
   return (
+    /* a band that leaves lets the ref go as it begins to, in the commit that attaches the next one's and before it:
+       held until it was gone, its cleanup would take the next band's from the day's scroll */
     <div ref={present ? ref : undefined} data-slot="untimed-band" className="px-margin pb-2">
       {routines}
       {/* a plan over several days heads the rows: it is in the list's order, and here it is the day's frame */}

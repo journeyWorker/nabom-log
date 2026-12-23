@@ -140,10 +140,11 @@ export function usePageBack(): () => boolean {
  * All that is behind it, the tab bar too, is inert while it is there (also while it leaves): Tab goes round inside
  * the page, and what the page covers is not read. It is let go when the page is gone, in the same commit that
  * restores the focus to where the page was opened from.
- * Its paper and its head stay where they are; only the body under the head comes in from the right in 200ms ease-out
- * and leaves to the right in 150ms ease-in (the day over the calendar moves alike: `DayLayer`); at once when motion
- * is reduced. The head is the same in the same place before, during and after the move. The head's way back plays the exit; so does
- * `usePageBack()` for the buttons in the body. The browser's back and the edge swipe leave without it.
+ * Its paper and its head stay where they are; only the body under the head comes in from the right in 200ms ease-out,
+ * and on the way out it steps to the right in 150ms ease-in and goes with the fade of the page move, never leaving bare
+ * paper under the head (`usePageSlide`); at once when motion is reduced. The head is the same in the same place before,
+ * during and after the move. The head's way back plays the exit; so does `usePageBack()` for the buttons in the body.
+ * The browser's back and the edge swipe leave without it.
  *
  * `placement="side"` is for a page that a screen lays out in a column of its own (the plan beside the day): from 600px it is
  * that column's content, in the flow and not over the window, with `×` (not the way back) at its head, and what is

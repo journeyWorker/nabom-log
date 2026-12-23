@@ -364,8 +364,7 @@ export function useDayScroll({
       const stop = watchHeight(node);
       return () => {
         stop?.();
-        /* The previous face can detach after its replacement has attached. */
-        if (currentBand.current === node) currentBand.current = null;
+        currentBand.current = null;
       };
     },
     [watchHeight],

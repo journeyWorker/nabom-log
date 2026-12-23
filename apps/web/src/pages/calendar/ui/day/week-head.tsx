@@ -31,14 +31,8 @@ export function WeekHead({
     <AppBar
       title={
         passed ? (
-          /* beside `오늘` a narrow phone has 141px for it: the words are set smaller there, and cut before they are a second line */
-          <span
-            className={cx(
-              "flex items-center gap-0.5",
-              date !== today &&
-                "@max-[420px]/bar:text-body @max-[372px]/bar:text-label @max-[372px]/bar:tracking-tight",
-            )}
-          >
+          /* beside the steps (`오늘`'s place is held in them on every day) a narrow phone has little room: the words are set smaller there, and cut before they are a second line */
+          <span className="flex items-center gap-0.5 @max-[420px]/bar:text-body @max-[372px]/bar:text-label @max-[372px]/bar:tracking-tight">
             <span className="min-w-0 truncate">{formatPassedTitle(date)}</span>
             <IconArrowUp size={16} className="shrink-0 text-muted-foreground" />
           </span>

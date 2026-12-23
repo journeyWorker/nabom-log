@@ -9,6 +9,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { addDays, formatMonthHead, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { OFFSET_ENV } from "./support/test-clock.ts";
 
 let lab: DayLab | undefined;
 beforeAll(async () => {
@@ -381,6 +382,35 @@ describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
     await untilTrue(tab, headIs(NOW));
     await tab.evaluate(settled());
     expect(Math.abs(await tab.evaluate<number>(gap(NOW)))).toBeLessThan(2);
+  }, 120_000);
+
+  /* #144: a finger, so that what came under it would be refused (D149) or pressed, and either way the month would not turn */
+  test("app.calendar.29: ‹ pressed three times by a finger where it stood goes back three months, and ‹ › stay where they stood", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(384, 778);
+    const steps = (): Promise<
+      ReadonlyArray<{ readonly label: string; readonly x: number; readonly y: number }>
+    > =>
+      tab.evaluate(`["이전 달", "다음 달"].map((label) => {
+        const box = document.querySelector("[data-slot=app-bar] button[aria-label='" + label + "']").getBoundingClientRect();
+        return { label, x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      })`);
+    const stood = await steps();
+    const spot = stood[0];
+    if (spot === undefined) throw new Error("no ‹ in the head");
+    // the time the page is told a press happened: 120ms apart, however long the month takes to be drawn between
+    const at = Date.now() - Number(process.env[OFFSET_ENV] ?? 0);
+    for (const press of [1, 2, 3]) {
+      await tab.touch("touchStart", spot.x, spot.y, at + press * 120);
+      await tab.touch("touchEnd", spot.x, spot.y, at + press * 120 + 10);
+      await untilTrue(tab, headIs(shiftMonth(NOW, -press)));
+      // `오늘` has come into its place by now, and neither chevron has moved for it
+      await untilTrue(
+        tab,
+        `[...document.querySelectorAll("[data-slot=app-bar] button")].some((each) => each.textContent.trim() === "오늘")`,
+      );
+      expect(await steps()).toEqual(stood);
+    }
   }, 120_000);
 });
 

@@ -160,7 +160,9 @@ describe("app.day.27: a band after a fade still keeps the hour in place", () => 
           /* past the head, at the day's end: a head that is seen stays as another day is opened, and the band is folded under it (`schedule.day-scroll.32`) */
           await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 100000`);
           await untilTrue(tab, `document.querySelector("[data-slot=passed-line]") !== null`);
-          await tab.evaluate(`document.querySelector("[data-slot=next-day]").click()`);
+          await tab.evaluate(
+            `(() => { const scroll = document.querySelector("[data-slot=day-scroll]"); window.__bands = 0; new MutationObserver(() => { window.__bands = Math.max(window.__bands, scroll.querySelectorAll("[data-slot=untimed-band]").length); }).observe(scroll, { childList: true, subtree: true }); document.querySelector("[data-slot=next-day]").click(); })()`,
+          );
           await untilTrue(
             tab,
             `document.querySelector("main h2").textContent.startsWith("12월 1일") && document.querySelector("[data-slot=day-scroll]").getAttribute("aria-busy") === "false"`,
@@ -203,8 +205,10 @@ describe("app.day.27: a band after a fade still keeps the hour in place", () => 
           return { width: wide - top, height: scroll.scrollTop - wide, grew: band.offsetHeight - height };
         })()`);
         expect(movement).toEqual({ width: 0, height: 32, grew: 32 });
-        /* the face that left detached after this band was attached: the line over the axis still knows its band, which it
-         * says once the band has gone by and not while it is seen */
+        /* the day turned with the band that left still there beside this one */
+        if (change === "date") expect(await tab.evaluate("window.__bands")).toBe(2);
+        /* this band is still the one the day knows after the other has gone: the line over the axis says it once it has
+         * gone by and not while it is seen, and a press on the line goes back to it */
         const scrollTo = (top: string) =>
           tab.evaluate(
             `(() => { const band = ${band}; const scroll = band.closest('[data-slot=day-scroll]'); scroll.scrollTop = ${top}; scroll.dispatchEvent(new Event('scroll')); })()`,
@@ -215,6 +219,11 @@ describe("app.day.27: a band after a fade still keeps the hour in place", () => 
           "Math.ceil(band.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top + scroll.scrollTop)",
         );
         await untilTrue(tab, `document.querySelector("[data-slot=passed-line]") !== null`);
+        await tab.evaluate(`document.querySelector("[data-slot=passed-line] button").click()`);
+        await untilTrue(
+          tab,
+          `Math.abs(${band}.getBoundingClientRect().top - document.querySelector("[data-slot=day-scroll]").getBoundingClientRect().top) < 1`,
+        );
       } finally {
         await lab.fresh();
       }

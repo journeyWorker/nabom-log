@@ -23,7 +23,12 @@ const withPageFades = (start: () => void): (() => void) => {
   return () => watch.disconnect();
 };
 
-/** The body and footer share one movement. Seed its first frame independently of the parent's entrance. */
+/**
+ * The body and footer share one movement. Seed its first frame independently of the parent's entrance. Leaving, they
+ * step a tenth of the way out and stay drawn: the way back is taken when the step ends (`onLeft`), and the fade of that
+ * page move takes them out with the whole page. A body that left the window first stood as bare paper under the head
+ * until the screen before was drawn.
+ */
 export function usePageSlide(
   inline: boolean,
   reduce: boolean,
@@ -32,6 +37,8 @@ export function usePageSlide(
 ) {
   const end = inline ? "100%" : "100vw";
   const rest = inline ? "0%" : "0vw";
+  /* in the unit of the other two, so a way back taken mid-entrance goes on from where the body is */
+  const aside = inline ? "10%" : "10vw";
   const x = useMotionValue(reduce ? rest : end);
   const opacity = useMotionValue(reduce ? 0 : 1);
   const leave = useEffectEvent(onLeft);
@@ -52,7 +59,7 @@ export function usePageSlide(
       },
     };
     if (reduce || leaving) {
-      const movement = reduce ? animate(opacity, leaving ? 0 : 1, timing) : animate(x, end, timing);
+      const movement = reduce ? animate(opacity, 1, timing) : animate(x, aside, timing);
       return () => movement.stop();
     }
     // out of the window until then: gone by under the held fades, it would not be seen to come in
@@ -64,6 +71,6 @@ export function usePageSlide(
       callOff();
       entrance?.stop();
     };
-  }, [end, leaving, opacity, reduce, rest, x]);
+  }, [aside, leaving, opacity, reduce, rest, x]);
   return { x, opacity };
 }

@@ -62,6 +62,11 @@ describe("app.licenses.04: a line the file broke at its width runs on", () => {
     ],
     ["an indented line, a file of Windows", `  ${LONG}\r\n  obtaining`, [`${LONG} obtaining`]],
     ["a short word and its stop are no list mark", `${LONG}\nit. (More)`, [`${LONG} it. (More)`]],
+    [
+      "a sentence whose line begins with the word copyright",
+      "copyright on the Program, and are irrevocable provided the stated\nconditions are met.",
+      ["copyright on the Program, and are irrevocable provided the stated conditions are met."],
+    ],
   ])("app.licenses.04: %s", (_what, text, paragraphs) => {
     expect(paragraphsOf(text)).toEqual(paragraphs);
   });

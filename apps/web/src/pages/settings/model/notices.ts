@@ -36,8 +36,8 @@ const WRAPPED = 55;
 /** What begins a line of its own: the mark of a list (`*`, `(a)`, `iv.`, `1.2.`), a rule, a copyright (`Copyright (C)`, not the word in a sentence). */
 const STARTS =
   /^\s*(?:[-*•]|\(?(?:[a-z]|[ivx]{1,4}|\d+(?:\.\d+)*)[.)])(?:\s|$)|^\s*(?:[-*=_]{3,}|copyright \(c\))/i;
-/** What nothing runs on from: a rule, the line of a copyright. */
-const ENDS = /^\s*(?:[-*=_]{3,}|copyright\b)/i;
+/** What nothing runs on from: a rule, the line of a copyright (its mark or its year follows; in a sentence neither does). */
+const ENDS = /^\s*(?:[-*=_]{3,}|copyright\s+(?:\(c\)|©|\d{4}))/i;
 
 /** A licence's text by its paragraphs: a line the file broke at its width runs on, every other break is kept. No word changes. */
 export const paragraphsOf = (text: string): ReadonlyArray<string> =>

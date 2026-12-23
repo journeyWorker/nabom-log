@@ -8,7 +8,10 @@
     { "package": "workbox-routing", "from": "workbox-build" },
     { "package": "workbox-strategies", "from": "workbox-build" },
     { "package": "workbox-build" },
-    { "package": "@trickfilm400/rollup-plugin-off-main-thread", "from": "workbox-build" }
+    { "package": "@trickfilm400/rollup-plugin-off-main-thread", "from": "workbox-build" },
+    { "package": "@posthog/browser-common", "from": "posthog-js" },
+    { "package": "@posthog/core", "from": "posthog-js" },
+    { "package": "@posthog/types", "from": "posthog-js" }
   ],
   "written": [
     {
@@ -33,6 +36,22 @@
       "source": "https://github.com/strukturag/libde265/tree/v{version}",
       "textFile": "licenses/libde265.txt",
       "inFile": { "package": "libheif-js", "path": "libheif-wasm/libheif.wasm" }
+    },
+    {
+      "name": "dompurify",
+      "version": "3.4.18",
+      "license": "(MPL-2.0 OR Apache-2.0)",
+      "source": "https://github.com/cure53/DOMPurify/tree/{version}",
+      "textFile": "licenses/dompurify.txt",
+      "inFile": { "package": "posthog-js", "path": "dist/module.mjs.map" }
+    },
+    {
+      "name": "fflate",
+      "version": "0.4.8",
+      "license": "MIT",
+      "source": "https://github.com/101arrowz/fflate/tree/v{version}",
+      "textFile": "licenses/fflate.txt",
+      "inFile": { "package": "posthog-js", "path": "dist/module.mjs.map" }
     },
     {
       "name": "vite",
@@ -63,6 +82,10 @@
   ],
   "missingTexts": {
     "@journeykit/atip": { "license": "MIT", "textFile": "licenses/journeykit-atip.txt" },
+    "@posthog/browser-common": {
+      "license": "MIT",
+      "textFile": "licenses/posthog-browser-common.txt"
+    },
     "mime-match": { "license": "ISC", "textFile": "licenses/mime-match.txt" },
     "react-remove-scroll-bar": {
       "license": "MIT",

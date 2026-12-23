@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 /**
  * 사진첩 and the picked photos: who speaks of them (the day's card or the head line), what stays as it was while the
- * person is on the screen, and what a visit finds after a write (decisions D40).
+ * person is on the screen, what a visit finds after a write (decisions D40), and what it draws of the photos the device
+ * still has (D150).
  */
 import { fireEvent } from "@testing-library/react";
 import { delay, http } from "msw";
-import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
+import { beforeEach, describe, expect, onTestFinished, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, lastDayOf, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
@@ -121,7 +122,7 @@ const loadingShapeDrawn = async (act: () => Promise<void>): Promise<boolean> => 
 };
 
 describe("record.photo-status.22 .41: a card while the album is on screen", () => {
-  test("record.photo-status.22 record.photo-status.41: what goes up is said on the card and changes neither its pictures nor the wall; the next visit has it", async () => {
+  test("record.photo-status.22 record.photo-status.41: what goes up is said on the card and then stands in its pile, on the same card and no new one; the next visit has it too", async () => {
     todayHasACard();
     const { user } = await openApp("/album");
     const shown = await cardShown();
@@ -132,8 +133,8 @@ describe("record.photo-status.22 .41: a card while the album is on screen", () =
       timeout: 5000,
     });
     await allSent();
-    // the server's answer has two photos by now: the card on screen keeps the one it had
-    expect(pictures(card())).toBe(1);
+    // the photo the person added to this card is in its pile once it is up
+    await waitFor(() => expect(pictures(card())).toBe(2), { timeout: 5000 });
     expect(screen.getAllByRole("button", { name: cardName })).toHaveLength(1);
     await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
     await user.click(screen.getByRole("link", { name: m.common_tab_album() }));
@@ -149,7 +150,7 @@ describe("record.photo-status.22 .41: a card while the album is on screen", () =
 });
 
 describe("record.photo-status.41: a visit after a write", () => {
-  test("record.photo-status.41: the album is read behind once for a batch of writes, a diary changed is on the card at once, and a photo not read yet is waited for", async () => {
+  test("record.photo-status.41: the album is read behind once for a batch of writes, and a diary changed and a photo put on are on the card at once", async () => {
     todayHasACard();
     const { user } = await openApp("/album");
     await cardShown();
@@ -189,14 +190,67 @@ describe("record.photo-status.41: a visit after a write", () => {
     expect(card().textContent).toContain("세 번째 일기");
     await untilReadsHaveLanded();
 
-    // a photo cannot be laid over: the card with one photo less than the server has is never drawn
+    // a photo the server has taken is laid over too: the card with one photo less than it has is never drawn
     await openDiary(user);
     pickIn(screen.getByRole("region", { name: m.record_section_diary() }), "two.jpg");
     await waitFor(() => expect(mockState().record.photos).toHaveLength(2), { timeout: 5000 });
     await waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });
     await goTo("/album");
-    expect(screen.queryByRole("button", { name: cardName })).toBeNull();
-    await waitFor(() => expect(pictures(card())).toBe(2), { timeout: 8000 });
+    expect(pictures(card())).toBe(2);
+  });
+});
+
+describe("D150: a visit while a photo is on its way", () => {
+  test("the day with no card has one from the first frame, drawn from the device, it stays as the photo goes up, and another account sees none", async () => {
+    // jsdom has no address for a file in memory
+    // oxlint-disable-next-line typescript/unbound-method -- Put back as they were, and not called from here.
+    const [make, revoke] = [URL.createObjectURL, URL.revokeObjectURL];
+    URL.createObjectURL = () => "blob:from-device";
+    URL.revokeObjectURL = () => undefined;
+    onTestFinished(() => {
+      URL.createObjectURL = make;
+      URL.revokeObjectURL = revoke;
+    });
+    serverIs({ empty: true });
+    acceptPhotoUpload();
+    const gate = Promise.withResolvers<void>();
+    serverUses(
+      http.post("*/v1/photos", async () => {
+        await gate.promise;
+        return undefined;
+      }),
+    );
+    const { user } = await openApp("/album");
+    await untilReadsHaveLanded();
+    await openDiary(user);
+    pickIn(screen.getByRole("region", { name: m.record_section_diary() }), "one.jpg");
+    await waitFor(
+      async () =>
+        expect((await waitingWrites()).map((write) => write.operation)).toContain("photos.attach"),
+      { timeout: 5000 },
+    );
+
+    await goTo("/album");
+    // at once: nothing is waited for
+    expect(screen.queryByRole("button", { name: cardName })).not.toBeNull();
+    const pile = () => card().querySelector("[data-slot=memories-stack]") as HTMLElement;
+    await waitFor(() => expect(pile().querySelector("img[src^='blob:']")).not.toBeNull());
+    const shown = card();
+    expect(says(shown)).toBe(m.record_photo_status_sending({ count: 1 }));
+
+    gate.resolve();
+    await allSent();
+    expect(card()).toBe(shown);
+    // still the device's own picture: it is not read again from the server during the visit
+    expect(pile().querySelectorAll("img[src^='blob:']")).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: cardName })).toHaveLength(1);
+
+    serverSaysViewerIs({ id: "usr_01890000000070008000000000000002", name: "다른 사람" });
+    serverUses(http.all("*/v1/insights", () => ok({ items: [] })));
+    goOnline();
+    await waitFor(() => expect(screen.queryByRole("button", { name: cardName })).toBeNull(), {
+      timeout: 5000,
+    });
   });
 });
 

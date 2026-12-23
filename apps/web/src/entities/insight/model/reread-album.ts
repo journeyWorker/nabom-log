@@ -15,6 +15,7 @@ import {
   type AppliedRow,
 } from "~/shared/outbox/index.ts";
 import { momentsQuery, monthQuery, PAGE_BLOCKS, type Include } from "./queries.ts";
+import { withPhotos } from "./with-photos.ts";
 
 const ALBUM: Readonly<Record<string, true>> = { photos: true, days: true, emotions: true };
 const collectionOf = (row: AppliedRow): string => row.operation.split(".")[0] ?? "";
@@ -85,8 +86,9 @@ interface Cards {
 }
 
 /**
- * The months with `writes` laid over their cards, when all they change is the words and the face of cards that stay.
- * None when they change more (a photo, a card that comes or goes): that has to be read.
+ * The months with `writes` laid over their cards, when they change the words and the face of cards that stay, or put
+ * photos on a day: the server has those, so they are on the card at once. None when they change more (a photo taken off,
+ * a card of words that comes or goes): that has to be read.
  */
 export const cardsWith = <Month extends Cards>(
   months: ReadonlyArray<Month>,
@@ -97,6 +99,13 @@ export const cardsWith = <Month extends Cards>(
   let laid = months;
   for (const row of writes) {
     if (collectionOf(row) === "emotions") continue;
+    if (row.operation === "photos.attach") {
+      const { id, day } = inputOf(row);
+      if (day === undefined) return undefined;
+      // a card of its own is made as `Month`: it has the two things a month of cards has
+      laid = withPhotos(laid, day, [{ id, counted: true }], upTo, hasMore) as typeof laid;
+      continue;
+    }
     if (collectionOf(row) !== "days") return undefined;
     const { id: day, text = "" } = inputOf(row);
     const month = monthOf(day);

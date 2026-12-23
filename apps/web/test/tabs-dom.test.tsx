@@ -497,6 +497,7 @@ scenario(
           moments={moments(months)}
           before={before}
           onMore={() => setBefore(before + 1)}
+          ofDevice={new Set()}
           claimed={undefined}
           onOpenSheet={() => undefined}
           onPick={() => undefined}

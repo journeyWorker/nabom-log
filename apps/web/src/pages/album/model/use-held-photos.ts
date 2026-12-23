@@ -2,12 +2,12 @@
  * What photos the album shows during a visit (decisions D40): the first answer that may be drawn is kept until the
  * visit ends, so nothing that lands or goes up meanwhile changes a card's size, adds a card or moves what is under it.
  * A visit ends with the screen, with another month, when 이 달의 한 장 is closed, or when another account signs in:
- * what was held is one person's.
+ * what was held is one person's. The photos the device has of its own are laid over this on the cards
+ * (`use-device-cards.ts`).
  */
 import { onlineManager } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import {
-  useMoments,
   useMonthInsight,
   type MomentsResult,
   type MonthInsightResult,
@@ -45,9 +45,8 @@ function useArrival<Answer>(month: YearMonth, read: Read<Answer>): Answer | unde
   return answer;
 }
 
-/** The album's cards as the visit holds them. A month read on after that is added under them as it is read. */
-export const useHeldMoments = (month: YearMonth): MomentsResult => {
-  const live = useMoments(month);
+/** The album's cards as the visit holds `live`. A month read on after that is added under them as it is read. */
+export const useHeldMoments = (month: YearMonth, live: MomentsResult): MomentsResult => {
   const held = useArrival(month, {
     answer: live.status === "success" ? { months: live.months, hasMore: live.hasMore } : undefined,
     current:

@@ -10,10 +10,13 @@ import { PhotoViewer, useDayPhotos, type DayPhoto } from "~/entities/day-record/
  */
 export function DayViewer({
   card,
+  ofDevice,
   openId,
   onOpenId,
 }: {
   readonly card: MomentCard;
+  /** The card's photos that are drawn from the device's files until the day is read. */
+  readonly ofDevice: ReadonlySet<string>;
   readonly openId: string | undefined;
   readonly onOpenId: (id: string | undefined) => void;
 }) {
@@ -25,7 +28,12 @@ export function DayViewer({
   const answered = read.status === "success";
   const photos: ReadonlyArray<DayPhoto> = answered
     ? read.photos
-    : card.photos.map((id, order) => ({ id, day: card.day, order }));
+    : card.photos.map((id, order) => ({
+        id,
+        day: card.day,
+        order,
+        ...(ofDevice.has(id) ? { waiting: true } : {}),
+      }));
   return (
     <PhotoViewer
       date={card.day}

@@ -90,6 +90,7 @@ export {
   onPhotosMissed,
   onWork,
   photoViewerOpened,
+  wasTakenOff,
   wentUp,
   workOf,
 } from "./photo-batches.ts";
@@ -97,6 +98,7 @@ export {
   photoFactsOf,
   PhotoActionsContext,
   useDayPhotoStatus,
+  useDevicePhotos,
   usePhotoActions,
   usePhotoFailures,
   usePhotoStatus,
@@ -105,6 +107,7 @@ export {
 export {
   placesOfDay,
   type DayPhotoStatus,
+  type DevicePhoto,
   type PhotoActions,
   type PhotoCause,
   type PhotoFailureAt,

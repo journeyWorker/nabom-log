@@ -100,7 +100,7 @@
   "record_rejected_emotion_missing": "목록에 없는 감정이라 원래대로 돌렸어요. 감정을 다시 골라 볼래요?",
   "record_rejected_emotion_conflict": "숨겼거나 이미 있는 감정이라 원래대로 돌렸어요. 감정 관리에서 볼래요?",
   "record_rejected_photo_missing": "올라간 사진을 못 찾아서 날에 붙이지 못했어요. 사진을 다시 골라 볼래요?",
-  "record_rejected_photo_conflict": "이미 다른 날에 붙은 사진이라 원래대로 돌렸어요. 그 날에서 뗀 뒤 다시 붙여 주세요.",
+  "record_rejected_photo_conflict": "이미 다른 날에 붙은 사진이에요. 다른 사진을 골라 볼래요?",
   "record_rejected_photo_invalid": "사진을 못 올렸어요. 다른 사진으로 다시 골라 볼래요?",
   "record_rejected_photo_too_large": "사진이 너무 커서 못 올렸어요. 다른 사진으로 다시 골라 볼래요?"
 }

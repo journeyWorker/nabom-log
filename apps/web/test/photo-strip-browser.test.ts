@@ -327,6 +327,42 @@ describe("record.photo-status.04 record.photo-status.05: what the cell says move
   }
 });
 
+test("D150: the album entered while a photo goes up has the day's card on its first frame, and no card moves or grows as it goes up", async () => {
+  await lab.fresh();
+  const clock = clockShim(Date.parse("2026-12-06T12:00:00+09:00") - Date.now());
+  // the mock keeps a mood alone on this day: it has no card until a photo is on it
+  const day = "2026-12-03";
+  const tab = await lab.openWhen(
+    `/day/${day}`,
+    384,
+    778,
+    `document.querySelector(${JSON.stringify(DAY_PICKER)}) !== null`,
+    clock,
+  );
+  await tab.evaluate(HOLD_UPLOADS);
+  await tab.evaluate(pickGood(DAY_PICKER));
+  await untilSays(
+    tab,
+    "document.querySelector('[data-slot=day-photo-line] [data-slot=photo-status]')",
+    "1장 올리는 중",
+  );
+  const card = `[data-slot=moment-card][data-day="${day}"]`;
+  // whether the day's card and its pile are there the moment any card is
+  await tab.evaluate(
+    `window.nabomFirstCards = new Promise((resolve) => { const seen = new MutationObserver(() => { if (document.querySelector("[data-slot=moment-card]") === null) return; seen.disconnect(); resolve(document.querySelector('${card} [data-slot=memories-stack]') !== null); }); seen.observe(document.body, { childList: true, subtree: true }); }); ${goTo("/album")}`,
+  );
+  expect(await tab.evaluate<boolean>("window.nabomFirstCards")).toBe(true);
+  const cell = `document.querySelector('${card} [data-slot=photo-status]')`;
+  await untilSays(tab, cell, "1장 올리는 중");
+  await untilTrue(tab, `document.querySelector('${card} img[src^="blob:"]') !== null`);
+  const cards = await atRest(tab, CARDS);
+  await tab.evaluate("window.nabomSend()");
+  await untilSays(tab, cell, "1장 올렸어요");
+  expect(await boxes(tab, CARDS)).toEqual(cards);
+  await untilTrue(tab, `${cell}.textContent === ""`);
+  expect(await atRest(tab, CARDS)).toEqual(cards);
+}, 60_000);
+
 test("app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked", async () => {
   await lab.fresh();
   const other = await lab.openWhen(

@@ -16,6 +16,7 @@ import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.t
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
+import { useLargeText } from "~/entities/day-record/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
 import {
@@ -49,6 +50,7 @@ export function CalendarPage() {
   const [coming, setComing] = useState(false);
   const { days: upcoming, ordered, order, status: upcomingStatus } = useUpcomingDays();
   const thisMonth = monthOf(todayOf());
+  const large = useLargeText();
   const month: YearMonth = search.m ?? thisMonth;
   /* the title is the month that has most of the window, and it changes as the window moves */
   const [shown, setShown] = useState<YearMonth>(month);
@@ -122,6 +124,34 @@ export function CalendarPage() {
   };
   /* the first row of the sheet, said as the sheet says it; not before the plans are read (the red days alone would name a day that is not the first) */
   const nearest = upcomingStatus === "success" ? upcoming[0] : undefined;
+  const upcomingButton = (
+    <Button
+      variant="ghost"
+      size="touch"
+      aria-label={
+        nearest === undefined
+          ? m.calendar_upcoming_title()
+          : m.calendar_upcoming_nearest({ away: awayText(nearest.away) })
+      }
+      className="gap-1 px-2"
+      onClick={() => setComing(true)}
+    >
+      {/* the words fold into the count when the head is short and the month's name is long (`2027년 7월`) */}
+      <span aria-hidden className={isOtherYear(shown) ? "@max-[480px]/bar:hidden" : undefined}>
+        {m.calendar_upcoming_title()}
+      </span>
+      {/* the count's place is held from the first frame (`D-30` at the most, `오늘` as wide): the count that is read later fills it and pushes nothing over (D40) */}
+      <span
+        aria-hidden
+        className="tabular min-w-[4ch] text-left text-caption font-bold text-primary-text"
+      >
+        {nearest === undefined ? null : awayText(nearest.away)}
+      </span>
+    </Button>
+  );
+  const steps = (
+    <MonthSteps away={shown !== thisMonth} onStep={step} onToday={() => goMonth(thisMonth)} />
+  );
 
   return (
     <Columns
@@ -142,41 +172,17 @@ export function CalendarPage() {
           titleLabel={formatMonthTitle(shown)}
           className="@container/bar"
           onTitle={() => setPicking(true)}
-          actions={
-            <div className="flex shrink-0 items-center">
-              <Button
-                variant="ghost"
-                size="touch"
-                aria-label={
-                  nearest === undefined
-                    ? m.calendar_upcoming_title()
-                    : m.calendar_upcoming_nearest({ away: awayText(nearest.away) })
-                }
-                className="gap-1 px-2"
-                onClick={() => setComing(true)}
-              >
-                {/* the words fold into the count when the head is short and the month's name is long (`2027년 7월`) */}
-                <span
-                  aria-hidden
-                  className={isOtherYear(shown) ? "@max-[480px]/bar:hidden" : undefined}
-                >
-                  {m.calendar_upcoming_title()}
-                </span>
-                {/* the count's place is held from the first frame (`D-30` at the most, `오늘` as wide): the count that is read later fills it and pushes nothing over (D40) */}
-                <span
-                  aria-hidden
-                  className="tabular min-w-[4ch] text-left text-caption font-bold text-primary-text"
-                >
-                  {nearest === undefined ? null : awayText(nearest.away)}
-                </span>
-              </Button>
-              <MonthSteps
-                away={shown !== thisMonth}
-                onStep={step}
-                onToday={() => goMonth(thisMonth)}
-              />
-            </div>
-          }
+          {...(large
+            ? /* large letters: the steps have the line under the month's name, and nothing is over it or cut */
+              { actions: upcomingButton, below: steps }
+            : {
+                actions: (
+                  <div className="flex shrink-0 items-center">
+                    {upcomingButton}
+                    {steps}
+                  </div>
+                ),
+              })}
         />
         {/* its months scroll inside it, so the head stays */}
         <div className="flex min-h-0 flex-1 flex-col">

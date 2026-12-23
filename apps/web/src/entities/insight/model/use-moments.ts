@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import type { MomentCard } from "@nabom/domain";
 import { readFailureOf, type ReadFailure } from "~/shared/api/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
 import { todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { useReadOutdated } from "~/shared/outbox/index.ts";
 import { momentsQuery } from "./queries.ts";
@@ -45,7 +46,11 @@ export const useMoments = (upTo: YearMonth): MomentsResult => {
   const months = (query.data?.pages ?? []).flatMap((page) =>
     page.items.map((each): MomentMonth => ({ month: each.month, cards: each.moments ?? [] })),
   );
-  const writes = outdated ? unseenWrites(client, options.queryKey) : undefined;
+  const owner = useViewer().data?.id;
+  /* another person's writes, kept a moment longer than their reads, are never laid over these */
+  const writes = outdated
+    ? unseenWrites(client, options.queryKey)?.filter((row) => row.owner === owner)
+    : undefined;
   const status = query.data !== undefined ? "success" : query.isError ? "error" : "pending";
   return {
     months,

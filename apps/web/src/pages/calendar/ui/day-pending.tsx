@@ -1,3 +1,4 @@
+import { useLargeText } from "~/entities/day-record/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatFullDate, todayOf, weekdayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
@@ -23,12 +24,17 @@ export const DAY_FRAME =
  */
 export function DayPending({ date }: { readonly date: LocalDate }) {
   const today = todayOf();
+  const large = useLargeText();
   const arrangement = useDayArrangement();
   const past = usePrefs((prefs) => prefs.dayView) === "timetable" ? arrangement : "asIs";
   return (
     <Columns side={<div aria-hidden className="flex-1" />}>
       <main aria-busy aria-label={formatFullDate(date)} className={DAY_FRAME}>
-        <AppBar title={formatWeekTitle(date)} compact actions={<MonthStepsFrame />} />
+        <AppBar
+          title={formatWeekTitle(date)}
+          compact
+          {...(large ? { below: <MonthStepsFrame /> } : { actions: <MonthStepsFrame /> })}
+        />
         {past !== "phone" && (
           <div aria-hidden className="grid shrink-0 grid-cols-7 gap-[3px] px-0.5">
             {weekOf(date).map((day) => (

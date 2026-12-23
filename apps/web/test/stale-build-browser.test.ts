@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
+import { todayOf } from "~/shared/lib/dates.ts";
 import { launchBrowser, type Tab } from "./support/browser.ts";
 import { serveBuild } from "./support/static-server.ts";
 
@@ -292,13 +293,14 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
     let asked = 0;
     const server = await serveBuild(dist, 0, (request, response) => {
       const path = (request.url ?? "").split("?")[0] ?? "";
-      if (path === "/v1/whoami") {
+      const answers = (data: unknown): true => {
         response.writeHead(200, { "Content-Type": "application/json" });
-        response.end(
-          '{"ok":true,"data":{"id":"usr_g1","name":"g","operator":false},"meta":{"requestId":"req_fake"}}',
-        );
+        response.end(JSON.stringify({ ok: true, data, meta: { requestId: "req_fake" } }));
         return true;
-      }
+      };
+      if (path === "/v1/whoami") return answers({ id: "usr_g1", name: "g", operator: false });
+      // an account with nothing in it: a month that could not be read has no days to press
+      if (request.method === "QUERY") return answers({ items: [] });
       if (path !== "/sw.js" && path !== ahead) return false;
       if (path === ahead) asked += 1;
       response.writeHead(404).end();
@@ -309,34 +311,44 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
       const tab = await browser.newTab();
       await tab.viewport(390, 844);
       await tab.goto(`${server.origin}/someday/write/event`);
+      const title = "물 주기";
       const make = `[...document.querySelectorAll("button[type=submit][form]")].find((button) => button.textContent.trim() === ${JSON.stringify(m.someday_write_make())})`;
       const daily = `[...document.querySelectorAll("[role=radio]")].find((radio) => radio.textContent.trim() === ${JSON.stringify(m.someday_repeat_daily())})`;
+      // today as the page's clock has it: the list shows the days from today on
+      const today = todayOf(new Date(await tab.evaluate<number>("Date.now()")));
+      const day = `document.querySelector('[data-form-scope] button[data-date="${today}"]')`;
+      const listRead = `[...document.querySelectorAll("input")].some((input) => input.placeholder === ${JSON.stringify(m.someday_event_line())})`;
       await until(
         tab,
-        `${make} !== undefined && ${daily} !== undefined`,
-        "the page to write an event",
+        `${make} !== undefined && ${daily} !== undefined && ${day} !== null && ${listRead}`,
+        "the page to write an event, over the list",
       );
       const deadline = Date.now() + 20_000;
       while (asked === 0 && Date.now() < deadline)
         await new Promise((resolve) => setTimeout(resolve, 100));
       expect(asked).toBe(1);
       const shown = await tab.evaluate<number>("performance.timeOrigin");
-      await tab.offline(true);
       await tab.evaluate(`(() => {
-        const title = document.querySelector("[data-form-scope] input:not([type=radio])");
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(title, "물 주기");
-        title.dispatchEvent(new Event("input", { bubbles: true }));
+        const field = document.querySelector("[data-form-scope] input:not([type=radio])");
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(field, ${JSON.stringify(title)});
+        field.dispatchEvent(new Event("input", { bubbles: true }));
         ${daily}.click();
-        document.querySelector("[data-form-scope] button[data-date]:not([disabled])").click();
+        ${day}.click();
       })()`);
       await until(
         tab,
-        `!${make}.disabled && ${make}.getAttribute("aria-disabled") !== "true"`,
-        "추가 that can be pressed",
+        `${daily}.getAttribute("aria-checked") === "true" && !${make}.disabled && ${make}.getAttribute("aria-disabled") !== "true"`,
+        "적기 that can be pressed, for a repeat of every day",
       );
+      await tab.offline(true);
       await tab.evaluate(`${make}.click()`);
       // the page is left for the list, which asks for the days of the repeat and cannot have them
-      await until(tab, "location.pathname === '/someday'", "the list after the write");
+      await until(
+        tab,
+        `location.pathname === "/someday" && document.body.textContent.includes(${JSON.stringify(title)})`,
+        "the list with the repeat on it",
+      );
+      // as above: nothing says the page was left alone, so the browser's own time is given to it
       await new Promise((resolve) => setTimeout(resolve, 2_000));
       expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
       expect(await tab.evaluate<boolean>(APP_DRAWN)).toBe(true);

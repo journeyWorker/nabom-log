@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   monthOf,
   shiftMonth,
@@ -10,7 +10,7 @@ import {
   type YearMonth,
 } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { openDayAnew } from "~/shared/lib/day-place.ts";
+import { onPhotoPlaceAsked, openDayAnew } from "~/shared/lib/day-place.ts";
 import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
@@ -92,6 +92,21 @@ export function CalendarPage() {
       replace: true,
     });
   };
+  /* the app bar was pressed for a photo that did not get on: the day beside the calendar turns to that photo's, and the calendar to its month when that is another. The day there now hears the request itself */
+  const showPhotoDay = useEffectEvent((date: LocalDate): void => {
+    const target = monthOf(date);
+    if (date === chosen && search.e === undefined) return;
+    openDayAnew(date);
+    void navigate({
+      to: "/calendar",
+      search: { ...(target === thisMonth ? {} : { m: target }), d: date },
+      replace: true,
+    });
+  });
+  useEffect(
+    () => (beside ? onPhotoPlaceAsked(({ date }) => showPhotoDay(date)) : undefined),
+    [beside],
+  );
   /* a block of the day in the column beside the calendar: the plan opens in that column, the calendar and its day stay */
   const openEntry = (entry: Entry) => {
     remember(entry.key);

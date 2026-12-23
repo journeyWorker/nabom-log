@@ -46,7 +46,7 @@ const placed = async (tab: Tab, name: "compact" | "full" | "ask", width: number)
   })()`);
 
 describe("an alert's buttons go under its words where the column cannot keep both", () => {
-  test("in a fold's 273px pane the failed photo's words have the card's width, in the day's strip and elsewhere", async () => {
+  test("in a fold's 273px pane the words of an alert with two buttons have the card's width, in both shapes", async () => {
     const tab = await open(617);
     for (const card of ["compact", "full"] as const) {
       const found = await placed(tab, card, 273);
@@ -55,7 +55,7 @@ describe("an alert's buttons go under its words where the column cannot keep bot
     }
   }, 60_000);
 
-  test("on a phone 384 or 402 wide the failed photo's words are not squeezed beside its two buttons", async () => {
+  test("on a phone 384 or 402 wide the words of an alert are not squeezed beside its two buttons", async () => {
     // the day's column is the window less 16px on each side
     for (const window of [384, 402]) {
       const found = await placed(await open(window), "compact", window - 32);
@@ -66,7 +66,7 @@ describe("an alert's buttons go under its words where the column cannot keep bot
 
   test("a window from 640px does not keep the buttons beside words in a narrow box", async () => {
     const tab = await open(900);
-    // 208px: the notice under the album's add button
+    // 208px: the narrowest box a notice has stood in
     for (const width of [208, 273]) {
       const found = await placed(tab, "full", width);
       expect(found).toMatchObject({ buttons: "under", whole: true });

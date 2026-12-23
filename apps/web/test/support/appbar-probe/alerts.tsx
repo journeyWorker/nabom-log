@@ -1,29 +1,36 @@
 /**
  * The `Alert` cards that have buttons beside their words, in a box whose width the test sets (`[data-alerts]`): the
- * column a card stands in, whatever the window is. The photo that did not go up is the app's own strip, in both shapes;
- * the evening question is the card as the day draws it (a picture, one sentence, a button and `×`).
+ * column a card stands in, whatever the window is. A card of words and two buttons, in both shapes; the evening question is the card as the day draws it (a picture, one sentence, a button and `×`).
  */
-import { PhotoFailure } from "~/entities/day-record/ui/photo-diary/photo-failure.tsx";
 import { characters } from "~/shared/brand/characters/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import { Alert, Button, IconButton } from "~/shared/ui/index.ts";
 import { ImageFade } from "~/shared/ui/motion/index.ts";
 
-const nothing = (): void => {};
-
 export function AlertsScreen() {
   return (
     <div data-alerts="" className="flex flex-col gap-4">
       {[true, false].map((compact) => (
         <div key={String(compact)} data-card={compact ? "compact" : "full"}>
-          <PhotoFailure
+          <Alert
+            role="alert"
+            tone="error"
+            title={m.record_photo_sheet_title()}
             compact={compact}
-            message={m.record_photo_upload_failed({ count: 4 })}
-            why={m.record_photo_why_upload()}
-            onRetry={nothing}
-            onClose={nothing}
-          />
+            action={
+              <div className="flex flex-wrap justify-end gap-1">
+                <Button variant="outline" size="touch">
+                  {m.record_photo_retry()}
+                </Button>
+                <Button variant="ghost" size="touch">
+                  {m.common_close()}
+                </Button>
+              </div>
+            }
+          >
+            {m.record_photo_why_upload()}
+          </Alert>
         </div>
       ))}
       <div data-card="ask">

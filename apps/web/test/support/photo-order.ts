@@ -23,7 +23,7 @@ import {
 } from "./dom.tsx";
 import { rowsInTable, SEED_OWNER } from "./device-store.ts";
 import { installLocks, removeLocks } from "./locks.ts";
-import { chooser, photoIdIn } from "./photo-pick.ts";
+import { chooseOther, chooser, photoIdIn, sheet } from "./photo-pick.ts";
 import { jpeg } from "./photos.ts";
 import { toReviewStep } from "./review.ts";
 
@@ -146,9 +146,11 @@ export const tiles = (): string[] => {
   return [...(grid?.querySelectorAll(":scope > li:not([inert])") ?? [])]
     .slice(0, -1)
     .map((tile) => {
-      const place = tile.querySelector("[data-slot=photo-place]");
-      if (place !== null) return place.tagName === "BUTTON" ? "failed" : "turning";
-      const src = tile.querySelector("img")?.getAttribute("src") ?? "";
+      if (tile.querySelector("[data-slot=photo-place]") !== null) return "turning";
+      const image = tile.querySelector("img");
+      // one that was never made small has no picture
+      if (image === null && tile.querySelector("[data-mark=failed]") !== null) return "failed";
+      const src = image?.getAttribute("src") ?? "";
       const id = /photos\/(pho_[^/]+)\//.exec(src)?.[1];
       return id === undefined ? "photo" : (tagOfId.get(id) ?? "photo");
     });
@@ -168,33 +170,33 @@ export const startDiary = async (seed?: (state: MockState) => void) => {
 export const pick = (...tags: ReadonlyArray<string>) =>
   fireEvent.change(chooser(), { target: { files: tags.map(shot) } });
 
-/** The chooser of the diary answers the next time it is opened with these files, as a person's choice does. */
-export const chooseNext = (...tags: ReadonlyArray<string>) => {
-  const input = chooser();
-  input.addEventListener(
-    "click",
-    () => fireEvent.change(input, { target: { files: tags.map(shot) } }),
-    { once: true },
+/* a failed tile's name is where it stands and that it did not get on */
+export const failedTiles = () =>
+  within(diary()).queryAllByRole("button", {
+    name: (name) => name === m.record_photo_name_failed({ n: Number.parseInt(name, 10) }),
+  });
+
+/** Presses the failed tile `at` (from 0), and gives its sheet. */
+export const openSheet = async (at = 0): Promise<HTMLElement> => {
+  await waitFor(() => expect(failedTiles().length).toBeGreaterThan(at), PICK_WAIT);
+  fireEvent.click(failedTiles()[at] as HTMLElement);
+  return sheet();
+};
+
+/** The press of the cell beside `사진 & 일기` that says `count` photos did not get on. */
+export const cellSays = (count: number): Promise<HTMLElement> =>
+  within(diary()).findByRole("button", { name: m.record_photo_status_name({ count }) }, PICK_WAIT);
+
+/** `다시 해보기` of the cell: every photo of the day another try may help. */
+export const retryAll = async (): Promise<void> => {
+  fireEvent.click(
+    await within(diary()).findByRole("button", { name: m.record_photo_retry() }, PICK_WAIT),
   );
 };
 
-/* a failed tile's name is its words and where it stands */
-export const failedTiles = () =>
-  within(diary()).queryAllByRole("button", {
-    name: (name) => name.startsWith(m.record_photo_not_up()),
-  });
-
-/** The strip that says `count` photos did not get on. */
-export const strip = async (count: number): Promise<HTMLElement> =>
-  (await screen.findByText(m.record_photo_reduce_failed({ count }), {}, PICK_WAIT)).closest(
-    "[role=alert]",
-  ) as HTMLElement;
-
-/** The strip that says one photo did not go up. */
-export const uploadStrip = async (): Promise<HTMLElement> =>
-  (await screen.findByText(m.record_photo_upload_failed({ count: 1 }), {}, PICK_WAIT)).closest(
-    "[role=alert]",
-  ) as HTMLElement;
-
 export const press = (within_: HTMLElement, name: string) =>
   fireEvent.click(within(within_).getByRole("button", { name }));
+
+/** `다른 사진 고르기` of the open sheet, with the files tagged `tags`. */
+export const chooseFor = (open: HTMLElement, ...tags: ReadonlyArray<string>) =>
+  chooseOther(open, tags.map(shot));

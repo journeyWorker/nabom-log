@@ -19,13 +19,8 @@ import {
   type PhotoSlotRow,
 } from "./db.ts";
 import { keepWithin } from "./keep-within.ts";
+import { placeOfAttach } from "./photo-line.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
-
-/** A place to be taken over by a photo picked again. */
-export interface PhotoFill {
-  readonly id: string;
-  readonly order: number;
-}
 
 /* the largest order this page has given */
 let lastGiven = 0;
@@ -70,14 +65,6 @@ export const heldPlaces = (store: NabomDb): Map<string, HeldPlace> => {
   return made;
 };
 
-/* per store: the places a new choice took over, each with the photo that took it. None of them is drawn here from then
-   on; one the store would not take off goes with the write that keeps its new photo, or when the person erases that */
-const takenOver = new WeakMap<NabomDb, Map<string, string>>();
-
-/** The places `id` took over. */
-export const placesTakenBy = (store: NabomDb, id: string): string[] =>
-  [...(takenOver.get(store) ?? [])].flatMap(([old, by]) => (by === id ? [old] : []));
-
 export const photoSlotRows = watchedRows<PhotoSlotRow>(async (owner) => {
   const store = deviceStore(owner);
   const rows = await store.transaction("r", store.photoSlots, store.photoIntake, async () => {
@@ -87,9 +74,7 @@ export const photoSlotRows = watchedRows<PhotoSlotRow>(async (owner) => {
     ]);
     const left = new Set<string>(originals);
     // an original that should be there and is not was taken care of by another version of the app: not drawn
-    return slots.filter(
-      (slot) => (!slot.original || left.has(slot.id)) && !takenOver.get(store)?.has(slot.id),
-    );
+    return slots.filter((slot) => !slot.original || left.has(slot.id));
   });
   return rows.map((row) => {
     const failed = heldPlaces(store).get(row.id)?.failed;
@@ -121,7 +106,7 @@ const draw = (
 
 /** The row without its failure: a second try is on its way. */
 export const unfailed = (row: PhotoSlotRow): PhotoSlotRow => {
-  const { failed: _, ...rest } = row;
+  const { failed: _, closed: __, ...rest } = row;
   return rest;
 };
 
@@ -142,90 +127,113 @@ export const orderOfPlace = (store: NabomDb, owner: string, id: string): number 
   heldPlaces(store).get(id)?.order ??
   photoSlotRows.rowsOf(owner).find((row) => row.id === id)?.order;
 
+const joined = (
+  kept: ReadonlyArray<PhotoSlotRow>,
+  page: ReadonlyArray<PhotoSlotRow>,
+): ReadonlyArray<PhotoSlotRow> => {
+  if (page.length === 0) return kept;
+  const ids = new Set(kept.map((row) => row.id));
+  return [...kept, ...page.filter((row) => !ids.has(row.id))];
+};
+
+/** The person's places as far as this page holds them now, without asking the store. */
+export const placesOf = (owner: string): ReadonlyArray<PhotoSlotRow> => {
+  const store = openStoreOf(owner);
+  return joined(
+    photoSlotRows.rowsOf(owner),
+    (store === undefined ? undefined : paged.get(store)) ?? NONE,
+  );
+};
+
+/** Places the store has just taken are drawn, and held as this page's own. */
+export const drawKept = (
+  store: NabomDb,
+  owner: string,
+  rows: ReadonlyArray<PhotoSlotRow>,
+): void => {
+  for (const row of rows) heldPlaces(store).set(row.id, { order: row.order, written: true });
+  const mine = new Set(rows.map((row) => row.id));
+  const others = (before: ReadonlyArray<PhotoSlotRow>) => before.filter((row) => !mine.has(row.id));
+  if (photoSlotRows.answered(owner)) {
+    photoSlotRows.change(owner, (before) => [...others(before), ...rows]);
+    setPaged(store, others);
+  } else setPaged(store, (before) => [...others(before), ...rows]);
+};
+
+/** How a pick's places stand to others. */
+export interface PlacesAt {
+  /** The pick they are of (`PhotoSlotRow.batch`). */
+  readonly batch: string;
+  /** Orders left free in front of the first: of the pick's files before it, which stand in places of their own for now. */
+  readonly lead?: number;
+  /** The order of the first, when one was left free for it. */
+  readonly order?: number | undefined;
+}
+
 /**
- * Writes the places of one pick, in one transaction: a new one for each of `ids` after everything the device knows of
- * the day, except that the first ones take over the places of `fill`. Call it in the picking event: the places are drawn
- * at once. A store that does not take them leaves them to this page, which goes on with the pick all the same.
+ * Writes the places of one pick, in one transaction: one for each of `ids`, after everything the device knows of the
+ * day. Call it in the picking event: the places are drawn at once. A store that does not take them leaves them to this
+ * page, which goes on with the pick all the same.
  */
 export const keepPlaces = async (
   store: NabomDb,
   owner: string,
   day: string,
   ids: ReadonlyArray<string>,
-  fill: ReadonlyArray<PhotoFill>,
   /** The orders of the day's photos as far as the reads on the screen know them. */
   known: ReadonlyArray<number>,
   within: number,
+  at: PlacesAt = { batch: ids[0] ?? "" },
 ): Promise<void> => {
-  const filled = fill.slice(0, ids.length);
-  const gone = new Set(filled.map((each) => each.id));
-  const taken = takenOver.get(store) ?? new Map<string, string>();
-  takenOver.set(store, taken);
-  filled.forEach(({ id: old }, at) => {
-    const by = ids[at] as string;
-    // one taken over again hands on what it had taken
-    for (const earlier of placesTakenBy(store, old)) taken.set(earlier, by);
-    taken.set(old, by);
-  });
-  const rows = (fresh: number): PhotoSlotRow[] =>
-    ids.map((id, at) => ({
-      id,
-      day,
-      order: filled[at]?.order ?? fresh + at - filled.length,
-      original: false,
-    }));
-  const count = ids.length - filled.length;
+  const { batch, lead = 0, order: given } = at;
+  const rows = (first: number): PhotoSlotRow[] =>
+    ids.map((id, index) => ({ id, day, order: first + index, original: false, batch }));
+  const next = (after: ReadonlyArray<number>): number =>
+    given ?? giveOrders(lead + ids.length, after) + lead;
   // what the screen draws before the store has answered is after what this page has given too, as what is kept is
   const drawn = rows(
-    orderAfter(Date.now(), [
-      ...known,
-      ...photoSlotRows.rowsOf(owner).map((row) => row.order),
-      lastGiven,
-    ]),
+    given ??
+      orderAfter(Date.now(), [
+        ...known,
+        ...photoSlotRows.rowsOf(owner).map((row) => row.order),
+        lastGiven,
+      ]) + lead,
   );
   const places = heldPlaces(store);
   for (const row of drawn) places.set(row.id, { order: row.order });
-  for (const id of gone) places.delete(id);
-  setPaged(store, (before) => [...before.filter((row) => !gone.has(row.id)), ...drawn]);
-  if (photoSlotRows.answered(owner))
-    photoSlotRows.change(owner, (before) => before.filter((row) => !gone.has(row.id)));
+  setPaged(store, (before) => [...before, ...drawn]);
 
-  let made: PhotoSlotRow[];
-  let kept = true;
   try {
-    made = await keepWithin(
+    const made = await keepWithin(
       owner,
       within,
-      (keep) => store.transaction("rw", store.photoSlots, store.outbox, keep),
+      (keep) => store.transaction("rw", store.photoSlots, store.outbox, store.rejected, keep),
       async () => {
-        const [slots, waiting] = await Promise.all([
+        const [slots, waiting, refused] = await Promise.all([
           store.photoSlots.toArray(),
           store.outbox.where("owner").equals(owner).toArray(),
+          store.rejected.where("owner").equals(owner).toArray(),
         ]);
-        const attaching = waiting.filter((row) => row.operation === "photos.attach");
-        const onDay = [...slots, ...attaching.map((row) => row.input as Partial<PhotoSlotRow>)]
+        // a refused photo keeps its place on the day: what is picked after it stands behind it
+        const attaches = [...waiting, ...refused].flatMap((row) => placeOfAttach(row) ?? []);
+        const onDay = [...slots, ...attaches]
           .filter((each) => each.day === day)
-          .flatMap((each) => (typeof each.order === "number" ? [each.order] : []));
-        const next = rows(count === 0 ? 0 : giveOrders(count, [...known, ...onDay]));
-        await store.photoSlots.bulkDelete(ids.flatMap((id) => placesTakenBy(store, id)));
-        await store.photoSlots.bulkAdd(next);
-        return next;
+          .map((each) => each.order);
+        const kept = rows(next([...known, ...onDay]));
+        await store.photoSlots.bulkAdd(kept);
+        return kept;
       },
     );
+    drawKept(store, owner, made);
   } catch (error) {
     // failure-policy: the pick goes on as it did before there were places; only a restart forgets where they were
-    kept = false;
     if (openStoreOf(owner) !== store) return;
     reportDeviceWriteFailure("photos.slot", error);
-    made = rows(count === 0 ? 0 : giveOrders(count, known));
+    const made = rows(next(known));
+    for (const row of made) places.set(row.id, { order: row.order, written: false });
+    const mine = new Set(ids);
+    setPaged(store, (before) => [...before.filter((row) => !mine.has(row.id)), ...made]);
   }
-  for (const row of made) places.set(row.id, { order: row.order, written: kept });
-  const mine = new Set(ids);
-  const others = (before: ReadonlyArray<PhotoSlotRow>) => before.filter((row) => !mine.has(row.id));
-  if (kept && photoSlotRows.answered(owner)) {
-    photoSlotRows.change(owner, (before) => [...others(before), ...made]);
-    setPaged(store, others);
-  } else setPaged(store, (before) => [...others(before), ...made]);
 };
 
 /** Says on the place why its photo did not get on. A store that does not take the mark leaves it to this page. */
@@ -263,23 +271,6 @@ export const markPlace = async (
 export const holdsOriginal = (owner: string, id: string): boolean => {
   const store = openStoreOf(owner);
   return store !== undefined && heldPlaces(store).get(id)?.original !== undefined;
-};
-
-/** The person erases a place: its row and what is left of its photo. */
-export const erasePhotoSlot = async (owner: string, id: string, within: number): Promise<void> => {
-  const store = deviceStore(owner);
-  await keepWithin(
-    owner,
-    within,
-    (keep) => store.transaction("rw", store.photoSlots, store.photoIntake, keep),
-    () =>
-      Promise.all([
-        // with the places it took over: the person is done with the photo they stood for
-        store.photoSlots.bulkDelete([id, ...placesTakenBy(store, id)]),
-        store.photoIntake.delete(id),
-      ]),
-  );
-  forgetPlaces(store, owner, [id]);
 };
 
 /** The photos of these places are on their day, or were just taken off it: the places are done with. */
@@ -333,6 +324,16 @@ const subscribePaged = (listener: () => void): (() => void) => {
   return () => listeners.delete(listener);
 };
 
+/** The person's places as the device and this page hold them now. */
+export const usePlaces = (owner: string | undefined): ReadonlyArray<PhotoSlotRow> => {
+  const kept = useWatchedRows(photoSlotRows, owner);
+  const store = owner === undefined ? undefined : openStoreOf(owner);
+  const page = useSyncExternalStore(subscribePaged, () =>
+    store === undefined ? NONE : (paged.get(store) ?? NONE),
+  );
+  return useMemo(() => joined(kept, page), [kept, page]);
+};
+
 /**
  * The person's places, to draw with the day's photos. `ready` once the store has said them, or did not in time: a visit
  * that was drawn without them takes no row that comes late (nothing moves that the person did not move), only the places
@@ -341,11 +342,8 @@ const subscribePaged = (listener: () => void): (() => void) => {
 export const usePhotoSlots = (
   owner: string | undefined,
 ): { readonly ready: boolean; readonly rows: ReadonlyArray<PhotoSlotRow> } => {
-  const kept = useWatchedRows(photoSlotRows, owner);
+  const all = usePlaces(owner);
   const store = owner === undefined ? undefined : openStoreOf(owner);
-  const page = useSyncExternalStore(subscribePaged, () =>
-    store === undefined ? NONE : (paged.get(store) ?? NONE),
-  );
   const answered = owner !== undefined && photoSlotRows.answered(owner);
   const [late, setLate] = useState(false);
   useEffect(() => {
@@ -353,11 +351,9 @@ export const usePhotoSlots = (
     const timer = setTimeout(() => setLate(true), PLACES_WAIT_MS);
     return () => clearTimeout(timer);
   }, [answered, late]);
-  const rows = useMemo(() => {
-    const mine =
-      late && store !== undefined ? kept.filter((row) => heldPlaces(store).has(row.id)) : kept;
-    const ids = new Set(mine.map((row) => row.id));
-    return [...mine, ...page.filter((row) => !ids.has(row.id))];
-  }, [kept, page, late, store]);
+  const rows = useMemo(
+    () => (late && store !== undefined ? all.filter((row) => heldPlaces(store).has(row.id)) : all),
+    [all, late, store],
+  );
   return { ready: answered || late, rows };
 };

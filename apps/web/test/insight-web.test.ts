@@ -1,20 +1,10 @@
-import type * as Router from "@tanstack/react-router";
-import { createElement, isValidElement, type ReactElement } from "react";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { createElement, type ReactElement } from "react";
+import { describe, expect, test } from "vite-plus/test";
 import { monthNumbersOf } from "~/pages/album/model/month-summary.ts";
 import { MonthCards } from "~/pages/growth/ui/month-cards.tsx";
-import { MomentCard } from "~/pages/album/ui/moment-card.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf } from "./support/screen.ts";
-
-const navigate = vi.hoisted(() => vi.fn());
-vi.mock("@tanstack/react-router", async (original) => ({
-  ...(await original<typeof Router>()),
-  useNavigate: () => navigate,
-  Link: ({ to, children }: { to: string; children: unknown }) =>
-    createElement("a", { href: to }, children as never),
-}));
 
 const today = todayOf();
 const thisMonth = monthOf(today);
@@ -151,25 +141,5 @@ describe("insight.growth.11: an empty month of an account that has records", () 
     expect(wordsOf(now)).toContain(m.growth_empty());
     expect(wordsOf(now)).toContain(m.calendar_add_today());
     expect(now.match(/<button/g)).toHaveLength(1);
-  });
-});
-
-describe("insight.moments.05: a card opens its day", () => {
-  test("insight.moments.05: pressing it goes to the day's month and date, marked as coming from the growth tab", () => {
-    const card = { day: `${lastMonth}-12`, photos: [], morePhotos: 0, diaryLines: ["글"] };
-    const element = MomentCard({ card: card as never, onView: () => undefined }) as ReactElement<{
-      children: ReadonlyArray<unknown>;
-    }>;
-    /* the words of the card are the press that opens the day (a card with no photo has no pile before them) */
-    const button = element.props.children.find(isValidElement) as ReactElement<{
-      onClick: () => void;
-      "aria-label": string;
-    }>;
-    expect(button.props["aria-label"]).toContain(m.growth_moments_open({ date: "" }).trim());
-    button.props.onClick();
-    expect(navigate).toHaveBeenCalledWith({
-      to: "/day/$date",
-      params: { date: `${lastMonth}-12` },
-    });
   });
 });

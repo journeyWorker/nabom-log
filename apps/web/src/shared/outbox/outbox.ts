@@ -2,11 +2,18 @@
  * The write queue. `enqueue` returns after the row is on the device; `flush` sends one person's rows in order.
  * The file transfers for consecutive photo rows can overlap. Their attach commands still run in order, with the
  * same account checks and idempotency keys as other writes. Files stay until the attach is applied or discarded.
+ * A photo that cannot go now is passed over, and only what is behind it of the same photo waits for it.
  */
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
 import { send } from "../api/call.ts";
-import { anyAskedAgain, clearProgress, forgetAsked, forgetUploadFailed } from "./photo-progress.ts";
+import {
+  anyAskedAgain,
+  clearProgress,
+  forgetAsked,
+  forgetUploadFailed,
+  wasTried,
+} from "./photo-progress.ts";
 import { WRITE_OPERATIONS, type WriteInput, type WriteName } from "../api/operations.ts";
 import { uuidv7 } from "../lib/ids.ts";
 import { telemetry } from "../telemetry/index.ts";
@@ -18,11 +25,15 @@ import {
   type OutboxRow,
   type PhotoRow,
   type PhotoIntakeRow,
+  type RejectedRow,
 } from "./db.ts";
 import { keepRefusedText, textOfWrite } from "./drafts.ts";
 import { tellApplied } from "./elsewhere.ts";
-import { noteLeft, notePicked, noteWaiting } from "./hooks.ts";
+import { noteLeft, notePicked, noteRefused, noteWaiting } from "./hooks.ts";
 import { keepWithin } from "./keep-within.ts";
+import { failedOnWay, wentUp } from "./photo-batches.ts";
+import { readyLine } from "./photo-erase.ts";
+import { lineIdOf, photoIdOf, placeOfAttach } from "./photo-line.ts";
 import { notePhotoStopped, transferPhoto } from "./photo-transfer.ts";
 import { photoBytes, type PhotoFiles } from "./photos.ts";
 import type { AppliedWrite } from "./settling.ts";
@@ -122,10 +133,17 @@ export const enqueue = async <Name extends WriteName>(
   owner: string,
   operation: Name,
   input: WriteInput<Name>,
-  key: string = uuidv7(),
+  key?: string,
   within?: number,
 ): Promise<OutboxRow> => {
-  const row: OutboxRow = { key, owner, operation, input, createdAt: Date.now() };
+  const row: OutboxRow = {
+    key: key ?? uuidv7(),
+    owner,
+    operation,
+    input,
+    createdAt: Date.now(),
+    ...(operation === "photos.attach" && key === undefined ? { unsent: true } : {}),
+  };
   const store = deviceStore(owner);
   let taken: ReadonlyArray<OutboxRow> = [];
   const seq = await keepWithin(
@@ -175,7 +193,14 @@ export const enqueueReducedPhoto = async (
       if ((await store.photoIntake.where("id").equals(id).count()) === 0) return undefined;
       const order = (await store.photoSlots.get(id))?.order ?? heldOrder;
       const input = order === undefined ? original.input : { ...original.input, order };
-      const row: OutboxRow = { key, owner, operation: "photos.attach", input, createdAt };
+      const row: OutboxRow = {
+        key,
+        owner,
+        operation: "photos.attach",
+        input,
+        createdAt,
+        unsent: true,
+      };
       await store.photoIntake.delete(id);
       await store.photoSlots.delete(id);
       await store.photos.add(photo);
@@ -186,18 +211,6 @@ export const enqueueReducedPhoto = async (
   notePicked(photo);
   noteWaiting({ ...kept.row, seq: kept.seq });
   return kept.input;
-};
-
-/** The photo an attach row names; any other row names none. */
-export const photoIdOf = (row: Pick<OutboxRow, "operation" | "input">): string | undefined => {
-  const input = row.input;
-  return row.operation === "photos.attach" &&
-    typeof input === "object" &&
-    input !== null &&
-    "id" in input &&
-    typeof input.id === "string"
-    ? input.id
-    : undefined;
 };
 
 /** The photo an attach row names, when its files are still on the device and are this person's. */
@@ -215,9 +228,9 @@ const operationOf = (name: string) =>
  * and `drafts`. The one rule for every refusal, whether the write came from the outbox or was sent straight to
  * the server.
  */
-const refuse = async (store: NabomDb, row: OutboxRow, error: Refusal): Promise<void> => {
+const refuse = async (store: NabomDb, row: OutboxRow, error: Refusal): Promise<RejectedRow> => {
   // the files of a refused photo stay: the refused record can be sent again with them, and goes with them when it is cleared
-  await store.rejected.add({
+  const refused: RejectedRow = {
     owner: row.owner,
     operation: row.operation,
     input: row.input,
@@ -226,9 +239,11 @@ const refuse = async (store: NabomDb, row: OutboxRow, error: Refusal): Promise<v
     ...(error.field === undefined ? {} : { field: error.field }),
     message: error.message,
     createdAt: Date.now(),
-  });
+  };
+  const id = (await store.rejected.add(refused)) as number;
   // a refused line or diary is still what the person wrote: it stays on the device as their draft
   await keepRefusedText(store, row);
+  return { ...refused, id };
 };
 
 /**
@@ -240,7 +255,7 @@ const refuseSent = <Name extends WriteName>(
   operation: Name,
   input: WriteInput<Name>,
   error: ApiError,
-): Promise<void> => {
+): Promise<RejectedRow> => {
   const store = deviceStore(owner);
   return store.transaction("rw", store.outbox, store.rejected, store.drafts, () =>
     refuse(store, { key: "", owner, operation, input, createdAt: Date.now() }, error),
@@ -310,25 +325,49 @@ const left = (row: OutboxRow): void => {
  * browser without locks), so it is refused by whoever finds it still here. True when this call moved it.
  */
 const setApart = async (store: NabomDb, row: OutboxRow, refusal: Refusal): Promise<boolean> => {
-  const moved = await answered(
+  const refused = await answered(
     row.owner,
     store.transaction("rw", store.outbox, store.rejected, store.drafts, async () => {
-      if ((await store.outbox.get(row.seq as number)) === undefined) return false;
-      await refuse(store, row, refusal);
+      if ((await store.outbox.get(row.seq as number)) === undefined) return undefined;
+      const moved = await refuse(store, row, refusal);
       await store.outbox.delete(row.seq as number);
+      return moved;
+    }),
+  );
+  // in one moment: a refused photo stands where it stood, and is not gone from its day in between
+  if (refused !== undefined) noteRefused(refused);
+  const photo = photoIdOf(row);
+  if (photo !== undefined) failedOnWay(photo);
+  left(row);
+  return refused !== undefined;
+};
+
+/** The code of a detach of a photo the server does not have. */
+const NO_PHOTO_CODE = "PHOTO_NOT_FOUND";
+
+/**
+ * The last thing before a photo's row is sent: from here on the server may have it, so its attach is no longer marked as
+ * never sent. False when the row was taken off the line meanwhile (its files were going up as the person erased it): it
+ * is not sent then.
+ */
+const beginSending = (store: NabomDb, row: OutboxRow): Promise<boolean> =>
+  answered(
+    row.owner,
+    store.transaction("rw", store.outbox, async () => {
+      const held = await store.outbox.get(row.seq as number);
+      if (held === undefined) return false;
+      const { unsent, ...sent } = held;
+      if (unsent === true) await store.outbox.put(sent);
       return true;
     }),
   );
-  left(row);
-  return moved;
-};
 
 /** Bounded to keep multipart bodies and decoded previews from building up on a phone. */
 const PHOTO_TRANSFERS = 3;
 
 /**
- * The line stops at a write that cannot be taken now: the photos still on the device are not going up either, and their
- * tiles say so.
+ * The line stops at a write that cannot be taken now: the photos behind it that were tried before are not going up either,
+ * and their tiles say so. One that was never tried only waits its turn: it did not fail.
  */
 const stopAt = async (
   store: NabomDb,
@@ -338,7 +377,7 @@ const stopAt = async (
   const rows = await answered(owner, store.outbox.where("owner").equals(owner).toArray());
   for (const row of rows) {
     const photo = photoIdOf(row);
-    if (photo !== undefined) notePhotoStopped(photo, error);
+    if (photo !== undefined && wasTried(photo)) notePhotoStopped(photo, error);
   }
   return "unreachable";
 };
@@ -347,6 +386,9 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
   let after: number | undefined;
   /* the last photo that could not be taken now: the line goes on with the photos behind it, and stops at another write */
   let photoError: ApiError | NetworkError | undefined;
+  /* the photos of the rows that could not: what is behind them of the same photo (its detach) waits */
+  const stuck = new Set<string>();
+  await answered(owner, readyLine(deviceStore(owner), owner));
   for (;;) {
     const store = deviceStore(owner);
     const queue =
@@ -360,9 +402,9 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
     const first = waiting[0];
     if (first === undefined) return photoError === undefined ? "idle" : "unreachable";
     const batch = [first];
-    if (photoIdOf(first) !== undefined) {
+    if (lineIdOf(first) !== undefined) {
       for (const row of waiting.slice(1)) {
-        if (photoIdOf(row) === undefined) break;
+        if (lineIdOf(row) === undefined) break;
         batch.push(row);
       }
     } else if (photoError !== undefined) return stopAt(store, owner, photoError);
@@ -382,8 +424,18 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
         const seq = row.seq as number;
         const photo = photos[index];
         const transfer = transfers[index];
+        const line = lineIdOf(row);
         after = seq;
+        if (line !== undefined && stuck.has(line)) continue;
         try {
+          if (
+            line !== undefined &&
+            transfer?.status !== "rejected" &&
+            !(await beginSending(store, row))
+          ) {
+            left(row);
+            continue;
+          }
           try {
             if (transfer?.status === "rejected") throw transfer.reason;
             await send(operation as never, row.input as never, row.key);
@@ -394,26 +446,39 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
           const applied: AppliedWrite = { ...row, head: heardHead() };
           tellApplied(applied);
           hooks.applied(applied);
-          await answered(
+          const stood = await answered(
             owner,
             store.transaction("rw", store.outbox, store.photos, async () => {
+              // taken off by the person as it was sent: its files may be left for `되돌리기`, and its detach is on the line
+              if ((await store.outbox.get(seq)) === undefined) return false;
               await store.outbox.delete(seq);
               if (photo !== undefined) await store.photos.delete(photo.id);
+              return true;
             }),
           );
+          const place = stood && photo !== undefined ? placeOfAttach(row) : undefined;
+          if (place !== undefined) wentUp(place.day, place.id, place.order);
           left(row);
         } catch (error) {
           if (error instanceof ApiError) {
             if (endsSession(error.code)) return "signed-out";
             if (error.code === UNSUPPORTED_CODE) return "unsupported";
             if (!error.retryable) {
+              if (row.ignoreMissing === true) {
+                // nothing the person did is refused: the server never had the photo, or keeps it, and then it is read again
+                await answered(owner, store.outbox.delete(seq));
+                left(row);
+                if (error.code !== NO_PHOTO_CODE) hooks.rejected(row, error);
+                continue;
+              }
               if (await setApart(store, row, error)) hooks.rejected(row, error);
               continue;
             }
           }
           if (error instanceof NetworkError || error instanceof ApiError) {
-            if (photo === undefined) return stopAt(store, owner, error);
-            notePhotoStopped(photo.id, error);
+            if (line === undefined) return stopAt(store, owner, error);
+            if (photo !== undefined) notePhotoStopped(photo.id, error);
+            stuck.add(line);
             photoError = error;
             continue;
           }

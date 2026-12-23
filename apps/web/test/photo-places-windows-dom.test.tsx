@@ -9,20 +9,21 @@ import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
 import type * as TelemetryModule from "~/shared/telemetry/index.ts";
-import { screen, useApp, waitFor } from "./support/dom.tsx";
+import { useApp, waitFor } from "./support/dom.tsx";
 import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
-import { stripGone } from "./support/photo-pick.ts";
+import { sheetGone } from "./support/photo-pick.ts";
 import { holdLock, installLocks, removeLocks } from "./support/locks.ts";
 import {
+  cellSays,
   made,
   onServer,
   openDiary,
+  openSheet,
   openStoreOfApp,
   pick,
   press,
   reducingOn,
   startDiary,
-  strip,
   tagOfId,
   takeUploads,
   textOf,
@@ -108,19 +109,6 @@ const comeToFront = (): void => {
   });
 };
 
-/** How many notices that say `text` have been shown from now on, gone or not. */
-const noticesOf = (text: string) => {
-  const seen = new Set<Element>();
-  const note = () => {
-    for (const each of document.querySelectorAll("[data-toast-region] li"))
-      if (each.textContent?.includes(text) === true) seen.add(each);
-  };
-  const watch = new MutationObserver(note);
-  watch.observe(document.body, { childList: true, subtree: true });
-  onTestFinished(() => watch.disconnect());
-  return () => seen.size;
-};
-
 /** What the reducer is asked for, in turn; the photo tagged `a` waits for `release`. */
 const slowFirst = () => {
   const asked: string[] = [];
@@ -155,7 +143,6 @@ test("record.photo.26: places another window closed on while reading are called 
     let resumed = watchResume();
     await openDiary();
     await resumed();
-    const notices = noticesOf(m.record_photo_reduce_failed({ count: 2 }));
     // the window being used picks, and is closed: this one is in front before the browser has let its locks go
     const others = [
       await holdLock(`nabom-photo-row:${FIRST}`),
@@ -173,11 +160,10 @@ test("record.photo.26: places another window closed on while reading are called 
       for (const other of others) other.release();
     });
     await waitFor(() => expect(tiles()).toEqual(["failed", "failed"]), PICK_WAIT);
-    await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
+    await cellSays(2);
     resumed = watchResume();
     comeToFront();
     await resumed();
-    expect(notices()).toBe(1);
     expect(told.photo).toHaveBeenCalledTimes(2);
   } finally {
     removeLocks();
@@ -188,14 +174,13 @@ test("record.photo.26: a place a window beside this one closed on is called unre
   installLocks();
   try {
     await startDiary();
-    const notices = noticesOf(m.record_photo_reduce_failed({ count: 1 }));
     const other = await holdLock(`nabom-photo-row:${FIRST}`);
     await addPlace(FIRST);
     await waitFor(() => expect(tiles()).toEqual(["turning"]), PICK_WAIT);
     expect(told.photo).not.toHaveBeenCalled();
     await act(async () => other.release());
     await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
-    await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
+    await cellSays(1);
     expect(told.photo).toHaveBeenCalledTimes(1);
   } finally {
     removeLocks();
@@ -206,7 +191,6 @@ test("record.photo.26: a window behind another when the lock goes says nothing u
   installLocks();
   try {
     await startDiary();
-    const notices = noticesOf(m.record_photo_reduce_failed({ count: 1 }));
     const other = await holdLock(`nabom-photo-row:${FIRST}`);
     const resumed = watchResume();
     await addPlace(FIRST);
@@ -218,7 +202,6 @@ test("record.photo.26: a window behind another when the lock goes says nothing u
     expect(told.photo).not.toHaveBeenCalled();
     comeToFront();
     await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
-    await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
   } finally {
     removeLocks();
   }
@@ -272,10 +255,6 @@ test("record.photo.26: a place with nothing to judge takes no lock, so another w
     await openDiary();
     // the last of the three is judged, so the two before it have been passed
     await waitFor(() => expect(tiles()).toEqual(["turning", "failed", "failed"]), PICK_WAIT);
-    // and the lost one is said, while the other window is still making photos small
-    expect(
-      await screen.findByText(m.record_photo_reduce_failed({ count: 1 }), {}, PICK_WAIT),
-    ).toBeTruthy();
     const names = asked.mock.calls.map(([name]) => name);
     expect(names).toContain(`nabom-photo-row:${THIRD}`);
     expect(names).not.toContain(`nabom-photo-row:${FIRST}`);
@@ -313,7 +292,7 @@ test("record.photo.27: a photo this window said did not get on, with no mark of 
   const photos = refuse("add", "photos");
   const places = refuse("put", "photoSlots");
   release();
-  await strip(1);
+  await cellSays(1);
   photos.mockRestore();
   places.mockRestore();
   await keepOriginal(LAST, "z");
@@ -330,7 +309,7 @@ test("record.photo.26: a photo this window said was not kept is not called unrea
   const originals = refuse("add", "photoIntake");
   const places = refuse("put", "photoSlots");
   pick("a");
-  await strip(1);
+  await cellSays(1);
   originals.mockRestore();
   places.mockRestore();
   // a place another, closed window left, judged after this window's
@@ -340,7 +319,7 @@ test("record.photo.26: a photo this window said was not kept is not called unrea
   expect(told.photo).toHaveBeenCalledTimes(1);
 });
 
-test("record.photo.27: a photo kept without a place, said not to have got on, is not tried or told again as the window comes to the front", async () => {
+test("record.photo.27: a photo kept without a place that did not get on is not tried again as the window comes to the front", async () => {
   installLocks();
   onTestFinished(removeLocks);
   const { asked } = slowFirst();
@@ -349,15 +328,14 @@ test("record.photo.27: a photo kept without a place, said not to have got on, is
   // an original of the version before places: no row of its own to mark
   await keepOriginal(FIRST, "x");
   const photos = refuse("add", "photos");
-  const notices = noticesOf(m.record_photo_reduce_failed({ count: 1 }));
+  const resumed = watchResume();
   await openDiary();
-  await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
+  await resumed();
   photos.mockRestore();
   await keepOriginal(LAST, "z");
   comeToFront();
   await waitFor(() => expect(onServer()).toEqual(["z"]), PICK_WAIT);
   expect(asked).toEqual(["x", "z"]);
-  expect(notices()).toBe(1);
 });
 
 /** The store takes the next judging and never answers it; says whether it has taken it. */
@@ -442,7 +420,6 @@ test("record.photo.27: a place this window picked, tried again in another window
     await startDiary();
     takeUploads();
     pick("b");
-    await strip(1);
     await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
     reducing();
     const store = await openStoreOfApp();
@@ -459,21 +436,25 @@ test("record.photo.27: a place this window picked, tried again in another window
   }
 });
 
-test("record.photo.22: a photo this window holds, erased in another window, does not come back on a second try", async () => {
+test("record.photo.22 record.photo-status.27: a photo this window holds, erased in another window, does not come back on a second try from its open sheet", async () => {
   await startDiary();
   takeUploads();
   // the device refuses the original and takes the mark on the place: only this page has the photo
   const originals = refuse("add", "photoIntake");
   pick("b");
-  const alert = await strip(1);
+  await cellSays(1);
   originals.mockRestore();
   await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+  const open = await openSheet();
   const store = await openStoreOfApp();
   // what 지우기 in another window does to the device
   await store?.photoSlots.clear();
-  await waitFor(() => expect(tiles()).toEqual([]), PICK_WAIT);
-  press(alert, m.record_photo_retry());
-  await stripGone();
+  // dynamic on purpose, as `openApp`'s are: the module of the open launch
+  const { photoSlotRows } = await import("~/shared/outbox/photo-slots.ts");
+  await act(() => waitFor(() => expect(photoSlotRows.rowsOf(SEED_OWNER)).toEqual([]), PICK_WAIT));
+  press(open, m.record_photo_retry());
+  await sheetGone();
+  expect(tiles()).toEqual([]);
   // a photo picked after the second try goes up after whatever that one sent
   pick("c");
   await waitFor(() => expect(onServer()).toContain("c"), PICK_WAIT);

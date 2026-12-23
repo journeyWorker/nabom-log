@@ -22,6 +22,15 @@ export interface OutboxRow {
   readonly operation: string;
   readonly input: unknown;
   readonly createdAt: number;
+  /** An attach whose command has never been sent (its files may have been): the server cannot have the photo on a day. */
+  readonly unsent?: true;
+  /**
+   * The detach of a photo taken off while it was not known whether the server had it: no record of the person's, never
+   * counted, listed or sent as anything else, and done with when the server has no such photo.
+   */
+  readonly ignoreMissing?: true;
+  /** The day a detached photo stood on, which the detach itself does not name. */
+  readonly day?: string;
 }
 
 /** A write the server refused. The app never deletes one; the person does. */
@@ -71,6 +80,8 @@ export interface PhotoRow {
   readonly image: StoredPhotoFile;
   readonly thumbnail: StoredPhotoFile;
   readonly createdAt: number;
+  /** When its photo was taken off its day before it went up: the files are left for `되돌리기`, for a day. */
+  readonly droppedAt?: number;
 }
 
 /** A picked file before reduction. The destination and original bytes belong to this account. */
@@ -96,6 +107,10 @@ export interface PhotoSlotRow {
   /** The original is in `photoIntake`: the two are always changed together, in one transaction. */
   readonly original: boolean;
   readonly failed?: PhotoSlotFailure;
+  /** With `failed: "read"` (all a build before this one knows of it): the app closed before the device kept the photo. */
+  readonly closed?: true;
+  /** The pick it is of: the unread places of one pick are filled together. None on a place an older build wrote. */
+  readonly batch?: string;
 }
 
 /**

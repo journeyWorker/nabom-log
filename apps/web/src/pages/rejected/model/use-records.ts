@@ -1,7 +1,7 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { FeedbackKind } from "@nabom/domain";
 import { Option, Schema } from "effect";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DAILY_LIMIT_CODE } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -53,8 +53,10 @@ export interface RecordView {
    * away that is still the day it was sent (the profile's day, which the server counts in): shown off, with what to wait for; none otherwise.
    */
   readonly sendAgain: "ready" | "tomorrow" | undefined;
-  /** The small picture of a photo waiting to go. */
+  /** The small picture of a photo write that is not the line of a photo to add (`photo`). */
   readonly thumbnail: Blob | undefined;
+  /** The line of a photo to add (`사진 붙이기`): which photo of which day it is, told and acted on as the day does. */
+  readonly photo: { readonly id: string; readonly day: LocalDate } | undefined;
   /** `다시 보내기` was pressed and the record has not gone back among the waiting ones yet. */
   readonly resending: boolean;
 }
@@ -135,6 +137,7 @@ const viewOf = (
     row.operation === "feedback-reports.create" ? decodeReported(row.input) : Option.none();
   const sentOn = todayOf(new Date(row.createdAt));
   const again = extra.rejected !== undefined && canSendAgain(extra.rejected);
+  const id = row.operation === "photos.attach" ? inputIdOf(row) : undefined;
   return {
     key: extra.key,
     rejectedId: extra.rejected?.id,
@@ -161,7 +164,60 @@ const viewOf = (
         ? "tomorrow"
         : "ready",
     thumbnail: extra.thumbnail,
+    photo: id === undefined || day === undefined ? undefined : { id, day: day as LocalDate },
     resending: extra.resending === true,
+  };
+};
+
+export interface Lines {
+  readonly waiting: ReadonlyArray<RecordView>;
+  readonly refused: ReadonlyArray<RecordView>;
+}
+
+/**
+ * The lines as the list holds them: a photo's line stays in the part and the place where the list first showed it,
+ * whatever the sending does (it goes up, the server refuses it, another picture takes its place), until the list is
+ * opened again or the person erases it (`erased`). Every other record is where the device has it now. Laid over its own
+ * answer it gives the same.
+ */
+const linesOver = (held: Lines | undefined, now: Lines, erased: ReadonlySet<string>): Lines => {
+  const photos = new Map(
+    [...now.waiting, ...now.refused].flatMap((view) =>
+      view.photo === undefined ? [] : [[view.photo.id, view] as const],
+    ),
+  );
+  const drawn = new Set(
+    held === undefined
+      ? []
+      : [...held.waiting, ...held.refused].flatMap((view) => view.photo?.id ?? []),
+  );
+  const part = (
+    before: ReadonlyArray<RecordView>,
+    after: ReadonlyArray<RecordView>,
+    newestFirst: boolean,
+  ): ReadonlyArray<RecordView> => {
+    const rest = new Map(
+      after.flatMap((view) => (view.photo === undefined ? [[view.key, view] as const] : [])),
+    );
+    const stayed = before.flatMap((view): ReadonlyArray<RecordView> => {
+      if (view.photo === undefined) {
+        const fresh = rest.get(view.key);
+        rest.delete(view.key);
+        return fresh === undefined ? [] : [fresh];
+      }
+      const fresh = photos.get(view.photo.id);
+      if (fresh !== undefined) return [{ ...fresh, key: view.key }];
+      return erased.has(view.photo.id) ? [] : [view];
+    });
+    const came = after.flatMap((view): ReadonlyArray<RecordView> => {
+      if (view.photo === undefined) return rest.has(view.key) ? [view] : [];
+      return drawn.has(view.photo.id) ? [] : [{ ...view, key: `p:${view.photo.id}` }];
+    });
+    return newestFirst ? [...came, ...stayed] : [...stayed, ...came];
+  };
+  return {
+    waiting: part(held?.waiting ?? [], now.waiting, false),
+    refused: part(held?.refused ?? [], now.refused, true),
   };
 };
 
@@ -180,6 +236,10 @@ export const useRecords = () => {
   const once = useSingleFlight();
   const lists = useRecordLists(owner, attempt);
   const today = useToday();
+  /* what the list holds of the photos' lines, and what the person did to them */
+  const held = useRef<Lines>(undefined);
+  const erased = useRef(new Set<string>());
+  const [edited, setEdited] = useState(0);
 
   const views = useMemo(() => {
     if (lists.status !== "ready") return undefined;
@@ -200,11 +260,37 @@ export const useRecords = () => {
       ),
     };
   }, [lists, client, today, resending]);
+  const lines = useMemo(() => {
+    if (views === undefined) return undefined;
+    held.current = linesOver(held.current, views, erased.current);
+    return held.current;
+    // `edited`: a line was told what the person did with it
+  }, [views, edited]);
 
   return {
     status: lists.status,
-    waiting: views?.waiting ?? [],
-    refused: views?.refused ?? [],
+    waiting: lines?.waiting ?? [],
+    refused: lines?.refused ?? [],
+    /** The person erases the photo `id`: its line folds once the device has let it go. */
+    erasing: (id: string) => {
+      erased.current.add(id);
+      setEdited((count) => count + 1);
+    },
+    /** `to` stands where the photo `from` stood: so does its line. */
+    replaced: (from: string, to: string) => {
+      const swap = (part: ReadonlyArray<RecordView>): ReadonlyArray<RecordView> =>
+        part
+          .filter((view) => view.photo?.id !== to)
+          .map((view) =>
+            view.photo?.id === from ? { ...view, photo: { ...view.photo, id: to } } : view,
+          );
+      if (held.current !== undefined)
+        held.current = {
+          waiting: swap(held.current.waiting),
+          refused: swap(held.current.refused),
+        };
+      setEdited((count) => count + 1);
+    },
     retry: () => setAttempt((count) => count + 1),
     resend: (id: number) => {
       if (owner === undefined) return;

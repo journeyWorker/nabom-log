@@ -213,6 +213,22 @@ describe("app.design.29: a status moves nothing: the title, the first line, the 
   }, 30_000);
 });
 
+test("record.photo-status.14: with the text at 150% the mark of a failure is as large as before, and only its number grows, to 24px", async () => {
+  if (lab === undefined) throw new Error("the lab did not start");
+  const tab = await lab.open("tab");
+  await atRest(tab);
+  await setStatus(tab, "rejected");
+  const sizes = (): Promise<Readonly<Record<string, ReadonlyArray<number>>>> =>
+    tab.evaluate(`(() => Object.fromEntries(["slot", "pill", "disc", "count"].map((part) => {
+      const box = document.querySelector("[data-slot=app-bar] [data-slot=status-" + part + "]").getBoundingClientRect();
+      return [part, [box.width, box.height]];
+    })))()`);
+  const mark = { slot: [44, 44], pill: [36, 36], disc: [28, 28] };
+  expect(await sizes()).toEqual({ ...mark, count: [20, 20] });
+  await tab.evaluate(`(() => { document.documentElement.style.fontSize = "24px"; })()`);
+  expect(await sizes()).toEqual({ ...mark, count: [24, 24] });
+}, 30_000);
+
 /** A box as the page measures it. */
 interface Box {
   readonly left: number;

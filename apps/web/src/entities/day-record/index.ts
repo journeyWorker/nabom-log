@@ -30,5 +30,7 @@ export {
   type PhotoStatusMarkProps,
 } from "./ui/photo-status/photo-status-mark.tsx";
 export { useLargeText } from "./ui/photo-status/use-large-text.ts";
+export { dayTiles, photoName, type DayTile } from "./ui/photo-status/day-tiles.ts";
+export { useTileFocus } from "./ui/photo-diary/tile-focus.ts";
 export { emotionErrors } from "./model/emotion-validate.ts";
 export { REVIEW_OPENER } from "./model/review-opener.ts";

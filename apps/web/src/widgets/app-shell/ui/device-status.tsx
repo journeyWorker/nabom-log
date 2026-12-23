@@ -4,9 +4,10 @@ import { settleLogout, useLogoutWaiting, useViewer } from "~/shared/auth/index.t
 import {
   photoIdOf,
   recordsOf,
+  usePendingPhotos,
   usePendingRows,
+  usePhotoFailures,
   useRejectedRows,
-  useUploadsFailing,
   type OutboxRow,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -22,6 +23,7 @@ import {
 import { useOnline } from "~/shared/lib/window/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
+import { useFailureRound, usePhotoDoor } from "../model/use-photo-door.ts";
 
 /** How long a write may wait on the device, with a connection, before the slot says it is not up. */
 const WAITED_LONG = 2000;
@@ -62,7 +64,7 @@ const useWaitedLong = (rows: ReadonlyArray<OutboxRow>): boolean => {
 };
 
 /** One status of the device, with its place in the order of importance (the order of `LINES`). */
-type LineId = "rejected" | "offline" | "unread" | "pending" | "logout" | "unsupported";
+type LineId = "photos" | "rejected" | "offline" | "unread" | "pending" | "logout" | "unsupported";
 
 interface Line {
   readonly id: LineId;
@@ -78,12 +80,26 @@ function Say({
   line,
   stale,
   close,
+  toPhotos,
 }: {
   readonly line: Line;
   readonly stale: boolean;
   readonly close: () => void;
+  readonly toPhotos: () => void;
 }) {
   switch (line.id) {
+    case "photos":
+      return (
+        <Item
+          title={line.label}
+          actions={m.sync_photo_show()}
+          onClick={() => {
+            close();
+            toPhotos();
+          }}
+          className="px-0"
+        />
+      );
     case "rejected":
     case "pending":
       return (
@@ -128,6 +144,7 @@ function Say({
 /**
  * What is true about the device's writes, in the status slot of every head and nowhere else (`StatusSlot`: it moves
  * nothing, and says it to a reader once when it changes). The statuses in the order of their importance:
+ * the photos of every day that did not get on (`error`: refused ones are counted here and not among the refused writes),
  * the writes the server refused (`error`), no connection (`warning`, the mark of no connection: the browser says there is
  * none, or a screen draws what was last seen because no answer came to its read; with such a screen it says so in the
  * sheet), a screen that draws what was last seen because the server answered its read with a failure (a 5xx:
@@ -140,7 +157,8 @@ function Say({
  * what each was and why; the list itself shows neither. With a connection the count of the writes not yet sent is
  * drawn only once a write has waited more than two seconds, so a write that goes up as it is pressed does not show a
  * status for an instant; with no connection it is drawn at once. A photo that is going up with a connection is not
- * counted: its tile says how far it is, and the head has nothing to add until its upload fails.
+ * counted: its day says how far it is, and the head has nothing to add until its upload fails. Pressed with nothing to
+ * say but photos, the slot goes to them with no sheet between (`usePhotoDoor`).
  */
 export function DeviceStatus({ children }: { readonly children: ReactNode }) {
   return (
@@ -156,15 +174,21 @@ function Serving({ children }: { readonly children: ReactNode }) {
   const online = useOnline();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const queued = usePendingRows(owner);
-  const rejected = useRejectedRows(owner);
-  /* with a connection a photo that is on its way shows its own progress (the ring on its tile) and is no record that waits: it counts once its upload has failed */
-  const failing = useUploadsFailing(queued.flatMap((row) => photoIdOf(row) ?? []));
+  const refused = useRejectedRows(owner);
+  /* a refused photo is one of the photos that did not get on, and is counted there alone */
+  const rejected = refused.filter((row) => photoIdOf(row) === undefined);
+  const photos = usePhotoFailures();
+  const round = useFailureRound(photos);
+  const toPhotos = usePhotoDoor(photos);
+  /* with a connection a photo that is on its way is no record that waits: its day says how far it is, and that it failed */
+  const picked = usePendingPhotos(owner);
   const pending = online
     ? queued.filter((row) => {
         const photo = photoIdOf(row);
-        return photo === undefined || failing.includes(photo);
+        return photo === undefined || !picked.some((each) => each.id === photo);
       })
     : queued;
+  const records = recordsOf(pending);
   const waitedLong = useWaitedLong(pending);
   const logoutWaiting = useLogoutWaiting();
   const stale = useStaleSeen();
@@ -173,16 +197,24 @@ function Serving({ children }: { readonly children: ReactNode }) {
   /* the red of a refused record is for the first time it is told: once its list was opened the head keeps the mark, quietly, until something newer is refused */
   const seen = usePrefs((state) => state.rejectedSeen);
   const markSeen = usePrefs((state) => state.markRejectedSeen);
-  const newest = rejected.reduce((most, row) => Math.max(most, row.id ?? 0), 0);
+  const newest = refused.reduce((most, row) => Math.max(most, row.id ?? 0), 0);
   useEffect(() => {
     if (onList && newest > 0) markSeen(newest);
   }, [onList, newest, markSeen]);
 
   const lines: Array<Line> = [];
+  if (photos.length > 0)
+    lines.push({
+      id: "photos",
+      tone: "error",
+      mark: "alert",
+      count: photos.length,
+      label: m.sync_photo_failed({ count: photos.length }),
+    });
   if (!onList && rejected.length > 0)
     lines.push({
       id: "rejected",
-      tone: newest > seen ? "error" : "info",
+      tone: rejected.some((row) => (row.id ?? 0) > seen) ? "error" : "info",
       mark: "alert",
       count: rejected.length,
       label: m.sync_rejected({ count: rejected.length }),
@@ -192,13 +224,13 @@ function Serving({ children }: { readonly children: ReactNode }) {
     lines.push({ id: "offline", tone: "warning", mark: "offline", label: m.sync_offline() });
   else if (stale === "refused")
     lines.push({ id: "unread", tone: "warning", mark: "info", label: m.sync_unread() });
-  if (!onList && pending.length > 0 && (!online || waitedLong))
+  if (!onList && records > 0 && (!online || waitedLong))
     lines.push({
       id: "pending",
       tone: "info",
       mark: "info",
-      count: recordsOf(pending),
-      label: m.sync_pending({ count: recordsOf(pending) }),
+      count: records,
+      label: m.sync_pending({ count: records }),
     });
   if (logoutWaiting)
     lines.push({ id: "logout", tone: "info", mark: "info", label: m.sync_logout_waiting() });
@@ -222,12 +254,13 @@ function Serving({ children }: { readonly children: ReactNode }) {
           ...(counted?.count === undefined ? {} : { count: counted.count }),
           more: lines.length > 1,
           label: lines.map((line) => line.label).join(" · "),
-          key: lines.map((line) => line.id).join("|"),
+          key: lines.map((line) => (line.id === "photos" ? `photos ${round}` : line.id)).join("|"),
           /* the writes that wait with a connection are going up: the pill pulses; with none they wait, and it stands still */
           ...(top.id === "pending" && online ? { pulse: true } : {}),
         };
   const view: StatusView = {
     summary,
+    ...(lines.length === 1 && top?.id === "photos" ? { go: toPhotos } : {}),
     // an app out of date asks for one press: it is said in the head, beside the name, and not only in the sheet
     ...(unsupported
       ? {
@@ -242,7 +275,7 @@ function Serving({ children }: { readonly children: ReactNode }) {
       <ul className="flex flex-col">
         {lines.map((line) => (
           <li key={line.id} className="border-b border-border last:border-b-0">
-            <Say line={line} stale={stale !== undefined} close={close} />
+            <Say line={line} stale={stale !== undefined} close={close} toPhotos={toPhotos} />
           </li>
         ))}
       </ul>

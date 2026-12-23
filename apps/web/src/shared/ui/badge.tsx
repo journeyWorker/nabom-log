@@ -11,6 +11,9 @@ const badgeVariants = cva(
         default: "bg-brand text-primary-foreground",
         secondary: "bg-tile text-foreground",
         outline: "border border-border text-foreground",
+        /* what did not work: on the error face, or in its ink on the page */
+        error: "bg-error text-error-foreground",
+        "error-text": "px-0 text-error-foreground",
       },
     },
     defaultVariants: { variant: "default" },
@@ -28,7 +31,7 @@ function Badge({
   asChild = false,
   ...props
 }: ComponentProps<"span"> & {
-  readonly variant?: "default" | "secondary" | "outline";
+  readonly variant?: "default" | "secondary" | "outline" | "error" | "error-text";
   readonly asChild?: boolean;
 }) {
   const Comp = asChild ? SlotPrimitive.Slot : "span";

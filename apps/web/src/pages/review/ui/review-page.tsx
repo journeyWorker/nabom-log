@@ -6,6 +6,7 @@ import {
   useDayPhotos,
   useDayRecord,
   useEmotions,
+  useLargeText,
   useRecordActions,
 } from "~/entities/day-record/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
@@ -215,10 +216,12 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
  *
  * The head is one line on a phone (J-4 of the design review of 2026.12.02-7): the date is the person's short notation
  * (`11/30`, the day behind it says the weekday), and the step's name and number are one unbreakable group, so the number
- * never stands alone on a line. A reader hears the whole date.
+ * never stands alone on a line. With a base text over 18px it is two lines at every step: the date with the number, and
+ * the step's name. A reader hears the whole date.
  */
 export function ReviewPage({ date }: { readonly date: LocalDate }) {
   const flow = useReviewFlow(date, useOnline());
+  const large = useLargeText();
   const position = flow.ready
     ? m.record_step_position({
         step: STEP_NAMES[flow.step](),
@@ -230,11 +233,25 @@ export function ReviewPage({ date }: { readonly date: LocalDate }) {
     <PageShell
       title={
         <span className="text-[length:clamp(var(--text-body),4vw,var(--text-title))]">
-          {formatShort(date)}
-          {position !== undefined && (
+          {/* with large letters the head is two lines at every step, the number beside the date, so it never stands alone */}
+          {large && position !== undefined ? (
             <>
-              {" "}
-              · <span className="whitespace-nowrap">{position}</span>
+              <span className="block leading-tight whitespace-nowrap">
+                {formatShort(date)} · {flow.position.of}/{flow.position.total}
+              </span>
+              <span className="block leading-tight whitespace-nowrap">
+                {STEP_NAMES[flow.step]()}
+              </span>
+            </>
+          ) : (
+            <>
+              {formatShort(date)}
+              {position !== undefined && (
+                <>
+                  {" "}
+                  · <span className="whitespace-nowrap">{position}</span>
+                </>
+              )}
             </>
           )}
         </span>

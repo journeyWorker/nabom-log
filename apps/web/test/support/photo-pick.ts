@@ -8,9 +8,28 @@ import { ok } from "../../mocks/envelope.ts";
 import { mockState, openApp, screen, serverIs, serverUses, waitFor, within } from "./dom.tsx";
 import { toReviewStep } from "./review.ts";
 
-/** The strip that says a photo did not get on (the status line of the head, which is also an alert to a reader, is another thing). */
-export const stripGone = (): Promise<void> =>
-  waitFor(() => expect(document.querySelector("[data-slot=alert]")).toBeNull(), { timeout: 5000 });
+/** The sheet of a photo that did not get on. */
+export const sheet = (): Promise<HTMLElement> =>
+  screen.findByRole("dialog", { name: m.record_photo_sheet_title() }, { timeout: 15_000 });
+
+export const sheetGone = (): Promise<void> =>
+  waitFor(
+    () => expect(screen.queryByRole("dialog", { name: m.record_photo_sheet_title() })).toBeNull(),
+    { timeout: 5000 },
+  );
+
+/** `다른 사진 고르기` of the open sheet: its chooser answers with `files`, as a person's choice does. */
+export const chooseOther = (open: HTMLElement, files: ReadonlyArray<File>): void => {
+  const button = within(open).getByRole("button", { name: m.record_photo_choose_other() });
+  fireEvent.change(button.nextElementSibling as HTMLInputElement, { target: { files } });
+};
+
+/** `지우기` of the open sheet, with its question answered. */
+export const eraseFromSheet = async (open: HTMLElement): Promise<void> => {
+  fireEvent.click(within(open).getByRole("button", { name: m.routine_offplan_erase() }));
+  const question = await screen.findByRole("alertdialog");
+  fireEvent.click(within(question).getByRole("button", { name: m.routine_offplan_erase() }));
+};
 
 export const picture = (name: string): File =>
   new File([new Uint8Array(1000)], name, { type: "image/jpeg" });

@@ -63,8 +63,8 @@ const withRecordOfFourDays = () =>
     },
   });
 
-describe("insight.moments.06 .08: the cards of a month", () => {
-  test("insight.moments.06 insight.moments.08: a day of only a feeling has no card, the place of an unreadable photo says why, and its card still opens the day", async () => {
+describe("insight.moments.05 .06 .08: the cards of a month", () => {
+  test("insight.moments.05 insight.moments.06 insight.moments.08: a day of only a feeling has no card, the place of an unreadable photo says why, and its card still opens the day", async () => {
     withRecordOfFourDays();
     // insight.moments.08: the day that kept only a feeling has its place in the calendar
     await openApp(`/calendar?m=${month}`);

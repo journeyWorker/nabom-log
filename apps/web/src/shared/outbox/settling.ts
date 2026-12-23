@@ -10,7 +10,7 @@
  */
 import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useMemo, useSyncExternalStore } from "react";
-import { answeredHead, heardHead } from "../api/journal-head.ts";
+import { answeredHead, heardHead, onHeadHeard } from "../api/journal-head.ts";
 import type { OutboxRow } from "./db.ts";
 
 /**
@@ -37,6 +37,9 @@ const asked = new WeakMap<object, Try>();
 const held = new WeakMap<object, number>();
 const heldAt = new WeakMap<object, number>();
 let rows: ReadonlyArray<AppliedRow> = [];
+/* the place of the last write the album shows (photos, days, emotions), whether or not it is still kept: `appliedRows` lets
+   go of a write no open read waits for, and a read nobody has open is still older than it */
+let lastOfAlbum = 0;
 /* the screens: told of every change of what they draw (a write kept or let go, a read landed) */
 const listeners = new Set<() => void>();
 const notify = (): void => {
@@ -56,6 +59,7 @@ const tell = (change: AppliedChange): void => {
 
 const keep = (row: AppliedWrite): AppliedRow => {
   last += 1;
+  if (/^(?:photos|days|emotions)\./.test(row.operation)) lastOfAlbum = last;
   return { ...row, appliedIn: last };
 };
 
@@ -115,10 +119,12 @@ export const readOrder = (read: object): number => held.get(read) ?? 0;
  * server has applied: what it shows of the album may be out of date. One brought back from the device that is behind
  * the journal the page has heard of is, whatever it lacks.
  */
-export const readOutdated: (read: object) => boolean = () => false;
-
-/** `readOutdated` of the read with the key `read`, told again as writes are applied and reads land. */
-export const useReadOutdated: (read: QueryKey) => boolean = () => false;
+export const readOutdated = (read: object): boolean => {
+  // nothing was ever read: there is no answer to be old
+  if (!heldAt.has(read)) return false;
+  const order = readOrder(read);
+  return order < lastOfAlbum || (order === 0 && readHead(read) < heardHead());
+};
 
 /**
  * How far the person's journal had reached when the read `read` holds was asked: it has every write up to there. The
@@ -151,6 +157,26 @@ const subscribe = (listener: () => void): (() => void) => {
 export const onAppliedChange = (listener: (change: AppliedChange) => void): (() => void) => {
   appliedListeners.add(listener);
   return () => void appliedListeners.delete(listener);
+};
+
+const subscribeOutdated = (listener: () => void): (() => void) => {
+  const stops = [subscribe(listener), onHeadHeard(listener)];
+  return () => {
+    for (const stop of stops) stop();
+  };
+};
+
+/** `readOutdated` of the read with the key `queryKey`, told again as writes are applied and reads land. */
+export const useReadOutdated = (queryKey: QueryKey): boolean => {
+  const cache = useQueryClient().getQueryCache();
+  return useSyncExternalStore(
+    subscribeOutdated,
+    () => {
+      const read = cache.find({ queryKey, exact: true });
+      return read !== undefined && readOutdated(read);
+    },
+    () => false,
+  );
 };
 
 /**

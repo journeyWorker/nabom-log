@@ -11,7 +11,7 @@ import { dayOf, sectionOf, type Section } from "./rejections.ts";
 /** Whether a write of `section` waits on the device for `day`: one that names another day is not this day's. */
 export const unsentAt = (rows: ReadonlyArray<OutboxRow>, section: Section, day: string): boolean =>
   rows.some((row) => {
-    if (sectionOf(row.operation) !== section) return false;
+    if (row.ignoreMissing === true || sectionOf(row.operation) !== section) return false;
     const named = dayOf(row);
     return named === undefined || named === day;
   });

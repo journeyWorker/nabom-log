@@ -1,9 +1,19 @@
-import { ImageFade } from "~/shared/ui/motion/index.ts";
+import { Fade, ImageFade } from "~/shared/ui/motion/index.ts";
 import type { Ref } from "react";
 import { useEffect, useState } from "react";
+import { PhotoStatusMark, PhotoThumb, useLargeText } from "~/entities/day-record/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
-import { Button } from "~/shared/ui/index.ts";
+import {
+  inputIdOf,
+  useDayPhotoStatus,
+  useSettlingRows,
+  type PhotoStatus,
+} from "~/shared/outbox/index.ts";
+import { IconCheck } from "~/shared/ui/art/index.ts";
+import { Badge, Button, Pressable } from "~/shared/ui/index.ts";
 import { MotionRow } from "~/shared/ui/motion/index.ts";
 import type { RecordView } from "../model/use-records.ts";
 
@@ -22,6 +32,137 @@ function Thumbnail({ blob }: { readonly blob: Blob }) {
     <span aria-hidden className="size-14 shrink-0 rounded-chip bg-muted" />
   ) : (
     <ImageFade src={url} alt="" className="size-14 shrink-0 rounded-chip object-cover" />
+  );
+}
+
+/** What a photo's line says of it: where its tile on the day stands, or that it has gone up. */
+type LineState = Exclude<PhotoStatus, { readonly kind: "sent" }> | { readonly kind: "sent" };
+
+const wordsOf = (state: LineState): string => {
+  switch (state.kind) {
+    case "reducing":
+      return m.record_photo_line_reducing();
+    case "sending":
+      return state.progress === undefined
+        ? m.record_photo_uploading()
+        : m.record_photo_percent({ percent: Math.round(state.progress * 100) });
+    case "waiting":
+      return m.record_photo_goes_later();
+    case "failed":
+      return m.record_photo_line_failed();
+    case "sent":
+      return m.record_photo_line_sent();
+  }
+};
+
+/**
+ * The line of a photo to add: its small picture with the mark it has on its day, and where it stands in the same words.
+ * One that did not get on is one press, the whole card but `{날짜} 보기`, which opens the sheet every other place opens:
+ * sending it again and erasing it are done there. The line is as tall in every state.
+ */
+export function PhotoRecordRow({
+  view,
+  photo,
+  onOpen,
+  onOpenDay,
+  ref,
+}: {
+  readonly ref?: Ref<HTMLLIElement>;
+  readonly view: RecordView;
+  readonly photo: NonNullable<RecordView["photo"]>;
+  readonly onOpen: () => void;
+  readonly onOpenDay: (day: string) => void;
+}) {
+  const large = useLargeText();
+  const owner = useViewer().data?.id;
+  const status = useDayPhotoStatus(photo.day).places.find((each) => each.id === photo.id)?.status;
+  /* the server took it: said by the day for 3 seconds, or by the write the screens still draw */
+  const took = useSettlingRows(owner).some(
+    (row) => row.operation === "photos.attach" && inputIdOf(row) === photo.id,
+  );
+  const [gone, setGone] = useState<string>();
+  if (gone !== photo.id && (took || status?.kind === "sent")) setGone(photo.id);
+  const sent = gone === photo.id || took || status?.kind === "sent";
+  const state: LineState = sent
+    ? { kind: "sent" }
+    : (status ??
+      (view.rejectedId === undefined
+        ? { kind: "sending", progress: undefined }
+        : { kind: "failed", why: "refused", retryable: false }));
+  const failed = state.kind === "failed";
+  return (
+    <MotionRow ref={ref}>
+      <div className="pb-3">
+        <div
+          data-line={view.key}
+          tabIndex={-1}
+          className={cx(
+            "relative flex rounded-surface border border-border bg-card p-4 transition-colors duration-instant has-[[data-press]:active]:bg-accent motion-reduce:transition-none",
+            large ? "flex-col gap-1" : "items-center gap-2",
+          )}
+        >
+          {/* said by the press over it when there is one */}
+          <div aria-hidden={failed || undefined} className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="relative block size-14 shrink-0 overflow-hidden rounded-chip bg-muted">
+              <PhotoThumb photoId={photo.id} size="fill" waiting={!sent} />
+              <PhotoStatusMark status={status} size="line" />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="text-caption break-keep text-muted-foreground">
+                <span className="font-medium text-foreground">{view.kind}</span>
+                {view.date !== undefined && (
+                  <span className="tabular whitespace-nowrap"> · {view.date}</span>
+                )}
+              </span>
+              <Fade inline face={state.kind}>
+                {failed ? (
+                  <Badge variant="error-text" className="gap-0.5 py-0 text-label">
+                    {wordsOf(state)}
+                  </Badge>
+                ) : (
+                  <span
+                    className={cx(
+                      "tabular flex items-center gap-0.5 text-label whitespace-nowrap",
+                      state.kind === "sent"
+                        ? "font-bold text-primary-text"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    {state.kind === "sent" && <IconCheck size={16} className="shrink-0" />}
+                    {/* the number changes too often to be read */}
+                    {state.kind === "sending" && state.progress !== undefined ? (
+                      <>
+                        <span aria-hidden>{wordsOf(state)}</span>
+                        <span className="sr-only">{m.record_photo_uploading()}</span>
+                      </>
+                    ) : (
+                      wordsOf(state)
+                    )}
+                  </span>
+                )}
+              </Fade>
+            </span>
+          </div>
+          {failed && (
+            <Pressable
+              data-press=""
+              aria-haspopup="dialog"
+              aria-label={m.record_photo_line_name({ date: view.date ?? "" })}
+              onClick={onOpen}
+              className="absolute inset-0 rounded-surface"
+            />
+          )}
+          <Button
+            variant="ghost"
+            size="touch"
+            className={cx("relative shrink-0", large ? "-ml-4 self-start px-4" : "-mr-3 px-3")}
+            onClick={() => onOpenDay(photo.day)}
+          >
+            {m.rejected_view_day({ date: formatShort(photo.day) })}
+          </Button>
+        </div>
+      </div>
+    </MotionRow>
   );
 }
 
@@ -53,7 +194,11 @@ export function RecordRow({
   return (
     <MotionRow ref={ref}>
       <div className="pb-3">
-        <div className="flex flex-col gap-3 rounded-surface border border-border bg-card p-4">
+        <div
+          data-line={view.key}
+          tabIndex={-1}
+          className="flex flex-col gap-3 rounded-surface border border-border bg-card p-4"
+        >
           <div className="flex items-start gap-3">
             {view.thumbnail !== undefined && <Thumbnail blob={view.thumbnail} />}
             <div className="flex min-w-0 flex-1 flex-col gap-1">

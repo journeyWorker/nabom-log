@@ -1,12 +1,7 @@
 import { Fade, ImageFade } from "~/shared/ui/motion/index.ts";
 import { animate } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  PlanCountLine,
-  useFirstOpening,
-  useMonthInsight,
-  type PlanCounts,
-} from "~/entities/insight/index.ts";
+import { PlanCountLine, useFirstOpening, type PlanCounts } from "~/entities/insight/index.ts";
 import { EmotionFaceById, PhotoThumb, useEmotions } from "~/entities/day-record/index.ts";
 import { DONE_STICKER } from "~/entities/plan-item/index.ts";
 import { RoutineDot, useMonthRoutineStickers } from "~/entities/routine/index.ts";
@@ -18,7 +13,8 @@ import { AppBar, Card, ErrorState, FullLayer, MemoriesStack, Skeleton } from "~/
 import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import type { RoutineColor } from "@nabom/domain";
-import { AlbumPhotoAdd } from "./album-photo-add.tsx";
+import { useHeldInsight } from "../model/use-held-photos.ts";
+import { AlbumPhotoAdd, useAlbumSheet } from "./album-photo-add.tsx";
 
 /** The most stickers the pile draws: a month holds a few dozen, and the pile is a picture, not a count. */
 const PILE = 36;
@@ -93,7 +89,7 @@ function Pile({
 
 /** The top mood and the latest three photos of the month, read from the server; a failure shows in their place only. */
 function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
-  const { insight, status, refetch } = useMonthInsight(month, ["moods", "photos"]);
+  const { insight, status, refetch } = useHeldInsight(month, ["moods", "photos"]);
   const { byId } = useEmotions();
   const body = () => {
     if (status === "error")
@@ -208,6 +204,7 @@ function MonthPage({
   readonly onClose: () => void;
 }) {
   const first = useFirstOpening(month);
+  const sheet = useAlbumSheet();
   return (
     <div className="flex min-h-dvh flex-col gap-5 pb-8">
       <AppBar
@@ -217,7 +214,9 @@ function MonthPage({
       />
       <Pile done={doneStickers} bonus={counts.bonus} month={month} />
       <PlanCountLine counts={counts} large className="justify-center px-margin" />
-      <AlbumPhotoAdd initialDay={lastDayOf(month)} />
+      {/* this page has no card of a day: its head line always speaks of the chosen one */}
+      <AlbumPhotoAdd initialDay={lastDayOf(month)} onOpenSheet={sheet.show} />
+      {sheet.sheet}
       <MoodAndPhotos month={month} />
       <Pair first={first} />
     </div>

@@ -4,9 +4,10 @@
  * who wrote it: a row of another account is not found, so it can neither be seen nor touched from this one.
  */
 import { uuidv7 } from "../lib/ids.ts";
-import { deviceStore, type NabomDb, type RejectedRow } from "./db.ts";
+import { deviceStore, type NabomDb, type OutboxRow, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
-import { photoIdOf } from "./outbox.ts";
+import { noteCleared, noteWaiting } from "./hooks.ts";
+import { photoIdOf } from "./photo-line.ts";
 
 /** The writes of `owner` the server refused, as the device has them now. */
 export const refusedRows = (owner: string): Promise<RejectedRow[]> =>
@@ -41,20 +42,32 @@ export const deleteRejected = (owner: string, id: number): Promise<boolean> => {
  * server judges it from the start. The refused row goes in the same step the new one comes, so the write is never in
  * neither place and never in both. False when the row is not there or is not `owner`'s.
  */
-export const resendRejected = (owner: string, id: number): Promise<boolean> => {
+export const resendRejected = async (owner: string, id: number): Promise<boolean> => {
   const store = deviceStore(owner);
-  return store.transaction("rw", store.rejected, store.outbox, store.drafts, async () => {
-    const row = await store.rejected.get(id);
-    if (row === undefined || row.owner !== owner) return false;
-    await store.outbox.add({
-      key: uuidv7(),
-      owner,
-      operation: row.operation,
-      input: row.input,
-      createdAt: Date.now(),
-    });
-    await store.rejected.delete(id);
-    await dropRefusedDraft(store, row);
-    return true;
-  });
+  const sent = await store.transaction(
+    "rw",
+    store.rejected,
+    store.outbox,
+    store.drafts,
+    async () => {
+      const refused = await store.rejected.get(id);
+      if (refused === undefined || refused.owner !== owner) return undefined;
+      // a photo's attach is not marked as never sent: it was, and one refused as too old may have reached the server before
+      const row: OutboxRow = {
+        key: uuidv7(),
+        owner,
+        operation: refused.operation,
+        input: refused.input,
+        createdAt: Date.now(),
+      };
+      const seq = (await store.outbox.add(row)) as number;
+      await store.rejected.delete(id);
+      await dropRefusedDraft(store, refused);
+      return { refused, row: { ...row, seq } };
+    },
+  );
+  if (sent === undefined) return false;
+  noteCleared(owner, [sent.refused]);
+  noteWaiting(sent.row);
+  return true;
 };

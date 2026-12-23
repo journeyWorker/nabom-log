@@ -1,36 +1,23 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useDayPhotos, useDayRecord, type DayPhoto } from "../../model/use-reads.ts";
-import { useRecordActions } from "../../model/use-record-actions.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import {
   dropPhotoSlots,
-  RefusalLines,
-  UnsentMark,
+  useDayPhotoStatus,
+  usePhotoActions,
   usePhotoSlots,
-  useRefusalsAt,
-  useUnsentAt,
-  type PhotoSlotRow,
 } from "~/shared/outbox/index.ts";
-import { useSync } from "~/shared/sync/index.ts";
-import { ConfirmDialog, SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
-import {
-  Collapse,
-  DURATIONS,
-  EASES,
-  Fade,
-  Follow,
-  useReducedMotion,
-} from "~/shared/ui/motion/index.ts";
-import { useAddPhotos, type AddPhotos } from "../../model/use-add-photos.ts";
+import { SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
+import { DURATIONS, EASES, Fade, Follow } from "~/shared/ui/motion/index.ts";
+import { useAddPhotos } from "../../model/use-add-photos.ts";
+import { dayTiles } from "../photo-status/day-tiles.ts";
+import { PhotoSheet } from "../photo-status/photo-sheet.tsx";
+import { PhotoStatusCell } from "../photo-status/photo-status-cell.tsx";
+import { useLargeText } from "../photo-status/use-large-text.ts";
 import { DiaryField } from "./diary-field.tsx";
-import {
-  PhotoFailure,
-  PhotoIntakeFailure,
-  usePhotoUploadFailure,
-  WHY_NOT_ON,
-} from "./photo-failure.tsx";
 import { PhotoGrid } from "./photo-grid.tsx";
 import { PhotoViewer } from "./photo-viewer.tsx";
 import { useTileFocus } from "./tile-focus.ts";
@@ -50,49 +37,11 @@ function Skeletons() {
   );
 }
 
-/** The strip of one place, asked for by pressing it: why its photo did not get on, and what can be done. */
-function PlaceFailure({
-  place,
-  add,
-  onErase,
-  onClose,
-}: {
-  readonly place: PhotoSlotRow;
-  readonly add: AddPhotos;
-  readonly onErase: () => void;
-  readonly onClose: () => void;
-}) {
-  const reduce = useReducedMotion();
-  const retry = add.retryPlace(place);
-  const strip = useRef<HTMLDivElement>(null);
-  // the strip stands at the top of the photos, and the place pressed may be rows below it
-  useEffect(() => {
-    strip.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-  }, [reduce]);
-  return (
-    <div ref={strip}>
-      <PhotoFailure
-        message={m.record_photo_reduce_failed({ count: 1 })}
-        why={WHY_NOT_ON[place.failed ?? "other"]()}
-        onRetry={
-          retry &&
-          (() => {
-            onClose();
-            retry.run();
-          })
-        }
-        retryWaits={retry?.waits}
-        onErase={onErase}
-        onClose={onClose}
-      />
-    </div>
-  );
-}
-
 /**
- * The 사진 & 일기 section of a day: the photos with `사진 추가`, and under them the diary. A photo is picked, made
- * smaller on the device and put on the day; pressing one shows it large with `떼기`. A day that has not come has
- * neither the photos nor the diary, and says nothing in their place: the date above says why.
+ * The 사진 & 일기 section of a day: beside its title the one thing the photos say, the photos with `사진 추가`, and under
+ * them the diary. A photo is picked, made smaller on the device and put on the day; pressing one shows it large with
+ * `떼기`, or, when it did not get on, the sheet that says why. A day that has not come has neither the photos nor the
+ * diary, and says nothing in their place: the date above says why.
  */
 export function PhotoDiary({
   date,
@@ -104,23 +53,24 @@ export function PhotoDiary({
   const headingId = useId();
   const photos = useDayPhotos(date);
   const day = useDayRecord(date);
-  const actions = useRecordActions();
+  const saying = useDayPhotoStatus(date);
+  const actions = usePhotoActions();
   const owner = useViewer().data?.id;
-  const reasons = useRefusalsAt(owner, "photos", date);
-  const unsent = useUnsentAt(owner, "photos", date, online);
+  const large = useLargeText();
   const [openId, setOpenId] = useState<string | undefined>(undefined);
+  const [sheetId, setSheetId] = useState<string | undefined>(undefined);
   const ahead = date > todayOf();
-  const sync = useSync();
   const slots = usePhotoSlots(owner);
-  const [openPlaceId, setOpenPlaceId] = useState<string | undefined>(undefined);
-  const [erasing, setErasing] = useState<{ readonly id: string; readonly open: boolean }>();
   const onDay = slots.rows.filter((slot) => slot.day === date);
   const attached = new Set(photos.photos.map((photo) => photo.id));
-  const places = onDay.filter((slot) => !attached.has(slot.id));
-  const add = useAddPhotos(date, places);
-  const tileFocus = useTileFocus();
-  const turn = useTileTurn([...attached, ...places.map((place) => place.id)]);
-  const opened = places.find((slot) => slot.id === openPlaceId && slot.failed !== undefined);
+  const add = useAddPhotos(
+    date,
+    onDay.filter((slot) => !attached.has(slot.id)),
+  );
+  const tiles = saying.ready ? dayTiles(photos.photos, saying.places) : [];
+  const grid = useRef<HTMLUListElement>(null);
+  const focus = useTileFocus(grid);
+  const turn = useTileTurn(tiles.map((tile) => tile.id));
   // a place beside its own photo is left over (another version of the app put the photo on the day)
   const leftOver = onDay
     .filter((slot) => attached.has(slot.id))
@@ -129,9 +79,6 @@ export function PhotoDiary({
   useEffect(() => {
     if (owner !== undefined && leftOver !== "") dropPhotoSlots(owner, leftOver.split(" "));
   }, [owner, leftOver]);
-  const upload = usePhotoUploadFailure(
-    photos.photos.filter((photo) => photo.waiting === true).map((photo) => photo.id),
-  );
   const reads = [photos.status, day.status];
   const status = reads.every((each) => each === "success")
     ? "success"
@@ -141,19 +88,23 @@ export function PhotoDiary({
   /* a read that cannot be answered is said once, at the foot of the page: here the place is left empty */
   const unread = status === "error" || (status === "pending" && !online);
   // the places are drawn with the photos, so nothing moves when they are read
-  const ready = status === "success" && slots.ready;
+  const ready = status === "success" && saying.ready;
 
   const detach = ({ id, order }: DayPhoto): void => {
     setOpenId(undefined);
-    void actions.detachPhoto(id).then((kept) => {
-      if (kept)
-        showToast({
-          message: m.record_photo_detached(),
-          action: {
-            label: m.common_undo(),
-            onClick: () => void actions.attachPhoto(id, date, order),
+    focus.leave(id);
+    void actions.detach({ id, day: date, order }).then((undo) => {
+      if (undo === undefined) return;
+      showToast({
+        message: m.record_photo_detached(),
+        action: {
+          label: m.common_undo(),
+          onClick: () => {
+            undo();
+            focus.comeBack({ id, order });
           },
-        });
+        },
+      });
     });
   };
 
@@ -161,7 +112,18 @@ export function PhotoDiary({
     <section aria-labelledby={headingId} className="flex flex-col gap-3 pt-8">
       <div className="flex items-center gap-3">
         <SectionTitle id={headingId}>{m.record_section_diary()}</SectionTitle>
-        <UnsentMark show={unsent} />
+        {/* 44px on a line of 24: it stands 10px over and under it, and the line is as tall as it was */}
+        <div className={cx("-my-[10px]", large ? "min-w-0 flex-1" : "ml-auto w-30 shrink-0")}>
+          <PhotoStatusCell
+            date={date}
+            place="title"
+            onOpenSheet={setSheetId}
+            onRetry={(id) => {
+              const tile = tiles.find((each) => each.id === id);
+              if (tile !== undefined) focus.stay(tile);
+            }}
+          />
+        </div>
       </div>
       <Fade
         face={!ahead && !unread && (ready || status !== "success" ? status : "pending")}
@@ -170,100 +132,43 @@ export function PhotoDiary({
         {!ahead && !ready && !unread && <Skeletons />}
         {!ahead && ready && (
           <>
-            <div className="relative">
-              <PhotoGrid
-                listRef={tileFocus.list}
-                photos={photos.photos}
-                places={places}
-                pending={add.reducing > 0}
-                done={add.done}
-                total={add.total}
-                earlier={add.earlier}
-                turn={turn}
-                onOpen={(photo) => setOpenId(photo.id)}
-                onOpenPlace={(place) => {
-                  // one strip at a time, and this one speaks of this place alone
-                  add.dismissFailed();
-                  setOpenPlaceId(place.id);
-                }}
-                onPick={(files) => {
-                  setOpenPlaceId(undefined);
-                  add.pick(files);
-                }}
-                onPress={add.choose}
-                pickerRef={add.pickerRef}
-              />
-              {/* Intake can answer late; show it over the photo area without moving the diary. */}
-              <div className="absolute inset-x-0 top-0 z-10">
-                <Fade
-                  face={
-                    opened === undefined
-                      ? add.reducing === 0 && add.failed > 0 && "intake"
-                      : `place:${opened.id}`
-                  }
-                >
-                  {opened === undefined ? (
-                    <PhotoIntakeFailure add={add} />
-                  ) : (
-                    <PlaceFailure
-                      place={opened}
-                      add={add}
-                      onErase={() => setErasing({ id: opened.id, open: true })}
-                      onClose={() => {
-                        tileFocus.stay(opened);
-                        setOpenPlaceId(undefined);
-                      }}
-                    />
-                  )}
-                </Fade>
-              </div>
-              <Follow slides={DURATIONS.base} ease={EASES.enter} turn={turn}>
-                <Collapse show={upload.count > 0} duration="base">
-                  <div className="pt-3">
-                    <PhotoFailure
-                      message={m.record_photo_upload_failed({ count: upload.count })}
-                      why={m.record_photo_why_upload()}
-                      onRetry={upload.retry}
-                      onClose={upload.dismiss}
-                    />
-                  </div>
-                </Collapse>
-              </Follow>
-            </div>
+            <PhotoGrid
+              listRef={grid}
+              tiles={tiles}
+              pending={add.reducing > 0}
+              done={add.done}
+              total={add.total}
+              earlier={add.earlier}
+              turn={turn}
+              onOpen={(photo) => setOpenId(photo.id)}
+              onOpenSheet={setSheetId}
+              onPick={add.pick}
+              pickerRef={add.pickerRef}
+            />
             {/* what stands under the photos is carried to its new place when a row of them comes or goes by the person */}
             <Follow slides={DURATIONS.base} ease={EASES.enter} turn={turn}>
-              <div className="flex flex-col gap-3">
-                <RefusalLines messages={reasons} />
+              <div>
                 <DiaryField key={date} date={date} held={day.record.diary} online={online} />
               </div>
             </Follow>
           </>
         )}
       </Fade>
+      <PhotoSheet
+        date={date}
+        openId={sheetId}
+        onOpenId={setSheetId}
+        /* the new photo is drawn in the old one's place */
+        onReplaced={() => undefined}
+        onErase={focus.leave}
+        onActed={focus.stay}
+      />
       <PhotoViewer
         date={date}
         photos={photos.photos}
         openId={openId}
         onOpenId={setOpenId}
         onDetach={detach}
-      />
-      <ConfirmDialog
-        open={erasing?.open === true}
-        onOpenChange={(open) => setErasing((was) => was && { ...was, open })}
-        title={m.rejected_delete_title({ kind: m.record_photo_viewer() })}
-        cancelLabel={m.common_cancel()}
-        actions={[
-          {
-            label: m.rejected_delete(),
-            onClick: () => {
-              if (erasing === undefined) return;
-              tileFocus.leave(erasing.id);
-              add.forget(erasing.id);
-              void sync.erasePhoto(erasing.id);
-              setErasing({ ...erasing, open: false });
-            },
-          },
-        ]}
       />
     </section>
   );

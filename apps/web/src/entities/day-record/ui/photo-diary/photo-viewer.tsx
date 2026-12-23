@@ -1,9 +1,10 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { DayPhoto } from "../../model/use-reads.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { photoViewerOpened } from "~/shared/outbox/index.ts";
 import { Button, ImageViewer, Skeleton, type ImageViewerLabels } from "~/shared/ui/index.ts";
 import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { PhotoAddControl } from "./day-photo-add.tsx";
@@ -58,6 +59,8 @@ export function PhotoViewer({
       ? Number(openId.slice(SLOT.length))
       : photos.findIndex((photo) => photo.id === openId);
   const open = at >= 0 && at < count;
+  /* the layer covers the app bar: a photo that does not get on meanwhile is told by a toast */
+  useEffect(() => (open ? photoViewerOpened() : undefined), [open]);
   /* the photo stays drawn while the layer leaves */
   const [last, setLast] = useState(0);
   if (open && at !== last) setLast(at);
@@ -111,7 +114,7 @@ export function PhotoViewer({
               {m.record_photo_detach()}
             </Button>
           )}
-          <PhotoAddControl date={date} add={add} className="w-28" alertAlign="end" />
+          <PhotoAddControl date={date} add={add} className="w-28" />
         </>
       }
       renderImage={(each) => picture(each, "image")}

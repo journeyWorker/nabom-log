@@ -3,6 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
 import { deviceStore, type OutboxRow, type PhotoMeta, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
+import { mergeDetached, photoIdOf } from "./photo-line.ts";
 import { photoBlob } from "./photos.ts";
 import { useSettlingRows } from "./settling.ts";
 import { useHidden } from "./visibility.ts";
@@ -10,18 +11,34 @@ import { photoSlotRows } from "./photo-slots.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
 
 /* what the screens draw of the device's store is kept in memory (`watched.ts`): a screen opened while a write waits draws it at once */
-const waiting = watchedRows<OutboxRow>((owner) =>
-  deviceStore(owner).outbox.where("owner").equals(owner).sortBy("seq"),
-);
+const waiting = watchedRows<OutboxRow>(async (owner) => [
+  ...mergeDetached(await deviceStore(owner).outbox.where("owner").equals(owner).sortBy("seq")),
+]);
 const refused = watchedRows<RejectedRow>((owner) =>
   deviceStore(owner).rejected.where("owner").equals(owner).toArray(),
 );
-/* the photos are listed by their ids (made in the order they were picked), never by their rows: a row holds two JPEGs, and the list is read again at every change of the table */
-const picked = watchedRows<PhotoMeta>(async (owner) =>
-  (await deviceStore(owner).photos.where("owner").equals(owner).primaryKeys())
-    .map((id) => ({ id: String(id), owner }))
-    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
-);
+/* the photos are listed by their ids (made in the order they were picked), never by their rows: a row holds two JPEGs, and the list is read again at every change of the table. Files no attach names were left by a photo taken off before it went up (`droppedAt`), and are no photo that waits */
+const picked = watchedRows<PhotoMeta>(async (owner) => {
+  const store = deviceStore(owner);
+  const [ids, ...named] = await store.transaction(
+    "r",
+    store.photos,
+    store.outbox,
+    store.rejected,
+    () =>
+      Promise.all([
+        store.photos.where("owner").equals(owner).primaryKeys(),
+        store.outbox.where("owner").equals(owner).toArray(),
+        store.rejected.where("owner").equals(owner).toArray(),
+      ]),
+  );
+  const attached = new Set(named.flat().map(photoIdOf));
+  return ids
+    .map(String)
+    .filter((id) => attached.has(id))
+    .sort()
+    .map((id) => ({ id, owner }));
+});
 
 /** How long the first screen waits for the store's rows: a store that holds on to its answer (another connection has it) is left to the screens, which draw without the rows until it answers. */
 const WARM_MS = 3000;
@@ -56,6 +73,12 @@ export const forgetWatchedRows = (): void => {
 /** The writes waiting to go as far as the screens hold them now, without asking the store. */
 export const waitingRowsOf = (owner: string): ReadonlyArray<OutboxRow> => waiting.rowsOf(owner);
 
+/** The writes the server refused as far as the screens hold them now. */
+export const refusedRowsOf = (owner: string): ReadonlyArray<RejectedRow> => refused.rowsOf(owner);
+
+/** The photos whose files wait on the device as far as the screens hold them now. */
+export const pickedRowsOf = (owner: string): ReadonlyArray<PhotoMeta> => picked.rowsOf(owner);
+
 /** A write was put on the device: the screens that draw the waiting writes draw it now, not when the store has been asked again. */
 export const noteWaiting = (row: OutboxRow): void =>
   waiting.change(row.owner, (rows) =>
@@ -71,17 +94,37 @@ export const notePicked = ({ id, owner }: PhotoMeta): void =>
     rows.some((each) => each.id === id) ? rows : [...rows, { id, owner }],
   );
 
+/** A photo's files are waited for by no write any more: the photo was taken off its day. */
+export const noteDropped = ({ id, owner }: PhotoMeta): void =>
+  picked.change(owner, (rows) => rows.filter((each) => each.id !== id));
+
+/** The server refused a write: it is drawn among the refused ones in the moment it stops being drawn as waiting. */
+export const noteRefused = (row: RejectedRow): void =>
+  refused.change(row.owner, (rows) =>
+    rows.some((each) => each.id === row.id) ? rows : [...rows, row],
+  );
+
+/** The person cleared these refused writes, or sent them again. */
+export const noteCleared = (owner: string, cleared: ReadonlyArray<RejectedRow>): void => {
+  const ids = new Set(cleared.map((row) => row.id));
+  refused.change(owner, (rows) => rows.filter((each) => !ids.has(each.id)));
+};
+
 /** A write left the device (the server has it, or refused it): the screens stop drawing it as waiting now. */
 export const noteLeft = (row: OutboxRow): void =>
   waiting.change(row.owner, (rows) => rows.filter((each) => each.key !== row.key));
 
 /**
  * How many records the writes are: the text of one field written again and again is one record (a row that is being sent
- * and the newer one behind it are the same line of the same day), every other write is one.
+ * and the newer one behind it are the same line of the same day), every other write is one. A detach that is for the
+ * server alone is none of the person's.
  */
 export const recordsOf = (
-  rows: ReadonlyArray<Pick<OutboxRow, "key" | "operation" | "input">>,
-): number => new Set(rows.map((row) => textOfWrite(row)?.key ?? row.key)).size;
+  rows: ReadonlyArray<Pick<OutboxRow, "key" | "operation" | "input" | "ignoreMissing">>,
+): number =>
+  new Set(
+    rows.filter((row) => row.ignoreMissing !== true).map((row) => textOfWrite(row)?.key ?? row.key),
+  ).size;
 
 /** The signed-in person's writes that have not gone yet, oldest first. */
 export const usePendingRows = (owner: string | undefined): ReadonlyArray<OutboxRow> =>
@@ -157,7 +200,7 @@ export const countLeftOnDevice = async (owner: string): Promise<number> => {
         store.photoIntake.count(),
       ]),
   );
-  return recordsOf(pending) + rejected + originals;
+  return recordsOf(mergeDetached(pending)) + rejected + originals;
 };
 
 /**
@@ -178,7 +221,7 @@ export const useRecordLists = (owner: string | undefined, attempt: number): Reco
         rejected.sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
         drawn.current = {
           status: "ready",
-          pending,
+          pending: mergeDetached(pending).filter((row) => row.ignoreMissing !== true),
           rejected,
           thumbnails: new Map(photos.map(({ id, thumbnail }) => [id, photoBlob(thumbnail)])),
         };

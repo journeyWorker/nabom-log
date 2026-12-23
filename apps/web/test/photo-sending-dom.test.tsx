@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
 /**
  * A photo going up says how far it has gone on its own tile (Avara `upload` with `progress` circular): the value is the
- * one the sending has (D83). The first tests draw the day's grid alone; the ones after them pick photos on the screen and
- * say what their tiles and the strip under them tell when the sending stops.
+ * one the sending has (D83). The first test draws the day's grid alone; the ones after it pick photos on the screen and
+ * say what their tiles and the cell beside `사진 & 일기` tell when the sending stops.
  */
 import "./support/dom-env.ts";
 import type { PhotoState } from "@nabom/domain";
+import type { PhotoStatus } from "~/shared/outbox/index.ts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { createRef } from "react";
-import { beforeEach, describe, expect, onTestFinished, test, vi } from "vite-plus/test";
+import { beforeEach, expect, onTestFinished, test, vi } from "vite-plus/test";
 import { PhotoGrid } from "~/entities/day-record/ui/photo-diary/photo-grid.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
-import { clearProgress, noteProgress, noteUploadFailed } from "~/shared/outbox/photo-progress.ts";
 import { inputInvalid, ok } from "../mocks/envelope.ts";
 import {
   goOffline,
@@ -33,13 +33,13 @@ import {
   waitingWrites,
   within,
 } from "./support/dom.tsx";
+import { cellSays, diary, retryAll } from "./support/photo-order.ts";
 import {
   acceptPhotoUpload,
   chooser,
   photoIdIn,
   pickOnDiary,
   picture,
-  stripGone,
 } from "./support/photo-pick.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
@@ -55,87 +55,55 @@ useApp();
 
 beforeEach(() => reduce.next.mockReset());
 
-describe("app.design.82: a photo going up shows how far it has gone", () => {
-  test("app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, and the ring is the same value", () => {
-    const day = todayOf();
-    const sending: PhotoState = { id: newId("pho"), day, order: 1 };
-    const queued: PhotoState = { id: newId("pho"), day, order: 2 };
-    noteProgress(sending.id, 0.4);
-    render(
-      <QueryClientProvider client={new QueryClient()}>
-        <PhotoGrid
-          listRef={null}
-          photos={[
-            { ...sending, waiting: true },
-            { ...queued, waiting: true },
-          ]}
-          places={[]}
-          pending={false}
-          done={0}
-          total={0}
-          earlier={new Set()}
-          turn={0}
-          onOpen={() => undefined}
-          onOpenPlace={() => undefined}
-          onPick={() => undefined}
-          onPress={() => undefined}
-          pickerRef={createRef<HTMLButtonElement>()}
-        />
-      </QueryClientProvider>,
-    );
-    const ring = screen.getByRole("progressbar", { name: m.record_photo_percent({ percent: 40 }) });
-    expect(ring.getAttribute("aria-valuenow")).toBe("40");
-    expect(screen.getAllByText(m.record_photo_percent({ percent: 40 }))).toHaveLength(1);
-    expect(screen.getAllByText(m.record_photo_uploading())).toHaveLength(1);
-    act(() => noteProgress(sending.id, 0.75));
-    expect(
-      screen
-        .getByRole("progressbar", { name: m.record_photo_percent({ percent: 75 }) })
-        .getAttribute("aria-valuenow"),
-    ).toBe("75");
-  });
-
-  test("app.design.82: a photo whose upload failed says it did not go up, and says how far it has gone again once it is sent again", async () => {
-    const photo: PhotoState = { id: newId("pho"), day: todayOf(), order: 1 };
-    noteProgress(photo.id, 0.95);
-    render(
-      <QueryClientProvider client={new QueryClient()}>
-        <PhotoGrid
-          listRef={null}
-          photos={[{ ...photo, waiting: true }]}
-          places={[]}
-          pending={false}
-          done={0}
-          total={0}
-          earlier={new Set()}
-          turn={0}
-          onOpen={() => undefined}
-          onOpenPlace={() => undefined}
-          onPick={() => undefined}
-          onPress={() => undefined}
-          pickerRef={createRef<HTMLButtonElement>()}
-        />
-      </QueryClientProvider>,
-    );
-    act(() => {
-      clearProgress(photo.id);
-      noteUploadFailed(photo.id);
+test("app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, one that failed says it did not go up, and the ring is the same value", () => {
+  const day = todayOf();
+  const first: PhotoState = { id: newId("pho"), day, order: 1 };
+  const second: PhotoState = { id: newId("pho"), day, order: 2 };
+  const grid = (...statuses: ReadonlyArray<PhotoStatus>) => (
+    <QueryClientProvider client={new QueryClient()}>
+      <PhotoGrid
+        listRef={null}
+        tiles={[first, second].map((photo, at) => ({
+          id: photo.id,
+          order: photo.order,
+          photo: { ...photo, waiting: true },
+          status: statuses[at],
+        }))}
+        pending={false}
+        done={0}
+        total={0}
+        earlier={new Set()}
+        turn={0}
+        onOpen={() => undefined}
+        onOpenSheet={() => undefined}
+        onPick={() => undefined}
+        pickerRef={createRef<HTMLButtonElement>()}
+      />
+    </QueryClientProvider>
+  );
+  const ring = (percent: number) =>
+    screen.getByRole("progressbar", {
+      name: m.record_photo_percent({ percent }),
+      hidden: true,
     });
-    expect(screen.getByText(m.record_photo_not_up())).toBeTruthy();
-    await waitFor(() =>
-      expect(screen.queryByText(new RegExp(m.record_photo_uploading()))).toBeNull(),
-    );
-    act(() => noteProgress(photo.id, 0.1));
-    expect(
-      screen.getByRole("progressbar", { name: m.record_photo_percent({ percent: 10 }) }),
-    ).toBeTruthy();
-    await waitFor(() => expect(screen.queryByText(m.record_photo_not_up())).toBeNull());
-  });
+  const drawn = render(
+    grid({ kind: "sending", progress: 0.4 }, { kind: "sending", progress: undefined }),
+  );
+  expect(ring(40).getAttribute("aria-valuenow")).toBe("40");
+  expect(screen.getAllByText(m.record_photo_percent({ percent: 40 }))).toHaveLength(1);
+  expect(screen.getAllByText(m.record_photo_uploading())).toHaveLength(1);
+  drawn.rerender(
+    grid({ kind: "sending", progress: 0.75 }, { kind: "failed", why: "send", retryable: true }),
+  );
+  expect(ring(75).getAttribute("aria-valuenow")).toBe("75");
+  expect(screen.getByText(m.record_photo_not_up())).toBeTruthy();
+  // the failed one is pressed for its sheet, and is named for what it is
+  expect(screen.getByRole("button", { name: m.record_photo_name_failed({ n: 2 }) })).toBeTruthy();
 });
 
 /** What the tile of each photo that has not gone up says now, in their order. */
 const tileWords = (): ReadonlyArray<string | null> =>
-  [...document.querySelectorAll("[data-slot=photo-sending] [data-fade-active]")].map(
+  [...document.querySelectorAll("[data-slot=photo-mark] [data-fade-active]")].map(
     (face) => face.textContent,
   );
 
@@ -224,8 +192,7 @@ test("app.photo.09: 다시 해보기 pressed while the photo beside it goes up s
         return ok({ id });
       }),
     );
-    const alert = await screen.findByRole("alert", {}, { timeout: 5000 });
-    fireEvent.click(within(alert).getByRole("button", { name: m.record_photo_retry() }));
+    await retryAll();
     // the timed tries are held back: what sends the photo now is the press alone
     vi.useFakeTimers({ toFake: ["setTimeout"] });
     // also when the test times out waiting, so the tests after it have real timers
@@ -234,7 +201,11 @@ test("app.photo.09: 다시 해보기 pressed while the photo beside it goes up s
     await askedOnce.promise;
     vi.useRealTimers();
     // the try that had failed before the press is not told again while the new one is on its way
-    await stripGone();
+    await waitFor(() =>
+      expect(
+        within(diary()).queryByRole("button", { name: m.record_photo_status_name({ count: 1 }) }),
+      ).toBeNull(),
+    );
   } finally {
     beside.resolve();
     again.resolve();
@@ -242,7 +213,7 @@ test("app.photo.09: 다시 해보기 pressed while the photo beside it goes up s
   await waitFor(() => expect(mockState().record.photos).toHaveLength(2));
 });
 
-test("app.photo.09: a photo behind a write the server cannot take says it did not go up, and a closed one stays closed", async () => {
+test("app.photo.09 record.photo-status.35: a photo behind a write the server cannot take is not said to have failed, and goes up once that write has", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
   serverIs({ empty: true });
   serverUses(http.post("*/v1/days/*/line", () => new HttpResponse("bad gateway", { status: 500 })));
@@ -255,27 +226,18 @@ test("app.photo.09: a photo behind a write the server cannot take says it did no
   );
 
   fireEvent.change(chooser(), { target: { files: [picture("a.jpg")] } });
-  const first = await screen.findByRole("alert", {}, { timeout: 5000 });
-  expect(first.textContent).toContain(m.record_photo_upload_failed({ count: 1 }));
-  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_not_up()]));
-  // the line and the photo
-  await slotButton(m.sync_pending({ count: 2 }));
-  fireEvent.click(within(first).getByRole("button", { name: m.common_close() }));
-  await stripGone();
-
-  // the line stops at the same write again: only the new photo is told of
-  fireEvent.change(chooser(), { target: { files: [picture("b.jpg")] } });
-  const second = await screen.findByRole("alert", {}, { timeout: 5000 });
-  expect(second.textContent).toContain(m.record_photo_upload_failed({ count: 1 }));
-  await waitFor(() =>
-    expect(tileWords()).toEqual([m.record_photo_not_up(), m.record_photo_not_up()]),
-  );
+  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_uploading()]));
+  // the line is what waits; the photo was not tried, and is no failure
+  await slotButton(m.sync_pending({ count: 1 }));
+  expect(
+    within(diary()).queryByRole("button", { name: m.record_photo_status_name({ count: 1 }) }),
+  ).toBeNull();
 
   serverBackToMock();
   acceptPhotoUpload();
-  fireEvent.click(within(second).getByRole("button", { name: m.record_photo_retry() }));
-  await waitFor(() => expect(mockState().record.photos).toHaveLength(2));
-  await stripGone();
+  goOffline();
+  goOnline();
+  await waitFor(() => expect(mockState().record.photos).toHaveLength(1));
 });
 
 test("app.photo.10: a connection lost while a photo goes up leaves it standing, to go up when there is one", async () => {
@@ -289,9 +251,10 @@ test("app.photo.10: a connection lost while a photo goes up leaves it standing, 
     );
   });
   await waitFor(() => expect(tileWords()).toEqual([m.record_photo_goes_later()]));
-  // nothing failed that the person could try again: no words under the photos
+  // nothing failed that the person could try again: the cell says it waits
   await settle(300);
-  expect(document.querySelector("[data-slot=alert]")).toBeNull();
+  expect(screen.getAllByText(m.record_photo_status_waiting({ count: 1 }))).not.toHaveLength(0);
+  expect(within(diary()).queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
 
   serverBackToMock();
   acceptPhotoUpload();
@@ -307,6 +270,6 @@ test("app.photo.09: a photo whose files went up and whose attach did not says so
       http.post("*/v1/photos/:id/attach", () => new HttpResponse("bad gateway", { status: 500 })),
     );
   });
-  expect(await screen.findByText(m.record_photo_upload_failed({ count: 1 }))).toBeTruthy();
+  await cellSays(1);
   await waitFor(() => expect(tileWords()).toEqual([m.record_photo_not_up()]));
 });

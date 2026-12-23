@@ -24,7 +24,7 @@ export function DayOver({
   asking,
   onSkip,
   onReview,
-  noticeHost,
+  onPhotosAsked,
   view,
   onView,
 }: {
@@ -42,7 +42,8 @@ export function DayOver({
   readonly asking: EveningState;
   readonly onSkip: () => void;
   readonly onReview: () => void;
-  readonly noticeHost: HTMLDivElement | null;
+  /** The app bar asked for a photo of this day: the scroll is to show the line of its photos. */
+  readonly onPhotosAsked: () => void;
   readonly view: DayView;
   readonly onView: (view: DayView) => void;
 }) {
@@ -61,7 +62,7 @@ export function DayOver({
           onView={onView}
         />
       </div>
-      {date <= today && <DayPhotoRow date={date} noticeHost={noticeHost} thumbs={fuller} />}
+      {date <= today && <DayPhotoRow date={date} thumbs={fuller} onAsked={onPhotosAsked} />}
       <WeatherLines date={date} entries={rows} />
       <EveningLine state={asking} stands={stands} onWrite={onReview} onSkip={onSkip} />
     </>

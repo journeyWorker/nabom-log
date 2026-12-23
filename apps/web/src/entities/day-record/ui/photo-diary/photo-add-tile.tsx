@@ -7,14 +7,12 @@ import type { AddPhotos } from "../../model/use-add-photos.ts";
 /** The native file chooser at the end of the grid, also in the tighter spaces beside a day's photos. */
 export function PhotoAddTile({
   onPick,
-  onPress,
   pickerRef,
   pending,
   compact = false,
   dateLabel,
 }: {
   readonly onPick: AddPhotos["pick"];
-  readonly onPress: AddPhotos["choose"];
   readonly pickerRef: AddPhotos["pickerRef"];
   readonly pending: boolean;
   readonly compact?: boolean;
@@ -28,7 +26,6 @@ export function PhotoAddTile({
       render={
         <Pressable
           ref={pickerRef}
-          onClick={onPress}
           disabled={pending}
           aria-busy={pending || undefined}
           aria-description={dateLabel}

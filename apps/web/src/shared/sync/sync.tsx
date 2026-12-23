@@ -34,22 +34,30 @@ import {
   appliedRows,
   compact,
   enqueue,
-  erasePhotoSlot,
   flush,
+  forgetFailedSends,
+  forgetWork,
   holdApplied,
+  lineRested,
   onAppliedElsewhere,
+  onPhotosMissed,
   openStoreOf,
+  PhotoActionsContext,
+  pickedRowsOf,
   pickPhotoIntake,
+  placeOfAttach,
+  refusedRowsOf,
   releaseApplied,
   resumePhotoIntake,
   StoreClosed,
   StoreSilent,
+  sweepDropped,
   waitingRowsOf,
   watchOthersPlaces,
   watchPhotoSlots,
+  wentUp,
   type FlushStop,
-  type PhotoFill,
-  type PhotoIntakeResult,
+  type PhotoAttachInput,
   type PhotoReplace,
   type PhotoRetry,
 } from "~/shared/outbox/index.ts";
@@ -58,6 +66,8 @@ import { holdWhile, onUpdateHeld } from "~/shared/pwa/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { tellPersonMove } from "~/shared/ui/motion/index.ts";
 import { reportDeviceWriteFailure, trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
+import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
+import { usePhotoActionsOf } from "./photo-actions.ts";
 import { createRetrySchedule } from "./retry-schedule.ts";
 import { rereadFailed } from "./reread.ts";
 import { sendAllWithin } from "./send-all.ts";
@@ -75,19 +85,15 @@ interface Sync {
     key?: string,
   ) => Promise<boolean>;
   /**
-   * Starts the provider reads in this event. Storage and reduction belong to the signed-in account. The first files take
-   * the places of `fill`, the others go after the day's photos. `replace`: the first file takes that photo's place, and
-   * the old photo is erased in the same step that keeps the new one.
+   * Starts the provider reads in this event. Storage and reduction belong to the signed-in account. The files go after the
+   * day's photos. `replace`: the first file takes that photo's place, and the old photo is erased in the same step that
+   * keeps the new one.
    */
   readonly pickPhotos: (
     day: LocalDate,
     files: ReadonlyArray<File | PhotoRetry>,
-    shown: (result: PhotoIntakeResult) => boolean,
-    fill?: ReadonlyArray<PhotoFill>,
     replace?: PhotoReplace,
   ) => void;
-  /** The person erases a picked photo's place. The person is told when the device could not. */
-  readonly erasePhoto: (id: string) => Promise<void>;
   /** Sends what waits on the device now (a record was put back among the waiting ones by `다시 보내기`). */
   readonly sendNow: () => void;
   /**
@@ -102,14 +108,15 @@ const SyncContext = createContext<Sync | undefined>(undefined);
 
 /**
  * The orders of a day's photos as far as this page holds them, with nothing asked: the reads, the attaches the server
- * took that a read may lack, and the ones still waiting on the device.
+ * took that a read may lack, the ones still waiting on the device, and the ones the server refused, which keep their
+ * places.
  */
 const knownOrders = (client: QueryClient, owner: string, day: LocalDate): number[] =>
   [
     ...client
       .getQueriesData<Page<Photo>>({ queryKey: [photosList.name] })
       .flatMap(([, page]) => page?.items ?? []),
-    ...[...appliedRows(), ...waitingRowsOf(owner)]
+    ...[...appliedRows(), ...waitingRowsOf(owner), ...refusedRowsOf(owner)]
       .filter((row) => row.operation === "photos.attach")
       .map((row) => row.input as Partial<Photo>),
   ].flatMap((photo) => (photo.day === day && typeof photo.order === "number" ? [photo.order] : []));
@@ -162,6 +169,7 @@ export function SyncProvider({
      for the person is not let go when this is drawn again for them: the page brought it back from the device (`persist.ts`) */
   useEffect(() => {
     releaseApplied((row) => row.owner !== owner);
+    return forgetWork;
   }, [owner]);
 
   /* the server turned this build away and the page could not be drawn again for it (it was a moment ago): the line that says the app is out of date is there, with its way to open it anew, as for a write that was stopped */
@@ -172,6 +180,8 @@ export function SyncProvider({
     if (owner === undefined) return;
     // failure-policy: the rows stay as they are, and the next open puts them together; sending does not wait for it
     void compact(owner).catch(() => undefined);
+    // failure-policy: files left on the device a while longer; the next open looks again
+    void sweepDropped(owner).catch(() => undefined);
   }, [owner]);
 
   const flushOnce = useCallback((): Promise<FlushStop | undefined> => {
@@ -208,6 +218,7 @@ export function SyncProvider({
         return reason;
       }
       busySince.current = undefined;
+      lineRested();
       /* what the server applied stays drawn over every read made before it (a cancelled one, one nobody has opened since, one that cannot be made now): a read that lands later holds it, and the write goes then */
       refreshing.current = (changed ? onChange(refused) : Promise.resolve()).then(() =>
         releaseApplied(reflected(client)),
@@ -262,10 +273,12 @@ export function SyncProvider({
     const back = () => void client.invalidateQueries({ queryKey: ["whoami"] });
     window.addEventListener("online", back);
     window.addEventListener("online", again);
+    window.addEventListener("offline", forgetFailedSends);
     document.addEventListener("visibilitychange", visible);
     return () => {
       window.removeEventListener("online", back);
       window.removeEventListener("online", again);
+      window.removeEventListener("offline", forgetFailedSends);
       document.removeEventListener("visibilitychange", visible);
       retry.cancel();
       rereading.stop();
@@ -295,34 +308,41 @@ export function SyncProvider({
     };
     return onAppliedElsewhere((row) => {
       if (row.owner !== owner) return;
+      const place = placeOfAttach(row);
+      if (place !== undefined && pickedRowsOf(owner).some((photo) => photo.id === place.id))
+        wentUp(place.day, place.id, place.order);
       holdApplied(row);
       refresh();
     });
   }, [owner, onChange, client]);
 
-  const keepWrite = useCallback(
-    async (operation: WriteName, keep: (owner: string) => Promise<void>): Promise<boolean> => {
+  /** The person is told that the device did not keep what they did, and why. */
+  const tellUnkept = useCallback((error: unknown): void => {
+    showToast({
+      message: (error instanceof PhotoUnreadable
+        ? m.record_photo_why_read
+        : error instanceof StoreSilent || error instanceof StoreClosed
+          ? m.errors_store_silent
+          : m.errors_device_full)(),
+    });
+  }, []);
+  const keep = useCallback(
+    async (operation: string, work: (owner: string) => Promise<void>): Promise<boolean> => {
       if (owner === undefined) return false;
       tellPersonMove();
       try {
-        // not awaited: a read paused by no connection never settles, and the press must show at once
-        void onWrite(operation);
-        await keep(owner);
+        await work(owner);
       } catch (error) {
         // the person has gone (a sign-out in this or another window, or the server's 403, let their store go and took the mark of who was here; another account signed in): nobody is left to tell, but this window still draws them, so it asks the server who is signed in and hears the login is over. Whoever is still here, with a store that fails or one that is not open yet, is told why this was not kept
         if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner) {
-          showToast({
-            message: (error instanceof StoreSilent || error instanceof StoreClosed
-              ? m.errors_store_silent
-              : m.errors_device_full)(),
-          });
+          tellUnkept(error);
           reportDeviceWriteFailure(operation, error);
         } else void client.invalidateQueries({ queryKey: ["whoami"] });
         return false;
       }
       return true;
     },
-    [owner, onWrite, client],
+    [owner, client, tellUnkept],
   );
 
   const write = useCallback(
@@ -331,63 +351,57 @@ export function SyncProvider({
       input: WriteInput<Name>,
       key?: string,
     ): Promise<boolean> => {
-      const kept = await keepWrite(operation, async (owner) => {
+      const kept = await keep(operation, async (owner) => {
+        // not awaited: a read paused by no connection never settles, and the press must show at once
+        void onWrite(operation);
         await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
         trackWrite(operation, input);
       });
       if (kept) void run();
       return kept;
     },
-    [keepWrite, run],
+    [keep, onWrite, run],
   );
+  /* a photo that did not get on is said by the app bar; while the large view is over it, by a toast, once for a batch */
+  useEffect(
+    () =>
+      onPhotosMissed((count) => showToast({ message: m.record_photo_reduce_failed({ count }) })),
+    [],
+  );
+  /** Sends what was just put on the device by a transaction of its own. */
+  const sendKept = useCallback((): void => {
+    // A running flush may have read an empty queue just before that transaction committed.
+    const active = running.current;
+    if (active === undefined) void run();
+    else
+      void active.then((stop) => {
+        if (stop === "idle") void run();
+      });
+  }, [run]);
+  /** Runs an intake (`work`), and sends what it put on the line once it is over. */
   const afterPhotos = useCallback(
     async (
       signal: AbortSignal,
-      work: (
-        outcome: (result: PhotoIntakeResult) => void,
-        /* says at once how many of the outcomes so far did not get on; what comes after is told apart */
-        tell: () => void,
-      ) => Promise<void>,
-      shown?: (result: PhotoIntakeResult) => boolean,
+      work: (onLine: (input: PhotoAttachInput) => void) => Promise<void>,
     ): Promise<void> => {
       let kept = false;
-      let missed = 0;
-      /* there is still somebody to tell, and writes to send for */
-      const here = (): boolean =>
-        !signal.aborted && owner !== undefined && openStoreOf(owner) !== undefined;
-      const tell = (): void => {
-        if (missed === 0 || !here()) return;
-        showToast({ message: m.record_photo_reduce_failed({ count: missed }) });
-        missed = 0;
-      };
       try {
-        await work((result) => {
-          if ("input" in result) {
-            void onWrite("photos.attach");
-            kept = true;
-            trackWrite("photos.attach", result.input);
-          }
-          if (!shown?.(result) && "why" in result) missed += 1;
-        }, tell);
+        await work((input) => {
+          void onWrite("photos.attach");
+          kept = true;
+          trackWrite("photos.attach", input);
+        });
       } finally {
-        tell();
-        if (kept && here()) {
-          // A running flush may have read an empty queue just before the final intake transaction committed.
-          const active = running.current;
-          if (active === undefined) void run();
-          else
-            void active.then((stop) => {
-              if (stop === "idle" && !signal.aborted) void run();
-            });
-        }
+        if (kept && !signal.aborted && owner !== undefined && openStoreOf(owner) !== undefined)
+          sendKept();
       }
     },
-    [owner, onWrite, run],
+    [owner, onWrite, sendKept],
   );
   const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
-    void afterPhotos(signal, (outcome, tell) =>
-      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome, tell, () => {
-        /* a window behind another does not look: what it would say would pass with nobody there, and `front` looks */
+    void afterPhotos(signal, (onLine) =>
+      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, onLine, () => {
+        /* a window behind another does not look: `front` does as it comes to the front */
         if (!signal.aborted && document.visibilityState === "visible") resumePhotos(owner, signal);
       }),
     );
@@ -419,62 +433,63 @@ export function SyncProvider({
   }, [owner]);
   /* the places of picked photos are read from the app's opening on: a day draws them with its photos at once */
   useEffect(() => (owner === undefined ? undefined : watchPhotoSlots(owner)), [owner]);
+  const send = useCallback(
+    (operation: WriteName): void => {
+      void onWrite(operation);
+      sendKept();
+    },
+    [onWrite, sendKept],
+  );
   const pickPhotos = useCallback<Sync["pickPhotos"]>(
-    (day, files, shown, fill) => {
+    (day, files, replace) => {
       const signal = photoScope.current?.signal;
-      if (owner === undefined || signal === undefined) return;
+      if (owner === undefined || signal === undefined) {
+        replace?.done("unchanged");
+        return;
+      }
       tellPersonMove();
+      let told = false;
+      const unkept = (error: unknown): void => {
+        // one press is answered once, however many of its files could not be kept
+        if (!told) tellUnkept(error);
+        told = true;
+      };
+      const known = knownOrders(client, owner, day);
+      const pick = { date: { day, today: todayOf() }, files, known, replace };
       void holdWhile(
-        afterPhotos(
-          signal,
-          (outcome) =>
-            pickPhotoIntake(
-              owner,
-              {
-                date: { day, today: todayOf() },
-                files,
-                known: knownOrders(client, owner, day),
-                ...(fill === undefined ? {} : { fill }),
-              },
-              STORE_ANSWER_MS,
-              signal,
-              outcome,
-            ),
-          shown,
+        afterPhotos(signal, (onLine) =>
+          pickPhotoIntake(owner, pick, STORE_ANSWER_MS, signal, {
+            onLine,
+            unkept,
+            detached: () => send("photos.detach"),
+          }),
         ),
       );
     },
-    [owner, client, afterPhotos],
+    [owner, client, afterPhotos, tellUnkept, send],
   );
-
-  const erasePhoto = useCallback(
-    async (id: string): Promise<void> => {
-      if (owner === undefined) return;
-      tellPersonMove();
-      try {
-        await erasePhotoSlot(owner, id, STORE_ANSWER_MS);
-      } catch (error) {
-        if (openStoreOf(owner) === undefined) return;
-        showToast({
-          message: (error instanceof StoreSilent || error instanceof StoreClosed
-            ? m.errors_store_silent
-            : m.errors_device_full)(),
-        });
-        reportDeviceWriteFailure("photos.slot", error);
-      }
-    },
-    [owner],
-  );
+  const photoActions = usePhotoActionsOf({
+    owner,
+    keep,
+    send,
+    write,
+    makeAgain: pickPhotos,
+    within: STORE_ANSWER_MS,
+  });
   const sendNow = useCallback(() => void run(), [run]);
   const sendAll = useCallback(
     (limit: number): Promise<void> => sendAllWithin(flushOnce, limit, ELSEWHERE_RECHECK_MS),
     [flushOnce],
   );
   const value = useMemo(
-    () => ({ write, pickPhotos, erasePhoto, sendNow, sendAll, unsupported }),
-    [write, pickPhotos, erasePhoto, sendNow, sendAll, unsupported],
+    () => ({ write, pickPhotos, sendNow, sendAll, unsupported }),
+    [write, pickPhotos, sendNow, sendAll, unsupported],
   );
-  return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;
+  return (
+    <SyncContext.Provider value={value}>
+      <PhotoActionsContext.Provider value={photoActions}>{children}</PhotoActionsContext.Provider>
+    </SyncContext.Provider>
+  );
 }
 
 export const useSync = (): Sync => {

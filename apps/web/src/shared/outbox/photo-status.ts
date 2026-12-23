@@ -3,8 +3,15 @@
  * of a photo that did not get on and the app bar read this and nothing else. A photo is in one state, and a day has one
  * thing its cell says.
  */
+import { byPlace } from "@nabom/domain";
+import { EXPIRED_CODE } from "../api/errors.ts";
+import { m } from "../i18n/index.ts";
 import type { LocalDate } from "../lib/dates.ts";
-import type { PhotoSlotFailure } from "./db.ts";
+import type { OutboxRow, PhotoSlotFailure, PhotoSlotRow, RejectedRow } from "./db.ts";
+import type { DayWork } from "./photo-batches.ts";
+import { photoIdOf, placeOfAttach } from "./photo-line.ts";
+import type { UploadFailure } from "./photo-progress.ts";
+import { fullReasonOf } from "./rejections.ts";
 
 /**
  * Why a photo did not get on its day: one row of the sheet's table. `send`: a try to send it failed. `closed`: the app
@@ -47,6 +54,7 @@ export type PhotoSummary =
   | { readonly kind: "waiting" | "sending" | "sent"; readonly count: number }
   | {
       readonly kind: "reducing";
+      /** How many are made: the one being made now is the next. */
       readonly done: number;
       readonly total: number;
       /** It has been more than 10 seconds since the pick. */
@@ -111,25 +119,138 @@ export interface PhotoReplace {
   readonly done: (how: PhotoReplaced) => void;
 }
 
-const NO_STATUS: DayPhotoStatus = { ready: true, places: [], summary: undefined };
-const NO_FAILURES: ReadonlyArray<PhotoFailureAt> = [];
-const NO_ACTIONS: PhotoActions = {
-  retryDay: () => undefined,
-  retry: () => undefined,
-  resend: () => undefined,
-  erase: () => Promise.resolve(true),
-  detach: () => Promise.resolve(undefined),
+/** What the device and this window know of a person's photos. */
+export interface PhotoFacts {
+  /** The writes that wait to go, oldest first. */
+  readonly rows: ReadonlyArray<OutboxRow>;
+  /** The photos whose files are on the device: an attach with none is of a photo that had gone up before. */
+  readonly files: ReadonlySet<string>;
+  readonly refused: ReadonlyArray<RejectedRow>;
+  readonly slots: ReadonlyArray<PhotoSlotRow>;
+  readonly online: boolean;
+  readonly failureOf: (id: string) => UploadFailure | undefined;
+  readonly progressOf: (id: string) => number | undefined;
+  /** This page holds the original of a photo the device would not take. */
+  readonly holdsOriginal: (id: string) => boolean;
+  readonly workOf: (day: LocalDate) => DayWork | undefined;
+}
+
+const refusal = (code: string, reason: string): PhotoStatus =>
+  code === EXPIRED_CODE
+    ? { kind: "failed", why: "expired", retryable: false }
+    : { kind: "failed", why: "refused", retryable: false, reason };
+
+const statusOfSlot = (slot: PhotoSlotRow, facts: PhotoFacts): PhotoStatus => {
+  const { failed } = slot;
+  if (failed === undefined) return { kind: "reducing" };
+  if (failed === "read" && slot.closed === true)
+    return { kind: "failed", why: "closed", retryable: false };
+  const again =
+    (failed === "storage" || failed === "other") && (slot.original || facts.holdsOriginal(slot.id));
+  return { kind: "failed", why: failed, retryable: again };
 };
 
-export const useDayPhotoStatus: (date: LocalDate) => DayPhotoStatus = () => NO_STATUS;
+const statusOfAttach = (row: OutboxRow, id: string, facts: PhotoFacts): PhotoStatus => {
+  const failure = facts.failureOf(id);
+  // refused, and about to be set apart: what the server said is said already
+  if (failure?.kind === "refused")
+    return failure.refusal === undefined
+      ? refusal("", m.rejected_unreadable())
+      : refusal(
+          failure.refusal.code,
+          fullReasonOf({
+            owner: row.owner,
+            operation: row.operation,
+            input: row.input,
+            createdAt: row.createdAt,
+            code: failure.refusal.code,
+            message: failure.refusal.message,
+            ...(failure.refusal.reason === undefined ? {} : { reason: failure.refusal.reason }),
+            ...(failure.refusal.field === undefined ? {} : { field: failure.refusal.field }),
+          }),
+        );
+  if (!facts.online) return { kind: "waiting" };
+  // a photo that failed is tried again on its own, and stays failed until it goes up
+  if (failure !== undefined) return { kind: "failed", why: "send", retryable: true };
+  return { kind: "sending", progress: facts.progressOf(id) };
+};
 
-/** Every day's photos that did not get on: what the app bar counts. */
-export const usePhotoFailures: () => ReadonlyArray<PhotoFailureAt> = () => NO_FAILURES;
+/** The photos of `day` that have something to say, by their order on it. */
+export const placesOfDay = (facts: PhotoFacts, day: LocalDate): ReadonlyArray<PhotoPlace> => {
+  const places = new Map<string, PhotoPlace>();
+  for (const slot of facts.slots)
+    if (slot.day === day)
+      places.set(slot.id, { id: slot.id, order: slot.order, status: statusOfSlot(slot, facts) });
+  for (const row of facts.refused) {
+    const place = placeOfAttach(row);
+    if (place?.day === day)
+      places.set(place.id, {
+        id: place.id,
+        order: place.order,
+        status: refusal(row.code, fullReasonOf(row)),
+      });
+  }
+  // on the line is where a photo is, whatever was left of it elsewhere
+  for (const row of facts.rows) {
+    const place = placeOfAttach(row);
+    if (place?.day === day && facts.files.has(place.id))
+      places.set(place.id, {
+        id: place.id,
+        order: place.order,
+        status: statusOfAttach(row, place.id, facts),
+      });
+  }
+  for (const [id, order] of facts.workOf(day)?.taken ?? [])
+    places.set(id, { id, order, status: { kind: "sent" } });
+  return [...places.values()].toSorted(byPlace);
+};
 
-export const usePhotoActions: () => PhotoActions = () => NO_ACTIONS;
+/** The one thing the day's cell says of `places` (`PhotoSummary`: the first of the ranks that holds). */
+export const summaryOf = (
+  facts: PhotoFacts,
+  day: LocalDate,
+  places: ReadonlyArray<PhotoPlace>,
+): PhotoSummary | undefined => {
+  const work = facts.workOf(day);
+  const of = (kind: PhotoStatus["kind"]): number =>
+    places.filter((place) => place.status.kind === kind).length;
+  const failed = places.filter((place) => place.status.kind === "failed");
+  const again = failed.find((place) => place.status.kind === "failed" && place.status.retryable);
+  if (again !== undefined) return { kind: "retry", count: failed.length, first: again.id };
+  const reducing = of("reducing");
+  // the ones still being made small go up with the connection too: the count does not climb as each is made
+  if (of("waiting") > 0) return { kind: "waiting", count: of("waiting") + reducing };
+  if (reducing > 0)
+    return work !== undefined && work.making.size > 0
+      ? { kind: "reducing", done: work.done, total: work.total, slow: work.slow }
+      : { kind: "reducing", done: 0, total: reducing, slow: false };
+  const sending = of("sending");
+  if (sending > 0)
+    return {
+      kind: "sending",
+      count: Math.max(sending, work !== undefined && work.going.size > 0 ? work.line.size : 0),
+    };
+  if (work?.justOver === true) return { kind: "sent", count: work.sent.size };
+  const [first] = failed;
+  if (first !== undefined) return { kind: "failed", count: failed.length, first: first.id };
+  const detached = facts.rows.some(
+    (row) => row.operation === "photos.detach" && row.ignoreMissing !== true && row.day === day,
+  );
+  return !facts.online && detached ? { kind: "unsent" } : undefined;
+};
 
-/**
- * The large view is open over the app bar: a photo that does not get on meanwhile is told by a toast. Returns the way
- * to say it has closed.
- */
-export const photoViewerOpened: () => () => void = () => () => undefined;
+/** Every day's photos that did not get on, by day and then by their order on it. */
+export const failuresOf = (facts: PhotoFacts): ReadonlyArray<PhotoFailureAt> => {
+  const days = new Set<LocalDate>(facts.slots.map((slot) => slot.day));
+  for (const row of [...facts.rows, ...facts.refused]) {
+    const day = photoIdOf(row) === undefined ? undefined : placeOfAttach(row)?.day;
+    if (day !== undefined) days.add(day);
+  }
+  return [...days]
+    .toSorted()
+    .flatMap((date) =>
+      placesOfDay(facts, date).flatMap(({ id, order, status }) =>
+        status.kind === "failed" ? [{ date, id, order, why: status.why }] : [],
+      ),
+    );
+};

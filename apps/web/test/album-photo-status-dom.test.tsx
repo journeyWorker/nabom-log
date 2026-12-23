@@ -1,0 +1,237 @@
+// @vitest-environment jsdom
+/**
+ * 사진첩 and the picked photos: who speaks of them (the day's card or the head line), what stays as it was while the
+ * person is on the screen, and what a visit finds after a write (decisions D40).
+ */
+import { fireEvent } from "@testing-library/react";
+import { delay, http } from "msw";
+import { describe, expect, test, vi } from "vite-plus/test";
+import { m } from "~/shared/i18n/index.ts";
+import { formatShortWeekday, lastDayOf, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
+import { newId } from "~/shared/lib/ids.ts";
+import { plan } from "./support/day-world.ts";
+import {
+  cutConnection,
+  forgetSentRequests,
+  goTo,
+  mockState,
+  openApp,
+  requestsSent,
+  screen,
+  serverIs,
+  serverUses,
+  untilReadsHaveLanded,
+  useApp,
+  waitFor,
+  waitingWrites,
+  within,
+  type Opened,
+} from "./support/dom.tsx";
+import { acceptPhotoUpload, picture } from "./support/photo-pick.ts";
+import { toReviewStep } from "./support/review.ts";
+
+useApp();
+
+const today = todayOf();
+const cardName = m.growth_moments_open({ date: formatShortWeekday(today) });
+
+/** Today has a card: a diary and one photo the server holds. */
+const todayHasACard = () => {
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      const id = newId("pho");
+      state.record.days = [{ day: today, diary: "처음 적은 일기" }];
+      state.record.photos = [{ id, day: today, order: 1 }];
+      state.record.uploads = [id];
+    },
+  });
+  acceptPhotoUpload();
+};
+
+const card = (): HTMLElement =>
+  screen.getByRole("button", { name: cardName }).closest("[data-slot=moment-card]") as HTMLElement;
+const cardShown = () => screen.findByRole("button", { name: cardName }).then(card);
+const headLine = (within_: ParentNode = document): HTMLElement =>
+  within_.querySelector("[data-slot=album-photo-add]") as HTMLElement;
+/** What the status cell of a place says of the progress; empty when it says nothing. */
+const says = (place: HTMLElement): string =>
+  place.querySelector("[data-slot=photo-status] [role=status]")?.textContent ?? "";
+/** The pictures of a card's pile. */
+const pictures = (of: HTMLElement): number => of.querySelectorAll("img[src*='/thumbnail']").length;
+const pickIn = (place: HTMLElement, name: string): void =>
+  void fireEvent.change(
+    within(place).getByRole("button", { name: m.record_photo_add() }).nextElementSibling as Element,
+    { target: { files: [picture(name)] } },
+  );
+const insightsAsked = (): number =>
+  requestsSent().filter((each) => each === "QUERY /v1/insights").length;
+/** Every write has gone to the server, and what follows it has been read. */
+const allSent = async (): Promise<void> => {
+  await waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });
+  await untilReadsHaveLanded();
+};
+const writeDiary = async (user: Opened["user"], text: string): Promise<void> => {
+  await goTo(`/day/${today}/review`);
+  await toReviewStep(user, "diary");
+  const diary = await screen.findByRole("textbox", { name: m.record_diary_label() });
+  await user.clear(diary);
+  await user.type(diary, text);
+  // the diary is saved a moment after the typing stops
+  await waitFor(() => expect(mockState().record.days[0]?.diary).toBe(text), { timeout: 6000 });
+};
+/** Whether a loading shape was drawn while `act` ran and what follows it was drawn. */
+const loadingShapeDrawn = async (act: () => Promise<void>): Promise<boolean> => {
+  let drawn = false;
+  const observer = new MutationObserver((records) => {
+    for (const record of records)
+      for (const node of record.addedNodes)
+        if (
+          node instanceof Element &&
+          (node.matches("main [data-slot=skeleton]") ||
+            node.querySelector("main [data-slot=skeleton]") !== null)
+        )
+          drawn = true;
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  try {
+    await act();
+  } finally {
+    observer.disconnect();
+  }
+  return drawn;
+};
+
+describe("record.photo-status.22 .41: a card while the album is on screen", () => {
+  test("record.photo-status.22 record.photo-status.41: what goes up is said on the card and changes neither its pictures nor the wall; the next visit has it", async () => {
+    todayHasACard();
+    const { user } = await openApp("/album");
+    const shown = await cardShown();
+    await waitFor(() => expect(pictures(shown)).toBe(1));
+    pickIn(shown, "one.jpg");
+    await waitFor(() => expect(mockState().record.photos).toHaveLength(2), { timeout: 5000 });
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sent({ count: 1 })));
+    await allSent();
+    // the server's answer has two photos by now: the card on screen keeps the one it had
+    expect(pictures(card())).toBe(1);
+    expect(screen.getAllByRole("button", { name: cardName })).toHaveLength(1);
+    await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
+    await user.click(screen.getByRole("link", { name: m.common_tab_album() }));
+    await waitFor(() => expect(pictures(card())).toBe(2));
+  });
+});
+
+describe("record.photo-status.41: a visit after a write", () => {
+  test("record.photo-status.41: the album is read behind once for a batch of writes, a diary changed is on the card at once, and a photo not read yet is waited for", async () => {
+    todayHasACard();
+    const { user } = await openApp("/album");
+    await cardShown();
+    await untilReadsHaveLanded();
+
+    // read behind: by the time of the visit the new answer is there, and the visit asks nothing
+    await goTo(`/day/${today}/review`);
+    forgetSentRequests();
+    await writeDiary(user, "고쳐 적은 일기");
+    await allSent();
+    expect(insightsAsked()).toBe(1);
+    expect(await loadingShapeDrawn(() => goTo("/album"))).toBe(false);
+    expect(card().textContent).toContain("고쳐 적은 일기");
+    expect(insightsAsked()).toBe(1);
+
+    // still on its way: the words are laid over the card held
+    serverUses(
+      http.all("*/v1/insights", async () => {
+        await delay(2500);
+        return undefined;
+      }),
+    );
+    await writeDiary(user, "세 번째 일기");
+    expect(await loadingShapeDrawn(() => goTo("/album"))).toBe(false);
+    expect(card().textContent).toContain("세 번째 일기");
+    await untilReadsHaveLanded();
+
+    // a photo cannot be laid over: the card with one photo less than the server has is never drawn
+    await goTo(`/day/${today}/review`);
+    await toReviewStep(user, "diary");
+    pickIn(screen.getByRole("region", { name: m.record_section_diary() }), "two.jpg");
+    await waitFor(() => expect(mockState().record.photos).toHaveLength(2), { timeout: 5000 });
+    await waitFor(async () => expect(await waitingWrites()).toEqual([]));
+    await goTo("/album");
+    expect(screen.queryByRole("button", { name: cardName })).toBeNull();
+    await waitFor(() => expect(pictures(card())).toBe(2), { timeout: 5000 });
+  });
+});
+
+describe("record.photo-status.29: who speaks of the day picked at the head", () => {
+  test("record.photo-status.29: the card in sight does; with the card out of sight the head line does, and goes on when the card comes into sight", async () => {
+    todayHasACard();
+    await openApp("/album");
+    await cardShown();
+    await untilReadsHaveLanded();
+    cutConnection();
+
+    pickIn(headLine(), "one.jpg");
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_waiting({ count: 1 })));
+    expect(says(headLine())).toBe("");
+
+    // the card is below the screen; jsdom draws nothing, so every other box is empty at the top, which is in sight
+    const spy = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      return this.getAttribute("data-slot") === "card-photo-status"
+        ? new DOMRect(0, 5000, 154, 44)
+        : new DOMRect();
+    });
+    pickIn(headLine(), "two.jpg");
+    const both = m.record_photo_status_waiting({ count: 2 });
+    await waitFor(() => expect(says(headLine())).toBe(both));
+    expect(says(card())).toBe("");
+    spy.mockRestore();
+    fireEvent.scroll(window);
+    expect(says(headLine())).toBe(both);
+    expect(says(card())).toBe("");
+  });
+});
+
+describe("record.photo-status.43: a month never read, with no connection", () => {
+  test("record.photo-status.43: the head line says where the picked photo stands", async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp("/calendar");
+    await untilReadsHaveLanded();
+    cutConnection();
+    await user.click(screen.getByRole("link", { name: m.common_tab_album() }));
+    await screen.findByText(m.growth_moments_load_title());
+    pickIn(headLine(), "one.jpg");
+    await waitFor(() => expect(says(headLine())).toBe(m.record_photo_status_waiting({ count: 1 })));
+  });
+});
+
+describe("record.photo-status.42: a month with no record, while its screens are on", () => {
+  test("record.photo-status.42: a photo put on it shows in no folder and on no card of 이 달의 한 장 until the next visit", async () => {
+    const last = shiftMonth(monthOf(today), -1);
+    serverIs({ empty: true, seed: (state) => void state.items.push(plan(`${last}-05`, "산책")) });
+    acceptPhotoUpload();
+    const { user } = await openApp(`/album?m=${last}`);
+    const folder = { name: m.growth_month_page_open() };
+    await user.click(await screen.findByRole("button", folder));
+    const page = screen.getByRole("dialog");
+    await untilReadsHaveLanded();
+    const count = m.growth_month_page_photos({ count: 1 });
+    const pile = () => within(page).queryByRole("img", { name: count });
+    expect(pile()).toBeNull();
+    pickIn(headLine(page), "one.jpg");
+    await waitFor(() => expect(mockState().record.photos).toHaveLength(1), { timeout: 5000 });
+    expect(mockState().record.photos[0]?.day).toBe(lastDayOf(last));
+    await waitFor(() =>
+      expect(says(headLine(page))).toBe(m.record_photo_status_sent({ count: 1 })),
+    );
+    await allSent();
+    expect(pile()).toBeNull();
+    expect(screen.queryByText(count)).toBeNull();
+    await user.click(within(page).getByRole("button", { name: m.common_close() }));
+    expect(screen.queryByText(count)).toBeNull();
+    await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
+    await goTo(`/album?m=${last}`);
+    expect(await screen.findByText(count)).toBeTruthy();
+  });
+});

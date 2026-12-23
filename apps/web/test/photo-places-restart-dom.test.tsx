@@ -3,7 +3,7 @@
  * The place of a picked photo that could not be read or made small (`photo-places-dom`), through a restart, on another
  * account, and through the version before this one.
  */
-import { act, fireEvent } from "@testing-library/react";
+import { act } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
@@ -27,11 +27,14 @@ import { rowsInTable, storeNameOf, SEED_OWNER } from "./support/device-store.ts"
 // after the support: dexie takes the IndexedDB the page has when it is first imported
 import Dexie from "dexie";
 import { holdLock, installLocks, removeLocks } from "./support/locks.ts";
+import { sheetGone } from "./support/photo-pick.ts";
 import {
+  cellSays,
   failedTiles,
   made,
   onServer,
   openDiary,
+  openSheet,
   openStoreOfApp,
   pick,
   press,
@@ -39,7 +42,6 @@ import {
   reducingOn,
   refuseReads,
   startDiary,
-  strip,
   tagOfId,
   takeUploads,
   textOf,
@@ -77,7 +79,7 @@ beforeEach(() => {
   reducing();
 });
 
-test("record.photo.26: photos the app closed on before they were read come back as places with one notice", async () => {
+test("record.photo.26: photos the app closed on before they were read come back as places the cell counts", async () => {
   await startDiary();
   const reads = refuseReads(["b", "c"], true);
   try {
@@ -86,10 +88,8 @@ test("record.photo.26: photos the app closed on before they were read come back 
     // a is kept, the other two never finish: what a close in the middle of the reads leaves
     await waitFor(async () => expect(await rowsInTable("photoIntake")).toHaveLength(1), PICK_WAIT);
     await openDiary();
-    expect(
-      await screen.findByText(m.record_photo_reduce_failed({ count: 2 }), {}, PICK_WAIT),
-    ).toBeTruthy();
     await waitFor(() => expect(tiles()).toEqual(["a", "failed", "failed"]), PICK_WAIT);
+    await cellSays(2);
   } finally {
     reads.mockRestore();
   }
@@ -110,10 +110,6 @@ test("record.photo.26: a lost place says so at once, while a kept original is st
     await waitFor(async () => expect(await rowsInTable("photoIntake")).toHaveLength(1), PICK_WAIT);
     await openDiary();
     await waitFor(() => expect(tiles()).toEqual(["turning", "failed"]), PICK_WAIT);
-    // and the words come at once too, not when the kept original is done with
-    expect(
-      await screen.findByText(m.record_photo_reduce_failed({ count: 1 }), {}, PICK_WAIT),
-    ).toBeTruthy();
   } finally {
     reads.mockRestore();
   }
@@ -177,7 +173,7 @@ test("record.photo.27: a photo whose original is kept is made again after a rest
   await startDiary();
   takeUploads();
   pick("a", "b", "c");
-  await strip(1);
+  await cellSays(1);
   await waitFor(() => expect(onServer()).toEqual(["a", "c"]), PICK_WAIT);
   fails = false;
   reduce.next.mockClear();
@@ -188,8 +184,8 @@ test("record.photo.27: a photo whose original is kept is made again after a rest
   // a failed photo waits for the person, even with its original on the device
   expect(reduce.next).not.toHaveBeenCalled();
   await waitFor(() => expect(tiles()).toEqual(["a", "failed", "c"]), PICK_WAIT);
-  fireEvent.click(failedTiles()[0] as HTMLElement);
-  press(await strip(1), m.record_photo_retry());
+  press(await openSheet(), m.record_photo_retry());
+  await sheetGone();
   await waitFor(() => expect(onServer()).toEqual(["a", "b", "c"]), PICK_WAIT);
   expect(await rowsInTable("photoSlots")).toEqual([]);
   expect(await rowsInTable("photoIntake")).toEqual([]);
@@ -201,7 +197,7 @@ test("record.photo.28: another account sees none of the places and sends none of
   try {
     goOffline();
     pick("a", "b");
-    await strip(1);
+    await waitFor(() => expect(failedTiles()).toHaveLength(1), PICK_WAIT);
     await waitFor(async () => expect(await rowsInTable("outbox")).toHaveLength(1), PICK_WAIT);
   } finally {
     reads.mockRestore();
@@ -230,7 +226,6 @@ test("record.photo.29: a day with a place is never drawn without it, so nothing 
   const user = await startDiary();
   takeUploads();
   pick("a", "b");
-  await strip(1);
   await waitFor(() => expect(tiles()).toEqual(["failed", "b"]), PICK_WAIT);
 
   const drawn = new Set<string>();
@@ -264,7 +259,6 @@ test("record.photo.29: places the store says after a day was drawn without them 
   await startDiary();
   takeUploads();
   pick("a", "b");
-  await strip(1);
   await waitFor(() => expect(tiles()).toEqual(["failed", "b"]), PICK_WAIT);
 
   // another connection holds the places: whoever reads them waits until it lets go
@@ -306,12 +300,12 @@ test("record.photo.29: places the store says after a day was drawn without them 
   }
 });
 
-test("record.photo.30: after a version that does not know of places handled the originals, no notice comes and no place is left", async () => {
+test("record.photo.30: after a version that does not know of places handled the originals, no place is left", async () => {
   reducing({ b: "other", c: "other" });
   const user = await startDiary();
   takeUploads();
   pick("a", "b", "c", "d");
-  await strip(2);
+  await cellSays(2);
   await waitFor(() => expect(onServer()).toEqual(["a", "d"]), PICK_WAIT);
   const kept = (await rowsInTable("photoIntake")) as ReadonlyArray<{
     id: string;
@@ -365,8 +359,6 @@ test("record.photo.30: after a version that does not know of places handled the 
   takeUploads();
   await waitFor(() => expect(tiles()).toContain("b"), PICK_WAIT);
   await resumed();
-  expect(screen.queryByText(m.record_photo_reduce_failed({ count: 1 }))).toBeNull();
-  expect(screen.queryByText(m.record_photo_reduce_failed({ count: 2 }))).toBeNull();
   expect(failedTiles()).toEqual([]);
   await user.click(
     screen.getByRole("button", { name: m.record_photo_open({ n: tiles().indexOf("b") + 1 }) }),

@@ -29,7 +29,9 @@ import { Button } from "./waiting-button.tsx";
  * disc in the colour role of the status and its mark, the number of records on it when the status has one, and a ring
  * that spreads from it only while writes are going up (`pulse`; no connection is a still disc, and reduced motion draws
  * no ring). When a lesser one stands beside it, a small dot says there is more. No time is put in it (D27).
- * Pressed, it opens a sheet with every status as a line. The device's statuses are the same on every screen, so one
+ * It does not grow with the person's text size but for the number, which does up to 24px: the head is no wider for it.
+ * Pressed, it opens a sheet with every status as a line; a status that stands alone and leads to a place goes there at
+ * once (`StatusView.go`). The device's statuses are the same on every screen, so one
  * provider (`StatusProvider`, in the app shell) serves every head, a screen over another one included.
  */
 export type StatusTone = "error" | "warning" | "info";
@@ -44,7 +46,7 @@ export interface StatusSummary {
   readonly more: boolean;
   /** One sentence of everything that is true now: the name of the slot, and what a reader is told when it changes. */
   readonly label: string;
-  /** Which statuses there are, not how many records: what a reader is told again when it changes, and not when a count does. */
+  /** Which statuses there are, and which time one of them happened: what a reader is told again when it changes, and not when a count does. */
   readonly key: string;
   /** Records are going up now (with a connection): the pill pulses. */
   readonly pulse?: boolean;
@@ -55,6 +57,8 @@ export interface StatusView {
   readonly summary: StatusSummary | undefined;
   /** The lines of the sheet; `close` shuts the sheet (a line that leads to another screen calls it). */
   readonly detail: (close: () => void) => ReactNode;
+  /** The one status there is leads to its place: the press goes there, with no sheet between. */
+  readonly go?: () => void;
   /**
    * A status that asks the person for one press and does not pass by itself (an app out of date that could not be drawn
    * again): the head says it in its free place (`StatusBubble`), not only in the sheet, with the press beside the words.
@@ -110,7 +114,8 @@ function LiveRegions({ summary }: { readonly summary: StatusSummary | undefined 
         {said.urgent ? "" : said.text}
       </div>
       {said.urgent && (
-        <div role="alert" data-slot="status-live" className="sr-only">
+        // a new alert for each key: the same words are read again when it happened again
+        <div key={said.key} role="alert" data-slot="status-live" className="sr-only">
           {said.text}
         </div>
       )}
@@ -249,20 +254,20 @@ export function StatusSlot() {
             variant="ghost"
             size="icon-touch"
             aria-label={summary.label}
-            aria-haspopup="dialog"
-            onClick={() => setOpen(true)}
+            aria-haspopup={view?.go === undefined ? "dialog" : undefined}
+            onClick={view?.go ?? (() => setOpen(true))}
             className="group/slot relative"
           >
             <span
               aria-hidden
               data-slot="status-pill"
-              className="relative flex size-9 items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none"
+              className="relative flex size-[36px] items-center justify-center rounded-full border border-border bg-card transition-transform duration-100 ease-out group-active/slot:scale-95 motion-reduce:transition-none"
             >
               {summary.pulse === true && (
                 <span
                   data-slot="status-pulse"
                   className={cx(
-                    "absolute inset-1 animate-ripple rounded-full border-2 motion-reduce:hidden",
+                    "absolute inset-[4px] animate-ripple rounded-full border-2 motion-reduce:hidden",
                     RING[summary.tone],
                   )}
                 />
@@ -270,11 +275,11 @@ export function StatusSlot() {
               <span
                 data-slot="status-disc"
                 className={cx(
-                  "relative flex size-7 items-center justify-center rounded-full",
+                  "relative flex size-mark items-center justify-center rounded-full",
                   DISC[summary.tone],
                 )}
               >
-                <Fade inline face={summary.mark} className="size-4.5">
+                <Fade inline face={summary.mark} className="size-[18px]">
                   {summary.mark === "offline" ? (
                     <IconWifiOff size={18} />
                   ) : summary.mark === "alert" ? (
@@ -288,13 +293,13 @@ export function StatusSlot() {
             <Fade
               inline
               face={summary.count === undefined ? false : String(summary.count)}
-              className="pointer-events-none absolute! top-0 right-0 min-w-5"
+              className="pointer-events-none absolute! top-0 right-0 min-w-[min(1.25rem,24px)]"
             >
               <span
                 aria-hidden
                 data-slot="status-count"
                 className={cx(
-                  "tabular flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-caption font-bold",
+                  "tabular flex h-[min(1.25rem,24px)] min-w-[min(1.25rem,24px)] items-center justify-center rounded-full px-1 text-[min(0.75rem,16px)] leading-none font-bold",
                   COUNT[summary.tone],
                 )}
               >

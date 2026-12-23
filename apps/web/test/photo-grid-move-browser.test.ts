@@ -115,7 +115,7 @@ const press = async (tab: Tab, find: string): Promise<void> => {
 const sent = (tab: Tab) =>
   untilTrue(
     tab,
-    "document.querySelector('[data-slot=photo-sending], [role=status][aria-label=\"사진 줄이는 중\"]') === null",
+    "document.querySelector('[data-mark=sending], [role=status][aria-label=\"사진 줄이는 중\"]') === null",
   );
 
 const openDiary = async (): Promise<Tab> => {
@@ -146,15 +146,15 @@ const withAPlace = async (tab: Tab): Promise<number> => {
   await tab.evaluate(pick(1, good));
   await untilTrue(tab, `${COUNT} === ${count}`);
   await sent(tab);
-  await press(tab, button("[role=alert]", "닫기"));
-  await watched(tab, "", "document.querySelector('[data-slot=alert]') === null");
+  await untilTrue(tab, "document.querySelector('[data-mark=failed]') !== null");
+  await watched(tab, "", "true");
   return count;
 };
 
 const askErase = async (tab: Tab): Promise<void> => {
-  await press(tab, "document.querySelector('button[data-slot=photo-place]')");
-  await press(tab, button("[role=alert]", "지우기"));
-  await untilTrue(tab, `(${button("[role=alertdialog]", "이 기록 치우기")}) !== undefined`);
+  await press(tab, "document.querySelector('[data-mark=failed]').closest('button')");
+  await press(tab, button("[role=dialog]", "지우기"));
+  await untilTrue(tab, `(${button("[role=alertdialog]", "지우기")}) !== undefined`);
 };
 const openLastButOne = async (tab: Tab): Promise<void> => {
   await press(tab, `${TILES}.at(-3).querySelector('button')`);
@@ -170,7 +170,7 @@ test("app.motion: 지우기, a photo added, 떼기 and 되돌리기 give the til
   await askErase(tab);
   const erased = await watched(
     tab,
-    click(button("[role=alertdialog]", "이 기록 치우기")),
+    click(button("[role=alertdialog]", "지우기")),
     `${COUNT} === ${count - 1}`,
   );
   expect(onItsWay(erased, (look) => look.diary)).toBeGreaterThan(0);
@@ -207,7 +207,7 @@ test("app.motion: on a device set to reduce motion the tiles and the diary are a
   await askErase(tab);
   const erased = await watched(
     tab,
-    click(button("[role=alertdialog]", "이 기록 치우기")),
+    click(button("[role=alertdialog]", "지우기")),
     `${COUNT} === ${count - 1}`,
   );
   expect(onItsWay(erased, (look) => look.diary)).toBe(0);

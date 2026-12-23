@@ -29,12 +29,13 @@ const behind = (at: number): Variants => {
  * card, straight; the second and the third rest behind it, tilted out to either side and a little smaller, the way photos
  * stuck in a paper diary overlap (D93). With `onOpen` it is one press, named by `label`: a pointer over it spreads the
  * cards a little, a press sinks it and opens the photos. Without, it is a picture of `label` that takes no press and
- * does not spread. `more` is the number of photos past the three, a tag at the corner. One photo is one card. Reduced
- * motion: the pile is drawn at rest and does not spread.
+ * does not spread. `more` is the number of photos past the three, a tag at the corner, which fades where it stands
+ * while something else speaks there (`moreHidden`). One photo is one card. Reduced motion: the pile is drawn at rest and does not spread.
  */
 export function MemoriesStack({
   pictures,
   more = 0,
+  moreHidden = false,
   label,
   onOpen,
   className,
@@ -42,6 +43,7 @@ export function MemoriesStack({
   /** The pictures, the front one first; three at most are drawn. */
   readonly pictures: ReadonlyArray<ReactNode>;
   readonly more?: number;
+  readonly moreHidden?: boolean;
   readonly label: string;
   readonly onOpen?: (() => void) | undefined;
   readonly className?: string;
@@ -74,7 +76,10 @@ export function MemoriesStack({
       {more > 0 && (
         <span
           aria-hidden
-          className="tabular absolute right-2 bottom-2 rounded-full bg-card px-2 py-0.5 text-caption font-bold text-foreground shadow-raised"
+          className={cn(
+            "tabular absolute right-2 bottom-2 rounded-full bg-card px-2 py-0.5 text-caption font-bold text-foreground shadow-raised transition-opacity duration-fast motion-reduce:transition-none",
+            moreHidden && "opacity-0",
+          )}
         >
           {m.record_photo_more({ count: more })}
         </span>

@@ -1,6 +1,8 @@
 export {
   countLeftOnDevice,
+  pickedRowsOf,
   recordsOf,
+  refusedRowsOf,
   usePendingPhotos,
   usePendingRows,
   useRecordLists,
@@ -13,6 +15,7 @@ export {
 export {
   appliedRows,
   holdApplied,
+  onAppliedChange,
   readAsked,
   readLanded,
   readHead,
@@ -22,6 +25,7 @@ export {
   useReadOrder,
   useReadOutdated,
   useSettlingRows,
+  type AppliedChange,
   type AppliedRow,
   type AppliedWrite,
 } from "./settling.ts";
@@ -29,27 +33,24 @@ export {
   compact,
   enqueue,
   flush,
-  photoIdOf,
   sendDirect,
   type FlushHooks,
   type FlushStop,
   type Sent,
 } from "./outbox.ts";
+export { photoIdOf, placeOfAttach } from "./photo-line.ts";
+export { detachPhoto, erasePhoto, putBack, sweepDropped } from "./photo-erase.ts";
 export {
   pickPhotoIntake,
   resumePhotoIntake,
-  type PhotoIntakeFailure,
-  type PhotoIntakeResult,
+  type PhotoAttachInput,
   type PhotoRetry,
 } from "./photo-intake.ts";
 export {
   dropPhotoSlots,
-  erasePhotoSlot,
-  holdsOriginal,
   usePhotoSlots,
   watchOthersPlaces,
   watchPhotoSlots,
-  type PhotoFill,
 } from "./photo-slots.ts";
 export {
   clearDraft,
@@ -81,18 +82,26 @@ export {
 export { UnsentMark, useUnsentAt } from "./unsent.tsx";
 export { RefusalLines } from "./refusal-lines.tsx";
 export { usePendingPhotoUrl } from "./photo-files.ts";
+export { clearUploadFailed, forgetFailedSends } from "./photo-progress.ts";
 export {
-  clearUploadFailed,
-  dismissUploadFailed,
-  usePhotoProgress,
-  useUploadFailed,
-  useUploadsFailing,
-} from "./photo-progress.ts";
-export {
+  forgetWork,
+  goTogether,
+  lineRested,
+  onPhotosMissed,
+  onWork,
   photoViewerOpened,
+  wentUp,
+  workOf,
+} from "./photo-batches.ts";
+export {
+  photoFactsOf,
+  PhotoActionsContext,
   useDayPhotoStatus,
   usePhotoActions,
   usePhotoFailures,
+} from "./use-photo-status.ts";
+export {
+  placesOfDay,
   type DayPhotoStatus,
   type PhotoActions,
   type PhotoCause,

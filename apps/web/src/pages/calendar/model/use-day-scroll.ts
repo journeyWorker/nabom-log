@@ -26,6 +26,9 @@ import { useKeptHeights } from "./use-kept-heights.ts";
 
 type Box = RefObject<HTMLDivElement | null>;
 
+/** The line of the day's photos, which the app bar's press brings under the head. */
+const PHOTO_LINE = "[data-slot=day-photo-line]";
+
 export interface DayScroll {
   /** The day's three boxes, one in the other; the one that scrolls is the arrangement's. */
   readonly boxes: Readonly<Record<DayArrangement, Box>>;
@@ -64,6 +67,8 @@ export interface DayScroll {
   readonly openBand: () => void;
   /** Back to the head of the day. */
   readonly toTop: () => void;
+  /** The line of the day's photos under the head: now, or as the day is put in its place. */
+  readonly toPhotos: () => void;
 }
 
 /** Where the scroll is put, with the fold it is put in: the fold is drawn first, then the scroll goes there, before a paint. */
@@ -143,6 +148,8 @@ export function useDayScroll({
   const touched = useRef(false);
   const opensAtBand = useRef(head);
   const stands = useRef<number | undefined>(undefined);
+  /* the day whose line of photos was asked for before it was put in its place */
+  const askedPhotos = useRef<LocalDate | undefined>(undefined);
   /* the view pressed in the head: how much of the head had gone by then */
   const pressed = useRef<number | undefined>(undefined);
   const [pressedOn, setPressedOn] = useState<LocalDate>();
@@ -268,6 +275,8 @@ export function useDayScroll({
     }
     placed.current = at;
     seen.current = at;
+    const toPhotoLine = askedPhotos.current === date && element.querySelector(PHOTO_LINE) !== null;
+    askedPhotos.current = undefined;
     const stays = turned && saved === undefined && !gone.headPassed.current;
     const by =
       pressed.current ??
@@ -275,6 +284,10 @@ export function useDayScroll({
     opensAtBand.current = head || (by !== undefined && filling);
     touched.current = false;
     setAbove(aboveIn());
+    if (toPhotoLine) {
+      setPlacing({ anchor: { find: PHOTO_LINE, offset: 0 }, fold: undefined, holds: true });
+      return;
+    }
     if (by !== undefined) {
       setPlacing(under(by, opensAtBand.current));
       return;
@@ -401,6 +414,18 @@ export function useDayScroll({
       });
   };
 
+  const toPhotos = (): void => {
+    const element = box.current;
+    if (element === null || placed.current !== at) {
+      askedPhotos.current = date;
+      return;
+    }
+    /* where the list scrolls alone the line stands over it, and is seen */
+    if (element.querySelector(PHOTO_LINE) === null) return;
+    touched.current = true;
+    setPlacing({ anchor: { find: PHOTO_LINE, offset: 0 }, fold: undefined, holds: true });
+  };
+
   return {
     boxes,
     dateLine,
@@ -443,5 +468,6 @@ export function useDayScroll({
     toBand: () => openBand(true),
     openBand: () => openBand(),
     toTop,
+    toPhotos,
   };
 }

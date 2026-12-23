@@ -22,19 +22,19 @@ import {
 import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
 import { watchPlace } from "./support/flicker.ts";
 import {
+  cellSays,
   diary,
   made,
   onServer,
   openDiary,
   pick,
-  press,
   reducingOn,
+  retryAll,
   startDiary,
   tagOfId,
   takeUploads,
   textOf,
   tiles,
-  uploadStrip,
   URL_OF_DAY,
   PICK_WAIT,
 } from "./support/photo-order.ts";
@@ -69,9 +69,9 @@ test("record.photo.15: five photos whose second upload fails once are on the day
   pick("a", "b", "c", "d", "e");
   // the others are on the day once the second has failed: each end is waited for by itself
   await waitFor(() => expect(onServer()).toEqual(["a", "c", "d", "e"]), PICK_WAIT);
-  const failed = await uploadStrip();
+  await cellSays(1);
   down.clear();
-  press(failed, m.record_photo_retry());
+  await retryAll();
   await waitFor(() => expect(onServer()).toEqual(["a", "b", "c", "d", "e"]), PICK_WAIT);
   await waitFor(() => expect(tiles()).toEqual(["a", "b", "c", "d", "e"]), PICK_WAIT);
 });
@@ -147,16 +147,16 @@ test("record.photo.17: with no connection, a picked photo is drawn after the one
 test("record.photo.17: a place is drawn after every order this page has given, one it knows nothing more of too", async () => {
   await startDiary();
   // dynamic on purpose, as `openApp`'s are: the modules of the open launch
-  const { erasePhotoSlot, openStoreOf } = await import("~/shared/outbox/index.ts");
+  const { erasePhoto, openStoreOf } = await import("~/shared/outbox/index.ts");
   const { heldPlaces, keepPlaces } = await import("~/shared/outbox/photo-slots.ts");
   const store = openStoreOf(SEED_OWNER) as NabomDb;
   const day = todayOf();
   const first = "pho_00000000-0000-7000-8000-000000000008";
   const second = "pho_00000000-0000-7000-8000-000000000009";
   const ahead = Date.now() + 60 * 60 * 1000;
-  await keepPlaces(store, SEED_OWNER, day, [first], [], [ahead], 5000);
-  await erasePhotoSlot(SEED_OWNER, first, 5000);
-  const kept = keepPlaces(store, SEED_OWNER, day, [second], [], [], 5000);
+  await keepPlaces(store, SEED_OWNER, day, [first], [ahead], 5000);
+  await erasePhoto(SEED_OWNER, first, 5000);
+  const kept = keepPlaces(store, SEED_OWNER, day, [second], [], 5000);
   const drawn = heldPlaces(store).get(second)?.order;
   await kept;
   expect(drawn).toBeGreaterThan(ahead);
@@ -178,10 +178,10 @@ test("record.photo.18: a photo on the day more than a day ahead does not turn la
   takeUploads(down);
   await waitFor(() => expect(tiles()).toEqual(["there"]), PICK_WAIT);
   pick("a", "b");
-  const failed = await uploadStrip();
+  await cellSays(1);
   await waitFor(() => expect(onServer()).toEqual(["b", "there"]), PICK_WAIT);
   down.clear();
-  press(failed, m.record_photo_retry());
+  await retryAll();
   await waitFor(() => expect(onServer()).toEqual(["a", "b", "there"]), PICK_WAIT);
 });
 
@@ -216,7 +216,8 @@ test("record.photo.20: when the device cannot write the places, the photos still
     pick("a", "b", "c");
     await waitFor(() => expect(onServer()).toEqual(["a", "c"]), PICK_WAIT);
     down.clear();
-    press(await uploadStrip(), m.record_photo_retry());
+    await cellSays(1);
+    await retryAll();
     await waitFor(() => expect(onServer()).toEqual(["a", "b", "c"]), PICK_WAIT);
     expect(told.device).toHaveBeenCalledWith("photos.slot", expect.anything());
     expect(await rowsInTable("photoSlots")).toEqual([]);

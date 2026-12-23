@@ -55,3 +55,38 @@ export const onDayToTop = (tell: (date: LocalDate) => void): (() => void) => {
     waiting.delete(tell);
   };
 };
+
+/** The photo the app bar was pressed for, on the day that is to show it. */
+export interface PhotoPlaceRequest {
+  readonly date: LocalDate;
+  readonly id: string;
+}
+
+let asked: PhotoPlaceRequest | undefined;
+const asking = new Set<(request: PhotoPlaceRequest) => void>();
+
+/**
+ * A photo is asked for: the calendar that hears it changes which day it shows, and the day's photo row brings it into view
+ * as it is told or takes it on its first drawing. A late read moves nothing. The last request stands: one that no day took
+ * is let go for the next.
+ */
+export const askPhotoPlace = (request: PhotoPlaceRequest): void => {
+  asked = request;
+  for (const tell of asking) tell(request);
+};
+
+/** The photo asked for on `date`, given once. */
+export const takePhotoPlace = (date: LocalDate): string | undefined => {
+  if (asked?.date !== date) return undefined;
+  const { id } = asked;
+  asked = undefined;
+  return id;
+};
+
+/** `tell` hears each request as it is made; it takes nothing. Returns the way to stop. */
+export const onPhotoPlaceAsked = (tell: (request: PhotoPlaceRequest) => void): (() => void) => {
+  asking.add(tell);
+  return () => {
+    asking.delete(tell);
+  };
+};

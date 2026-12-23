@@ -1,124 +1,185 @@
 /**
- * A camera file that cannot be read gets a persistent strip that fades in and out without moving the diary (D40, D137).
- * It offers `닫기`, not a retry that would produce the same result.
+ * The status cell of a day's photos in a real Chrome over the mock server: whatever it says, what stands under the
+ * photos stays where it is (D40), on the day's screen and in the look back, at the base text and at 150%, with no word
+ * cut. And a small picture fades in without moving its tile.
  */
-import { afterAll, beforeAll, expect, onTestFinished, test } from "vite-plus/test";
+import { afterAll, beforeAll, describe, expect, onTestFinished, test } from "vite-plus/test";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { storeNameOf } from "~/shared/outbox/db.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import type { Tab } from "./support/browser.ts";
 
 let lab: DayLab;
-let unreadableDiary: Tab;
 beforeAll(async () => {
   lab = await openDayLab();
-  unreadableDiary = await lab.openWhen(
-    `/day/${addDays(todayOf(), -1)}/review`,
-    412,
-    731,
-    "document.querySelector('[data-slot=day-card]') !== null",
-  );
-  await diaryStep(unreadableDiary);
 }, 120_000);
 afterAll(async () => {
   await lab.quit();
 });
 
 const DIARY_PICKER = "section:has(textarea) input[type=file][multiple]";
+const DAY_PICKER = "[data-slot=day-photo-line] input[type=file][multiple]";
+/** The mock's person (`mocks/data/journal.ts`): the reducer of their photos and their store on the device. */
+const OWNER = "usr_seed001";
+const REDUCER = `nabom-photos:${OWNER}`;
+const STORE = storeNameOf(OWNER);
+/** A base text of 24px, 150%, chosen before the app draws. */
+const LARGE = "document.documentElement.style.fontSize = '24px';";
 
 /** What a file chooser gets when a person picks a file the browser cannot open (bytes that are no picture). */
 const pickUnreadable = (selector: string) =>
   `(() => { const input = document.querySelector(${JSON.stringify(selector)}); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
+
+/** A file chooser's answer with one good picture. */
+const pickGood = (selector: string) => `(async () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 192;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#469855";
+  ctx.fillRect(0, 0, 192, 192);
+  const bytes = await (await fetch(canvas.toDataURL("image/jpeg"))).blob();
+  const picked = new DataTransfer();
+  picked.items.add(new File([bytes], "photo.jpg", { type: "image/jpeg" }));
+  const input = document.querySelector(${JSON.stringify(selector)});
+  input.files = picked.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+})()`;
+
+/** Holds the reducer of the person's photos, as a long pick in another window does, until `release`. */
+const HOLD = `(() => { const { promise: held, resolve } = Promise.withResolvers(); navigator.locks.request(${JSON.stringify(REDUCER)}, () => { resolve(); const { promise: done, resolve: letGo } = Promise.withResolvers(); window.nabomReducerDone = letGo; return done; }); return held; })()`;
+const RELEASE = "window.nabomReducerDone()";
 
 const diaryStep = async (tab: Tab): Promise<void> => {
   await tab.evaluate(
     `(() => { const press = document.querySelector("[data-slot=day-card] button[aria-label*='일기']") ?? document.querySelector("[data-slot=day-card] button[aria-label*='사진']"); press.click(); })()`,
   );
   await untilTrue(tab, "document.querySelector('textarea') !== null");
-  await new Promise((resolve) => setTimeout(resolve, 800));
+  // the step has come to rest: the diary stands for ten frames
+  await tab.evaluate(`(async () => {
+    let last;
+    for (let same = 0; same < 10; ) {
+      await new Promise(requestAnimationFrame);
+      const now = JSON.stringify(document.querySelector('textarea').getBoundingClientRect());
+      same = now === last ? same + 1 : 0;
+      last = now;
+    }
+  })()`);
 };
 
-test("app.photo.03: the unreadable photo strip fades in and out without moving the diary", async () => {
-  const tab = unreadableDiary;
-  const seen = await tab.evaluate<{
-    readonly moved: number;
-    readonly entry: number;
-    readonly exit: number;
-    readonly actions: string[];
-  }>(`(async () => {
-    const diary = document.querySelector('textarea');
-    const before = diary.getBoundingClientRect().top;
-    let moved = 0;
-    const frame = async () => {
-      await new Promise(requestAnimationFrame);
-      moved = Math.max(moved, Math.abs(diary.getBoundingClientRect().top - before));
-      return document.querySelector('[data-slot=alert]');
-    };
-    const waitFor = async (read) => {
-      const deadline = performance.now() + 5000;
-      do {
-        const answer = read(await frame());
-        if (answer !== undefined) return answer;
-      } while (performance.now() < deadline);
-      throw new Error('photo alert did not finish its transition');
-    };
-    ${pickUnreadable(DIARY_PICKER)};
-    const fade = (alert) => Number(getComputedStyle(alert.parentElement).opacity);
-    const entry = await waitFor((alert) => alert && fade(alert) > 0 && fade(alert) < 1 ? fade(alert) : undefined);
-    const alert = await waitFor((alert) => alert && fade(alert) === 1 ? alert : undefined);
-    const actions = [...alert.querySelectorAll('button')];
-    actions.find((button) => button.textContent.trim() === '닫기').click();
-    const exit = await waitFor((alert) => alert && fade(alert) > 0 && fade(alert) < 1 ? fade(alert) : undefined);
-    await waitFor((alert) => alert === null ? true : undefined);
-    return { moved, entry, exit, actions: actions.map((button) => button.textContent.trim()) };
-  })()`);
-  expect(seen.actions).toEqual(["닫기"]);
-  expect(seen.moved).toBeLessThanOrEqual(1);
-  expect(seen.entry).toBeGreaterThan(0);
-  expect(seen.entry).toBeLessThan(1);
-  expect(seen.exit).toBeGreaterThan(0);
-  expect(seen.exit).toBeLessThan(1);
-}, 60_000);
+interface Place {
+  /** Where what stands under the photos begins. */
+  readonly under: number;
+  /** How tall the cell's place is. */
+  readonly cell: number;
+  /** No word of the cell is cut or leaves it sideways. */
+  readonly whole: boolean;
+}
 
-test("app.photo.03: a day photo failure leaves the whole list reachable without moving its top", async () => {
-  const picker = "main input[type=file][multiple]";
-  const tab = await lab.openWhen(
-    `/day/${addDays(todayOf(), -1)}`,
-    393,
-    740,
-    `document.querySelector(${JSON.stringify(picker)}) !== null`,
-  );
-  await tab.evaluate(
-    `Array.from(document.querySelectorAll('button')).find((button) => button.textContent.trim() === '목록').click()`,
-  );
-  await untilTrue(tab, 'document.querySelector("[data-slot=day-list]") !== null');
-  const before = await tab.evaluate<number>(
-    'document.querySelector("[data-slot=day-list]").getBoundingClientRect().top',
-  );
-  await tab.evaluate(pickUnreadable(picker));
-  const alert =
-    'Array.from(document.querySelectorAll("[role=alert]")).find((item) => item.textContent.includes("이 사진은 열리지 않아요"))';
+/** Where things stand once the cell says `words` and its fade is over. */
+const whenSaid = async (tab: Tab, scope: string, below: string, words: string): Promise<Place> => {
+  const cell = `document.querySelector('${scope} [data-slot=photo-status]')`;
   await untilTrue(
     tab,
-    `(${alert}) !== undefined && Number(getComputedStyle((${alert}).parentElement).opacity) === 1`,
+    `${cell}.textContent.includes(${JSON.stringify(words)}) && ${cell}.querySelectorAll('[data-fade-leaving]').length === 0`,
   );
-  const seen = await tab.evaluate<{ top: number; cover: number; background: string }>(`(() => {
-    const alert = ${alert};
+  return tab.evaluate<Place>(`(() => {
+    const cell = ${cell};
+    const box = cell.getBoundingClientRect();
+    const drawn = [...cell.querySelectorAll('[data-fade-active] *')];
     return {
-      top: document.querySelector('[data-slot=day-list]').getBoundingClientRect().top,
-      cover: document.querySelector('[data-slot=day-scroll]').getBoundingClientRect().bottom - alert.getBoundingClientRect().top,
-      background: getComputedStyle(alert).backgroundImage,
+      under: document.querySelector('${below}').getBoundingClientRect().top,
+      cell: box.height,
+      whole: drawn.every((each) => {
+        const at = each.getBoundingClientRect();
+        return at.width === 0 || (at.left >= box.left - 0.5 && at.right <= box.right + 0.5 && each.scrollWidth <= Math.max(each.clientWidth, at.width) + 1);
+      }),
     };
   })()`);
-  expect(seen.cover).toBeLessThanOrEqual(1);
-  expect(seen.top).toBeCloseTo(before, 0);
-  expect(seen.background).toBe("none");
-}, 60_000);
+};
 
-/** The mock's person (`mocks/data/journal.ts`): the reducer of their photos and their store on the device. */
-const OWNER = "usr_seed001";
-const REDUCER = `nabom-photos:${OWNER}`;
-const STORE = storeNameOf(OWNER);
+/**
+ * The states one after another on one screen: every one of them leaves what is under the photos (`below`) where it was,
+ * and the last, which comes of no pick, leaves `still` where it was too.
+ */
+const walk = async (
+  tab: Tab,
+  scope: string,
+  below: string,
+  still: string,
+  picker: string,
+): Promise<void> => {
+  const before = await whenSaid(tab, scope, below, "");
+  const stays = async (words: string): Promise<void> => {
+    const now = await whenSaid(tab, scope, below, words);
+    expect({ words, ...now }).toEqual({ words, under: before.under, cell: 44, whole: true });
+  };
+
+  await tab.evaluate(HOLD);
+  await tab.evaluate(pickGood(picker));
+  await stays("줄이는 중");
+  await tab.evaluate(RELEASE);
+  await stays("1장 올렸어요");
+
+  await tab.offline(true);
+  await tab.evaluate(pickGood(picker));
+  await stays("연결되면 1장 올려요");
+  await tab.offline(false);
+  await stays("올렸어요");
+
+  await tab.evaluate(pickUnreadable(picker));
+  await stays("못 올렸어요");
+
+  await tab.evaluate(
+    `window.nabomWorker = window.Worker; window.Worker = class { constructor() { throw new Error("no worker"); } };`,
+  );
+  await tab.evaluate(pickGood(picker));
+  await stays("다시 해보기");
+
+  const top = `document.querySelector('${still}').getBoundingClientRect().top`;
+  const at = await tab.evaluate<number>(top);
+  await tab.evaluate("window.Worker = window.nabomWorker");
+  await tab.evaluate(
+    `[...document.querySelectorAll('${scope} [data-slot=photo-status] button')].find((each) => each.textContent.includes("다시 해보기")).click()`,
+  );
+  await stays("올렸어요");
+  expect(await tab.evaluate<number>(top)).toBe(at);
+};
+
+describe("record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut", () => {
+  for (const [width, text, before] of [
+    [384, "16px", undefined],
+    [360, "24px", LARGE],
+  ] as const) {
+    test(`record.photo-status.04 record.photo-status.05: the day's rows stand still at ${width}px with ${text} text`, async () => {
+      await lab.fresh();
+      const tab = await lab.openWhen(
+        `/day/${addDays(todayOf(), -1)}`,
+        width,
+        778,
+        `document.querySelector(${JSON.stringify(DAY_PICKER)}) !== null && document.querySelector("[data-slot=day-list]") !== null`,
+        before,
+      );
+      const list = "[data-slot=day-list]";
+      await walk(tab, "[data-slot=day-photo-line]", list, list, DAY_PICKER);
+    }, 120_000);
+
+    test(`record.photo-status.04 record.photo-status.05: the look back's diary stands still at ${width}px with ${text} text`, async () => {
+      await lab.fresh();
+      const tab = await lab.openWhen(
+        `/day/${addDays(todayOf(), -1)}/review`,
+        width,
+        778,
+        "document.querySelector('[data-slot=day-card]') !== null",
+        before,
+      );
+      await diaryStep(tab);
+      // the photos the walk picks take rows of the grid, and the diary under it moves by that pick: the grid's top is
+      // under the title row alone
+      const section = "section:has(textarea)";
+      await walk(tab, section, `${section} ul`, "textarea", DIARY_PICKER);
+    }, 120_000);
+  }
+});
 
 /** Resolves once a picked photo is kept on the device, before it is made smaller: asked again at each frame. */
 const untilKept = `(async () => {
@@ -142,38 +203,38 @@ const untilKept = `(async () => {
 })()`;
 
 test("app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked", async () => {
-  // the diary's window of the same person holds the reducer, as a long pick there does, until it lets go below
-  await unreadableDiary.evaluate(
-    `(() => { const { promise: held, resolve } = Promise.withResolvers(); navigator.locks.request(${JSON.stringify(REDUCER)}, () => { resolve(); const { promise: done, resolve: letGo } = Promise.withResolvers(); window.nabomReducerDone = letGo; return done; }); return held; })()`,
+  await lab.fresh();
+  const other = await lab.openWhen(
+    `/day/${addDays(todayOf(), -1)}`,
+    393,
+    740,
+    `document.querySelector(${JSON.stringify(DAY_PICKER)}) !== null`,
   );
+  // the other window of the same person holds the reducer until it lets go below
+  await other.evaluate(HOLD);
   // a failing step lets go too, or the tests after this one would wait behind it
   onTestFinished(async () => {
-    await unreadableDiary.evaluate("window.nabomReducerDone()");
+    await other.evaluate(RELEASE);
   });
-  const picker = "main input[type=file][multiple]";
   const tab = await lab.openWhen(
     `/day/${addDays(todayOf(), -1)}`,
     393,
     740,
-    `document.querySelector(${JSON.stringify(picker)}) !== null`,
+    `document.querySelector(${JSON.stringify(DAY_PICKER)}) !== null`,
   );
-  await tab.evaluate(pickUnreadable(picker));
+  await tab.evaluate(pickUnreadable(DAY_PICKER));
   // the photo waits for the reducer behind this window's look for photos an earlier window left
   await tab.evaluate(untilKept);
   const waiting = await tab.evaluate<string[]>(
     "navigator.locks.query().then((locks) => locks.pending.map((lock) => lock.name))",
   );
   expect(waiting).toContain(REDUCER);
-  await unreadableDiary.evaluate("window.nabomReducerDone()");
-  const alert =
-    'Array.from(document.querySelectorAll("[role=alert]")).find((item) => item.textContent.includes("이 사진은 열리지 않아요"))';
-  await untilTrue(
-    tab,
-    `(${alert}) !== undefined && Number(getComputedStyle((${alert}).parentElement).opacity) === 1`,
-  );
+  await other.evaluate(RELEASE);
+  await whenSaid(tab, "[data-slot=day-photo-line]", "[data-slot=day-list]", "못 올렸어요");
 }, 60_000);
 
 test("app.motion: a decoded thumbnail fades in without moving its photo tile", async () => {
+  await lab.fresh();
   const tab = await lab.openWhen(
     `/day/${addDays(todayOf(), -1)}/review`,
     412,
@@ -205,17 +266,7 @@ test("app.motion: a decoded thumbnail fades in without moving its photo tile", a
       result.resolve({ before, after: size(target), middle });
     };
     document.addEventListener("transitionstart", listener);
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 192;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#469855";
-    ctx.fillRect(0, 0, 192, 192);
-    const bytes = await (await fetch(canvas.toDataURL("image/jpeg"))).blob();
-    const picked = new DataTransfer();
-    picked.items.add(new File([bytes], "photo.jpg", { type: "image/jpeg" }));
-    const input = document.querySelector('${DIARY_PICKER}');
-    input.files = picked.files;
-    input.dispatchEvent(new Event("change", { bubbles: true }));
+    await ${pickGood(DIARY_PICKER)};
     // Fail when Chrome never emits a transition, rather than delaying a successful run.
     const timeout = setTimeout(() => result.resolve(null), 6000);
     try { return await result.promise; } finally {

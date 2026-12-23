@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import type { MomentCard as Moment } from "@nabom/domain";
 import { useState } from "react";
-import type { MomentsResult } from "~/entities/insight/index.ts";
+import type { MomentMonth, MomentsResult } from "~/entities/insight/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
+import { monthOf, partsOf, todayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
 import { Button, EmptyStart, ErrorState, MasonryGrid, Skeleton } from "~/shared/ui/index.ts";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { DayViewer } from "./day-viewer.tsx";
@@ -20,17 +20,34 @@ export function MomentsPending() {
 }
 
 /**
+ * The months drawn when `before` earlier ones were asked for: they start at the head's month when it has days, and at
+ * the latest month before it when it has none.
+ */
+export const shownMonths = (
+  months: ReadonlyArray<MomentMonth>,
+  month: YearMonth,
+  before: number,
+): ReadonlyArray<MomentMonth> => months.slice(0, (months[0]?.month === month ? 1 : 0) + before);
+
+interface SectionProps {
+  readonly month: YearMonth;
+  readonly moments: MomentsResult;
+  /** How many months before the head's the person has asked for. */
+  readonly before: number;
+  readonly onMore: () => void;
+  /** The day the head line speaks of: its card says nothing. */
+  readonly claimed: LocalDate | undefined;
+  readonly onOpenSheet: Parameters<typeof MomentCard>[0]["onOpenSheet"];
+  readonly onPick: (day: LocalDate) => void;
+}
+
+/**
  * The days of the album with a photo or a diary, the latest first. A month without any says so under the head, and
  * 지난 달 보기 (only when an earlier month has some) goes to the latest month that has; 더 보기 then goes on, one
  * month a press.
  */
-export function MomentsSection({
-  month,
-  moments,
-}: {
-  readonly month: YearMonth;
-  readonly moments: MomentsResult;
-}) {
+export function MomentsSection(props: SectionProps) {
+  const { month, moments } = props;
   const empty =
     moments.status === "success" &&
     month === monthOf(todayOf()) &&
@@ -38,7 +55,7 @@ export function MomentsSection({
     !moments.hasMore;
   return (
     <Fade face={empty ? "empty" : moments.status} fit>
-      <MomentsContent month={month} moments={moments} empty={empty} />
+      <MomentsContent {...props} empty={empty} />
     </Fade>
   );
 }
@@ -46,14 +63,13 @@ export function MomentsSection({
 function MomentsContent({
   month,
   moments,
+  before,
+  onMore,
+  claimed,
+  onOpenSheet,
+  onPick,
   empty,
-}: {
-  readonly month: YearMonth;
-  readonly moments: MomentsResult;
-  readonly empty: boolean;
-}) {
-  /* how many months before the head's the person has asked for */
-  const [before, setBefore] = useState(0);
+}: SectionProps & { readonly empty: boolean }) {
   /* the day whose photos are open large; it stays after they close, so the layer leaves with its photo drawn */
   const [viewing, setViewing] = useState<{ card: Moment; openId: string | undefined }>();
   const navigate = useNavigate();
@@ -77,18 +93,17 @@ function MomentsContent({
         }}
       />
     );
-  /* the months read start at the head's month when it has days, and at the latest month before it when it has none */
-  const own = moments.months[0]?.month === month ? 1 : 0;
-  const shown = moments.months.slice(0, own + before);
+  const own = moments.months[0]?.month === month;
+  const shown = shownMonths(moments.months, month, before);
   const hidden = moments.months.length > shown.length || moments.hasMore;
   const more = () => {
     if (moments.months.length <= shown.length) moments.loadMore();
-    setBefore(before + 1);
+    onMore();
   };
   return (
     <section className="flex flex-col gap-3 px-margin">
       <h2 className="sr-only">{m.growth_moments_title()}</h2>
-      <Fade fit face={own === 0 && "no-month"} className="-mb-3">
+      <Fade fit face={!own && "no-month"} className="-mb-3">
         <p className="pb-3 text-label text-muted-foreground">{m.growth_moments_none()}</p>
       </Fade>
       {shown.map(({ month: each, cards }) => {
@@ -110,7 +125,10 @@ function MomentsContent({
               {(card) => (
                 <MomentCard
                   card={card}
+                  quiet={card.day === claimed}
                   onView={() => setViewing({ card, openId: card.photos[0] })}
+                  onOpenSheet={onOpenSheet}
+                  onPick={onPick}
                 />
               )}
             </MasonryGrid>

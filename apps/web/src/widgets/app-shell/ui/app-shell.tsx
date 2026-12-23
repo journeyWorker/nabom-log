@@ -1,6 +1,7 @@
 import { Outlet, useCanGoBack, useRouter, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { rereadAlbum } from "~/entities/insight/index.ts";
 import { useDayStartSync } from "~/features/weather/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { useDayStart } from "~/shared/lib/day/index.ts";
@@ -62,9 +63,14 @@ function useDialogFocus(
 /** The frame of every signed-in screen: what is true about the writes, the screen, the tabs. */
 export function AppShell() {
   const client = useQueryClient();
-  // after the server applied writes the reads that lack one are read again (the open ones now, the others when they open), and a read of what a write touches that was under way is dropped. The two are the same functions at every render: the sync restarts what it does when they change
+  // after the server applied writes the reads that lack one are read again (the open ones now, the others when they open; the album's at once, so its tab finds the new answer), and a read of what a write touches that was under way is dropped. The two are the same functions at every render: the sync restarts what it does when they change
   const invalidate = useCallback(
-    (refused: ReadonlyArray<string>) => readLacking(client, refused),
+    (refused: ReadonlyArray<string>) => {
+      const landed = readLacking(client, refused);
+      // not waited for: the writes drawn over the open screens do not wait for a screen that is not open
+      rereadAlbum(client);
+      return landed;
+    },
     [client],
   );
   const cancel = useCallback((operation: string) => cancelTouched(client, operation), [client]);

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PhotoThumb } from "~/entities/day-record/index.ts";
 import {
   hasPlanCounts,
-  useMonthInsight,
+  PAGE_BLOCKS,
   type MomentsResult,
   type PlanCounts,
 } from "~/entities/insight/index.ts";
@@ -11,6 +11,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { Folder } from "~/shared/ui/index.ts";
 import { useMonthNumbers } from "../model/month-summary.ts";
+import { useHeldInsight } from "../model/use-held-photos.ts";
 import { MonthPageLayer } from "./month-page.tsx";
 
 type Done = ReturnType<typeof useMonthNumbers>["doneStickers"];
@@ -74,7 +75,7 @@ function RecordsOnly({
   readonly counts: PlanCounts;
   readonly doneStickers: Done;
 }) {
-  const { insight } = useMonthInsight(month, ["moods", "photos", "moments"]);
+  const { insight } = useHeldInsight(month, PAGE_BLOCKS);
   const kept =
     insight !== undefined &&
     (insight.topMood !== undefined ||
